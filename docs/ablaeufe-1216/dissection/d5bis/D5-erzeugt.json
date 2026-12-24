@@ -1799,7 +1799,7 @@
    "ecran": "Diagnose (DiagnoseView.jsx « Backfill »)",
    "ausloeser": "clic",
    "profil": "master",
-   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator) ; supabase/functions/backfill/index.ts:151",
+   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator) ; supabase/functions/backfill/index.ts:209",
    "peutAussi": [],
    "folge": [
     "server.edge.backfill"
@@ -2943,7 +2943,7 @@
    "ecran": "Stammdaten › Konten, Diagnose (liste)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/admin-accounts/index.ts:409",
+   "recht": "supabase/functions/admin-accounts/index.ts:450",
    "peutAussi": [
     "chefin",
     "verwaltung"
@@ -2962,7 +2962,7 @@
    "ecran": "aucun appelant trouvé dans src/ (doute)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "system",
-   "recht": "supabase/functions/assistent-ki/index.ts:160",
+   "recht": "supabase/functions/assistent-ki/index.ts:199",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -2978,7 +2978,7 @@
    "ecran": "Diagnose (DiagnoseView.jsx)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/backfill/index.ts:151",
+   "recht": "supabase/functions/backfill/index.ts:209",
    "peutAussi": [
     "chefin"
    ],
@@ -2996,7 +2996,7 @@
    "ecran": "lib/kartenlink.js",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "system",
-   "recht": "supabase/functions/kartenlink/index.ts:70",
+   "recht": "supabase/functions/kartenlink/index.ts:108",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3012,7 +3012,7 @@
    "ecran": "data/backendFlag.js (réglages)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/konfig/index.ts:250",
+   "recht": "supabase/functions/konfig/index.ts:291",
    "peutAussi": [
     "chefin"
    ],
@@ -3065,7 +3065,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:158",
+   "recht": "supabase/functions/ln-mail/index.ts:216",
    "peutAussi": [
     "master",
     "chefin"
@@ -3100,7 +3100,7 @@
    "ecran": "notifications/repository.js, notifyForm.js",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "chefin",
-   "recht": "supabase/functions/notify/index.ts:264",
+   "recht": "supabase/functions/notify/index.ts:303",
    "peutAussi": [
     "master",
     "teamleiter",

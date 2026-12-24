@@ -1,7 +1,7 @@
 // JUMEAU-3 · 24.12 — deuxième pas (clé zwilling:ziel_mittel_suche_1224) : véhicule, lit et matériel recalculés avec l'équipe de chaque
 // variante, et la Langzeitmiete calculée par le moteur des véhicules. DONNÉES INVENTÉES. Aucune paie.
 import { describe, it, expect, afterEach } from "vitest";
-import { mittelImHorizont, mittelMitTeam, langzeitmieteRechnen, langzeitmieteEntlastung, zielMittelSucheAn, ZIEL_ALLE_QUELLEN_SCHALTER, ZIEL_MITTEL_SUCHE_SCHALTER, _mittelLeeren } from "../alleQuellen1224.js";
+import { mittelImHorizont, mittelMitTeam, langzeitmieteRechnen, langzeitmieteEntlastung, zielMittelSucheAn, ZIEL_ALLE_QUELLEN_SCHALTER, ZIEL_MITTEL_SUCHE_SCHALTER, _mittelLeeren, ohneMittel, zielMittelStundenAn, ZIEL_MITTEL_STUNDEN_SCHALTER } from "../alleQuellen1224.js";
 import { echtOptionen, ECHT_OPTIONEN, OPTION_MIETE } from "../reelWelt.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
@@ -97,5 +97,33 @@ describe("Langzeitmiete, calculée par le moteur des véhicules", () => {
     expect(e.text).toBe("Prüfhinweis: 8 Std. möglich in 1 Schicht, erst prüfen – 1 Mietfahrzeug noch nicht bestätigt; Plätze nicht gemessen");
     expect(e.schichten).toEqual([{ baustelle: "B-c", von: "10.01.2027 20:00", bis: "11.01.2027 04:00" }]);
     expect(langzeitmieteEntlastung(m, { ...M, anzahl: 2, verfuegbarAb: "2027-01-15" }, { an, rechnen }).text).toBe("Prüfhinweis: keine Schicht wird durch 2 Mietfahrzeuge möglich; in 1 Schicht fehlt der Fahrer, nicht das Fahrzeug");
+  });
+});
+
+describe("Umorganisation : l'app n'a pas de Standorte (24.12, ligne 31)", () => {
+  it("le texte dit « keine Standorte eingetragen » avec les sources lues ; sans elles, la phrase d'hier", async () => {
+    const src = (await import("node:fs")).readFileSync("src/modules/v2/ansicht/inverse/reelWelt.js", "utf8");
+    expect(src).toContain('"Umorganisation (keine Standorte eingetragen)"] } : {})');
+    expect(src).toContain('...(mittel ? [] : ["Umorganisation (Standorte nicht gelesen)"])');
+  });
+});
+
+//  TROISIÈME PAS (clé zwilling:ziel_mittel_stunden_1224) : les heures « möglich » d'un plan ne comptent plus une Schicht refusée.
+describe("les heures d'un plan sans les Schichten que véhicule, lit ou matériel refusent", () => {
+  it("la troisième clé ne vaut qu'avec les deux premières ; éteinte : null, les heures d'hier", () => {
+    expect(zielMittelStundenAn()).toBe(false);
+    _readFromFuerBank({ [ZIEL_MITTEL_STUNDEN_SCHALTER]: "an" }); expect(zielMittelStundenAn()).toBe(false);
+    _readFromFuerBank({ [ZIEL_MITTEL_STUNDEN_SCHALTER]: "an", [ZIEL_ALLE_QUELLEN_SCHALTER]: "an" }); expect(zielMittelStundenAn()).toBe(false);
+    _readFromFuerBank({ [ZIEL_MITTEL_STUNDEN_SCHALTER]: "an", [ZIEL_ALLE_QUELLEN_SCHALTER]: "an", [ZIEL_MITTEL_SUCHE_SCHALTER]: "an" }); expect(zielMittelStundenAn()).toBe(true);
+    const mt = mittelMitTeam(mit(), { abgedeckt: ["a", "d"], zuteilungen: [] }, { an, rechnen });
+    expect(ohneMittel(mt, ["a", "d"], { an: () => false })).toBeNull();
+    expect(ohneMittel(null, ["a"], { an })).toBeNull();
+  });
+  it("chaque Schicht refusée compte une fois, avec ses heures et son domaine ; une Schicht hors du plan ne compte pas", () => {
+    const v = { abgedeckt: ["a", "b", "d"], zuteilungen: [{ ressourceId: "p2", engagementId: "b", segment: SEG("2026-12-29"), rolle: "100" }] };
+    const mt = mittelMitTeam(mit(), v, { an, rechnen });
+    expect(ohneMittel(mt, v.abgedeckt, { an })).toEqual({ minuten: 960, schichten: 2, wegen: ["Fahrzeug", "Unterkunft"], text: "16 Std. nicht mitgezählt: Fahrzeug, Unterkunft fehlt in 2 Schichten" });
+    expect(ohneMittel(mt, ["a"], { an })).toEqual({ minuten: 0, schichten: 0, wegen: [], text: "" });
+    expect(ohneMittel(mt, ["a", "d", "c"], { an }).minuten).toBe(480);   // « c » n'est pas dans ce plan : mittelMitTeam ne l'a pas jugée
   });
 });

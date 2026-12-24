@@ -144,7 +144,7 @@ describe("S246 · Schicht non confirmée mais présente en Lohn", () => {
       schichten: [{ datum: "2026-08-10", stunden: 8, bestaetigt: false },
         { datum: "2026-08-11", stunden: 8, bestaetigt: false }] }]);
     expect(a[0].typ).toBe("nicht_bestaetigt");
-    expect(a[0].text).toMatch(/2 Schicht\(en\)/);
+    expect(a[0].text).toMatch(/2 Schichten/);
   });
 });
 
@@ -177,7 +177,7 @@ describe("S244 · DOUBLE heure", () => {
       { datum: "2026-08-10", baustelle: "KL", stunden: 8 },
     ] }]);
     expect(a.map((x) => x.typ)).toContain("doppelte_stunden");
-    expect(a.find((x) => x.typ === "doppelte_stunden").text).toMatch(/2026-08-10 \(8 h\)/);
+    expect(a.find((x) => x.typ === "doppelte_stunden").text).toMatch(/10\.08\.2026 \(8 h\)/);
   });
   it("DEUX Schichten différentes le même jour restent légitimes", () => {
     expect(anomalie({ schichten: [

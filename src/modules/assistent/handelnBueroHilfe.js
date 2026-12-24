@@ -71,10 +71,14 @@ export function unbekannt(satz, welt) {
 }
 export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
+/** Une panne : relire tout de suite ce qui est tombé, une fois. `keys` : ces magasins ; sans eux, tout ce qui est tombé, semaines du plan comprises. */
+export async function neuLesen(keys = null) {
+  try { const [{ leseFehlerErneut }, { planNeuLesen, wochenUngelesen }] = await Promise.all([import("../../lib/leseFehler.js"), import("../../lib/planUngelesen.js")]); await leseFehlerErneut(keys); if (!keys && wochenUngelesen().length) await planNeuLesen(); } catch { /* la seconde lecture dira la vérité */ }
+}
 /** `leer` : ce que vaut un magasin LU qui n'a encore rien (jamais une panne). */
 export async function stand(schluessel, leer = null) {
   const { sGetStand } = await import("../../lib/storage.js");
-  const x = await sGetStand(schluessel, leer);
+  let x = await sGetStand(schluessel, leer); if (x && x.gefallen) { await neuLesen([schluessel]); x = await sGetStand(schluessel, leer); }   // ordre du Chef, 24.12 : une seconde lecture toute seule, avant de dire « nicht gelesen »
   return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
 }
 

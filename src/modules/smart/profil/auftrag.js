@@ -30,6 +30,7 @@ const POSTEN = { sicht: ["plan"], recht: ["plan"], satz: (e, j) => (bald(e, j) ?
 const ERSATZ = { sicht: ["plan"], recht: ["plan"], satz: (e, j) => (einer(e) && tagVon(e) && bald(e, j) ? A("Ersatz suchen", `Such einen Ersatz für ${einer(e)}${am(e)}.`) : null) };
 const AUSFALL = { ...ERSATZ, satz: (e, j) => ERSATZ.satz(e, j) || POSTEN.satz(e, j) };
 const NACHWEIS = { sicht: ["dokumente"], recht: ["verwaltung"], satz: (e) => (einer(e) && s(e.dokument) ? A("Anfordern", `Fordere das Dokument ${s(e.dokument)} von ${einer(e)} an.`) : A("Alle erinnern", "Erinnere alle, deren Nachweis bald abläuft.")) };
+const BESTAETIGEN = { sicht: ["unbest"], satz: (e) => (einer(e) ? A("Erinnern", `Erinnere ${einer(e)} an die Bestätigung der Schicht${am(e)}.`) : A("Alle erinnern", "Erinnere alle, die noch nicht bestätigt haben.")) };
 const LN = { sicht: ["ln"], recht: ["ln", "ln_anforderung"], satz: (e) => A("Anmahnen", `Mahne die fehlenden Leistungsnachweise${kw(e)} an.`) };
 const MASSNAHME = { sicht: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], satz: (e) => A("Maßnahme anlegen", `Lege eine Maßnahme${ort(e) ? ` zu ${ort(e)}` : ""} an: `, { ergaenzen: true }) };
 const IST = { sicht: ["plan", "lohnauto"], recht: ["plan", "lohn"], satz: () => A("Ist-Zeiten anfordern", "Fordere die fehlenden Ist-Zeiten an.") };
@@ -38,12 +39,33 @@ const BELEG = { sicht: ["fuel"], recht: ["kraftstoff", "lohn"], satz: (e) => A("
 const RUECKGABE = { sicht: ["matverfolgung", "material"], recht: ["material"], satz: () => A("Anmahnen", "Mahne die überfälligen Rückgaben an.") };
 const FAHRZEUG = { sicht: ["fzzuord", "fzliste"], recht: ["fuhrpark"], satz: (e, j) => (einer(e) && tagVon(e) && bald(e, j) ? A("Fahrzeug zuweisen", `Weise ${einer(e)}${am(e)} ein Fahrzeug zu, Kennzeichen `, { ergaenzen: true }) : null) };
 const schreib = (sicht, recht, text) => ({ sicht, recht, satz: (e) => (einer(e) ? A("Person fragen", `Schick ${einer(e)} eine Nachricht: ${text(e)}`) : null) });
+/** Bei der eigenen Sache fragt Josan den, der die Antwort hat ; die Sache eines anderen geht zu ihrem Träger (« Nachfragen »). */
+const frag = (an, wort, text, sicht = null) => ({ fragt: an, sicht, eigen: true, satz: (e) => A(wort, `Frag ${FRAG[an]}: ${text(e, `${ort(e) ? ` in ${ort(e)}` : ""}${am(e)}`)}`) });
+const LN_FRAGE = (text) => frag("einsatzleiter", "Einsatzleitung fragen", text, ["ln"]);
+const ANTWORT = schreib(["showroom"], null, () => "Zu einer Anfrage der Disposition ist deine Antwort noch offen. Bitte schau in die App.");
+const GENEHMIGEN = { sicht: ["urlaubverw"], recht: ["antraege", "verwaltung"], satz: () => A("Vorbereiten", "Bereite die Genehmigung eines Urlaubs vor.") };
 
-/** La règle d'une chose → l'ordre. */
+/** La règle d'une chose → l'ordre ; plusieurs : le premier que ce profil a le droit de donner. */
 export const JE_REGEL = Object.freeze({
-  schicht_unbestaetigt: { sicht: ["unbest"], satz: (e) => (einer(e) ? A("Erinnern", `Erinnere ${einer(e)} an die Bestätigung der Schicht${am(e)}.`) : A("Alle erinnern", "Erinnere alle, die noch nicht bestätigt haben.")) },
+  schicht_unbestaetigt: BESTAETIGEN, anforderung_ueberfaellig_bestaetigung: BESTAETIGEN,
   ausfall: POSTEN, posten: POSTEN, niemand: POSTEN, abgesagt: AUSFALL, absage_gemeldet: AUSFALL, abwesend: AUSFALL,   // les sortes du Planspiel (planspielFassung/direkt, `sorteId`)
-  schicht_problem: ERSATZ, abwesenheit_offen: ERSATZ,
+  schicht_problem: [ERSATZ, frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Was ist die Ursache bei der Schicht mit Problem${wo}?`, ["plan"])], abwesenheit_offen: [ERSATZ, GENEHMIGEN],
+  // S5 24.12 : ces choses n'avaient qu'un lien
+  einweisung_fehlt: schreib(["plan"], ["plan"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist deine Einweisung noch offen. Bitte melde dich bei der Einsatzleitung.`),
+  problem_gemeldet: schreib(["msgs"], null, (e) => `Danke für deine Meldung${ort(e) ? ` zu ${ort(e)}` : ""}. Ist das Problem noch offen?`),
+  ln_abgelehnt: LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} wurde abgelehnt. Wer holt ihn neu ein?`),
+  ln_unterschrift_fehlt: LN_FRAGE((e, wo) => `Auf dem Leistungsnachweis${wo} fehlt eine Unterschrift oder eine Seite. Wer holt sie nach?`),
+  ln_scan_ohne_zuordnung: LN_FRAGE((e, wo) => `Zu welcher Schicht gehört der Leistungsnachweis ohne Zuordnung${wo}?`),
+  ln_zuordnung_abweichung: LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} nennt eine andere Baustelle als der Plan. Was stimmt?`),
+  ln_korrektur_angefordert: LN_FRAGE((e, wo) => `Für den Leistungsnachweis${wo} wurde eine Korrektur verlangt. Welche Angabe stimmt?`),
+  ln_freigabe_ohne_empfaenger: frag("projektmanager", "Projektmanager fragen", (e, wo) => `An wen beim Kunden geht der Leistungsnachweis${wo}?`, ["ln"]),
+  lohn_ist_abweichung: frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Die Ist-Stunden${einer(e) ? ` von ${einer(e)}` : ""}${wo} weichen vom Plan ab. Welche Zeiten stimmen?`, ["lohnmonat", "lohnauto"]),
+  material_nicht_bereit: frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Das Material für die Schicht${wo} ist noch nicht bereit. Bis wann wird es gebraucht?`, ["material"]),
+  dokument_auffaelligkeit: frag("verwaltung", "Verwaltung fragen", () => "Im Datencenter ist ein Dokument auffällig. Könnt ihr es prüfen?", ["datencenter"]),
+  nk_wirksamkeit_offen: frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Hat die Korrektur zur Abweichung${wo} gewirkt?`, ["abweichungen"]),
+  lv_alarm: frag("chefin", "Geschäftsführung fragen", (e) => `Das LV-Budget${ort(e) ? ` in ${ort(e)}` : ""} ist fast ausgeschöpft. Soll ein Nachtrag gestellt werden?`, ["projekte"]),
+  anforderung_ueberfaellig_ln: LN, anforderung_ueberfaellig_kraftstoff: BELEG,
+  anforderung_ueberfaellig_verfuegbarkeit: ANTWORT, anforderung_ueberfaellig_anschlaege: ANTWORT, anforderung_ueberfaellig_checkliste: ANTWORT,
   ln_fehlt: LN, beleg_fehlt: BELEG, kraftstoff_offen: TANK, material_rueckgabe_ueberfaellig: RUECKGABE,
   nachweis_laeuft_ab: NACHWEIS, ma_nicht_planbar: NACHWEIS, pflicht_vor_einsatz: NACHWEIS,
   monat_nicht_abschliessbar: IST,
@@ -60,18 +82,19 @@ export const JE_ZEILE = Object.freeze({
   posten: { ...POSTEN, satz: () => A("Besetzen lassen", "Fülle die offenen Posten der Woche.") },
   durchfuehrung: IST, eilig: TANK,
   protokoll: { sicht: ["fzprotokoll"], recht: ["fuhrpark"], satz: () => A("Anfordern", "Fordere die fehlenden Protokolle an.") },
-  antraege: { sicht: ["urlaubverw"], recht: ["antraege", "verwaltung"], satz: () => A("Vorbereiten", "Bereite die Genehmigung eines Urlaubs vor.") },
+  antraege: GENEHMIGEN,
   platz: { sicht: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], satz: () => A("Fahrt bestätigen", "Bestätige eine Fahrt.") },
   kosten: { fragt: "einsatzleiter", satz: () => A("Einsatzleitung fragen", "Frag die Einsatzleitung: Zu welcher Baustelle gehören die Kosten ohne Zuordnung?") },
 });
 
 /** Le même droit que le geste lui-même : l'écran au menu, l'écriture du domaine. */
 function darf(x, profil, schreibRechte) {
-  if (x.fragt) return x.fragt !== profil;
+  if (x.fragt && x.fragt === profil) return false;
   let sicht = []; try { sicht = ansichtenVon(profil) || []; } catch { return false; }
+  if (x.fragt) return !x.sicht || x.sicht.some((v) => sicht.includes(v));
   return x.sicht.some((v) => sicht.includes(v)) && (!x.recht || x.recht.some((b) => { try { return darfSchreiben(b, profil, schreibRechte || undefined); } catch { return false; } }));
 }
-const rechne = (x, e, profil, jetzt, rechte) => (x && darf(x, profil, rechte) ? x.satz(e, jetzt) : null);
+const rechne = (x, e, profil, jetzt, rechte) => { for (const o of Array.isArray(x) ? x : x ? [x] : []) { const a = !(o.eigen && e.meins === false) && darf(o, profil, rechte) ? o.satz(e, jetzt) : null; if (a) return a; } return null; };
 
 /** Une chose de la liste commune (`wasLiegtBei`) → { wort, satz, ergaenzen? } ou null. */
 export function auftragFuer(profil, e, { jetzt = Date.now(), schreibRechte = null } = {}) {

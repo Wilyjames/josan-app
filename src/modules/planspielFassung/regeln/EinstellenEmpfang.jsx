@@ -3,6 +3,7 @@
 //  valeur et la raison ; ici l'app relit, montre avant → après et l'effet, et n'écrit qu'au « Übernehmen » d'une personne.
 //  Les lignes, la barre, « Rückgängig » : les pièces d'« Einstellen » (einfach1222), donc les fonctions et les droits d'aujourd'hui.
 // ============================================================
+import { harmlos } from "../host/harmlos.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Blatt, Teil, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
@@ -77,12 +78,12 @@ export function EinstellenBlatt({ wahl, onStand, onZu, onWeg = null, laden = vor
 /** Écoute la page ; une seule feuille à la fois. */
 export default function EinstellenEmpfang({ laden = vorbereiten }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
-  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(antwort(ruf, st, satz), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(harmlos(antwort(ruf, st, satz)), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
   const oeffnen = useCallback((r, an) => { const x = r.ok ? { wahl: r.wahl, an, ruf: r.wahl.ruf } : { nein: r.grund, an: null, ruf: "" }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Einstellungen sind in der App offen. Noch ist nichts geändert."); }, [melden]);
   useEffect(() => {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "einstellen" || !vonDerSeite(e)) return;
-      const r = werteLesen(e.data), ab = (satz) => e.source.postMessage(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", satz), window.location.origin);
+      const r = werteLesen(e.data), ab = (satz) => e.source.postMessage(harmlos(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", satz)), window.location.origin);
       if (!darfPlanspiel("einstellen")) return void ab(NUR_ANSEHEN);
       if (offen.current) ab("In der App sind schon Einstellungen offen. Bitte zuerst dort abschließen."); else if (!r.ok) ab(r.grund); else oeffnen(r, e.source);
     };

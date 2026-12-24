@@ -88,14 +88,17 @@ export function spezifitaet(sel) {
 }
 const vergleichen = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
 
-/** Un selecteur compose simple (sans combinateur) contre UN element. */
-function trifftEinfach(part, el) {
+// 24.12.2026 (Z5) · TEMPO — la feuille porte des dizaines de milliers de selecteurs, et chaque mesure les relisait tous a coups
+// d expressions regulieres. Un meme texte de selecteur se decoupe UNE fois ; les conditions sont celles d avant, mot pour mot.
+const einmal = (lesen) => { const m = new Map(); return (s) => { let x = m.get(s); if (x === undefined) { x = lesen(s); m.set(s, x); } return x; }; };
+/** Ce qu un selecteur compose simple exige (null : vide, il ne touche rien). */
+const forderung = einmal((part) => {
   let reste = String(part).trim();
-  if (!reste) return false;
+  if (!reste) return null;
   const nots = [...reste.matchAll(/:not\(([^)]*)\)/g)].map((m) => m[1]);
   reste = reste.replace(/:not\([^)]*\)/g, "");
   const tag = reste.match(/^[a-zA-Z][\w-]*/);
-  if (tag) { if (tag[0].toLowerCase() !== el.tag) return false; reste = reste.slice(tag[0].length); }
+  if (tag) reste = reste.slice(tag[0].length);
   if (reste.startsWith("*")) reste = reste.slice(1);
   // 01.10.2026 . LES ATTRIBUTS SORTENT AVANT TOUT LE RESTE, et ce n est pas
   // un rangement : la recherche des CLASSES lisait le point qui vit DANS la
@@ -107,23 +110,30 @@ function trifftEinfach(part, el) {
   // pouvait donc garder une regle visee par son ancre. `spezifitaet` les
   // retirait deja en premier, pour la meme raison ; seule la comparaison
   // avait ete oubliee.
-  const attrs = [...reste.matchAll(/\[([\w-]+)(=)?"?([^\]"]*)"?\]/g)];
+  const attrs = [...reste.matchAll(/\[([\w-]+)(=)?"?([^\]"]*)"?\]/g)].map((m) => [m[1], m[2], m[3]]);
   reste = reste.replace(/\[[^\]]*\]/g, "");
-  for (const [, cl] of reste.matchAll(/\.([\w-]+)/g)) if (!el.classes.includes(cl)) return false;
-  for (const [, nom, op, wert] of attrs) {
+  return { tag: tag ? tag[0].toLowerCase() : null, attrs, nots,
+    klassen: [...reste.matchAll(/\.([\w-]+)/g)].map((m) => m[1]), etats: [...reste.matchAll(/:(?!:)([\w-]+)/g)].map((m) => m[1]) };
+});
+/** Un selecteur compose simple (sans combinateur) contre UN element. */
+function trifftEinfach(part, el) {
+  const f = forderung(part);
+  if (!f) return false;
+  if (f.tag !== null && f.tag !== el.tag) return false;
+  for (const cl of f.klassen) if (!el.classes.includes(cl)) return false;
+  for (const [nom, op, wert] of f.attrs) {
     const v = (el.attrs || {})[nom];
     if (v === undefined) return false;
     if (op === "=" && v !== wert) return false;
   }
-  for (const [, ps] of reste.matchAll(/:(?!:)([\w-]+)/g)) {
-    if (!(el.etat || []).includes(ps)) return false;
-  }
-  return nots.every((n) => !trifftEinfach(n, el));
+  for (const ps of f.etats) if (!(el.etat || []).includes(ps)) return false;
+  return f.nots.every((n) => !trifftEinfach(n, el));
 }
+const jetonsVon = einmal((sel) => (/[~+]/.test(sel) ? null : String(sel).split(/(\s*>\s*|\s+)/).map((x) => x.trim()).filter((x) => x !== "")));
 /** Selecteur complet contre la pile [racine ... element]. */
 function trifft(sel, pile) {
-  if (/[~+]/.test(sel)) return false;
-  const jetons = String(sel).split(/(\s*>\s*|\s+)/).map((x) => x.trim()).filter((x) => x !== "");
+  const jetons = jetonsVon(sel);
+  if (!jetons) return false;
   let idx = pile.length - 1, k = jetons.length - 1;
   if (!trifftEinfach(jetons[k], pile[idx])) return false;
   k--; idx--;
@@ -160,39 +170,50 @@ function medienOk(params, ctx) {
 
 /** Fabrique un resolveur sur une feuille donnee. Le parse coute : on le
  *  fait UNE fois par feuille, et chaque mesure ne reparcourt que l arbre. */
+let fertige = [];   // les dernieres grandes feuilles deja lues : un banc demande la meme avant et apres, a chaque largeur
 export function resolveur(css) {
+  if (typeof css !== "string" || css.length < 100000) return neuerResolveur(css);
+  const da = fertige.find((x) => x.css === css); if (da) return da.r;
+  const r = neuerResolveur(css); fertige = [{ css, r }, ...fertige].slice(0, 4); return r;
+}
+function neuerResolveur(css) {
   const wurzel = postcss.parse(css);
+  // Les regles dans l ordre de la feuille, une fois, avec leur rang : `ordre` compte TOUTES les regles, comme avant. L arbre ne change
+  // plus apres le parse ; `wurzel` reste rendu pour etre LU.
+  let liste = null;
+  const alleRegeln = () => {
+    if (liste) return liste;
+    liste = []; let ordre = 0;
+    wurzel.walkRules((regle) => {
+      ordre++;
+      const p = regle.parent;
+      if (p && p.type === "atrule" && (p.name === "keyframes" || p.name === "supports")) return;
+      const decls = []; regle.walkDecls((d) => { for (const [prop, wert] of eclater(d.prop, d.value)) decls.push({ prop, wert, wichtig: !!d.important }); });
+      liste.push({ ordre, media: p && p.type === "atrule" && p.name === "media" ? p.params : null, sels: regle.selectors.map((s) => s.replace(/\s+/g, " ").trim()), decls });
+    });
+    return liste;
+  };
 
   /** Valeurs gagnantes pour l element au sommet de la pile. */
   function rechnen(pile, ctx = {}) {
     const c = { breite: 375, thema: "hell", media: "screen", bewegung: "normal", zeiger: "fein", ...ctx };
     const gewinner = new Map();
-    let ordre = 0;
-    wurzel.walkRules((regle) => {
-      ordre++;
-      const p = regle.parent;
-      if (p && p.type === "atrule") {
-        if (p.name === "keyframes" || p.name === "supports") return;
-        if (p.name === "media" && !medienOk(p.params, c)) return;
+    const passt = einmal((params) => medienOk(params, c));
+    for (const { ordre, media, sels, decls } of alleRegeln()) {
+      if (media !== null && !passt(media)) continue;
+      const sel = sels.find((x) => trifft(x, pile));
+      if (sel === undefined) continue;
+      const spec = spezifitaet(sel);
+      for (const { prop, wert, wichtig } of decls) {
+        const kand = { spec, ordre, wichtig, wert, sel };
+        const alt = gewinner.get(prop);
+        const gewinnt = !alt
+          || (kand.wichtig !== alt.wichtig ? kand.wichtig
+            : vergleichen(kand.spec, alt.spec) !== 0 ? vergleichen(kand.spec, alt.spec) > 0
+              : kand.ordre >= alt.ordre);
+        if (gewinnt) gewinner.set(prop, kand);
       }
-      for (const brut of regle.selectors) {
-        const sel = brut.replace(/\s+/g, " ").trim();
-        if (!trifft(sel, pile)) continue;
-        const spec = spezifitaet(sel);
-        regle.walkDecls((d) => {
-          for (const [prop, wert] of eclater(d.prop, d.value)) {
-            const kand = { spec, ordre, wichtig: !!d.important, wert, sel };
-            const alt = gewinner.get(prop);
-            const gewinnt = !alt
-              || (kand.wichtig !== alt.wichtig ? kand.wichtig
-                : vergleichen(kand.spec, alt.spec) !== 0 ? vergleichen(kand.spec, alt.spec) > 0
-                  : kand.ordre >= alt.ordre);
-            if (gewinnt) gewinner.set(prop, kand);
-          }
-        });
-        break;
-      }
-    });
+    }
     return gewinner;
   }
 
@@ -253,4 +274,10 @@ export function resolveur(css) {
 
 /** Enleve les commentaires CSS, et RIEN d autre. Compter un mot dans le
  *  texte brut revient a compter les commentaires qui ENONCENT la regle. */
-export const ohneKommentare = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, "");
+const nackt = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, "");
+let grosse = [];   // les dernieres grandes feuilles nettoyees : la feuille de l app se demande des centaines de fois
+export const ohneKommentare = (s) => {
+  if (typeof s !== "string" || s.length < 100000) return nackt(s);
+  const da = grosse.find((x) => x.s === s); if (da) return da.n;
+  const n = nackt(s); grosse = [{ s, n }, ...grosse].slice(0, 3); return n;
+};

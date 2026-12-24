@@ -62,19 +62,19 @@ const schalter = (an) => q(`insert into public.app_config (key, value) values ('
 const UNSERE = ["panne", "fahrer_fehlt", "lv_knapp"];
 const fakten = () => q(`select id, herkunft, offen from public.zwilling_fakten where quelle = 'ereignis' and herkunft = any($1) order by id`, [UNSERE]);
 const zahl = async (t) => Number((await q(`select count(*) n from public.${t}`))[0].n);
-const gestern = () => new Date(Date.now() - 86400e3).toISOString().slice(0, 10);
+const heute = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());   // 24.12 (005500) : une Fahrt d'hier est passée, elle ne manque plus de Fahrer
 
 beforeAll(async () => {
   W = await weltAufbauen();
   q = async (sql, p) => (await W.query(sql, p)).rows;
   // constats déjà échus, posés AVANT les clés (comme en prod : la source existe, le contrôle tourne ou non)
   await q(`insert into public.app_state (key, value) values ('state:fuhrpark', $1) on conflict (key) do update set value = excluded.value`,
-    [J({ fahrzeuge: [], ereignisse: [{ id: "p1", fahrzeugId: "fz-r35", typ: "panne", panneStatus: "gemeldet", createdAt: new Date(Date.now() - 3600e3).toISOString() }] })]);
+    [J({ fahrzeuge: [{ id: "fz-r35" }], ereignisse: [{ id: "p1", fahrzeugId: "fz-r35", typ: "panne", panneStatus: "gemeldet", createdAt: new Date(Date.now() - 3600e3).toISOString() }] })]);
   const an = KONTEN.fahrgemeinschaft.sub;
   await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id)
     values ($1, 'dispo:fahrgemeinschaft', 'fahrgemeinschaft_fahrer_fehlt', 'info', 'Fahrer fällt aus', 'Probe', $2),
            ($1, 'dispo:fahrgemeinschaft', 'lv_verbrauch', 'info', 'LV knapp', 'Probe', 'lv-verbrauch:prj-r35:los-1:projektmanager')`,
-    [an, `fahrt-fahrer-fehlt:ma-r35:${gestern()}`]);
+    [an, `fahrt-fahrer-fehlt:ma-r35:${heute()}`]);
   // une cloche « digest » non lue : ce que la Sammelmeldung doit regrouper
   await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, daten, quelle_id)
     values ($1, 'dispo:chefin', 'r35_probe', 'info', 'Probe', 'Probe', '{"signal_kanal":"digest","signal_typ":"r35_probe"}', 'r35-digest-1')`, [KONTEN.chefin.sub]);
@@ -108,9 +108,9 @@ describe("R35 · ② clés AUS, aucun navigateur : l'indisponibilité est dite, 
   });
 });
 
-describe("R35 · ③ clés AN, aucun navigateur, échéance passée : les contrôles continuent", () => {
+describe("R35 · ③ clés AN, aucun navigateur, échéance du jour : les contrôles continuent", () => {
   let ERST;
-  it("R35 : panne, Fahrer d'hier, LV knapp → faits ouverts ; la Sammelmeldung part ; sans aucune session", async () => {
+  it("R35 : panne, Fahrer d'aujourd'hui, LV knapp → faits ouverts ; la Sammelmeldung part ; sans aucune session", async () => {
     await schalter(true);
     const r10 = await cronLauf("v2-ereignisse-r10");
     expect(r10.claims ?? "").toBe("");
@@ -121,7 +121,7 @@ describe("R35 · ③ clés AN, aucun navigateur, échéance passée : les contr�
     expect(ERST.map((x) => [x.herkunft, x.offen])).toEqual(expect.arrayContaining([
       ["panne", true], ["fahrer_fehlt", true], ["lv_knapp", true]]));
     const fr = await q("select frist::text f from public.zwilling_fakten where herkunft = 'fahrer_fehlt'");
-    expect(fr[0].f).toBe(gestern());                           // l'échéance est déjà passée : le fait l'est quand même
+    expect(fr[0].f).toBe(heute());
     expect(JSON.stringify(ERST)).not.toMatch(/ma-r35/);         // ni maId ni nom ne sortent
   });
   it("R35 : un 2ᵉ passage (et un 3ᵉ, 15 min plus tard côté pg_cron) ne crée aucun doublon", async () => {

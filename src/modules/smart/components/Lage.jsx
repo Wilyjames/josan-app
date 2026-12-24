@@ -189,7 +189,7 @@ export function RelaisKarte({ r }) {
   );
 }
 
-const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
+const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? (regel === "rechnung_fehlt" ? "rechnung" : reiterFuer(regel)) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
 
 /** Eine Zahl mit ihrem Wort, als Stat : Wert oben, Wort darunter. */
 function Stat({ zahl, wort, anker }) {
@@ -289,7 +289,7 @@ function Erledigen({ zeilen, onGehZu, ruhig = null }) {
 }
 
 /** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
-function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
+function MorgenAbend({ ma, onGehZu, warnungen = [], offen = null }) {
   const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
@@ -299,7 +299,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
       <b className="sx-tun-verb">{tt(a.text)}</b>
-      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Offene Aufgaben")}: ${z.zahl}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Zuerst von")} ${offen || z.zahl} ${tt("Fällen")}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
     </span>
     {z.wort ? <b className="sx-tun-n">{z.zahl}</b> : null}
     <StartIcon name="rechts" className="sx-chevron" groesse={18} />
@@ -439,7 +439,7 @@ export default function Lage({
       {null}
       <NachZahlen an={drole === "chefin" || drole === "master"}><EntlastenGruppe><EntlastenFalte id="lage.regelkreis" titel={tt("Mein Regelkreis")}>{leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}</EntlastenFalte>{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
       <EntlastenFalte id="lage.mein-zwilling" titel={tt("Mein Zwilling")}>{raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}</EntlastenFalte></EntlastenGruppe></NachZahlen>{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}
-      {(ma && (teil || !l.profilWelt)) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={l.profilWelt && !teil ? null : ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
+      {(ma && (teil || !l.profilWelt)) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend offen={offen} ma={l.profilWelt && !teil ? null : ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
       {obenSchon ? null : raster}
 
@@ -460,7 +460,7 @@ export default function Lage({
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
                     <b className="sx-tun-verb">{tt(g.text)}</b>
-                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
+                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` ${tt("und")} ${g.zahl - 1} ${tt(g.zahl === 2 ? "weiterer Fall" : "weitere Fälle")}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
                   </span>
                   <b className="sx-tun-n start-kachel-n">{g.zahl}</b>
                   <StartIcon name="rechts" className="sx-chevron" groesse={18} />

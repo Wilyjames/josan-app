@@ -47,6 +47,9 @@ const KOMPLEMENTE = Object.freeze({
     ["{v.mittel && v.mittel.length ? <span className=\"v2e-leise\" data-variante-mittel=\"\">{tt(\"Mit diesem Team\")}: {v.mittel.map((x) => tt(x)).join(\" · \")}</span> : null}", ""],
     [' import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l\'octet */', ""],
     ["<EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />", ""],
+    // JUMEAU-3 24.12 (zwilling:neue_baustelle_termin_1224, AUS : la carte rend null) : le moteur terminSuche branché, sur deux lignes existantes
+    [' import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";', ""],
+    ["<NeueBaustelleTermin stand={stand} heute={heute} />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
     ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
     [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],

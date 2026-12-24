@@ -58,6 +58,7 @@ describe("Nie geraten, nie eine falsche Null, nie ohne Recht", () => {
   it("ohne geladenen Plan : keine Null", () => expect(text(frei("statistiker", "Welche Baustelle hatte im März 2025 die meisten Stunden?"))).toContain("kein Wochenplan geladen"));
   it("jeder Leser hat Titel, Quelle und Ansicht", () => { for (const [k, L] of Object.entries(FREI)) { expect(L.titel && L.quelle && L.ansicht, k).toBeTruthy(); expect(typeof L.leser, k).toBe("function"); } });
 });
+it("ein Haus, das es nicht gibt, ist keine Person", () => { const e = frei("unterkunft", "Wer wohnt im Haus Erfunden?"); expect(text(e)).toContain("Diese Unterkunft finde ich nicht"); expect(text(e)).toContain("Haus Muster"); expect(text(e)).not.toContain("Person"); expect(text(frei("unterkunft", "Wer wohnt in Haus Muster?"))).toContain("Max Muster"); });
 describe("Was die App nicht führt, sagt sie", () => {
   jede("lnb", [["Wie lange dauert es bis der Kunde unterschreibt?", "koo-f7", "misst die App nicht"]]);
   jede("projektmanager", [["Wie ist der Baufortschritt?", "koo-f7", "nicht als Zahl"], ["Welche Betra haben wir?", "pro-f13", "Betra"]]);

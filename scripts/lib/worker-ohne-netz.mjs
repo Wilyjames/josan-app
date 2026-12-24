@@ -18,12 +18,17 @@ export const LIEST = "modules/planspielFassung/direkt/arbeiter/motor.worker.js",
 const EINGANG = /motor\.worker\.js|arbeiter\/(huelle|zugang)\.js/;
 /** Gros fichiers que le moteur ne demande jamais (relevé du 23.12.) : à part, en un fichier, donc jamais chargés. Tout le reste tient en quelques morceaux, évalué module par module. */
 export const NIE = /node_modules\/(jspdf|html2canvas|exceljs|pdfjs-dist|canvg|jsqr|tesseract|dompurify)|planspiel\.gen\.js|registre\/spaet/;
+/** START-DIFFERENZ 24.12.2026 : le morceau d'un module vient de SON chemin, plus du remplissage (maxSize). Avant, une dizaine de morceaux portaient le même
+ *  nom « motor-teile », et un module ajouté décalait les autres : ~3 Mo rechargés après chaque mise en ligne. Un nom par morceau : le téléphone sait lequel
+ *  est l'ancien de l'autre, et ne prend que la différence (scripts/lib/asset-delta.mjs). */
+export const MOTOR_TEILE = 8;
+export const motorTeil = (id) => { let h = 0; const p = path.relative(path.resolve(SRC, ".."), String(id).split("?")[0].replace(/^\0/, "")).split(path.sep).join("/").replace(/^.*node_modules\//, "nm/"); for (let i = 0; i < p.length; i++) h = (Math.imul(h, 31) + p.charCodeAt(i)) | 0; return "motor-teil-" + ((h >>> 0) % MOTOR_TEILE); };
 export const workerOhneNetz = () => {
   let liest = false;
   return {
     name: "josan-worker-ohne-netz", enforce: "pre",
     configResolved(c) { liest = rel(String((c.bundleChain || []).at(-1) || "")) === LIEST; },   // Vite : la chaîne des Workers, le nôtre à la fin
-    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [{ name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: "motor-teile", test: (id) => !EINGANG.test(id), maxSize: 4000000, priority: 1 }] } } : { ...o, codeSplitting: false }; },
+    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [{ name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: motorTeil, test: (id) => !EINGANG.test(id), priority: 1 }] } } : { ...o, codeSplitting: false }; },
     resolveId(id, von, opt) {
       if (!von) return null; if (liest && opt && opt.kind === "dynamic-import" && /\.jsx(\?|$)/.test(id) && /\.jsx(\?|$)/.test(von)) return path.join(SRC, SCHIRM);
       const aus = rel(von.split("?")[0]);

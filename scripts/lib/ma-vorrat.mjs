@@ -23,6 +23,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import { deltaStaemme } from "./asset-delta.mjs";
 
 /** Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat — et, depuis le 10.11.2026 (restes 2 B), le 14e : l'onglet Team
  *  du MA (TeamMaB1, `faul` lui aussi ; ses sous-écrans sont des imports statiques, donc dans sa fermeture). Mesuré la veille : un MA
@@ -67,7 +68,7 @@ export const MA_WERKZEUG = [
   "src/ma/MaSchlank.jsx", "src/legacy/App.jsx", "src/lib/vernetzung/pont.js", "src/lib/liesZeile.js", "src/lib/faulVorladen.js", "src/lib/dokument/maKatalog.js", "src/modules/v2/anschluss/vertretungSicht1219.js",
 ];
 
-export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)
+export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/"; export const MARKE_DELTA = "[] /*__DELTA_STAEMME__*/";   /* START-DIFFERENZ 24.12.2026 : les gros fichiers, sans leur empreinte */   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)
 
 const norm = (id) => String(id).split("\\").join("/").split("?")[0];
 
@@ -94,13 +95,14 @@ export function maVorratListe(chunks, ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
 
 /** Plugin Vite : calcule la liste à generateBundle, l'écrit dans dist/sw.js à writeBundle. */
 export function maVorrat(ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
-  let liste = null; let alle = [];
+  let liste = null; let alle = []; let gross = [];
   return {
     name: "faul-hors-ligne-ma-vorrat",
     apply: "build",
     generateBundle(_o, bundle) {
       const r = maVorratListe(Object.values(bundle).filter((c) => c.type === "chunk"), ziele);
       if (r.ohne.length) this.error("ma-vorrat : écran sans chunk : " + r.ohne.join(", "));
+      gross = deltaStaemme(Object.values(bundle).map((c) => ({ name: path.posix.basename(c.fileName || ""), bytes: Buffer.byteLength(c.type === "chunk" ? c.code || "" : c.source || "") })));
       liste = [...r.liste, ...Object.keys(bundle).filter((f) => /^assets\/app-stil-[^/]+\.css$/.test(f)).map((f) => "/" + f)]; /* perf:css_datei_1223 : la feuille de l'app en fichier (absente sans l'interrupteur) */ alle = Object.values(bundle).map((c) => c && c.fileName).filter((f) => typeof f === "string" && f.startsWith("assets/")).sort().map((f) => "/" + f);
     },
     writeBundle(o) {
@@ -108,7 +110,7 @@ export function maVorrat(ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
       if (!fs.existsSync(sw)) this.error("ma-vorrat : " + sw + " introuvable");
       const text = fs.readFileSync(sw, "utf8");
       if (!text.includes(MARKE)) this.error("ma-vorrat : marqueur " + MARKE + " absent de sw.js — le MA perdrait ses écrans hors ligne sans que rien n'échoue");
-      fs.writeFileSync(sw, text.replace(MARKE, JSON.stringify(liste)).replace(MARKE_BUILD, () => JSON.stringify(alle)));
+      fs.writeFileSync(sw, text.replace(MARKE, JSON.stringify(liste)).replace(MARKE_BUILD, () => JSON.stringify(alle)).replace(MARKE_DELTA, () => JSON.stringify(gross)));
     },
   };
 }

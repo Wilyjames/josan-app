@@ -45,6 +45,18 @@ export const Z5_KOPFZAHL = Object.freeze([
   Object.freeze([', nurChats: readFromKarte()["fix:team_chats_zahl_1224"] === "an" });', ' });']),
   Object.freeze([' andere={kopf.andere} andereRot={kopf.andereRot}', '']),
 ]);
+// S5 (24.12, sans clé) : la cloche « … kann einspringen » ouvre sa carte dans Anforderungen ; prouvé par anforderungen/__tests__/glocke-einspringen-karte-1224. LISTE FERMÉE.
+export const S5_ANTWORT = Object.freeze([
+  Object.freeze(['dtZielAnfrage, dtAusstehendNehmen', 'dtAusstehendNehmen']),
+  Object.freeze(['const [ziel0] = useState(() => dtAusstehendNehmen()); const [anfZiel, setAnfZiel] = useState(() => dtZielAnfrage(ziel0)); const ausstehend0 = dtZielAnfrage(ziel0) ? null : ziel0; ', '']),
+  Object.freeze(['useState(anfZiel ? "outboxVerwalten" : panelStart', 'useState(panelStart']),
+  Object.freeze(['   // 24.12 : la cloche d\'une réponse ouvre sa carte dans Anforderungen', '']),
+  Object.freeze(['  const [cur, setCur] = useState(ausstehend0', '  const [ausstehend0] = useState(() => dtAusstehendNehmen()); const [cur, setCur] = useState(ausstehend0']),
+  Object.freeze([' const anf = dtZielAnfrage(id); if (anf) { setRechts(""); setPostFaden(null); setAnfZiel(anf); setPanel("outboxVerwalten"); setAnsicht("list"); return; }', '']),
+  Object.freeze([' else if (z.ziel && dtZielAnfrage(z.ziel.dispoTeam)) oeffnen(z.ziel.dispoTeam);', '']),
+  Object.freeze(['onVerwalten={() => { setAnfZiel(""); setPanel("outboxVerwalten"); }}', 'onVerwalten={() => setPanel("outboxVerwalten")}']),
+  Object.freeze(['<DispoAnforderungen key={anfZiel} startAuf={anfZiel} toast', '<DispoAnforderungen toast']),
+]);
 export const HOTE = Object.freeze({
   DispoPosteingang: Object.freeze({
     datei: "src/modules/chat/components/DispoPosteingang.jsx",
@@ -103,7 +115,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...A5_KOMM, ...Z5_KOPFZAHL,
+      ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({

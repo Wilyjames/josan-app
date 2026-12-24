@@ -11,7 +11,10 @@ import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/frage
 import { fragenVorrat } from "./fragenLaden.js"; import { fragenUngelesen } from "./ungelesen1224.js"; import { insBild } from "../insBild.js";
 
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
-const RUNDEN = 3;
+const RUNDEN = 4;
+/** Une réponse d'avant le catalogue (tageslage, Abweichungen …) à qui il manquait une lecture : l'app relit, puis la question est reposée, une fois par minute. */
+const ALT_NAMEN = ["plan", "stammdaten", "antraege", "abweichungen"].map((name) => ({ name, schluessel: name, erneut: true }));
+const altOffen = (e, NG) => !!(NG && e && e.antwort && e.antwort.gemessen === false && !e.antwort.recht && !e.antwort.panne && e.antwort.art !== "wissen" && !NG.has(`alt:${e.frage}`));
 
 /** La question et le début de sa réponse en haut du fil (une réponse longue commençait hors de l'écran). L'écran de l'Assistent et le téléphone du Mitarbeiter ; seulement la dernière. */
 function zeigen() {
@@ -27,7 +30,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
   const G = () => gedaechtnis.get(wer()) || null, setzen = (g) => { if (g) gedaechtnis.set(wer(), g); else gedaechtnis.delete(wer()); };
   return {
     an,
-    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: (G() || {}).stand || null, ungelesen: fragenUngelesen(w) } : w),
+    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, nachgelesen: vorrat.nachgelesen, ...(!Array.isArray((w || {}).abweichungen) && vorrat.welt.abweichungen && Array.isArray(vorrat.welt.abweichungen.wert) ? { abweichungen: vorrat.welt.abweichungen.wert } : {}), fragenVorher: (G() || {}).stand || null, ungelesen: fragenUngelesen(w) } : w),
     /** La suite d'une conversation → { satz } | { f } | { geste } | null (une phrase entière, ou la clé éteinte). */
     folge: (q, o) => (an() && fragenTuer() ? fragenTuer().folgeLesen(q, G(), o) : null),
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
@@ -37,16 +40,17 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
       if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
     zeigen: () => { let n = 0; const z = () => { if (an() && n++ < 2) zeigen(); }; z(); return z; },
-    wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
+    wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length) || altOffen(e, vorrat.nachgelesen)),
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
     nach(e, { id, kontext, nochmal, welt = null, satz = null }) {
       if (!an() || !e) return null;
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       const alt = G(); if (!satz || !alt || !alt.satz || alt.satz === satz) { stand = e.frageStand || null; if (stand) { const neu = { ...(alt || {}), stand }; if (alt && alt === wartet) wartet = neu; setzen(neu); } else if (alt && alt !== wartet) setzen(null); }
-      if (!e.laedt || !e.laedt.length) { runden.delete(id); zeigen(); return null; }
+      const laedt = e.laedt && e.laedt.length ? e.laedt : altOffen(e, vorrat.nachgelesen) ? ALT_NAMEN.map((l) => ({ ...l, marke: `alt:${e.frage}` })) : null;
+      if (!laedt) { runden.delete(id); if (e.antwort && e.antwort.panne && vorrat.vergessen) vorrat.vergessen(); zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
-      return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre
+      return vorrat.holen(laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre
     },
   };
 }

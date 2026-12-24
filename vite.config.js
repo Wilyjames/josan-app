@@ -33,14 +33,24 @@ const ZEITBAENKE = [
   'src/__tests__/perf-0511/*-zeit.test.{js,jsx}',   // PERF 05.11 (revue train 16) : les gains chronométrés de perf-0511
   'src/modules/dispoteam/__tests__/dispoteam-modern-browser.test.js',   // KOMM-9 08.11 (règle C) : « Commit < 16 ms » au navigateur — seul, après le reste
 ]
+// Z5 24.12 · TEMPO : 2 300 chemins exclus un par un = 2 300 comparaisons pour CHACUN des 25 000 fichiers du dépôt : une demi-minute à chaque
+// lancement de vitest, avant le premier essai. Les mêmes chemins, réunis en quelques motifs « {a,b,c} » : la même sélection, à un fichier près.
+// (picomatch refuse un motif de plus de 65 536 signes.) Un nom qui porterait un signe de motif reste seul. BANK_AUSSCHLUSS_EINZELN=an : un par un.
+export const gebuendelt = (pfade, max = 20000) => {
+  if (process.env.BANK_AUSSCHLUSS_EINZELN === 'an') return pfade
+  const einzeln = pfade.filter((p) => !/^[\w./-]+$/.test(p)), gruppen = []; let g = [], n = 0
+  for (const p of pfade) if (/^[\w./-]+$/.test(p)) { if (g.length && n + p.length > max) { gruppen.push(g); g = []; n = 0 } g.push(p); n += p.length + 1 }
+  if (g.length) gruppen.push(g)
+  return [...einzeln, ...gruppen.map((x) => (x.length === 1 ? x[0] : `{${x.join(',')}}`))]
+}
 const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map((m) => m.trim()).filter(Boolean),   // n°164 (21.11) : les projects remplacent l'exclude de la CLI — BANK_AUSSCHLUSS="motif,motif" exclut des deux projects ; absente : la liste d'hier
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
       '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
       'scripts/couverture-1218/cles.test.mjs',   // K-PREEX-5 (20.12) : banc node:test (« node --test », 3/3 vert), pas un banc vitest — ramassé par erreur (« No test suite found »)
-      ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
-      ...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
+      ...gebuendelt(JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade),   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
+      ...gebuendelt(JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade),   // n°52 (19.12) : NON PROUVÉ (serveur sans bouchon, n°52) — toutes les classes A, B, C, D, N, sauf exceptions prouvées (P « serveur possible » comprise), liste générée (scripts/serveur-ausschluss-1219.mjs)
 ]
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
@@ -215,7 +225,9 @@ export default defineConfig({
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.
-    alias: [{ find: /^@electric-sql\/pglite$/, replacement: fileURLToPath(new URL('./src/__tests__/_pglite-modell.js', import.meta.url)) }],
+    alias: [{ find: /^@electric-sql\/pglite$/, replacement: fileURLToPath(new URL('./src/__tests__/_pglite-modell.js', import.meta.url)) },
+      // Z5 24.12 — les gros scripts des bancs de navigateur se chargent par une adresse locale (3 s → 1 s par page).
+      { find: /^playwright$/, replacement: fileURLToPath(new URL('./src/__tests__/_playwright-schnell.js', import.meta.url)) }],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
