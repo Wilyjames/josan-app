@@ -32,7 +32,7 @@ export function korrekturZeile(d, geste, { offen = false } = {}) {
   const k = korrekturStattRueckzug(d, geste, { wann });
   if (!k) return "";
   if (k.art === "vor_rueckgaengig" && !offen) return "";
-  return k.zuSenden ? `${k.text} · Zu senden (Josan sendet nichts selbst): ${k.zuSenden}` : k.text;
+  return k.zuSenden ? `${k.text} · Zu senden (Wily sendet nichts selbst): ${k.zuSenden}` : k.text;
 }
 
 /** Les lignes de l'écran (AUS → []). */

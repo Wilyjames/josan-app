@@ -33,7 +33,7 @@ const SECTION = /<section class="sx-karte sx-zuerst"[\s\S]*?<\/section>/;
 
 afterEach(() => setSmartSchalterLeser(null));
 
-describe("ENTSCHEID Q5 (A) — « Heute zuerst » en haut, sans signe Josan", () => {
+describe("ENTSCHEID Q5 (A) — « Heute zuerst » en haut, sans signe Wily", () => {
   it("quinze profils de bureau", () => {
     expect(PROFILE).toHaveLength(15);
   });
@@ -52,7 +52,7 @@ describe("ENTSCHEID Q5 (A) — « Heute zuerst » en haut, sans signe Josan", ()
     if (raster > -1) expect(zuerst).toBeLessThan(raster);
   });
 
-  it.each(PROFILE)("② EIN : chez « %s », aucun signe Josan dans « Heute zuerst »", (p) => {
+  it.each(PROFILE)("② EIN : chez « %s », aucun signe Wily dans « Heute zuerst »", (p) => {
     EIN();
     const sektion = (rendu(p).match(SECTION) || [""])[0];
     expect(sektion).toContain('data-anker="lage.heute-zuerst"');
@@ -60,7 +60,7 @@ describe("ENTSCHEID Q5 (A) — « Heute zuerst » en haut, sans signe Josan", ()
     expect(sektion).not.toMatch(/josan/i);
   });
 
-  it.each(PROFILE)("③ EIN : chez « %s », le signe Josan de la Lage reste plus bas", (p) => {
+  it.each(PROFILE)("③ EIN : chez « %s », le signe Wily de la Lage reste plus bas", (p) => {
     EIN();
     const html = rendu(p);
     const marke = html.indexOf("jd-marke");

@@ -17,7 +17,7 @@ describe("concept 13.1 · le curseur temporel agit sur la liste, les résultats 
     { id: "s2", von: JETZT + 3 * TAG, bis: JETZT + 3 * TAG + 480, stand: "entwurf" },
     { id: "s3", von: JETZT + 3 * TAG, bis: JETZT + 3 * TAG + 480 },
   ];
-  it("rückblick : ce que Josan savait alors ; la correction reçue plus tard est à part, jamais fondue", () => {
+  it("rückblick : ce que Wily savait alors ; la correction reçue plus tard est à part, jamais fondue", () => {
     const r = A.zeitSchnitt(E, JETZT - 2 * TAG + 60, JETZT);
     expect(r.art).toBe("rueckblick");
     expect(r.bezugText).toBe("Rückblick · Bezugszeit 13.12.2026 02:40 (Berliner Zeit)");

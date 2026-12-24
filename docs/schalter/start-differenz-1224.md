@@ -36,7 +36,25 @@ Le gain commence à la mise en ligne suivante.
 | Mitarbeiter, 360 | 17,9 → **5,3 s** | 2,92 → **0,63 Mo** | 4,39 → **0,91 Mo** |
 
 Réseau coupé ensuite : l'app s'ouvre dans la nouvelle version, partout.
-Appareil vide (première installation) : inchangé, c'est le lot suivant.
+
+## Appareil vide (première installation, nouveau navigateur) — START-ERSTES-LADEN, même jour
+| Quoi | Où |
+|---|---|
+| Le bureau ne tire plus l'assistant, le moteur des Abläufe et les écrans du Mitarbeiter entiers (0,77 Mo) pour les 0,11 Mo qu'il partage avec eux | `chunk-plan.mjs` : `geteilt-gemein-ma`, `geteilt-gemein` |
+| Ce que la Lage lit juste après son ouverture ne tire plus tout le Planspiel (1,1 Mo, il vient plus tard, en fond) | `chunk-plan.mjs` : `BEGINN`, `geteilt-beginn` |
+| La vidéo du fond de connexion (1,8 Mo) attend que l'app soit chargée | `ZugVideo.jsx`, `lib/codeUnterwegs.js` |
+
+| Même 4G lente, app ouverte | avant → après |
+|---|---|
+| Chefin 360, connexion immédiate (deux passages) | 27,4 et 27,6 → **23,7 et 24,0 s** |
+| Chefin 1440, connexion immédiate | 25,7 → **22,2 s** |
+| Mitarbeiter 360, connexion immédiate | 19,4 → 19,5 s (pareil) |
+| Chefin 360, 15 s pour taper son mot de passe, compté depuis le clic | 15,4 → **2,0 s** |
+| Mitarbeiter 360, pareil | 7,1 → **1,9 s** |
+
+**Ce qui reste, et pourquoi** : `geteilt` pèse toujours 2,0 Mo. Ce n'est plus du code d'ailleurs qui traîne : 65 % de ses octets sont dans des modules
+appelés pendant les neuf premières secondes (relevé sur quatre profils). Les 35 % restants sont 1.200 petits modules qu'App.jsx appelle directement dans ses gestes. Les
+composants qu'on pourrait déplacer sans toucher à ces appels font 4 % (0,66 Mo de source sur 16). Descendre plus bas demande de découper App.jsx lui-même.
 
 ## Éteindre
 `"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la porte rend toujours le fichier entier. Aucune migration, aucune donnée, aucun droit.

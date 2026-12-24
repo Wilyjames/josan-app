@@ -167,7 +167,7 @@ describe("S4 · écran — l'en-tête de la Sakra-Mappe et le geste « Nicht erh
     expect(html).toContain("Muster-Bau GmbH");
   });
 
-  it("propriété non lue : la ligne le dit, elle ne suppose pas Josan", () => {
+  it("propriété non lue : la ligne le dit, elle ne suppose pas Wily", () => {
     const m = mappe();
     m.schichten[0].material = { ...m.schichten[0].material, eigentum: null };
     const html = rendern(createElement(SakraMappe, { mappe: m, name: SAKRA }));

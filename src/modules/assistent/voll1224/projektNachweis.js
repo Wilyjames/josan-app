@@ -4,7 +4,7 @@ import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { kurz, enthaelt, planWochen, PLAN_FEHLT, zeitDit, eineBaustelle, bundVon, zeitZeile, monatDit, monatWort, monatEnde } from "./projektHilfe.js";
 
 export const NACHWEIS_TUER = Object.freeze({ PAKET: "nachweisPaketGeben", SCAN: "scanZuordnen", DOKU: "monatDokumentieren" });
-const ZEIT_FALSCH = "Diesen Zeitraum versteht Josan nicht.";
+const ZEIT_FALSCH = "Diesen Zeitraum versteht Wily nicht.";
 
 // ---- 1. le paquet : deux fichiers qui descendent, rien ne part ----------------------------------------------------
 async function paketLesen(o) {
@@ -39,7 +39,7 @@ const AUCH = { ln: ["Leistungsnachweise", "LN"], material: ["Material", "Lager"]
 async function dokuLesen(o) {
   const { ABTEILUNGEN, abteilungenFuer, dokuFehler } = await import("../../dokumentation/logic.js"); const ich = o.kontext.drole; const rechte = o.kontext.schreibRechte || null; const meine = abteilungenFuer(ich, rechte); const monat = monatDit(o.satz, o.jetzt); const bsp = `Zum Beispiel: Erstell die Dokumentation ${meine[0] ? meine[0].label : "Fuhrpark"} für November 2026`;
   const genannt = ABTEILUNGEN.filter((a) => [a.label, ...(AUCH[a.id] || [])].some((w) => enthaelt(o.satz, w))); const l = genannt.length > 1 ? genannt.filter((a) => enthaelt(o.satz, a.label)) : genannt; const a = l.length === 1 ? l[0] : !genannt.length && meine.length === 1 ? meine[0] : null;
-  const zeilen = [["Abteilung", a ? a.label : "fehlt"], ["Monat", monat ? monatWort(monat) : "fehlt"]]; if (!a || !monat) return { halt: `Josan braucht die Abteilung und den Monat. ${bsp}`, zeilen: [...zeilen, ...(a ? [] : [["Du kannst wählen", kurz(meine.map((x) => x.label), 20)]])] };
+  const zeilen = [["Abteilung", a ? a.label : "fehlt"], ["Monat", monat ? monatWort(monat) : "fehlt"]]; if (!a || !monat) return { halt: `Wily braucht die Abteilung und den Monat. ${bsp}`, zeilen: [...zeilen, ...(a ? [] : [["Du kannst wählen", kurz(meine.map((x) => x.label), 20)]])] };
   const fehler = dokuFehler(ich, a.id, rechte); if (fehler) return { halt: `${fehler}.`, zeilen }; if (a.id === "mitarbeiter") return { halt: "Diese Dokumentation gilt für eine einzelne Person. Bitte unter „Dokumentation“ die Person wählen.", zeilen };
   const heute = berlinTag(o.jetzt); if (`${monat}-01` > heute) return { halt: "Dieser Monat hat noch nicht begonnen.", zeilen };
   return { zeilen, offen: [...(monatEnde(monat) >= heute ? ["Der Monat läuft noch. Die Dokumentation zeigt den Stand von jetzt."] : []), "Sie wird abgelegt und bekommt eine Nummer. Verschickt wird sie nicht.", "Zurücknehmen geht danach nicht: eine abgelegte Dokumentation bleibt. Du kannst jederzeit eine neue Fassung erstellen."],
@@ -67,7 +67,7 @@ export function nachweisTueren() {
       return { ok: true, anzahl: m.anzahl, hinweis: `${m.anzahl} ${m.anzahl === 1 ? "Dokument" : "Dokumente"} im Paket, ${m.vollstaendig ? "nichts fehlt" : `${m.luecken.length} ${m.luecken.length === 1 ? "Punkt ist" : "Punkte sind"} offen`}.${pdf ? "" : " Die PDF-Datei ließ sich nicht erstellen, die Prüfdatei ist da."}` };
     },
     [NACHWEIS_TUER.SCAN]: async ({ id, baustelle, zeitraum, kunde, revision, von: wer } = {}) => {
-      const r = await (await ablage()).zuordnen(id, { baustelle, zeitraum, kunde, revision, von: wer, grund: "Zuordnung über Josan", schirm: "josan" }); if (r.refus) return nein(r.refus.code, r.refus.code === "revision_kollision" ? "Dieser Scan wurde inzwischen geändert. Bitte noch einmal fragen." : refusSatz(r)); return { ok: true, id, stand: r.dokument.geaendertAm || null, neu: !r.unveraendert };
+      const r = await (await ablage()).zuordnen(id, { baustelle, zeitraum, kunde, revision, von: wer, grund: "Zuordnung über Wily", schirm: "josan" }); if (r.refus) return nein(r.refus.code, r.refus.code === "revision_kollision" ? "Dieser Scan wurde inzwischen geändert. Bitte noch einmal fragen." : refusSatz(r)); return { ok: true, id, stand: r.dokument.geaendertAm || null, neu: !r.unveraendert };
     },
     scanZuordnungWeg: async ({ id, war, zurueck, ergebnis, von: wer } = {}) => {
       if (!zurueck || !ergebnis || !ergebnis.neu) return nein("nicht_moeglich", "Hier lässt sich nichts zurücknehmen: es kam nur der Zeitraum dazu."); const r = await (await ablage()).zuordnen(id, { baustelle: (war && war.baustelle) || "", kunde: (war && war.kunde) || "", revision: ergebnis.stand, von: wer, grund: RUECKNAHME, schirm: "josan" });

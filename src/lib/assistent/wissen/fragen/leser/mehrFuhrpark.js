@@ -1,7 +1,7 @@
 // JOSAN · Zwanzig weitere Fragen für den FUHRPARK (S1-FRAGEN, 24.12.2026) : Übergaben, Versicherung, Reparaturen, Bußgelder, Sitze, Verbrauch. Die Regeln sind die der Fuhrpark-Bildschirme.
 import { sitzplaetze } from "../../../../../modules/fahrgemeinschaft/sitze.js";
 import { wagen, fzName } from "./fuhrpark.js";
-import { satz, zahlWort, zahl, zeitraum, inZeit, istPerson, nameVon, datum, tagVon, zeitpunkt, txt, liste, lebt, euro, rueckfrage } from "../werkzeug.js";
+import { leerImFeld, satz, zahlWort, zahl, zeitraum, inZeit, istPerson, nameVon, datum, tagVon, zeitpunkt, txt, liste, lebt, euro, rueckfrage } from "../werkzeug.js";
 
 const F = ["fuhrpark"], eins = (x, alle) => (x.f.fahrzeug && alle.length === 1 ? alle[0] : null), kein = (ziel) => satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
 /** Das ganze Jahr, wenn keine Zeit gesagt ist : eine Reparatur im Monat ist selten. */
@@ -58,7 +58,7 @@ export const MEHR_FUHRPARK = {
       if (/verbrauch/i.test(x.f.text)) {
         const l = (f) => `${zahl(+f.verbrauch, 1)} Liter auf 100 Kilometer`, da = alle.filter((f) => +f.verbrauch > 0).sort((a, b) => (x.f.wenig ? a.verbrauch - b.verbrauch : b.verbrauch - a.verbrauch)), ohne = alle.length - da.length, grenze = `Das ist der eingetragene Verbrauch, nicht gemessen.${ohne && !v ? ` Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} fehlt er.` : ""}`;
         if (v) return satz(da.length ? `${fzName(v)}: ${l(v)}.` : `${fzName(v)}: Es ist kein Verbrauch eingetragen.`, [], { ziel, ...(da.length ? { grenze } : {}) });
-        if (!da.length) return { gemessen: false, kopf: "Verbrauch: nicht gelesen.", zeilen: [], ziel, grenze: "Bei keinem Fahrzeug ist ein Verbrauch eingetragen." };
+        if (!da.length) return leerImFeld("Der Verbrauch ist bei keinem Fahrzeug eingetragen.", ziel);
         return satz(`Am ${x.f.wenig ? "wenigsten" : "meisten"} braucht ${fzName(da[0])}, ${l(da[0])}.`, da.slice(1).map((f) => ({ text: `${fzName(f)}: ${l(f)}`, ziel })), { ziel, max: 20, grenze });
       }
       const s = (f) => (+f.sitze > 0 ? `${zahlWort(Math.floor(+f.sitze), "Platz", "Plätze")} für Mitfahrer` : `keine Sitze eingetragen, gerechnet wird mit ${sitzplaetze(f)} Plätzen für Mitfahrer`);

@@ -25,7 +25,7 @@ export const STEUERUNG_WAHL = Object.freeze([
   Object.freeze({ id: "ziele", titel: "Ziele", frage: "Was soll erreicht werden, und bis wann?", reiter: Object.freeze(["ziele", "fristen"]) }),
   Object.freeze({ id: "verantwortung", titel: "Verantwortliche und Vertretung", frage: "Wer ist zuständig, und wer springt ein?", reiter: Object.freeze(["glieder", "einstellen"]),
     hinweis: "Der Vertretungsplan selbst steht im Leitwerk unter „Vertretung“." }),
-  Object.freeze({ id: "regeln", titel: "Handlungsregeln", frage: "Was darf Josan selbst tun, und ab welcher Schwelle?", reiter: Object.freeze(["autonomie", "schwellen", "planspiel"]),
+  Object.freeze({ id: "regeln", titel: "Handlungsregeln", frage: "Was darf Wily selbst tun, und ab welcher Schwelle?", reiter: Object.freeze(["autonomie", "schwellen", "planspiel"]),
     hinweis: "Die Stufen je Ablauf, Bereich und Kette und der Stopp je Bereich stehen am Steuerpult des Digitalen Zwillings; dort steht auch, wer sie einstellen darf. Hier wird nichts doppelt eingestellt." }),
   Object.freeze({ id: "kontrolle", titel: "Ergebniskontrolle", frage: "Was ist daraus geworden?", reiter: Object.freeze(["uebersicht", "verlauf", "vergleich"]),
     // l'écran V2 « Ergebniskontrolle » (fenêtre V2 : v2/ansicht/ergebnis/, clé concept:v2_ergebnis_1218, ancre v2.ergebnis) n'est pas

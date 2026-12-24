@@ -65,7 +65,8 @@ const DEV = (d) => W(d, "import.meta.env.DEV");
 const KRISE_TOR = W("src/modules/v2/ansicht/V2Krise.jsx", ["if (!v2KriseAn()) return null;", "if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;"]);
 const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof echt !== \"function\") return an() ? { daten: null, echt: false, grund: \"Echte Daten nicht gelesen\" } : { daten: kopie(), echt: false, grund: null };");   // I160b : clé AN sans lecteur → null, jamais la copie
 
-const PLAN_1222 = W("src/modules/planspiel1215/host/plan1222/tor.js", "return an(PLAN_KONZEPT_SCHALTER) === true;");
+const PLAN_1222 = W("src/modules/planspiel1215/host/plan1222/konzept.js",   // dc07cd481b7 (24.12) : la clé se lit dans konzept.js, tor.js la réexporte
+  "return an(PLAN_KONZEPT_SCHALTER) === true;");
 
 /** Le registre : datei → { klasse, wachen:[{ datei, muster }], warum }. */
 export const REGISTRE = Object.freeze({

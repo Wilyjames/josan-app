@@ -35,7 +35,7 @@ const OR = { hell: "#B0893C", dunkel: "#D4BC85" };
 const BADGE = [el("button", ["jd"]), el("span", ["jd-zahl"])];
 const SEGMENT = [el("div", ["td-seg"]), el("button", ["on"])];
 
-describe("M3 · le badge du bouton Josan rendait 3,24 en clair", () => {
+describe("M3 · le badge du bouton Wily rendait 3,24 en clair", () => {
   it("il passe AA en CLAIR, et le sombre ne régresse pas", async () => {
     const clair = await avantApres({
       pile: pile("hell", ...BADGE), props: ["color"],

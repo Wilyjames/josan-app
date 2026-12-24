@@ -196,7 +196,7 @@ function* sitzung({ stand, matrix, jetzt, week }) {
     const gruende = [];
     if (!b.sicher) gruende.push({ code: "PERSON", text: b.gruende.map((x) => x.text).join("; ") });
     if (bettFehlt) gruende.push({ code: BETT_BUCHEN, text: "Bett noch buchen", km: weg ? weg.km : null });
-    if (!weg) gruende.push({ code: "WEG", text: "Entfernung nicht gelesen" });
+    if (!weg) gruende.push({ code: "WEG", text: !matrix ? "Entfernung nicht gelesen" : !clean(ma && (ma.start || ma.adresse)) ? "Entfernung nicht berechnet: bei der Person ist keine Adresse eingetragen" : !clean(posten.adresse) ? "Entfernung nicht berechnet: bei der Baustelle ist keine Adresse eingetragen" : "Entfernung noch nicht gemessen" });   // S1 24.12 (N1) : warum sie fehlt ; « nicht gelesen » nur, wenn die Matrix selbst nicht da ist
     if (unterkunft && (unterkunft.art === "frei" || unterkunft.art === "nicht_gelesen")) gruende.push({ code: "BETT", text: unterkunft.text });
     if (fahrerOffen && mitFz) gruende.push({ code: "FAHRER", text: FAHRER_OFFEN });
     else if (fahrzeug && !fahrzeug.sicher) gruende.push({ code: "FAHRZEUG", text: fahrzeug.text });

@@ -41,7 +41,7 @@ describe.each(LISTE)("%s", (ort, M, je) => {
       const h = A.stunden.map((x) => x.stunden ?? -1); expect(h).toEqual([...h].sort((a, b) => b - a));
     }
   });
-  it("« Frage an Josan » : chaque phrase est reconnue par l'assistant existant", () => {
+  it("« Frage an Wily » : chaque phrase est reconnue par l'assistant existant", () => {
     const welt = { data: { weeks: [], stammdaten: {} }, jetzt: new Date("2026-12-22T08:00:00Z") }, alle = new Set(M.objekte.flatMap((o) => sechsVon(o, je, OPT).josan));
     expect(alle.size).toBeGreaterThan(0); expect([...alle].filter((f) => { const r = frageStellen(f, { drole: "chefin", person: { name: "Probe Eins" } }, welt); return !r.erkannt || r.refus || r.praezisierung; })).toEqual([]);
   });
@@ -91,7 +91,7 @@ describe("l'hôte", () => {
     const [, m] = los({ frage: "fahrzeug", ref: "x", name: "XX-TE 2" }); expect(m.ereignisse).toEqual([]); expect(m.hinweis).toMatch(/^XX-TE 2 kommt in dieser Woche/); expect(m.frage).toBe("fahrzeug");
     const [ok, w] = los({ frage: "fahrzeug", ref: "f1" }, { gelesen: false }); expect(ok).toBe(false); expect(w.wunsch).toBeTruthy(); expect(w.ereignisse).toEqual(["alt"]);
   });
-  it("« Frage an Josan » : la phrase est déposée, l'écran de l'assistant s'ouvre ; refusé : rien ne reste", () => {
+  it("« Frage an Wily » : la phrase est déposée, l'écran de l'assistant s'ouvre ; refusé : rien ne reste", () => {
     const wo = []; startFrageLegen(""); expect(josanZum("Was droht?", (p) => { wo.push(p); return true; })).toBe(true); expect(wo).toEqual(["/assistent"]); expect(startFrageNehmen(Date.now(), (g) => g())).toBe("Was droht?");
     expect(josanZum("Was droht?", () => false)).toBe(false); expect(startFrageNehmen()).toBe("");
   });

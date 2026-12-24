@@ -118,7 +118,7 @@ describe("UNITÉ · la fonction pure prépare la cellule sans rien écrire", () 
 });
 
 describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace", () => {
-  it("écrit la cellule, trace schicht_zugewiesen signé Josan, et se tait jusqu'à « Plan senden » (AUDIT-2 S1)", async () => {
+  it("écrit la cellule, trace schicht_zugewiesen signé Wily, et se tait jusqu'à « Plan senden » (AUDIT-2 S1)", async () => {
     const { host, w, zaehler } = welt();
     const r = await planSchreibenTuer(host)({ ...ARGS, von: "Proprietaire" });
     expect(r.ok).toBe(true);
@@ -128,7 +128,7 @@ describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace"
     // 09.10.2026 · Proprietaire : « abgerechnet als » reçoit le nom posé en « gemeldet als ».
     expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1", abgerechnet: "Alain Nguemnang", abMaId: "m1" });
     const e = zaehler.log[0];
-    expect(e).toMatchObject({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Josan", nachher: "Alain Nguemnang", ref: "2026-KW41" });
+    expect(e).toMatchObject({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Wily", nachher: "Alain Nguemnang", ref: "2026-KW41" });
     expect(e.details).toMatchObject({ freigegebenVon: "Proprietaire", ueber: "assistent", maId: "m1", baustelle: "Kandel" });
     expect(zaehler.sende).toHaveLength(0);
   });

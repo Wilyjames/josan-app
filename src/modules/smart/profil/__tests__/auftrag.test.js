@@ -33,7 +33,7 @@ const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", w
 const OHNE = ["aufgabe_blockiert", "aufgabe_ueberfaellig", "bericht_kritisch", "bestand_niedrig", "bg_anzeige_frist", "kette_schritt_wartet", "kontrolle_offen", "ln_ruecklauf_zu_pruefen", "lohn_abrechnung_ungesehen",
   "rechnung_fehlt", "rechnung_ueberfaellig", "tausch_offen", "traeger_ohne_recht"];
 describe("les phrases", () => {
-  it("chaque règle, chaque profil qui voit le bouton : Josan comprend, et le droit est là", () => {
+  it("chaque règle, chaque profil qui voit le bouton : Wily comprend, et le droit est là", () => {
     let n = 0;
     for (const p of PROFILE) for (const regel of Object.keys(JE_REGEL)) for (const e of [sache(regel), sache(regel, { person: null, anzahl: 3 }), sache(regel, { person: null, wo: null, tag: null, dokument: null })]) {
       const a = auftragFuer(p, e, { jetzt: JETZT }); if (!a) continue; n += 1; tut(a.satz, p, `${p} ${regel} « ${a.satz} »`);
@@ -67,8 +67,8 @@ describe("les silences", () => {
   });
 });
 
-describe("une seule touche de Josan par chose (JosanTat.jsx, S5)", () => {
-  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Josan", async () => {
+describe("une seule touche de Wily par chose (JosanTat.jsx, S5)", () => {
+  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Wily", async () => {
     const { mitGeste } = await import("../../../assistent/components/HeuteListe.jsx"), auf = () => {};
     const fremd = { id: "a", regel: "fahrzeug_tuev_laeuft_ab", was: "TÜV", bei: "fuhrpark", meins: false }, eigen = { id: "b", regel: "schicht_unbestaetigt", was: "Nicht bestätigt", bei: "einsatzleiter", meins: true };
     expect(mitGeste(fremd, "einsatzleiter", auf)).toBe(fremd); expect(mitGeste(eigen, "einsatzleiter", auf).tun).toBeTypeOf("function");

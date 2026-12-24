@@ -95,6 +95,7 @@ ${k("tr.lm-det td")}{background:var(--grund)}
 }
 /* — téléphone : carte resserrée, cartes de tableau alignées sur la carte v32 — */
 @media(max-width:640px){
+ ${k(".inp.search")}{width:100%;max-width:100%}
  ${k(".sec")}{border-radius:16px}
  ${k(".sec-h>.sec-n")}{padding:12px 2px 12px 14px}
  ${k(".sec-h>.sec-t")}{padding:12px 10px 12px 6px}

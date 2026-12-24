@@ -33,10 +33,10 @@ async function buchenLesen(o) {
   const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele); const { personen, halt, rest } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt };
   const v = naechteLesen(o.satz, o.jetzt); const bettM = /\bbett\s+([\p{L}]?\d+[\p{L}]?)\b/iu.exec(o.satz); const frei = (u, zeit) => (Number(u.plaetze) || 0) - L.platzBelegung(u, { von: zeit.von, bis: zeit.bis || "" });
   const zeilen = [["Personen", personen.length ? personen.map((p) => p.name).join(", ") : "fehlen"], ["Unterkunft", h.haus ? txt(h.haus.name) : "fehlt"], ["Zeitraum", v && v.bis !== null ? spanne(v) : v ? `ab ${anzeigeTag(v.von)}, das Ende fehlt` : "fehlt"]];
-  const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Josan findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.`, zeilen };
+  const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.`, zeilen };
   if (!h.haus || !personen.length || !v || v.bis === null) {
     const zeit = v && v.bis !== null ? v : null; const platz = lebend(q).filter((u) => !["Beendet", "Nicht verfügbar"].includes(u.status) && (zeit ? frei(u, zeit) > 0 : true)).map((u) => (zeit ? `${txt(u.name)} (${frei(u, zeit)} frei)` : txt(u.name)));
-    return { halt: `Josan braucht die Personen, die Unterkunft und die Nächte. ${BSP_BUCHEN}`, zeilen: [...zeilen, ...(h.haus ? [] : [[zeit ? "Mit freien Plätzen" : "Deine Unterkünfte", platz.length ? kurz(platz) : "keine"]])] };
+    return { halt: `Wily braucht die Personen, die Unterkunft und die Nächte. ${BSP_BUCHEN}`, zeilen: [...zeilen, ...(h.haus ? [] : [[zeit ? "Mit freien Plätzen" : "Deine Unterkünfte", platz.length ? kurz(platz) : "keine"]])] };
   }
   const u = h.haus; if (["Beendet", "Nicht verfügbar"].includes(u.status)) return { halt: `${txt(u.name)} steht auf „${u.status}“.`, zeilen };
   if (bettM && personen.length > 1) return { halt: "Ein Bett kannst du nur für eine Person nennen. Ohne Bett bleibt die Wahl im Haus frei.", zeilen }; const bett = bettM ? bettM[1].toUpperCase() : "";
@@ -54,12 +54,12 @@ async function buchenLesen(o) {
 const BSP_AUSZUG = "Zum Beispiel: Beende die Unterkunft von Max Muster am 15.01.2027";
 async function auszugLesen(o) {
   const q = await o.lesen.unterkuenfte(); if (!q) return { halt: NICHT }; const L = await import("../../unterkunft/logic.js"); const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele);
-  const { personen, halt, rest } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt }; const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Josan findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.` };
+  const { personen, halt, rest } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt }; const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.` };
   if (personen.length > 1) return { halt: "Bitte nur eine Person nennen." }; const p = personen[0]; const t = tagAuchVorbei(o.satz, o.jetzt); const zeilen = [["Person", p ? p.name : "fehlt"], ["Auszug am", t.tag ? anzeigeTag(t.tag) : "fehlt"]];
   if (t.unklar) return { halt: "Nenn bitte auch das Jahr.", zeilen }; const heute = berlinTag(o.jetzt);
   const alle = p ? lebend(q).filter((u) => !h.haus || u.id === h.haus.id).flatMap((u) => (u.belegungen || []).filter((b) => b && gleiche(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= (t.tag && t.tag < heute ? t.tag : heute))).map((b) => ({ u, b }))) : [];
   const nenn = ({ u, b }) => `${txt(u.name)}, ${spanne({ von: txt(b.von).slice(0, 10), bis: txt(b.bis).slice(0, 10) })}`;
-  if (!p || !t.tag) return { halt: `Josan braucht die Person und den Tag. ${BSP_AUSZUG}`, zeilen: [...zeilen, ...(alle.length ? [["Wohnt in", kurz(alle.map(nenn))]] : [])] };
+  if (!p || !t.tag) return { halt: `Wily braucht die Person und den Tag. ${BSP_AUSZUG}`, zeilen: [...zeilen, ...(alle.length ? [["Wohnt in", kurz(alle.map(nenn))]] : [])] };
   if (!alle.length) return { halt: `${p.name} ist ${h.haus ? `in ${txt(h.haus.name)}` : "in keiner Unterkunft"} ${h.haus ? "nicht " : ""}eingetragen, die an diesem Tag noch läuft.`, zeilen };
   const l = alle.filter(({ b }) => txt(b.von).slice(0, 10) <= t.tag); if (!l.length) return { halt: `Der Aufenthalt beginnt erst nach diesem Tag: ${kurz(alle.map(nenn))}.`, zeilen };
   if (l.length > 1) return { halt: "Diese Person ist mehrfach eingetragen. Nenn bitte auch die Unterkunft.", zeilen: [...zeilen, ["Eingetragen", kurz(l.map(nenn))]] };

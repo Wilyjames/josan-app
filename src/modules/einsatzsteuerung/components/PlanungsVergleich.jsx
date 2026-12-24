@@ -58,7 +58,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
             onClick={async () => { if (smart) return rechne("varianten", (richter) => variantenLauf({ week, ctxFuer, richter }), setVergleich); const r = await medizinVorab(() => variantenVergleich({ week, ctxFuer })); setVergleich({ tag: wochenTag, r }); }}>
             {tt("Varianten vergleichen")}</button>
         </div>
-        {rechnet === "varianten" ? <p className="pa2-stumm" role="status">{tt("Josan rechnet beide Varianten …")}</p> : !v ? <p className="pa2-stumm">{tt("Noch nicht gerechnet.")}</p>
+        {rechnet === "varianten" ? <p className="pa2-stumm" role="status">{tt("Wily rechnet beide Varianten …")}</p> : !v ? <p className="pa2-stumm">{tt("Noch nicht gerechnet.")}</p>
           : !v.gemessen ? <p className="pa2-stumm">{v.grund === "fehler" ? tt("Der Vergleich ließ sich nicht berechnen.") : tt("Der Plan ist noch nicht gelesen.")}</p>
             : (<>
               <div className="pa2-var">
@@ -142,7 +142,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
               {tt("Durchrechnen")}</button>
           </div>
         ) : <p className="pa2-stumm">{tt("In dieser Woche ist niemand eingeplant.")}</p>}
-        {rechnet === "wenn" ? <p className="pa2-stumm" role="status">{tt("Josan sucht Ersatz …")}</p> : null}{w && w.grund === "fehler" ? <p className="pa2-stumm">{tt("Der Vergleich ließ sich nicht berechnen.")}</p> : null}{w && w.gemessen ? (<>
+        {rechnet === "wenn" ? <p className="pa2-stumm" role="status">{tt("Wily sucht Ersatz …")}</p> : null}{w && w.grund === "fehler" ? <p className="pa2-stumm">{tt("Der Vergleich ließ sich nicht berechnen.")}</p> : null}{w && w.gemessen ? (<>
           <p className="pa2-kopfsatz" data-anker="planung.wenn-kopf">
             {w.ohne}: {w.posten} {tt("Posten")} · {w.zahl.uebernommen} {tt("mit Ersatz")} · {w.zahl.offen} {tt("bleiben offen.")}
             {w.zahl.ohneFunktion ? ` ${w.zahl.ohneFunktion} ${tt("ohne eingetragene Funktion, nicht gerechnet.")}` : ""}

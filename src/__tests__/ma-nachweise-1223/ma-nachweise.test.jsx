@@ -66,7 +66,7 @@ describe("② les heures et les mots vont ensemble", () => {
   });
 });
 
-describe("③ Josan : « abgelaufen » seulement si c'est vrai aujourd'hui", () => {
+describe("③ Wily : « abgelaufen » seulement si c'est vrai aujourd'hui", () => {
   const d = (bis) => ({ stueck: { name: "SiPo-Schein (Übung)", stand: ABLAUF_STAND.ABGELAUFEN, gueltigBis: bis, befristet: true } });
   const texte = (dossiers) => beifahrerMitarbeiter({ data: { antraege: [] }, person: { name: "Kira" }, welt: null, vorschau: { dossiers, horizont: { von: "2026-12-23" } }, max: 99 }).map((s) => s.text).filter((t) => /Unterlagen/.test(t));
   it("valable jusqu'au 01.01. : läuft bald ab, une seule fois pour deux sources", () => expect(texte([d("2027-01-01"), d("2027-01-01")])).toEqual([BEIFAHRER_TEXT.VORSCHAU_BALD]));

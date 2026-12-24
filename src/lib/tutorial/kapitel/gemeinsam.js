@@ -73,8 +73,8 @@ export function kompassKapitel(profil) {
 /** Le chapitre du Josan-Assistent, le même pour chaque profil du bureau. */
 export function assistentKapitel(profil) {
   return Object.freeze({
-    id: profil + "-assistent", profil, modul: "Josan-Assistent", ic: "💬", sicht: "assistent", minuten: 2,
-    titel: "Den Josan-Assistent fragen",
+    id: profil + "-assistent", profil, modul: "Wily", ic: "💬", sicht: "assistent", minuten: 2,
+    titel: "Wily fragen",
     wozu: "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
     schritte: [
       { id: "eingabe", anker: "assistent.eingabe", geste: "lesen",

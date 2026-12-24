@@ -95,7 +95,7 @@ describe("N3 · étage 2 : l'hôte", () => {
   const LUPE = lire("components/GlobalSearch.jsx");
   const VW = lire("modules/verwaltung/components/VerwaltungBereich.jsx");
 
-  it("la coque passe le menu DU PROFIL (`NAV`), la file et le passage à Josan", () => {
+  it("la coque passe le menu DU PROFIL (`NAV`), la file et le passage à Wily", () => {
     expect(APP).toMatch(/schirme=\{(\[\.\.\.)?NAV\.flatMap\(/);   // u-app1-g : 050-F8 — le menu reste la source, le Papierkorb s ajoute derrière
     expect(APP).toMatch(/entscheidungen=\{sucheEntscheidungen\}/);
     expect(APP).toMatch(/onFragen=\{\(satz\)=>\{setAssistentStart\(\{text:String\(satz\|\|""\),t:Date\.now\(\)\}\);go\("assistent"\);\}\}/);
@@ -126,7 +126,7 @@ describe("N3 · étage 2 : l'hôte", () => {
     expect(APP).toMatch(/personZiel=\{personZiel\}/);
   });
 
-  it("quand rien ne répond, la loupe propose « Josan fragen », au clic et à Entrée", () => {
+  it("quand rien ne répond, la loupe propose « Wily fragen », au clic et à Entrée", () => {
     expect(LUPE).toMatch(/data-anker="schale-suche-josan"/);
     expect(LUPE).toMatch(/else if \(onFragen && query\.length >= MIN_ZEICHEN\) fragen\(\);/);
   });

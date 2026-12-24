@@ -46,11 +46,12 @@ export function zuTunGruppieren(punkte, { offenArt, filter = ZU_TUN_FILTER.ALLE 
       t.offen++;
       let z = t._kasten.get(p.bi);
       if (!z) {
-        z = { art: "offen", bi: p.bi, baustelle: p.baustelle || "", anzahl: 0, funktionen: [], _f: new Map() };
+        z = { art: "offen", bi: p.bi, baustelle: p.baustelle || "", anzahl: 0, ohneFunktion: 0, funktionen: [], _f: new Map() };
         t._kasten.set(p.bi, z);
         t.zeilen.push(z);
       }
       z.anzahl++;
+      if (p.ohneFunktion) { z.ohneFunktion++; continue; }   // 24.12 : « Funktion fehlt » se dit en mots, pas comme une fonction « — »
       const f = String(p.funktion || "").trim() || "—";
       let fz = z._f.get(f);
       if (!fz) { fz = { funktion: f, anzahl: 0 }; z._f.set(f, fz); z.funktionen.push(fz); }
@@ -64,7 +65,7 @@ export function zuTunGruppieren(punkte, { offenArt, filter = ZU_TUN_FILTER.ALLE 
     // Un conflit passe AVANT les postes ouverts du jour : il demande un geste.
     const zeilen = [...t.zeilen.filter((z) => z.art === "einzeln"), ...t.zeilen.filter((z) => z.art === "offen")]
       .map((z) => (z.art === "offen"
-        ? { art: z.art, bi: z.bi, baustelle: z.baustelle, anzahl: z.anzahl, funktionen: z.funktionen }
+        ? { art: z.art, bi: z.bi, baustelle: z.baustelle, anzahl: z.anzahl, funktionen: z.funktionen, ...(z.ohneFunktion ? { ohneFunktion: z.ohneFunktion } : {}) }
         : z));
     return { d: t.d, datum: t.datum, anzahl: t.anzahl, offen: t.offen, konflikte: t.konflikte, zeilen };
   });

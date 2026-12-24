@@ -527,7 +527,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     }
     const negativ = saetze.filter((s) => s.betrag < 0);
     expect(negativ, "les deux Belegdifferenzen de NW01 et NW03").toHaveLength(2);
-    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan 2026" });
+    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Wily 2026" });
     const lignes = csv.split("\r\n").filter(Boolean);
     expect(lignes[0]).toMatch(/^"EXTF";700;21;"Buchungsstapel"/);
     expect(lignes[1], "la ligne des noms de colonnes").toMatch(/^"Umsatz \(ohne Soll\/Haben-Kz\)"/);

@@ -46,7 +46,23 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-auf p.zfg-leise{color:var(--tx-muted)}
 .zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
 .zfg-mehr{margin-top:8px}
-@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}`;
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}
+.zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
+.zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
+.zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
+.zfg-blatt>header .zfg-satz{gap:2px 10px}
+.zfg-zu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx-body);font-size:var(--fs-xl);line-height:1}
+.zfg-blatt .zfg-auf{margin:0;border:0}
+.zfg-blatt .zfg-auf>.zfg-tun{position:sticky;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));margin:8px -16px 0;padding:10px 16px 12px;border-top:1px solid var(--linie-weich);background:var(--flaeche)}`;
+
+/** Am Telefon öffnet « Ansehen » ein Blatt über dem Schirm (die Liste der Anträge ist eine Box, sie schnitt die Antwort ab) ; am Schreibtisch bleibt es an seiner Stelle. */
+const amTelefon = () => { try { return window.matchMedia("(max-width:620px)").matches && typeof HTMLDialogElement !== "undefined" && !!HTMLDialogElement.prototype.showModal; } catch { return false; } };
+function Blatt({ kopf, onZu, children }) {
+  const ref = useRef(null);
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d && d.open) d.close(); }; }, []);
+  return <dialog ref={ref} className="zfg-blatt" aria-label={tt("Was das auslöst")} onCancel={(e) => { e.preventDefault(); onZu(); }} onClick={(e) => { if (e.target === e.currentTarget) onZu(); }}>
+    <header>{kopf}<button type="button" className="zfg-zu" aria-label={tt("Schließen")} onClick={onZu}>×</button></header>{children}</dialog>;
+}
 
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } };
 /** Ce que ce profil peut faire de la ligne : la lire (droit au plan), prendre la solution (écrit au plan), voir les montants, ouvrir la ville. */
@@ -78,30 +94,33 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
   </div>;
+  const blatt = auf && amTelefon();
+  const satz = <div className="zfg-satz" role="status">
+    {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+  </div>;
+  const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
+    {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
+      <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
+        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
+    {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
+    {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
+      <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
+    {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
+    {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
+    {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
+    <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
+    {tun}
+    {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
+  </div> : null;
   return (<>
     <style>{CSS}</style>
     <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} aria-label={tt("Was das auslöst")}>
       <div className="zfg-kopf">
-        <div className="zfg-satz" role="status">
-          {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
-          <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
-        </div>
-        {auf ? null : tun}
+        {satz}
+        {auf && !blatt ? null : tun}
       </div>
-      {auf && <div className="zfg-auf" data-anker="zwilling.folgen.auf">
-        {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
-          <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
-            <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
-        {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
-        {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
-          <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
-        {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
-        {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
-        {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
-        <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
-        {tun}
-        {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
-      </div>}
+      {blatt ? <Blatt kopf={satz} onZu={onAuf}>{detail}</Blatt> : detail}
     </section>
   </>);
 }

@@ -182,7 +182,7 @@ describe("④ Wirkungsvorschau, Lernen, Handeln, Antworten", () => {
       expect(z.antworten.da, v).toBe(false);
       if (v === "ln") expect(z.handeln.belege.some((x) => x.art === "handeln" && /Unterschrift/.test(x.wie))).toBe(true);
       if (!MODUL_KARTE[v].ohneBand && v !== "ln") { expect(z.handeln.grund).toBe("geplant"); expect(z.handeln.hinweis).toContain("Autonomiestufe"); }
-      if (!MODUL_KARTE[v].ohneBand) expect(z.antworten.hinweis).toContain("Frage an Josan");
+      if (!MODUL_KARTE[v].ohneBand) expect(z.antworten.hinweis).toContain("Frage an Wily");
     }
   });
   it("Ablauf, Vorhersagen, Auffälliges, Optimieren nur aus Verhalten", () => {

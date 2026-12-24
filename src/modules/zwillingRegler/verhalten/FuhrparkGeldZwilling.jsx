@@ -7,7 +7,7 @@
 import { useMemo } from "react";
 import { heuteIso, isoDay, dayDate } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js"; import { FUELREQ_KEY } from "../../kraftstoff/repository.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 import { planFahrten, fzKostenBefund, fzFahrtenBefund, fzPostfachBefund } from "./fuhrparkGeldZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
@@ -37,9 +37,9 @@ export default function FuhrparkGeldPanel({ view, fp, data, mitarbeiter, heute =
 }
 
 function Kosten({ fp, data, mitarbeiter, heute }) {
-  const plan = usePlan(fp, data, mitarbeiter);
+  const plan = usePlan(fp, data, mitarbeiter), lt = useLeitstand({ enabled: true }), weg = !!useLeseFehler(FUELREQ_KEY) && !(lt.anfragen || []).length;
   const daten = useMemo(() => (plan && fp && Array.isArray(fp.kfzKosten)
-    ? { fahrzeuge: fp.fahrzeuge || [], kfzKosten: fp.kfzKosten, ereignisse: fp.ereignisse || [], plan, heute: heute || heuteIso() } : null), [plan, fp, heute]);
+    ? { fahrzeuge: fp.fahrzeuge || [], kfzKosten: fp.kfzKosten, ereignisse: fp.ereignisse || [], anfragen: lt.gelesen && !weg ? lt.anfragen : null, kraftstoffWeg: weg, plan, heute: heute || heuteIso() } : null), [plan, fp, lt, heute, weg]);
   return <ZwillingBefund an rechne={fzKostenBefund} daten={daten} ueber="Zwilling · Kosten je Fahrzeug" anker="zwilling.fz-kosten" bereit={!!daten} />;
 }
 

@@ -88,7 +88,7 @@ window.PL = (() => {
     return menschlich(typ);
   }
   // le nom lisible d'une clé (Schalter) : sa famille, son nom en mots, sa date — le nom exact reste sous « Für die Technik »
-  const FAMILIE = { zwilling: "Zwilling", autopilot: "Autopilot", netz: "Netz", concept: "Konzept", josan: "Josan", kompass: "Kompass", smart: "Smart", zeit: "Zeit", antraege: "Anträge", plan: "Plan", ln: "LN", lohn: "Lohn" };
+  const FAMILIE = { zwilling: "Zwilling", autopilot: "Autopilot", netz: "Netz", concept: "Konzept", josan: "Wily", kompass: "Kompass", smart: "Smart", zeit: "Zeit", antraege: "Anträge", plan: "Plan", ln: "LN", lohn: "Lohn" };
   function schluesselName(k) { const m = /^([a-z]+)[:.]([a-z0-9_*.]+?)(?:_(\d{2})(\d{2}))?$/.exec(String(k)); if (!m) return String(k); return `${FAMILIE[m[1]] || menschlich(m[1])} · ${menschlich(m[2].replace(/[*.]+$/, ""))}${m[3] ? ` (${m[4]}.${m[3]}.)` : ""}`; }
   const TOK = /[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+/g;
   const FEST = { REGEL_GLIED: "Regel je Bahnhof", STUFE_FREIGEGEBEN: "Freigegebene Stufe", pg_cron: "Server-Uhr" };
@@ -125,7 +125,7 @@ window.PL = (() => {
     { id: "org.vorschlag", typ: "organ", name: "Vorschläge", kurz: "macht Vorschläge", wer: "zwilling", satz: "Aus jeder Abweichung macht der Zwilling einen Vorschlag: wenige Optionen, eine Karte, ein Knopf. Die Karte geht an das Profil, das entscheiden darf." },
     { id: "org.sim", typ: "organ", name: "Probe", kurz: "probiert vorher aus", wer: "zwilling", satz: "Hier wird ausprobiert, bevor etwas geändert wird: „Was wäre, wenn?“. Eine Probe schreibt nichts in den Betrieb." },
     { id: "org.haende", typ: "organ", name: "Hände", kurz: "handelt", wer: "beide", satz: "Die Hände führen aus. Je nach Stufe meldet der Zwilling nur, schlägt vor, fragt dich oder macht es selbst. Lohn und Geld macht er nie allein." },
-    { id: "org.stimme", typ: "organ", name: "Stimme", kurz: "spricht mit dir", wer: "zwilling", satz: "Die Stimme ist Josan. Er sagt jedem Profil und jedem Mitarbeiter, was zu tun ist: über Glocke, Chat und Mitteilungen. Jeder bekommt nur seinen Teil." },
+    { id: "org.stimme", typ: "organ", name: "Stimme", kurz: "spricht mit dir", wer: "zwilling", satz: "Die Stimme ist Wily. Er sagt jedem Profil und jedem Mitarbeiter, was zu tun ist: über Glocke, Chat und Mitteilungen. Jeder bekommt nur seinen Teil." },
     { id: "org.gedaechtnis", typ: "organ", name: "Gedächtnis", kurz: "merkt sich alles", wer: "zwilling", satz: "Das Gedächtnis behält, was passiert ist und was es gebracht hat. Daraus lernt der Zwilling einmal im Monat und schlägt bessere Ziele vor." },
     { id: "prof.projektmanager", typ: "profil", p: "projektmanager", kurz: "holt den Auftrag, zieht Bilanz" },
     { id: "prof.einsatzleiter", typ: "profil", p: "einsatzleiter", kurz: "plant und besetzt" },
@@ -134,7 +134,7 @@ window.PL = (() => {
     { id: "prof.lnb", typ: "profil", p: "lnb", kurz: "sichert den Nachweis" },
     { id: "prof.lohn", typ: "profil", p: "lohn", kurz: "rechnet ab · bleibt außen", lohn: true },
     { id: "prof.statistiker", typ: "profil", p: "statistiker", kurz: "wertet aus" },
-    { id: "ort.kanal", typ: "kanal", name: "Kommunikation", kurz: "Glocke · Chat · Josan · Entscheidungen", wer: "beide", gruppe: "Kommunikation", satz: "Über diese Wege sprechen Büro, Mitarbeiter und Zwilling miteinander. Jede Meldung der App geht über einen davon, und jeder bekommt nur, was ihn betrifft." },
+    { id: "ort.kanal", typ: "kanal", name: "Kommunikation", kurz: "Glocke · Chat · Wily · Entscheidungen", wer: "beide", gruppe: "Kommunikation", satz: "Über diese Wege sprechen Büro, Mitarbeiter und Zwilling miteinander. Jede Meldung der App geht über einen davon, und jeder bekommt nur, was ihn betrifft." },
     { id: "prof.mitarbeiter", typ: "mensch", p: "mitarbeiter", name: "Der Mitarbeiter", kurz: "macht die Stunde", wer: "mensch", satz: "Der Mitarbeiter steht in der Mitte: er bestätigt seine Schicht, arbeitet auf der Baustelle und meldet, was passiert. Ohne ihn gibt es keine Stunde. Personen werden gezählt, nie genannt." },
     { id: "prof.sakra", typ: "mensch", p: "sakra", name: "Sakra vor Ort", kurz: "meldet das Team, reicht den Nachweis ein", wer: "mensch", satz: "Der Sakra vor Ort meldet, wer wirklich da war, und reicht den Leistungsnachweis ein. So wird aus der Arbeit eine nachgewiesene Stunde." },
     { id: "bs.A", typ: "baustelle" }, { id: "bs.B", typ: "baustelle" }, { id: "bs.C", typ: "baustelle" },
@@ -237,7 +237,7 @@ window.PL = (() => {
   const KANAELE = [
     { id: "glocke", name: "Glocke", satz: "Die Glocke meldet jedem, was ihn betrifft.", re: /Glocke|Benachrichtigung/i },
     { id: "chat", name: "Chat", satz: "Chat im Team, auf der Baustelle und für Anträge und Belege.", re: /Chat|Faden|Kanal „|Posteingang/i },
-    { id: "josan", name: "Josan", satz: "Josan antwortet, erinnert und nimmt Aufträge an.", re: /Josan|Assistent/i },
+    { id: "josan", name: "Wily", satz: "Wily antwortet, erinnert und nimmt Aufträge an.", re: /Wily|Josan|Assistent/i },
     { id: "entscheid", name: "Entscheidungen", satz: "Was eine Entscheidung braucht, steht im Entscheidungsfeld des Profils.", re: /Entscheidung|Kompass/i },
     { id: "lage", name: "Lage und Verlauf", satz: "Die Lage, das Dossier und der Verlauf: wer hat was getan.", re: /./ },
   ];

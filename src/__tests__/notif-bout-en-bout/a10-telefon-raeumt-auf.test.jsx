@@ -57,7 +57,7 @@ describe("A10 · la cloche range la barre du téléphone à l'ouverture", () => 
     notifs = ["josan-a", "josan-weg"].map((tag) => ({ tag, close: () => fermees.push(tag) }));
     vi.stubGlobal("window", { location: { href: "https://app.example/" }, history: { replaceState: () => {} },
       addEventListener: () => {}, removeEventListener: () => {} });
-    vi.stubGlobal("document", { title: "Josan", addEventListener: () => {}, removeEventListener: () => {} });
+    vi.stubGlobal("document", { title: "Wily", addEventListener: () => {}, removeEventListener: () => {} });
     vi.stubGlobal("navigator", { serviceWorker: { ready: Promise.resolve({ getNotifications: async () => notifs }) } });
   });
   afterEach(() => { vi.unstubAllGlobals(); queryClient.clear(); BEREIT = true; });

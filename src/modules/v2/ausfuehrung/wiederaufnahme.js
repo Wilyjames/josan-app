@@ -16,7 +16,7 @@ import { ausfuehrungsStand, stornoPlanen, operationPlanen } from "../dossier/ent
 const txt = (v) => (v == null ? "" : String(v)).trim();
 /** Alternative proposée selon le module de l'opération échouée (textes allemands, « du »). Rien n'est envoyé. */
 export const ALTERNATIVE = Object.freeze({
-  unterkunft: { geste: "aufgabe", text: "Anderes Bett suchen: Suchlinks und Suchfiche öffnen, dann bestätigen lassen (Josan bucht nie selbst)." },
+  unterkunft: { geste: "aufgabe", text: "Anderes Bett suchen: Suchlinks und Suchfiche öffnen, dann bestätigen lassen (Wily bucht nie selbst)." },
   fuhrpark: { geste: "aufgabe", text: "Anderes Fahrzeug prüfen: Fuhrpark fragen, dann neu berechnen." },
   fahrgemeinschaft: { geste: "aufgabe", text: "Fahrgemeinschaft neu berechnen und bestätigen lassen." },
   material: { geste: "aufgabe", text: "Material an einem anderen Ort prüfen, dann neu berechnen." },

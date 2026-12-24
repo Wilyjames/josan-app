@@ -59,7 +59,7 @@ describe("UNITÉ · ① la Lage : le nombre et son motif viennent d'elle", () =>
   });
 });
 
-describe("UNITÉ · ② la pastille du bouton Josan", () => {
+describe("UNITÉ · ② la pastille du bouton Wily", () => {
   it("elle montre le total et les urgents, chacun à sa ligne", () => {
     const h = herkunftVon(HERKUNFT_ART.JOSAN_KNOPF, { zahl: { gelesen: true, zahl: 12, dringend: 4 } });
     expect(h.wert).toBe(12);

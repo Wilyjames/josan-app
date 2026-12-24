@@ -288,7 +288,7 @@ export const MITARBEITER = {
       if (/fuhrerschein|permis|driving licen|ehliyet|prawo jazdy|prawa jazdy|permis/.test(t) && !alle.some((n) => /fuhrerschein/.test(glatt(n.name)))) return fs === undefined ? nichtGelesen("Mein Führerschein", "Das heißt nicht, dass er fehlt.", PROFIL) : satz("Für dich ist kein Führerschein hinterlegt.", [], { ziel: PROFIL });
       const einer = genannt.length === 1 ? genannt[0] : /fuhrerschein|permis|driving licen|ehliyet|jazdy/.test(t) ? alle.find((n) => /fuhrerschein/.test(glatt(n.name))) : null;
       if (einer) return satz(`${wort(einer)}: ${stand(einer)}.`, alle.filter((n) => n !== einer && n.tage !== null && n.tage <= 30).map(zeile), { ziel: PROFIL });
-      if (!alle.length) return satz("In deinem Profil ist kein Nachweis hinterlegt.", [], { ziel: PROFIL, grenze });
+      if (!alle.length) return fs === undefined ? nichtGelesen("Mein Führerschein", "Andere Nachweise stehen nicht in deinem Profil.", PROFIL) : satz("In deinem Profil ist kein Nachweis hinterlegt.", [], { ziel: PROFIL });
       const weg = alle.filter((n) => n.tage !== null && n.tage < 0), bald = alle.filter((n) => n.tage !== null && n.tage >= 0 && n.tage <= 30), naechster = alle.find((n) => n.tage !== null && n.tage > 30), satzWeg = `${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} abgelaufen`;
       const kopf = weg.length && bald.length ? `${satzWeg}, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} in den nächsten 30 Tagen ab.` : weg.length ? `${satzWeg}.` : bald.length ? `${zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen")} in den nächsten 30 Tagen ab.` : `In den nächsten 30 Tagen läuft kein Nachweis ab.${naechster ? ` Der nächste am ${datum(naechster.ablauf)}.` : ""}`;
       return satz(kopf, alle.map(zeile), { ziel: PROFIL, grenze });
@@ -296,7 +296,7 @@ export const MITARBEITER = {
   },
   "ma-f15": {
     titel: "Krank melden", quelle: "Anträge & Belege", braucht: [],
-    leser: () => satz("So meldest du dich krank: im Bereich Team auf « Anträge & Belege », dann « Krankmeldung ».", ["1. Trag den ersten Tag ein, und den letzten, wenn du ihn schon weißt.", "2. Häng ein Foto der Bescheinigung an, wenn du sie schon hast.", "3. Schick die Krankmeldung selbst ab. Die Antwort kommt im Chat."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab. Den Grund musst du mir nicht sagen." }),
+    leser: () => satz("So meldest du dich krank: im Bereich Team auf « Anträge & Belege », dann « Krankmeldung ».", ["1. Trag den ersten Tag ein, und den letzten, wenn du ihn schon weißt.", "2. Häng ein Foto der Bescheinigung an, wenn du sie schon hast.", "3. Schick die Krankmeldung selbst ab. Die Antwort kommt im Chat."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Wily schickt nichts für dich ab. Den Grund musst du mir nicht sagen." }),
   },
   "ma-f4": {
     titel: "Zum Unterschreiben", quelle: "Meine Mappe (Zur Unterschrift)", braucht: ["plan"],
@@ -394,7 +394,7 @@ export const MITARBEITER = {
     leser(x) {
       const K = kapitelFuer("mitarbeiter"), t = glatt(x.f.text), w = worte(x.f.text);
       if (!w.length) return rueckfrage("Was möchtest du machen? Das kann ich dir zeigen:", K.map((k) => k.titel));
-      if (/tausch|abgeben|wechsel/.test(t) && /schicht|dienst/.test(t)) return satz("Tauschen geht nur mit einem Antrag: im Bereich Team auf « Anträge & Belege », dann « Schicht tauschen ».", ["1. Wähl die Schicht und den Kollegen, mit dem du tauschen willst.", "2. Der Kollege muss zustimmen.", "3. Danach entscheidet das Büro. Bis dahin bleibt es deine Schicht."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab." });
+      if (/tausch|abgeben|wechsel/.test(t) && /schicht|dienst/.test(t)) return satz("Tauschen geht nur mit einem Antrag: im Bereich Team auf « Anträge & Belege », dann « Schicht tauschen ».", ["1. Wähl die Schicht und den Kollegen, mit dem du tauschen willst.", "2. Der Kollege muss zustimmen.", "3. Danach entscheidet das Büro. Bis dahin bleibt es deine Schicht."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Wily schickt nichts für dich ab." });
       const weg = WEGE.find(([, m]) => new RegExp(m).test(t)), punkte = (k) => w.reduce((n, y) => n + (y.length > 3 && glatt(`${k.titel} ${k.modul} ${k.wozu}`).includes(y) ? 2 : 0) + (y.length > 4 && glatt(k.schritte.map((s) => s.satz).join(" ")).includes(y) ? 1 : 0), 0);
       const k = (weg && K.find((y) => y.id === weg[0])) || K.map((y) => ({ y, n: punkte(y) })).filter((y) => y.n > 1).sort((a, b) => b.n - a.n).map((y) => y.y)[0] || null, mehr = imHandbuch(w.join(" ")).slice(0, 2);
       if (k) { const ziel = { tab: k.sicht }; return satz(`So geht es: ${k.schritte[0] ? k.wozu : k.titel}`, [...k.schritte.map((s, i) => ({ text: `${i + 1}. ${s.satz}`, ziel })), ...liste(k.merke).map((m) => ({ text: `Merke: ${m}`, ziel }))], { ziel, grenze: `Aus dem Tutorial « ${k.titel} ».` }); }

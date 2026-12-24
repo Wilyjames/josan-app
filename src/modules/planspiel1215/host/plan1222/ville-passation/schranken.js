@@ -22,9 +22,9 @@ const WEITERE_PROFIL = { tausch_umsetzen: "einsatzleiter", dokument_anfordern: "
 /** Les gestes d'un bâtiment : ceux que l'app connaît, rien d'inventé. */
 export const gestenFuer = (profil) => [...INVENTAR.filter((e) => e.profil === profil && NAME[e.id]).map((e) => e.id), ...Object.keys(WEITERE_GESTEN).filter((g) => WEITERE_PROFIL[g] === profil)];
 
-const STUFE = { 1: "Josan informiert", 2: "Josan schlägt vor", 3: "Josan macht es nach deinem Ja", 4: "Josan handelt, du kannst widersprechen", 5: "Josan passt auch seine Schwellen an" };
+const STUFE = { 1: "Wily informiert", 2: "Wily schlägt vor", 3: "Wily macht es nach deinem Ja", 4: "Wily handelt, du kannst widersprechen", 5: "Wily passt auch seine Schwellen an" };
 export const BARRIEREN = Object.freeze(["Regel", "Recht", "Schalter", "Stufe", "Ja oder Einspruch"]);
-const GRUND1 = { mensch: "Dieser Schritt bleibt bei einem Menschen.", netz: "Diesen Schritt führt das Netz mit seiner eigenen Stufe. So handelt nur einer.", server: "Diesen Schritt führt schon eine feste Automatik mit eigenem Schalter.", verboten: "Diesen Schritt darf Josan nie allein tun." };
+const GRUND1 = { mensch: "Dieser Schritt bleibt bei einem Menschen.", netz: "Diesen Schritt führt das Netz mit seiner eigenen Stufe. So handelt nur einer.", server: "Diesen Schritt führt schon eine feste Automatik mit eigenem Schalter.", verboten: "Diesen Schritt darf Wily nie allein tun." };
 
 /** UN geste devant ses cinq barrières. lage = { karte, stufen } (null = pas lu) ; `konten` = comptes du profil responsable (null = pas lu). */
 export function schrankeVon(id, { karte = null, stufen = null, konten = null } = {}) {
@@ -35,12 +35,12 @@ export function schrankeVon(id, { karte = null, stufen = null, konten = null } =
   const T = [
     ["Keine eigene Sperre für diesen Schritt.", fest || ""],
     ["Das zuständige Profil ist besetzt.", recht === false ? "Das zuständige Profil ist nicht besetzt." : "Wer das Recht hat: nicht gelesen."],
-    [`Automatik für ${bereich} ist an.`, !karte ? "Schalter: nicht gelesen." : `Automatik für ${bereich} ist aus. Josan schlägt nur vor.`],
+    [`Automatik für ${bereich} ist an.`, !karte ? "Schalter: nicht gelesen." : `Automatik für ${bereich} ist aus. Wily schlägt nur vor.`],
     [`Stufe ${n}: ${STUFE[n]}.`, n == null ? "Stufe: nicht gelesen." : `Stufe ${n}: ${STUFE[n]}.`],
-    ["Kein Ja nötig. Josan handelt nur, wenn die Daten eindeutig sind. Du kannst es zurücknehmen.", r.modus === "nach_ja" ? "Wartet auf dein Ja, genau für diese Fassung." : r.modus === "ankuendigen" || r.modus === "warten_einspruch" ? "Erst ankündigen, dann 24 Stunden Zeit für ein Nein." : "Noch nicht freigegeben."],
+    ["Kein Ja nötig. Wily handelt nur, wenn die Daten eindeutig sind. Du kannst es zurücknehmen.", r.modus === "nach_ja" ? "Wartet auf dein Ja, genau für diese Fassung." : r.modus === "ankuendigen" || r.modus === "warten_einspruch" ? "Erst ankündigen, dann 24 Stunden Zeit für ein Nein." : "Noch nicht freigegeben."],
   ];
   return { id, name: NAME[id] || id, modus: r.modus, halt, allein: halt == null,
-    fazit: halt == null ? "Josan darf das allein tun." : fest ? "Das macht nicht der Autopilot." : halt === 5 ? "Josan bereitet vor und wartet auf dich." : "Josan schlägt nur vor.",
+    fazit: halt == null ? "Wily darf das allein tun." : fest ? "Das macht nicht der Autopilot." : halt === 5 ? "Wily bereitet vor und wartet auf dich." : "Wily schlägt nur vor.",
     herkunft: r.modus === "netz" ? (stufen && Number.isInteger(stufen.netz) ? `Das Netz steht auf Stufe ${stufen.netz}. Das ist seine eigene Skala, nicht die der Bereiche.` : "Stufe des Netzes: nicht gelesen.") : fest ? "Keine Stufe ändert daran etwas." : d ? (Number.isInteger(roh) ? `Stufe ${roh} kommt vom Bereich ${bereich}. Das Netz hat eine eigene Stufe, die hier nicht zählt.` : `Stufe für ${bereich}: nicht gelesen.`) : "Für diesen Schritt gibt es keine Bereichsstufe.",
     barrieren: BARRIEREN.map((titel, i) => ({ titel, stand: halt == null || i + 1 < halt ? "auf" : i + 1 === halt ? "zu" : "danach", text: halt == null || i + 1 < halt ? T[i][0] : i + 1 === halt ? T[i][1] : "Wird erst danach geprüft." })) };
 }

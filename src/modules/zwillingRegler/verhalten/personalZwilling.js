@@ -197,6 +197,12 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     if (!jePerson.has(m.id)) jePerson.set(m.id, { m, schichten: [] });
     jePerson.get(m.id).schichten.push(s);
   }
+  // N6 24.12 : kein Katalog sagt, was Pflicht ist ; die Akten sagen, was die Kollegen mit derselben Funktion haben. Das wird gelesen und genannt.
+  const funktionen = new Map(); for (const { m, schichten: sch } of jePerson.values()) funktionen.set(m.id, new Set(sch.map((s) => String(s.funktion || "").trim()).filter(Boolean)));
+  const beiKollegen = (id) => { const f = funktionen.get(id) || new Set(), kollegen = [...funktionen].filter(([k, g]) => k !== id && [...g].some((x) => f.has(x))).map(([k]) => k);
+    const themen = new Map(); for (const s of lebend) if (s.mitarbeiterId && kollegen.includes(s.mitarbeiterId)) { const t = String(s.thema).trim(); if (!themen.has(t)) themen.set(t, new Set()); themen.get(t).add(s.mitarbeiterId); }
+    const l = [...themen].sort((a, b) => b[1].size - a[1].size).slice(0, 4), wort = [...f].slice(0, 2).join(", ") || "derselben Funktion";
+    return l.length ? `Kollegen mit ${wort} haben: ${l.map(([t, w]) => `${t} (${w.size} von ${kollegen.length})`).join(", ")}.` : `Auch bei den Kollegen mit ${wort} ist keine eigene Unterweisung eingetragen.`; };
   const zeilen = [];
   let ohne = 0;
   for (const { m, schichten: sch } of jePerson.values()) {
@@ -205,7 +211,7 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
       ohne++;
       zeilen.push({ key: `uw|${m.id}|ohne`, tag: tagKurz(sch[0].datum), klein: n1(sch.length, "Schicht", "Schichten"), wer: m.name || "Person", was: "", ton: "orange", art: "ohne", datum: sch[0].datum, anzahl: 0, maId: m.id,
         grund: `Keine Unterweisung erfasst — erste Schicht ${tagKurz(sch[0].datum)}`,
-        warum: ["Für diese Person ist weder eine eigene noch eine Gruppenunterweisung eingetragen.", "Welche Themen Pflicht sind, ist nicht hinterlegt — nicht gemessen."] });
+        warum: ["Für diese Person ist weder eine eigene noch eine Gruppenunterweisung eingetragen.", beiKollegen(m.id)] });
       continue;
     }
     const jeThema = new Map();
@@ -230,8 +236,8 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     titel: abl.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
     ruhig: !zeilen.length,
     ruhigText: `Jede erfasste Unterweisung gilt bis zu den geplanten Schichten (${horizont} Tage)`,
-    ruhigSub: "Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — fehlende Themen werden nicht gemessen.",
-    sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
+    ruhigSub: "Geprüft ist jede eingetragene Unterweisung. Eine Liste der Pflicht-Themen ist in der App nicht eingetragen.",
+    sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Eine Liste der Pflicht-Themen ist in der App nicht eingetragen; darum steht je Person, was Kollegen mit derselben Funktion haben.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
       { n: new Set(abl.map((z) => z.maId)).size, text: new Set(abl.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: abl.length ? "orange" : "ok" },

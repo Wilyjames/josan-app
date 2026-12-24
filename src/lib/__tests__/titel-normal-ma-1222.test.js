@@ -132,7 +132,7 @@ describe("③ les hôtes contre h90", () => {
       [' || handQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")) || leseFehlerFuer(kleKey(fgRepo, "FAHRGN_KEY")));   // MA-3 24.12 (S10) : les deux listes, sinon « in keiner » se lisait sous « konnte nicht geladen werden »', ' || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));', 1],
       ["!fgHand.length && !fgLeseFehler() && <", "!fgHand.length && <", 1],
       ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1]],
-    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
+    "src/modules/ma-design/MaKopfTor.jsx": [['tt("Frag Wily")', 'tt("Frag Josan")', 1] /* WILY-1224 : le nom de l'assistant */, [' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
   };

@@ -7,11 +7,11 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
-describe("perf-plan 1111 — le Wochenplan monte la coquille de « Frage an Josan »", () => {
+describe("perf-plan 1111 — le Wochenplan monte la coquille de « Frage an Wily »", () => {
   it("hôte <DispoFalte k=\"frage\"> → <AssistentFrageSpaet …>", () => {
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     const zeile = app.split("\n").find((l) => l.includes('<DispoFalte k="frage"'));
-    expect(zeile, "hôte « Frage an Josan » du Wochenplan").toBeTruthy();
+    expect(zeile, "hôte « Frage an Wily » du Wochenplan").toBeTruthy();
     expect(zeile).toMatch(/<AssistentFrageSpaet /);
     expect(app).toMatch(/const AssistentFrageSpaet=faul\(\(\)=>import\("\.\.\/modules\/assistent\/components\/AssistentFrageSpaet\.jsx"\)\)/);
   });

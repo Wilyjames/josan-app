@@ -131,7 +131,7 @@ export function lektionenAus(engagements) {
 //  4 · « WARUM? » — JOSAN-ASSISTENT COMME ACCÈS AU MODÈLE (15.3)
 // ------------------------------------------------------------
 export const ABSICHTEN = Object.freeze([
-  { id: "frage", wort: "Frage", satz: "Josan liest und erklärt. Nichts ändert sich." },
+  { id: "frage", wort: "Frage", satz: "Wily liest und erklärt. Nichts ändert sich." },
   { id: "uebung", wort: "Übung", satz: "Probe auf Kopie: Annahmen ändern, nichts wird gesendet oder gebucht." },
   { id: "anwendung", wort: "Anwendung", satz: "Ein echter Schritt: er geht durch die Ansicht der App, mit denselben Rechten und Prüfungen." },
 ]);
@@ -149,7 +149,7 @@ export function warumEinsatz(e, { heute = "" } = {}) {
     umfang: `${e.baustelle} · ${e.datum} · ${e.plage} · ${e.anzahl} ${e.anzahl === 1 ? "Funktion" : "Funktionen"}`, quelle: "Wochenplan der App",
     rechnung: `Es zählt das ganze Team: ${e.besetzt} von ${e.anzahl} besetzt, ${e.bestaetigt} bestätigt. ${e.bedrohtSatz || ""}`.trim(),
     fehlend: unbekannt.map((k) => `${k.knoten}: ${k.text}`), saetze,
-    aktion: offen.length ? { wort: "Josan-Assistent fragen", ort: LERNEN_ORTE.assistent } : { wort: "Im Gedächtnis ansehen", ort: LERNEN_ORTE.gedaechtnis } });
+    aktion: offen.length ? { wort: "Wily fragen", ort: LERNEN_ORTE.assistent } : { wort: "Im Gedächtnis ansehen", ort: LERNEN_ORTE.gedaechtnis } });
 }
 
 /** « Warum? » sur un Bahnhof : réponse = son maillon gliederAus (P1) et ses semaines alignées. */

@@ -12,7 +12,7 @@
 // ============================================================
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { seitLesen, seitNeu } from "../../../lib/nurNeues1224.js";
 import { kontoAktuell } from "../../../lib/storage.js"; import { geraetTeile } from "../../../lib/geraetTeile1224.js";
 import { AUS_SCHALTER, buendelNeu } from "../../planspielFassung/direkt/arbeiter/buendel.js";
 import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
@@ -37,11 +37,14 @@ const inListe = (t) => [...t.matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map((m) =
 export function zerlegen(u, o = {}) {
   const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), tuer = /\/rest\/v1\/(?:rpc\/)?([A-Za-z0-9_]+)(?:\?|$)/.exec(url); if (!tuer) return null;
   if (art === "GET" && tuer[1] === "app_state" && !url.includes("/rpc/")) {
-    const q = new URL(url, "http://x").searchParams, namen = [...q.keys()]; if (namen.length !== 2 || !q.has("select") || !q.has("key")) return null;
+    const q = new URL(url, "http://x").searchParams, namen = [...q.keys()], lot = namen.length === 3 && q.has("or") ? seitLesen(q.get("or")) : null; if ((namen.length !== 2 && !lot) || !q.has("select") || !q.has("key")) return null;
     const spalten = q.get("select").split(","), k = q.get("key"), m = /^in\.\((.+)\)$/s.exec(k), keys = m ? inListe(m[1]) : k.startsWith("eq.") ? [k.slice(3)] : null;
     let nimmt; try { nimmt = new Headers(o.headers || {}).get("accept") || ""; } catch { return null; }
     // ohne den Wert ist es die Frage nach der Version vor einer Schreibung : die geht immer an den Server
     if (!keys || !spalten.includes("value") || spalten.some((s) => !SPALTEN.includes(s)) || nimmt.includes("vnd.pgrst")) return null;
+    // Z1 24.12 : « nur, was sich geändert hat » (supabase.js#getViele) : ist die Zeile da, wird hier verglichen ; sonst fragt es selbst, und nichts davon wird gemerkt
+    if (lot) return keys.some((k) => !lot.has(k)) ? null : { art: "app_state", keys, nurDa: true, gut: (_, z) => z === null || SPALTEN.every((s) => s === "key" || s in z),
+      baue: (ks, w) => ks.filter((x) => { const z = w.get(x); return z && seitNeu(z, lot.get(x)); }).map((x) => ({ key: x, value: w.get(x).value, version: w.get(x).version, updated_at: w.get(x).updated_at })) };
     return { art: "app_state", keys, lies: (d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) w.set(keys.length === 1 && !("key" in z) ? keys[0] : z.key, z); return w; },
       gut: (_, z) => z === null || spalten.every((s) => s === "key" || s in z),
       baue: (ks, w) => ks.filter((x) => w.get(x)).map((x) => Object.fromEntries(spalten.map((s) => [s, s === "key" ? x : w.get(x)[s]]))) };
@@ -153,7 +156,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       const w = zeilenKarte(fehlt, await r.json()); let gut = true; hier.forEach((k, i) => { const x = ms[i] ? ms[i].get(k) : undefined; gut = gut && t.gut(k, x) && merk.get(name(wer, t.art, k)) === es[i]; w.set(k, x); });
       if (gut && !zu) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
     }
-    return hinaus(u, o, t, wer);
+    return t.nurDa ? echt(u, o) : hinaus(u, o, t, wer);
   }
   /** Die Nachfrage aus der Zeile beantworten, die schon da ist ; sonst hinaus, wie bisher. */
   async function ausDerZeile(u, o, n, wer, k) {

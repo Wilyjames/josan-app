@@ -17,7 +17,7 @@ const N = {
 const ids = Object.keys(N), info = (id) => N[id];
 
 describe("S1-FRAGEN · le découpage", () => {
-  it("seul ce que l'écran de Josan et ses questions sont seuls à charger", () => {
+  it("seul ce que l'écran de Wily et ses questions sont seuls à charger", () => {
     expect([...josanEigen(ids, info)]).toEqual(["/r/src/lib/assistent/grammatik.js"]);   // ni App (dates), ni un autre écran (spaet), ni node_modules, ni l'écran lui-même
     expect([...bootPlan(ids, info).josan]).toEqual(["/r/src/lib/assistent/grammatik.js"]);
     expect(josanEigen(["/r/src/main.jsx"], info).size).toBe(0);
