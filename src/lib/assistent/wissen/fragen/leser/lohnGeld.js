@@ -1,11 +1,11 @@
 // JOSAN · Fragen des Katalogs : LOHN MIT BETRÄGEN (lohn-f13 … lohn-f17). Ordre du Chef, 23.12.2026, 22:43 : « même sur la paye ».
 // Les montants sont ceux de l'écran Lohn-Monat (sa recette, par le livre Lohn) ; rien n'est calculé ici que la différence de deux mois. Droit : la vue Lohn-Monat ; un Vorschuss, son montant : la règle de l'écran.
-// Jamais un taux. Jamais le mot « krank » : une absence payée se dit « bezahlte Abwesenheit ».
+// Un taux : seulement les Stundensätze de l'écran, au même droit (Z0, ordre du Chef 24.12., 21:39). Jamais le mot « krank » : une absence payée se dit « bezahlte Abwesenheit ».
 import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
 import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
 import { darfZeitMeldungEntscheiden, REKLAMATION } from "../../../../../modules/zeitMeldung/logic.js";
 import { hatRecht } from "../../../../rechte.js";
-import { istOrt, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
+import { istOrt, nichtGelesen, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
@@ -169,13 +169,21 @@ export const LOHN_GELD = {
     },
   },
   "lohn-f17": {
-    titel: "Fehlende Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    titel: "Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
     leser(x) {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.ohneSatz && istPerson(x, z.name, z.maId)).sort((a, b) => b.ohneSatz - a.ohneSatz), n = l.reduce((s, z) => s + z.ohneSatz, 0);
-      const S = x.f.person && /^satz\b/.test(x.f.text) && (x.menu || []).includes("loehne") ? zeileVon(x, jetzt).flatMap((z) => z.saetze || []) : [];   // wer den Bildschirm « Stundenlöhne » hat, bekommt den Satz, mit dem der Lohn-Monat gerechnet hat
-      if (S.length) return satz(S.length === 1 ? `${x.f.person}, ${wort}: ${euro(S[0].satz)} je Stunde.` : `${x.f.person}, ${wort}: ${S.length} Stundensätze.`, [...(S.length > 1 ? S.map((e) => ({ text: `${euro(e.satz)} je Stunde: ${zahlWort(e.n, "Schicht", "Schichten")}`, ziel: LOHNZ })) : []), ...(n ? [{ text: `Bei ${zahlWort(n, "Schicht", "Schichten")} fehlt der Stundensatz`, ziel: LOHNZ }] : [])], { ziel: LOHNZ, grenze: "So hat der Lohn-Monat die Schichten gerechnet. Die Sätze mit ihrem Datum stehen unter „Stundenlöhne“." });
-      if (x.f.person && /^satz\b/.test(x.f.text)) return satz(`Den Stundensatz von ${x.f.person} nenne ich nicht. Er steht im Modul Lohn.`, [{ text: !zeileVon(x, jetzt).length ? `${wort}: keine Abrechnung bei den Baustellen` : l.length ? `${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}` : `${wort}: Bei jeder Schicht ist ein Stundensatz da`, ziel: LOHNZ }], { ziel: LOHNZ });
-      if (x.f.person) return satz(!zeileVon(x, jetzt).length ? `${x.f.person} hat für ${wort} keine Abrechnung bei den Baustellen.` : l.length ? `${x.f.person}, ${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}. Sie ${n === 1 ? "zählt" : "zählen"} mit 0 €.` : `${x.f.person}, ${wort}: Kein Stundensatz fehlt.`, [], { ziel: MONAT, grenze: "Den Stundensatz selbst nenne ich nicht." });
+      const S0 = x.q.lohnGeld.saetze, eur = (s) => `${euro(s.satz)} je Stunde`;   // die Zellen des Schirms « Stundensätze je Mitarbeiter & Funktion »
+      if (/^satz\b/.test(x.f.text)) {
+        if (!Array.isArray(S0)) return nichtGelesen("Stundensätze", "Die Stundensätze sind gerade nicht gelesen. Das heißt nicht, dass keiner eingetragen ist.", LOHNZ);
+        if (x.f.person) {
+          const m = S0.filter((s) => istPerson(x, s.name, s.maId)); if (m.length > 1) return doppelt(x);
+          const s = m[0]; if (!s || (!s.std && !s.fn.length)) return satz(`Für ${x.f.person} ist kein Stundensatz eingetragen.`, n ? [{ text: `${wort}: ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €`, ziel: MONAT }] : [], { ziel: LOHNZ });
+          return satz(s.std ? `${x.f.person} bekommt ${eur(s.std)}.` : `Für ${x.f.person} ist kein Grundlohn eingetragen, nur Sätze je Funktion.`, [...(s.std && datum(s.std.ab) ? [{ text: `Gilt ab ${datum(s.std.ab)}`, ziel: LOHNZ }] : []), ...s.fn.filter((f) => !s.std || f.satz !== s.std.satz).map((f) => ({ text: `${f.f}: ${eur(f)}`, ziel: LOHNZ }))], { ziel: LOHNZ, max: 20, grenze: "Ohne Zuschläge. Es ist der Lohn, nicht der Preis für den Kunden." });
+        }
+        const mit = S0.filter((s) => s.std).sort((a, b) => b.std.satz - a.std.satz || a.name.localeCompare(b.name));
+        return satz(mit.length ? `Bei ${mit.length} von ${zahlWort(S0.length, "Person", "Personen")} ist ein Grundlohn eingetragen.` : "Es ist noch kein Grundlohn eingetragen.", mit.map((s) => ({ text: `${s.name}: ${eur(s.std)}`, ziel: LOHNZ })), { ziel: LOHNZ, max: 30, grenze: "Ohne Zuschläge und ohne Sätze je Funktion." });
+      }
+      if (x.f.person) return satz(!zeileVon(x, jetzt).length ? `${x.f.person} hat für ${wort} keine Abrechnung bei den Baustellen.` : l.length ? `${x.f.person}, ${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}. Sie ${n === 1 ? "zählt" : "zählen"} mit 0 €.` : `${x.f.person}, ${wort}: Kein Stundensatz fehlt.`, [], { ziel: MONAT });
       return satz(l.length ? `${wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Stundensatz, ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €.` : `${wort}: Kein Stundensatz fehlt.`, l.map((z) => ({ text: `${z.name}: ${zahlWort(z.ohneSatz, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT });
     },
   },

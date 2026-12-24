@@ -25,6 +25,15 @@ describe("clé", () => {
 });
 
 describe("lire le but", () => {
+  it("rien ne se planifie dans le passé : jours d'hier et Schicht d'aujourd'hui déjà commencée sortent, et cela se dit", () => {
+    const tage = (o, z = ZIEL) => { const r = dreiPlaene(STAND, { ziel: z, rolle: "chefin", ...o }); return [r.ziel.tage.map((t) => t.index), (r.ziel.annahmen.find((a) => a.feld === "vorbei") || {}).text, r]; };
+    expect(tage({ heute: MONTAG }).slice(0, 2)).toEqual([[0, 1, 2, 3, 4], undefined]);
+    expect(tage({ heute: "2026-12-03", uhrJetzt: "05:00" }).slice(0, 2)).toEqual([[3, 4], "Schon vorbei, nicht mehr geplant: Montag, Dienstag, Mittwoch."]);
+    expect(tage({ heute: "2026-12-03", uhrJetzt: "21:00" })[0]).toEqual([4]);
+    const [leer, , r] = tage({ heute: "2026-12-03", uhrJetzt: "05:00" }, { ...ZIEL, tage: [0, 1] });
+    expect(leer).toEqual([]); expect(r.plaene).toEqual([]); expect(r.satz).toBe("Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche.");
+    expect(dreiPlaene(STAND, { heute: "2026-12-05", ziel: { baustelle: "Baustelle X" } }).fehlt).toEqual(["2026-12-07"]);
+  });
   it("la KW sans année est la prochaine : KW 2 dite le 24.12.2026 est celle du 11.01.2027", () => {
     expect(kwAb(2, "2026-12-24")).toEqual({ montag: "2027-01-11", jahr: 2027 });
     expect(kwAb(52, "2026-12-24")).toEqual({ montag: "2026-12-21", jahr: 2026 });

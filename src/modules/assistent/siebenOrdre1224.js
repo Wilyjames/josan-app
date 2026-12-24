@@ -63,9 +63,9 @@ const LESER = {
     const inv = liste((wissen(welt, "r_material") || {}).inventar).filter((a) => a && !a.deletedAt).map((a) => txt(a.name)), a = einer(t, inv), n = a ? menge(t, a) : "", z = zeitWorte(klar);
     if (/\bruckgaben?\b|\bzuruck\w*/.test(t) && p && /\b(?:erinnere?|erinnern|mahne?n?|sag|schreib)\b/.test(t)) return `Erinnere ${p} an die Rückgabe`;
     if (/\b(?:zuruckgebracht|zuruckgegeben|abgegeben|zuruckgeliefert|wieder abgegeben|ruckgabe\b.*\b(?:ver)?buchen)\b|\bzuruck$/.test(t) && !/\bnicht\b/.test(t) && (p || a)) return /^hol|^nimm/.test(t) ? null : fuge("Hol", n, a || "das Material", p ? `von ${p}` : ort ? `von ${ort}` : "", "zurück");
-    const schaden = t.replace(/(?: das| bitte| mal)*(?: (?:gegangen )?(?:melden|meld|melde|eintragen|trag ein|buchen|aufnehmen|eintrag|vermerken|notieren|gegangen))(?: das| bitte)*$/, "").replace(/^(?:meld|melde|trag) /, "");
+    const schaden = t.replace(/(?: das| bitte| mal)*(?: (?:gegangen )?(?:melden|meld|melde|eintragen|trag ein|buchen|aufnehmen|eintrag|vermerken|notieren|gegangen))(?: das| bitte)*$/, "").replace(/^(?:meld|melde|trag) /, "").replace(/ gegangen$/, "");   // MA-3 24.12 : « … verloren gegangen, bitte vermerken »
     if (/\b(?:kaputt|defekt|beschadigt|zerbrochen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)$/.test(schaden)) {
-      const wort = a || txt(klar.replace(/[.!\s]*$/u, "").replace(/\s+(?:ist|sind|wurden?|worden|gerade|jetzt|leider|haben wir|hab ich|habe ich|kaputt|defekt|beschädigt|zerbrochen|gegangen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)(?=\s|$)/giu, "").replace(/^(?:das|die|der|ein|eine|einen|unser|unsere)\s+/iu, "")); if (!wort || wort.split(" ").length > 4) return null;
+      const wort = a || txt(klar.replace(/[.!\s]*$/u, "").replace(/,?\s+(?:das\s+)?bitte\s+(?:melden|eintragen|vermerken|notieren|buchen|aufnehmen)$/iu, "").replace(/\s+(?:ist|sind|wurden?|worden|gerade|jetzt|leider|haben wir|hab ich|habe ich|kaputt|defekt|beschädigt|zerbrochen|gegangen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)(?=\s|$)/giu, "").replace(/^(?:das|die|der|ein|eine|einen|unser|unsere)\s+/iu, "")); if (!wort || wort.split(" ").length > 4) return null;
       const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
@@ -83,13 +83,13 @@ const LESER = {
     if (p && z && /\b(?:hotel|zimmer|unterkunft|bett|schlafplatz|pension)\b/.test(t) && !/\b(?:hat|hatte|wohnt|schlaft|ist)\b/.test(t)) return fuge("Buche eine Unterkunft für", p, haus ? `in ${haus}` : "", z);
     return null;
   },
-  fahrgemeinschaft({ t, klar, p, ort, leute }) {
+  fahrgemeinschaft({ t, klar, roh, p, ort, leute }) {
     const z = zeitWorte(klar), ersatz = p || z ? fuge("Prüfe die Fahrten", p ? `von ${p}` : "", z, "nach einem Ersatz") : "Prüfe die Fahrten nach einem Ersatz.";
     if (/\bkrank\b|\bfallt aus\b|\bersatzfahrer\w*|\babsagen\b|^sag\b.*\bab$|\babgesagt\b/.test(t) && (p || /\b(?:fahrer|fahrt|ersatz\w*)\b/.test(t)) && !/\bersatz fur die schicht\b/.test(t)) return /\b(?:fahrt|fahrer|fahrt\w*|ersatzfahrer\w*)\b/.test(t) ? ersatz : null;
     if (/\b(?:wen|jemand|einen) anders\b|\banders der fahrt\b/.test(t) || /\bfahrer\b/.test(t) && /\b(?:einspringen|statt|anderen|ersatz)\b/.test(t)) return ersatz;
     if (/\b(?:prufen|pruf|prufe|anschauen|geandert|plananderung)\b/.test(t)) return null;
     if (/\b(?:bestatig\w*|zusagen|fix machen|festmachen)\b/.test(t) && !/\b(?:nicht|unbestatigt\w*|bestatigt)\b/.test(t)) return fuge("Bestätige die Fahrt", p ? `von ${p}` : "", z);
-    if (/\b(?:sag|sagt|schreib\w*|gib|schick\w*|informier\w*|meld\w*|benachrichtig\w*)\b/.test(t) && /\b(?:besatzung|allen|alle|fahrern?|mitfahrern?|leuten|truppe|jedem)\b/.test(t) && !/:\s/u.test(klar)) return fuge("Informiere die Besatzung", p ? `von ${p}` : "", z);
+    if (/\b(?:sag|sagt|schreib\w*|gib|schick\w*|informier\w*|meld\w*|benachrichtig\w*)\b/.test(t) && /\b(?:besatzung|allen|alle|fahrern?|mitfahrern?|leuten|truppe|jedem)\b/.test(t) && !/:\s/u.test(klar)) { const eigen = /\b(dass\s.+?)[.!\s]*$/iu.exec(roh || ""); return `${fuge("Informiere die Besatzung", p ? `von ${p}` : "", z)}${eigen ? `: Bitte beachten, ${eigen[1].replace(/^D/u, "d")}` : ""}`; }   // MA-3 24.12 : les mots dictés partent, pas seulement la Fahrt du plan
     if ((/\b(?:mach\w*|stell\w*|plan\w*|teil\w*|organisier\w*|bau\w*|zusammenstellen)\b/.test(t) && /\b(?:autos?|fahrt|fahrten|fahrgemeinschaft\w*|wagen|mitfahrer)\b/.test(t)) || (leute.length >= 2 && /\b(?:nimmt|mitfahren|fahrt|fahren|pack\w*|setz\w*|mit|soll)\b/.test(t) && !/\b(?:nicht|abgeholt)\b/.test(t)) || (p && /^(?:pack|setz)\w* .*\b(?:auto|wagen)\b/.test(t))) return fuge("Stell die Fahrgemeinschaft", leute.length ? `für ${leute.join(" und ")}` : ort ? `für ${ort}` : "", z, "zusammen");   // les noms dits restent : le geste ne range que des autos entiers, et il le dit
     return null;
   },
@@ -142,10 +142,10 @@ export function siebenOrdre(q, { welt = null, kontext = null } = {}) {
   const drole = kontext && kontext.drole, roh = txt(q); if (!istSieben(drole) || !roh || roh.length > 200 || /\?\s*$/u.test(roh)) return null;
   if (istA5HausOrdre(roh) || (drole === "fahrgemeinschaft" && /^(?:bitte\s+)?(?:pass|prüf|kontrollier|korrigier|aktualisier|gleich)\S*\s.*\bplan\b/iu.test(roh))) return null;   // « Setz Max morgen in das Auto von Erika » hat seinen eigenen Auftrag (voll1224/haus-a5.js, haus-a5b.js) : der Satz bleibt, wie er gesagt ist (A5, 24.12.)
   const leute0 = maVon(welt).map((m) => txt(m && m.name)), orte = orteVon(welt), klar = woerterKlar(roh, [...leute0, ...orte]).replace(/\s+/g, " "), t = flachSatz(klar).replace(/^(?:lass uns|mal|bitte|so|jo|ok) /, "");
-  if (!t || FRAGT.test(t) || /^fährt\b/iu.test(klar) || (/\bdass\b/.test(t) && !(drole === "material" && /\berinner\w*\b.*\bzuruck/.test(t)) && !(drole === "fahrgemeinschaft" && /\b(?:besatzung|mitfahrern|allen|fahrern)\b/.test(t))) || /^(?:schick|schreib|sag)\w*\b(?! auf:).*:\s/iu.test(klar)) return null;
+  if (!t || FRAGT.test(t) || /^fährt\b/iu.test(klar) || (/\bdass\b/.test(t) && !(drole === "material" && /\berinner\w*\b.*\bzuruck/.test(t)) && !(drole === "fahrgemeinschaft" && /\b(?:besatzung|mitfahrern?|allen|fahrern)\b/.test(t))) || /^(?:schick|schreib|sag)\w*\b(?! auf:).*:\s/iu.test(klar)) return null;
   const sagMal = /^sag mal,?\s+(.+)$/iu.exec(roh); if (sagMal && FRAGT.test(flachSatz(woerterKlar(sagMal[1])))) return `${gross(sagMal[1])}?`;
   const ort = einer(t, orte, leute0.flatMap((n) => flachSatz(n).split(" "))), ohneOrt = txt(` ${ort ? ` ${t} `.replace(` ${flachSatz(ort)} `, " ") : t} `.replace(/ (?:haus|pension|hotel|wohnung) (?!fur |ab |am )\w+ /, " ")), leute = alle(ohneOrt, leute0), p = leute.length === 1 ? leute[0] : null;
-  const neu = LESER[drole]({ t, klar, p, ort, leute, welt }); return neu && flachSatz(neu) !== flachSatz(roh) ? neu : null;
+  const neu = LESER[drole]({ t, klar, roh, p, ort, leute, welt }); return neu && flachSatz(neu) !== flachSatz(roh) ? neu : null;
 }
 
 const UNFALL_LISTE = /^(?:arbeits)?unf(?:a|ae|ä)lle?\s+(?:(?:im|in)\s+)?(?:dies\S*|letzt\S*|vorig\S*|vergangen\S*)\s+(?:monat|jahr|quartal|wochen?)[?.!]*$/iu;   // « unfall diesen monat » demande la liste ; « unfall am gleis » appelle les secours

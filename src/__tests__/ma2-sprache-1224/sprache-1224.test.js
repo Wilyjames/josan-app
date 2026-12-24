@@ -13,12 +13,12 @@ beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); a
 
 const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
 const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
-/** Ce qui reste, dit franchement : trois fois « wer schuldet einen Beleg » répond par la liste des Belege qui manquent (juste, autre question du catalogue) ; les autres sont manquées. */
-const OFFEN = ["is am caddy noch was kaputt gemeldet", "wer schuldet mir noch nen beleg", "wer hat seinen tankbon noch nicht abgegeben", "von wem krieg ich noch quittungen", "GSM-R 7 verloren gegangen, bitte vermerken", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt"];
+/** MA-3 24.12 : plus rien ne reste. Trois « wer schuldet einen Beleg » nomment la personne (fuel-f2, la même liste) ; « kriegen wir den Auftrag gestemmt » sans nom d'Auftrag dit si des Leute sont frei (plan-f29, index.js) ; les trois autres sont réparées. */
+const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29" };
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
   for (const [n, J] of Object.entries({ A, B, C, D })) for (const p of Object.keys(J)) it(`${n} · ${p} · ${J[p].length}`, () => {
-    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x)); }).map(([s]) => s);
-    expect(falsch.filter((s) => !OFFEN.includes(s))).toEqual([]);
+    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s]); }).map(([s]) => s);
+    expect(falsch).toEqual([]);
   });
 });
 it("cinquante phrases par profil, questions et ordres", () => { for (const p of Object.keys(A)) expect([p, A[p].length]).toEqual([p, 50]); });
@@ -47,3 +47,9 @@ it("les autres profils ne changent pas ; un nom de la maison n'est jamais corrig
   for (const s of ["wer hat morgen urlaub", "wie hoch ist mein lohn", "hat ben einen vorschuss bekommen"]) expect(siebenFrage(s, w, "material")).not.toMatch(/^⇢/);
 });
 it("clé éteinte : aucun ordre court", () => { delete K["josan:zwilling_eins_1223"]; expect(lauf("gib max den caddy", "fuhrpark").ziel).not.toContain("g:fahrzeug"); K["josan:zwilling_eins_1223"] = "an"; });
+it("MA-3 24.12 : les mots dictés à la Besatzung partent ; « verloren gegangen, bitte vermerken » ; le Caddy et ses Meldungen", async () => {
+  expect(O("fahrgemeinschaft", "schreib den mitfahrern dass es morgen um fünf losgeht")).toBe("Informiere die Besatzung morgen: Bitte beachten, dass es morgen um fünf losgeht");
+  expect(O("fahrgemeinschaft", "sag den mitfahrern von max bescheid dass wir morgen um 5 fahren.")).toBe("Informiere die Besatzung von Max Muster morgen: Bitte beachten, dass wir morgen um 5 fahren");
+  expect(O("material", "GSM-R 7 verloren gegangen, bitte vermerken")).toBe("GSM-R 7 ist weg"); expect(O("material", "ein helm ist kaputt gegangen")).toBe("Ein Helm ist kaputt");
+  expect([lauf("is am caddy noch was kaputt gemeldet", "fuhrpark").ziel, lauf("is der caddy kaputt", "fuhrpark").ziel]).toEqual([["fz-f7"], ["fz-f8"]]);
+});

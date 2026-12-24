@@ -564,7 +564,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               </div>))}
           </details>}
 
-          <VorschlagKorb1224 akteur={akteur} recht={recht} darf={darfIchSchreiben} toast={toast} />{/* ---------- Neue Fahrt ---------- (07-B-03 : seulement pour qui écrit) */}{!darfIchSchreiben && <div className="hint no-print" data-testid="fg.nur-lesen" style={{ marginTop: 14 }}>{tt(FG_NUR_LESEN)}</div>}
+          {/* ---------- Neue Fahrt ---------- (07-B-03 : seulement pour qui écrit) */}{!darfIchSchreiben && <div className="hint no-print" data-testid="fg.nur-lesen" style={{ marginTop: 14 }}>{tt(FG_NUR_LESEN)}</div>}
           {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {tagDe(datum)}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
@@ -624,7 +624,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 <button className="btn-prim fp-einst-btn" data-anker="fg-fahrt-anlegen" data-wert="anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>}
+          </div>}<VorschlagKorb1224 akteur={akteur} recht={recht} darf={darfIchSchreiben} toast={toast} />
         </div>
       </section>
       </>}

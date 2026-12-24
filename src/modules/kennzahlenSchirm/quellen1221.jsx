@@ -12,7 +12,7 @@
 //    · « Vorschläge: angenommen, geändert, vertagt, abgelehnt » : les reports et les refus motivés de la file de décisions
 //      (Koordination, `entscheidungAufschuebe`, non retirés). « angenommen » et « geändert » ne sont enregistrés nulle part :
 //      l'écran le dit (« keine Quelle »), jamais 0.
-//  Les trois autres (Risiken, Pakete, Ergebnisse) n'ont aucune source : « keine Quelle », avec ce qu'il faudrait saisir. Une lecture refusée, en échec ou en cours : « nicht gemessen », jamais 0.
+//  Les trois autres (N6, 24.12) : Risiken = erfasst → früheste Frist ; Pakete = Mappe angelegt → erstes Paket ; Ergebnisse = Eintrag je Maßnahme. Une lecture refusée, en échec ou en cours : « nicht gemessen », jamais 0.
 //  Clé AUS : rien n'est lu de plus, l'écran d'hier à l'octet. Aucune écriture.
 // ============================================================
 import { useMemo } from "react";
@@ -21,7 +21,7 @@ import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { KEINE_QUELLE } from "../../lib/keineQuelle1221.js";
 import { useAbweichungenWelt } from "../audit/hooks.js";
-import { kennzahlenQuellen } from "../audit/parcours.js";
+import { kennzahlenQuellen, paketLaeufeAus } from "../audit/parcours.js"; import { auditMappeRepository, AUDIT_MAPPE_KEY } from "../../data/repositories/auditMappe.js";
 import { koordinationRepository } from "../koordination/repository.js";
 import { lnRepository } from "../ln/repository.js";
 import { lnRecAkzeptiert, lnRecMitInhalt } from "../ln/logic.js";
@@ -39,13 +39,6 @@ export function vorschlaegeAus(uebersicht) {
   return uebersicht.entscheidungAufschuebe.filter((a) => a && !a.zurueckgezogen && STAND.has(a.art)).map((a) => ({ id: a.id, stand: a.art, grund: a.grund || null, zeit: a.zeit || null }));
 }
 
-/** Ce qu'il faudrait saisir pour que les trois indicateurs sans source deviennent mesurables (demande COORD2, 22.12 08:47Z). */
-export const OHNE_QUELLE = Object.freeze({
-  vorlauf: `${KEINE_QUELLE} — zu erfassen wäre: der Tag, an dem ein Risiko erkannt wurde, und seine Frist`,
-  paket_dauer: `${KEINE_QUELLE} — zu erfassen wäre: Beginn und Ende der Vorbereitung je Nachweis-Paket`,
-  ergebnisse: `${KEINE_QUELLE} — zu erfassen wäre: das beobachtete Ergebnis je Maßnahme (besser, gleich, schlechter)`,
-});
-
 const LN_TAG = /^(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})\|\d+\|([0-6])$/;
 /** `state:ln` → [{ sid, festgestelltAm (jour de la Schicht), akzeptiertAm }]. Clé « <TT.MM-TT.MM.JJ>|<block>|<tag> ». Non lu → null. PUR. */
 export function lnDeckungAus(ln) {
@@ -61,10 +54,11 @@ export function lnDeckungAus(ln) {
 }
 
 /** La page avec ses sources (pure). `nks`, `uebersicht`, `ln` : null = non lu. */
-export function seiteMitQuellen({ nks = null, uebersicht = null, ln = null, schreibrechte = null, jetzt = null } = {}) {
-  const quellen = {};
+export function seiteMitQuellen({ nks = null, uebersicht = null, ln = null, mappen = null, schreibrechte = null, jetzt = null } = {}) {
+  const quellen = {}; let ohneErgebnis = 0;
   const n = nkFuerKennzahlen(nks);
-  if (n) { quellen.nichtkonformitaeten = n; quellen.rueckstaende = kennzahlenQuellen({ nks }).rueckstaende; }
+  if (n) { const k = kennzahlenQuellen({ nks }); quellen.nichtkonformitaeten = n; quellen.rueckstaende = k.rueckstaende; quellen.risiken = k.risiken; quellen.ergebnisse = k.ergebnisse.filter((x) => x.ergebnis !== "unbekannt"); ohneErgebnis = k.ergebnisse.length - quellen.ergebnisse.length; }   // N6 24.12
+  const p = paketLaeufeAus(mappen); if (p) quellen.paketLaeufe = p;
   const v = vorschlaegeAus(uebersicht);
   if (v) quellen.vorschlaege = v;
   const l = lnDeckungAus(ln);
@@ -73,17 +67,19 @@ export function seiteMitQuellen({ nks = null, uebersicht = null, ln = null, schr
   const zahl = (s) => v.filter((x) => x.stand === s).length;
   const zusatz = {
     rueckstaende: n ? "nur Maßnahmen aus Nichtkonformitäten" : null,
+    ergebnisse: ohneErgebnis ? `erledigte Maßnahmen ohne Ergebnis: ${ohneErgebnis}` : null,
     vorschlaege: v ? `vertagt ${zahl("vertagt")} · abgelehnt ${zahl("abgelehnt")} · angenommen, geändert: ${KEINE_QUELLE}` : null,
   };
-  return { ...seite, kennzahlen: seite.kennzahlen.map((k) => (zusatz[k.schluessel] ? { ...k, zusatz: zusatz[k.schluessel] } : k.nichtGemessen && OHNE_QUELLE[k.schluessel] ? { ...k, ohneQuelle: OHNE_QUELLE[k.schluessel] } : k)) };
+  return { ...seite, kennzahlen: seite.kennzahlen.map((k) => (zusatz[k.schluessel] ? { ...k, zusatz: zusatz[k.schluessel] } : k)) };
 }
 
 export function KennzahlenMitQuellen({ drole, schreibrechte, Ansicht }) {
   const nks = useAbweichungenWelt();
   const q = useQuery({ queryKey: ["koordination", "kennzahlen1221", drole || ""], queryFn: () => koordinationRepository.uebersicht({ drole, akteur: null, schreibRechte: schreibrechte }) });
   const lnQ = useQuery({ queryKey: ["ln", "kennzahlen1221"], queryFn: async () => { const x = await lnRepository.list(); return leseFehlerFuer(LN_KEY) ? null : x; } });
+  const maQ = useQuery({ queryKey: ["audit", "kennzahlen1221-mappen"], queryFn: async () => { const x = await auditMappeRepository.liste(); return leseFehlerFuer(AUDIT_MAPPE_KEY) ? null : x; } }), mappen = maQ.isError || maQ.data === undefined ? null : maQ.data;   // N6 24.12
   const ln = lnQ.isError || lnQ.data === undefined ? null : lnQ.data;
   const uebersicht = q.isError || q.data === undefined ? null : q.data;
-  const seite = useMemo(() => seiteMitQuellen({ nks, uebersicht, ln, schreibrechte }), [nks, uebersicht, ln, schreibrechte]);
+  const seite = useMemo(() => seiteMitQuellen({ nks, uebersicht, ln, mappen, schreibrechte }), [nks, uebersicht, ln, mappen, schreibrechte]);
   return <Ansicht seite={seite} />;
 }

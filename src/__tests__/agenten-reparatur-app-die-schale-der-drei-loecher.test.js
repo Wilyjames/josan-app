@@ -253,7 +253,9 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
     // exact »). La garde de Q20 ne bouge pas d'une lettre — elle est relue
     // AVANT le changement d'écran, comme hier — et le banc exige en plus que
     // l'ancre soit portée, et portée SANS animation (la digue du 23.09).
-    expect(APP).toContain("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);");
+    // 24.12. (FONCTIONS-1) : une cible exacte passe avant, sous la MÊME garde (rechtNochDa et allow) ; le reste ne bouge pas.
+    expect(APP).toContain("const go=(v,ziel)=>{if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel(");
+    expect(APP).toContain("if(rechtNochDa()&&allow.includes(v)){setView(v);");
     expect(APP).toContain("if(ziel&&ziel.anker)zumAnker(ziel.anker);");
     expect(APP).toContain('behavior:"instant"');
   });

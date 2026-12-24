@@ -1,7 +1,7 @@
 // PLAN 1222 · HAND — « Person einplanen » (Zelle frei / statt), « Vorgang weitergeben », et la mémoire. Portes factices, jamais la vraie base.
 import { describe, it, expect } from "vitest";
 import { handPlan, handAusfuehren, handZurueck } from "../index.js";
-import { nurDieseZeile } from "../handgriffe/besetzen.js";
+import { nurDieseZeile, zeileZurueck } from "../handgriffe/besetzen.js";
 import { planSchreibenTuer } from "../../../../../../lib/assistent/planTuer.js";
 import { lehreAus, tagebuchAus, letzteMessung } from "../tagebuch.js";
 import { handFuer } from "../gesten.js";
@@ -129,5 +129,17 @@ describe("Gedächtnis", () => {
   it("das Tagebuch zeigt nur Gemachtes, und „x von n“", () => {
     const z = tagebuchAus([e("a", "2026-12-21T08:00:00Z", 40, { schritte: [{ art: "plan.ersatz", stand: "erledigt" }, { art: "rechnung.lexoffice", stand: "nur_bildschirm" }] })], null)[0];
     expect(z.schritte).toBe("Ersatz einsetzen"); expect(z.offen).toBe("1 von 2 Schritten gemacht. Offen: Rechnung an Lexoffice.");
+  });
+});
+
+describe("T2 lot 17 · eine gelöschte Zeile kommt als freier Platz zurück", () => {
+  const c = (gemeldet, funktion) => ({ gemeldet, funktion, abgerechnet: "" }), woche = () => ({ blocks: [{ titles: ["", "Halle"], pers: [{ perDay: [c("", ""), c("Carl Probe", "100 SI"), c("", ""), c("", ""), c("", ""), c("", ""), c("", "")] }] }] });
+  it("am Ende des Kastens, nur an diesem Tag, und ein zweites Mal ändert nichts", () => {
+    const w = woche(), o = { block: 0, tag: 1, pi: 1, neueZeile: "150 SA" }; zeileZurueck(w, o);
+    expect(w.blocks[0].pers).toHaveLength(2); expect(w.blocks[0].pers[1].perDay.map((z) => z.funktion)).toEqual(["", "150 SA", "", "", "", "", ""]); expect(w.blocks[0].pers[0]).toEqual(woche().blocks[0].pers[0]);
+    const einmal = JSON.stringify(w); zeileZurueck(w, o); expect(JSON.stringify(w)).toBe(einmal);
+  });
+  it("nie über einen Namen, nie ohne Angabe, nie in einen Kasten, den es nicht gibt", () => {
+    for (const o of [{ block: 0, tag: 1, pi: 0, neueZeile: "150 SA" }, { block: 0, tag: 1, pi: 1 }, { block: 4, tag: 1, pi: 0, neueZeile: "150 SA" }]) expect(zeileZurueck(woche(), o)).toEqual(woche());
   });
 });
