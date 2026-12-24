@@ -9,11 +9,10 @@ import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
 import { rechteLaden, rechteLeihen } from '../../../../lib/rechte.js'
 import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
-import { kontextNeu, berlin } from '../kontext.js'
+import { kontextNeu } from '../kontext.js'
 import { lesesicht, leseAkteur } from '../lesesicht.js'
 import { AUS_SCHALTER } from './vorrat.js'
-import { nurOffene, nurMitRecht } from './vorratTor.js'
-import { RUFE } from './vorrat.gen.js'
+import { vorabHolen, ohneRechte } from './vorab.js'
 import { antriebNeu } from '../../host/antrieb.js'
 import { queryClient } from '../../../../data/queryClient.js'
 import { leihen, rechteGeliehen } from '../../host/leihe.js'
@@ -27,19 +26,16 @@ import { istLesen, mitAusweis, unterwegsVergessen, VORRAT } from './klient.js'
 /** Une copie peut partir ? Une fonction ou un Proxy ne traverse pas : la page reçoit de toute façon du JSON. */
 export const klar = (x) => { try { return structuredClone(x) } catch { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)) } }
 
+export { ohneRechte }
 const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
-const VORAB_ROLLEN = ['chefin', 'master']
-/** Die Rechte-Tabelle und ihr Katalog : geliehen vom Server der Seite, dann fragt sie hier niemand noch einmal. */
-export const ohneRechte = (rufe) => rufe.filter(([, pfad]) => !/^\/rest\/v1\/(role_permissions|rechte_katalog)\?/.test(pfad))
-export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, fragen, senden }) {
+export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, vorabDa = false, fragen, senden }) {
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
   fensterNurLesend(istLesen); karteSetzen(karte); setVerlaufAkteur(leseAkteur(akteur, profil)); medizinProfilSetzen(profil, { serverFragen: () => lesesicht(profil) !== profil }); leihe(geliehen)
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
   // K7 : hat die Seite die ganze Rechte-Tabelle eben vom Server, gilt sie hier : auch lib/rechte.js (starteRechte) liest sie dann bei der Anmeldung nicht noch einmal
   const ganz = !!(schonGelesen && schonGelesen.vomServer) && rechteLeihen(schonGelesen)
-  // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
-  if (V && VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurMitRecht(nurOffene(ganz ? ohneRechte(RUFE) : RUFE, schalterAn), VORAB_ROLLEN.includes(profil)), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, mitAusweis(init)) }).catch((e) => console.error(e))
+  if (V && !vorabDa) vorabHolen(V, { profil, ganz, schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, mitAusweis(init)) })   // vorab.js n'a pas pu partir avant ce code : maintenant
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : prêtés par l'app au départ, sinon lus ici ; relus à chaque réveil complet et quand ils changent. Pas lus : les Teile le disent, comme à l'écran
