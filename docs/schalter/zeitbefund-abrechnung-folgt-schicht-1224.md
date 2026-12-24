@@ -12,6 +12,8 @@ Un décompte est rangé avec l'identité de sa Schicht (`sid`). AN : la paie le 
 
 La duplication elle-même n'écrit rien de plus. Les décomptes déjà décalés par une ancienne duplication sont retrouvés à l'allumage, sans rien réécrire.
 
+Un même `sid` écrit sur deux Kästen : la place tranche, comme aujourd'hui (jamais deux fois le même décompte). Un décompte posé sur le JOUR reste payé quand la Schicht n'en a jamais eu.
+
 ## Avant et après (personnes inventées, plan 07:00-15:00, décompte 600 min dans le 2e Kasten)
 | | Écran | Paie après duplication du 1er | Décompte après suppression de la copie |
 |---|---|---|---|
