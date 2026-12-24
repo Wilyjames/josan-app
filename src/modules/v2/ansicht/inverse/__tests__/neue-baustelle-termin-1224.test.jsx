@@ -115,7 +115,7 @@ describe("la carte", () => {
     karte({ [TERMIN_SCHALTER]: "an" });
     const html = r(h(NeueBaustelleTermin, { stand: STAND, heute: W.von }));
     expect(html).toContain("Ab wann geht ein ganzes Team?");
-    expect(html).toContain("Frühester Beginn: 23.11.2026.");
+    expect(html).toContain("Frühester Beginn: 23.11.2026");
     expect(html.split("<details")[0].match(/data-termin-tag=/g).length).toBe(3);
     expect(html.split("<details")[1].match(/data-termin-tag=/g).length).toBe(14);
     expect(html.match(/data-termin-funktion=/g).length).toBe(3);

@@ -128,7 +128,7 @@ describe("le meilleur plan avant « Plan senden » · à l'écran", () => {
   it("⑤ la carte fermée : le chiffre fort, la phrase, puis Übernehmen (seul bouton plein), Ansehen, So senden ; aucun pas", () => {
     const t = html({ sicht: sicht(), onSoSenden: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, "|");
     expect(t).toContain('data-anker="plan.bester-plan"');
-    expect(text).toContain("|+22,5 Std.|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
+    expect(text).toContain("|+22,5 Std. besetzt|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
     expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Übernehmen", "Ansehen", "So senden"]);
     expect((t.match(/class="btn-prim"/g) || []).length).toBe(1);
     expect(t).not.toContain("plan.bester-plan-schritte");

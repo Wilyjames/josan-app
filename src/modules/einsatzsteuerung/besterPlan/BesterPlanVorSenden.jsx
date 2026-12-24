@@ -79,7 +79,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
     <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
       <div className="bpvs-kopf">
         <div className="bpvs-satz" role="status">
-          <span className="bpvs-zahl">{sicht.zahl}</span>
+          <span className="bpvs-zahl">{sicht.zahl} besetzt</span>
           <span className="bpvs-was">{tt("Besserer Plan möglich")}{sicht.titel ? <>: {tt(sicht.titel)}</> : null}</span>
         </div>
         {auf ? null : tun}
