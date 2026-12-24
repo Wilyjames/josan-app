@@ -164,3 +164,11 @@ Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs 
 **Trouvés 11 fichiers · réparés 11 · restants 0**, sur `c4/rouges-5-suite-1223` @ a7307df0ac9. Série : 18 259 verts, 44 rouges ; les 11 fichiers rejoués seuls : verts. La série entière n'a pas été rejouée après.
 - Cause commune de 7 fichiers (38 rouges), un vrai défaut de l'app : `platzStil1223.jsx` tirait la paie dans chaque vue V2 ; il lit maintenant la carte des clés par le fichier léger.
 - `liens-format` : comparaison par morceaux (limite de taille d'un texte) ; `sicht-ma-hors-v2` : une fuite de moins dans la liste ; `signale` : 82 migrations de paie ; WORTLAUT-ABDECKUNG recalculé.
+
+## P1, les bancs PGlite « ohne » (reste des 414), première passe finie (24.12., 03:35 Berlin) : `c4/rouges-p1-1223` @ b72d5c26e20
+
+- Chaque fichier a été joué une fois, seul, sur 2c535c459ad. Les rouges ont été corrigés un par un, chacun rejoué vert après sa correction. Pas encore rejoués tous ensemble sur le dernier sha : c'est la suite.
+- Cause la plus fréquente : une migration du 22 ou du 23.12 greffe une ligne dans un corps ancien, et le banc compare ce corps à l'octet. Remède : la migration tardive reste hors des deux mondes du banc, ou sa greffe est nommée mot pour mot, avec la raison.
+- Dans l'app : 20261223676000 (la clé lue une fois par instruction, 232 lectures → 8) et 20261223678000 (deux lectures rendent de nouveau la forme vide au lieu d'un refus). Avec leur retour. Aucune posée.
+- `hotfix-profil-1213-transversal` : 17 fonctions et 15 fichiers qui lisent les profils d'un compte, relus un à un. Session, droit, visibilité ou affichage ; aucun ne distribue de travail.
+- Encore ouverts : `b55-bout-en-bout` (à Z4) ; `mehrere-belege` et `netz-eskalation-1204`, coupés par la limite de temps, donc sans résultat.

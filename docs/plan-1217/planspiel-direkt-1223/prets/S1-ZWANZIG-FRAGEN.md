@@ -43,3 +43,21 @@ Branche `c4/smart-josan-fragen-1223` @ b927f30b0a8 (après 656055295ae : 77431d3
 - **Pas joués :** suite entière ; les autres profils n'ont pas été rejoués dans l'app après la correction des personnes ; la comparaison Lohn avec la chaîne de Z4 sur ce sha.
 
 Images (noms inventés) : `compte4/captures/zwilling-1223/s1-person-*.jpg` (360 clair et sombre, 768, 1440).
+
+## 5. Deuxième tour d'ABNAHME-2 : sha c2126a22656
+| Point | Maintenant |
+|---|---|
+| « Wer verdient am wenigsten? » | la plus basse Auszahlung |
+| Nom en minuscules | même réponse qu'avec la majuscule |
+| Prénoms courts (Jan, Ben, Can, Su) | des noms ; « im Jan » reste janvier |
+| Abzüge ou semaine d'avant pas lus | dits aussi dans le classement ; à montant égal, tous les noms |
+| « Wer hat am meisten verdient? » | l'Auszahlung, plus la marge |
+| « Welche Abzüge hat … im November? » | répond pour novembre |
+
+- **Pas sûr de la personne :** Josan montre les noms possibles, à toucher. La question repart avec le nom entier.
+- **meisten, wenigsten, höchste, niedrigste, zuletzt, zuerst :** un essai chacun, dans Lohn, Plan, Kraftstoff, Fahrzeuge, Unterkunft, Aufgaben, Kunden et Marge. Où Josan ne sait pas ranger ainsi, il le dit d'abord.
+- **« Welche Rechnungen sind offen? » quand le serveur tombe :** après 5 s, « Die Antwort ist noch nicht gelesen », avec « Noch einmal ». Si la réponse arrive encore, elle prend la place. Vaut pour toutes les questions qui passent par le Zwilling.
+
+**Tests :** 3287 verts en UTC et à Berlin (assistant, smart, `planspielFassung/josan`). Dans l'app montée : 87 réponses de Geschäftsführung identiques à avant, 11 nouvelles chez Lohn, Geschäftsführung et QM, 5 chez le Mitarbeiter. Pas joués : suite entière ; le doigt sur un nom possible et sur « Noch einmal » (seulement au banc).
+
+**Blocages au-dessus de 200 ms :** encore là, jusqu'à 253 ms chez Geschäftsführung, dès la sixième question. Cause pas encore trouvée ; ce n'est pas la longueur de la conversation.

@@ -187,3 +187,12 @@ Affichage seulement : aucun calcul, droit, clé ou migration.
 
 **Mesure, lectures en 500, 1440 :** direction et Einsatzleiter, une fois sans et une fois avec la panne ; environ 500 fenêtres ouvertes. Celles qui n'existent plus en panne n'ont pas été comparées. La phrase de la Quartalsbilanz est prouvée par le test, pas revue à l'écran. Points 2 à 4 vus à 360, le document et le véhicule aussi à 1440.
 **Tests :** 5 437 fichiers, 80 rouges, les mêmes sur la tête sans ce lot. Les derniers changements (Quartalsbilanz) : fichiers voisins seulement. Suite entière pas jouée.
+
+## Lot 12 : le tout sur h98 (24.12.)
+Branche `c4/h98-ma-sachen-1224` @ 6233dcfbf68, réunie avec `c4/h98-suite-1224` @ 55c4988151f. Pas encore rejugé par MA-RECETTE.
+- S8, S9 Tanken (661f12af972) · S10 Fahrgemeinschaft au Profil (3f39785aca6) · S11 déjà juste · S12 bureau (7bd62b89a06, puis « STELLUNGNAHMEN (0 offen) », 6233dcfbf68).
+- « Meine Unterschriften » : une lecture tombée se dit.
+- Vu à l'écran, une lecture coupée à la fois : Tanken, Profil, Material, Anträge, chats à 360 ; Lage, Notation, Fahrgemeinschaft à 1440.
+- Bancs : 266 fichiers, 5 173 verts, 32 rouges, les mêmes que sur la base. Chromium-headless ne démarre pas ici : non jugé.
+- Remis à MA-1 : Stunden dit « 0 Einsätze » et « +0:00 h » quand les confirmations ne sont pas lues.
+- Remis à SRV2 : chats tombés, environ 190 lectures d'un coup, reprises environ 15 s après.
