@@ -33,6 +33,7 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   verlustAufBaustelle: { porte: "verlustAufBaustelleZurueck", text: "Den Verlust zurücknehmen" },
   uebergabeGescheitert: { porte: "uebergabeGescheitertZurueck", text: "Die Übergabe wieder als offen buchen" },
   ausgabeMengeSetzen: { porte: "ausgabeMengeSetzenZurueck", text: "Die alte Menge wieder setzen" },
+  annahmeSetzen: { porte: "annahmeSetzenZurueck", text: "Die alte Annahme wieder setzen" },
   verbrauchsartWaehlen: { porte: "verbrauchsartWaehlenZurueck", text: "Die Art wieder wie vorher setzen" },
   mieteBisSetzen: { porte: "mieteBisSetzenZurueck", text: "Das alte Rückgabedatum wieder setzen" },
   mieteBeenden: { porte: "mieteBeendenZurueck", text: "Die Rückgabe wieder zurücknehmen" },

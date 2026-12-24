@@ -70,3 +70,6 @@ it("deux articles dans la même phrase : deux lignes, deux pas ; l'un ne va pas,
   let b = await k("gib der alba eine warnleuchte und ne lampe mit"); expect([halt(b), (b.auftrag.schritte || []).map((x) => [x.porte, x.args.artikelId, x.args.menge, x.args.empfaengerId])]).toEqual([undefined, [["materialAusgeben", "l", 1, "m1"], ["materialAusgeben", "h", 1, "m1"]]]);
   b = await k("gib der alba eine warnleuchte und 50 lampen mit"); expect(halt(b)).toMatch(/Handlampe: So viel ist nicht im Lager/); b = await k("Gib Alba 2 Lampen"); expect(b.auftrag.schritte[0].args).toMatchObject({ artikelId: "h", menge: 2 });
 });
+it("une Annahme mal répondue se corrige et se reprend", async () => {
+  MEM[MATERIAL_KEY].bewegungen[0] = { ...MEM[MATERIAL_KEY].bewegungen[0], annahme: "voll", mengeErhalten: 5, empfangBestaetigt: true, empfangBestaetigtTs: "2026-12-20T09:00:00.000Z" }; const t = await tun("Korrigiere die Annahme von Alba bei den Absperrgittern, nur 3 bekommen: Falsch getippt"); const b = () => st().bewegungen.find((x) => x.id === "x1"); expect(b()).toMatchObject({ annahme: "teilweise", mengeErhalten: 3 }); await t.zurueck(); expect(b()).toMatchObject({ annahme: "voll" });
+});
