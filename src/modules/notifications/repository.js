@@ -33,7 +33,7 @@ import { maByName } from "../../lib/lohn.js"; import { postfachBaustelleName } f
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
-import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js"; import { eskalationKlartext } from "./eskalationKlartext.js";   // JUMEAU-2 24.12 : le métier par son nom
+import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js"; import { eskalationZeile } from "./eskalationKlartext.js";   // JUMEAU-2 24.12 : le métier par son nom
 import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
 import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, mitStatus, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
@@ -1222,7 +1222,7 @@ export function zeileAlsMeldung(z, profil = null) {
     ...ohneAnrufFelder(daten),
     ...(melder ? { [ANRUFEN_MA]: melder } : {}),
     id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
-    titel: z.titel, text: eskalationKlartext(z.typ, z.text || ""), ziel: z.ziel || null, deadline: z.deadline || null,
+    titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
     created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
@@ -1954,7 +1954,7 @@ const etwasGeschrieben = (srv, kvErgebnis) =>
 
 const _notificationsRepositoryRoh = {
   async list(who) {
-    const l = await gestenAnwenden(await backends[notificationsBackend()].list(who), who);   // 23.12.2026 : was ohne Karte getippt wurde, steht schon da
+    const l = (await gestenAnwenden(await backends[notificationsBackend()].list(who), who)).map(eskalationZeile);   // 23.12.2026 : was ohne Karte getippt wurde, steht schon da ; 24.12. (JUMEAU-2) : das Ressort beim Namen
     // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
     return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
   },

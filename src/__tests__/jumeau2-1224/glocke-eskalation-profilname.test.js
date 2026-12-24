@@ -1,8 +1,7 @@
 // JUMEAU-2 (24.12.2026) — la cloche « Aufgabe eskaliert — keine Rückmeldung » dit « Einsatzleitung », pas « einsatzleiter ».
 // Le texte en base reste celui de l'émetteur (écran et serveur écrivent le même caractère) ; seule la lecture est mise au propre.
 import { it, expect } from "vitest";
-import { eskalationKlartext } from "../../modules/notifications/eskalationKlartext.js";
-import { zeileAlsMeldung } from "../../modules/notifications/repository.js";
+import { eskalationKlartext, eskalationZeile } from "../../modules/notifications/eskalationKlartext.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_TYP } from "../../modules/notifications/ereignisse.js";
 import { KOORD_ROLLEN } from "../../modules/koordination/logic.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
@@ -30,9 +29,10 @@ it("rien d'autre ne change : autre type, code inconnu, repli « die zuständige 
   expect(eskalationKlartext(AUFGABE_ESKALATION_TYP, "")).toBe("");
   expect(eskalationKlartext(AUFGABE_ESKALATION_TYP, undefined)).toBe(undefined);
 });
-it("une ligne lue dans la table sort au propre ; les autres lignes sortent comme hier", () => {
-  const z = (typ, text) => ({ id: "x", quelle_id: "q", typ, prioritaet: "wichtig", titel: "T", text, daten: {} });
-  expect(zeileAlsMeldung(z(AUFGABE_ESKALATION_TYP, satz("lnb"))).text).toBe(satz("LN-Management"));
-  expect(zeileAlsMeldung(z("fz_tuev", satz("lnb"))).text).toBe(satz("lnb"));
-  expect(zeileAlsMeldung(z("fz_tuev", null)).text).toBe("");
+it("une cloche de la liste sort au propre, sans toucher l'objet lu ; les autres sortent telles quelles (le même objet)", () => {
+  const e = { id: "q", typ: AUFGABE_ESKALATION_TYP, titel: "T", text: satz("lnb"), gelesen_am: null };
+  const a = eskalationZeile(e);
+  expect(a.text).toBe(satz("LN-Management")); expect(e.text).toBe(satz("lnb")); expect({ ...a, text: e.text }).toEqual(e);
+  const f = { id: "f", typ: "fz_tuev", text: satz("lnb") }, u = { id: "u", typ: AUFGABE_ESKALATION_TYP, text: satz("xyz") };
+  expect(eskalationZeile(f)).toBe(f); expect(eskalationZeile(u)).toBe(u); expect(eskalationZeile(null)).toBe(null);
 });
