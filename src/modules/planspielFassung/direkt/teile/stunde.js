@@ -106,9 +106,10 @@ export const teil = {
     const woche = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag), offenMin = woche && W.bestaetigungsTorLesen()
       ? ohneZusage(W.weekEinsaetze(woche), { stand: (e) => standOhneAbwesende(e, () => W.bestaetigungsStand({ ...e, monday: woche.monday })), zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true }) : null
     const ganz = (o) => o.stunden || 0, ohneJa = (o) => { const k = (/(\d+-\d+)$/.exec(o.id) || [])[1]; return offenMin && offenMin.has(k) ? Math.min(ganz(o), offenMin.get(k) / 60) : ganz(o) }
-    // le constat, personne par personne : les mêmes clés que l'écran Durchführung ; registre pas lu → null, la Schicht garde son état entier
-    const wahrDurch = ((Q.leitstand || {}).wahr || {}).durch || null, DL = woche && wahrDurch ? await import('../../../durchfuehrung/logic.js') : null
-    const tatMin = DL ? getanMinuten(W.weekEinsaetze(woche), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, durch: (e) => { const w = wahrDurch[DL.dwKey(e.weekTag || woche.tag, e.name)], st = ((w && w.schichten && w.schichten[DL.dsKey(e)]) || {}).st; return st === 'durchgefuehrt' ? true : st === 'nicht_durchgefuehrt' ? false : null } }) : null
+    // geleistet, personne par personne, par LA règle de la Lage (schichtWeg, maillon 4) : le constat, sinon l'Ist-Zeit, la présence ou le LN. Registre pas lu → null, la Schicht garde son état entier
+    const wahr = (Q.leitstand || {}).wahr || null, WEGE = woche && wahr && wahr.durch ? await import('../../../zwillingRegler/kettePremium/wahrheit.js') : null
+    const wegQ = WEGE && { durch: wahr.durch, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: Object.keys(Q.leitstand.lnState || {}).length ? Q.leitstand.lnState : null }   // comme leitstand/kette.js
+    const tatMin = WEGE ? getanMinuten(W.weekEinsaetze(woche), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, durch: (e) => ({ ja: true, nein: false })[WEGE.schichtWeg(e, woche.tag, wegQ)[4]] ?? null }) : null
     const getan = (o) => { const x = tatMin && tatMin.get((/(\d+-\d+)$/.exec(o.id) || [])[1]); return x ? { ja: x.ja / 60, nein: x.nein / 60 } : null }
     const M2 = da0('MOTTEIL2'), horizont = (M2 && M2.kommt.ergebnis.horizonte.find((h) => h.key === '7')) || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
     // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
