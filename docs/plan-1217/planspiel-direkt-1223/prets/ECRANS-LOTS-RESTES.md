@@ -7,7 +7,7 @@ Inventaire : profil Chefin à 1440. L'endroit des LN préparés : aussi LN-Manag
 |---|---|---|---|---|
 | LN préparés par projet Büro | Archiv › Postfach › Projekte, 3 clics ; 10 LN « Vorbereitet » | même place, 3 clics ; 2 « Vorbereitet », 8 « Ausgefüllt » | mot changé par b797267b28a (23.12.) ; la place sous « Archiv » date d'avant le 22.12. | **c4/h98-ln-vorbereitet-1224 @ 4fb394e9b20** : onglet « Vorbereitete LN der Projekte » sous « Zu prüfen », 1 clic ; le mot « Vorbereitet » revient ; l'ancien chemin reste |
 | Zu prüfen | là | là | | |
-| Fehlend | jours à venir ouverts dans la liste, avec « Sakra anschreiben » | jours à venir repliés sous « Kommen noch » | S5, 23.12. : un jour pas encore travaillé ne manque pas | non : à décider par COORD4 |
+| Fehlend | jours à venir ouverts dans la liste, avec « Sakra anschreiben » | jours à venir repliés sous « Kommen noch » | S5, 23.12. : un jour pas encore travaillé ne manque pas | rouvert : c4/h110-ln-kommen-offen-1224 @ 69aebacb263 |
 | Abrechnung (RE setzen, Rechnungen, Tankbelege) | là | là ; la Baustelle de la facture est proposée d'elle-même | | |
 | Woche (Präsenz, Vorbereitung, Ausgabe · Rückgabe) | là | là | | |
 | Archiv (8 onglets) | là | là | | |
@@ -27,3 +27,6 @@ Comparaison faite sur les titres, onglets, boutons et colonnes visibles ; pas su
 | Archiv › Postfach › Projekte | « Vorbereitet · zu ergänzen » | « Ausgefüllt · zur Unterschrift » | le même | h110 (« Vorbereitet · zur Unterschrift ») et l'onglet sous « Zu prüfen » |
 Le Postfach est sous « Archiv » depuis 7118fbabdfc (03.12., clé ln:struktur_1203, allumée le 03.12. vers 21:36).
 LN sans lnProjekt : ils n'ont jamais quitté ces deux endroits. Les versions du 14. et du 21.12. ne sont pas comparées en entier. Images : bilder-LOTS-RESTES.
+
+Corrigé le 24.12., 09:40 : trois des quatre LN (Arbeitszeit manquante) étaient restés dans « Pflichtangaben nachtragen » ; seul Marktplatz en était tombé. La carte neuve montre les quatre.
+Lots suivants : 66ae8682fd8 (l'heure de « Bearbeiten » ferme le manque), 90d9dd37c00 (liens « → Wochenplan », étiquettes). Heures payées : 811 tables et clés comparées avant et après la saisie, ni plan, ni Ist, ni Lohn ne changent.
