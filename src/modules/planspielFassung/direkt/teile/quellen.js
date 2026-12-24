@@ -12,6 +12,7 @@ import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
 import { glockeLesen } from '../hilfe/innenLauf.js'
 import { REST, WIRD } from '../oeffnen.js'
+import { zeugeNeu } from '../frisch.js'
 import { davorVon, worteFuer } from '../hilfe/luecke.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
@@ -110,11 +111,13 @@ export const teil = {
     const sicht = sichtDesPasses(K).catch(() => null)   // tombée : rien n'est su, les sources se lisent quand même ; part tout de suite, attendue à la fin : ce que le serveur donne à cette personne
     glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
     // 24.12 (Z1) : à la première ouverture la ville n'attend que ses sources à elle ; les autres sont en route, et le second temps (REST) les prend là, sans rien relire
-    const halb = !!alt && alt.QSTAND.some((x) => x.quelle === 'rest'), rest0 = halb && K.erst !== true && 'quellenRest' in K ? K.quellenRest : null, rest = rest0 && !(rest0.tot || []).length ? rest0 : null; K.quellenRest = null   // une clé est tombée au premier temps : tout se relit, la copie de l'appareil ne revient pas par la lecture en route
+    const halb = !!alt && alt.QSTAND.some((x) => x.quelle === 'rest'), rest0 = halb && K.erst !== true && 'quellenRest' in K ? K.quellenRest : null; K.quellenRest = null
+    // une clé est tombée au premier temps, ou pendant que la suite était en route : tout se relit, la copie de l'appareil ne revient pas par là
+    const heil = () => !rest0.tot.length && !rest0.zeuge.fuer(teil, 0).length, rest = rest0 && heil() && (await rest0.voll.then(heil, () => false)) ? rest0 : null
     if (alt && !halb && geaendert && geaendert.every((y) => y === REST)) return alt
     // le premier temps n'a pas de suite en route (moteur arrêté entre les deux) : tout se lit ; quelque chose a changé pendant qu'elle était en route : ces sources-là sont relues
     const anders = rest && geaendert ? geaendert.filter((y) => y !== REST) : []
-    let gib = null; const frueh = K.erst === true && !alt ? new Promise((ok) => { gib = ok }) : null
+    let gib = null; const frueh = K.erst === true && !alt ? new Promise((ok) => { gib = ok }) : null, zeuge = frueh ? zeugeNeu() : null   // zeuge : ce qui tombe tant que la suite est en route, aussi entre les deux temps
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K, gib)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
     const nur = alt && !halb ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle)))?.filter((n) => !welle || n === 'leitstand') ?? null : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser
@@ -124,7 +127,8 @@ export const teil = {
     const Q = nur ? { ...alt.Q, ...Q1 } : Q1, tot = gefallen()
     // première ouverture : ce qui est lu se montre ; avec une lecture d'avant, le Teil échoue comme hier et la ville garde la sienne ; le second temps appartient encore à la première ouverture
     if (tot.length && (halb || !davorVon(K, 'Q').wert)) { const L = ohneKopie(Q.leitstand, tot); if (L) { Q.leitstand = L; luecke(tot, { worte: worteFuer(tot), seit: null }) } }
-    if (offen) K.quellenRest = { voll: offen, tor, ST, tot }
+    if (zeuge) { if (offen) offen.finally(() => zeuge.halt()).catch(() => {}); else zeuge.halt() }
+    if (offen) K.quellenRest = { voll: offen, tor, ST, tot, zeuge }
     // « Durchgeführt » se compte dans toute l'app par un état que seul l'écran de la Durchführung pose : sans lui, une maison dirait 0 au lieu de 3 (K9)
     const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
     if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
