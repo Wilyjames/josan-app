@@ -3,7 +3,7 @@
 //  compris), une demande libre au Teamleiter (Handschuhe, Arbeitskleidung). Toujours pour SOI. `lesen` n'écrit rien ; portes : ma2Tueren.js.
 //  Un Vorschuss et un message envoyés ne se reprennent pas : la carte le dit avant le « Ja ».
 // ============================================================
-import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../unterwegs.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../unterwegs.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
 const ohneProfil = { halt: "Dein Profil ist gerade nicht gelesen. Es wird nichts gesendet." };
@@ -15,7 +15,7 @@ const grundIm = (s) => nachPunkt(s) || txt((/\b(?:weil|wegen|denn)\b.*$/iu.exec(
 // ---- 1. Vorschuss -------------------------------------------------------------------------
 async function vorschussLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const m = /(\d{1,3}(?:\.\d{3})+|\d{1,5})(?:,(\d{1,2}))?\s*(?:€|euro|eur)(?![a-zäöü])/iu.exec(o.satz) || /\bvorschuss\s+(?:von|über)\s+(\d{1,5})(?:,(\d{1,2}))?\b/iu.exec(o.satz);
-  const betrag = m ? Number(`${m[1].replace(/\./g, "")}.${m[2] || "0"}`) : null, grund = grundIm(o.satz.replace(m ? m[0] : "", " ")); const zeilen = [["Antrag", "Vorschuss"], ["Betrag", betrag ? `${betrag.toFixed(2).replace(".", ",")} €` : "fehlt"], ...(grund ? [["Grund", grund]] : [])];
+  const betrag = m ? Number(`${m[1].replace(/\./g, "")}.${m[2] || "0"}`) : null, grund = grundIm(o.satz.replace(m ? m[0] : "", " ")); const zeilen = [["Antrag", "Vorschuss"], ["Betrag", betrag ? euro(betrag) : "fehlt"], ...(grund ? [["Grund", grund]] : [])];
   if (!betrag) return { halt: "Wie viel brauchst du? Zum Beispiel: Ich brauche einen Vorschuss von 200 Euro", zeilen };
   return { zeilen, offen: ["Ein gesendeter Vorschuss-Antrag lässt sich hier nicht zurückholen."], schritt: { porte: MA2_TUER.VORSCHUSS, args: { betrag, grund, ruf: rufNeu() }, text: "Den Antrag senden; Verwaltung und Lohn entscheiden" } };
 }
