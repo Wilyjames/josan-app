@@ -50,3 +50,13 @@ describe("MA-DESIGN-2b · avatars de Plan en sombre ≥ 4,5:1", () => {
     expect(kontrast(dunkelFond(m2)[4], INITIALE)).toBeLessThan(4.5);
   });
 });
+
+describe("avatars de Plan en clair (24.12) : l'initiale blanche sur la couleur foncée par l'ombre intérieure", () => {
+  const TINTE = /--tinte:(#[0-9A-Fa-f]{6})/.exec(readFileSync(new URL("../../../styles/ma-app-tokens.js", import.meta.url), "utf8"))[1];
+  const misch = (a, b, teil) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - teil) + parseInt(b.slice(i, i + 2), 16) * teil).toString(16).padStart(2, "0")).join("");
+  it("le violet : 4,5 au moins ; avec l'ancienne ombre de 25 % il restait dessous", () => {
+    const teil = +/\.mx-av\.mx-q-av1\{box-shadow:[^}]*var\(--tinte\) (\d+)%/.exec(MQ2_CSS)[1] / 100;
+    expect(kontrast(misch(C.teamMa16, TINTE, teil), "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast(misch(C.teamMa16, TINTE, 0.25), "#ffffff")).toBeLessThan(4.5);
+  });
+});

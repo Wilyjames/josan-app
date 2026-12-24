@@ -49,10 +49,10 @@ describe("② réserve CTRL : une clé servie par la copie de l'appareil est rel
   it("④ les chemins de la copie de l'appareil posent bien ce compteur (sources)", () => {
     const st = lies("../../lib/storage.js");
     // sGet : la chute réseau est signalée (leseFehlerMelden) AVANT que le miroir / MEM ne soit servi
-    const i = st.indexOf("leseFehlerMelden(key,e);leseOhneVersion.add(key)");
+    const i = st.indexOf("leseFehlerMelden(key,e,kopieDa(key));leseOhneVersion.add(key)");
     expect(i).toBeGreaterThan(0);
     expect(st.indexOf("if(MEM[key]!=null)", i)).toBeGreaterThan(i);
-    expect(lies("../../lib/leseFehler.js")).toMatch(/export function leseFehlerMelden\(key, e\) \{\n[^\n]*\n[^\n]*\n\s*lesungGefallenMerken\(\);/);
+    expect(lies("../../lib/leseFehler.js")).toMatch(/export function leseFehlerMelden\(key, e, kopie = false\) \{\n[^\n]*\n[^\n]*\n\s*lesungGefallenMerken\(\);/);
     expect(lies("../../data/repositories/planung.js")).toMatch(/function planAusGeraetMelden\(tag\) \{ lesungGefallenMerken\(\);/);
     expect(lies("../../lib/sitzung-tot.js")).toMatch(/\n\s*lesungGefallenMerken\(\);/);
     // versionsTout lit ce compteur par défaut

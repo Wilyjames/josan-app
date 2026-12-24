@@ -106,11 +106,11 @@ describe("④ prévoir, détecter", () => {
     const lv = lvBisEnde({ meldungen: [{ id: "lv:p1:l1:chefin", titel: "P1 · Los 1" }, { id: "lv:p1:l1:projektmanager", titel: "P1 · Los 1" }, { id: "lv:p2:l3:chefin", titel: "P2 · Los 3" }] });
     expect(lv.alarme.map((a) => a.titel)).toEqual(["P1 · Los 1", "P2 · Los 3"]);
   });
-  it("détecter : rien sans historique suffisant ; un écart net sinon", async () => {
+  it("détecter : dès le premier point (ordre du 24.12), avec leur nombre ; rien sans aucun point ; un écart net sinon", async () => {
     const { ungewoehnlich, ZU_WENIG_VERLAUF } = await import("../vorausblick.js");
     const p = (w, i) => ({ titel: `KW ${i}`, wert: w, gemessen: true });
-    expect(ungewoehnlich([10, 11, 12].map(p))).toMatchObject({ stand: ZU_WENIG_VERLAUF, ausreisser: [] });
-    expect(ungewoehnlich([10, 11, 12, null, "x"].map(p)).stand).toBe(ZU_WENIG_VERLAUF);
+    expect(ungewoehnlich([10, 11, 12].map(p))).toMatchObject({ stand: "gemessen", punkte: 3, ausreisser: [] });
+    expect(ungewoehnlich([null, "x"].map(p).map((x) => ({ ...x, gemessen: false }))).stand).toBe(ZU_WENIG_VERLAUF);
     const g = ungewoehnlich([10, 11, 12, 10, 11, 12, 60].map(p));
     expect(g.stand).toBe("gemessen");
     expect(g.ausreisser.map((a) => a.titel)).toEqual(["KW 6"]);

@@ -1,0 +1,58 @@
+// JOSAN · Zwanzig weitere Fragen für die PROJEKTE (S1-FRAGEN, 24.12.2026). Welche Schicht zu welchem Projekt gehört, sagt die Regel des Moduls (gehoertZuProjekt) ; Soll und Ist die Rechnung von pro-f3. PUR.
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, istOrt, datum, tagWort, plusTage, tagVon, spanne, txt, liste, einmal } from "../werkzeug.js";
+import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
+import { weekEinsaetze } from "../../../../woche.js";
+import { isoDay, dayDate } from "../../../../dates.js";
+import { tagGeplant } from "../../../../tagMarken.js";
+import { istStorniert } from "../../../../istStorniert.js";
+import { projektName, lebend, wasGefragt, projektPasst, sollIst, sollSatz } from "./projekte.js";
+
+const PRO = { view: "projekte" }, PLAN = { view: "plan" };
+const am = (p, feld) => txt(p.zeitraum && p.zeitraum[feld]).slice(0, 10);
+
+export const MEHR_PROJEKTE = {
+  "pro-f11": {
+    titel: "Überblick der Projekte", quelle: "Projekte (Zeitraum, Soll-Stunden) und Wochenplan (geleistete Stunden)", ansicht: "projekte", braucht: ["projekteListe", "plan"],
+    leser(x) {
+      const P = lebend(x.q.projekteListe.projekte), t = txt(x.f.text); if (!P.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
+      if (/^neu\b/.test(t)) {
+        const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -30), bis: x.heute, wort: "In den letzten 30 Tagen" }, l = P.filter((p) => { const d = tagVon(p.angelegt); return d && d >= z.von && d <= z.bis; }).sort((a, b) => txt(b.angelegt).localeCompare(txt(a.angelegt))), ohne = P.filter((p) => !tagVon(p.angelegt)).length;
+        if (ohne === P.length) return { gemessen: false, kopf: "Neue Projekte: nicht gelesen.", zeilen: [], ziel: PRO, grenze: "Bei keinem Projekt steht, wann es angelegt wurde. Das ist keine Null." };
+        return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Projekt ist", "Projekte sind") : "Kein Projekt ist"} neu angelegt.`, l.map((p) => ({ text: `${projektName(p)}, angelegt am ${datum(tagVon(p.angelegt))}${txt(p.kunde) ? `, Kunde: ${txt(p.kunde)}` : ""}`, ziel: PRO })), { ziel: PRO, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} steht nicht, wann es angelegt wurde.` } : {}) });
+      }
+      const l = P.map((p) => ({ p, h: sollIst(x, p), von: am(p, "von"), bis: am(p, "bis") })), ueber = l.filter((k) => k.h.ueber), vorbei = l.filter((k) => k.bis && k.bis < x.heute), laeuft = l.filter((k) => k.von && k.von <= x.heute && (!k.bis || k.bis >= x.heute)), kommt = l.filter((k) => k.von > x.heute), ohne = l.length - vorbei.length - laeuft.length - kommt.length;
+      if (/^verzug\b/.test(t)) {
+        const V = [...new Set([...vorbei, ...ueber])];
+        return satz(V.length ? `${zahlWort(V.length, "Projekt ist", "Projekte sind")} auffällig: ${[vorbei.length ? `bei ${vorbei.length} ist das Ende vorbei` : "", ueber.length ? `bei ${ueber.length} sind mehr Stunden geleistet als geplant` : ""].filter(Boolean).join(", ")}.` : "Kein Projekt ist über seinem Ende oder über dem Soll.",
+          V.map((k) => ({ text: k.bis && k.bis < x.heute ? `${projektName(k.p)}: Ende war am ${datum(k.bis)}` : sollSatz(k.p, k.h), ziel: PRO })), { ziel: PRO, grenze: "Ob die Arbeit wirklich fertig ist, trägt niemand im Projekt ein. Ich sehe nur Ende und Stunden." });
+      }
+      return satz(`${[laeuft.length ? zahlWort(laeuft.length, "Projekt läuft", "Projekte laufen") : "Kein Projekt läuft gerade", kommt.length ? zahlWort(kommt.length, "beginnt später", "beginnen später") : "", vorbei.length ? `bei ${vorbei.length} ist das Ende vorbei` : ""].filter(Boolean).join(", ")}. ${ueber.length ? `${ueber.length} über dem Soll.` : "Keines liegt über dem Soll."}`,
+        [...vorbei, ...laeuft, ...kommt].map((k) => ({ text: `${projektName(k.p)}: ${k.bis && k.bis < x.heute ? `Ende war am ${datum(k.bis)}` : k.von > x.heute ? `beginnt am ${datum(k.von)}` : k.bis ? `läuft bis ${datum(k.bis)}` : `läuft seit ${datum(k.von)}`}${k.h.ueber ? ", über dem Soll" : ""}`, ziel: PRO })), { ziel: PRO, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} ist kein Beginn eingetragen.` } : {}) });
+    },
+  },
+  "pro-f12": {
+    titel: "Leute auf dem Projekt", quelle: "Wochenplan und Projekte (Projekt-Nr. und A-Nummer)", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe", "plan"],
+    leser(x) {
+      const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle; if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
+      if (!P.length) return satz(`${wasGefragt(x)} gehört zu keinem Projekt.`, [], { ziel: PRO });
+      const z = zeitraum(x.f), S = schichtenIn(x, z).filter((e) => txt(e.name)), leute = (p) => { const m = new Map(); for (const e of S) if (gehoertZuProjekt(p, e)) m.set(e.name, (m.get(e.name) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+      if (P.length === 1) { const l = leute(P[0]); return satz(`${projektName(P[0])}, ${z.wort}: ${l.length ? `${zahlWort(l.length, "Person ist", "Personen sind")} eingeplant` : "Niemand ist eingeplant"}.`, l.map(([n, k]) => ({ text: `${n}: ${zahlWort(k, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 20 }); }
+      const l = P.map((p) => ({ p, l: leute(p) })).sort((a, b) => b.l.length - a.l.length);
+      if (!l[0].l.length) return satz(`${z.wort}: Auf keinem Projekt ist jemand eingeplant.`, [], { ziel: PLAN });
+      return satz(`${z.wort}: Auf ${l.filter((k) => k.l.length).length} von ${zahlWort(l.length, "Projekt", "Projekten")} sind Leute eingeplant.`, l.map((k) => ({ text: `${projektName(k.p)}: ${k.l.length ? k.l.map((n) => n[0]).join(", ") : "niemand"}`, ziel: PRO })), { ziel: PRO, max: 20, grenze: "Nenne ein Projekt für die Einzelheiten." });
+    },
+  },
+  "pro-f13": {   // die Felder « Betra » und « SiPla » am Tag der Baustelle (Zusatz im Wochenplan) ; die Sperrungen stehen im Sicherungsplan, den Josan hier nicht liest
+    titel: "Betra und SiPla im Plan", quelle: "Wochenplan (Angaben am Tag der Baustelle)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      if (/^sperr\b/.test(txt(x.f.text))) return { gemessen: false, kopf: "Sperrpausen: nicht gelesen.", zeilen: [], ziel: PLAN, grenze: "Sie stehen in der Betra des Sicherungsplans, in der Projektierung. Das ist keine Null." };
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 28), wort: `Ab heute bis ${datum(plusTage(x.heute, 28))}` }, T = [];
+      for (const w of wochenIn(x, z)) { const da = new Set(weekEinsaetze(w).map((e) => txt(e.baustelle))); for (const b of liste(w.blocks)) liste(b.days).forEach((D, i) => { const ort = txt(liste(b.titles)[i] || (b.titles || [])[i]), iso = isoDay(dayDate(w.monday, i)); if (ort && da.has(ort) && iso >= z.von && iso <= z.bis && tagGeplant(D) && !istStorniert(D.status) && istOrt(x, ort)) T.push({ ort, iso, betra: txt(D.z && D.z.betra), sipla: txt(D.z && D.z.sipla) }); }); }
+      const orte = einmal(T.map((t) => t.ort)), wo = x.f.baustelle ? ` für ${x.f.baustelle}` : "", ohne = orte.filter((o) => !T.some((t) => t.ort === o && t.betra)), G = einmal(T.filter((t) => t.betra).map((t) => `${t.ort}|${t.betra}|${t.sipla}`)).map((k) => { const [ort, betra, sipla] = k.split("|"), d = T.filter((t) => t.ort === ort && t.betra === betra).map((t) => t.iso).sort(); return { ort, betra, sipla, von: d[0], bis: d[d.length - 1] }; });
+      const grenze = "Gelesen sind die Felder im Wochenplan. Was im Sicherungsplan der Projektierung liegt, lese ich hier nicht.";
+      if (!T.length) return satz(`${z.wort}: Es ist keine Schicht${wo} geplant.`, [], { ziel: PLAN });
+      if (!G.length) return satz(`${z.wort}: ${wo ? `Für ${x.f.baustelle}` : "Bei keiner Baustelle"} ist ${wo ? "keine" : "eine"} Betra im Wochenplan eingetragen.`, [], { ziel: PLAN, grenze });
+      return satz(`${z.wort}: Bei ${G.length === 1 ? `1 Baustelle steht eine Betra` : `${einmal(G.map((g) => g.ort)).length} Baustellen steht eine Betra`} im Wochenplan${ohne.length ? `, bei ${ohne.length} fehlt sie` : ""}.`, [...G.map((g) => ({ text: `${g.ort}, ${g.von === g.bis ? tagWort(g.von) : spanne(g.von, g.bis)}: ${g.betra}${g.sipla ? `, SiPla: ${g.sipla}` : ""}`, ziel: PLAN })), ...ohne.map((o) => ({ text: `${o}: keine Betra eingetragen`, ziel: PLAN }))], { ziel: PLAN, max: 20, grenze });
+    },
+  },
+};

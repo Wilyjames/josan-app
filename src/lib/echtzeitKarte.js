@@ -8,7 +8,7 @@
 /** Clés exactes → queryKeys (racines) de leurs lecteurs. */
 export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
-  "app:berichtleser": [["koordination"],["nichtkonformitaeten"],["tagesbericht"]],
+  "app:berichtleser": [["koordination"],["tagesbericht"]],
   "app:stammdaten": [["abschluss"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "app:uk-bedarf:geo-extern": [["unterkunft"]],
   "backup:excel-import:latest": [["projekte"]],
