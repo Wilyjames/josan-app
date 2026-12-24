@@ -11,7 +11,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { austrittsDatum } from "../../lib/stammdaten.js";
 import { freigabeVorabSperre, lohnMonatZuText } from "./freigabeVorab.js";
-import { lohnGruppeMaIdAn, lohnGruppeResolver, fichenMitNamen, lohnStammZeile, lohnZeileSchluessel, lohnZeileFreigabeId } from "./lohnGruppeMaId.js";
+import { lohnGruppeMaIdAn, lohnGruppeResolver, fichenMitNamen, lohnStammZeile, lohnZeileSchluessel, lohnZeileFreigabeId, trenntVonAusgetretenen } from "./lohnGruppeMaId.js";
 
 const ohneFiche = (sd, A) => String(lohnZeileSchluessel(sd, A))[0] === "?";
 
@@ -66,7 +66,7 @@ export function lohnVerlaufSicht({ sd, einsaetze, wahl } = {}) {
   const name = (wahl && wahl.name) || "";
   const heute = { sd, einsaetze, ma: maByName(sd, name), fiche: null, name };
   if (!sd || !wahl || !wahl.maId || !lohnGruppeMaIdAn()) return heute;
-  if (fichenMitNamen(sd, name).length <= 1) return heute;
+  if (fichenMitNamen(sd, name).length <= 1) { const trennt = trenntVonAusgetretenen(sd, heute.ma); return trennt ? { ...heute, trennt, einsaetze: (einsaetze || []).filter((e) => !e || !gleicherName(e.name, name) || trennt(e)) } : heute; }   // MA-2 24.12 : eine Ausgetretene mit gleichem Namen
   const id = clean(wahl.maId);
   const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.id) === id);
   const G = lohnGruppeResolver(sd);
@@ -87,6 +87,7 @@ export function lohnVerlaufSicht({ sd, einsaetze, wahl } = {}) {
  *  maId, à personne (jamais devinée). */
 export function lohnVerlaufTrifft(sicht, rec, feld = "name") {
   const name = (sicht && sicht.name) || "";
-  if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name);
-  return !!rec && clean(rec.maId) === sicht.fiche;
+  const maId = clean(rec && (rec.maId || rec.mitarbeiterId));   // MA-2 24.12 : der Vorschuss nennt seine Person `mitarbeiterId`
+  if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name) && !(sicht && sicht.trennt && !sicht.trennt({ maId }));
+  return !!rec && maId === sicht.fiche;
 }
