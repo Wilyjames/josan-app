@@ -151,3 +151,48 @@ it("plan-a11 : une ligne changée depuis ne bouge pas ; un retour déjà fait ne
 it("plan-a11 : la phrase du catalogue ; dans une conversation, le Rückgängig de l'écran la prend d'abord", async () => {
   letzteVergessen(); expect(willZurueck(satzVon("plan-a11"))).toBe(true); expect((await karte(satzVon("plan-a11"))).buero.id).toBe("pl_letztes"); expect(await karte("Was war der letzte Vorschlag im Plan?")).toBeNull();
 });
+
+// ---- unt-a4 : les cas sans jugement ----------------------------------------------------------
+const todos = () => ((MEM["state:koordination"] || {}).todos || []); const E = { drole: "einsatzleiter", person: { name: "Emil Einsatz" } };
+const ohneOrt = () => { const w = structuredClone(WELT); w.data.weeks[0].blocks[0].pers[1].perDay[1] = zelle("Stefan Muster", "m3"); w.data.stammdaten.baustellenAdr = {}; return w; };
+it("unt-a4 : les cas sont nommés avec ce qui manque, sans adresse ; après le oui, une tâche à qui tient la donnée ; le retour les retire", async () => {
+  HAEUSER(); const welt = ohneOrt(); const b = await karte(satzVon("unt-a4"), { welt }); expect(b.buero.id).toBe("uk_pruefen"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Nicht beurteilbar")).toBe("2 Fälle"); expect(zeile(b, "Stefan Muster")).toContain("Startadresse der Person, Adresse der Baustelle"); expect(zeile(b, "Max Muster")).toContain("Adresse der Baustelle");
+  expect(JSON.stringify(b)).not.toContain("Musterweg"); expect(b.auftrag.schritte.map((s) => [s.porte, s.args.an])).toEqual([["aufgabeAnlegen", "verwaltung"], ["aufgabeAnlegen", "einsatzleiter"]]); expect(todos()).toHaveLength(0);
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); await ja(b); expect(todos().map((t) => [t.besitzerRolle, t.titel, t.deadline])).toEqual([["verwaltung", "Startadresse ergänzen: Stefan Muster", T(3)], ["einsatzleiter", "Adresse der Baustelle ergänzen: Hanau", T(3)]]);
+  expect(grund(await karte(satzVon("unt-a4"), { welt }))).toContain("Schon aufgegeben"); expect((await zurueck(lauf)).ok).toBe(true); expect(todos().filter((t) => !["verworfen", "storniert"].includes(t.status))).toHaveLength(0);
+});
+it("unt-a4 : une personne, un terme ; ce que la personne tient elle-même ; rien à demander ; lecture tombée ; sans droit ; une question", async () => {
+  HAEUSER(); const welt = ohneOrt(); const b = await karte(`Prüfe die nicht beurteilbaren Fälle für Stefan Muster bis ${de(T(5))}`, { welt }); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Nicht beurteilbar")).toBe("1 Fall"); expect(b.auftrag.schritte[0].args.bis).toBe(T(5));
+  const e = await karte("Kläre die Fälle in der Unterkunft, die nicht beurteilbar sind", { welt, kontext: E }); expect(e.auftrag.schritte.map((s) => s.args.an)).toEqual(["verwaltung"]); expect(wort(e)).toContain("Das machst du selbst: Adresse der Baustelle");
+  expect((await karte(satzVon("unt-a4"))).auftrag.schritte.map((s) => [s.args.an, s.args.titel])).toEqual([["einsatzleiter", "Entfernung berechnen: Max Muster nach Hanau · Erika Beispiel nach Hanau"]]);
+  const leer = structuredClone(WELT); leer.data.weeks = []; expect(grund(await karte(satzVon("unt-a4"), { welt: leer }))).toContain("keinen Fall"); expect(grund(await karte(satzVon("unt-a4"), { welt, lesen: { pruefungQuellen: async () => null } }))).toContain("Nicht gelesen"); expect(grund(await karte(satzVon("unt-a4"), { welt, lesen: { todos: async () => null } }))).toContain("Nicht gelesen: Aufgaben");
+  expect(grund(await karte(satzVon("unt-a4"), { welt, kontext: L }))).toContain("nicht zu deinem Bereich"); expect(((await karte("Welche Fälle sind nicht beurteilbar?", { welt })) || {}).buero).toBeUndefined(); expect(todos()).toHaveLength(0);
+});
+
+// ---- fz-a5 : la Meldung pour l'assurance -------------------------------------------------------
+const GEST = T(-1); const PARK = (ereignisse = [], versicherungen = [{ id: "v1", fahrzeugId: "f1", versicherungsnummer: "VN-4711", von: T(-200), bis: "", status: "aktiv" }]) => { MEM["state:fuhrpark"] = { fahrzeuge: [{ id: "f1", kennzeichen: "B-AB 123", name: "Caddy", status: "verfuegbar" }], ereignisse, versicherungen, zuordnungen: [], kfzKosten: [], dokumente: [], protokolle: [] }; };
+const park = () => MEM["state:fuhrpark"]; const UNFALL = { id: "e1", fahrzeugId: "f1", typ: "unfall", datum: GEST, beschreibung: "Stoßstange hinten beschädigt", ort: "Hanau", kosten: 0 };
+it("fz-a5 : l'Ereignis inscrit devient une Meldung en PDF dans les Dokumente du véhicule ; rien ne sort ; un double oui n'en fait qu'une ; le retour retire tout", async () => {
+  PARK([UNFALL]); const leer = await karte(satzVon("fz-a5")); expect(leer.buero.id).toBe("vs_meldung"); expect(grund(leer)).toContain("Für welches Fahrzeug"); expect(zeile(leer, "Eingetragen")).toContain("B-AB 123, Unfall");
+  const b = await karte("Bereite die Meldung an die Versicherung für B-AB 123 vor"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Versicherungsnummer")).toBe("VN-4711"); expect(wort(b)).toContain("sendet nichts an die Versicherung"); expect(park().dokumente).toHaveLength(0);
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); const [d] = park().dokumente; expect(d).toMatchObject({ fahrzeugId: "f1", art: "sonstiges", titel: `Meldung an die Versicherung: B-AB 123, Unfall am ${de(GEST)}` }); expect(MEM[`file:${d.dateiId}`].data).toMatch(/^data:application\/pdf;base64,JVBER/u); expect(rpcs.filter(([n]) => /mail|send/u.test(n))).toEqual([]);
+  const noch = await ja(b); expect(noch.ok).toBe(true); expect(park().dokumente).toHaveLength(1); expect((await zurueck(noch)).ok).toBe(false); expect(grund(await karte("Erstelle die Versicherungsmeldung für B-AB 123"))).toContain("schon vorbereitet");
+  expect((await zurueck(lauf)).ok).toBe(true); expect(park().dokumente).toHaveLength(0); expect(MEM[`file:${d.dateiId}`] || null).toBeNull(); expect(park().ereignisse).toHaveLength(1);
+});
+it("fz-a5 : un Ereignis dit dans la phrase est d'abord inscrit ; le retour l'enlève, sauf si quelqu'un l'a complété", async () => {
+  PARK(); const satz = `Bereite die Meldung an die Versicherung für B-AB 123 vor, Unfall am ${de(GEST)}: Spiegel links abgerissen`; const b = await karte(satz); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Ereignis")).toContain("wird neu eingetragen"); const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); await ja(b);
+  expect(park().ereignisse).toHaveLength(1); expect(park().ereignisse[0]).toMatchObject({ typ: "unfall", datum: GEST, beschreibung: "Spiegel links abgerissen" }); expect((await zurueck(lauf)).ok).toBe(true); expect(park().ereignisse).toHaveLength(0); expect(park().dokumente).toHaveLength(0);
+  PARK(); const l2 = await ja(await karte(satz)); park().ereignisse[0].kosten = 500; const r = await zurueck(l2); expect(r.ok).toBe(false); expect(bericht(r)).toContain("Ereignis bleibt"); expect(park().ereignisse).toHaveLength(1);
+});
+it("fz-a5 : ce qui manque est dit ; état changé, lecture tombée, sans droit, une question", async () => {
+  const satz = "Schreib die Schadenmeldung für B-AB 123"; PARK(); expect(grund(await karte(satz))).toContain("wann es war und was passiert ist"); PARK([UNFALL], []); expect(grund(await karte(satz))).toContain("keine Versicherung eingetragen"); PARK([UNFALL]); expect(grund(await karte("Bereite die Meldung an die Versicherung für B-XX 999 vor"))).toContain("gibt es im Fuhrpark nicht");
+  PARK([UNFALL, { ...UNFALL, id: "e2", datum: T(-3) }]); expect(grund(await karte(satz))).toContain("Mehrere Ereignisse"); expect((await karte(`Bereite die Versicherungsmeldung für B-AB 123 vom ${de(T(-3))} vor`)).blockiert).toBe(false);
+  PARK([UNFALL]); const b = await karte(satz); expect(b.blockiert, grund(b)).toBe(false); park().ereignisse[0].beschreibung = "Ganz anders"; const zu = await ja(b); expect(zu.ok).toBe(false); expect(bericht(zu)).toContain("inzwischen geändert"); expect(park().dokumente).toHaveLength(0);
+  expect(grund(await karte(satz, { lesen: { meldungFuhrpark: async () => null } }))).toContain("nicht gelesen"); for (const k of [L, E, { drole: "verwaltung", person: { name: "Vera Verwaltung" } }]) expect(grund(await karte(satz, { kontext: k })), k.drole).toContain("nicht zu deinem Bereich"); expect(((await karte("Welche Meldung ging an die Versicherung?")) || {}).buero).toBeUndefined();
+});
+
+it("les phrases du catalogue tombent dans ce groupe seulement pour ses neuf ordres ; les questions, jamais", () => {
+  const MEINE = { "unt-a1": "uk_buchen", "unt-a2": "uk_auszug", "unt-a4": "uk_pruefen", "fg-a1": "fg_autos", "fg-a4": "fg_pruefen", "fz-a4": "fg_woche", "fz-a5": "vs_meldung", "plan-a11": "pl_letztes", "plan-a3": "pl_schicht" }; const ids = new Set(Object.values(MEINE)); const da = {};
+  for (const e of SMART_KATALOG) { const b = bueroBefehl(e.satz, { welt: WELT, kontext: M, jetzt: JETZT }); const id = b && b.buero && b.buero.id; if (ids.has(id)) da[e.id] = id; } expect(da).toEqual(MEINE);
+  delete KARTE["josan:zwilling_eins_1223"]; for (const id of Object.keys(MEINE)) expect(bueroBefehl(satzVon(id), { welt: WELT, kontext: M, jetzt: JETZT })).toBeNull();
+});
