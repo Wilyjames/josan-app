@@ -1275,7 +1275,7 @@ export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = 
     if (s && s.mitarbeiterId === (ma && ma.id)) span(s.von, s.bis);
   }
   for (const f of [...(feiertage || []), ...(nwSchalter(NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER) ? [...new Set([...monate].map((k) => +String(k).slice(0, 4)).filter(Boolean))].flatMap((y) => feiertageFuerJahr(feiertage, y, sd)) : [])]) span(String(f || ""), String(f || ""));   // N2 (c-lohn1) : les fériés CALCULÉS des années du Verlauf (la liste de la maison s'arrête à 2026, comme l.1220)
-  const out = [];
+  const out = []; if (nwSchalter(NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER)) { /* Z4 1224 (Jahreswechsel) : wer 2027 keinen Antrag hat, verlor hier jeden Feiertag des neuen Jahres (der Lohn-Monat zahlte ihn) — auch die Jahre seiner Schichten und das laufende, bis zum heutigen Monat */ const heute = berlinTag(new Date()).slice(0, 7), jahre = new Set((einsaetze || []).filter((e) => e && e.date && gleicherName(e.name, ma && ma.name)).map((e) => +isoDay(new Date(e.date)).slice(0, 4))); if (ma && ma.aktiv !== false) jahre.add(+heute.slice(0, 4)); for (const y of jahre) if (y) for (const f of feiertageFuerJahr(feiertage, y, sd)) if (String(f).slice(0, 7) <= heute) span(String(f), String(f)); }
   for (const monat of [...monate].sort()) {
     out.push(...kategorienAusDaten({ monat, ma, antraege, schulungen, buero,
       stundenProTag, feiertage, einsaetze, sd, ist, befund }));

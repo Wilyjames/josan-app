@@ -15,7 +15,7 @@ import { aufFrischEreignis } from "../../../lib/frische.js";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { seitLesen, seitNeu } from "../../../lib/nurNeues1224.js";
 import { kontoAktuell } from "../../../lib/storage.js"; import { geraetTeile } from "../../../lib/geraetTeile1224.js";
 import { AUS_SCHALTER, buendelNeu } from "../../planspielFassung/direkt/arbeiter/buendel.js";
-import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
+import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, buendelWege, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
 export const OEFFNEN_MS = 20000;
 /** So lange wartet beim Öffnen eine kleine Lesung auf die nächsten (die Seite ruft sie im Abstand von 10 bis 20 ms). */
@@ -87,6 +87,8 @@ const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.s
 export const BUENDEL_MS = 4000;
 const WOCHEN_LISTE = "~wochenliste", WOCHEN = "~wochen", KV_WOCHE = "plan:week:";
 const istWochenListe = (url) => /\/rest\/v1\/plan_wochen\?/.test(url) && (() => { try { return [...new URL(url, "http://x").searchParams].map((x) => x.join("=")).sort().join("&") === "deleted_at=is.null&kopf=not.is.null&order=monday.asc&select=tag,monday"; } catch { return false; } })();
+/** Z1 24.12 (20261224010900) : « gleich » : die alte Kopie dieser Woche sagt dasselbe wie der Plan und reist nicht mit ; hier entsteht ihre Zeile wieder aus ihm. Eine verschiedene kommt ganz (und ist am Server vermerkt). null : passt nicht zusammen, jeder liest selbst. */
+export const kopienVoll = (plan, kv) => { const l = []; for (const z of Array.isArray(kv) ? kv : []) { if (!z || z.gleich !== true) { l.push(z); continue; } const w = plan && plan[z.key.slice(KV_WOCHE.length)]; if (!w || !w.woche) return null; l.push({ key: z.key, value: JSON.stringify(w.woche), version: z.version, updated_at: z.updated_at }); } return l; };
 const zeilenKarte = (keys, d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) if (z) w.set(z.key, z); return w; };
 
 /** Der Wortlaut einer Lesung ohne eigene Tür, oder null : keine Lesung. */
@@ -113,18 +115,24 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       e.fertig = { m }; return m; } catch { weg(); return null; } }, () => { weg(); return null; });
     z.netz++; return antwortAus(await p);
   }
-  /** Die eine Anfrage : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
+  /** Die Öffnung, auf drei Wegen gleichzeitig : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
   async function buendel(u, o, wer) {
     // das Tor hat sie vielleicht schon losgeschickt, während der Code der App noch kam
-    const vor = vorabNehmen(jetzt()); let rufe = vor && vor.rufe; if (!vor) { try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } }
-    const seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length), roh = vor ? vor.p : Promise.resolve(echt(u, o)).then(async (r) => ({ text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }));
+    const vor = vorabNehmen(jetzt()), seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length); let wege = vor && vor.wege;
+    if (!vor) { let rufe; try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } if (!Array.isArray(rufe)) return echt(u, o);
+      wege = buendelWege(rufe).map((l) => ({ rufe: l, p: Promise.resolve(echt(u, { ...o, body: JSON.stringify({ p_rufe: l }) })).then(async (r) => ({ text: await r.text(), status: r.status })) })); }
+    for (const w of wege) weg1(w, o, wer, seit, basis);
+    return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
+  }
+  /** Ein Weg der Öffnung : seine Teile liegen bereit, sobald ER da ist ; die anderen halten ihn nicht auf. */
+  function weg1({ rufe, p: roh }, o, wer, seit, basis) {
     z.netz++; let uhr; const zuLang = new Promise((r) => { uhr = setTimeout(r, BUENDEL_MS, null); });
     const teile = Promise.race([roh.then((a) => { const j = a.daten !== undefined ? a.daten : a.status === 200 ? JSON.parse(a.text) : null; return Array.isArray(j) && j.length === rufe.length ? j : null; }, () => null), zuLang]).catch(() => null).finally(() => clearTimeout(uhr));
     rufe.forEach((r, i) => {
       const teil = teile.then((l) => (l && l[i] && l[i].ok === true ? l[i] : null)), namen = [], e = { seit, p: null }, leg = (n, x = e) => { if (!merk.has(n)) { merk.set(n, x); namen.push(n); } };
       if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f === "kv_zeilen_neu_lesen" ? "zeilen" : r.f; e.p = teil.then((x) => (x && Array.isArray(x.ohne) && x.ohne.forEach((k) => { const n = name(wer, art, k); if (merk.get(n) === e) merk.delete(n); }), !x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
       else if (r.f === "wochen") {
-        e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan, kv } = x.d, fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
+        e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan } = x.d, kv = kopienVoll(plan, x.d.kv); if (!kv) return null; const fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
           const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); return true; });
         leg(name(wer, WOCHEN, ""));
       } else {
@@ -135,8 +143,6 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       e.p.then((x) => { if (x && r.k) e.fertig = { m: x }; else if (x && r.f !== "wochen" && r.f !== "plan_wochen") e.fertig = { a: x };   // fertig : darf dem Worker geliehen werden
         if (!x) for (const n of namen) if (merk.get(n) === e) merk.delete(n); });
     });
-    if (vor) return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
-    return antwortAus(await roh);
   }
   async function antworten(u, o, t, wer) {
     const w = merk.get(name(wer, WOCHEN, "")), eine = t.art === "plan_wochen_lesen" || (t.art === "app_state" && t.keys.some((k) => k.startsWith(KV_WOCHE)));

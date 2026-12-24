@@ -35,6 +35,7 @@ import { execFileSync } from "node:child_process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css, C } from "../../../styles.js";
+import { zitateLesen } from "./_zitate.js";
 import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const BASIS = "50274fbde6";   // la veille du lot M9 (30.11) — le rendu ⑥ et hintFehlerPaie.js se jugent toujours contre elle
@@ -71,14 +72,14 @@ const ABW = "src/modules/abwesenheit/components/AbwesenheitenView.jsx";
 const UAH = "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";
 const FLH = "src/modules/stammdaten/FicheLueckenHinweis.jsx";
 
-// La classe d'un site, lue dans SA ligne (balisage exact : base → `hint warn`, pointe → `hint rot` pour ③, `hint orange` pour ④).
+// La classe d'un site, lue à SA marque (balisage exact : base → `hint warn`, pointe → `hint rot` pour ③, `hint orange` pour ④).
 const klasseAus = (rel, n, testid) => {
-  const m = zeile(rel, n).match(new RegExp(`<div className="([^"]+)"[^>]*data-testid="${testid}"`));
+  const m = lies(rel).match(new RegExp(`<div className="([^"]+)"[^>]*data-testid="${testid}"`));
   if (!m) throw new Error(`${rel}:${n} : div[data-testid=${testid}] introuvable`);
   return m[1];
 };
-const K_ABZ = klasseAus(LAT, 473, "vorschuss-nicht-lesbar");
-const K_EFG = klasseAus(ABW, 180, "einsatzfreigaben-nicht-geladen");
+const K_ABZ = klasseAus(LAT, "Vorschuss", "vorschuss-nicht-lesbar");
+const K_EFG = klasseAus(ABW, "Einsatzfreigaben", "einsatzfreigaben-nicht-geladen");
 const K_UAH = klasseAus(UAH, 28, "urlaub-arbeit-hinweis");
 
 // ---------------------------------------------------------------- la scène
@@ -296,27 +297,67 @@ describe("①②③④ l'erreur en rouge, l'avertissement en orange, sous la rac
 const QUELLEN = (d, out = []) => { for (const e of fs.readdirSync(path.join(process.cwd(), d), { withFileTypes: true })) { const p = `${d}/${e.name}`;
   if (e.isDirectory()) { if (!/^(__tests__|__vorschau__|node_modules)$/.test(e.name)) QUELLEN(p, out); } else if (/\.(jsx?|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) out.push(p); } return out; };
 
+// Jede zitierte Zeile mit ihrer Nummer vom Tag der Setzung ; heute gefunden wird sie am Text (_zitate.js).
+const ZITATE = [
+  [ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'],
+  [ZS, 62, '<div className="sec-b">'],
+  [ZRZ, 78, '<div className="fns zr-uez" data-testid="uez-falsch">'],
+  [APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}'],
+  [APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz('],
+  [APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}'],
+  [APP, 16018, "return(<div>"],
+  [APP, 16019, '<Sec n="%" t="ZUSCHLAG-REGELN'],
+  [APP, 16021, '<div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">'],
+  [APP, 16032, '<td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat"'],
+  [APP, 16032, "<UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole}"],
+  [APP, 16663, 'return(<div className="rf-lohn-monat rf-lohn-monat-alt" data-anker="lohnmonat">'],
+  [APP, 16912, '{seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>'],
+  [APP, 16912, "<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/></fieldset>}"],
+  [APP, 5620, '<div className="content">'],
+  [APP, 5847, '<div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"'],
+  [APP, 5856, '{abwVolet==="uebersicht"&&<AbwesenheitenView '],
+  [APP, 5878, '{view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>'],
+  [APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>'],
+  [LAT, 457, "<>"],
+  [LAT, 459, '<section className="sec">'],
+  [LAT, 471, '<div className="sec-b">'],
+  [LAT, 472, '<div className="hint">'],
+  [ABW, 528, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'],
+  [ABW, 529, '<section className="sec">'],
+  [ABW, 538, '<div className="sec-b">'],
+  [ABW, 539, '<div className="hint">'],
+  [ABW, 565, "<UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben "],
+  ["src/modules/lohn/zuschlagSaetze.js", 67, "export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });"],
+  [ZS, 96, 'data-testid="zs-fehler"'],
+  [ZRZ, 85, '{fehler && <div className="hint rot" role="alert">{tt(fehler)}</div>}'],
+  [LAT, 473, 'data-testid="vorschuss-nicht-lesbar"'],
+  [ABW, 180, 'data-testid="einsatzfreigaben-nicht-geladen"'],
+  [UAH, 28, 'data-testid="urlaub-arbeit-hinweis"'],
+  [FLH, 17, '<details className="hint warn fiche-luecken"'],
+];
+const hier = zitateLesen(ZITATE, lies);
 describe("⑤ garde statique", () => {
   it("il ne reste, dans src hors tests, qu'un seul `hint err` / `hint warn` : FicheLueckenHinweis.jsx:17 (une alerte de fiche, pas une erreur)", () => {
     const treffer = QUELLEN("src").flatMap((d) => lies(d).split("\n").map((l, i) => (/\bhint (err|warn)\b/.test(l.replace(/\/\/.*$|\{\/\*.*?\*\/\}|\/\*.*?\*\//g, "")) ? `${d}:${i + 1}` : null)).filter(Boolean));
-    expect(treffer).toEqual([`${FLH}:17`]);
-    expect(zeile(FLH, 17)).toMatch(/^<details className="hint warn fiche-luecken"/);
-    expect(zeile(FLH, 17), "pas de role=alert : un avertissement, non corrigé ici (exception du brief)").not.toMatch(/role="alert"/);
+    expect(treffer).toEqual([`${FLH}:${hier(FLH, 17)}`]);
+    expect(zeile(FLH, hier(FLH, 17))).toMatch(/^<details className="hint warn fiche-luecken"/);
+    expect(zeile(FLH, hier(FLH, 17)), "pas de role=alert : un avertissement, non corrigé ici (exception du brief)").not.toMatch(/role="alert"/);
   });
 
   it("les cinq lignes corrigées : la classe, et le commentaire M9 en fin de ligne", () => {
     const L = (rel, z, re) => expect(zeile(rel, z), `${rel}:${z}`).toMatch(re);
     const ROT = "\\{/\\* M9 \\(30\\.11\\) : hint rot, l'erreur de la maison \\(hier : hint err, sans règle\\) \\*/\\}$";
     const OR = "M9 \\(30\\.11\\) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE \\(hier : hint warn, sans règle\\)( \\*/\\})?$";
-    L(ZS, 96, new RegExp(`^\\{fehler\\.length > 0 && <div className="hint rot" role="alert" data-testid="zs-fehler">.*</div>\\}${ROT}`));
-    L(ZRZ, 85, new RegExp(`^\\{fehler && <div className="hint rot" role="alert">\\{tt\\(fehler\\)\\}</div>\\}${ROT}`));
-    L(LAT, 473, new RegExp(`^\\{vq\\.isError && <div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">.*\\{/\\* M9 \\(30\\.11\\) : hint rot, l'erreur de la maison \\(hier : hint warn, sans règle\\) \\*/\\}$`));
-    L(ABW, 180, new RegExp(`^if \\(q\\.isError\\) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">.*return null;   // ${OR}`));
-    L(UAH, 28, new RegExp(`^<div className="hint orange no-print" data-testid="urlaub-arbeit-hinweis" role="status">\\{/\\* ${OR}`));
+    L(ZS, hier(ZS, 96), new RegExp(`^\\{fehler\\.length > 0 && <div className="hint rot" role="alert" data-testid="zs-fehler">.*</div>\\}${ROT}`));
+    L(ZRZ, hier(ZRZ, 85), new RegExp(`^\\{fehler && <div className="hint rot" role="alert">\\{tt\\(fehler\\)\\}</div>\\}${ROT}`));
+    L(LAT, hier(LAT, 473), new RegExp(`^\\{vq\\.isError && <div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">.*\\{/\\* M9 \\(30\\.11\\) : hint rot, l'erreur de la maison \\(hier : hint warn, sans règle\\) \\*/\\}$`));
+    L(ABW, hier(ABW, 180), new RegExp(`^if \\(q\\.isError\\) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">.*return null;   // ${OR}`));
+    L(UAH, hier(UAH, 28), new RegExp(`^<div className="hint orange no-print" data-testid="urlaub-arbeit-hinweis" role="status">\\{/\\* ${OR}`));
   });
 
   it("les lignes citées portent toujours le balisage reproduit dans la scène", () => {
     const L = (rel, z, s) => expect(zeile(rel, z), `${rel}:${z}`).toContain(s);
+    for (const [rel, n, t] of ZITATE) L(rel, hier(rel, n), t);
     // 10.12 (rot-d) : LohnBereich.jsx ancré sur ses marques (pose : 1918, 2218-2219, 2336-2340, 2764, 2799, 2804) ; les balises
     // génériques à leur écart de la pose (section -4, .sec-b -1 du .st-form marqué ; ZuschlagSaetze +1 de la racine).
     const kt = nr(LB, "function KonditionenTab("), auto = nr(LB, '<div className="kf-lt stk" data-anker="lohn-konfig-auto">'), form = nr(LB, '<div className="st-form" ref={formMarke}>');
@@ -328,25 +369,8 @@ describe("⑤ garde statique", () => {
     L(LB, wurzel, '<div className="rf-lohn-auto" data-anker="lohnauto">'); L(LB, nr(LB, '{seg === "konditionen" && <KonditionenTab '), '{seg === "konditionen" && <KonditionenTab ');
     L(LB, nr(LB, '{seg === "abzuege" && <LohnabzuegeTab '), '{seg === "abzuege" && <LohnabzuegeTab ');
     expect(nr(LB, '{seg === "abzuege" && <LohnabzuegeTab ') > wurzel && nr(LB, '{seg === "konditionen" && <KonditionenTab ') > wurzel, "les deux onglets sous la racine .rf-lohn-auto").toBe(true);
-    L(ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'); L(ZS, 62, '<div className="sec-b">');
-    L(ZRZ, 78, '<div className="fns zr-uez" data-testid="uez-falsch">');
-    L(APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}');
-    L(APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(');   // le titre lui-même : t, ou titelOhneNull(t) depuis le 23.12.
-    L(APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}');
-    L(APP, 16018, "return(<div>"); L(APP, 16019, '<Sec n="%" t="ZUSCHLAG-REGELN'); L(APP, 16021, '<div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">');
-    L(APP, 16032, '<td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat"'); L(APP, 16032, "<UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole}");
-    L(APP, 16663, 'return(<div className="rf-lohn-monat rf-lohn-monat-alt" data-anker="lohnmonat">');
-    L(APP, 16912, '{seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>');
-    L(APP, 16912, "<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast}/></fieldset>}");
-    L(APP, 5620, '<div className="content">'); L(APP, 5847, '<div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"');
-    L(APP, 5856, '{abwVolet==="uebersicht"&&<AbwesenheitenView ');
-    L(APP, 5878, '{view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
-    L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
-    L(LAT, 457, "<>"); L(LAT, 459, '<section className="sec">'); L(LAT, 471, '<div className="sec-b">'); L(LAT, 472, '<div className="hint">');
-    L(ABW, 528, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'); L(ABW, 529, '<section className="sec">');
-    L(ABW, 538, '<div className="sec-b">'); L(ABW, 539, '<div className="hint">');
-    L(ABW, 565, "<UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben ");
-    L("src/modules/lohn/zuschlagSaetze.js", 67, "export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });");
+   // le titre lui-même : t, ou titelOhneNull(t) depuis le 23.12.
+
   });
 
   it("les règles en jeu : lohn.js:69-70, hintFehlerPaie.js (RACINE_PAIE_LOHN), styles.js:5241-5242, kommunikation.js:87 ; aucune règle pour .hint.err ni .hint.warn", async () => {
@@ -377,8 +401,10 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
-const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, ...PAIE_1224].some((x) => c.startsWith(x));
+const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
 const ABW_PAARE = [
+  [/ import WennZahl from "\.\.\/\.\.\/smart\/components\/WennZahl\.jsx";/g, "", 1],
+  [/<WennZahl view="abwesenheiten" zahl="Heute abwesend" woche="diese" \/>/g, "", 1],
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
   [/darfResturlaubLesen, resturlaubWort, resturlaubJeName/g, "darfResturlaubLesen, resturlaubJeName", 1],
   [/\{titel\} \(\{zahlOderStrich\(sichtbar\.length(?:, QUELLE\.abwesend)?\)\}\)/g, "{titel} ({sichtbar.length})", 1],
@@ -403,6 +429,7 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 // 24.12.2026 (Z5) : trois commits d'A6 touchent aussi les cinq JSX. 20f6f6e22e8 : les jours dans l'unité du compte (affichage) ; 94c75a6f82f : on retire la coupe
 // du Vorschuss vue à l'ouverture ; 7ab161baf08 : « Zu viel abgezogen: zurückzahlen » (lohn:abzug_erstattung_1224, éteinte). Les deux derniers changent des
 // fichiers de la paie, avec leurs propres essais (paie-1224-*) ; ils ne sont pas du lot M9. Leurs mots sont une LISTE FERMÉE, chacun une fois.
+const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
 const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08"];
 const LAT_PAARE = [
   ["hrparkAbzuegeTeil.jsx\"; import ZuVielAbgezogenTeil from \"./ZuVielAbgezogenTeil.jsx\"; import { erstattetSumme, erstattungen } from \"../../kraftstoff/erstattung1224.js\";   // T07", "hrparkAbzuegeTeil.jsx\";   // T07"],
@@ -444,10 +471,10 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     // le site M9 de LohnabzuegeTab (l. 473) est resté celui de la pointe M9, mot pour mot
     const m9 = git("show", `${M9_SPITZE}:${LAT}`).split("\n")[472];
     expect(m9).toContain('data-testid="vorschuss-nicht-lesbar"');
-    expect(lies(LAT).split("\n")[472], "LohnabzuegeTab.jsx:473 : la ligne M9 intacte").toBe(m9);
+    expect(lies(LAT).split("\n")[hier(LAT, 473) - 1], "LohnabzuegeTab.jsx : la ligne M9 intacte").toBe(m9);
   });
   it("les commits nommés du 23.12 : dans la paie, des écrans et des bancs seulement, aucun calcul", (ctx) => {
-    const da = SICHT_1223.filter((c) => git("merge-base", "--is-ancestor", c, "HEAD") != null);
+    const da = [...SICHT_1223, WENN_1224].filter((c) => git("merge-base", "--is-ancestor", c, "HEAD") != null);
     if (!basisDa || !da.length) return ctx.skip("les commits nommés ne sont pas dans ce dépôt");
     for (const c of da) {
       const paie = git("show", "--format=", "--name-only", c, "--", "src", "supabase").trim().split("\n").filter((d) => /lohn|zuschlag|gehalt|abschluss|datev|zeitbefund|spesen/i.test(d));
