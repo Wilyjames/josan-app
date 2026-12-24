@@ -519,7 +519,7 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
   // la ligne est atteinte par le recensement (fonction par fonction), jamais rendue sous .co-monat. Racine toujours latente.
   { name: ".co-monat (MonatView)", starts: [`${APP}#MonatView`], rot: [MA_ROT], zahl: [] },
   { name: ".wis / .wis ~ .sec (Wirtschaft, Erlös je Schicht)", starts: ["src/modules/statistik/components/Wirtschaft.jsx#default", "src/modules/ln/components/ErloesSchirm.jsx#default"], rot: [], zahl: [] },
-  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [481, 484, 498, 852, 855, 858, 897].map((z) => an(WC, z)), fix: "maison" },
+  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [470, 473, 487, 841, 844, 847, 886].map((z) => an(WC, z)), fix: "maison" },
   { name: "[data-rf-sortl] (StatistikBereich.jsx:973, KundenAuswertung.jsx:21)", starts: [`${SB}#RentabilitaetTab`, "src/modules/statistik/components/KundenAuswertung.jsx#default"], rot: [], zahl: [] },
   { name: "[data-rf-kinv] (KostenInventar.jsx:225, dans statzuord StatistikBereich.jsx:2115)", starts: ["src/modules/statistik/components/KostenInventar.jsx#default", `${SB}#ZuordnungTab`], rot: [], zahl: [] },
   { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1497)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
