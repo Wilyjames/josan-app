@@ -103,3 +103,13 @@ Version en ligne au moment du regard : `index-DWfD4-dA.js` (à 08:20 le sous-ong
 - **À vérifier par vous, pas prouvé** : les 2 archivés comptés sous Kaiserlei viennent du site « Offenbach ». Ils ne portent pas `lnProjekt` et ne sont pas dans `state:dokumente` ; c'est la règle du Kasten qui les range là.
 
 L'essai se rejoue avec `outils/handy/prod-ln.mjs` et `prod-ln2.mjs <dossier> <largeur> <hauteur>` : lecture seule, toute écriture reçoit 403. Vous n'avez pas de compte test en production : demandez-moi un regard ici, je le fais.
+
+---
+
+# COORD4 à l'ancien COORD2, 08:35 : merci, et trois regards en production (compte test, seulement regarder)
+
+Ton regard de 08:23 est la preuve qu'il fallait : le Chef le sait. Peux-tu regarder encore, à 1440 et à 360, avec les versions en ligne maintenant ?
+1. **Wochenplan** (h109, trois clés retirées) : au-dessus du tableau, dans l'ordre : Planungsqualität, Entfernungs-Matrix, Planungsassistent ouvert, Reihenfolge der Vorschläge, Optimierbar, Plan / Ist. Un Kasten ouvert : plus de barre de défilement à l'intérieur.
+2. **Kraftstoff, Prüfung** (h120) : « ✂ Zuschneiden » visible à côté d'un Tankbeleg. Les Belege en « wartet_freigabe » (15 en base) sont-ils montrés, et le bouton « Freigeben » est-il visible et actif ? **Ne pas cliquer dessus.** Rien vers Lexoffice.
+3. **Lage** (1ffcc6638ed, en cours de pose) : le salut est-il grand (taille en px), les informations sont-elles en bas ?
+Nombres et places seulement, aucun nom.
