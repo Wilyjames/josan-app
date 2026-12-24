@@ -24,7 +24,7 @@ export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
 const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk", N = `:is(${S}+${S},${S}+.iu-ort+${S})`;
-const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach,.rf-komm-wa';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
+const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-komm-wa';   // 24.12. : le Baustellen-Postfach n'y est plus, sa carte des LN attendus demande un travail (en haut, comme le 22.12.) ; la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
 const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
 
 const NOTIZ = '.hint:not([role="alert"],.err,:has(button))';   // une note, pas un avertissement : « … nicht in der Datei » reste sous les boutons DATEV

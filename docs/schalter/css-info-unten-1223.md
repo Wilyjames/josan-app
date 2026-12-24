@@ -11,7 +11,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 |---|---|---|
 | Wochenplan | barre, Planungsassistent (une ligne, « Öffnen »), « Plan senden », filtre, tableau | Kosten, Frage an Josan, Planungsqualität, Matrix, Tausch, Reihenfolge, Optimierbar, Unterkunft, Plan / Ist, Zwilling |
 | Rentabilität | recherche, tableau des Baustellen | notes du tableau (pas l'avis « nicht in der Datei », qui porte sur l'export), Alarme, Pilotage, Regeln, Zwilling |
-| Wirtschaft, Kosten & Erlöse, Baustellen-Postfach | l'écran | la carte du Zwilling |
+| Wirtschaft, Kosten & Erlöse | l'écran | la carte du Zwilling |
 | Lohn (automatisch) | le Prüfassistent, dans 24rem, il défile ; puis le mois | rien |
 | Lohn-Monat | la liste des Mitarbeiter | « Lohnkosten für die Statistik » |
 | Stundenlöhne | l'ordre ne change pas (ses textes disent « oben » et « unten ») ; un lien mène aux taux par Mitarbeiter | rien |

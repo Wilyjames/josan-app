@@ -21,3 +21,4 @@ it("la feuille ne cache rien d'autre que sa propre ligne, n'agit pas à l'impres
 it("le Planungsassistent reste au-dessus du tableau : fermé en une ligne, son tiroir l'ouvre ; aucun ordre ne le déplace", () => { const css = infoUntenCss(); expect(css).toContain(".pa2-koerper:not(.pa2-auf)"); expect(css).not.toMatch(/\.pa2\{order/); });
 it("un mode en cours, une saisie ouverte et « Plan senden » restent en haut", () => { expect(infoUntenCss()).toContain('.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])'); expect(ORTE).toHaveLength(3); });
 it("Speicher : l'avertissement reste au-dessus de « Dateien freigeben » ; Stundenlöhne garde son ordre (ses textes disent « oben »)", () => { const css = infoUntenCss(); expect(css).not.toContain("speicher"); expect(css).not.toContain("loehne"); });
+it("Baustellen-Postfach : la carte des LN attendus reste en haut (24.12.)", () => { expect(infoUntenCss()).not.toContain("rf-dispo-postfach"); });
