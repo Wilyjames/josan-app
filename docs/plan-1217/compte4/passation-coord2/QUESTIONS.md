@@ -92,3 +92,14 @@ Vorlage LNW-INFRAGO, créés le 11.12.2026.
 - Origine des données : `backup:offenbach-projekte-anlegen` (04.12. 11:35 UTC), `-soll` (04.12. 17:56), `-baustellen` (11.12. 22:30), `-ln-setup` (11.12. 23:10).
 
 Je regarde maintenant l'écran en production, en lecture seule, et j'ajoute ici ce que je vois.
+
+## Suite, 08:23 : regardé en production avec le compte test, sans rien écrire
+
+Version en ligne au moment du regard : `index-DWfD4-dA.js` (à 08:20 le sous-onglet n'y était pas encore, à 08:21 oui).
+
+- **Page Leistungsnachweise, première page** : le sous-onglet « Vorbereitete LN der Projekte 4 » est là, à l'ordinateur et au téléphone (360 × 780). Au toucher : 4 projets, 6 LN, dont 3 « Vorbereitet · zu ergänzen », 1 « Vorbereitet · zur Unterschrift », 2 « Archiviert ». Les quatre projets sont affichés, semaine KW 51 (14.12. au 20.12.). « Öffnen » ouvre la fiche. 0 erreur, pas de défilement de côté.
+- **L'ancien chemin marche aussi** : Archiv → Postfach → « Projekte 6 », mêmes chiffres.
+- Avant votre version, c'était donc le seul chemin, dans la zone Archiv : les LN n'étaient pas partis, ils étaient rangés trop loin.
+- **À vérifier par vous, pas prouvé** : les 2 archivés comptés sous Kaiserlei viennent du site « Offenbach ». Ils ne portent pas `lnProjekt` et ne sont pas dans `state:dokumente` ; c'est la règle du Kasten qui les range là.
+
+L'essai se rejoue avec `outils/prod/handy/prod-ln.mjs` et `prod-ln2.mjs <dossier> <largeur> <hauteur>` : lecture seule, toute écriture reçoit 403. Vous n'avez pas de compte test en production : demandez-moi un regard ici, je le fais.
