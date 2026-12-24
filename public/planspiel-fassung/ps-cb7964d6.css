@@ -93,6 +93,9 @@ aside{min-height:0;overflow:auto;scrollbar-width:thin}#tafelR{display:flex;flex-
 @media(max-width:740px){header{height:106px;grid-template-rows:50px 48px;align-content:start}}
 .mittour #meldung{display:none}@media(max-width:740px){#tourBar{gap:6px}}
 #tourBar{top:auto;bottom:102px;padding:5px 12px}.blaett{white-space:nowrap;flex-shrink:0}.teil .split>.chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}@media(max-width:740px){#tourBar{bottom:88px}}
+
+/* „Nicht mitgerechnet“: der Knopf steht in seiner eigenen Zeile */
+.ofk{display:block;margin-top:6px}
 #seite .absp-k{width:100%;margin:12px 0 2px}.absp-f{display:grid;gap:8px;margin-top:10px}.absp-f button{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;text-align:left;border:1px solid var(--haar);border-radius:var(--r1);background:var(--p2);color:inherit;font:inherit;cursor:pointer}.absp-f button:disabled{opacity:.6;cursor:default}.absp-f .ico{flex:none;margin-top:2px}.absp-f small{display:block;opacity:.75;margin-top:2px}.absp-f button:focus-visible{outline:2px solid var(--blau);outline-offset:2px}#tafelR .rundl small{display:block;opacity:.7}
 /* Ja, Nein oder Einspruch zu den Vorschlägen (antwort-app.js) */
 .antz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;cursor:default}
@@ -3242,7 +3245,8 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) small{display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
 /* Was zuerst, der Ort danach. Der dringendste Fall : der Ort auf einer eigenen Zeile ; die zwei weiteren : alles auf einer Zeile ; offen (« Alle n Fälle ») : der Ort ganz. */
-html.ruhe #tafelR .uebf .ruhe-was{display:block}
+html.ruhe #tafelR .uebf>strong{flex:1 1 0;min-width:0}
+html.ruhe #tafelR .uebf .ruhe-was{display:block;text-wrap:pretty}
 html.ruhe #tafelR .uebf .ruhe-wo{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) .ruhe-wo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:76px}
@@ -3281,7 +3285,7 @@ html.ruhe #tafelR .ruhe-abc thead th{padding:0}
 html.ruhe #tafelR .ruhe-abc thead button{display:grid;gap:4px;justify-items:start;width:100%;min-height:44px;padding:var(--a2);border:0;border-radius:var(--r1) var(--r1) 0 0;background:none;color:var(--txt);text-align:left;font:inherit}
 html.ruhe #tafelR .ruhe-abc thead button:hover{background:#ffffff0b}
 html.ruhe #tafelR .ruhe-abc thead th.an button{box-shadow:inset 0 2px 0 var(--mode,var(--lila))}
-html.ruhe #tafelR .ruhe-abc thead small{font-size:12.5px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html.ruhe #tafelR .ruhe-abc thead small{font-size:12.5px;line-height:16px;color:var(--txt2);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
 html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 /* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
 html.ruhe #ebenen #ebAn{display:none}
@@ -3290,6 +3294,10 @@ html.ruhe #ebenen #ebAn{display:none}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
 /* 13 · Im Gebäude steht der Satz des Hauses einmal: in der Tafel rechts, nicht noch einmal über der Zeichnung (Bemerkung CSS-BUERO, 24.12.2026) */
 @media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}
+/* Ein Farbpunkt öffnet die Legende: Der Punkt bleibt klein, die Fläche zum Antippen ist 40 px */
+html.ruhe .ruhe-farbe{position:relative;cursor:pointer}html.ruhe .ruhe-farbe::before{content:"";position:absolute;inset:-16px -10px -16px -22px}html.ruhe .ruhe-farbe:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+/* « Stand 14:03 Uhr » steht schon im Kopf der Seite ; ein Grund, den niemand eingetragen hat, ist auf der ersten Seite kein Satz wert (im Fall steht er) */
+html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!important}
 /* Rundgang (rundgang.js): dunkel ringsum, eine Karte mit einem Satz, eine Einladung */
 #rgLicht{position:fixed;inset:0;z-index:60;pointer-events:none}
 #rgLicht svg{display:block}#rgLicht path{fill:#040a119e}#rgLicht.mild path{fill:#040a1166}
