@@ -159,11 +159,13 @@ export function innenGrundDazu(domaene, modell, quellen, { an = schalterAn } = {
     const id = istObj(n) ? n.id : null;
     if (!id || n.text !== `${quelleWort(id)}: nicht gelesen.`) { if (id && id !== "kw" && txt(n.text)) texte.push(txt(n.text)); return n; }   // une phrase déjà écrite par le lecteur reste
     const z = zustandVon(domaene, id, G[id], an);
+    // JUMEAU-1, 24.12. : avec le modèle 1222 les Einweisungen se lisent dans le Wochenplan. S'il est là et sans motif, elles sont lues : la phrase « nicht gelesen » était fausse.
+    if (gelesenSeit1222(domaene, id, an) && !G[id] && z.zustand === "nicht_gelesen" && !z.grund && istObj(quellen) && Array.isArray(quellen.weeks)) return null;
     quellenGrund[id] = z;
     const text = grundSatz(domaene, id, z);
     texte.push(text);
     return { ...n, text };
-  });
+  }).filter(Boolean);
   for (const [id, z] of Object.entries(G)) if (z.zustand === "gehalten") { quellenGrund[id] = z; const text = grundSatz(domaene, id, z); nichtGelesen.push({ id, text }); texte.push(text); }
   return { ...modell, nichtGelesen, quellenGrund, quellenTexte: texte };
 }
