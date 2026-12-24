@@ -393,7 +393,6 @@ export const A1_APP = Object.freeze([
 // et abwesenheit/__tests__/ma-telefon-antraege-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const MA_APP = Object.freeze([
   // 24.12 (c4/ma-lohn-wege-1224) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; banc lohn/__tests__/ma-lohn-wege-1224
-  Object.freeze(["lohnZeitWunsch, abwesenheitWuenschen } from \"../modules/lohn/monatWunsch1223.js\";", "lohnZeitWunsch } from \"../modules/lohn/monatWunsch1223.js\";"]),
   Object.freeze(["if(z.view===\"abwesenheiten\"){abwesenheitWuenschen(z);if(z.monat)setAbwVolet(\"uebersicht\");}", ""]),
   Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
   Object.freeze(["{zeitraumZusatz(a)}{a.fileId?(a.typ===\"krank\"?tt(\" · 📎 AU\"):` · 📎 ${tt(\"Dokument\")}`):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
@@ -474,6 +473,7 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
   Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),
   // Z4 (24.12) : « Einzelne in der Zeiterfassung entscheiden » ouvre le Lohn-Monat sur ce volet (lohnZeitWunsch ; personne ne l'a posé : « alle », comme hier) ; avant la paire de S5, qui lit le même import
+  Object.freeze(["lohnZeitWunsch, abwesenheitWuenschen } from \"../modules/lohn/monatWunsch1223.js\";", "lohnZeitWunsch } from \"../modules/lohn/monatWunsch1223.js\";"]),
   Object.freeze(["import { lohnMonatWunsch, lohnZeitWunsch } from", "import { lohnMonatWunsch } from"]),
   Object.freeze(["const[seg,setSeg]=useState(()=>lohnZeitWunsch()?\"zeit\":\"alle\");", "const[seg,setSeg]=useState(\"alle\");"]),
   // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
@@ -799,6 +799,9 @@ export const SPERRE_1223 = Object.freeze({
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
     // Lohn-Lektüre 24.12 : la personne du Lohnabzug (Kaution) se choisit dans la liste, plus un texte libre
     Object.freeze([" mitarbeiter={baustellenPersonal(mitarbeiter || [])}\n", "\n"]),
+    // nicht gelesen ist nicht leer (a72a8b86282, f61482b226f) : der Wächter wartet, die Belegung bekommt den Plan
+    Object.freeze([" && !lf /* S2 24.12 : gefallen ist nicht leer, sonst räumt das Abgleichen echte Glocken weg */}", "}"]),
+    Object.freeze([" planEintraege={planEintraege} weeks={weeks}\n", " planEintraege={planEintraege}\n"]),
     Object.freeze([" import { useReiterSichtbar } from \"../../../lib/reiterSichtbar.js\";", ""]),
     Object.freeze(["useState(\"entscheidung\"), reiterRef = useReiterSichtbar(seg);   // A6 23.12 : der offene Reiter bleibt im Bild", "useState(\"entscheidung\");"]),
     Object.freeze(["<div ref={reiterRef} className=\"seg2 wide no-print\" data-reiter=\"uk\"", "<div className=\"seg2 wide no-print\" data-reiter=\"uk\""]),
