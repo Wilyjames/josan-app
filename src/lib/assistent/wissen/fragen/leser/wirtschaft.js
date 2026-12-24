@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { gemessen: false, recht: true, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -43,8 +43,8 @@ function margeKopf(k) {
 }
 function geldZeilen(k) {
   return [
-    k.erloes ? { text: `Erlös: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB } : { text: "Erlös: nicht gelesen", ziel: RENTAB },
-    !k.kosten ? { text: "Kosten: nicht gelesen", ziel: RENTAB } : k.kosten.betrag == null ? { text: `Bisher bekannte Kosten: ${euro(k.kosten.bekannt)}, ohne die Arbeitskosten`, ziel: RENTAB } : { text: `Kosten: ${euro(k.kosten.betrag)}`, ziel: RENTAB },
+    k.erloes ? { text: `Erlös: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB } : { text: "Erlös: noch keiner eingetragen", ziel: RENTAB },
+    !k.kosten ? { text: "Kosten: noch keine eingetragen", ziel: RENTAB } : k.kosten.betrag == null ? { text: `Bisher bekannte Kosten: ${euro(k.kosten.bekannt)}, ohne die Arbeitskosten`, ziel: RENTAB } : { text: `Kosten: ${euro(k.kosten.betrag)}`, ziel: RENTAB },
   ];
 }
 /** Welche Baustelle, wenn keine genannt ist: die Liste, die schlechteste zuerst. */
@@ -177,7 +177,7 @@ export const WIRTSCHAFT = {
     titel: "Bilanz von Josan", quelle: "Bilanz der Woche (Momentaufnahmen der Lage)", braucht: ["wirtschaftBilanz", "file"],
     leser(x) {
       const b0 = x.q.wirtschaftBilanz, ziel = { ...LAGE, anker: "lage.bilanz-tor" };
-      if (b0.keinRecht) return nichtGelesen("Bilanz von Josan", `Die Bilanz ist für dein Profil nicht freigegeben. ${sehenKann(b0.wer, x.drole)}`, LAGE);
+      if (b0.keinRecht) return { gemessen: false, recht: true, kopf: "Die Bilanz von Josan ist für dein Profil nicht freigegeben.", zeilen: [], grenze: sehenKann(b0.wer, x.drole), ziel: LAGE };
       const alle = bilanzZeitraeume(b0.wochen, { jetzt: x.jetzt }) || [], w = x.f.zeit.woche, zr = x.f.zeit.genannt === "woche" ? alle.find((t) => t.woche === `${w.jahr}-W${String(w.kw).padStart(2, "0")}`) : alle[0];
       const keine = "Gerettete Stunden misst die Bilanz noch nicht: Sie zählt Fälle, keine Stunden.";
       if (!zr) return satz(x.f.zeit.genannt === "woche" && alle.length ? `Für KW ${w.kw} gibt es keine Momentaufnahme.` : "Es gibt noch keine Momentaufnahme.", [], { ziel, grenze: keine });

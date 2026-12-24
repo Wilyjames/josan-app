@@ -3,7 +3,7 @@ import { schichtModell } from "../../../../planNachricht.js";
 import { weekEinsaetze } from "../../../../woche.js";
 import { gleicherName } from "../../../../format.js";
 import { nurIchAn, eigeneEinsaetze } from "../../../../../modules/maHeute/nurIch1219.js";
-import { satz, zahlWort, txt, liste, plusTage, tagWort, zeitraum, wochenIn, schichtenIn, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, txt, liste, plusTage, tagWort, zeitraum, wochenIn, schichtenIn, nichtGelesen, ohnePlan } from "../werkzeug.js";
 
 const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" };
 const GRUPPE = ["dringend", "heute oder morgen", "später"];
@@ -22,8 +22,8 @@ export const MITARBEITER_MEHR = {
   "ma-f25": {   // dieselbe Zeile wie im Plan (« LN: fehlt », « hochgeladen », « geprüft ») : nur für Schichten, deren LN er abgibt
     titel: "Meine Leistungsnachweise", quelle: "Mein Wochenplan und das LN-Management", braucht: ["plan", "maLn"],
     leser(x) {
-      const id = txt(x.person.maId), name = txt(x.person.name); if (nurIchAn() && !id) return nichtGelesen(this.titel, "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", PLAN);
-      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -14), bis: x.heute, wort: "In den letzten 14 Tagen" }; if (!wochenIn(x, z).length) return nichtGelesen(this.titel, "Für diese Zeit ist noch kein Plan geladen.", PLAN);
+      const id = txt(x.person.maId), name = txt(x.person.name); if (nurIchAn() && !id) return { gemessen: false, recht: true, kopf: "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", zeilen: [], ziel: PLAN };
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -14), bis: x.heute, wort: "In den letzten 14 Tagen" }; if (!wochenIn(x, z).length) return ohnePlan(x, this.titel, z, PLAN);
       const jetzt = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).format(x.jetzt), fertig = (e) => e.iso < x.heute && !(e.iso === plusTage(x.heute, -1) && e.von && e.bis && e.bis <= e.von && e.bis > jetzt) || (e.iso === x.heute && (!e.bis || (!(e.von && e.bis <= e.von) && e.bis <= jetzt)));
       const alle = (eigeneEinsaetze(schichtenIn(x, z).filter((e) => gleicherName(e.name, name)), id) || []).filter(fertig).sort((a, b) => b.iso.localeCompare(a.iso)), ich = [], andere = new Set();
       for (const e of alle) { let m = null; try { m = schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name, sd: x.sd, wochen: x.weeks }); } catch { m = null; } if (m && m.sakra && !m.sakra.du) andere.add(txt(m.sakra.name)); else ich.push(e); }

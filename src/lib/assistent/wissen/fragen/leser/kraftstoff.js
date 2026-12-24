@@ -24,6 +24,11 @@ export const KRAFTSTOFF = {
         const pruefen = l.filter((a) => a.beleg && a.beleg.status === "eingereicht"), fehlt = l.filter((a) => belegFehlt(a, x.jetzt)), zeilen = [["entscheiden", offen], ["Beleg prüfen", pruefen], ["Beleg fehlt", fehlt]].flatMap(([was, k]) => k.map((a) => ({ text: `${was[0].toUpperCase()}${was.slice(1)}: ${[wer(x, a), wofuer(a)].filter(Boolean).join(", ")}`, ziel: FUEL })));
         return satz(zeilen.length ? `${[offen.length && `${zahlWort(offen.length, "Tankanfrage", "Tankanfragen")} entscheiden`, pruefen.length && `${zahlWort(pruefen.length, "Beleg", "Belege")} prüfen`, fehlt.length && `${zahlWort(fehlt.length, "fehlenden Beleg", "fehlende Belege")} anfordern`].filter(Boolean).join(", ")}.` : "Beim Kraftstoff ist nichts offen.", zeilen, { ziel: FUEL, max: 20 });
       }
+      if (/^auszahlung\b/.test(x.f.text)) {   // « Wer wartet auf Geld? » : genehmigt, aber noch nicht ausgezahlt ; was noch niemand entschieden hat, steht dahinter
+        const zahlen = l.filter((a) => a.status === "angenommen" && !a.transaktion), zeile = (was) => (a) => ({ text: `${wer(x, a)}: ${[was, wofuer(a)].filter(Boolean).join(", ")}`, ziel: FUEL });
+        return satz(`${zahlen.length ? `${zahlWort(einmal(zahlen.map((a) => wer(x, a))).length, "Person wartet", "Personen warten")} auf eine genehmigte Auszahlung` : "Auf eine genehmigte Auszahlung wartet niemand"}${offen.length ? `. ${zahlWort(offen.length, "Tankanfrage ist", "Tankanfragen sind")} noch nicht entschieden` : ""}.`,
+          [...zahlen.map(zeile("genehmigt, nicht ausgezahlt")), ...offen.map(zeile("noch nicht entschieden"))], { ziel: FUEL, max: 20, grenze: "Beträge nenne ich hier nicht." });
+      }
       return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
         offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
     },
