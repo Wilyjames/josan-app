@@ -5,7 +5,7 @@
 //  comptes : la liste de la maison sur une ligne, les choisis en dessous.
 // ============================================================
 import { useState } from "react"; import { tt } from "../../../../i18n.js"; import { buendeln } from "./bueroBuendel1224.js";
-import { zeitText } from "./bueroKapazitaet1224.js"; import { bueroJaAn } from "./bueroVorschlag1224.jsx"; import JosanWahl from "../../../gemeinsam/JosanWahl.jsx";
+import { zeitText } from "./bueroKapazitaet1224.js"; import { bueroJaAn } from "./bueroVorschlag1224.jsx"; import JosanWahl from "../../../gemeinsam/JosanWahl.jsx"; import { BueroPunktKnopf } from "./bueroGeben1224.jsx";
 
 const VIELE = 4;
 const uhr = (d) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
@@ -34,21 +34,21 @@ ${A} .bn-wer{display:block;font-size:var(--fs-sm);line-height:1.125rem;color:var
 `;
 
 const KURZ = 6;
-function Spalte({ titel, zeilen, anker, profilName, fristText, durch = false, zusatz = "", zeitBis = null }) {
+function Spalte({ titel, zeilen, anker, profilName, fristText, durch = false, zusatz = "", zeitBis = null, geben = null }) {
   const [alle, setAlle] = useState(false), an = bueroJaAn(), reihen = an ? buendeln(zeilen) : zeilen, zeigt = an && !alle ? reihen.slice(0, KURZ) : reihen;
   return (
     <div className="bn-spalte" data-buero-liste={anker} data-leer={zeilen.length ? undefined : ""}>
       <h3>{tt(titel)}{zeilen.length ? ` · ${zeilen.length}` : ""}</h3>
       {zeilen.length ? zeigt.map((z) => (
         <div key={z.id} className="bn-punkt"><b>{z.anzahl > 1 ? `${z.anzahl} × ` : ""}{z.titel}</b>
-          <span className="bn-wer">{z.anzahl > 1 && z.frist ? `${tt("ab")} ` : ""}<span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}`.replace(/: —(?:, —)*$/, "") : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zeitBis && zeitBis(z) ? zeitText(zeitBis(z), fristText) : zusatz)}` : ""}</span></div>
+          <span className="bn-wer">{z.anzahl > 1 && z.frist ? `${tt("ab")} ` : ""}<span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}`.replace(/: (?:—(?:, —)*)?$/, "") : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zeitBis && zeitBis(z) ? zeitText(zeitBis(z), fristText) : zusatz)}` : ""}</span>{geben ? <BueroPunktKnopf g={geben} zeilen={z.dinge || [z]} profilName={profilName} /> : null}</div>
       )) : <p>{tt("keine")}</p>}
       {an && reihen.length > KURZ ? <button type="button" className="bn-mehr" data-geste="v2-buero-mehr" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weniger zeigen") : `${reihen.length - KURZ} ${tt("weitere zeigen")}`}</button> : null}
     </div>
   );
 }
 
-export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, profilName, fristText, fuss = null, vorschlag = null, zeitBis = null }) {
+export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, profilName, fristText, fuss = null, vorschlag = null, zeitBis = null, geben = null }) {
   const um_ = (id) => setWeg(weg.includes(id) ? weg.filter((x) => x !== id) : [...weg, id]);
   const viele = konten.length > VIELE, frei = konten.filter((k) => !weg.includes(k.id));
   const knoepfe = viele ? konten.filter((k) => weg.includes(k.id)) : konten, mit = b.mitPerson || [], P = { profilName, fristText };
@@ -62,7 +62,7 @@ export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, pro
       {viele && frei.length ? <JosanWahl className="inp" aria-label={tt("Wer fehlt")} value="" data-geste="v2-buero-wer" onChange={(e) => e.target.value && um_(e.target.value)}>
         <option value="">{tt(weg.length ? "Noch jemand fehlt …" : "Wer fehlt?")}</option>{frei.map((k) => <option key={k.id} value={k.id}>{ruf(k)}</option>)}</JosanWahl> : null}
       {knoepfe.length ? <div className="bn-konten" role="group" aria-label={tt("Wer fehlt")}>
-        {knoepfe.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} title={viele ? tt("Nicht mehr annehmen") : undefined} onClick={() => um_(k.id)}>{ruf(k)}{viele ? "\u00a0×" : ""}</button>)}
+        {knoepfe.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} title={viele ? tt("Nicht mehr annehmen") : undefined} onClick={() => um_(k.id)}>{viele ? <><span>{ruf(k)}</span>{" "}<span aria-hidden="true">×</span></> : ruf(k)}</button>)}
       </div> : null}
       {mit.length ? <p className="v2e-leise" data-mit-person-satz="">{tt(mit.length === 1 ? "Dieselbe Person hat noch ein Konto, es fehlt mit" : `Dieselbe Person hat noch ${mit.length} Konten, sie fehlen mit`)}: <b>{mit.map(ruf).join(", ")}</b></p> : null}
       {weg.length ? <>
@@ -75,7 +75,7 @@ export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, pro
           <Spalte {...P} titel="Fällig" zeilen={b.faellig} anker="faellig" />
           <Spalte {...P} titel="Übernommen" zeilen={b.uebernommen} anker="uebernommen" durch />
           <Spalte {...P} titel="Vertretung da" zeilen={b.kapazitaet} anker="kapazitaet" durch zusatz="Kapazität offen" zeitBis={zeitBis} />
-          <Spalte {...P} titel="Ohne Empfänger" zeilen={b.ohneEmpfaenger} anker="ohne" />
+          <Spalte {...P} titel="Ohne Empfänger" zeilen={b.ohneEmpfaenger} anker="ohne" geben={geben} />
         </div>
       </> : <p className="v2e-leise">{tt("Wähle, wer fehlen soll.")}</p>}
       {fuss}
