@@ -23,5 +23,5 @@ export function eskalationenBuendeln(out = []) {
 export function titelMitFunktion(u, titel) {
   if (!u || u.typ !== "verantwortlich_fehlt") return titel;
   const name = FUNKTION_TEXT[(/funktion\|([a-z0-9_]+)$/i.exec(txt(u.ereignis)) || [])[1]];
-  return name ? `Heute macht niemand „${name}“` : "Eine Funktion hat heute niemanden";
+  return name ? `Niemand macht „${name}“` : "Eine Funktion hat niemanden";
 }

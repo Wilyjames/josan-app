@@ -44,8 +44,8 @@ it("un compte sans nom se dit par son profil", () => {
 describe("lot 3 : les dernières phrases floues", () => {
   it("une Funktion sans personne dit laquelle ; inconnue : sans inventer de nom", () => {
     const u = (x) => ({ typ: "verantwortlich_fehlt", ereignis: `ereignis:verantwortlich_fehlt:funktion:funktion|${x}` });
-    expect(titelMitFunktion(u("einsatzleitung"), "Funktion ungedeckt")).toBe("Heute macht niemand „Einsatzleitung“");
-    expect(titelMitFunktion(u("xyz"), "Funktion ungedeckt")).toBe("Eine Funktion hat heute niemanden");
+    expect(titelMitFunktion(u("einsatzleitung"), "Funktion ungedeckt")).toBe("Niemand macht „Einsatzleitung“");
+    expect(titelMitFunktion(u("xyz"), "Funktion ungedeckt")).toBe("Eine Funktion hat niemanden");
     expect(titelMitFunktion({ typ: "panne" }, "Panne am Fahrzeug")).toBe("Panne am Fahrzeug");
   });
   it("le verdict se lit : la Funktion nommée comme telle, la personne qui n'a pas dit oui", () => {
