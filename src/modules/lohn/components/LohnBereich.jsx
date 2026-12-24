@@ -129,7 +129,7 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
-import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, FREIGABE_ABGELEHNT_TEXT } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, FREIGABE_ABGELEHNT_TEXT } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { satzUngelesen, SATZ_QUELLEN, SATZ_UNGELESEN, NICHT_GELESEN } from "../satzUngelesen.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
 import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
@@ -509,7 +509,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
       antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
     [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
-  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); usePlanUngelesen(); const mAb = new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1, 12), mBis = new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0, 12), davor = new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 0, 12), anfang = new Date(2000, 0, 1, 12); const planFehlt = planZeitraumUngelesen(alleWochen, mAb, mBis); const planFrueher = planZeitraumUngelesen(alleWochen, anfang, davor), kwFrueher = planFrueher ? planUngeleseneKw(alleWochen, anfang, davor) : ""; const planUnvoll = planFehlt || planZeitraumUngelesen(alleWochen, new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 2, 1, 12), davor); const planTor = (geste) => planFrueherTor({ fehlt: planFrueher, kw: kwFrueher, monat: mk, geste: tt(geste) }); const grundlageLaedt = antraegeQ.isLoading || vwQ.isLoading;   // B5.4 (24.12) : tant que les absences se lisent, la ligne montre un montant sans elles (128 € au lieu de 640 €)
+  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); const satzWeg = !!useLeseFehler(SATZ_QUELLEN) || satzUngelesen(sd); usePlanUngelesen(); const mAb = new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1, 12), mBis = new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0, 12), davor = new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 0, 12), anfang = new Date(2000, 0, 1, 12); const planFehlt = planZeitraumUngelesen(alleWochen, mAb, mBis); const planFrueher = planZeitraumUngelesen(alleWochen, anfang, davor), kwFrueher = planFrueher ? planUngeleseneKw(alleWochen, anfang, davor) : ""; const planUnvoll = planFehlt || planZeitraumUngelesen(alleWochen, new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 2, 1, 12), davor); const planTor = (geste) => planFrueherTor({ fehlt: planFrueher, kw: kwFrueher, monat: mk, geste: tt(geste) }); const grundlageLaedt = antraegeQ.isLoading || vwQ.isLoading;   // B5.4 (24.12) : tant que les absences se lisent, la ligne montre un montant sans elles (128 € au lieu de 640 €)
   const abzugSperre = lohnSperreVon({ laedt: grundlageLaedt, abzug: abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]), leseFehler: quelleGefallen, gefallen: quelleGefallen ? leseFehlerListe().map((f) => f.key).filter((k) => LOHN_QUELLEN.includes(k)) : null, azk: azkSperre, planFehlt, planKw: planFehlt ? planUngeleseneKw(alleWochen, mAb, mBis) : "" }); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail && !abzugSperre.benannt ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; }; const allesGelesen = !abzugSperre, standAm = Math.min(...[antraegeQ, vwQ, vorQ].map((q) => q.dataUpdatedAt || 0)); useEffect(() => { if (allesGelesen) lohnStandMerken([standAm]); }, [allesGelesen, standAm]);   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
@@ -534,7 +534,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const summeGezeigt = useMemo(
     () => (suche ? freigabeSumme(gezeigteZeilen, resA) : resA.summe),
     [suche, gezeigteZeilen, resA]);
-
+  const summeBlind = satzWeg && gezeigteZeilen.some((A) => A.ohneSatz > 0);
   const heuteTag = heuteIso();
   const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
     lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
@@ -550,9 +550,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => offeneFaelleImMonat(klaerQ.data || [], mk), [klaerQ.data, mk]);
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
-    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
+    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt, lohnUngelesen: satzWeg && lohnBlocker.ohneSatz > 0,
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), wochen: lnVorbereitetNurAufWunsch() ? alleWochen : null, offeneKonstate: konstatOffenAnzahl, konstatPflicht: (() => { try { return schalterAn(KONSTAT_PFLICHT_SCHALTER); } catch { return false; } })() }),   // 12.11 abschluss-ln-box : la box entière, comme l'écran 07 (AUS : c502)   // + FAUTE-A2-partiels-21 : constats ouverts (AUS abschluss.durchfuehrung_pflicht)
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]); const verbundenMonat = useMemo(() => ({ ...verbundenWelt, pruefung }), [verbundenWelt, pruefung]); const offenIm = useCallback((m) => offenImMonat({ einsaetze, monat: m, statusMap: bestaetigungGelesen ? statusMap : null, ist: h3SicherGelesen("state:ist") ? ist || {} : null, befund: h3SicherGelesen("state:ist") ? befund : null, jetztMs: Date.now() }), [einsaetze, statusMap, bestaetigungGelesen, ist, befund]);   // S4-VERBUNDEN 23.12 : ce qui sperre, tel que l'écran le compte
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl, satzWeg]); const verbundenMonat = useMemo(() => ({ ...verbundenWelt, pruefung }), [verbundenWelt, pruefung]); const offenIm = useCallback((m) => offenImMonat({ einsaetze, monat: m, statusMap: bestaetigungGelesen ? statusMap : null, ist: h3SicherGelesen("state:ist") ? ist || {} : null, befund: h3SicherGelesen("state:ist") ? befund : null, jetztMs: Date.now() }), [einsaetze, statusMap, bestaetigungGelesen, ist, befund]);   // S4-VERBUNDEN 23.12 : ce qui sperre, tel que l'écran le compte
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -1051,7 +1051,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     <div className="kf-lt stk rf-lohn-monat">
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
-      <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
+      <PruefassistentPanel res={res} monat={mk} satzWeg={satzWeg} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={planUnvoll ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} drole={drole} vormonate={planUnvoll ? null : vormonate}
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
@@ -1242,7 +1242,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 </tr></thead>
                 <tbody>
                   {gezeigteZeilen.map((A) => (
-                    <FragmentRow key={lohnZeileAnzeigeKey(sd, A)} A={A} offen={!!open[lohnZeileAnzeigeKey(sd, A)]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
+                    <FragmentRow satzWeg={satzWeg} key={lohnZeileAnzeigeKey(sd, A)} A={A} offen={!!open[lohnZeileAnzeigeKey(sd, A)]} kats={katsJeMa.get(lohnZeileSchluessel(sd, A))}
                       sd={sd} konstatOffen={konstatDerZeile(konstatJeName, sd, A)} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
                       austritt={lohnZeileAustritt(sd, A)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name, A), A)} schlange={freigabeInSchlange(freigabeSchluessel(mk, maIdVon(A.name, A)))}
@@ -1292,12 +1292,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <td><b>{suche ? `${tt("Summe")} (${tt("Auswahl")})` : tt("Summe")}</b>{+summeGezeigt.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-summe" style={{ marginLeft: 6 }}>{tt("Aufstockung 8 h")} {eur(summeGezeigt.mindest)}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Einsätze")}><b>{summeGezeigt.count}</b></td>
                     <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(summeGezeigt.netMin)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(summeGezeigt.grund)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.grund)}</b></td>
                     <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{summeGezeigt.zuschlagSum ? eur(summeGezeigt.zuschlagSum) : "–"}</b></td>
-                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? minus(eur(-summeGezeigt.abzuege)) : "–"}</b></td>
                     <td className={"r tnum" + (summeGezeigt.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
-                      <b>{minus(eur(summeGezeigt.auszahlung))}</b></td><td />
+                      <b>{summeBlind ? tt(NICHT_GELESEN) : minus(eur(summeGezeigt.auszahlung))}</b></td><td />
                   </tr>{bruttoHinweisAn() && <tr><td colSpan={20} className="hint" data-testid="lohn-brutto-hinweis">{tt(LOHN_BRUTTO_HINWEIS)}</td></tr>}{/* P24 (K18.25) : ligne fixe sous la somme, AUS = rien */}
                 </tbody>
               </table>
@@ -1331,7 +1331,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabZeile = "", vorabZurueck = "", lesung = "", schlange = "" }) { const vorab = lesung || vorabZeile;   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabGrund = "", vorabZurueck = "", lesung = "", schlange = "", satzWeg = false }) { const blind = satzWeg && A.ohneSatz > 0, vorab = lesung || (blind && vorabGrund ? tt(SATZ_UNGELESEN) : vorabGrund), geld = (v) => (blind ? tt(NICHT_GELESEN) : v);   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons ; Z4 : Personal oder Sätze nicht gelesen → kein « ohne Satz », kein 0,00 €
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnZeileFreigabeId(sd, A.name, A)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
@@ -1342,7 +1342,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {austritt && <span className="wchip" style={{ marginLeft: 6 }}
             title={tt("Der Vertrag ist beendet: die Zeile wird gelesen, exportiert und ein letztes Mal bezahlt — der Stundensatz wird nicht mehr geändert.")}>
             {tt("ausgeschieden")} {berlinDatum(austritt)}</span>}
-          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
+          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{blind ? `${tt("Satz")} ${tt(NICHT_GELESEN)}` : <>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</>}</span>}
           {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
           {/* n°63 : les statuts remontent dans le Lohn — jours du mois. */}
           {kats && kats.Krank > 0 && <span className="wchip red" style={{ marginLeft: 6 }}>🤒 {kats.Krank} {tt("Krank")}</span>}
@@ -1358,9 +1358,9 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
-        <td className="r tnum" data-lbl={tt("Grundlohn")}>{eur(A.grund)}</td>
-        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : "–"}</td>
-        <td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(A.brutto)}</td>
+        <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund))}</td>
+        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : geld("–")}</td>
+        <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto))}</td>
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne
             produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
@@ -1381,7 +1381,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-          {minus(eur(A.auszahlung))}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
+          {geld(minus(eur(A.auszahlung)))}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
         {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
             Le clic ne doit pas replier la ligne : `stopPropagation` — la
             rangée entière est un bouton d'ouverture. */}
@@ -1449,7 +1449,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               +1,50 n'avait pas ete pose sur la CATEGORIE. `satzHerkunft`
               (lib/lohn.js) relit la meme composition que `rateFor` — une
               seule autorite pour le nombre et pour sa provenance. */}
-          <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}
+          <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{satzWeg && !r.L.rate ? tt(NICHT_GELESEN) : <>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</>}
             {(() => {
               const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);   // Inhaber 30.10.2026 : der Satz DES TAGES (Stundenlöhne, gültig ab), wie der Betrag daneben — nicht die alte Matrix
               if (h.art === "kein_satz") return null;

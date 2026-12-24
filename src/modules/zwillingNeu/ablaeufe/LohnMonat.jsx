@@ -11,6 +11,7 @@ import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
 import { useLohnAuftraege } from "./lohnAuftraege.js";
+import { useLohnStufen } from "./lohnStufen.js";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
@@ -51,6 +52,19 @@ function Vorbereitet({ A, schritt, oeffnen }) {
   </div>)}{m ? <p className="abn-satz" data-meldung={m.fehler ? "fehler" : "gut"} role={m.fehler ? "alert" : "status"}>{tt(m.text)}</p> : null}</>;
 }
 
+/** Rien ne se prépare parce que personne n'a réglé ces Abläufe : la feuille le dit, et la Geschäftsführung le règle ici. */
+function Stufen({ monat, profil }) {
+  const T = useLohnStufen(monat), n = T.fehlen;
+  if (n && !n.length && !T.meldung) return null;
+  return <div className="abn-lohn-ja" data-anker="abn.lohn-stufen">
+    {n === null ? <p className="abn-satz" role="alert">{tt("Welche Abläufe der Zwilling im Lohn vorbereiten darf: nicht gelesen")}</p> : null}
+    {n && n.length ? <><p className="abn-satz"><b>{tt("Hier bereitet der Zwilling noch nichts vor")}</b></p><p className="abn-satz">{tt("Für diese Abläufe ist nichts eingestellt")}: {n.map((x) => tt(x.name)).join(", ")}.</p>
+      {profil === "chefin" ? <><p className="abn-satz">{tt("Danach bereitet er vor. Ausgeführt wird nur nach Ja.")}</p><ZnKnopf haupt disabled={T.laeuft} data-geste="lohn-stufen" onClick={T.setzen}>{tt(T.laeuft ? "Wird gespeichert …" : "Vorbereiten lassen")}</ZnKnopf></>
+        : <p className="abn-satz">{tt("Die Geschäftsführung stellt das hier im Lohn-Monat ein.")}</p>}</> : null}
+    {T.meldung ? <p className="abn-satz" data-meldung={T.meldung.ok ? "gut" : "fehler"} role={T.meldung.ok ? "status" : "alert"}>{tt(T.meldung.text)}</p> : null}
+  </div>;
+}
+
 /** En haut de « Mein Zwilling » (profil Lohn) : où en est le mois, en deux lignes ; la place est tenue pendant la lecture. */
 export function LohnKarte({ z, onOeffnen }) {
   const k = z.kette, a = k && k.aktuell, nr = a ? k.schritte.indexOf(a) + 1 : 0;
@@ -71,7 +85,7 @@ const zumFall = (z) => { if (z.view === "lohnauto") { if (z.tab) lohnSegmentMerk
 export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Lohn-Monat")} data-anker="zn.lohn-blatt"><LohnDetail {...p} entscheidungen={<LohnTeil profil={p.profil} onZiel={zumFall} />} zurueck="Zurück" oeffneSchirm={schirmOeffnen} darfSehen={(v) => (ansichtenVon(p.profil) || []).includes(v)} /></Zn></div>;
 
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
-export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
+export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
   const k = z.kette, A = useLohnAuftraege(k && k.monat, { am: z.am, neu: z.neu });
   if (!k) return null;
   const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
@@ -81,6 +95,7 @@ export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, ent
     <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p></div>
     <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
     {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
+    <Stufen monat={k.monat} profil={profil} />
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
