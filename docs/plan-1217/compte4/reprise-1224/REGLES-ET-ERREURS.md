@@ -89,6 +89,9 @@ Tout ce qui a fâché le Chef, tout ce qui a cassé l'app, et ce qu'on en a appr
 12. Une migration pas nommée dans `DEHORS` bloque la pose au dernier moment.
 13. Un message du Chef pris pour un ordre d'arrêt alors qu'il demandait une explication (23.12., 20:24).
 
+14. Une clé « le serveur s'en charge » allumée sans que le serveur soit là (`kraftstoff:alarm_server`) : une cloche morte, sans un seul essai rouge.
+15. Un sha de la file qui traînait d'autres lots avec lui (h132, h171). Avant de poser : `git log <production>..<sha>` doit montrer ce lot et rien d'autre.
+
 ## 6. Les erreurs du compte 4
 
 1. **Le « avant » du 22.12. était faux** : 509 clés mal lues, dont 384 qui valaient « ein », prises pour éteintes. Le bon fichier : `controle/CLES-AVANT-1222-CORRIGE.tsv`. Tout ce qui a été comparé le 24.12. avant 10:00 avec l’ancien fichier est à revérifier (MA-1, S2, CSS-BUERO, CSS-TELEFON, S1, Z3, MA-RECETTE).

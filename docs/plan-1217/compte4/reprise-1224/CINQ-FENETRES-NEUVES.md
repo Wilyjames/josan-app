@@ -64,11 +64,15 @@ Ses mots, 24.12., vers 11:15 :
 
 ## Le contrôle du CSS : où il en est vraiment
 
-**Pas fini.** RECETTE a comparé 16 profils à 1440 et 390 : ce matin, 731 éléments étaient déplacés, repliés ou partis. Quand toute la file sera en ligne, il en restera 267. Un seul est vraiment caché : « Heute zuerst » sur la Lage (S5).
+**Pas fini.** RECETTE a comparé, avec le bon « avant », 16 profils à 1440 et 390 : ce matin, 731 éléments étaient déplacés, repliés ou partis. Quand toute la file sera en ligne, il en restera 267. Un seul est vraiment caché : « Heute zuerst » sur la Lage (S5).
 
 Déjà fait : les cinq clés qui fermaient des écrans sont éteintes ; Planungsassistent, Lage, Entscheidungen, Team, LN-Postfach, Kraftstoff, SAP-Nr. et Share-ID sont revenus en production ce matin.
 
 **Pas contrôlé** : 360, 768, 1024 et 1906 ; le sombre ; les feuilles qu'un bouton ouvre ; les liens au téléphone ; une app très remplie ou vide ; et tout ce qui avait été comparé avant 10:00 avec le mauvais « avant ». C'est le travail de FONCTIONS-1 et FONCTIONS-2, avec CSS-BUERO, CSS-TELEFON et RECETTE, qui finissent leurs lots.
+
+## Un exemple de fonction morte, trouvé à 11:23
+
+La cloche « Kraftstoff über der Wochenschätzung » : le code est là, la clé `kraftstoff:alarm_server` est allumée, l'écran se tait parce que le serveur doit s'en charger, et la fonction du serveur n'a jamais été mise en ligne. Personne ne reçoit rien, et aucun essai n'est rouge. **C'est exactement ce que ces cinq fenêtres doivent trouver** : non seulement « plus de bouton », mais aussi « le bouton est là et rien n'arrive au bout ». Pour chaque clé qui dit « le serveur mène », vérifier que le serveur le fait vraiment.
 
 ## Le texte à leur donner
 

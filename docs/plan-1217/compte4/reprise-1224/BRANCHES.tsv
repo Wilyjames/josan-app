@@ -20,13 +20,13 @@ c4/paie-decompte-grenzfaelle-1224	285419308ed	24.12.2026 09:57	7	DANS LA FILE : 
 c4/ma-schlange-1224	af8899afe1f	24.12.2026 09:57	17	EN COURS (MA-TELEFON) : code fini, deux fichiers rouges à comparer	Ohne Netz: eine wartende Verlauf-Zeile gehört ihrem Konto, und ein Geste mit verlorener Antwort geht von allein nach (J3, J6)
 c4/lohn-ablage-monat-1224	1589e9bfa6f	24.12.2026 09:57	15	EN COURS (A5) : hauteur du mois et dépôt du mois fermé, un conflit listenBox1224.js	Lohnabrechnung hochladen : le champ « Monat » propose le mois qui vient d'être fermé
 c4/schwellen-admin-1224	d14d4b60956	24.12.2026 09:56	123	DANS LA FILE : h187	Selbstständigkeit : l'Administrator règle les nombres 5, 10 et 30, valeurs d'aujourd'hui (zwilling:schwellen_admin_1224, éteinte)
-coord2/band-b-1224	dc7258ff8f9	24.12.2026 09:55	0	DANS LA FILE : h171	Bande = carte, réunie avec le Wochenplan
+coord2/band-b-1224	dc7258ff8f9	24.12.2026 09:55	0	NE PAS POSER : apporte h115 et h132 avec lui ; h171 part avec 09ff4f9e3d7	Bande = carte, réunie avec le Wochenplan
 c4/z2-finanzen-karte-1224	2caac606744	24.12.2026 09:54	6	À JOINDRE au bureau h195	Kosten & Erlöse : la carte du Zwilling reste en haut, comme le 22.12. (COORD4) ; seul le lot DATEV reste
 coord2/probe-reihe-0953	c0ccec986cb	24.12.2026 09:53	0	DANS LA FILE : contenu dans la réunion à blanc c0ccec986cb	probe 9b0dea478cbc2a76ad1ce1435ebfcdbe6eec8bc4
-c4/wochenplan-band-1224	09ff4f9e3d7	24.12.2026 09:53	0	CONTENU : aucune ligne qui ne soit en production ou dans une tête ouverte	Réunion : la tête Wochenplan et la bande qui parle comme la carte de l'écran (55499819dd3)
+c4/wochenplan-band-1224	09ff4f9e3d7	24.12.2026 09:53	0	DANS LA FILE : h171	Réunion : la tête Wochenplan et la bande qui parle comme la carte de l'écran (55499819dd3)
 c4/ma-heute-reihe-1224	740abb6dc00	24.12.2026 09:52	12	DANS LA FILE : h180	Garde : les quatre lignes de Heute en paires exactes
 c4/z1-antraege-tempo-1224	e312c99f89b	24.12.2026 09:51	45	DANS LA FILE : h194	Réunion avec c4/antraege-schnell-1224 (e35d3479aac) : la même réparation de l'aperçu, une seule version
-coord2/wochenplan-c-1224	44058a2ead1	24.12.2026 09:51	0	DANS LA FILE : h132	Wochenplan wie am 22.12. (A1), réuni avec les écrans du bureau
+coord2/wochenplan-c-1224	44058a2ead1	24.12.2026 09:51	0	NE PAS POSER : apporte h115 avec lui ; h132 part avec fe28966acf6	Wochenplan wie am 22.12. (A1), réuni avec les écrans du bureau
 c4/paie-lot2-1224	011c41a5d6b	24.12.2026 09:50	0	DANS LA FILE : h200	Paie, lot 2 : bancs, listes et compte des migrations suivent
 c4/projekte-warte-1224	eca8218e693	24.12.2026 09:50	8	EN COURS (P1) : « Wird gespeichert … », pas vu à l’écran	Projekte: der Knopf sagt « Wird gespeichert … », solange der Server nicht geantwortet hat
 coord2/stamm-1224	bcf80480b31	24.12.2026 09:49	0	DANS LA FILE : contenu dans la réunion à blanc c0ccec986cb	Stammdaten am Telefon, réuni avec Dokumente
@@ -49,7 +49,7 @@ coord2/fahrten-c-1224	ba2ca4afedf	24.12.2026 09:41	0	DANS LA FILE : h143	Fahrten
 coord2/band-1224	934dc486cc9	24.12.2026 09:39	0	CONTENU : aucune ligne qui ne soit en production ou dans une tête ouverte	Bande du module (55499819dd3) réunie avec « nicht gelesen »
 c4/z5-uebersicht-tabelle-1224	a2d9b03297a	24.12.2026 09:39	0	DANS LA FILE : contenu dans la réunion à blanc c0ccec986cb	Réunion avec c2/h156-1224 ; Stammdaten au téléphone restent en sections (décision de COORD4), seule la page Dokumente change
 c4/ohne-mindestzahl-1224	9a893b19cc3	24.12.2026 09:39	0	DANS LA FILE : h145	Le jumeau répond dès le premier cas : réuni avec la production h157, Auffälligkeiten sans nombre minimal
-c4/wochenplan-wie-vorher-1224	fe28966acf6	24.12.2026 09:39	0	DANS LA FILE : contenu dans la réunion à blanc c0ccec986cb	Gardes : la tuile « Stunden im Spiel » est de nouveau attendue, même sans heures
+c4/wochenplan-wie-vorher-1224	fe28966acf6	24.12.2026 09:39	0	DANS LA FILE : h132	Gardes : la tuile « Stunden im Spiel » est de nouveau attendue, même sans heures
 c4/ma3-beleg-ehrlich-1224	6bbe5a175eb	24.12.2026 09:38	2	DANS LA FILE : h130	Fusion de la production (ea76396e8d4)
 c4/kraftstoff-blatt-fuss-1224	bc243b80ac3	24.12.2026 09:36	0	DANS LA FILE : h179	fix(A4): Kraftstoff, der letzte Knopf jedes Blattes bleibt am Telefon sichtbar; Datum der Transaktion TT.MM.JJJJ
 c4/paie-ecrans-1224	99c936af9c2	24.12.2026 09:36	33	EN COURS (A6) : écrans de la paie, attend une relecture	Lohn-Kette : un mois rouvert puis refermé reste montré tant que son export date d'avant la clôture (clé lohn:wieder_offen_zeigen_1224, éteinte)

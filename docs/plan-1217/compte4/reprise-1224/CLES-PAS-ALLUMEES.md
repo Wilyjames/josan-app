@@ -21,6 +21,10 @@ Lu dans les deux bases à 10:44, comparé à tout le code de la production h176 
 
 **À l'envers** : `unterkunft:nachfassen_nach_recht_1223` est allumée en production et absente en test. La mettre « an » en test.
 
+## 2 bis. Allumée à tort : à retirer
+
+**`kraftstoff:alarm_server`** : allumée dans les deux bases, elle fait taire l'écran parce que le serveur doit poser la cloche « Kraftstoff über der Wochenschätzung ». La fonction du serveur, `ks-schaetz-waechter`, n'a jamais été mise en ligne : 0 cloche. Retirer la clé, ou poser la fonction et son horloge (`docs/schalter/kraftstoff-alarm-server.md`, partie 4).
+
 ## 3. Les 21 clés neuves : elles arrivent avec leur lot, à allumer avec lui
 
 | Clé | Lot | Condition |

@@ -5,8 +5,7 @@
 285419308ed1b291838354cac8f54d81c5968a02|h182-1224|Lohn: abgerechnete Stunden, zwei Grenzfälle
 b69f9a9ba410525404c7d977c5866119b84f4a98|h161-1224|Kraftstoff am Telefon: die drei langen Listen scrollen in ihrem Rahmen
 ba2ca4afedfe56b6beec2a53ab23d3f69b8bdc4f|h143-1224|Fuhrpark, Fahrten je Fahrzeug: alle Fahrzeuge stehen wieder untereinander
-# -> h132 : erst nach dem Schreibtisch h195 (steht h171 schon: 09ff4f9e3d7 nehmen)
-#44058a2ead1278f1ac7ebe4f7a4b9c3f207cd1e2|h132-1224|Wochenplan wie am 22.12.: jeder Tag der Konflikte offen, ein Klick statt zwei, « Josan denkt mit » am Seitenende
+fe28966acf623de09625424a1e011325098e8e35|h132-1224|Wochenplan wie am 22.12.: jeder Tag der Konflikte offen, ein Klick statt zwei, « Josan denkt mit » am Seitenende
 99f1eb48df204fa2cff9437fdf63a4ffa0a689dc|h178-1224|Am Telefon wieder offen: « Auto · Kraftstoff » und « Material im Einsatz » in der Bilanz
 bc243b80ac3f93be4db3a599d6047aacb628eaa7|h179-1224|Kraftstoff am Telefon: die letzten Knöpfe sind wieder sichtbar
 69aebacb2631528948f367a100a0dc18081124bd|h174-1224|Leistungsnachweise, Fehlend: « Kommen noch » ist wieder offen
@@ -42,7 +41,8 @@ ee42844390ceb96279f2be5263e5d87fbc52ebb1|h116-1224|Dokumente: zwei schnelle Klic
 31d6c349832c3ef35190e0cda6cb7cf59b3aacad|h166-1224|Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus
 08acdc77901c048095039ccd1890d1c43f7f06b5|h148-1224|Büro: was nicht gelesen wurde, sagt es, mit « Erneut laden »; Verlauf sparsam
 6a7b2a986a20058569d194b54120fcce2ac2c563|h118-1224|Handy: die ersten drei Dinge von « Bei dir » sofort lesbar; Koordination, Radar und Knopf J sagen dieselbe Zahl
-dc7258ff8f9fb84f2fcc8e499288bec7b328d107|h171-1224|Das Band oben sagt dasselbe wie die Karte
+# -> h171 : dc7258ff8f9 brachte die zurückgehaltenen h115 und h132 mit ; 09ff4f9e3d7 = h132 + das Band, ohne h115 (Konflikt in BandPremium.jsx gelöst, A1)
+09ff4f9e3d70dcbba0fd7fe839ff2922b74aac58|h171-1224|Das Band oben sagt dasselbe wie die Karte
 # -> h127 : direkt davor: Migration 20261224003100 in Produktion
 7dddbe4a723ccead99ba7e0bdd537266e5e32285|h127-1224|Ein Papier ohne bekannten Typ heißt « Dokument », mit Datum
 5661b96ba885771a8db343c3db9be9ee48668113|h125-1224|Mitarbeiter: Tutorial wieder im Menü; Berliner Zeit und richtige Woche, auch mit fremder Uhr am Telefon

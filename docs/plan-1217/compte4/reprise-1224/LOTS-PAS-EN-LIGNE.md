@@ -1,4 +1,4 @@
-# Les lots pas encore en production, un par un · 24.12.2026, 11:11
+# Les lots pas encore en production, un par un · 24.12.2026, 11:24
 
 Compté contre la production **h176, 2cb1d990d49**, avec toutes les branches du dépôt : les deux comptes et les anciens lots depuis octobre. Le contenu est comparé ligne par ligne, pas le nom. Fait par l’ancien COORD2.
 
@@ -14,24 +14,24 @@ Compté contre la production **h176, 2cb1d990d49**, avec toutes les branches du 
 | Les 567 | |
 |---|---|
 | 292 | remplacé par une version plus récente |
-| 83 | dans la file, un lot après l’autre |
+| 82 | dans la file, un lot après l’autre |
 | 64 | rien à elles : tout est déjà en ligne |
-| 39 | contenu en entier dans un autre lot |
+| 38 | contenu en entier dans un autre lot |
 | 26 | abandonné, avec la raison |
 | 17 | en cours chez une fenêtre, pas fini |
 | 13 | dans la paie, lots h199 à h201 |
 | 11 | repris, en ligne |
+| 8 | à ne pas poser |
 | 7 | migration déjà en base, il manque seulement le fichier dans le code |
-| 6 | à ne pas poser |
 | 5 | attend un mot du Chef |
 | 3 | brouillon, page ou réunion d’essai |
 | 1 | à joindre au lot du bureau (h195) |
 
 **Rien de fini n’est perdu.** Les derniers doutes ont été relus : la Freigabe pendant une lecture tombée (140ef68bf8d) est faite par 9844c5790fa ; les liens « Direkt zu » ont été retirés sur ordre du Chef le 23.12. à 23:05 (b78faf67951) ; la pièce « Ausgesetzt » était une règle inventée, retirée.
 
-## 2. Ce qui part, dans l’ordre (44 lots)
+## 2. Ce qui part, dans l’ordre (45 lots)
 
-La file prête pour la chaîne : `outils-coord2/lots/reihe-complete.txt`. h168 est déjà en test.
+La file prête pour la chaîne : `outils-coord2/lots/reihe-complete.txt`. h168 est déjà en test. **La file entière a été réunie à blanc à 11:21, lot après lot : 37 entrent sans rien toucher, 2 demandent de régénérer un fichier calculé, 6 ont un conflit, écrit dans leur ligne.**
 
 | Lot | sha | Ce qui change |
 |---|---|---|
@@ -39,6 +39,7 @@ La file prête pour la chaîne : `outils-coord2/lots/reihe-complete.txt`. h168 e
 | h182 | 285419308ed | Paie : décompte des heures, deux cas limites (journée payée deux fois, décompte perdu) |
 | h161 | b69f9a9ba41 | Kraftstoff au téléphone : les trois longues listes défilent chacune dans leur boîte |
 | h143 | ba2ca4afedf | Fuhrpark, « Fahrten je Fahrzeug » : tous les véhicules se lisent de nouveau l'un sous l'autre, au bureau et au téléphone (Z3 ; bâti sur 375269eeb08, h157) |
+| h132 | fe28966acf6 | Wochenplan comme le 22.12. : le bouton s'appelle de nouveau « Entwurf zeigen » avec sa phrase d'exemple ; Planungs-Fälle : un bouton par jour visible sans clic ; la tuile « Stunden im Spiel » est de nouveau là, sans mesure elle di Vérifié par A1 avec le bon « avant », à 1440, 390 et 360. |
 | h178 | 99f1eb48df2 | Wochenbilanz au téléphone : « Material im Einsatz » et « Auto · Kraftstoff » de nouveau ouverts, comme le 22.12. ; page de 7 040 px au lieu de 30 305 |
 | h179 | bc243b80ac3 | Kraftstoff au téléphone : les derniers boutons de chaque feuille sont visibles |
 | h174 | 69aebacb263 | Leistungsnachweise › Fehlend : « Kommen noch » est de nouveau ouvert, comme avant le 23.12. |
@@ -62,29 +63,28 @@ La file prête pour la chaîne : `outils-coord2/lots/reihe-complete.txt`. h168 e
 | h145 | 9a893b19cc3 | Le jumeau répond dès le premier cas et dit sur combien de cas il s'appuie ; plus aucun « Zu wenig Daten » à cause d'un minimum inventé (Vorschläge, Lernen, Was wäre, Rücklauf der LN, Erfahrung, Auffälligkeiten, Ville-Prognose) |
 | h146 | 3cbf5028f3e | Josan répond à vingt questions de plus, dites comme on parle, pour chacun de quatorze profils du bureau ; ce que l'app ne tient pas, il le dit |
 | h116 | ee42844390c | Leistungsnachweis « Annehmen » pendant une panne : la décision part seule au retour du réseau, une deuxième n'efface plus la première. Plus de « von jemand anderem geändert » quand c'est la même personne. Une décision refusée rest |
-| h166 | 31d6c349832 | Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus |
+| h166 | 31d6c349832 | Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus À la réunion : un seul fichier de papier à régénérer (WORTLAUT-ABDECKUNG.md). |
 | h148 | 08acdc77901 | Bureau : quand le serveur refuse une lecture, Fuhrpark, Unterkunft, Projekte, Finanzen, Lohn, QM, Anträge, Kraftstoff, Material et Bestätigungen disent « nicht gelesen » avec « Erneut laden », au lieu de « 0 » ou « alles in Ordnun |
 | h118 | 6a7b2a986a2 | Handy: die ersten drei Dinge von « Bei dir » sofort lesbar; Koordination, Radar und Knopf J sagen dieselbe Zahl |
-| h171 | dc7258ff8f9 | Das Band oben sagt dasselbe wie die Karte |
+| h171 | 09ff4f9e3d7 | Das Band oben sagt dasselbe wie die Karte À la réunion avec h145 : `ZwillingBefund.jsx`, garder les deux changements (déjà réunis dans dc7258ff8f9, prendre ce fichier de là, pas la branche). |
 | h127 | 7dddbe4a723 | Ketten et faits publiés : un papier dont le type n'est plus dans les Stammdaten s'appelle « Dokument » avec sa date, même si son nom paraît anodin ; qui a le droit médical lit le vrai nom **Juste avant : migration 20261224003100 en production.** |
 | h125 | 5661b96ba88 | Mitarbeiter : « Tutorial » est revenu dans le menu du portrait et « Ersteinrichtung ansehen » dans le Profil, comme le 22.12. ; et un téléphone réglé sur un autre pays montre la bonne semaine et la bonne fin de Schicht. Contient 9 |
 | h126 | 713d76dd742 | Prognose ab der ersten gemessenen Woche **A besoin de 20261224003100 (et de 003000, déjà là).** |
 | h149 | 6a2d26dbae1 | Planspiel, Regler : « Rückgängig » remet un objectif standard (le 95 % général, par exemple) ; avant, il effaçait celui d'un profil et ne pouvait pas reprendre le général |
 | h150 | f027b20fbf7 | Rien de visible : essais du serveur réparés |
-| h183 | 1f0a59207b9 | Rien de visible : quatorze fichiers d’essais réparés |
+| h183 | 1f0a59207b9 | Rien de visible : quatorze fichiers d’essais réparés À la réunion : deux fichiers d’essais (`_commitsApp1223.js`, `signale.test.js`), garder les deux côtés. |
 | h184 | 6626b03a415 | Recherche : la date d’une Entscheidung se lit 22.12.2026 |
-| h185 | 0cb30ea50d6 | ORDRE DU CHEF : Kraftstoff, Material, Projekte, Wirtschaft : prévision dès la première valeur |
+| h185 | 0cb30ea50d6 | ORDRE DU CHEF : Kraftstoff, Material, Projekte, Wirtschaft : prévision dès la première valeur **Se heurte à h126 dans `verlaufEhrlichText.js` et `prognoseVerlauf.js` : même fenêtre, Z4 les réunit, ou poser h185 avant h126 et réunir h126.** |
 | h188 | a8b3d83c40d | Plan du Mitarbeiter : initiales plus lisibles |
 | h190 | 01c22fbd776 | Rien de visible, trois essais réparés |
 | h191 | 2b6d7cfb330 | Rien de visible, essais du LAUF 4 |
-| h192 | e2c81c747d7 | Stunden sans repli ; sans effet tant que ma:platz_1223 est éteinte |
-| h193 | 05436c62443 | Sans effet tant que seite:ein_block_1224 est éteinte |
+| h192 | e2c81c747d7 | Stunden sans repli ; sans effet tant que ma:platz_1223 est éteinte À la réunion : une fiche de papier. |
+| h193 | 05436c62443 | Sans effet tant que seite:ein_block_1224 est éteinte À la réunion avec h171 : une ligne d’App.jsx. Sans effet aujourd’hui, donc en dernier. |
 
-## 3. Retenus : ce qui manque pour chacun (16 lots)
+## 3. Retenus : ce qui manque pour chacun (15 lots)
 
 | Lot | sha | Ce qui change | Ce qui le libère |
 |---|---|---|---|
-| h132 | 44058a2ead1 | Wochenplan wie am 22.12.: jeder Tag der Konflikte offen, ein Klick statt zwei, « Josan denkt mit » am Seitenende | poser le bureau h195 d’abord ; si h171 est déjà en ligne, prendre 09ff4f9e3d7 |
 | h180 | 740abb6dc00 | Mitarbeiter, Heute : l'ordre du 22.12. est de nouveau en haut ; « Als Nächstes » et « Morgen » viennent juste après « Noch offen » | MA-1 revérifie l’ordre avec le bon « avant » |
 | h135 | be91c3880f6 | Stammdaten au bureau : entières comme le 22.12., les cartes neuves tout en bas, « Planung nach Vertrag » à sa place du 22.12. ; au téléphone : une ligne par rubrique, Mitarbeiter ouverte, « Alle öffnen » ; toutes les personnes dan | S2 revérifie avec le bon « avant », puis clé stammdaten:wie_vorher_1224 = an |
 | h163 | 488ada20abf | Téléphone : les filtres du LN-Postfach, toutes les sections des Stammdaten et des Dokumente, la semaine des Leistungsnachweise et les listes courtes d'Unterkunft, Fahrgemeinschaft, QM et Anträge se voient de nouveau sans clic | CSS-TELEFON donne un nouveau sha, sans les Stammdaten ni la part Dokumente |
@@ -129,6 +129,17 @@ Ne plus poser : c597a0bc2b8 (h115) et 6d5b7a96da7 (h138), remplacés par h195 ; 
 
 1. **La compression des fichiers, `perf:brotli_1221`** : programmée, essayée et contrôlée depuis le 22.12., jamais allumée, et personne n’a écrit pourquoi. Gestes exacts : `CLES-PAS-ALLUMEES.md`, partie 1.
 2. **Onze migrations déjà en production, sans leur fichier dans le code** (partie 6). Un lot pour SRV2 : rien de visible, mais une base neuve serait fausse sans elles.
+
+## 5 bis. Le serveur : trouvé à 11:23
+
+| Quoi | État | Geste |
+|---|---|---|
+| **La cloche « Kraftstoff über der Wochenschätzung »** | **morte en production : la clé `kraftstoff:alarm_server` est allumée, donc l’écran se tait (`VerbrauchWoche.jsx`, l. 252) ; mais la fonction du serveur qui devait la poser, `ks-schaetz-waechter`, n’a jamais été mise en ligne, et aucune horloge ne l’appelle. Compté : 0 cloche de ce genre en production** | **tout de suite : retirer la clé `kraftstoff:alarm_server`, l’écran pose de nouveau la cloche. Ou poser la fonction `ks-schaetz-waechter` et son horloge, puis garder la clé** |
+| La fonction `kartenlink` | la version du 24.12. est en test, pas en production. Celle de production envoie encore le nom « josan » aux services de cartes ; la neuve envoie un nom neutre | la poser en production. Elle était liée par erreur à la migration 20261224000100, abandonnée |
+| La fonction `adressen` | en test seulement, essai abandonné : `fix:adressen_server_1224` marche sans elle | l’enlever du test |
+| `assistent-ki`, `backfill` | seul un commentaire ou un numéro a changé | rien |
+| `konfig`, `notify`, `push-dispatch` | posées le 23.12. à 13:37 | rien |
+| 68 tâches de fond | toutes en marche ; les huit qui manquent par le nom sont remplacées par `signale-v2` | rien |
 
 ## 6. Les migrations
 

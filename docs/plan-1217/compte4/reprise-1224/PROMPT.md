@@ -87,7 +87,7 @@ Les points 1 à 3 d'abord ; le reste pendant que les mises en ligne tournent. **
 - **L'entête, la ligne des onglets, le menu, la barre du bas, les droits d'accès** : on n'y touche pas sans son ordre. La personne de la clé `ln:sakra_aendern` ne corrige jamais son propre Leistungsnachweis. Les cinq gestes sur des droits de personnes (W7, W1, W3, C3, C8) : pas sans son mot, ne plus lui en reparler.
 - Les 14 clés qu'il veut éteintes, et les autres interdites, avec sa phrase : F/`COMPTE-CLES-1224.md`, § 3.
 - Migrations à ne pas poser : 20261223150700, 520400, 540100, 540200, 550000, 637000, 664000, 674000, 684000 ; 20261222181000 ; 20261224000100, 001300, 001700, 001800, 003200. Parmi elles, 520400, 540100, 550000, 637000, 664000, 001700 et 003200 attendent son mot ; les autres sont remplacées ou annulées.
-- Ne pas poser : 91dc750c0a2, 5a2db27fc63, bbe13972203, f3540e01d61, 308c2b829d3, a2b0fcc6d09, 0435e57e58a, af9da22b783, c2e043351c1, b9e6c305d6d, 5d2131c95bf, 6a2d617c2dd, 43cfedead4b, 488ada20abf tel quel, `c4/zug-01` à `zug-07`, `c4/z5-sicherung-1223`, c3787b5c4f4.
+- Ne pas poser : 44058a2ead1 et dc7258ff8f9 (ils traînent des lots retenus), 91dc750c0a2, 5a2db27fc63, bbe13972203, f3540e01d61, 308c2b829d3, a2b0fcc6d09, 0435e57e58a, af9da22b783, c2e043351c1, b9e6c305d6d, 5d2131c95bf, 6a2d617c2dd, 43cfedead4b, 488ada20abf tel quel, `c4/zug-01` à `zug-07`, `c4/z5-sicherung-1223`, c3787b5c4f4.
 - `lohn:austritt_abwesenheit_1223` jamais sans `lohn:nach_austritt_unbezahlt_1223`. Jamais de retour à la version Cloudflare `ad019fdc`.
 - **« Deine Schritte nach Profil » ne revient pas** : il a demandé lui-même que ça parte.
 - Jamais de clé, jeton, mot de passe, vrai nom, plaque ou montant réel dans un commit, le bus ou un message ; ne jamais demander une valeur dans le chat. Les clés de certains magasins (`state:conf`, `conf2`, `verf`, `notifstatus`, `chat:konv:…`) et les identifiants de `zwilling_fakten` et de `planspiel_fassung` contiennent des noms : compter, ne jamais lister.
@@ -108,7 +108,7 @@ Les points 1 à 3 d'abord ; le reste pendant que les mises en ligne tournent. **
 
 ## 6. La file : ce qui part, dans l'ordre
 
-La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complete.txt`**. Copie-la à la place de `$S/prod/lots/reihe.txt` : la chaîne lit ce nom-là. 44 lots partent, 16 sont retenus. `#` = retenu, avec la raison juste au-dessus. En phrases simples : R/`LOTS-PAS-EN-LIGNE.md`. Un lot : test puis production, environ six minutes. Bon seulement avec « ALLES DA », « smoke 4 + 4 », « STARTET SAUBER ».
+La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complete.txt`**. Copie-la à la place de `$S/prod/lots/reihe.txt` : la chaîne lit ce nom-là. 45 lots partent, 15 sont retenus. `#` = retenu, avec la raison juste au-dessus. **Réunie à blanc à 11:21, lot après lot : 37 entrent sans rien toucher ; 6 ont un conflit, écrit dans R/`LOTS-PAS-EN-LIGNE.md`** (refaire l'essai en moins d'une minute : R/`outils-coord2/probe-baum.sh`). En phrases simples : R/`LOTS-PAS-EN-LIGNE.md`. Un lot : test puis production, environ six minutes. Bon seulement avec « ALLES DA », « smoke 4 + 4 », « STARTET SAUBER ».
 
 1. **h168, 5d337c8940a**, telle quelle, test puis production.
 2. **h182, 285419308ed** (décompte de paie, deux cas limites), clés éteintes.
@@ -132,12 +132,13 @@ La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complet
 
 **Avec un geste en plus** : h127 (migration 20261224003100 en production juste avant) · h167 (clé `fix:urlaub_nachholen_1224` = an) · h135 (clé `stammdaten:wie_vorher_1224` = an) · h126 (a besoin de 20261224003100) · h186 et h187 (ci-dessus).
 
+**Deux lots corrigés dans la file à 11:21.** h132, le Wochenplan comme le 22.12., part maintenant : fe28966acf6, vérifié par A1 avec le bon « avant ». Il était retenu seulement parce que l'ancien sha traînait le lot du bureau avec lui. h171 part avec 09ff4f9e3d7 : l'ancien sha aurait mis en ligne deux lots retenus sans le dire.
+
 **Retenus, et ce qui les libère**
 
 | Lot | sha | Ce qui manque |
 |---|---|---|
 | h195 Bureau sans boîtes (remplace h115 et h138) | 155e0d809b7 | y joindre 2caac606744, jouer les essais (CSS-BUERO). Contient h115 |
-| h132 Wochenplan comme le 22.12. | 44058a2ead1 | rien d'autre que le bureau avant lui : A1 l'a vérifié avec le bon « avant ». Si h171 (bande) est posé d'abord, prendre 09ff4f9e3d7 |
 | h135 Stammdaten | be91c3880f6 | S2 revérifie avec le bon « avant » |
 | h180 Heute | 740abb6dc00 | MA-1 revérifie l'ordre avec le bon « avant » |
 | h194 Anträge (remplace h119) | e312c99f89b | six essais rouges à comparer à la production (Z1) |
@@ -189,6 +190,9 @@ S'il demande quelles règles inventées restent dans l'app : la liste est dans l
 4. **La paie.** h182 clés éteintes. Les deux clés `zeitbefund:…` s'allument ENSEMBLE, avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant : allumées seules, une journée Krank avec Schicht serait payée deux fois. Les trois « bon » (A6, ABNAHME-2, Z5) étaient une demande de COORD4, pas une règle du Chef : dès que les essais sont verts et qu'un mois d'essai est juste au centime, allume et dis-le-lui. **Lot 2, congés, en production avant le 31.12.** Aujourd'hui 0 décompte en production : personne n'est touché.
 5. **Le Tankbeleg en panne** (MA-3 d'abord) : serveur en 503, le Beleg n'est pas gardé et l'app dit à tort que le mois est clos.
 6. **Lexoffice** : 15 Belege attendent un geste humain, 2 sont déjà zugeschnitten. « An Lexoffice senden » est visible à 1440 et à 360.
+
+7. **Une cloche morte, à remettre tout de suite** : « Kraftstoff über der Wochenschätzung ». La clé `kraftstoff:alarm_server` dit à l'écran de se taire parce que le serveur s'en charge ; mais la fonction du serveur n'a jamais été mise en ligne. 0 cloche de ce genre en production. Geste : retirer la clé, l'écran la pose de nouveau. JUMEAU-2 cherche ensuite toutes les autres clés « le serveur s'en charge » dont le serveur manque.
+8. **La fonction `kartenlink`** : poser en production la version du 24.12., déjà en test. Celle d'aujourd'hui donne encore le nom « josan » aux services de cartes étrangers.
 
 ## 8. Les questions
 
