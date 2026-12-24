@@ -1,13 +1,16 @@
-# Tête B, état du 24.12. (c4/next-tout-1223 @ dfdd284a4a0)
+# Tête B, état du 24.12. (c4/next-tout-1223 @ f24afb2d1cf)
 
 Contient la production b0fc4a154d08, les suites de COORD4 (abad7f0c93c, ee74bfef6aa), K7 (d87ecf7f6e2, 2a9bff2f406), K11 (252a83ac0e6) et S1 (c2126a22656, relu BON par C4-ABNAHME-2). Clés et migrations : `TETE-B-1224.md`.
 
 **À ne pas poser, à ne pas allumer :** 20261223540100 et 520400 touchent l'argent, le Chef les lit d'abord ; 674000 et 150700 aussi restent dehors. Les quatre sont absentes de la tête.
 
-- Bancs ciblés sur 0e1404840f1 : 744 fichiers, 12 rouges (15 essais). Corrigés dans la tête d'après ; la preuve est la série ci-dessous.
-- Série : toute la suite en six parties (`--shard=N/6`), Z2 1 et 2, K11 3 et 4, P1 5 et 6. **En cours.**
-- Construire, ouvrir, en-tête contre la production : construit ; mesure en cours.
-- Pas encore faits sur ce sha : LAUF-4 seul, bancs PGlite des migrations neuves (17 fichiers, en local).
+- Code de l'app identique à 605e7f4762e ; après, seulement des tests, des listes de gardes et des registres.
+- Construit sur 605e7f4762e, sans erreur. Ouvert : Lage chefin 360 et 1440, Einsatzleitung 768, plan du Mitarbeiter 360 : aucune erreur de l'app.
+- En-tête, bande, menu et barre du bas contre la production (360 pour quatre profils, 768 pour QM) : style et position identiques ; seuls des compteurs diffèrent. chefin, Einsatzleitung et Verwaltung à 768 : mesurés sur c7af9f9dafa, pas sur ce sha.
+- Bancs ciblés : 548 fichiers, 4 rouges, corrigés et verts rejoués seuls.
+- Série entière en six parties, jouée sur dfdd284a4a0 et **pas** sur ce sha : partie 1 finie (1882 fichiers, 5 rouges corrigés), partie 2 en cours ; K11 3 et 4, P1 5 et 6.
+- Bancs PGlite des migrations neuves (27 fichiers, en local, données inventées) : en cours. 530000 n'a pas de banc à son nom.
+- Pas fait : LAUF-4 `liens`, à refaire par MA-2 quand le sha ne bouge plus.
 - `liens-format` : le registre LAUF-4 fait 18,17 Mo pour une borne de 20 : à surveiller.
 - Non joués : 431 bancs « à serveur » (interdits, ils pourraient toucher un vrai serveur).
 
@@ -88,7 +91,7 @@ Elle lit l'environnement du processus qui la joue. Elle veut les cinq proxys sur
 Proposition : `Z2-garde-p015.patch` (à côté). Le banc lance lui-même un enfant sous le vrai lanceur : il doit passer. Le même enfant sans le lanceur doit être refusé. La garde et les deux bancs navigateur ne changent pas. Essayé dans une suite normale : 23/23.
 
 ## Pas joué
-- `vertretung-pglite` : les bancs PGlite sont refusés par l'ordre n° 46 de COORD2 (`scripts/paie-garde.mjs`). Je n'ai pas contourné ce refus. Sa liste NACH est contrôlée par `c2-nach-vollstaendig-1219`, vert.
+- `vertretung-pglite` : d'abord laissé de côté (ordre n° 46). COORD4 a permis les bancs PGlite le 23.12. à 19:45 UTC, en local, avec des données inventées, jamais la vraie base.
 - Bancs navigateur : la version de Chromium demandée (1248) manque sur ma machine, joués avec la 1243.
 
 ## 23.12, 13:35 UTC
