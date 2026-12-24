@@ -77,4 +77,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224006200 | plan_wochen_ein_text_1224 (`plan_wochen_lesen` : le texte des semaines écrit une fois, même réponse) | Z1 |
 
-**Prochain libre : 20261224006300**
+| 20261224006300 | glocken_geregelt_1224 (« Dokument läuft ab » : la cloche d'une pièce réglée se retire seule, tout de suite) | Z4 |
+
+**Prochain libre : 20261224006400**
