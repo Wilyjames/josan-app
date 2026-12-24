@@ -65,12 +65,26 @@ export const MA3_ZEILEN = {
     ["zahlOderStrich(r.frei.length, QUELLE.fuhrpark)", "r.frei.length"],
   ],
   "LeitstandRueckzahlungen.jsx": [
+    // A4 24.12 : pendant une panne, la confirmation dit « noch nicht gesendet » (kraftstoff/kfWort.js)
+    [" import { kfWort } from \"../kfWort.js\";", ""],
+    ["toast && toast(kfWort(\"✗ \" + tt(\"Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet\")));", "toast && toast(\"✗ \" + tt(\"Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet\"));"],
+    ["toast && toast(kfWort(\"✓ \" + tt(\"Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt\")));", "toast && toast(\"✓ \" + tt(\"Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt\"));"],
+    ["toast && toast(kfWort(\"✓ \" + (mitLohn ? `${tt(\"Wird vom Lohn abgezogen\")} · ${monthLabel(q && q.lohnMonat)}` : tt(\"Rückzahlung verbucht\"))));", "toast && toast(\"✓ \" + (mitLohn ? `${tt(\"Wird vom Lohn abgezogen\")} · ${monthLabel(q && q.lohnMonat)}` : tt(\"Rückzahlung verbucht\")));"],
     ["leerSatz, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\"; import { ", ""],
     ["{nichtAllesGeladen(QUELLE.kraftstoff) ? \"hint\" : \"okrow\"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : \"✓ \"}<span>{tt(leerSatz(\"Kein offener Fall — alles sauber.\", QUELLE.kraftstoff)", "\"okrow\" style={{ marginTop: 8 }}>✓ <span>{tt(\"Kein offener Fall — alles sauber.\""],
     ["{nichtAllesGeladen(QUELLE.kraftstoff) ? \"hint\" : \"okrow\"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : \"✓ \"}<span>{tt(leerSatz(\"Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.\", QUELLE.kraftstoff)", "\"okrow\" style={{ marginTop: 8 }}>✓ <span>{tt(\"Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.\""],
     ["leerSatz(\"Keine offene Rückzahlung.\", QUELLE.kraftstoff)", "\"Keine offene Rückzahlung.\""],
   ],
   "LeitstandBelege.jsx": [
+    // A4 24.12 : pendant une panne, la confirmation dit « noch nicht gesendet » (kraftstoff/kfWort.js)
+    [" import { kfWort } from \"../kfWort.js\";", ""],
+    ["toast && toast(kfWort(`✓ ${meldung} — ${tt(\"geprüfter Betrag\")} ${euro(r.betragFinal)}`", "toast && toast(`✓ ${meldung} — ${tt(\"geprüfter Betrag\")} ${euro(r.betragFinal)}`"],
+    ["+ (r.korrektur ? ` · ${tt(\"Konto\")} ${r.korrektur > 0 ? \"+\" : \"\"}${euro(r.korrektur)}` : \"\")));", "+ (r.korrektur ? ` · ${tt(\"Konto\")} ${r.korrektur > 0 ? \"+\" : \"\"}${euro(r.korrektur)}` : \"\"));"],
+    ["toast && toast(kfWort(\"🚫 \" + tt(\"Belegverlust erfasst — die Beleg-Verfolgung ist beendet.\")));", "toast && toast(\"🚫 \" + tt(\"Belegverlust erfasst — die Beleg-Verfolgung ist beendet.\"));"],
+    ["toast && toast(kfWort(r && r.schon ? tt(\"Diese Erinnerung ist schon gesendet — nichts erneut verschickt.\") : `🔔 ${tt(\"Erinnerung gesendet\")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt(\"Erinnerung\")}`));", "toast && toast(r && r.schon ? tt(\"Diese Erinnerung ist schon gesendet — nichts erneut verschickt.\") : `🔔 ${tt(\"Erinnerung gesendet\")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt(\"Erinnerung\")}`);"],
+    ["toast && toast(kfWort(an", "toast && toast(an"],
+    [": `${tt(\"Aufrechnung gestoppt\")} — ${s.name}`));", ": `${tt(\"Aufrechnung gestoppt\")} — ${s.name}`);"],
+    ["toast && toast(kfWort(`✓ ${tt(\"An die Lohnbuchhaltung gemeldet\")} — ${euro(r.betrag)}`));", "toast && toast(`✓ ${tt(\"An die Lohnbuchhaltung gemeldet\")} — ${euro(r.betrag)}`);"],
     ["leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\"; import { ", ""],
     ["leerSatz(\"Nichts in dieser Stufe.\", QUELLE.kraftstoff)", "\"Nichts in dieser Stufe.\""],
     ["leerSatz(\"Keine Bewegungen.\", QUELLE.kraftstoff)", "\"Keine Bewegungen.\""],

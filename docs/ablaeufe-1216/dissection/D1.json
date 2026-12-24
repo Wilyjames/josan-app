@@ -3260,13 +3260,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1078",
+     "ou": "src/modules/bestaetigung/repository.js:1081",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1060",
+     "ou": "src/modules/bestaetigung/repository.js:1063",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -4450,7 +4450,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:627)"
+     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:628)"
     }
    ],
    "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
@@ -13998,10 +13998,10 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1055",
-    "src/modules/bestaetigung/repository.js:1057",
-    "src/modules/bestaetigung/repository.js:1065",
-    "src/modules/bestaetigung/repository.js:1073"
+    "src/modules/bestaetigung/repository.js:1058",
+    "src/modules/bestaetigung/repository.js:1060",
+    "src/modules/bestaetigung/repository.js:1068",
+    "src/modules/bestaetigung/repository.js:1076"
    ],
    "ecrit": [
     {
@@ -14029,7 +14029,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1100 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14037,13 +14037,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1077",
+     "ou": "src/modules/bestaetigung/repository.js:1080",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1059",
+     "ou": "src/modules/bestaetigung/repository.js:1062",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -17046,8 +17046,8 @@
    "id": "maB3.tankBelegSenden",
    "titre_de": "Tankbeleg senden",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:114",
-    "src/modules/maB3/TankBlattBeleg.jsx:118"
+    "src/modules/maB3/TankBlattBeleg.jsx:122",
+    "src/modules/maB3/TankBlattBeleg.jsx:125"
    ],
    "ecrit": [
     {
@@ -17059,7 +17059,7 @@
      "cible": "kraftstoffRepository.belegEinreichen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Beleg senden",
    "declencheur": "clic",
    "suivants": [
@@ -17090,8 +17090,8 @@
    "id": "maB3.tankBelegNachreichen",
    "titre_de": "Beleg nachreichen",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:117",
-    "src/modules/maB3/TankBlattBeleg.jsx:114"
+    "src/modules/maB3/TankBlattBeleg.jsx:124",
+    "src/modules/maB3/TankBlattBeleg.jsx:122"
    ],
    "ecrit": [
     {
@@ -17103,7 +17103,7 @@
      "cible": "kraftstoffRepository.belegErgaenzen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Nachreichen",
    "declencheur": "clic",
    "suivants": [
@@ -24081,7 +24081,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:498",
+    "src/modules/bestaetigung/logic.js:499",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -24108,10 +24108,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1147",
-    "src/modules/bestaetigung/repository.js:1166",
-    "src/modules/bestaetigung/repository.js:1167",
-    "src/modules/bestaetigung/repository.js:1168"
+    "src/modules/bestaetigung/repository.js:1150",
+    "src/modules/bestaetigung/repository.js:1169",
+    "src/modules/bestaetigung/repository.js:1170",
+    "src/modules/bestaetigung/repository.js:1171"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -25065,7 +25065,7 @@
   },
   {
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:160",
+    "src/modules/maB3/TankBlattBeleg.jsx:169",
     "src/modules/maDesign2/stunden/kontoErklaerung.js:85",
     "src/modules/maHeute/checkin.js:19",
     "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28",
@@ -26678,7 +26678,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:460 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:461 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26686,7 +26686,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:199 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+   "text": "src/modules/bestaetigung/logic.js:200 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
   },
   {
    "lot": "bestdurch3",

@@ -31,7 +31,7 @@
       "teamleiter"
      ],
      "rechtZeile": "src/lib/roles.js:1096",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Kernschritt: nur der eigene Ja-Klick des Profils mit Recht; die Katalogstufe wird fuer Kern ignoriert (handDeckt false).",
       "2": "Kernschritt: nur der eigene Ja-Klick des Profils mit Recht; die Katalogstufe wird fuer Kern ignoriert (handDeckt false).",
@@ -64,7 +64,7 @@
       "alle Profile (meldungen)"
      ],
      "rechtZeile": "src/lib/roles.js:1748",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
       "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
@@ -97,7 +97,7 @@
       "alle Profile (meldungen)"
      ],
      "rechtZeile": "src/lib/roles.js:1748",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
       "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
@@ -134,7 +134,7 @@
       "verwaltung"
      ],
      "rechtZeile": "src/lib/roles.js:1338",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
       "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
@@ -168,7 +168,7 @@
       "fahrgemeinschaft"
      ],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -201,7 +201,7 @@
       "teamleiter"
      ],
      "rechtZeile": "src/lib/roles.js:1594",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -349,7 +349,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -380,7 +380,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -411,7 +411,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -442,7 +442,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -473,7 +473,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -504,7 +504,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -576,7 +576,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -607,7 +607,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -638,7 +638,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -669,7 +669,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -700,7 +700,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -731,7 +731,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -803,7 +803,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -834,7 +834,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -865,7 +865,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -896,7 +896,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -927,7 +927,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -995,7 +995,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1026,7 +1026,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1057,7 +1057,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1088,7 +1088,7 @@
      "profil": "teamleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1151,7 +1151,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1182,7 +1182,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1250,7 +1250,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1281,7 +1281,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1347,7 +1347,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1378,7 +1378,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1446,7 +1446,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1477,7 +1477,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1543,7 +1543,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
@@ -1574,7 +1574,7 @@
      "profil": "einsatzleiter",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "stufen": {
       "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
       "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",

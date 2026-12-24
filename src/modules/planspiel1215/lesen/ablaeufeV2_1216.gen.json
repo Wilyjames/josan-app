@@ -3007,13 +3007,13 @@
        "art": "notification",
        "typ": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1078"
+       "beleg": "src/modules/bestaetigung/repository.js:1081"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1060"
+       "beleg": "src/modules/bestaetigung/repository.js:1063"
       }
      ],
      "quelle": "D1"
@@ -13058,9 +13058,9 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
-     "geste": "src/modules/bestaetigung/repository.js:1055",
+     "geste": "src/modules/bestaetigung/repository.js:1058",
      "schirm": "src/legacy/App.jsx:7641",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:1097",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:1100",
      "ausloeser": {
       "art": "laden"
      },
@@ -13070,13 +13070,13 @@
        "art": "notification",
        "typ": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1077"
+       "beleg": "src/modules/bestaetigung/repository.js:1080"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (akteur System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1059"
+       "beleg": "src/modules/bestaetigung/repository.js:1062"
       }
      ],
      "quelle": "D1"
@@ -14074,7 +14074,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_beantragt",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:428"
+       "beleg": "src/modules/abwesenheit/repository.js:429"
       },
       {
        "art": "notification",
@@ -14126,7 +14126,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_angenommen",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:475"
+       "beleg": "src/modules/abwesenheit/repository.js:476"
       },
       {
        "art": "notification",
@@ -14173,7 +14173,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_abgelehnt",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:475"
+       "beleg": "src/modules/abwesenheit/repository.js:476"
       },
       {
        "art": "notification",
@@ -14302,7 +14302,7 @@
       "master"
      ],
      "gesteId": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
-     "geste": "src/modules/abwesenheit/repository.js:289",
+     "geste": "src/modules/abwesenheit/repository.js:290",
      "schirm": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
      "rechtZeile": "src/lib/roles.js:1543",
      "ausloeser": {
@@ -20856,7 +20856,7 @@
      ],
      "gesteId": "projekte.projektLnModusSetzen",
      "geste": "src/modules/projekte/components/ProjekteBereich.jsx:280",
-     "schirm": "src/modules/projekte/components/ProjektLnModus.jsx:74",
+     "schirm": "src/modules/projekte/components/ProjektLnModus.jsx:76",
      "rechtZeile": "src/modules/projekte/components/ProjekteBereich.jsx:913",
      "ausloeser": {
       "art": "klick"
@@ -27136,7 +27136,7 @@
       "kraftstoff"
      ],
      "gesteId": "kraftstoff.chatSendenMa",
-     "geste": "src/modules/kraftstoff/hooks.js:60",
+     "geste": "src/modules/kraftstoff/hooks.js:66",
      "schirm": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -28569,7 +28569,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:186",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28591,8 +28591,8 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeVorschauSenden",
-     "geste": "src/modules/kraftstoff/lexofficeVorschau1214.js:145",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
+     "geste": "src/modules/kraftstoff/lexofficeVorschau1214.js:146",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28615,7 +28615,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeDochSenden",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:494",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28638,7 +28638,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErledigt",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:507",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:200",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:203",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28692,7 +28692,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErneutFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:202",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28715,7 +28715,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeBearbeiten",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:218",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -35992,9 +35992,9 @@
       "master"
      ],
      "gesteId": "verwaltung.plansperreZelleSetzen",
-     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:510",
-     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47",
+     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45",
      "ausloeser": {
       "art": "klick"
      },
@@ -36003,7 +36003,7 @@
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
        "an": [],
-       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
        "soll": true
       }
      ],
@@ -41013,7 +41013,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.praesenzMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:360",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:362",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/logic.js:187",
      "ausloeser": {
@@ -41047,7 +41047,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.istSakraMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/maRecht.js:77",
      "ausloeser": {
@@ -41100,7 +41100,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.praesenzQualifizieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:364",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:366",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41140,7 +41140,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenAlleAnwesend",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:560",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:562",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41174,7 +41174,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeQualifizierung",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:694",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:696",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41228,7 +41228,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.istSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:372",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:374",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41290,7 +41290,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:604",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:606",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41324,7 +41324,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:689",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:691",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41377,7 +41377,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.durchfuehrungSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:402",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:404",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41410,7 +41410,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenDurchgefuehrt",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:617",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:619",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41465,7 +41465,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.abwesenheitEintragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:648",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:650",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41499,7 +41499,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeAbwesenheit",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:698",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:700",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41548,7 +41548,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrigieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:422",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41626,8 +41626,8 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrekturGesehen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:496",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1586",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1590",
      "rechtZeile": "src/modules/zeitbefund/logic.js:259",
      "ausloeser": {
       "art": "klick"
@@ -41644,7 +41644,7 @@
     }
    ],
    "weiterOffen": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
    ]
   },
   {
@@ -41664,8 +41664,8 @@
      ],
      "profil": "chefin",
      "gesteId": "zeitbefund.abrechnungNachtragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:452",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1669",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1673",
      "rechtZeile": "src/modules/zeitbefund/abrechnung.js:146",
      "ausloeser": {
       "art": "klick"
@@ -50475,7 +50475,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.probe_ziehen",
      "geste": "src/lib/ketten/auditProbe.js:50",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50494,7 +50494,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.luecken_schliessen",
      "geste": "src/lib/ketten/auditProbe.js:52",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50513,7 +50513,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.nachweis_paket_erstellen",
      "geste": "src/lib/ketten/auditProbe.js:54",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50532,7 +50532,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.meldung_vorbereiten",
      "geste": "src/lib/ketten/auditProbe.js:56",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50559,7 +50559,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.stammdaten_anlegen",
      "geste": "src/lib/ketten/aufnahme.js:51",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50578,7 +50578,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.pflichtdokumente_einholen",
      "geste": "src/lib/ketten/aufnahme.js:53",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50597,7 +50597,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.unterweisungen_zuweisen",
      "geste": "src/lib/ketten/aufnahme.js:55",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50616,7 +50616,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.konto_einladen",
      "geste": "src/lib/ketten/aufnahme.js:60",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50635,7 +50635,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.planbar_pruefen",
      "geste": "src/lib/ketten/aufnahme.js:63",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50665,7 +50665,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.ln_abschliessen",
      "geste": "src/lib/ketten/baustellenende.js:56",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50684,7 +50684,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.material_zuruecknehmen",
      "geste": "src/lib/ketten/baustellenende.js:57",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50703,7 +50703,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.unterkunft_beenden",
      "geste": "src/lib/ketten/baustellenende.js:58",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50722,7 +50722,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.unterlagen_nachfordern",
      "geste": "src/lib/ketten/baustellenende.js:59",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50741,7 +50741,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.abschluss_vorbereiten",
      "geste": "src/lib/ketten/baustellenende.js:60",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50760,7 +50760,7 @@
      "profil": "teamleiter",
      "gesteId": "ketten.lektion_beachten",
      "geste": "src/lib/ketten/repository.js:1225",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50817,7 +50817,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_erneuern",
      "geste": "src/lib/ketten/erneuerung.js:68",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50836,7 +50836,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_einsaetze_sichern",
      "geste": "src/lib/ketten/erneuerung.js:59",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50866,7 +50866,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_erneuern",
      "geste": "src/lib/ketten/erneuerung.js:70",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50885,7 +50885,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_einsaetze_sichern",
      "geste": "src/lib/ketten/erneuerung.js:59",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50915,7 +50915,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_erneuern",
      "geste": "src/lib/ketten/erneuerung.js:64",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50934,7 +50934,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_einsaetze_sichern",
      "geste": "src/lib/ketten/erneuerung.js:59",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50967,7 +50967,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_erneuern",
      "geste": "src/lib/ketten/erneuerung.js:66",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -50986,7 +50986,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_einsaetze_sichern",
      "geste": "src/lib/ketten/erneuerung.js:59",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51016,7 +51016,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_schichten_suchen",
      "geste": "src/lib/ketten/erneuerung.js:75",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51035,7 +51035,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_nachweis_pruefen",
      "geste": "src/lib/ketten/erneuerung.js:77",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51066,7 +51066,7 @@
      ],
      "gesteId": "ketten.unterkunft_fahrt",
      "geste": "src/lib/ketten/repository.js:582",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51088,7 +51088,7 @@
      ],
      "gesteId": "ketten.kundeninformation",
      "geste": "src/lib/ketten/repository.js:600",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1594",
      "ausloeser": {
       "art": "ereignis"
@@ -51115,7 +51115,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.baustelle_anlegen",
      "geste": "src/lib/ketten/neuerAuftrag.js:56",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51134,7 +51134,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.machbarkeit_entscheiden",
      "geste": "src/lib/ketten/neuerAuftrag.js:152",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51153,7 +51153,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.posten_eroeffnen",
      "geste": "src/lib/ketten/neuerAuftrag.js:154",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51172,7 +51172,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.material_planen",
      "geste": "src/lib/ketten/neuerAuftrag.js:156",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51191,7 +51191,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.unterkunft_pruefen",
      "geste": "src/lib/ketten/neuerAuftrag.js:158",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"
@@ -51210,7 +51210,7 @@
      "profil": "einsatzleiter",
      "gesteId": "ketten.einweisung_vorbereiten",
      "geste": "src/lib/ketten/neuerAuftrag.js:160",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "ereignis"

@@ -187,12 +187,12 @@
     [
      1,
      70,
-     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66)."
     ],
     [
      71,
      139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -202,7 +202,7 @@
     [
      1,
      175,
-     "Règles pures (clé doku:bautagebuch) : WETTER, BEHINDERUNG_ARTEN (zug_verspaetet, sperrpause_verkuerzt, material_fehlt, wetter, sonstiges), limites (6 photos Sakra), eintragFehler (mots du serveur bautagebuch_pruefen), eintragFormen, personalAusSchicht (homonymes par id), elemente (éléments libérables), fuerAuftraggeber (seuls les libérés), tagesZeile, behinderungMeldung (cloche dispo:einsatzleiter, typ bautagebuch_behinderung, wichtig, ziel view dokumentation — décision ③), nachBaustelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "Règles pures (clé doku:bautagebuch) : WETTER, BEHINDERUNG_ARTEN (zug_verspaetet, sperrpause_verkuerzt, material_fehlt, wetter, sonstiges), limites (6 photos Sakra), eintragFehler (mots du serveur bautagebuch_pruefen), eintragFormen, personalAusSchicht (homonymes par id), elemente (éléments libérables), fuerAuftraggeber (seuls les libérés), tagesZeile, behinderungMeldung (cloche dispo:einsatzleiter, typ bautagebuch_behinderung, wichtig, ziel view dokumentation — décision ③), nachBaustelle. Aucune écriture."
     ]
    ]
   },
@@ -582,7 +582,7 @@
     [
      1,
      202,
-     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -601,10 +601,10 @@
       "id": "bestaetigung.abwesenheitAbgleichen",
       "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1055",
-        "src/modules/bestaetigung/repository.js:1057",
-        "src/modules/bestaetigung/repository.js:1065",
-        "src/modules/bestaetigung/repository.js:1073"
+        "src/modules/bestaetigung/repository.js:1058",
+        "src/modules/bestaetigung/repository.js:1060",
+        "src/modules/bestaetigung/repository.js:1068",
+        "src/modules/bestaetigung/repository.js:1076"
       ],
       "ecrit": [
         {
@@ -632,7 +632,7 @@
         "bestaetigung.schichtBeantworten"
       ],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+      "droit": "src/modules/bestaetigung/repository.js:1100 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
       "peutAussi": [
         "master",
         "chefin"
@@ -640,13 +640,13 @@
       "signaux": [
         {
           "type": "notification",
-          "ou": "src/modules/bestaetigung/repository.js:1077",
+          "ou": "src/modules/bestaetigung/repository.js:1080",
           "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:1059",
+          "ou": "src/modules/bestaetigung/repository.js:1062",
           "quoi": "abwesenheit_abgeglichen (akteur System)",
           "devrait": false
         }
@@ -1744,7 +1744,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:498",
+        "src/modules/bestaetigung/logic.js:499",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"
@@ -1768,10 +1768,10 @@
     {
       "id": "bestaetigung.demoSeed",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1147",
-        "src/modules/bestaetigung/repository.js:1166",
-        "src/modules/bestaetigung/repository.js:1167",
-        "src/modules/bestaetigung/repository.js:1168"
+        "src/modules/bestaetigung/repository.js:1150",
+        "src/modules/bestaetigung/repository.js:1169",
+        "src/modules/bestaetigung/repository.js:1170",
+        "src/modules/bestaetigung/repository.js:1171"
       ],
       "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner"
     },
