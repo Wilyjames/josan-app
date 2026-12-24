@@ -57,6 +57,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
+- 3cf8396b4cab7693e4b3498f3e40bf5c78194c5d | c4/planungsassistent-h124-1224 (sur c2a7bf47348) | Planungsassistent au bureau : quand un jour est ouvert, les onglets « Zu tun, Vorschlag, Vergleich, Einstellungen » ne sont plus écrasés ; la liste défile dessous. Images : bilder-C4-ABNAHME-3. À poser avant ou avec 976dce55d50, qui ouvre tous les jours | — | —
 
 ## Posés (production, heure de Berlin)
 | Heure | Version | Lot |
