@@ -24,7 +24,7 @@ const nebenText = (n) => {
 export function ZahlTuer({ an, tat, children }) { return an && tat ? <button type="button" className="zahl-auf" data-anker="statistik.zahl-tuer" title={tt("Zeigen, woraus diese Zahl besteht")} onClick={tat}>{children}</button> : children; }
 
 /** Die Teile der offenen Zahl. `z` : die Zeile ; `fest` : bleibt unter dieser Zeile (je Kunde) ; `rechne(auf, darf)` : eigene Teile statt der Rentabilität ; `wahl(name)` : diese Baustelle zeigen. `q` : was zahlTeile braucht ; `drole`, `goto` : die des Schirms. */
-export function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "", rechne = null, wahl = null }) {
+export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "", rechne = null, wahl = null }) {
   const [alle, setAlle] = useState(false), ort = useRef(null), offen = !!(za && za.auf && za.auf.z === z);
   useEffect(() => { if (offen && ort.current) try { ort.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* kein Bildlauf */ } }, [offen]);
   if (!offen) return null;
