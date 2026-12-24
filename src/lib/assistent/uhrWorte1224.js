@@ -13,7 +13,7 @@ const REGELN = [
   [new RegExp(`\\bviertel\\s+vor\\s+(${W})${E}`, "giu"), (_, h) => uhr(vorher(n(h)), 45)],
   [new RegExp(`\\b(${W})\\s+uhr\\s+(${W})${E}`, "giu"), (g, h, m) => (n(h) <= 24 && n(m) < 60 ? uhr(n(h), n(m)) : g)],
   [new RegExp(`\\b(${W})(?=\\s+uhr\\b)`, "giu"), (_, h) => String(n(h))],
-  [new RegExp(`${VOR}(${W})${E}`, "giu"), (_, v, h) => v + String(n(h))],   // ohne Rückblick : Safari vor 16.4 lädt die Datei sonst nicht (MA-1)
+  [new RegExp(`${VOR}(${W})${E}`, "giu"), (_, v, h) => `${v}${n(h)}`],   // das Vorwort wird mitgelesen und zurückgegeben : ältere iPhones kennen kein « Lookbehind »
 ];
 export const uhrWorte = (satz) => REGELN.reduce((s, [re, um]) => s.replace(re, um), String(satz == null ? "" : satz));
 

@@ -30,7 +30,7 @@ describe("FAUTE-A2-droits-03 · sonder.verdienst_eigen", () => {
   });
   it("⑥ le texte neuf est porté par SA migration (TEXT_NACH_W4) ; le bloc W4 garde le texte de 030000", async () => {
     const { textNachW4Fehlt, TEXT_NACH_W4 } = await import("../../../../scripts/w4/rechte-saat.mjs");
-    expect(Object.keys(TEXT_NACH_W4)).toEqual([R]);
+    expect(Object.keys(TEXT_NACH_W4)).toEqual([R, "sonder.josan_bilanz", "ansicht.assistent"]);   // + 2 : der Assistent heisst Wily (20261224007200), nur Wörter
     expect(TEXT_NACH_W4[R].label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App)");
     expect(textNachW4Fehlt()).toEqual([]);
   });
@@ -59,7 +59,11 @@ describe("FAUTE-A2-droits-03 · sonder.verdienst_eigen", () => {
       const p = path.join(d, n.name);
       if (n.isDirectory()) { if (n.name !== "__tests__" && n.name !== "node_modules") lauf(p); continue; }
       if (!/\.(m?js|jsx|ts|tsx)$/.test(n.name)) continue;
-      const code = fs.readFileSync(p, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
+      const quelle = fs.readFileSync(p, "utf8");
+      // rechner.gen.js (24.12) : le bundle du serveur emporte rechteKatalog.js. Ses deux mentions (la ligne du catalogue, le standard sous
+      // l'interrupteur) sont retirées une fois chacune, à leur forme exacte ; une troisième mention, un vrai lecteur, rougit.
+      const eigen = n.name === "rechner.gen.js" ? quelle.replace("{recht:`" + R + "`,gruppe:`Lohn`,", "").replace(new RegExp("return e\\.recht===`" + R.replace(".", "\\.") + "`&&\\w+\\(\\)\\?\\[\\]:"), "") : quelle;
+      const code = eigen.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
       if (code.includes(R)) treffer.push(path.relative(process.cwd(), p));
     } };
     lauf(path.join(process.cwd(), "src"));
