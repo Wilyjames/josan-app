@@ -1,5 +1,5 @@
 // ============================================================
-//  Z2, 24.12.2026 — Stunden, Schichten und Leute eines Zeitraums für Wily (wi-f19), wie « Monat & Statistik » sie zählt :
+//  Z2, 24.12.2026 — Stunden, Schichten und Leute eines Zeitraums für Wily (wi-f35), wie « Monat & Statistik » sie zählt :
 //  dieselben Schichten (nur was zählt), dieselbe Ist-Regel (istStunden.js : bestätigte Zeit, sonst der Plan). Nur Stunden, nie ein Satz oder ein Euro. PUR bis auf die Türen.
 // ============================================================
 import { normSd } from "../../lib/lohn.js"; import { allEinsaetze } from "../../lib/woche.js"; import { isoDay, berlinTag, dayDate } from "../../lib/dates.js"; import { clean, namensSchluessel, parseHM } from "../../lib/format.js";

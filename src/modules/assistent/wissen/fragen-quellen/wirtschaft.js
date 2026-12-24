@@ -16,13 +16,13 @@ export const QUELLEN = {
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
     return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
   },
-  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f18), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
+  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const [{ geldZeit }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
     const zeiten = await zeitraeumeLesen({ zeiten: [g.neu, g.alt].filter(Boolean), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
   },
-  /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f19) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
+  /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f35) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
   async statistikZahlen(ctx, f) {
     const drole = ctx && ctx.drole, [{ statFrage, statZeiten, brauchtGeld, brauchtStunden }, { siehtLohnJePerson, ansichtenVon }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/statFrage1224.js"), import("../../../../lib/roles.js")]), spec = f.stat || statFrage(f); if (!spec) return null;
     const heute = f.zeit.heute, zeiten = statZeiten(spec, heute), menue = ansichtenVon(drole) || [], geldJa = brauchtGeld(spec), stdJa = brauchtStunden(spec), s = geldJa ? await geldSicht(drole) : { darf: true };
@@ -39,6 +39,12 @@ export const QUELLEN = {
   },
   /** Was angelegt ist und noch keinen Betrag hat (kostenFehlen1224.js) ; der Server gibt jedem Konto nur seine Zeilen. */
   async kostenFehlen(ctx) { const { kostenFehlenLesen } = await import("../../../statistik/kostenFehlenLesen1224.js"); const l = await kostenFehlenLesen({ drole: ctx && ctx.drole }); return l.length && l.every((b) => b.stand === "ungelesen") ? null : l; },
+  /** Dieselbe Rechnung wie die Rentabilität, für « Woraus besteht die Zahl? » (zahlLesen1224.js). Beträge nur für die Profile, die sie heute sehen. */
+  async zahlDetail(ctx, f) {
+    const drole = ctx && ctx.drole, { betraegeSicht } = await import("../../../planspiel1215/host/wirtschaftGeld1222.js"), s = betraegeSicht(drole);
+    if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
+    const M = await import("../../../statistik/zahlLesen1224.js"); return (f && f.zahlOffen && M.offeneZahlWelt(drole)) || M.zahlLesen({ drole });
+  },
   /** Die Kostenpositionen aller Abteilungen, wie die Statistik sie liest, ohne Lohnpositionen. */
   async wirtschaftKosten() {
     const { KOSTEN_TUEREN } = await import("../../../statistik/baustellenKosten1222.js");

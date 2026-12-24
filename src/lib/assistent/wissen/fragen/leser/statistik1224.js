@@ -1,4 +1,4 @@
-// Z2, 24.12.2026 (COORD) — wi-f19 : die Zahlen der Statistik, so wie der Satz sie will (statFrage1224.js zerlegt ihn). Geld wie « Rentabilität je Baustelle », Stunden wie « Monat & Statistik ».
+// Z2, 24.12.2026 (COORD) — wi-f35 : die Zahlen der Statistik, so wie der Satz sie will (statFrage1224.js zerlegt ihn). Geld wie « Rentabilität je Baustelle », Stunden wie « Monat & Statistik ».
 // Nicht gemessen ist nie eine Null ; was die Statistik nicht rechnet, steht da. PUR.
 import { satz, txt, liste, euro, stunden, zahl, zahlWort } from "../werkzeug.js"; import { verborgen } from "./wirtschaft.js"; import { statFrage, statZeiten, teileVon, monateVon, brauchtGeld, brauchtStunden } from "../statFrage1224.js";
 import { prozent, gleicherName } from "../../../../format.js"; import { BUERO_PROFILE } from "../../szenario.js"; import { ansichtenVon } from "../../../../roles.js"; import { berlinTagPlus } from "../../../../dates.js"; import { funktionsCode } from "../../../../funktionen.js";
@@ -87,7 +87,7 @@ function schnitt(x, s, m, P, B, grenze) {
 const teilungAntwort = (x, P, B) => { const h = B.std; if (!h || !h.min) return satz(`${P.wort}: Bis heute stehen keine Stunden da.`, [], { ziel: MONAT }); const tag = h.min - h.nacht - h.wochenende, p = (n) => prozent(Math.round((n / h.min) * 1000) / 10); return satz(`${bisWort(x, P, "stunden")}: ${stunden(h.min)}, davon ${p(tag)} am Tag, ${p(h.nacht)} in der Nacht und ${p(h.wochenende)} am Wochenende.`, [["Am Tag, Montag bis Freitag", tag], ["In der Nacht (23 bis 6 Uhr), Montag bis Freitag", h.nacht], ["Samstag und Sonntag", h.wochenende]].map(([w, n]) => ({ text: `${w}: ${stunden(n)}, ${p(n)}`, ziel: MONAT })), { ziel: MONAT, grenze: hinweise(x, x.f.stat || statFrage(x.f), [[P, B]]) }); };
 
 export const STATISTIK = {
-  "wi-f19": {
+  "wi-f35": {
     titel: "Zahlen der Statistik", quelle: "Statistik: Rentabilität je Baustelle, Monat & Statistik", ansicht: ["rentab", "monat"], braucht: ["statistikZahlen"], nenntSelbst: true,
     leser(x) {
       const s = x.f.stat || statFrage(x.f), q = x.q.statistikZahlen; if (!s) return satz("Sag mir, welche Zahl du meinst: Umsatz, Kosten, Gewinn, Stunden oder Schichten.", [], { ziel: RENTAB });

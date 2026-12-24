@@ -1,5 +1,5 @@
 // ============================================================
-//  Z2, 24.12.2026 (COORD) — die Rentabilität einer Woche oder eines Monats, außerhalb eines Schirms gelesen : für Wily (wi-f18).
+//  Z2, 24.12.2026 (COORD) — die Rentabilität einer Woche oder eines Monats, außerhalb eines Schirms gelesen : für Wily (wi-f34).
 //  Dieselbe Rechnung wie « Rentabilität je Baustelle » : firmenErgebnisse, dieselben Quellen, dieselbe Pforte des Lohns. Nur lesen.
 //  LOHN : nur Summen der Firma und das Ergebnis je Baustelle kommen heraus, nie ein Satz, nie eine Person. Wer die Sätze nicht liest, bekommt die Summe des Servers je Monat ;
 //  für eine Woche ihren Anteil nach Stunden (`anteilig`). Fehlt sie : `ohneLohn`, und kein Gewinn.

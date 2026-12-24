@@ -1,4 +1,4 @@
-// Z2 24.12 : die Stunden für Wily (wi-f19) = « Monat & Statistik » ; und Quartal, Jahr und Tag der Rentabilität = der Schirm. Erfundene Welt (demoData), eigene Türen, kein Netz.
+// Z2 24.12 : die Stunden für Wily (wi-f35) = « Monat & Statistik » ; und Quartal, Jahr und Tag der Rentabilität = der Schirm. Erfundene Welt (demoData), eigene Türen, kein Netz.
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"; import { demoData } from "../../../lib/demoData.js"; import { normSd } from "../../../lib/lohn.js"; import { buildGeld, normFin } from "../../../lib/geld.js"; import { allEinsaetze } from "../../../lib/woche.js"; import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istStundenJeMitarbeiter, istVonQuelle } from "../istStunden.js"; import { stundenLesen, stundenZaehlen } from "../stundenZeit1224.js"; import { zeitraeumeLesen, monateSumme } from "../zeitraumLesen1224.js"; import { firmenErgebnisse } from "../firmenkosten.js";
 

@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { standSatz } from "../../smart/lageStand.js";
+import { bestandVon, standSatz } from "../../smart/lageStand.js"; import { einfachSatz } from "../../../components/zeilenWorte.js";
 import { auftragFuer } from "../../smart/profil/auftrag.js"; import { tatVon } from "../../smart/josanTat.js";
 import ProfilTag from "../../smart/profil/ProfilTag.jsx";
 import { useRadarLage } from "../../smart/radarRepository.js";
@@ -39,13 +39,15 @@ export function HeuteListeAnsicht({ liste, profil, oeffnen: hin, onAuftrag = nul
   const l = liste && Array.isArray(liste.eintraege) ? liste : null, gelesen = !!(l && l.gelesen);
   const um = (x) => x.map((e) => mitGeste(e, profil, onAuftrag, { jetzt, schreibRechte })), karten = l ? l.karten || l.eintraege : [];
   const sicht = gelesen ? (alle ? karten : l.vorn) : [], ref = useGesehen(sicht.map((e) => satzAus(e)), (x) => bandMessung().gesehen(profil, ORT, x));
+  // JUMEAU-1 24.12. : la phrase de la Lage et de « Start », mot pour mot (« Bei dir liegen 21 Sachen … ») ; rien à cette personne : « Dir selbst ist nichts zugeteilt. Du siehst 7 Sachen mit »
+  const bestand = gelesen && l.eintraege.length ? bestandVon(l) : null, einfach = bestand && bestand.offen ? einfachSatz(bestand, { mitlesen: !l.laedt.length && karten.every((e) => e && e.meins === false) }) : "";
   const oeffnen = (ziel, e) => { if (e && e.id && e.was) gezaehlt(profil, e); return hin(ziel, e); };
   return (
     <Zn data-anker="assistent.heute.liste">
-      <p className="zn-satz" data-anker="assistent.heute.stand" ref={ref}><b>{tt("Bei dir")}:</b> {standSatz(l)}</p>
+      <p className="zn-satz" data-anker="assistent.heute.stand" ref={ref}>{einfach || <><b>{tt("Bei dir")}:</b> {standSatz(l)}</>}</p>
       {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
       {!gelesen ? null : l.eintraege.length
-        ? <ZnListe eintraege={um(sicht)} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
+        ? <ZnListe eintraege={um(sicht)} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? karten.length : 0} satzZahl={einfach ? bestand.offen : null} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
         : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
       {gelesen && l.gruppen && l.gruppen.length > 1 ? <div className="zn-abschnitt" data-anker="assistent.heute.themen"><h3>{tt("Nach Thema")}</h3>
         <ZnGruppen gruppen={themen ? l.gruppen : l.gruppen.slice(0, THEMEN)} eintraege={l.eintraege} oeffnen={oeffnen} />

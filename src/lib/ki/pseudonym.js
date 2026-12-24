@@ -22,6 +22,8 @@ const JETON_RE = /⟦([A-Z])(\d{1,3})⟧/g;
 
 const ersetzbar = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
 
+const ORT_WORT = /^(?:bahnhof\w*|haupt\w*|strecke\w*|gleis\w*|tunnel\w*|br(?:ü|ue)cke\w*|baustelle\w*|baugebiet\w*|projekt\w*|umbau\w*|neubau\w*|ausbau\w*|weiche\w*|lager\w*|stra(?:ß|ss)e\w*|nacht\w*|schicht\w*|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|urlaub|krank|morgen|heute)$/i;
+
 /** Les motifs des données qui ne sont pas des noms. L'ordre compte : l'IBAN
  *  avant le téléphone (il porte des chiffres), le montant avant le téléphone. */
 const MUSTER = [
@@ -66,6 +68,8 @@ export function pseudonymisieren(text, woerter = null) {
   };
   dazu(w.personen, "P", true);
   dazu(w.baustellen, "B", false);
+  //  S5 24.12.2026 : on dit « Musterstadt », pas « Musterstadt Gbf » ; le premier mot d'une Baustelle part aussi en jeton, sauf un mot de tous les jours.
+  for (const n of Array.isArray(w.baustellen) ? w.baustellen : []) { const kopf = String(n || "").trim().split(/[\s,/(-]+/)[0]; if (kopf.length >= 5 && kopf !== String(n).trim() && !ORT_WORT.test(kopf)) namen.push({ s: kopf, art: "B" }); }
   dazu(w.kunden, "K", false);
   // Le plus long d'abord : « Musterstadt Hbf » avant « Musterstadt ».
   namen.sort((a, b) => b.s.length - a.s.length);

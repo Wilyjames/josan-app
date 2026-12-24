@@ -964,3 +964,31 @@ export async function nachtragNummernKlaeren() {
   return anders;
 }
 aufRejeu((key) => (key === NACHTRAG_KEY ? nachtragNummernKlaeren() : null));
+// ============================================================
+//  JUMEAU-2 (24.12.2026) — Rückgängig d'un pas du Nachtrag : le pas repasse par la porte (nachtragStatus), qui garde en plus le bild d'avant ;
+//  l'inverse le remet et l'écrit au verlauf du Nachtrag. Refusé si le Nachtrag a avancé depuis (p. ex. déjà abgerechnet). Reprendre une
+//  décision demande le même droit que décider. Les cloches de ce pas s'éteignent.
+// ============================================================
+import { bildVon, zurueckAus, sagbar } from "../../lib/rueckBild1224.js";
+import { darfSchreiben as darf1224, schreibRechteAktuell as rechte1224 } from "../../lib/roles.js";
+const nachtragLesen1224 = async (id) => { const l = await sGet(NACHTRAG_KEY, []); return (Array.isArray(l) ? l : []).find((x) => x && x.id === id) || null; };
+/** Le Nachtrag tel quel, pour le bild d'avant un pas. */
+export const nachtragBild1224 = (vor, nach) => bildVon(vor, nach, { ohne: ["verlauf"] });
+export const nachtragEinzeln1224 = nachtragLesen1224;
+async function nachtragZurueckstellen({ id, bild, akteur = null, grund } = {}) {
+  if (!clean(grund)) throw new Error("Grund ist Pflicht");
+  const nach = bild && bild.neu && bild.neu.status, drole = (verlaufAkteur() || {}).drole;
+  if (["genehmigt", "abgelehnt"].includes(nach) && drole && !darf1224("nachtrag_entscheiden", drole, rechte1224())) throw sagbar("Diese Entscheidung nimmt nur zurück, wer sie treffen darf.");
+  let n = null, vorher = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []), i = (alle || []).findIndex((x) => x && x.id === id), jetzt = i < 0 ? null : alle[i];
+    const alt = zurueckAus(jetzt, bild), ts = new Date().toISOString(); vorher = jetzt.status;
+    n = { ...alt, verlauf: [...(jetzt.verlauf || []), { von: jetzt.status, nach: alt.status, akteur: akteurPerson(akteur), notiz: clean(grund), ts }] };
+    await sSet(NACHTRAG_KEY, alle.map((x, j) => (j === i ? n : x)));
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_zurueckgestellt", akteur, vorher, nachher: n.status, grund: clean(grund), ref: { nachtragId: id, nr: n.nr, projektId: n.projektId } });
+  try { await notificationsRepository.zurueckziehenAlle([...NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => `nt-ein:${d}:${id}`), ...NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => `nt-abr:${d}:${id}`), `nt-ent:${id}`, `nt-ent-autor:${id}`]); } catch (e) { console.warn("[projekte] Nachtrag-Glocke", e); }
+  queryClient.invalidateQueries({ queryKey: ["projekte"] });
+  return n;
+}
+projekteRepository.nachtragZurueckstellen = mitWache({ nachtragZurueckstellen }, torWache("nachtrag")).nachtragZurueckstellen;

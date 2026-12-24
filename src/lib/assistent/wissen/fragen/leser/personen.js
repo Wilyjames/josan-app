@@ -11,7 +11,7 @@ import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPer
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
-import { gleicherName } from "../../../../format.js";
+import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js"; import { scheineZwischen } from "../../../../../modules/verwaltung/scheineEnde1224.js";
 
 const DOK = { view: "dokumente" }, SCHULUNG = { view: "schulungen" };
@@ -57,7 +57,7 @@ export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE, gern: ["qualis"],
     leser(x) {
-      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, recht: true, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung, unter Dokumente & Scheine. Wer nicht planbar ist, sage ich dir.", ziel: DOK };
+      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return vorsorge(x);
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
@@ -152,7 +152,7 @@ export const PERSONEN = {
       const tage = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} ${n === 1 ? "Tag" : "Tage"}`;
       const t = txt(x.f.text), sonder = urlaubsKonto(x, l, t, tage, ziel); if (sonder) return sonder;
       if (x.f.person) { const r = l[0]; return !r ? satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel }) : r.unbekannt ? satz(`${r.name}: Der Urlaubsanspruch ist nicht eingetragen, deshalb gibt es keinen Rest.`, [], { ziel }) : satz(`${r.name} hat noch ${tage(r.wert)} Urlaub.`, [], { ziel }); }
-      if (!mit.length) return unbekannt.length ? { gemessen: true, leer: true, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
+      if (!mit.length) return unbekannt.length ? { gemessen: true, leer: true, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, stelle: unbekannt[0].name, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
       return satz(`${zahlWort(mit.length, "Person hat", "Personen haben")} noch Resturlaub, zusammen ${tage(mit.reduce((s, r) => s + r.wert, 0))}.`, mit.map((r) => ({ text: `${r.name}: ${tage(r.wert)}`, ziel })),
         { ziel, ...(unbekannt.length ? { grenze: `Bei ${zahlWort(unbekannt.length, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}) });
     },
@@ -160,6 +160,7 @@ export const PERSONEN = {
   "pers-f6": {
     titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"], gern: ["plan"],
     leser(x) {
+      if (/Stand Urlaub/.test(x.f.text) && x.f.person) return standUrlaub(x);
       if (/\babgelehnt\b/.test(txt(x.f.text))) {   // le jour et la personne ; le motif reste dans la demande
         const l = x.q.antraege.filter((a) => lebt(a) && a.typ === "urlaub" && a.status === "abgelehnt" && (!x.f.zeit.genannt || inZeit(a.von, zeitraum(x.f))) && istPerson(x, a.name, a.maId || a.mitarbeiterId)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))), wer = x.f.person ? `Von ${x.f.person} ` : "";
         return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
@@ -184,6 +185,7 @@ export const PERSONEN = {
   "pers-f7": {
     titel: "Schutzausrüstung", quelle: "Verwaltung (Bestellungen von Schutzausrüstung und Kleidung)", braucht: ["verwaltung"],
     leser(x) {
+      if (/^(?:⇢\S+\s+)?bestand /.test(txt(x.f.text))) return psaBestand(x);
       const jahr = (/^\d{4}/.exec(x.f.zeit.genannt === "monat" ? x.f.zeit.monat : x.heute) || [])[0], ziel = { view: "psakleidung" };
       const z = x.f.zeit.genannt === "monat" ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` };
       if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return leerImFeld("Es ist noch keine Bestellung für Kleidung und Schutzausrüstung eingetragen.", ziel);

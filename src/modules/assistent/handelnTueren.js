@@ -34,7 +34,7 @@
 //
 //  Rien n'est écrit ici : les portes jugent ou ouvrent.
 // ============================================================
-import { planSchichtVorbereiten } from "../../lib/assistent/planTuer.js";
+import { planSchichtVorbereiten, wocheMitZeile, zeileNeuAn } from "../../lib/assistent/planTuer.js";
 import { ARBZG_STRENG, ARBZG_AUSNAHME_RECHT } from "../../lib/arbzgSchreiben.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { hatRecht } from "../../lib/rechte.js";
@@ -71,12 +71,12 @@ export function arbzgVorschauTuer(ctx = {}) {
     const r = planSchichtVorbereiten({
       weeks, anzeige: wert(ctx.anzeige, 0) || 0, args,
       stammdaten: wert(ctx.stammdaten, null), darf,
-      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined, zeileNeu: zeileNeuAn(),
     });
     if (!r || !r.ok) return null;
     // `recht: () => false` : l'aperçu juge même pour qui a le droit d'exception —
     // l'assistant ne pose pas d'exception, il ne doit donc pas laisser passer.
-    const z = arbzgZelle({ week: weeks[r.wi], bi: r.bi, pi: r.pi, d: r.tag, feld: "gemeldet", wert: r.name,
+    const z = arbzgZelle({ week: wocheMitZeile(weeks[r.wi], r), bi: r.bi, pi: r.pi, d: r.tag, feld: "gemeldet", wert: r.name,
       drole: null, schalter: ctx.schalter || null, recht: () => false });
     if (!z || z.erlaubt) return { urteil: "frei", grund: null };
     const drole = wert(ctx.drole, null);
@@ -109,7 +109,7 @@ export function zwillingVorschauTuer(ctx = {}) {
     const stammdaten = wert(ctx.stammdaten, null);
     const r = planSchichtVorbereiten({
       weeks, anzeige: wert(ctx.anzeige, 0) || 0, args, stammdaten, darf,
-      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined, zeileNeu: zeileNeuAn(),
     });
     if (!r || !r.ok || r.art === "tausch") return null;   // S2 23.12 : la simulation ne juge qu’une place ; un échange se dit « nicht gelesen »
     const week = weeks[r.wi];
@@ -205,8 +205,9 @@ export function planVorabTuer(ctx = {}) {
     const r = planSchichtVorbereiten({
       weeks: wert(ctx.weeks, []) || [], anzeige: wert(ctx.anzeige, 0) || 0, args,
       stammdaten: wert(ctx.stammdaten, null), darf,
-      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined, zeileNeu: zeileNeuAn(),
     });
+    if (r && r.ok && r.patch && r.patch.funktion) return { ok: true, neueZeile: true, funktion: r.funktion };   // S2 24.12 : la carte dit qu'une ligne s'ajoute
     if (!r || r.ok || !r.refus) return null;
     return { ok: false, refus: { code: r.refus.code, text: r.refus.text }, gruende: Array.isArray(r.gruende) ? r.gruende.map((g) => String(g)) : [] };
   };

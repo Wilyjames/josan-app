@@ -49,3 +49,11 @@ describe("7 · Diese Woche in Zahlen", () => {
   });
   it("pas lu : aucun nombre", () => { expect(qmWoche({ abweichungen: null, heute: HEUTE })).toMatchObject({ gelesen: false, zahlen: null }); });
 });
+
+describe("darfQmWoche : la question ne part que chez qui la base répond (sinon 403 dans la console)", async () => {
+  const { darfQmWoche } = await import("../qmVergleich.js");
+  it("QM et direction oui, Verwaltung non, un double profil avec QM oui, profil inconnu : la base décide", () => {
+    for (const p of ["qm", "chefin", "master", ["verwaltung", "qm"], [], null]) expect(darfQmWoche(p), String(p)).toBe(true);
+    for (const p of ["verwaltung", ["lohn"], ["verwaltung", "fuhrpark"]]) expect(darfQmWoche(p), String(p)).toBe(false);
+  });
+});

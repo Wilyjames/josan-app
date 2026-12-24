@@ -19,7 +19,7 @@ const WORT = new Map(Object.entries({
   "Zu wenig Ruhe zwischen zwei Schichten": ["Zwischen zwei Schichten", "zu kurze Ruhezeit", "zu kurze Ruhezeiten"],
   "Schichten ohne Uhrzeit": ["Wochenplan", "Schicht ohne Uhrzeit", "Schichten ohne Uhrzeit"],
   "Schichten mit Problem": ["Wochenplan", "Schicht mit Problem", "Schichten mit Problem"],
-  "Schichten ohne Rückmeldung „gemacht“": ["Durchführung", "Schicht ohne Rückmeldung", "Schichten ohne Rückmeldung"],
+  "Schichten ohne Rückmeldung „gemacht“": ["Durchführung, 7 Tage", "Schicht ohne Rückmeldung", "Schichten ohne Rückmeldung"],
   "Tausch zu entscheiden": ["Schichttausch", "zu entscheiden"],
   "Abwesenheiten ungeklärt": ["Abwesenheiten", "ungeklärt"],
   "Abwesenheiten zu beantworten": ["Abwesenheiten", "zu beantworten"],
