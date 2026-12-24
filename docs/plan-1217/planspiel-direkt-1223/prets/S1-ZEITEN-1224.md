@@ -73,5 +73,5 @@ Temps en millisecondes. « 95 % » : 95 phrases sur 100 répondent plus vite.
 
 - Les lignes à 12 000 ms ne sont pas des réponses lentes : pour 4 phrases (1 Einsatzleitung, 3 Mitarbeiter) la réponse est une carte « Entwurf » et non une bulle, le banc attend alors jusqu'au bout. La carte est à l'écran tout de suite.
 - Plus tôt dans la journée : la première question à la ville (« Wer springt ein, wenn … ausfällt? ») restait plus de 12 s sans réponse ; elle répond en 0,2 s depuis le plan, puis la ville remplace la réponse.
-- Au téléphone ralenti, les plus lentes sont la première question de chaque profil (lecture des sources) : Geschäftsführung 2,7 s, Lohn 2,7 s, Verwaltung 2,5 s, Administration 3,0 s.
+- Au téléphone ralenti, 8 phrases sur 507 dépassent 1,4 s. Ce sont celles qui lisent une source lourde pour la première fois : « Wer hat sich zuletzt angemeldet? » 3,0 s et « Was wurde heute geändert? » 2,7 s (Administration), « Welcher Auftrag endet diesen Monat? » 2,7 s (Geschäftsführung), « Welche Löhne sind noch offen? » 2,7 s (Lohn), « Wer hat noch viel Resturlaub? » 2,5 s (Verwaltung), « Sind wir bereit für das Audit? » 2,0 s (QM).
 - Pas mesuré : un vrai téléphone sur le réseau mobile. Le banc tourne sur une machine, avec une base en mémoire.
