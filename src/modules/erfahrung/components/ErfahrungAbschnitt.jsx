@@ -262,12 +262,12 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false, vorText = "" 
             <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}</span>
           </label>))
         : <p className="sm-leer">{tt("Diese Situation nennt weder Kunde noch Material noch Unterkunft — eine Lehre braucht einen Geltungsbereich.")}</p>}
-      <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich + uid}>{tt("Vorgeschlagene Aktion")}</label>
+      {aktionenHier.length ? <><label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich + uid}>{tt("Vorgeschlagene Aktion")}</label>
       <JosanWahl id={"erf-aktion-" + erfahrung.bereich + uid} className="inp" value={aktion}
         data-anker="erfahrung.festhalten-aktion" onChange={(e) => setAktion(e.target.value)}>
         <option value="">{tt("keine")}</option>
         {aktionenHier.map(([code, a]) => <option key={code} value={code}>{tt(a.label)}</option>)}
-      </JosanWahl>
+      </JosanWahl></> : null}
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (
@@ -465,7 +465,7 @@ export default function ErfahrungAbschnitt({
   kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false, vorText = "",
 }) {
   const [archivGeklickt, setArchivGeklickt] = useState(false);
-  const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
+  const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", mitPlan: bereich === "plan", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);

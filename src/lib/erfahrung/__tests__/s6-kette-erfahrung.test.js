@@ -392,7 +392,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       "lib/assistent/wissen/fragen/leser/qualitaet.js",
       // 24.12.2026 · A1 SMART (V5 §7.4.7) : « Merke dir für … » au Wochenplan monte la MÊME carte et la même porte d'écriture (domaine `erfahrung`).
       // Écran seulement : aucune porte de plan, de paie ou de droits ne lit la leçon ; condition vérifiée juste dessous.
-      "modules/planenSmart/planung/LehreAntwort.jsx",
+      "modules/planenSmart/planung/LehreAntwort.jsx", "modules/planenSmart/planung/LehrenDerWoche.jsx",
     ]);
     const lehreAntwort = readFileSync(join(SRC, "modules", "planenSmart", "planung", "LehreAntwort.jsx"), "utf8");
     expect(lehreAntwort).not.toMatch(/onUebernehmen|setP\(|darfEingeplantWerden|lehrenRepository/);

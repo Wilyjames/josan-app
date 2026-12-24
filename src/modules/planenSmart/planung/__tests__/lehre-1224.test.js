@@ -2,11 +2,15 @@
 import { describe, it, expect } from "vitest";
 import { planWelt } from "./_welt.js";
 import { satzLesen, ART, lehrText } from "../saetze.js";
-import { verlaufsQuellen } from "../../../../lib/erfahrung/lesen.js";
+import { verlaufsQuellen, archivBedarf, QUELLEN_AKTIONEN } from "../../../../lib/erfahrung/lesen.js";
 import { lehrePruefen, lehrenFuer } from "../../../../lib/erfahrung/lehren.js";
+import { lehrenZeilen } from "../LehrenDerWoche.jsx";
 import { lektionenFuerLage } from "../../../erfahrung/lageQuellen.js";
 import { erfahrungSaetze } from "../../../../lib/smart/erfahrungSaetze.js";
 const W = planWelt(), lies = (t) => satzLesen(t, { week: W.week, stammdaten: W.sd }), ORT = "Musterstadt Nord";
+describe("sous « Zu tun »", () => it("seulement ce qui vaut sûrement ici ; pas lu : rien", () => {
+  expect(lehrenZeilen(undefined)).toEqual([]); expect(lehrenZeilen(null)).toEqual([]); expect(lehrenZeilen([{ id: "a", stand: "unklar", text: "x" }, { id: "b", stand: "treffen", text: "y" }]).map((l) => l.id)).toEqual(["b"]);
+}));
 describe("la leçon depuis le Wochenplan", () => {
   it("la phrase : la Baustelle et le texte, entre guillemets ou après « : »", () => {
     expect(lies("Merke dir für Musterstadt Nord: Treffpunkt vorher klären")).toEqual({ art: ART.LEHRE, baustelle: ORT, text: "Treffpunkt vorher klären" });
@@ -26,6 +30,9 @@ describe("la leçon depuis le Wochenplan", () => {
     const q = verlaufsQuellen(V, "plan", { baustelle: ORT });
     expect(q.map((x) => x.verlaufId)).toEqual(["v2", "v1"]); expect(q[1].text).toBe("Treffpunkt falsch"); expect(JSON.stringify(q)).not.toMatch(/Adel/);
     expect(verlaufsQuellen(V, "material", { baustelle: ORT })).toEqual([]);   // les autres écrans : inchangés
+  });
+  it("les gestes du plan ne se lisent que pour la carte du plan", () => {
+    expect(archivBedarf([]).aktionen.some((a) => QUELLEN_AKTIONEN.plan.includes(a))).toBe(false); expect(archivBedarf([], true).aktionen).toEqual([...QUELLEN_AKTIONEN.plan]);
   });
   it("la porte l'accepte avec Kunde et source, la refuse sans", () => {
     const l = { text: "Treffpunkt vorher klären", bereich: "plan", geltung: { kunde: "Musterbahn" }, quelle: { verlaufIds: ["v1"], dokumente: [] } };

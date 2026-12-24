@@ -1,6 +1,6 @@
 // A1 SMART (24.12.2026, V5 §7.4.7) — « Merke dir für Hanau: … » : la leçon d'une Baustelle, écrite depuis le Wochenplan.
 // La carte et la porte sont celles de la maison (modules/erfahrung, lib/erfahrung/repository.js) : le texte se relit, le Kunde et la source se cochent, puis un clic
-// l'enregistre. Elle revient d'elle-même dans la bande du Wochenplan dès qu'une Baustelle de ce Kunde est au plan (lib/smart/erfahrungSaetze.js).
+// l'enregistre. Elle revient d'elle-même sous « Zu tun » (LehrenDerWoche.jsx) dès qu'une Baustelle de ce Kunde est au plan.
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
