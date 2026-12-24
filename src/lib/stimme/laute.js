@@ -15,6 +15,8 @@ export function fuerDieStimme(text) {
     .replace(/(\d{1,2}):(\d{2})(\s*Uhr)?/g, (_, h, m) => `${Number(h)} Uhr${m === "00" ? "" : " " + Number(m)}`)   // « 6:30 Uhr » → « 6 Uhr 30 », « 14:00 » → « 14 Uhr »
     .replace(/(\d{1,2})\.(\d{1,2})\.(\d{4})/g, (_, tag, m, j) => `${Number(tag)}. ${Number(m)}. ${j}`)             // « 22.12.2026 » : der Tag, der Monat, das Jahr
     .replace(/\bKW\s*(\d+)/g, "Kalenderwoche $1").replace(/[–—]/g, ", ").replace(/[•·|/]/g, ", ").replace(/["„“”«»()[\]]/g, " ")
+    .replace(/\bHbf\b/g, "Hauptbahnhof").replace(/\bGbf\b/g, "Güterbahnhof").replace(/\bRbf\b/g, "Rangierbahnhof").replace(/\bBf\b/g, "Bahnhof")   // die Kürzel der Bahn, ausgesprochen
+    .replace(/\bWily(s?)\b/g, "Willi$1")   // geschrieben « Wily », gesprochen mit kurzem i (Befehl des Chefs, 24.12.)
     .replace(/\s+/g, " ").trim();
 }
 
