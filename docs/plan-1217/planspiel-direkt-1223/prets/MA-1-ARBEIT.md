@@ -143,3 +143,13 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - Sans attente réseau, machine calme : 2,5 à 2,9 s.
 - Environ 2 des 2,9 s sont du calcul du navigateur ; poser la feuille de style de l'app en prend le plus gros morceau d'un seul tenant (0,34 s dans un profil).
 - **Pas essayé :** un vrai téléphone, un premier chargement sans rien en mémoire, un vrai réseau vers le vrai serveur.
+
+## Lohn S4 et démarrage (24.12., 02:00)
+
+- S4 : `c4/h98-ma-lohn-s4-1223` @ 342767101efd9a5c071af63bcf80f16001fc2ca0, déjà dans h98-essai-1224.
+- Démarrage : `c4/h98-start-1223` @ 9e0b1b6aace768f505901b96325fd3fbe6182877, deux commits sur h98-essai-1224 @ 9ed1a0987f6 : la feuille de l'app en fichier (81ba0db6f8b de Z4) et l'ordre des feuilles (`src/lib/feuillenPlatz1223.js`).
+- Défaut corrigé, seulement sous MA_LEICHT : `geteilt-ma*.css` passait avant la feuille de l'app. Material montrait 13 px au lieu de 12 ; Team avait 14 px de marge en trop à 1440.
+- Bancs : 160 fichiers, 1657 verts, 1 rouge, le même sur la base : `audit2-f2-kein-nacktes-lazy` ③ (Traeger.jsx, Wirkung.jsx, ville-propagation/ansicht.jsx).
+- Mesures et lignes pour la construction : `prets/MA-1-FUER-COORD2-BUILD.md`. Elles remplacent la mesure fausse d'hier.
+- Relu : c4/h98-ma-gelesen-1223 @ 0917fea9265, BON (lecture du code et bancs, pas rejoué à l'écran).
+- **Piège :** `bank.mjs` efface les variables VITE_ ; `ma-offline.mjs` reconstruit tout paquet qui n'a pas sa carte et ne lit pas build-schalter.json. Toujours regarder les fichiers du paquet avant de comparer.
