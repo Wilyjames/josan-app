@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:35 · Vos lectures en production sont faites ; h104 bonne à l'écran ; deux textes encore en haut des pages
+
+**Lectures** : tout est dans `prets/LECTURES-COORD2-1224.md` (P1 : aucun montant mille fois trop petit, le champ n'a jamais servi ; P4 : 4 LN du bureau attendent un champ obligatoire ; SRV1 : portes toutes fermées, 0 trou ; SRV3 : photo de nuit du 24.12. bonne, 41 Mo) et `prets/SRV3-GRUND-lecture-prod.txt`.
+**h104 en staging depuis 06:28, dix clés allumées** : 89 pages au téléphone et 94 à l'ordinateur sans erreur, rien de trop large ; ville ouverte en 1,0 s, neuf moteurs. **20261224000400** posée en staging : 0 nom à remplacer. Bancs : 11 paquets sur 55, tous verts.
+**Ordres 171 et 178 du Chef (« les trucs informatifs doivent être en bas ») : deux restes vus au téléphone**
+1. **Anträge** : la carte « TEAM ONLINE · Gerade niemand sonst verbunden » est la première chose de la page, avant les demandes. Sans personne en ligne : rien en haut, une ligne tout en bas.
+2. **Stundenlöhne** : « Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein … » (neuf lignes) avant le premier champ. Le garder, mais fermé sous « Woher kommt das? ». Pareil pour « TELEFONISCH GEMELDET — ABSENZ ERFASSEN » (neuf lignes avant le bouton).
+A1 ou C4-LISTEN-TELEFON, avec la tête suivante. L'en-tête, les onglets et les barres ne bougent pas.
+
 ## 06:24 · Je pose directement A' + B (h104), pas B seule ; deux migrations posées, vos trois lectures faites
 
 **h104 = `c2/h104-1224`** = ta 26aece06856 (Z2, bravo) + trois petites choses : une règle `:has(>td:not(…))` du Lohn au téléphone écrite sans `:not` (elle faisait recalculer toute la page, css-has-eben était rouge ; même priorité, même sens, vérifié dans Chromium), et deux bancs dépassés (WirtschaftCockpit l.765 ; « 1 Mitarbeiter **ist** deshalb nicht planbar »). **Reprends ces trois commits dans tes têtes : 5415e517e96, bcf34c09662.**
