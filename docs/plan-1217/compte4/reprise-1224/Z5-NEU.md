@@ -11,6 +11,8 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 | 12:21 | 85b7a206b38 | material, projekte, kraftstoff (début) | 3310 | 0 |
 | 12:25 | 85b7a206b38 | kraftstoff (fin), zeitMeldung, projektierung, maHeute, ma-design (début) | 4338 | 4, lot h125 (essais) |
 | 12:38 | 85b7a206b38 | ma-design, maDesign2, statistik, v2 (début) | 4451 | 2, lot h125 (essais) ; 2 gardes d'App.jsx rouges aussi sur h176 |
+| 12:46 à 13:05 | 2c6dc1646e3 (zug5) | r00 à r04, dossiers jamais joués | 11620 | 7, lot h125 (essais), réparés |
+| 13:17 | 2c6dc1646e3 (zug5) | r05, r06 | 6571 | 0 (3 rouges des registres et 1 limite de temps, réparés) |
 
 - **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 471011292e7 (`c4/zug-h125-1224`), cinq fichiers d'essais et le jeu d'essai heuteSeed.js. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
 - Avant une série : rapporter les branches que des essais lisent (`coord/train-ecrans-5` et autres), sinon faux rouges.
@@ -18,3 +20,11 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 - `band-handeln-1213` (rouge déjà sur h176) : réparé, aa190b92944, `c4/z5-essais-1224`. `modul-verhalten-f5b-app-1213` : empreinte d'App.jsx, une seule fois sur la dernière tête.
 - Reste de h125 dans l'app, pour MA-TELEFON : `heuteSchichten` (maHeute/logic.js, ligne 35) juge la fin d'une nuit à l'heure de l'appareil, `schichtPhase` à celle de Berlin. Seulement sur un téléphone réglé hors de Berlin.
 - Suite : zwillingRegler, koordination, material, projekte, kraftstoff, zeitMeldung, puis tout le reste (13 paquets).
+
+## Rouges anciens, 13:20
+
+- `c4/z5-rouges-1224` @ d9aa796f5e7 (sur zug7) : 21 fichiers rouges anciens sur 21 verts, UTC et Berlin.
+- `mehrere-belege-pglite` : 103 s, vert. La coupure venait de l'ancienne version, 8 s par écriture, mesurée 56 fois.
+- `netz-eskalation-1204-pglite` : 59 s, vert. Avec 50 ms par tranche il y en avait 3064 ; avec 300 ms, 8.
+- Registres : base du recalage 26aece06856. Encore rouges, à faire une seule fois sur la dernière tête : 12 appels d'écriture neufs à décrire (D1, D2, D5) et les tranches de lecture des fichiers allongés (tests/ablaeufe-1216).
+- Reste de h125, pour MA-TELEFON : `schichtVorbei` (maHeute/logic.js) juge le jour à l'horloge du téléphone.

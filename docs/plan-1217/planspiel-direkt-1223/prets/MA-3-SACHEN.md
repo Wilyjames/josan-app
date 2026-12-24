@@ -202,6 +202,12 @@ Branche `c4/h98-ma-sachen-1224` @ 6233dcfbf68, réunie avec `c4/h98-suite-1224` 
 - `c4/ma3-ecrans-1224` @ 8a9d5909807 et `c4/ma3-tank-material-1224` @ c246dc4469d : ordre du Chef, écrans remis (inventaire : ECRANS-MA-3.md) ; « Abbrechen » vide le brouillon Kraftstoff.
 - `c4/ma3-beleg-ehrlich-1224` @ 6bbe5a175eb (contient c246dc4469d) : J1 et J8 de MA-RECETTE. Vu dans l'app à 360, réseau coupé puis revenu : Urlaub, Krank, Gespräch, Sonstiges et Tausch disent « Noch auf deinem Telefon », puis la phrase normale à l'arrivée. Vorschuss, liste courte : prouvé par le test, pas vu à l'écran. 198 fichiers voisins verts après réunion avec h152.
 
+## Lot 14 : 24.12., serveur en panne et Rückfrage (trois branches, toutes dans FILE-LOTS-1224.md)
+- **Tankbeleg** `c4/ma3-beleg-sicher-1224` @ 5a88c66025b (la même chose réunie avec zug3 : d9e453dce77), clé `tank:beleg_ausgang_1224` à allumer avec le lot. Serveur entièrement en 503, app fermée puis rouverte : le Beleg part seul, une fois, 12 s après le retour (390). Téléphone partagé (360) : l'autre personne ne voit rien et n'envoie rien ; il part quand la première se reconnecte. Une photo en attente porte maintenant son compte. Clé éteinte : perdu, comme aujourd'hui.
+- **Meldungen** `c4/ma3-meldungen-panne-1224` @ fcbf5f41a99, sans clé. Arrivés seuls après le retour : Unfall 9 s (app fermée et rouverte), Schaden 8 s, Bautagebuch 6 s, signature PSA 12 s (360) ; Tagesbericht de l'Einsatzleiter 27 s (1440). Vu avant la réunion avec h198.
+- **Rückfrage** `c4/ma3-rueckfrage-1224` @ 9c6fc1f3fae (sur zug3, contient le Tankbeleg), sans clé. Le serveur ne permet pas au Mitarbeiter de répondre dans l'Antrag. « Antworten » ouvre donc la bonne conversation : Lohnbuchhaltung pour un Vorschuss, Disposition pour un Tausch ; la liste dit « Rückfrage — wartet auf dich ». Vu à 360 et 390.
+- **Vorschuss sans réseau et serveur en 503** (360) : gardé, « wartet auf Netz », arrivé en 1 s et 28 s. Rien à corriger.
+- **Pas vu à l'écran, prouvé par essai :** remise de Material, Profil, canal et réactions du Chat en panne.
+
 **Reste ouvert :**
-- Toutes les demandes au serveur en 503, lectures comprises : le Tankbeleg reste dans la feuille ouverte, mais il est perdu si on ferme l'app. Vu avant a8a670e55b1 ; à rejouer avec lui.
 - « Die Gesamtschleife ist noch nicht gelesen » reste environ 2 min après une panne, clé allumée ou éteinte (donné à Z2).
