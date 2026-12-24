@@ -153,7 +153,8 @@ Prochain numéro libre : **20261224003900**. Production : 1 865 au registre, tes
 | 20261224003300 · 003400 | écrites | avec la ville (LOTS-VILLE) |
 | 20261223644000 (07ce2752562), 646000, 662100, 662200 ; 20261224001100, 001200 (edef1252ab8), 001400 (5bcc6f88bf5), 001500 (835f7297cc9), 001600 (2215d928926), 001900 (89c4c6b47db), 003000 | **en production, sans fichier dans h176** | SRV2 ramène les onze fichiers ; fca45b4af5b en porte une partie |
 | 20261219506321 | ses trois colonnes existent dans les deux bases, la ligne du registre manque | rien ne presse |
-| 20261223520400, 540100, 550000, 637000, 664000 ; 20261224001700, 003200 | écrites | **attendent un mot du Chef** : elles touchent des droits ou l’argent |
+| 20261223520400, 540100 | écrites | **restent dehors, on ne les pose pas** (COORD, 24.12., 21:43) : elles touchent des droits et l'argent |
+| 20261223550000, 637000, 664000 ; 20261224001700, 003200 | écrites | **attendent un mot du Chef** : elles touchent des droits ou l’argent |
 | 20261223150700, 160000, 160100, 160200, 420000, 540200, 630000, 666000, 674000, 684000, 20261223030000 ; 20261222121000, 126000, 181000 ; 20261224000100, 001300, 001800 | remplacées ou annulées | **jamais** |
 | 20261223550002 · 20261224000700 · 009900 | anciens numéros | remplacés par 003500 · 003300 · 003700 |
 | 20261220700100 à 700600, 20261223030100, 631100 | pour une base neuve seulement | SRV2 |

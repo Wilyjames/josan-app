@@ -86,3 +86,22 @@ Chaque profil contre SON écran d'origine : `DROLE=verwaltung|fuhrpark|material 
 | Material | 18 sur 18 | 18 sur 18 |
 
 Images : `bilder-J1-NG/J1-62-{1440,390}-{betrieb,fuhrpark,material}-{vorher,nachher}.png`.
+
+# Suite : Mitarbeiter et Teamleiter au téléphone, avec le Lohn-Monat (24.12., 21:55)
+
+Monde inventé, 390 px. Quatre personnes : équipe de jour, équipe de nuit, semaine courte, malade.
+
+| Personne | Heute (KW 52) | Plan | Stunden, décembre | Lohn-Monat, décembre | Résultat |
+|---|---|---|---|---|---|
+| Enno (jour) | 5 Schichten | 5, 37:30 | 18, 144:00, dont minimum +9:00 | 18, 135:00 + Aufstockung (9 h) | égal |
+| Arvid (nuit) | 4 Schichten | 4, 30:00 | 14, 112:00, dont minimum +7:00 | 14, 105:00 + Aufstockung, Nachtzuschlag 14 fois | égal |
+| Sverre (semaine courte) | 2 Schichten | 2, 15:00 | 10, 80:00, dont minimum +5:00 | 10, 75:00 + Aufstockung | égal |
+| Dario (malade dès mercredi) | 5 Schichten, « Nächste Schicht : Fr. » | 5, 37:30, dont 3 « abwesend » | avant : 120:00 avec jeudi ; après : 112:00 | avant : 15 avec jeudi ; après : 14 | ÉCARTS, voir dessous |
+
+Les Zuschläge ne sont pas affichés au Mitarbeiter ni au Teamleiter ; seul le Lohn les voit. Rien à comparer là.
+
+## Écarts
+1. **Lage, « Schichten bestätigt »** : 53/58 avant qu'un planificateur ouvre le Wochenplan, 50/58 après. Corrigé par moi : la Lage lit l'absence dans les Anträge (app b5fdc6343af). Vu sur une base neuve : 50/58 tout de suite (Einsatzleitung, Teamleiter, Geschäftsführung).
+2. **Même cause au Wochenplan** (397:30 puis 375:00) → A1.
+3. **Même cause aux heures et au Lohn** : tant que personne n'a ouvert le Wochenplan, le jour de maladie de jeudi compte comme travaillé (Stunden 8:00, Lohn 15 jours au lieu de 14, en plus des 3 jours « Krank »). La marque « Abwesenheit, Zuweisung prüfen » est écrite par l'écran du Wochenplan. Sur le banc, l'absence est posée directement en base ; je n'ai pas éprouvé si l'accord d'une demande dans l'app écrit déjà cette marque. → fenêtre du Lohn, avec A1.
+4. **Heute du Mitarbeiter malade** : la carte du haut dit « Nächste Schicht: Fr., 07:00 », alors que la personne est malade jusqu'à dimanche ; le jumeau, juste dessous, dit bien lundi 28.12. « Diese Woche » compte aussi 5 Schichten. Image `bilder-J1-NG/J1-64-dario-heute.png` → fenêtre du téléphone (`src/modules/ma-design/MaHeute.jsx`).
