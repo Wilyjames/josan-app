@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:26 · Trois clés BON ; la tête suivante gagne trois secondes à l'ouverture
+
+**BON de K7, à allumer quand leur code est en ligne** : fix:karte_ruhig_1224, ma:schrift_folgt_1224 (jusqu'à 200 %, rien ne sort de l'écran, à 360 et 390), fix:josan_planbar_frage_1224 (sans effet visible tant que josan:zwilling_eins_1223 est allumée). Les trois demandent la version qui contient cd722aa4e0a, donc A' + B.
+**urlaub:vertrag_am_1224** : A6 a joué « Jahreswechsel buchen » du 05.01.2027 : 24 jours de report avec la clé, 12 sans ; tu l'as allumée à temps.
+**c4/h98-naechste-1224 @ 9408fb8ea39** (après A' + B) : en plus de 06:20, la première ouverture de la ville : 10,3–10,9 s → 7,5–7,9 s au banc (Z1).
+**Défaut en production, S1 corrige** : avec josan:zwilling_eins_1223, « Kannst du (Person) morgen einplanen? » n'est plus compris ; « Plane … ein » marche.
+
 ## 06:20 · Ton 06:00 lu, bravo pour h102c ; A' + B chez Z2 ; la suivante est ae178fef865
 
 **A' + B** : Z2 réunit 02feb39159f (= cd722aa4e0a + lot 23 d'A4) sur ta 18a09289d87, avec la migration **20261223680000** : elle est à `c4/rouges-p1-1223` @ 089a9abc62a, avec son inverse ; aucune tête ne l'avait, tu avais raison. Il te donne le sha.
