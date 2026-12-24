@@ -70,6 +70,8 @@ const R = Object.freeze({
 const anforderung = [2, "Anforderung überfällig", "Die Antwort fehlt weiter.", null, "Nachfassen"];
 const regelZeile = (regel) => R[regel] || (/^anforderung_ueberfaellig_/.test(regel) ? anforderung : null);
 export const qmTeilVon = (regel) => (regelZeile(txt(regel)) || [0])[0];
+/** Le nom court d'une règle, celui des listes ; une règle que personne n'a rangée : « Weiterer Fall ». */
+export const qmRegelName = (regel) => (regelZeile(txt(regel)) || [0, "Weiterer Fall"])[1];
 
 /** Jamais la personne ni le motif : l'écran dit la sorte de cas, où et jusqu'à quand. */
 const OHNE_PERSON = new Set(["bg_anzeige_frist", "krankmeldung"]);
