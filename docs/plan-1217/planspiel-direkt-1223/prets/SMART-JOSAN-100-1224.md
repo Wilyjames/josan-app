@@ -118,3 +118,42 @@ Branche c4/josan-auftraege-voll-1224 (pas encore en ligne). « Tous » = les qui
 Mitarbeiter, en plus du catalogue : Vorschuss (sans retour), Schicht tauschen (jour, collègue, motif), « ich komme später » et message à la Disposition (sans retour), Handschuhe et autres demandes au Teamleiter.
 Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, personne, Baustelle, motif, texte) corrige l’ordre qui attend ; plusieurs ordres dans une phrase, une carte chacun, un seul « ja » écrit les fait tous. En allemand seulement pour l’instant.
 <!-- S2-ENDE -->
+
+<!-- S5-ANFANG -->
+## Part de S5 : la Lage de chaque profil, « Josan denkt mit », « Verbunden »
+Essayé dans l'app montée au banc, monde inventé, clés de production. Pas essayé : la vraie base, un vrai téléphone, le mode sombre. Trois lots, tous dans « À poser », aucune clé neuve, aucune migration :
+- **A** `c4/josan-tut-es-1224` @ e425106d755
+- **B** `c4/lage-smart-sichtbar-1224` @ 5afd716baff
+- **C** `c4/verbunden-zwoelf-1224` @ d75ff4447fb
+
+### Les 12 lignes de S5-LAGE.md
+| Ligne | État | Preuve |
+|---|---|---|
+| Lisible au téléphone | remplacé par l'ordre du Chef du 24.12. (rien de replié) | la page reste longue à 360 : de 9 528 px (Fahrgemeinschaft) à 32 482 px (Geschäftsführung), dont 616 à 1 158 px ajoutés par B |
+| D'abord ce qui est à la personne, avec un geste | fait, à la place voulue par le Chef (23.12., 19:40) | après le salut, la Kette et les tuiles, « Bei dir » vient entre 1 347 et 1 621 px à 360 chez les 15 profils du bureau ; donc pas dans le premier écran |
+| Une seule liste | fait pour « Bei dir », la bande et le bouton J | les trois lisent la même liste. Les anciennes listes (« Heute zuerst », « Jetzt erledigen » …) sont restées dessous, sur ordre du Chef |
+| Même chiffre | fait | Lage et bouton J au même moment : 25 sur 25. « 0 unbesetzte Schichten » est un but, pas un compte |
+| Horizons Heute, Woche, Monat | fait, lot B | sans clic, tout en bas |
+| Les sept dimensions et leur compte | fait, lot B | sans clic, tout en bas |
+| Le livre des ordres de Josan | fait, lot B | sans clic, tout en bas |
+| La bande aide aussi quand rien n'est ici | fait | elle dit « Am dringendsten … », avec « Lage öffnen » |
+| La bande lit la même liste que la Lage | fait | voir « Une seule liste » |
+| Une chose réglée disparaît partout | fait | « Später » : 8 essais sur 8 |
+| Le compte écrans, profils, objets, catalogue | fait, lot C | banc `smart-mass` : 2 coques sur 2, 15 profils du bureau, 12 objets sur 12. Il était rouge dans zug15 (il ne reconnaissait plus le bouton du bureau). Le catalogue est à S1 |
+| Phrases montrées, suivies, reportées, refusées, silence | fait | « Hilft Josan? » et « Was hat Josan verhindert? », seulement pour qui a déjà ce droit ; sans clic avec B |
+
+### « Josan denkt mit », avec un geste qui fait le travail
+| Quoi | État |
+|---|---|
+| Demander une pièce, une confirmation ou un accord sans quitter la page | fait, lot A : aperçu, envoi, vraie demande dans la base du banc ; deuxième touche : « Heute schon gefragt » ; une personne sans compte est nommée |
+| Où | sous chaque chose de « Bei dir », dans la bande et dans la fenêtre de Josan ; jamais en haut (ordre 556) |
+| Une Schicht sans personne : demander à un remplaçant « Kannst du einspringen? » | **MANQUE** : il faut un Ja / Nein chez le Mitarbeiter et la réponse chez la Disposition. « Besetzen » mène déjà au bon Kasten |
+
+### Les 4 lignes de S4-VERBUNDEN.md
+| Ligne | État | Preuve |
+|---|---|---|
+| Les groupes et le clic, huit objets | fait | les huit rejoués à 360 sur le lot C : verts, ouverts en moins de 2 s avec un processeur ralenti 4 fois |
+| « Verbunden » sur chaque objet | fait, lot C | Unterkunft, Fahrt, Projekt et Material-Artikel en plus, soit douze ; essayés à 360, 390 ou 1440, chaque première ligne ouvre un écran |
+| « Was wäre, wenn » ailleurs que dans la Lage | fait | présent sur au moins 18 pages ; pas sur les pages de la paie |
+| Herkunft, appui long, écran Audit-Probe | fait par S4 | prets/S4-VERBUNDEN.md ; pas rejoué par moi |
+<!-- S5-ENDE -->
