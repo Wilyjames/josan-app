@@ -9,6 +9,8 @@ import { aenderungen } from "../../../lib/planung/planWirkung.js";
 import { folgenRechnen, kopieRechnen, tauschRechnen, _workerFabrik } from "../rechnen.js";
 import { folgenSicht, kopieSicht, tauschSicht, tauschNein } from "../sicht.js";
 
+import { tauschGeste } from "../FolgenKopie.jsx";
+import { besterPlanSicht, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 let zurueck; const J = Date.parse("2026-12-21T08:00:00Z");
 beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); zurueck = _workerFabrik(null); });
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); zurueck(); });
@@ -110,6 +112,10 @@ describe("T2 · lot 16 · Schichttausch : jugé avant d'être genehmigt", () => 
     // qui veut rendre sa Schicht n'est jamais proposé pour la reprendre
     expect(e.r.optionen.length).toBeGreaterThan(0); for (const o of e.r.optionen) for (const q of o.schritte) expect(q.personId).not.toBe("p3");
     expect(JSON.stringify(e.r.optionen[0].handarbeit)).not.toMatch(/Zuerst die Abwesenheit/);
+    // lot 18 : « Übernehmen » met la solution à la place de qui rend sa Schicht, dans cette Schicht seulement
+    const A = antrag(st, "p5"), plan = besterPlanSicht(e.r, { name: namenAus(e.stand), titelVon: e.titelVon }), g = tauschGeste(e, plan, A, "r");
+    expect(g.faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]); expect(g.schichten.map((x) => x.id)).toEqual([`${st.weeks[0].tag}|1|2`]);
+    expect(tauschGeste(e, plan, { ...A, schichtRef: { ...A.schichtRef, tag: 3 } }, "r")).toBe(null); expect(tauschGeste({ ...e, datum: "" }, plan, A, "r")).toBe(null);
   });
   it("semaine pas lue, collègue inconnu : null, l'écran d'hier", async () => {
     const st = voll(); expect(await lauf({ ...st, weeks: [] }, antrag(st, "p5"))).toBe(null); expect(await lauf(st, antrag(st, "niemand"))).toBe(null);
