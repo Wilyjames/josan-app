@@ -64,6 +64,7 @@ export function darfFrage(id, kontext) {
   if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
   // Chef 24.12., 18:44 (ORDRES-CHEF-1224.md, Rechte 5 bis 8) : `auchFrei` nennt die Profile, denen die zweite Ansicht für GENAU DIESE Frage erlassen ist ; die erste bleibt Pflicht, der Leser hält die Grenze (nur der eigene Bereich).
+  if ([].concat(L.ansichtFrei || []).includes(kontext && kontext.drole)) return true;   // `ansichtFrei` : das Profil hat die Ansicht nicht, die Frage ist ihm trotzdem gegeben ; der Leser und der Server halten die Grenze
   return [].concat(ansicht || []).some((a) => menu.includes(a)) && ([].concat(L.auch || []).every((a) => menu.includes(a)) || [].concat(L.auchFrei || []).includes(kontext && kontext.drole));
 }
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
