@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { istLohnOrdre } from "./voll1224/geldLohnA5.js";
 import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
@@ -88,7 +89,7 @@ export function ausNebensatz(s) {
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q)) return null;
+  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);

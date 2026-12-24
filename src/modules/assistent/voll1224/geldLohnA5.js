@@ -145,9 +145,12 @@ export const LOHN5_GESTEN = Object.freeze([
   { id: "lohn-monat-auf", titel: "Monat wieder öffnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["abschluss"], re: new RegExp(`^(?:bitte\\s+)?(?:öffne|mach|mache)\\s+(?:bitte\\s+)?(?:den\\s+)?(?:(?:letzten\\s+)?(?:lohn-?\\s?)?monat\\b|${MONATSNAME}).*\\b(?:wieder|erneut|noch\\s*mal)\\b`, "iu"), lesen: aufLesen },
   { id: "vorschuss-abzug", titel: "Vorschuss vom Lohn abziehen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn"], recht: ["lohn_abzuege"], re: /^(?:bitte\s+)?(?:zieh|ziehe)\b(?!.*\bzurück\b).*\bab(?=\s*(?:[.!:,]|$|wegen\b|weil\b))/iu, passt: (s) => /\d\s*(?:€|euro\b)|\bvorschuss|\bvorschüsse|\bvom\s+(?:lohn|gehalt)\b/iu.test(s), lesen: abzugLesen },
   { id: "vorschuss-ja", titel: "Vorschuss genehmigen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?(?:zahle?|gib|gebe?|genehmige?|bewillige?|erlaube?)\b.*\bvorschuss\b(?!.*\?\s*$)/iu, lesen: vorschussLesen },
-  { id: "lohnabrechnung-da", titel: "Lohnabrechnung mitteilen", auftrag: "nachricht-senden", ansichten: ["lohn"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:schicke?|sende?|verschicke?)\b[^:]*\b(?:lohnabrechnung|lohnzettel|gehaltsabrechnung|abrechnung)\s*(?:\b(?:für|vom|von|im|des)\b[^:]*)?[.!]*$/iu, lesen: abrechnungLesen },
-  { id: "datev-datei", titel: "DATEV-Datei erstellen", auftrag: "monat-pruefen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:erstelle?|erzeuge?|mache?|exportiere?|bereite?|lade?|zieh|ziehe)\b.*\bdatev\b(?!.*\b(?:personal)?nummer)/iu, lesen: datevLesen },
+  { id: "lohnabrechnung-da", titel: "Lohnabrechnung mitteilen", auftrag: "nachricht-senden", ansichten: ["lohn"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:schicke?|sende?|verschicke?)\b(?!.*\b(?:kunde|leistungsnachweis))[^:]*\b(?:lohnabrechnung|lohnzettel|gehaltsabrechnung|abrechnung)\s*(?:\b(?:für|vom|von|im|des)\b[^:]*)?[.!]*$/iu, lesen: abrechnungLesen },
+  { id: "datev-datei", titel: "DATEV-Datei erstellen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:erstelle?|erzeuge?|mache?|exportiere?|bereite?|lade?|zieh|ziehe)\b.*\bdatev\b(?!.*\b(?:personal)?nummer)/iu, lesen: datevLesen },
 ]);
+
+/** « Gib den Lohn von … frei », « Schick … seine Lohnabrechnung » : ein Auftrag, keine diktierte Nachricht (`unterwegs.js`). */
+export const istLohnOrdre = (s) => LOHN5_GESTEN.some((g) => g.re.test(s) && (!g.passt || g.passt(s)));
 
 export const lohn5Tueren = () => ({
   [LOHN5_TUER.FREI]: freigeben,
