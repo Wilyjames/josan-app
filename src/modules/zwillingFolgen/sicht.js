@@ -2,7 +2,7 @@
 //  24.12.2026 · T2 — DIE FOLGEN VOR JEDER GESTE · ce que la ligne dit, à partir du résultat du moteur (simkern/index.js, rechnen). PUR.
 //  Rien n'est recalculé : les heures, les conditions et l'option sont celles du moteur. Ce qui n'est pas lu se tait (null) ou se dit, jamais 0.
 //  Les heures « offen » sont celles que CE geste ouvre (summe) ; « danach » est la part de ce geste qui reste après la meilleure option
-//  (le moteur rend le reste de toute la fenêtre : celui d'avant le geste en est ôté, comme josan/antwort.js#wenn).
+//  (le moteur rend le reste de toute la fenêtre : celui d'avant le geste en est ôté, avec les mots de Wily, josan/antwort.js#wenn).
 // ============================================================
 import { optionKosten, euro } from "../planspiel1215/host/plan1222/simkern/kosten.js";
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -27,9 +27,13 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
   const o = L(r.optionen)[0] || null, vorher = r.lage.vorher.minutenOffen;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : null;
-  const was = `offen in ${mz(S.length, "Schicht", "Schichten")}`;
+  // le moteur compte l'heure par Schicht : une Schicht déjà ouverte avant le geste n'ouvre aucune heure de plus, mais elle perd une personne. Dit ainsi, jamais « 0 Std. »
+  const schon = !(minuten > 0), n = S.length;
+  const zahl = schon ? mz(n, "Schicht", "Schichten") : std(minuten);
+  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : `offen in ${mz(n, "Schicht", "Schichten")}`;
+  const danach = schon ? (o && o.lage.minutenOffen < vorher ? (o.lage.minutenOffen ? `Danach bleiben in der Woche ${std(o.lage.minutenOffen)} offen.` : "Danach ist alles besetzt.") : "") : rest ? `Davon bleiben ${std(rest)} offen.` : "Davon bleibt nichts offen.";
   const loesung = o && o.minutenGerettet > 0
-    ? { da: true, satz: `Beste Lösung: ${ohnePunkt(titelVon(o))}. ${rest ? `Danach bleiben ${std(rest)} offen.` : "Danach bleibt nichts offen."}` }
+    ? { da: true, satz: `Beste Lösung: ${ohnePunkt(titelVon(o))}.${danach ? ` ${danach}` : ""}` }
     : { da: false, satz: `Dafür gibt es heute keinen Ersatz${r.ohneOption && txt(r.ohneOption.text) ? `: ${ohnePunkt(r.ohneOption.text)}.` : "."}` };
   // ce que le geste rend rouge, condition par condition (Fahrzeug, Fahrt, Unterkunft, Material, Nachweis …) : les phrases du moteur
   const teile = L(r.bedingungen).filter((b) => b && b.neuRot).map((b) => ({ key: b.key, label: b.label, text: L(b.saetze).slice(0, 2).join(" ") || `${mz(b.faelle, "Schicht", "Schichten")}.` }));
@@ -37,13 +41,13 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   const dazu = o ? [...L(o.effekte).map((e) => txt(e && e.text)), ...L(o.handarbeit).map((h) => txt(h && h.text))].filter(Boolean).filter((t, i, l) => l.indexOf(t) === i) : [];
   // qui en entend parler, et pourquoi : la propagation du moteur, la ligne la plus lourde d'abord
   const wer = L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6);
-  return { art: "folgen", zahl: std(minuten), was, loesung, satz: `${std(minuten)} ${was}. ${loesung.satz}`, teile, dazu, wer,
+  return { art: "folgen", zahl, was, loesung, satz: `${zahl} ${was}. ${loesung.satz}`, teile, dazu, wer,
     kosten: geld && o ? kostenSatz(o, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
 }
-/** Le coût de l'option, pour qui voit les montants : les nuits à chercher (comptées par le moteur) au prix de la maison. Sans prix : dit, jamais 0. */
+/** Le coût de l'option, pour qui voit les montants : les nuits à chercher (comptées par le moteur) au prix de la maison. Sans prix lu : les nuits seules, aucun montant, jamais 0. */
 export function kostenSatz(o, bettJeNacht = null) {
   const k = optionKosten(o, { bettJeNacht }), p = L(k.posten)[0];
   if (!p) return "";
   const n = `${mz(p.menge, "Nacht", "Nächte")} Unterkunft`;
-  return k.vollstaendig && k.summeCt > 0 ? `Mehrkosten: ${euro(k.summeCt)} (${n} zu ${euro(Math.round(bettJeNacht * 100))}).` : `${n} zu suchen. Der Preis einer Nacht ist nicht hinterlegt.`;
+  return k.vollstaendig && k.summeCt > 0 ? `Mehrkosten: ${euro(k.summeCt)} (${n} zu ${euro(Math.round(bettJeNacht * 100))}).` : `${n} zu suchen.`;
 }

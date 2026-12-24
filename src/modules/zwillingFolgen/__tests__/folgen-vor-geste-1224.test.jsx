@@ -59,7 +59,7 @@ describe("T2 · ce que la ligne dit (sicht.js), semaine inventée du SIMKERN", (
     const r = spiel("p3", MI, MI), s = folgenSicht(r);
     expect(r.summe.minuten).toBe(900);
     expect(s).toMatchObject({ art: "folgen", zahl: "15 Std.", was: "offen in 1 Schicht" });
-    expect(s.loesung).toEqual({ da: true, satz: `Beste Lösung: ${r.optionen[0].titel}. Danach bleibt nichts offen.` });
+    expect(s.loesung).toEqual({ da: true, satz: `Beste Lösung: ${r.optionen[0].titel}. Davon bleibt nichts offen.` });
     expect(s.satz).toBe(`15 Std. offen in 1 Schicht. ${s.loesung.satz}`);
     expect(s.teile.map((t) => t.key)).toEqual(["fahrzeug"]);                        // p3 conduit F1 : le véhicule et son conducteur passent au rouge
     expect(s.teile[0].text).toBe("Süd: Fahrzeug oder Fahrer fehlt.");
@@ -79,7 +79,17 @@ describe("T2 · ce que la ligne dit (sicht.js), semaine inventée du SIMKERN", (
   it("② le reste après la solution est la part de CE geste : ce qui était déjà ouvert avant n'y entre pas", () => {
     const r = spiel("p3", MI, MI), o = r.optionen[0];
     const teil = { ...r, lage: { ...r.lage, vorher: { ...r.lage.vorher, minutenOffen: 450 } }, optionen: [{ ...o, lage: { ...o.lage, minutenOffen: 900 } }] };
-    expect(folgenSicht(teil).loesung.satz).toMatch(/Danach bleiben 7,5 Std\. offen\.$/);
+    expect(folgenSicht(teil).loesung.satz).toMatch(/Davon bleiben 7,5 Std\. offen\.$/);
+  });
+  it("② une Schicht déjà ouverte avant le geste : aucune heure de plus, donc jamais « 0 Std. » ; elle perd une personne, et c'est dit", () => {
+    const r = spiel("p3", MI, MI), o = r.optionen[0];
+    const schon = { ...r, summe: { ...r.summe, minuten: 0 }, lage: { ...r.lage, vorher: { ...r.lage.vorher, minutenOffen: 900 } } };
+    const s = folgenSicht(schon);
+    expect(s).toMatchObject({ zahl: "1 Schicht", was: "ist schon offen und verliert noch eine Person" });
+    expect(s.satz).not.toMatch(/0 Std/);
+    expect(s.loesung.satz).toBe(`Beste Lösung: ${o.titel}. Danach ist alles besetzt.`);
+    const teil = folgenSicht({ ...schon, optionen: [{ ...o, lage: { ...o.lage, minutenOffen: 450 } }] });
+    expect(teil.loesung.satz).toMatch(/Danach bleiben in der Woche 7,5 Std\. offen\.$/);
   });
   it("② aucun remplaçant : dit, avec la raison du moteur", () => {
     const r = spiel("p3", MI, MI), ohne = { ...r, optionen: [], ohneOption: { text: "Niemand mit gültigem Nachweis ist frei.", gruende: [] } };
@@ -102,7 +112,7 @@ describe("T2 · ce que la ligne dit (sicht.js), semaine inventée du SIMKERN", (
   it("⑤ le coût : seulement pour qui voit les montants ; avec le prix de la maison, sinon dit, jamais 0", () => {
     const r = spiel("p3", MI, MI);
     expect(folgenSicht(r, { geld: true, bettJeNacht: 35 }).kosten).toBe("Mehrkosten: 35 € (1 Nacht Unterkunft zu 35 €).");
-    expect(folgenSicht(r, { geld: true }).kosten).toBe("1 Nacht Unterkunft zu suchen. Der Preis einer Nacht ist nicht hinterlegt.");
+    expect(folgenSicht(r, { geld: true }).kosten).toBe("1 Nacht Unterkunft zu suchen.");
     expect(folgenSicht(r, { geld: false, bettJeNacht: 35 }).kosten).toBe("");
     expect(kostenSatz({ mengen: {} }, 35)).toBe("");                                // aucune nuit à chercher : aucun mot
   });
@@ -116,7 +126,7 @@ describe("T2 · à l'écran (FolgenZeile) et la feuille « Übernehmen »", () =
     const alle = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts, onNehmen: nichts, onStadt: nichts }));
     expect(alle).toContain('data-anker="zwilling.folgen"');
     expect(alle).toContain(">15 Std.<");
-    expect(alle).toContain("Danach bleibt nichts offen.");
+    expect(alle).toContain("Davon bleibt nichts offen.");
     for (const g of ["folgen-uebernehmen", "folgen-ansehen", "folgen-stadt"]) expect(alle).toContain(`data-geste="${g}"`);
     expect(alle).not.toContain("zwilling.folgen.auf");
     const nurLesen = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts }));

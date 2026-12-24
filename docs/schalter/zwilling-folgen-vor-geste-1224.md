@@ -8,7 +8,7 @@
 - 24.12.2026, 15:47 : « Je ne suis pas satisfait de cette intégration du smart et du zwilling. Ça peut être plus. » ; 16:05, le concept accepté : « le Zwilling dirige, et il est partout » (prets/SMART-ZWILLING-TIEF-1224.md, part T2).
 
 ## Ce qu'elle change
-- Avant le geste, une ligne calme : « 15 Std. · offen in 1 Schicht. Beste Lösung: 1 Person springt ein. Danach bleibt nichts offen. » · **Übernehmen** · **Ansehen** · **Im Zwilling öffnen**.
+- Avant le geste, une ligne calme : « 15 Std. · offen in 1 Schicht. Beste Lösung: 1 Person springt ein. Davon bleibt nichts offen. » · **Übernehmen** · **Ansehen** · **Im Zwilling öffnen**.
 - Le calcul est le moteur de la ville (`simkern/index.js#rechnen`), avec la même entrée que la page du Zwilling et que la carte avant « Plan senden » : aucun deuxième moteur. Il part après l'affichage, hors du fil de l'écran ; le bouton du geste ne l'attend jamais.
 - « Ansehen » : les pas de la solution (qui, où, quand), ce qui reste à régler, ce que le geste rend rouge (Fahrzeug, Fahrt, Unterkunft, Material, Nachweis), qui l'apprend (LN-Management, Fuhrpark …), le coût, puis l'aperçu d'hier en entier.
 - « Übernehmen » : la feuille existante de l'app (elle relit tout, demande le Ja, garde « Rückgängig »).
