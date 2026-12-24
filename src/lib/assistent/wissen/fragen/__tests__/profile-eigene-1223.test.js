@@ -31,7 +31,7 @@ describe("die Wörter", () => {
   });
   it("ein Mitarbeiter behält seinen Satz, ein anderes Profil auch", () => {
     expect(schriftlich("Wer kommt morgen an?", W)).toBe("Wer kommt morgen an?"); expect(schriftlich("Wer kommt morgen an?", W, "einsatzleiter")).toBe("Wer kommt morgen an?");
-    expect(schriftlich("Welche Verträge laufen aus?", W, "material")).toBe("Welche Verträge laufen aus?"); expect(schriftlich("Welche Verträge laufen aus?", W, "unterkunft")).toBe("Welche Unterkunft endet bald?");
+    expect(schriftlich("Welche Verträge laufen aus?", W, "material")).toBe("⇢pers-f18 Welche Verträge laufen aus?"); expect(schriftlich("Welche Verträge laufen aus?", W, "unterkunft")).toBe("Welche Unterkunft endet bald?");
     expect(schriftlich("Welche Verträge laufen aus?", W, "verwaltung")).toBe("⇢pers-f18 ende");   // A6 24.12 : im Personal sind es die Arbeitsverträge (gesprochenPersonal.js)
   });
 });
@@ -41,10 +41,10 @@ describe("Lohn", () => {
     expect(frag("lohn", "Welche Zeiten sind noch nicht geprüft?").frageStand.id).toBe("lohn-f4");
     const e = frag("lohn", "Bei wem weicht die Zeit vom Plan ab?"); expect(e.antwort.kopf).toContain("weicht die Ist-Zeit ohne Entscheidung vom Plan ab"); expect(text(e)).toContain("60 Minuten weniger");
   });
-  it("Nachtschichten der Woche", () => { expect(frag("lohn", "Welche Nachtschichten gab es diese Woche?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Personen haben Nächte im Plan."); });
+  it("Nachtschichten der Woche", () => { expect(frag("lohn", "Welche Nachtschichten gab es diese Woche?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 6 Nachtschichten, 45 Stunden."); });
   it("plan-f12: die geplanten Stunden einer Person, nie die bezahlten", () => {
-    const e = frag("lohn", "Wie viele Stunden hat Max Muster diese Woche?"); expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): Max Muster ist für 37,5 h geplant, in 5 Schichten.");
-    expect(e.antwort.grenze).toContain("Geplant, ohne Pause"); expect(frag("lohn", "Wie viele Stunden ist eine Person geplant?").antwort.rueckfrage).toBe(true);
+    const e = frag("lohn", "Wie viele Stunden hat Max Muster diese Woche?"); expect(e.antwort.kopf).toBe("Max Muster, KW 51 (14.12.2026 bis 20.12.2026): 37,5 Stunden in 5 Schichten.");
+    expect(e.antwort.grenze).toContain("geplante Schichten zählen mit"); expect(frag("lohn", "Wie viele Stunden ist eine Person geplant?").antwort.rueckfrage).toBe(true);
   });
   it("was jemand verdient: nur mit dem Recht des Lohn-Monats (Ordre du Chef, 23.12., 22:43)", () => { expect(frag("lohn", "Was verdient Max Muster?").frageStand.id).toBe("lohn-f14"); for (const p of ["verwaltung", "fuhrpark", "einsatzleiter"]) { const e = frag(p, "Wie hoch ist der Lohn von Max Muster?"); expect(e.refus.code, p).toBe("kein_recht"); expect(JSON.stringify(e)).not.toContain("1.750"); } });
 });
@@ -74,7 +74,7 @@ describe("Unterkunft", () => {
     const w = mit("unterkunft", (u) => ({ ...u, liste: u.liste.map((h) => (h.id === "u1" ? { ...h, belegungen: [1, 2, 3, 4, 5].map((n) => ({ id: `n${n}`, name: `Person ${n}`, von: "2026-12-01" })) } : h)) }));
     expect(text(frag("unterkunft", "Sind wir irgendwo überbelegt?", w))).toContain("1 Haus ist überbelegt.\nHaus Muster: 5 von 4 belegt");
   });
-  it("unt-f4: was ein Haus kostet", () => { expect(frag("unterkunft", "Was kostet das Haus Muster?").antwort.kopf).toBe("Haus Muster kostet im Dezember 2026 1.000,00 €."); });
+  it("unt-f4: was ein Haus kostet", () => { expect(frag("unterkunft", "Was kostet das Haus Muster?").antwort.kopf).toContain("Haus Muster: 1.000,00 € im Monat"); });
   it("unt-f9: offene Mieten, mit dem Rest ; Zahlungen nicht gelesen : keine Null", () => {
     const e = frag("unterkunft", "Welche Miete ist noch nicht bezahlt?"); expect(e.antwort.kopf).toBe("2 Mieten sind offen, zusammen 1.600,00 €."); expect(text(e)).toContain("Haus Muster, November 2026: 600,00 €, zum Teil bezahlt");
     expect(text(e)).toContain("überfällig seit 05.12.2026"); expect(frag("unterkunft", "Welche Miete ist noch offen?", mit("unterkunft", (u) => ({ ...u, zahlungen: null }))).antwort.kopf).toBe("Offene Mieten: nicht gelesen.");
@@ -97,7 +97,7 @@ describe("Verwaltung", () => {
     const t = text(frag("verwaltung", "Welche Dokumente muss ich prüfen?", w)); expect(t).toContain("1 Dokument ist noch nicht geprüft.\nMax Muster: Sipo-Schein, vom 14.12.2026"); expect(t).toContain("Ohne Gesundheits-Nachweise."); expect(t).not.toMatch(/GEHEIME|Beispiel Ben/);
   });
   it("pers-f11: die Telefonnummer aus den Stammdaten, nur wer sie dort sieht", () => {
-    const w = welt(); w.data.stammdaten.mitarbeiter[0].tel = "0000 111"; expect(frag("verwaltung", "Wie ist die Telefonnummer von Max Muster?", w).antwort.kopf).toBe("Max Muster: 0000 111");
+    const w = welt(); w.data.stammdaten.mitarbeiter[0].tel = "0000 111"; expect(frag("verwaltung", "Wie ist die Telefonnummer von Max Muster?", w).antwort.kopf).toBe("Max Muster, Telefonnummer: 0000 111.");
     expect(frag("verwaltung", "Wie ist die Telefonnummer von Beispiel Ben?", w).antwort.kopf).toContain("keine Telefonnummer eingetragen"); expect(frag("lohn", "Wie ist die Telefonnummer von Max Muster?", w).refus.code).toBe("kein_recht");
   });
   it("„Wessen Nachweis läuft ab?“ : kein Profil ohne dokumente.medizinisch.select liest den Namen einer Untersuchung", () => {

@@ -27,7 +27,7 @@ const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) 
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null };
+  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 async function rufen(name, args, wer, dinge) {

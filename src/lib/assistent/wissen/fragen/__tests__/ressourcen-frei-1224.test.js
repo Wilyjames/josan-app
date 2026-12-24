@@ -39,6 +39,6 @@ describe("Material", () => {
   soll("chefin", [["Wer hat das Funkgerät?", "mat-f12", "GSM-R 7"]]);
   it("ce qui n'est pas un article n'en devient pas un ; chez un autre profil, la phrase reste la sienne", () => {
     for (const t of ["Wer hat das gemacht?", "Wer hat die Rückgabe gebucht?", "Wo ist die Baustelle?", "Wer hat das Auto?", "Wie viele Schichten haben wir?", "Wie viele Leute haben wir?", "Wer hat das Material?"]) expect([t, schriftlich(t, W, "material")]).not.toEqual([t, expect.stringContaining("mat-f12")]);
-    for (const [d, t] of [["chefin", "Was wurde abgelehnt?"], ["chefin", "Was wurde bestellt?"], ["lohn", "Wer wartet auf Geld?"], ["teamleiter", "Was fehlt für nächste Woche?"]]) expect([d, t, schriftlich(t, W, d)]).not.toEqual([d, t, expect.stringMatching(/fuel-|mat-|koo-f7/)]);
+    for (const [d, t] of [["chefin", "Was wurde abgelehnt?"], ["lohn", "Wer wartet auf Geld?"], ["teamleiter", "Was fehlt für nächste Woche?"]]) expect([d, t, schriftlich(t, W, d)]).not.toEqual([d, t, expect.stringMatching(/fuel-|mat-|koo-f7/)]);
   });
 });

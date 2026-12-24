@@ -36,6 +36,7 @@ beforeAll(async () => {
   await q(`insert into public.app_config (key, value) values ('read_from', '{"zwilling:ein_zustand_1213":"an"}'::jsonb)
     on conflict (key) do update set value = public.app_config.value || excluded.value`);
   await fakt("banc:vier:1"); await fakt("banc:vier:2", { wirkung_am: "2026-12-13T23:00:00Z" });
+  await W.exec(INVERSE);   // Z1 (25.12.2026) : le besoin est entré dans le dépôt (20261222130100) ; l'état d'avant se rétablit d'abord, puis l'aller se juge
   await lesen(); VORHER = await lesen();
   await W.exec(ALLER);
 }, 900000);
