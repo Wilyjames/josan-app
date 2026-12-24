@@ -31,6 +31,7 @@ export const JOB_NAMEN = Object.freeze({
   "ketten-medizin-kopie-weg": "Ketten: Kopien ersetzter Namen nach 30 Tagen löschen",              // ketten_medizin_kopie_weg
   "komm-autopilot-1214": "Kommunikation: läuft von allein",                                         // komm_autopilot_1214_ticken
   "kraftstoff-lexoffice": "Kraftstoff: Tankbelege an Lexoffice",                                    // kraftstoff_lexoffice_ticken
+  "ks-schaetz-waechter": "Kraftstoff: Warnung über der Wochenschätzung",                           // ks_schaetz_waechter_ticken
   "kv-spiegel-fehler-alarm": "System: Alarm bei Fehlern der Datenspiegel",                          // kv_spiegel_fehler_alarm
   "l1-abgelehnt-ohne-ersatz": "Planung: Absage ohne Ersatz melden",                                 // l1_abgelehnt_ohne_ersatz_ticken
   "l2-fristen-glocken": "Fristen: Mietrückgabe, Kaution und Stellungnahme",                         // l2_fristen_glocken_ticken
