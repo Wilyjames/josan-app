@@ -123,5 +123,17 @@ describe("Sätze aus dem Konzept V5, die Z0 ohne Antwort fand", () => {
     expect(text(frag("lohn", "Was fehlt bei den 26 Fällen?"))).not.toMatch(/Fall ist|Fälle sind/);
   });
   it("Was war im Oktober anders? : für die Lohnabrechnung die Prüfung des Monats, für die Geschäftsführung die Kosten gegen den Vormonat", () => { expect(id(frag("lohn", "Was war im Oktober anders?"))).toBe("lohn-f1"); expect(text(frag("chefin", "Was war im November anders?"))).toMatch(/^November 2026 kostet .* Oktober 2026/); });
+  it("Was bedeutet Betra? : ein Fachwort der Bahn, auch wenn das Handbuch es nicht führt", () => { const e = frag("einsatzleiter", "Was bedeutet Betra?"); expect(id(e)).toBe("sm-f9"); expect(text(e)).toContain("Betra: die Betriebs- und Bauanweisung der Bahn"); expect(text(frag("chefin", "Was heißt SiPla?"))).toContain("SiPla: der Sicherungsplan"); });
   it("ein Betrag ohne Namen : Wily fragt, welcher", () => expect(text(frag("chefin", "Wie kommt der Betrag zustande?"))).toContain("Welchen Betrag meinst du?"));
+});
+
+describe("freie Fragen der Verwaltung, die daneben gingen", () => {
+  soll("verwaltung", [
+    ["Wer hat keine Warnweste bekommen?", "pers-f17", "2 Personen haben keine Ausgabe „Warnweste“.", "Beispiel Ben"],
+    ["Welche Schulungen sind im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen.", "Erste Hilfe, Anna Musterfrau: 15.12.2026 bis 18.12.2026"],
+    ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
+    ["Welche Personalakte ist unvollständig?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
+  ]);
+  it("ein Stück, das in keiner Ausgabe steht : Wily sagt es, statt alle zu nennen", () => expect(text(frag("verwaltung", "Wer hat keine Regenjacke bekommen?"))).toContain("„Regenjacke“ steht in keiner Ausgabe"));
+  it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));
 });

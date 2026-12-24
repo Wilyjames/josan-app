@@ -3,7 +3,13 @@ import { GLOSSAR_MA } from "./wissen/fragen/leser/mitarbeiter.js";
 // Jede Regel trifft den ganzen Satz. Ziel : ein Leser von leser/smart.js, oder ein Satz, den Josan schon kennt. Die Sätze der Lage selbst stehen in planspielFassung/josan/frage.js (LIEGT).
 const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
 const klein = (t) => String(t || "").toLowerCase().replace(/[()]/g, "").trim();
-const imGlossar = (wort) => { const w = klein(wort); return !!w && Object.keys(GLOSSAR_MA).some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+/** Fachwörter der Bahn, die im Wochenplan stehen und im Glossar des Handbuchs fehlen (Z0 : « Was bedeutet Betra? »). */
+export const FACH_WORTE = Object.freeze({
+  Betra: "die Betriebs- und Bauanweisung der Bahn. Sie regelt, wann und wie am Gleis gearbeitet wird. Im Wochenplan steht sie am Tag der Baustelle.",
+  SiPla: "der Sicherungsplan. Er legt fest, wie die Arbeitsstelle gesichert wird. Im Wochenplan steht er am Tag der Baustelle.",
+  Sperrpause: "die Zeit, in der das Gleis für die Arbeit gesperrt ist.",
+});
+const imGlossar = (wort) => { const w = klein(wort); return !!w && [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
 /** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
 const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => { const n = klein(o); return n === w || n.startsWith(`${w} `) || n.split(/\s+/).includes(w); }); };   // « Musterstadt » meint « Musterstadt Gbf », wie überall bei Wily
 const ABT = "(?:verwaltung|einsatzleitung|einsatzleiter|dispo|disposition|lohnbuchhaltung|lohn|lohnbüro|büro|geschäftsführung|chefin|chef|fuhrpark|materialwirtschaft|material|lager|qualitätsmanagement|qm|teamleitung|teamleiter|unterkunft|kraftstoff|fahrgemeinschaft|statistik|statistiker|projektmanager|projektmanagement|administration|ln-management)";
@@ -61,6 +67,10 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`was fehlt(?: noch)? bei den(?: \\d+)?(?: offenen| unklaren)? fällen|welche fälle sind nicht beurteilbar|warum sind(?: die)?(?: \\d+)? fälle nicht beurteilbar|was fehlt(?: noch)? (?:für|bei) (?:die|der) (?:prüfung|beurteilung) der unterkunft`, Z("sm-f15", "")),
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, "Prüfe den Monat $1 und sag mir, was auffällt", ["lohn"]),
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
+  // freie Fragen der Verwaltung, die noch daneben gingen : ein Stück Schutzausrüstung, das jemandem fehlt ; Schulungen eines Zeitraums ; lückenhafte Akten
+  B(`wer hat(?: noch| bisher)? (?:keine|keinen|kein)(?: neue[ns]?)? (warnweste|warnjacke|warnhose|regenjacke|jacke|hose|helm|schutzhelm|sicherheitsschuhe|schuhe|handschuhe|gehörschutz|schutzbrille|brille)(?: bekommen| erhalten| gekriegt)?`, Z("pers-f17", "ohne $1")),
+  B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
+  B(`welche personalakten? (?:ist|sind)(?: noch)? (?:unvollständig|nicht vollständig|lückenhaft|nicht komplett)|bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere|etwas in der (?:akte|personalakte))|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),

@@ -201,6 +201,10 @@ export const PERSONEN = {
       if (!Array.isArray(x.q.verwaltung.schulungen)) return { gemessen: false, kopf: "Schulungen: nicht gelesen.", zeilen: [], ziel: SCHULUNG };
       const alle = schulungenAngereichert(x.q.verwaltung.schulungen.filter(lebt), x.leute, x.jetzt).filter((s) => !x.f.person || (s.maName && istPerson(x, s.maName, s.mitarbeiterId)));
       const ende = (s) => txt(s.bis || s.bisDatum || s.von || s.datum).slice(0, 10);
+      if (x.f.zeit.genannt) {   // « Welche Schulungen sind im Januar? » : was den genannten Zeitraum berührt
+        const z = zeitraum(x.f), anf = (s) => txt(s.von || s.datum || s.bis || s.bisDatum).slice(0, 10), l = alle.filter((s) => anf(s) && anf(s) <= z.bis && ende(s) >= z.von).sort((a, b) => anf(a).localeCompare(anf(b)));
+        return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Schulung ist", "Schulungen sind")} eingetragen.` : `${z.wort}: Keine Schulung ist eingetragen.`, l.map((s) => ({ text: `${txt(s.thema)}, ${s.mitarbeiterId ? s.maName : "alle"}: ${anf(s) === ende(s) ? datum(anf(s)) : `${datum(anf(s))} bis ${datum(ende(s))}`}`, ziel: SCHULUNG })), { ziel: SCHULUNG });
+      }
       const laufend = alle.filter((s) => ende(s) >= x.heute).sort((a, b) => ende(a).localeCompare(ende(b)));
       const gueltig = alle.filter((s) => s.ablaufAm && ende(s) < x.heute).sort((a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)));
       const wer = (s) => (s.mitarbeiterId ? s.maName : "alle");

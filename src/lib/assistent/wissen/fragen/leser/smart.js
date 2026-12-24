@@ -11,6 +11,7 @@ import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokum
 import { nkSichtbarFuer, nkStatus, NK_STATUS_WORT } from "../../../../audit/nichtkonformitaeten.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
 import { pruefungLauf, faelleAusPlan } from "../../../../../modules/unterkunft/pruefung.js"; import { regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js"; import { FALL_FEHLT, fallLuecken } from "../../../../../modules/unterkunft/fehlt.js";
+import { FACH_WORTE } from "../../../gesprochenSmart1224.js";
 import { darfFrage } from "../index.js";   // im Kreis, aber erst beim Aufruf gebraucht
 import { satz, zahlWort, datum, txt, liste, tagVon, zeitpunkt, rueckfrage, nichtGelesen, plusTage, schichtenIn, istOrt, istPerson, einmal, zaehlen, tagWort, uhr, ohnePlan } from "../werkzeug.js";
 
@@ -138,7 +139,10 @@ export const SMART = {
   },
   "sm-f9": {   // dasselbe Glossar wie auf dem Telefon (ma-f9) ; die Regel lässt nur Wörter durch, die darin stehen
     titel: "Fachbegriff", quelle: "Glossar der App und Funktionen", ansicht: "assistent", braucht: [],
-    leser(x) { const a = MITARBEITER["ma-f9"].leser(x), ohne = ({ ziel, ...r }) => r; return { ...ohne(a), zeilen: liste(a.zeilen).filter((z) => /^Funktion /.test(txt(z.text))).map(ohne), ...(a.grenze ? { grenze: "Stand des Glossars: August 2026." } : {}) }; },
+    leser(x) {
+      const w = txt(x.f.text).toLowerCase(), k = Object.keys(FACH_WORTE).find((n) => new RegExp(`(?:^|[^\\p{L}])${n.toLowerCase()}(?:$|[^\\p{L}])`, "u").test(w));
+      if (k) return satz(`${k}: ${FACH_WORTE[k]}`, [], { grenze: "Ein Fachwort der Bahn, kurz erklärt. Was für eure Baustelle gilt, steht im Dokument selbst." });
+      const a = MITARBEITER["ma-f9"].leser(x), ohne = ({ ziel, ...r }) => r; return { ...ohne(a), zeilen: liste(a.zeilen).filter((z) => /^Funktion /.test(txt(z.text))).map(ohne), ...(a.grenze ? { grenze: "Stand des Glossars: August 2026." } : {}) }; },
   },
   "sm-f10": {   // « Verbunden » : was der Wochenplan zu einer Baustelle oder einer Person zusammenhält ; die ganze Karte bleibt in der Lage
     titel: "Verbunden", quelle: "Wochenplan (die nächsten 14 Tage)", ansicht: "assistent", braucht: ["plan"],

@@ -49,6 +49,13 @@ export const REST = {
       const id = (v) => txt(v).replace(/^ma:/, ""), leute = new Map(x.leute.map((m) => [id(m.id), txt(m.name)])), name = (a) => leute.get(id(a.maId)) || "nicht mehr in den Stammdaten", z = x.f.zeit.genannt ? zeitraum(x.f) : null;
       const l = liste(A.liste).map((a) => ({ ...a, name: name(a) })).filter((a) => istPerson(x, a.name) && (!z || inZeit(a.tag, z))).sort((a, b) => b.tag.localeCompare(a.tag)), offen = l.filter((a) => a.offen).length, kopf = [x.f.person, z && z.wort].filter(Boolean).join(", ");
       const teil = A.voll === false ? "Gelesen sind die letzten 1.000 Ausgaben." : "", wort = kopf ? `${kopf}: ` : "";
+      const ohne = (/(?:^|\s)ohne (.+)$/.exec(txt(x.f.text)) || [])[1];   // « Wer hat keine Warnweste bekommen? » : wer lebt und in keiner Ausgabe dieses Stück hat
+      if (ohne) {
+        const w = txt(ohne).toLowerCase(), mit = liste(A.liste).filter((a) => txt(a.was).toLowerCase().includes(w)), hat = new Set(mit.map((a) => id(a.maId))), fehlt = x.leute.filter(lebt).filter((m) => !hat.has(id(m.id))).map((m) => txt(m.name)).filter(Boolean).sort((a, b) => a.localeCompare(b, "de"));
+        const g = `Gezählt sind die Ausgaben mit Unterschrift in der App. Was ohne die App ausgegeben wurde, steht hier nicht.${teil ? ` ${teil}` : ""}`;
+        if (!mit.length) return satz(`„${ohne}“ steht in keiner Ausgabe von Schutzausrüstung.`, [], { ziel: PSA, grenze: `${g} Schreib das Stück so, wie es bei der Ausgabe heißt.` });
+        return satz(fehlt.length ? `${zahlWort(fehlt.length, "Person hat", "Personen haben")} keine Ausgabe „${ohne}“.` : `Alle haben eine Ausgabe „${ohne}“.`, fehlt.map((n) => ({ text: n, ziel: PSA })), { ziel: PSA, grenze: g, max: 30 });
+      }
       if (!l.length) return satz(`${wort}Es ist keine Ausgabe von Schutzausrüstung eingetragen.`, [], { ziel: PSA, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${teil ? ` ${teil}` : ""}` });
       return satz(`${wort}${zahlWort(l.length, "Ausgabe", "Ausgaben")} von Schutzausrüstung${offen ? `, bei ${offen} fehlt die Unterschrift` : ", alle unterschrieben"}.`, l.map((a) => ({ text: `${x.f.person ? "" : `${a.name}: `}${a.was}, ${datum(a.tag)}${a.offen ? ", noch nicht unterschrieben" : ""}`, ziel: PSA })), { ziel: PSA, ...(teil ? { grenze: teil } : {}) });
     },
