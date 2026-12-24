@@ -131,7 +131,7 @@ describe("n°154 — l'échéance vient de l'événement, pas de l'observateur",
       { name: "Bernd", datum: new Date("2026-08-22T00:00:00Z") },
     ] }, jour("2026-08-10"));
     expect(V).toHaveLength(1);                    // UNE proposition, pas trois
-    expect(V[0].titel).toContain("3 Schicht(en)");
+    expect(V[0].titel).toContain("3 Schichten");
     expect(V[0].deadline.slice(0, 10), "la veille de la plus proche").toBe("2026-08-18");
   });
 
@@ -141,7 +141,7 @@ describe("n°154 — l'échéance vient de l'événement, pas de l'observateur",
     // donc son echeance est DECLAREE comme devinee.
     const V = autoTodos({ schichtUnbestaetigt: 4 }, jour("2026-08-10"));
     expect(V).toHaveLength(1);
-    expect(V[0].titel).toContain("4 Schicht(en)");
+    expect(V[0].titel).toContain("4 Schichten");
     expect(V[0].fristAusEreignis).toBe(false);
   });
 });
