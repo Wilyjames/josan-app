@@ -1,6 +1,6 @@
 # Interrupteur `abwesenheit:nach_maid_1224` : l'absence appartient au numéro de la personne, pas à son nom
 
-**Position par défaut : AUS.** Clé CLIENT et SERVEUR. Seul le texte `"an"` allume. Côté serveur, elle n'a d'effet qu'une fois posée la migration `20261223550002_abwesenheit_nach_maid_1224.sql`.
+**Position par défaut : AUS.** Clé CLIENT et SERVEUR. Seul le texte `"an"` allume. Côté serveur, elle n'a d'effet qu'une fois posée la migration `20261224003500_abwesenheit_nach_maid_1224.sql`.
 
 ## Pour le Chef
 Quand deux personnes portent le même nom, le congé de l'une n'annule plus la Schicht de l'autre. Et une demande faite avant un changement de nom compte encore.
@@ -28,4 +28,4 @@ Une personne renommée, demande à l'ancien nom : AUS, sa Schicht reste confirm�
 `src/modules/bestaetigung/__tests__/abwesend-nach-maid-1224.test.js` et `src/__tests__/c2-stufe4-1223/abwesenheit-nach-maid-1224-pglite.test.js`.
 
 ## Revenir
-Retirer la clé. Complet : `supabase/rollback/20261223550002_abwesenheit_nach_maid_1224_inverse.sql`.
+Retirer la clé. Complet : `supabase/rollback/20261224003500_abwesenheit_nach_maid_1224_inverse.sql`.

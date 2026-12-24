@@ -1,10 +1,10 @@
-// 24.12.2026 — 20261223550002 : l'absence se lit au numéro de la personne (Abgleich du serveur et rappels), aller, retour, re-aller. DONNÉES INVENTÉES.
+// 24.12.2026 — 20261224003500 : l'absence se lit au numéro de la personne (Abgleich du serveur et rappels), aller, retour, re-aller. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { welt, hilfen, lies } from "./_welt.js";
 import { emptyBlock, packWeek, unpackWeek } from "../../lib/woche.js";
 import { weekEinsaetzeOhnePaie, schnappschuss, fingerprint, sKey } from "../../lib/schichtKern.js";
 
-const F = "20261223550002_abwesenheit_nach_maid_1224", HIN = `supabase/migrations/${F}.sql`, ZURUECK = `supabase/rollback/${F}_inverse.sql`;
+const F = "20261224003500_abwesenheit_nach_maid_1224", HIN = `supabase/migrations/${F}.sql`, ZURUECK = `supabase/rollback/${F}_inverse.sql`;
 const N = "Ali Beispiel", D = 3, SK = `b0:t${D}:p0`, JETZT = "2027-03-09T09:00:00Z", FN = ["bestaetigung_abwesenheiten", "bestaetigung_offen_anwesend"];
 let db, h, nr = 0;
 const schalter = (an) => h.q(`update public.app_config set value = ${an ? "value || '{\"abwesenheit:nach_maid_1224\":\"an\"}'" : "value - 'abwesenheit:nach_maid_1224'"} where key = 'read_from'`);
@@ -39,7 +39,7 @@ beforeAll(async () => {
 }, 900000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261223550002", () => {
+describe("20261224003500", () => {
   it("hier ; posée sans la clé : pareil ; clé an : le numéro décide ; retour : hier, au corps près ; rejouable", async () => {
     const vor = await form(); expect(await alle()).toEqual(HEUTE); await schalter(true); expect(await alle()).toEqual(HEUTE); await schalter(false);
     await db.exec(lies(HIN)); const da = await form(); expect(ohneCorps(da)).toEqual(ohneCorps(vor)); expect(da.every((x, i) => x.corps !== vor[i].corps)).toBe(true);
