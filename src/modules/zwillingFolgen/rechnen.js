@@ -211,6 +211,25 @@ export async function tauschRechnen(antrag, { standVon = null, sperre = null, fe
   const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, gesperrt: !!zu, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
   return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "", ziel: { name: ma.name, id: txt(ma.id) }, ...(zu ? { gesperrt: true } : {}) } : null;
 }
+/** « Zur selben Zeit auf zwei Baustellen » (lib/planung/zweiOrte1224.js) : deux essais, chacun sur une COPIE : la personne reste sur l'une, sa place sur l'autre se libère ces jours-là, et le moteur cherche
+ *  qui peut la prendre (jamais elle-même). Gardé : l'essai qui laisse le moins d'heures ouvertes ; à égalité, la première Schicht de la journée reste. Rien n'est écrit.
+ *  @param g une groupe de zweiOrteGruppen()  @returns {{ sicht, r, stand, titelVon, bleibt, frei, tage }} | null */
+export async function zweiOrteRechnen(g, { standVon = null, jetzt = Date.now(), geld = false } = {}) {
+  const [SI, SK, { tagDerSchicht }] = await Promise.all([import("./sicht.js"), import("../../lib/schichtKern.js"), import("./kette.js")]), roh = await standLesen(standVon); if (!roh || !g || !g.liste.length) return null;
+  const versuch = async (frei, bleibt) => {
+    const alt = roh.weeks.find((w) => w && txt(w.tag) === g[frei].weekTag); if (!alt) return null;
+    const neu = structuredClone(alt), ids = [];
+    for (const k of g.liste) {
+      const s = k[frei], c = ((((neu.blocks || [])[s.block] || {}).pers || [])[s.pi] || { perDay: [] }).perDay[s.tag]; if (!c || SK.effektiveZelle(c).name !== k.name) return null;   // la semaine a changé entre-temps
+      Object.assign(c, { gemeldet: "", maId: "", abgerechnet: "", abMaId: "" }); ids.push(s.id);
+    }
+    // pas d'absence à dire : elle est occupée sur l'autre à la même heure, le moteur ne la propose donc pas ; une absence rouvrirait aussi la place qu'elle garde
+    const e = await nachherRechnen(roh, { woche: g[frei].weekTag, alt, neu }, () => ids, jetzt), sicht = SI.zweiOrteSicht(e.nach, ids, { r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+    return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, bleibt: g[bleibt], frei: g[frei], tage: ids.map((id) => tagDerSchicht(id, roh.weeks)) } : null;
+  };
+  const a = await versuch("b", "a"), b = a && a.sicht.rest === 0 ? null : await versuch("a", "b");
+  return !a ? b : !b || a.sicht.rest <= b.sicht.rest ? a : b;
+}
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {
   try { const S = await import("../standardwerte/repository.js"), s = await S.standardLaden(); const w = s && s.nacht ? Number(s.nacht.wert) : NaN; return Number.isFinite(w) && w > 0 ? w : null; } catch { return null; }

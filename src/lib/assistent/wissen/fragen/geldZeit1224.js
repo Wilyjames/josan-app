@@ -1,0 +1,40 @@
+// Z2, 24.12.2026 (COORD, WILY-TRAINING) — « Was kostet uns die Woche? », « Warum ist der Gewinn kleiner als im November? » : welche Zeiträume der Satz meint und was er wissen will.
+// Eine Stelle für die Frage, die Quelle und den Leser (wi-f18). PUR.
+import { flach } from "./erkennen.js"; import { berlinTagPlus } from "../../../dates.js";
+
+const WENIGER = /\b(kleiner|weniger|geringer|niedriger|schlechter|gesunken|gefallen|eingebrochen|zuruckgegangen|plus petit\w*|moins|baisse|smaller|lower|less|worse|dropped|dustu|azald\w*|daha az|mniejsz\w*|nizsz\w*|spadl\w*|scazut|mai mic\w*)\b/;
+const MEHR = /\b(grosser|mehr|hoher|besser|gestiegen|gewachsen|teurer|plus grand\w*|augmente|higher|more|better|artti|daha cok|wieksz\w*|wzros\w*|crescut|mai mare)\b/;
+const GEGEN = /\b(als|gegenuber|gegen|statt|vergleich\w*|qu en|que|than|versus|vs|gore|niz|decat|fata de)\b/;
+const WARUM = /\b(warum|wieso|weshalb|woher|woran|pourquoi|why|neden|niye|dlaczego|de ce)\b/;
+const WOCHE = /\b(die|eine|je|pro|der|in der) woche\b|\bla semaine\b|\b(the|a|per) week\b|\bhaft\w*\b|\btydzien\b|\bsaptaman\w*\b/;
+const MACHEN = /\bmachen wir\b.*\b(plus|minus|gewinn|verlust|miese)\b/;
+const text = (f) => flach(f.suite ? `${f.vorText || ""} ${f.text || ""}` : f.roh || f.text || "").replace(/['’]/g, " ");
+const dieser = (f) => f.zeit.heute.slice(0, 7), davor = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
+const monat = (mk) => ({ art: "monat", anker: `${mk}-15`, key: `monat:${mk}` }), woche = (montag) => ({ art: "woche", anker: montag, key: `woche:${montag}` });
+
+/** → { was: « gewinn », « kosten » oder « umsatz », je: nach Baustellen gefragt, neu, alt } ; `alt` nur, wenn verglichen wird. */
+export function geldZeit(f) {
+  const t = text(f), z = f.zeit, warum = WARUM.test(t), vergleich = (WENIGER.test(t) || MEHR.test(t)) && GEGEN.test(t) || /\bvergleich/.test(t);
+  const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
+  const verlust = /\b(verlust\w*|miese\w*)\b/.test(t) && !/\bgewinn/.test(t);
+  const je = /\b(welche[rsnm]? baustellen?|wo|quels? chantiers?|which sites?|hangi santiye|ktora budowa|care santier)\b/.test(t) && !warum;
+  const wochen = z.genannt === "woche" || (!z.genannt && WOCHE.test(t) && !z.monate.length), eins = wochen ? woche : monat, zurueck = wochen ? (x) => berlinTagPlus(x, -7) : davor;
+  const jetzt = wochen ? (z.genannt === "woche" ? null : z.woche.montag) : dieser(f), genannt = wochen ? (z.genannt === "woche" ? z.woche.montag : null) : z.genannt === "monat" ? z.monat : null;
+  const zwei = !wochen && z.monate.length > 1 ? [...new Set(z.monate)].sort() : null;
+  if (zwei && zwei.length > 1) return { was, je, warum, verlust, neu: eins(zwei[zwei.length - 1]), alt: eins(zwei[0]) };
+  const heuteWoche = wochen ? berlinTagPlus(z.heute, -((new Date(`${z.heute}T12:00:00Z`).getUTCDay() + 6) % 7)) : null, aktuell = wochen ? heuteWoche : jetzt;
+  // « kleiner als im November » : der genannte Zeitraum ist der alte ; « im Dezember weniger als vorher » : der genannte ist der neue
+  if (vergleich && genannt && genannt < aktuell && new RegExp(`\\b(als|gegenuber|gegen|qu en|que|than|gore|niz|decat|fata de)\\b(?!.*\\bals\\b.*\\bals\\b)`).test(t)) return { was, je, warum, verlust, neu: eins(aktuell), alt: eins(genannt) };
+  const neu = genannt || aktuell; return { was, je, warum, verlust, neu: eins(neu), ...(vergleich || warum ? { alt: eins(zurueck(neu)) } : {}) };
+}
+export const geldSchluessel = (f) => { const g = geldZeit(f); return [g.neu, g.alt].filter(Boolean).map((p) => p.key).join(","); };
+
+const JAHR = new Set(["wi-f1", "wi-f2", "wi-f8"]);
+/** Marge, Umsatz und Kosten rechnen über Jahre oder ohne Löhne ; sagt der Satz eine Woche, einen Monat oder einen Vergleich, gilt der Zeitraum. */
+export function geldUmleiten(f) {
+  if (!f || f.kunde || f.auftrag || f.person || f.fahrzeug || f.artikel || f.haus || f.offen || f.unbekannt) return false;
+  const t = text(f), z = f.zeit, zeit = z.genannt === "woche" || z.genannt === "monat" || (!z.genannt && WOCHE.test(t)), vergleich = WENIGER.test(t) || MEHR.test(t);
+  if (/\b(am|die|der|den) (hochst\w*|niedrigst\w*|meist\w*|wenigst\w*)\b/.test(t)) return false;
+  if (JAHR.has(f.id)) return zeit || (!f.baustelle && ((vergleich && (GEGEN.test(t) || WARUM.test(t))) || MACHEN.test(t)));
+  return f.id === "wi-f9" && zeit && !f.baustelle && (z.genannt === "woche" || !z.genannt || /\b(uns|firma|alles|insgesamt)\b/.test(t)) && !/\b(ohne lohn\w*|fahrt|reise|grosst\w*|am meisten)\b/.test(t);
+}

@@ -62,7 +62,7 @@ export async function nachtLauf({ karteLesen, standHolen, nehmen, speichern, sch
   }
 }
 
-/** MESURE À BLANC (clé service seulement, {"messen":true}) : lit et calcule UNE tranche, n'écrit rien, ne rend que des nombres. Vaut aussi clé éteinte. */
+/** MESURE À BLANC (clé service ou signature de la base, {"messen":true}) : lit et calcule UNE tranche, n'écrit rien, ne rend que des nombres. Vaut aussi clé éteinte. */
 export async function nachtMessen({ karteLesen, standHolen, heute, tag, ab = 0, jetzt = Date.now, uhr = () => performance.now() }) {
   const karte = karteNorm(await karteLesen()), t0 = uhr(); vorbereiten(karte);
   const stand = await standHolen({ karte, heute }), t1 = uhr(), EIN = eingangBauen(stand, jetzt()), P = probenVon(EIN, tag, merkNeu()), t2 = uhr();

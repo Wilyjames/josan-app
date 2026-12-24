@@ -54,7 +54,7 @@ const _lnAnfrageRepositoryRoh = {
    *  partir de la règle métier). Une réclamation OUVERTE sur la même box est
    *  RELANCÉE plutôt que dupliquée — sinon le MA reçoit dix fois la même. */
   /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
-  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null, glocke = true }) {
+  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null, ohneGlocke = false, glocke = !ohneGlocke }) {
     if (!key) throw new Error("Baustellenbox fehlt");
     const liste = await lnAnfragenVorAnfordern(await this.list(), key);   // NUIT 1121 : la demande déjà SERVIE est soldée d'abord (anfrageErinnern.js, sous sa clé)
     const jetzt = new Date().toISOString();

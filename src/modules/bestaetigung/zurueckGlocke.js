@@ -91,3 +91,10 @@ export async function bitteBestaetigenWiederSetzen({ tag, name, schichtKeys = []
     return 1;
   } catch (e) { console.warn("[bestaetigung] Glocke nach Zurücknehmen", e); return 0; }
 }
+/** JUMEAU-2 (24.12.2026) — les Schichten nommées qui sont encore au plan de cette personne, et son maId (même règle que plus haut ; un homonyme ne désigne personne). */
+export async function offeneEinsaetze({ tag, name, schichtKeys = [] }) {
+  const keys = new Set(schichtKeys); if (!tag || !clean(name) || !keys.size) return { eins: [], maId: "" };
+  const { planungRepository } = await import("../../data/repositories/planung.js"), w = await planungRepository.readWeek(tag);
+  const eins = weekEinsaetze(w).filter((e) => gleicherName(e.name, name) && keys.has(sKey(e)));
+  return { eins, maId: clean((eins.find((e) => clean(e.maId)) || {}).maId) || await einzigeFiche(name) };
+}

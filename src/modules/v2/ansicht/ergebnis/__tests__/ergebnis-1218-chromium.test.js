@@ -21,7 +21,7 @@ async function buendeln(quelle) {
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [{ name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
-        load(id) { return /\.(?:css|webp)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+        load(id) { return /\.(?:css|webp|svg)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     });
     const { output } = await b.generate({ format: "iife", codeSplitting: false });
