@@ -1,4 +1,4 @@
-// QM-LEITWERK, partie 2 (ordre du Chef, 23.12.2026, 18:59 : « la semaine d'avant à côté ; les cinq points faibles d'abord »). PUR : met en mots ce que compte planspiel_qm_woche_lesen (migration 20261224000700), pour la ville, la QM-Übersicht et le Wochenbericht.
+// QM-LEITWERK, partie 2 (ordre du Chef, 23.12.2026, 18:59 : « la semaine d'avant à côté ; les cinq points faibles d'abord »). PUR : met en mots ce que compte planspiel_qm_woche_lesen (migration 20261224003300), pour la ville, la QM-Übersicht et le Wochenbericht.
 // Les deux semaines s'arrêtent au même moment : jeudi 9 h se compare à jeudi 9 h. Pas lu = null, jamais 0.
 import { qmRegelName, qmTeilVon } from "./qmLeitwerk.js";
 

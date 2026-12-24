@@ -1,8 +1,8 @@
--- 20261224000700 · 24.12.2026 (C4-LOTS-VILLE) : planspiel_qm_woche_lesen, lecture seule. Ordre du Chef du 23.12., 18:59, partie 2 du Quality Manager :
+-- 20261224003300 · 24.12.2026 (C4-LOTS-VILLE) : planspiel_qm_woche_lesen, lecture seule. Ordre du Chef du 23.12., 18:59, partie 2 du Quality Manager :
 --   « Wo wird vom Ablauf abgewichen? … la semaine d'avant à côté ». Pour chaque règle dont le QM est responsable : cette semaine jusqu'à maintenant, et la semaine d'avant JUSQU'AU MÊME MOMENT.
 -- QUI : une session dont les profils contiennent « qm », et la direction (chefin, master), comme les cas eux-mêmes. Les autres : 42501.
 -- QUOI : des nombres par règle ; ni titre, ni lieu, ni personne, ni paie. Rien n'est écrit, aucun droit ne change.
--- INVERSE : supabase/rollback/20261224000700_planspiel_qm_woche_1224_inverse.sql. REJOUABLE. BANC : src/modules/audit/__tests__/qm-vergleich-1224-pglite.test.js
+-- INVERSE : supabase/rollback/20261224003300_planspiel_qm_woche_1224_inverse.sql. REJOUABLE. BANC : src/modules/audit/__tests__/qm-vergleich-1224-pglite.test.js
 create or replace function public.planspiel_qm_woche_lesen()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare

@@ -7,7 +7,7 @@ import { qmBericht } from "../qmBericht.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { qmForm } from "../../planspielFassung/direkt/form/qm.js";
 
-const N = "20261224000700_planspiel_qm_woche_1224", J = JSON.stringify; let W;
+const N = "20261224003300_planspiel_qm_woche_1224", J = JSON.stringify; let W;
 const als = async (k) => { await W.exec("begin"); try { await W.query("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]); await W.exec("set local role authenticated"); const r = (await W.query("select public.planspiel_qm_woche_lesen() r")).rows[0].r; await W.exec("commit"); return r; } catch (e) { await W.exec("rollback"); return { code: e.code }; } };
 /** Une heure de cette semaine à Berlin : lundi 00:00 + (jours, heures) ; `alt` = la même, la semaine d'avant. Le temps écoulé depuis lundi borne le banc : tout se passe dans la première moitié. */
 const ein = (id, regel, x) => W.query(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, frist, inhaber, offen, ende, erste_am, geschlossen_am)
