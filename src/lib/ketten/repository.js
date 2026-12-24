@@ -782,9 +782,7 @@ const _kettenRoh = {
     const darf = darfBereichFuer(rolle);
     const am = txt(jetzt) || new Date().toISOString();
     let rang = naechsterRang(k);
-    const gegeben = [], verweigert = [], schon = [];
-    // un dossier ouvert avant une étape ajoutée plus tard : le oui la lui ajoute, au lieu de ne rien faire sans le dire (24.12.)
-    const spaeter = def.schritte.filter((d) => SPAETERE_SCHRITTE.has(d.code) && nurListe(schritte).map(txt).includes(d.code) && !schrittStand(k, d.code)).map((d) => schrittNeu(d.code));
+    const gegeben = [], verweigert = [], schon = []; const spaeter = def.schritte.filter((d) => SPAETERE_SCHRITTE.has(d.code) && nurListe(schritte).map(txt).includes(d.code) && !schrittStand(k, d.code)).map((d) => schrittNeu(d.code));   // un dossier ouvert avant une étape ajoutée plus tard : le oui la lui ajoute, au lieu de ne rien faire sans le dire (24.12.)
     const schrittListe = [...nurListe(k.schritte), ...spaeter].map((s) => {
       if (!nurListe(schritte).map(txt).includes(s.code)) return s;
       const d = schrittVon(def, s.code);
