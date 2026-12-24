@@ -48,8 +48,10 @@ export const QUELLEN = {
     // Les retenues par origine (le premier mot du libellé, écrit par abzuegeJeMitarbeiter) et les heures portant l'Überstunden-Zuschlag : déjà sur la ligne de l'écran.
     const je = (A) => (A.abzugPositionen || []).reduce((o, p) => { const k = String((p && p.bezeichnung) || "").split(" ·")[0].trim(); if (k) o[k] = Math.round(((o[k] || 0) + (+p.betrag || 0)) * 100) / 100; return o; }, {});
     const uezStd = (A) => Object.values(A.zuschlaege || {}).reduce((h, z) => (z && UEZ_NAME_GENAU.test(z.name || "") ? h + (+z.h || 0) : h), 0);
+    // Lohn je Baustelle : Grundlohn und Zuschläge jeder Schicht, wie lohnkostenJeBaustelle ; Aufstockung und bezahlte Abwesenheit haben keine Baustelle. Centweise gerundet, je Baustelle einmal.
+    const jeOrt = (rows) => { const o = {}; for (const e of rows.flatMap((A) => A.rows || [])) { const L = e && e.L; if (!L) continue; const k = String(e.baustelle || "").trim() || "ohne Baustelle", g = o[k] || (o[k] = { ort: k, eur: 0, n: 0, ohneSatz: 0 }); g.eur += (+L.grund || 0) + (+(L.zuschlaege && L.zuschlaege.sum) || 0); g.n += 1; if (!(+L.rate > 0)) g.ohneSatz += 1; } return Object.values(o).map((g) => ({ ...g, eur: Math.round(g.eur * 100) / 100 })); };
     const monat = (m) => { const r = B.monate[m]; if (!r) return null; const zahlen = (A) => Object.fromEntries(FELDER.map((k) => [k, +(A && A[k]) || 0]));
-      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
+      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
 };

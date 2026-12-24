@@ -43,6 +43,9 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     // Bezahlt, ohne zu arbeiten
     B(`wer (?:war|ist|hat|bekommt|bekam|kriegt|hatte)(?=.*(?:lohnfortzahlung|entgeltfortzahlung))${M}.*?${M}`, Z("lohn-f14", "fortzahlung $1$2")),
     B(`(?:wie hoch (?:ist|war)|wie viel (?:ist|war|kostet)|was kostet)(?: uns)?(?: die)? (?:lohnfortzahlung|entgeltfortzahlung)${M}`, Z("lohn-f14", "fortzahlung $1")),
+    // Je Baustelle
+    [...B(`(?:wie viel|was|wie hoch (?:ist|sind|war|waren))(?: an)?(?: der| die)? (?:lohn|löhne|lohnkosten|personalkosten)(?: zahlen wir| zahlten wir| kostet uns| kosten uns| haben wir| fällt| fallen)?(${M} (?:für|auf|in|bei|an) (?:der |die |das |dem )?(?:baustelle )?(.+?))${M}(?: an)?`, Z("lohn-f14", "ort 〔$3〕 $2$4"), LOHN), (g, w) => w.ist(g.replace(/^.*?\b(?:für|auf|in|bei|an) (?:der |die |das |dem )?(?:baustelle )?/i, "").trim(), w.orte)],
+    B(`(?:welche baustelle (?:kostet|kostete|hat)${M}(?: uns)?(?: am meisten| den meisten| die höchsten| viel)? ?(?:an )?(?:lohn|löhne|lohnkosten|personalkosten)|(?:lohn|löhne|lohnkosten|personalkosten) (?:je|pro) baustelle|wie (?:verteilt sich|verteilen sich) (?:der lohn|die löhne)${M} (?:auf die|nach) baustellen)${M}`, Z("lohn-f14", "ort $1$2$3"), LOHN),
     // Alle Personen
     B(`(?:was|wie viel) (?:kostet|kostete|kosten|zahlen|zahlten|bezahlen)(?: uns| wir)?${M}(?: der| die| den)?${M}(?: an| für)?(?: den| die)? (?:lohn|löhne|löhnen|gehalt|gehälter|gehältern)${M}(?: insgesamt)?`, Z("lohn-f14", "$1$2$3"), LOHN),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:fehlt|fehlen|ist|sind|steht|stehen)(?: noch| nicht| alles)* (?:in|bei) (?:der |dem )?datev(?:-?(?:datei|export|liste))?${M}(?: nicht)?(?: drin)?`, Z("lohn-f16", "$1"), LOHN),

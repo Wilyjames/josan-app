@@ -5,7 +5,7 @@ import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/log
 import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
 import { darfZeitMeldungEntscheiden, REKLAMATION } from "../../../../../modules/zeitMeldung/logic.js";
 import { hatRecht } from "../../../../rechte.js";
-import { rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
+import { istOrt, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
@@ -51,6 +51,14 @@ function bezahltAntwort(x) {
 const ARTEN = [["Kraftstoff", /kraftstoff|sprit|benzin|diesel/], ["Vorschuss", /vorsch/], ["Fuhrpark", /schaden|schäden|fuhrpark/]];
 /** Trois listes du mois pour toute la maison : les colonnes de l'écran, jamais un taux ; une absence payée ne dit pas son motif. */
 const LOHN_LISTEN = {
+  ort(x) {   // Grundlohn und Zuschläge der Schichten, je Baustelle : dieselbe Rechnung wie im Lohn-Monat
+    const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), bisher = laeuft(x, mk) ? " bisher" : ""; if (!Array.isArray(jetzt.jeOrt)) return { gemessen: false, kopf: `Lohn je Baustelle im ${wort}: nicht gelesen.`, zeilen: [], ziel: MONAT };
+    const l = jetzt.jeOrt.filter((g) => istOrt(x, g.ort)).sort((a, b) => b.eur - a.eur || a.ort.localeCompare(b.ort)), ohne = l.reduce((n, g) => n + g.ohneSatz, 0), alle = l.reduce((n, g) => n + g.n, 0), eur = rund(l.reduce((n, g) => n + g.eur, 0));
+    const grenze = [ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz: Der Betrag ist zu niedrig.` : "", "Grundlohn und Zuschläge. Aufstockung und bezahlte Abwesenheit gehören zu keiner Baustelle."].filter(Boolean).join(" "), wer = x.f.baustelle || `${zahlWort(l.length, "Baustelle", "Baustellen")}`;
+    if (!l.length) return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${wort}: Es gibt keine Schicht in der Abrechnung.`, [], { ziel: MONAT });
+    if (ohne >= alle) return satz(`${wer}, ${wort}: Der Betrag lässt sich nicht sagen, der Stundensatz fehlt.`, [], { ziel: MONAT });
+    return satz(`${wer}, ${wort}:${bisher}${ohne ? " mindestens" : ""} ${euro(eur)} Lohn in ${zahlWort(alle, "Schicht", "Schichten")}.`, x.f.baustelle ? [] : l.map((g) => ({ text: `${g.ort}: ${g.ohneSatz >= g.n ? "Stundensatz fehlt" : `${g.ohneSatz ? "mindestens " : ""}${euro(g.eur)}`} in ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
+  },
   abzuege(x) {
     const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), art = (ARTEN.find(([, re]) => re.test(x.f.text.toLowerCase())) || [])[0] || null, von = (z) => rund(art ? (z.abzugJe || {})[art] || 0 : z.abzuege), was = art ? `Abzüge für ${art}` : "Abzüge";
     if (art && jetzt.nichtGelesen.includes(art)) return { gemessen: false, kopf: `${was} im ${wort}: nicht gelesen.`, zeilen: [], grenze: "Das ist keine Null.", ziel: MONAT };
@@ -108,7 +116,7 @@ export const LOHN_GELD = {
       if (nurEinMonat(x)) return rueckfrage("Ich rechne immer nur einen Monat. Für welchen Monat?");
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), bisher = laeuft(x, mk) ? " bisher" : "", Z = x.f.person ? zeileVon(x, jetzt) : [jetzt.summe];
       if (Z.length > 1) return doppelt(x);
-      const sonder = (/^(abzuege|fortzahlung|ueberstunden)\b/.exec(x.f.text) || [])[1]; if (sonder) return LOHN_LISTEN[sonder](x);
+      const sonder = (/^(abzuege|fortzahlung|ueberstunden|ort)\b/.exec(x.f.text) || [])[1]; if (sonder) return LOHN_LISTEN[sonder](x);
       if (/rangliste/.test(x.f.text) && !x.f.person && jetzt.zeilen.length) {   // « Wer verdient am meisten? » : l'Auszahlung de l'écran, jamais un taux ; qui n'a pas de Stundensatz est nommé, pas classé
         const l = jetzt.zeilen.filter((z) => !z.ohneSatz).sort((a, b) => (x.f.wenig ? a.auszahlung - b.auszahlung : b.auszahlung - a.auszahlung) || a.name.localeCompare(b.name)), ohne = jetzt.zeilen.length - l.length; if (!l.length) return satz(`${wort}: Das lässt sich nicht sagen, es fehlen Stundensätze.`, [], { ziel: MONAT });
         const vorn = l.filter((z) => z.auszahlung === l[0].auszahlung).map((z) => z.name);
