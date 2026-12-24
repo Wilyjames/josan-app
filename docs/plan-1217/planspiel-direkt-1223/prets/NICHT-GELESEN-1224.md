@@ -35,7 +35,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 | N4 · Aufträge et réponses Lohn | A5 |
 | N5 · Aufträge et réponses Verwaltung, Urlaub, Personal | A6 |
 | N6 · Écrans du bureau : 14 profils × 68 écrans | Z3 |
-| N7 · App du Mitarbeiter, téléphone | MA-3 |
+| N7 · App du Mitarbeiter, téléphone | MA-3 : **0 affiché**, voir plus bas |
 | N8 · La ville et ses maisons (avec « Einweisungen: nicht gelesen », J1-39) | JUMEAU-1 |
 | N9 · « Mein digitaler Zwilling », Lage, écran de démarrage | JUMEAU-2 |
 | N10 · Smart : chaque ligne du V5 (`docs/KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md`) FAIT avec preuve à l'écran, ou programmée | Z0 (après la fermeture des faits), S1 |
@@ -128,3 +128,13 @@ Pas encore fait : gfcockpit (cases de la Lage, JUMEAU-2), Kraftstoff (montant du
 - **Chaque lecture tombe une fois** (4 profils, 17 écrans, 698 lectures tombées) : 16 textes au plus, 6 encore là après 18 s ; le reste s'est relu seul. Deux endroits ne se relisaient jamais : la Kette du Cockpit et la partie Lohn des Entscheidungen. Corrigé dans le troisième lot ; ils ne paraissent plus. Les textes qui restent sont la ligne « Die App liest von allein neu » (relectures à 15 s, 60 s, 3 min).
 - **La source reste en panne** (Administrator, 8 sources, 8 écrans essayés) : trois phrases fausses, toutes de mon premier lot, corrigées : la Fahrzeugliste disait « nicht eingetragen », les Kfz-Kosten comptaient le Kraftstoff absent sans le dire, le QM disait « nicht gezählt ».
 - **Pas fait** : les autres sources laissées en panne, chaque source vidée une à une, la production.
+
+## N7 · App du Mitarbeiter, téléphone (MA-3, 24.12., 21:25)
+Banc, monde inventé, train 33 et mes lots. Quatre comptes : Fahrer 360, Sakra de nuit 390, un nouveau sans Schicht 360, un jour libre 360. Les sept onglets, toutes les cartes ouvertes : **0 « nicht gelesen »** affiché.
+
+| Vraiment lues maintenant | Lues et vides | Seulement la phrase changée |
+|---|---|---|
+| 0 | 0 | 0 |
+
+Ces trois zéros veulent dire : sur ces écrans, il n'y avait déjà plus rien à changer quand j'ai mesuré ; je n'ai pas compté avant, et aucun de mes lots n'a remplacé une phrase. Les questions posées à Wily sont chez MA-1. Pas mesuré : chaque source en panne une à une.
+Réseau coupé, une semaine jamais ouverte dit « Dein Plan konnte gerade nicht geladen werden » avec « Erneut laden » et la dernière lecture datée : juste, le téléphone ne l'a pas encore.

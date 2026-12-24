@@ -50,7 +50,7 @@ Même épreuve, même monde : `DROLE=einsatzleiter node abnahme/gleiche-zahlen-l
 
 Après : 17 nombres comparés en Einsatzleitung, 17 égaux ; Geschäftsführung 21 sur 21. Les autres nombres ne sont pas montrés aux deux endroits pour ce profil (l'épreuve le dit).
 
-# Suite : Verwaltung, Fuhrpark, Material, et le téléphone (24.12., 21:45)
+# Suite : Verwaltung, Fuhrpark, Material, et le téléphone (24.12., 21:20)
 
 Chaque profil contre SON écran d'origine : `DROLE=verwaltung|fuhrpark|material BREITE=1440|390 node abnahme/gleiche-zahlen-lage.mjs …`. « Disposition » n'est pas un profil de l'app : c'est le domaine de l'Einsatzleitung, déjà fait.
 

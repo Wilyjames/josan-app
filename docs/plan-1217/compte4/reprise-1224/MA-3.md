@@ -14,7 +14,7 @@
 - a5e2dcb8d58ae624bd81fcf42ffca58a8a95711d, c4/ma3-bautagebuch-zwei-1224 : Bautagebuch sur deux téléphones. Même clé.
 
 ## Prochain pas exact
-En cours (24.12, 20:00) : essais de quatre branches (liste à la fin de MA-3-SACHEN.md), puis Kontrollbogen et photos sur deux téléphones, puis la journée d'un Mitarbeiter et d'un Vorarbeiter à 360 avec Wily.
+En cours (24.12, 21:30) : essais des lots 21 (c4/ma3-uebergabe-sagt-1224) et 22 (c4/ma3-sieben-reste-1224), puis les inscrire dans « À poser ». Tout le reste est dit à la fin de MA-3-SACHEN.md. Base : c4/zug34-stand-2055. Ne plus écrire de « Lookbehind » dans src (iPhones anciens).
 
 ## Pièges
 - La photo en attente dans `josan-dateien` (lib/files.js) porte maintenant son compte (5a88c66025b).
