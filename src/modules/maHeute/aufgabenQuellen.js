@@ -4,7 +4,7 @@
 //  « Heute frei » (HeuteFreiQuellen : le compte des Fristen du jour), plus
 //  la lecture des cartes Für dich. Hooks seuls (pas de composant).
 // ============================================================
-import { praesenzUngelesen } from "./praesenzUngelesen.js";
+import { praesenzUngelesen } from "./praesenzUngelesen.js"; import { berlinWand } from "../../lib/zeitBerlinMa1218.js";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -102,7 +102,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const vorne = basis.filter((z) => z && z.id === "unterschreiben");
     const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
     const L = [...vorne]; let done = basisErledigt;
-    const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
+    const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); const w = berlinWand(zeit); return m ? w.getHours() * 60 + w.getMinutes() < +m[1] * 60 + +m[2] : true; };
     const zs = zeitenNachSchichtAn() ? zeitenAufgaben({ heute, ist, zeit, onSchicht, tt }) : null; done += zs ? zs.erledigt : 0;
     const schicht = zs ? [...zs.zeilen] : [], einweisungen = [];
     for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
