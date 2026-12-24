@@ -161,7 +161,7 @@ async function funktionLesen(o) {
 
 // ---- 7. jemand fällt aus : den besten Ersatz gleich eintragen ----------------------------------
 const SUCHT = /\b(?:such|find|hol|besorg|nimm)\S*\s+(?:(?:mir|uns|bitte|ma|mal|gleich)\s+)*(?:wen\b|jemand\p{L}*|ersatz|einen\s+anderen|wen\s+anderen)/iu, SETZT = /\b(?:setz|plan|trag|teil)\S*\s+(?:.*\s)?(?:rein|ein|dafür)\b/iu, DURCH = /^(?:bitte\s+)?ersetz\S*\s+(.+?)\s+durch\s+(.+)$/iu;
-function istErsatz(s, welt) { if (FRAGT.test(s) || /\b(?:fahrer|auto|bus|fahrzeug\p{L}*|bett|zimmer|unterkunft)\b/iu.test(s)) return false; const d = DURCH.exec(punktWeg(s)); if (d) return leute(d[1], welt).personen.length === 1 && leute(d[2], welt).personen.length === 1; return SUCHT.test(s) && SETZT.test(s.replace(/^.*?(?=\bund\b|,)/iu, "")) && leute(s, welt).personen.length === 1; }
+function istErsatz(s, welt) { if (FRAGT.test(s) || /\b(?:fahrer|auto|bus|fahrzeug\p{L}*|mitnimmt|mitnehmen|mitfahr\p{L}*|bett|zimmer|unterkunft)\b/iu.test(s)) return false; const d = DURCH.exec(punktWeg(s)); if (d) return leute(d[1], welt).personen.length === 1 && leute(d[2], welt).personen.length === 1; return SUCHT.test(s) && SETZT.test(s.replace(/^.*?(?=\bund\b|,)/iu, "")) && leute(s, welt).personen.length === 1; }
 async function ersatzLesenKarte(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const s = punktWeg(o.satz), d = DURCH.exec(s), wer = leute(d ? d[1] : s, o.welt).personen[0], fest = d ? leute(d[2], o.welt).personen[0] : null, T = tage(s, o.jetzt), zeilen = [["Fällt aus", wer.name]]; if (!T || !T.iso.length) return BRAUCHT_TAG(d ? `Ersetze ${wer.name} am Montag durch ${fest.name}` : `Such einen Ersatz für ${wer.name} am Montag und plan ihn ein`); const [iso] = T.iso; if (T.iso.length > 1) return halt("Bitte einen Tag nach dem anderen", zeilen);
   const weg = { was: "raus", person: wer.name, iso, ort: orte(s, o.welt)[0] || null, ziel: null, zeit: { iso } }, r = rausVorbereiten({ weeks, args: weg, stammdaten: o.welt.data.stammdaten, jetzt: o.jetzt }); if (!r.ok) return r.refus.code === "nicht_geplant" ? frage(`${wer.name} steht am ${lang(iso)}, nicht im Plan`, ["Es wird kein Ersatz gebraucht"]) : halt(r.refus.text, zeilen);
@@ -200,11 +200,13 @@ async function zurueckLesen(o) {
 }
 
 // ---- 10. die Laufzeit einer Baustelle -------------------------------------------------------------
-const LAUFZEIT = /^(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu; export const LAUFZEIT_TUER = "baustelleLaufzeit";
+const LAUFZEIT = /^(?!.*\bprojekt)(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu;   // « das Projekt X » hat seine eigene Tür (pj_feld)
+ export const LAUFZEIT_TUER = "baustelleLaufzeit";
 const istLaufzeit = (s, welt) => LAUFZEIT.test(s) && !leute(s, welt).personen.length && !uhr(s).bis && !/\b(?:unterkunft|vertrag|miete|haus|pension|krank\p{L}*|aufgabe|frist)\b/iu.test(s) && orte(s, welt).length === 1;
 async function laufzeitLesen(o) {
   const [ort] = orte(o.satz, o.welt), T = tage(o.satz, o.jetzt), bis = T && T.iso.length ? T.iso.at(-1) : null, zeilen = [["Baustelle", ort]]; if (!bis) return BRAUCHT_TAG(`Verlängere die Baustelle ${ort} bis 22.01.`); const alle = await o.lesen.pjProjekte(); if (!alle) return halt("Die Projekte sind nicht gelesen. Es wird nichts geändert", zeilen);
   const { projektFinden, projektName } = await import("./projektHilfe.js"), f = projektFinden(o.satz, alle); if (!f.projekt) return halt(f.mehrere && f.mehrere.length > 1 ? `Zu ${ort} gibt es mehrere Projekte. Nenn bitte den Namen des Projekts` : `Zu ${ort} gibt es kein Projekt. Das Ende einer Baustelle steht im Projekt`, zeilen); const p = f.projekt, alt = txt((p.zeitraum || {}).bis).slice(0, 10); if (alt === bis) return frage(`${projektName(p)} endet schon am ${anzeigeTag(bis)}`, ["Es ändert sich nichts"]);
+  if (alt && bis < alt && /^(?:bitte\s+)?verlänger/iu.test(o.satz)) return frage(`${projektName(p)} läuft schon bis ${anzeigeTag(alt)}. Mit dem ${anzeigeTag(bis)} wäre die Baustelle früher zu Ende`, ["Soll sie wirklich früher enden?"], [{ text: `Ja, bis ${anzeigeTag(bis)} verkürzen`, frage: `Verkürze die Baustelle ${ort} bis ${anzeigeTag(bis)}` }]);
   return { zeilen: [...zeilen, ["Projekt", projektName(p)], ["Ende", `${alt ? anzeigeTag(alt) : "offen"} wird ${anzeigeTag(bis)}`]], offen: ["Im Wochenplan kommen dadurch keine Schichten dazu."], schritt: { porte: LAUFZEIT_TUER, args: { id: p.id, bis, vorher: alt, ruf: rufNeu() }, text: `Das Ende von ${projektName(p)} auf ${anzeigeTag(bis)} setzen` } };
 }
 const projekte = async () => (await import("../../projekte/repository.js")).projekteRepository;

@@ -120,7 +120,7 @@ async function letztesLesen(o) {
 
 // ---- S5 24.12 : « Nimm Max morgen aus dem Plan », « Verschiebe Max morgen nach Kandel » (lib/assistent/planRaus1224.js) ----------
 const ANDERS = /\b(?:fahr\p{L}*|auto|bus|unterkunft|bett|zimmer|haus|wohnung|pension|gruppe|chat|verteiler|liste|aufgabe|antrag|urlaub|abwesenheit|krankmeldung|dokument|nachweis|termin|frist|nachricht)\b/iu;
-const RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)$/iu;
+const RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)[.!\s]*$/iu;
 const VERSETZE = /^(?:bitte\s+)?(?:verschieb|versetz|verleg|umsetz|setz|schieb|zieh|nimm|plan)\S*\s.*\b(?:nach|auf|zu[rm]?|in)\s+\S/iu, NACH = /\b(?:nach|auf|zu[rm]?|in)\s+(?!(?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|den|\d))(?=\S)/giu;
 const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p.personen.length === 1 || (!p.personen.length && p.mehrdeutig.length > 0))(personenImSatz(s, maVon(welt)));
 const zielIn = (s, welt) => { const t = [...s.matchAll(NACH)].at(-1); return t ? orteImSatz(s.slice(t.index + t[0].length), welt) : []; };

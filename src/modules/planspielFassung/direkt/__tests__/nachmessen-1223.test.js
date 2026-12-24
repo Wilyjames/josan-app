@@ -1,7 +1,11 @@
 // Zeilen 10.1 und I.5 (C2-SPERRE, 23.12.2026) : Einweisung, Fahrt und Unterkunft werden vom Planspiel selbst gelesen, mit den Regeln der App. Alles erfunden.
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { messen, ergaenzt, NACHMESSEN } from '../hilfe/nachmessen.js'
 import { standBauen } from '../../../planspiel1215/host/plan1222/stunde/stand.js'
+
+// Le monde de ce banc est au 24.12.2026 : l'horloge aussi (sinon il tombe le lendemain à minuit). Les minuteries restent vraies.
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T11:00:00+01:00') }) })
+afterAll(() => { vi.useRealTimers() })
 const jetzt = new Date('2026-12-23T09:00:00Z')
 const tag = (pflicht, status = 'zu_tun') => ({ uhrzeit: '08:00 - 16:00', sid: 'T-3', z: { einweisung: { pflicht, status } } })
 const LEER = {}

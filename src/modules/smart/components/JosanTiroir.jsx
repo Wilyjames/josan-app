@@ -19,7 +19,7 @@
 //
 //  CE COMPOSANT NE CALCULE RIEN ET N'ÉCRIT RIEN. Échap et le voile ferment.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
@@ -41,7 +41,7 @@ function Tiroir({ offen = false, onZu = null, beruf = "", kontext = [],
   beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null,
   children = null }) {
   const kopf = useRef(null);
-  useEffect(() => { if (offen && kopf.current && kopf.current.focus) kopf.current.focus(); }, [offen]);
+  useEffect(() => { if (offen && kopf.current && kopf.current.focus) kopf.current.focus(); }, [offen]); useEffect(() => { hausSetzen(children && children.props); }); useEffect(() => () => hausSetzen(null), []);   // A1 24.12 : die Knöpfe des Zwillings schreiben durch dieselben Türen wie Wily, mit dem Plan dieses Bildes
   if (!offen || typeof onZu !== "function") return null;
   const b = beifahrer && typeof beifahrer === "object" ? beifahrer : null;
   const zeilen = (Array.isArray(kontext) ? kontext : []).filter((k) => k && String(k.wert || "").trim());

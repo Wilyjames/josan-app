@@ -103,6 +103,11 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`wer (?:hat|hatte|nahm|war)${M} (?:unbezahlten urlaub|unbezahlt frei|unbezahlt im urlaub)(?: gehabt| genommen)?${M}`, Z("pers-f20", "$1$2")),
     B(`wer ist(?: bei uns| gerade| ganz)* neu(?: hier| bei uns| dabei| im team)?(?: und (?:braucht|hat|bekommt)(?: noch)? (?:einen|keinen) (?:vertrag|arbeitsvertrag))?${M}`, Z("pers-f10", "$1")),
     B(`(?:was|wie viel) (?:kostet|kostete|kosten|zahlen|zahlten|bezahlen)(?: uns| wir)?${M}(?: der| die| den)?${M}(?: an| für)?(?: den| die)? (?:lohn|löhne|löhnen|gehalt|gehälter|gehältern)${M}(?: insgesamt)?`, Z("lohn-f14", "$1$2$3"), LOHN),
+    // 25.12.2026 (Z4) : « Wer fehlt noch im Lohnlauf? » heißt, wessen Lohn noch nicht frei ist, nicht wer heute abwesend ist
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:fehlt|fehlen)(?: mir| uns| noch| denn| alles)* (?:im|beim|für den|in der) (?:lohn|lohnlauf|lohn-?monat|lohnabrechnung)(?: noch)?${M}`, Z("lohn-f16", "$1")),
+    B(`(?:was|welcher schritt) (?:ist|steht|fehlt|bleibt|kommt)(?: jetzt| mir| uns| noch| denn| alles)* (?:im|beim|für den) (?:lohnlauf|lohn-?monat)(?: noch| alles)*(?: zu tun| zu machen| an| offen)?${M}`, Z("lohn-f2", "$1")),
+    B(`(?:was|welcher)(?: ist| kommt)?(?: jetzt)?(?: der| als)? nächste[rs]? (?:schritt )?(?:ist )?(?:im|beim|für den) (?:lohn|lohnlauf|lohn-?monat)`, Z("lohn-f2")),
+    person(`(?:warum|wieso|weshalb) (?:verdient|bekommt|kriegt|hat) (.+?)${M} (?:so |zu )(?:viel|wenig)(?: geld| lohn)?(?: bekommen| gekriegt| verdient)?${M}`, Z("lohn-f13", "netto 〔$1〕$2$3")),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:fehlt|fehlen|ist|sind|steht|stehen)(?: noch| nicht| alles)* (?:in|bei) (?:der |dem )?datev(?:-?(?:datei|export|liste))?${M}(?: nicht)?(?: drin)?`, Z("lohn-f16", "$1"), LOHN),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)|wem|bei wem) (?:hat|haben|fehlt|fehlen|ist|braucht)(?: noch| eine| die| keine)* (?:datev-?)(?:personal-?)?(?:nummer|nr|pnr)(?: noch| nicht)*`, Z("lohn-f10", "nummer"), LOHN),
     B(`(?:welche|fehlen|gibt es|fehlt)(?: noch| eine| die)* datev-?(?:personal-?)?nummern?(?: fehlen| fehlt| noch)*`, Z("lohn-f10", "nummer"), LOHN),
