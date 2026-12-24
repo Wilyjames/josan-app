@@ -15,6 +15,8 @@ export const FUEHRT_NICHT = Object.freeze({
   ohneanfrage: ["Wer ohne Anfrage tankt, sieht die App nicht.", "Sie kennt nur Tankanfragen und die Belege dazu."],
   tankkarte: ["Eine Liste der Tankkarten führt die App nicht.", "Ob eine Tankkarte im Auto lag, steht im Übergabe-Protokoll des Fahrzeugs."],
   lnstunden: ["Ob die Stunden auf einem Leistungsnachweis stimmen, prüfe ich nicht.", "Das prüfst du beim Öffnen des Nachweises im LN-Management. Geleistete gegen geplante Stunden stehen in der Zeiterfassung."],
+  projektleiter: ["Einen Verantwortlichen je Projekt führt die App nicht.", "Im Projekt steht nur, wer es angelegt hat. Wer auf dem Projekt arbeitet, sage ich dir. Frag mich: „Wer ist auf dem Projekt eingeplant?“"],
+  kundenpost: ["Nachrichten von Kunden lese ich nicht.", "Der Chat der App ist nur für die Leute im Betrieb. Reklamationen und offene Nachträge kann ich dir sagen."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 export const FUEHRT = {

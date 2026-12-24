@@ -7,7 +7,7 @@ const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktob
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
-const LOHN = ["lohn", "chefin", "master"];
+const PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   // Teamleiter
   P(`(?:kann|könnte|darf|soll) (.+?)${ZEIT} (?:arbeiten|kommen|einspringen|eingeplant werden)`, Z("plan-f17", "〔$1〕$2"), 1),
@@ -107,6 +107,22 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B(`wer fährt${ZEIT} (?:am|die) (?:meisten|wenigsten|häufigsten|öftesten)(?: fahrten| touren)?${ZEIT}`, Z("fg-f8", "$1$2")),
   B(`(?:passen|kommen|gehen) (?:alle|wir alle|die leute)(?: (?:nach|auf|in|zu) (.+?))?${ZEIT} in ein(?:en|em)? (?:auto|wagen|bus)${ZEIT}`, Z("fg-f9", "〔$1〕$2$3")),
   B(`(?:wer|hat jemand)(?: hat)?(?: für)?${ZEIT}(?: schon)? (?:abgesagt|abgelehnt)`, Z("plan-f4", "$1 abgesagt")),
+  // Projekte
+  B("(?:wie (?:laufen|läuft|laufts|läufts|läuft's|stehen|steht)(?: es)?|was machen|wie sieht es aus)(?: gerade| so)?(?: bei| mit| um)?(?: den| die| unsere| unseren)? projekten?|(?:gib mir einen )?überblick (?:über )?(?:die |unsere |alle )?projekte", Z("pro-f11")),
+  B("welche[s]? projekte? (?:ist|sind|liegt|liegen|hat|haben)(?: im| in)? (?:verzug|verspätung|zu spät|hinterher|verspätet|nicht fertig)", Z("pro-f11", "verzug")),
+  B(`welche[s]? (?:projekte?|aufträge?) (?:ist|sind|kam|kamen)${ZEIT} (?:neu|dazu|dazugekommen|neu dazugekommen)`, Z("pro-f11", "neu$1")),
+  B(`wer (?:ist|arbeitet|steht|sind)${ZEIT} (?:auf|in|bei|im) (?:dem |unserem )?(projekt.*?)${ZEIT}(?: eingeplant| eingeteilt| geplant)?`, Z("pro-f12", "〔$2〕$1$3")),
+  B(`wie viele leute (?:sind|arbeiten|haben wir)${ZEIT} (?:auf|in|bei|im) (?:dem |unserem )?(projekt.*?)${ZEIT}(?: eingeplant| eingeteilt| geplant)?`, Z("pro-f12", "〔$2〕$1$3")),
+  B("wie viele (?:schichten|stunden) (?:braucht|hat)(?: das)? projekt(?: noch)?(?: übrig| frei| offen)?", Z("pro-f3")),
+  B("wie viele (?:schichten|stunden) (?:braucht|hat|fehlen|bleiben)(?: das| dem| für das| im| auf dem)? (projekt.*?)(?: noch)?(?: übrig| frei| offen)?", Z("pro-f3", "〔$1〕")),
+  B("wie viele stunden (?:sind|haben wir|bleiben)(?: uns)?(?: noch)?(?: übrig| frei| offen)", Z("pro-f3"), PM),
+  B("(?:welcher auftrag|welches projekt|welche baustelle)(?: hat| bringt| macht)(?: uns)?(?: am| das| den)? (?:meisten|meiste)(?: geld| gewinn)?(?: ein)?", Z("wi-f1", "bringt am meisten"), [...PM, "statistiker"]),
+  B(`(?:wann|womit) (?:beginnt|startet|fängt|geht)${ZEIT}(?: der| das)? nächste[sr]? (?:auftrag|projekt)(?: an| los)?`, Z("pro-f6", "projekt beginnt")),
+  B(`was (?:muss|soll|wird)${ZEIT}(?: noch)? fertig(?: werden| sein)?${ZEIT}`, Z("pro-f6", "projekt endet$1$2"), PM),
+  B("(?:was hat|hat)(?: der| ein) kunde(?: zuletzt| etwas| was| noch)* (?:geschrieben|gesagt|geantwortet)|(?:gibt es )?(?:neue )?(?:post|nachrichten|e-?mails?) vom kunden", Z("koo-f7", "kundenpost")),
+  B(`(?=.*\\b(?:betra|sipla|sicherungsplan)\\b)(?:wo|welche[rs]?|gibt es|haben wir|ist|hat|fehlt|zeig)(?: .*?)? (?:betra|sipla|sicherungsplan)(?: (?:für|von|auf|in|bei) (.+?))?${ZEIT}(?: schon| da| eingetragen| haben wir| gibt es| steht im plan)*`, Z("pro-f13", "$1$2")),
+  B(`(?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*`, Z("pro-f13", "sperr")),
+  B("welche[s]? projekte? (?:hat|haben|sind|ist) (?:keinen?|ohne) (?:verantwortlichen?|projektleiter|leiter|chef|bauleiter)|wer (?:leitet|ist verantwortlich für|ist der leiter von)(?: das| dem)? (?:projekt.*)", Z("koo-f7", "projektleiter")),
   // LN-Management
   B(`(?:wie viele|welche[rs]?) ${NACHWEIS} (?:sind|ist|kamen|kam|haben wir)${ZEIT}(?: neu)?(?: gekommen| reingekommen| eingegangen| rein| angekommen| bekommen)${ZEIT}`, Z("ln-f7", "eingegangen$1$2")),
   B(`(?:wie viele|zeig(?: mir)? alle) ${NACHWEIS}(?: gibt es| haben wir| brauchen wir| sind es)?${ZEIT}(?: gibt es| haben wir| insgesamt)?`, Z("ln-f11", "$1")),
@@ -130,5 +146,6 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
 export const fremdeFragen = ({ B, Z }) => [
   B("combien d['’ ]?heures(?: avons-nous| au total)?(.*)", Z("plan-f11", "$1 stunden")),
   B("qui a fait le plein (?:hier)", Z("fuel-f6", "gestern")), B("qui a fait le plein(?: aujourd['’]hui)?", Z("fuel-f6", "heute")),
+  B("(?:quel|quels) (?:chantier|projet|chantiers|projets) (?:commence|commencent|débute|démarre)(?: bientôt)?", Z("pro-f6", "projekt beginnt")),
   B("co (?:trzeba|mam|musimy) (?:przygotować|spakować|wydać)(?: na)?(.*)", Z("mat-f1", "$1"), LAGER),
 ];
