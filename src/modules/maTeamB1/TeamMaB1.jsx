@@ -34,7 +34,7 @@ import { zaehleUngelesen } from "../notifications/logic.js";
 import DispoFaden from "./DispoFaden.jsx";
 import TeamChats from "./TeamChats.jsx";
 import TeamGesendet from "./TeamGesendet.jsx";
-import TeamFuerDich from "./TeamFuerDich.jsx";
+import TeamFuerDich from "./TeamFuerDich.jsx"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { leseFehlerOhneKopie, zustandNeuLesen } from "../../lib/leseFehler.js";
 import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
@@ -232,6 +232,9 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
+  // MA-1 24.12 : eine Lesung, die fehlt, ist keine leere Liste — « Gesendet · 0 », « Offen · 0 », « Keine Mitteilungen » nur nach echter Lesung.
+  useLeseFehler("state:antraege"); const gesendetFehlt = !pz && !!((fd.daten && (fd.daten.laedt || fd.daten.fehler)) || (Array.isArray(hostAntraege) && leseFehlerOhneKopie("state:antraege"))), offenZahl = !fd.daten || fd.daten.laedt || (fd.daten.fehler && !fd.daten.n) ? null : fd.daten.n;
+  const glockeFehlt = pz || !(me && me.id) || glocke.bereit !== false ? null : { laedt: !glocke.fehler, neu: glocke.refresh };
   const kopf = { vb, zahlen: { ...zahlen, fuerDich: fuerDichPastille({ daten: fd.daten, seed: pz ? pz.zahlen.fuerDich : null, offen: offen.n }),   /* t-mateam V-07 ; mod-mateam 2 : pas « 0 » tant que rien n'est lu */ mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
@@ -239,16 +242,16 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk" ref={dkMarke}><div className="mx-tl">{links}</div>
     <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
   const gesendetAntrag=gesendetDetail&&Array.isArray(hostAntraege)?hostAntraege.find((a)=>a&&a.id===gesendetDetail.id)||null:null;   // T40 (ajout M4) : CET Antrag, pour le geste « Änderung beantragen »
-  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} antrag={gesendetAntrag} name={name} toast={toast} nurLesen={nurLesen} maId={me && me.id} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} fehlt={gesendetFehlt ? { laedt: !!(fd.daten && fd.daten.laedt), neu: () => { fd.neu(); return zustandNeuLesen(["state:antraege"]); } } : null} offen={offenZahl} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} antrag={gesendetAntrag} name={name} toast={toast} nurLesen={nurLesen} maId={me && me.id} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
   if (ansicht === "todo") {
-    return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
+    return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetFehlt ? null : gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} hinweiseFehlen={glockeFehlt} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onHinweis={hinweisOeffnen}
       onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onGesehen={fd.gesehen} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
-    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
+    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} mitteilungenFehlen={glockeFehlt} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
       onAntraege={antraege} einreichen={einreichen} onBlatt={setBlatt} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />

@@ -163,7 +163,7 @@ export const ECHTZEIT_KARTE = {
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"]],
   "state:antraege": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["ketten"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["planungsfaelle"],["projekte"],["projektierung"],["qualis"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
-  "state:anwesen": [["bestaetigung"],["lohn"],["lohnkosten"],["planungsfaelle"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:anwesen": [["bestaetigung"],["kraftstoff"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["tagesbericht"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:auditmappen": [["auditmappen"]],
   "state:aufgabenerinnerung": [["ketten"],["koordination"]],
   "state:aufgabenerinnerung-zurueck": [["ketten"],["koordination"]],
@@ -192,7 +192,7 @@ export const ECHTZEIT_KARTE = {
   "state:dokumentregister": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dokumentregister_zeiger": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dossiers": [["smart"]],
-  "state:durchfuehrung": [["bestaetigung"],["durchfuehrung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:durchfuehrung": [["bestaetigung"],["durchfuehrung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["tagesbericht"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:elkontrolle": [["bestaetigung"],["durchfuehrung"],["planungsfaelle"],["unbestaetigt"],["zeitbefund"]],
   "state:erinner": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:erloeszuordnung": [["alle-profil"],["erloeszuordnung"],["fin"],["kraftstoff"],["projekte"],["team-gruppen-meine"]],
@@ -212,7 +212,7 @@ export const ECHTZEIT_KARTE = {
   "state:fuhrpark": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"],["zwilling-ma"]],
   "state:gfleitlinien": [["gfleitlinien"]],
   "state:hinweise": [["abschluss"],["akten"],["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["n3"],["nichtkonformitaeten"],["notation"],["notifications"],["planungsfaelle"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
-  "state:ist": [["abschluss"],["antraege"],["bestaetigung"],["ln"],["lohn"],["lohnkosten"],["n3"],["nachweis"],["notifications"],["planungsfaelle"],["q2"],["unbestaetigt"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
+  "state:ist": [["abschluss"],["antraege"],["bestaetigung"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["n3"],["nachweis"],["notifications"],["planungsfaelle"],["projekte"],["q2"],["tagesbericht"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
   "state:kaskade_journal": [["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["verwaltung"]],
   "state:ketten": [["ketten"],["notifications"],["zwilling-ma"]],
   "state:koordination": [["dateien"],["datencenter"],["eventlog"],["koordination"],["ln"],["notifications"],["smart"],["statistik"],["zwilling-ma"]],
@@ -280,7 +280,7 @@ export const ECHTZEIT_KARTE = {
   "state:wa_ohne": [["durchfuehrung"],["einsatzsteuerung"],["ketten"],["projekte"],["projektierung"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
-  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["lohn"],["nachweis"],["planungsfaelle"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["projekte"],["tagesbericht"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
 };
 
 /** Familles (préfixe) → queryKeys de leurs lecteurs. */
