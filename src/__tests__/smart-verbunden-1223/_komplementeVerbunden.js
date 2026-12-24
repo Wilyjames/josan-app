@@ -122,7 +122,8 @@ export const VERBUNDEN_HOTE = Object.freeze({
  ]
 });
 /** Les commits du lot qui complètent App.jsx, nommés un par un (garde de ma-optionen) ; l'état final est prouvé à l'octet par la liste ci-dessus. */
-export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578", "f452e6f9bf11801ba8538f2ec3d5d2910a492548"]);
+export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578", "f452e6f9bf11801ba8538f2ec3d5d2910a492548",
+  "367314e6d4bfdbb9ad0dfb2073c3ec96a41a18e6", "3543234421a30871a5cc9730d2a2088b55d3c858", "1d8fe7b79560c16c54075ac6281486937ad653a4"]);
 export function ohneVerbunden(text, pfad = "src/legacy/App.jsx") {
   const t = String(text), p = String(pfad).replace(/\\/g, "/"), k = Object.keys(VERBUNDEN_HOTE).find((h) => p === h || p.endsWith("/" + h));
   if (!k) return t;
