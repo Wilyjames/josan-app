@@ -1,0 +1,19 @@
+/* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
+   --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
+   Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
+   Diese Datei kommt nach stil-zz9-ruhe.css: Kein Haus ist mehr ein stummer Punkt. Ist kein Platz für den Namen (.p), bleibt die Scheibe. */
+.s[data-ort="zw.tuerme"]{--p:#9feaff}.s[data-ort="prof.chefin"]{--p:#e8c468}.s[data-ort="prof.projektmanager"]{--p:#6fb7ff}.s[data-ort="prof.einsatzleiter"]{--p:#56c2e6}.s[data-ort="prof.verwaltung"]{--p:#ff9eb5}.s[data-ort="prof.qm"]{--p:#c9e265}.s[data-ort="prof.fuhrpark"]{--p:#ffb36b}.s[data-ort="prof.fahrgemeinschaft"]{--p:#8fe0a0}.s[data-ort="prof.unterkunft"]{--p:#d6a5e8}.s[data-ort="prof.material"]{--p:#e3b27a}.s[data-ort="prof.kraftstoff"]{--p:#ff8f7a}.s[data-ort="prof.master"]{--p:#9fb4c8}.s[data-ort="prof.statistiker"]{--p:#7fd0ff}.s[data-ort="prof.lohn"]{--p:#7d8590}.s[data-ort="prof.lnb"]{--p:#b79cff}.s[data-ort="ort.kanal"]{--p:#bfe3f5}.s[data-ort="prof.mitarbeiter"]{--p:#ffd27a}.s[data-ort="prof.teamleiter"]{--p:#9bd46a}.s[data-ort="prof.sakra"]{--p:#f5a66b}
+#rahmen .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){--p1s:#081521e6}
+#rahmen #schilder .s[data-ort="bs"],#rahmen #schilder .s[data-ort^="bs."]{--p:#f2a33a}
+@media(min-width:951px){
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){width:auto;height:28px;min-width:0;gap:6px;padding:0 9px 0 5px;border:0;border-radius:var(--r1);background:var(--p1s);color:var(--txt);opacity:1;font-size:12px;line-height:18px;font-weight:550;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 34%,transparent),0 2px 8px #020a1299}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort)>.ico{display:block;box-sizing:border-box;flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--p);color:#06121b;stroke-width:2.2}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort):not(.p)>.n{display:inline!important}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort)>:is(.zs,.oz){display:block!important;flex:none;width:6px;height:6px;border-radius:50%}
+#rahmen #schilder .s>.oz{background:var(--t)}#rahmen #schilder .s>.oz~.zs{display:none!important}
+#rahmen #schilder .s.p:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){height:26px;padding:0 4px}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort):is(:hover,:focus-visible){z-index:40;background:var(--p3);box-shadow:inset 0 0 0 1px var(--p),0 4px 14px #020a12cc}
+/* gewählt: ein klarer Rand im Stand ; dein Platz: ein goldener Rand */
+#rahmen #schilder .s.h:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){font-weight:600;box-shadow:inset 0 0 0 1.5px var(--t),0 0 0 4px color-mix(in srgb,var(--t) 16%,transparent),var(--hebe1)}
+#rahmen #schilder .s.ich:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){box-shadow:inset 0 0 0 1.5px var(--gold),0 2px 8px #020a1299}
+}
