@@ -42,7 +42,7 @@ export const LAUF_REFUS = Object.freeze({
   ohne_auftrag: { code: "ohne_auftrag", text: "Ohne vorbereiteten Auftrag wird nichts ausgeführt." },
   ohne_schritte: { code: "ohne_schritte", text: "Ein Auftrag ohne Schritte führt nichts aus." },
   ohne_akteur: { code: "ohne_akteur", text: "Wer handelt, braucht einen Namen: ein Profil allein ist keine Person." },
-  ohne_tuer: { code: "ohne_tuer", text: "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt." },
+  ohne_tuer: { code: "ohne_tuer", text: "Das kann Wily hier noch nicht. Es ist nichts passiert. Sag es bitte mit anderen Worten." },
   nicht_versucht: { code: "nicht_versucht", text: "Nicht versucht: ein früherer Schritt ist nicht durchgegangen." },
   nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
   schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
