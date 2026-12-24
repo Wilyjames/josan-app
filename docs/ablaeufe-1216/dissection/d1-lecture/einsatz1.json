@@ -147,7 +147,7 @@
     [
      1,
      67,
-     "Rangée des dépliants de la Dispo (Wortlaut 474) : DispoFalte (au bureau rend ses enfants tels quels, au téléphone un <details> fermé titre/compte/chevron, corps borné) et DispoFalten (au téléphone, non-dépliants d'abord puis dépliants triés par DISPO_FALTEN) ; sous hotfix:entlasten_1215 tout passe par EntlastenFalte/EntlastenGruppe (Kosten sans chiffre, Planungsassistent replié au bureau via FALTE_TITEL). Aucune écriture métier, aucun profil, aucun signal (l'état ouvert/fermé éventuel d'EntlastenFalte est une commodité d'affichage). Pas de défaut vu ; rang() lit props.k ou props.falteK."
+     "Rangée des dépliants de la Dispo (Wortlaut 474) : DispoFalte (au bureau rend ses enfants tels quels, au téléphone un <details> fermé titre/compte/chevron, corps borné) et DispoFalten (au téléphone, non-dépliants d'abord puis dépliants triés par DISPO_FALTEN) ; sous hotfix:entlasten_1215 tout passe par EntlastenFalte/EntlastenGruppe (Kosten sans chiffre, Planungsassistent replié au bureau via FALTE_TITEL). Aucune écriture métier, aucun profil, aucun signal (l'état ouvert/fermé éventuel d'EntlastenFalte est une commodité d'affichage). Pas de défaut vu ; rang() lit props.k ou props.falteK. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

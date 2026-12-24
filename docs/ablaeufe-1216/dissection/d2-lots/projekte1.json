@@ -997,12 +997,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 39,
+   "lignes": 41,
    "tranches": [
     [
      1,
-     39,
-     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     41,
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1042,7 +1042,7 @@
     [
      1,
      23,
-     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

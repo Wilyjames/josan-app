@@ -560,6 +560,16 @@
      "Neuf, lu en entier le 24.12 : une table de mots et une fonction pure : « plan:fahrzeug_bedarf » se lit « Fahrzeug benötigt », un jour ISO se lit TT.MM.JJJJ, à l'affichage seulement ; aucune lecture, aucune écriture."
     ]
    ]
+  },
+  "src/modules/dokumentation/buecher/feldWorte.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : une table de mots et deux fonctions pures (feldWort, verlaufWertText) : les livres exportés nomment les champs en allemand au lieu du code ou du JSON ; affichage seul, aucune lecture au serveur, aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [

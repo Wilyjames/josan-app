@@ -312,7 +312,7 @@
     [
      1,
      217,
-     "Briques communes pures des livres : stichtagVon (jour de production, une Schicht future n'est jamais en retard), tagPlus, zeitVon Berlin, schwelle (0 permis, négatif = standard), fokusPasst, summe/jaNein/vonN/zahl, anlage/anlagenSammeln, istKorrektur/korrekturenAus (actes qui réécrivent le passé, exclusions nommées), monateDer, monatLabelDe, tagMitWochentag, personName, nachMonat, istDetail, tagen, dez. Aucune écriture ; les seuils lus ici ne déclenchent rien hors de la pièce."
+     "Briques communes pures des livres : stichtagVon (jour de production, une Schicht future n'est jamais en retard), tagPlus, zeitVon Berlin, schwelle (0 permis, négatif = standard), fokusPasst, summe/jaNein/vonN/zahl, anlage/anlagenSammeln, istKorrektur/korrekturenAus (actes qui réécrivent le passé, exclusions nommées), monateDer, monatLabelDe, tagMitWochentag, personName, nachMonat, istDetail, tagen, dez. Aucune écriture ; les seuils lus ici ne déclenchent rien hors de la pièce. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -322,7 +322,7 @@
     [
      1,
      300,
-     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -348,6 +348,16 @@
      1,
      120,
      "Fahrtenbuch pur : Fahrten, Fahrgemeinschaften, Vorschläge, Probleme groupés par jour/chantier/mois, tableau Je Fahrer ; Auffälligkeiten « Fahrt ohne Fahrer », « Fahrgemeinschaft ohne Grund abgelehnt », « Problem offen » (> problemTage) ; Offene Posten ; ouverture/clôture des problèmes au jour D (geklaertAm). Aucune écriture ni signal."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/feldWorte.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : une table de mots et deux fonctions pures (feldWort, verlaufWertText) : les livres exportés nomment les champs en allemand au lieu du code ou du JSON ; affichage seul, aucune lecture au serveur, aucune écriture."
     ]
    ]
   },
@@ -927,12 +937,12 @@
     [
      1,
      31,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
      31,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1247,7 +1257,7 @@
     [
      1,
      34,
-     "Sous rechnung:bezahlt_1130 : sur une Rechnung confirmée, saisie de la date de Zahlungseingang → rechnungRepository.bezahltSetzen({nr, datum, akteur, baustelle}) l.21 (vide = retrait ↩) ; pastille « bezahlt <date> » ou « nicht bezahlt » sans droit ; toast. Le LV-Tracker lit cette vérité."
+     "Sous rechnung:bezahlt_1130 : sur une Rechnung confirmée, saisie de la date de Zahlungseingang → rechnungRepository.bezahltSetzen({nr, datum, akteur, baustelle}) l.21 (vide = retrait ↩) ; pastille « bezahlt <date> » ou « nicht bezahlt » sans droit ; toast. Le LV-Tracker lit cette vérité. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2212,7 +2222,7 @@
     [
      1,
      170,
-     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2237,16 +2247,16 @@
    ]
   },
   "src/modules/ln/rechnungRepository.js": {
-   "lignes": 462,
+   "lignes": 463,
    "tranches": [
     [
      1,
-     234,
-     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     235,
+     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     235,
-     462,
+     236,
+     463,
      "zeitraumZuordnen (Leistungszeitraum ou A-Nummer, sSet l.282 + Verlauf l.283 + une cloche pour le lot ; sous ln:audit_fix_1208 les Kästen sans LN sont exclus et nommés, lectures l.267/271) ; ablehnen (motif obligatoire, sSet l.331 + Verlauf l.332, aucune cloche « mesuré ») ; vorschlagWiederherstellen (l.358/359) ; aufheben (motif obligatoire, l.383/384, nomme le Zahlungseingang perdu sous audit_fix) ; zuruecksetzen (retour arrière exact sous ln:rechnung_rueckweg, l.411/412) ; bezahltSetzen sur une ligne (l.416). seriellesRepository + torWache('ln') avec zeitraumZuordnen/aufheben sous 'dateien' (l.422-429). Doute H3 noté au Verlauf. Aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -3047,12 +3057,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 39,
+   "lignes": 41,
    "tranches": [
     [
      1,
-     39,
-     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     41,
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7417,7 +7427,7 @@
     [
      1,
      23,
-     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

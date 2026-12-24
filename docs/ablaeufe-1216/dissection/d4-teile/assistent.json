@@ -87,7 +87,7 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
@@ -97,7 +97,7 @@
     [
      456,
      734,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      735,
@@ -462,12 +462,12 @@
    ]
   },
   "src/modules/assistent/wissen/quellen-ressourcen.js": {
-   "lignes": 90,
+   "lignes": 91,
    "tranches": [
     [
      1,
-     90,
-     "Chargeurs de LECTURE (groupe ressourcen) gardés par la vue (darf l.15) : fuhrpark.uebersicht sans coûts (l.34-40), kraftstoff.leitstand sans konten ni lohnabzuege (l.44-45), unterkunft.liste (l.49), fahrgemeinschaften.liste (l.55), material.uebersicht (l.60), verwaltung.uebersicht sans pièces medizinisch (l.66-76), compte postfach (l.81), dateien.statusList (l.86). Aucune écriture."
+     91,
+     "Chargeurs de LECTURE (groupe ressourcen) gardés par la vue (darf l.15) : fuhrpark.uebersicht sans coûts (l.34-40), kraftstoff.leitstand sans konten ni lohnabzuege (l.44-45), unterkunft.liste (l.49), fahrgemeinschaften.liste (l.55), material.uebersicht (l.60), verwaltung.uebersicht sans pièces medizinisch (l.66-76), compte postfach (l.81), dateien.statusList (l.86). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

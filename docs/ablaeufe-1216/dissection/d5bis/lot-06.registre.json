@@ -226,7 +226,7 @@
     [
      1,
      60,
-     "Automatischer Abgleich ohne Klick: useStundenAbgleich (useEffect bei Plan/Fakten-Aenderung) -> stundenAbgleichen, hoechstens 1x/Minute, max 200 Fakten, nur geaenderte Stunden (Modul-Map GESENDET) via stundenFuerFakt/faktAlsEintrag -> RPC zwilling_messung_stunden_setzen. Schreibt ohne Autonomiestufe, nur unter messungAn(); Fehler still verworfen."
+     "Automatischer Abgleich ohne Klick: useStundenAbgleich (useEffect bei Plan/Fakten-Aenderung) -> stundenAbgleichen, hoechstens 1x/Minute, max 200 Fakten, nur geaenderte Stunden (Modul-Map GESENDET) via stundenFuerFakt/faktAlsEintrag -> RPC zwilling_messung_stunden_setzen. Schreibt ohne Autonomiestufe, nur unter messungAn(); Fehler still verworfen. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

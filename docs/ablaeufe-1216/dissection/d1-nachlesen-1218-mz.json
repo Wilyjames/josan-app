@@ -553,12 +553,12 @@
     [
      1,
      75,
-     "La suite unique d'une absence : imports (lib/woche.js einsaetzeImZeitraum et lib/lohn.js feiertageFuerJahr/maByName — appels seulement, paie : B), glockeGesendet (une cloche tombée se dit, N4), maVonAntrag (maId puis nom), feiertageZeitraum (réglages, sinon liste lue par RPC sous la clé 1128, 5 ans max). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "La suite unique d'une absence : imports (lib/woche.js einsaetzeImZeitraum et lib/lohn.js feiertageFuerJahr/maByName — appels seulement, paie : B), glockeGesendet (une cloche tombée se dit, N4), maVonAntrag (maId puis nom), feiertageZeitraum (réglages, sinon liste lue par RPC sous la clé 1128, 5 ans max). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      76,
      182,
-     "urlaubGenehmigtWirkung : urlaubVerbuchen (Urlaubskonto), puis einsatzFreigabeAnfordern + cloche urlaub_freigabe (einsatzleiter) si des Schichten sont touchées ; krankImUrlaubWirkung (cloches verwaltung+lohn, retour au compte seulement avec AU) ; krankGeplantWirkung (cloche kritisch à l'Einsatzleitung) ; krankZurueckWirkung sous zfMineurs. Écritures : Urlaubskonto, Freigabe, notifications. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "urlaubGenehmigtWirkung : urlaubVerbuchen (Urlaubskonto), puis einsatzFreigabeAnfordern + cloche urlaub_freigabe (einsatzleiter) si des Schichten sont touchées ; krankImUrlaubWirkung (cloches verwaltung+lohn, retour au compte seulement avec AU) ; krankGeplantWirkung (cloche kritisch à l'Einsatzleitung) ; krankZurueckWirkung sous zfMineurs. Écritures : Urlaubskonto, Freigabe, notifications. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      183,

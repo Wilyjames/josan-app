@@ -427,7 +427,7 @@
     [
      1,
      217,
-     "Briques communes pures des livres : stichtagVon (jour de production, une Schicht future n'est jamais en retard), tagPlus, zeitVon Berlin, schwelle (0 permis, négatif = standard), fokusPasst, summe/jaNein/vonN/zahl, anlage/anlagenSammeln, istKorrektur/korrekturenAus (actes qui réécrivent le passé, exclusions nommées), monateDer, monatLabelDe, tagMitWochentag, personName, nachMonat, istDetail, tagen, dez. Aucune écriture ; les seuils lus ici ne déclenchent rien hors de la pièce."
+     "Briques communes pures des livres : stichtagVon (jour de production, une Schicht future n'est jamais en retard), tagPlus, zeitVon Berlin, schwelle (0 permis, négatif = standard), fokusPasst, summe/jaNein/vonN/zahl, anlage/anlagenSammeln, istKorrektur/korrekturenAus (actes qui réécrivent le passé, exclusions nommées), monateDer, monatLabelDe, tagMitWochentag, personName, nachMonat, istDetail, tagen, dez. Aucune écriture ; les seuils lus ici ne déclenchent rien hors de la pièce. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -437,7 +437,7 @@
     [
      1,
      300,
-     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,

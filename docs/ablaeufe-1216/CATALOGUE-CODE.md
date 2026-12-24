@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6370 |
+| fichiers lus | 6378 |
 | fonctions qui écrivent | 753 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 299 |
@@ -385,10 +385,10 @@
 |  ln Postfach Repository Roh | 5. Ausnahme Setzen | `src/modules/ln/postfachRepository.js:387` | `src/modules/ln/components/LnPostfach.jsx:484` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  ln Postfach Repository Roh | 6. Ausnahme Zuruecknehmen | `src/modules/ln/postfachRepository.js:413` | `src/modules/ln/components/LnPostfach.jsx:487` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  ln Postfach Repository Roh | 7. Prioritaet Setzen | `src/modules/ln/postfachRepository.js:451` | `src/modules/ln/components/LnPostfach.jsx:494` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  rechnung Repository Roh | 1. Zeitraum Zuordnen | `src/modules/ln/rechnungRepository.js:246` | `src/modules/dateien/components/BaustellenPostfach.jsx:436` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  rechnung Repository Roh | 2. Aufheben | `src/modules/ln/rechnungRepository.js:370` | `src/legacy/App.jsx:16895` | einsatzleiter | — | plan (appelant, `src/legacy/App.jsx:16856`) |
-|  rechnung Repository Roh | 3. Bestaetigen | `src/modules/ln/rechnungRepository.js:195` | `src/legacy/App.jsx:17068` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  rechnung Repository Roh | 4. Ablehnen | `src/modules/ln/rechnungRepository.js:305` | `src/legacy/App.jsx:6010` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (appelant, `src/legacy/App.jsx:6139`) |
+|  rechnung Repository Roh | 1. Zeitraum Zuordnen | `src/modules/ln/rechnungRepository.js:247` | `src/modules/dateien/components/BaustellenPostfach.jsx:436` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  rechnung Repository Roh | 2. Aufheben | `src/modules/ln/rechnungRepository.js:371` | `src/legacy/App.jsx:16895` | einsatzleiter | — | plan (appelant, `src/legacy/App.jsx:16856`) |
+|  rechnung Repository Roh | 3. Bestaetigen | `src/modules/ln/rechnungRepository.js:196` | `src/legacy/App.jsx:17068` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  rechnung Repository Roh | 4. Ablehnen | `src/modules/ln/rechnungRepository.js:306` | `src/legacy/App.jsx:6010` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (appelant, `src/legacy/App.jsx:6139`) |
 |  roh | 1. Phase Zuruecknehmen | `src/modules/ln/dossierRepository.js:221` | `src/legacy/App.jsx:14833` | lnb | — | ln (appelant, `src/legacy/App.jsx:14825`) |
 |  roh | 2. Zuordnen | `src/modules/ln/erloesSchichtRepository.js:26` | `src/modules/ln/components/ErloesSchirm.jsx:66` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 3. Fragen | `src/modules/ln/klaerung.js:67` | `src/legacy/App.jsx:17226` | lnb | — | ln (module, `src/lib/roles.js:1159`) |

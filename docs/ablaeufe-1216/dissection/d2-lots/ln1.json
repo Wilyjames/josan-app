@@ -617,7 +617,7 @@
     [
      1,
      34,
-     "Sous rechnung:bezahlt_1130 : sur une Rechnung confirmée, saisie de la date de Zahlungseingang → rechnungRepository.bezahltSetzen({nr, datum, akteur, baustelle}) l.21 (vide = retrait ↩) ; pastille « bezahlt <date> » ou « nicht bezahlt » sans droit ; toast. Le LV-Tracker lit cette vérité."
+     "Sous rechnung:bezahlt_1130 : sur une Rechnung confirmée, saisie de la date de Zahlungseingang → rechnungRepository.bezahltSetzen({nr, datum, akteur, baustelle}) l.21 (vide = retrait ↩) ; pastille « bezahlt <date> » ou « nicht bezahlt » sans droit ; toast. Le LV-Tracker lit cette vérité. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -867,7 +867,7 @@
     [
      1,
      31,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1927,7 +1927,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
    "peutAussi": [
     "master",
     "chefin"
@@ -2738,7 +2738,7 @@
    },
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:420",
+    "beleg": "src/modules/ln/rechnungRepository.js:421",
     "soll": "cloche à la chefin à l'encaissement"
    }
   }
