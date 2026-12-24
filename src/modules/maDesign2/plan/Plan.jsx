@@ -881,7 +881,7 @@ const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `
             </div>
             <div className="mx-sh-f mx-q-stapel">
               <button className="mx-btn line" onClick={() => setLnForm(null)}>{tt("Abbrechen")}</button>
-              <button className="mx-btn pri" disabled={!!lnFehler} title={lnFehler} onClick={() => lnFileRef.current && lnFileRef.current.click()}>{KLAMMER}<span className="mx-q-einzeilig">{tt("Datei wählen & hochladen")}</span></button>
+              <button className="mx-btn pri" data-a="lnDatei" disabled={!!lnFehler} title={lnFehler} onClick={() => lnFileRef.current && lnFileRef.current.click()}>{KLAMMER}<span className="mx-q-einzeilig">{tt("Datei wählen & hochladen")}</span></button>
             </div>
           </>
         )}

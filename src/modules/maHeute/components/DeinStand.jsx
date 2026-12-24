@@ -24,7 +24,7 @@ import { useEffect } from "react"; import { createPortal } from "react-dom"; imp
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { knopfFuer, maKnoepfeAn } from "../knoepfe1224.js"; import LoesKnopf from "./LoesKnopf.jsx";
 import { IC } from "../../ma-design/icons.jsx";
 import { nextShifts, weekEinsaetze, buildAbsences } from "../../../lib/woche.js"; import { mitEigenerKrankmeldung } from "../../ma-design/krankHeute1223.jsx";
 import { schichtModell } from "../../../lib/planNachricht.js";
@@ -170,7 +170,7 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
   const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const zeile = (j) => (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${j.zahl ? `${j.zahl} ` : ""}${tt(j.verb)}`} grund={ohneBetrag(j.sub)}
-      knopf={typeof j.tuer === "function" ? <ZpAktion onClick={j.tuer} data-geste="dein-stand.jetzt">{tt(j.knopf || "Öffnen")}</ZpAktion> : null} />);
+      knopf={maKnoepfeAn() && knopfFuer(j) ? <LoesKnopf key={j.id} k={knopfFuer(j)} klasse="zp-aktion" /> : typeof j.tuer === "function" ? <ZpAktion onClick={j.tuer} data-geste="dein-stand.jetzt">{tt(j.knopf || "Öffnen")}</ZpAktion> : null} />);
   const schritt = jetzt && jetzt.verb ? zeile(jetzt) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
   // MA-1 (24.12) : l'ordre du 22.12. Ce que SA chaîne demande reste en haut ; la ligne reprise de « Noch offen » vient juste après cette liste (`danach` : sa place dans Heute).
   const spaeter = danach !== undefined && !!(jetzt && jetzt.verb) && jetzt.quelle !== "kette" && !/^glied-/.test(String(jetzt.id || "")), eigener = spaeter ? naechsterSchritt(kette, null, tueren) : null, erst = spaeter ? (eigener ? zeile(eigener) : null) : schritt;   // le Führerschein du conducteur reste en haut même quand la liste commence par autre chose
