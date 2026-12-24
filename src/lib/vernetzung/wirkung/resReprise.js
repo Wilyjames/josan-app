@@ -17,7 +17,7 @@ import { grundVon, wer } from "../wer.js";
 import { fahrgemeinschaftRepository, fgVorschlagRepository, fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../../../modules/fahrgemeinschaft/repository.js";
 import { vorschlagKorb, vorschlagKorbAn } from "../../../modules/fahrgemeinschaft/vorschlagKorb1224.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
-import { fuhrparkPapierkorb, papierkorbAn } from "../../../modules/fuhrpark/papierkorb1224.js"; import { materialPapierkorb, papierkorbAn as materialKorbAn } from "../../../modules/material/papierkorb1224.js";
+import { papierkorbAn as ukKorbAn, unterkunftPapierkorb } from "../../../modules/unterkunft/papierkorb1224.js"; import { fuhrparkPapierkorb, papierkorbAn } from "../../../modules/fuhrpark/papierkorb1224.js"; import { materialPapierkorb, papierkorbAn as materialKorbAn } from "../../../modules/material/papierkorb1224.js";
 import { fuhrparkAbzugTuer } from "../../../modules/fuhrpark/abzugTuer.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { lexofficeAbgleichen, lexofficeFreigeben, lexofficeErneutFreigeben } from "../../../modules/kraftstoff/lexofficeStatus.js";
@@ -271,7 +271,9 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.entscheidung.rueckblickSetzen": nur(G.INHALT, 2),
   "rs.unterkunft.ablauf.haus.unterkunftMitVertragAnlegen": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.haus.unterkunft.aendern": feldMitRueck(ausListe(unterkunftRepository), (e, p, ctx) => unterkunftRepository.aendern(e.id, p, wer(ctx))),
-  "rs.unterkunft.ablauf.haus.unterkunft.loeschen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await unterkunftRepository.loeschen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.haus.unterkunft.loeschen": { entwurf: (c) => ({ id: txt(c.id) }), deckelFuer: () => (ukKorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,   // unterkunft:papierkorb_1224
+    ausfuehren: async (e, ctx) => { await unterkunftRepository.loeschen(e.id, wer(ctx), grundVon(ctx)); const satz = ukKorbAn() ? (await unterkunftPapierkorb.liste()).find((x) => x.id === e.id) : null; return { id: e.id, ...(satz ? { geloeschtAm: satz.geloeschtAm } : {}) }; },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.geloeschtAm) throw new Error("Nicht mehr im Papierkorb: nichts zurückgenommen."); await unterkunftPapierkorb.wiederherstellen({ id: e.id, geloeschtAm: erg.geloeschtAm, grund: RUECK, akteur: wer(ctx) }); } },
   "rs.unterkunft.ablauf.kautionSchluessel.kautionBuchen": nur(G.KONTO),
   "rs.unterkunft.ablauf.kautionSchluessel.schluesselAusgeben": nur(G.VOR_ORT),
   "rs.unterkunft.ablauf.kautionSchluessel.protokollAnlegen": nur(G.VOR_ORT),

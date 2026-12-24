@@ -36,7 +36,7 @@ async function buendelnApp(quelle) {
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.VITE_SUPABASE_URL_PRODUKTION": '"http://127.0.0.1:9"', "import.meta.env.VITE_SUPABASE_KEY_PRODUKTION": '"bank-fake"', "import.meta.env.VITE_SUPABASE_URL": '""', "import.meta.env.VITE_SUPABASE_KEY": '""', "import.meta.env.VITE_SUPABASE_URL_STAGING": '""', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '""', "import.meta.env.VITE_UMGEBUNG": "undefined" } },
       plugins: [...zusatz, { name: "vite-suffixe-leer",
         resolveId(q) { return /\?(url|inline|raw|worker)(&(url|inline|raw|worker))*$/.test(q) ? { id: "\0leer:" + q } : null; },   // M9 04.12 : aussi les suffixes combinés (« ?worker&inline », zwillingRechner/rejeuRechner.js)
-        load(id) { return id.startsWith("\0leer:") || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+        load(id) { return id.startsWith("\0leer:") || /\.(css|webp|png)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));
   } finally { rmSync(dir, { recursive: true, force: true }); }

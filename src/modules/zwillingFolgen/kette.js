@@ -53,6 +53,20 @@ export function antragGenehmigt(stand, id) {
   const l = stand && Array.isArray(stand.antraege) ? stand.antraege : [];
   return id != null && l.some((a) => a && String(a.id) === String(id) && String(a.status) === "genehmigt");
 }
+/** Quelqu'un laisse sa place sans absence enregistrée (il a refusé, il n'est pas venu, la nouvelle heure ne lui va pas) : la feuille doit savoir QUI, sinon elle ne trouve pas la place
+ *  (vu au banc le 24.12.2026). Le moteur le dit, Schicht par Schicht (`schichten[].verloren`). Nom ou semaine inconnus : rien n'est ajouté. PUR. */
+export function mitAusfall(g, r, nameVon, weeks = []) {
+  if (!g || !Array.isArray(g.schichten)) return g;
+  const aus = [];
+  for (const s of g.schichten) {
+    const [, tag, d] = /^(.+)\|\d+\|([0-6])$/.exec(String((s && s.id) || "")) || [], w = tag && weeks.find((x) => x && String(x.tag) === tag), t = w ? new Date(w.monday).getTime() + Number(d) * 864e5 : NaN;
+    if (!Number.isFinite(t)) continue;
+    const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+    const x = (Array.isArray(r && r.schichten) ? r.schichten : []).find((y) => y && y.schichtId === s.id);
+    for (const id of (x && x.verloren) || []) { const name = nameVon(id); if (name && !aus.some((a) => a.name === name && a.von === iso)) aus.push({ name, id: String(id).startsWith("name:") ? "" : String(id), von: iso, bis: iso }); }
+  }
+  return aus.length ? { ...g, faelltAus: [...(g.faelltAus || []), ...aus] } : g;
+}
 /** Le message de la feuille, une fois le geste fait : « Zuerst die Abwesenheit eintragen » n'est plus à faire, la chaîne vient de l'inscrire. */
 export function ohneAbwesenheitSchritt(g) {
   return g && Array.isArray(g.offen) ? { ...g, offen: g.offen.filter((x) => !(x && /^Zuerst die Abwesenheit/.test(String(x.text || "")))) } : g;

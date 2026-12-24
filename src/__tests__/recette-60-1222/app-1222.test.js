@@ -97,7 +97,7 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
   it("R50 : titre expiré, registre vide, registre non lu → jamais « bereit »", () => {
     const f = (q) => { const s = wo([kasten("A", NACHT, [["SIPO", null]])], [1], { 1: [0] }, q || []); if (!q) delete s.qualis; return s; };
     expect(v1({ ...f([quali(1, "SIPO", "2026-12-01")]), ...SPERRE_SI }).fehlen).toBe(1); expect(v1(f([quali(1, "SIPO", "2026-12-01")])).fehlen).toBe(0);   // sans Sperre : un rappel
-    for (const q of [[quali(1, "SIPO", "2026-12-01")], [], null]) { const l = lauf(f(q), { heute: H }).r.verdikte[0]; expect(l.zustand).toBe("zu_bestaetigen"); expect(l.gruende.map((g) => g.code)).toContain("BESTAETIGUNG_OFFEN"); }
+    for (const [q, code] of [[[quali(1, "SIPO", "2026-12-01")], "NACHWEIS_ABGELAUFEN_OFFEN"], [[], "BESTAETIGUNG_OFFEN"], [null, "BESTAETIGUNG_OFFEN"]]) { const l = lauf(f(q), { heute: H }).r.verdikte[0]; expect(l.zustand).toBe("zu_bestaetigen"); expect(l.gruende.map((g) => g.code)).toContain(code); }   // ordre du Chef du 23.12. : sans Sperre, le titre échu est rappelé, plus confirmé ; un registre vide ou non lu reste à confirmer
   });
 });
 
