@@ -6,6 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PflichtListe from "../components/PflichtListe.jsx";
+import { D_FREIGABE, letzteFreigabe } from "../../../lib/dokument/objekt.js";
 import { pflichtListe, projektVorbereitet } from "../pflichtListe.js";
 import { PROJEKTE, projektId, titelVon } from "../../../../scripts/daten/offenbach-projekte-anlegen.mjs";
 
@@ -42,6 +43,12 @@ describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
     expect(projektVorbereitet([{ ...mit[0], lnNummer: "", zuErgaenzen: zu }])[0].offen).toEqual(["Leistungsnachweis-Nr.", "Projekt-Nr."]);
     expect(projektVorbereitet([{ ...mit[0], zuErgaenzen: zu }], [{ id: projektId(PROJEKTE[0].pnr), titel: "x", pnr: "x" }])[0].offen).toEqual([]);
     expect(html([{ ...mit[0], lnNummer: "", zuErgaenzen: zu }])).toContain("Noch leer (hält nichts auf): Leistungsnachweis-Nr. · Projekt-Nr.");
+  });
+  it("signé par le bureau : le même mot que l'onglet ; libéré : plus « préparé »", () => {
+    const signiert = { ...mit[0], unterschriften: [{ zone: "ln_management", am: "2026-12-24T08:00:00.000Z" }] };
+    expect(html([signiert])).toContain("Büro unterschrieben · zu versenden"); expect(html([signiert])).not.toContain("zur Unterschrift");
+    const frei = { ...signiert, entscheidungen: [{ art: D_FREIGABE, version: 1, von: "P-Übung", am: "2026-12-24T09:00:00.000Z" }] };
+    expect(letzteFreigabe(frei)).toBeTruthy(); expect(projektVorbereitet([frei])).toEqual([]);
   });
   it("sans nom de Baustelle : le titre du projet, jamais la clé du Kasten ; rien de préparé : pas de carte vide", () => {
     const p = PROJEKTE[0];

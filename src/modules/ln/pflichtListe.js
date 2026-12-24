@@ -18,7 +18,7 @@
 //  Interrupteur de l'écran : read_from["ln:pflicht_liste"] = "an" (AUS par
 //  défaut). Fiche : docs/schalter/ln-pflicht-liste.md.
 // ============================================================
-import { offeneErgaenzungen, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
+import { offeneErgaenzungen, letzteFreigabe, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { kundeFuer, kundeSetzen, kundenStammVon, istMusterTyp, refusKunde } from "../../lib/kunden.js";
 
@@ -133,16 +133,16 @@ export function pflichtListe(dokumente, { art = null } = {}) {
 // 24.12.2026 · ordre du Chef (« les LN vorbereitet par rapport aux projets, ils sont où ? ») — LES LN PRÉPARÉS DES PROJETS, AU MÊME ENDROIT.
 // Un LN Büro naît « zu ergänzen » avec le seul manque « Sakra ». Depuis le 23.12. ce manque n'en est plus un (objekt.js) : la liste ci-dessus,
 // qui ne montre que des manques, perdait donc ces LN sans rien mettre à la place. Ils ont ici leur propre liste, avec leur nom.
-/** `[{ id, nummer, baustelle, projekt, kunde, offen, zeitraum, version }]` (`offen` : ce qui reste vide sans rien bloquer ; un numéro déjà tiré ou connu du projet n'y est plus) : têtes de chaîne préparées, rien n'y manque ; par nom, puis la semaine récente d'abord. */
+/** `[{ id, nummer, baustelle, projekt, kunde, offen, zeitraum, version }]` (`buero` : le bureau a signé, reste à libérer ; `offen` : ce qui reste vide sans rien bloquer ; un numéro déjà tiré ou connu du projet n'y est plus) : têtes de chaîne préparées, rien n'y manque ; par nom, puis la semaine récente d'abord. */
 export function projektVorbereitet(dokumente, bueroProjekte = null) {
   if (!Array.isArray(dokumente)) return [];
   const abgeloest = new Set(dokumente.map((d) => txt(d && d.vorgaenger)).filter(Boolean));
   const projekte = Array.isArray(bueroProjekte) ? bueroProjekte : [];
   return dokumente
-    .filter((d) => d && txt(d.id) && !abgeloest.has(txt(d.id)) && d.zustand === Z_ZU_ERGAENZEN && (txt(d.lnProjekt) || txt(d.variante) === "infrago_buero")
+    .filter((d) => d && txt(d.id) && !abgeloest.has(txt(d.id)) && d.zustand === Z_ZU_ERGAENZEN && !letzteFreigabe(d) && (txt(d.lnProjekt) || txt(d.variante) === "infrago_buero")
       && !offeneErgaenzungen(d).some((z) => z.pflicht && !z.quittung))
     .map((d) => { const p = projekte.find((x) => x && txt(x.id) === txt(d.lnProjekt)), projekt = txt(p && p.titel);
-      return { id: txt(d.id), nummer: txt(d.lnNummer), projekt, baustelle: txt(d.felder && d.felder.baustelle && d.felder.baustelle.wert) || projekt || "Projekt", kunde: kundeVon(d) || txt(p && p.kunde),
+      return { id: txt(d.id), buero: (d.unterschriften || []).some((u) => u && u.zone === "ln_management"), nummer: txt(d.lnNummer), projekt, baustelle: txt(d.felder && d.felder.baustelle && d.felder.baustelle.wert) || projekt || "Projekt", kunde: kundeVon(d) || txt(p && p.kunde),
         offen: [...new Set(offeneErgaenzungen(d).filter((z) => !z.quittung && !(/lnNr$/i.test(z.feld) && txt(d.lnNummer)) && !(/projektNr$/i.test(z.feld) && txt(p && p.pnr))).map((z) => txt(z.label).replace(/^Blatt \d+ · /, "").replace(/\s*-\s*Nr\.:?$/, "-Nr.").replace(/:$/, "")))], zeitraum: d.zeitraum || null, version: d.version || 1 }; })
     .sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de") || txt(b.zeitraum && b.zeitraum.von).localeCompare(txt(a.zeitraum && a.zeitraum.von)));
 }

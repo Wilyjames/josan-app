@@ -51,7 +51,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
         {vorbereitet.map((d) => (
           <div key={d.id} className="kf-item" data-anker="ln-projekt-vorbereitet" data-dokument={d.id}>
             <div className="kf-item-h"><b className="kf-item-t">{d.baustelle}</b>{d.kunde && <span className="kf-chip grau">{d.kunde}</span>}
-              <span className="grow" /><span className="kf-chip">{tt(PROJEKT_ZUSTAND.entwurf.label)}</span></div>
+              <span className="grow" /><span className="kf-chip">{tt(PROJEKT_ZUSTAND[d.buero ? "buero" : "entwurf"].label)}</span></div>
             <div className="kf-item-z" style={{ flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
               {d.nummer && <b>{d.nummer}</b>}{zeitraumText(d.zeitraum) && <span>{zeitraumText(d.zeitraum)}</span>}{d.projekt && d.projekt !== d.baustelle && <span style={LEISE}>{d.projekt}</span>}
               {d.version > 1 && <span className="kf-chip grau">v{d.version}</span>}
