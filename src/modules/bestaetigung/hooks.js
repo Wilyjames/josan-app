@@ -17,7 +17,7 @@ import { bestaetigungRepository, rueckRepository, CONF_KEY, CONF2_KEY } from "./
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
-import { unbestaetigteZeilen, faelleZuTun } from "./rueck.js"; import { geltendeAntworten } from "../../lib/planung/absageImPlan1223.js"; import { nichtAntretenPruefer } from "../abwesenheit/trittAn1224.js"; import { usePersonenLage } from "../abwesenheit/usePersonenLage1224.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { bestaetigungVersionDeponieren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../v2/quellen/bestaetigungVersion.js"; import { schalterAn as bvSchalterAn } from "../../lib/schalterKarte.js";   // A15 (QUELLEN) : fix:bestaetigung_version_1219, AUS = rien déposé
+import { unbestaetigteZeilen, faelleZuTun } from "./rueck.js"; import { geltendeAntworten } from "../../lib/planung/absageImPlan1223.js"; import { nichtAntretenPruefer } from "../abwesenheit/trittAn1224.js"; import { usePersonenLage } from "../abwesenheit/usePersonenLage1224.js"; import { personenLageAbonnieren } from "../abwesenheit/trittAn1224.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { bestaetigungVersionDeponieren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../v2/quellen/bestaetigungVersion.js"; import { schalterAn as bvSchalterAn } from "../../lib/schalterKarte.js";   // A15 (QUELLEN) : fix:bestaetigung_version_1219, AUS = rien déposé
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn, wocheGehalten } from "./kollisionGehalten.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
@@ -49,7 +49,7 @@ export function useMinutenTakt() {
     const id = setInterval(() => setMinute(Math.floor(Date.now() / 60000)), 60000);
     return () => clearInterval(id);
   }, []);
-  return minute;
+  useEffect(() => personenLageAbonnieren(() => setMinute((m) => (m === Math.floor(m) ? m + 0.5 : Math.floor(m)))), []); return minute;   // JUMEAU-1 24.12. : les absences arrivent = un battement
 }
 
 /** D5 (39) · LAUF 4 · M3 — QUI est la session : sous mae:client, son maId d'abord ({ name, maId }) ;
@@ -63,7 +63,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
   // nom en repli. La CLÉ de conf2 reste celle de la CELLULE (wKey(tag, e.name)) :
   // Dispo, Lohn, rappels D4 et droits-fuites la lisent déjà ainsi.
   const wer = werFuer(name, maId);   // D5 : AUS → le nom seul, comme au 38
-  const minute = useMinutenTakt();
+  const minute = useMinutenTakt();   // JUMEAU-1 24.12. : la Bilanz lit les absences ; arrivées après le plan (battement ci-dessus), elle se recompte
   const q = useQuery({
     queryKey: ["bestaetigung", tag || "?"],
     queryFn: () => bestaetigungRepository.list(tag),
@@ -197,8 +197,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
   });
   const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen(); const lage = usePersonenLage();   // 24.12 : Anträge und Personal, die der Host schon hält
   const gilt = useMemo(() => geltendeAntworten({ week, statusMap: best.statusMap, msgs: lage.msgs, mitarbeiter: lage.mitarbeiter }), [week, best.statusMap, lage.msgs, lage.mitarbeiter]);   // 24.12 : « ✋ ABSAGE » nach einem Ja ist ein Nein
-  const antritt = useMemo(() => (week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null), [week, lage]);
-  const zeilen = useMemo(
+  const antritt = useMemo(() => (week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null), [week, lage]); const zeilen = useMemo(
     () => unbestaetigteZeilen(week, gilt, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: antritt }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, gilt, q.data, waState, best.minute, antritt]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
@@ -215,8 +214,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     return {
       laedt: q.isLoading || best.laedt || ungelesen, ungelesen,   // 23.12. : Antworten nicht gelesen → niemand « hat nicht bestätigt », niemand wird erinnert
       zeilen,                       // MA en attente (offen/pendeln/geändert)
-      abwesend: antritt ? (e) => antritt(e) === "abwesend" : null,   // JUMEAU-1 24.12. : krank ou congé accordé, lu dans les Anträge — pas dans une réponse qu'un autre écran écrira plus tard
-      rueck: daten.rueck, offeneRueck,
+      rueck: daten.rueck, offeneRueck, abwesend: antritt ? (e) => antritt(e) === "abwesend" : null,   // JUMEAU-1 24.12. : krank ou congé accordé, lu dans les Anträge — pas dans une réponse qu'un autre écran écrira plus tard
       faelle: daten.faelle, offeneFaelle,
       statusMap: gilt,
       // §3.4 — la Disposition doit distinguer « il ne répond pas » de « on
