@@ -85,6 +85,19 @@ html.ruhe #tafelR .mvg+.mvg{border-top:0}
 html.ruhe #tafelR .mvg>summary{min-height:40px;padding:0 var(--a2);border-radius:var(--r1);font-size:13px;font-weight:500;color:var(--txt2)}
 html.ruhe #tafelR .mvg>summary:hover{background:var(--hauch);color:var(--txt)}
 html.ruhe #tafelR .mvg:not([open])>summary small{display:none}
+/* 11 · Simulation : A, B, C nebeneinander ; darunter nur die Karte des gewählten Vorschlags */
+html.ruhe #tafelR .ruhe-abc{width:100%;margin:0 0 var(--a3);border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:18px}
+html.ruhe #tafelR .ruhe-abc :is(th,td){padding:6px var(--a2);text-align:left;vertical-align:top;font-weight:400;color:var(--txt2);border-bottom:1px solid var(--haar)}
+html.ruhe #tafelR .ruhe-abc tbody th{width:74px;font-size:12px;color:var(--txt3)}
+html.ruhe #tafelR .ruhe-abc thead td{width:74px}
+html.ruhe #tafelR .ruhe-abc tbody td{white-space:nowrap;font-weight:500;color:var(--txt);font-variant-numeric:tabular-nums}
+html.ruhe #tafelR .ruhe-abc .an{background:var(--hauch)}
+html.ruhe #tafelR .ruhe-abc thead th{padding:0}
+html.ruhe #tafelR .ruhe-abc thead button{display:grid;gap:4px;justify-items:start;width:100%;min-height:44px;padding:var(--a2);border:0;border-radius:var(--r1) var(--r1) 0 0;background:none;color:var(--txt);text-align:left;font:inherit}
+html.ruhe #tafelR .ruhe-abc thead button:hover{background:#ffffff0b}
+html.ruhe #tafelR .ruhe-abc thead th.an button{box-shadow:inset 0 2px 0 var(--mode,var(--lila))}
+html.ruhe #tafelR .ruhe-abc thead small{font-size:12px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 }
 @media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
