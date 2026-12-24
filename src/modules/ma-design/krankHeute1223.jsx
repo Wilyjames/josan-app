@@ -6,6 +6,7 @@ import { tt } from "../../i18n.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { schichtPhase } from "../maHeute/logic.js";
 
 export const KRANK_HEUTE_SCHALTER = "ma:krank_heute_1223";
 export const krankHeuteAn = () => { try { return schalterAn(KRANK_HEUTE_SCHALTER) === true; } catch { return false; } };
@@ -26,10 +27,15 @@ export function krankAm(liste, meId, name, zeit) {
   const d = new Date(a.erstellt || "");
   return { bestaetigt: a.status === "genehmigt", um: !isNaN(d) && isoDay(d) === t ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "" };
 }
-/** L'en-tête de Heute ce jour-là ; null (clé éteinte, pas malade) : l'en-tête d'hier. */
-export function krankHeld(liste, meId, name, zeit) {
+/** L'en-tête de Heute ce jour-là (`nachtLaeuft` : la Schicht de la veille court encore, elle garde l'en-tête et ceci vient dessous) ; null (clé éteinte, pas malade) : l'en-tête d'hier. */
+export function krankHeld(liste, meId, name, zeit, nachtLaeuft = false) {
   const k = krankHeuteAn() ? krankAm(liste, meId, name, zeit) : null;
   if (!k) return null;
+  if (nachtLaeuft) return (
+    <section className="mx-card" data-anker="heute.krank" data-stand={k.bestaetigt ? "bestaetigt" : "wartet"} data-nacht="">
+      <div className="mx-sec-h"><h3>{tt("Krank gemeldet")}</h3></div>
+      <p className="mx-lage-leer">{tt("Das gilt nach deiner laufenden Schicht. Vergiss den Feierabend nicht.")} {k.bestaetigt ? tt("Die Einsatzleitung hat bestätigt.") : tt("Die Einsatzleitung bestätigt noch und plant um.")}</p>
+    </section>);
   return (
     <section className="mx-hero" data-anker="heute.krank" data-stand={k.bestaetigt ? "bestaetigt" : "wartet"}>
       <div className="mx-k">{tt("Heute")}</div>
@@ -38,4 +44,9 @@ export function krankHeld(liste, meId, name, zeit) {
         : <>{k.um ? `${tt("Gesendet um")} ${k.um}. ` : ""}{tt("Die Einsatzleitung bestätigt noch und plant um.")}</>}</p>
       <p className="mx-hp">{tt("Gute Besserung!")}</p>
     </section>);
+}
+/** Où « Krank gemeldet » se met : à la place de l'en-tête, ou dessous tant que la Schicht de nuit commencée la veille (`vortag`) court encore. */
+export function krankTeile(liste, meId, name, zeit, s0) {
+  const nacht = !!(s0 && s0.vortag && schichtPhase(s0, zeit).phase === "laeuft"), k = krankHeld(liste, meId, name, zeit, nacht);
+  return { kopf: nacht ? null : k, darunter: nacht ? k : null };
 }

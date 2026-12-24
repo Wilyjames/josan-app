@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -48,7 +48,7 @@ import {
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
-import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
+import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, echtzeitAnfang, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -155,7 +155,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // — sans elles, `materialPlanStatus` ne peut pas le dire.
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
     [inventar, bewegungen, weeks, rueckgaben]);
-  const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(ECHTZEIT_SCHRITT);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
+  const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(echtzeitAnfang);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
   const echtzeitZeilen = useMemo(() => ((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
     .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen]);
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
@@ -1216,7 +1216,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b>
                       <span className="grow" />
                       <span className={"kf-chip " + (frei ? "gruen" : "rot")}>
-                        {frei ? tt("freigegeben") : tt("abgelehnt")}</span></div>
+                        {frei ? tt("freigegeben") : tt("abgelehnt")}</span><WartetAufNetz schluessel="state:material" liste="rueckgaben" id={r.id} klasse="kf-chip orange" wort="noch nicht beim Server" /></div>
                     <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span>
                       <span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span>
                       <span>✅ {r.pruefer || tt("—")}</span>

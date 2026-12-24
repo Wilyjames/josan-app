@@ -20,6 +20,7 @@ import "./ablaeufe.css";
 import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { lohnKetteAn } from "./lohnSchalter.js";
 import { useLohnMonat } from "./lohnSicht.js";
+import { lohnBlattWunsch, lohnBlattWunschWeg } from "./lohnBlattWunsch.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 
 const LohnZeile = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnZeile }))), LohnDetail = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnDetail })));
@@ -171,7 +172,7 @@ function Katalog({ einer, setEiner, je = null, onOeffnen = null }) {
  * @param quellen    bancs : les lectures déjà faites (aucune lecture)
  */
 export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
-  const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(einzeln), [einer, setEiner] = useState(null);
+  const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(() => einzeln || (lohnBlattWunsch() ? "lohn" : einzeln)), [einer, setEiner] = useState(null);
   const [alle, setAlle] = useState(false), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), sperre = useRef(false), wurzel = useRef(null);
   const [uhr] = useState(() => berlinTag(new Date())), heute = heuteVorgabe || uhr;
   const [frueher] = useState(() => (quellen ? null : gemerkt({ ich, profil, heute })));
@@ -192,6 +193,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || (ja && ja.nein ? beendet(ja) : ja);
   // le mois de paie (zwilling:lohn_kette_1223) : une ligne à part, pour qui a l'écran Lohn dans son menu ; il passe après la liste
   const lohnAn = !einzeln && !quellen && lohnKetteAn() && darfLohnKette(profil), lohn = useLohnMonat(profil, { an: lohnAn, bereit: !!(s && s.gelesen) }), lohnAuf = lohnAn && offen === "lohn" && !!lohn.kette;
+  useEffect(() => { lohnBlattWunschWeg(); }, []);
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {
@@ -225,7 +227,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
         {[["laufend", s && s.gelesen ? `${tt("Laufend")} (${s.zahl})` : tt("Laufend")], ["katalog", tt("Katalog")], ...(weiteres ? [["mehr", tt("Vorschläge")]] : []), ...(neuer ? [["neu", "+ " + tt("Neu")]] : [])].map(([k, t]) => <button key={k} type="button" aria-label={k === "neu" ? tt("Neuer Ablauf") : undefined} aria-pressed={ansicht === k} data-ansicht={k} onClick={() => wechsel(k)}>{t}</button>)}
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
-      {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : lohnAuf ? <LohnDetail z={lohn} zurueck="Laufend" onZurueck={() => oeffnen(null)} oeffneSchirm={oeffneSchirm} darfSehen={(v) => (ansichtenVon(profil) || []).includes(v)} /> : e
+      {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : lohnAuf ? <LohnDetail profil={profil} z={lohn} zurueck="Laufend" onZurueck={() => oeffnen(null)} oeffneSchirm={oeffneSchirm} darfSehen={(v) => (ansichtenVon(profil) || []).includes(v)} /> : e
         ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>

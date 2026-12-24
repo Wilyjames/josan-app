@@ -145,7 +145,9 @@ function welt({ quotaVoll = false } = {}) {
 
 let U;
 const laden = () => import("../lib/storage.js");
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+// 23.12.2026 : storage.js demande des modules à la volée ; vider le registre pendant qu'un tel import court laissait le chargement suivant sans fin (⑪, 20 s puis
+// 120 s, jamais seul). On attend donc les imports en route ; aucune règle ne change.
+afterEach(async () => { await vi.dynamicImportSettled(); vi.unstubAllGlobals(); vi.resetModules(); });
 
 // ------------------------------------------------------------
 //  SOURCE — les deux phrases fautives, lues a la source.

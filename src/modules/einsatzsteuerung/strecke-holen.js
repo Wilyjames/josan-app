@@ -27,7 +27,7 @@
 //  d'homme n'a rien à cadencer.
 // ============================================================
 import { DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
-import { geocodeMitGrund, hav } from "../../lib/geo.js";
+import { geocodeMitGrund, hav } from "../../lib/geo.js"; import { adressenServerAn, kartenFrage } from "../../lib/adressenServer1224.js"; import { karteHolen } from "../../lib/kartenRuhe1224.js";
 
 // ============================================================
 //  16.10.2026 · BUGS-947 S128-6 — « PAS TROUVE » ET « PAS JOIGNABLE » NE
@@ -80,7 +80,7 @@ export async function holenMitQuelle(strecke) {
   if (B === undefined) return { fehler: "netz" };
   if (!B) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };
   try {
-    const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
+    const r = await (adressenServerAn() ? kartenFrage : karteHolen)("https://router.project-osrm.org/route/v1/driving/"
       + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);
     const j = await r.json();
     if (j && j.routes && j.routes[0] && Number.isFinite(j.routes[0].distance)) {

@@ -227,7 +227,7 @@
    ]
   },
   "src/modules/zeitbefund/maLohnSicht.js": {
-   "lignes": 163,
+   "lignes": 171,
    "tranches": [
     [
      1,
@@ -236,8 +236,8 @@
     ],
     [
      93,
-     163,
-     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js."
+     171,
+     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -517,12 +517,12 @@
     [
      810,
      955,
-     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130."
+     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      956,
      1158,
-     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147."
+     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1159,
@@ -878,13 +878,13 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:169",
      "quoi": "ma_ist_lohn_korrigiert → ma:<maId> (clé zeitbefund:ma_lohn_glocke_1130 AUS)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:152",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:160",
      "quoi": "retrait ma-ist-lohn:<case>",
      "devrait": false
     },
@@ -1329,7 +1329,7 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:169",
      "quoi": "ma_zeit_abgerechnet → ma:<maId> (clé AUS)",
      "devrait": false
     }
@@ -2330,7 +2330,7 @@
    ],
    "weiter_extern": [
     "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
-    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:161)"
+    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "ereignis": {
     "art": "signal",
@@ -2737,11 +2737,11 @@
    "raison": "zurueckziehenAlle (retrait de cloche) non vu par le grep"
   },
   {
-   "ort": "src/modules/zeitbefund/maLohnSicht.js:152",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:160",
    "raison": "repo.zurueckziehen non vu par le grep"
   },
   {
-   "ort": "src/modules/zeitbefund/maLohnSicht.js:161",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:169",
    "raison": "repo.sende (cloche au MA) non vu par le grep"
   },
   {

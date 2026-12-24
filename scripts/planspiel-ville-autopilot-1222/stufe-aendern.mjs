@@ -27,7 +27,7 @@ try {
   { // AU-4.2l : le bâtiment « Der Zwilling », pièce « Vorschläge », et l'Autopilot juste dessous
     const s = await bank.sitzung({ drole: "chefin", breite: 1440 }), p = s.page; await hinein(s, "zw.tuerme"); await p.waitForSelector(".va .gb-raum", { timeout: 20000 }); await s.ruhig(8000);
     const r = await p.evaluate(() => { const t = (w, n) => [...document.querySelectorAll(".gb-raum")].filter((x) => !!x.closest(".va") === w && new RegExp(`^\\d${n}(?=\\d|\\D)`).test(x.textContent)).map((x) => x.textContent.slice(0, 80)); return { zwilling: t(false, "Vorschläge"), autopilot: t(true, "Vorschlag"), zahl: document.querySelector('[data-zahl="wartet"] strong')?.textContent }; });
-    const n = (x) => Number((String(x[0]).match(/(\d+) Abl/) || [])[1]); soll("1440 : « Vorschläge » et l'Autopilot : le même nombre (trois vieilles, une d'aujourd'hui ; la paie jamais)", n(r.zwilling) === 4 && n(r.autopilot) === 4, r); if (AUS) await s.bild(`${AUS}/app-vorschlaege-1440.png`); await s.zu();
+    const n = (x) => Number((String(x[0]).match(/(\d+) Abl/) || [])[1]); soll("1440 : « Vorschläge » et l'Autopilot : le même nombre (au moins les quatre semées ; le soir, l'heure en ajoute)", n(r.zwilling) >= 4 && n(r.zwilling) === n(r.autopilot), r); if (AUS) await s.bild(`${AUS}/app-vorschlaege-1440.png`); await s.zu();
   }
 } catch (e) { rotPlus(); console.log("ROT", e); }
 console.log(rot ? `${rot} rouge(s)` : "tout vert"); await bank.zu(); process.exit(rot ? 1 : 0);

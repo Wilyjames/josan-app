@@ -6,7 +6,7 @@
 //  sans donnée). Aucun nom, aucun montant. Habit premium de la maison (bleu nuit, doré, crème), jetons de l'app.
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { InsBlock } from "../gemeinsam/ImBlock.jsx";
 import { autopilotPlanungSchalterAn } from "./schalter.js";
 
 const sb = async () => (await import("../../supabase.js")).supabase;
@@ -56,7 +56,7 @@ export function AutopilotPlanKarteAnsicht({ d }) {
 
 function Gelesen() {
   const { data } = useQuery({ queryKey: ["autopilot-planung-heute"], queryFn: () => autopilotHeuteLesen(), staleTime: 60_000, refetchInterval: 300_000 });
-  return <AutopilotPlanKarteAnsicht d={data} />;
+  return data && data.an === true ? <InsBlock id="plan.autopilot" titel={tt("Heute automatisch erledigt")} zahl={Number(data.heute_automatisch) || 0}><AutopilotPlanKarteAnsicht d={data} /></InsBlock> : null;
 }
 
 /** AUS : aucun hook, aucun rendu (l'hôte d'hier, à l'octet, même sans QueryClient). */

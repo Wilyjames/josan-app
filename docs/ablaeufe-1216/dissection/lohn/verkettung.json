@@ -118,7 +118,7 @@
    "nach": "DL.lohn.freigabe",
    "art": "code",
    "schreibt": "src/modules/lohn/klaerung.js:512",
-   "liest": "src/modules/lohn/repository.js:602",
+   "liest": "src/modules/lohn/repository.js:603",
    "signal": "Klärung offen → klaerungSperre bloque la Freigabe ; geklärt → la Freigabe passe"
   },
   {
@@ -157,23 +157,23 @@
    "von": "DL.lohn.freigabe",
    "nach": "DL.lohn.lohnExport",
    "art": "code",
-   "schreibt": "src/modules/lohn/repository.js:627",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:841",
+   "schreibt": "src/modules/lohn/repository.js:628",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {
    "von": "DL.lohn.sammelFreigabe",
    "nach": "DL.lohn.lohnExport",
    "art": "code",
-   "schreibt": "src/modules/lohn/sammelfreigabe.js:195",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:841",
+   "schreibt": "src/modules/lohn/sammelfreigabe.js:200",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {
    "von": "DL.lohn.freigabe",
    "nach": "DL.lohn.nachweisAusgeben",
    "art": "code",
-   "schreibt": "src/modules/lohn/repository.js:627",
+   "schreibt": "src/modules/lohn/repository.js:628",
    "liest": "src/modules/lohn/components/NachweisSammelPdf.jsx:19",
    "signal": "Sammel-PDF des seuls Löhne freigegeben"
   },

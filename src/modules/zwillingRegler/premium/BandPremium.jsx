@@ -9,39 +9,19 @@
 // ============================================================
 import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { tt } from "../../../i18n.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
-import { warumKette, fadenObjekt } from "../etape5/gesten.js"; import { BandFaden } from "../conceptReste/FadenPremium.jsx";
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
-import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
-import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // L7 (13.12) : « ohne Stundenwert » (AUS : rien)
+import { useBlockAktiv } from "../../gemeinsam/einBlock.js"; import BandImBlock from "./BandImBlock.jsx";
+import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import { BandFaelle } from "./BandFaelle.jsx";
 
-const MAX = 4;
-const tagKurz = (iso) => {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
-  if (!m) return String(iso || "");
-  return `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).getUTCDay()]} ${m[3]}.${m[2]}.`;
-};
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 const SCHWERE_TEXT = Object.freeze({ rot: "dringend", orange: "wichtig", info: "Hinweis" });
-const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" });
+export { ZpWarum } from "./BandFaelle.jsx";
 
-export function ZpWarum({ e, schutz }) {
-  const k = warumKette(e, { schutz });
-  return (
-    <details className="zp-warum" data-geste="warum">
-      <summary>{tt("Warum?")}</summary>
-      <ol className="zp-ursachen" aria-label={tt("Ursachenkette")}>
-        {k.map((x, i) => <li key={i} data-art={x.art}><small className="zp-zeile-meta">{tt(KETTE_WORT[x.art])}{x.eig ? ` · ${tt("von der Geschäftsführung gewählt")}` : ""}</small> {tt(x.text)}</li>)}
-      </ol>
-    </details>
-  );
-}
-
-export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
+/** seite:ein_block_1224 : dans le bloc unique du bas ; AUS : la bande, à sa place d'hier. */
+export default function BandPremium(p) { return useBlockAktiv() ? <BandImBlock {...p} /> : <Band {...p} />; }
+function Band({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
   const [liste, setListe] = useState(!!listeOffen);
-  const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
-  const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const ruhig = !s.anzahl && !s.ungemessen && !laedt;
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
@@ -68,20 +48,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           {wasWaere ? wasWaere.panel : null}
           {s.faelle.length && liste ? (
             <>
-              <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>
-                {sicht.map((e, i) => {
-                  const objekt = lohn ? null : fadenObjekt(e, s.faden);
-                  const stand = e.nichtGemessen ? "ungemessen" : SCHWERE[e.schwere] || "info";
-                  return (
-                    <ZpZeile key={e.id} erst={i === 0} data-regel={e.regel} vorne={<ZpStatus stand={stand} />}
-                      titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
-                      meta={[!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : "", ohneStundenwert(e, lohn) ? tt("ohne Stundenwert") : ""].filter(Boolean).join(" · ")}
-                      rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
-                      mehr={<div className="zp-chips">{reste && reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={reste.jetzt} /> : <ZpWarum e={e} schutz={s.schutz} />}{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}{faden ? <BandFaden e={e} schutz={s.schutz} reste={faden} faelle={s.faelle} go={go} /> : null}</div>} />
-                  );
-                })}
-              </ZpListe>
-              {s.faelle.length > MAX ? <ZpAktion art="sek" breit data-geste="alle" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${s.faelle.length} zeigen`)}</ZpAktion> : null}
+              <BandFaelle s={s} faelle={s.faelle} view={view} drole={drole} welt={welt} go={go} reste={reste} faden={faden} />
             </>
           ) : null}
         </ZpKarte>

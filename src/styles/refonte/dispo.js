@@ -435,7 +435,16 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>.v2e>.v2e-karte{flex-flow:row wrap;align-items:baseline;gap:2px 16px;margin-top:0;padding:10px 16px}
 .dispo-plan>.v2e>.v2e-karte>:is(.v2e-ueber,.v2e-satz){flex:0 1 auto;margin:0}
 .dispo-plan>.v2e>.v2e-karte>.v2e-satz{font-size:14px;line-height:21px}
-.dispo-plan>.dist-korr{margin-block:0 8px}
-.dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
+.dispo-plan>.dist-korr{margin-block:0 8px}}
+/* 24.12.2026 — Planungsassistent : quand un jour est ouvert, les onglets gardent leur hauteur ; c'est la liste qui défile. */
+.pa2-koerper>.pa2-reiter{flex:none}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
+/* CSS-TELEFON 24.12.2026 — Leistungsnachweis-Postfach : au téléphone la recherche reste, les dix autres filtres s'ouvrent au toucher ; le bouton dit combien sont posés */
+.lnp-filter>.postfach-filter-mehr{display:none}
+@media (max-width:40rem){.lnp-filter>.postfach-filter-mehr{display:inline-flex;justify-content:center;min-height:var(--tap)}
+ .lnp.ln-p1212>.lnp-filter.lnp-filter{grid-template-columns:minmax(0,1fr) auto}.ln-p1212>.lnp-filter>:not([type=search],.postfach-filter-mehr){grid-column:1/-1}
+ .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile)>.lnp-kopf .lnp-titel.lnp-titel{display:block;align-content:center;text-align:start}
+ .ln-p1212>.lnp-filter:not([data-auf])>:not([type=search],.postfach-filter-mehr){display:none}
+ /* une étiquette sur deux lignes grandit avec son texte */
+ .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile) .wchip.wchip{height:auto;min-height:1.375rem;padding-block:.125rem;line-height:1.35;white-space:normal}}
 `;

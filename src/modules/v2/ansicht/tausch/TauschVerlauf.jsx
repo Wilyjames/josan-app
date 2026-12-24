@@ -5,7 +5,7 @@
 //  `tauschVerlaufDazu` rend `null` (même valeur, rien dans l'arbre). Pas de droit (Mitarbeiter, autres profils) : `null`, rien lu.
 //  Hôte : einsatzsteuerung/components/PlanungsPanel.jsx (1 import, 1 appel).
 // ============================================================
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { InsBlock } from "../../../gemeinsam/ImBlock.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { tauschVerlaufLesen, profilAusAkteur } from "./tauschVerlaufEcht.js"; import { assistentObenAn } from "../../../einsatzsteuerung/assistentOben1220.jsx";   // fix:wochenplan_assistent_oben_1220 (AUS : rien appelé d'autre)
 
@@ -38,6 +38,6 @@ export function TauschVerlauf({ r }) {
 export function tauschVerlaufDazu(ich) {
   try {
     const r = tauschVerlaufLesen({ profil: profilAusAkteur(ich) });
-    return r.aus || !r.recht ? null : <TauschVerlauf r={r} />;
+    return r.aus || !r.recht ? null : r.gelesen && !r.zeilen.length ? <InsBlock id="plan.tausch" titel={tt("Tausch-Anträge")}><TauschVerlauf r={r} /></InsBlock> : <TauschVerlauf r={r} />;   // seite:ein_block_1224 : sans échange en cours, dans le bloc du bas
   } catch { return null; }
 }

@@ -52,12 +52,12 @@
    ]
   },
   "src/modules/projekte/components/AbrufVorschlaege.jsx": {
-   "lignes": 170,
+   "lignes": 169,
    "tranches": [
     [
      1,
-     170,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     169,
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -912,7 +912,7 @@
     [
      1,
      72,
-     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern."
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -997,12 +997,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 33,
+   "lignes": 41,
    "tranches": [
     [
      1,
-     33,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     41,
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1037,12 +1037,12 @@
    ]
   },
   "src/modules/tagesbericht/components/TagLage.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture."
+     23,
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1103,6 +1103,26 @@
      1,
      47,
      "Neuf, lu en entier le 23.12 : les factures du Rechnungsausgang qu'aucun Los ne nomme, et une facture stornierte au LV : la ligne « Rechnung » du Handlungsbedarf le dit ; pur ; insBild fait venir la saisie à l'écran une fois."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektSpur1223.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Neuf, lu en entier le 24.12 : le plan à venir d'un projet et la trace d'un Nachtrag (spur1223.js) ; plan pas lu en entier : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/spur1223.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Neuf, lu en entier le 24.12 : clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223 : lit la vorschau de projektIst et le verlauf du Nachtrag ; pur, aucune écriture, aucun droit."
     ]
    ]
   }

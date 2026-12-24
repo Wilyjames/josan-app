@@ -1499,7 +1499,7 @@
       "id": "koordination.entscheidungUebernehmen",
       "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
       "appels": [
-        "src/modules/koordination/components/Entscheidungsfeld.jsx:587",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
         "src/modules/koordination/components/GfCockpit.jsx:1240",
         "src/modules/koordination/hooks.js:89",
         "src/modules/koordination/repository.js:397"
@@ -1529,7 +1529,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:606",
+          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
           "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
           "devrait": false
         },
@@ -1545,8 +1545,8 @@
       "id": "koordination.entscheidungDelegieren",
       "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
       "appels": [
-        "src/modules/koordination/components/Entscheidungsfeld.jsx:587",
-        "src/modules/koordination/components/Entscheidungsfeld.jsx:621",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:624",
         "src/modules/koordination/components/GfCockpit.jsx:1240",
         "src/modules/koordination/components/GfCockpit.jsx:1241",
         "src/modules/koordination/hooks.js:89",
@@ -1594,7 +1594,7 @@
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:606",
+          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
           "quoi": "entscheidung_delegiert",
           "devrait": false
         }
@@ -1604,7 +1604,7 @@
       "id": "koordination.entscheidungSchliessen",
       "titre_de": "Fakt mit Grund schließen",
       "appels": [
-        "src/modules/koordination/components/Entscheidungsfeld.jsx:656",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:659",
         "src/modules/koordination/components/GfCockpit.jsx:1240",
         "src/modules/koordination/hooks.js:131",
         "src/modules/koordination/repository.js:1786"
@@ -1827,7 +1827,8 @@
       "appels": [
         "src/modules/koordination/hooks.js:99",
         "src/modules/koordination/repository.js:2221",
-        "src/modules/koordination/repository.js:2231"
+        "src/modules/koordination/repository.js:2231",
+        "src/modules/koordination/repository.js:2253"
       ],
       "ecrit": [
         {
@@ -1881,7 +1882,7 @@
           "devrait": false
         }
       ],
-      "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF)."
+      "doutes": "Derrière koordination:befund_wiederkehr (AUS). Appelée depuis le 23.12 par wiederkehrMelden1223.js (koordination:wiederkehr_melden_1223, AUS) ; depuis le 24.12 une seule Aufgabe groupée, que la porte ferme elle-même, signée « Automatisch » (sammelGesehen)."
     },
     {
       "id": "koordination.aufgabeEskalationMelden",
@@ -2362,7 +2363,7 @@
     },
     {
       "appels": [
-        "src/modules/koordination/wiederkehrMelden1223.js:62"
+        "src/modules/koordination/wiederkehrMelden1223.js:75"
       ],
       "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)"
     }

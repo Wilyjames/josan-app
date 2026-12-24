@@ -775,7 +775,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     <div className="kf-lt rf-dispo-notation" data-anker="notation">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
-          <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
+          <span className="sec-t">{tt("STELLUNGNAHMEN")} ({zahlOderStrich(offen.length, QUELLE.notation)} {tt("offen")})</span>
           {offeneFragen.length > 0 &&
             <span className="kf-chip orange st-kopf-chip">
               ⚖ {offeneFragen.length} {tt("Schuldfrage(n) zu entscheiden")}</span>}
@@ -902,7 +902,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {!noten.length &&
             <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
-              {tt(leerSatz("Noch keine Bewertungen."))}
+              {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))}
             </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
@@ -967,7 +967,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   déjà traduites. La phrase d'explication est proposée à la
                   session dans `i18n_manquant`. */}
               <div className="kf-item-h">
-                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen."))} {nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`}</b>
+                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))} {nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`}</b>
               </div>
               <div className="kf-lt-akt no-print st-akt">
                 <JosanWahl className="inp no-print w-text" value={ersterMa}

@@ -50,6 +50,8 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
       schalterLeserSetzen(() => ({ 'planspiel:neuer_auftrag_1223': 'an' })); expect(von(await bau(neu([])), 'Neuer Auftrag')).toBeUndefined()
       const f = von(await bau(neu([ref])), 'Neuer Auftrag'); expect(f).toMatchObject({ zustaendig: 'projektmanager', ort: 'projektmanager', objekt: 'projekt:P-1', titel: 'Übungsheim: neuer Auftrag, Baustelle vorbereiten' })
       expect(f.folgen.map((x) => x.ort)).toEqual(['projektmanager', 'einsatzleitung', 'material', 'unterkunft', 'fuhrpark'])
+      expect(f.was).toContain('Diesen Fall sehen Geschäftsführung, Administrator, Projektleitung und Fuhrpark. Nicht: Einsatzleitung, Materialwirtschaft und Unterkunft. Dort kommt eine Aufgabe an'); expect(f.was).not.toContain('Auch nicht')
+      const ohneFp = neu([ref]); ohneFp.FW.FAKT.forEach((x) => { if (x.regel === 'neuer_auftrag') x.inhaber = ['projektmanager'] }); expect(von(await bau(ohneFp), 'Neuer Auftrag').folgen.map((x) => x.ort), 'der Fuhrpark steht da, auch wenn der Fakt ihn nicht nennt').toEqual(['projektmanager', 'einsatzleitung', 'material', 'unterkunft', 'fuhrpark']); expect(von(await bau(ohneFp), 'Neuer Auftrag').was).toContain('Auch nicht: Fuhrpark. Dafür gibt es dort keinen Schritt.')
       const zwei = von(await bau(neu([ref, '0123456789abcdef'])), 'Neuer Auftrag'); expect(zwei.titel).toBe('2 neue Aufträge: Baustellen vorbereiten'); expect(zwei.eintraege.map((x) => x.name).sort()).toEqual(['Projekt nicht gelesen', 'Übungsheim'])
       expect(JSON.stringify(zwei)).not.toMatch(/undefined|NaN|0123456789abcdef/)
     } finally { schalterLeserSetzen(null) }

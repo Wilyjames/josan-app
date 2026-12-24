@@ -31,17 +31,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/leitungZwilling.js": {
-   "lignes": 129,
+   "lignes": 132,
    "tranches": [
     [
      1,
      84,
-     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
-     129,
-     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     132,
+     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -81,12 +81,12 @@
     [
      1,
      55,
-     "Kopf Ressourcen/Material, reine Logik; planFaktor skaliert Verbrauch nach Schichten der nächsten 14 gegenüber letzten 56 Tagen; tagesVerbrauch = Netto-Ausgaben minus Rückgaben je Tag über 56 Tage (geplantAb ausgenommen). Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf Ressourcen/Material, reine Logik; planFaktor skaliert Verbrauch nach Schichten der nächsten 14 gegenüber letzten 56 Tagen; tagesVerbrauch = Netto-Ausgaben minus Rückgaben je Tag über 56 Tage (geplantAb ausgenommen). Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      56,
      109,
-     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -226,7 +226,7 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/qmZwilling.js": {
-   "lignes": 271,
+   "lignes": 274,
    "tranches": [
     [
      1,
@@ -245,8 +245,8 @@
     ],
     [
      203,
-     271,
-     "koordAufgabenBefund: Aufgabe mit refTabelle Entscheidung, deren Fakt verschwunden und Quelle ERLEDIGT = 'zur Abnahme vorgeschlagen' (nichts geschlossen); Fakt ohne Aufgabe = 'Aufgabe anlegen?' (nichts angelegt); aufgabenReiheBefund reiht offene Aufgaben nach nachEffekt. Reine Vorschläge, Stufe 2, keine Ausführung."
+     274,
+     "koordAufgabenBefund: Aufgabe mit refTabelle Entscheidung, deren Fakt verschwunden und Quelle ERLEDIGT = 'zur Abnahme vorgeschlagen' (nichts geschlossen); Fakt ohne Aufgabe = 'Aufgabe anlegen?' (nichts angelegt); aufgabenReiheBefund reiht offene Aufgaben nach nachEffekt. Reine Vorschläge, Stufe 2, keine Ausführung. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -311,12 +311,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/stil.js": {
-   "lignes": 49,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     49,
-     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     50,
+     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -381,12 +381,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/useBestaetigungRisiko.js": {
-   "lignes": 20,
+   "lignes": 22,
    "tranches": [
     [
      1,
-     20,
-     "Hook useBestaetigungRisiko: liest state:conf2 per sGet nur bei modulVerhaltenAn, berechnet risikoBild (Antwortgewohnheiten) für das Unbestätigt-Board; nur Lesen, keine Schreibung, keine Stufe."
+     22,
+     "Hook useBestaetigungRisiko: liest state:conf2 per sGet nur bei modulVerhaltenAn, berechnet risikoBild (Antwortgewohnheiten) für das Unbestätigt-Board; nur Lesen, keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -461,12 +461,12 @@
     [
      1,
      67,
-     "Brücke Assistenten/Ereignisse (Schalter zwilling:ein_zustand_1213 über zustandAn): assistentAbgleichen sendet Konstate per assistentMelden nur bei geänderter Signatur, Fehler = erneuter Versuch; ereignisEinmal sendet ein Ereignis einmal je Poste und Objekt über ereignisMelden; Hooks useAssistentMelden/useEreignisseMelden lösen beim Rendern des Schirms aus (Ereignis = Schirm offen, nicht Server). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Brücke Assistenten/Ereignisse (Schalter zwilling:ein_zustand_1213 über zustandAn): assistentAbgleichen sendet Konstate per assistentMelden nur bei geänderter Signatur, Fehler = erneuter Versuch; ereignisEinmal sendet ein Ereignis einmal je Poste und Objekt über ereignisMelden; Hooks useAssistentMelden/useEreignisseMelden lösen beim Rendern des Schirms aus (Ereignis = Schirm offen, nicht Server). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      68,
      163,
-     "LN-Konstate: lnPruefscoreKonstate (regel ln_pruefscore, inhaber lnb/qm), lnAbgelehntEreignisse (Ereignis ln_abgelehnt), postfachRadarKonstate (regel ln_fehlt, inhaber lnb); Schalter zwilling:alle_sinne_1213 (sinneAn = beide Schalter), Richtwert 8 h, SINN_FRIST_TAGE 7 (Kommentar 'réglable plus tard', im Code Konstante); schichtStunden, stundenDaten."
+     "LN-Konstate: lnPruefscoreKonstate (regel ln_pruefscore, inhaber lnb/qm), lnAbgelehntEreignisse (Ereignis ln_abgelehnt), postfachRadarKonstate (regel ln_fehlt, inhaber lnb); Schalter zwilling:alle_sinne_1213 (sinneAn = beide Schalter), Richtwert 8 h, SINN_FRIST_TAGE 7 (Kommentar 'réglable plus tard', im Code Konstante); schichtStunden, stundenDaten. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      164,
@@ -481,7 +481,7 @@
     [
      331,
      424,
-     "planungKonstate (planung_sakra_fehlt rot / planung_funktion_offen orange, b26e24a5c3, nur wer plant, nicht nurLesen); lohnPruefKonstate (regel lohn_pruefung, nur Code+Rolle, NICHT angeschlossen — Lohn — D-LOHN); sinnBauen fängt Fehler; useSinnMelden/sinnAbgleichen senden über assistentAbgleichen. Alle Konstate gehen in die Zwilling-Warteschlange, keine Stufe wird hier gelesen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "planungKonstate (planung_sakra_fehlt rot / planung_funktion_offen orange, b26e24a5c3, nur wer plant, nicht nurLesen); lohnPruefKonstate (regel lohn_pruefung, nur Code+Rolle, NICHT angeschlossen — Lohn — D-LOHN); sinnBauen fängt Fehler; useSinnMelden/sinnAbgleichen senden über assistentAbgleichen. Alle Konstate gehen in die Zwilling-Warteschlange, keine Stufe wird hier gelesen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -531,17 +531,17 @@
    ]
   },
   "src/modules/zwillingZustand/laden.js": {
-   "lignes": 99,
+   "lignes": 122,
    "tranches": [
     [
      1,
-     59,
-     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     73,
+     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     60,
-     99,
-     "ereignisMelden ruft RPC zwilling_ereignis_melden (art, objekt_art, objekt_ref, titel, frist) und liest neu; ausfallMelden ruft RPC zwilling_ausfall_melden (gehashte Schicht, Tag, handelt einsatzleiter); useZwillingZustand liest beim Mount, alle 2 min, bei Sichtbarkeit und bei Broadcast-Signal, setzt das Tor (q2An: nach zwilling_fakten_melden neu lesen) und lädt die Ausfall-Brücke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     74,
+     122,
+     "ereignisMelden ruft RPC zwilling_ereignis_melden (art, objekt_art, objekt_ref, titel, frist) und liest neu; ausfallMelden ruft RPC zwilling_ausfall_melden (gehashte Schicht, Tag, handelt einsatzleiter); useZwillingZustand liest beim Mount, alle 2 min, bei Sichtbarkeit und bei Broadcast-Signal, setzt das Tor (q2An: nach zwilling_fakten_melden neu lesen) und lädt die Ausfall-Brücke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -556,17 +556,17 @@
    ]
   },
   "src/modules/zwillingZustand/n3Emittenten1213.js": {
-   "lignes": 91,
+   "lignes": 96,
    "tranches": [
     [
      1,
      49,
-     "Kopf N3 Emittenten (Schalter n3:q2_reste_1213 aus Schalterkarte): vier Ereignisse für die Abläufe der Migration 20261213661000; projektEreignis (neuer_auftrag, Objekt projekt, gehashte projektKette), baustelleEreignis (baustellenende, gehashter Name), ficheEreignis (aufnahme, person)."
+     "Kopf N3 Emittenten (Schalter n3:q2_reste_1213 aus Schalterkarte): vier Ereignisse für die Abläufe der Migration 20261213661000; projektEreignis (neuer_auftrag, Objekt projekt, gehashte projektKette), baustelleEreignis (baustellenende, gehashter Name), ficheEreignis (aufnahme, person). · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     91,
-     "nachweisEreignisse: je Dossier der Nachweis-Vorschau ein nachweis_ablauf mit frist = gueltigBis, dedupliziert; n3Emittieren ruft ereignisEinmal (RPC zwilling_ereignis_melden), wirft nie; useNachweisEreignisse emittiert beim Rendern der Vorschau. Erkennung client-seitig beim Geste/Schirm, kein Server-Cron für Nachweis-Ablauf."
+     96,
+     "nachweisEreignisse: je Dossier der Nachweis-Vorschau ein nachweis_ablauf mit frist = gueltigBis, dedupliziert; n3Emittieren ruft ereignisEinmal (RPC zwilling_ereignis_melden), wirft nie; useNachweisEreignisse emittiert beim Rendern der Vorschau. Erkennung client-seitig beim Geste/Schirm, kein Server-Cron für Nachweis-Ablauf. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -606,22 +606,22 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 246,
+   "lignes": 265,
    "tranches": [
     [
      1,
      62,
-     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
      124,
-     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      125,
-     246,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
+     265,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -776,7 +776,7 @@
     [
      1,
      124,
-     "Edge-Funktion kartenlink: löst Karten-Kurzlinks eines Schicht-Treffpunkts zu {lat, lon} auf; CORS-Whitelist; Drossel 30/10 min über edge_drossel_zaehlen; JWT und aktives Profil nötig; Grössengrenze 1024 Byte (413); ruft kurzLinkAufloesen. Schreibt nichts, kein Zwilling-Ablauf, keine Stufe."
+     "Edge-Funktion kartenlink: löst Karten-Kurzlinks eines Schicht-Treffpunkts zu {lat, lon} auf; CORS-Whitelist; Drossel 30/10 min über edge_drossel_zaehlen; JWT und aktives Profil nötig; Grössengrenze 1024 Byte (413); ruft kurzLinkAufloesen. Schreibt nichts, kein Zwilling-Ablauf, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -786,7 +786,7 @@
     [
      1,
      112,
-     "Regeln kartenlink (reines JS): MAX_SPRUENGE 5, ZEIT_MS 4000, nur https Start-Hosts maps.app.goo.gl/goo.gl, jeder Sprung nur Google-Hosts; punktAusZielUrl liest !3d/!4d, Query-Parameter oder @lat,lon, consent continue; kurzLinkAufloesen folgt Weiterleitungen manuell ohne Inhalt; anfrageUrlLesen mit Grenze. Kein offener Proxy, keine Schreibung."
+     "Regeln kartenlink (reines JS): MAX_SPRUENGE 5, ZEIT_MS 4000, nur https Start-Hosts maps.app.goo.gl/goo.gl, jeder Sprung nur Google-Hosts; punktAusZielUrl liest !3d/!4d, Query-Parameter oder @lat,lon, consent continue; kurzLinkAufloesen folgt Weiterleitungen manuell ohne Inhalt; anfrageUrlLesen mit Grenze. Kein offener Proxy, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

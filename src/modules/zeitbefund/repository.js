@@ -43,7 +43,7 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { istUngelesen } from "../../lib/monatUngelesen1224.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, namensSchluessel } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
@@ -155,7 +155,7 @@ async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {})
   const monat = monatVon(t);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null; const laufend = heuteIso().slice(0, 7); if (monat > laufend) return null;   // M1.ba-01 (11.11, BLOQUANT TERRAIN « pointer hors ligne ») : un mois FUTUR ne se ferme jamais (abschluss/repository.js Q15 `zukunftFehler`) — rien à lire
   let geschlossen, unlesbar = false, gelesen = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; if (geschlossen) unlesbar = istUngelesen(monat); }
   catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
   if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !(gelesen && monat === laufend && geraetOffline()); if (!geschlossen && !unlesbar) return null;   // M1.ba-01 : le mois EN COURS, appareil HORS LIGNE, dernière valeur connue « pas clos » → la saisie part en file (le Mitarbeiter pointe dans le tunnel) ; mois passé, ou lecture tombée appareil EN LIGNE : H3 inchangé — banc __tests__/ba01-ist-offline-laufender-monat.test.js
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
@@ -833,7 +833,7 @@ const _roh = {
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
     beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro) · audit 10.11 Lohn m2 : les autres Schichten du jour
-    akteur, rolle, clientRequestId = null, erwartetAbrechnung } = {}) {   // REV-ZB-17 : `erwartetAbrechnung` = l'id du décompte que l'écran VOYAIT (null : aucun ; absent : pas de contrôle)
+    akteur, rolle, clientRequestId = null, glocken = true, erwartetAbrechnung } = {}) {   // REV-ZB-17 : `erwartetAbrechnung` = l'id du décompte que l'écran VOYAIT (null : aucun ; absent : pas de contrôle)
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
@@ -935,7 +935,7 @@ const _roh = {
     // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
     // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
     // passé — la trace ne dépend pas du réseau.
-    for (const an of BLICK_ZIELE) {
+    if (glocken) for (const an of BLICK_ZIELE) {
       try {
         await notificationsRepository.sende({
           an, typ: "zeitbefund_abgerechnet", prioritaet: "wichtig",
@@ -949,7 +949,7 @@ const _roh = {
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
-    maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, rolle, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
+    if (glocken) maLohnGlockeSenden(notificationsRepository, async () => { const kk = ortSchluessel(ort); const zelle = kk ? ((await sGet("state:ist", {})) || {})[kk] : null; return abrechnungGlocke({ abrechnungId: eintrag.id, tag, rolle, maId: await istMaIdFuer(ort, person, new Map(), zelle && zelle.maId, !!(zelle && zelle.zugeordnet === true)) }); }); invalidiere();   // `glocken: false` : une cloche pour tout le groupe, chez l'appelant (lohn/stunden1224) · 30.11 : la cloche au Mitarbeiter (Zeit abgerechnet), clé zeitbefund:ma_lohn_glocke_1130, AUS ; tâche de fond (maLohnSicht.js)
     return eintrag;
   },
 
@@ -1028,7 +1028,7 @@ const _roh = {
   // ============================================================
   async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
     grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,
-    akteur, rolle, clientRequestId = null } = {}) {
+    akteur, rolle, clientRequestId = null, glocken = true } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
@@ -1142,7 +1142,7 @@ const _roh = {
     // La cloche vers les trois regards — un Nachtrag change un mois que le
     // Steuerberater a peut-être déjà reçu : personne ne doit l'apprendre par
     // le fichier. Best-effort (Doctrine B) : la trace est déjà passée.
-    for (const an of BLICK_ZIELE) {
+    if (glocken) for (const an of BLICK_ZIELE) {
       try {
         await notificationsRepository.sende({
           an, typ: "zeitbefund_nachtrag", prioritaet: "wichtig",

@@ -42,16 +42,16 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     import("../../kraftstoff/repository.js"), import("../fuhrparkAbzug.js"), import("../../dateien/lohnexport.js"), import("../repository.js"), import("../azkAuszahlungMonat.js"), import("../monatSchritte1223.js"), import("../lohnGeteilt1223.js"), import("../../../lib/inSchritten1223.js"), import("../../zeitbefund/leser.js"), import("../../../lib/format.js")]);
   const oder = (p) => Promise.resolve().then(p).catch((e) => { console.warn("[lohn-kette]", String((e && e.message) || e).slice(0, 160)); return null; });
   const M = rezept.LOHN_MONAT_LAGER;
-  const [{ weeks, sd }, konfigRoh, ist, antraege, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, verwaltung, sonstigeU, kraftstoffAlle, fuhrpark, exporte, freigaben, klaerRoh, lnState, abrechnungen, konditionen] = await Promise.all([
+  const [{ weeks, sd }, konfigRoh, ist, antraege, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, verwaltung, sonstigeU, kraftstoffAlle, fuhrpark, exporte, freigaben, klaerRoh, lnState, abrechnungen, konditionen, auszahlungen] = await Promise.all([
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
-    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen())]);
-  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []) });
+    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen()), import("../auszahlung1224.js").then((x) => x.auszahlungenLesen())]);
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []), auszahlungen, freigaben: leseFehlerFuer("state:lohnfreigabe") ? null : freigaben });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
   const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
   const D = { darf: true, jePerson: !!siehtLohnJePerson(profil), monat: m, sd, abschluss, antraege: antr, freigaben: freigaben && !leseFehlerFuer("state:lohnfreigabe") ? freigaben : null,
-    exporte: exporte && !leseFehlerFuer("state:lohnexporte") ? exporte : null, abrechnungen: sicher("state:lohn", abrechnungen || []), konditionen: konditionen || null,
+    exporte: exporte && !leseFehlerFuer("state:lohnexporte") ? exporte : null, abrechnungen: sicher("state:lohn", abrechnungen || []), konditionen: konditionen || null, ...(auszahlungen !== undefined ? { auszahlungen } : {}),
     klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
     vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
     kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen"), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
@@ -107,5 +107,9 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
+  // les Schichten avec d'autres heures que le plan, de tous les mois : calculées seulement si la feuille les demande (stunden1224). Un magasin pas lu est déjà sorti plus haut (RECHNEN) : ici, absent veut dire « encore aucun décompte »
+  const magazine = { anwesen: anwesen ?? null, ist, durchfuehrung, antraege, conf: conf2, zusatz: zeitbefunde || {} };
+  D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };
+  D.ungesehen = async (rolle) => { const { ungeseheneGruppen } = await import("../stunden1224/faelle.js"); return inRuhe(ungeseheneGruppen({ weeks, magazine, rolle })); };
   return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
 }

@@ -14,7 +14,7 @@
 import { zahlenOhneNull, leerSatz, nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { Component, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
+import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import BefundImBlock from "./BefundImBlock.jsx"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -94,7 +94,7 @@ function Ansicht({ b: bRoh, anker }) {
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt(b.ueber)}</span>
-          <h3 className="zvh-titel">{tt(b.titel)}</h3>
+          <h3 className="zvh-titel">{tt(/\d/.test(b.titel || "") ? b.titel : leerSatz(b.titel))}</h3>
           {b.sub ? <p className="zvh-sub">{tt(b.sub)}</p> : null}
         </div>
         <Aktion a={b.aktion} />
@@ -113,7 +113,7 @@ const FEHLER = Object.freeze({ fehler: true });
 function Rechner({ rechne, daten, anker, ueber }) {
   const b = useMemo(() => { try { return rechne(daten || {}); } catch { return FEHLER; } }, [rechne, daten]);
   if (b === FEHLER) return <Ruhig anker={anker} ueber={ueber} text="Der Abgleich ist gerade nicht verfügbar." sub="Der Schirm arbeitet wie gewohnt weiter." fehler />;
-  const karte = <Ansicht b={b ? { ueber, ...b } : null} anker={anker} />; return b && b.unten ? <>{karte}<GanzUnten anker={`${anker}.info`} titel={ueber} satz={b.unten.titel || b.unten.ruhigText}><Ansicht b={{ ueber, ...b.unten, kurz1215: null, frei: true }} anker={`${anker}.alles`} /></GanzUnten></> : karte;   // ressourcen:info_1223 : la version riche tout en bas, fermée
+  const karte = <Ansicht b={b ? { ueber, ...b } : null} anker={anker} />; return <BefundImBlock b={b} anker={anker} ueber={ueber} Ansicht={Ansicht} heute={b && b.unten ? <>{karte}<GanzUnten anker={`${anker}.info`} titel={ueber} satz={b.unten.titel || b.unten.ruhigText}><Ansicht b={{ ueber, ...b.unten, kurz1215: null, frei: true }} anker={`${anker}.alles`} /></GanzUnten></> : karte} />;   // seite:ein_block_1224 (AUS : `heute`) ; ressourcen:info_1223 : la version riche tout en bas, fermée
 }
 
 /**

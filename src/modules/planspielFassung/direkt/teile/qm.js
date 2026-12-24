@@ -8,6 +8,6 @@ export const teil = {
     const f = K.FILES.qm || {}; if (!Array.isArray(f.faelle)) return { QM: { ng: f.grund || 'nicht gelesen' } }
     const [{ qmLeitwerk }, SG] = await Promise.all([import('../../../audit/qmLeitwerk.js'), import('../../../../lib/storage.js')])
     let reg; try { const r = await SG.sGetStand(KEY, null); reg = r.gefallen ? null : Array.isArray(r.wert) ? r.wert : r.wert == null ? [] : null } catch { reg = null }
-    return { QM: qmLeitwerk(f.faelle, { heute: K.heute, abweichungen: reg }) }
+    return { QM: qmLeitwerk(f.faelle, { heute: K.heute, abweichungen: reg, profil: K.wer ?? K.profil }) }
   },
 }

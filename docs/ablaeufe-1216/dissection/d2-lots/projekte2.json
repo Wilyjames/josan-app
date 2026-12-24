@@ -167,7 +167,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1773 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },
@@ -242,12 +242,12 @@
    ]
   },
   "src/modules/projekte/projektPremiumKarten.jsx": {
-   "lignes": 146,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     146,
-     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     150,
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 23.12 : planFehlt (planWochenFehlen), les heures disent « nicht gelesen » quand une semaine du plan n'est pas lue ; lecture seule."
     ]
    ]
   },
@@ -417,12 +417,12 @@
    ]
   },
   "src/modules/projekte/vertragsdaten.js": {
-   "lignes": 101,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     101,
-     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97)."
+     102,
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu en entier le 24.12 : après l'écriture acceptée, pontEnde dit la fin de « Projekt aufsetzen » avec l'id du projet seulement (clé éteinte : rien)."
     ]
    ]
   }
@@ -2408,7 +2408,7 @@
    "ereignis": {
     "art": "db",
     "was": "grappe de Baustelle (plan) sans Akte",
-    "erkannt": "src/lib/dokument/planFolger.js:581 (HF14, dokument:akte_mit_checkliste : l'Akte naît avec la Checkliste)",
+    "erkannt": "src/lib/dokument/planFolger.js:585 (HF14, dokument:akte_mit_checkliste : l'Akte naît avec la Checkliste)",
     "brancher": ""
    },
    "signal_aus": "Verlauf akten_register_gesetzt (src/modules/projekte/repository.js:268)",
@@ -3093,7 +3093,7 @@
    "ereignis": {
     "art": "db",
     "was": "grappe de Baustelle sans Akte",
-    "erkannt": "src/lib/dokument/planFolger.js:581 (sous dokument:akte_mit_checkliste)",
+    "erkannt": "src/lib/dokument/planFolger.js:585 (sous dokument:akte_mit_checkliste)",
     "brancher": ""
    },
    "schritte": [
@@ -3301,7 +3301,7 @@
   "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:156-162, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
   "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau.",
   "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1.",
-  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1773).",
+  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1774).",
   "Plafond argent : les gestes Nachtrag entscheiden, Machbarkeit annehmen, Preiskatalog, Zahlung, Nachtrag ändern touchent l'argent — si leurs lignes tombent dans le domaine geld, plafond 3 (20261214120200_autopilot_autonomie.sql:117-124) ; aujourd'hui ils tombent dans « projekte » par l'ancre ^nachtrag (:66-73), plafond 4 : à trancher."
  ]
 }

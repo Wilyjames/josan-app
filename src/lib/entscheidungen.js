@@ -91,10 +91,10 @@ import { DAYS, berlinTag } from "./dates.js";
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
 // la file reste celle d'avant.
-import { rechtOderStandard } from "./rechteSpeicher.js"; import { AELTER_STAND } from "../modules/ln/rechnungWochen1223.js";
+import { rechtOderStandard } from "./rechteSpeicher.js"; import { pflegt } from "./regelPflege.js"; import { AELTER_STAND } from "../modules/ln/rechnungWochen1223.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { weltZumMelden } from "./offeneWoche1224.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 /** C2-ROLLEN16 (23.12.2026) : une règle `werKann` ne va qu'aux profils qui portent un de ces droits, donc à qui peut agir. AUS : la file d'hier. */
 export const WER_KANN_SCHALTER = "fix:aufgabe_wer_kann_1223";
@@ -1389,7 +1389,7 @@ function entscheidungenMitZustand(profil, welt, nurRechtEin) {
     ZUSTAND_GESEHEN.add(welt);
     const memo = new Map();
     const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
-    try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
+    try { const zm = weltZumMelden(welt); zustandBeobachten(messungAus(entscheidungen(zm), zm, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
   }
   if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
   return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
@@ -1410,8 +1410,9 @@ function verteilt(p, alle, nurRechtEin) {
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
   const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
-  if (kat) return entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat);
-  return alle
+  const meine = alle.filter((e) => pflegt(e, p, empfangsProfile(p).slice(1)));   // MA-2 23.12 : wer die Sache nicht pflegen kann, bekommt sie nicht (regelPflege.js)
+  if (kat) return entscheidungenNachKatalog(p, meine, erreichbar, nurRechtEin, kat);
+  return meine
     .map((e) => {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
@@ -1745,8 +1746,8 @@ export const C2_REGELN = Object.freeze([
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
-    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
-    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch RE-Haken. Gibt es die Rechnung in Lexoffice schon, trag ihre Nummer am Kasten ein." }),
+    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder das Häkchen „RE“ (Rechnung).",
+    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch das Häkchen „RE“ (Rechnung). Gibt es die Rechnung in Lexoffice schon, trag ihre Nummer am Kasten ein." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu
@@ -1860,3 +1861,8 @@ export function schirmUnterwegs(profil, view, welt) {
 }
 /** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
 export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));
+/** S2-HANDELN (23.12) — comme schirmUnterwegs, pour toute la file du profil : ce que ce navigateur a mesuré manque-t-il encore à la file du serveur ? */
+export function fileUnterwegs(profil, welt) {
+  if (!zustandAn() || !q2An() || !istProfil(text(profil))) return false;
+  try { return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && !e.nichtGemessen).map((e) => e.id)); } catch { return false; }
+}

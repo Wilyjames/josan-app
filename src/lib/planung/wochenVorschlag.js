@@ -28,8 +28,8 @@
 // ============================================================
 import { amStueck, PAUSE } from "./inRuhe.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
-import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
-import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
+import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js"; import { sichereGruende } from "../../modules/verwaltung/medizinUrteil.js";
+import { ruheFuerAnfrage } from "../assistent/ruheAnfrage.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
 import { maByName, netMinutes } from "../lohn.js"; import { schalterAn } from "../schalterKarte.js"; import { ARBZG_STRENG } from "../arbzgSchreiben.js";
@@ -174,8 +174,8 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
       // se lit dans `fakten.schein`, il n'écarte plus. On ne PROPOSE pas qui n'a
       // ni titre ni cette fonction ; il reste dans la liste de l'écran.
       // Règle du Chef (18.12., une seule partout le 23.12.) : proposé sauf si l'app, avec ses réglages, le dit gesperrt (la porte l'a déjà
-      // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, le brouillon d'hier.
-      if (!jeNachRegler && (fremd.has(name))) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null && !jeNachRegler) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
+      // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, seul qui n'a ni titre ni fonction reste dehors.
+      if (!jeNachRegler && fremd.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null && !jeNachRegler) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
         ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;
@@ -239,7 +239,7 @@ export const ZU_TUN = Object.freeze({ OFFEN: "offen", TUER: "tuer" });
 export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = (x) => x } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   const punkte = offenePosten(week).map((p) => ({ art: ZU_TUN.OFFEN, ...p }));
-  const tuerGemessen = !!tuerKontext;
+  const tuerGemessen = !!tuerKontext; let ungeprueft = 0;   // 24.12 : sans réponse sur les Pflichtnachweise, ce n'est ni un conflit ni rien : compté à part
   if (tuerGemessen) {
     for (let d = 0; d < 7; d++) {
       const dd = dayDate(week.monday, d);
@@ -251,16 +251,17 @@ export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = 
           if (!name) return;
           const ma = personDerZelle(stammdaten, z).ma;
           const u = darfEingeplantWerden(ma, { datum: dd, funktion: clean(z.funktion), name, zweitfunktion: clean(z.zweitfunktion) || "" }, tuerKontext);
-          if (u && u.erlaubt === false) {
+          const g = u && u.erlaubt === false ? sichereGruende(u.gruende) : []; if (u && u.erlaubt === false && g.length < (u.gruende || []).length) ungeprueft += 1;
+          if (u && u.erlaubt === false && (g.length || !(u.gruende || []).length)) {
             punkte.push({ art: ZU_TUN.TUER, bi, pi, d, datum: isoDay(dd), name, funktion: clean(z.funktion),
-              baustelle: clean((b.titles && b.titles[d]) || ""), grund: sperrText(u.gruende, t), gruende: u.gruende });
+              baustelle: clean((b.titles && b.titles[d]) || ""), grund: sperrText(g, t), gruende: g });
           }
         });
       });
     }
   }
   punkte.sort((a, b) => (a.d - b.d) || (a.bi - b.bi) || (a.pi - b.pi));
-  return { gemessen: true, punkte, tuerGemessen,
+  return { gemessen: true, punkte, tuerGemessen, ...(ungeprueft ? { ungeprueft } : {}),
     zahl: { offen: punkte.filter((x) => x.art === ZU_TUN.OFFEN).length, tuer: punkte.filter((x) => x.art === ZU_TUN.TUER).length } };
 }
 

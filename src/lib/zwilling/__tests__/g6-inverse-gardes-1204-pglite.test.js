@@ -85,6 +85,9 @@ const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7, ..
 //      moins — chacune née d'une migration de SANS_AUCH, avec le corps de sa naissance à l'octet (les redéfinitions plus tardives,
 //      toutes dans SANS_AUCH, sont défaites) et ses attributs d'avant (résultat, config, definer, volatilité).
 //  ① et ④ sont exigés dans les DEUX mondes.
+// P1 (24.12) : la chaîne entière à rebours (②, V) se joue sur le monde tel qu'il était à la dernière migration nommée dans SANS_AUCH : les 169 venues après
+// (22 et 23.12) ont chacune leur fichier de retour, mais ne sont pas de cette chaîne. ① et ④ jugent toujours le monde ENTIER d'aujourd'hui.
+const BIS_V = () => SANS_AUCH.at(-1);
 const BIS_H = () => `${datei([...POSE_REEL].sort().at(-1))}.sql`;
 // F55 (C2-F55-RESTE, 19.12) : zwilling_chat_ereignis_an() née par 20261219503600 (dans SANS_AUCH). I149c : depuis I35 (aa05938a83), son inverse la RETIRE (« l'inverse ne laisse rien ») → elle sort de BLEIBEN ; une restée de plus serait rouge.
 const BLEIBEN = ["zwilling_alle_sinne_an()", "zwilling_alle_sinne_tx()", "zwilling_eine_hand_garde()", "zwilling_eine_hand_lesen()",
@@ -163,11 +166,11 @@ beforeAll(async () => {
   W.H.sans = await funktionen(w); await w.close();
   W.H.db = await weltAufbauen({ bis: BIS_H() });
   // V (N1, N3) : le monde entier ; SANS = sans les 34 ni SANS_AUCH
-  w = await weltAufbauen({ ohne: [...ohnePose, ...SANS_AUCH] });
+  w = await weltAufbauen({ ohne: [...ohnePose, ...SANS_AUCH], bis: BIS_V() });
   W.V.sans = await funktionen(w); await w.close();
-  W.V.db = await weltAufbauen();
+  W.V.db = await weltAufbauen(); W.V.kette = await weltAufbauen({ bis: BIS_V() });
 }, 3_600_000);
-afterAll(async () => { await W.H.db?.close(); await W.V.db?.close(); });
+afterAll(async () => { await W.H.db?.close(); await W.V.db?.close(); await W.V.kette?.close(); });
 
 describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés contre l'effacement des lignes de l'intégration 6", () => {
   for (const welt of ["H", "V"]) {
@@ -198,7 +201,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
   }, 1_800_000);
 
   it("② [V, N1 + N3] monde entier : SANS_AUCH⁻¹ puis la chaîne à rebours passent ; SANS à l'octet, sauf netz_verteilung_an (jugée à part) et BLEIBEN (nommées, corps de naissance) ; ③ le re-aller rend chaque fonction à l'octet", async () => {
-    const { db, sans } = W.V;
+    const { kette: db, sans } = W.V;
     const vorher = await funktionen(db);
     await db.exec("begin");
     try {

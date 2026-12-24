@@ -120,7 +120,7 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
   const bisMin = f.fristMin ?? null, ohne = f.ohneOption, tag = (/^\d\d\.\d\d\.\d{4}/.exec(txt(f.frist)) || [])[0];   // le jour est déjà dit par l'échéance : pas une seconde fois dans le titre
   const vorbei = bisMin != null && bisMin <= jetzt, sch = schichtenVon(f, { min: jetzt, minuteVon }), k = klar(f, sch, { min: jetzt, heute }), alt = fkt(f.titel);
   return { id: txt(f.id), tag: sch.length ? tagKurz(sch[0].tag) : `${vorbei && tagKurz(f.fristIso) ? "seit " : ""}${tagKurz(f.fristIso)}`, sucht: f.sucht === true, sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), antworten: antwortenVon(f, sch, heute), mittel: mittelVon(f), verlust: heute ? verlustVon(f.stunden, zeitraumVon(f, { minuteVon }, heute)) : "", gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
-    stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : liegtBei && liegtBei.offen ? ` (${VERTRETUNG[txt(liegtBei.offen)] || txt(liegtBei.offen)})` : ""}`, profilKurz: PROFIL_NAME[wer] || NICHT, meine: !!profil && wer === profil, person: txt(f.person), folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
+    stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : liegtBei && liegtBei.offen ? ` (${VERTRETUNG[txt(liegtBei.offen)] || txt(liegtBei.offen)})` : ""}`, profilKurz: PROFIL_NAME[wer] || NICHT, meine: !!profil && wer === profil, person: txt(f.person), personId: txt(f.personId), folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
     // l'ordre commun à l'app, au Planspiel et à Josan : direkt/wegeFolge.js
     wege: ohneTausch(wege.sort((a, b) => a.huerde - b.huerde || (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr)), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
@@ -150,6 +150,12 @@ export function entschieden(E, { zeit = (x) => x } = {}) {
       schritte: txt(w.schritte), stand: zu ? `zurückgenommen${zu.um ? `, ${zeit(zu.um)}` : ""}` : txt(w.stand), zurueck: !!zu, noch: L(w.offen).length ? L(w.offen).map(txt).join("; ") : typeof w.offen === "string" ? txt(w.offen) : "",
       ausgang: txt(w.wirkung) || "noch nicht gemessen" };
   });
+}
+/** Les cas déjà décidés après la lecture qui les montre encore : Fall-Id → l'heure (ms). Une décision reprise ne compte plus. Le journal ne garde aucun nom (geste/vertrag.js#wegFuerVerlauf) : le titre se compare sans le nom. PUR. */
+export function ebenEntschieden(offen, gemacht, gelesen) {
+  const M = new Map(), neu = L(gemacht).filter((w) => gelesen != null && w.ms > gelesen); if (!neu.length) return M;
+  for (const e of L(offen)) { const t = `${e.person ? e.titel.split(e.person).join("die Person") : e.titel}: `, w = neu.filter((x) => x.titel.startsWith(t)).sort((a, b) => b.ms - a.ms)[0]; if (w && !w.zurueck) M.set(e.id, w.ms); }
+  return M;
 }
 /** Ce qui manque à « Entschieden », groupé par sa raison : une liste vide n'est pas « rien décidé » si elle n'est pas lue en entier. PUR. */
 export function lueckenVon(E) {

@@ -28,7 +28,7 @@ import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
-import { lnStandVon } from "./lnZahlen1223.js";
+import { lnStandVon } from "./lnZahlen1223.js"; import { durchBoxAkzeptiert, offeneNotierteTage } from "./abgelehnteTage.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
@@ -199,7 +199,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
       const nachweisPflichtig = !istStorniert(D.status);   // A3-lib-09 : « storniert » plié (décision M4 …b7a2 / chef-39 …rblh) ; règle m-L1 inchangée
       out.push({
-        bi, d, key,
+        bi, d, key, sid: sidFuer(D.sid, week.tag, bi, d),   // seite:ein_block_1224 : la même Schicht dans la liste commune
         title: (b.titles && b.titles[d]) || fallback,
         kunde: D.kunde || "", anr: D.anr || "", uhrzeit: D.uhrzeit || "",
         dd: dayDate(week.monday, d),
@@ -424,6 +424,10 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
+  // 24.12.2026 — la box acceptée SANS ses jours refusés : seuls ces jours décident encore (les autres sont acceptés).
+  const tagRec = (d) => lnRecMitInhalt(lnState[lnKey(week.tag, bi, d)]) || (deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || {}).rec || null;
+  const rest = offeneNotierteTage(boxRec, zaehlendTage.map((d) => ({ d, rec: tagRec(d), planX: isX((b.days[d] || {}).ln) })));
+  if (rest.length) { const da = neuesteZuerst(rest.map((t) => t.rec).filter(Boolean)), wartet = da.find((r) => mapStatus(r) === "eingereicht"); return { lnStatus: wartet ? "eingereicht" : "abgelehnt", boxRec, quelle: (wartet || da[0] || {}).quelle || "sakra" }; }
   const nurKreuz = alleGecoched && lnPlanxZuPruefenAn() && !recs.some((r) => r && LN_AKZEPTIERT_ST.includes(r.st));   // L3 v2 : AN → des croix sans pièce acceptée ne valent pas acceptation
   if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz) || (zaehlendTage.length > 0 && zaehlendTage.every((d) => LN_AKZEPTIERT_ST.includes((lnState[lnKey(week.tag, bi, d)] || {}).st)))))   // A2 1223 : chaque jour a son LN accepté → la box aussi, même sans croix au plan
     return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
@@ -513,7 +517,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
         uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
         statusLabel: statusWirkung(D.status).label || D.status || "",
         zaehlt: !!dz, planX: isX(D.ln), reFlag: isX(D.re),
-        lnStatus: lnStatusListe(rec, isX(D.ln)),
+        lnStatus: durchBoxAkzeptiert(boxRec, d, rec) ? "akzeptiert" : lnStatusListe(rec, isX(D.ln)),
         title: (b.titles && b.titles[d]) || fallback,
       };
     });

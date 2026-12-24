@@ -26,7 +26,7 @@ export function stempelNachziehen(x, woche, w, jetzt = new Date().toISOString())
   const neu = tagVon(woche, w), alt = tagVon(x, w); if (!neu || !alt || txt(neu.sid) !== txt(alt.sid)) return false;
   const frisch = neu.stand && txt(neu.stand.am) > txt((alt.stand || {}).am);
   // la réponse n'apporte pas d'heure neuve (elle s'est perdue, la semaine a été relue) : la case vient pourtant de changer. `stand` ne part jamais d'ici : l'écriture le recalcule contre la semaine du serveur (planStand.js)
-  alt.stand = frisch ? JSON.parse(JSON.stringify(neu.stand)) : { am: jetzt, von: null }; return true;
+  alt.stand = frisch ? JSON.parse(JSON.stringify(neu.stand)) : txt((alt.stand || {}).am) > jetzt ? alt.stand : { am: jetzt, von: null }; return true;   // une heure plus récente sur l'appareil reste
 }
 /** La chaîne a écrit le plan : la semaine ouverte dans l'app reprend SEULEMENT cette case ; on attend qu'elle montre `name` (le pas suivant, Plan senden, la lit). */
 export async function wocheNachziehen(p, f, w, r, name) {

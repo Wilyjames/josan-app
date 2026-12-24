@@ -17,8 +17,9 @@ const FRISCH_MS = 60 * 1000;
 const profil = () => { const i = ich(); return i ? i.drole : null; };
 /** Wer den Lohn-Bereich hat, aber keine Beträge je Person sieht, bekommt keine Lohn-Aufträge : er könnte nur blind Ja sagen. */
 export const darfLohn = () => darfLohnKette(profil()) && siehtLohnJePerson(profil());
-/** Die Rolle der Person, die gerade handelt ; sonst die im Auftrag genannte. */
-export const rolleJetzt = (e, ctx) => (ctx && ctx.mensch === true && profil()) || (e && (e.rolle || e.drole)) || null;
+/** Die Rolle der Sitzung, die gerade schreibt ; sonst die im Auftrag genannte. `ctx.person` (24.12) : das Ja kam aus einer anderen, geschlossenen Sitzung ;
+ *  geschrieben wird mit DIESER Sitzung und ihrem Recht, die Spur nennt weiter die Person des Ja (wer.js). Ohne das : « Rolle fehlt », und das Ja war verloren. */
+export const rolleJetzt = (e, ctx) => (ctx && (ctx.mensch === true || ctx.person) && profil()) || (e && (e.rolle || e.drole)) || null;
 
 const LADEN = async () => {
   const [l, k, v] = await Promise.all([import("../../../modules/lohn/kette1223/lesen.js"), import("../../../modules/lohn/kette1223/kette.js"), import("../../../modules/lohn/kette1223/vorbereiten.js")]);
@@ -86,8 +87,8 @@ let fehlerText = "";
 /** Was die Tür des Lohns zuletzt gesagt hat, als sie ablehnte (ein Mal zu lesen) ; ausfuehren.js behält nur « fehler ». */
 export const lohnFehlerNehmen = () => { const t = fehlerText; fehlerText = ""; return t; };
 const mitGrund = (f) => async (...a) => { fehlerText = ""; try { return await f(...a); } catch (e) { fehlerText = String((e && e.message) || "").slice(0, 300); console.warn("[lohn-auftrag]", fehlerText); throw e; } };
-/** Was jeder dieser Schritte zusätzlich bekommt. */
-export const mitMonat = (was, geste) => ({ ...geste, ausfuehren: mitGrund(geste.ausfuehren), worauf: zeigen(was), vorJa: vorJa(was) });
+/** Was jeder dieser Schritte zusätzlich bekommt. `darf` : ohne Lohn-Recht (oder bevor die Sitzung ihr Profil hat) wird nicht reserviert, das Ja wartet. */
+export const mitMonat = (was, geste) => ({ ...geste, darf: darfLohn, ausfuehren: mitGrund(geste.ausfuehren), worauf: zeigen(was), vorJa: vorJa(was) });
 
 /** Alle, die jetzt bereit sind, in einem Zug : dieselbe Tür wie der Knopf « Alle prüfbaren freigeben », mit denselben Sperren. */
 export async function sammelFreigeben(e, ctx, akteur) {

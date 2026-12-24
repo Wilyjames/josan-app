@@ -38,9 +38,9 @@ import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrech
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
-import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js"; import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from "./profilWarten.js";   // MA-TELEFON 23.12 : sans réseau, les deux attendent
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js"; import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from "./profilWarten.js"; import { lange } from "./langeListe.jsx";   // MA-TELEFON 23.12 : sans réseau, les deux attendent
 import { notificationsRepository } from "../notifications/repository.js";
-import { useFuhrpark } from "../fuhrpark/hooks.js";
+import { useFuhrpark } from "../fuhrpark/hooks.js"; import { wagenDerFahrt } from "../fahrgemeinschaft/wagenDerFahrt1223.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { MeineProtokolle } from "../fuhrpark/protokollAnsicht.jsx";   // HF 18.11 (AN fuhrpark:fahrzeug_akte) : mes protocoles en lecture, la cloche ouvre la pièce
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
@@ -439,7 +439,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const fgKomme = async (f) => {
     if (nurLesen) return sperrHinweis();
-    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
+    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }   // REV 1111 : double tap = un envoi
     catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
   };
   const fgZurueck = async (f) => {
@@ -457,7 +457,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a.ok) return;
-    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }
     catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
 
@@ -518,7 +518,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+            <small>{l.ts ? tt("Vom Büro bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className="mx-mini" data-anker="ma-lohn-nachfragen" onClick={() => onTeam("lohn")}>{tt("Nachfragen")}</button> : null}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
@@ -530,13 +530,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const dokBlock = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
     <div id="pf-dok" data-anker="mitarbeiter-meine-dokumente">
       <div className="mx-mat"><span className="mx-tx"><b>{tt("Meine Dokumente")}</b><small>{tt("von der Verwaltung hinterlegt")}</small></span></div>
-      {meineDok.map((d) => <div className="mx-mat" key={d.id}>
+      {lange(meineDok.map((d) => <div className="mx-mat" key={d.id}>
         <span className="mx-tx">
           <b>{d.name}</b>
           <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}
         </span>
         {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
-      </div>)}
+      </div>))}
     </div>) : !viewAs && meineDok === DOK_UNLESBAR ? <div className="mx-none" data-wert="unlesbar">{tt("Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.")}</div> : null;
   const sDaten = (
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
@@ -579,7 +579,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
           </span>
         </div>)}
-        {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? meineQ.map((q) => {
+        {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? lange(meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
           const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : (p57aAn() ? ttSatz(`noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`) : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`)]   /*  P57 A ⑤ : la phrase ENTIÈRE passe par ttSatz  */ : ["g", "gültig"];
           const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
@@ -594,7 +594,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
-        }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
+        })) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
         <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Bezeichnung (z. B. Sehtest G25)")}
@@ -847,10 +847,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
           const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f, { eintraege: planEintraegeAm(data && data.weeks, f.datum), nur: { maId: me.id, name: nm } }).length > 0;   // P009-01 : une liste vide n'est pas un changement
-          const empfangen = !!(f.empfangen || {})[me.id || clean(nm)];
+          const empfangen = !!(f.empfangen || {})[me.id || clean(nm)], wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau
           const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
             : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
-            : binFahrer ? ["g", tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
+            : zuFz ? ["r", tt("Fahrzeug gesperrt")] : binFahrer ? ["g", tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
           const tp = f.treffpunkt ? treffpunktTeile(f.treffpunkt) : null;
           // n°481 / EXT-02, comme l'ancien panneau : qui a sauté (le motif des AUTRES jamais), le sien à part.
           const abgesprungen = [
@@ -864,6 +864,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>
             <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
               (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
+            {zuFz && <small data-anker="ma-profil-fg-gesperrt">{`⚠ ${zuFz.kennzeichen ? `${zuFz.kennzeichen}: ` : ""}${tt(zuFz.kurz)}. ${tt("So kann die Fahrt nicht stattfinden.")}`}</small>}
             {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>}
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
             {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}

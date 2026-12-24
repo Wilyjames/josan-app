@@ -207,7 +207,7 @@
 #komm-maquette.teamapp .km-kopfknopf>svg{transition:transform var(--km-kopf-zeit)}
 #komm-maquette.teamapp .km-kopfknopf[aria-expanded="true"]>svg{transform:rotate(180deg)}
 #komm-maquette.teamapp .km-kopfzahl{min-width:var(--sp-4);height:var(--sp-4);padding:0 var(--sp-1);border-radius:var(--sp-4);box-sizing:border-box;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xxs);font-weight:var(--fw-stark);line-height:var(--sp-4);text-align:center}
-#komm-maquette.teamapp .km-kopfzahl.urg{background:var(--crit)}
+#komm-maquette.teamapp .km-kopfzahl.urg{background:var(--crit)}#komm-maquette.teamapp .km-kopfpunkt{flex:none;width:var(--sp-2);height:var(--sp-2);border-radius:var(--sp-2);background:var(--badge)}#komm-maquette.teamapp .km-kopfpunkt.urg{background:var(--crit)}
 #komm-maquette.teamapp{--km-kopf-zeit:.18s}
 @media (prefers-reduced-motion:no-preference){
   #komm-maquette.teamapp .app[data-kopf="auf"] :is(#rail,.km-kopf>*,#clist>.arch){animation:km-kopf-ein var(--km-kopf-zeit) ease-out}
@@ -1817,7 +1817,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* Fil ouvert à ≤ 430 px (faute 8j8c D) : le titre ne gardait que 142 px (112 à 360) ; la pastille de non-lus du chevron, déjà sur
    l'onglet Chats, sort de l'en-tête du fil et le chevron redevient un rond de 40 px. */
 @media (max-width:430px){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .km-kopfzahl{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chead :is(.km-kopfzahl,.km-kopfpunkt){display:none}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{width:40px;padding:0}
 }
 
@@ -1970,3 +1970,5 @@ body:has(#komm-maquette #form.comp) .toasts{bottom:calc(112px + env(safe-area-in
 /* 23.12 · CSS-BUERO : « Dringend » en sombre, bordeaux sur bleu nuit ne se lisait pas (1,54 et 1,37). */
 [data-theme=dark] #komm-maquette.teamapp :is(.km-anf-dringend,.km-anf-band.dringend b){color:color-mix(in srgb,var(--tm-bordeaux) 35%,white)}
 [data-theme=dark] #komm-maquette.teamapp .km-anf-dringend{background:color-mix(in srgb,var(--tm-bordeaux) 45%,transparent)}
+/* 24.12. : le Team remplit l'écran. Le bouton « Im Digitalen Zwilling zeigen », posé dessous, faisait glisser toute la page et cachait l'en-tête du chat. */
+body:has(#komm-maquette.teamapp) :has(>[data-anker="planspiel.modul-link"]){display:none}

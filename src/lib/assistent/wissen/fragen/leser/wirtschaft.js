@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : WIRTSCHAFT (wi-f1 … wi-f7). Die Zahlen sind die der Bildschirme: wirtschaftModell1222.js (Kosten, Erlös, Ergebnis je Baustelle),
+// JOSAN · Fragen des Katalogs : WIRTSCHAFT (wi-f1 … wi-f8). Die Zahlen sind die der Bildschirme: wirtschaftModell1222.js (Kosten, Erlös, Ergebnis je Baustelle),
 // statistik/logic.js (Zuordnung, Kosten je Kategorie), anomalien.js (was aus der Reihe fällt), smart/bilanzWoche.js. Arbeitskosten: nur in der Summe einer Baustelle.
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-function verborgen(x) { const b = x.q.wirtschaftBild; return b.verborgen ? nichtGelesen("Marge", b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB) : null; }
+function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -52,6 +52,10 @@ function margeListe(x, alle) {
   const da = alle.filter((k) => k.ergebnis != null && !k.erloesFehlt).sort((a, b) => a.ergebnis - b.ergebnis), offen = alle.length - da.length;
   const minus = da.filter((k) => k.ergebnis < 0).length;
   if (!da.length) return satz(alle.length ? "Für keine Baustelle lässt sich die Marge schon sagen." : "Es gibt noch keine Baustelle mit Kosten oder Erlös.", alle.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: "Oft fehlt die hinterlegte Summe der Arbeitskosten." });
+  if ((x.f.viel || x.f.wenig) && /marge|gewinn|ergebnis|verdien|bringt/i.test(txt(x.f.roh))) {   // « höchste Marge » : en pour cent, « am meisten Gewinn » : en euros
+    const proz = /marge/i.test(x.f.roh) && da.every((k) => k.status && k.status.marge != null), wert = (k) => (proz ? k.status.marge : k.ergebnis), l = [...da].sort((a, b) => (x.f.wenig ? wert(a) - wert(b) : wert(b) - wert(a)));
+    return satz(`${proz ? (x.f.wenig ? "Die niedrigste Marge" : "Die höchste Marge") : x.f.wenig ? "Am wenigsten" : "Am meisten"}: ${margeKopf(l[0])}`, l.slice(1).map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben, sie zählen nicht mit.` : ""}`.trim() });
+  }
   return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus` : "Keine Baustelle macht Minus"}, bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
     da.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben.` : ""} Nenne eine Baustelle oder A-Nummer für die Einzelheiten.`.trim() });
 }
@@ -69,6 +73,14 @@ function monatKosten(x, mk, eins) {
 const summe = (m) => runden([...m.values()].reduce((s, n) => s + n, 0));
 const veraendert = (d) => (d > 0 ? `${euro(d)} mehr` : d < 0 ? `${euro(-d)} weniger` : "gleich viel");
 const OHNE_LOHN = "Löhne sind hier nicht dabei.";
+
+/** Les coûts d'UN mois, par sorte ; « Fahrtkosten » : la part Kraftstoff, et ce que l'app ne compte pas est dit. */
+export function monatsKostenAntwort(x) {
+  const mk = x.f.zeit.monat, wort = monatWort(mk), m = monatKosten(x, mk, allEinsaetze({ weeks: x.weeks })), laeuft = mk >= x.heute.slice(0, 7) ? ` ${wort} ist noch nicht vorbei.` : "";
+  if (/fahrt|reise/i.test(x.f.text)) return satz(m.get("kraftstoff") ? `${wort}: ${euro(m.get("kraftstoff"))} für Kraftstoff.` : `${wort}: Es ist kein Kraftstoff ausgezahlt.`, [], { ziel: KOSTEN, grenze: `Fahrtkosten als eine Zahl führt die App nicht. Die Kosten der Fahrzeuge stehen im Fuhrpark, dieser Betrag ist nur der Kraftstoff.${laeuft}` });
+  if (!m.size) return satz(`Für ${wort} sind keine Kosten erfasst.`, [], { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+  return satz(`${wort}: ${euro(summe(m))} Kosten.`, [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ text: `${kat(k)}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+}
 
 export const WIRTSCHAFT = {
   "wi-f1": {
@@ -177,6 +189,18 @@ export const WIRTSCHAFT = {
       const zeilen = [...weg.map((e) => ({ text: txt(e.text) || "Fall ohne Text", ziel })), ...akten.map((e) => ({ text: `Entscheidung festgehalten: ${txt(e.text) || txt(e.grund)}`, ziel }))];
       return satz(weg.length ? `${wann}: ${zahlWort(weg.length, "Fall ist", "Fälle sind")} von der Lage verschwunden, ${weg.length === 1 ? "den" : "die"} Josan gemeldet hatte.` : `${wann}: Noch kein gemeldeter Fall ist verschwunden.`, zeilen,
         { ziel, grenze: `Ob Josan den Schaden verhindert hat, ist nicht gemessen: Man sieht nur, dass der Fall weg ist. ${keine}` });
+    },
+  },
+  "wi-f8": {   // le total est celui de l'écran Finanzen (gesamt.erloes) ; un mois n'y est pas calculé, donc jamais dit
+    titel: "Umsatz", quelle: "Statistik (Rentabilität): Erlös je Baustelle, Rechnungsausgang", ansicht: "rentab", braucht: ["wirtschaftBild"], gern: ["plan"],
+    leser(x) {
+      const zu = verborgen(x, "Umsatz"); if (zu) return zu;
+      const { alle, meine } = karten(x), G = x.q.wirtschaftBild.gesamt || {}, l = (wasGefragt(x) ? meine : alle).filter((k) => k.erloes && k.erloes.betrag > 0).sort((a, b) => b.erloes.betrag - a.erloes.betrag);
+      const ganz = wasGefragt(x) ? (l.length ? runden(l.reduce((s, k) => s + k.erloes.betrag, 0)) : 0) : G.erloes;
+      if (ganz == null) return nichtGelesen("Umsatz", "Der Rechnungsausgang konnte gerade nicht gelesen werden. Das ist keine Null.", RENTAB);
+      const jahre = x.q.wirtschaftBild.jahre.join(", "), kopf = `${wasGefragt(x) || "Alle Baustellen"}${jahre ? `, ${jahre} zusammen` : ""}: ${ganz ? `${euro(ganz)} Umsatz` : "noch kein Umsatz"}.`;
+      const grenze = "Für einen einzelnen Monat rechne ich den Umsatz nicht. Sieh dafür in den Rechnungsausgang.";
+      return satz(x.f.zeit.genannt ? `Umsatz nur für diesen Zeitraum: nicht berechnet. ${kopf}` : kopf, l.length < 2 && wasGefragt(x) ? [] : l.map((k) => ({ text: `${k.titel}: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB })), { ziel: RENTAB, grenze });
     },
   },
 };

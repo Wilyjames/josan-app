@@ -33,6 +33,10 @@ export const OBEN_NEU = [
   A("stammdaten.planung_nach_vertrag"),                          // Stammdaten : réglage ajouté par clé
 ];
 
+/** A4 24.12 (Chef : « tu me les remets ») : une carte qui porte un GESTE DE TRAVAIL garde sa place d'avant ; seule l'information descend.
+ *  [la carte, le bouton]. Sans son bouton, la carte n'est qu'une information : en bas, comme les autres. */
+export const ARBEIT_OBEN = [["zwilling.fuhrpark", "zwilling.fz-vorschlag"]];   // Fuhrpark : « Vorschlag übernehmen »
+
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
  *  « en colonne » seulement pour un conteneur relevé en `block` (les autres sont déjà flex : seul `order` est posé). */
@@ -57,6 +61,7 @@ export function neuUntenCss() {
   z.push(`${C}{display:flex;flex-direction:column}`);
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
+  for (const [karte, knopf] of ARBEIT_OBEN) z.push(`${C}>${A(karte)}:has(${A(knopf)}){order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);

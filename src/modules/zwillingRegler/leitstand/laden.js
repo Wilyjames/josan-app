@@ -9,7 +9,7 @@
 //     est retiré dès la lecture).
 //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
 // ============================================================
-import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
+import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { ketteLnSchirmAn, wochenMitLnSchirm } from "../../ln/ketteLnSchirm1223.js"; import { lesungFertig } from "../../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
@@ -197,7 +197,7 @@ async function wochenNachLnSchirm(weeks, lnState, sGet, quellen = lnSchirmQuelle
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null, zuerst = null, kette = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null, zuerst = null, kette = null, bild = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
   const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet } = M ? M.storage : await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null); const merke = zuerst || ((_, p) => p);   // S5-LAGE 23.12 : ce qui est lu se montre d'abord (zuerst1223.js ; AUS : rien)
   const leitung = profil == null || profil === "chefin" || profil === "master";
@@ -222,6 +222,8 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   merke("weeks", fruehe ? Promise.race([fruehe.weeks, welle[0]]) : welle[0]);   // les étapes 1 à 3 : les semaines proches suffisent, dès qu'elles sont là
   const lnTermin = () => (fruehe && fruehe.lnVersand) || (vorn ? (fruehe ? (fruehe.lnVersand = sicher(vorn.nehmen("lnVersand", lnVersandLesen))) : vorn.nehmen("lnVersand", lnVersandLesen)) : lnVersandLesen());
   if (fruehe) ketteZuerst({ welle, vorab, nah: Promise.race([fruehe.weeks, welle[0]]), lnVersand: q1KonzeptAn() ? lnTermin() : null, heute, sGet }).then((d) => { if (d) kette(d); }).catch(() => { /* la lecture entière suit */ });
+  const schirm = ketteLnSchirmAn() && (leitung || typeof bild === "function") ? lnSchirmQuellen(sGet) : null;   // Z1 24.12 : parties avec les autres, pas après elles
+  if (typeof bild === "function") bildZuerst({ welle, wahr: vorab ? vorab.wahr : null, f2b: vorab ? vorab.f2b : null, schirm, leitung, heute, sGet }).then(bild, () => bild(null));
   const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all(welle);
   const wahr = vorab ? await vorab.wahr : wahrheitAn() ? await wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null;
   // Q1 #42 (zwilling:q1_konzept_1213) : qui est actif sans compte dans l'app (push_erreichbarkeit, plan.select) — les CLÉS seules
@@ -250,7 +252,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     } catch { lvMeldungen = null; }
   }
   const f2b = vorab && vorab.f2b ? await vorab.f2b : await f2bQuellenLesen(profil, { weeks: Array.isArray(weeks) ? weeks : null, lv, sGet }).catch(() => ({}));   // lot F2B
-  const wochenLn = Array.isArray(weeks) && lnState && typeof lnState === "object" && ketteLnSchirmAn() ? await wochenNachLnSchirm(weeks, lnState, sGet) : weeks;   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues)
+  const wochenLn = Array.isArray(weeks) && lnState && typeof lnState === "object" && ketteLnSchirmAn() ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm || undefined) : weeks;   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues)
   return lesungFertig({
     weeks: Array.isArray(wochenLn) ? wochenLn : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
@@ -293,9 +295,21 @@ async function ketteZuerst({ welle, vorab, nah, lnVersand, heute, sGet }) {
   return d.weltFehlt || d.gefallen || d.wochenGefallen || !Array.isArray(d.weeks) ? null : d;
 }
 
+/**
+ * Z1 24.12 — ce que la PREMIÈRE image de la ville prend au Leitstand (planspielFassung/direkt/teile/quellen.js) : le plan, les LN, la Durchführung, et pour la Leitung les erreurs
+ * de l'app. Relevé au banc : sans tout le reste, les maisons de cette image sont les mêmes, valeur par valeur. Une de ces sources tombée : null, et l'image attend la lecture entière.
+ */
+async function bildZuerst({ welle, wahr, f2b, schirm, leitung, heute, sGet }) {
+  const [weeks, lnState, w, f] = await Promise.all([welle[0], welle[1], wahr, f2b]);
+  if (!Array.isArray(weeks) || !weeks.length || !lnState || typeof lnState !== "object" || !w || !w.durch || (leitung && !(f && f.diagnose))) return null;
+  const wochenLn = schirm ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm) : weeks;
+  const d = await lesungFertig({ weeks: wochenLn, lnState, istState: null, wahr: w, projekte: [], lvMeldungen: null, soll: null, historie: null, fristen: null, quellen: f || {}, stand: new Date().toISOString() }, { mitIst: false, heute });
+  return d.weltFehlt || d.gefallen || d.wochenGefallen || !Array.isArray(d.weeks) ? null : d;
+}
+
 /** La semaine close d'avant, écrite une fois dans l'historique si elle n'y est pas encore (le premier compte qui ouvre). */
 export async function vorwocheSichern(daten, heute, { porten = leitstandPorten() } = {}) {
-  if (!daten || !Array.isArray(daten.weeks) || !daten.historie || (daten.gefallen && daten.gefallen.length)) return null; if (ketteHistorieAn()) { const { dayDate: dd, isoDay: id } = await import("../../../lib/dates.js"); return historieNachtragen(daten, heute, { rechnen: (mo) => { const w = daten.weeks.filter((x) => { const m = x && x.monday ? dd(x.monday, 0) : null; return m && id(m) === mo; }); if (!w.length) return null; const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(mo, 6), ganzeWoche: true, stand: daten.stand, wahr: daten.wahr || null }); return v.gemessen.has(1) ? wochenZeile(mo, v.kette) : null; }, porten: { historieSchreiben: porten.historieSchreiben, historieKorrigieren: porten.historieKorrigieren || ((m, g, gr) => tor("zwilling_kette_woche_korrigieren", { p_montag: m, p_glieder: g, p_grund: gr })) } }); }   /* FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) : les semaines closes < 21 jours recalculées, écrites ou réécrites avec trace ; AUS : la suite, l'écriture d'hier */
+  if (!daten || !Array.isArray(daten.weeks) || nichtAllesGeladen() || !daten.historie || (daten.gefallen && daten.gefallen.length)) return null; if (ketteHistorieAn()) { const { dayDate: dd, isoDay: id } = await import("../../../lib/dates.js"); return historieNachtragen(daten, heute, { rechnen: (mo) => { const w = daten.weeks.filter((x) => { const m = x && x.monday ? dd(x.monday, 0) : null; return m && id(m) === mo; }); if (!w.length) return null; const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(mo, 6), ganzeWoche: true, stand: daten.stand, wahr: daten.wahr || null }); return v.gemessen.has(1) ? wochenZeile(mo, v.kette) : null; }, porten: { historieSchreiben: porten.historieSchreiben, historieKorrigieren: porten.historieKorrigieren || ((m, g, gr) => tor("zwilling_kette_woche_korrigieren", { p_montag: m, p_glieder: g, p_grund: gr })) } }); }   /* FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) : les semaines closes < 21 jours recalculées, écrites ou réécrites avec trace ; AUS : la suite, l'écriture d'hier */
   const vor = plus(montagVon(heute), -7);
   if ((daten.historie.zeilen || []).some((z) => z && z.montag === vor)) return null;
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
@@ -323,7 +337,7 @@ export function geteilteLesung(schluessel, f) {
 
 /** Lot F2B — la prévision de la semaine SUIVANTE (maillons 1-3, plan en prévision), écrite une fois avant la semaine. */
 export async function prognoseSichern(daten, heute, { porten = leitstandPorten() } = {}) {
-  if (!daten || !Array.isArray(daten.weeks)) return null;
+  if (!daten || !Array.isArray(daten.weeks) || nichtAllesGeladen()) return null;   // A4 24.12 : écrite une fois ; une lecture tombée → elle attend
   const naechste = plus(montagVon(heute), 7);
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === naechste; });

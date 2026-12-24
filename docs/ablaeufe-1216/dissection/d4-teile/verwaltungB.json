@@ -7,7 +7,7 @@
     [
      1,
      42,
-     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern."
+     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -17,7 +17,7 @@
     [
      1,
      63,
-     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture."
+     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
@@ -27,22 +27,22 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 314,
+   "lignes": 354,
    "tranches": [
     [
      1,
      125,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
-     257,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     256,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     258,
-     314,
-     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
+     257,
+     354,
+     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,12 +177,12 @@
    ]
   },
   "src/modules/verwaltung/pflichtAusnahme.js": {
-   "lignes": 64,
+   "lignes": 65,
    "tranches": [
     [
      1,
-     64,
-     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture."
+     65,
+     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -242,7 +242,7 @@
     [
      71,
      151,
-     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -587,7 +587,7 @@
    ]
   },
   "src/modules/verwaltung/urlaubSaisieFest.js": {
-   "lignes": 88,
+   "lignes": 92,
    "tranches": [
     [
      1,
@@ -596,8 +596,8 @@
     ],
     [
      58,
-     88,
-     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure."
+     92,
+     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -682,7 +682,7 @@
     [
      1140,
      1319,
-     "mitarbeiterEntfernt suite : branches freigaben, antraege, sonstigeAntraegeRepository.mitarbeiterEntfernt l.1151, fuhrpark l.1174, fahrgemeinschaft(en) l.1207/1211, unterkunft l.1219, material l.1227, notifications l.1254 — chacune best-effort, marquée au journal de cascade ; Verlauf mitarbeiter_entfernt l.1263. dokumentPruefen : statut + motif, h3, double verdict ignoré, sSet personalakte l.1297 et verwaltung l.1298, cloche ma: dok-pruefung l.1307, retraits sous clés l.1311, Verlauf l.1312, freigabeMeldungen (EL et Lohn) l.1315."
+     "mitarbeiterEntfernt suite : branches freigaben, antraege, sonstigeAntraegeRepository.mitarbeiterEntfernt l.1151, fuhrpark l.1174, fahrgemeinschaft(en) l.1207/1211, unterkunft l.1219, material l.1227, notifications l.1254 — chacune best-effort, marquée au journal de cascade ; Verlauf mitarbeiter_entfernt l.1263. dokumentPruefen : statut + motif, h3, double verdict ignoré, sSet personalakte l.1297 et verwaltung l.1298, cloche ma: dok-pruefung l.1307, retraits sous clés l.1311, Verlauf l.1312, freigabeMeldungen (EL et Lohn) l.1315. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1320,
@@ -1191,7 +1191,7 @@
    "titre_de": "Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -1208,7 +1208,7 @@
      "cible": "dokument_typen (miroir dual si dualSchreiben et pas d5EinSchreiber)"
     }
    ],
-   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
    "bouton": "Speichern / case de la grille Plansperre",
    "declencheur": "clic",
    "suivants": [
@@ -3246,7 +3246,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -4835,17 +4835,17 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:187"
+    "src/modules/verwaltung/medizinUrteil.js:186"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
   },
   {
    "appels": [
     "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:195",
-    "src/modules/verwaltung/medizinUrteil.js:209",
-    "src/modules/verwaltung/medizinUrteil.js:217",
-    "src/modules/verwaltung/medizinUrteil.js:222"
+    "src/modules/verwaltung/medizinUrteil.js:194",
+    "src/modules/verwaltung/medizinUrteil.js:208",
+    "src/modules/verwaltung/medizinUrteil.js:216",
+    "src/modules/verwaltung/medizinUrteil.js:221"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },

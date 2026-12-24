@@ -10,7 +10,7 @@ import { aktiveBaustellenNamen } from "../../lib/woche.js";
 import { ohneArchivierte } from "../../lib/baustellenArchiv.js";
 import { schluesselLesen, oder } from "../statistik/baustellenKosten1222.js";
 import { DROLE_LABEL, ansichtenVon } from "../../lib/roles.js";
-import { sprungId } from "../stammdaten/stammSchirm.js";
+import { sprungId } from "../stammdaten/stammSchirm.js"; import { hinMelden } from "../stammdaten/StammFalten.jsx";
 import { STANDARDWERTE, standardLesen } from "./katalog.js";
 import { standardSpeichern, useStandardwerte } from "./repository.js";
 import { bettenStand, nachweisStand, postenOhnePreis, vertragStand } from "./fehlZaehlen.js";
@@ -39,7 +39,7 @@ function Feld({ start = "", name, einheit = "", pruefen, speichern, falsch, text
     <form className="rowbtns" onSubmit={async (e) => { e.preventDefault(); if (w == null || laeuft) return; setLaeuft(true); try { await speichern(w); } finally { setLaeuft(false); } }}>
       <input className="inp" style={{ maxWidth: "14rem" }} value={t} inputMode={einheit ? "decimal" : "tel"} aria-label={`${name}${einheit ? ` (${einheit})` : ""}`} aria-invalid={t.trim() && w == null ? true : undefined} onChange={(e) => setT(e.target.value)} />
       {einheit && <span className="fns">{einheit}</span>}
-      <button type="submit" className="btn-ghost sm" disabled={w == null || laeuft} title={w == null ? tt("Erst einen Wert eintragen.") : undefined}>{tt(text)}</button>
+      <button type="submit" className="btn-ghost sm" disabled={w == null || laeuft} title={w == null ? tt(t.trim() ? falsch : "Dieses Feld ist noch leer.") : undefined}>{tt(text)}</button>
       {t.trim() && w == null ? <span className="fns" role="status">{tt(falsch)}</span> : null}
     </form>
   );
@@ -71,7 +71,7 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
   const oeffnen = (g) => {
     if (!g.view.startsWith("#")) { if (onZiel) onZiel({ view: g.view }); return; }
     const el = document.getElementById(sprungId(g.view.slice(1)));
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    hinMelden(el); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const geste = (x, g) => {

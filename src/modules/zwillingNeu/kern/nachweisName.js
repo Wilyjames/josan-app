@@ -20,6 +20,10 @@ export const darfMedizin = (profil) => !!profil && rechtOderStandard(MEDIZIN_REC
 /** Le type du dossier est médical, ou sans catégorie : la règle du serveur (serverTyp, verwaltung/medizinUrteil.js ; le banc compare). */
 export const medizinTyp = (typen, id, name) => { const l = Array.isArray(typen) ? typen : [], t = l.find((x) => x && s(x.id) && s(x.id) === s(id)) || l.find((x) => x && s(x.name) && s(x.name) === s(name)); return serverTyp(t); };
 
+/** Pour une pièce qui voyage dans la file : médicale, ou d'un type connu et anodin (`typFrei`) ; type inconnu : rien, le nom seul parle. La catégorie gagne sur le mot (ABNAHME-3, 24.12). */
+export const medizinFeld = (typen, id, name) => (medizinTyp(typen, id, name) ? { medizinisch: true } : L(typen).some((x) => x && ((s(x.id) && s(x.id) === s(id)) || (s(x.name) && s(x.name) === s(name)))) ? { typFrei: true } : null);
+const L = (x) => (Array.isArray(x) ? x : []);
+
 const namen = (f) => { const l = f && f.daten && f.daten.objekte; return Array.isArray(l) ? l : []; };
 /** Un fait prêt à partir : le nom médical devient la marque ; un nom douteux ne part pas du tout. */
 export function fuerAlle(f) {

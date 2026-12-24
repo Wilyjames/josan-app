@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
+import { QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import { POSTFACH_ZIEL, postfachZielNehmen } from "../postfachZiel.js"; import { postfachGesehen } from "../../notifications/erledigtSieben1223.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { LnPostfachPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";   /* Z1 F5b (13.12) : LN erwartet, Zeitpunkt zum Nachfassen, clé zwilling:modul_verhalten_1213 (AUS : rien) */
-import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { oderLuecke } from "../../../lib/planUngelesen.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";
@@ -92,6 +92,7 @@ const DARF_TANK = ["master", "chefin", "teamleiter", "kraftstoff", "lnb"];
 // seulement les trois profils universels, comme chaque liste ci-dessus.
 const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 
+/** 24.12., ordre du Chef (« remets les écrans ») : chaque section est ouverte au téléphone comme au bureau. */
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
@@ -1138,7 +1139,7 @@ export default function BaustellenPostfach(props) {
       text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
         + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
-      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
+      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit dem Häkchen „RE“ (Rechnung) an allen Einsatztagen. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
       eingabe: { label: tt("Grund"), pflicht: true },
     });
@@ -1240,7 +1241,7 @@ export default function BaustellenPostfach(props) {
     : null;
 
   if (!baustellen.length)
-    return <div className="empty">{refusZeile}{tt("Keine Baustelle vorhanden.")}</div>;
+    return <div className="empty">{refusZeile}{tt(oderLuecke("Keine Baustelle vorhanden.", QUELLE.plan))}</div>;
 
   const zeitraum = kasten
     ? (kasten.von && kasten.bis
@@ -1619,7 +1620,7 @@ export default function BaustellenPostfach(props) {
                   <span className="grow fns">{a.text || ""}</span>
                   <span className="fns">{a.von || ""}{a.ts ? " · " + dateLabel(new Date(a.ts)) : ""}</span>
                 </div>))
-            : <div className="fns">{tt("Keine aktuellen Aushänge.")}</div>}
+            : <div className="fns">{tt(oderLuecke("Keine aktuellen Aushänge.", ANSCHLAEGE_KEY))}</div>}
           {/* Bloc 8 — les messages du canal Sakra RATTACHÉS à ce chantier.
               `berichteFuerBaustelle` existait, était testée, et n'était
               appelée par personne (inventaire 08.08) : le dossier réunissait

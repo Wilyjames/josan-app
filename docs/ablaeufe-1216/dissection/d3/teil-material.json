@@ -762,7 +762,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:712)",
+        "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:713)",
         "material.verlustMaMelden — « Verlust melden » (src/modules/material/components/MaterialMaBereich.jsx:232)"
       ],
       "profil": "mitarbeiter",
@@ -833,7 +833,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:595)"
+        "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:596)"
       ],
       "profil": "mitarbeiter",
       "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + supabase/migrations/20261111429300_m2_material_ma_bewegungen_eng.sql:145",
@@ -906,7 +906,7 @@
       "ausloeser": "klick",
       "folgende": [
         "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1581-1583)",
-        "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:712)",
+        "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:713)",
         "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
       ],
       "profil": "mitarbeiter",
@@ -948,7 +948,7 @@
         "src/modules/material/components/MaterialMaBereich.jsx:377",
         "src/modules/material/components/MaterialMaBereich.jsx:413"
       ],
-      "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:421 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382)."
+      "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:422 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382)."
     },
     {
       "id": "material.rueckgabeEinreichen",
@@ -977,7 +977,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialMaBereich.jsx:595",
+        "datei": "src/modules/material/components/MaterialMaBereich.jsx:596",
         "komponente": "MaMaterialSheet (MaterialMaBereich)",
         "knopf_de": "Zur Prüfung senden"
       },
@@ -1142,7 +1142,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:156-157)"
+        "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:161-157)"
       ],
       "profil": "mitarbeiter",
       "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + src/modules/material/repository.js:3636-3638 + supabase/migrations/20261112418530_material_ma_verlust_melden.sql:68",
@@ -1922,14 +1922,14 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/VerlustMelden.jsx:71",
+        "datei": "src/modules/material/components/VerlustMelden.jsx:76",
         "komponente": "VerlustBlatt",
         "knopf_de": "Verlust buchen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:122)",
-        "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:146)"
+        "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:127)",
+        "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:151)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2656 + supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql:67-68 (ni MA, ni sans app_state_schreibbar)",
@@ -1953,7 +1953,7 @@
           "an": [
             "dispo:verwaltung"
           ],
-          "fundstelle": "src/modules/material/components/VerlustMelden.jsx:77 → src/modules/material/verlustVerschuldet.js:40,57"
+          "fundstelle": "src/modules/material/components/VerlustMelden.jsx:82 → src/modules/material/verlustVerschuldet.js:40,57"
         },
         {
           "art": "verlauf",
@@ -1997,7 +1997,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/VerlustMelden.jsx:90",
+        "datei": "src/modules/material/components/VerlustMelden.jsx:95",
         "komponente": "VerlustBlatt (stornieren)",
         "knopf_de": "Stornieren"
       },
@@ -2042,7 +2042,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/VerlustMelden.jsx:141",
+        "datei": "src/modules/material/components/VerlustMelden.jsx:146",
         "komponente": "VerlustMaBuero",
         "knopf_de": "Ablehnen"
       },
@@ -2087,7 +2087,7 @@
         "src/modules/material/repository.js:3232",
         "src/modules/material/repository.js:143"
       ],
-      "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:156) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:146), donc en cascade."
+      "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:161) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:151), donc en cascade."
     },
     {
       "id": "material.verbrauchBuchen",

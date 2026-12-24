@@ -13,7 +13,7 @@
 //  passait le bon nom, donc ça ne se voyait pas — mais la règle n'était
 //  écrite nulle part, et une règle non écrite n'est pas une règle.
 // ============================================================
-import { befehlDefinieren, OHNE } from "../../lib/befehle.js";
+import { befehlDefinieren, OHNE } from "../../lib/befehle.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
 import { clean } from "../../lib/format.js";
 // S38 (05.09.2026) : la matrice des domaines, lue — jamais recopiée.
 import { darfSchreiben } from "../../lib/roles.js";
@@ -193,7 +193,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
       if (!clean(erfasstVon))
         return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
       const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
-      if (rFehler) return tt(rFehler); const { abschlussRepository } = await import("../abschluss/repository.js"); const mon = monthKey(dayDate(week.monday, einsatz.tag)); if (mon && await abschlussRepository.istGeschlossen(mon)) return tt("Monat abgeschlossen: keine Änderung mehr möglich.");   // AUDIT2-1113 A2-gestes-03 : la procuration ne rouvre pas un mois clos
+      if (rFehler) return tt(rFehler); const { abschlussRepository } = await import("../abschluss/repository.js"); const mon = monthKey(dayDate(week.monday, einsatz.tag)); if (mon && await abschlussRepository.istGeschlossen(mon)) return monatSatz(tt("Monat abgeschlossen: keine Änderung mehr möglich."));   // AUDIT2-1113 A2-gestes-03 : la procuration ne rouvre pas un mois clos
     }
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le
@@ -461,7 +461,7 @@ export const ablehnungKorrigieren = befehlDefinieren("ablehnungKorrigieren", {
     const { abschlussRepository } = await import("../abschluss/repository.js");
     const mon = monthKey(dayDate(week.monday, einsatz.tag));
     if (mon && await abschlussRepository.istGeschlossen(mon))
-      return tt("Monat abgeschlossen: keine Änderung mehr möglich.");
+      return monatSatz(tt("Monat abgeschlossen: keine Änderung mehr möglich."));
     return null;
   },
 

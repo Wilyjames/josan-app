@@ -11,7 +11,7 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js"; import { DurchfuehrungAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx";   /* Z1 fix 5 (13.12) : Plan/Ist, clé zwilling:modul_verhalten_1213 (AUS : rien) */   /* SUCHE-MODULE L5 */
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js"; import { DurchfuehrungAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx"; import AbgleichImBlock from "../../zwillingRegler/verhalten/AbgleichImBlock.jsx";   /* Z1 fix 5 (13.12) : Plan/Ist, clé zwilling:modul_verhalten_1213 (AUS : rien) */   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -509,7 +509,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         </div>
       </section>
 
-      {befundeDa && <DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} />}<section className="sec">
+      {befundeDa && <AbgleichImBlock zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} week={week}><DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} /></AbgleichImBlock>}<section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t" data-anker="df.zeilen">{tt("BEENDETE SCHICHTEN")}{befundeDa ? ` (${sichtbar.length})` : ""}</span>{filter && filter.nur ? <span className="sec-act"><button className="btn-ghost sm" data-anker="df.nur-weg" onClick={() => setFilter("offen")}>{tt("Alle offenen zeigen")}</button></span> : null}</div>
         <div className="sec-b">

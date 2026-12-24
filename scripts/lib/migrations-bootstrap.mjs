@@ -26,17 +26,25 @@ export const VORHER = {
   "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql",
   // 24.12. : 658000 benennt zwei Funktionen um, die erst 661000 und 661100 anlegen ; in der Produktion lief sie danach.
   "20261223661200_planspiel_stopp_saetze_1223.sql": "20261223658000_name_digitaler_zwilling_1224.sql",
+  // 24.12. (SRV2) : drei Beschleunigungen (651000, 652000, 655000) liefen in der Produktion VOR der Datei, die dieselbe Funktion ergänzt ; in Nummernfolge finden sie ihren Text nicht mehr und fielen still aus.
+  "20261223152100_ablauf_glocken_sperre_1223.sql": "20261223651000_dok_ablauf_schnell_1223.sql",
+  "20261223149000_planspiel_fassung_alle_profile_1223.sql": "20261223652000_schutz_karte_gemerkt_1223.sql",
+  "20261223149100_planspiel_alles_lesen_1_1223.sql": "20261223655000_frist_wirkung_aus_200_1223.sql",
 };
 
+/** L'ordre de la production, quand il n'est pas celui des noms : 20261223213000 (h98) remplace en entier une fonction que 20261223160000 (h97b)
+ *  ne fait que compléter. Posée après, elle refuse (« corps inconnu ») ; posée avant, les deux tiennent. */
+export const NACH = { "20261223213000_zwilling_stopp_haelt.sql": ["20261223160000_planspiel_rechte_1223.sql", "20261223160100_planspiel_freigabe_1223.sql", "20261223160200_planspiel_stopp_saetze_1223.sql"] };
+export const nachher = (liste) => Object.entries(NACH).reduce((l, [vor, spaet]) => (l.includes(vor) ? l.filter((f) => !spaet.includes(f)).flatMap((f) => (f === vor ? [f, ...spaet.filter((x) => l.includes(x))] : [f])) : l), liste);
 export async function migrationsReihenfolge(dir) {
   const alle = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
   for (const [nach, vor] of Object.entries(VORHER)) {
     if (!alle.includes(nach) || ![vor].flat().every((v) => alle.includes(v))) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
   }
   const vorgezogen = Object.values(VORHER).flat();
-  return alle
+  return nachher(alle
     .filter((f) => !vorgezogen.includes(f))
-    .flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f]));
+    .flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f])));
 }
 
 export const ohneSupabaseExtension = (sql) =>

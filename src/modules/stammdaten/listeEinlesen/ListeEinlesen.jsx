@@ -13,7 +13,7 @@ import { listeLesen, mappeAusDatei } from "./lesen.js";
 import { listePruefen } from "./pruefen.js";
 import { blattSchreiben, umkehren } from "./schreiben.js";
 import { darfBlatt } from "./schalter.js";
-import { sprungId } from "../stammSchirm.js";
+import { sprungId } from "../stammSchirm.js"; import { hinMelden } from "../StammFalten.jsx";
 
 const TUEREN = { mappe: mappeAusDatei, portale: async (o) => (await import("./tueren.js")).portale(o) };
 const CHIP = { aendern: ["blau", "ändert sich"], gleich: ["gruen", "steht schon so"], fehler: ["rot", "stimmt nicht"], hinweis: ["orange", "von Hand"] };
@@ -51,7 +51,7 @@ export default function ListeEinlesen({ sd, drole = null, mutiereStammdaten, onZ
 
   const oeffnen = (z) => {
     if (z.art !== "adressen") { onZiel({ view: "stamm", name: z.name, id: z.id }); return; }
-    const el = document.getElementById(sprungId("adressen")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(sprungId("adressen")); hinMelden(el); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const zeile = (a, erg) => {
     const [farbe, wort] = erg ? (erg.ok ? ["gruen", "übernommen"] : ["orange", "nicht übernommen"]) : CHIP[a.stand];

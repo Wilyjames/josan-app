@@ -17,7 +17,7 @@ declare
 begin
   for r in select * from (values
     ('public.zwilling_eine_hand_lesen()', '678000 FIX-403', $q$  if public.perf_zwilling_eine_hand_lesen_1222_an() then return public.zwilling_eine_hand_lesen_1222(); end if;$q$,
-$q$  -- 678000 FIX-403 : comme 560000 FIX-403 (clé fix:403_rest_1218), avant l'aiguillage de vitesse
+$q$  -- 678000 FIX-403 : la greffe de 20261218560000 (clé fix:403_rest_1218), avant l'aiguillage de vitesse
   if coalesce((select c.value ->> 'fix:403_rest_1218' from public.app_config c where c.key = 'read_from'), '') = 'an' then
     begin
     perform public.zwilling_eine_hand_garde();
@@ -27,7 +27,7 @@ $q$  -- 678000 FIX-403 : comme 560000 FIX-403 (clé fix:403_rest_1218), avant l'
 $q$),
     ('public.zwilling_auftraege_lesen(text[])', 'FIX-403', $q$  ich := public.zwilling_regler_garde();
 $q$,
-$q$  -- 678000 FIX-403 : comme 560000 FIX-403 (clé fix:403_rest_1218)
+$q$  -- 678000 FIX-403 : la greffe de 20261218560000 (clé fix:403_rest_1218)
   if coalesce((select c.value ->> 'fix:403_rest_1218' from public.app_config c where c.key = 'read_from'), '') = 'an' then
     begin
     perform public.zwilling_regler_garde();

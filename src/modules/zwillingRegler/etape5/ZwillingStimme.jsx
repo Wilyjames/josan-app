@@ -35,7 +35,7 @@ export default function ZwillingStimme({ onGehZu = null, an = undefined, stand =
     ? `${s.anzahl} ${tt(s.anzahl === 1 ? "Punkt wartet hier" : "Punkte warten hier")}${s.stunden != null ? ` · ${s.stunden} ${tt("Std. im Spiel")}` : ""}`
     : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
   const kette = s.beste ? warumKette(s.beste, { schutz: s.schutz }).slice(1).filter((k) => k.text && k.text !== s.beste.text).slice(0, 2) : [];
-  if (premiumUeberallAn()) return <StimmePremium s={s} kette={kette} anker="josan-tiroir-zwilling" onBeste={s.beste && typeof onGehZu === "function" ? () => onGehZu({ view: st.view, anker: s.beste.anker || null }) : null} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (premiumUeberallAn()) return <StimmePremium s={s} kette={kette} anker="josan-tiroir-zwilling" onBeste={s.beste && typeof onGehZu === "function" ? () => onGehZu({ view: s.beste.sicht || st.view, anker: s.beste.anker || null }) : null} />;   // Z1 D1 : AUS → la suite, d'hier
   return (
     <section className="jt-zwilling zst" data-anker="josan-tiroir-zwilling" aria-label={tt("Zwilling auf diesem Schirm")}>
       <style>{CSS}</style>
@@ -43,7 +43,7 @@ export default function ZwillingStimme({ onGehZu = null, an = undefined, stand =
       <p className="zst-satz">{satz}<small>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? ` (${tt("geplant")})` : ""}</small></p>
       {s.beste && typeof onGehZu === "function" ? (
         <button type="button" className="zst-k" data-geste="beste-aktion"
-          onClick={() => onGehZu({ view: st.view, anker: s.beste.anker || null })}>{tt("Zuerst")}: {tt(s.beste.text)}</button>
+          onClick={() => onGehZu({ view: s.beste.sicht || st.view, anker: s.beste.anker || null })}>{tt("Zuerst")}: {tt(s.beste.text)}</button>
       ) : null}
       {kette.length ? <ul className="zst-warum" aria-label={tt("Warum?")}>{kette.map((k, i) => <li key={i}>{tt(k.text)}</li>)}</ul> : null}
     </section>

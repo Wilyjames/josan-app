@@ -57,6 +57,10 @@ describe("nicht öfter als nötig", () => {
     wecken(new Set(["schichten"])); await warte(() => a.B.stand().FAELLE.nr === 1); a.B.halt();
     vergessen(); n = 0; const b = welt({ ablage: { holen: async () => voll(J - FRISCH_MS), ablegen() {} } }); await warte(() => b.B.stand().frisch); expect(n).toBe(1); b.B.halt();
   });
+  it("eine Entscheidung nach der Lesung: sofort eine neue Rechnung, auch vor fünf Minuten ; dieselbe Entscheidung nie zweimal, eine ältere nie", async () => {
+    const a = welt({ ablage: { holen: async () => voll(J - 60000), ablegen() {} } }); await warte(() => !a.B.stand().rechnet); a.B.nach(J - 90000); await kurz(); expect(n).toBe(0);
+    a.B.nach(J - 30000); await warte(() => a.B.stand().FAELLE.nr === 1); a.B.nach(J - 30000); await kurz(); expect(n).toBe(1); a.B.nach(J + 9e5); await warte(() => n === 2); a.B.nach(J + 9e5); await kurz(); expect(n).toBe(2); a.B.halt();
+  });
   it("verdeckter Bildschirm: nichts rechnet ; sichtbar: einmal", async () => {
     let sichtbar = false, ruf; const a = welt({ sicht: { da: () => sichtbar, hoeren: (f) => { ruf = f; return () => {}; } } }); await kurz(); expect(n).toBe(0); expect(a.B.stand()).toMatchObject({ FAELLE: null, rechnet: true });
     sichtbar = true; ruf(); ruf(); await warte(() => a.B.stand().frisch); await kurz(); expect(n).toBe(1); a.B.halt();

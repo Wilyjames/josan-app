@@ -22,7 +22,7 @@ export function ohneBetraege(D) {
   return {
     darf: true, jePerson: false, monat: D.monat, planFehlt: D.planFehlt, planFrueher: D.planFrueher, sperren: D.sperren, ungeprueft: D.ungeprueft,
     sd: { mitarbeiter: (sd.mitarbeiter || []).map(person), ...(sd.austritte ? { austritte: Object.fromEntries(Object.entries(sd.austritte).map(([k, m]) => [k, person(m)])) } : {}) },
-    res: rows ? { rows: rows.map(nur(["maId", "name", "ohneSatz"])) } : null, freigaben: D.freigaben ? frei : null, abschluss: S,
+    res: rows ? { rows: rows.map((A) => ({ ...nur(["maId", "name", "ohneSatz"])(A), ...(A.auszahlung != null && +A.auszahlung <= 0 ? { nichts: true } : {}) })) } : null, ...(D.auszahlungen !== undefined ? { auszahlungen: alle(D.auszahlungen, ["monat", "person", "bezahltAm", "von", "zurueck"]) } : {}), freigaben: D.freigaben ? frei : null, abschluss: S,
     // « noch offen : ja » suffit à compter ; combien reste dedans
     zeilen: Array.isArray(D.zeilen) ? D.zeilen.map((z) => ({ ...nur(["maId", "name"])(z), vorschussOffen: +z.vorschussOffen > 0 })) : null,
     anomalien: alle(D.anomalien, ["maId", "name", "typ", "schwere", "ziel"]), blocker: D.blocker ? nur(["gesamt", "ohneSatz", "anomalienHoch", "namen"])(D.blocker) : null,
@@ -30,6 +30,6 @@ export function ohneBetraege(D) {
     vorschussBeantragt: alle(D.vorschussBeantragt, [...WER, "typ", "datum", "createdAt"]), vorschuesseOffen: alle(D.vorschuesseOffen, [...WER, "typ", "abzugFaellig", "createdAt"]),
     kraftstoffOffen: alle(D.kraftstoffOffen, WER), fuhrparkOffen: alle(D.fuhrparkOffen, WER), exporte: alle(D.exporte, ["id", "monat", "typ", "art", "status", "ts"]), abrechnungen: alle(D.abrechnungen, ["id", "maId", "name", "monat"]),
     pruefung: D.pruefung ? { ...nur(["bereit"])(D.pruefung), punkte: (D.pruefung.punkte || []).map(nur(["id", "offen", "label"])) } : null, offen: D.offen,
-    azk: Array.isArray(D.azk) ? D.azk.map((x) => ({ ...nur(["maId", "name", "neu"])(x), entscheidAbbau: nur(["wert"])(x.entscheidAbbau), entscheidFolge: nur(["wert"])(x.entscheidFolge) })) : null, konditionen: null, abweichung: null, vormonatBrutto: null,
+    azk: Array.isArray(D.azk) ? D.azk.map((x) => ({ ...nur(["maId", "name", "neu"])(x), entscheidAbbau: nur(["wert"])(x.entscheidAbbau), entscheidFolge: nur(["wert"])(x.entscheidFolge) })) : null, konditionen: null, abweichung: null, vormonatBrutto: null, stunden: D.stunden || null, ungesehen: D.ungesehen || null,   // stunden1224 : deux fonctions, qui rendent des heures ; le taux seulement avec « Beträge je Person »
   };
 }

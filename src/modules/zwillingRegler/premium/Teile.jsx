@@ -5,7 +5,7 @@
 //   couleur) · ZpZeile (ligne de liste) · ZpErst (action principale) · ZpAktion · ZpRuhig (repli) · ZpLeer · ZpFehler.
 //  Règle : un « non mesuré » ne s'affiche JAMAIS comme 0 — ZpZahl/ZpKopf reçoivent `wert == null` → « nicht gemessen ».
 // ============================================================
-import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useInsertionEffect } from "react";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { ZP_CSS } from "./stil.js"; import { einheitText } from "./zahlen.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, ZeilenKnopf } from "./kachelKnopf1214.jsx";
 
@@ -63,7 +63,8 @@ export function ZpKopf({ marke = "", titel = "", satz = "", zahl = null, id = un
   );
 }
 
-export function ZpHeld({ wert = null, einheit = "", label = "", ton = undefined, ungefaehr = false, anker = undefined }) {
+export function ZpHeld({ wert: wertRoh = null, einheit = "", label = "", ton = undefined, ungefaehr = false, anker = undefined }) {
+  const wert = zahlOderStrich(wertRoh) === wertRoh ? wertRoh : null;   // MA-3 23.12 : eine 0 aus einer gefallenen Lesung ist nicht gemessen
   const gemessen = wert != null && wert !== "";
   return (
     <div className="zp-held" data-anker={anker}>
@@ -177,7 +178,8 @@ export function ZpRuhig({ anzahl, wort = "ohne Aktivität", children, anker = un
   );
 }
 
-export function ZpLeer({ titel, text = "", neutral = false, ungemessen = false, anker = undefined }) {
+export function ZpLeer({ titel: titelRoh, text = "", neutral = false, ungemessen = false, anker = undefined }) {
+  const titel = leerSatz(titelRoh); if (titel !== titelRoh) neutral = true;   // MA-3 23.12 : nicht gelesen ≠ nichts offen, also kein Haken
   return (
     <div className="zp-leer" data-art={neutral || ungemessen ? "neutral" : undefined} data-anker={anker} role="status">
       <i>{ungemessen ? FORM.ungemessen : neutral ? FORM.offen : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}</i>

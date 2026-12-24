@@ -567,7 +567,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
     }
     //  23.12.2026 (h96e) · la troisième oreille, le vrai Stopp d'un Bereich (planspiel:fassung_stopp_1223) : même cadre plein écran, même <dialog> dans le corps.
-    //  Une seule feuille : ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
+    //  Ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
     const stopp = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
     for (const [re, quoi] of [[/createPortal\(/g, "un seul appel"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Digitalen Zwilling" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((stopp.match(re) || []).length, `StoppEmpfang.jsx : ${quoi}`).toBe(1);
     //  23.12.2026 (C2-ANTWORTEN) · la quatrième oreille, les réponses aux propositions du Zwilling (planspiel:fassung_antwort_1223) : même cadre plein écran,
@@ -581,6 +581,8 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     expect(bt, "BautagebuchEintrag.jsx : la cible est la racine .maapp").toMatch(/document\.querySelector\("\.maapp"\);\s*return wurzel \? createPortal\(blatt, wurzel\) : blatt;/);
     expect(bt, "BautagebuchEintrag.jsx : jamais le corps").not.toMatch(/document\.body/);
     expect(bt, "BautagebuchEintrag.jsx : et il dit pourquoi").toContain("née dans la carte de Heute, elle passait dessous");
+    //  23.12.2026 · MA-TELEFON (ma:platz_1223) — « Dein Stand » de Heute : aucun voile, aucune position fixe. La même carte garde ses
+    //  lectures une seule fois et pose sa partie d'information en bas de la page, dans une place de MaHeute.jsx.
     //  24.12.2026 · deux portails de BAS DE PAGE (ordres du Chef, 23.12., 22:28 et 23:05 : « soit tu mets ça ganz unten »). `gemeinsam/GanzUnten.jsx` : la carte
     //  d'une clé, fermée sur une ligne, dans une place posée comme dernier enfant de la page. `profile/PlanLink.jsx` : « Im Digitalen Zwilling zeigen », sur une
     //  ligne tout en bas. Ni l'un ni l'autre n'est un voile ; jamais le corps ; sans page autour, rien ne part ailleurs.
@@ -591,6 +593,14 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     }
     expect(gu, "GanzUnten.jsx : la place est le dernier enfant de la page").toContain('const SEITE = ".content,.macontent"');
     expect(gu, "GanzUnten.jsx : et il dit pourquoi").toContain("tout en bas de la page, après tout le reste, fermée sur une ligne");
+    //  24.12.2026 · LE BLOC UNIQUE du bas (seite:ein_block_1224, AUS). `gemeinsam/ImBlock.jsx` et `premium/BandImBlock.jsx` posent une pièce de la page dans sa
+    //  place du bloc fermé (EinBlock.jsx, dernier enfant de la page). Pas un voile ; jamais le corps ; sans le bloc, la pièce reste où elle était.
+    for (const p of [["gemeinsam", "ImBlock.jsx"], ["zwillingRegler", "premium", "BandImBlock.jsx"]]) {
+      const q = readFileSync(join(RACINE, "modules", ...p), "utf8"), n = p[p.length - 1];
+      expect((q.match(/createPortal\(/g) || []).length, `${n} : un seul appel`).toBe(1);
+      expect(q, `${n} : jamais le corps`).not.toMatch(/document\.body/);
+      expect(q, `${n} : et il dit pourquoi`).toContain("bloc unique");
+    }
     expect(pl, "PlanLink.jsx : et il dit pourquoi").toContain("TOUT EN BAS de l'écran, sur une ligne");
     //  24.12.2026 · `lib/infoUnten1223.jsx` (clé css:info_unten_1223) : la ligne « Weiter unten » posée devant le tableau, dans un nœud qu'elle crée ;
     //  ni voile ni couche, rien à fermer. `document.body` n'y sert qu'à chercher l'écran quand la page n'a pas de .main, jamais de cible.
@@ -598,8 +608,15 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((iu.match(/createPortal\(/g) || []).length, "infoUnten1223.jsx : un seul appel").toBe(1);
       expect(iu, "infoUnten1223.jsx : la cible est sa propre ligne").toMatch(/<\/button>\)\}<\/div>, ort\) : null\}/);
       expect(iu, "infoUnten1223.jsx : aucune couche").not.toMatch(/position:\s*fixed/); }
+    //  24.12.2026 · `modules/stammdaten/StammFalten.jsx` : le bouton d'une section repliée au téléphone, posé dans le titre de cette section
+    //  (un nœud qu'il crée) ; ni voile ni couche, rien à fermer, jamais le corps.
+    { const sf = readFileSync(join(RACINE, "modules", "stammdaten", "StammFalten.jsx"), "utf8");
+      expect((sf.match(/createPortal\(/g) || []).length, "StammFalten.jsx : un seul appel").toBe(1);
+      expect(sf, "StammFalten.jsx : la cible est le titre de la section").toMatch(/querySelector\(":scope>\.sec-h"\)\.appendChild\(ort\)/);
+      expect(sf, "StammFalten.jsx : jamais le corps, aucune couche").not.toMatch(/document\.body|position:\s*fixed/); }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx", "lib/infoUnten1223.jsx", "modules/bautagebuch/components/BautagebuchEintrag.jsx", "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/GanzUnten.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/profile/PlanLink.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/antwort/AntwortEmpfang.jsx", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx", "lib/infoUnten1223.jsx",   // CSS-BUERO (23.12, css:info_unten_1223 AUS) : la ligne « Weiter unten » posée dans le flux de l'écran, aucune couche par-dessus, rien à fermer
+        "modules/bautagebuch/components/BautagebuchEintrag.jsx", "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", /* 23.12 : une carte fermée posée en dernier dans la page (.content, .macontent), dans le flux ; aucune couche par-dessus, rien à fermer */ "modules/gemeinsam/GanzUnten.jsx", "modules/gemeinsam/ImBlock.jsx", /* A1 24.12 (seite:ein_block_1224) : le bloc unique posé dans la page, dans le flux, aucune couche */ "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/maHeute/components/DeinStand.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", /* 23.12 : un seul bouton tout en bas de l'écran, dans le flux ; aucune couche par-dessus, rien à fermer */ "modules/planspiel1215/host/plan1222/profile/PlanLink.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/antwort/AntwortEmpfang.jsx", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/stammdaten/StammFalten.jsx" /* 24.12 : la ligne à toucher de chaque section des Stammdaten au téléphone, posée dans la page à côté de son titre ; ni feuille ni fenêtre */, "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx", "modules/zwillingRegler/premium/BandImBlock.jsx" /* idem */]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

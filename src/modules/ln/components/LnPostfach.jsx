@@ -66,7 +66,7 @@
 // ============================================================
 import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn, bueroFreigabeErlaubt, FREIGABE_NACH_BUERO_TEXT } from "../projektBuero.js"; import { freigabeFragen } from "../freigabeVersand1223.js"; import { lnDokumentAbrechenbar } from "../abrechenbarGlocke.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
 import { useAssistentMelden, postfachRadarKonstate } from "../../zwillingZustand/assistenten.js"; /* Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part ; zeilenneutral) */ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js"; import { berlinTag, berlinZeit } from "../../../lib/dates.js";   // M3 GROS-3 n°16/17
@@ -157,9 +157,9 @@ export default function LnPostfach({
   // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
   // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
   sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
-  toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
+  toast, nurProjekte = false /* 24.12.2026 : l'onglet « Vorbereitete LN der Projekte » — ces LN seuls */, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
-  const qc = useQueryClient();
+  const lnGefallen = !!useLeseFehler("state:ln");   const qc = useQueryClient();
   // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
   // MATRICE QUE LES PORTES LISENT. Chaque bouton prend le sien ; le motif du
   // refus vient de la même lecture, et il est le même partout (S38).
@@ -196,7 +196,7 @@ export default function LnPostfach({
   // rien ne la déclenchait, pour la troisième fois de la journée.
   const [nurOffen, setNurOffen] = useState(false);
   const [von, setVon] = useState("");
-  const [bis, setBis] = useState(""); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" }); const [pruefDialog, setPruefDialog] = useState(null);   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
+  const [bis, setBis] = useState(""); const [filterAuf, setFilterAuf] = useState(false); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" }); const [pruefDialog, setPruefDialog] = useState(null); const filterZahl = [fModell, fTraeger, fKontrolle, nurOffen, von, bis, maFilter.nurMa].filter(Boolean).length;   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
@@ -526,7 +526,7 @@ export default function LnPostfach({
   // ------------------------------------------------------------
   //  LA BARRE DES COMPTES. Quatre nombres CÔTE À CÔTE, jamais additionnés.
   // ------------------------------------------------------------
-  const z = lesung.zaehler;
+  const z = lnGefallen && !lesung.zaehler.gesamt ? { ...lesung.zaehler, gemessen: false } : lesung.zaehler;   // 23.12. : Lesung gefallen → « — », nicht 0
   const zahlenBlock = () => (
     <div className="lnp-zahlen" data-anker="ln-postfach.zahlen">
       <span className="lnp-zahl"><b>{z.gemessen ? z.gesamt : "—"}</b>{tt("Leistungsnachweise")}</span>
@@ -845,7 +845,7 @@ export default function LnPostfach({
     <section className={"lnp" + (eingebettet ? " lnp-klein" : "") + (p12 ? " ln-p1212" : "")} data-sicht={p12 ? sicht : undefined}
       aria-label={tt("Leistungsnachweis-Postfach")} data-anker="ln-postfach">
 
-      <div className="lnp-sichten seg2 wrap" role="tablist" data-anker="ln-postfach.sichten">
+      <div className="lnp-sichten seg2 wrap" role="tablist" data-anker="ln-postfach.sichten" style={nurProjekte ? { display: "none" } : undefined}>
         <button type="button" role="tab" aria-selected={sicht === SICHT_ZUTUN}
           className={sicht === SICHT_ZUTUN ? "on" : ""} data-anker="ln-postfach.sicht-zutun"
           onClick={() => setSicht(SICHT_ZUTUN)}>{tt("Zu tun")}</button>
@@ -867,12 +867,12 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}{teilung && sicht === SICHT_PROJEKTE && (<LnProjektTafel dossiers={teilung.projekt} kaesten={teilung.kaesten} bueroProjekte={bueroProjekte} gemessen={!!lesungBasis.gemessen} gewaehlt={gewaehlt} onOeffnen={(id) => setGewaehlt(gewaehlt === id ? "" : id)} detail={(d) => Zeile(d, null)} />)}
+      {nurProjekte ? null : zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}{teilung && sicht === SICHT_PROJEKTE && (<LnProjektTafel vorbereitetZuerst={nurProjekte} dossiers={teilung.projekt} kaesten={teilung.kaesten} bueroProjekte={bueroProjekte} gemessen={!!lesungBasis.gemessen} gewaehlt={gewaehlt} onOeffnen={(id) => setGewaehlt(gewaehlt === id ? "" : id)} detail={(d) => Zeile(d, null)} />)}
 
-      {sicht !== SICHT_EINGANG && sicht !== SICHT_PROJEKTE && (<div className="lnp-filter" data-anker="ln-postfach.filter">
+      {sicht !== SICHT_EINGANG && sicht !== SICHT_PROJEKTE && (<div className="lnp-filter" data-auf={filterAuf ? "" : undefined} data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={suchPh} ref={suchFeld} title={suchTitel}
-          aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
+          aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />{p12 && <button type="button" className="btn-ghost postfach-filter-mehr" aria-expanded={filterAuf} data-geste="filter-mehr" onClick={() => setFilterAuf(!filterAuf)}>{tt("Filter")}{filterZahl ? ` (${filterZahl})` : ""}</button>}
         <JosanWahl className="inp" value={fModell} aria-label={tt("Vorlage")}
           data-anker="ln-postfach.filter-modell" onChange={(e) => setFModell(e.target.value)}>
           <option value="">{tt("Alle Vorlagen")}</option>

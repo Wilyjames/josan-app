@@ -8,11 +8,11 @@
 // Banc de comportement dans un vrai navigateur : le composant est empaqueté
 // (rolldown, comme le build) et rendu par react-dom dans Chromium.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";   // LOT 3d : un seul morceau
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
 import path from "node:path";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = process.cwd();
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
@@ -31,8 +31,10 @@ import K from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/compone
 window.__start = (stamm) => createRoot(document.getElementById("w")).render(createElement(K, { stammdaten: stamm, setStammdaten: () => {}, darfSchreiben: true, toast: () => {} }));`);
     const { rolldown } = await import("rolldown");
     writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, plugins: [...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") } },
+      moduleTypes: { ".js": "jsx" }, plugins: [{ name: "vite-reste-leer",   // 23.12 : ce que seul Vite sait charger (feuilles .css, « ?worker » de pdf.js) rend un module vide, comme dans _chromium.js
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null),
+        load: (id) => (/\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null) }, ...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -40,10 +42,10 @@ window.__start = (stamm) => createRoot(document.getElementById("w")).render(crea
     page = await ctx.newPage(); const fehlerSeite = []; page.on("pageerror", (e) => fehlerSeite.push(String(e).slice(0, 200)));
     // de quoi remplir l'écran au-dessus, comme dans la page Stammdaten
     await page.setContent(`<!doctype html><html><body style="margin:0"><div style="height:1200px">…</div><div id="w"></div></body></html>`);
-    await page.addScriptTag({ content: readFileSync(path.join(dir, "b.js"), "utf8") });
+    await page.addScriptTag({ type: "module", content: readFileSync(path.join(dir, "b.js"), "utf8") }); await page.waitForFunction(() => window.__start || null, null, { timeout: 30000 }).catch(() => {});
     if (fehlerSeite.length) throw new Error("Bündel: " + fehlerSeite.join(" | ")); await page.evaluate((s) => window.__start(s), STAMM);
     await page.waitForSelector("[data-testid=kst-neu-ok]");
-  } catch (e) { grund = String((e && e.message) || e).split("\n")[0]; }
+  } catch (e) { grund = String((e && e.message) || e).replace(/\n\s*/g, " ").slice(0, 300); }
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); });
 

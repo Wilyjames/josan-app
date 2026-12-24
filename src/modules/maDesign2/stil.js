@@ -71,6 +71,8 @@ html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(-
 /* « Auftraggeber A · A-2291 » : repli plutôt que coupe (320) ; le numéro reste entier. */
 .maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
 .maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
+.maapp .mx-sc-f>.mx-pc{max-width:100%;min-width:0;white-space:normal}
+.maapp .mx-nub.mx-q-andere-wo{flex-direction:column;align-items:flex-start;gap:0}
 .maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:${ZIEL};margin-top:var(--sp-2);align-self:center}
 /* M20 (A, inventaire MA) : cible 44 px dans Plan et Stunden, par le jeton --mx-ziel de la coque (1b) et la même zone
    invisible centrée (::after) : pied du Plan « Wecker laden / Push aufs Handy / Notfall » (42 au bureau), liens du
@@ -226,8 +228,8 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
    Seule la nuit change ; de jour l'or est sombre et le blanc reste (4,77:1). */
 html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 /* MA-TELEFON 23.12 : im Dunkeln war der Schatten der Karten so hell wie die Schrift (--tinte) ; nachts dunkel. « LN: geprüft » allein steht auf der Linie der anderen Marken */
-html[data-theme="dark"] .maapp .mx-q-plan .mx-sc:not(.today){box-shadow:0 var(--sp-4) var(--sp-6) calc(0rem - var(--sp-5)) var(--mx-nacht),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
-html[data-theme="dark"] .maapp .mx-q-plan .mx-pd.free .mx-pd-d:not(.td)+.mx-pd-c .mx-pd-free,html[data-theme="dark"] .maapp .mx-q-plan .mx-pl-foot{box-shadow:0 var(--sp-2) var(--sp-4) calc(0rem - var(--sp-4)) var(--mx-nacht),inset 0 0 0 1px var(--linie)}
+html[data-theme="dark"] .maapp .mx-q-plan .mx-sc:not(.today){box-shadow:0 var(--sp-4) var(--sp-6) calc(var(--sp-5)*-1) var(--mx-nacht),inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
+html[data-theme="dark"] .maapp .mx-q-plan .mx-pd.free .mx-pd-d:not(.td)+.mx-pd-c .mx-pd-free,html[data-theme="dark"] .maapp .mx-q-plan .mx-pl-foot{box-shadow:0 var(--sp-2) var(--sp-4) calc(var(--sp-4)*-1) var(--mx-nacht),inset 0 0 0 calc(var(--sp-1) / 4) var(--linie)}
 .maapp .mx-q-plan .mx-sc-a:not(:has(.mx-sa)){padding-left:var(--sp-4)}
 /* 09.11 MA-DESIGN-2c (finitions, monde réel) — Heute « Alles zur Schicht » › Kontakte : des initiales en LETTRES
    (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;

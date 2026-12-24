@@ -8,6 +8,7 @@
 //  ③ les hôtes : ProfilMaquette.jsx et MaKopfTor.jsx, 2 lignes complétées chacun contre h90 ; legacy/App.jsx et
 //    DatencenterView.jsx intouchés.
 // ============================================================
+import { HOTE } from "../../__tests__/c3-dossier-audit-3-1219/_hoteKomplemente.js";
 import { ohneHerkunft } from "../../__tests__/c2-parcours-1222/_komplementeMaKopf1223.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -80,12 +81,23 @@ describe("③ les hôtes contre h90", () => {
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
     "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // A4 (263dfa23bef, 23.12) : « Fahrzeug gesperrt » et sa raison sur la carte du trajet, même règle que le bureau
+      [" import { wagenDerFahrt } from \"../fahrgemeinschaft/wagenDerFahrt1223.js\";", "", 1],
+      [", wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau", ";", 1],
+      ["zuFz ? [\"r\", tt(\"Fahrzeug gesperrt\")] : ", "", 1],
+      ["\n            {zuFz && <small data-anker=\"ma-profil-fg-gesperrt\">{`⚠ ${zuFz.kennzeichen ? `${zuFz.kennzeichen}: ` : \"\"}${tt(zuFz.kurz)}. ${tt(\"So kann die Fahrt nicht stattfinden.\")}`}</small>}", "", 1],
+      // MA-TELEFON (24.12.2026) : la Fahrgemeinschaft sans réseau ne dit plus « ✓ » avant d'être partie
+      ['toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Bestätigt — gute Fahrt!"));', 1],
+      ['toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu"));', 1],
+      // MA-TELEFON (24.12.2026) : plus de quatre Nachweise ou Dokumente dans une boîte qui défile (langeListe.jsx)
+      ["lange(meineQ.map(", "meineQ.map(", 1], ["        })) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", "        }) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", 1],
+      ["{lange(meineDok.map(", "{meineDok.map(", 1], ["{tt(\"keine Datei\")}</span>}\n      </div>))}", "{tt(\"keine Datei\")}</span>}\n      </div>)}", 1],
       [', ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";', ' } from "../../ma/profilHilfen.js";', 1],
       ['if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ ', "", 1],
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
       // MA-TELEFON (23.12.2026) : photo de profil et « Nicht stören » attendent sans réseau (profilWarten.js)
       ["import { sGet, schreibFehlerText } from \"../../lib/storage.js\";", "import { sGet, sSet, schreibFehlerText } from \"../../lib/storage.js\";", 1],
-      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
+      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\"; import { lange } from \"./langeListe.jsx\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
       ["const rF = await profilFotoSetzen(me.id, d);", "await sSet(\"foto:\" + me.id, d);", 2],
       ["const rF = await profilFotoSetzen(me.id, null);", "await sSet(\"foto:\" + me.id, null);", 1],
       ["toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet(\"Profilfoto", "toast(tt(wortOderWartet(\"Profilfoto", 2],
@@ -116,10 +128,10 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
-    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
+    if (p.endsWith("/DatencenterView.jsx")) { const basis = git("show", `${BASIS}:${p}`); for (const [neu, alt] of HOTE.DatencenterView.liste) if (!basis.includes(neu)) t = t.replace(neu, () => alt); }   // une paire déjà dans la base (nichtGelesen, 22.12) n'est pas un ajout ;   // liste fermée de C3-DOSSIER-AUDIT, chaque paire prouvée là-bas
     if (p === "src/modules/ma-design/MaKopfTor.jsx") t = ohneHerkunft(t);   // 23.12 : f22dbf46ff9, fc6e877d2fd, 624f0cf1932
     for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
     return t;

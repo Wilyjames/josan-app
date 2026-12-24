@@ -229,7 +229,7 @@ export function mitwachsen(ende, dauer = 4000) {
   const zeig = () => {
     const frei = window.innerHeight - 9 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - 80;
     const offen = karte.querySelector("[data-anker='assistent.befehl'], [data-anker='assistent.praezisierung']");
-    if (offen || karte.offsetHeight <= frei) ende.scrollIntoView({ block: "nearest", behavior: "instant" }); else karte.scrollIntoView({ block: "start", behavior: "instant" });
+    if (offen || karte.offsetHeight <= frei) ende.scrollIntoView({ block: "nearest", behavior: "instant" });   // eine lange Antwort bleibt an ihrem Anfang stehen: den setzt useFragen.zeigen
   };
   const ro = new ResizeObserver(zeig); let uhr = 0;
   const aus = () => { ro.disconnect(); clearTimeout(uhr); HAND.forEach((h) => window.removeEventListener(h, aus, true)); };

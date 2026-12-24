@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import DateiLink from "./DateiLink.jsx";
+import DateiLink from "./DateiLink.jsx"; import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn } from "../belegZuschnitt.js";   // 24.12 : rogner (encore) depuis la feuille d'envoi
 import { getFileStand } from "../../../lib/files.js"; import { euroVorher } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « vorher » des montants par euro() (AUS : le texte d'hier) */
 import { vorschauVorgaben, vorschauSetzen, vorschauGeaendert, vorschauFehler, nettoText, datumAnzeige, MWST_SAETZE,
   KATEGORIE_HEUTE, bemerkungMitPerson, lexofficeKategorienLaden } from "../lexofficeVorschau1214.js";
@@ -20,7 +20,8 @@ function Geaendert({ an, vorher }) {
   return <span className="glv-geaendert" data-anker="kraftstoff.lexoffice-vorschau-geaendert">{tt("geändert")} · {tt("vorher")}: {vorher || "—"}</span>;
 }
 
-function Anhang({ id, nr }) {
+function Anhang({ id, nr, toast = null }) {
+  const schnitt = belegZuschnittAn();   // 24.12, le Chef : « avant l'envoi c'était possible de bien rogner » — la feuille ne montrait que l'original, sans aucun moyen de rogner
   const [bild, setBild] = useState(null);
   useEffect(() => {
     let lebt = true;
@@ -33,7 +34,8 @@ function Anhang({ id, nr }) {
   return (
     <div className="glv-anhang" data-anker="kraftstoff.lexoffice-vorschau-anhang">
       {bild ? <img src={bild} alt={tt("Anhang") + " " + nr} className="glv-bild" /> : <span className="glv-pdf" aria-hidden="true">{tt("Anhang")} {nr}</span>}
-      <DateiLink dateiId={id} name={tt("Anhang") + " " + nr} />
+      <DateiLink dateiId={id} name={(schnitt ? tt("Original") : tt("Anhang")) + " " + nr} />
+      {schnitt && <ZuschnittKnopf dateiId={id} nummer={nr} toast={toast} />}
     </div>
   );
 }
@@ -62,7 +64,7 @@ function KategorieWahl({ liste, wert, onWahl, busy }) {
   );
 }
 
-export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", busy = false, onSenden, onAbbrechen, start = null, kategorien = null }) {
+export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", busy = false, onSenden, onAbbrechen, start = null, kategorien = null, toast = null, abgelehnt = null }) {
   const o = vorschauVorgaben(zeile, name);
   const [f, setF] = useState(() => (start ? { ...o, ...start } : o));
   const [fehler, setFehler] = useState("");
@@ -90,7 +92,7 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
   );
   const el = (
     <div className="modal-bg" role="dialog" aria-modal="true" aria-labelledby="glv-titel" data-anker="kraftstoff.lexoffice-vorschau"
-      onKeyDown={(e) => { if (e.key === "Escape" && !busy) onAbbrechen(); }}>
+      onKeyDown={(e) => { if (e.key === "Escape" && !busy && e.currentTarget.contains(e.target)) onAbbrechen(); }}>
       <div className="modal mittel glv">
         <div className="modal-h"><h3 id="glv-titel" className="glv-h">{tt("Vor dem Senden prüfen")}</h3></div>
         <div className="modal-b glv-b">
@@ -157,13 +159,18 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
           </div>
           <div className="glv-anhaenge" data-anker="kraftstoff.lexoffice-vorschau-anhaenge">
             <span className="glv-titel">{ids.length === 1 ? tt("1 Anhang") : ids.length + " " + tt("Anhänge")}</span>
-            <div className="glv-anhangreihe">{ids.map((id, i) => <Anhang key={id} id={id} nr={i + 1} />)}</div>
+            {belegZuschnittAn() && ids.length > 0 && <span className="glv-klein">{tt("An Lexoffice geht nur das zugeschnittene PDF.")}</span>}
+            <div className="glv-anhangreihe">{ids.map((id, i) => <Anhang key={id} id={id} nr={i + 1} toast={toast} />)}</div>
           </div>
+          {/* 24.12 : le pied reste visible (le bouton était sous le bord : 1993 pour un écran de 844) ; un refus s'écrit au-dessus du bouton, jusqu'au prochain essai */}
+          <div className="glv-fuss" data-anker="kraftstoff.lexoffice-vorschau-fuss">
+          {abgelehnt && !busy && !fehler && <p className="kf-chip rot glv-fehler" role="alert" data-anker="kraftstoff.lexoffice-vorschau-abgelehnt">⚠ {tt(abgelehnt.text)}{abgelehnt.grund ? <> {tt("Grund")}: {tt(abgelehnt.grund)}</> : null}</p>}
           {fehler && <p className="kf-chip rot glv-fehler" role="alert" data-anker="kraftstoff.lexoffice-vorschau-fehler">⚠ {fehler}</p>}
           <div className="glv-knoepfe">
             <button type="button" className="btn-ghost" disabled={busy} data-anker="kraftstoff.lexoffice-vorschau-abbrechen" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim glv-senden" disabled={busy} data-anker="kraftstoff.lexoffice-vorschau-senden" onClick={senden}>
               {busy ? tt("Wird gesendet …") : tt("An Lexoffice senden")}</button>
+          </div>
           </div>
         </div>
       </div>

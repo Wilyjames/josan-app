@@ -21,7 +21,7 @@
 // ============================================================
 import { lnZeitraumEinstellung } from "./lnZeitraum.js"; import { lnZeitraumBaustelleAn } from "./lnZeitraumSchalter.js"; // HOTFIX LN-ZEITRAUM 11.11 · P3 P74 (T41) : sous ln:zeitraum_baustelle
 import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
-import { lnwVorbereiten, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js";
+import { lnwVorbereitenSchritte, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js"; import { durchziehen } from "./inSchritten1223.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "./dokument/teilen.js";
 import { zuErgaenzenEintrag } from "./dokument/objekt.js";
@@ -30,6 +30,7 @@ import { sidFuer } from "./schichtId.js";
 import { schichtInhalt, schichtHatInhalt } from "./planStand.js";
 import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "./nachweis.js";
 import { befundKarte } from "../modules/zeitbefund/leser.js";
+import { schalterAn } from "./schalterKarte.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const clean = txt;
@@ -269,6 +270,17 @@ export function lnwPlanKopf({ kasten = null, kopfKasten = null, kunde = null, ku
   };
 }
 
+/** A6 (23.12.2026), clé ln:kopf_alle_baustellen_1223, AUS par défaut : un LN réunit les Baustellen d'un même numéro de
+ *  projet, sa tête n'en nommait qu'une. AN : toutes, une fois chacune, d'abord celle d'hier. */
+export const KOPF_ALLE_BAUSTELLEN_SCHALTER = "ln:kopf_alle_baustellen_1223";
+export function kopfBaustellen(gruppe, paare) {
+  const eine = gruppe && gruppe.baustelle;
+  if (!schalterAn(KOPF_ALLE_BAUSTELLEN_SCHALTER)) return eine;
+  const namen = new Map();
+  for (const n of [eine, ...(paare || []).map((x) => x && x.kasten && x.kasten.title)]) { const w = txt(n).replace(/\s+/g, " "), k = w.toLocaleLowerCase("de"); if (w && !namen.has(k)) namen.set(k, w); }
+  return [...namen.values()].join(" / ") || eine;
+}
+
 /**
  *  TOUT CE QUI FAIT LE LN D'UNE GRAPPE, sauf le Kunde réglé ou non (que
  *  l'écran demande et que le planFolger remplace par le gabarit par défaut).
@@ -291,7 +303,7 @@ export function lnwPlanGrundlage(data, gruppe) {
   const kp = kundeFuerPlan(sd, kundeName);
   const { einsaetze, abwesende } = lnwOhneAbwesende(einsaetzeIso(bund), abwesenheitMagazine(data));   // AUD-D08-406 (04.11.2026)
   const eingaben = lnwPlanEingaben(weeks, gruppe);
-  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: gruppe.baustelle, anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
+  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: kopfBaustellen(gruppe, paare), anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
   const offen = kp.offen.slice();
   const empfaenger = dokumentEmpfaenger(einsaetze, sd);
   if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {
@@ -328,13 +340,15 @@ export function lnwPlanVorbereitenArgs(g, kunde) {
  *  relie son LN aux Istzeiten (`lnwMitIstzeiten`) n'est PAS dérivé ici : le
  *  planFolger ne lit pas l'Ist, et sa fassung contredirait celle de l'écran.
  */
-export function lnwPlanFassung(data, gruppe) {
-  const g = lnwPlanGrundlage(data, gruppe);
+export function lnwPlanFassung(data, gruppe) { return durchziehen(lnwPlanFassungSchritte(data, gruppe)); }
+/** Dieselbe Fassung in Schritten : der Bildschirm atmet dazwischen (planFolger.js). */
+export function* lnwPlanFassungSchritte(data, gruppe) {
+  const g = lnwPlanGrundlage(data, gruppe); yield;
   if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
   if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
   const bp = data && Array.isArray(data.bueroProjekte) ? data.bueroProjekte : null;   // OF-1 (ln:projekt_buero_1203) : posée par le planFolger sous AN seulement
   const bpId = bp && String((data && data.bueroProjektId) || "").trim();   // M3 AUDIT C25 : le choix du LN-Manager (le projet posé sur un LN de la grappe), transmis par le planFolger ; absent = la règle déterministe
-  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const r = yield* lnwVorbereitenSchritte(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)

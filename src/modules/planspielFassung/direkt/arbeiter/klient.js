@@ -13,11 +13,14 @@ import { LESE_RUFE } from './leseRufe.gen.js'
 import { jeton, sitzungJetzt, sitzungHoeren } from './zugang.js'
 import { vorratNeu } from './vorrat.js'
 import { gemeinsam } from './gemeinsam.js'
+import { geraetTeile } from '../../../../lib/geraetTeile1224.js'
 
 /** Lectures que le schéma dit VOLATILE pour une autre raison qu'une écriture. */
 export const LIEST_AUCH = Object.freeze({ netz_zwilling_verlauf: 'nur wegen gen_random_uuid (Pseudonyme je Lesung), 20261204200010' })
 /** So weist sich der Rechner des Planspiels beim Server aus : « alles lesen » gilt nur für seine Anfragen (planspiel_alles_lesen, 20261223149100). Eine Kopfzeile, die der Server schon durchlässt. */
 export const WER_FRAGT = 'josan-planspiel'
+/** K7 (24.12.2026) : `supabase.rest.fetch` setzt diese Kopfzeile nicht selbst. Ohne sie liest das Büro vorab nur, was es sonst sieht : Absagen, oder Tabellen mit zu wenig Zeilen, die als ganz gelten. */
+export const mitAusweis = (init = {}) => ({ ...init, headers: { ...init.headers, 'X-Client-Info': WER_FRAGT } })
 const RUFE = new Set([...LESE_RUFE, ...Object.keys(LIEST_AUCH)])
 /** Une demande qui ne change rien au serveur ? */
 export function istLesen(url, methode = 'GET', koerper = null) {
@@ -40,7 +43,7 @@ let unterwegs = null
 /** Une sonnette : ce qui est encore en route est parti avant le changement et ne sert plus à qui demande maintenant. */
 export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
-  const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an() })
+  const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an(), geraet: geraetTeile(() => { const s = sitzungJetzt(); return (s && s.user && s.user.id) || null }) })
   const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, headers: { ...g.headers, 'X-Client-Info': WER_FRAGT }, fetch: nurLesen(V.fetch) } })
   const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Zwilling-Worker meldet niemanden an oder ab.') })
   const auth = {

@@ -94,6 +94,7 @@ const ERLAUBT = {
   //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
   //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
   "src/modules/koordination/faktenVerlauf.js": [1, AUTRE_SENS + " (GF-21 ee0ba7a072 : dates des signalements d'un fait)"],
+  "src/modules/koordination/wiederkehrSammel.js": [1, AUTRE_SENS + " (K7 24.12 : les mêmes dates de faktenVerlauf.js, pour une seule Aufgabe)"],
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
@@ -104,6 +105,7 @@ const ERLAUBT = {
   "src/modules/planspiel1215/host/plan1222/ville-terrain/wege.js": [1, AUTRE_SENS + " (vrai/faux : « Team gemeldet » du chemin du Sakra)"],
   "src/modules/planspiel1215/host/innenModellW2Lesen1222.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
   "src/modules/planspielFassung/direkt/bauer/zeit.js": [1, AUTRE_SENS + " (roh.gemeldet : les heures déclarées que rend la fonction planspiel_zeit_lesen_1223, pas la colonne)"],
+  "src/modules/planspielFassung/direkt/faelle/auftrag.js": [1, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/betrieb.js": [3, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/buero.js": [4, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/nachlauf.js": [6, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],

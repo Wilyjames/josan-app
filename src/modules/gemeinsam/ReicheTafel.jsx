@@ -4,7 +4,7 @@
 //  Elle ne calcule rien. Punkt : { key, gruppe, ton, was, zeit, folge, fragen:[[frage, antwort]], zahl, liste:{zeilen:[[…]], summe, gehe?:(i)=>void}, listeFehlt, knopf, los }
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../i18n.js"; import GanzUnten from "./GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; l'écran d'aujourd'hui reste au-dessus
+import { tt } from "../../i18n.js"; import GanzUnten from "./GanzUnten.jsx"; import { faelleZahl } from "../../lib/entscheidungZeilen.js";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; l'écran d'aujourd'hui reste au-dessus
 import "./reicheTafel.css";
 
 const GRUPPEN = [["jetzt", "Passiert gerade"], ["heute", "Heute noch"], ["woche", "Diese Woche"], ["spaeter", "Später"]];
@@ -37,10 +37,10 @@ function Punkt({ p, erst }) {
   );
 }
 
-export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker }) {
+export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker, deckt = undefined }) {
   const [alle, setAlle] = useState(false); const sicht = alle ? punkte : punkte.slice(0, ERST_ZEIGEN);
   return (
-    <GanzUnten anker={anker} titel={titel} satz={satz}><div className="rt" data-zahl={punkte.length}>
+    <GanzUnten anker={anker} titel={titel} satz={satz} zahl={punkte.length} faelle={faelleZahl(punkte)} zuerst={punkte[0] && punkte[0].was} deckt={deckt}><div className="rt" data-zahl={punkte.length}>
       <p className="rt-satz">{tt(satz)}</p>
       {hinweis && <p className="rt-hinweis" role="status">{tt(hinweis)}</p>}
       {!punkte.length && leer && <p className="rt-hinweis">{tt(leer)}</p>}

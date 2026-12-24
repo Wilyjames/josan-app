@@ -16,7 +16,7 @@ import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
-import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
+import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maVon } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
@@ -39,7 +39,7 @@ import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import 
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
 // le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
 import { sGet } from "../../../lib/storage.js";
-import { rueckRepository, CONF_KEY } from "../repository.js";
+import { rueckRepository, CONF_KEY, CONF2_KEY, RUECK_KEY, FAELLE_KEY } from "../repository.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; const BEST_QUELLEN = [CONF_KEY, CONF2_KEY];
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
@@ -579,7 +579,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
-        <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.laedt ? "…" : ub.zeilen.length})</span>
+        <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.ungelesen ? "–" : ub.laedt ? "…" : ub.zeilen.length})</span>
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && !ub.laedt && zuErinnern.length > 0 && <span className="sec-act">
@@ -600,7 +600,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
-      {ub.laedt ? <div className="fns" role="status" data-anker="bestaetigung.laedt">{tt("Wird geladen …")}</div> /* A1 23.12 : réponses pas encore lues → personne n'est dit « nicht bestätigt », « Alle erinnern » attend */ : ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
+      {ub.ungelesen ? <LeseFehlerHinweis quelle={BEST_QUELLEN} className="hint" text={tt("Die Antworten der Mitarbeiter konnten nicht gelesen werden. Wer bestätigt hat, steht hier, sobald sie da sind.")} /> : ub.laedt ? <div className="fns" role="status" data-anker="bestaetigung.laedt">{tt("Wird geladen …")}</div> /* A1 23.12 : réponses pas encore lues → personne n'est dit « nicht bestätigt », « Alle erinnern » attend */ : ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name, z.maId);
         return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
@@ -789,23 +789,23 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
         <span className="sec-t">{tt("Antworten & Entscheidungen").toLocaleUpperCase(activeLocale())}</span></div>{/* audit 10.11 Urlaub m5 : « ENTSCHIEDEN (0) » au-dessus de « Bestätigt: 1 · Abgelehnt: 1 » — la section tient les RÉPONSES des MA puis les décisions de l'Einsatzleitung ; le titre dit les deux, le compte des décisions est dans la liste ou dans la phrase « noch nichts entschieden » */}
       <div className="sec-b">
-        <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
+        <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {ub.ungelesen ? "–" : stand.bestaetigt.length}</span>
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
-        <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {stand.abgelehnt.length}</span>
+        <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {ub.ungelesen ? "–" : stand.abgelehnt.length}</span>
           {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>{abgelehnteSchichten.length > 0 && <div className="ub-hist" data-anker="bestaetigung.abgelehnte">{abgelehnteSchichten.map(({ e, st }) => (<div key={e.id} className="ub-hist-i abgelehnt"><b>{e.name}</b> · {schichtLabel(e)}{vergangen(e) ? ` · ${tt("vorbei")}` : ""}<AblehnungKorrigieren week={week} einsatz={e} status={st} drole={drole} schreibRechte={schreibRechte} toast={toast} onKorrigiert={(name, auswirkungen) => projiziere(name, auswirkungen).then(() => ub.refresh())} /></div>))}</div>}
         {/* A16 — LE COMPTE DE CHACUN, ET LE FILTRE QUI POINTE CE QUI TRAINE.
             Un homme qui a REFUSE toutes ses Schichten ne figure pas dans la
             liste du haut (`ub.zeilen` ne tient que offen/pendeln/geaendert) :
             il a repondu. Il n'est pas confirme pour autant, et c'est ici qu'on
             le voit. Le filtre porte donc le mot exact de ce qu'il montre. */}
-        {personen.length > 0 && <div className="ub-meta">
+        {!ub.ungelesen && personen.length > 0 && <div className="ub-meta">
           <button type="button" className="linkbtn" aria-pressed={nurUnbest}
             onClick={() => setNurUnbest((v) => !v)}>
             {nurUnbest ? tt("Alle zeigen") : tt("Nur unbestätigte zeigen")}</button>
         </div>}
         {/* 03.11.2026 · Inhaber : « il faut pouvoir scroller » — la liste de
             chacun est une liste longue : elle défile dans sa hauteur standard. */}
-        {personen.length > 0 && <div className="ub-personen" data-anker="bestaetigung.personen">{(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
+        {!ub.ungelesen && personen.length > 0 && <div className="ub-personen" data-anker="bestaetigung.personen">{(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
           <div key={p.schluessel} className="ub-meta">
             <span className={"bst-pill " + (!p.m ? "blau" : p.n === p.m ? "gruen" : "rot")}>{p.m ? `${p.n}/${p.m}` : tt("abwesend")}</span>
             {" "}{p.name}</div>))}</div>}
@@ -835,14 +835,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>);
           })}
         </div> : <div className="hint">{/* AUD-D05-G2-004 (04.11.2026) : « Noch nichts entschieden » sous « Bestätigt: 1 · Abgelehnt: 2 » — les réponses ne sont pas des décisions de l'Einsatzleitung : on le dit */}{stand.bestaetigt.length + stand.abgelehnt.length
-          ? tt("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.") : tt("Noch nichts entschieden.")}</div>}
+          ? tt("Die Einsatzleitung hat noch nichts entschieden — oben stehen die Antworten der Mitarbeiter.") : tt(oderLuecke("Noch nichts entschieden.", [RUECK_KEY, ...BEST_QUELLEN]))}</div>}
       </div>
     </section>
 
     {/* ---------- 2) File de validation Einsatzleiter ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
-        <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
+        <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({zahlOderStrich(ub.offeneRueck.length, RUECK_KEY)})</span></div>
       <div className="sec-b">
       {ub.offeneRueck.length ? <div className="feed-scroll">{ub.offeneRueck.map((r) => {
         const einsatz = r.umfang === "schicht"
@@ -870,11 +870,11 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     {/* ---------- 3) Planungs-Fälle documentés ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-        <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({fallZahl(ub.offeneFaelle, tt)})</span></div>
+        <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({zahlOderStrich(fallZahl(ub.offeneFaelle, tt), FAELLE_KEY)})</span></div>
       <div className="sec-b">
       {ub.offeneFaelle.length ? <FaelleNachUrsache faelle={ub.offeneFaelle} darf={darf} busy={busy} onAlle={alleErledigt} zeile={(f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
-        <div className="ub-fall-b">{f.beschreibung}</div>
+        <div className="ub-fall-b">{isoTageLesbar(f.beschreibung)}</div>
         {/* 16.10.2026 · BUGS-947 S096-5 / S096-6 — le handler ne posait JAMAIS
             `busy` : `disabled={busy}` ne protégeait donc rien ici, un double
             clic clôturait deux fois, et un échec ne disait rien. */}
@@ -889,12 +889,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
           }}>
           ✓ {tt("Als entschieden markieren")}</button>}
-      </div>)} /> : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+      </div>)} /> : <div className="hint">{tt(oderLuecke("Keine offenen Planungs-Fälle.", FAELLE_KEY))}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
       {andereFaelle.length > 0 && <div data-anker="bestaetigung.faelle-andere">
         <div className="ub-fall-t"><b>{tt("Offen aus anderen Wochen")} ({andereFaelle.length})</b></div>
         {andereFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall-andere" data-id={f.id}>
-          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {f.tag} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
-          <div className="ub-fall-b">{f.beschreibung}</div>
+          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {isoTageLesbar(f.tag)} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+          <div className="ub-fall-b">{isoTageLesbar(f.beschreibung)}</div>
           {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-andere-erledigt" data-id={f.id} disabled={busy}
             onClick={async () => {
               if (busy) return;
