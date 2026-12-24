@@ -32,7 +32,7 @@ export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, 
   const titelVon = (k) => { const [key, art] = k.split(":"), m = von(key); return art === "neu" ? NEU_WORT[key] : (m && m.teile[artenVon(m).indexOf(art)]) || "Alles eingetragen"; };
   const kann = (m) => m && m.stand !== "ungelesen" && darfSehen(drole, m.view) && (NEU_WORT[m.key] || m.eintraege.some(hatFeld));
   const [offen, setOffen] = useState(() => { if (offenAmAnfang) return saisie(offenAmAnfang); const m = ziel && von(ziel); return kann(m) ? saisie(`${ziel}:${artenVon(m)[0] || "neu"}`) : null; });   // die Liste, wie sie beim Öffnen war
-  const kopf = useRef(null); useEffect(() => { if (ziel && kopf.current) { const s = kopf.current.nextElementSibling; if (s) { s.scrollIntoView({ block: "center" }); const f = s.querySelector("[data-feld]"); if (f) f.focus({ preventScroll: true }); } } }, [ziel]);
+  const kopf = useRef(null); useEffect(() => { if (ziel && kopf.current) { const s = kopf.current.nextElementSibling; if (s) { const f = s.querySelector("[data-feld]"); (f || s).scrollIntoView({ block: "center" }); if (f) f.focus({ preventScroll: true }); } } }, [ziel]);
   const liste = eineZeile(fehlt && fehlt.liste, M).map((x) => { const m = von(x.key); if (!m || x.grund === "nicht gelesen" || (!kann(m) && !x.teile)) return x;
     const A = artenVon(m); if (!kann(m)) return { ...x, teile: x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) };   // nur lesen : die Namen, keine Felder
     const teile = x.teile ? x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) : [{ key: `${m.key}:neu`, text: x.grund, view: m.view }]; return { ...x, grund: "", teile, saisie: teile[0].key }; });

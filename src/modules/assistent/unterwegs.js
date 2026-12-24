@@ -13,7 +13,7 @@ import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzS
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein } from "../../lib/assistent/maStimme1224.js";
 import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
-import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
+import { korrigiert } from "./korrektur1224.js"; import { SACHE_FRAGE } from "../../lib/assistent/gesprochenZwilling1224.js"; import { antwortAufDeutsch } from "../../lib/assistent/antwortSprachen1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
@@ -200,8 +200,8 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
 
 const k0 = (q) => klein(q);
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
-function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
-  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k.replace(/\s*,\s*/gu, " "))   /* « Ja, mach das. » : la virgule ne change rien */, nein = NEIN.test(k); if (x && x.f && x.f.nachfrage && !x.befehl && (ja || nein)) return nein ? { f: F("Gut, ich frage nicht.") } : { satz: x.f.vorschlaege[0].frage, ...(x.f.vorschlaege[0].sofort ? { sofort: true } : {}) }; { const g1 = ja && x && x.f && !x.befehl && x.f.kurz === undefined && x.f.art !== "refus" ? (x.f.gesten || []).filter((g) => g && g.art === "auftrag") : []; if (g1.length === 1) return { geste: g1[0], von: x }; }   /* « Mach das » après CHAQUE proposition de Wily (T1, 24.12.) : la réponse propose UN ordre (son bouton) → le oui le pose, il attend alors son propre « Ja ». Deux boutons ou plus : on ne devine pas. */
+function antwortDarauf(gesagt, faden, z = {}) { const { welt, ordre } = z;
+  const x = (faden || []).at(-1), q = x ? antwortAufDeutsch(gesagt, { vorher: x.text, offen: !!x.befehl && x.stand === "offen" && !(ordre && ordre(gesagt)) }) : gesagt, k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k.replace(/\s*,\s*/gu, " "))   /* « Ja, mach das. » : la virgule ne change rien */, nein = NEIN.test(k); if (x && x.f && x.f.nachfrage && !x.befehl && (ja || nein)) return nein ? { f: F("Gut, ich frage nicht.") } : { satz: x.f.vorschlaege[0].frage, ...(x.f.vorschlaege[0].sofort ? { sofort: true } : {}) }; { const g1 = ja && x && x.f && !x.befehl && x.f.kurz === undefined && x.f.art !== "refus" ? (x.f.gesten || []).filter((g) => g && g.art === "auftrag") : []; if (g1.length === 1) return { geste: g1[0], von: x }; }   /* « Mach das » après CHAQUE proposition de Wily (T1, 24.12.) : la réponse propose UN ordre (son bouton) → le oui le pose, il attend alors son propre « Ja ». Deux boutons ou plus : on ne devine pas. */
   if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
   if (x.befehl && x.stand === "offen") { const paket = x.paket ? faden.filter((y) => y.paket === x.paket && y.stand === "offen" && !y.befehl.blockiert) : []; if (nein) return paket.length > 1 ? { nein: x, alle: paket } : { nein: x }; if (!ja) { const k = korrigiert(q, x, { welt }); return !k || (!/^(?:nein|nee|doch|lieber|sondern|ich\s+mein)/iu.test(k0(q)) && ordre && ordre(q)) ? null : k.nein ? { nein: x } : { satz: k.satz, statt: x }; } if (paket.length > 1) return { ja: x, alle: paket }; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
@@ -221,13 +221,21 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  *           { ja } | { nein } | { relais } : la réponse porte sur cette entrée du fil.
  */
 export function unterwegs(roh, o = {}, folge = false) {
-  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
+  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf((!z.kontext.drole && jaNein(q)) || q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, { ...z, folge })); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
-  return lesen(q, z);
+  return lesen(q, z) || (folge ? null : nichtsBereit(q, z.faden));
+}
+/** ZWILLING-SMART-1 24.12 : « Mach das » alors que rien n'attend. Vu dans l'app montée : Wily répondait « Diese Frage kenne ich nicht » et ses neuf questions. Il dit maintenant pourquoi il ne fait rien ; rien ne part. */
+const MACH = /^(?:(?:ja|ok|okay) )?(?:mach(?: das| es)?|ausführen)(?: bitte)?$/iu;
+function nichtsBereit(q, faden) {
+  if (!MACH.test(txt(q).replace(/[.!]+$/u, "").replace(/\s*,\s*/gu, " "))) return null;
+  const f = ((faden || []).at(-1) || {}).f || {}, namen = (f.gesten || []).filter((g) => g && g.art === "auftrag").map((g) => txt(g.label || g.text)).filter(Boolean);
+  if (/…$/u.test(txt(((f.saetze || [])[0] || {}).text))) return { f: F("Ich rechne noch. Warte bitte, bis meine Antwort da ist.") };
+  return { f: namen.length > 1 ? F(`Ich habe dir ${namen.length} Wege vorgeschlagen. Tippe oben auf den, den du willst.`, { mehr: new Set(namen).size > 1 ? [...new Set(namen)].map((n) => `${n}.`) : [] }) : F("Hier wartet nichts, was ich ausführen kann. Sag mir, was ich tun soll.") };
 }
 // Z0 24.12 : « Öffne den 22.12. im Plan » ouvre le plan sur la semaine de ce jour. Un jour dit sans année est le plus proche d'aujourd'hui (le 22.12. dit le 24.12. est avant-hier, pas l'an prochain).
 const PLAN_TAG = new RegExp(`^(?:bitte\\s+)?(?:öffne|zeig\\S*|geh\\S*)\\s+(?:mir\\s+)?(?:(?:(?:den|zum|auf\\s+den)\\s+)?(${TAGWORT})\\s+im\\s+(?:wochen)?plan|(?:den\\s+)?(?:wochen)?plan\\s+(?:am|vom|für\\s+den|für)\\s+(${TAGWORT}))[.!]*$`, "iu");
