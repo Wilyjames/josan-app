@@ -742,7 +742,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
-          {!modell && (() => {
+          {modell && auftragssumme(projekt) != null && <div className="kf-item-z pj-abstand"><span className="pa2-hinweis" data-testid="pj-auftragssumme">{tt("Auftragssumme (netto)")}: {euro(auftragssumme(projekt))}</span></div>}{!modell && (() => {
             // audit 11.11 — LE CADRE COMPTAIT LES AVENANTS DEUX FOIS : on passait
             // `stand.gesamt` (commande + Nachträge genehmigt) à `forecast`, qui
             // rajoute les Nachträge genehmigt. Budget 600 €, 1 450 € accordés,
