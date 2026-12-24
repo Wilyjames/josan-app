@@ -43,7 +43,7 @@ export const VERBEN = Object.freeze({
     en: ["missing", "lack"], tr: ["eksik"], pl: ["brak", "brakuje"], ro: ["lipse", "lipsa"],
   },
   zeig: {
-    de: ["zeig", "zeige", "liste", "welche", "welcher", "welches", "wie", "wo", "was"],
+    de: ["zeig", "zeige", "offne", "oeffne", "liste", "welche", "welcher", "welches", "wie", "wo", "was"],   // Z0 24.12 : « Öffne den Plan » wurde als englisches « plan » (einplanen) gelesen
     fr: ["montre", "affiche", "quels", "quelles", "quel", "quelle", "combien", "comment", "ou", "que", "qu"],
     en: ["show", "list", "which", "what", "where", "how"],
     tr: ["goster", "hangi", "ne", "nerede", "nasil", "kac"],

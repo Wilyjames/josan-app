@@ -10,7 +10,7 @@ import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, mate
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
-import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, tagLesen, kwIm, abteilungIm, TAGWORT } from "./handelnBueroHilfe.js";
+import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, ortGenannt, periodeLesen, tagLesen, kwIm, abteilungIm, TAGWORT } from "./handelnBueroHilfe.js";
 import { schichten, schichtZeile } from "./handelnBueroMehr.js";
 
 export const DRITTE_TUER = Object.freeze({ FAHRT: "fahrtBestaetigen", ZIEL: "wochenzielSetzen", MASSNAHME: "massnahmeAnlegen", SCHULUNG: "schulungAnlegen", UNTERWEISUNG: "unterweisungZuweisen", AUSGABE: "materialAusgeben", BERICHT: "wochenberichtSenden", EINLADUNG: "appEinladung" });
@@ -109,7 +109,7 @@ async function ausgabeLesen(roh) {
   const voll = q.inventar.filter((a) => a && !a.deletedAt && !a.archiviert && txt(a.name)); const suche = (name) => voll.filter((a) => wortRe(name(a)).test(o.satz)).sort((a, b) => name(b).length - name(a).length);
   const ganz = suche((a) => txt(a.name)); const wie = ganz.length ? (a) => txt(a.name) : kurzName; const treffer = ganz.length ? ganz : suche(kurzName); const l = treffer.filter((a) => wie(a).length === wie(treffer[0]).length); const a = l.length === 1 ? l[0] : null;
   const vor = a ? o.satz.slice(0, wortRe(wie(a)).exec(o.satz).index) : ""; const z = /(\d{1,4}(?:,\d{1,2})?)\s*(?:x|×|stk\.?|stück|\p{L}{1,8})?\s*$/iu.exec(vor); const menge = z ? Number(z[1].replace(",", ".")) : null;
-  const da = p.person ? schichten(o, p.person.name, tag, tag) : []; const genannt = orteIm(o.welt).find((x) => klein(o.satz).includes(klein(x))) || null; const eigene = [...new Set(da.map((x) => x.ort).filter(Boolean))]; const ort = genannt || (eigene.length === 1 ? eigene[0] : null);
+  const da = p.person ? schichten(o, p.person.name, tag, tag) : []; const genannt = ortGenannt(o.satz, o.welt); const eigene = [...new Set(da.map((x) => x.ort).filter(Boolean))]; const ort = genannt || (eigene.length === 1 ? eigene[0] : null);
   const zeilen = [["Material", a ? txt(a.name) : "fehlt"], ["Menge", menge ? `${String(menge).replace(".", ",")} ${txt(a && a.einheit) || "Stück"}` : "fehlt"], ["Bekommt", p.person ? p.person.name : "fehlt"], ["Baustelle", ort || "fehlt"], ["Tag", anzeigeTag(tag)]];
   const weg = a ? null : artikelFehlt(o.satz, o.welt); if (weg) return { halt: weg, zeilen: p.person ? [["Bekommt", p.person.name]] : [] };
   if (wann && wann.von !== wann.bis) return { halt: `Bitte nur einen Tag nennen. ${bsp}`, zeilen };
