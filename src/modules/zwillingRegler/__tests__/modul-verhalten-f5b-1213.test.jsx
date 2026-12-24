@@ -350,7 +350,7 @@ describe("⑧ Projekte et Projektierung : enveloppe LV prévue, Nachtrag à temp
     expect(r(h(ProjekteZwillingPanel, { projekte: [p], weeks }))).toBe("");
     expect(r(h(ProjektierungZwillingPanel, { bedarf: null }))).toBe("");
     aufBestehenderZeile("src/modules/projekte/components/ProjekteBereich.jsx", "<ProjekteZwillingPanel projekte={projekte} nachtraege={nachtraege} weeks={weeks} kataloge={kataloge} oeffnen={setOffenId} />");
-    aufBestehenderZeile("src/modules/projektierung/components/ProjektierungBereich.jsx", "{dossier && (aktiv === \"uebersicht\" || aktiv === \"personal\") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten}");
+    aufBestehenderZeile("src/modules/projektierung/components/ProjektierungBereich.jsx", "{dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten}");
     expect(satzStand("projekte", { an: false })).toBe("geplant"); expect(satzStand("projekte", { an: true })).toBe("fait");   // projektierung : pas de fiche de bande (module derrière projektierung:modul)
   });
 });
