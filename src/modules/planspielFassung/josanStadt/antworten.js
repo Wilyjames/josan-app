@@ -42,5 +42,7 @@ export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = D
   const dazu = reserve(q, b), z = formen(f, { quelle, gelesen: b.gelesen, alt: b.quelle === "letzte", dazu });
   // la réserve est dans la phrase elle-même : une somme partielle ne se lit jamais comme une somme entière
   if (z && dazu.length) z.titel = /^In Gefahr/.test(z.titel) ? z.titel.replace(/^In Gefahr/, "Mindestens in Gefahr") : "Gelesen ist nur ein Teil. " + z.titel;
+  // MIT DER STADT SPRECHEN (T1) : « zeig mir » → la page va elle-même au cas ou à la maison ; la forme est celle d'un bouton ({ fall } | { haus })
+  if (z && f.zeig && (typeof f.zeig.fall === "string" || typeof f.zeig.haus === "string")) z.zeig = f.zeig.fall ? { fall: f.zeig.fall } : { haus: f.zeig.haus };
   return z;
 }

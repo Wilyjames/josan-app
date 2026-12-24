@@ -14,6 +14,8 @@ for (const [breite, dunkel] of [[1440, false], [390, false], [1440, true], [390,
   await feld.fill(SATZ); await feld.press("Enter");
   await s.page.waitForFunction(() => { const e = [...document.querySelectorAll(".ja-antwort")].pop(); return e && !/Ich schaue in den Zwilling|noch nicht gelesen|Fälle sind gerade nicht gelesen/.test(e.innerText) && e.innerText.trim().length > 20; }, null, { timeout: 90000 }).catch(() => {});
   await s.ruhig(4000, 600);
+  // à froid, les cas arrivent après le plan : Josan le dit et propose « Noch einmal lesen » ; l'image se prend sur la lecture complète
+  for (let i = 0; i < 4 && /Fälle sind gerade nicht gelesen/.test(await s.page.locator(".ja-antwort").last().innerText().catch(() => "")); i++) { await s.page.waitForTimeout(20000); await s.page.getByRole("button", { name: "Noch einmal lesen" }).last().click().catch(() => {}); await s.page.waitForTimeout(12000); await s.ruhig(4000, 600); }
   const t = await s.page.locator(".ja-antwort").last().innerText().catch(() => "(keine Antwort)");
   console.log(`>> ${breite}${dunkel ? " dunkel" : ""}${AUS ? " AUS" : ""}:`, t.replace(/\s+/g, " ").slice(0, 900));
   await s.page.locator(".ja-antwort").last().scrollIntoViewIfNeeded().catch(() => {});

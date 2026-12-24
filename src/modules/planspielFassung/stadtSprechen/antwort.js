@@ -31,9 +31,6 @@ export function ketteVon(f) {
   for (const q of L(f && f.fo)) { const t = String(q[1] || '').trim(); if (!t || SCHICHT.test(t)) continue; const k = q[0] + '|' + t; if (!m.has(k)) m.set(k, { wer: PN[q[0]] || '', text: fkt(t), std: Number.isFinite(q[2]) ? q[2] : null, z: q[3] === 'x' ? 'x' : 'w', haus: q[4] || '' }) }
   return [...m.values()]
 }
-/** Ce qui manque au cas (ses conditions rouges ou en attente), comme la page les nomme. */
-export const fehltVon = (f) => L(f && f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b) => (b[1] ? `${b[0]}: ${fkt(b[1])}` : b[0]))
-
 /** Le meilleur Weg du cas, en une ligne : le moteur quand il sait le jouer, sinon le Handgriff que l'app nomme. '' : aucun. */
 async function besterWeg(f, b, rechne) {
   if (b.kern && b.kern.faelle && b.kern.faelle[f.id]) {
@@ -43,15 +40,15 @@ async function besterWeg(f, b, rechne) {
   const o = L(f.opt)[0]; return o ? { text: `${o.n}${o.std ? ` (${std(o.std)})` : ''}`, grund: '' } : { text: '', grund: L(f.oo).length ? ende(L(f.oo).join(' ')) : '' }
 }
 
-/** Une Schicht en danger en une carte : cause, chaîne, ce qui manque, qui est dran, le meilleur Weg. */
-function karte(s, f, weg, mitTag, heute) {
-  const k = f ? ketteVon(f) : [], m = f ? fehltVon(f) : [], zeit = `${uhr(s.von)}–${uhr(s.bis)} Uhr`
+/** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran ; le meilleur Weg. */
+function karte(s, f, weg, mitTag) {
+  const wer = f ? [...new Set(ketteVon(f).map((q) => q.wer).filter(Boolean))] : [], m = f ? [...new Set(L(f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b) => b[0]))] : [], zeit = `${uhr(s.von)}–${uhr(s.bis)} Uhr`
+  const kurz = (l, n) => (l.length > n ? `${l.slice(0, n).join(', ')} und ${l.length - n} weitere` : l.join(', '))
   return { name: `${s.bn} · ${mitTag ? `${WT[wt(s.tag)].slice(0, 2)} ${T(s.tag).slice(0, 6)} · ` : ''}${zeit}`, pastille: s.std == null ? '' : std(s.std), zeile: [
     ende(gross(s.grund)),
-    k.length ? `Das hängt daran: ${k.slice(0, 4).map((q) => (q.wer ? `${q.wer}: ` : '') + ende(q.text).slice(0, -1)).join(' · ')}${k.length > 4 ? ` · und ${k.length - 4} weitere` : ''}.` : '',
-    m.length ? `Es fehlt: ${m.slice(0, 3).join('; ')}${m.length > 3 ? `; und ${m.length - 3} weitere` : ''}.` : '',
-    f && f.wer && PN[f.wer] ? `Dran ist: ${PN[f.wer]}.` : '',
-    f && f.bis ? `Frist: ${f.bis}.` : '',
+    wer.length ? `Daran hängt: ${kurz(wer, 4)}.` : '',
+    m.length ? `Es fehlt: ${kurz(m, 3)}.` : '',
+    f && f.wer && PN[f.wer] ? `Dran: ${PN[f.wer]}${f.bis ? ` · Frist ${ende(f.bis)}` : '.'}` : '',
     weg && weg.text ? `Bester Weg: ${ende(weg.text)}` : weg && weg.grund ? weg.grund : '',
   ].filter(Boolean).join('\n') }
 }
@@ -72,7 +69,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
   const h = summe(l), zeig = l.slice(0, MAX), s = [], gesten = [], da = new Set()
   for (const x of zeig) {
     const f0 = x.fall ? fallVon(b.D2, x.fall) : null, f = f0 && sicht.includes(f0) ? f0 : null   // un cas que ce profil ne voit pas : la Schicht se dit, le cas non
-    s.push({ text: '', block: BLOCK, karte: karte(x, f, f ? await besterWeg(f, b, rechne) : null, !q.tag, heute) })
+    s.push({ text: '', block: BLOCK, karte: karte(x, f, f ? await besterWeg(f, b, rechne) : null, !q.tag) })
     if (f && !da.has(f.id)) { da.add(f.id); gesten.push({ id: 'zwilling', art: 'zwilling', ziel: { fall: f.id }, text: `Im Digitalen Zwilling öffnen: ${f.ti}` }) }
   }
   if (!gesten.length) gesten.push({ id: 'zwilling', art: 'zwilling', ziel: { haus: 'g2', raum: 'Hier hakt es' }, text: 'Im Digitalen Zwilling öffnen: Besetzt' })

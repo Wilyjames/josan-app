@@ -6,6 +6,7 @@
 //                 { …, stand: "nein" }      la ville ne sait pas répondre à cela : la page ouvre l'assistant, comme avant (josan/anschluss.js)
 //    ANTWORT : { titel, saetze: [texte], karten: [{ name, zahl, zeilen: [texte] }], grenzen: [texte], knoepfe: [{ text, ziel }], fragen: [{ text, frage }],
 //                quelle: { art, haus?, raum? }, gelesen: ISO | null, alt: true quand c'est une ancienne lecture }
+//      zeig? : { fall } | { haus } : la page y va d'elle-même, sans bouton (clé zwilling:stadt_sprechen_1224, seite/stadt-sprechen.js)
 //      ziel : { fall } | { ausfall: { wie, name } } | { haus, raum? } : ce que la page sait ouvrir elle-même (seite/josan.js#ziel).
 //  La réponse vient du cerveau de Josan (josan/antwort.js, compte 4), sur la lecture que la page montre : même lecture, même calcul, même nombre.
 // ============================================================

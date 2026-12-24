@@ -5,7 +5,7 @@ vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), scha
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { sprechenLesen, lesenMit } from '../frage.js'
-import { gefahrAntwort, ketteVon, fehltVon, tagWort } from '../antwort.js'
+import { gefahrAntwort, ketteVon, tagWort } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
 import { antwortAus } from '../../josan/antwort.js'
@@ -69,8 +69,9 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const r = await frag('Zeig mir, was morgen gefährlich ist.'), t = text(r)
     expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
-    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDas hängt daran: Fuhrpark: Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren · Fahrgemeinschaft: Prüft Fahrer und Mitfahrer.\nDran ist: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
-    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nDas hängt daran: Einsatzleitung: Der Plan verlangt 2 × Sakra, belegt ist 1 · LN-Management: Der Leistungsnachweis zeigt nur eine Person · Kraftstoff: Die Tankanfrage der entfernten Person bleibt zu prüfen.\nEs fehlt: Material: 2 von 2 ohne Lagerartikel; Fahrt: niemand eingeteilt.\nDran ist: Einsatzleitung.\nFrist: 24.12.2026, 07:00 Uhr.\nBester Weg: 1 Person springt ein (7,5 Std.).' })
+    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
+    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.\nBester Weg: 1 Person springt ein (7,5 Std.).' })
+    for (const c of k) expect(c.zeile.split('\n').length).toBeLessThanOrEqual(5)   // calme : cinq lignes courtes au plus
     expect(t).toMatch(/Gerechnet, nicht ausgeführt/); expect(t).not.toMatch(/Beispielheim|23\.12\./)
     expect(r.gesten.map((g) => g.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(r.gesten[0].text).toBe('Im Digitalen Zwilling öffnen: Nordhalle: kein nutzbares Fahrzeug im Team')
     expect(r.zeig).toEqual({ fall: 'fahrzeug-c' }); expect(r.vorschlaege).toEqual([{ text: 'Wer kann einspringen?', frage: 'Wer kann am 24.12.2026 auf Nordhalle einspringen?' }])
@@ -92,7 +93,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
   })
   it('un cas que ce profil ne voit pas : la Schicht se dit, ni la chaîne ni le cas', async () => {
     const r = await frag('Was ist morgen gefährlich?', welt({ k: 'uk' })), t = text(r)
-    expect(t).toMatch(/Nordhalle · 06:00–14:00 Uhr/); expect(t).not.toMatch(/Das hängt daran|Dran ist/); expect(r.gesten.map((g) => g.ziel)).toEqual([{ haus: 'g2', raum: 'Hier hakt es' }])
+    expect(t).toMatch(/Nordhalle · 06:00–14:00 Uhr/); expect(t).not.toMatch(/Daran hängt|Dran:/); expect(r.gesten.map((g) => g.ziel)).toEqual([{ haus: 'g2', raum: 'Hier hakt es' }])
   })
   it('le moteur de la ville donne le meilleur Weg quand il sait jouer le cas ; il se tait : dit', async () => {
     const b = welt(); b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
@@ -102,7 +103,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
   })
   it('la chaîne et ce qui manque, seuls', () => {
     expect(ketteVon(FAELLE[1]).map((q) => [q.wer, q.std, q.z, q.haus])).toEqual([['Einsatzleitung', 7.5, 'x', 'wochenplan'], ['LN-Management', 7.5, 'w', 'berichte'], ['Kraftstoff', null, 'w', 'kraftstoff']])
-    expect(fehltVon(FAELLE[1])).toEqual(['Material: 2 von 2 ohne Lagerartikel', 'Fahrt: niemand eingeteilt']); expect(ketteVon(null)).toEqual([]); expect(fehltVon({})).toEqual([])
+    expect(ketteVon(null)).toEqual([])
     expect([tagWort(HEUTE, HEUTE), tagWort(MORGEN, HEUTE), tagWort('2026-12-27', HEUTE)]).toEqual(['heute, Mittwoch, 23.12.2026', 'morgen, Donnerstag, 24.12.2026', 'am Sonntag, 27.12.2026'])
   })
 })
@@ -131,8 +132,9 @@ describe('branché : l’assistant et la ville lisent la même phrase', () => {
   })
   it('dans la ville (josan-hier) : la réponse a son titre, ses cartes et le bouton du cas', async () => {
     const a = await stadtAntwort({ text: 'Zeig mir, was morgen gefährlich ist.' }, { ...welt(), gelesen: Date.parse('2026-12-23T09:00:00Z'), quelle: 'direkt', nichtGelesen: [] }, null, { jetzt: () => Date.parse('2026-12-23T09:00:00Z') })
-    expect(a.titel).toMatch(/^Morgen, Donnerstag, 24\.12\.2026: 31 Std\. Arbeit in Gefahr, 2 Schichten\./); expect(a.karten.map((k) => k.name)).toEqual(['Nordhalle · 06:00–14:00 Uhr', 'Musterbau · 07:00–15:00 Uhr']); expect(a.karten[1].zeilen).toContain('Dran ist: Einsatzleitung.')
-    expect(a.knoepfe.map((k) => k.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(a.quelle).toEqual({ art: 'gefahr' })
+    expect(a.titel).toMatch(/^Morgen, Donnerstag, 24\.12\.2026: 31 Std\. Arbeit in Gefahr, 2 Schichten\./); expect(a.karten.map((k) => k.name)).toEqual(['Nordhalle · 06:00–14:00 Uhr', 'Musterbau · 07:00–15:00 Uhr']); expect(a.karten[1].zeilen).toContain('Dran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.')
+    expect(a.knoepfe.map((k) => k.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(a.quelle).toEqual({ art: 'gefahr' }); expect(a.zeig).toEqual({ fall: 'fahrzeug-c' })   // « zeig mir » : la page va au cas elle-même (seite/stadt-sprechen.js)
+    const ohne = await stadtAntwort({ text: 'Was ist morgen gefährlich?' }, { ...welt(), gelesen: 0, quelle: 'direkt', nichtGelesen: [] }, null, { jetzt: () => Date.parse('2026-12-23T09:00:00Z') }); expect('zeig' in ohne).toBe(false)
     AN.sprechen = false; expect(await stadtAntwort({ text: 'Zeig mir, was morgen gefährlich ist.' }, { ...welt(), gelesen: 0, quelle: 'direkt', nichtGelesen: [] }, null)).toBe(null); AN.sprechen = true
   })
 })
