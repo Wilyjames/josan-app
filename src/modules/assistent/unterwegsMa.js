@@ -75,6 +75,7 @@ const VERTRAG = /\b(?:arbeits)?vertrag\S*\b/iu, KOMME = /^(?:ich\s+)?(?:komme?|b
 const LOHN_WIEVIEL = /^(?:wie\s*viel\s+(?:geld|lohn|gehalt|verdien\S*)\b.*|was\s+verdien\S*\s+ich\b.*|wie\s+hoch\s+ist\s+mein\S*\s+(?:stundenlohn|lohn|gehalt)\b.*|was\s+ist\s+mein\s+(?:stundenlohn|lohn|gehalt)\b.*)/iu;
 export const MA_WORTE = Object.freeze({ FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB });   // les mêmes mots au bureau (unterwegsBaustelle.js)
 const KEIN_DING = /^(?:Kolleg\S*|Mann|Leute|Person\S*|Sakra|Sipo\S*|Unterschrift\S*|Plan|Schicht\S*|Geld|Lohn\S*|Gehalt|Vorschuss|Pause|Kunde\S*|Unterkunft|Zimmer|Bett|Heizung|Wohnung|Schlüssel|Adresse|Treffpunkt|Nachweis\S*|Papiere?|Dokument\S*|Tankbeleg\S*|Beleg\S*|Leistungsnachweis\S*|Stunden?|Zeit\S*|Urlaub\S*|Internet|Netz|App|Handy|Nachricht\S*|Führerschein|Bescheinigung|Krankmeldung|Personalausweis|weg|kaputt|leer|nicht|was|etwas|alles|nichts)$/iu;
+const TOILETTE = /^(?:wo|gibt\s+es|ist)\b.*\b(?:toiletten?|klo|wc|dixi\S*)\b/iu, UNTERWEGS = /^(?:(?:ich|wir)\s+)?(?:bin|sind)(?:\s+(?:schon|jetzt|gerade|noch))*\s+(?:unterwegs|auf\s+dem\s+weg)[.!]*$/iu;
 const TEAMFRAGE = /^(?:und\s+)?wer\s+(?:ist|kommt|kommen|arbeitet|sind)\b.*\b(?:dabei|heute|morgen|da|mit)\b/iu;
 const FEHLTFRAGE = /^(?:und\s+)?wer\s+(?:fehlt|ist\s+(?:heute\s+|morgen\s+)?(?:krank|nicht\s+da|abwesend)|hat\s+urlaub)\b/iu;
 const CHEF = /^wer\s+ist\b.*\b(?:teamleiter\S*|chef\S*|vorarbeiter\S*|einsatzleit\S*|polier)\b|\bnummer\b.*\b(?:teamleiter\S*|vorarbeiter\S*|polier)\b/iu;
@@ -82,7 +83,7 @@ const FREIFRAGE = /^(?:hab\S*|bin)\s+ich\b(.*?)\b(?:frei)\b(.*)$/iu;
 const GELDFRAGE = /^wann\s+(?:krieg\S*|bekomm\S*|kommt|gibt)\b.*\b(?:geld|lohn|gehalt)\b/iu;
 
 /** La phrase d'une personne sans profil de bureau. `null` : le chemin d'hier. */
-export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}) {
+export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge = false } = {}) {
   const person = (kontext && kontext.person) || null; if (!person || !txt(person.name)) return null;
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
@@ -90,6 +91,9 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}
   if (UNFALL.test(q) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
+  if (folge && /^danke[.!]*$/iu.test(q)) return { f: F("Gern.") };
+  if (TOILETTE.test(q)) return { f: F("Wo die Toilette ist, steht nicht in der App.", { mehr: ["Frag auf der Baustelle einen Kollegen."] }) };
+  if (UNTERWEGS.test(q)) return { f: F("Gut. Wenn du da bist, sag: Ich bin vor Ort.", { chips: [{ text: "Ich bin vor Ort", frage: "Ich bin vor Ort" }, { text: "Ich komme später", frage: "Ich komme später" }] }) };
   if (FRAGE.test(q)) {
     if (VERTRAG.test(q) && /^(?:wo|was|wie|wann|welche\S*|hab\S*|ist|kann)\b/iu.test(q)) return { f: F("Deinen Vertrag hat die Verwaltung. In der App steht er nicht.", { frage: "Soll ich das Büro fragen?", chips: [{ text: "Ja, Büro fragen", frage: "Frag das Büro nach meinem Vertrag", sofort: true }] }) };
     if (WIE_TUN.test(q) && UNFALL.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
@@ -101,7 +105,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}
     if (POST.test(q)) return { f: F("Deine Nachrichten stehen im Bereich Team.", { mehr: ["Dort siehst du auch die Antworten der Abteilungen."], gesten: [TEAM] }) };
     if (LOHN_WIEVIEL.test(q)) return { f: F("Deinen Lohn rechne ich hier nicht aus.", { mehr: ["Er steht in deiner Lohnabrechnung, im Profil. Fragen dazu beantwortet die Lohnbuchhaltung."], gesten: [PROFIL_TUER], chips: [{ text: "Ist meine Lohnabrechnung da?", frage: "Ist meine Lohnabrechnung da?" }] }) };
     if (FEHLTFRAGE.test(q)) return { f: F("Wer fehlt, sieht nur das Büro.", { mehr: ["Wer mit dir eingeteilt ist, kann ich dir sagen."], chips: [{ text: "Wer ist mit mir eingeteilt?", frage: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" }] }) };
-    if (TEAMFRAGE.test(q) && !CHEF.test(q)) return { satz: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" };
+    if (TEAMFRAGE.test(q) && !CHEF.test(q) && !/\bansprechpartner\b/iu.test(q)) return { satz: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" };
     if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };
     if (GELDFRAGE.test(q) && !/^wann kommt mein geld/iu.test(q)) return { satz: "Wann kommt mein Geld?" };
     if (LN.test(q) && /^(?:wo|was|ist|muss)\b/iu.test(q) && !/\b(?:bedeutet|heißt|gestern|woche|monat)\b/iu.test(q)) return { f: lnHeute(welt) };
@@ -115,8 +119,9 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}
   if (URLAUB.test(q) || WUNSCH_URLAUB.test(q)) return { satz: "Urlaub beantragen" };
   if (STUNDEN.test(q)) return { f: F("Deine Zeiten trägst du selbst ein.", { mehr: [s && iso === heute ? "Öffne deine Schicht und trag Beginn und Ende ein." : "Öffne „Stunden“, tippe auf den Tag und dann auf „Zeiten erfassen“."], gesten: [s && iso === heute ? schichtTaste(s) : null, zu("stunden", "Stunden öffnen")] }) };
   if (SPAETER.test(q) && (ICH.test(q) || /^(?:bin|sind|komme?|kommen|steh\S*|hab\S*|verschlafen|stau)\b/iu.test(q))) return { f: F("Verstanden, du kommst später.", { mehr: [`Sag es der Einsatzleitung. ${problem}`], gesten: melden }) };
+  if (FERTIG.test(q) && !NICHT_FERTIG.test(q) && s && iso === heute && !/^ich mache feierabend\b|\bum\b|\d|\b(?:wann|bald|gleich|später|erst|aber)\b/iu.test(q)) return { satz: "Ich mache Feierabend" };   // MA-3 24.12 : die Karte macht es, der Knopf bleibt
   if (FERTIG.test(q) && !NICHT_FERTIG.test(q)) return { f: F("Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.", { mehr: ["Der Knopf ist da, wenn du dich vor Ort gemeldet hast.", /\bum\b|\d/iu.test(q) ? "War die Zeit anders als im Plan? Trag sie in deiner Schicht ein." : ""], gesten: [schichtTaste(s)] }) };
-  if (WAGEN.test(q) && DEFEKT.test(q) && !/\bleer\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“.", s ? "Kommst du deshalb nicht zur Schicht? Dann sag es auch der Einsatzleitung." : ""], gesten: [TEAM, zu("profil", "Profil öffnen")] }) };
+  if (WAGEN.test(q) && DEFEKT.test(q) && !/\bleer\b|\bnicht\s+(?:mehr\s+)?(?:kaputt|defekt)|\brepariert\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“.", s ? "Kommst du deshalb nicht zur Schicht? Dann sag es auch der Einsatzleitung." : ""], gesten: [TEAM, zu("profil", "Profil öffnen")] }) };
   if (TANKEN.test(q) && !/\b(?:beleg\S*|quittung|bon|karte|tankkarte)\b/iu.test(q)) return { f: F("Geld zum Tanken beantragst du im Bereich Tank.", { mehr: ["Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom Beleg."], gesten: [zu("tank", "Tank öffnen")] }) };
   if (LEUTE.test(q)) return { f: F("Leute teilt die Einsatzleitung ein.", { mehr: [`Sag ihr, wie viele fehlen. ${problem}`], gesten: melden }) };
   if (ICH.test(q) || /^(?:bin|kann|komme?|schaffe?|falle?)\b/iu.test(q)) if (KOMMT_NICHT.test(q) && TAGWORT.test(q)) return { f: F(iso === heute ? "Verstanden, du kommst heute nicht." : "Verstanden, du kommst nicht.", { frage: "Bist du krank?", chips: [{ text: "Ja, krank melden", frage: "Ich bin krank" }, { text: "Nein, nicht krank", frage: "Ich bin nicht krank und komme nicht" }], gesten: melden }) };

@@ -105,7 +105,7 @@ describe("HOTFIX · Vor dem Senden prüfen · Chromium", () => {
         await page.locator("[data-anker='kraftstoff.lexoffice-vorschau-senden']").click();
         await page.waitForFunction(() => window.__rpc.some((r) => r.name === "kraftstoff_lexoffice_vorschau_senden"));
         const r = await page.evaluate(() => window.__rpc.find((x) => x.name === "kraftstoff_lexoffice_vorschau_senden").args);
-        expect(r).toEqual({ p_beleg_id: "bl-1", p_teil_id: null, p_bezeichnung: null, p_betrag: 47.9,
+        expect(r).toEqual({ p_beleg_id: "bl-1", p_teil_id: null, p_bezeichnung: "Testfahrer 01", p_betrag: 47.9,
           p_werte: { mwst_satz: 7, kategorie_id: "5e6f7a8b-2222-4333-8444-555566667777", bemerkung: r.p_werte.bemerkung } });
         expect(r.p_werte.bemerkung).toMatch(/^Diesel Baustelle Ost, Woche 49 · Person: \S/);
         expect(await page.evaluate(() => window.__rpc.some((x) => x.name === "kraftstoff_lexoffice_freigeben"))).toBe(false);

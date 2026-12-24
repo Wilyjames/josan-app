@@ -9,6 +9,7 @@ import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt
 import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
+import { loesungFuer } from '../../../lib/assistent/wissen/fragen/loesung1224.js'
 import { ersatzName, nichtGefunden, aehnliche } from '../../../lib/assistent/wissen/fragen/personFrage.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
@@ -140,7 +141,7 @@ export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
   if (andereWoche(q.wer)) return null
   const g = finde(q.wer, namen); if (!g || g.mehrere) return null
   const sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await liste({ person: namen[g.i], von: heute, bis: sonntag }); if (!r || !r.gelesen || !r.stellen.length) return null
-  const f = alt(); if (!f || f.art !== 'antwort') return fertig([satz(`Fällt ${namen[g.i]} aus (${heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`}), ${r.stellen.length === 1 ? 'wird eine Schicht' : `werden ${r.stellen.length} Schichten`} offen. ${ersatzZahl(r.stellen)}`), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)]); return { ...f, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
+  const ersatzFuer = { wer: namen[g.i], stellen: r.stellen }, f = alt(); if (!f || f.art !== 'antwort') return fertig([satz(`Fällt ${namen[g.i]} aus (${heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`}), ${r.stellen.length === 1 ? 'wird eine Schicht' : `werden ${r.stellen.length} Schichten`} offen. ${ersatzZahl(r.stellen)}`), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)], [], { ersatzFuer }); return { ...f, ersatzFuer, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
 }
 
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
@@ -152,6 +153,8 @@ async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Digitalen Zwilling öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
+  // une Schicht déjà ouverte n'ouvre aucune heure de plus, elle perd encore quelqu'un : dit comme la carte avant le geste (zwillingFolgen/sicht.js), jamais « 0 Std. » (vu dans l'app montée, 24.12.)
+  const auf = r.summe > 0 ? `reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}` : `${S.length === 1 ? 'verliert 1 schon offene Schicht' : `verlieren ${zahl(S.length, '', 'schon offene Schichten')}`} noch ${p ? (S.length === 1 ? 'eine Person' : 'je eine Person') : 'das Fahrzeug'}`
   // une personne : qui la remplace vient du Planungsassistent, le même calcul et le même ordre que « Such einen Ersatz » (ABNAHME-2, 325 BÜP)
   const plan = p && liste ? await liste({ person: n, von: heute, bis: sonntag }).catch(() => null) : null
   if (!S.length) {   // le moteur ne nomme que les Schichten qui CHANGENT : celles d'une personne au Nachweis périmé sont déjà ouvertes chez lui. « Keine Schicht » serait faux, elle en a.
@@ -160,20 +163,20 @@ async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
     if (!plan.stellen.length) return fertig([satz(`${n} hat in dieser Zeit (${zeit}) keine Schicht. Fällt die Person aus, wird nichts offen.`), grenze(NUR_GERECHNET)], knopf)
     const f = (faelleVon(b) || []).find((x) => String(x.ti || '').includes(n))
     return fertig([satz(`Fällt ${n} aus (${zeit}), ${plan.stellen.length === 1 ? 'fehlt die Person in 1 Schicht' : `fehlt die Person in ${plan.stellen.length} Schichten`}. ${ersatzZahl(plan.stellen)}`), ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
-      grenze(`Der Digitale Zwilling zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])])
+      grenze(`Der Digitale Zwilling zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])], { ersatzFuer: { wer: n, stellen: plan.stellen } })
   }
   if (plan && plan.gelesen && plan.stellen.length) return fertig([
-    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${ersatzZahl(plan.stellen)}`),
-    { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
+    satz(`Fällt ${n} aus (${zeit}), ${auf}. ${ersatzZahl(plan.stellen)}`),
+    { text: '', block: r.summe > 0 ? 'zwilling_schichten' : 'zwilling_schichten_schon', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
-    ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
+    ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf, { ersatzFuer: { wer: n, stellen: plan.stellen } })
   // le moteur rend ce qui reste ouvert dans TOUTE la semaine : ce n'est ni l'heure « in Gefahr » (tuile de la ville) ni cet Ausfall. On ne dit donc que la part de CET Ausfall, la semaine d'avant ôtée (ABNAHME-2 : trois nombres pour une semaine)
   const w0 = await rechne({ art: 'woche' }), vorher = w0 && w0.gelesen !== false && Array.isArray(w0.woche) ? w0.woche.reduce((m, s) => m + s.off, 0) : null
   const rest = (off) => { if (vorher == null) return 'Wie viel davon offen bleibt, ist gerade nicht gelesen.'; const m = Math.max(0, off - vorher); return m ? `Davon bleiben ${stdM(m)} offen.` : 'Davon bleibt nichts offen.' }
   const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
   return fertig([
-    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `Mit dem besten Ersatz: ${rest(o.off)}` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
-    { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
+    satz(`Fällt ${n} aus (${zeit}), ${auf}. ${o ? `Mit dem besten Ersatz: ${rest(o.off)}` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
+    { text: '', block: r.summe > 0 ? 'zwilling_schichten' : 'zwilling_schichten_schon', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b)), WEGE),
     ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}. ${rest(rueck.opt.off)}` : `Sagt auch der Ersatz ab, gibt es keinen zweiten. ${rest(rueck.off)}`)] : []),
     ...(p && liste ? [grenze(LISTE_UNGELESEN)] : []), ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
@@ -188,7 +191,8 @@ function zahlF(q, b) {
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Digitalen Zwilling öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Digitalen Zwilling öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
   const jetzt = r.zahl ? wasJetzt(q.id, { gemessen: true, zeilen: [r.zahl] }, b.k === 'ad' ? 'master' : b.k === 'gf' ? 'chefin' : null) : []
-  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+  const h0 = b.kern && b.kern.heute, tun = jetzt.length && b.k === 'gf' && h0 ? loesungFuer(q.id, { gemessen: true, zeilen: [r.zahl] }, { kontext: { drole: 'chefin' }, morgen: T(plusTage(h0, 1)), tag: T(h0) }) : null   // josan:loesung_knopf_1224 : der Knopf, der es löst
+  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : []), ...(tun ? [{ text: tun.frage, block: 'loesung' }] : [])], knopf, tun ? { kurz: true, ohneWort: true, vorschlaege: [{ text: tun.text, frage: tun.satz }] } : {})
 }
 
 /**

@@ -336,6 +336,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
   it("seuls les trois écrans de préparation importent l'Erfahrungsgedächtnis — aucune porte de plan, de paie ou de droits", () => {
     const erlaubt = new Set([
       "modules/ln/components/LnwTab.jsx",
+      "lib/assistent/wissen/fragen/leser/smart.js",   // 24.12 (Z0, « Was lief beim letzten Mal schief? ») : Wily lit et cite les leçons, comme verbunden.js ; aucune porte, aucune écriture
       "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
       "modules/material/components/MaterialVorschlaege.jsx",
       // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons
@@ -390,6 +391,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // 23.12.2026 · S1-FRAGEN (clé josan:zwilling_eins_1223) : « Was wiederholt sich auf vergleichbaren Baustellen? » montre les
       // leçons déjà lues, par la même fonction PURE que la Lage (`lektionenFuerLage`). Lecteur d'affichage ; condition vérifiée juste dessous.
       "lib/assistent/wissen/fragen/leser/qualitaet.js",
+      "lib/assistent/wissen/fragen/leser/smart.js",   // 24.12.2026 : « Was lief beim letzten Mal schief? », Wily lit les leçons et répond, il n'écrit rien
       // 24.12.2026 · Z0 (même clé) : « Heute » de Josan montre le même « Dein Tag » que la Lage. Les leçons déjà lues par la coque (le cache de
       // la Lage), par les deux mêmes fonctions PURES. Affichage, aucune lecture de plus, aucune écriture ; condition vérifiée juste dessous.
       "modules/assistent/components/HeuteListe.jsx",

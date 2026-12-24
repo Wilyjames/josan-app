@@ -69,7 +69,7 @@ describe("Q7d ② chaque réécriture laisse sa trace", () => {
   it("l'accès reste celui de MESURE : un autre profil n'écrit rien et ne voit rien ; un Mitarbeiter : 42501", async () => {
     if (!MESURE) return void expect(MESURE).toBe(false);
     const n = (await spur()).length;
-    expect(await setzen("fuhrpark", 99)).toEqual({ gespeichert: 0 });   // fait invisible : ignoré, sans erreur qui le révélerait
+    expect(await setzen("lohn", 99)).toEqual({ gespeichert: 0 });   // fait invisible : ignoré, sans erreur qui le révélerait
     expect((await versuch(db, "ma1", `select public.zwilling_messung_stunden_setzen('[{"id": "${FAKT}", "h": 1}]'::jsonb)`)).code).toBe("42501");
     expect((await spur()).length).toBe(n);
     expect((await db.query(`select h::text h from public.zwilling_fakt_stunden where fakt_id = $1`, [FAKT])).rows[0].h).toBe("3.0");

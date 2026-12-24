@@ -21,6 +21,7 @@ import { tonVon } from "../kern/ton.js";
 import { ganzeZeilen } from "./ganzeZeilen.js";
 import { ruheAn, sichtRuhe, VORN_RUHE, vornRuhe } from "./ruhe1224.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import WilyZeile from "../wily/WilyZeile.jsx";   // JUMEAU-2 (24.12.2026) : Wily dans la page, question ou ordre
 import "./mein.css";
 import "./ruhe1224.css";
 
@@ -189,8 +190,9 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       <div className="zn-fach">
       {ruhe ? <>{vorschlaegeZu}{getanZu}
         {eilig.length ? <Zu data-anker="zn.eilig" data-andere={eilig.length} bild="alert" titel={tt("Eilig bei anderen")} zahl={zahl(eilig.length, "Fall", "Fälle")}>{eiligListe}</Zu> : null}
+        <WilyZeile kachel seite="mein" vorn={zeig[0] || null} />
         <Zu data-anker="zn.mehr" bild="liste" titel={tt("Mehr")} zahl={laedt.length ? "" : fehlt.length ? fehltWort() : ""}><div className="zn-fach">{sicht.length ? <Zu data-anker="zn.sicht" bild="users" titel={tt("Nur zum Mitlesen")} zahl={ganz ? zahl(sicht.length, "Fall", "Fälle") : ""}><Hinweis>{tt("Zuständig sind andere.")}</Hinweis><ul className="zn-liste">{mitAntwort("sicht", sicht, (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("sicht", e.id, i))} />, meldung)}</ul></Zu> : null}{danachZu}{dringlichkeitZu}{themenZu}{lohnZu}{entscheidungenZu}{weiteresZu}{seiteZu}</div></Zu></>
-        : <>{getanZu}{danachZu}{vorschlaegeZu}{dringlichkeitZu}{themenZu}{lohnZu}{entscheidungenZu}{weiteresZu}{seiteZu}</>}
+        : <>{getanZu}{danachZu}{vorschlaegeZu}<WilyZeile kachel seite="mein" vorn={zeig[0] || null} />{dringlichkeitZu}{themenZu}{lohnZu}{entscheidungenZu}{weiteresZu}{seiteZu}</>}
       </div>
     </Zn>
     </div>

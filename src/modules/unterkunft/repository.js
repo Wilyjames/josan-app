@@ -49,7 +49,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { hausInDenKorb } from "./papierkorb1224.js"; import { planKontext, monateSperrePruefenMit, zahlungenPlanenMehrereMit } from "./planSammel.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";   /* n°606 d3-05 → */ import { schalterAn as schalterAnKarte } from "../../lib/schalterKarte.js"; function ukLeereEingabeAn() { try { return schalterAnKarte("unterkunft:leere_eingabe_1123") === true; } catch { return false; } }   /* n°606 d3-04 → */ import { schalterAn as schalterAnKarteTag } from "../../lib/schalterKarte.js"; function ukTagHausFehltAn() { try { return schalterAnKarteTag("unterkunft:tag_haus_fehlt_1123") === true; } catch { return false; } }   // clé unterkunft:leere_eingabe_1123 : AN = à vide, le refus écrit (« Beginn (von) ist Pflicht. », « Monat ist Pflicht. ») ; AUS = le TypeError d'avant
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -271,7 +271,7 @@ const _roh = {
     // pour un chantier. La maison partie, elle ne décrit plus rien. Elle seule
     // s'en va.
     const zuordAlt = await _zuordnungen.liste();
-    const meineZuord = zuordAlt.filter((z) => z && z.unterkunftId === id);
+    const meineZuord = zuordAlt.filter((z) => z && z.unterkunftId === id); await hausInDenKorb(u, meineZuord, akteur, grund);   // unterkunft:papierkorb_1224 : d'abord la corbeille
     if (meineZuord.length)
       await sSet(UNTERKUNFT_ZUORDNUNG_KEY,
         { zuordnungen: zuordAlt.filter((z) => !z || z.unterkunftId !== id) });

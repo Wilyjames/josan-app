@@ -1,5 +1,5 @@
 // JOSAN · sources des questions LOHN (S1-FRAGEN) : ce que la clôture lit pour compter ses points ouverts. Lecture seule.
-// `lohnPruefung` et `lohnExporte` : AUCUNE paie. `lohnGeld` (ordre du Chef, 23.12.2026, 22:43) : les montants du Lohn-Monat, seulement pour un profil qui a cet écran. Jamais un taux.
+// `lohnPruefung` et `lohnExporte` : AUCUNE paie. `lohnGeld` (ordre du Chef, 23.12.2026, 22:43) : les montants du Lohn-Monat, seulement pour un profil qui a cet écran. Les Stundensätze (Chef, 24.12., 21:39 : « tout répondre ») : la matrice de l'écran « Stundenlöhne », seulement avec son droit (darfLohnsaetze).
 // Lecture de la clôture : Un cas de Klärung n'apporte que son numéro, sa personne et son mois, jamais son texte.
 import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
 import { frischGelesen } from "../../../../lib/storage.js";
@@ -7,10 +7,20 @@ import { kv } from "./grund.js";
 
 import { ansichtenVon } from "../../../../lib/roles.js";
 import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
+import { darfLohnsaetze } from "../../../../lib/lohnsaetze.js";
 import { UEZ_NAME_GENAU } from "../../../../lib/lohn.js";
 import { lohnGeldMonate } from "../../../../lib/assistent/wissen/fragen/index.js";
 
 const O = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
+
+/** Die Matrix « Stundensätze » von heute, dieselbe Zelle wie der Schirm (matrixZelle). null : ohne das Recht oder nicht gelesen, nie ein Satz aus der alten Matrix allein. */
+async function stundensaetze(drole, sd) {
+  if (!darfLohnsaetze(drole) || !O(sd) || !Array.isArray(sd.mitarbeiter)) return null;
+  const [{ lohnRepository, LOHN_KONDITIONEN_KEY }, { matrixZelle }, { FUNKTIONEN }] = await Promise.all([import("../../../lohn/repository.js"), import("../../../lohn/stundensatz.js"), import("../../../../lib/woche.js")]);
+  let K; try { K = await lohnRepository.konditionen(); } catch { return null; } if (!Array.isArray(K) || leseFehlerFuer(LOHN_KONDITIONEN_KEY)) return null;
+  const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), z = (m, f) => { const s = matrixZelle(sd, m.id, f, tag, K); return s.satz == null ? null : { f, satz: +s.satz, geerbt: !!s.geerbt, ab: s.gueltigAb || "" }; };
+  return sd.mitarbeiter.filter((m) => m && m.id).map((m) => ({ name: m.name || "", maId: String(m.id), std: z(m, "std"), fn: FUNKTIONEN.map((f) => z(m, f)).filter(Boolean) }));
+}
 
 export const QUELLEN = {
   async lohnPruefung() {
@@ -53,6 +63,7 @@ export const QUELLEN = {
     const jeOrt = (rows) => { const o = {}; for (const e of rows.flatMap((A) => A.rows || [])) { const L = e && e.L; if (!L) continue; const k = String(e.baustelle || "").trim() || "ohne Baustelle", g = o[k] || (o[k] = { ort: k, eur: 0, n: 0, ohneSatz: 0 }); g.eur += (+L.grund || 0) + (+(L.zuschlaege && L.zuschlaege.sum) || 0); g.n += 1; if (!(+L.rate > 0)) g.ohneSatz += 1; } return Object.values(o).map((g) => ({ ...g, eur: Math.round(g.eur * 100) / 100 })); };
     const monat = (m) => { const r = B.monate[m]; if (!r) return null; const zahlen = (A) => Object.fromEntries(FELDER.map((k) => [k, +(A && A[k]) || 0]));
       return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), zuschlaege: Object.values(A.zuschlaege || {}).filter((z) => z && (+z.h || +z.eur)).map((z) => ({ name: String(z.name || ""), h: +z.h || 0, eur: Math.round((+z.eur || 0) * 100) / 100 })), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
-    return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
+    const saetze = await stundensaetze(drole, B.sd);
+    return { mk, vor, saetze, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
 };

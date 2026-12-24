@@ -6,6 +6,7 @@
 //  Ce qui informe (la situation, l'heure de la lecture, ce qui n'est pas lu, ce qui est fini) est dans UN bloc fermé, tout en bas.
 //  Écrire : seulement « weitergeben » et « abbrechen », les gestes d'aujourd'hui (ablaufGesten), sur un clic, avec les droits d'aujourd'hui.
 // ============================================================
+import WilyZeile from "../wily/WilyZeile.jsx";   // JUMEAU-2 (24.12.2026) : Wily dans la page des Abläufe
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js";
@@ -253,6 +254,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
             {fertig === null ? <p className="zn-hinweis">{tt("Heute erledigte Abläufe: nicht gelesen.")}</p> : fertig.length ? <div data-anker="abn.fertig"><h3>{tt("Heute erledigt")} ({fertig.length})</h3><ul>{fertig.map((x) => <li key={x.id} className="abn-satz"><b>✓</b> {x.name}{x.anlass ? `, ${x.anlass}` : ""}</li>)}</ul></div> : null}
           </div></details> : null}
         </>}
-    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer(holen) : null}</div>
+      {!e && !einer && !einzeln && !lohnAuf && ansicht === "laufend" ? <WilyZeile seite="ablaeufe" /> : null}
+    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer(holen, async (id) => { setAnsicht("laufend"); setJa(null); setOffen(id || null); setMeldung({ text: tt("Ablauf gestartet.") }); await holen(); }) : null}</div>
   );
 }

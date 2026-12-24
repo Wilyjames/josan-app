@@ -21,7 +21,7 @@
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
-import { mitSeuils } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis
+import { mitSeuils } from "./reglerSeuils.js"; import { mitKorb } from "./papierkorb1224.js";   // M40-T6AB (04.12) lot T6a-bis
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
@@ -222,7 +222,7 @@ const kv = {
       einstellungen: S.einstellungen,
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
-      versicherungen: S.versicherungen || [],
+      versicherungen: S.versicherungen || [], papierkorb: S.papierkorb || [],
       fuehrerscheine: await fuehrerscheineLesen(S),   // Dokumente & Befähigungen (27.10.2026) : lu au lieu, l'ancienne fiche en repli
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
@@ -825,7 +825,7 @@ const kv = {
     const alt = (S.kfzKosten || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
     await monatsWache(alt.datum, "Kfz-Kosten loeschen");
-    await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
+    await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id), papierkorb: mitKorb(S, "kosten", alt, a) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id,
       // 18.10.2026 · train 4 — le motif exigé (l.754) traverse jusqu'à la ligne.
       grund: clean(a.grund),
@@ -1000,7 +1000,7 @@ const kv = {
       ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id||fahrzeugKostenBleibt("ereignisse",e)),
       kfzKosten:S.kfzKosten,versicherungen:S.versicherungen||[],
       dokumente:(S.dokumente||[]).filter((d)=>d.fahrzeugId!==id),
-      protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id),
+      protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id),papierkorb:mitKorb(S,"fahrzeug",fz,{akteur:typeof akteur==="string"?akteur:"",rolle,grund},jetztIso),
       fahrzeugAnfragen:(S.fahrzeugAnfragen||[]).map((a)=>(a && geschlossen.has(a.id)
         ? { ...a, status: "erledigt", antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT,
             fahrzeugId: null, kennzeichen: a.kennzeichen || fz.kennzeichen || null,
@@ -1088,7 +1088,7 @@ const kv = {
     // 06.11.2026 · LAUF 4, F1-3 — une police dont la periode commence dans un
     // mois clos porte une prime deja comptee : elle ne s'efface plus.
     await monatsWache(alt.von || alt.datum, "Versicherung loeschen");
-    await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
+    await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id),papierkorb:mitKorb(S,"versicherung",alt,a)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
       // 18.10.2026 · train 4 — le motif exigé (l.988) traverse jusqu'à la ligne.
       grund: clean(a.grund),
@@ -1202,7 +1202,7 @@ const kv = {
     // Fahrzeugschein, Übergabeprotokoll scanné) part avec son nom et sa datei.
     const alt = (S.dokumente || []).find((d) => d.id === id) || null;
     if (!alt) return { id, schon: true };
-    await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
+    await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id), papierkorb: mitKorb(S, "dokument", alt, a) });
     await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id, grund: clean(a.grund),
       vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
       dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
@@ -1599,7 +1599,7 @@ const kv = {
     const kostenJetzt = patch && !leer(patch.kosten) ? patch.kosten : alt.kosten;
     if (status === "an_leitung" && !(!leer(kostenJetzt) && +kostenJetzt >= 0))
       throw new Error("Zuerst die Kosten schätzen");
-    const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
+    const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten, ...(+patch.kosten !== +(alt.kosten || 0) ? { kostenAm: new Date().toISOString() } : {}) } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
       ...(status ? { panneStatus: status } : {}), ...reparaturFreigabeFelder(patch) };
     await sSet(FUHRPARK_KEY, { ...S, ...(status === "erledigt" && panneWerkstattAn() ? { fahrzeuge: fahrzeugeNachReparatur(S.fahrzeuge, alt.fahrzeugId, alt.id) } : {}), ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });   // Z1 N3 (13.12) : réparée → de nouveau verfuegbar (si encore en Werkstatt pour CETTE panne)

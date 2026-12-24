@@ -42,7 +42,7 @@ import { tt } from "../../../i18n.js"; import { useSinnMelden, planungHerkunft, 
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
 import { sperrText } from "../logic.js"; import { useTagUrteile } from "../../planenSmart/planung/useTagUrteile.js"; import { KandidatMachbar, KommtNicht } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223)
-import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { q3An } from "../../zwillingRegler/q3/schalter.js"; import { Q3_TAB_CSS } from "../../zwillingRegler/q3/stil.js";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien) · Q3 (13.12) : LehrenNebenan — le Planungsassistent lit les leçons d'Erfahrung (même clé, AUS : rien) · Q3 (13.12) : onglet actif lisible en sombre (clé zwilling:q3_konzept_1213, AUS : rien)
+import FragWerEsWeiss from "../../planenSmart/gemeinsam/FragWerEsWeiss.jsx"; import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { q3An } from "../../zwillingRegler/q3/schalter.js"; import { Q3_TAB_CSS } from "../../zwillingRegler/q3/stil.js";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien) · Q3 (13.12) : LehrenNebenan — le Planungsassistent lit les leçons d'Erfahrung (même clé, AUS : rien) · Q3 (13.12) : onglet actif lisible en sombre (clé zwilling:q3_konzept_1213, AUS : rien)
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -536,10 +536,10 @@ export default function AssistentPanel({
           {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen) || (bedarf.stand && bedarf.stand.medizin === "gesperrt")
             ? (
               <div className="empty" data-anker="vorschau.bedarf.ungelesen">
-                {tt(Array.isArray(bedarf.zeilen) ? "Nicht lesbar für dein Profil — die Vorschau braucht Nachweise, die dein Profil nicht lesen darf." : "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
+                {tt(Array.isArray(bedarf.zeilen) ? "Nur für Einsatzleitung und Verwaltung: Die Vorschau braucht Nachweise, die dein Profil nicht sieht." : "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
                 {bedarf.stand && Array.isArray(bedarf.stand.fehlendeQuellen) && bedarf.stand.fehlendeQuellen.length
                   ? <span className="empty-grund">{bedarf.stand.fehlendeQuellen.join(" · ")}</span>
-                  : null}
+                  : null}<FragWerEsWeiss grund={bedarf.stand && bedarf.stand.medizin} />
               </div>
             )
             : !bedarf.zeilen.length

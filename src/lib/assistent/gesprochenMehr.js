@@ -3,16 +3,16 @@
 //  Un bloc par métier, lu avant les listes de gesprochen.js. Les outils (B, P, Z, ZEIT …) viennent de là : une seule écriture des mots du temps.
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
-import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js";
+import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js"; import { zwillingSaetze } from "./gesprochenZwilling1224.js";
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
-const VERW = ["verwaltung"];
+const VERW = ["verwaltung"], JOURNAL = ["verwaltung", "chefin", "master", "teamleiter", "qm"]; const ZWILLING = "((?: vom| von dem| von der| von| des| beim| bei| im| in| der| für)(?: der| dem| den| die)?(?: digitalen)? .+?)?";
 const TAG = "(heute|morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...zwillingSaetze({ B, Z }), ...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
   // Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag (Plan, Abwesende, Löcher) statt « Diese Frage kenne ich nicht »
   B(`was (?:ist|steht|liegt|läuft|passiert|haben wir|gibt es|geht)(?: denn| so| alles| bei uns)* ${TAG}(?: los| an| geplant| im plan| alles| so| bei uns| denn)*`, Z("plan-f28", "tageslage $1"), GANZ),
   B(`wie (?:sieht|schaut)(?: es| der plan| der tag)?(?: denn)? ${TAG}(?: denn)? aus`, Z("plan-f28", "tageslage $1"), GANZ),
@@ -33,14 +33,15 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`(?:ist|sind|klappt|geht) (?:die |unsere |alle )?(?:schichten|schicht|das|der plan|einsätze|einsatz)${ZEIT}(?: so| denn| wirklich)*(?: möglich| machbar| zu schaffen| durchführbar| abgesichert| gesichert| besetzt und bereit)`, Z("plan-f28", "$1"), GANZ),
   // Chef 24.12., 18:44, Recht 6 : die Verwaltung fragt nach den fehlenden Dokumenten des PERSONALS (nicht der Audit-Mappe) und nach dem Verlauf einer Person in IHREM Bereich
   B(`(?:welche|was für|wo|bei wem|wem)(?: sind)? ?(?:dokumente|unterlagen|papiere|nachweise|scheine|pflichtnachweise|pflicht-nachweise) fehl(?:en|t)(?: uns| noch| gerade| denn| bei uns| beim personal| im personal| bei den mitarbeitern| bei den leuten| vom personal| in der personalakte| in den personalakten| in den akten| dokumente| unterlagen| nachweise)*`, Z("pers-f2", "dokumente personal"), VERW),
-  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
-  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
-  [...B(`was ist${ZEIT} (?:mit|bei) (.+?)${ZEIT} passiert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
-  [...B(`wer hat${ZEIT} (?!.*(?:lohn|gehalt|stundensatz))(.+?) (?:von|bei) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$3〕$1$4"), VERW), 3],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "verlauf wer geaendert 〔$1〕$2"), JOURNAL), 1],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "verlauf wer geaendert 〔$1〕 diese woche"), JOURNAL), 1],
+  // Z0 24.12 : wer das ganze Journal liest, bekam auf « Verlauf von … » die letzten Aktionen von allen
+  [...B(`was ist${ZEIT} (?:mit|bei) (.+?)${ZEIT} passiert`, Z("dok-f3", "verlauf wer geaendert 〔$2〕$1$3"), JOURNAL), 2],
+  [...B(`wer hat${ZEIT} (?!.*(?:lohn|gehalt|stundensatz))(.+?) (?:von|bei) (.+?)${ZEIT} geändert`, Z("dok-f3", "verlauf wer geaendert 〔$3〕$1$4"), JOURNAL), 3],
   B(`(?:wem|bei wem) fehl(?:en|t)(?: noch| gerade| denn)*(?: ein| eine| einen)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal"), VERW),
   [...B(`(?:welche|was für) (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?) fehl(?:en|t)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
   [...B(`fehl(?:en|t)(?: noch)? (?:bei )?(.+?)(?: noch)?(?: ein| eine| etwas| irgendein)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
-  [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
+  [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "verlauf wer geaendert 〔$2〕$1$3"), JOURNAL), 2],
   // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
   B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),
   B(`(?:sind|ist)(?: schon| jetzt)*(?: alle| der| die)? ${NACHWEIS}(?: aus| von| der| für)*${ZEIT}(?: aus| von)?((?: kw ?\\d+)?)(?: schon| alle)*(?: vom| von den| durch den| durch die)?(?: kunden?)? (?:unterschrieben|unterzeichnet)`, Z("ln-f9", "$1$2")),
@@ -209,6 +210,15 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`was (?:kostet|kostete|hat)(?: uns)?(?: der| dieser)? ${MONATE}(?: gekostet)?`, Z("wi-f9", "im $1"), GELD),
   // Administration
   B("(?:welche funktion|was|welche seite|welcher bereich)(?: ist| geht| läuft| funktioniert)(?: gerade)?(?: kaputt| nicht| defekt| gestört)|was ist kaputt", Z("sys-f1"), ["master"]),
+  B(`was (?:habe|hab) ich${ZEIT}(?: alles| schon| so| denn)*(?: in der app)?${ZEIT} (?:gemacht|erledigt|getan|geändert|gespeichert|eingetragen|geschafft)${ZEIT}`, Z("dok-f8", "$1$2$3"), [...GANZ, "kraftstoff", "fuhrpark", "unterkunft", "material", "fahrgemeinschaft"]),
+  B(`was (?:hat sich|wurde|ist)(?: denn| alles)*(?: seit)?${ZEIT}(?: denn| alles)*(?: am| im)(?: wochen)? ?plan(?: alles)?${ZEIT}(?: geändert(?: worden)?| anders| neu)`, Z("plan-f10", "$1$2")),
+  B(`was (?:hat sich|wurde|ist)(?: denn| alles)* seit gestern(?: am| im)(?: wochen)? ?plan(?: alles)?(?: geändert(?: worden)?| anders| neu)`, Z("plan-f10", "gestern")),
+  // Z0 24.12 (COORD) : eine Stufe des Zwillings ändert sich nie durch einen Satz ; Wily sagt, was gilt, und führt zur Zeile (leser/zwillingStufe1224.js)
+  B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )?(?:stufen?|stufenänderung|niveau|selbstständigkeit)${ZWILLING}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),
+  B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )(?:änderung|umstellung|einstellung)${ZWILLING.replace(/\?$/, "")}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),
+  B(`(?:stell|stelle|setz|setze|heb|hebe|senk|senke|mach|mache|erhöh|erhöhe|änder|ändere)(?: mir)?(?: bitte)? (?:die |das |den )?(?:stufe|selbstständigkeit)${ZWILLING}(?: .*)?`, Z("sys-f9", "$1")),
+  B("(?:stell|stelle|setz|setze|heb|hebe|senk|senke|bring|mach|mache)(?: bitte)? (?:den |die |das )?(?:digitalen )?(.+?)(?: bitte)? (?:auf|in) (?:die )?(?:stufe (?:\\d|eins|zwei|drei|vier|fünf)|allein|selbstständig)", Z("sys-f9", "$1")),
+  B("(?:welche stufen?|welches niveau|auf welcher stufe|wie selbstständig)(?: hat| haben| gilt| gelten| steht| ist| arbeitet| sind)(?: gerade| jetzt)?(?: der| die| das| den)? (?:digitalen? )?zwillings?(?: gerade| jetzt)?((?: in| im| bei| für)(?: der| die| das| den| dem)? .+)?", Z("sys-f9", "$1")),
   B("(?:wer hat welche rechte|welche rechte (?:gibt es|haben die (?:rollen|profile))|welche rollen gibt es)", Z("sys-f3")),
   B("(?=.*(?:sicherung|backup)\\b)(?:wann|gibt es|haben wir|wie alt|ist).*", Z("koo-f7", "sicherung"), ["master", "chefin"]),
   B("(?:wie viele|welche) (?:nutzer|benutzer|konten|accounts|user)(?: haben wir| gibt es| sind(?: aktiv| angelegt)?)?", Z("sys-f6"), ["master"]),
