@@ -55,3 +55,9 @@ export async function mitZweiterFrage(f, { pause = 600 } = {}) {
 /** Les écritures qui attendent sur l'appareil, comparées avant et après une porte. */
 export const ausstandBild = (lesen) => { try { return new Map((typeof lesen === "function" ? lesen() : []).map((x) => [txt(x && x.key), txt(x && x.ts)])); } catch { return new Map(); } };
 export const neuImAusstand = (vor, nach) => [...nach].some(([k, ts]) => !vor.has(k) || vor.get(k) !== ts);
+/** Une cloche posée en tâche de fond est encore en route quand la porte rend la main : on lui laisse le temps d'arriver avant de dire « wartet auf Netz » (A4 24.12 : une Rückgabe acceptée, écrite, était annoncée en attente et perdait son retour). Sans réseau, rien n'est attendu. */
+export async function bleibtLiegen(vor, lesen, { frist = 2500, schritt = 120 } = {}) {
+  const liegt = () => neuImAusstand(vor, ausstandBild(lesen)); const ende = Date.now() + frist; const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine === false;
+  while (liegt()) { if (ohneNetz() || Date.now() >= ende) return true; await new Promise((r) => setTimeout(r, schritt)); }
+  return false;
+}

@@ -90,3 +90,7 @@ it.each(ORDRES)("%s · %s : pleine, vide, tombée une fois, tombée deux fois �
 });
 it("les gestes d'hier lisent eux aussi leur source : une remise de matériel sans rien de chargé", async () => { const { lauf } = await gut("Gib Max Muster 2 Schutzhelme"); expect(stand("i2")[1]).toBe(3); await weg(lauf); expect(stand("i2")[1]).toBe(5); });
 it("un profil sans ce domaine : un non, aucune donnée, aucune lecture", async () => { let n = 0; const zu = async () => { n += 1; return null; }; for (const s of ORDRES.map(([x]) => x)) { const b = await karte(s, { k: K("lnb"), lesen: { rsFuhrpark: zu, rsKraftstoff: zu, rsMaterial: zu } }); expect(b ? b.entwurf.zeilen : [], s).toEqual([]); if (b) expect(grund(b)).toContain("nicht zu deinem Bereich"); } expect(n).toBe(0); });
+it("une cloche encore en route n'est pas « wartet auf Netz » ; une écriture qui reste l'est", async () => {
+  const { bleibtLiegen, ausstandBild } = await import("../../lib/assistent/antwortFehlt.js"); let l = []; const lesen = () => l, vor = ausstandBild(lesen); l = [{ key: "state:notifv2", ts: "1" }]; setTimeout(() => { l = []; }, 60);
+  expect(await bleibtLiegen(vor, lesen, { frist: 1000, schritt: 20 })).toBe(false); l = [{ key: "state:material", ts: "2" }]; expect(await bleibtLiegen(vor, lesen, { frist: 80, schritt: 20 })).toBe(true);
+});

@@ -71,6 +71,7 @@ const ERLAUBT = {
   //  Entrée du 21.12 (C2-ROUGES-SUITE) : effektiveZelle a quitté woche.js pour lib/schichtKern.js (7c42b5186aa, L9 ; woche.js la
   //  réexporte) — le même repli sur « gemeldet » APRÈS abgerechnet (l.62-64), la règle de la personne effective.
   "src/lib/schichtKern.js": [1, "effektiveZelle : le repli sur « gemeldet » APRÈS abgerechnet, la personne effective d'une case (déplacée de woche.js, 7c42b5186aa)"],
+  "src/lib/assistent/wissen/fragen/leser/frei.js": [1, "24.12. (freie Frage) : « gemeldet » d une Maßnahme à contrôler, pas d une case du plan"],
   "src/modules/assistent/voll1224/geldNamen.js": [2, "24.12. (JOSAN HANDELN, sys-a4) : attribue un nom inconnu d'un import à une personne et le retire ; aucune indication"],
   "src/modules/assistent/voll1224/geldPersonen.js": [1, "24.12. (JOSAN HANDELN, pers-a2) : avant de reprendre une fiche neuve, cherche si le nom est déjà au plan ; aucune indication"],
   "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
