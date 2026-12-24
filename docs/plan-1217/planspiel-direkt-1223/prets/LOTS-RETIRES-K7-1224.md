@@ -47,8 +47,8 @@ Une ligne peut regrouper plusieurs retraits. Ce ne sont pas des oublis.
 | 19 | « Direkt zu », bande au-dessus de Team, onglets de Kommunikation toujours visibles, initiales de la navigation, en-tête du Mitarbeiter | d035cdf395c, b78faf67951, 9dd0f065cac, 368bde905dc (23.12.) | Ordre du Chef |
 | 20 | Droit de corriger son propre Leistungsnachweis (20261223150700) | a5c1cc53b19 | **Refusé par le Chef, ne jamais poser** |
 | 21 | Noms des types (20261223674000) | 9b60de03024, 742bb619c31 | Les droits restent comme ils sont, ne jamais poser |
-| 22 | Verlauf des Lohnsätze (20261223520400) | fee1b8b84e7 | Droits et argent ; le bus dit à un endroit « jamais », à un autre « le Chef la lit d'abord » |
-| 23 | Somme des Personalkosten (20261223540100, clé planspiel:personalkosten_summe_1223) | b8bf58e214a | Argent ; même double indication sur le bus ; reste sur sa branche |
+| 22 | Verlauf des Lohnsätze (20261223520400) | fee1b8b84e7 | Droits et argent : **reste dehors, on ne la pose pas** (COORD, 24.12., 21:43) |
+| 23 | Somme des Personalkosten (20261223540100, clé planspiel:personalkosten_summe_1223) | b8bf58e214a | Droits et argent : **reste dehors, on ne la pose pas** (COORD, 24.12., 21:43) ; elle reste sur sa branche |
 | 24 | « Ja » : le droit d'abord (20261224001700) | 434addcccfd | **Attend le mot du Chef** ; branche c4/lot-ja-recht-1224 (e3a244494f6) |
 | 25 | zwilling:aussetzen_1222, et quatre règles non demandées | 517eb09f714, 99a65a2a1a6 ; e04a97ec1e3 (24.12.) | Règle de prudence inventée, interdite par le Chef ; règles non demandées |
 | 26 | verwaltung:ad4_zwei_woerter_1223 ; bouton « Nachweise hochladen » et cloche MsgsView | f4eb5f8f6ba ; b1ba6a71cc6 | La clé ad4_urlaub_anteilig suffit ; décision du propriétaire et écran plus affiché |
