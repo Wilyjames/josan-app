@@ -41,7 +41,7 @@ function Tiroir({ offen = false, onZu = null, beruf = "", kontext = [],
   beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null,
   children = null }) {
   const kopf = useRef(null);
-  useEffect(() => { if (offen && kopf.current && kopf.current.focus) kopf.current.focus(); }, [offen]); useEffect(() => { hausSetzen(children && children.props); }); useEffect(() => () => hausSetzen(null), []);   // A1 24.12 : die Knöpfe des Zwillings schreiben durch dieselben Türen wie Wily, mit dem Plan dieses Bildes
+  useEffect(() => { if (offen && kopf.current && kopf.current.focus) kopf.current.focus(); }, [offen]);
   if (!offen || typeof onZu !== "function") return null;
   const b = beifahrer && typeof beifahrer === "object" ? beifahrer : null;
   const zeilen = (Array.isArray(kontext) ? kontext : []).filter((k) => k && String(k.wert || "").trim());
@@ -111,4 +111,6 @@ function Neu(p) {
   }, [offen, stand]);
   return stand === "da" ? <Lade {...p} /> : stand === "weg" ? <Tiroir {...p} /> : null;
 }
-export default function JosanTiroir(p) { return wilyPlattformAn() && typeof p.onZu === "function" ? <Neu {...p} /> : <Tiroir {...p} />; }
+/** A1 24.12 : die Knöpfe des Zwillings schreiben durch dieselben Türen wie Wily, mit dem Plan dieses Bildes. Hier, nicht im Tiroir : mit josan:wily_plattform_1224 steht der alte Tiroir nicht mehr da, und jeder Plan-Knopf der Stadt sagte « nicht gelesen ». */
+function Haus({ kinder }) { useEffect(() => { hausSetzen(kinder && kinder.props); }); useEffect(() => () => hausSetzen(null), []); return null; }
+export default function JosanTiroir(p) { return <><Haus kinder={p.children} />{ wilyPlattformAn() && typeof p.onZu === "function" ? <Neu {...p} /> : <Tiroir {...p} />}</>; }

@@ -30,9 +30,9 @@ function ergebnisRein(r, dinge) {
   return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
-async function rufen(name, args, wer, dinge) {
+async function rufen(name, args, wer, dinge, merken = (r) => r) {
   const f = (await tueren())[name]; if (typeof f !== "function") return ergebnisRein(nichts(dinge, "Dieser Schritt ist gerade nicht erreichbar. Es wurde nichts geändert."), dinge);
-  try { return ergebnisRein(await f(args, wer), dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
+  try { return ergebnisRein(merken(await f(args, wer)), dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
 }
 
 const LAEUFT = new Set();
@@ -46,7 +46,11 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   LAEUFT.add(k); try { return await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, dinge); } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
-export const zuruecknehmen = async (zurueck, getan, wer = werJetzt()) => ({ ...(await rufen(zurueck.porte, zurueck.args, wer, dingeRein(getan))), zurueckgenommen: true });
+export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {
+  const dinge = dingeRein(getan), da = new Set(getan.map(String)); let roh = null; const merken = (r) => { roh = r; return r; };
+  const r = await rufen(zurueck.porte, zurueck.args, wer, dinge, merken), alles = roh && Array.isArray(roh.getan) && roh.getan.length && !roh.getan.some((x) => da.has(String(x))) && !(roh.nicht || []).length;
+  return { ...(alles ? { ...r, ok: true, getan: ids(dinge), nicht: [], text: txt(roh.text) || r.text } : r), zurueckgenommen: true };   // une porte peut compter ses propres pièces (cinq Kosten d'une ligne) : si tout est revenu, la ligne aussi
+}
 /** Les choix d'un FELD « wahl » : [[valeur, mot, raison?]] */
 export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh), q = loesungMit(loesung, ursache, dinge, wer), l = q && felder(q.loesung), f = l && (l.find((x, i) => (x.id || `f${i}`) === feld) || l[0]); if (!f) return [];
