@@ -1,0 +1,44 @@
+/* DIE PLATTFORM « SMART + WILY » · LE CHAMP, PARTOUT AILLEURS (24.12.2026) — Unterhaltung, Heute, Aufträge, Verlauf, Favoriten : la même section sans cadre, le
+   même champ, à la même place, au pied de l'écran ; rien ne saute quand on change d'onglet (« Start » et « Smart » : feld.css).
+   Rien n'est rendu ici : c'est l'habit, dans la plateforme seulement, de l'écran d'`AssistentFrage` (fichier de la fenêtre S5).
+   `:not(#_)` : la priorité d'un identifiant, sans !important (voir feld.css). Pas de :has(). */
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{container-type:inline-size;position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:0;width:auto;max-width:none;min-height:calc(100vh - 13.5rem);margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross::before,.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross::after{content:none}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>*{box-sizing:border-box;max-width:none;margin:0;padding:0}
+
+/* ---------- le champ : une ligne, un filet, l'envoi en or ; il reste au pied de l'écran, sa note dessous ---------- */
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe{position:sticky;bottom:calc(var(--ja-unten,0px) + 2.5rem);z-index:5;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:0 .375rem;min-height:3.75rem;margin-inline:max(0px,(100% - 49.5rem)/2);padding:.4375rem .5625rem .4375rem 1.375rem;border:1px solid transparent;border-radius:1.25rem;background:none;box-shadow:none;clip-path:none}   /* --ja-unten : la barre du bas ou le clavier du téléphone (lib/josanUntenCss.js) */
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::before{content:"";position:absolute;z-index:-2;inset:-1.375rem calc(-1.5rem - max(0px,(100cqi - 49.5rem)/2)) -2.625rem;background:linear-gradient(180deg,transparent,var(--grund) 1.25rem);pointer-events:none}   /* ce qui passe dessous s'efface sur toute la largeur, dans le fond uni de cet onglet (unten.css) : pas un décor */
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::after{content:"";position:absolute;z-index:-1;inset:-1px;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);pointer-events:none;transition:border-color .17s,box-shadow .17s}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe:focus-within::after{border-color:var(--akzent);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--akzent) 22%,transparent)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-hoert{flex:0 0 100%;margin:0;padding:.375rem .5rem .25rem 0;border:0;background:none}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-inp{flex:1 1 8rem;width:auto;min-width:0;height:2.625rem;min-height:0;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;color:var(--tinte);font-size:max(1rem,calc(var(--fs-lg)*1.1));font-weight:400;line-height:1.5;letter-spacing:-.006em;caret-color:var(--akzent-tx);text-overflow:ellipsis}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-inp::placeholder{color:var(--tx-muted);opacity:1}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-ic{flex:none;display:grid;place-items:center;width:2.625rem;height:2.625rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.75rem;background:none;box-shadow:none;color:var(--tx-body);transition:background-color .17s,color .17s}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-ic:hover{background:var(--wpl-tusche);color:var(--tinte)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-ic.ja-ic-an{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-btn{position:relative;flex:none;display:block;width:2.625rem;height:2.625rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--akzent);box-shadow:none;color:var(--akzent-tinte);font-size:0;opacity:1;transition:filter .17s}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-btn::before{content:"";position:absolute;inset:0;width:1.1875rem;height:1.1875rem;margin:auto;background:currentColor;-webkit-mask:var(--wpl-pfeil) center/contain no-repeat;mask:var(--wpl-pfeil) center/contain no-repeat}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-btn:hover:not(:disabled){filter:brightness(1.05)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>.ja-btn:disabled{cursor:default}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja :is(button,.ja-inp):focus-visible{outline-offset:.125rem}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja :is(.ja-ic,.ja-btn,.ja-chip,.ja-tun,.ja-mehr,.jar-btn,.hk-knopf):focus-visible{outline:.125rem solid var(--fokus)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{position:sticky;bottom:.75rem;z-index:6;margin:.625rem max(0px,(100% - 49.5rem)/2) .75rem;border:0;background:none;color:var(--tx-muted);font-size:calc(var(--fs-xs)*1.0909);line-height:1.125rem;text-align:center}   /* reste sous le champ, sur une ligne */
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-hinweis{margin:.625rem max(0px,(100% - 49.5rem)/2) 0;padding-inline-start:1.4375rem;border:0;background:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-zustimmung{position:static;margin:0 max(0px,(100% - 49.5rem)/2) 1rem;padding:1.25rem 1.375rem;border:1px solid var(--linie);border-radius:1.25rem;background:var(--flaeche);box-shadow:none;color:var(--tx-body);font-size:var(--fs-lg);line-height:1.5}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-zustimmung>p{margin:0}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-zustimmung>.ja-gesten{margin-top:1rem}
+
+/* le bouton rond de l'app (en bas à droite, 72 px) : le champ lui laisse sa place quand la colonne va jusqu'au bord */
+@media (min-width:26.9375rem){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>:is(.ja-eingabe,.ja-fuss){margin-inline-end:max(3.75rem,(100% - 49.5rem)/2)}.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::before{inset-inline-end:calc(-1.625rem - max(3.75rem,(100cqi - 49.5rem)/2))}}
+@media (min-width:40.01rem) and (max-width:68rem){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe{bottom:calc(var(--ja-unten,0px) + 1rem)}.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{position:static;text-align:start}}
+
+/* ---------- téléphone : 18 px de marge, 44 px pour le doigt, le champ au-dessus de la barre de l'app ---------- */
+@media (max-width:40rem){
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{margin-inline:.5rem;min-height:calc(100svh - 15.5rem)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe{bottom:calc(var(--ja-unten,0px) + .625rem);margin-inline:-.25rem}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::before{inset:-1.375rem -.875rem -1.25rem;background:linear-gradient(180deg,transparent,var(--grund) 1.25rem)}
+.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{position:static;margin:.625rem .5rem 1.25rem 1.125rem;line-height:1.45;text-align:start}
+}
+@media (pointer:coarse),(max-width:40rem){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>:is(.ja-ic,.ja-btn){width:var(--tap,2.75rem);height:var(--tap,2.75rem)}}
+@media (prefers-reduced-motion:reduce){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::after,.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>button{transition:none}}

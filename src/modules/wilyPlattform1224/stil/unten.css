@@ -1,0 +1,110 @@
+/* DIE PLATTFORM « SMART + WILY » · LE BAS DE LA PAGE (24.12.2026) — deux écrans qui existent, sous la plateforme : le catalogue « Was kann ich dich fragen? »
+   (KatalogSchirm.jsx) et le « Wörterbuch der Firma » (WoerterbuchSchirm.jsx). Habillés, pas touchés : tout reste dans le DOM et au clavier.
+   Portée : la marque `data-wpl-auf` que Kopf.jsx pose sur l'écran de l'hôte et retire en partant (gemeinsam/wurzelMarke.js) ; clé éteinte, ces règles n'atteignent rien.
+   `data-wpl-fragt` : l'onglet où l'on pose ses questions (Start, Unterhaltung) ; sur les autres, ces deux chapitres se cachent. Le `:not(#_)` passe les feuilles de l'écran d'hier sans !important.
+   Le titre au-dessus, comme « Heute im Blick » ; dessous UNE feuille (le ::before, à partir de la 2e rangée de la grille) : la recherche, puis les domaines en colonnes, un trait fin entre deux lignes. */
+[data-wpl-auf]>[data-anker="assistent.tor"]:not(#_){min-height:0}   /* l'hôte réserve 100svh pour l'écran d'hier : ~160 px de vide sous les cartes */
+[data-wpl-eben]:not(#_){background:var(--grund)}   /* l'Unterhaltung et les listes : un fond uni (la coque peint un dégradé très doux), pour que le texte s'efface sous le champ sans trace */
+[data-wpl-schmal]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_):not(#_){width:min(49.5rem,100%);margin-inline:auto}   /* sous l'Unterhaltung : la même colonne qu'elle (Kopf.jsx) */
+[data-wpl-auf]:not([data-wpl-fragt])>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_){display:none}
+[data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_){--wpl-fs-titel:var(--fs-lg);--wpl-fs-text:calc(var(--fs-md)*1.077);--wpl-fs-note:calc(var(--fs-sm)*1.0417);min-width:0;margin:2rem 0 0;color:var(--tinte)}
+[data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_) :is(.kat-wrap,.wb){position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto;gap:0;min-width:0;max-height:none;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+[data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_) :is(.kat-wrap,.wb)::before{content:"";position:absolute;z-index:-1;inset:0;grid-area:2/1/auto/-1;border:1px solid var(--linie);border-radius:1rem;background:var(--flaeche);box-shadow:var(--hg-sh-1,var(--sh-1))}
+
+/* ---------- le catalogue ---------- */
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_){--wpl-lupe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.9-3.9'/%3E%3C/svg%3E");--wpl-pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-wrap{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(18.5rem,25%)),1fr));grid-auto-flow:row dense;align-items:start;padding:0 0 .5rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-kopf{grid-column:1/-1;display:flex;flex-flow:row wrap;align-items:center;gap:0 .8125rem;min-width:0;min-height:2rem;margin:0 .25rem .5rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-kopf>.kat-titel{display:block;min-width:0;margin:0;color:var(--tinte);font-size:var(--fs-xl);font-weight:650;line-height:1.3;letter-spacing:-.022em}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-kopf>.kat-sub{min-width:0;margin:0;padding:0 0 0 .8125rem;border-inline-start:1px solid var(--linie-stark,var(--linie));color:var(--tx-body);font-size:var(--wpl-fs-note);font-weight:400;line-height:1.125rem;font-variant-numeric:tabular-nums}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste{grid-column:1/-1;display:flex;flex-flow:row wrap;align-items:center;gap:0 .75rem;min-height:3.25rem;margin:0;padding:0 1.25rem;border:0;border-bottom:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste::before{content:"";flex:none;width:1.125rem;height:1.125rem;background:var(--tx-muted);-webkit-mask:var(--wpl-lupe) center/contain no-repeat;mask:var(--wpl-lupe) center/contain no-repeat}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-suche{flex:1 1 12rem;min-width:0;min-height:3.25rem;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte);font-size:var(--wpl-fs-text);line-height:1.4}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-suche::placeholder{color:var(--tx-muted);opacity:1}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-suche:is(:hover,:focus,:focus-visible){outline:none;border:0;box-shadow:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste:has(>.kat-suche:focus){border-bottom-color:var(--akzent);box-shadow:0 1px 0 var(--akzent)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste:has(>.kat-suche:focus)::before{background:var(--akzent-tx)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-schalter{flex:0 1 auto;gap:.5625rem;min-height:2.75rem;margin:0 0 0 auto;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-size:var(--wpl-fs-note);font-weight:400;line-height:1.35}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-schalter:hover{color:var(--tinte)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-schalter>input{width:1.125rem;height:1.125rem;border-radius:.3125rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leer{grid-column:1/-1;margin:0;padding:1.125rem 1.25rem .75rem;border-radius:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-text)}
+
+/* un domaine : une ligne calme ; ouvert, toute la largeur, sur un ton à peine plus profond */
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe{display:block;min-width:0;margin:-1px 1.25rem 0;padding:0;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none;overflow:visible}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;margin:0 -.625rem;padding:.25rem .625rem;border:0;border-radius:.5rem;background:none;transition:background-color .17s}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary>.kat-gruppe-titel{flex:0 1 auto;min-width:0;margin:0;padding:0;border:0;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:550;line-height:1.35;letter-spacing:-.006em}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary>.kat-gruppe-n{display:inline;flex:none;min-width:0;height:auto;padding:0;border:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400;line-height:1.35}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary>.linien-icon{margin-inline-start:auto;color:var(--tx-muted);opacity:.75;transition:transform .17s,color .17s}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary:focus-visible{outline:.125rem solid var(--fokus);outline-offset:-.125rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]{grid-column:1/-1;margin-inline:0;padding:0 1.25rem .5rem;border-bottom:1px solid var(--linie-weich);background:color-mix(in srgb,var(--flaeche-tief) 48%,transparent)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]>summary{min-height:3rem;border:0}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]>summary>.kat-gruppe-titel{font-size:var(--wpl-fs-titel);font-weight:650}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]>summary>.kat-gruppe-n{background:none;color:var(--tx-muted)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]>summary>.linien-icon{color:var(--akzent-tx);opacity:1}
+
+/* ses phrases : deux colonnes quand la place est là ; le mot, la phrase, la porte, chacun à son bord */
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));gap:0 2.5rem;max-height:none;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-liste>.kat-zeile{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;align-content:center;align-items:center;gap:0 .75rem;min-height:2.75rem;margin:0;padding:.25rem 0;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;opacity:1}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-marke{height:auto;padding:.0625rem 0 0;border-radius:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400;line-height:1.35;letter-spacing:0;text-transform:none;opacity:1}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-marke-auftrag{color:var(--akzent-tx)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-satz{min-width:0;min-height:2.25rem;padding:.25rem 0;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;text-align:start;overflow-wrap:break-word}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>span.kat-satz{display:flex;align-items:center}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile.kat-gesperrt>.kat-satz{color:var(--tx-muted)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-klick{border-radius:.375rem;text-decoration:none;transition:color .17s}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-klick:focus-visible{outline:.125rem solid var(--fokus);outline-offset:0}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-oeffnen{min-height:2rem;margin:0 -.5rem 0 0;padding:0 .5rem;border:0;border-radius:.5rem;background:none;color:var(--akzent-tx);font-size:var(--wpl-fs-note);font-weight:580;box-shadow:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-hinweis{min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400;letter-spacing:0;text-transform:none;white-space:nowrap}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-traeger{grid-column:2/-1;margin-top:-.25rem;padding-bottom:.375rem;color:var(--tx-muted);font-size:var(--wpl-fs-note);line-height:1.4}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>details{border-top:1px solid var(--linie-weich)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>details>summary{display:flex;align-items:center;min-height:2.75rem;margin:0 -1.25rem;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400;list-style:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>details>summary::-webkit-details-marker{display:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>details>summary::after{content:"";flex:none;width:1rem;height:1rem;margin-inline-start:.25rem;background:currentColor;-webkit-mask:var(--wpl-pfeil) center/contain no-repeat;mask:var(--wpl-pfeil) center/contain no-repeat;transition:transform .17s}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>details[open]>summary::after{transform:rotate(90deg)}
+@media (hover:hover){
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary:hover{background:color-mix(in srgb,var(--flaeche-tief) 70%,transparent)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe>summary:hover>.linien-icon{color:var(--akzent-tx);opacity:1}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-klick:hover{color:var(--akzent-tx);text-decoration:none}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-oeffnen:hover{background:var(--akzent-weich)}}
+
+/* ---------- le dictionnaire de la maison : pareil, plus discret ---------- */
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-t{grid-column:1/-1;display:flex;align-items:center;min-height:2rem;margin:0 .25rem .5rem;color:var(--tinte);font-size:var(--wpl-fs-titel);font-weight:620;line-height:1.3;letter-spacing:-.01em}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-hinweis{grid-column:1/-1;order:1;margin:0 1.25rem;padding:.625rem 0;border-top:1px solid var(--linie-weich);color:var(--tx-muted);font-size:var(--wpl-fs-note);line-height:1.45}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-block{display:flex;flex-direction:column;gap:.125rem;min-width:0;margin:0;padding:.875rem 1.25rem;border:0;border-radius:0;background:none}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-block+.wb-block{border-inline-start:1px solid var(--linie-weich)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-h{display:flex;align-items:center;gap:.5rem;margin:0;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:550;line-height:1.4}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-zahl{display:inline;min-width:0;height:auto;padding:0;border:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-leer{margin:0;color:var(--tx-muted);font-size:var(--wpl-fs-note);line-height:1.45}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-leer{grid-column:1/-1;padding:.875rem 1.25rem}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-suche{align-self:stretch;width:auto;max-width:24rem;min-height:2.25rem;margin:.375rem 0 .25rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.5rem;background:var(--flaeche);color:var(--tinte);font-size:var(--wpl-fs-text)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb-block:has(>.wb-leer)>.wb-suche:placeholder-shown{display:none}   /* aucun mot : rien à chercher ; dès qu'on a tapé, le champ reste */
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-liste{gap:0;max-height:none;margin:.25rem 0 0;padding:0;border:0;border-radius:0;background:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-zeile{min-height:2.75rem;padding:.25rem 0;border:0;border-top:1px solid var(--linie-weich);font-size:var(--wpl-fs-text)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-wort{font-weight:600}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-her{font-size:var(--wpl-fs-note)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb:has(>.wb-block>.wb-liste)>.wb-block{grid-column:1/-1}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb:has(>.wb-block>.wb-liste)>.wb-block+.wb-block{margin-inline:1.25rem;padding-inline:0;border-inline-start:0;border-top:1px solid var(--linie-weich)}
+
+@media (pointer:coarse),(max-width:40rem){
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-satz{min-height:2.75rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-oeffnen{min-height:var(--tap,2.75rem)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb .wb-suche{min-height:var(--tap,2.75rem)}
+}
+@media (max-width:40rem){
+[data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_){margin-top:1.75rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-kopf{gap:.125rem .5rem;margin-bottom:.625rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-kopf>.kat-sub{padding:0;border:0}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste{padding:0 1rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-suche{flex-basis:calc(100% - 2rem);min-height:2.875rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-leiste>.kat-schalter{flex:1 0 calc(100% + 2rem);max-width:none;margin:0 -1rem;padding:0 1rem;border-top:1px solid var(--linie-weich)}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe{margin-inline:1rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-gruppe[open]{margin-inline:0;padding-inline:1rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-liste>.kat-zeile{grid-template-columns:minmax(0,1fr) auto;padding:.5rem 0 .375rem}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-marke{grid-column:1/-1}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-satz{grid-column:1;padding:0}
+[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) .kat-zeile>.kat-traeger{grid-column:1/-1;margin-top:0;padding-bottom:0}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-block{grid-column:1/-1;padding:.75rem 1rem}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-block+.wb-block{margin-inline:1rem;padding-inline:0;border-inline-start:0;border-top:1px solid var(--linie-weich)}
+[data-wpl-auf]>[data-anker="woerterbuch.tor"]:not(#_) .wb>.wb-hinweis{margin-inline:1rem}
+}
+@media (prefers-reduced-motion:reduce){[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) :is(summary,.linien-icon,.kat-klick),[data-wpl-auf]>[data-anker="katalog.tor"]:not(#_) summary::after{transition:none}}

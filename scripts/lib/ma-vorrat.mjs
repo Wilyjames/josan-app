@@ -56,6 +56,8 @@ export const MA_FAUL = [
   "src/modules/chat/components/TeamGruppen.jsx",
   // MA-TELEFON 23.12.2026 : « Zeiterfassung — mein Team » du Sakra (Plan, Schicht du jour ; « Präsenz deines Teams melden » sur Heute).
   "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+  // 24.12.2026 (team:wily_faden_1224) : « Frag Wily », le chat de Team. Wily calcule dans l'app : il répond aussi au sous-sol, si son écran est là.
+  "src/modules/wilyTeam1224/WilyFaden.jsx",
 ];
 
 /** MA-TELEFON 23.12.2026 : deux OUTILS, pas des écrans. Sans jspdf, la photo d'un Leistungsnachweis prise sans réseau était refusée
