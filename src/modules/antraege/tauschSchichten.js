@@ -9,7 +9,7 @@
 //  seulement les Schichten d'aujourd'hui ou après. Même filtre que le Check-in pour le reste (son nom,
 //  `schichtFindetStatt`). Pure.
 // ============================================================
-import { gleicherName } from "../../lib/format.js";
+import { istMeineZelle } from "../../lib/sakraMaIdRein.js";
 import { berlinTag, berlinTagPlus, dateLabel, dayDate, heuteIso } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { schichtFindetStatt } from "./logic.js";
@@ -42,7 +42,7 @@ export function tauschSchichten({ weeks, me, heute = heuteIso() }) {
   for (const week of tauschWochen(weeks, heute)) {
     const montag = berlinTag(week.monday);
     for (const e of weekEinsaetze(week)) {
-      if (!gleicherName(e.name, me.name) || !schichtFindetStatt(e)) continue;
+      if (!istMeineZelle(e, me.id, me.name) || !schichtFindetStatt(e)) continue;
       const zeile = week.blocks && week.blocks[e.block] && (week.blocks[e.block].pers || [])[e.pi];
       if (zeile && zeile.ausKopie) continue;   // revue (réserve 4) : la rangée « verlassen » (weltFuerMa, planSenden.js) — retiré de la case après l'envoi, lecture seule : rien à échanger
       const datum = berlinTagPlus(montag, e.tag);

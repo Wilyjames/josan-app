@@ -12,6 +12,7 @@
 import { useSyncExternalStore } from "react";
 import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { ausstandEintrag, ausstandSenden, ausstandServerBehalten, ausstehendeSchreibungen, kontoAktuell, refusText, sGet } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
@@ -40,7 +41,7 @@ export function freigabeWartetMerken(schluessel = [], glocken = []) {
 /** Die wartenden Zeilen als Text (sortiert, mit « \n ») : derselbe Stand gibt denselben Wert. */
 export function freigabeWartetStand() {
   const l = roh();
-  if (!l.length) return "";
+  if (!l.length) { const s = lesen(); if ((s.glocken.length || s.abgelehnt.length) && !spaeter && !wartetInSchlange(KARTE)) freigabeGlockenNachholen(); return ""; }   // eine Glocke, die beim letzten Mal nicht hinausging
   if (!wartetInSchlange(KARTE)) { freigabeGlockenNachholen(); return ""; }
   if (freigabeAbgelehnt()) ablehnungNotieren();
   return [...l].sort().join("\n");
@@ -119,19 +120,35 @@ function beobachten() {
   if (wache || typeof window === "undefined") return;
   wache = setInterval(() => { if (imKonflikt()) gleicheFreigabenKlaeren(); if (!roh().length || !freigabeWartetStand()) { clearInterval(wache); wache = null; } }, 5000);
 }
+/** MA-2 · 24.12 : fiel die Lesung oder das Senden, war der Merker schon weg und die Glocke für immer verloren. Jetzt kommt nur die GLOCKE zurück
+ *  (die Zeile wartet nicht mehr), und sie wird später noch einmal gesendet. Feste id : nie doppelt. Zehnmal je Sitzung, dann beim nächsten Öffnen. */
+const NOCHMAL_MS = 30000, NOCHMAL_MAX = 10;
+let spaeter = null, versuche = 0;
+function glockenZurueck(glocken, abgelehnt = []) {
+  const s = lesen(), da = new Set(s.glocken.map((g) => g.k));
+  schreiben({ ...s, glocken: [...s.glocken, ...glocken.filter((g) => !da.has(g.k))], abgelehnt: [...new Set([...s.abgelehnt, ...abgelehnt])] });
+  if (spaeter || (versuche += 1) > NOCHMAL_MAX) { spaeter = spaeter || true; return; }
+  spaeter = setTimeout(() => { spaeter = null; if (!wartetInSchlange(KARTE)) freigabeGlockenNachholen(); }, NOCHMAL_MS);
+}
 /** Die Schlange ist leer : die Glocken der Zeilen, die beim Server wirklich freigegeben stehen. Der Merker geht zuerst weg (nie zweimal). */
 export async function freigabeGlockenNachholen() {
   const s = lesen(), { glocken, abgelehnt } = s;
   if (!schreiben(null)) return;
+  if (glocken.length || abgelehnt.length) {   // zuerst muss die Karte gelesen sein : nicht gelesen ist nicht « nicht freigegeben »
+    try { await sGet(KARTE, {}); } catch { glockenZurueck(glocken, abgelehnt); return; }
+    if (leseFehlerFuer(KARTE)) { glockenZurueck(glocken, abgelehnt); return; }
+  }
   await beiseiteNotieren(s);
   if (abgelehnt.length) await angenommenNotieren(abgelehnt, glocken);
   if (!glocken.length) return;
   try {
     const alle = await sGet(KARTE, {});
+    if (leseFehlerFuer(KARTE)) { glockenZurueck(glocken); return; }
     const gehen = glocken.filter((g) => alle && alle[g.k] && alle[g.k].status === "freigegeben" && alle[g.k].freigabeTs === g.ts);
     for (const g of gehen) if (g.erneut) { await notificationsRepository.zurueckziehen(`lohn-freigabe-zurueck:${g.k}`); await notificationsRepository.zurueckziehen(`lohn-freigabe:${g.k}`); }
     if (gehen.length) await notificationsRepository.sendeAlle(gehen.map((g) => g.n));
-  } catch (e) { console.warn("[lohn-freigabe] Glocke nachholen", e); }
+    versuche = 0;
+  } catch (e) { console.warn("[lohn-freigabe] Glocke nachholen", e); glockenZurueck(glocken); }
 }
 const HOERER = new Set();
 const melden = () => { for (const f of HOERER) f(); };

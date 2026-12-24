@@ -11,7 +11,7 @@ const L = (x) => (Array.isArray(x) ? x : null), s = (x) => String(x ?? "").trim(
 /** Les Vorschüsse accordés et pas encore repris, avec ce que le Lohn du mois peut encore porter : son Brutto moins ce qui est déjà retenu (la règle de abzugVerfuegbar.js). null = pas lu. */
 function vorschuesseVon(D) {
   const z = L(D.zeilen), rows = D.res && L(D.res.rows), offen = L(D.vorschuesseOffen); if (!z || !offen) return null;
-  const zeile = (x) => (rows || []).find((r) => r && ((x.maId && r.maId === x.maId) || gleicherName(r.name, x.name)));
+  const zeile = (x) => (rows || []).find((r) => r && x.maId && r.maId === x.maId) || (rows || []).find((r) => r && !(x.maId && r.maId) && gleicherName(r.name, x.name));   // le numéro d'abord : deux personnes peuvent porter le même nom
   const frei = (x) => { const r = zeile(x), b = r && (r.bruttoGerundet ?? r.brutto); return r && b != null && r.abzuege != null ? Math.max(0, b - r.abzuege) : null; };
   const mit = z.filter((x) => +x.vorschussOffen > 0).map((x) => ({ id: s(x.maId) || s(x.name), name: s(x.name), rest: x.vorschussOffen, verfuegbar: frei(x) }));
   // qui n'a pas de Lohn ce mois : sa ligne n'existe pas dans la paie, son Vorschuss reste pourtant dû

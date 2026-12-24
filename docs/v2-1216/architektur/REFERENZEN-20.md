@@ -42,8 +42,8 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S03 | `docs/schalter/zwilling-ein-zustand-1213.md` | vorhanden |  |
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
 | S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | heute ~L281-L319 (+4) · 28/32 Ankerzeilen |
-| S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 64/68 Ankerzeilen |
-| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 28/31 Ankerzeilen |
+| S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 63/68 Ankerzeilen |
+| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 27/31 Ankerzeilen |
 | S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |
 | S09 | `src/modules/zwillingRegler/leitstand/ausnahmen.js` · L101-L128 | vorhanden | heute ~L102-L129 (+1) · 24/27 Ankerzeilen |
 | S10 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L105-L161 | vorhanden | heute ~L107-L163 (+2) · 42/47 Ankerzeilen |
@@ -144,7 +144,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | N09 | `src/modules/zwillingRegler/q6/wirkung.js` · L26-L47 | vorhanden | an derselben Stelle · 17/18 Ankerzeilen |
 | N10 | `src/modules/zwillingRegler/q6/WirktAuf.jsx` · L11-L15 | vorhanden | an derselben Stelle · 4/5 Ankerzeilen |
 | N11 | `src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx` · L130-L157 | vorhanden | an derselben Stelle · 22/23 Ankerzeilen |
-| N12 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L332-L341 | vorhanden | heute ~L335-L344 (+3) · 5/9 Ankerzeilen |
+| N12 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L332-L341 | vorhanden | heute ~L336-L345 (+4) · 5/9 Ankerzeilen |
 | N13 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L210-L222 | vorhanden | an derselben Stelle · 11/11 Ankerzeilen |
 | N14 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L95-L161 | vorhanden | heute ~L97-L163 (+2) · 51/56 Ankerzeilen |
 | N15 | `docs/autopilot/AUTO-1214-INVENTAR.md` · L47-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |

@@ -36,7 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperre
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx";   // T07
+import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx"; import ZuVielAbgezogenTeil from "./ZuVielAbgezogenTeil.jsx"; import { erstattetSumme, erstattungen } from "../../kraftstoff/erstattung1224.js";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -158,7 +158,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
 
       {l.status === "bestaetigt" && <span className="kf-bew-d">
         ✓ {l.bestaetigtVon || tt("Lohnbuchhaltung")} · {tsLabel(l.bestaetigtAm)}
-        {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}
+        {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}{erstattungen(l).map((e) => ` · ↩ ${euro(e.betrag)} ${tt("zurück mit Lohn")} ${anzeigeDatum(e.monat)}`).join("")}
       </span>}
       {l.status === "bestaetigt" && darfZurueck && !stoOffen &&
         <button className="btn-ghost sm no-print" disabled={busy || !!l.rueckzahlungId} title={l.rueckzahlungId ? tt("Mit dem Lohn aufgerechnete Rückzahlung — sie wird unter Kraftstoff › Rückzahlungen wieder geöffnet") : undefined}
@@ -227,7 +227,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // la paie — un `storniert` est revenu en arriere, un `abgelehnt` n'a jamais
   // coupe. Les additionner aurait donne un total que personne ne doit au mois.
   const azAbgezogen = (az.liste || []).filter((l) => l.status === "bestaetigt");
-  const summeAbgezogen = azAbgezogen.reduce((s, l) => s + (+l.betrag || 0), 0);
+  const summeAbgezogen = azAbgezogen.reduce((s, l) => s + (+l.betrag || 0) - erstattetSumme(l), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
   // La racine de clé est celle du DOMAINE (« sonstige_antraege »), pas un mot
   // choisi ici : TanStack invalide par PRÉFIXE. Avec « sonstige », l'écriture
@@ -284,7 +284,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // de la coupe dans `abzuege`, et son motif. L'index compte : une demande peut
   // porter plusieurs coupes partielles, et on n'annule que celle qu'on montre.
   const [stoFuer, setStoFuer] = useState(null);
-  const [stoIndex, setStoIndex] = useState(0);
+  const [stoIndex, setStoIndex] = useState(0); const [stoAbzug, setStoAbzug] = useState(null);   // A6 24.12 : la coupe vue à l'ouverture
   const [stoGrund, setStoGrund] = useState("");
   // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
@@ -443,7 +443,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const stornieren = async (a, i) => {
     setBusyId(a.id);
     try {
-      await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i,
+      await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i, abzug: stoAbzug,
         grund: stoGrund, akteur: bearbeiter, rolle: drole || null, schreibRechte });
       setStoFuer(null); setStoGrund("");
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
@@ -594,7 +594,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                           {stoFuer !== a.id || stoIndex !== i
                             ? <button className="btn-ghost sm" disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
-                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
+                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoAbzug(z); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
                                 ↩ {euro(z.betrag)}{z.monat ? " · " + anzeigeDatum(z.monat) : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
@@ -647,7 +647,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
-    </section><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
+    </section><ZuVielAbgezogenTeil bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darf={darfZurueck && darfAbzug} /><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
     </>
   );
 }

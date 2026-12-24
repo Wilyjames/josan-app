@@ -7,12 +7,12 @@
 import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel, monthLabel } from "../../../lib/dates.js";
 // 05.09.2026 — DÉCISION n°7 DE PROPRIETAIRE : l'écart d'un Beleg reste au
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
-import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
+import { belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js"; import { faelleHeute } from "../teilRueckforderung1224.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
@@ -53,7 +53,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   const nimm = (id) => setBusy(id);
   const gib = (id) => setBusy((b) => (b === id ? null : b));
   const faelle = useMemo(
-    () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
+    () => faelleHeute({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
     [lt.anfragen, weeks, lt.rueckzahlungen, durchfuehrungNicht]);
   // DÉCISION n°7 (05.09.2026) — S51 : « verse 100,00 € · justifié 87,43 € ·
   // écart 12,57 € ». L'écart vivait au Kraftstoff-Konto et NULLE PART ici ;
@@ -127,18 +127,18 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     nimm(f.anfrage.id);
     try {
       await lt.rueckzahlungAnfordern({ anfrageId: f.anfrage.id, maId: f.anfrage.maId,
-        maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel) });
+        maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel), ...(f.teil ? { fahrten: f.teil.fahrten } : {}) });
       toast && toast("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(f.anfrage.id); }
   };
   const erledigen = async (r, art, mitLohn = false) => {
-    if (busy) return;
+    if (busy) return; let stattdessen = false;
     nimm(r.id);
-    try { await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
-      toast && toast("✓ " + tt(mitLohn ? "Im Lohn dieses Monats abgezogen" : "Rückzahlung verbucht"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { gib(r.id); }
+    try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
+      toast && toast("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht")));
+    } catch (e) { toast && toast(tt(e.message), "err"); if (e.code === "LOHN_FREIGEGEBEN" && darfFehlendesGeldBuchen(drole, schreibRechte)) stattdessen = true; }
+    finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)
   };
 
   return (
@@ -156,13 +156,13 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <b className="kf-item-t">⛽ {f.anfrage.name || f.anfrage.maId}</b>
                   <span className="grow" />
                   <span className="kf-chip rot">{euro(f.betrag)}</span>
-                  <span className="kf-chip orange">{tt(f.grundLabel)}</span>
+                  <span className="kf-chip orange">{tt(f.grundLabel)}</span>{f.teil && <span className="kf-chip grau">{f.teil.text}</span>}
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
                   <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
-                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}{!(f.teil && f.teil.weitere) && <AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} fahrten={f.teil ? f.teil.fahrten : null} />}
                 </div>
               </div>
             ))}

@@ -33,7 +33,7 @@
 // ============================================================
 import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../lib/schalterKarte.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
-import { dwKey, dsKey } from "../durchfuehrung/logic.js";
+import { dwKey, dsKey } from "../durchfuehrung/logic.js"; import { fichenBekannt } from "../../lib/fichenBekannt1224.js"; import { fichenMitNamen } from "../lohn/lohnGruppeMaId.js";
 import { sKey } from "../bestaetigung/logic.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -217,7 +217,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
     netto: Number(e.net) || 0, funktion: clean(e.funktion) || null,
     baustelle: clean(e.baustelle) || null, kunde: clean(e.kunde) || null,
-    status: clean(e.status) || null };
+    status: clean(e.status) || null, ...(clean(e.uhrzeit) ? { uhrzeit: clean(e.uhrzeit) } : {}) };   // `uhrzeit` : la cellule du poste (« … P0 », « ohne Pause ») — la pause du Vorschlag
 
   // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
   //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
@@ -280,7 +280,9 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //    n'est PAS une présence : elle explique pourquoi l'homme n'est pas là.
   zb.abwesenheit = antragFuerTag(listeAntraege, e.name, tag);
 
-  return mitZusatz(zb, Z);
+  mitZusatz(zb, Z);
+  if (zb.abrechnung && homonymAn() && andererMitDemNamen(e.name, zb.abrechnung.maId, clean(e.maId))) { zb.abrechnung = null; zb.abrechnungNurFuerEine = true; }   // le décompte d'un homonyme du même Kasten ; l'écran le dit
+  return zb;
 }
 
 // ------------------------------------------------------------
@@ -338,6 +340,7 @@ export function zeitbefundAus({ anwesen = null, ist = null, durchfuehrung = null
     if (erster) {
       const f = clean(e.funktion);
       if (f) erster.weitereFunktionen = [...(erster.weitereFunktionen || []), f];
+      if (zb.abrechnungNurFuerEine) erster.abrechnungNurFuerEine = true;   // la ligne fondue est celle d'un homonyme : dit sur la ligne qui reste
       continue;
     }
     if (zb.id) parId.set(zb.id, zb);
@@ -631,6 +634,15 @@ export function zusatzOhneSid(zb, Z) {
     && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
     && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
   return treffer.length === 1 ? treffer[0] : null;
+}
+/** Clé AUS (fiche docs/schalter/zeitbefund-abrechnung-homonym-1224.md) : un décompte nomme la fiche (`maId`) de sa case ; un homonyme
+ *  du même Kasten ne le reçoit plus. */
+export const HOMONYM_SCHALTER = "zeitbefund:abrechnung_homonym_1224";
+export const homonymAn = () => { try { return zbSchalterAn(HOMONYM_SCHALTER) === true; } catch { return false; } };
+/** Deux fiches connues, différentes, qui portent CE nom ? Une maId sans fiche (recréée, fusionnée) ne prouve rien : le nom décide. */
+function andererMitDemNamen(name, a, b) {
+  if (!a || !b || a === b || !fichenBekannt()) return false;
+  const ids = fichenMitNamen(fichenBekannt(), name); return ids.includes(a) && ids.includes(b);
 }
 /** ANWESEN-1 (21.11.2026, OUI M3) — même forme que `istGehoertZu`, pour `state:anwesen` : interrupteur AUS
  *  `zeitbefund:anwesen_folgt_person_1121` (fiche docs/schalter/zeitbefund-anwesen-folgt-person-1121.md). AN : une entrée qui

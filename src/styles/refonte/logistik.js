@@ -138,7 +138,7 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 /* CSS-TELEFON 24.12.2026 — les listes d'Unterkunft et des Fahrten défilent dans leur boîte (jusqu'à 120 000 px au téléphone avec soixante logements) ; une liste courte reste ouverte, comme avant.
    Unterkünfte, Woche et Bedarf sont entières à toutes les largeurs, comme le 22.12. (décision du 24.12.) */
 @media screen{.shell .content .uk-bereich .lange-liste.lange-liste[data-ganz]{max-height:none;overflow:visible}}
-@media screen{.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte:nth-of-type(6)),.sec-b:has(>div:nth-child(12))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen and (max-width:620px){.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte:nth-of-type(6)),.sec-b:has(>div:nth-child(12))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 @media screen and (max-width:40rem){
  /* la semaine d'un logement : sept jours sur une rangée, plus sept lignes */
  .uk-wochen-haus .tbl.tbl-karten>tbody>tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}

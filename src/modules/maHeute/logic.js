@@ -3,7 +3,7 @@
 // ============================================================
 import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
-import { alsBerlin, dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
+import { alsBerlin, dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin, berlinWand } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { heuteHomonymAn } from "./homonymSchalter.js";
@@ -31,10 +31,11 @@ export function aktuelleWoche(data, jetzt = new Date()) {
 export function heuteSchichten(data, name, maId = "", jetzt = new Date()) {
   // 11.11.2026 · audit maHeute (H1) : une Schicht de NUIT commencée hier (22:00–06:00) court encore après minuit.
   // Elle disparaissait à 00:00 (« Heute frei » en plein service). Tant qu'elle n'est pas finie, elle reste, marquée `vortag`.
-  const j = new Date(jetzt), gestern = new Date(j); gestern.setDate(gestern.getDate() - 1);
+  const j = berlinWand(new Date(jetzt)), gestern = new Date(j);   // 24.12 : le jour et l'heure de Berlin, pas ceux du téléphone
+  gestern.setDate(gestern.getDate() - 1); gestern.setHours(12, 0, 0, 0); const heuteMittag = new Date(j); heuteMittag.setHours(12, 0, 0, 0);   // midi : la semaine se cherche déjà au jour de Berlin (weekIndexForDate)
   const jm = j.getHours() * 60 + j.getMinutes();
   const nacht = tagesSchichten(data, name, maId, gestern).filter((s) => { const e = schichtEndeMin(s); return e != null && e > 1440 && jm < e - 1440; });
-  return [...nacht.map((s) => ({ ...s, vortag: true })), ...tagesSchichten(data, name, maId, j)];
+  return [...nacht.map((s) => ({ ...s, vortag: true })), ...tagesSchichten(data, name, maId, heuteMittag)];
 }
 
 const hmMin = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
@@ -104,7 +105,7 @@ export function schichtPhase(s, jetzt = new Date()) {
   if (v == null) return { phase: "vor", prozent: 0 };
 
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
-  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return alsBerlin(d).getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(berlinWand(jetzt)); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return alsBerlin(d).getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
   if (t >= t1) return { phase: "nach", prozent: 100 };
   return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
 }

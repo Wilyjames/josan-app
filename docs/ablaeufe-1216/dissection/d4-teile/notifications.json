@@ -167,12 +167,12 @@
    ]
   },
   "src/modules/notifications/components/PushAufsHandy.jsx": {
-   "lignes": 48,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     48,
-     "Carte QR « aufs Handy holen » sur PC sans téléphone abonné : lit pushAbdeckungLesen (RPC push_abdeckung), tagFrei/tagBelegen('qr') (localStorage, einladungRhythmus) ; bouton « Später » → handyRuheMerken (localStorage, 7 jours). Préférences d'affichage locales seulement."
+     50,
+     "Carte QR « aufs Handy holen » sur PC sans téléphone abonné : lit pushAbdeckungLesen (RPC push_abdeckung), tagFrei/tagBelegen('qr') (localStorage, einladungRhythmus) ; bouton « Später » → handyRuheMerken (localStorage, 7 jours). Préférences d'affichage locales seulement. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -202,17 +202,17 @@
    ]
   },
   "src/modules/notifications/components/PushOptIn.jsx": {
-   "lignes": 155,
+   "lignes": 161,
    "tranches": [
     [
      1,
-     107,
-     "Carte opt-in du profil : getPushStatus ; aktivieren → subscribeToPush (l.42), deaktivieren → unsubscribeFromPush (l.53), testen → pushProbeSenden (l.64, RPC push_probe_anfordern) ; messages par état (verweigert, kein_schluessel, nicht_bereit)."
+     108,
+     "Carte opt-in du profil : getPushStatus ; aktivieren → subscribeToPush (l.42), deaktivieren → unsubscribeFromPush (l.53), testen → pushProbeSenden (l.64, RPC push_probe_anfordern) ; messages par état (verweigert, kein_schluessel, nicht_bereit). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     108,
-     155,
-     "PushAbdeckungZeile (chiffres de couverture pour config.write, lecture RPC push_abdeckung) ; NichtStoerenZeile : nichtStoerenLesen puis case à cocher → nichtStoerenSetzen(!an) l.137 (RPC nicht_stoeren_setzen), visible seulement si moeglich (compte lié à une fiche MA)."
+     109,
+     161,
+     "PushAbdeckungZeile (chiffres de couverture pour config.write, lecture RPC push_abdeckung) ; NichtStoerenZeile : nichtStoerenLesen puis case à cocher → nichtStoerenSetzen(!an) l.137 (RPC nicht_stoeren_setzen), visible seulement si moeglich (compte lié à une fiche MA). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -672,7 +672,7 @@
     [
      1,
      300,
-     "En-tête : trois backends (demo mémoire, kv, tables) choisis par notificationsBackend/pushBackend. glockenNachholen (l.43-56) rejoue la file locale via rpc glocke_senden (l.51) puis la file de retraits glocke_zurueckziehen, et appelle schichtSoldeNachholen (l.47). demoSeed fabrique des avis fictifs ; seedeDemoNotifications écrase state:notifv2 (l.206) et remet state:notifstatus à {} (l.207). Backend demo : toutes les portes en mémoire, deletePushSubscription = demoPush.delete (l.319). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "En-tête : trois backends (demo mémoire, kv, tables) choisis par notificationsBackend/pushBackend. glockenNachholen (l.43-56) rejoue la file locale via rpc glocke_senden (l.51) puis la file de retraits glocke_zurueckziehen, et appelle schichtSoldeNachholen (l.47). demoSeed fabrique des avis fictifs ; seedeDemoNotifications écrase state:notifv2 (l.206) et remet state:notifstatus à {} (l.207). Backend demo : toutes les portes en mémoire, deletePushSubscription = demoPush.delete (l.319). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -722,7 +722,7 @@
     [
      1693,
      1992,
-     "Façade : nichtAvisMotif, pruefeEmpfaenger, mémoire des envois récents (zuletztGesendet, ZUSTELLUNG, fehlversuche : Map/Set.delete en mémoire l.1798, 1849, 1865, 1884), serverHatSchon, ohneKvMeldung (id stable sous glocke:erledigt_raeumt_1123). _notificationsRepositoryRoh.list fusionne les éventails pour master ; markGelesen marque aussi les frères (l.1967) ; routage des portes vers le backend actif. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Façade : nichtAvisMotif, pruefeEmpfaenger, mémoire des envois récents (zuletztGesendet, ZUSTELLUNG, fehlversuche : Map/Set.delete en mémoire l.1798, 1849, 1865, 1884), serverHatSchon, ohneKvMeldung (id stable sous glocke:erledigt_raeumt_1123). _notificationsRepositoryRoh.list fusionne les éventails pour master ; markGelesen marque aussi les frères (l.1967) ; routage des portes vers le backend actif. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1993,
@@ -1309,7 +1309,7 @@
    "id": "notifications.pushAktivieren",
    "titre_de": "Push auf diesem Gerät aktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:42",
+    "src/modules/notifications/components/PushOptIn.jsx:43",
     "src/modules/notifications/components/PushEinladung.jsx:168",
     "src/modules/notifications/push.js:245",
     "src/modules/notifications/push.js:261",
@@ -1354,7 +1354,7 @@
    "id": "notifications.pushDeaktivieren",
    "titre_de": "Push auf diesem Gerät deaktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:53",
+    "src/modules/notifications/components/PushOptIn.jsx:54",
     "src/modules/notifications/push.js:274",
     "src/modules/notifications/push.js:283",
     "src/modules/notifications/repository.js:319",
@@ -1398,7 +1398,7 @@
    "id": "notifications.pushTestSenden",
    "titre_de": "Test-Push senden",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:64",
+    "src/modules/notifications/components/PushOptIn.jsx:65",
     "src/modules/notifications/push.js:293",
     "src/modules/notifications/push.js:298",
     "src/modules/notifications/repository.js:1687"
@@ -1436,7 +1436,7 @@
    "id": "notifications.nichtStoerenSetzen",
    "titre_de": "Nicht stören ein- oder ausschalten",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:137",
+    "src/modules/notifications/components/PushOptIn.jsx:143",
     "src/modules/notifications/nichtStoeren.js:31"
    ],
    "ecrit": [
@@ -2414,7 +2414,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Aktivieren / invitation push",
-    "ou": "src/modules/notifications/components/PushOptIn.jsx:42"
+    "ou": "src/modules/notifications/components/PushOptIn.jsx:43"
    },
    "erkennung": {
     "heute": "src/modules/notifications/components/PushEinladung.jsx:65 (einladungEntscheid)",
@@ -2489,7 +2489,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:64",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:65",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2516,7 +2516,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:137",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:143",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2543,7 +2543,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:53",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:54",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",

@@ -12,12 +12,12 @@
    ]
   },
   "src/modules/ln/pflichtListe.js": {
-   "lignes": 131,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     131,
-     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible)."
+     165,
+     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible). · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -102,12 +102,12 @@
    ]
   },
   "src/modules/ln/postfachKarte.jsx": {
-   "lignes": 47,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     47,
-     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu."
+     50,
+     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -147,7 +147,7 @@
    ]
   },
   "src/modules/ln/postfachFile.js": {
-   "lignes": 529,
+   "lignes": 542,
    "tranches": [
     [
      1,
@@ -156,8 +156,8 @@
     ],
     [
      281,
-     529,
-     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     542,
+     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : tageLesbar et hinweisDetails (jours en plages lisibles) ; zeitraum_abweichend compare avec tous les Kästen de la même A-Nr., plus seulement la semaine du sien. Pur."
     ]
    ]
   },
@@ -442,17 +442,17 @@
     [
      1,
      31,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/lnLage1223.js": {
-   "lignes": 69,
+   "lignes": 72,
    "tranches": [
     [
      1,
-     69,
-     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     72,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -463,6 +463,36 @@
      1,
      15,
      "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
+    ]
+   ]
+  },
+  "src/modules/ln/components/PlanAbgleich.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Le bloc « ce que le Wochenplan sait et que le LN n'a pas » (carte des LN préparés et LN) : heures manquantes, lignes changées, neuves ou parties, une ligne et un bouton chacune, « Alle übernehmen » et « Alle rückgängig » dès deux lignes. Écrit seulement au clic par planGeste(dokumentAblage) ; darfSchreiben('dateien'), sinon bouton gris avec sa raison ; un refus se dit."
+    ]
+   ]
+  },
+  "src/modules/ln/usePlanAbgleich.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "usePlanAbgleich(dok, data, bueroProjekte) : l'écart entre le LN et le plan d'aujourd'hui, calculé par tranches de 12 ms (inSchritten) ; null tant qu'il se calcule ou sur panne. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/ln/ketteLnSchirmLesen1224.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "wochenWieLnSchirm(weeks, lnState) : les semaines avec la croix LN de l'écran LN pour la « Kette der Stunde », même règle que le Leitstand (wochenMitLnSchirm) ; clé fix:kette_ln_schirm_1223 éteinte : inchangées. Stammdaten ou Dokumente tombés : sans eux. Lecture seule."
     ]
    ]
   }
@@ -480,9 +510,9 @@
     "src/modules/ln/rechnungRepository.js:71"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
-    "src/modules/ln/hooks.js:1143 (rechnungReNachsetzen)",
-    "src/modules/ln/hooks.js:1195 (rechnungManuellZuordnen)"
+    "src/modules/ln/hooks.js:1125 (rechnungBestaetigen)",
+    "src/modules/ln/hooks.js:1148 (rechnungReNachsetzen)",
+    "src/modules/ln/hooks.js:1200 (rechnungManuellZuordnen)"
    ],
    "ecrit": [
     {
@@ -526,7 +556,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1130",
+     "ou": "src/modules/ln/hooks.js:1135",
      "quoi": "« Rechnung bestätigt … RE auf der Baustelle gesetzt ✓ »",
      "devrait": false
     }
@@ -802,7 +832,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1172 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1177 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungVorschlagWiederherstellen"
@@ -814,7 +844,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1178",
+     "ou": "src/modules/ln/hooks.js:1183",
      "quoi": "« Vorschlag abgelehnt — nichts zugeordnet »",
      "devrait": false
     }
@@ -824,7 +854,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagAblehnen",
    "titre_de": "Rechnungs-Vorschlag ablehnen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1172",
+   "fichier_ligne": "src/modules/ln/hooks.js:1177",
    "appels": [
     "src/modules/ln/rechnungRepository.js:336",
     "src/modules/ln/rechnungRepository.js:337"
@@ -837,7 +867,7 @@
    ],
    "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:412",
    "bouton": "« Vorschlag ablehnen » + Grund",
-   "droit": "src/modules/ln/hooks.js:1161 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/hooks.js:1166 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
    "ereignis": {
     "art": "db",
     "was": "Vorschlag 1:1 du rapprochement (rechnungAbgleich, hooks.js:213)",
@@ -861,7 +891,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1172"
+     "pfad": "src/modules/ln/hooks.js:1177"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -869,7 +899,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1182 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1187 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -881,7 +911,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1186",
+     "ou": "src/modules/ln/hooks.js:1191",
      "quoi": "« Vorschlag wiederhergestellt »",
      "devrait": false
     }
@@ -891,7 +921,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagWiederherstellen",
    "titre_de": "Abgelehnten Rechnungs-Vorschlag wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1182",
+   "fichier_ligne": "src/modules/ln/hooks.js:1187",
    "appels": [
     "src/modules/ln/rechnungRepository.js:363",
     "src/modules/ln/rechnungRepository.js:364"
@@ -917,7 +947,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1182"
+      "src/modules/ln/hooks.js:1187"
      ],
      "schwelle": "aucune règle seule : correction humaine, proposition si refusé < 24 h",
      "sichtbar": "Mein Zwilling",
@@ -928,7 +958,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1182"
+     "pfad": "src/modules/ln/hooks.js:1187"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -936,8 +966,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1236 (rechnungImPlanSetzen : plan, lot ln3)",
-    "src/modules/ln/hooks.js:1231 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1241 (rechnungImPlanSetzen : plan, lot ln3)",
+    "src/modules/ln/hooks.js:1236 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -955,7 +985,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1239",
+     "ou": "src/modules/ln/hooks.js:1244",
      "quoi": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
      "devrait": false
     },
@@ -971,7 +1001,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungAufheben",
    "titre_de": "Rechnungs-Zuordnung aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1231",
+   "fichier_ligne": "src/modules/ln/hooks.js:1236",
    "appels": [
     "src/modules/ln/rechnungRepository.js:388",
     "src/modules/ln/rechnungRepository.js:389"
@@ -988,7 +1018,7 @@
    ],
    "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:489",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/hooks.js:1216 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/hooks.js:1221 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "rapprochement erroné",
@@ -1001,7 +1031,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1231"
+      "src/modules/ln/hooks.js:1236"
      ],
      "schwelle": "Storno de la Rechnung reçu dans le registre",
      "sichtbar": "Verlauf + cloche lnb",
@@ -1012,7 +1042,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1231"
+     "pfad": "src/modules/ln/hooks.js:1236"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -1020,10 +1050,10 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1263 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1304 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1253 (appelant, lot ln2)",
-    "src/modules/ln/hooks.js:1294 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1268 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1309 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1258 (appelant, lot ln2)",
+    "src/modules/ln/hooks.js:1299 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.zahlungseingangSetzen",
@@ -1036,7 +1066,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1274",
+     "ou": "src/modules/ln/hooks.js:1279",
      "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
@@ -1046,7 +1076,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungZeitraumZuordnen",
    "titre_de": "Rechnung per Leistungszeitraum oder A-Nummer zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1253",
+   "fichier_ligne": "src/modules/ln/hooks.js:1258",
    "appels": [
     "src/modules/ln/rechnungRepository.js:287",
     "src/modules/ln/rechnungRepository.js:288"
@@ -1077,7 +1107,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/hooks.js:213 (rechnungAbgleich)",
-      "src/modules/ln/hooks.js:1246 (baustellenImZeitraum)"
+      "src/modules/ln/hooks.js:1251 (baustellenImZeitraum)"
      ],
      "schwelle": "Rechnung portant A-Nummer et période, toutes les Baustellen avec LN accepté",
      "sichtbar": "Verlauf + toast",
@@ -1088,7 +1118,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1253"
+     "pfad": "src/modules/ln/hooks.js:1258"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -1116,7 +1146,7 @@
    "declencheur": "clic | événement:règle de bande ln_unterschrift_fehlt (jumeau, niveau ≥ 3)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachFile.js:387-388 (postfachRechte.korrektur : darfSchreiben('dateien') et, sous LN-ORDRE W6, darfSchreiben('ln')) → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; aucune porte serveur, seule la cloche est écrite",
+   "droit": "src/modules/ln/postfachFile.js:400-401 (postfachRechte.korrektur : darfSchreiben('dateien') et, sous LN-ORDRE W6, darfSchreiben('ln')) → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; aucune porte serveur, seule la cloche est écrite",
    "peutAussi": [
     "master",
     "chefin"
@@ -1149,7 +1179,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
-      "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
+      "src/modules/ln/postfachFile.js:330 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
      "schwelle": "zone de signature ouverte sur la Fassung envoyée, aucune cloche ln-unterschrift déjà posée, destinataire joignable, ligne du catalogue ebf8ef5cfe au niveau ≥ 3",
@@ -1207,7 +1237,7 @@
     "ln.unterschriftAnfordern"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachFile.js:387 (postfachRechte.freigeben : darfSchreiben('dateien')) → src/lib/roles.js:1338 (dateien) ; LN-Management lnb (src/lib/roles.js:1159)",
+   "droit": "src/modules/ln/postfachFile.js:400 (postfachRechte.freigeben : darfSchreiben('dateien')) → src/lib/roles.js:1338 (dateien) ; LN-Management lnb (src/lib/roles.js:1159)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1250,7 +1280,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1336,7 +1366,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1417,7 +1447,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1500,7 +1530,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1579,7 +1609,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1657,7 +1687,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1726,7 +1756,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",

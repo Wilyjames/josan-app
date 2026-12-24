@@ -712,12 +712,12 @@
    ]
   },
   "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
-   "lignes": 17,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     17,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -728,6 +728,16 @@
      1,
      21,
      "Neuf, lu en entier le 23.12 : sorti de netzCockpit.js tel quel : retire d'un texte montré les identifiants techniques ancrés (uuid, pt_…, :S31, préfixes en tête) ; n'importe rien, pour que le téléphone du Mitarbeiter ne charge pas le catalogue."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorratKurz1224.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "VORN = 5 et vorn(faelle, alle) : une liste longue montre d'abord ses cinq cas les plus graves ; un clic les montre tous. Pur."
     ]
    ]
   }
@@ -1554,7 +1564,7 @@
     "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:369"
+    "src/modules/tagesbericht/repository.js:370"
    ],
    "ecrit": [
     {

@@ -29,6 +29,14 @@ describe("DATEV: Buchungen ohne Konto", () => {
     const h = (darf) => renderToStaticMarkup(createElement(DatevKonten, { zustand: { p: stapel(datev) }, einstellungen: { datev }, darf }));
     expect(h(true)).toContain("2 Ausgaben ohne DATEV-Konto, nicht in der Datei"); expect(h(true)).toContain("Liste ansehen"); expect(h(true)).toContain("Konto wählen"); expect(h(false)).not.toContain("Konto wählen");
   });
+  // 24.12. (Z2, question de COORD4) : quoi faire et à qui
+  it("der Schirm sagt, wer die Nummer nennt, wer eintragen darf und was ohne Kategorie zu tun ist", () => {
+    const p = stapel(datev), h = (darf, z = p) => renderToStaticMarkup(createElement(DatevKonten, { zustand: { p: z }, einstellungen: { datev }, darf }));
+    expect(h(true)).toContain("Die Kontonummern nennt der Steuerberater."); expect(h(true)).not.toContain("Eintragen können"); expect(h(true)).not.toContain("ohne Kategorie:");
+    expect(h(false)).toContain("Eintragen können: Geschäftsführung, Statistiker.");
+    const leer = { ...p, ohneKonto: [{ kategorie: "—", anzahl: 2, summe: 3, saetze: [] }] };
+    expect(h(true, leer)).toContain("2 ohne Kategorie: zuerst an der Ausgabe die Kategorie eintragen, dann das Konto."); expect(h(true, leer)).not.toContain("Steuerberater.</div>");
+  });
   it("das eigene Wort bekommt eine leere Zeile, und das dort gesetzte Konto bringt die Ausgabe in die Datei", () => {
     const h = renderToStaticMarkup(createElement(DatevEinstellungen, { einstellungen: { datev }, eigene: ["Material", "—"] }));
     expect(h).toContain("Ausgabe „Material“"); expect(h).not.toContain("ohne Kategorie");

@@ -114,11 +114,14 @@ describe("graphe d'import : aucun fichier de paie", () => {
   it("fermeture des imports relatifs des deux fichiers neufs : le NOM est testé AVANT toute lecture", () => {
     const PAIE = new RegExp("loh" + "n", "i");
     const racine = process.cwd();
+    // 24.12. (Z2) : le mois demandé par un autre écran, en mémoire (zeilenWorte.js y mène) : un mois « JJJJ-MM », aucun import, aucun montant. Nommé seul, et son contenu est vérifié.
+    const NUR_MONAT = path.join(racine, "src/modules/loh" + "n/monatWunsch1223.js"), monatRoh = fs.readFileSync(NUR_MONAT, "utf8");
+    expect(monatRoh).not.toMatch(/\bimport\b|fetch|supabase|storage|betrag|brutto|netto|satz|€/i);
     const dep = [path.join(racine, "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js"), path.join(racine, "src/modules/v2/ansicht/tausch/TauschVerlauf.jsx")];
     const gesehen = new Set(); let gelesen = 0; const paieNamen = [];
     const aufloesen = (von, spec) => {
       const b = path.resolve(path.dirname(von), spec);
-      for (const c of [b, b + ".js", b + ".jsx", path.join(b, "index.js")]) { if (PAIE.test(c)) { paieNamen.push(c); return null; } if (fs.existsSync(c) && fs.statSync(c).isFile()) return c; }
+      for (const c of [b, b + ".js", b + ".jsx", path.join(b, "index.js")]) { if (c === NUR_MONAT) return null; if (PAIE.test(c)) { paieNamen.push(c); return null; } if (fs.existsSync(c) && fs.statSync(c).isFile()) return c; }
       return null;
     };
     while (dep.length) {

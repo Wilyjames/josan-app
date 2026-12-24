@@ -20,10 +20,10 @@ export function istLage(roh) {
   if (((roh.meldung || (istStand(roh) === "offen" && roh.von && roh.bis)) && !istGeprueft(roh)) || geprueftNichtFrei(roh)) return "pruef";
   return "erfasst";
 }
-/** Ses Schichten passées d'un mois, comptées par état. `tage` : [{ datum, ist }]. */
+/** Ses Schichten passées d'un mois, comptées par état. `tage` : [{ datum, ist, konstatOffen }] ; konstatOffen : la paie la retient (lib/lohn.js), le plan n'y compte pas. */
 export function monatZaehlen(tage, monat, heute) {
-  const z = { alle: 0, fehlt: 0, abgelehnt: 0, pruef: 0, erfasst: 0 };
-  for (const t of L(tage)) if (t && txt(t.datum).slice(0, 7) === monat && txt(t.datum) < heute) { z.alle += 1; z[istLage(t.ist)] += 1; }
+  const z = { alle: 0, fehlt: 0, abgelehnt: 0, pruef: 0, erfasst: 0, haelt: 0 };
+  for (const t of L(tage)) if (t && txt(t.datum).slice(0, 7) === monat && txt(t.datum) < heute) { z.alle += 1; z[istLage(t.ist)] += 1; if (t.konstatOffen === true) z.haelt += 1; }
   return z;
 }
 export const vormonat = (heute) => { const j = +heute.slice(0, 4), m = +heute.slice(5, 7); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
@@ -49,8 +49,8 @@ export function lohnFaeden(d, { heute }) {
     const s = stand[m] || "unbekannt", f = { id: `lohn:monat:${m}`, titel: `Stunden ${monat}`, detail: satz(z), geste: zuStunden }, deins = z.fehlt + z.abgelehnt;
     if (s === "zu") neu(ab ? { ...f, titel: `Lohnabrechnung ${monat}`, zustand: "Monat abgeschlossen, Abrechnung noch nicht da", am: "buero", wer: "Lohnbuchhaltung", grund: KOMMT }
       : { ...f, zustand: "Monat abgeschlossen" });   // Abrechnungen pas lues : elle est peut-être là, on n'en dit rien ici
-    else if (deins) neu({ ...f, zustand: !z.fehlt ? (deins === 1 ? "eine Ist-Zeit abgelehnt" : `${deins} Ist-Zeiten abgelehnt`) : deins === 1 ? "eine Ist-Zeit fehlt" : `${deins} Ist-Zeiten fehlen`, ton: "orange", am: "ma", wer: "Du", grund: "Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen." });
-    else if (z.pruef) neu({ ...f, zustand: "wird geprüft", am: "buero", wer: "Büro", grund: "Bis zur Prüfung zählt der Plan." });
+    else if (deins) neu({ ...f, zustand: !z.fehlt ? (deins === 1 ? "eine Ist-Zeit abgelehnt" : `${deins} Ist-Zeiten abgelehnt`) : deins === 1 ? "eine Ist-Zeit fehlt" : `${deins} Ist-Zeiten fehlen`, ton: "orange", am: "ma", wer: "Du", grund: `${z.haelt ? "Eine Schicht ohne gültige Ist-Zeit zählt erst, wenn das Büro sie geprüft hat." : "Bis du sie einträgst, zählt der Plan."} Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen.` });
+    else if (z.pruef) neu({ ...f, zustand: "wird geprüft", am: "buero", wer: "Büro", grund: z.haelt ? "Eine Schicht zählt erst, wenn das Büro sie geprüft hat." : "Bis zur Prüfung zählt der Plan." });
     else if (m === jetzt) neu({ ...f, zustand: "vollständig bis gestern", ton: "gruen" });
     else if (s === "offen") neu({ ...f, zustand: "Monat noch nicht abgeschlossen", am: "buero", wer: "Lohnbuchhaltung", grund: `Danach kommt deine Abrechnung. ${KOMMT}` });
     else neu({ ...f, zustand: "Abschluss nicht gelesen", ton: "grau" });

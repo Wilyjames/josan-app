@@ -23,7 +23,7 @@
 //  `ok` n'est vrai que si tout a été LU et que rien ne manque.
 // ============================================================
 import { readFromKarte } from "../../lib/schalterKarte.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { funktionsCode, funktionsLabel, kombiAusText, funktionenTeilen, STANDARD_FUNKTION_CODE } from "../../lib/funktionen.js";
 import { funktionenVon } from "../verwaltung/logic.js";
@@ -108,7 +108,7 @@ export function tauschSchichtLesen(week, ref, antrag = null) {
       if (!c) return false;
       if (a.mitarbeiterId && clean(c.maId) && clean(c.maId) === clean(a.mitarbeiterId)) return true;
       const wer = clean(c.abgerechnet) || clean(c.gemeldet) || clean(z.name);
-      return !!wer && !!a.name && gleicherName(wer, a.name);
+      return !!wer && !!a.name && !(a.mitarbeiterId && effektiveZelle(c).maId) && gleicherName(wer, a.name);   // une case qui porte une autre maId est à quelqu'un d'autre, même du même nom
     });
   }
   const zelle = pi >= 0 && zeilen[pi] && zeilen[pi].perDay ? (zeilen[pi].perDay[tag] || null) : null;

@@ -422,12 +422,12 @@
     [
      1,
      89,
-     "Règles pures des groupes Team : types (allgemein/unterweisung/projekt), nom ≤80, texte ≤4000, id d'envoi g_… ou <uid>_… sous chat:teamchat_id_drossel (l.54-73), état de Lesebestätigung, darfBestaetigungVerlangen = Verwalter d'une Unterweisung (l.85), image data-URL ≤400 000. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Règles pures des groupes Team : types (allgemein/unterweisung/projekt), nom ≤80, texte ≤4000, id d'envoi g_… ou <uid>_… sous chat:teamchat_id_drossel (l.54-73), état de Lesebestätigung, darfBestaetigungVerlangen = Verwalter d'une Unterweisung (l.85), image data-URL ≤400 000. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      90,
      122,
-     "Chemin serveur (rpc l.93-98, supabase.rpc l.95) : meine/lesen/kandidaten/zitate/nachrichtInfo/nachweise/unterweisungOffenBuero (lectures) ; écritures RPC team_gruppe_anlegen(_einmal), _umbenennen, _bild_setzen, _mitglieder_setzen, _senden/_zitat_senden/_dringend_senden, _zurueckziehen, _verlassen, _bestaetigen (l.117, via geteiltSchreiben qui oublie le cache Nachweise). Droit jugé au serveur (schreiben.chat_gruppen + Verwalter, membres). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Chemin serveur (rpc l.93-98, supabase.rpc l.95) : meine/lesen/kandidaten/zitate/nachrichtInfo/nachweise/unterweisungOffenBuero (lectures) ; écritures RPC team_gruppe_anlegen(_einmal), _umbenennen, _bild_setzen, _mitglieder_setzen, _senden/_zitat_senden/_dringend_senden, _zurueckziehen, _verlassen, _bestaetigen (l.117, via geteiltSchreiben qui oublie le cache Nachweise). Droit jugé au serveur (schreiben.chat_gruppen + Verwalter, membres). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      123,
@@ -732,7 +732,7 @@
     [
      1,
      71,
-     "Réactions (7 emojis, liste = CHECK serveur) : clé KV du fil (demo: en démo), regroupement par message, même emoji = retirer, état optimiste ; reaktionenRepository.lesen (team_reaktionen_lesen) et setzen (team_reaktion_setzen, l.69-70) via rpc (supabase.rpc l.62). Porte serveur app_state_schreibbar du fil."
+     "Réactions (7 emojis, liste = CHECK serveur) : clé KV du fil (demo: en démo), regroupement par message, même emoji = retirer, état optimiste ; reaktionenRepository.lesen (team_reaktionen_lesen) et setzen (team_reaktion_setzen, l.69-70) via rpc (supabase.rpc l.62). Porte serveur app_state_schreibbar du fil. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -922,7 +922,7 @@
     [
      1,
      50,
-     "Miroir client des droits Team T2 : ré-export de la table Einreichen, libellés d'Eingang, BAULEITUNG_DROLES (chefin, einsatzleiter, master, material, teamleiter) ; wrappers rpc (supabase.rpc l.43, lève) et still (rend null sur refus)."
+     "Miroir client des droits Team T2 : ré-export de la table Einreichen, libellés d'Eingang, BAULEITUNG_DROLES (chefin, einsatzleiter, master, material, teamleiter) ; wrappers rpc (supabase.rpc l.43, lève) et still (rend null sur refus). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,

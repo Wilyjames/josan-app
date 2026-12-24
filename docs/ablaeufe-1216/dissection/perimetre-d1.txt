@@ -26,6 +26,7 @@ src/modules/abwesenheit/deckung.js
 src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
 src/modules/abwesenheit/gespraechTerminFrage.js
+src/modules/abwesenheit/ketteAbwesend1224.js
 src/modules/abwesenheit/krankDfSchalter.js
 src/modules/abwesenheit/krankDfTexte.js
 src/modules/abwesenheit/krankIst.js
@@ -41,6 +42,7 @@ src/modules/abwesenheit/rueckzugGlocke.js
 src/modules/abwesenheit/sucheQuellen.js
 src/modules/abwesenheit/urlaubFeiertageQuelle.js
 src/modules/abwesenheit/urlaubGenehmigung.js
+src/modules/abwesenheit/urlaubNachholen1224.js
 src/modules/abwesenheit/useAbwesenheitsPruefer.js
 src/modules/abwesenheit/useBerlinTag.js
 src/modules/abwesenheit/useIstFuerUrlaub.js
@@ -51,6 +53,7 @@ src/modules/abwesenheit/zeitMeldungFolgeTor.js
 src/modules/abwesenheit/zeitraumZusatz.js
 src/modules/abwesenheit/zurueckziehenMaId.js
 src/modules/bestaetigung/absenz.js
+src/modules/bestaetigung/abwesendNachMaId1224.js
 src/modules/bestaetigung/befehle.js
 src/modules/bestaetigung/boardStil.js
 src/modules/bestaetigung/components/AblehnungKorrigieren.jsx
@@ -188,11 +191,13 @@ src/modules/durchfuehrung/abschluss.js
 src/modules/durchfuehrung/bestaetigenPruefung.js
 src/modules/durchfuehrung/checkinAbgleich.js
 src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx
+src/modules/durchfuehrung/components/KrankAmTag.jsx
 src/modules/durchfuehrung/components/LageZuerst.jsx
 src/modules/durchfuehrung/components/PraesenzKontrolle.jsx
 src/modules/durchfuehrung/differenz.js
 src/modules/durchfuehrung/hooks.js
 src/modules/durchfuehrung/kontrolle.js
+src/modules/durchfuehrung/krankTag1224.js
 src/modules/durchfuehrung/krankZurueck.js
 src/modules/durchfuehrung/lageZuerst.js
 src/modules/durchfuehrung/logic.js
@@ -470,6 +475,7 @@ src/modules/maDesign2/stunden/gemeldet.js
 src/modules/maDesign2/stunden/kontoErklaerung.js
 src/modules/maDesign2/stunden/monate.js
 src/modules/maDesign2/stunden/stundenNachFiche.js
+src/modules/maDesign2/stunden/vertragJetzt.js
 src/modules/maHeute/aufgabenQuellen.js
 src/modules/maHeute/autopilotTerrain.js
 src/modules/maHeute/autopilotTerrain/selbst.js

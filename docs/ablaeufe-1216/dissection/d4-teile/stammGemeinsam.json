@@ -152,7 +152,7 @@
     [
      1,
      64,
-     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -267,7 +267,7 @@
    ]
   },
   "src/modules/gemeinsam/hfTexte1214.js": {
-   "lignes": 148,
+   "lignes": 155,
    "tranches": [
     [
      1,
@@ -276,8 +276,8 @@
     ],
     [
      94,
-     148,
-     "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée."
+     155,
+     "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      93,
      123,
-     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -717,7 +717,7 @@
    ]
   },
   "src/modules/stammdaten/austrittLohnGlocke.js": {
-   "lignes": 83,
+   "lignes": 84,
    "tranches": [
     [
      1,
@@ -726,8 +726,8 @@
     ],
     [
      66,
-     83,
-     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà)."
+     84,
+     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -742,7 +742,7 @@
     [
      104,
      127,
-     "WochenKontingentFeld : planKontingentH d'un MA sans contrat via mutiere (app:stammdaten) l.116 puis logEreignis stammdaten/mitarbeiter_geaendert l.118 ; écritures absentes du grep."
+     "WochenKontingentFeld : planKontingentH d'un MA sans contrat via mutiere (app:stammdaten) l.116 puis logEreignis stammdaten/mitarbeiter_geaendert l.118 ; écritures absentes du grep. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      128,
@@ -787,7 +787,7 @@
     [
      1,
      61,
-     "Liste des MA sans contrat (sous planung:vertrag_kontingent_1119) : droit stammGruppeDarf('mitarbeiter') ET darfSchreiben('plan') ; setzen l.33 mutiere(planKontingentH) puis logEreignis l.35 ; GeduldigesFeld décimal (écritures absentes du grep)."
+     "Liste des MA sans contrat (sous planung:vertrag_kontingent_1119) : droit stammGruppeDarf('mitarbeiter') ET darfSchreiben('plan') ; setzen l.33 mutiere(planKontingentH) puis logEreignis l.35 ; GeduldigesFeld décimal (écritures absentes du grep). · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -952,7 +952,7 @@
     [
      1116,
      1173,
-     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1174,
@@ -1516,7 +1516,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
      "devrait": false
     }
@@ -1528,8 +1528,8 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
-    "src/modules/stammdaten/austrittLohnGlocke.js:80",
-    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+    "src/modules/stammdaten/austrittLohnGlocke.js:81",
+    "src/modules/stammdaten/austrittLohnGlocke.js:82"
    ],
    "ecrit": [
     {
@@ -2547,7 +2547,7 @@
     {
      "art": "glocke",
      "typ": "austritt_lohn_schluss",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "soll": false
     },
     {
@@ -2557,7 +2557,7 @@
      "soll": true
     }
    ],
-   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
@@ -3616,7 +3616,7 @@
    "raison": "localStorage.setItem (s.setItem) non attrapé par le grep : écriture technique locale (préférence de navigation)."
   },
   {
-   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:82",
    "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep."
   },
   {

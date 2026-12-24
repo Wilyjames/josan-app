@@ -46,15 +46,15 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
     oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen()), import("../auszahlung1224.js").then((x) => x.auszahlungenLesen())]);
-  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []), auszahlungen, freigaben: leseFehlerFuer("state:lohnfreigabe") ? null : freigaben });
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []), auszahlungen, freigaben: leseFehlerFuer("state:lohnfreigabe") ? null : freigaben, wiederOffen: schalterAn("lohn:wieder_offen_zeigen_1224") === true });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
-  const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
+  const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter(Boolean) : null;   // un Abzug d'un mois passé, jamais décidé, attend encore (l'écran Abzüge le montre) ; mitAbzuegen ne retient que ceux du mois
   const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
   const D = { darf: true, jePerson: !!siehtLohnJePerson(profil), monat: m, sd, abschluss, antraege: antr, freigaben: freigaben && !leseFehlerFuer("state:lohnfreigabe") ? freigaben : null,
     exporte: exporte && !leseFehlerFuer("state:lohnexporte") ? exporte : null, abrechnungen: sicher("state:lohn", abrechnungen || []), konditionen: konditionen || null, ...(auszahlungen !== undefined ? { auszahlungen } : {}),
     klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
     vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
-    kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen"), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
+    kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen" && (!l.monat || l.monat <= m)), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
     sperren: null, ungeprueft: null, res: null, zeilen: null, anomalien: null, blocker: null, planFehlt: "", planFrueher: "", pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
   // une semaine du plan pas lue (planUngelesen.js, la même question que l'écran Lohn) : dans le mois, il serait trop petit → rien n'est calculé ; avant, l'AZK et l'Ausgleich peuvent être faux → rien n'est « prêt »
   const ab = new Date(`${m}-01T12:00:00`), bis = new Date(+new Date(`${naechsterMonat(m)}-01T12:00:00`) - 864e5), davor = new Date(+ab - 864e5), anfang = new Date(2000, 0, 1, 12);
@@ -82,7 +82,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     () => L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer })));
   const roh = rechne(m);
   await atem();
-  D.res = sonst && kraft && fuhr ? L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft, monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd })) : null;
+  D.res = sonst && kraft && fuhr ? L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd })) : null;
   // qui est gesperrt : le jugement même de l'écran Lohn-Monat. Un profil sans le droit médical a sa réponse du serveur : on pose les questions, on l'attend, puis on juge (comme la porte).
   const urteil = () => sperren.lohnSperrenImMonat({ verwaltung, sd, res: roh, jetzt: new Date(jetztMs) });
   D.sperren = urteil();

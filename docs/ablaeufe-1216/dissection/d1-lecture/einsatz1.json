@@ -12,7 +12,7 @@
    ]
   },
   "src/lib/befehle.metier.js": {
-   "lignes": 375,
+   "lignes": 377,
    "tranches": [
     [
      1,
@@ -21,8 +21,8 @@
     ],
     [
      191,
-     375,
-     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     377,
+     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : un Leerstand (gemeinkosten) : l'aperçu dit que le Betrag bleibt in den Gemeinkosten."
     ]
    ]
   },
@@ -147,7 +147,7 @@
     [
      1,
      67,
-     "Rangée des dépliants de la Dispo (Wortlaut 474) : DispoFalte (au bureau rend ses enfants tels quels, au téléphone un <details> fermé titre/compte/chevron, corps borné) et DispoFalten (au téléphone, non-dépliants d'abord puis dépliants triés par DISPO_FALTEN) ; sous hotfix:entlasten_1215 tout passe par EntlastenFalte/EntlastenGruppe (Kosten sans chiffre, Planungsassistent replié au bureau via FALTE_TITEL). Aucune écriture métier, aucun profil, aucun signal (l'état ouvert/fermé éventuel d'EntlastenFalte est une commodité d'affichage). Pas de défaut vu ; rang() lit props.k ou props.falteK. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Rangée des dépliants de la Dispo (Wortlaut 474) : DispoFalte (au bureau rend ses enfants tels quels, au téléphone un <details> fermé titre/compte/chevron, corps borné) et DispoFalten (au téléphone, non-dépliants d'abord puis dépliants triés par DISPO_FALTEN) ; sous hotfix:entlasten_1215 tout passe par EntlastenFalte/EntlastenGruppe (Kosten sans chiffre, Planungsassistent replié au bureau via FALTE_TITEL). Aucune écriture métier, aucun profil, aucun signal (l'état ouvert/fermé éventuel d'EntlastenFalte est une commodité d'affichage). Pas de défaut vu ; rang() lit props.k ou props.falteK. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

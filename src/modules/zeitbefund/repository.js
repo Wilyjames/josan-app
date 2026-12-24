@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
+import { zurueckInAlteSchluessel, eKey, homonymAn, istGehoertZu, anwesenGehoertZu } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -288,13 +288,13 @@ async function zf06Wache(key, schluessel, istWert) {
 // ------------------------------------------------------------
 /** Pose une case SEULEMENT si elle ne porte encore aucune heure. Rend `true`
  *  quand elle a été posée, `false` quand une heure était déjà là. */
-async function spiegelEintragWennFrei(key, schluessel, wert) {
+async function spiegelEintragWennFrei(key, schluessel, wert, eigene = async (da) => da) {   // `eigene` : la case d'une autre personne compte comme vide
   if (!schluessel) return false;
   // Miroir éteint pour cette clé : il n'y a rien à protéger, et rien à écrire.
   if (!spiegelNoetig(key)) return true;
   return sSeriell(key, async () => {
     const frisch = (await sGet(key, {})) || {};
-    const da = frisch[schluessel];
+    const da = await eigene(frisch[schluessel]);
     if (da && (clean(da.von) || clean(da.bis))) return false;
     await sSet(key, { ...frisch, [schluessel]: wert });
     return true;
@@ -370,17 +370,17 @@ const _roh = {
     const k = ortSchluessel(ort);
     // Le motif SURVIT à la Meldung tant que l'homme reste absent : on relit la
     // case et on reconduit ce qui y est, au lieu de la réécrire à blanc.
-    let vorher = null;
+    let vorher = null, roh = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null; if (clean(status) === "offen" && vorher && await vonLeitungQualifiziert(id, vorher)) throw new Error(tt(SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF));   // n° 27 · D3
+      roh = A[k] || null; vorher = await eigeneCase(roh, ort, person, anwesenGehoertZu); if (clean(status) === "offen" && vorher && await vonLeitungQualifiziert(id, vorher)) throw new Error(tt(SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF));   // n° 27 · D3
     }
     const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
     // refuser tout motif venant du téléphone. Ce nom-là est distinct du
     // paramètre `grund` pour que personne ne puisse les confondre en relisant.
     const behaltenerGrund = st === "abwesend" ? vorherGrund : "";
-    if (k) {
+    if (k && !(st === "offen" && roh && !vorher)) {   // « offen » n'efface pas le fait d'une autre personne
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(behaltenerGrund ? { grund: behaltenerGrund } : {}), ts,
           name: clean(person && person.name) });
@@ -396,7 +396,7 @@ const _roh = {
       nachher: st, grund: behaltenerGrund || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal: "sakra" } });
+      details: { kanal: "sakra", ...ersetztSpur(roh, vorher) } });
     // Une absence signalée attend sa qualification : l'Einsatzleitung reçoit
     // la cloche (id déterministe : une seconde Meldung du même fait remplace
     // la première). Best-effort — une cloche muette n'annule pas la Meldung.
@@ -438,10 +438,10 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const k = ortSchluessel(ort);
-    let vorher = null;
+    let vorher = null, roh = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null;
+      roh = A[k] || null; vorher = await eigeneCase(roh, ort, person, anwesenGehoertZu);
       // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT REPOSE N'EST
       // PAS UNE DECISION : la case porte deja ce statut et ce motif, le
       // second clic la rend telle quelle — pas de nouveau ts, pas de seconde
@@ -464,7 +464,7 @@ const _roh = {
       nachher: st, grund: clean(grund) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal } });
+      details: { kanal, ...ersetztSpur(roh, vorher) } });
     invalidiere(); qualifiziertGlockeAus(notificationsRepository, id, vorher, k);   // nuit 21.11 : la cloche « bitte qualifizieren » suit le fait (clé AUS, tâche de fond)
     return { id, status: st, grund: g || null, quelle };
   },
@@ -494,7 +494,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const roh = I[k] || null, vorher = await eigeneCase(roh, ort, person, istGehoertZu); if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher: roh }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
@@ -526,7 +526,7 @@ const _roh = {
       nachher: wert ? `${v}–${b}` : "—",
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal, pause, grund: clean(grund) || null, ...(stempel ? { geprueft: true } : {}), ...(ma ? { mitarbeiter: true } : {}) } });
+      details: { kanal, pause, grund: clean(grund) || null, ...(stempel ? { geprueft: true } : {}), ...(ma ? { mitarbeiter: true } : {}), ...ersetztSpur(roh, vorher) } });
     // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
     // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
     // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
@@ -610,7 +610,7 @@ const _roh = {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
       const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
-      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
+      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, maId, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
       await sSet("state:antraege", [...liste, eintrag]);
       return { eintrag };
     });
@@ -908,7 +908,7 @@ const _roh = {
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
       kategorie: clean(kategorie), text: clean(text),
-      beleg: belegRef, feld: "abrechnung",
+      beleg: belegRef, feld: "abrechnung", ...(await abrechnungMaId(ort, person)),
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
@@ -1080,7 +1080,7 @@ const _roh = {
     const monat = monatVon(tag);
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
       kategorie: clean(kategorie), text: clean(text),
-      beleg: belegRef, feld: "abrechnung",
+      beleg: belegRef, feld: "abrechnung", ...(await abrechnungMaId(ort, person)),
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
@@ -1182,14 +1182,14 @@ const _roh = {
     if (nFehler) throw new Error(nFehler);
 
     const I = (await sGet("state:ist", {})) || {}; const wochenCache = new Map();
-    const uebersprungen = [], gesetzt = [];
+    const uebersprungen = [], gesetzt = [], ersetzt = [];
     for (const z of liste) {
       if (!z || !z.ort) continue;
       const k = ortSchluessel(z.ort);
       const v = clean(z.von), b = clean(z.bis);
       if (!k || !v || !b) { uebersprungen.push({ name: clean(z.person && z.person.name),
         grund: "ohne Planzeit" }); continue; }
-      const vorhanden = I[k];
+      const vorhanden = await eigeneCase(I[k], z.ort, z.person, istGehoertZu);
       if (vorhanden && (clean(vorhanden.von) || clean(vorhanden.bis))) {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
@@ -1205,8 +1205,8 @@ const _roh = {
       // file du magasin — l'instantané `I` ci-dessus a pu vieillir pendant
       // les attentes du verrou du mois.
       const gelegt = await spiegelEintragWennFrei("state:ist", k, { von: v, bis: b, ts,
-        ...(z.abgleich ? { st: clean(z.abgleich) } : {}), ...(await istMaIdFuer(z.ort, z.person, wochenCache, I[k] && I[k].maId).then((m) => (m ? { maId: m } : {}))),
-        ...(z.planNetto == null ? {} : { plan: z.planNetto }) });
+        ...(z.abgleich ? { st: clean(z.abgleich) } : {}), ...(await istMaIdFuer(z.ort, z.person, wochenCache, vorhanden && vorhanden.maId).then((m) => (m ? { maId: m } : {}))),
+        ...(z.planNetto == null ? {} : { plan: z.planNetto }) }, (da) => eigeneCase(da, z.ort, z.person, istGehoertZu));
       if (!gelegt) {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
@@ -1226,7 +1226,7 @@ const _roh = {
           ist: { ...quelleVon({ wer: akteur, wann: ts, kanal: "nach_plan" }), von: v, bis: b } };
         return zz;
       });
-      gesetzt.push({ id, name: clean(z.person && z.person.name), von: v, bis: b });
+      if (I[k] && !vorhanden) ersetzt.push(ersetztSpur(I[k], null).ersetzt); gesetzt.push({ id, name: clean(z.person && z.person.name), von: v, bis: b });
     }
     if (gesetzt.length) {
       await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan",
@@ -1234,7 +1234,7 @@ const _roh = {
         vorher: "—", nachher: String(gesetzt.length), grund: clean(grund) || null,
         ref: { anzahl: gesetzt.length },
         details: { kanal: "nach_plan", uebersprungen: uebersprungen.length,
-          namen: gesetzt.map((g) => g.name) } });
+          namen: gesetzt.map((g) => g.name), ...(ersetzt.length ? { ersetzt } : {}) } });
     }
     invalidiere();
     return { anzahl: gesetzt.length, gesetzt, uebersprungen };
@@ -1256,10 +1256,10 @@ const _roh = {
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
     const k = ortSchluessel(ort);
-    let vorher = null;
+    let vorher = null, roh = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null;
+      roh = A[k] || null; vorher = await eigeneCase(roh, ort, person, anwesenGehoertZu);
       // 17.10.2026 (BUGS-947 · train 4, D1) — REPRENDRE UNE CASE DEJA OUVERTE
       // NE S'ECRIT PAS : le premier clic a vide la case et retire la source ;
       // le second trouve le monde deja dans l'etat vise et le rend tel quel —
@@ -1267,7 +1267,7 @@ const _roh = {
       const Z0 = (await sGet(ZEITBEFUND_KEY, {})) || {};
       if (!vorher && !(Z0[id] && Z0[id].quellen && Z0[id].quellen.praesenz))
         return { id, status: "offen", vorher: null, schon: true };
-      await spiegelEintrag("state:anwesen", k, null);
+      if (vorher || !roh) await spiegelEintrag("state:anwesen", k, null);
     }
     await zusatzSchreiben(id, (alt) => {
       if (!alt) return null;
@@ -1486,7 +1486,7 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet
   return genannt || vorher || "";
 }
 
-export { tageZwischen as _tageZwischen };
+/** Clé AUS zeitbefund:abrechnung_homonym_1224 : la fiche de la case décomptée, écrite dans le décompte. */ async function abrechnungMaId(ort, person) { const maId = homonymAn() ? await istMaIdFuer(ort, person, new Map()) : ""; return maId ? { maId } : {}; } /** Une case réattribuée porte encore le fait de l'ancienne personne : pour la nouvelle elle est VIDE (la règle des lecteurs, istGehoertZu / anwesenGehoertZu). */ async function eigeneCase(roh, ort, person, gehoert) { return roh && gehoert(roh, { name: clean(person && person.name), maId: await istMaIdFuer(ort, person, new Map()) }) ? roh : null; } const ersetztSpur = (roh, vorher) => (roh && !vorher ? { ersetzt: { name: clean(roh.name) || null, maId: clean(roh.maId) || null, st: clean(roh.st) || null, von: clean(roh.von) || null, bis: clean(roh.bis) || null } } : {}); export { tageZwischen as _tageZwischen };
 
 /** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
  *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une

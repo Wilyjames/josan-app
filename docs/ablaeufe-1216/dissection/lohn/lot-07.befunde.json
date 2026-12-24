@@ -57,11 +57,11 @@
      "nr": 2,
      "geste": "abschluss.monatOeffnen",
      "titel_de": "Monat wieder oeffnen (menschlich, ausserhalb des Loses)",
-     "beleg": "src/modules/abschluss/repository.js:364",
+     "beleg": "src/modules/abschluss/repository.js:365",
      "schreibt": "state:monatsabschluss / monatsabschluesse (ausserhalb des Loses)",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/abschluss/repository.js:364",
+     "rechtZeile": "src/modules/abschluss/repository.js:365",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis aus der Garde",
