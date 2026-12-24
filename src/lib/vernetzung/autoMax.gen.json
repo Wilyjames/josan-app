@@ -3289,7 +3289,7 @@
   },
   "material.ablauf.uebergabe_nachsorge.chefin": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },

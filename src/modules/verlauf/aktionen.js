@@ -137,7 +137,7 @@ export const AKTION_LABEL = {
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
   uebernahme_begonnen: "Entscheidung übernommen", uebernahme_fertig: "Übernahme abgeschlossen", planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
   artikel_geaendert: "Artikel geändert",
-  artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
+  artikel_geloescht: "Artikel gelöscht", artikel_wiederhergestellt: "Artikel wiederhergestellt", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
@@ -721,7 +721,7 @@ export const AKTION_LABEL = {
   lohnklaerung_geklaert: "Fall als entschieden markiert",
   lohnklaerung_verworfen: "Fall verworfen",
   lohnklaerung_verwerfen_zurueckgenommen: "Fall wieder geöffnet",
-  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt",
+  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt", material_dashboard_wiederhergestellt: "Material-Übersicht wiederhergestellt",
   medizinisch_geoeffnet: "Medizinische Akte geöffnet",
   mitarbeiter_angelegt: "Mitarbeiter angelegt",
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
