@@ -124,3 +124,12 @@ Essais : les rouges restants sont ceux de la base b0fc4a154d08 (replis-statique,
 
 Sur c4/h98-naechste-1224 @ 9e23fe3b6a8. Pages longues : toutes les pages A4 sous 8 écrans, onglets compris. Aucune clé, aucune migration. Répare aussi la feuille critique illisible de la tête commune (marques de conflit) et deux gardes rouges du téléphone.
 Vérifié : 1 512 bancs voisins verts ; reste rouge, déjà avant : ZentraleBand.jsx (nombre de lignes contre h86). Attente changée sur ordre : `ressourcen-css-1222-chromium` (une longue liste défile dans sa boîte au téléphone).
+
+## Lot 22 — « LN fehlt » se fermait à chaque ouverture (24.12.)
+
+- **Production : c4/oeffnen-schreibt-prod-1224 @ 16f4401d10e** (un commit sur 03dd8c42dbb, deux fichiers). **Tête : c4/h98-listen-ressourcen-1224 @ 797d7dc5737.** Aucune clé, aucune migration.
+- Cause : « LN fehlt » a deux sources. À l'ouverture, le simple total (4) partait avant la liste précise ; le serveur fermait alors les 4 cas nommés pour tout le monde. 45 s plus tard, la liste les rouvrait. Changer de semaine (ou fermer l'app avant) empêchait la réouverture. Feuilleter n'était pas la cause.
+- Mesuré, Chefin, KW 52 → KW 50 par la flèche : avant 4 fermés et 1 total ouvert ; après 0 et 0, sur les deux branches.
+- Les profils sans la liste des Leistungsnachweise ne publient plus « LN fehlt » du tout ; leur total reste sur leur écran.
+- `A4-ZU-UNRECHT-GESCHLOSSEN.sql` : même règle de Frist que 684000.
+- Même tête, lot séparé (adefbea4f4b) : une lecture tombée ne crée plus de faux Aufträge « Funktion fehlt » (24 au banc). Mesure finale à suivre.
