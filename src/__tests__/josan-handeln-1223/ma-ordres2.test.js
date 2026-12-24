@@ -27,7 +27,7 @@ describe("la suite des ordres du Mitarbeiter", () => {
   });
   it("Urlaub « vom 11. bis 15. Januar », « für morgen krank » : les bons jours", async () => {
     expect((await karte("Ich möchte vom 11. bis 15. Januar Urlaub")).auftrag.schritte[0].args).toMatchObject({ typ: "urlaub", ab: "2027-01-11", bis: "2027-01-15" });
-    expect((await karte("Melde mich für morgen krank")).auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-07", bis: "2027-01-07" });
+    expect((await karte("Ich bin seit gestern krank")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-05", bis: "2027-01-06" }); expect((await karte("Melde mich vom 07.01. bis 09.01. krank")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-07", bis: "2027-01-09" }); expect((await karte("Melde mich für morgen krank")).auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-07", bis: "2027-01-07" });
   });
   it("les mois en mots deviennent des chiffres ; une date déjà en chiffres et le texte après « : » ne changent pas", () => {
     const l = [["vom 11. bis 15. Januar", "vom 11.01. bis 15.01."], ["am 3. März 2027", "am 03.03.2027"], ["vom 04.01.2027 bis 08.01.2027", "vom 04.01.2027 bis 08.01.2027"], ["vom 04.01. bis 08.01.", "vom 04.01. bis 08.01."], ["vom 28. Dezember bis 3. Januar", "vom 28.12. bis 03.01."], ["Schreib Max: bis 5. Mai", "Schreib Max: bis 5. Mai"], ["1. Maisfeld prüfen", "1. Maisfeld prüfen"]];
