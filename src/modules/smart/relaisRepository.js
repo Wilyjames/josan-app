@@ -25,8 +25,8 @@ export function relaisLageAn(karte = null) {
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw error;
+  const { data, error, status } = await supabase.rpc(name, args);
+  if (error) throw Object.assign(new Error(error.message), { code: error.code || undefined, status });
   return data;
 }
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -81,7 +81,7 @@ export function useRelaisLage({ laden = relaisLageLesen, karte = null } = {}) {
 //  serveur ; la première réponse gagne ; on répond, on dit « erledigt » ou on refuse avec un motif depuis la Lage comme depuis la cloche.
 //  AUS : rien de ceci n'est appelé, les deux écritures d'hier restent.
 // ============================================================
-import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js"; import { antwortFehlt, ANTWORT_FEHLT, mitZweiterFrage } from "../../lib/assistent/antwortFehlt.js";
 
 export const josanRelaisAn = (karte = null) => zwillingEinsAn() && relaisLageAn(karte);
 export const RELAIS_AUSGANG = Object.freeze({ ANTWORT: "antwort", ERLEDIGT: "erledigt", ABGELEHNT: "abgelehnt" });
@@ -90,27 +90,28 @@ const RELAIS_FEHLER = Object.freeze({
   42501: "Dafür fehlt dir das Recht auf diesem Schirm.",
   22023: "Diese Frage kann Josan so nicht weitergeben.",
 });
-const fehler = (e, sonst) => { const f = new Error(RELAIS_FEHLER[e && e.code] || sonst); f.code = (e && e.code) || "server_stumm"; return f; };
+const fehler = (e, sonst) => { if (antwortFehlt(e)) return Object.assign(new Error(ANTWORT_FEHLT.text), { code: ANTWORT_FEHLT.code }); const f = new Error(RELAIS_FEHLER[e && e.code] || sonst); f.code = (e && e.code) || "server_stumm"; return f; };
 
 /** Pose la question. Jette avec un motif lisible : une question qui n'arrive chez personne ne se dit jamais « gesendet ». */
 export async function josanRelaisStellen(meldung, { rpc = echtesRpc, ansicht = null } = {}) {
   const m = meldung && typeof meldung === "object" ? meldung : {};
   const an = txt(m.an).startsWith("dispo:") ? txt(m.an).slice("dispo:".length) : "";
   try {
-    return await rpc("josan_relais_stellen", { p_id: txt(m.id), p_an_profil: an, p_frage: txt(m.text),
-      p_fakten: Array.isArray(m.fakten) ? m.fakten.map(txt).filter(Boolean).slice(0, 30) : [], p_ansicht: txt(ansicht) || null, p_von_label: txt(m.vonLabel) || null });
-  } catch (e) { throw fehler(e, "Der Server hat nicht geantwortet. Die Frage wurde nicht gesendet."); }
+    return await mitZweiterFrage(() => rpc("josan_relais_stellen", { p_id: txt(m.id), p_an_profil: an, p_frage: txt(m.text),
+      p_fakten: Array.isArray(m.fakten) ? m.fakten.map(txt).filter(Boolean).slice(0, 30) : [], p_ansicht: txt(ansicht) || null, p_von_label: txt(m.vonLabel) || null }));   // même identifiant : le serveur ne la pose pas deux fois
+  } catch (e) { throw fehler(e, "Der Server hat das nicht angenommen. Die Frage wurde nicht gesendet."); }
 }
 /** Répond. `{ gesendet }` ; `schon` : la réponse qu'une autre personne a déjà donnée (rien n'est envoyé une seconde fois). */
 export async function josanRelaisBeantworten(id, antwort, { rpc = echtesRpc, ausgang = RELAIS_AUSGANG.ANTWORT } = {}) {
   try {
-    const r = await rpc("josan_relais_beantworten", { p_id: txt(id), p_antwort: txt(antwort), p_ausgang: ausgang });
+    let n = 1; const r = await mitZweiterFrage((k) => { n = k; return rpc("josan_relais_beantworten", { p_id: txt(id), p_antwort: txt(antwort), p_ausgang: ausgang }); });
     relaisMelden();
-    return r && r.beantwortet > 0 ? { gesendet: true, schon: null } : { gesendet: false, schon: (r && r.schon) || null };
-  } catch (e) { throw fehler(e, "Der Server hat nicht geantwortet. Die Antwort wurde nicht gesendet."); }
+    return r && (r.beantwortet > 0 || (n > 1 && txt(antwort) && txt(r.schon) === txt(antwort))) ? { gesendet: true, schon: null } : { gesendet: false, schon: (r && r.schon) || null };
+  } catch (e) { throw fehler(e, "Der Server hat das nicht angenommen. Die Antwort wurde nicht gesendet."); }
 }
 export async function josanRelaisZurueckziehen(id, { rpc = echtesRpc } = {}) {
-  try { const r = await rpc("josan_relais_zurueckziehen", { p_id: txt(id) }); relaisMelden(); return !!(r && r.zurueckgezogen > 0); } catch (e) { throw fehler(e, "Der Server hat nicht geantwortet. Die Frage bleibt offen."); }
+  try { let n = 1; const r = await mitZweiterFrage((k) => { n = k; return rpc("josan_relais_zurueckziehen", { p_id: txt(id) }); }); relaisMelden(); if (n > 1 && r && r.zurueckgezogen === 0) throw ANTWORT_FEHLT;   // la première demande l'a peut-être déjà retirée : la Lage le dira
+     return !!(r && r.zurueckgezogen > 0); } catch (e) { throw fehler(e, "Der Server hat das nicht angenommen. Die Frage bleibt offen."); }
 }
 /** Un geste de relais a eu lieu : la Lage relit. */
 export const RELAIS_EREIGNIS = "josan:relais";

@@ -46,7 +46,7 @@ export const akteurName = (akteur) => txt(akteur && typeof akteur === "object" ?
  *  @returns `{ ok, art, refus?, meldung?, spur? }` — `spur: false` quand la
  *           trace a échoué : la cloche est partie, et l'écran doit le dire.
  */
-export async function gesteAusfuehren(geste, { akteur = null, tueren = null, frage = null } = {}) {
+export async function gesteAusfuehren(geste, { akteur = null, tueren = null, frage = null, pannenUrteil = null } = {}) {
   const nein = (refus) => ({ ok: false, art: geste ? geste.art : null, refus });
   if (!geste || !geste.art) return nein(GESTE_REFUS.kein_geste);
   if (geste.refus) return nein(geste.refus);
@@ -69,11 +69,11 @@ export async function gesteAusfuehren(geste, { akteur = null, tueren = null, fra
     if (!t || typeof t.sende !== "function" || typeof t.logEreignis !== "function" || !geste.meldung) {
       return nein(GESTE_REFUS.ohne_tuer);
     }
-    let n;
+    let n; const pruefen = typeof pannenUrteil === "function" ? pannenUrteil() : null;   // 24.12 : l'hôte donne le juge des pannes (lib/assistent/antwortFehlt.js)
     try {
       n = await t.sende({ ...geste.meldung, von: name });
     } catch (err) {
-      return nein({ code: "tuer_verweigert", text: txt(err && err.message) || GESTE_REFUS.ohne_tuer.text });
+      return nein((pruefen && pruefen(err).refus) || { code: "tuer_verweigert", text: txt(err && err.message) || GESTE_REFUS.ohne_tuer.text });
     }
     // La porte du journal garde SON nom (`logEreignis`) et le code est écrit
     // en littéral dans l'appel : c'est ainsi que le balayage k1676 le voit
