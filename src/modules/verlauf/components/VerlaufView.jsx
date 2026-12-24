@@ -420,7 +420,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
         </div>
         <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu.")}</div>
         <div className="sec-b">
-          {nichtGelesen ? <div className="hint orange" role="alert" data-anker="verlauf.nicht-gelesen">⚠ {tt("Der Verlauf ist gerade nicht geladen.")}{" "}<button type="button" className="btn-ghost sm" data-anker="verlauf.erneut" disabled={liest} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></div> : <div className="kpis">
+          {nichtGelesen ? <div className="hint orange" role="alert" data-anker="verlauf.nicht-gelesen">⚠ {tt("Der Verlauf ist gerade nicht geladen.")}{" "}<button type="button" className="btn-ghost sm" data-anker="verlauf.erneut" disabled={liest} title={liest ? tt("Wird geladen …") : undefined} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></div> : <div className="kpis">
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
@@ -498,7 +498,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}{" "}<button type="button" className="btn-ghost sm no-print" data-anker="verlauf.erneut" disabled={liest} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></span> : null}
+            <b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}{" "}<button type="button" className="btn-ghost sm no-print" data-anker="verlauf.erneut" disabled={liest} title={liest ? tt("Wird geladen …") : undefined} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>}
