@@ -10,7 +10,7 @@
 //  prévue (lib/woche.js, durchfuehrungStatus) ; non confirmée, elle n'est pas payée ; Krank ET Schicht le même jour
 //  se paient tous les deux (pruefassistent.js, « abwesend_mit_stunden »).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { krankTagAn } from "../../lib/krankTagAntwort1224.js";
 import { DAYS_S, isoDay } from "../../lib/dates.js";
 
 export const LAGE_ZUERST_SCHALTER = "durchfuehrung:lage_zuerst_1223";
@@ -73,7 +73,7 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
   fall("krank", topf.krank, () => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
     warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
     folge: zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
-    tun: { art: "liste", text: "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
+    tun: { art: "liste", text: krankTagAn() ? "Öffnen und sagen, ob gearbeitet wurde" : "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
   fall("frei", topf.frei, () => ({ was: `${einsaetze(topf.frei.length)} trotz genehmigtem Frei noch offen`,
     warum: "Urlaub oder Abwesenheit genehmigt, die Schicht steht noch im Plan",
     folge: "Ohne Klärung zählt der Tag als Arbeit",

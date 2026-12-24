@@ -165,12 +165,16 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null, platz = false, unten = null }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null, platz = false, unten = null, danach = undefined }) {
   if (nurLesen || !kette) return null;
   const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
-  const erst = jetzt && jetzt.verb ? (
-    <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
-      knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
+  const zeile = (j) => (
+    <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${j.zahl ? `${j.zahl} ` : ""}${tt(j.verb)}`} grund={ohneBetrag(j.sub)}
+      knopf={typeof j.tuer === "function" ? <ZpAktion onClick={j.tuer} data-geste="dein-stand.jetzt">{tt(j.knopf || "Öffnen")}</ZpAktion> : null} />);
+  const schritt = jetzt && jetzt.verb ? zeile(jetzt) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
+  // MA-1 (24.12) : l'ordre du 22.12. Ce que SA chaîne demande reste en haut ; la ligne reprise de « Noch offen » vient juste après cette liste (`danach` : sa place dans Heute).
+  const spaeter = danach !== undefined && !!(jetzt && jetzt.verb) && jetzt.quelle !== "kette" && !/^glied-/.test(String(jetzt.id || "")), eigener = spaeter ? naechsterSchritt(kette, null, tueren) : null, erst = spaeter ? (eigener ? zeile(eigener) : null) : schritt;   // le Führerschein du conducteur reste en haut même quand la liste commence par autre chose
+  const nachListe = spaeter && danach ? createPortal(<Zp anker="dein-stand-danach"><ZpKarte anker="dein-stand-danach.karte" label={tt("Als Nächstes")}>{schritt}</ZpKarte></Zp>, danach) : null;
   if (platz && maZwillingSichtbarAn()) {   // ma:platz_1223 : en haut ce qui demande un geste, tout le reste en bas de Heute ; rien n'est caché
     const jetztDran = kette.glieder.filter((g) => ["offen", "warn", "gefahr"].includes(g.stand));
     return (<>
@@ -179,11 +183,11 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
           {jetztDran.length ? <ZpListe label={tt(MZ_TITEL)}>{jetztDran.map((g) => <GliedZeile key={g.id} g={g} anker={`dein-stand-jetzt.${g.id}`} />)}</ZpListe> : null}
           {erst}
         </ZpKarte></Zp>) : null}
-      {unten ? createPortal(<MeinZwillingSichtbar kette={kette} erst={null} offen={!!erst} ungelesen={ungelesen} />, unten) : null}
+      {unten ? createPortal(<MeinZwillingSichtbar kette={kette} erst={null} offen={!!schritt} ungelesen={ungelesen} />, unten) : null}{nachListe}
     </>);
   }
-  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} ungelesen={ungelesen} />;   // DOK 14.12 : jamais caché, tout visible
-  return (
+  if (maZwillingSichtbarAn()) return <><MeinZwillingSichtbar kette={kette} erst={erst} offen={spaeter} ungelesen={ungelesen} />{nachListe}</>;   // DOK 14.12 : jamais caché, tout visible
+  return (<>
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
       <ZpKarte anker="dein-stand.karte" label={tt("Dein Stand")}>
         {kette.bereit ? (
@@ -205,8 +209,8 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
         )}
         {erst}
       </ZpKarte>
-    </Zp>
-  );
+    </Zp>{nachListe}
+  </>);
 }
 
 /** DOK 14.12.2026 — ordre de la propriétaire (« où il voit tout ; pourquoi cacher ? ») : clé ma:mein_zwilling_sichtbar_1214.
@@ -240,7 +244,7 @@ function MeinZwillingSichtbar({ kette, erst, offen = false, ungelesen = false })
 
 const NICHT_BEREIT = Object.freeze({ bereit: false, naechste: null, zeilen: [], anzahl: 0, nichtGelesen: [] });
 /** Le montage dans Heute (clé allumée seulement). */
-export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null, platz = false, unten = null }) {
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null, platz = false, unten = null, danach = undefined }) {
   const S = useBeiDirStand(), meId = (q && q.me && q.me.id) || "";
   const ein = !einStandAn() || nurLesen ? null : S.stand && S.aktiv && S.person === meId ? S.stand : NICHT_BEREIT;
   const dRoh = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }), d = dRoh.schicht === null && q && q.data ? { ...dRoh, heuteFertig: heuteSchichten(q.data, name, meId, zeit).length > 0 } : dRoh;
@@ -252,7 +256,7 @@ export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge
   const mitWeg = villeTerrainAn() && !nurLesen, mitListe = mitWeg && !ein ? offen : null;
   // Au retour sur Heute, un Nachweis envoyé depuis le Plan est relu : la liste et « Als Nächstes » en dépendent (même règle que la Unterweisung, aufgabenQuellen.js n°39).
   const qc = useQueryClient(); useEffect(() => { if (mitWeg) qc.invalidateQueries({ queryKey: ["ln", "state"] }, { cancelRefetch: false }); }, [qc, mitWeg]);
-  const karte = <DeinStandKetteKarte kette={maKette(d)} jetzt={ersteOffene(mitListe) || jetzt} tueren={tueren} nurLesen={nurLesen} ungelesen={ein ? !ein.bereit : !!mitListe && mitListe.gelesen === false} ein={ein} platz={platz} unten={unten} />;
+  const karte = <DeinStandKetteKarte kette={maKette(d)} jetzt={ersteOffene(mitListe) || jetzt} tueren={tueren} nurLesen={nurLesen} ungelesen={ein ? !ein.bereit : !!mitListe && mitListe.gelesen === false} ein={ein} platz={platz} unten={unten} danach={danach} />;
   return ein ? <>{karte}<BeiDirLeser daten={q && q.data} meId={meId} name={name} /></> : karte;
 }
 export { NICHT_BEKANNT };

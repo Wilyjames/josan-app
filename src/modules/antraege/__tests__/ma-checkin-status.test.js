@@ -7,6 +7,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { checkinStatusStufe, aktuellerStatus, CHECKIN_STATUS } from "../checkinStatus.js";
 import { NOTATION_REGELN_STANDARD } from "../../notation/logic.js";
+import { berlinZeit } from "../../../lib/dates.js";
 
 describe("checkinStatusStufe", () => {
   it("pünktlich ≤ 0, knapp ≤ toleranzMinuten, verspätet +n′", () => {
@@ -41,5 +42,13 @@ describe("aktuellerStatus · les trois statuts de la maquette", () => {
     expect(j).toBeGreaterThan(i);
     const mod = fs.readFileSync("src/modules/antraege/checkinStatus.js", "utf8");
     expect(mod).not.toMatch(/["'`]state:anwesen|sSet\(|sGet\(/);
+  });
+});
+
+describe("MA-1 24.12.2026 · le check-in dit le jour ET l'heure de l'arrivée", () => {
+  it("heure de Berlin, hiver et été ; les deux lignes « gemeldet » passent par là", () => {
+    expect(berlinZeit("2026-12-24T06:55:00.000Z")).toBe("24.12.2026, 07:55"); expect(berlinZeit("2026-07-01T04:58:00.000Z")).toBe("01.07.2026, 06:58");
+    const zeilen = fs.readFileSync("src/modules/antraege/components/MaSonstigeAntraege.jsx", "utf8").split("\n").filter((z) => /className="checkin-ok"/.test(z) && /gemeldet/.test(z));
+    expect(zeilen).toHaveLength(2); for (const z of zeilen) { expect(z).toMatch(/berlinZeit\((planOrt\.ts|ci\.am)\)/); expect(z).not.toContain("tagLbl("); }
   });
 });

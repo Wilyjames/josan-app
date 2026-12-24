@@ -57,7 +57,7 @@ export function lvBisEnde(tracker) {
   return { stand: "gemessen", alarme: [...m.values()] };
 }
 
-/** Ce qui sort de l'habitude — seulement si l'historique suffit (MINDEST_PUNKTE), sinon on le dit et on ne montre rien. */
+/** Ce qui sort de l'habitude — dès le premier point lu (24.12.2026) ; `punkte` dit sur combien. */
 export function ungewoehnlich(punkte, opt = {}) {
   const p = Array.isArray(punkte) ? punkte.filter((x) => x && x.gemessen === true && Number.isFinite(Number(x.wert))) : null;   // un point non mesuré ne compte pas
   if (!p) return { stand: NICHT_GEMESSEN, ausreisser: [] };

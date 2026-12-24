@@ -290,7 +290,7 @@ beforeAll(async () => {
   for (const f of [M360, M370, M390, M410, M420, M430]) expect(migrationsListe()).toContain(f);
   const OHNE = [...DAVOR, LERNEN, G1, G1A, F2A, M360, M370, "20261125380000_tagesbericht_auskunft_zielgespraech.sql", M390, M410, M420, M430];
   const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && !OHNE.includes(f));
-  db = await weltAufbauen({ ohne: [...OHNE, ...DEPOT] });
+  db = await weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", ...OHNE, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

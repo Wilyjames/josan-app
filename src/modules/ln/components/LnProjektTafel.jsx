@@ -25,6 +25,9 @@ function ZustandMarke({ z, n = null }) {
   return <span className="p12-zustand" data-ton={m.ton} data-pz={z}>{tt(m.label)}{n != null ? <b>{n}</b> : null}</span>;
 }
 
+/** Signé par le client, pas encore décidé. */
+const istZuPruefen = (d) => projektZustand(d) === "unterschrieben";
+
 export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroProjekte = null, gemessen = true, gewaehlt = "", onOeffnen = null, detail = null, vorbereitetZuerst = false }) {
   const gruppen = useMemo(() => projektGruppen(dossiers, { bueroProjekte, kaesten }), [dossiers, bueroProjekte, kaesten]);
   const summe = useMemo(() => {
@@ -80,18 +83,26 @@ export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroPro
                   {vor.length ? <Reihen dossiers={vor} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} /> : <p className="p12-wk"><span>{tt("Zurzeit ist für dieses Projekt kein Leistungsnachweis vorbereitet.")}</span></p>}
                 </div>);
             })() : null}
+            {vorbereitetZuerst ? (() => {   // 24.12.2026 : signé par le client, à accepter — le travail du bureau, sous les LN préparés, jamais replié
+              const pruefen = g.wochen.flatMap((w) => w.dossiers).filter(istZuPruefen);
+              return pruefen.length ? (
+                <div className="p12-woche" data-testid="ln-projekt-zu-pruefen">
+                  <div className="p12-wk"><b>{tt("Unterschrieben · zu prüfen")}</b><span>{pruefen.length} {tt(pruefen.length === 1 ? "Nachweis" : "Nachweise")}</span></div>
+                  <Reihen dossiers={pruefen} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} />
+                </div>) : null;
+            })() : null}
             {(() => {
-              const wochen = g.wochen.map((w) => ({ ...w, dossiers: w.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !(vorbereitetZuerst && istVorbereitetLn(d))) })).filter((w) => w.dossiers.length).map((w) => (
+              const wochen = g.wochen.map((w) => ({ ...w, dossiers: w.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !(vorbereitetZuerst && (istVorbereitetLn(d) || istZuPruefen(d)))) })).filter((w) => w.dossiers.length).map((w) => (
               <div className="p12-woche" key={w.schluessel || "ohne"} data-testid="ln-projekt-woche" data-kw={w.schluessel || ""}>
                 <div className="p12-wk"><b>{kwText(w.schluessel)}</b><span>{w.dossiers.length} {tt(w.dossiers.length === 1 ? "Nachweis" : "Nachweise")}</span></div>
                 <Reihen dossiers={w.dossiers} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} />
               </div>));
               if (!vorbereitetZuerst || !wochen.length) return wochen;
               // les LN préparés des quatre projets se lisent d'un coup d'œil ; les autres suivent dans leur projet, repliés
-              const uebrige = g.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !istVorbereitetLn(d));
+              const uebrige = g.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !istVorbereitetLn(d) && !istZuPruefen(d));
               return (
                 <details className="p12-archiv" data-testid="ln-projekt-uebrige" open={uebrige.some((d) => d.id === gewaehlt) || undefined}>
-                  <summary><span>{tt("Versendet, unterschrieben, entschieden")}</span><b>{uebrige.length}</b></summary>
+                  <summary><span>{tt("Versendet, entschieden")}</span><b>{uebrige.length}</b></summary>
                   {wochen}
                 </details>);
             })()}
@@ -117,7 +128,7 @@ function Reihen({ dossiers, gewaehlt = "", onOeffnen = null, detail = null }) {
     const z = projektZustand(d);
     const auf = gewaehlt === d.id;
     out.push(
-      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
+      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-such-key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
         <span className={"p12-lnnr" + (nr ? "" : " p12-ohne")} data-testid="ln-projekt-lnnummer">{nr || tt("ohne Nummer")}</span>
         <span className="p12-site" title={d.baustelle || undefined}>{d.baustelle || tt("Ohne Baustelle")}</span>
         <span className="p12-zeit"><LnIkon name="kalender" /><span>{zeitVon(d)}</span></span>

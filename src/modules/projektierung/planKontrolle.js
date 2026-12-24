@@ -50,7 +50,7 @@ const THEMA_VON = Object.freeze({
   schicht_vor_geltung: "gueltigkeit", schicht_nach_geltung: "gueltigkeit", schicht_beginn_vor_inkrafttreten: "gueltigkeit",
   schicht_ende_nach_ausserkrafttreten: "gueltigkeit", randtag_ohne_schichtzeit: "gueltigkeit", geltung_unbekannt: "gueltigkeit",
   plan_abgelaufen: "gueltigkeit", plan_laeuft_ab: "gueltigkeit", schicht_entfaellt: "gueltigkeit",
-  schichtzeit_fehlt: "arbeitszeit", schicht_ausserhalb_arbeitszeit: "arbeitszeit", schicht_ueberragt_arbeitszeit: "arbeitszeit",
+  schichtzeit_fehlt: "arbeitszeit", schicht_ausserhalb_arbeitszeit: "arbeitszeit", schicht_an_feiertag: "arbeitszeit", schicht_ueberragt_arbeitszeit: "arbeitszeit",
   schicht_ausserhalb_tageszeit_des_plans: "arbeitszeit", arbeitszeit_nicht_lesbar: "arbeitszeit",
   dossier_nicht_geprueft_schicht_steht_an: "zustand", dossier_nicht_geprueft: "zustand", schicht_lief_ohne_gepruefte_projektierung: "zustand",
   kurzfassung_erst_nach_pruefung: "zustand",
@@ -378,14 +378,15 @@ export function sollvorgaben({ dossier, plan = null, haus = undefined } = {}) {
  * @param {object} p
  *   z, datum (ISO), tag (0–6), von, bis, titel, adresse (du Kasten) ;
  *   personen  [{ name, funktion, id }] (SchichtDetail : les lignes du jour) ;
- *   mat       lignes { name, menge, einheit } du jour ; null = pas lu.
+ *   mat       lignes { name, menge, einheit } du jour ; null = pas lu ;
+ *   status    celui de la Schicht : « Storniert » et « Ausfallschicht » ne se jugent pas.
  */
-export function detailWoche({ z, datum, tag = 0, von = "", bis = "", titel = "", adresse = "", personen = [], mat = null } = {}) {
+export function detailWoche({ z, datum, tag = 0, von = "", bis = "", titel = "", adresse = "", personen = [], mat = null, status = "" } = {}) {
   const d = Number(tag);
   if (!/^\d{4}-\d\d-\d\d$/.test(String(datum || "")) || !Number.isInteger(d) || d < 0 || d > 6) return null;
   const montag = dayDate(new Date(`${datum}T12:00:00`), -d);
   const tage = Array.from({ length: 7 }, () => null);
-  tage[d] = { uhrzeit: von && bis ? `${von}-${bis}` : "", z: z && typeof z === "object" ? z : {}, status: "", sid: "detail" };
+  tage[d] = { uhrzeit: von && bis ? `${von}-${bis}` : "", z: z && typeof z === "object" ? z : {}, status: String(status || ""), sid: "detail" };
   const pers = (Array.isArray(personen) ? personen : []).map((p) => {
     const perDay = Array.from({ length: 7 }, () => null);
     const name = String((p && p.name) || "").trim();

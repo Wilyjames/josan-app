@@ -1,4 +1,5 @@
 // S5-LAGE · 23.12.2026 — la mesure du §12, branchée sur la coque (règles : bandMessung.js). Clé éteinte : rien.
+import { useAnsichtQuellen } from "../../lib/leseAbgelehnt.js";
 import { useEffect, useRef, useState } from "react";
 import { bandMessungNeu, messungSaetze, ERSTES_MS, PAKET_MS } from "./bandMessung.js";
 
@@ -25,6 +26,7 @@ export function useGesehen(saetze, melden) {
 
 /** La bande de l'écran ouvert, la liste vivante, le tiroir ouvert ; rend les portes des gestes. */
 export function useBandMessung({ an, drole, view, band, liste, tiroir = false }) {
+  useAnsichtQuellen(view);   // MA-1 24.12 : la coque du bureau passe ici avec sa vue ; un refus de lecture de cette vue se dit, avec ou sans mesure (`an`)
   const gelesen = !!(band && band.gelesen), ids = gelesen ? (band.saetze || []).map((x) => x.id).join("|") : "", jetzt = useRef(null);
   useEffect(() => { jetzt.current = { band }; });
   useEffect(() => { if (an && gelesen) bandMessung().schirm(drole, view, jetzt.current.band); }, [an, gelesen, drole, view]);

@@ -49,7 +49,8 @@ const zeilenSoll = async () => (await W.query("select ziel, wert::float8 wert, a
 const verlaufAnzahl = async () => (await W.query("select count(*)::int n from public.zwilling_soll_verlauf")).rows[0].n;
 
 beforeAll(async () => {
-  W = await weltAufbauen();
+  // 20261223150300 pose des objectifs standard (but global 95 %, un par profil) : ce banc part d'une table vide ; elle a son propre banc
+  W = await weltAufbauen({ ohne: ["20261223150300_ziele_standard_1223.sql"] });
   await W.query(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
     on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(SCHALTER)]);
   // une semaine close mesurée (heures de banc) : Bahnhöfe 1, 2, 3, 5, 7 ; le Bahnhof 4 n'est PAS mesuré

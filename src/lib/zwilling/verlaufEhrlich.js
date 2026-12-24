@@ -8,7 +8,7 @@
 //  Ce fichier ne fait que lire la clé ; les mots et les seuils sont dans verlaufEhrlichText.js (pur, sans import).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-export { VERLAUF_EHRLICH_SCHALTER, MATERIAL_MINDEST, NETZ_MINDEST_WOCHEN, materialVerlaufText, netzAbdeckungText, nachgespieltText, PROJEKT_MINDEST_LN, projektVerlaufText } from "./verlaufEhrlichText.js";
+export { VERLAUF_EHRLICH_SCHALTER, NETZ_MINDEST_WOCHEN, materialVerlaufText, netzAbdeckungText, nachgespieltText, PROJEKT_OHNE_LN, projektBasisText } from "./verlaufEhrlichText.js";
 
 import { VERLAUF_EHRLICH_SCHALTER } from "./verlaufEhrlichText.js";
 export const verlaufEhrlichAn = () => { try { return schalterAn(VERLAUF_EHRLICH_SCHALTER) === true; } catch { return false; } };

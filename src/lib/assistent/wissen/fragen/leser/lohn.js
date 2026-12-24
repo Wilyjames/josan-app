@@ -124,9 +124,9 @@ export const LOHN = {
   "lohn-f6": {
     titel: "Ist unter Plan", quelle: "Zeiterfassung (bestätigte Ist-Zeiten gegen den Plan)", braucht: ["plan", "stammdaten", ...PRUEF],
     leser(x) {
-      const t = x.sd.istToleranz, toleranz = t === "" || t == null || Number.isNaN(+t) ? 15 : +t, z = zeitraum(x.f, "monat"), B = befunde(x, z), beide = /weich/i.test(x.f.text || "");
-      const l = (istAbweichungFuerLohn(B, { toleranz }) || []).filter((e) => beide || e.stand === "weniger").sort((a, b) => (beide ? Math.abs(b.minuten) - Math.abs(a.minuten) : a.minuten - b.minuten)), wer = einmal(l.map((e) => e.person)), offen = B.filter((zb) => istStand(zb) === "entscheiden").length;
-      return satz(l.length ? `${z.wort}: Bei ${zahlWort(wer.length, "Person", "Personen")} ${beide ? "weicht die Ist-Zeit ohne Entscheidung vom Plan ab" : "liegt die Ist-Zeit ohne Entscheidung unter dem Plan"} (${zahlWort(l.length, "Schicht", "Schichten")}).` : `${z.wort}: Keine bestätigte Ist-Zeit ${beide ? "weicht ohne Entscheidung vom Plan ab" : "liegt ohne Entscheidung unter dem Plan"}.`,
+      const t = x.sd.istToleranz, toleranz = t === "" || t == null || Number.isNaN(+t) ? 15 : +t, z = zeitraum(x.f, "monat"), B = befunde(x, z), beide = /weich/i.test(x.f.text || ""), ueber = /über plan/.test(x.f.text || ""), hier = ueber ? "über" : "unter";
+      const l = (istAbweichungFuerLohn(B, { toleranz }) || []).filter((e) => beide || (ueber ? e.minuten > 0 : e.stand === "weniger")).sort((a, b) => (beide || ueber ? Math.abs(b.minuten) - Math.abs(a.minuten) : a.minuten - b.minuten)), wer = einmal(l.map((e) => e.person)), offen = B.filter((zb) => istStand(zb) === "entscheiden").length;
+      return satz(l.length ? `${z.wort}: Bei ${zahlWort(wer.length, "Person", "Personen")} ${beide ? "weicht die Ist-Zeit ohne Entscheidung vom Plan ab" : `liegt die Ist-Zeit ohne Entscheidung ${hier} dem Plan`} (${zahlWort(l.length, "Schicht", "Schichten")}).` : `${z.wort}: Keine bestätigte Ist-Zeit ${beide ? "weicht ohne Entscheidung vom Plan ab" : `liegt ohne Entscheidung ${hier} dem Plan`}.`,
         l.map((e) => ({ text: `${e.person}: ${tagWort(e.tag)}, ${e.baustelle || "ohne Baustelle"}, ${Math.abs(e.minuten)} Minuten ${e.minuten < 0 ? "weniger" : "mehr"}`, ziel: AUTO })), { ziel: AUTO, grenze: `Bis ${toleranz} Minuten Unterschied zählt nicht.${offen ? ` ${zahlWort(offen, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht bestätigt und nicht mitgezählt.` : ""}` });
     },
   },
@@ -147,6 +147,7 @@ export const LOHN = {
   "lohn-f8": {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
+      if (/minus/i.test(x.f.text)) return { gemessen: false, kopf: "Minusstunden je Person lese ich hier nicht.", zeilen: [], grenze: "Das ist keine Null. Das Stundenkonto jeder Person steht im Lohn-Monat.", ziel: MONAT };
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;

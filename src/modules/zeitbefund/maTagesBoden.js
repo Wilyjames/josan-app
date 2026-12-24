@@ -12,6 +12,7 @@
 // ============================================================
 import { mindestJeTag } from "../lohn/logic.js";
 import { isoDay } from "../../lib/dates.js";
+import { krankRestZeile } from "../../lib/krankTagAntwort1224.js";
 
 export function maTagesBoden(zeilen, { name = "", sd = null, offeneTage = null } = {}) {
   // Un jour qui porte encore une Schicht planifiée (en cours, à venir) n'est pas
@@ -19,7 +20,7 @@ export function maTagesBoden(zeilen, { name = "", sd = null, offeneTage = null }
   const offen = new Set([...(offeneTage || [])].map((d) => (d instanceof Date ? isoDay(d) : String(d).slice(0, 10))));
   const liste = (zeilen || []).filter((r) => r && r.e && r.e.date && !offen.has(isoDay(r.e.date)));
   // Le taux ne sert qu'à l'argent : 1 ici, seules les MINUTES sont lues.
-  const m = mindestJeTag(liste.map((r) => ({ date: r.e.date, status: r.e.status, funktion: r.e.funktion, L: { netMin: +r.net || 0, rate: 1, lmEntschieden: !!(r.e.sp && r.e.sp.abrechnung) } })), { name, sd });
+  const m = mindestJeTag(liste.map((r) => ({ date: r.e.date, status: r.e.status, funktion: r.e.funktion, krankRest: krankRestZeile(r.e, r.net), L: { netMin: +r.net || 0, rate: 1, lmEntschieden: !!(r.e.sp && r.e.sp.abrechnung) } })), { name, sd });
   const jeTag = new Map(m.tage.map((t) => [t.tag, t.minuten]));
   const letzte = new Map();
   for (const r of liste) { const t = isoDay(r.e.date); if (jeTag.has(t)) letzte.set(t, r); }
