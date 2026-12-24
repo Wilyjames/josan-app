@@ -52,6 +52,18 @@ describe("20261224007700 : les ordres du Zwilling en moins d'appels", () => {
     await db.exec("create or replace function public.zwilling_stopp_haelt(a public.zwilling_auftraege) returns boolean language sql stable as 'select true'");
     expect(await w({ id: ids[2], marke: falsch.naechste.marke, ok: false }, ids[3])).toMatchObject({ fertig: { status: "fehler" }, naechste: { reserviert: false, grund: "stopp" } }); await db.exec(d);
   }, 60000);
+  it("③b la marque choisie par l'app : une réponse perdue se redemande, sans « wiederholt » ; ni à un autre, ni après un Stopp", async () => {
+    const ids = (await als("chefin", "public.zwilling_auftraege_anlegen_1224($1)", [JSON.stringify(["m1", "m2"].map((k) => ordre(k)))])).map((x) => x.id); await faellig(ids);
+    const M = "11111111-1111-4111-8111-111111111111", w = (r, n, m, f = null) => als(r, "public.zwilling_auftrag_weiter_1224($1, $2, 120, $3)", [f && JSON.stringify(f), n, m]);
+    const eins = await w("chefin", ids[0], M); expect(eins.naechste).toMatchObject({ reserviert: true, marke: M, mal: 1, wiederholt: false });
+    const nochmal = await w("chefin", ids[0], M); expect(nochmal.naechste).toMatchObject({ reserviert: true, marke: M, mal: 1, wiederholt: false }); expect(Object.keys(nochmal.naechste).sort()).toEqual(Object.keys(eins.naechste).sort()); expect(nochmal.naechste.auftrag).toEqual(eins.naechste.auftrag);
+    expect((await w("master", ids[0], M)).naechste).toMatchObject({ reserviert: false, grund: "laeuft" }); expect((await w("chefin", ids[0], "22222222-2222-4222-8222-222222222222")).naechste).toMatchObject({ reserviert: false, grund: "laeuft" });
+    await q("update public.zwilling_auftraege set reserviert_bis = now() - interval '1 minute' where id = $1", [ids[0]]); expect((await w("chefin", ids[0], M)).naechste).toMatchObject({ reserviert: true, mal: 1, wiederholt: false });   // expirée, reprise par la même app
+    const d = (await q("select pg_get_functiondef('public.zwilling_stopp_haelt(public.zwilling_auftraege)'::regprocedure) d"))[0].d;
+    await db.exec("create or replace function public.zwilling_stopp_haelt(a public.zwilling_auftraege) returns boolean language sql stable as 'select true'"); expect((await w("chefin", ids[0], M)).naechste).toEqual({ reserviert: false, grund: "stopp" }); await db.exec(d);
+    const zu = await w("chefin", ids[1], "33333333-3333-4333-8333-333333333333", { id: ids[0], marke: M, ok: true }); expect(zu).toMatchObject({ fertig: { status: "ausgefuehrt" }, naechste: { reserviert: true } }); expect((await w("chefin", ids[0], M)).naechste).toMatchObject({ reserviert: false, grund: "schon" });
+    await q("update public.zwilling_auftraege set reserviert_bis = now() - interval '1 minute' where id = $1", [ids[1]]); expect((await w("chefin", ids[1], M)).naechste).toMatchObject({ reserviert: true, marke: M, mal: 2, wiederholt: true });   // une autre tentative : comme aujourd'hui
+  }, 60000);
   it("④ fermé comme les portes d'aujourd'hui", async () => {
     for (const r of [null, "mitarbeiter"]) for (const s of ["public.zwilling_auftrag_weiter_1224(null, null)", "public.zwilling_auftraege_anlegen_1224('[]')"]) expect(await als(r, s), `${r} ${s}`).toBe("42501");
     expect(await als("chefin", "public.zwilling_auftraege_anlegen_1224((select jsonb_agg(i) from generate_series(1, 101) i))")).toBe("22023");
