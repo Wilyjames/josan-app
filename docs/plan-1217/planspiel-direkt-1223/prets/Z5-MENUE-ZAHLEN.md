@@ -37,3 +37,6 @@ La clé `fix:netz_schritt_eins_1223` a déjà le BON et un oui écrit (CLES-ETEI
 
 **Peut prêter à confusion** : dans Team, le nombre doré à côté de « Chats » (chefin 18) compte les rubriques repliées, pas les chats : 3 chats, 2 Meldungen, 11 Aufgaben, 2 Anträge. La somme est juste, mais on la lit comme 18 chats. À décider ; je n'ai rien changé.
 
+## Décidé et fait : le nombre à côté de « Chats »
+
+`c4/h98-chats-zahl-1224` @ 02ac62f0c79, clé `fix:team_chats_zahl_1224`, éteinte. Le nombre compte les chats seulement : chefin 18 → 3, vu dans l'app montée à 1440 et 390. Comme les autres rubriques sont repliées à l'ouverture, un petit point sans nombre dit qu'il y reste quelque chose ; il est rouge si une Anforderung est en retard. Dépliées, elles gardent chacune leur nombre.

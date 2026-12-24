@@ -1,3 +1,25 @@
+# Z5 : une mémoire commune pour les adresses (remplace « par notre serveur », plus bas)
+
+**`c4/h98-adressen-gemeinsam-1224` @ f07b7c39af7**, réunie avec c4/h98-naechste-1224 @ 9e23fe3b6a8 (contient aussi le nombre de « Chats », 02ac62f0c79). Clé `fix:adressen_server_1224`, éteinte. **Rien posé.**
+
+L'app demande d'abord à notre base ; rien là, l'appareil demande au service ; il rend la réponse, gardée pour toute l'entreprise. « Introuvable » : 30 jours. La route passe par la même mémoire.
+
+| 3 adresses bonnes, 1 introuvable | 1re ouverture | 2e | 3e |
+|---|---|---|---|
+| Aujourd'hui | 6 demandes au dehors | 6 | 6 |
+| Clé allumée | 6 | **0** | **0** |
+
+**Pose (COORD2)** : 1. migration `20261224000200` ; sur le staging elle enlève aussi ce que `20261224000100` a laissé (retirée de l'arbre) ; 2. essai avec un lieu public ; 3. la clé. La fonction Edge `adressen` est retirée du code : l'enlever du staging. `kartenlink` garde son nom neutre, à redéployer.
+
+**Trois limites**
+- **Un Mitarbeiter lit, mais ne rend rien** : c'est son droit d'hier, ces kilomètres entrent dans le Kraftstoff. Une adresse que seul un Mitarbeiter demande ressort donc à chaque ouverture, jusqu'à ce que le bureau la demande une fois.
+- Deux appareils qui posent la même question neuve au même instant la posent tous les deux.
+- Les propositions pendant la frappe (demande de Kraftstoff) partent comme hier.
+
+**Preuves** : 6 essais dans l'app (faux services), 5 en base PGlite (18 comptes, rien ne s'écrase, Allemagne seule, inverse, pose par-dessus l'ancienne), voisins verts. Les bancs PGlite sont hors de la suite : joués à part. `vertretung-pglite` est rouge à cause de 20261223150700, absente de la tête, pas de ce lot. **Pas essayé : les vrais services, la vraie base.**
+
+---
+
 # Z5-SERVER · les adresses passent par notre serveur
 
 **`c4/h98-adressen-server-1224` @ 62c3fe41aeb**, sur c4/h98-suite-1224 @ 55c4988151f. Clé `fix:adressen_server_1224`, éteinte. **Rien posé, rien demandé au dehors pendant les essais** (faux services de cartes).

@@ -47,3 +47,8 @@ Après un refus remis à « offen », le passager lit « Fahrer noch offen » : 
 Une Fahrt effacée : « Heute » nomme encore le conducteur seulement si le Wochenplan le nomme ; sinon « Keine Mitfahrt eingetragen ». C'est juste, rien à changer.
 Reste vu, pas fait : la Lage montre « bestätigt » pendant une Absage (S5).
 Pas essayé : vraie base, vrai téléphone, push. Dans l'app montée, j'ai envoyé moi-même le signal en direct ; en ligne, ce n'est pas vérifié.
+
+## 24.12. : deux restes de « Krank heute » (trouvés par MA-RECETTE)
+
+- **K2**, 50f6a85e240, BON : la Schicht du jour ne reste plus dans « Weitere Schichten ».
+- **K3**, `c4/h98-krank-nacht-1224` @ bc23edd9bd7 : krank pour aujourd'hui pendant une Schicht 22:00–06:00 commencée la veille. La Schicht en cours garde l'en-tête et « Feierabend » ; « Krank gemeldet » vient dessous, puis en haut après la fin. Pas joué dans l'app montée, MA-RECETTE rejuge.

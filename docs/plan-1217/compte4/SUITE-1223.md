@@ -18,7 +18,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Z1 | « neue anzeigen », « wird geladen » | trois rouges d'ablaeufe-v2 | quatre yeux cliqués dans l'app |
 | Z3 | feuille Ja des Abläufe, chaque bouton | points d'ABNAHME-3 | réserve |
 | Z4 | une seule tête de vitesse `c4/app-start-tete-1223` | premier chargement du Mitarbeiter plus léger | mesures de contrôle |
-| Z5 | fait : six demandes refusées, `c4/fix-verbotene-anfragen-1223` @ 3ddaf9335fd ; refus remis à « offen », a9b774a53e4 | CORS, entrée 54 : fait, `c4/fix-karte-stumm-1224` @ 39e3c34ad7e ; krank-morgen réuni ; refus par profil et Krank, deux points : fait (prets/Z5-REFUS-PROFILE.md) ; adresses par notre serveur et arrêt de lauf.js : fait (prets/Z5-ADRESSEN-SERVER.md) | nombres du menu : fait, tout juste une fois `fix:netz_schritt_eins_1223` allumée (prets/Z5-MENUE-ZAHLEN.md) |
+| Z5 | fait : six demandes refusées, `c4/fix-verbotene-anfragen-1223` @ 3ddaf9335fd ; refus remis à « offen », a9b774a53e4 | CORS, entrée 54 : fait, `c4/fix-karte-stumm-1224` @ 39e3c34ad7e ; krank-morgen réuni ; refus par profil et Krank, deux points : fait (prets/Z5-REFUS-PROFILE.md) ; K2 et K3 : fait (prets/Z5-KRANK-MORGEN.md) ; adresses, mémoire commune : fait, f07b7c39af7, et arrêt de lauf.js (prets/Z5-ADRESSEN-SERVER.md) | nombres du menu : fait, tout juste une fois `fix:netz_schritt_eins_1223` allumée ; « Chats » compte les chats : 02ac62f0c79 (prets/Z5-MENUE-ZAHLEN.md) |
 | S1 | Schicht de 07:00, nombres de Josan = écran | cinq profils de plus | réserve |
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
