@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { heldOhneEinsatz, heldPlanFehlt } from "../../modules/maTeamB1/heldImmer.js";
 import { letzterPlanMerken, letzterPlanText } from "../../modules/ma-design/letzterPlan.js";
 import { lageMitarbeiter, LAGE_STAND } from "../../lib/smart/lageMitarbeiter.js";
+import { maAbend } from "../../modules/smart/profil/maAbend.js";
 import { maKette, NICHT_BEKANNT } from "../../modules/maHeute/maKette.js";
 import { leseFehlerRelesenSetzen } from "../../lib/leseFehler.js";
 import { freiUngewiss, planLeerMelden, planNeuLesen, planZeitraumUngelesen, wocheUngelesenMelden, wocheGelesen, _planUngelesenVergessen } from "../../lib/planUngelesen.js";
@@ -34,6 +35,10 @@ describe("plan pas lu", () => {
   it("« Deine Lage » : pas lu, jamais « nichts offen »", () => {
     const l = () => lageMitarbeiter({ data: { weeks: [] }, person: { name: "Anna Muster" }, jetzt: heute }).horizonte.map((h) => h.stand);
     expect(l()).not.toContain(LAGE_STAND.NICHT_GELESEN); planLeerMelden(true); expect(new Set(l())).toEqual(new Set([LAGE_STAND.NICHT_GELESEN]));
+  });
+  it("« Morgen » (dès 16 h) : pas lu, jamais « Morgen hast du keine Schicht »", () => {
+    const abend = () => maAbend({ data: { weeks: [] }, person: { name: "Anna Muster" }, jetzt: new Date("2026-12-23T16:00:00Z") }).gelesen;
+    expect(abend()).toBe(true); planLeerMelden(true); expect(abend()).toBe(false);
   });
   it("Team : « Plan nicht geladen » à la place de « Heute kein Einsatz », sans prochain Einsatz ; lu : comme avant", () => {
     const h = { ...heldOhneEinsatz(null, heute), ...heldPlanFehlt() }; expect(h.titel).toBe("Plan nicht geladen"); expect(h.ort).toContain("Du kannst trotzdem eine Schicht haben"); expect(h.ort).not.toContain("Kein Einsatz");
