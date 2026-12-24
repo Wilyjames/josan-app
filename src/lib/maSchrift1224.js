@@ -63,6 +63,9 @@ ${A} [data-kf-design]:not(#kfd) .mx-tkc.mx-tkc .mx-l1 b,${A}:not(#kfd) .mx-tkc.m
 ${A}:not(#kfd) .mx-hero .mx-hst.mx-hst{grid-template-columns:repeat(auto-fit,minmax(min(100%,${90 * f}px),1fr))}
 ${A} .mx-ur.mx-ur{flex-wrap:wrap}
 ${A} .mx-ur.mx-ur>span{flex:0 1 auto;max-width:100%;overflow-wrap:break-word}
+/* Anträge : la colonne de droite sortait de l'écran (K7) */
+${A} .antr-btns.antr-btns.antr-btns{grid-template-columns:repeat(auto-fit,minmax(min(100%,${100 * f}px),1fr))}
+${A} .antr-btns.antr-btns button{min-width:0;overflow-wrap:break-word}
 /* les cinq étapes de la demande restent côte à côte et se lisent */
 ${A} .kfs .kfs-dot.kfs-dot :is(span,small){font-size:max(12px,min(${12 * f}px,3.4vw))}
 ${A} .kfs .kfs-dot.kfs-dot>i{font-size:14px}
