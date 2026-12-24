@@ -402,7 +402,7 @@ Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, über
 
 ## Lot 17 : une source qui n'est pas lue n'est pas une source vide (24.12., 7ebba436372)
 
-**Trouvés 13 · réparés 13 · restants 0** (1 écriture fausse, 12 phrases fausses). Une lecture à la fois mise en panne, sur dix écrans, Einsatzleiter.
+**Trouvés 14 · réparés 14 · restants 0** (1 écriture fausse, 13 phrases fausses). Une lecture à la fois mise en panne, sur dix écrans, Einsatzleiter.
 
 - **Écriture fausse, la plus grave** : seule la semaine en cours n'est pas lue, quelqu'un ouvre « Fahrgemeinschaft ». Le contrôle du jour passait chaque trajet confirmé du jour sur « Problem » et prévenait la Dispo et les passagers que le chauffeur était absent. Joué au banc : 3 trajets changés avant, 0 après ; aucun avis après.
 - Même jugement sur un plan incomplet : les veilleurs du Material (Rückgabe fällig), de l'Unterkunft (Kandidaten, Bedarf) et deux cloches du Fuhrpark. Lu dans le code, pas provoqué un par un au banc. Ils attendent que le plan et les personnes soient lus, puis encore 5 secondes.

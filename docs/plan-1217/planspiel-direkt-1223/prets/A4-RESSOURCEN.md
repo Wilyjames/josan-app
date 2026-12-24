@@ -97,7 +97,7 @@
 
 ## Lot 17, 24.12. : PRÊT, `c4/ressourcen-ungelesen-1223` @ 7ebba436372
 
-- Plan ou personnes non lus : plus aucun trajet mis sur « Problem » à tort, plus d'avis de chauffeur absent à tort, douze phrases fausses retirées. Pas de clé (erreur certaine), pas de migration, `App.jsx` non touché.
+- Plan ou personnes non lus : plus aucun trajet mis sur « Problem » à tort, plus d'avis de chauffeur absent à tort, treize phrases fausses retirées. Pas de clé (erreur certaine), pas de migration, `App.jsx` non touché.
 - Posé sur h98-konto 8f0c2c781f1. Joué au banc avant et après (quatre profils pour les écritures, Einsatzleiter pour les phrases). Tests voisins : 5 633 verts.
 - Rouges déjà là sans mon lot : `n301` ④ (GanzUnten, PlanLink pas dans la liste des portails), `q9-textes-garde` (`ganzUnten.css:6`, .875rem), `band-handeln-1213` ⑥ (81 migrations de paie, 80 attendues).
 - Pas joué : la suite entière du dépôt, la vraie base.
