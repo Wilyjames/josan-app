@@ -5,15 +5,15 @@ import { holen, frisch, schreiben, recht, GEAENDERT, oeffnen } from "./rsLesen.j
 
 export const KF_TUER = Object.freeze({ JA: "tankanfrageFreigeben", NEIN: "tankanfrageAblehnen" });
 const repo = async () => (await import("../../kraftstoff/repository.js")).kraftstoffRepository;
-const dateien = (a) => (a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId]).filter(Boolean);
-const bild = (a) => JSON.stringify([a.status, txt(a.maId), a.betragVorschlag ?? null, dateien(a), txt(a.schichtId), (a.fahrten || []).length, (a.baustellen || []).length]);
+export const dateien = (a) => (a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId]).filter(Boolean);
+export const bild = (a) => JSON.stringify([a.status, txt(a.maId), a.betragVorschlag ?? null, dateien(a), txt(a.schichtId), (a.fahrten || []).length, (a.baustellen || []).length]);
 const ABLEHNEN = /^(?:bitte\s+)?lehn/iu, FREIGEBEN = /^(?:bitte\s+)?(?:bewillig|genehmig|gib\b.*\bfrei|zahl|überweis)/iu;
 /** « …, weil zu teuer », « …, zu teuer », « …: zu teuer ». */
 const grundIm = (s) => txt((/(?:,\s*(?!bitte\b)|:\s+|\s+(?=weil\s|wegen\s))(?:weil\s+|wegen\s+|denn\s+)?([^,:]{3,160})$/iu.exec(txt(s).replace(/[.!]+$/u, "")) || [])[1]);
 const PRUEFUNG = [["unterkunft_folgt", /unterkunft\s+(?:folgt|wird|kommt)/iu], ["keine_unterkunft", /(?:keine|gibt\s+es\s+keine)\s+(?:passende\s+)?unterkunft/iu], ["einmalig", /einmalig|kurzfristig/iu], ["fahrt_guenstiger", /(?:fahren|fahrt)\s+(?:ist\s+)?(?:nicht\s+teurer|günstiger|billiger)/iu]];
 
 /** « Tankgeld oder Unterkunft » : le même calcul que la carte de l'écran. */
-async function unterkunftFrage(o, a, anfragen) {
+export async function unterkunftFrage(o, a, anfragen) {
   const T = await import("../../unterkunft/tankgeld.js"); const weeks = ((o.welt && o.welt.data) || {}).weeks || [], tag = T.tankTagIso(a, weeks), ort = T.tankBaustelle(a); if (!tag || !ort) return { T, p: null };
   const u = await holen(o, "rsUnterkunft"); if (u.halt) return u; const [{ bettFuerBaustelle }, { gleicherName }] = await Promise.all([import("../../unterkunft/logic.js"), import("../../../lib/format.js")]); const bett = bettFuerBaustelle(u.q.unterkuenfte, a.maId || a.name, tag, ort);
   const e = (u.q.entscheidungen || []).find((x) => x && !x.zurueckgenommen && klein(x.baustelle) === klein(ort) && (txt(x.mitarbeiterId) && txt(a.maId) ? txt(x.mitarbeiterId) === txt(a.maId) : gleicherName(x.mitarbeiterName, a.name)) && txt(x.von).slice(0, 10) <= tag && (!txt(x.bis) || tag <= txt(x.bis).slice(0, 10))) || null;

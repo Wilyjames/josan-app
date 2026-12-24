@@ -165,10 +165,11 @@ export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon =
 async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, jetzt) {   // `ohne` : des absences pour la recherche seule (qui veut rendre sa Schicht ne la reprend pas)
   const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  const mit = async (w1, opt = null, ev = []) => {
+  // sans événement daté, le moteur s'arrête au dimanche de CETTE semaine : la semaine du geste doit être dans sa fenêtre, sinon « rien ne manque » (vu au banc le 25.12.)
+  const { isoDay, dayDate } = await import("../../lib/dates.js"), bis = isoDay(dayDate((neu || alt || {}).monday, 6)), mit = async (w1, umfang = null, ev = []) => { const opt = { ...(ISO.test(bis) ? { bis } : {}), ...umfang };
     const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt });
     const r = await imHintergrund(EIN, ev, { opt }); if (r) return r;
-    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt || {});
+    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt);
   };
   const vor = await mit(alt), nach = await mit(neu), ids = offeneIds(vor, nach);
   return { vor, nach, r: ids.length ? await mit(neu, { umfang: ids }, ohne) : null, stand: { ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? neu : w)) }, titelVon: MO.optionsTitel };
@@ -181,10 +182,10 @@ export async function standLesen(standVon) {
   return roh && Array.isArray(roh.weeks) ? roh : null;
 }
 /** « Der Zwilling löst » (ersatzLoesen.js) : la meilleure solution pour CES Schichten (`ids`), telles que le plan est, avec les absences connues (`ereignisse`). Un seul calcul : `r.woche` dit ce qui manque, `r.optionen` les chemins. */
-export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3 }, jetzt) {
+export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3, bis = "" }, jetzt) {
   const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl };
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
   let r = await imHintergrund(EIN, ev, { opt }); if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev, opt); }
   return { r, stand: roh, titelVon: MO.optionsTitel };
 }

@@ -44,4 +44,9 @@ describe("Der Zwilling löst · der Vertrag", () => {
     expect(await wissenLesen({ ursache: "beleg", dinge: D, wer: K })).toBe(false); expect(await wissenLesen({ ursache: "beleg", dinge: D, wer: QM })).toBe(true); await wahlLesen({ ursache: "beleg", loesung: "beleg-wert", dinge: [D[0]], wer: K }); expect(rief).toEqual(["beleg", { dinge: ["anfrage:1"], namen: { "anfrage:1": "A" } }]);
     expect(dingeRein([{ id: "a:1", auch: ["signal:1", null], dran: "Fuhrpark", grund: "TÜV abgelaufen", tag: "2026-12-28" }])[0]).toEqual({ id: "a:1", auch: ["signal:1"], dran: "Fuhrpark", grund: "TÜV abgelaufen", tag: "2026-12-28" });
   });
+  it("zurück : zählt die Tür ihre eigenen Stücke und ist alles zurück, ist auch die Zeile zurück ; blieb etwas, nicht", async () => {
+    tuerenSetzen({ z: async (a) => ({ getan: ["kosten:1", "kosten:2"], nicht: a.rest ? [["kosten:3", "gesperrt"]] : [], text: "Zurückgenommen, 00:12" }) });
+    expect(await zuruecknehmen({ porte: "z", args: {} }, ["kosten-gruppe:x"], K)).toMatchObject({ ok: true, getan: ["kosten-gruppe:x"], nicht: [], text: "Zurückgenommen, 00:12" });
+    expect((await zuruecknehmen({ porte: "z", args: { rest: 1 } }, ["kosten-gruppe:x"], K)).ok).toBe(false);
+  });
 });
