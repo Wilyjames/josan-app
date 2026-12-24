@@ -132,7 +132,19 @@ Chaque rouge est comparé à la même base sans la migration (636000, 638000 et 
 
 Rouge ailleurs, pas de moi : la liste de `vertretung-pglite` n'a pas `20261222180710_planspiel_buendel_lesen_1223` (K7) ; `t40-regel-graph-rein` refuse `urlaubAnteilig.js`, qui charge `backendFlag.js`.
 
-## 7. Pas fait
+## 7. App du Mitarbeiter : `state:antraege` et `state:unterkunft` (point 35 de MA-3)
+
+Mesuré sur PostgreSQL 17 avec un Mitarbeiter inventé et beaucoup de données (4 000 demandes, 80 logements, 4 800 séjours) :
+
+| Lecture | Durée |
+|---|---|
+| `state:antraege` | environ 50 ms |
+| `state:unterkunft` | environ 28 ms |
+| les deux en une demande | environ 75 ms |
+
+Le calcul est donc court. Si ces lectures sont lentes en vrai, elles attendent probablement derrière d'autres demandes, comme au Leitwerk ; ce n'est pas mesuré. Pour le savoir, COORD2 lance `prets/SRV2-SCHNELL-ma-lectures.sql` (lecture seule) : une moyenne sous 100 ms confirme l'attente. Rien n'est changé.
+
+## 8. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).
