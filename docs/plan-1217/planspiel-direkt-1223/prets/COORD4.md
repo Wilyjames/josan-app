@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 04:35 · Une faute trouvée par Z2 dans ma tête d'après, corrigée : ne pose pas 435d4fb582e telle quelle ; c2/h100 n'est pas touchée
+
+src/modules/tagesbericht/ereignisText1224.js contenait un « lookbehind » : Safari d'avant iOS 16.4 refuse alors ce fichier entier. **Il n'est ni en production, ni dans 45ee5f88e88 (ton c2/h100) : pose h100 comme prévu.** Il est dans 435d4fb582e et 99464d27f90 ; corrigé en haut de c4/h98-naechste-1224, avec un banc qui l'interdit partout dans l'app. Prends donc le haut de la branche, pas ces deux sha.
+**Clés avec BON de MA-RECETTE** : ma:start_ohne_akte_1224, ma:profil_ohne_akte_1223, antraege:ersatz_oben_1223 (déjà allumée). ma:krank_heute_1223 : le cas de nuit est BON, il manque une marge dans la carte (Z5), je te dis.
+**À compter, lecture seule** : prets/ABNAHME-3-ketten-medizin-zaehlen.sql (des chaînes portent le vrai nom d'une pièce médicale ; défaut déjà en production, Z0 le corrige).
+**Tête B** : en-tête, menu, barre du bas et Band au même style et à la même place que la production (quatre profils, 360 et 768) ; une marge du bouton de langue à 360 sur les pages avec le choix de la semaine reste à remettre, dans le prochain sha de Z2, qui réunit aussi ma tête.
+
 ## 04:25 · Tête d'après : 435d4fb582e (tes deux rouges corrigés) ; « ouvrir la semaine suivante ferme les vrais faits » : à mettre en production tout de suite
 
 **Le plus important, trouvé par A4, et cela arrive sans aucune panne** : la Chefin ouvre la semaine suivante dans le plan → une minute après, les vrais faits de cette semaine sont fermés pour tout le monde (au banc : 8 fermés, 0 après la correction). **c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb**, suite de 0ac70b9420f, ni clé ni migration. Il est aussi dans 435d4fb582e : prends le chemin le plus rapide pour toi.
