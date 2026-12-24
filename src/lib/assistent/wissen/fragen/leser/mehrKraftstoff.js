@@ -1,6 +1,6 @@
 // JOSAN · Zwanzig weitere Fragen für den KRAFTSTOFF (S1-FRAGEN, 24.12.2026) : Liter, abgelehnte Anfragen, eingegangene und schwer lesbare Belege. Kein Betrag einer Person.
 import { istGenehmigt, anfrageZeitpunkt } from "../../../../../modules/kraftstoff/logic.js";
-import { satz, zahlWort, zahl, zeitraum, inZeit, istOrt, istPerson, datum, tagVon, nameVon, txt, liste, lebt, euro } from "../werkzeug.js";
+import { leerImFeld, satz, zahlWort, zahl, zeitraum, inZeit, istOrt, istPerson, datum, tagVon, nameVon, txt, liste, lebt, euro } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" }, K = ["kraftstoff"];
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
@@ -18,10 +18,10 @@ export const MEHR_KRAFTSTOFF = {
       const z = zeitraum(x.f, "monat"), l = alle(x).filter((a) => istGenehmigt(a.status) && inZeit(tag(a), z)), mit = l.map((a) => ({ a, n: literVon(a) })).filter((e) => e.n != null), ohne = l.length - mit.length, summe = mit.reduce((s, e) => s + e.n, 0);
       if (!l.length) return satz(`${z.wort}: Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL });
       const fehlt = ohne ? `Bei ${zahlWort(ohne, "Anfrage", "Anfragen")} steht keine Menge.` : "";
-      if (!mit.length) return { gemessen: false, kopf: `${z.wort}: Die Liter sind nicht eingetragen.`, zeilen: [], ziel: FUEL, grenze: `${fehlt} Die Menge kommt vom Tankbeleg. Das ist keine Null.` };
+      if (!mit.length) return { ...leerImFeld(`${z.wort}: Die Liter sind nicht eingetragen.`, FUEL), grenze: `${fehlt} Die Menge kommt vom Tankbeleg. Das ist keine Null.` };
       if (/^preis/.test(x.f.text)) {
         const p = mit.filter((e) => e.a.beleg && +e.a.beleg.belegBetrag > 0), L = p.reduce((s, e) => s + e.n, 0), g = p.reduce((s, e) => s + +e.a.beleg.belegBetrag, 0);
-        return p.length ? satz(`${z.wort}: im Schnitt ${euro(g / L)} je Liter, aus ${zahlWort(p.length, "Beleg", "Belegen")}.`, [], { ziel: FUEL, grenze: `Aus den Tankbelegen gerechnet. ${fehlt}`.trim() }) : { gemessen: false, kopf: "Preis je Liter: nicht gelesen.", zeilen: [], ziel: FUEL, grenze: "Kein Beleg hat Menge und Betrag. Den Preis an der Tankstelle kennt die App nicht." };
+        return p.length ? satz(`${z.wort}: im Schnitt ${euro(g / L)} je Liter, aus ${zahlWort(p.length, "Beleg", "Belegen")}.`, [], { ziel: FUEL, grenze: `Aus den Tankbelegen gerechnet. ${fehlt}`.trim() }) : { ...leerImFeld(`${z.wort}: Auf keinem Beleg sind Liter und Betrag zusammen eingetragen.`, FUEL), grenze: "Der Preis je Liter kommt aus den Tankbelegen. Den Preis an der Tankstelle kennt die App nicht." };
       }
       return satz(`${z.wort}: ${ohne ? "mindestens " : ""}${zahl(summe, 1)} Liter, aus ${zahlWort(mit.length, "Anfrage", "Anfragen")}.`, [], { ziel: FUEL, grenze: `Aus den Tankbelegen gelesen. ${fehlt}`.trim() });
     },

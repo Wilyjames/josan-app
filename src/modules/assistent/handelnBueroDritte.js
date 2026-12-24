@@ -6,7 +6,7 @@
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
+import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
@@ -155,8 +155,8 @@ export const GESTEN_DRITTE = Object.freeze([
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
-  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },
-  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: ausgabeLesen },
+  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", ausgabeLesen) },
+  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", ausgabeLesen) },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
   { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },

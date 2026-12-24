@@ -76,7 +76,7 @@ describe("demander ce qui manque", () => {
     expect(grund(await karte("Fordere die Ist-Zeiten von Stefan an"))).toContain("Mehrere Personen heißen so: Stefan");
     const n = await karte("Fordere die fehlenden Ist-Zeiten an", { lesen: { ist: async () => null } }); expect(n.blockiert).toBe(true); expect(grund(n)).toContain("nicht gelesen");
     expect(grund(await karte("Fordere die fehlenden Ist-Zeiten der KW 20 an"))).toContain("nicht geladen");
-    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toContain("nicht gelesen");
+    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toBe("Kein Tankbeleg fehlt.");   // N3 : pas chargé, Josan lit lui-même ; la base du banc est vide
   });
   it("déjà demandé aujourd'hui, sans compte : dit, et le retour ne touche pas la demande d'avant", async () => {
     const b = await karte("Fordere die fehlenden Ist-Zeiten an.");
