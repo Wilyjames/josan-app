@@ -63,7 +63,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
   };
 
   return (
-    <div className="jah" data-anker="assistent.heute">
+    <div className={an ? "jah jah-liste-eins" : "jah"} data-anker="assistent.heute">
       <section className="jah-teil" data-anker="assistent.heute.morgen">
         <h4 className="jah-h">{tt("Das Wichtigste für heute")}</h4>
         {an ? <HeuteListe {...liste} liste={eine} /> : !morgen
