@@ -61,7 +61,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js"; import { LUECKE_TEXT, nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // ST-12 (41)
 import { rechteGeladen, rechteAbonnieren, liveRollen, serverSagtNein } from "../../lib/rechteSpeicher.js";
-import { torWache, mitWache } from "../../lib/torwache.js"; import { tt } from "../../i18n.js";
+import { torWache, mitWache } from "../../lib/torwache.js"; import { kostenVollAn } from "./kostenVoll1224.js"; import { tt } from "../../i18n.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { sortiereRentabilitaet, periodenKey } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 · ST-12 (41) : periodenKey, voir fin de fichier
 
@@ -181,7 +181,7 @@ const _lohnkostenRepositoryRoh = {
     // geste ou la fin du chargement — puis relit, et n'écrit que s'il a changé.
     await nachLadefenster();
     const alt = await this.liste();
-    if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
+    if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" }; if (vomServer(p, alt[p])) return { geschrieben: false, grund: "vom Server gerechnet" };
     await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } }, { ohneGeste: true });   // R3.5.4 (EXT-25, Zusatz B) : dépôt d'ouverture — refusé, il ne va pas en file (storage.js sSet)
     // 23.09.2026 (Gate Sweep ⑨) — LE DÉPÔT SE DIT. Cet agrégat franchit la
     // frontière de la paie (Q15) : il met les coûts salariaux d'une période à
@@ -581,4 +581,14 @@ export function lohnkostenFehlenAusSumme(res) {
     defizitaer: zeilen.filter((z) => z && z.defizit).length,
     lohnkostenFehlen: { anzahl: alle.length, baustellen: alle.map((z) => z.baustelle),
       erloes: eur2(alle.reduce((a, z) => a + ct(z.erloes), 0)), kostenOhneLohn: eur2(alle.reduce((a, z) => a + ct(z.kosten), 0)) } } };
+}
+
+// ============================================================
+//  24.12.2026 (COORD, 18:38) — L'ÉCRAN N'ÉCRASE PLUS LA SOMME DU SERVEUR. Le serveur refait chaque semaine, mois, trimestre et année au moins une fois par
+//  jour (20261224009200) ; un écran ouvert depuis hier calculait avec d'anciennes données et déposait par-dessus. Clé `statistik:kosten_voll_1224` : une somme
+//  de moins de 26 heures reste. Plus vieille : le serveur est arrêté, l'écran dépose comme avant. Le jour seul (« 2026-12-24 ») n'est jamais fait par le serveur.
+// ============================================================
+export function vomServer(periode, eintrag, jetzt = Date.now()) {
+  if (!kostenVollAn() || !istTeamModus() || /^\d{4}-\d{2}-\d{2}$/.test(periode)) return false;
+  const t = eintrag && Date.parse(eintrag._ts); return Number.isFinite(t) && jetzt - t < 26 * 3600e3;
 }

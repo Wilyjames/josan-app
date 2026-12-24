@@ -11,7 +11,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl, teileVon } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { useGleicherBestand } from "../../smart/lageBestand1224.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl, teileVon } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -66,7 +66,7 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
   const gelesen = kompass && kompass.gelesen === true, zaehlt = useZaehltNoch();
   const aufgaben = gelesen ? kompass.aufgaben : [];
   const zeilen = zeilenVon(aufgaben, gelesen ? kompass.lohnMinuten : null), nachSorten = sorten ? sortenVon(zeilen) : null, gezeigt = nachSorten ? nachSorten.zeilen : zeilen, zahl = nachSorten ? sortenZahl : (l) => l.length, ohneWen = zahl(gezeigt.filter((a) => a.verantwortlichFehlt)), ohneFrist = zahl(gezeigt.filter((a) => a.fristFehlt));   // S5 (24.12) : le nombre dit des lignes, le même partout
-  const faelle = faelleZahl(aufgaben), teile = nachSorten ? teileVon(gezeigt) : { vorn: gezeigt, weitere: [] };
+  const wieOben = useGleicherBestand(aufgaben.length ? { zeilen: zeilen.length, faelle: faelleZahl(aufgaben) } : null), faelle = wieOben ? wieOben.faelle : 0, teile = nachSorten ? teileVon(gezeigt) : { vorn: gezeigt, weitere: [] };
   const zeile = (a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; };
   const vertagt = gelesen ? kompass.vertagt || [] : [];
   const stumm = gelesen ? kompass.stumm || [] : [];
@@ -76,7 +76,7 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
     <Zp anker="kompass">
       <ZpKarte held ton={rot ? "gefahr" : gelesen && !aufgaben.length && !luecke ? "ok" : undefined} labelledby="zp-kp-t">
         <ZpKopf marke={tt("Zwilling · Entscheidungen")} titel={tt(titel)} id="zp-kp-t" klein
-          zahl={gelesen && !luecke && zaehlt ? { wert: "…", label: tt("Wird gezählt"), anker: "kompass-anzahl" } : gelesen && !luecke ? { wert: String(nachSorten ? nachSorten.sorten : zeilen.length), label: (aufgaben.length ? (nachSorten ? `${tt(nachSorten.sorten === 1 ? "Sorte" : "Sorten")} · ${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}` : zeilenFaelle(zeilen.length, faelle).replace(/^\d+ /, "")) : tt("offene Entscheidungen")) + spaeterFaelle(vertagt), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
+          zahl={gelesen && !luecke && zaehlt ? { wert: "…", label: tt("Wird gezählt"), anker: "kompass-anzahl" } : gelesen && !luecke ? { wert: String(nachSorten ? nachSorten.sorten : wieOben ? wieOben.zeilen : zeilen.length), label: (aufgaben.length ? (nachSorten ? `${tt(nachSorten.sorten === 1 ? "Sorte" : "Sorten")} · ${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}` : zeilenFaelle(wieOben.zeilen, faelle).replace(/^\d+ /, "")) : tt("offene Entscheidungen")) + spaeterFaelle(vertagt), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
         {!gelesen ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(NICHT_GEMESSEN)} anker="kompass-ungelesen" /> : (
           <>
             {ohneWen > 0 || ohneFrist > 0 ? (

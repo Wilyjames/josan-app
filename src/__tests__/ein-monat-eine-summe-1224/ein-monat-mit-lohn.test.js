@@ -71,7 +71,9 @@ it("② der Lohn : der Server rechnet auf den Cent, was der Schirm zählt", asyn
   const srv = (await PAKET.rechnen({ monat: MO, werte, wochen, karte: {}, heute: HEUTE })).perioden[MO];
   const lohnServerCt = Object.entries(srv).filter(([k]) => k !== "_ts").reduce((s, [, v]) => s + v, 0);
   expect(lohnServerCt).toBeGreaterThan(0);
-  expect(ct(E.res.summe.lohn), "Lohn der Rentabilität = Summe des Servers").toBe(lohnServerCt);
+  const anteil = ct(E.res.summe.arbeitgeber);   // Z2 : der Server legt den reinen Lohn ab, die Statistik zählt die Arbeitgeberanteile dazu (gesetzlicher Satz 2026)
+  expect(ct(E.res.summe.lohn) - anteil, "Lohn der Rentabilität ohne Arbeitgeberanteile = Summe des Servers").toBe(lohnServerCt);
+  expect(Math.abs(anteil - lohnServerCt * 0.2115), "21,15 %, je Zeile gerundet").toBeLessThanOrEqual(E.res.zeilen.length);
 });
 
 it("③ eine Summe an sechs Stellen : Sachkosten + Lohn", async () => {

@@ -238,12 +238,13 @@ export function beifahrerPlan(e = {}) {
   for (const l of wocheLuecken(week)) {
     if (!offen(l.d)) continue;
     const da = jeKasten.get(l.bi);
-    if (da) { da.tage.push(l.d); continue; }
-    jeKasten.set(l.bi, { bi: l.bi, d: l.d, tage: [l.d], codes: [...new Set(l.luecken.map((u) => u.code))] });
+    const codes = [...new Set(l.luecken.map((u) => u.code))];   // 24.12. : ce qui manque se lit jour par jour, pas au premier jour seulement
+    if (da) { da.tage.push(l.d); da.jeTag[l.d] = codes; da.codes = [...new Set([...da.codes, ...codes])]; continue; }
+    jeKasten.set(l.bi, { bi: l.bi, d: l.d, tage: [l.d], codes, jeTag: { [l.d]: codes } });
   }
   for (const k of jeKasten.values()) {
     saetze.push(satz({ regel: PLAN_REGEL.UNVOLLSTAENDIG, text: PLAN_TEXT.unvollstaendig, week, bi: k.bi, d: k.d,
-      anzahl: k.tage.length, extra: { tage: k.tage, fehlt: k.codes } }));
+      anzahl: k.tage.length, extra: { tage: k.tage, fehlt: k.codes, fehltJeTag: k.jeTag } }));
   }
 
   // ⑤ Le lit, depuis la liste que la file lit déjà (la distance y est jugée).

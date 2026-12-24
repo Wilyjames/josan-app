@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { lueckenJeWort, lueckenSatz } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, erledigteMarken, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js"; import { wochenVorleser } from "../lib/wochenNachlesen1223.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
@@ -6648,7 +6648,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
   }).filter(Boolean);
   const zeilen=linien.flatMap(L=>L.spuren);
   const totalMatch=zeilen.reduce((s,z)=>s+z.treffer,0);
-  const unvollstaendig=(week.blocks||[]).reduce((n,b)=>{if(!b)return n;for(const d of span(b))if(schichtLuecken(b,d).length)n++;return n;},0);
+  const unvollstaendig=(week.blocks||[]).reduce((n,b)=>{if(!b)return n;for(const d of span(b))if(schichtLuecken(b,d).length)n++;return n;},0),wasFehlt=unvollstaendig?lueckenJeWort(week,span):[];
   const springe=()=>{try{const alle=[...document.querySelectorAll(".wm-zeilen .wm-unvollstaendig")];
     if(!alle.length)return;const i=sprung%alle.length;
     alle[i].scrollIntoView({block:"center",inline:"center",behavior:"instant"});alle[i].focus({preventScroll:true});
@@ -6749,8 +6749,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
       </span><span className="wm-ansicht no-print" role="group" aria-label={tt("Ansicht am Telefon")} data-anker="wochenplan.ansicht">{[["tag","Tag"],["woche","Woche"]].map(([k,l])=>(<button key={k} type="button" className={"pa2-chip"+(ansicht===k?" pa2-chip-an":"")} aria-pressed={ansicht===k} onClick={()=>setAnsicht(k)}>{tt(l)}</button>))}</span>
       {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
         <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
-          title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
-          onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
+          title={(nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen"))+" — "+lueckenSatz(wasFehlt,tt)}
+          onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}: {lueckenSatz(wasFehlt,tt,2)}</button>
         <button type="button" className="wm-luecken-sprung" title={tt("Zur nächsten unvollständigen Schicht")} onClick={springe}>{tt("Nächste")} ↓</button>
       </span>}
       {/* Wortlaut 402 : « vite remonter ou descendre bis unten sans trop

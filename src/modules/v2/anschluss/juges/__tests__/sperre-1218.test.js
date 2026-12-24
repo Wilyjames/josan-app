@@ -74,8 +74,8 @@ describe("① par réglage : MA-05 écarté ⇔ gesperrt dans l'app", () => {
       if (!soll) {
         expect(w.zustand === "nicht_moeglich").toBe(false);
         const deckt = f.abdeckung && pruefungDeckt(s.maDokumente, s.dokumentTypen, "100", DONNERSTAG);   // la Prüfung vaut le titre (clé AN)
-        if (f.titel === "abgelaufen" && !deckt) expect(w.gruende.join(" ")).toMatch(/Nachweis für 100 abgelaufen – laut App nicht gesperrt/);
-        if (f.titel === "fehlt" && !f.abdeckung) expect(w.gruende.join(" ")).toMatch(/kein Nachweis für 100 erfasst – laut App nicht gesperrt/);
+        if (f.titel === "abgelaufen" && !deckt) expect(w.gruende.join(" ")).toMatch(/Nachweis für 100 abgelaufen, nicht gesperrt/);
+        if (f.titel === "fehlt" && !f.abdeckung) expect(w.gruende.join(" ")).toMatch(/kein Nachweis für 100 erfasst, nicht gesperrt/);
       }
     }
     expect(fehler.slice(0, 5)).toEqual([]);

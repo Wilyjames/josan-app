@@ -34,9 +34,9 @@ const JETZT = "2026-12-15T07:14:00.000Z";   // 08:14 à Berlin (le monde fixe)
 const BILDER = process.env.HF_ZAHLEN_BILDER || "";
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf)}";
 const GOLD = Object.freeze({
-  lage: "Zeitraum 14.12.2026 · Basis 32 Std. beauftragt · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
-  kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
-  reste: "· Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
+  lage: "Zeitraum 14.12.2026 · Basis 32 Std. aus beendeten Schichten · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
+  kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. aus beendeten Schichten · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
+  reste: "· Basis 224 Std. aus beendeten Schichten · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
   kraftA: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Fahrten ohne Beträge · 70 km · 7 l",
   kraftB: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Fahrten ohne Beträge · 170 km · 15 l",
   katalog: "765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll)",
