@@ -117,7 +117,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
+      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };
