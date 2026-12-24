@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-3 · 24.12.2026 — UNE LECTURE EN PANNE SE REDEMANDE UNE FOIS PAR SOURCE, AVEC UNE ATTENTE QUI GRANDIT (2, 5, 15, 30 s).
+//  MA-3 · 24.12.2026 — UNE LECTURE EN PANNE SE REDEMANDE UNE FOIS PAR SOURCE, AVEC UNE ATTENTE QUI GRANDIT (2, 4, 8, 10 s).
 //  Clé `netz:lese_bremse_1224` (AUS). Fiche : docs/schalter/netz-lese-bremse-1224.md.
 //
 //  Mesuré au banc (scripts/ma-sachen-1223/panne-bremse.js, Mitarbeiter, 360, app rouverte, plan en panne) : environ 400 demandes en 45 s,
@@ -17,6 +17,7 @@
 //  pendant que la saisie gardée essayait de partir. Pendant RUECK_MS, les écritures passent tout de suite ; les lectures font la queue,
 //  dans l'ordre, SCHUB par TAKT_MS, une seule tant qu'une écriture est en route, après un court repos au hasard (tous les téléphones
 //  du même train ne demandent pas ensemble). Ce que la personne ouvre du doigt passe devant.
+//  Une source tombée qui répond de nouveau : la même queue, SCHUB_QUELLE par TAKT_MS.
 //  Jamais freinés : une écriture, une porte inconnue, un refus (401, 403, 404 : le serveur a répondu), le téléphone sans réseau.
 //  Ce fichier n'importe rien (cycle : backendFlag.js le lit). L'interrupteur est POSÉ par data/backendFlag.js, la règle de nom des
 //  portes de lecture (lib/frische.js#istLeseRpc) par src/supabase.js.
@@ -24,10 +25,10 @@
 // ============================================================
 
 export const LESE_BREMSE_SCHALTER = "netz:lese_bremse_1224";
-export const STUFEN_MS = Object.freeze([2000, 5000, 15000, 30000]);
+export const STUFEN_MS = Object.freeze([2000, 4000, 8000, 10000]), STREUUNG = 0.2;   // jusqu'à un cinquième plus tôt, au hasard : tous les téléphones ne redemandent pas à la même seconde
 export const GESTE_MS = 1500, GESTE_PAUSE_MS = 2000;
 
-export const RUECK_MS = 15000, SCHUB = 2, TAKT_MS = 200, RUECK_RUHE_MS = Object.freeze([300, 700]);   // repos : 300 ms, plus 0 à 700 au hasard
+export const RUECK_MS = 15000, SCHUB = 2, SCHUB_QUELLE = 8, TAKT_MS = 200, RUECK_RUHE_MS = Object.freeze([300, 700]);   // repos : 300 ms, plus 0 à 700 au hasard
 
 let schalterLesen = () => false;
 export function leseBremseSchalterSetzen(f) { schalterLesen = typeof f === "function" ? f : () => false; }
@@ -78,13 +79,16 @@ export function aufLeseWiederDa(f) { HOERER.add(f); return () => HOERER.delete(f
 function horchen() {
   if (horcht || typeof window === "undefined" || typeof window.addEventListener !== "function") return; horcht = true;
   window.addEventListener("click", () => { geste = Date.now(); }, { capture: true, passive: true });
-  const weiter = () => { if (!offline() && !versteckt()) for (const t of [...TORE.values()]) if (t.ruht) { t.ruht = false; planen(t, 0); } };
+  // réseau revenu, ou app revenue au premier plan : un essai tout de suite (dans la demi-seconde, au hasard), sans attendre la fin de l'attente
+  const weiter = () => { if (!offline() && !versteckt()) for (const t of [...TORE.values()]) if (!t.laeuft && (t.ruht || Date.now() - t.seit >= GESTE_PAUSE_MS)) { t.ruht = false; planen(t, Math.floor(Math.random() * 500)); } };
   window.addEventListener("online", () => { rueckkehr(); weiter(); });
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", weiter);
 }
-const RUECK = { bis: 0, reihe: [], uhr: null, schreibt: 0 };
-function rueckkehr() { if (!leseBremseAn()) return; RUECK.bis = Date.now() + RUECK_MS; if (!RUECK.uhr) takten(RUECK_RUHE_MS[0] + Math.floor(Math.random() * RUECK_RUHE_MS[1])); }
-function takten(ms) { RUECK.uhr = setTimeout(() => { RUECK.uhr = null; const n = RUECK.schreibt > 0 ? 1 : SCHUB; for (const los of RUECK.reihe.splice(0, n)) los(); if (RUECK.reihe.length || Date.now() < RUECK.bis) takten(TAKT_MS); }, ms); }
+const RUECK = { schub: SCHUB, bis: 0, reihe: [], uhr: null, schreibt: 0 };
+function rueckkehr() { if (!leseBremseAn()) return; RUECK.schub = SCHUB; RUECK.bis = Date.now() + RUECK_MS; if (!RUECK.uhr) takten(RUECK_RUHE_MS[0] + Math.floor(Math.random() * RUECK_RUHE_MS[1])); }
+/** Une source en panne répond de nouveau : tout ce qui manquait se relit, la semaine à l'écran d'abord, par groupes plus larges (le réseau, lui, était là). */
+function quelleZurueck() { if (RUECK.uhr) return; RUECK.schub = SCHUB_QUELLE; RUECK.bis = Date.now() + RUECK_MS; takten(0); }
+function takten(ms) { RUECK.uhr = setTimeout(() => { RUECK.uhr = null; const n = RUECK.schreibt > 0 ? 1 : RUECK.schub; for (const los of RUECK.reihe.splice(0, n)) los(); if (RUECK.reihe.length || Date.now() < RUECK.bis) takten(TAKT_MS); }, ms); }
 /** Une lecture pendant le retour du réseau : elle prend place dans la queue. Un lecteur qui abandonne libère la sienne. */
 const anstellen = (signal) => new Promise((ja, nein) => {
   const los = () => { if (signal) signal.removeEventListener("abort", ab); ja(); };
@@ -123,12 +127,12 @@ function abgelehnt(t) {
 }
 function fallen(t, kaputt, ab, essai = true) {
   t.tot = kaputt;
-  if (ab >= t.seit) { t.n += 1; t.seit = Date.now(); t.bis = t.seit + STUFEN_MS[Math.min(t.n, STUFEN_MS.length) - 1]; planen(t); }   // partie avant la dernière chute : la même panne, pas une de plus
+  if (ab >= t.seit) { t.n += 1; t.seit = Date.now(); t.bis = t.seit + Math.round(STUFEN_MS[Math.min(t.n, STUFEN_MS.length) - 1] * (1 - STREUUNG * Math.random())); planen(t); }   // partie avant la dernière chute : la même panne, pas une de plus
   if (essai) ende(t, false);   // une demande d'avant la fermeture qui tombe ne renvoie pas ceux qui attendent l'essai
 }
 function weg(k) { const t = TORE.get(k); if (!t) return; clearTimeout(t.uhr); TORE.delete(k); ende(t, true); }
 function offenMachen(t, q) {
-  const zu = TORE.has("q:" + q.name); FALSCH.delete(q.name);
+  const zu = TORE.has("q:" + q.name); if (zu) quelleZurueck(); FALSCH.delete(q.name);
   if (zu) { for (const [k, x] of [...TORE]) if (x.q.name === q.name) weg(k); } else for (const [k, x] of [...TORE]) if (x === t) weg(k);
   if (q.fam) for (const x of TORE.values()) if (x.q.fam === q.fam && !x.laeuft) { x.n = 1; planen(x, 0); }   // une porte de la famille répond : les autres essaient tout de suite, et leurs lecteurs attendent ce résultat
   for (const f of [...HOERER]) { try { f(q); } catch { /* un abonné ne casse pas la lecture */ } }
@@ -193,7 +197,7 @@ export function leseBremse(f) {
     if (finger && !t.laeuft) probe(t);
     if (!t.laeuft && t.n > 1) return abgelehnt(t);
     if (!t.laeuft && t.ruht) planen(t, 0);
-    return warten(t, o && o.signal).then((ok) => (ok === "source" ? lesen(u, o) : ok ? f(u, o) : abgelehnt(t)));
+    return warten(t, o && o.signal).then((ok) => (ok === "source" ? lesen(u, o) : ok ? (RUECK.uhr && Date.now() - geste >= GESTE_MS ? anstellen(o && o.signal).then(() => f(u, o)) : f(u, o)) : abgelehnt(t)));   // ceux qui attendaient l'essai prennent la queue comme les autres
   };
   return lesen;
 }

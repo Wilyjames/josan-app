@@ -102,6 +102,17 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   );
 }
 
+/** « Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. » avec le compte et la porte. */
+function Anderswo({ zahl, unterwegs, onLage }) {
+  return (
+    <p className="jd-leer jd-anderswo" data-anker="josan-anderswo">
+      <span>{tt(unterwegs || nichtAllesGeladen() ? "Hier ist gerade nicht alles geladen; in deiner Lage wartet etwas." : "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
+      <span className="sm-chip" data-anker="josan-anderswo-zahl">{zahl}</span>
+      <button type="button" className="jd-g jd-g-tun" onClick={onLage}>{tt("Lage öffnen")}</button>
+    </p>
+  );
+}
+
 /**
  * @param {object}   p
  * @param {object}   p.beifahrer  ce que `beifahrerFuer` a rendu
@@ -134,14 +145,17 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
     const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)).filter((n) => !text.includes(n)) : [];
+    const woanders = !!(s0 && s0.anderswo && onLage);   // 24.12 (ordre du Chef « tu me les remets ») : rien ici, mais quelque chose dans la Lage → le titre, la phrase et « Lage öffnen » du 22.12. sont de nouveau visibles, sans clic
     return (
       <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+        {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div> : null}
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
-          <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
+          {woanders ? null : <JosanMarke />}<span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{(s0.kurz || arten.slice(0, 1)).join(" · ")}</span> : null}
           {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
           <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
         </button>
+        {woanders ? <Anderswo zahl={b.anderswo} unterwegs={unterwegs} onLage={onLage} /> : null}
       </section>
     );
   }
@@ -172,11 +186,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         </ul>
         : null}
       {b.grund === BEIFAHRER_GRUND.ANDERSWO && onLage
-        ? <p className="jd-leer jd-anderswo" data-anker="josan-anderswo">
-          <span>{tt(unterwegs || nichtAllesGeladen() ? "Hier ist gerade nicht alles geladen; in deiner Lage wartet etwas." : "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
-          <span className="sm-chip" data-anker="josan-anderswo-zahl">{b.anderswo}</span>
-          <button type="button" className="jd-g jd-g-tun" onClick={onLage}>{tt("Lage öffnen")}</button>
-        </p>
+        ? <Anderswo zahl={b.anderswo} unterwegs={unterwegs} onLage={onLage} />
         : null}
     </section>
   );

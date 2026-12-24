@@ -403,12 +403,12 @@ export default function PlanungsPanel({
         <div className="pa2-satz" data-anker="planung.satz">
           <input className="pa2-satz-feld" data-anker="planung.satz-feld" type="text" value={satz}
             aria-label={tt("In einem Satz planen")}
-            placeholder={tt(smart ? "Schreib, was du planen willst" : "Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
+            placeholder={tt("Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
             onChange={(e) => { setSatz(e.target.value); setGelesen(null); setBefehl(null); setPostWeg(true); }}
             onKeyDown={(e) => { if (e.key === "Enter" && satz.trim()) satzLesen(); }} />
           <button type="button" className="pa2-btn" data-anker="planung.satz-lesen" disabled={!satz.trim() || !week}
             title={!week ? tt("Der Plan ist noch nicht gelesen.") : !satz.trim() ? tt("Zuerst einen Satz schreiben.") : ""}
-            onClick={() => satzLesen()}>{tt(smart ? "Los" : "Entwurf zeigen")}</button>
+            onClick={() => satzLesen()}>{tt("Entwurf zeigen")}</button>
           {satzR && !satzR.erkannt
             ? <p className="pa2-leer pa2-satz-antwort" data-anker="planung.satz-antwort">{smart ? tt("Das habe ich nicht verstanden. Unten stehen Beispiele.") : tt("Das ist kein Planungssatz. Er beginnt mit „Plane“, dann Baustelle, Tag, Uhrzeit und Funktionen.")}</p> : null}
           {befehlDa ? <SatzAntwort key={befehlDa.nr} befehl={befehlDa.b} satz={befehlDa.satz} week={week} ctxFuer={ctxFuer} gewichte={gewichte} stammdaten={stammdaten} matrix={matrix} vorschlag={r} strategie={ein ? ein.strategie : null}
@@ -568,7 +568,7 @@ export default function PlanungsPanel({
                   {!punkteJetzt.length ? <p className="pa2-stumm">{tt("Ab heute ist in dieser Woche nichts offen.")}</p> : null}
                   {g.tage.map(tagGruppe)}
                   {alt ? (
-                    <details className="pa2-vorbei" data-anker="planung.zutun-vorbei">
+                    <details open className="pa2-vorbei" data-anker="planung.zutun-vorbei">
                       <summary>{tt("Schon vorbei")} <span className="pa2-zahl">{alt.anzahl}</span></summary>
                       {alt.tage.map(tagGruppe)}
                     </details>
