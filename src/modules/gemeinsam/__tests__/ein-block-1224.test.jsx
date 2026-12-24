@@ -1,12 +1,13 @@
 // seite:ein_block_1224 : tout le bas de page sous une ligne. DONNÉES INVENTÉES.
 import { renderToStaticMarkup } from "react-dom/server";
 import BandImBlock from "../../zwillingRegler/premium/BandImBlock.jsx";
+import { BandFaelle } from "../../zwillingRegler/premium/BandFaelle.jsx";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "playwright";
-import { einBlockFuer, istGedeckt, kopfZeile, luecken, wartetFolge, zahlWartet } from "../einBlock.js";
+import { einBlockFuer, istGedeckt, kopfZeile, luecken, vertagtBis, wartetFolge, zahlWartet } from "../einBlock.js";
 
 const KARTE = { art: "karte", id: "ln.lage-zuerst", zahl: 2, satz: "4 fehlen", zuerst: "Testdorf: 2 Leistungsnachweise fehlen", deckt: { ln_fehlt: { n: 4, sids: ["s-1", "s-2"] } } };
 const fall = (x) => ({ id: `${x.regel}:${x.sid || "gesamt"}`, schwere: "orange", text: "Text", n: 1, ...x });
@@ -71,6 +72,20 @@ describe("Was die Zeile sagt", () => {
   });
 });
 
+describe("R38 : « Später » sagt, dass es getan ist, und lässt « Dossier öffnen » stehen", () => {
+  const jetzt = Date.parse("2026-12-24T09:00:00Z"), a = (x) => ({ id: "LN:1", art: "vertagt", bis: "2026-12-25T05:00:00.000Z", ...x });
+  it("nur ein geschriebener, laufender Aufschub zählt", () => {
+    expect(vertagtBis([a()], ["ln:1"], jetzt)).toBe("2026-12-25T05:00:00.000Z");
+    expect(vertagtBis([a({ bis: "2026-12-24T05:00:00.000Z" })], ["ln:1"], jetzt)).toBe(null);
+    expect(vertagtBis([a({ art: "abgelehnt" })], ["ln:1"], jetzt)).toBe(null);
+    expect(vertagtBis([a()], ["ln:2"], jetzt)).toBe(null); expect(vertagtBis(null, ["ln:1"], jetzt)).toBe(null);
+  });
+  it("am Fall der Bande : kein zweites « Später », das Datum, das Dossier", () => {
+    const h = renderToStaticMarkup(<BandFaelle s={{ schutz: "", faelle: [] }} faelle={[{ id: "ln:1", regel: "x", text: "Etwas fehlt", schwere: "orange" }]} view="ln" drole="lnb" gesten={() => ({ bis: "25.12.2026", dossier: () => {} })} />);
+    expect(h).toContain("Vertagt bis 25.12.2026"); expect(h).toContain("Dossier öffnen"); expect(h).not.toContain("Später");
+  });
+});
+
 describe("Auf der Seite (Chromium)", () => {
   const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../.."), SEITE = "/src/modules/gemeinsam/__tests__/browser/ein-block.html";
   let server, browser, basis;
@@ -100,7 +115,11 @@ describe("Auf der Seite (Chromium)", () => {
   }, 240000);
   it("ein Satz von Josan, den niemand sonst sagt, steht im Block, zählt, und lässt sich auf später legen", async () => {
     const p = await seite("an=1&josan=1"); expect((await lesen(p)).block.kopf).toBe("Hier wartet: 3 Zeilen · 3 FälleZuerst: Etwas fehlt");
-    await p.click('[data-anker="seite.ein-block"] summary'); await p.click('[data-anker="josan-spaeter"]'); expect(await p.evaluate(() => window.spaeter)).toBe(1); await p.close();
+    await p.click('[data-anker="seite.ein-block"] summary'); await p.click('[data-anker="josan-spaeter"]'); expect(await p.evaluate(() => window.spaeter)).toBe(1);
+    expect(await p.textContent('[data-anker="josan-vertagt"]')).toBe("Etwas fehlt · Vertagt bis 25.12.2099 Dossier öffnen"); expect((await lesen(p)).block.kopf).toBe("Hier wartet: 2 Zeilen · 2 FälleZuerst: Testdorf fehlt");
+    await p.click('[data-anker="josan-vertagt"] button'); expect(await p.evaluate(() => window.dossier)).toBe("a:1"); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(390); await p.close();
+    const q = await seite("an=1&josan=1&stumm=1"); await q.click('[data-anker="seite.ein-block"] summary'); await q.click('[data-anker="josan-spaeter"]');   // nichts geschrieben : nichts behauptet
+    expect(await q.$('[data-anker="josan-vertagt"]')).toBe(null); expect(await q.isVisible('[data-anker="josan-spaeter"]')).toBe(true); await q.close();
   }, 240000);
   it("was css:info_unten_1223 nur nach unten schob, kommt hinein : eine Zeile je Karte, feste Reihenfolge ; ein Link öffnet Block und Zeile ; ohne den Schlüssel bleibt sie stehen", async () => {
     const wo = (p) => p.evaluate(() => ({ drin: [...document.querySelectorAll(".eb .eb-mehr > summary")].map((x) => x.textContent), offen: [...document.querySelectorAll(".eb-mehr[open]")].length, block: !!document.querySelector(".eb")?.open, da: document.querySelectorAll('[data-testid="erste"]').length }));

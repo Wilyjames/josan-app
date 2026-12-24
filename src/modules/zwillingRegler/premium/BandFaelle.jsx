@@ -27,7 +27,7 @@ export function ZpWarum({ e, schutz }) {
 }
 
 /** « Später » et « Dossier öffnen » de Josan sur la ligne du même cas (seite:ein_block_1224). */
-const BandGesten = ({ g }) => (g ? <>{g.spaeter ? <ZpAktion art="leise" data-anker="josan-spaeter" onClick={g.spaeter}>{tt("Später")}</ZpAktion> : null}{g.dossier ? <ZpAktion art="leise" data-anker="josan-dossier" onClick={g.dossier}>{tt("Dossier öffnen")}</ZpAktion> : null}</> : null);
+const BandGesten = ({ g }) => (g ? <>{g.bis ? <small className="zp-zeile-meta" role="status" data-anker="josan-vertagt">{tt("Vertagt bis")} {g.bis}</small> : null}{g.spaeter ? <ZpAktion art="leise" data-anker="josan-spaeter" onClick={g.spaeter}>{tt("Später")}</ZpAktion> : null}{g.dossier ? <ZpAktion art="leise" data-anker="josan-dossier" onClick={g.dossier}>{tt("Dossier öffnen")}</ZpAktion> : null}</> : null);
 
 /** Ce que le cas touche, quand aucune Baustelle ne le nomme : l'article, le projet (seite:ein_block_1224). */
 const objektNamen = (e) => { const l = (Array.isArray(e.objekte) ? e.objekte : []).map((o) => (typeof o === "string" ? o.trim() : "")).filter(Boolean); return l.length > 2 ? `${l.slice(0, 2).join(", ")} +${l.length - 2}` : l.join(", "); };

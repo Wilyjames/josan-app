@@ -24,6 +24,12 @@ const gestenJetzt = { von: null };
 export function gestenSetzen(ids, von) { gestenJetzt.von = von; if (gesten.ids !== ids) { gesten = { ids, von: (f) => (gestenJetzt.von ? gestenJetzt.von(f) : null) }; sagen(); } }
 export const useJosanGesten = () => useSyncExternalStore(abo, () => gesten, () => gesten);
 
+/** R38 (24.12.) : jusqu'à quand « Später » a rangé l'un de ces cas (l'instant écrit), ou null. Un cas dont le fait a changé revient dans les phrases de Josan : là, « Später » est de nouveau offert. */
+export function vertagtBis(liste, ids, jetzt = Date.now()) {
+  const da = new Set(ids.map((x) => String(x).toLowerCase())), t = (x) => Date.parse(x.bis);
+  return (Array.isArray(liste) ? liste : []).filter((x) => x && x.art === "vertagt" && da.has(String(x.id).toLowerCase()) && t(x) > jetzt).sort((a, b) => t(b) - t(a)).map((x) => x.bis)[0] || null;
+}
+
 /** S'inscrit sous `id` avec ce que la ligne fermée doit savoir ; rend le nœud où se dessiner, ou null (pas de bloc, rien à dire). `meta` : données simples seulement. */
 export function useBlockTeil(id, meta) {
   const an = useBlockAktiv() && !!meta, [el] = useState(() => (typeof document === "undefined" ? null : document.createElement("div"))), roh = an ? JSON.stringify(meta) : "";
