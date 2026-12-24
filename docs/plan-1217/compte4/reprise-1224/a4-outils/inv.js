@@ -1,0 +1,11 @@
+const warte=(n)=>new Promise(r=>setTimeout(r,n)); if(S.x){await S.x.zu(); delete S.x;}
+const s=await neu("x",ROLLE,BREITE), p=s.page; const aus={};
+const lies=async(n)=>{ aus[n]=await p.evaluate(()=>{ const sicht=(e)=>e.offsetParent&&e.getClientRects().length; const w=document.querySelector(".content")||document.body; const r=[]; 
+ for(const e of w.querySelectorAll("h1,h2,h3,h4,.sec-t,.kf-h,summary,button,[role=tab],th,label,legend,input,a")){ if(!sicht(e))continue; const t=(e.innerText||e.placeholder||e.getAttribute("aria-label")||"").replace(/\s+/g," ").trim().slice(0,90); if(t)r.push(e.tagName[0]+":"+t);} return {l:r,h:document.documentElement.scrollHeight,t:w.innerText}; }); await p.screenshot({path:`/tmp/claude-0/s/394410623593/scratchpad/jagd/inv/${TAG}-${n.replace(/\W+/g,"_")}.png`,fullPage:true}).catch(()=>{}); };
+const klick=async(re)=>p.evaluate((q)=>{const r=new RegExp(q);const b=[...document.querySelectorAll("button,[role=tab]")].filter(e=>e.offsetParent&&r.test(e.innerText.replace(/\s+/g," ").trim()))[0]; if(b)b.click(); return !!b;},re);
+await s.geh("/fuel"); await warte(3500);
+for (const [g,unter] of [["Anfragen & Ausgabe",["Postfach","Ausgabe","Rückgabe","Anfragen"]],["Belege & Geld",["Belege & Konten","Zuordnung","Rückzahlungen","Lexoffice"]],["Verbrauch & Bericht",null],["Einstellungen",null],["Auswertung",null]]) {
+ if(!await klick("^\\W*"+g)){aus[g]={l:["FEHLT"],t:""};continue;} await warte(2200); await lies(g);
+ const tabs=unter||await p.evaluate(()=>[...document.querySelectorAll('.content [role=tab]')].filter(e=>e.offsetParent).map(e=>e.innerText.replace(/[^\wäöüÄÖÜß& ]/g,"").replace(/\d+$/,"").trim()));
+ for(const u of tabs){ if(!u)continue; if(!await p.evaluate((u)=>{const b=[...document.querySelectorAll('.content [role=tab],.content .seg button,.content button')].filter(e=>e.offsetParent&&e.innerText.replace(/[^\wäöüÄÖÜß& ]/g,"").replace(/\d+$/,"").trim()===u)[0]; if(b)b.click(); return !!b;},u)){aus[g+"/"+u]={l:["FEHLT"],t:""};continue;} await warte(2200); await lies(g+"/"+u); } }
+(await import("node:fs")).writeFileSync(`/tmp/claude-0/s/394410623593/scratchpad/jagd/inv/${TAG}.json`,JSON.stringify(aus)); log(TAG,Object.entries(aus).map(([k,v])=>k+":"+v.l.length+"/"+(v.h||0)).join(" · "));

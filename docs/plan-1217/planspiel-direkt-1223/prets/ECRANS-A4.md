@@ -8,7 +8,10 @@
 | Kraftstoff, Belege & Konten, Prüfung | un seul Beleg : « ✂ Zuschneiden » à côté | un Beleg à Teile n'avait pas ✂, le premier lien ne débloquait pas « Prüfen » | `kraftstoff:mehrere_belege_1201` donne des Teile à chaque Beleg | cf9c9ac91d8 (dans h120) |
 | Kraftstoff, Lexoffice, « Vor dem Senden prüfen » | bouton d'envoi sous le bord (déjà le 22.12.) | à 1993 pour un écran de 844 ; un refus se lisait quelques secondes | la feuille est longue, le bouton était à sa fin | 382e91921ca |
 | Kraftstoff, bande rouge « Tankbelege FEHLEN » | nommait les personnes | seulement le nombre | `ressourcen:info_1223` | bb42b4ee4ec |
-| Fuhrpark, Liste, Zuordnung, TÜV & Wartung | les Fahrer à décider et « Vorschlag übernehmen » en haut (463) | en bas (1589, 3941, 1505 ; au téléphone 2071, 4700, 2176) | `css:neu_unten_1221` | 716ce5e535b (270 ; téléphone 408) |
+| Fuhrpark, Liste, Zuordnung, TÜV & Wartung | **ligne corrigée** : avec les clés du 22.12., la carte était SOUS la liste | en haut depuis 716ce5e535b (erreur de A4) | — | ceea9d6525e (Z3) la remet en bas |
+| Kraftstoff, Belege & Konten, téléphone | 65 987 px, aussi long | trois listes dans leur boîte, 5 081 px | — | 70caf9f0db4 |
+| Kraftstoff, feuilles de Beleg | bouton final sous le bord | pied toujours visible | — | bc243b80ac3 |
+| Kraftstoff, Auswertung, téléphone | « Auto · Kraftstoff » ouvert | replié | — | 15d4559fd90 |
 
 ## Comparé, rien à remettre
 - Kraftstoff, tous les onglets : mêmes boutons, mêmes champs. « Belege & Konten » avec 144 Belege : même longueur et même place qu'au 22.12. (65 835 contre 65 987 à 1440).

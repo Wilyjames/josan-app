@@ -1,0 +1,10 @@
+const b=await bank.browser.newPage({viewport:{width:480,height:1100}}); await b.setContent(`<body style="font:22px monospace;padding:30px;background:#fff"><h2>ERFUNDENE TANKSTELLE</h2><p>23.12.2026</p><h1>SUMME EUR 62,40</h1><p style="margin-top:300px">Danke</p></body>`);
+const jpg="data:image/jpeg;base64,"+(await b.screenshot({type:"jpeg",quality:80})).toString("base64"); await b.close();
+let o=await kv("state:fuelreq"); while(typeof o==="string")o=JSON.parse(o); const A=o.anfragen.find(a=>a.id==="pa-kf-4"),T=o.transaktionen.find(t=>t.id==="pa-kt-4"),B=o.belege.find(t=>t.id==="pa-kb-4");
+const alt="2026-12-05T08:00:00Z"; const da=o.belege.some(b=>b.id==='w-b-0'); for(let i=0;!da&&i<ANZ;i++){ const id="w-"+i, st=i<15?"geprueft":"eingereicht"; await sql(`insert into public.app_state(key,value) values ($1,$2::jsonb) on conflict(key) do nothing`,["file:"+id,JSON.stringify({name:id+".jpg",type:"image/jpeg",data:jpg})]);
+ o.anfragen.push({...A,id:"w-a-"+i,status:i<15?"abgeschlossen":"beleg_erhalten"}); o.transaktionen.push({...T,id:"w-t-"+i,anfrageId:"w-a-"+i,betrag:60});
+ o.belege.push({...B,id:"w-b-"+i,transaktionId:"w-t-"+i,dateiId:id,dateien:[id],belegBetrag:62.4,ocrBetrag:62.4,status:st,createdAt:alt,...(i<15?{betragGeprueft:62.4,geprueftAm:alt}:{}),teile:[{id:"w-b-"+i+"-0",dateien:[id],dateienSha256:[],betrag:62.4,ocrBetrag:62.4,ocrTickets:[],ocrNichtGelesen:[],status:st,createdAt:alt,...(i<15?{betragGeprueft:62.4,geprueftAm:alt}:{})}]}); }
+await sql(`update public.app_state set value=$1 where key='state:fuelreq'`,[JSON.stringify(o)]);
+for(let i=0;i<Math.min(15,ANZ);i++) await sql(`insert into public.kraftstoff_lexoffice_belege (beleg_id,teil_id,voucher_nummer,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids) values ($1,$2::text,public.kraftstoff_lexoffice_nummer($2::text,10),62.4,62.4,'2026-12-05',$3) on conflict do nothing`,["w-b-"+i,"w-b-"+i+"-0",["w-"+i]]);
+await sql(`update public.kraftstoff_lexoffice_belege set abgleich_am=now()+interval '1 minute' where beleg_id like 'w-b-%'`);
+log(JSON.stringify(await sql(`select status,count(*) from public.kraftstoff_lexoffice_belege group by 1`)));

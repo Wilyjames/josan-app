@@ -51,3 +51,7 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 
 ## J'attends
 - S5 et Z0 : le Zahlen-Cockpit. COORD2 : la pose.
+
+## Arrivé après l'arrêt, PAS FAIT (à faire avant les essais)
+1. **Z2 : joindre 2caac60674431506c688d926dc5a2acc8e349467** (`c4/z2-finanzen-karte-1224`). La tête contient e0b382da779, qui descend la carte Zwilling de Finanzen ; COORD4 a tranché : elle reste EN HAUT, comme le 22.12. Sans ce commit, la tête va contre cette décision.
+2. **COORD4 : les clés « avant » du 22.12. étaient mal lues** (509 clés ; « autre » pris pour éteint, 384 valent « ein »). Toutes mes hauteurs et comparaisons « 22.12. » de cette page viennent de l'ancienne liste : elles sont à refaire avec `docs/plan-1217/controle/CLES-AVANT-1222-CORRIGE.tsv`. Ensuite, corriger `listenBox1224.js` si une liste avait déjà sa boîte au bureau le 22.12.
