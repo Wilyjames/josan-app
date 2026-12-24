@@ -134,3 +134,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007900 | auftraege_lesen_einmal_1224 (`zwilling_auftraege_lesen` : le droit de décider jugé une fois par geste, même réponse) | SRV2 |
 
 **Prochain libre : 20261224008000**
+
+| 20261224008000 | verlauf_direkt_schnell_1224 (`verlauf_direkt_verdeckt` : les lignes sans montant ni personne répondent tout de suite ; même réponse) | Z1 |
+
+**Prochain libre : 20261224008100**
