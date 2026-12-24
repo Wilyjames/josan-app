@@ -257,4 +257,10 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Z2 24.12, relu ligne par ligne : les imports et les conditions des deux côtés (stand, morgenKarte, krankT.darunter), rien d'autre
+  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Z2 24.12, relu ligne par ligne : les imports des deux côtés ; MaHeute sans ligne neuve
+  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés ; MaHeute sans ligne neuve
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
 ]);
