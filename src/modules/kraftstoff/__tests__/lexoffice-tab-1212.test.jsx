@@ -140,9 +140,6 @@ const PAARE = {
     ["kennzahl={{ wert: lt.gelesen === false ? \"—\" : offen", "kennzahl={{ wert: offen"],
     ["zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}", "zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}"],
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
-    // A4 23.12 (COORD4) : sous ressourcen:info_1223 la bande « Tankbelege fehlen » ne répète plus les noms — ces paires, et seulement elles.
-    [' import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */', ""],
-    ['infoAn() ? tt(ohneBeleg.length === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen") : ', ""], ["{infoAn() ? null : personen", "{personen"], ["{!infoAn() && personen", "{personen"],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
     // A4 (23.12) : « Tatsächlicher Verbrauch » dit ses litres estimés, le prix et la période — quatre compléments nommés.

@@ -22,7 +22,7 @@ import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
-import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */ import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
+import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
 // ORDRE DE L'INHABER (30.10.2026) : « pareil pour le Kraftstoff.. ça doit
 // être bien visible avec un excellent système de navigation ». La file se
 // regarde chantier par chantier, véhicule par véhicule, homme par homme.
@@ -133,9 +133,9 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         if (!ohneBeleg.length) return ruhendZeile;
         return (<>
           <div className="warn-gross" role="alert">
-            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {infoAn() ? tt(ohneBeleg.length === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen") : tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
-            {infoAn() ? null : personen.slice(0, 4).join(", ")}
-            {!infoAn() && personen.length > 4 ? " …" : ""}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
+            {personen.slice(0, 4).join(", ")}
+            {personen.length > 4 ? " …" : ""}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
           </div>{ruhendZeile}</>);
       })()}
