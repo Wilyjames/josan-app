@@ -38,6 +38,8 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
 .zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
+.zfg[data-art=ruhig]:has(.zfg-tun){flex-wrap:wrap}.zfg[data-art=ruhig]:has(.zfg-tun)>span{flex:1 1 16rem;min-width:0}
+.zfg-zwei{flex:1 1 100%;margin:4px 0 0;padding-left:1.4em;font-size:var(--fs-md);line-height:1.45;color:var(--tinte)}
 .zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-md);color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
@@ -80,7 +82,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -91,6 +93,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     <style>{CSS}</style>
     <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
       <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
+      {onNehmen ? <div className="zfg-tun"><button type="button" className="btn-prim" data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
@@ -108,6 +111,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
     <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+    {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
     {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
