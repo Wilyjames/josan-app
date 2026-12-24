@@ -31,7 +31,7 @@ c07ba6afb652ecb59005951c6748831b4aec30d3|h165-1224|Tagesberichte: die fünf drin
 9a893b19cc39f732ba07217ff6611ea09e1bc7b0|h145-1224|Der Zwilling antwortet ab dem ersten Fall und sagt, auf wie viele Fälle er sich stützt
 3cbf5028f3ed1fcdf0cdb0bf9b5003e45b7f4897|h146-1224|Josan: « Kannst du … einplanen? » bereitet den Auftrag wieder vor
 ee42844390ceb96279f2be5263e5d87fbc52ebb1|h116-1224|Dokumente: zwei schnelle Klicks oder eine Panne, keine Speicherung geht mehr verloren
-c457ba53f02062d94976f7fef0ecdfe435759a3b|h147-1224|Entscheidungen, « Übernehmen »: zwei gleichzeitig, nur eine Entscheidung zählt
+#c457ba53f02062d94976f7fef0ecdfe435759a3b|h147-1224|Entscheidungen, « Übernehmen »: zwei gleichzeitig, nur eine Entscheidung zählt
 31d6c349832c3ef35190e0cda6cb7cf59b3aacad|h166-1224|Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus
 08acdc77901c048095039ccd1890d1c43f7f06b5|h148-1224|Büro: was nicht gelesen wurde, sagt es, mit « Erneut laden »; Verlauf sparsam
 6a7b2a986a20058569d194b54120fcce2ac2c563|h118-1224|Handy: die ersten drei Dinge von « Bei dir » sofort lesbar; Koordination, Radar und Knopf J sagen dieselbe Zahl
