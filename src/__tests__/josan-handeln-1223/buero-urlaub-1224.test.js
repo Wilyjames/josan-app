@@ -79,7 +79,7 @@ it("einer der Gruppe wurde inzwischen entschieden : die anderen gehen durch, die
   const r = await ja(b); expect(r.ok).toBe(false); expect(r.bericht[0].refus.text).toMatch(/Genehmigt: Max Muster · Nicht geändert: Erika Beispiel/); expect(antrag("u2").status).toBe("abgelehnt");
   await zurueck(r); expect(antrag("u1").status).toBe("eingereicht"); expect(antrag("u2").status).toBe("abgelehnt");
 });
-it("mehrere passen : Wily fragt, wer ; kein Antrag, fremder Name : gesagt", async () => {
+it("mehrere passen : Josan fragt, wer ; kein Antrag, fremder Name : gesagt", async () => {
   expect(halt(await sag("Genehmige den Urlaub"))).toMatch(/Das sind mehrere: Max Muster.*„alle“/); expect(halt(await sag("Genehmige den Urlaub von Stefan Muster"))).toContain("kein Urlaubsantrag von Stefan Muster"); expect(halt(await sag("Genehmige den Urlaub von Nico Fremd"))).toContain("Nico");
 });
 it("Ablehnen braucht einen Grund ; er steht im Antrag, und die Person bekommt Nachricht und Glocke", async () => {
@@ -109,7 +109,7 @@ it("Trag Urlaub ein, melde krank : mit Entscheidungsrecht gilt es sofort, sonst 
   expect(halt(await sag("Trag für Max Muster Urlaub ein vom 05.01. bis 06.01."))).toContain("bereits beantragt"); expect(halt(await sag("Trag für Max Muster Urlaub ein"))).toContain("die Tage");
   const zwei = await sag("Trag für Stefan Muster und Stefan Probe unbezahlten Urlaub ein vom 08.03. bis 09.03."); expect(zwei.auftrag.schritte[0].args.faelle).toHaveLength(2); await ja(zwei); expect(MEM["state:antraege"].slice(-2).map((a) => [a.name, a.art])).toEqual([["Stefan Muster", "Unbezahlt frei"], ["Stefan Probe", "Unbezahlt frei"]]);
 });
-it("ohne das Recht : kein Antrag wird gezeigt, Wily gibt es an die richtige Abteilung weiter", async () => {
+it("ohne das Recht : kein Antrag wird gezeigt, Josan gibt es an die richtige Abteilung weiter", async () => {
   for (const [s, k, an] of [["Genehmige den Urlaub von Max Muster", P("material"), "verwaltung"], ["Genehmige den Urlaub von Max Muster", P("einsatzleiter"), "verwaltung"], ["Bestätige die Krankmeldung von Stefan Muster", V, "einsatzleiter"], ["Trag für Max Muster Urlaub ein vom 01.03. bis 03.03.", P("material"), "verwaltung"]]) {
     const b = await sag(s, k); expect(b.auftrag.schritte.map((x) => [x.porte, x.args.an]), s + k.drole).toEqual([["abteilungFragen", an]]); expect(texte(b)).not.toMatch(/04\.01\.2027|Hanau|Rest /); const r = await ja(b, k); expect(r.ok, JSON.stringify(r.bericht)).toBe(true); }
   expect(MEM["state:antraege"]).toEqual(ANTRAEGE());

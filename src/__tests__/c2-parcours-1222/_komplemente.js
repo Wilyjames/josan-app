@@ -1022,23 +1022,23 @@ const ZUG25_APP = Object.freeze([
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
-  Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Wily",I.chat]']),
-  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&']),
-  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Wily denkt mit")} zahl={josanBandZahl}']),
-  Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Wily")}']),
+  Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
+  Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
 ]), "src/modules/assistent/components/AssistentFrage.jsx": Object.freeze([
   Object.freeze(['namenDavor } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";', 'namenDavor } from "../namenDavor.js";']),
   Object.freeze(['<span className="ja-marke" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['<span className="ja-wer">Wily</span>', '<span className="ja-wer">Wily</span>']),
+  Object.freeze(['<span className="ja-wer">Wily</span>', '<span className="ja-wer">Josan</span>']),
   Object.freeze(['const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam', 'const q0 = String(frage == null ? text : frage).trim(), nam']),
-  Object.freeze(['"Wily hat den Satz nicht verstanden."', '"Wily hat den Satz nicht verstanden."']),
+  Object.freeze(['"Wily hat den Satz nicht verstanden."', '"Josan hat den Satz nicht verstanden."']),
   Object.freeze(['<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Wily")}']),
-  Object.freeze(['Wily selbst sendet nichts.', 'Wily selbst sendet nichts.']),
-  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Wily")}']),
+  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
+  Object.freeze(['Wily selbst sendet nichts.', 'Josan selbst sendet nichts.']),
+  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
-  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Wily")}']),
-  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Wily")}']),
+  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
+  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]) });
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)

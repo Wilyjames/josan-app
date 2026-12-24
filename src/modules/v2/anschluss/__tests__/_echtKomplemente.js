@@ -9,7 +9,7 @@ const P3_BUERO = " if (d.buero && !d.buero.gelesen && (Object.prototype.hasOwnPr
 export const ECHT_DATEI = "src/modules/v2/anschluss/EchtAnsicht.jsx";
 export const ECHT_KOMPLEMENTE = Object.freeze([
   // WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily.
-  ["nie geschätzt. Wily bucht und teilt nie selbst ein.", "nie geschätzt. Wily bucht und teilt nie selbst ein."],
+  ["nie geschätzt. Wily bucht und teilt nie selbst ein.", "nie geschätzt. Josan bucht und teilt nie selbst ein."],
   // 19.12 train 5 (base essai 8246c9bf7d) : mz01/X1, K-R48 (bestand) et K-DOSSIER-WARUM sont DANS l'essai : leurs compléments ne sont plus des compléments.
   // K-EXPERTE (c3/experte-1219, concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé) — 2 lignes complétées, 0 ajoutée.
   [' import { v2ExperteAn } from "../ansicht/experte/schalter.js"; import { Experte } from "../ansicht/experte/Experte.jsx"; import { lauf } from "./echt.js";', ""],
