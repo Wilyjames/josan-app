@@ -132,6 +132,8 @@ Programme en ligne : `index-CW4dEsdL.js` pour les mesures à 1440 et pour Wochen
 | Plan / Ist | 1610 | 362 |
 | première carte du tableau | 2297 | |
 
+Mesuré encore à 08:41 avec `index--0y7_Kor.js` : mêmes valeurs.
+
 - Kasten ouvert à 1440 : il est dans la page, 1720 px, **aucune barre de défilement à l'intérieur**.
 - À 360, c'est différent : le Planungsassistent est une ligne **fermée** à 941 px, les cinq autres sont des lignes fermées tout en bas (6674 à 7083 px). Si le Chef veut aussi l'Assistent ouvert au téléphone, ce n'est pas le cas aujourd'hui. Le Kasten au téléphone, je ne l'ai pas mesuré ; votre clé n'agissait qu'au-dessus de 620 px.
 
@@ -144,6 +146,6 @@ Programme en ligne : `index-CW4dEsdL.js` pour les mesures à 1440 et pour Wochen
 - « Guten Morgen » : 78 px à 1440, 44 px à 360, graisse 800.
 - Tout est visible sans clic : le bloc `lage.alles` commence à 1184 px (1440) et à 1983 px (360).
 - **Attention à la longueur : 20 654 px à 1440 et 45 441 px à 360, soit 58 écrans de téléphone.** Ce matin à 07:15, la même page faisait 2177 px à 360.
-- Le Chef a demandé les deux choses : tout revoir sans clic (ce matin, chez vous), et le 23.12. « la possibilité de scrolling pour que ça ne soit pas trop encombrant » (01, message de 22:31). Des listes qui défilent dans leur cadre donnent les deux. À 360, les plus hautes : `zwilling.leitstand` 9566 px, `v2.lage.voll` 8381 px, `v2.terrain.leitung` 6501 px (20 cartes).
+- Le Chef a demandé les deux choses : tout revoir sans clic (ce matin, chez vous), et le 23.12. à 22:31, pour la page « Mein digitaler Zwilling », « la possibilité de scrolling pour que ça ne soit pas trop, encombrant ». Des listes qui défilent dans leur cadre donnent les deux. À 360, les plus hautes : `zwilling.leitstand` 9566 px, `v2.lage.voll` 8381 px, `v2.terrain.leitung` 6501 px (20 cartes).
 
 Se rejoue avec `outils/handy/prod-c4-drei.mjs <dossier> <largeur> <hauteur>` (`NUR=plan`, `fuel` ou `lage`).
