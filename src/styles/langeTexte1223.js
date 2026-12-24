@@ -218,26 +218,24 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
  .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
 }
-/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : une fiche par personne, tous les montants se lisent sans glisser de côté */
+/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; nom, heures et montant dans l'écran, le nom reste en place, le reste glisse */
 @media (max-width:40rem){
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:100%;min-width:0;border:0}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead{display:none}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody{display:block}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem .75rem;position:relative;padding:.875rem 0;border-bottom:1px solid var(--linie)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:is(td,.r,.b,.fns){display:block;position:static;min-width:0;max-width:none;width:auto;padding:0;border:0;background:none;box-shadow:none;text-align:left;white-space:normal}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:first-child:is(td,.b,.fns){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;padding-inline:0 2rem!important;font-size:var(--fs-md);color:var(--tinte)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td>.wchip{margin:0!important;max-width:100%;border-radius:.625rem;white-space:normal}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td[data-lbl]::before{content:attr(data-lbl);display:block;margin-bottom:.125rem;font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.totrow2){grid-template-columns:repeat(3,minmax(0,1fr))}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-det>td:nth-child(6){grid-column:1/-1;display:flex;gap:.5rem;align-items:baseline;font-weight:650;color:var(--tinte)}
- .shell .content .table-scroll:has(>table>tbody>.lm-row>[data-lbl]){background:none;overflow:visible;box-shadow:none}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td:nth-child(6){font-size:var(--fs-md);color:var(--tinte)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td>.chk{min-height:0;height:1.5rem;padding:0;margin:0}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td:last-child{position:absolute;top:.875rem;right:.25rem;color:var(--tx-muted)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:empty{display:none}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-det{padding-left:.875rem;border-left:2px solid var(--linie)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.totrow2{border-top:2px solid var(--linie);border-bottom:0}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:max-content;min-width:100%}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem!important;overflow-wrap:anywhere}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(2){width:4.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){order:4;width:2.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip{display:inline-flex;margin:.25rem 0 0!important;padding-inline:.375rem;max-width:100%;border-radius:.625rem;white-space:normal}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) .lm-det>td{font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead, .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr{position:static;overflow:visible}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr>th:is(th):first-child{position:sticky!important;left:0!important;z-index:3!important}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.chk{min-height:0;height:1.5rem;padding:0;margin:0;justify-content:center}
  .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>:is(.btn-ghost,.mp){flex:1 1 auto;margin:0;justify-content:center}
  .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.mp{flex:1 1 100%;justify-content:space-between}
  .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.chk{padding-left:0}
