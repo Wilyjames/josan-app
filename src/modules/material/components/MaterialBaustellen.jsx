@@ -20,7 +20,7 @@
 //  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke, leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -281,7 +281,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     title={!(z.imLager > 0) ? tt("Nichts davon im Lager — nicht ausgebbar") : ""}
                     onClick={() => ausgabeKlick(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
               </tr>))}
-            {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.")}</td></tr>}
+            {!liste.length && <tr><td colSpan={7} className="fns">{tt(leerSatz("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.", QUELLE.material))}</td></tr>}
           </tbody></table>
         </div>
         {artWahlSchirm(bs)}
@@ -322,7 +322,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
           </div>)}
         {modus && modus.art === "ausgabe" && !gruppen.some((g) => normName(g.baustelle) === normName(modus.bs)) && ausgabeFormular(modus.bs)}
         {!gruppen.length
-          ? (gruppenAlle.length ? null : <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein Material auf einer Baustelle.")}</span></div>)
+          ? (gruppenAlle.length ? null : <div className={nichtAllesGeladen(QUELLE.material) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.material) ? null : "✓ "}<span>{tt(leerSatz("Kein Material auf einer Baustelle.", QUELLE.material))}</span></div>)
           : <div className={"kf-liste" + (modus ? " ganz" : "")} style={{ marginTop: 10 }}>
             {gruppen.map((g) => {
               const k = normName(g.baustelle);

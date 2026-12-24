@@ -6,7 +6,7 @@
 //  seule ; chaque ligne ouvre le Reiter du geste (`onOeffnen(seg)`). La
 //  Kaution n'apparaît qu'aux profils d'argent (`mieteGeldSicht`).
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -50,7 +50,7 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
                   onClick={() => onOeffnen && onOeffnen(x.geste)}>→ {tt(MAT_REITER_LABEL[x.geste] || "Öffnen")}</button>
               </div>
             </div>))}</div>
-            : <div className="hint" data-anker="material.postfach-leer">{tt("Nichts offen — alle geladenen Quellen sind erledigt.")}</div>}
+            : <div className="hint" data-anker="material.postfach-leer">{tt(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.material))}</div>}
           <div className="table-scroll"><table className="tbl" data-anker="material.postfach-abdeckung">
             <thead><tr><th>{tt("Quelle")}</th><th>{tt("Offen")}</th></tr></thead>
             <tbody>{pf.quellen.map((q) => (

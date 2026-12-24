@@ -7,7 +7,7 @@
 //   · `ZuordnungenListe` : chaque nom gardé se lit « Plan-Name → Artikel », avec ses Baustellen, et « Zuordnung lösen ».
 //  Aucune liste déroulante, aucune taille en pixels (sauf 1px), crème et or ; textes en allemand, « du ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { zuordnungVorschlaege } from "../namenZuordnung.js";
@@ -129,7 +129,7 @@ export function ZuordnungenListe({ inventar = [], zeilen = [], kannSchreiben = f
             <div className="kf-item-h"><b className="kf-item-t">{z.planName} → {z.artikel}</b><span className="grow" />
               <span className="kf-chip gruen">{tt("zugeordnet")}</span></div>
             <div style={{ display: "flex", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-              <div className="fns lzu-teil">{o.length ? `🚧 ${o.join(" · ")}` : tt("Gerade in keiner Planung.")}</div>
+              <div className="fns lzu-teil">{o.length ? `🚧 ${o.join(" · ")}` : tt(leerSatz("Gerade in keiner Planung.", QUELLE.material))}</div>
               {kannSchreiben && <button type="button" className="btn-ghost sm" data-anker="mat.abgleich.zuordnung-loesen"
                 disabled={!!busy} onClick={() => loesen(z)}>{tt("Zuordnung lösen")}</button>}
             </div>

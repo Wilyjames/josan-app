@@ -7,7 +7,7 @@
 //  aucun appel neuf ; la lecture est la file partagée de lexofficeStatus.js. Feuille : kf-lexoffice-1212.css, bornée
 //  sous [data-kf-lx="1212"]. Fiche : docs/schalter/kraftstoff-lexoffice-tab-1212.md
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { istAdmin } from "../../../lib/roles.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
@@ -135,7 +135,7 @@ export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = n
 
       {!daten.laedt && daten.gesamt === 0 && <div className="kflx-leer" role="status" data-anker="kraftstoff.lexoffice-tab-leer">
         <span className="kflx-leer-ic" aria-hidden="true"><LinienIcon name="send" size={22} /></span>
-        <b>{tt("Noch nichts für Lexoffice")}</b>
+        <b>{tt(leerSatz("Noch nichts für Lexoffice", QUELLE.kraftstoff))}</b>
         <span>{tt("Sobald ein Tankbeleg geprüft ist, erscheint er hier zur Freigabe.")}</span>
       </div>}
 

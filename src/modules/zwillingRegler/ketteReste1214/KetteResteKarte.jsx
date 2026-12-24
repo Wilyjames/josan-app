@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied, schrittWieKette, offenText, PILLE_CSS } from "../../../lib/lesbarZahlen1215.js";
+import { leerSatz, oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx"; import { rahmenText, letztesGlied, schrittWieKette, offenText, PILLE_CSS } from "../../../lib/lesbarZahlen1215.js";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { basisNullStand, BASIS_NULL_TEXT } from "../../../lib/basisNull1219.js"; import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -120,7 +120,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
                 </li>
               ); })}
             </ul>
-          ) : <p className="zkr4-leise">{tt(lw("Noch kein Glied gegen ein Soll gemessen."))}</p>}
+          ) : <p className="zkr4-leise">{tt(leerSatz(lw("Noch kein Glied gegen ein Soll gemessen.")))}</p>}
           {f.ungemessen.length ? <p className="zkr4-leise">{tt(lw("Nicht gemessen"))}: {f.ungemessen.map((g) => `${g.nr}. ${tt(g.label)}`).join(", ")}</p> : null}
           <p className="zkr4-leise">{tt(lw("Grün: im Soll · Orange: knapp darunter · Rot: unter Soll."))}</p>
         </div>
@@ -132,7 +132,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
                 ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />
-                : <><h4>{tt(lw("Soll je Projekt und Funktion"))}</h4><p className="zkr4-leise">{tt(lw("Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan."))}</p></>}
+                : <><h4>{tt(lw("Soll je Projekt und Funktion"))}</h4><p className="zkr4-leise">{tt(oderLuecke(lw("Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan.")))}</p></>}
             </div>
             <div className="zkr4-block" data-anker="zwilling.leitstand.ln-schritte">
               <h4>{tt(lw("LN-Schritte"))}</h4>
@@ -140,7 +140,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
                 <ul className="zkr4-liste">
                   {st.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(lw(x.label))}</span><b>{hfTexteAn() ? stundenKlar(x.stunden) : std(x.stunden)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={lnZiel(x, onGehZu)} /> : null}</li>)}
                 </ul>
-              ) : <p className="zkr4-leise">{tt(st ? "Für diesen Zeitraum ist hier noch nichts erfasst." : "Die LN-Schritte sind nicht gemessen.")}</p>}
+              ) : <p className="zkr4-leise">{tt(st ? leerSatz("Für diesen Zeitraum ist hier noch nichts erfasst.") : "Die LN-Schritte sind nicht gemessen.")}</p>}
               {st ? <p className="zkr4-leise">{tt(lw("Quelle"))}: {tt(st.quelle)}{st.stand ? ` · ${tt(standText(st.stand, jetzt))}` : ""}</p> : null}
               <LnFaktenListe g={g5} />
             </div>

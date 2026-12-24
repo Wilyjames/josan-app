@@ -15,7 +15,7 @@ import { planSchichten } from "../zwillingRegler/conceptReste/plan.js";
 import { nachEffektSortieren } from "../zwillingRegler/conceptReste/effekt.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { normName } from "./logic.js";
-import { planListeJeBaustelle } from "./radarPlan.js";
+import { planListeJeBaustelle } from "./radarPlan.js"; import { leerSatz, QUELLE } from "../../lib/planUngelesen.js";
 
 export const MATERIAL_KLASSEMENT_SCHALTER = "zwilling:q3_konzept_1213";   // t3 · 135 : la clé Q3 ; `material_klassement_1213` retirée de la pose
 export function materialKlassementAn() { try { return schalterAn(MATERIAL_KLASSEMENT_SCHALTER) === true; } catch { return false; } }
@@ -58,7 +58,7 @@ export function materialVorschlaegeNachWirkung(vorschlaege, { weeks = null, inve
 /** La phrase de l'effet, en allemand. */
 export function wirkungText(w) {
   if (!w) return "Wirkung nicht gemessen — der Plan ist nicht geladen";
-  if (!w.schichten) return `Keine geplante Schicht in den nächsten ${EFFEKT_TAGE} Tagen`;
+  if (!w.schichten) return leerSatz(`Keine geplante Schicht in den nächsten ${EFFEKT_TAGE} Tagen`, QUELLE.plan);
   const tag = w.ab ? `${w.ab.slice(8, 10)}.${w.ab.slice(5, 7)}.` : "";
   return `Betrifft ${w.schichten} ${w.schichten === 1 ? "Schicht" : "Schichten"} · ${String(w.stunden).replace(".", ",")} Std.${tag ? ` · ab ${tag}` : ""}`;
 }

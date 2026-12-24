@@ -89,12 +89,12 @@ describe("B3 ③ un Bearbeitungsstand illisible ne se compte pas « Neu »", () 
   const v = lies("../components/DatencenterView.jsx");
 
   it("le hook nomme l'état illisible, et seulement sous l'interrupteur", () => {
-    expect(h).toMatch(/statusUngelesen: b3An && !!statusQ\.isError/);
+    expect(h).toMatch(/statusUngelesen: \(b3An && !!statusQ\.isError\) \|\| \(!alle\.length && zahlenUngewiss\(\)\)/);   // MA-3 23.12 : aussi quand rien n'est lu
   });
 
   it("les quatre tuiles affichent « – » au lieu d'un chiffre faux", () => {
     for (const f of ["neu", "in_bearbeitung", "bearbeitet", "archiviert"])
-      expect(v).toContain(`{dz.statusUngelesen ? "–" : dz.bilanz.${f}}`);
+      expect(v).toContain(`{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.${f})}`);
   });
 
   it("la tuile du document dit « Stand nicht gelesen »", () => {
