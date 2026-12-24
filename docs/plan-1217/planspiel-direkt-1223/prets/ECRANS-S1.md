@@ -40,3 +40,17 @@ Demandé par COORD4. Onze phrases posées pour chacun des quinze profils du bure
 | Les douze autres | jamais ; refus, ou « Pflichtnachweis » | non |
 
 Josan ne montre donc à personne un nom que ses droits ne lui donnent pas. Rien changé. `profile-eigene-1223` est vert sur h139 (UTC et Berlin) : il nomme ces trois profils. La règle lit le droit lui-même ; la liste des trois sert seulement quand la table des droits n'est pas lue.
+
+## Relevé refait, 24.12. 13:00 (production h198, avec le bon « avant »)
+AVANT : a638160e5ba avec les clés du 22.12. corrigées (CLES-AVANT-1222-CORRIGE). AUJOURD'HUI : h198 (e5acfea4572) et le lot 2329e470d26, clés de la production. Onglets compris.
+Profils : Geschäftsführung, Einsatzleitung, Verwaltung, Teamleitung à 1440 et 390 ; Lohn à 1440, et ses Anträge à 390.
+
+| Écran | Avant | h198 | Remis |
+|---|---|---|---|
+| Zeiterfassung, 390 (Durchführung et Abwesenheiten) | toute la semaine dans la page | dans une boîte de 624 pour 22 626 | ab6c06c7c1b. La réparation 8670d4f4902 est notée « EN LIGNE » dans BRANCHES.tsv : elle ne l'est pas ; le grand lot qui la porte (488ada20abf) attend |
+| Anträge, 390 : Schicht-Tausch, Vorschuss, Check-in-Protokoll | entiers | chacun dans une boîte de 390 | ab6c06c7c1b, vérifié à l'écran |
+| Lohn automatisch, 1440 / 390 : la table du mois | à 1428 / 2356 | à 2444 / 3355 ; à 390 elle défile dans une boîte de 316 (6 264 dedans) | pas fait ici ; écran d'A5, sa réparation f5afe7c26bf est dans « À poser » |
+
+- **Rien ne manque** ailleurs : Abwesenheiten, Urlaub, Bestätigungen, Durchführung, Assistent, Anträge. Mots changés seulement : « Abwesenheit ungeklärt » → « Abwesenheit zu bearbeiten » ; « nicht abschließbar » → « Schichten nicht abschließbar » ; « Digitaler Zwilling » → « Leitwerk ».
+- Anträge, 390 : Genehmigt, Abgelehnt, Storniert et Check-in-Protokoll sont ouverts ; un toucher sur le titre les ferme.
+- **Leitwerk** (Geschäftsführung, 1440 et 390) : « Lage öffnen » y est une seule fois, tout en bas. Rien en double.

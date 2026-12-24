@@ -67,7 +67,7 @@ Rejoué dans l'application, à 1440 et à 390 : 6 clics, 6 nuits au LN avec leur
 ### Les gestes
 1. Menu « Leistungsnachweise », puis « Woche », puis « LNW-Vorbereitung ».
 2. En haut, « Vorbereitete Leistungsnachweise der Projekte », carte « Kaiserlei ».
-3. Sous « Plan seither geändert », chaque ligne « neu im Wochenplan: 20:00–06:00 » : bouton « Zeile aufnehmen ». Une fois par personne, 6 clics.
+3. Avec 691b117f3c4 : « Alle übernehmen », un seul clic pour toute la carte (heures, Schichten, lignes). Sinon : sous « Plan seither geändert », chaque ligne « neu im Wochenplan: 20:00–06:00 » : bouton « Zeile aufnehmen ». Une fois par personne, 6 clics.
 4. Une erreur ? « Rückgängig » sur la même ligne.
 5. À faire avant la signature et avant « Zur Unterschrift senden » : après, les boutons n'existent plus.
 
@@ -79,3 +79,10 @@ La ligne peut dire autre chose, selon ce que le LN porte déjà. Le nombre de cl
 | « 20:00–06:00 · im Wochenplan jetzt in einer anderen Schicht » | Übernehmen | a292993343e |
 
 Laquelle : lignes 401 à 405 de `LN-OFFENBACH-lecture.sql`, essayée sur le banc dans les trois cas.
+
+## « Alle übernehmen » (24.12., 13:10)
+Images : `alle-uebernehmen-1440.jpg`, `-390.jpg` (noms inventés). Un clic : 1 heure et 8 lignes prises, 6 nuits couvertes, une feuille de plus ; « Alle rückgängig » rend le LN d'avant. Le LN est le même qu'avec les boutons un par un, en une seule écriture. Une ligne refusée est laissée et dite.
+Boutons : tous sur la même colonne et de la même largeur, à 1440 et à 390.
+
+## LN d'un projet « Infrago Büro », Kunde sans LNW-Typ
+Avant : modèle LNW-FWD, « LNW-Typ des Kunden bestätigen », « keine Datei hinterlegt ». Maintenant : modèle InfraGO, numéro T-2026-0001, prêt à signer, et le Postfach mène au document. La fiche et le nom du Kunde passent avant le projet. Un LN déjà né en FWD attend « Nach Plan aktualisieren », puis garde son numéro.

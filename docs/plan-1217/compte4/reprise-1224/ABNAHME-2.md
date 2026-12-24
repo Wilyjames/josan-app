@@ -43,9 +43,30 @@ Aussi BON avec les deux clés du décompte : Urlaub posé sur un jour décompté
 ## 5. Z3 @ 3b4f9b9fa2b : BON à l'écran (360 px, sa série d'essais n'est pas rejouée ici)
 Une seule décision à deux ; « Offenen Rest prüfen » chez la 2e personne ; « Offene Schritte neu prüfen » chez la 1re ; « Rückgängig » ; « wartet auf Netz ». Pareil en production, donc pas de ce lot : après « Alles erledigt: 5 Schritte », le cas du TÜV expiré reste « dringend ».
 
-## 6. En cours, pas prouvé
-- Z4 75953e7038e (avec fb87548a0d0) réuni avec h182 : sans réponse et avec chaque réponse, trois clés allumées.
-- `abwesenheit:nach_maid_1224`, Kraftstoffabzug, retenue changée après clôture : pas joués.
+## 6. Z4 75953e7038e (fb87548a0d0 dedans), et zug5 @ 2c6dc1646e3 avec les trois clés
+| Linus | Montant |
+|---|---|
+| Krank le même jour qu'un décompte de 6 h, sans réponse | 2.980,75 € (clés éteintes : 3.098,13 €) |
+| Deux jours décomptés, Krank sans réponse | 2.915,88 € |
+| « Hat gearbeitet » | 2.915,88 € |
+| « Krank gegangen » | 2.950,88 € |
+
+Sans réponse, les cinq cas valent le montant d'avant le Krank ; la question se voit dans « Nur offene », 6 sur 6, à 1440 et 360 px.
+
+**PAS BON : ne pas allumer `lohn:krank_tag_antwort_1224` avant ces deux corrections (Z4).**
+1. **Ouvrir le Wochenplan défait la réponse.** Répondu (2.788,00 €, juste), puis l'Einsatzleitung ouvre `/plan/kw47-2026` : la Schicht passe à « noch unsicher », un Planungs-Fall naît, la personne tombe à 2.760,00 € (Krank entier, Schicht non payée). `bestaetigung/absenz.js`, `abwesenheitsKonflikte` ne connaît pas la réponse. Essai : `abnahme2-outils/krank/11.js`.
+2. **« ✓ abschlussbereit » avec une question ouverte**, et le mois se ferme vraiment (15 sur 15, sans avertissement). `lohn/logic.js`, lignes 427 et 607 : le jour en question compte 0 heure, une personne sans autre absence est sautée avant `katTage`. Essai d'un Krank de trois jours : alerte ; d'un seul jour : aucune. Avec `&& !(kats || []).some((x) => x && x.krankFrage)` dans la condition, l'alerte revient et le Brutto ne bouge pas.
+
+Les deux clés du décompte restent BON : aucun des deux défauts ne vient d'elles.
+
+## 7. Autres points demandés par COORD
+- « Als entschieden markieren » (Unbestätigt, Planungs-Fälle) : BON, Geschäftsführung, 1440 et 360 px. Le Teamleiter voit les cas, sans bouton.
+- Stammdaten « Zu den Konditionen » : BON, Teamleiter à 1440 et 360 px (au téléphone, ouvrir « Regeln » d'abord), Geschäftsführung à 1440.
+- Teamleiter sur Lohn (automatisch) : PAS BON, le bandeau dit que les montants par personne ne sont pas montrés, or il les voit tous, Grundlohn compris. Vu sur le banc, pas contrôlé en production.
+
+## 8. En cours, pas prouvé
+- Retenue changée après clôture ; clôture entière sur zug5 avec les trois clés.
+- `abwesenheit:nach_maid_1224`, Kraftstoffabzug, « Trotzdem schließen » avec une question ouverte, lots du matin (h109, h110, h111, h120, la Lage) un par un.
 
 **Piège du banc** : renommer le dossier d'un banc ouvert ne le ferme pas, il continue d'écrire au même endroit. Le fermer avec `ENDE`, puis prendre un nom neuf.
 
