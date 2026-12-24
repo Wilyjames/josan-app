@@ -1144,7 +1144,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // BRUT. Les pourcentages n'existent JAMAIS sans lui (repository, écran et
     // `ausVerwaltung` écrivent les deux champs ensemble) ; « aufteilen » réglé au
     // niveau d'une CATÉGORIE n'a donc aucun pourcentage à appliquer.
-    if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
+    if (!(eff.status === "manuell" && eff.baustelle) && kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {   // 24.12.2026 : eine Baustelle, die das Controlling von Hand gewählt hat, geht vor der Aufteilung
       const teile = kp.aufteilung.filter((a) => clean(a && a.baustelle));
       // 02.09.2026, agents — « Une ventilation à 0 % verse la totalité au dernier
       // chantier, en silence » (étalon n°274) : `|| 100` remplaçait un total NUL

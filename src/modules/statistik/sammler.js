@@ -121,7 +121,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
 
   // Le matériel rendu CASSÉ : la valeur part, même si la pièce revient.
   for (const b of bewegungen) {
-    if (!b || b.typ !== "rueckgabe") continue;
+    if (!b || b.typ !== "rueckgabe" || b.quelle === "transfer") continue;   // 24.12.2026 : le départ d'un transfert n'est pas une casse, la pièce est à l'autre Baustelle, où sa sortie compte déjà (comme bestandKern, material/logic.js)
     if (clean(b.zustand).toLowerCase() !== "defekt") continue;
     const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;

@@ -12,8 +12,8 @@ import { queryClient } from "../../../data/queryClient.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { LESER_FUER_TEST } from "../../dokumentation/repository.js";
 import { firmenErgebnis, kostenPostenAus } from "../firmenkosten.js";
-import { rentabilitaetCsv } from "../logic.js";
-import { statistikDatenLaden } from "../hooks.js";
+import { positionenDerPeriode, rentabilitaetCsv, rentabilitaetJeBaustelle } from "../logic.js"; import { kostenAusMaterial } from "../sammler.js";
+import { kostenAusFuhrpark, statistikDatenLaden } from "../hooks.js";
 import { firmenQuellenLesen } from "../firmenQuellen.js";
 import { lohnQuellenLesen } from "../lohnPforte.js";
 import { baustellenKostenLesen } from "../baustellenKosten1222.js";
@@ -123,4 +123,26 @@ describe("die Ausgaben aus Finanzen : nie doppelt, nie verloren", () => {
     expect(l[1]).toMatchObject({ kategorie: "frei", kategorieFrei: "Miete/Lager" });
   });
   it("nichts gelesen : nichts erfunden", () => { expect(kostenAusFinanzen(null)).toEqual([]); expect(kostenAusFinanzen({ ausgaben: [{ id: "x", betrag: "abc" }, null] })).toEqual([]); expect(kostenAusKaution(null, null)).toEqual([]); });
+});
+
+describe("aus der Gegenprobe (FONCTIONS-1, 24.12.) : einmal, im richtigen Monat, an der gewählten Baustelle", () => {
+  const V = (x) => ({ id: "v", fahrzeugId: "f1", beitrag: 480, von: "2026-01-01", bis: "2026-12-31", ...x }), K = (x) => ({ id: "k", art: "versicherung", fahrzeugId: "f1", betrag: 480, datum: "2025-12-20", ...x });
+  const euro = (fp) => kostenAusFuhrpark({ fahrzeuge: FZ, ...fp }).reduce((a, p) => a + ct(p.betrag), 0);
+  it("A1 : Versicherungsvertrag und dieselbe Rechnung unter Kfz-Kosten : einmal ; anderes Fahrzeug, anderer Betrag oder zwei Verträge : jeder zählt", () => {
+    expect(euro({ versicherungen: [V()], kfzKosten: [K()] })).toBe(48000);
+    for (const k of [K({ fahrzeugId: "f2" }), K({ betrag: 479 }), K({ art: "reparatur" }), K({ datum: "2025-06-01" })]) expect(euro({ versicherungen: [V()], kfzKosten: [k] })).toBe(48000 + ct(k.betrag));
+    expect(euro({ versicherungen: [V(), V({ id: "w" })], kfzKosten: [K()] })).toBe(96000);
+  });
+  it("A2 : defekt von A nach B gebracht : das Stück kostet einmal, an B", () => {
+    const l = kostenAusMaterial({ inventar: INV, bewegungen: [{ id: "1", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "A", ts: "2026-10-01" }, { id: "2", typ: "rueckgabe", artikelId: "i1", menge: 1, baustelle: "A", zustand: "defekt", quelle: "transfer", ts: "2026-10-05" }, { id: "3", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "B", quelle: "transfer", ts: "2026-10-05" }] });
+    expect(l.map((p) => [p.baustelle, p.betrag])).toEqual([["B", 7.5]]);
+  });
+  it("C1 : eine Versicherung ohne Zeitraum gilt für das laufende Jahr, ein Zwölftel je Monat (vorher ganz in jedem Monat)", () => {
+    const v = kostenAusFuhrpark({ fahrzeuge: FZ, versicherungen: [V({ von: null, bis: null, beitrag: 600 })] }); expect(v).toHaveLength(12); expect(positionenDerPeriode(v, "monat", "2026-10-15").reduce((a, x) => a + x.betrag, 0)).toBe(50);
+  });
+  it("C7 : aufgeteilt auf A und B, dann von Hand auf C gelegt : alles auf C", () => {
+    const kp = { id: "k", kategorie: "frei", betrag: 100, datum: "2026-10-06", verteilungsregel: "aufteilen", aufteilung: [{ baustelle: "A", prozent: 50 }, { baustelle: "B", prozent: 50 }] };
+    const r = (d) => Object.fromEntries(rentabilitaetJeBaustelle({ kostenPositionen: [kp], decisions: d, periode: "monat", ankerIso: "2026-10-15" }).zeilen.map((z) => [z.baustelle, z.kosten]));
+    expect(r({})).toEqual({ A: 50, B: 50 }); expect(r({ k: { status: "manuell", baustelle: "C" } })).toEqual({ C: 100 });
+  });
 });

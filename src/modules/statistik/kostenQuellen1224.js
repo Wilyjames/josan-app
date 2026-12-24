@@ -70,3 +70,17 @@ export function kostenAusKaution(vertraege = [], unterkuenfte = []) {
         quelle: "unterkunft_kaution", quelleId: b.id, erstelltRolle: "verwaltung", eigen: false, abgeleitet: true };
     }));
 }
+
+/** Les contrats d'assurance dont la facture est déjà dans les Kfz-Kosten : liés par leur id, ou même véhicule, même montant, datée dans le contrat (ou jusqu'à
+ *  60 jours avant). Le contrat se tait, la facture compte ; chaque facture n'en couvre qu'un. Aucun écran ne posait le lien : la prime comptait deux fois. */
+export function versicherungSchonGebucht(fp = {}) {
+  const kosten = (fp.kfzKosten || []).filter((k) => k && !k.geloescht), aus = new Set(kosten.flatMap((k) => [k.versicherungId, k.quelleId].filter(Boolean))), verbraucht = new Set();
+  const vor = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 60); return d.toISOString().slice(0, 10); };
+  for (const v of fp.versicherungen || []) {
+    if (!v || aus.has(v.id) || !v.fahrzeugId) continue;
+    const summen = new Set([cent(v.beitrag), cent(v.beitrag) + cent(v.beitragBisJanuar)].filter((x) => x > 0)), von = tag(v.von), bis = tag(v.bis);
+    const i = kosten.findIndex((k, n) => { const d = tag(k.datum); return !verbraucht.has(n) && k.art === "versicherung" && k.fahrzeugId === v.fahrzeugId && summen.has(cent(k.betrag)) && !!d && !!(von || bis) && (!von || d >= vor(von)) && (!bis || d <= bis); });
+    if (i >= 0) { verbraucht.add(i); aus.add(v.id); }
+  }
+  return aus;
+}

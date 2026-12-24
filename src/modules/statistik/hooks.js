@@ -12,7 +12,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
-import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { kostenAusFinanzen } from "./kostenQuellen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
+import { materialErfassung } from "./fehltInKosten1224.js"; import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { kostenAusFinanzen, versicherungSchonGebucht } from "./kostenQuellen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
@@ -20,7 +20,7 @@ import { materialRepository } from "../material/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
 import {
-  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz, unterkunftHorizont,
+  abgeleiteteKosten, baustellenMitEchtemKraftstoff, kostenAusMaterial, lagerwert, herkunftsBilanz, unterkunftHorizont,
 } from "./sammler.js";
 
 const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], verwaltungKosten: [], fuhrparkKosten: [],
@@ -67,7 +67,7 @@ export function kostenAusFuhrpark(fp = {}) {
     };
   });
 
-  const bereitsGebucht = new Set((fp.kfzKosten || []).flatMap((k) => [k.versicherungId, k.quelleId].filter(Boolean)));
+  const bereitsGebucht = versicherungSchonGebucht(fp);
   const versicherungen = (fp.versicherungen || [])
     .filter((v) => !bereitsGebucht.has(v.id))
     .flatMap((v) => {
@@ -112,6 +112,7 @@ export function kostenAusFuhrpark(fp = {}) {
       //  dans un seul mois, la position reste UNE, avec son id d'avant —
       //  c'est le cas courant, et on ne le touche pas.
       // ============================================================
+      if (!v.von && !v.bis) { const j = new Date().getFullYear(); v = { ...v, von: `${j}-01-01`, bis: `${j}-12-31` }; }   // 24.12.2026 : eine Jahresprämie ohne Zeitraum gilt für das laufende Jahr, ein Zwölftel je Monat
       const monate = monatsSpanne(v.von, v.bis);
       if (gesamt <= 0) return [];
       if (monate.length < 2)
@@ -224,7 +225,7 @@ export async function statistikDatenLaden() {
     // Les chantiers dont on connaît le carburant RÉEL : pour eux,
     // l'estimation hebdomadaire doit se taire (sinon double compte).
     echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
-    lagerwert: lagerwert(mat),
+    lagerwert: lagerwert(mat), erfassung: { material: materialErfassung(mat, kostenAusMaterial(mat, { nurMitPreis: false })) },   // 24.12.2026 : ce qu'une position ne dit pas (fehltInKosten1224.js)
     herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
     alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
   };
@@ -259,7 +260,7 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
       herkunftsBilanz: daten.herkunftsBilanz || [],
       // Le modèle réglé (Wortlaut 25.07, 26-27) : c'est lui qui décide
       // désormais comment chaque catégorie de coûts se répartit.
-      einstellungen: daten.einstellungen || { kostenmodell: {} }, ungelesen: daten.ungelesen || null,
+      einstellungen: daten.einstellungen || { kostenmodell: {} }, ungelesen: daten.ungelesen || null, erfassung: daten.erfassung || null,
       refresh,
       zuordnungSetzen: aktion((a) => statistikRepository.zuordnungSetzen(a)),
       eigeneKostenSpeichern: aktion((a) => statistikRepository.eigeneKostenSpeichern(a)),
