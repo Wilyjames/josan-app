@@ -88,6 +88,20 @@ Le jour de la mise en ligne, tous les paquets changent de forme : l'app rouvre u
 arrête le build et se nomme. La liste des feuilles (`BLAETTER`, `ma-leicht.mjs`) est souple : une feuille changée reste où elle est, le build le dit et continue.
 Bancs : `src/__tests__/start-app-teile-1224/`.
 
+## Le noyau du démarrage — START-KERN, même jour
+Le premier écran prenait des modules ENTIERS pour une fonction ou deux (tout le moteur de la répartition pour deux libellés, la paie pour une clé). Au build,
+`scripts/lib/start-kern.mjs` suit, déclaration par déclaration, ce que le démarrage lit, et range : `h` l'app elle-même, `g` bureau et téléphone, `m` le
+téléphone, `b` le bureau, `r` le reste. Un module partagé entre plusieurs devient une façade du même nom et un fichier par part (`<nom>.teil-h.gebaut.jsx`…) ;
+le démarrage va droit à sa part, tout autre lecteur a le module entier, comme avant. **La source ne change pas**, il n'y a pas de liste à tenir.
+
+**Ce qui garde le sens du programme** : une déclaration n'existe qu'une fois ; celle qui écrit une variable reste avec elle ; ce qui agit au chargement (une
+instruction, un appel inconnu, une lecture de la page) s'exécute au même moment et dans le même ordre. Une erreur de rangement ne peut coûter que de la taille.
+Si une entrée de l'app tire quand même un écran tardif, le build le dit (« start-kern : …, chargé avec l'app, tire … »).
+
+@@TABELLE@@
+
+Éteindre ce seul découpage : `VITE_PERF_START_KERN_1224=aus` au build. Banc : `src/__tests__/start-kern-1224/`.
+
 ## Éteindre
 `"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la porte rend toujours le fichier entier. Aucune migration, aucune donnée, aucun droit.
 
