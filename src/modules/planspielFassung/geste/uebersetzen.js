@@ -80,7 +80,7 @@ export async function uebersetzen(wahl, p) {
 
   const aktionen = fertig.map((x) => x.aktion);
   const alle = [...new Set(wahl.schichten.map((s) => s.weekTag))], punkte = [];
-  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch));
+  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch, woche));
   for (const o of wahl.offen) if (o.vorSenden) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) fehltNoch(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
   const senden = new Set(fertig.map((x) => x.weekTag)), nichtDran = [];
@@ -106,7 +106,7 @@ export async function uebersetzen(wahl, p) {
 }
 
 /** Un véhicule changé → « Fahrzeug zuordnen » à son conducteur ; un même véhicule deux fois dans le choix : la première Schicht décide. */
-async function fahrzeuge(wahl, p, f, selbst, fehltNoch) {
+async function fahrzeuge(wahl, p, f, selbst, fehltNoch, woche) {
   const mit = wahl.schichten.filter((s) => s.fahrzeug); if (!mit.length) return [];
   const u = await Promise.resolve().then(async () => (await p.fuhrpark()).uebersicht()).catch(() => null), l = u && Array.isArray(u.fahrzeuge) ? u.fahrzeuge : null, aus = [], je = new Map();
   for (const s of mit) {
@@ -121,10 +121,11 @@ async function fahrzeuge(wahl, p, f, selbst, fehltNoch) {
     je.set(t[0].id, wer.maId);
     if (txt(t[0].mitarbeiterId) === wer.maId) continue;   // il l'a déjà
     // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : c'est dit avant le Ja
-    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
+    const pw = await woche(s.weekTag), fuer = pw ? tagIso(pw.monday, s.tag) : "", tagW = fuer ? { fuer } : {};   // der Tag, für den der Weg das Fahrzeug will : das Blatt sagt ihn, der Wechsel selbst gilt sofort
+    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name, ...tagW }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
     // la personne tient encore un véhicule qui ne peut plus rouler (TÜV) : c'est lui que ce choix remplace, il est rendu d'abord. Un véhicule en règle reste : le refus est dit
     const alt = lage && lage.zweites ? l.find((x) => txt(x.id) === lage.zweitesId && txt(x.mitarbeiterId) === wer.maId && fahrzeugNutzungssperre(x, p.jetzt())) : null;
-    const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "" }, basis: { maId: wer.maId } } : null;
+    const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "", ...tagW }, basis: { maId: wer.maId } } : null;
     if (frei) aus.push(frei);
     const refus = lage ? fzGriff.pruefen(w, lage, { davor: frei ? [frei] : [] }) : "nicht gelesen";
     if (refus || !p.darf("fuhrpark", p.wer().drole)) fehltNoch(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
