@@ -1,7 +1,7 @@
 // MA-TELEFON 24.12.2026 (ordre du Chef, 13:19) — Josan au téléphone : le micro reste atteignable, clavier ouvert ou fermé ; pendant l'écoute, on voit l'écoute et la phrase entière.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createElement as el } from "react"; import { renderToStaticMarkup } from "react-dom/server";
-import JosanHoert from "../components/JosanHoert.jsx";
+import JosanHoert, { ladeWort } from "../components/JosanHoert.jsx";
 import { chromiumOeffnen, buendeln } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 import { css } from "../../../styles.js";
 const SATZ = "Alba Testmann ist heute krank und kann nicht zur Baustelle Musterstadt kommen, bitte such mir einen Ersatz mit Führerschein";
@@ -18,6 +18,11 @@ describe("Wily au téléphone", () => {
     expect(renderToStaticMarkup(el(JosanHoert, { an: false, text: SATZ }))).toBe("");
     const h = renderToStaticMarkup(el(JosanHoert, { an: true, text: SATZ })); expect(h).toContain("Ich höre zu"); expect(h).toContain(SATZ); expect(h).toContain('role="status"');
     expect(renderToStaticMarkup(el(JosanHoert, { an: true, text: "" }))).not.toContain("<span>");
+  });
+  it("premier appui : la langue se charge, on voit le pourcentage, jamais « Ich höre zu » avant l'heure", () => {
+    const h = renderToStaticMarkup(el(JosanHoert, { an: true, laedt: 0.25, text: "" })); expect(h).toContain("Sprache wird geladen"); expect(h).toContain("25 %"); expect(h).toContain("<progress"); expect(h).not.toContain("Ich höre zu …");
+    const n = renderToStaticMarkup(el(JosanHoert, { an: true, laedt: 0, text: "" })); expect(n).toContain("Einen Moment"); expect(n).not.toContain("<progress");
+    expect(renderToStaticMarkup(el(JosanHoert, { an: false, laedt: 0.25 }))).toBe(""); expect(ladeWort(0.25)).toBe("Sprache wird geladen … 25 %"); expect(ladeWort(1)).toBe("Einen Moment …");
   });
   for (const breite of [360, 390]) for (const [wer, ma] of [["Mitarbeiter", true], ["Büro", false]]) for (const hoert of [false, true]) it(`${breite} · ${wer} · ${hoert ? "Wily écoute" : "au repos"}`, async (ctx) => {
     if (!c.browser) { ctx.skip(); return; }

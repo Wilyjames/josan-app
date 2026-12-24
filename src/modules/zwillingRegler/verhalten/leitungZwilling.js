@@ -16,6 +16,7 @@
 //   · la chaîne Beauftragt → … → Bilanz, sa lücke et son goulot ; un maillon non mesuré est dit « nicht gemessen » ;
 //   · les AUSNAHMEN : chaque perte d'un chantier à un maillon, puis chaque condition de la file qui bloque des heures.
 // ============================================================
+import { gliedKlar } from "../leitstand/lageKlar1223.js";
 import { tageText } from "../../../lib/einFenster1222.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { ketteSumme, wocheMessen, bedingungenMessen, BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
 import { istUeberfaellig, massgeblicheFrist, istArchiviert, berichtStatus } from "../../koordination/logic.js";
@@ -112,14 +113,14 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
   const engpass = engNr ? k.glieder[engNr - 1] : null;
-  const ungemessen = k.glieder.filter((g) => !g.gemessen).map((g) => g.label);
+  const ungemessen = k.glieder.filter((g) => !g.gemessen).map((g) => { const x = gliedKlar(g, (n) => `${fmtH(n)} Std.`); return x ? `${g.label}: ${x.kurz || x.wert}` : `${g.label}: noch keine beendete Schicht`; });   // N6 24.12 : der Grund statt « nicht gemessen »
   const basis = k.glieder.find((g) => g.gemessen);
   return {
     titel: k.luecke ? `${fmtH(k.luecke)} Std. fehlen in der Kette dieser Woche${engpass ? ` — Engpass: ${engpass.label}` : ""}` : basis ? "Die Kette dieser Woche hält bis zum letzten gemessenen Glied" : "Kette der Stunde: noch nichts fällig",
-    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt${tage ? ` (${tage})` : " auf den vergangenen Tagen"}.` : ""}${ungemessen.length ? ` Nicht gemessen: ${ungemessen.join(", ")}.` : ""}${quelle ? " Die Kachel „Netto-h Woche“ zählt anders: die ganze Woche, nur bestätigte Schichten." : ""}`,
+    sub: `${GLIEDER.map((g) => g.label).join(" → ")}. ${basis ? `${fmtH(basis.wirksam)} Std. beauftragt${tage ? ` (${tage})` : " auf den vergangenen Tagen"}.` : ""}${ungemessen.length ? ` ${ungemessen.join(" · ")}.` : ""}${quelle ? " Die Kachel „Netto-h Woche“ zählt anders: die ganze Woche, nur bestätigte Schichten." : ""}`,
     ruhig: !zeilen.length,
     ruhigText: basis ? "Die Kette dieser Woche hält, keine Ausnahme" : "Kette der Stunde: noch kein vergangener Tag in dieser Woche",
-    ruhigSub: ungemessen.length ? `Nicht gemessen: ${ungemessen.join(", ")}.` : "",
+    ruhigSub: ungemessen.length ? `${ungemessen.join(" · ")}.` : "",
     zahlen: [
       { n: `${fmtH(k.luecke || 0)} Std.`, text: "Lücke", ton: k.luecke ? "rot" : "ok" },
       { n: engpass ? `${fmtH(eng ? eng.stunden : engpass.verlust)} Std.` : "0 Std.", text: engpass ? (eng && eng.regel === "unter_soll" ? "am Engpass unter dem Ziel" : "am Engpass") : "kein Engpass", ton: engpass ? "orange" : "ok" },

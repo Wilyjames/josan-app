@@ -1,0 +1,63 @@
+// ============================================================
+//  24.12.2026 · T3, lot 2 — LA PANNE ARRIVE : le plan de rechange, rejoué avec l'état de cette minute, proposé tout de suite (PUR).
+//  Rien ici n'écrit ni n'envoie. « Übernehmen » passe par la feuille existante de l'app (zwillingNeu/entscheidung/anschluss.js) :
+//  elle relit, montre sa liste, demande « Ja », garde « Rückgängig ». Aucun message à une personne avant ce « Ja ».
+// ============================================================
+import { besterPlanSicht, gesteAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { planSatz } from "./probe.js";
+import { kurz } from "./merken.js";
+
+const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v)).trim();
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Une absence accordée → la panne à jouer : { art: "person", id, tag, bis } | null.
+ * La personne : son id si l'Antrag le porte, sinon son nom s'il est porté par UNE seule fiche (jamais deviné entre deux).
+ * La fenêtre commence au plus tôt aujourd'hui ; une absence déjà finie ne se joue pas.
+ */
+export function panneAusAbwesenheit(a, stand, heute) {
+  if (!a || !ISO.test(txt(a.von)) || !ISO.test(txt(heute))) return null;
+  const bis = ISO.test(txt(a.bis)) ? txt(a.bis) : txt(a.von);
+  if (bis < heute) return null;
+  const leute = L(stand && stand.sd && stand.sd.mitarbeiter), mitId = txt(a.maId) && leute.find((p) => p && String(p.id) === txt(a.maId));
+  const gleich = mitId ? [mitId] : leute.filter((p) => p && txt(p.name) && txt(p.name) === txt(a.name));
+  if (gleich.length !== 1) return null;
+  return { art: "person", id: String(gleich[0].id), tag: txt(a.von) < heute ? heute : txt(a.von), bis };
+}
+
+/** L'empreinte que l'appareil a gardée pour cette panne (merken.js), ou null. Vaut seulement pour le jour répété, seul. */
+export function gemerktFuer(merk, panne) {
+  if (!merk || !panne || merk.tag !== panne.tag || (panne.bis && panne.bis !== panne.tag)) return null;
+  return L(merk.plaene).find((p) => p.art === panne.art && p.id === kurz(panne.id)) || null;
+}
+
+/** Le moteur dit toujours « Zuerst die Abwesenheit eintragen » avec un Ersatz : il joue une panne supposée. Ici l'absence vient d'être
+ *  accordée et enregistrée (c'est elle qui appelle) : la consigne n'a plus d'objet, ni comme ligne ni comme Aufgabe pour la Verwaltung. */
+const EINTRAGEN = /^Zuerst die Abwesenheit eintragen/;
+export function ohneEintragen(pr) {
+  if (!pr || !pr.ergebnis || !L(pr.ergebnis.optionen).length) return pr;
+  const o = pr.ergebnis.optionen[0], handarbeit = L(o.handarbeit).filter((h) => !EINTRAGEN.test(txt(h && h.text)));
+  return handarbeit.length === L(o.handarbeit).length ? pr : { ...pr, ergebnis: { ...pr.ergebnis, optionen: [{ ...o, handarbeit }, ...pr.ergebnis.optionen.slice(1)] } };
+}
+
+/**
+ * Ce que la feuille dit. `abwesenheitDa` : l'absence est déjà enregistrée (la porte d'une absence accordée). `pr` : planPruefenMitErgebnis(…) ; `gemerkt` : gemerktFuer(…).
+ * @returns null (rien à proposer : pas lu, ou la panne n'ouvre aucune heure)
+ *        | { zustand, vergleich, titel, satz, karte (besterPlanSicht | null), kannNehmen }
+ */
+export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
+  const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
+  if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
+  const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
+  const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
+  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? fahrzeug(p.id) : "";
+  return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
+    pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: !!besser && besser.zeilen.length > 0 };
+}
+
+/** Le message pour la feuille « Übernehmen » de l'app, ou null. */
+export function sofortGeste(pr, sicht, { ruf }) {
+  if (!sicht || !sicht.kannNehmen) return null;
+  const g = gesteAus((sicht.pr || pr).ergebnis, sicht.karte, { ruf });
+  return g ? { ...g, titel: `${sicht.titel}: ${sicht.karte.titel}`.slice(0, 120) } : null;
+}

@@ -232,6 +232,7 @@ function verfuegbar(q, { welt, jetzt }) {
 const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) => ({ schichten: schichtenAm(z.welt, p, iso), weg: abwesendHeute(z.welt, p, iso) }), zumPlan: (weekTag) => nurSichtbar([zuPlan(weekTag)], z.kontext), kennt: (wer, welt) => { const p = personenImSatz(wer, maVon(welt)); return p.personen.length + p.mehrdeutig.length > 0; },
   anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
+  if (istLohnOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));

@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { LAGE_APP_WAHR } from "../smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
@@ -1016,30 +1017,33 @@ const ZUG25_APP = Object.freeze([
   Object.freeze([",personenLage()],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks,personenLage()","],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks"]),
   Object.freeze(["(e)<=bis&&geplanteSchicht(e)","(e)<=bis&&clean(e.status)!==\"Storniert\""]),
   Object.freeze([" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}",""]),
+  Object.freeze(["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""]),   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
+  Object.freeze(["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""]),   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
   Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}})}/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen}),maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}","})}\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen})"]),
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
-  Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Wily",I.chat]']),
-  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&']),
-  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Wily denkt mit")} zahl={josanBandZahl}']),
-  Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Wily")}']),
+  Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
+  Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
 ]), "src/modules/assistent/components/AssistentFrage.jsx": Object.freeze([
   Object.freeze(['namenDavor } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";', 'namenDavor } from "../namenDavor.js";']),
   Object.freeze(['<span className="ja-marke" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['<span className="ja-wer">Wily</span>', '<span className="ja-wer">Wily</span>']),
+  Object.freeze(['<span className="ja-wer">Wily</span>', '<span className="ja-wer">Josan</span>']),
   Object.freeze(['const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam', 'const q0 = String(frage == null ? text : frage).trim(), nam']),
-  Object.freeze(['"Wily hat den Satz nicht verstanden."', '"Wily hat den Satz nicht verstanden."']),
+  Object.freeze(['"Wily hat den Satz nicht verstanden."', '"Josan hat den Satz nicht verstanden."']),
   Object.freeze(['<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Wily")}']),
-  Object.freeze(['Wily selbst sendet nichts.', 'Wily selbst sendet nichts.']),
-  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Wily")}']),
+  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
+  Object.freeze(['Wily selbst sendet nichts.', 'Josan selbst sendet nichts.']),
+  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
-  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Wily")}']),
-  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Wily")}']),
+  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
+  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]) });
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") quelle = ohneAbsageApp(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of ZUG25_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of [...LN_FREI_APP, ...STD_APP]) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }

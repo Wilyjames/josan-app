@@ -25,6 +25,8 @@ export function fragenVorrat({ quellen, jetzt = () => new Date(), pause, app = a
     welt, nachgelesen,
     holen: (laedt, ctx, f) => Promise.all((laedt || []).map((l) => eine(l, ctx, f))).then(() => { for (const l of laedt || []) nachgelesen.setzen(l.marke); }),
     /** Après une vraie panne dite à la personne : son prochain essai relit tout de suite. */
+    /** Josan vient d'exécuter un ordre (ou son retour) : ce qui a été lu avant ne vaut plus, la question suivante relit (A5, 24.12.). */
+    nachAuftrag() { marken.clear(); for (const k of Object.keys(welt)) delete welt[k]; },
     vergessen() { marken.clear(); for (const k of Object.keys(welt)) if (welt[k] && welt[k].wert === null) delete welt[k]; },
   };
 }
