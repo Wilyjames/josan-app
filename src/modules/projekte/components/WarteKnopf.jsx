@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 
-export default function WarteKnopf({ onClick, laeuft = false, disabled = false, children, ...rest }) {
+export default function WarteKnopf({ onClick, laeuft = false, disabled = false, title, children, ...rest }) {
   const [wartet, setWartet] = useState(false); const zu = wartet || laeuft;
   const los = async (e) => { if (zu) return; setWartet(true); try { await onClick(e); } finally { setWartet(false); } };
-  return <button type="button" className="btn-dark" {...rest} disabled={zu || disabled} aria-busy={zu || undefined} onClick={los}>{zu ? tt("Wird gespeichert …") : children}</button>;
+  return <button type="button" className="btn-dark" {...rest} disabled={zu || disabled} title={zu ? tt("Wird gespeichert …") : title} aria-busy={zu || undefined} onClick={los}>{zu ? tt("Wird gespeichert …") : children}</button>;
 }
