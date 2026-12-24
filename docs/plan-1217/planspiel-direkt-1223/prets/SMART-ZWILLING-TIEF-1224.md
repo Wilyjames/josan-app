@@ -85,7 +85,8 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - 24.12., 18:40 · Lot 3 « Mach das » et la panne jouée seule : app @ 2adfa79caa6, page @ 5712a7018fb. 731 essais verts côté app, 18/18 côté page. Pas prouvé dans l'app montée (le banc ne lit pas les cas). Le nom : Wily (un seul l), S5 renomme l'app ; mes phrases neuves ne disent aucun nom.
 - 24.12., 19:05 · « Zeig mir » dit dans l'assistant ouvre la ville sur le cas et sa chaîne : app @ d9686bfd48c, page @ 07628ccc8b0 (20/20).
 - 24.12., 19:40 · Lot 4, la voix : la réponse finit par sa question ; `satzende` ne met plus « ?. ». App @ 8b3f376af29.
-- Reste : « Mach weiter » ; « Zeig mir … » tapé dans la barre de la ville ; images de la carte avec la ligne « Soll ich … ? » ; preuve dans l'app montée quand le banc lira les cas ; essai à voix réelle (aucun micro ici).
+- 24.12., 20:20 · « Mach weiter » : app @ 8ab5e8eb558. La barre de la ville (« Suchen oder Josan fragen », écrit et micro du téléphone) passe déjà par `JOSAN.schicken` → la même lecture : rien à changer dans les fichiers de JUMEAU-1. Dans l'app montée : « Zeig mir » a ouvert la ville (le champ de l'assistant a disparu ; pas encore d'image).
+- Reste : « Mach das » vu jusqu'à la carte « Ja » dans l'app montée (le banc lit les cas une fois sur deux) ; essai à voix réelle (aucun micro ici) ; jugement des images par CSS-BUERO et MA-TELEFON ; accord de S1, A5 et JUMEAU-1 sur les lignes touchées chez eux.
 
 
 ### T2 · ZWILLING-SMART-2
