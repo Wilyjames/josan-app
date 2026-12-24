@@ -125,7 +125,7 @@ La paie, lots 1 à 3 : h199 (40f84e9d7cc), h200 (011c41a5d6b, avant le 31.12.), 
 
 **Deux travaux prêts qui ne sont pas des branches** : la compression des fichiers, `perf:brotli_1221`, oubliée depuis le 22.12. (Lage au bureau 4,34 → 3,45 s à la première ouverture ; gestes dans R/`CLES-PAS-ALLUMEES.md`, partie 1) ; onze migrations déjà en production sans leur fichier dans le code (R/`LOTS-PAS-EN-LIGNE.md`, partie 6, pour SRV2).
 
-**Dix-huit travaux commencés, pas finis** : même page, partie 4. La fenêtre du même nom les continue.
+**Dix-sept travaux commencés, pas finis** : même page, partie 4. La fenêtre du même nom les continue.
 
 Avant de réunir un nouveau lot : comparer le sha de la file avec le dernier commit de sa branche (h136 était parti avec un seul LN sur quatre pour cette raison).
 
@@ -136,7 +136,7 @@ Lu dans les deux bases à 10:44 : 90 noms ne sont pas allumés, **un seul était
 | Quoi | Lesquelles | Geste |
 |---|---|---|
 | Oubliée | `perf:brotli_1221` | l'allumer, un lot seul |
-| Prêtes, attendent un « bon » | `zeitbefund:abrechnung_trotz_abwesenheit_1224` et `zeitbefund:abrechnung_folgt_schicht_1224` (ensemble), `sicherung:ohne_dateien_1223` | partie 7, point 4 ; SRV2 |
+| Prêtes, un contrôle à finir | `zeitbefund:abrechnung_trotz_abwesenheit_1224` et `zeitbefund:abrechnung_folgt_schicht_1224` (ensemble), `sicherung:ohne_dateien_1223` | partie 7, point 4 ; SRV2 |
 | Neuves : 21, elles arrivent éteintes avec leur lot | dont `fix:urlaub_nachholen_1224`, `stammdaten:wie_vorher_1224`, `zwilling:schwellen_admin_1224`, `lohn:krank_tag_antwort_1224`, les six des congés | les allumer avec leur lot, jamais l'oublier |
 | Éteintes ce matin par lui | les cinq de la partie 3 | laisser |
 | Les 14, et les refusées | navigation, droits, page d'accueil, Sperre, `autopilot:geld_1214` | laisser |
@@ -160,7 +160,7 @@ S'il demande quelles règles inventées restent dans l'app : la liste est dans l
 1. **Les LN d'Offenbach.** « Normalement, ça se voyait déjà dans le Leistungsnachweis. Mais tu as cassé l'écran. » Les quatre se voient de nouveau (4 sur 4, relu en production à 09:13). Trois gardent un vieux manque d'heure : LOTS-RESTES prouve 6bb58787d4c, un bouton « Uhrzeit aus dem Wochenplan · Übernehmen ». En attendant, à la main dans « Bearbeiten » : Kaiserlei et Ledermuseum 00:00 à 08:00 ; Mühlberg 00:00 à 10:00 et le Funktionscode 275. Marktplatz est prêt à signer. Kaiserlei : 6 lignes au LN, 7 personnes au plan.
 2. **La Lage** (S5, pas commencé) : « Fünf Fragen », Kennzahlen, Kette der Stunde tout en bas ; « Heute zuerst » de nouveau visible sans clic ; « Tagesplan öffnen » mène au Wochenplan.
 3. **Tous les écrans comme le 22.12.** RECETTE comptait 731 éléments déplacés ce matin, 267 avec la file. Recompter après chaque lot d'écran, jusqu'à 0.
-4. **La paie.** h182 clés éteintes. Les deux clés `zeitbefund:…` s'allument ENSEMBLE, après trois « bon » (A6, ABNAHME-2, Z5), et avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant : une journée n'est jamais payée deux fois. **Lot 2, congés, en production avant le 31.12.** Aujourd'hui 0 décompte en production : personne n'est touché.
+4. **La paie.** h182 clés éteintes. Les deux clés `zeitbefund:…` s'allument ENSEMBLE, avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant : allumées seules, une journée Krank avec Schicht serait payée deux fois. Les trois « bon » (A6, ABNAHME-2, Z5) étaient une demande de COORD4, pas une règle du Chef : dès que les essais sont verts et qu'un mois d'essai est juste au centime, allume et dis-le-lui. **Lot 2, congés, en production avant le 31.12.** Aujourd'hui 0 décompte en production : personne n'est touché.
 5. **Le Tankbeleg en panne** (MA-3 d'abord) : serveur en 503, le Beleg n'est pas gardé et l'app dit à tort que le mois est clos.
 6. **Lexoffice** : 15 Belege attendent un geste humain, 2 sont déjà zugeschnitten. « An Lexoffice senden » est visible à 1440 et à 360.
 

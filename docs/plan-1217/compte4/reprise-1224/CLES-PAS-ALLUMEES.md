@@ -15,7 +15,7 @@ Lu dans les deux bases à 10:44, comparé à tout le code de la production h176 
 
 | Clé | Ce qu'elle fait | Quand l'allumer |
 |---|---|---|
-| `zeitbefund:abrechnung_trotz_abwesenheit_1224` et `zeitbefund:abrechnung_folgt_schicht_1224` | les heures décomptées restent payées et suivent leur Schicht | **les deux ensemble**, après trois « bon » (A6, ABNAHME-2, Z5), avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant |
+| `zeitbefund:abrechnung_trotz_abwesenheit_1224` et `zeitbefund:abrechnung_folgt_schicht_1224` | les heures décomptées restent payées et suivent leur Schicht | **les deux ensemble**, avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant : seules, une journée Krank avec Schicht serait payée deux fois. Les trois « bon » demandés par COORD4 ne sont pas une règle du Chef : essais verts et un mois d'essai juste au centime suffisent |
 | `sicherung:ohne_dateien_1223` | la sauvegarde de nuit ne recopie plus les fichiers | SRV2, après une sauvegarde de nuit vérifiée |
 | `verlauf:personendaten_ohne_wert_1223` | le Verlauf garde la trace d'une donnée personnelle, plus sa valeur | attend un mot du Chef : six profils voient moins, et ce qui est effacé ne revient pas |
 
