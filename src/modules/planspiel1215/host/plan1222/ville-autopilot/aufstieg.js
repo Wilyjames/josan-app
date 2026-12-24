@@ -15,17 +15,20 @@ export const STUFE_WORT = Object.freeze({ 1: "Er informiert", 2: "Er schlägt vo
 const FEST = new Set(["lohn", "geld"]);
 export const stufeFest = (z) => FEST.has(txt(z.d)) || FEST.has(txt(z.m));
 
+/** Le nombre d'exécutions demandé : celui que l'Administrator a réglé (20261224003800, dit par le serveur seulement s'il n'est plus 10 ou 30). */
+const mindest = (n, v) => (v && v[`faelle_${n}`]) || SCHWELLE[n].mindestens;
+
 /** Les conditions d'un niveau, une par une : [{ id, name, zustand, text }]. */
 export function bedingungenFuer(ziel, v) {
   const s = SCHWELLE[ziel]; if (!s || !v) return [];
   const schlecht = v.korrigiert + v.fehler, n = v.ausgefuehrt + schlecht, wer = ZEITRAUM;
   return [
-    { id: "menge", name: `Mindestens ${s.mindestens} Ausführungen`, zustand: v.ausgefuehrt >= s.mindestens ? "ok" : "offen", text: String(v.ausgefuehrt), wer },
+    { id: "menge", name: `Mindestens ${mindest(ziel, v)} ${mindest(ziel, v) === 1 ? "Ausführung" : "Ausführungen"}`, zustand: v.ausgefuehrt >= mindest(ziel, v) ? "ok" : "offen", text: String(v.ausgefuehrt), wer },
     { id: "quote", name: `Höchstens 1 von ${s.einsVon} korrigiert oder fehlerhaft`, zustand: schlecht * s.einsVon <= n ? "ok" : "blockiert", text: `${schlecht} von ${n}`, wer },
     ...(s.ohneFehler ? [{ id: "fehler", name: "Kein Fehler", zustand: v.fehler === 0 ? "ok" : "blockiert", text: mehrzahl(v.fehler, "Fehler", "Fehler"), wer }] : []),
   ];
 }
-const verlaufVon = (v) => { if (!obj(v)) return null; const a = ganz(v.ausgefuehrt), k = ganz(v.korrigiert), f = ganz(v.fehler); return a == null || k == null || f == null ? null : { ausgefuehrt: a, korrigiert: k, fehler: f, erlaubt: ganz(v.erlaubt) }; };
+const verlaufVon = (v) => { if (!obj(v)) return null; const a = ganz(v.ausgefuehrt), k = ganz(v.korrigiert), f = ganz(v.fehler); return a == null || k == null || f == null ? null : { ausgefuehrt: a, korrigiert: k, fehler: f, erlaubt: ganz(v.erlaubt), ...(ganz(v.faelle_3) && ganz(v.faelle_4) ? { faelle_3: v.faelle_3, faelle_4: v.faelle_4 } : {}) }; };
 const ZEITRAUM = `in ${TAGE} Tagen`;
 export const verlaufText = (v) => `${v.ausgefuehrt} ausgeführt, ${v.korrigiert} korrigiert, ${v.fehler} Fehler ${ZEITRAUM}`;
 
@@ -36,7 +39,7 @@ export function aufstiegVon(z) {
   if (stufeFest(z)) return { ...o, art: "fest", verlauf: null };
   if (stufe == null || !v || !(v.ausgefuehrt + v.korrigiert + v.fehler)) return { ...o, art: "ungemessen" };
   if (stufe === 3 || stufe === 4) {
-    const b = bedingungenFuer(stufe, v), genug = v.ausgefuehrt + v.korrigiert + v.fehler >= SCHWELLE[3].mindestens;
+    const b = bedingungenFuer(stufe, v), genug = v.ausgefuehrt + v.korrigiert + v.fehler >= mindest(3, v);
     if (b.some((x) => (x.id === "fehler" || (x.id === "quote" && genug)) && x.zustand === "blockiert")) return { ...o, art: "runter", ziel: stufe - 1, bedingungen: b };
   }
   if (stufe >= 4 || (grenze != null && grenze <= stufe)) return { ...o, art: "ruhig" };
@@ -47,7 +50,7 @@ export function aufstiegVon(z) {
 }
 
 const RANG = { hoch: 0, runter: 1, unterwegs: 2 };
-const naehe = (x) => (x.verlauf ? x.verlauf.ausgefuehrt / SCHWELLE[x.ziel >= 4 ? 4 : 3].mindestens : 0);
+const naehe = (x) => (x.verlauf ? x.verlauf.ausgefuehrt / mindest(x.ziel >= 4 ? 4 : 3, x.verlauf) : 0);
 /** → { gelesen, darf, zeilen (hoch, runter, unterwegs), zahl: { …par art } }. */
 export function aufstiegModell(lesung, { bereich = null } = {}) {
   const roh = obj(lesung) && !lesung.fehler ? arr(lesung.zeilen) : null;

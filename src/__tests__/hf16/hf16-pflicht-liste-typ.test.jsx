@@ -59,7 +59,8 @@ describe("HF16 · le Kunde d'une pièce (prod : `kunde` vide en tête, le nom da
   });
   it("l'écran charge ces fiches par le lecteur de la maison", () => {
     const E = readFileSync(new URL("../../modules/ln/components/PflichtListe.jsx", import.meta.url), "utf8");
-    expect(E).toContain("useVolleDokumente(koepfe, brauchtFiche)");
+    expect(E).toContain("useVolleDokumente(koepfe, brauchtGanz)");   // 24.12 : aussi les fiches que le Wochenplan peut compléter
+    expect(E).toContain("const brauchtGanz = (d) => brauchtFiche(d) || ");
   });
 });
 

@@ -49,7 +49,7 @@ const satzUndEnde = (s) => { const i = s.search(/:\s/u); return i > 0 ? { kopf: 
 function verbIn(kopf, karte) {
   const blind = kopf.replace(/["„“»«][^"“”»«]*["“”»«]/gu, (x) => "_".repeat(x.length));
   let da = null;
-  for (const inf of Object.keys(karte)) for (const m of blind.matchAll(new RegExp(`(?<![\\p{L}\\p{N}_-])${inf}(?![\\p{L}\\p{N}_-])${ENDE}`, "gu"))) if (!da || m.index < da.von || (m.index === da.von && inf.length > da.inf.length)) da = { inf, von: m.index };
+  for (const inf of Object.keys(karte)) for (const m of blind.matchAll(new RegExp(`(^|[^\\p{L}\\p{N}_-])${inf}(?![\\p{L}\\p{N}_-])${ENDE}`, "gu"))) { const von = m.index + m[1].length; if (!da || von < da.von || (von === da.von && inf.length > da.inf.length)) da = { inf, von }; }   // sans regard en arrière : Safari avant 16.4 ne le lit pas
   // « die Aufgabe an die Verwaltung geben und zuweisen » reste au premier ; « planen, einplanen » n'arrive pas.
   return da;
 }

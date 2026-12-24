@@ -16100,7 +16100,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même verdict redit est reconnu par schonSo sur st geprueft : la porte rend le rec stocké sans l'écraser et sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:334"
+     "quelle": "src/modules/ln/managementRepository.js:325"
     },
     {
      "porte": "lnManagementRepository.akzeptieren",
@@ -16110,7 +16110,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_akzeptiert",
-     "quelle": "src/modules/ln/managementRepository.js:348"
+     "quelle": "src/modules/ln/managementRepository.js:339"
     },
     {
      "porte": "lnManagementRepository.akzeptieren",
@@ -16452,7 +16452,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même Zeitraum redit sur la même box est reconnu par schonSo (typ, bestaetigt, von, bis) : le rec stocké est rendu tel quel, sans nouvel horodatage ni seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:775"
+     "quelle": "src/modules/ln/managementRepository.js:762"
     },
     {
      "porte": "lnManagementRepository.boxAkzeptieren",
@@ -16462,7 +16462,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_zeitraum_akzeptiert",
-     "quelle": "src/modules/ln/managementRepository.js:687"
+     "quelle": "src/modules/ln/managementRepository.js:678"
     },
     {
      "porte": "lnManagementRepository.boxAkzeptieren",
@@ -16816,7 +16816,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le geste écrit le rec à la clé cible et le retire de la clé source : rejoué avec le même rec, il remplace le rec cible (une seule entrée, seul umgehaengtAm change) et ajoute une ligne de Verlauf ; avec vonKey égal à zielKey il rend unveraendert sans rien écrire",
-     "quelle": "src/modules/ln/managementRepository.js:656"
+     "quelle": "src/modules/ln/managementRepository.js:647"
     },
     {
      "porte": "lnManagementRepository.neuZuordnen",
@@ -16826,7 +16826,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_neu_zugeordnet",
-     "quelle": "src/modules/ln/managementRepository.js:658"
+     "quelle": "src/modules/ln/managementRepository.js:649"
     },
     {
      "porte": "lnManagementRepository.neuZuordnen",
@@ -23852,7 +23852,7 @@
     "anker": [
      "projekte.nachtrag-terrain-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:77 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
    },
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
@@ -23947,7 +23947,7 @@
     "anker": [
      "projekte.nachtrag-terrain-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:77 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
    },
    "nach": [
     "2026-11-28|lnb|passage|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
@@ -32491,7 +32491,7 @@
     "anker": [
      "projekte.nachtrag-terrain-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:77 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
    },
    "nach": [
     "2026-11-28|lnb|passage|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
@@ -36603,7 +36603,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:722 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle"
@@ -47154,7 +47154,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:504"
+    "quelle": "src/modules/ln/managementRepository.js:495"
    },
    "lesen": [
     {
@@ -47176,7 +47176,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:504"
+     "quelle": "src/modules/ln/managementRepository.js:495"
     }
    ],
    "deckt": [
@@ -47318,7 +47318,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même refus, avec le même motif et la même note, redit depuis un écran périmé est reconnu (schonSo, puis veraltet) : le compteur n'avance pas, aucune seconde ligne ni seconde cloche ; un refus redit depuis l'écran rafraîchi (compteur 1) est un second jugement et compte",
-     "quelle": "src/modules/ln/managementRepository.js:513"
+     "quelle": "src/modules/ln/managementRepository.js:504"
     },
     {
      "porte": "lnManagementRepository.ablehnen",
@@ -47328,7 +47328,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_abgelehnt",
-     "quelle": "src/modules/ln/managementRepository.js:550"
+     "quelle": "src/modules/ln/managementRepository.js:541"
     },
     {
      "porte": "lnManagementRepository.ablehnen",
@@ -47780,7 +47780,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le rec d'écran, la porte rend le même état (st hochgeladen, akzeptanzZurueck refaite avec un nouvel horodatage) et ajoute une ligne de Verlauf ; relue depuis le magasin sans rec, elle refuse « Dieser LN ist nicht akzeptiert »",
-     "quelle": "src/modules/ln/managementRepository.js:393"
+     "quelle": "src/modules/ln/managementRepository.js:384"
     },
     {
      "porte": "lnManagementRepository.akzeptanzZuruecknehmen",
@@ -47790,7 +47790,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_akzeptanz_zurueckgenommen",
-     "quelle": "src/modules/ln/managementRepository.js:405"
+     "quelle": "src/modules/ln/managementRepository.js:396"
     },
     {
      "porte": "lnManagementRepository.akzeptanzZuruecknehmen",
@@ -48258,7 +48258,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le rec d'écran, la porte rend le même état (st hochgeladen, entkoppelt refait avec un nouvel horodatage) et ajoute une ligne de Verlauf ; relue depuis le magasin sans rec, elle refuse « Dieser LN ist nicht akzeptiert »",
-     "quelle": "src/modules/ln/managementRepository.js:457"
+     "quelle": "src/modules/ln/managementRepository.js:448"
     },
     {
      "porte": "lnManagementRepository.entkoppeln",
@@ -48268,7 +48268,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_entkoppelt",
-     "quelle": "src/modules/ln/managementRepository.js:470"
+     "quelle": "src/modules/ln/managementRepository.js:461"
     },
     {
      "porte": "lnManagementRepository.entkoppeln",
@@ -48616,7 +48616,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "écarter deux fois la même proposition : la seconde fois il n'y a plus d'entrée, la porte rend null sans écrire ni tracer",
-     "quelle": "src/modules/ln/managementRepository.js:1165"
+     "quelle": "src/modules/ln/managementRepository.js:1151"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
@@ -48626,7 +48626,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_zuordnung_verworfen",
-     "quelle": "src/modules/ln/managementRepository.js:1169"
+     "quelle": "src/modules/ln/managementRepository.js:1155"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",

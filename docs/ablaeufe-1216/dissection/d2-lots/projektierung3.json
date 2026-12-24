@@ -212,7 +212,7 @@
     [
      1,
      300,
-     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -382,12 +382,12 @@
    ]
   },
   "src/modules/projektierung/schichtenSerie.js": {
-   "lignes": 113,
+   "lignes": 116,
    "tranches": [
     [
      1,
-     113,
-     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     116,
+     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -667,7 +667,7 @@
     [
      1,
      300,
-     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -677,7 +677,7 @@
     [
      305,
      542,
-     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

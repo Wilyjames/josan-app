@@ -12,3 +12,5 @@
 - L'ouverture ne vaut que pour les demandes du Planspiel (en-tête `x-client-info: josan-planspiel`). Aucun autre écran ne montre davantage.
 - **Reste fermé** : paie et coûts par personne, somme des salaires par chantier, mesure du Lohn, Verbandbuch, documents médicaux, motifs privés d'absence. Aucune écriture ne s'ouvre.
 - Bancs : `scripts/planspiel-direkt-1223/alles-lesen-pglite.mjs`, `alles-lesen-app.mjs`, `lese-unterschied.mjs`.
+
+**24.12 (A4) : la question « planbar ? » part de nouveau.** Deux gardes du client, plus jeunes que cette clé, ne la posaient plus pour un profil sans les six droits (Fuhrpark, LN-Management …) : « Nachweise der Personen: nicht gelesen » à la place de « Nichts ». Dans le moteur du Planspiel elle part, le serveur juge (149100) ; ailleurs, rien ne change. Restent différents, exprès : Vertragsstunden, jour d’une demande d’absence.

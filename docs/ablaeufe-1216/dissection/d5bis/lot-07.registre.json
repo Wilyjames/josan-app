@@ -211,12 +211,12 @@
    ]
   },
   "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js": {
-   "lignes": 146,
+   "lignes": 147,
    "tranches": [
     [
      1,
-     146,
-     "Pure Schwellenlernlogik: fristVorschlag wählt kleinste ganze Werktagsfrist mit mindestens 80 Prozent fristgerecht aus gemessenen Varianten (Stichprobe mindestens 8), sollVorschlag Median der 4 besten Wochen nur bei Leitungs-Soll; schreibAuftrag mappt auf fristSetzen/sollSetzen; vorschlagUebernehmen einzige Schreibung über P-Port nach Ja; Verwerfen in localStorage; nie automatische Übernahme, auch nicht bei Stufe 5."
+     147,
+     "Pure Schwellenlernlogik: fristVorschlag wählt kleinste ganze Werktagsfrist mit mindestens 80 Prozent fristgerecht aus gemessenen Varianten (Stichprobe mindestens 8), sollVorschlag Median der 4 besten Wochen nur bei Leitungs-Soll; schreibAuftrag mappt auf fristSetzen/sollSetzen; vorschlagUebernehmen einzige Schreibung über P-Port nach Ja; Verwerfen in localStorage; nie automatische Übernahme, auch nicht bei Stufe 5. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -496,7 +496,7 @@
     [
      1,
      75,
-     "BeobachterBlock: unter q6-Schalter beobachterSchaetzen für Glieder 4 Durchgeführt und 5 LN eingegangen, zeigt geschätzte/gemessene Stunden, Untergrenze, Totzeit, Quote und Gründe ohne Schätzung, Hotfix-Texte und ZeilenKnopf-Navigation; Freigegeben (Lohn) nicht geschätzt; keine Schreibzugriffe; Import chiffresLage am Dateiende."
+     "BeobachterBlock: unter q6-Schalter beobachterSchaetzen für Glieder 4 Durchgeführt und 5 LN eingegangen, zeigt geschätzte/gemessene Stunden, Untergrenze, Totzeit, Quote und Gründe ohne Schätzung, Hotfix-Texte und ZeilenKnopf-Navigation; Freigegeben (Lohn) nicht geschätzt; keine Schreibzugriffe; Import chiffresLage am Dateiende. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -621,7 +621,7 @@
     [
      1,
      95,
-     "Pure Beobachter-Schätzung: aus fälligen bestätigten Schichten und Totzeit-p90 je Glied 4/5 gemessen, belegt (LN), unterwegs, überfällig, Quote reifer Schichten, Schätzung mit Spanne; ohne Quelle oder zu wenig Verlauf kein Wert; Untergrenze wenn nur LN gelesen; Lohn-Glied nie geschätzt; keine Schreibzugriffe."
+     "Pure Beobachter-Schätzung: aus fälligen bestätigten Schichten und Totzeit-p90 je Glied 4/5 gemessen, belegt (LN), unterwegs, überfällig, Quote reifer Schichten, Schätzung mit Spanne; ohne Quelle oder zu wenig Verlauf kein Wert; Untergrenze wenn nur LN gelesen; Lohn-Glied nie geschätzt; keine Schreibzugriffe. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
