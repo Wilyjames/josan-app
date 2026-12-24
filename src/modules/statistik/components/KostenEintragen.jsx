@@ -1,6 +1,6 @@
 // FONCTIONS-1, 24.12.2026 — die Liste unter « In diesen Kosten fehlt … » : je Eintrag ein Feld. Enter speichert und geht zum nächsten ; am Telefon, dessen Zifferntasten kein Enter haben,
 //  tut es der Knopf neben dem Feld. Die Türen und das « Rückgängig » : ../kostenEintragen1224.js. Die Liste bleibt stehen, wie sie geöffnet wurde : eine gespeicherte Zeile springt nicht weg.
-import { useRef, useState } from "react"; import "./wirtschaftLageStil.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useRef, useState } from "react"; import "./wirtschaftLageStil.js";
 import { tt } from "../../../i18n.js"; import { euro, uid } from "../../../lib/format.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { kostenPlausibelFrage } from "../../fuhrpark/logic.js";
 import { felderVon, hatFeld, zeilePruefen, zeileSpeichern, betragLesen, NEU_WORT } from "../kostenEintragen1224.js";
