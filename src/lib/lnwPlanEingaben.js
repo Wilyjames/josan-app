@@ -20,7 +20,7 @@
 //  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
 // ============================================================
 import { lnZeitraumEinstellung } from "./lnZeitraum.js"; import { lnZeitraumBaustelleAn } from "./lnZeitraumSchalter.js"; // HOTFIX LN-ZEITRAUM 11.11 · P3 P74 (T41) : sous ln:zeitraum_baustelle
-import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
+import { kundeEntscheidung, lnwTypAusName, LNW_FWD, LNW_INFRAGO, normKunde } from "./kunden.js"; import { lnwBueroWahl } from "../modules/ln/projektBuero.js";
 import { lnwVorbereitenSchritte, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js"; import { durchziehen } from "./inSchritten1223.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "./dokument/teilen.js";
@@ -71,7 +71,7 @@ export const OHNE_KUNDE = "— ohne Kunde —";
 /**
  *  Le Kunde avec lequel le Leistungsnachweis se dérive, et ce qui reste
  *  ouvert : `{ kunde, offen[], vorgabe }`. `vorgabe` vaut `"stammdaten"`
- *  (réglé), `"name"` (déduit du nom), `"standard"` (défaut FWD). Pur.
+ *  (réglé), `"name"` (déduit du nom), `"standard"` (défaut FWD), `"projekt"` (mode « Infrago Büro », voir plus bas). Pur.
  */
 export function kundeFuerPlan(sd, name) {
   const n = txt(name) === OHNE_KUNDE ? "" : txt(name);
@@ -84,6 +84,12 @@ export function kundeFuerPlan(sd, name) {
   if (!n) offen.push(zuErgaenzenEintrag({ feld: "auftraggeber", label: PLANFOLGER_OFFEN.kunde, pflicht: true, grund: PLANFOLGER_OFFEN.kundeGrund }));
   offen.push(zuErgaenzenEintrag({ feld: "lnwTyp", label: PLANFOLGER_OFFEN.lnwTyp, pflicht: true, grund: PLANFOLGER_OFFEN.lnwTypGrund }));
   return { kunde, offen, vorgabe: ausName ? "name" : "standard" };
+}
+/** 24.12.2026 — UN PROJET « INFRAGO BÜRO » DIT DÉJÀ LE VORDRUCK. Le Kunde sans LNW-Typ prenait le FWD par défaut, contre le mode réglé au projet, et le LN
+ *  demandait encore un « LNW-Typ ». Le mode est une décision humaine : il vaut quand ni la fiche ni le nom du Kunde ne disent rien ; eux passent avant lui. */
+export function kundeMitBueroProjekt(kp, { kopf = null, einsaetze = null, projekte = null, projektId = null } = {}) {
+  if (!kp || kp.vorgabe !== "standard" || !Array.isArray(projekte) || !lnwBueroWahl({ kopf, einsaetze }, projekte, { projektId }).variante) return kp;
+  return { ...kp, kunde: { ...kp.kunde, lnwTyp: LNW_INFRAGO }, offen: kp.offen.filter((o) => o.feld !== "lnwTyp"), vorgabe: "projekt" };
 }
 
 
@@ -300,10 +306,11 @@ export function lnwPlanGrundlage(data, gruppe) {
   // ne le porte pas : il se lit alors sur le bund, la même lecture du plan.
   const roh = Object.prototype.hasOwnProperty.call(gruppe, "kunde") ? gruppe.kunde : bund.kunde;
   const kundeName = txt(roh) === OHNE_KUNDE ? "" : txt(roh);
-  const kp = kundeFuerPlan(sd, kundeName);
+  const kp0 = kundeFuerPlan(sd, kundeName);
   const { einsaetze, abwesende } = lnwOhneAbwesende(einsaetzeIso(bund), abwesenheitMagazine(data));   // AUD-D08-406 (04.11.2026)
   const eingaben = lnwPlanEingaben(weeks, gruppe);
-  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: kopfBaustellen(gruppe, paare), anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
+  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp0.kunde, kundeName, baustelle: kopfBaustellen(gruppe, paare), anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
+  const kp = kundeMitBueroProjekt(kp0, { kopf, einsaetze, projekte: data && data.bueroProjekte, projektId: data && data.bueroProjektId });
   const offen = kp.offen.slice();
   const empfaenger = dokumentEmpfaenger(einsaetze, sd);
   if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {

@@ -166,7 +166,7 @@
    ]
   },
   "src/modules/lohn/sonderfall.js": {
-   "lignes": 152,
+   "lignes": 146,
    "tranches": [
     [
      1,
@@ -180,8 +180,8 @@
     ],
     [
      112,
-     152,
-     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn'). · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     146,
+     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
     ]
    ]
   },
@@ -201,12 +201,12 @@
    ]
   },
   "src/modules/lohn/stammdatenRueckleser.js": {
-   "lignes": 39,
+   "lignes": 35,
    "tranches": [
     [
      1,
-     39,
-     "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     35,
+     "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben."
     ]
    ]
   },
@@ -336,7 +336,7 @@
    ]
   },
   "src/modules/lohn/urlaubKuerzungRepository.js": {
-   "lignes": 85,
+   "lignes": 78,
    "tranches": [
     [
      1,
@@ -345,8 +345,8 @@
     ],
     [
      33,
-     85,
-     "entscheiden schreibt state:urlaubkuerzung, Verlauf urlaubkuerzung_entschieden, Glocke ma:<id> urlaub_kuerzung (info); zuruecknehmen schreibt Status zurueckgenommen und Verlauf, aber KEINE Glocke an den Mitarbeiter; Repository seriell mit torWache('lohn'). App-Eingabe Profil lohn/master, Stufe 3 (Mensch entscheidet). · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     78,
+     "entscheiden schreibt state:urlaubkuerzung, Verlauf urlaubkuerzung_entschieden, Glocke ma:<id> urlaub_kuerzung (info); zuruecknehmen schreibt Status zurueckgenommen und Verlauf, aber KEINE Glocke an den Mitarbeiter; Repository seriell mit torWache('lohn'). App-Eingabe Profil lohn/master, Stufe 3 (Mensch entscheidet)."
     ]
    ]
   },

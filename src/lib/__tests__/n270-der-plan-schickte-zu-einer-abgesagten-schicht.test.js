@@ -124,9 +124,9 @@ describe("n°270 · UNIT — le message ne donne plus de consigne pour un jour a
     // Mesuré en production : 2 Einsätze · 15:00 h alors qu'une seule journée
     // avait lieu. Les deux nombres annonçaient du travail à faire.
     expect(nachricht("").split("\n").find((l) => l.startsWith("*Deine Woche im Überblick:*")))
-      .toBe("*Deine Woche im Überblick:* 2 Einsätze · 15:00 h netto");
+      .toBe("*Deine Woche im Überblick:* 2 Einsätze · 15:00 Std. netto");
     expect(nachricht("Ausfallschicht bezahlt").split("\n").find((l) => l.startsWith("*Deine Woche im Überblick:*")))
-      .toBe("*Deine Woche im Überblick:* 1 Einsatz · 7:30 h netto · 1× Ausfall"); // R34 : singulier
+      .toBe("*Deine Woche im Überblick:* 1 Einsatz · 7:30 Std. netto · 1× Ausfall"); // R34 : singulier
   });
 
   it("⑤ le VOISIN reste intact : le jour qui a lieu garde toutes ses consignes", () => {
@@ -208,7 +208,7 @@ describe("n°270 · KETTE — l'amont pose le fait, l'aval le respecte", () => {
     const eins = weekEinsaetze(week);
     expect(planEmpfaenger(eins)).toContain("Ali Arbeiter");
     const msg = planNachricht("Ali Arbeiter", week, eins, 0, {}, SD);
-    expect(msg).toContain("*Deine Woche im Überblick:* 0 Einsätze · 0:00 h netto · 2× Ausfall");
+    expect(msg).toContain("*Deine Woche im Überblick:* 0 Einsätze · 0:00 Std. netto · 2× Ausfall");
     expect(msg.match(/Fällt aus/g) || []).toHaveLength(2);
     expect(msg, "aucune consigne nulle part").not.toContain("Arbeitszeit:");
   });

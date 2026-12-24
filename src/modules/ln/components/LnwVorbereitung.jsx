@@ -38,7 +38,7 @@ import { lnAuditFixAn } from "../auditFix1208.js"; import { MEHRERE_BUERO_CODE }
 import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
+import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan, kundeMitBueroProjekt } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
 // 08.10.2026 · Wortlaut 514 — `planzeitenHinweis` compose l'avertissement
 // avec le compte ; l'ancien `GEPLANT_HINWEIS` (un refus) n'existe plus.
 import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js"; import IstNachAblageHinweis from "./IstNachAblageHinweis.jsx"; // etape (6) « LN garder » — pose EN FIN DE LIGNE : ce fichier est cite 2731 fois par numero de ligne dans docs, rien ne doit se decaler
@@ -106,7 +106,7 @@ export default function LnwVorbereitung({
     () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
     [stammdaten, kundeName, kopf],
   );
-  const vorlaeufig = useMemo(() => (entscheidung.geregelt ? null : kundeFuerPlan(stammdaten, kundeName || (kopf && kopf.auftraggeber) || "")), [entscheidung, stammdaten, kundeName, kopf]); const kunde = vorlaeufig ? vorlaeufig.kunde : entscheidung.kunde; // AUDIT 12-1 (30.10.2026) : la MÊME décision que le planFolger (Wortlaut 516) — non réglé = gabarit standard, la pièce déjà née se retrouve
+  const vorlaeufig = useMemo(() => (entscheidung.geregelt ? null : kundeMitBueroProjekt(kundeFuerPlan(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""), { kopf, einsaetze, projekte: bueroProjekte, projektId: bueroWahl })), [entscheidung, stammdaten, kundeName, kopf, einsaetze, bueroProjekte, bueroWahl]); const kunde = vorlaeufig ? vorlaeufig.kunde : entscheidung.kunde, ausProjekt = !!vorlaeufig && vorlaeufig.vorgabe === "projekt"; // AUDIT 12-1 (30.10.2026) : la MÊME décision que le planFolger (Wortlaut 516) — non réglé = gabarit standard, la pièce déjà née se retrouve
 
   const lage = useMemo(() => {
     if (!kunde) return null; // AUDIT 12-1 : plus de `null` pour un Kunde non réglé — sinon ni « Öffnen » ni « veraltet »
@@ -278,13 +278,13 @@ export default function LnwVorbereitung({
               pas `typQuelle`. Deux fenêtres avaient écrit la même clause avec
               deux noms ; c'est la porte qui tranche, l'écran la cite. */}
           {kunde && kunde.lnwTyp &&
-            <span className={"wchip " + (entscheidung.quelle === "name" || vorlaeufig ? "amber" : "blue") + " rf-lnwv-vorlage"}
+            <span className={"wchip " + (entscheidung.quelle === "name" || (vorlaeufig && !ausProjekt) ? "amber" : "blue") + " rf-lnwv-vorlage"}
               data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || (vorlaeufig ? vorlaeufig.vorgabe : "")}
-              title={vorlaeufig ? tt("Standard-Vorlage, vorläufig — LNW-Typ in den Kundenstammdaten bestätigen") : entscheidung.quelle === "name"
+              title={ausProjekt ? tt("Vorlage aus dem Projekt: Infrago Büro") : vorlaeufig ? tt("Standard-Vorlage, vorläufig — LNW-Typ in den Kundenstammdaten bestätigen") : entscheidung.quelle === "name"
                 ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
                 : tt("Vorlage in den Kundenstammdaten gewählt")}>
               {tt(LNW_TYP_LABEL[kunde.lnwTyp])}
-              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}{vorlaeufig && <> · {tt("vorläufig")}</>}
+              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}{vorlaeufig && <> · {tt(ausProjekt ? "aus dem Projekt" : "vorläufig")}</>}
             </span>}
           {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
         </div>

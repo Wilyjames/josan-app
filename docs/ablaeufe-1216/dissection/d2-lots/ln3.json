@@ -147,17 +147,17 @@
    ]
   },
   "src/modules/ln/postfachFile.js": {
-   "lignes": 529,
+   "lignes": 542,
    "tranches": [
     [
      1,
-     280,
-     "File du Postfach (§8) branchée sur la file unique lib/entscheidungen.js : six règles LN (scan ohne Zuordnung, Freigabe ohne Empfänger, Unterschrift fehlt, Rücklauf zu prüfen, Zuordnung abweichend, ln_fehlt) avec responsable = profil (besitzer), « Keine Frist bekannt » et « Keine Person benannt », priorité calculée par les faits (abschluss_verhindert = hoch) ou posée à la main (prioritaeten du magasin). zuordnungVorschlaege (§9) rend concordances/contradictions (A-Nr., Kunde, Plantage, LN-Nummer) : « Ein Vorschlag ist keine Zuordnung — bestätigen muss ein Mensch » (l.190) — règle automatisable (candidat unique sans contradiction). Début de pruefHinweise. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     290,
+     "File du Postfach (§8) branchée sur la file unique lib/entscheidungen.js : six règles LN (scan ohne Zuordnung, Freigabe ohne Empfänger, Unterschrift fehlt, Rücklauf zu prüfen, Zuordnung abweichend, ln_fehlt) avec responsable = profil (besitzer), « Keine Frist bekannt » et « Keine Person benannt », priorité calculée par les faits (abschluss_verhindert = hoch) ou posée à la main (prioritaeten du magasin). zuordnungVorschlaege (§9) rend concordances/contradictions (A-Nr., Kunde, Plantage, LN-Nummer) : « Ein Vorschlag ist keine Zuordnung — bestätigen muss ein Mensch » (l.190) — règle automatisable (candidat unique sans contradiction). Début de pruefHinweise. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     281,
-     529,
-     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     291,
+     542,
+     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1116,7 +1116,7 @@
    "declencheur": "clic | événement:règle de bande ln_unterschrift_fehlt (jumeau, niveau ≥ 3)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachFile.js:387-388 (postfachRechte.korrektur : darfSchreiben('dateien') et, sous LN-ORDRE W6, darfSchreiben('ln')) → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; aucune porte serveur, seule la cloche est écrite",
+   "droit": "src/modules/ln/postfachFile.js:400-388 (postfachRechte.korrektur : darfSchreiben('dateien') et, sous LN-ORDRE W6, darfSchreiben('ln')) → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; aucune porte serveur, seule la cloche est écrite",
    "peutAussi": [
     "master",
     "chefin"
@@ -1149,7 +1149,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
-      "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
+      "src/modules/ln/postfachFile.js:330 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
      "schwelle": "zone de signature ouverte sur la Fassung envoyée, aucune cloche ln-unterschrift déjà posée, destinataire joignable, ligne du catalogue ebf8ef5cfe au niveau ≥ 3",
@@ -1207,7 +1207,7 @@
     "ln.unterschriftAnfordern"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachFile.js:387 (postfachRechte.freigeben : darfSchreiben('dateien')) → src/lib/roles.js:1338 (dateien) ; LN-Management lnb (src/lib/roles.js:1159)",
+   "droit": "src/modules/ln/postfachFile.js:400 (postfachRechte.freigeben : darfSchreiben('dateien')) → src/lib/roles.js:1338 (dateien) ; LN-Management lnb (src/lib/roles.js:1159)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1250,7 +1250,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1336,7 +1336,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1417,7 +1417,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1500,7 +1500,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1579,7 +1579,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1657,7 +1657,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",
@@ -1726,7 +1726,7 @@
    "ecran": "LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun)",
    "declencheur": "clic",
    "profil": "lnb",
-   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383",
+   "droit": "src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396",
    "peutAussi": [
     "teamleiter",
     "einsatzleiter",

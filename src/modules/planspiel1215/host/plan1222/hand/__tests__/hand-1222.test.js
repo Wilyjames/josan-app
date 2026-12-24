@@ -99,6 +99,11 @@ describe("hand — ce qui ne part pas, et pourquoi", () => {
     expect(p).toMatchObject({ veraltet: 1, darfStarten: false }); expect(p.schritte[0].geaendert).toEqual(["maId"]);
     expect((await ja(w, p)).stand).toBe("nichts"); expect(w.namen()).toEqual([]);
   });
+  it("Aufgabe sans date : le pas dit quand même qui reçoit quoi (JUMEAU-1, J1-11)", async () => {
+    const w = falscheWelt(), { deadline, ...werte } = A.aufgabe.werte, s = (await plan(w, [{ ...A.aufgabe, werte }])).schritte[0];
+    expect(s.stand).toBe(STAND.fehlt); expect(s.fehlt).toEqual(["deadline"]); expect(s.satz).toMatch(/bekommt die Aufgabe „Reifen prüfen“\.$/); expect(s.satz).not.toBe(s.titel); expect(deadline).toBeTruthy();
+    const { titel, ...ohne } = werte; expect((await plan(w, [{ ...A.aufgabe, werte: ohne }])).schritte[0].satz).toBe("Aufgabe zuweisen");
+  });
   it("probe sans base : le plan le dit", async () => { const w = falscheWelt(); expect((await plan(w, [A.aufgabe], { simuliertAm: "x" })).basisFehlt).toBe(true); expect((await plan(w, [A.aufgabe])).basisFehlt).toBe(false); });
   it("l'état change entre la liste et le Ja : rien n'est commencé", async () => {
     const w = falscheWelt(), p = await plan(w, [A.aufgabe, A.fahrzeug]); w.welt.fz[0].mitarbeiterId = "m3";

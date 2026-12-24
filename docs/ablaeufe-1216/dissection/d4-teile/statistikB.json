@@ -197,66 +197,71 @@
    ]
   },
   "src/modules/statistik/logic.js": {
-   "lignes": 2119,
+   "lignes": 2120,
    "tranches": [
     [
      1,
      300,
-     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
+     301,
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     302,
      601,
-     650,
      "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
     ],
     [
+     602,
      651,
-     950,
+     "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
+    ],
+    [
+     652,
+     951,
      "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     951,
-     1000,
+     952,
+     1001,
      "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul."
     ],
     [
-     1001,
-     1300,
-     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     1301,
+     1002,
      1301,
      "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1302,
-     1375,
+     1302,
+     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1303,
+     1376,
      "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1376,
-     1675,
+     1377,
+     1676,
      "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1676,
-     1755,
+     1677,
+     1756,
      "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture."
     ],
     [
-     1756,
-     2055,
+     1757,
+     2056,
      "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     2056,
-     2119,
+     2057,
+     2120,
      "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -945,7 +950,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
@@ -967,7 +972,7 @@
     "ou": "src/modules/statistik/hooks.js:171"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/hooks.js:171 (statistikDatenLaden recalcule la file à chaque lecture) ; src/modules/statistik/logic.js:397 (kostenVorschlag) ; badge src/modules/statistik/logic.js:489 — détection seulement à l'ouverture d'écran ; serveur trg_40_vorschlag supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136 pour les seules kosten_positionen miroir",
+    "heute": "src/modules/statistik/hooks.js:171 (statistikDatenLaden recalcule la file à chaque lecture) ; src/modules/statistik/logic.js:398 (kostenVorschlag) ; badge src/modules/statistik/logic.js:490 — détection seulement à l'ouverture d'écran ; serveur trg_40_vorschlag supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136 pour les seules kosten_positionen miroir",
     "brancher": "un abonnement aux magasins sources (state:verwaltung, state:fuhrpark, state:kraftstoff, state:material, state:unterkunft*) qui émet un signal « Vorschlag offen » et lance la décision selon autopilotDarf('geld')"
    },
    "schritte": [
@@ -986,7 +991,7 @@
      ],
      "regel": {
       "akteur": "autopilot",
-      "daten": "kostenVorschlag src/modules/statistik/logic.js:397, automatischZugeordnet logic.js:423, effektiveZuordnung logic.js:429, modèle réglé logic.js:263",
+      "daten": "kostenVorschlag src/modules/statistik/logic.js:398, automatischZugeordnet logic.js:423, effektiveZuordnung logic.js:429, modèle réglé logic.js:263",
       "schwelle": "Vorschlag direkt avec Baustelle résolue (pas offen, pas nicht_umlegen) ou wirkung pauschal_* ; mois non clos (repository.js:125) ; jamais pour un « direkt » sans cible (offen) qui reste à l'humain",
       "sichtbar": "Verlauf kosten_zuordnung (repository.js:293) et cloche statistik_zuordnungen_entschieden (repository.js:436)",
       "zurueck": "Zurücksetzen statut vorschlag src/modules/statistik/repository.js:278 ou masse src/modules/statistik/repository.js:314"
@@ -999,8 +1004,8 @@
       "5": "apprendre des décisions manuell passées (state:statistik.zuordnungen, Verlauf kosten_zuordnung) la Baustelle d'une catégorie/source récurrente"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/logic.js:489 (offeneVorschlaege — badge, indépendant du réglage)",
-      "2": "src/modules/statistik/logic.js:397 (kostenVorschlag affiché dans la file, indépendant du réglage)",
+      "1": "src/modules/statistik/logic.js:490 (offeneVorschlaege — badge, indépendant du réglage)",
+      "2": "src/modules/statistik/logic.js:398 (kostenVorschlag affiché dans la file, indépendant du réglage)",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:469 (alleVorschlaegeAnnehmen : le clic humain fait office de Ja, indépendant du réglage)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
       "5": "Regler ohne Wirkung — aucune donnée d'apprentissage lue"
@@ -1245,7 +1250,7 @@
       "1": "Regler ohne Wirkung — aucun signal d'échéance",
       "2": "Regler ohne Wirkung — aucune proposition",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:1521 (speichern : clic humain)",
-      "4": "src/modules/statistik/logic.js:1943 (expandRecurring déplie seul les occurrences, indépendant du réglage)",
+      "4": "src/modules/statistik/logic.js:1944 (expandRecurring déplie seul les occurrences, indépendant du réglage)",
       "5": "Regler ohne Wirkung — non lu"
      }
     },
@@ -1313,7 +1318,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:398) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
    "trous": [
@@ -1329,7 +1334,7 @@
     "ou": "src/modules/statistik/components/KostenInventar.jsx:90"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/logic.js:318 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
+    "heute": "src/modules/statistik/logic.js:319 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
     "brancher": "signaler une catégorie dont eigeneRegel = anzahl (le réglage ne touche plus aucune position)"
    },
    "schritte": [
@@ -1345,7 +1350,7 @@
      ],
      "regel": {
       "akteur": "Regler",
-      "daten": "kostenInventar src/modules/statistik/logic.js:318 (wirkung effective, gemischt, eigeneRegel, summe)",
+      "daten": "kostenInventar src/modules/statistik/logic.js:319 (wirkung effective, gemischt, eigeneRegel, summe)",
       "schwelle": "jamais seul : un réglage de catégorie déplace tous ses euros ; proposer seulement quand toutes les positions effectives divergent du réglage",
       "sichtbar": "Verlauf kostenmodell_gesetzt src/modules/statistik/repository.js:223",
       "zurueck": "kostenmodellZuruecksetzen src/modules/statistik/repository.js:238"
@@ -1358,7 +1363,7 @@
       "5": "apprendre de la répartition manuelle répétée d'une catégorie"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/logic.js:356 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
+      "1": "src/modules/statistik/logic.js:357 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
       "2": "Regler ohne Wirkung — aucune proposition",
       "3": "src/modules/statistik/components/KostenInventar.jsx:90 (clic humain après confirmation)",
       "4": "Regler ohne Wirkung — plafond serveur geld 3 et aucun lecteur client",

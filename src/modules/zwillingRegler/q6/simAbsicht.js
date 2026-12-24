@@ -21,6 +21,9 @@ export function simAbsichtSetzen(sim) {
   try { sessionStorage.setItem(KEY, sim.tab); } catch { /* sans stockage : le Regler s'ouvre sur son premier onglet */ }
 }
 
+/** Un onglet est-il demandé ? Regarde sans le prendre. */
+export function simAbsichtDa() { try { return !!sessionStorage.getItem(KEY); } catch { return false; } }
+
 /** À l'ouverture du Regler : l'onglet noté (une fois), sous la clé ; sinon {}. */
 export function simAbsichtNehmen() {
   if (!q6An() && !ablaeufeNeuAn()) return {};

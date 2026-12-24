@@ -4335,7 +4335,7 @@
     "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
-    "src/lib/befehle.metier.js:331",
+    "src/lib/befehle.metier.js:333",
     "src/modules/statistik/entscheidungen.js:123",
     "src/modules/statistik/entscheidungen.js:165"
    ],
@@ -4356,7 +4356,7 @@
     "statistik.entscheidungWirkungErfassen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:334 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
+   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:336 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
    "peutAussi": [
     "chefin",
     "master"
@@ -9127,7 +9127,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "file:<id> → null + state:fileindex (dateiEntfernen, src/lib/files.js:195)"
+     "cible": "file:<id> → null + state:fileindex (dateiEntfernen, src/lib/files.js:196)"
     },
     {
      "art": "kv",
@@ -20086,7 +20086,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "weiter_extern": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "schritte": [
@@ -21234,7 +21234,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:398) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
    "trous": [
@@ -21250,7 +21250,7 @@
     "ou": "src/modules/statistik/components/KostenInventar.jsx:90"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/logic.js:318 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
+    "heute": "src/modules/statistik/logic.js:319 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
     "brancher": "signaler une catégorie dont eigeneRegel = anzahl (le réglage ne touche plus aucune position)"
    },
    "schritte": [
@@ -21266,7 +21266,7 @@
      ],
      "regel": {
       "akteur": "Regler",
-      "daten": "kostenInventar src/modules/statistik/logic.js:318 (wirkung effective, gemischt, eigeneRegel, summe)",
+      "daten": "kostenInventar src/modules/statistik/logic.js:319 (wirkung effective, gemischt, eigeneRegel, summe)",
       "schwelle": "jamais seul : un réglage de catégorie déplace tous ses euros ; proposer seulement quand toutes les positions effectives divergent du réglage",
       "sichtbar": "Verlauf kostenmodell_gesetzt src/modules/statistik/repository.js:223",
       "zurueck": "kostenmodellZuruecksetzen src/modules/statistik/repository.js:238"
@@ -21279,7 +21279,7 @@
       "5": "apprendre de la répartition manuelle répétée d'une catégorie"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/logic.js:356 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
+      "1": "src/modules/statistik/logic.js:357 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
       "2": "Regler ohne Wirkung — aucune proposition",
       "3": "src/modules/statistik/components/KostenInventar.jsx:90 (clic humain après confirmation)",
       "4": "Regler ohne Wirkung — plafond serveur geld 3 et aucun lecteur client",

@@ -12,7 +12,7 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 const SCHICHTEN = ["offen", "pendeln", "geaendert", "abgelehnt"];
 const WORT = { offen: "offen", pendeln: "pendeln", geaendert: "geändert", abgelehnt: "abgelehnt" };
 
-export const ubSchluessel = (z) => "ub:" + s(z && z.name);
+export const ubSchluessel = (z) => "ub:" + s(z && z.name) + (z && z.maId ? "#" + s(z.maId) : "");   // MA-2 24.12 : zwei Zeilen mit gleichem Namen, zwei Schlüssel
 const baustellenVon = (z) => [...new Set(SCHICHTEN.flatMap((k) => liste(z[k]).map((e) => s(e && e.baustelle)).filter((b) => b && b !== "—")))];
 const stand = (z) => SCHICHTEN.filter((k) => liste(z[k]).length).map((k) => WORT[k]);
 

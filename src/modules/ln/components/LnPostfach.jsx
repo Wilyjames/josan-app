@@ -94,7 +94,7 @@ import {
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_POSTFACH_KEY } from "../postfachRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
 import {
-  postfachAufgaben, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
+  postfachAufgaben, zuordnungVorschlaege, pruefHinweise, hinweisDetails, anfrageEntwurf,
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
@@ -1187,9 +1187,9 @@ export default function LnPostfach({
                 ⬇ {tt("Herunterladen")}
               </button> <LnDrehKnopf file={vorschau} toast={toast} />
             </>
-            : <p className="lnp-hinweis">
-              {tt("Zu dieser Fassung ist keine Datei hinterlegt — es gibt nichts anzuzeigen.")}
-            </p>}
+            : <><p className="lnp-hinweis">
+              {tt(offenesDossier.dokumentId ? "Noch keine PDF-Datei: dieser Leistungsnachweis entsteht in der App. Sein Inhalt steht im Dokument." : "Zu dieser Fassung ist keine Datei hinterlegt — es gibt nichts anzuzeigen.")}
+            </p>{offenesDossier.dokumentId && <button type="button" className="btn-dark" data-anker="ln-postfach.vorschau-dokument" onClick={() => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: offenesDossier.dokumentId })}>{tt("Dokument öffnen")}</button>}</>}
           {/* §9 — VÉRIFIER : ce qui manque, et ce que la machine ne peut pas
               lire sur un scan, dit « à vérifier » et jamais « complet ». */}
           {(() => {
@@ -1199,7 +1199,7 @@ export default function LnPostfach({
                 <b>{tt("Zu prüfen")}</b>
                 {p.hinweise.map((h) => (
                   <span key={h.code} className="wchip amber">
-                    {tt(h.text)}{h.details && h.details.length ? `: ${h.details.join(", ")}` : ""}
+                    {tt(h.text)}{hinweisDetails(h)}
                   </span>))}
                 {!p.planGelesen && <span className="lnp-hinweis">{tt("Plan")} — {tt(NICHT_GEMESSEN)}</span>}
               </div>);

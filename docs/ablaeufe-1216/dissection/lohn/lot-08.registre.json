@@ -1,12 +1,12 @@
 {
  "fichiers": {
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 66,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     66,
-     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     79,
+     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -26,7 +26,7 @@
     [
      1,
      32,
-     "Bestätigung « Lohn bezahlt » je Monat und Person (nur Profil master) über die Server-Türen lohn_auszahlungen_lesen, _bestaetigen, _zuruecknehmen ; kein Betrag, keine Überweisung ; Verlauf ohne Name und Betrag ; fehlende Tür = Schritt gibt es nicht, gefallene Lesung = null. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     "Bestätigung « Lohn bezahlt » je Monat und Person (nur Profil master) über die Server-Türen lohn_auszahlungen_lesen, _bestaetigen, _zuruecknehmen ; kein Betrag, keine Überweisung ; Verlauf ohne Name und Betrag ; fehlende Tür = Schritt gibt es nicht, gefallene Lesung = null."
     ]
    ]
   },
@@ -131,22 +131,22 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 220,
+   "lignes": 209,
    "tranches": [
     [
      1,
+     60,
+     "Zehn Schritte des Lohn-Monats (SCHRITTE), Monat an der Reihe (monatDran), Zahltag 15., Hilfen je Person; nennt(): Zuordnung nach id, Name nur wenn die id keiner anderen Zeile gehört (MA-2 24.12, Namensgleiche). Rein."
+    ],
+    [
      61,
-     "Zehn Schritte des Lohn-Monats (SCHRITTE), Monat an der Reihe (monatDran), Zahltag 15., Hilfen je Person; nennt(): Zuordnung nach id, Name nur wenn die id keiner anderen Zeile gehört (MA-2 24.12, Namensgleiche). Rein. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     110,
+     "JE stunden, abwesenheit, abzuege, vorschuss, azk, pruefung: offen, Grund, Personen, Geste; nicht gelesen = offen null."
     ],
     [
-     62,
-     120,
-     "JE stunden, abwesenheit, abzuege, vorschuss, azk, pruefung: offen, Grund, Personen, Geste; nicht gelesen = offen null. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     121,
-     220,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     111,
+     209,
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -156,7 +156,7 @@
     [
      1,
      58,
-     "Liest die Quellen des Lohn-Monats mit den Funktionen des Schirms; ohne Recht darf:false. Gefallene Quelle = null. MA-2 24.12: offener Kraftstoff-Abzug eines früheren Monats wartet weiter, wie im Schirm Abzüge. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     "Liest die Quellen des Lohn-Monats mit den Funktionen des Schirms; ohne Recht darf:false. Gefallene Quelle = null. MA-2 24.12: offener Kraftstoff-Abzug eines früheren Monats wartet weiter, wie im Schirm Abzüge."
     ],
     [
      59,
@@ -171,7 +171,7 @@
     [
      1,
      35,
-     "Weiße Liste der Felder für ein Profil ohne Beträge je Person: kein Betrag verlässt die Kette. Rein. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
+     "Weiße Liste der Felder für ein Profil ohne Beträge je Person: kein Betrag verlässt die Kette. Rein."
     ]
    ]
   },

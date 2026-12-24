@@ -207,12 +207,12 @@
     [
      1,
      160,
-     "Balken, LnErfassen (saisie d'un LN : n°, Rechnungs-Nr., date, Mengen via lnMengenAusEingabe, envoi unique), LnRechnungNrFeld (onBlur pose rechnungNr d'un Abruf), RechnungsSchluesselFeld (onBlur si changé : rechnungsSchluessel du Los), début de LosBlock (chiffres du Tracker sous AN, sinon losStand). Tout passe par onLos → losAendern → projekteRepository.aendern. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Balken, LnErfassen (saisie d'un LN : n°, Rechnungs-Nr., date, Mengen via lnMengenAusEingabe, envoi unique), LnRechnungNrFeld (onBlur pose rechnungNr d'un Abruf), RechnungsSchluesselFeld (onBlur si changé : rechnungsSchluessel du Los), début de LosBlock (chiffres du Tracker sous AN, sinon losStand). Tout passe par onLos → losAendern → projekteRepository.aendern. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      161,
      314,
-     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -357,7 +357,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -377,7 +377,7 @@
     [
      581,
      709,
-     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      710,
@@ -387,7 +387,7 @@
     [
      861,
      1010,
-     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1011,
@@ -402,7 +402,7 @@
     [
      1,
      191,
-     "Grille Soll/Preis/Ist par groupe de LV sous clé projekte:soll_lv_gruppen_1212 : la seule écriture est sollSetzen au blur (l.138) et seulement si le champ a changé depuis le focus (feldGeaendert) ; les valeurs dérivées (Preis du catalogue, Ist du plan) restent des placeholders jamais écrits ; une fonction « ohne LV-Position » avec Ist > 0 est montrée comme Nachtrag-Kandidat (fremd) — détecté à l'écran seulement, aucune cloche ni création."
+     "Grille Soll/Preis/Ist par groupe de LV sous clé projekte:soll_lv_gruppen_1212 : la seule écriture est sollSetzen au blur (l.138) et seulement si le champ a changé depuis le focus (feldGeaendert) ; les valeurs dérivées (Preis du catalogue, Ist du plan) restent des placeholders jamais écrits ; une fonction « ohne LV-Position » avec Ist > 0 est montrée comme Nachtrag-Kandidat (fremd) — détecté à l'écran seulement, aucune cloche ni création. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -777,12 +777,12 @@
    ]
   },
   "src/modules/projekte/lvImport.js": {
-   "lignes": 123,
+   "lignes": 143,
    "tranches": [
     [
      1,
-     123,
-     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249)."
+     143,
+     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249). · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5379,7 +5379,7 @@
   },
   {
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "ou": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193"
+   "ou": "src/modules/projekte/lvImport.js:122 ; src/modules/projekte/lvDb.js:193"
   },
   {
    "was": "Projekt-Doku : garde serveur de la signature",

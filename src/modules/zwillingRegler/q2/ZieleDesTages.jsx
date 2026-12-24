@@ -29,6 +29,7 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
   if (z.stand === "nicht_gemessen")
     return <section className="tb-auftrag" aria-label={tt("Ziele des Tages")} data-anker="tagesbericht.ziele-des-tages" data-stand="nicht-gemessen">
       {kopf}<p className="tb-hinweis" role="status">{tt("Nicht gemessen: Deine Aufgabenlage ist gerade nicht gelesen. Es werden keine Ziele geraten.")}</p></section>;
+  const rest = z.aktionen.length;   // 24.12. : die Liste darunter kann « LN fehlt » nennen, auch wenn kein Ziel abweicht ; der Satz sagt es dann mit
   const geben = (a) => {
     if (typeof onInGeplant !== "function" || !z.uebernehmbar) return;
     onInGeplant({ datum, thema_id: z.themaId, zeile: a.zeile, id: `ziel-${a.id}` });
@@ -38,8 +39,9 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
     <section className="tb-auftrag" aria-label={tt("Ziele des Tages")} data-anker="tagesbericht.ziele-des-tages" data-stand="gemessen">
       {kopf}
       <p className="tb-auftrag-meta">
-        <span className={z.offen ? "tb-auftrag-zustand tb-auftrag-zustand--ohne-quittung" : "tb-auftrag-zustand tb-auftrag-zustand--uebernommen"}>
-          {z.offen ? `${z.offen} ${tt("von")} ${z.gesamt} ${tt("Zielen mit Abweichung")}` : tt("Alle messbaren Ziele erreicht")}
+        <span className={z.offen || rest ? "tb-auftrag-zustand tb-auftrag-zustand--ohne-quittung" : z.gesamt ? "tb-auftrag-zustand tb-auftrag-zustand--uebernommen" : "tb-auftrag-zustand"}>
+          {z.offen ? `${z.offen} ${tt("von")} ${z.gesamt} ${tt("Zielen mit Abweichung")}`
+            : `${tt(z.gesamt ? "Messbare Ziele erreicht" : "Heute ist kein Ziel messbar")}${rest ? ` · ${rest} ${tt(rest === 1 ? "Schritt offen" : "Schritte offen")}` : ""}`}
         </span>
         <span>{tt(z.rolle)}</span>
       </p>

@@ -246,7 +246,7 @@ describe("n°462 · un geste, un seul écran", () => {
   });
 
   it("⑫  le board fabrique son texte chez le même fabricant", () => {
-    expect(BOARD).toMatch(/import \{ planErinnerung, spracheVon \} from "\.\.\/\.\.\/\.\.\/lib\/planNachricht\.js"/);
+    expect(BOARD).toMatch(/import \{ planErinnerung \} from "\.\.\/\.\.\/\.\.\/lib\/planNachricht\.js"/);
     expect(BOARD, "la Mitteilung in-app porte le document, plus six mots")
       .toContain("text: erinnerText(z), ts: now");
     expect(BOARD, "plus de texte écrit sur place")

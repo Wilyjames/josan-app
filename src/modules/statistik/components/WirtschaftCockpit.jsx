@@ -402,7 +402,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
               replie en cartes — une Baustelle, une carte — et chaque cellule
               porte l'etiquette de sa colonne. */}
           <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
-            <table className="tbl tbl-karten"><thead><tr>
+            <table className="tbl tbl-karten wis-pilot"><thead><tr>
               <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
               <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis mit Plan")}</th>
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose bis Projektende")}</th>

@@ -107,7 +107,7 @@
     [
      1,
      67,
-     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -282,7 +282,7 @@
     [
      241,
      500,
-     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,

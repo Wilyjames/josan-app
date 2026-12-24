@@ -83,12 +83,14 @@ function kontoAus(w) {
 }
 
 // MA-2 (23.12.2026, INFO-STANDARD) : zwei gewollte Sätze der Kacheln, sonst muss alles gleich bleiben.
+// 24.12 (Chef) : « Std. », jamais « h » ; seul écart de mot avec la prod : l'unité sous le grand nombre.
+const stdWort = (h) => h.replaceAll("<small>h</small>", "<small>Std.</small>");
 const ohneInfo = (h) => h.replace(/<span>[A-Z][a-z]\., \d\d\.\d\d\.(?: und [^·<]*)? · Jetzt nachtragen ›/g, "<span>Jetzt nachtragen ›").replace(/<p [^>]*ma-urlaub-anspruch-fehlt">[^<]*<\/p>/g, "").replace(/Anspruch nicht eingetragen/g, "davon verplant: —");
 function ausGleich(ctx) {
   if (!Alt) return ctx.skip(`prod-Quelle nicht lesbar (git) : ${altGrund}`);
   for (const forc of [false, null]) {
     kontoErklaerungSetzen(forc);
-    for (const w of welten()) expect(ohneInfo(rendern(Stunden, w, w.name)), `AUS (${forc})`).toBe(rendern(Alt, w, w.name));
+    for (const w of welten()) expect(ohneInfo(rendern(Stunden, w, w.name)), `AUS (${forc})`).toBe(stdWort(rendern(Alt, w, w.name)));
   }
   return undefined;
 }

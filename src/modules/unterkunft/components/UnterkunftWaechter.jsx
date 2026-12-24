@@ -60,7 +60,7 @@ import { pruefungLauf, fgGelesen, kandidatSchluessel, PRUEFUNG_AKTEUR,
 import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
-import { REGELN_STANDARD } from "../logic.js";
+import { REGELN_STANDARD } from "../logic.js"; import { useNurGelesen } from "../ungelesen.js";   // S2 24.12 : nicht gelesen ist nicht leer
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
@@ -80,29 +80,29 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   // LES CLÉS SONT CELLES DU MODULE, à la lettre : React Query ne refait donc
   // aucune requête quand l'écran est ouvert en même temps, et le veilleur ne
   // fabrique pas une seconde lecture du même magasin.
-  const qU = useQuery({ queryKey: UNTERKUNFT_QK,
-    queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
-  const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
-    queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
-  const qK = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus, enabled: !!aktiv,   // UK-08 : la même lecture que l'écran
-    queryFn: () => unterkunftEntscheidungRepository.beides() });
-  const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
-    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
-  const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
-    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv });
+  const qU = useNurGelesen(useQuery({ queryKey: UNTERKUNFT_QK,
+    queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv }), "haus");
+  const qZ = useNurGelesen(useQuery({ queryKey: ["unterkunft", "zuordnungen"],
+    queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv }), "zuordnung");
+  const qK = useNurGelesen(useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus, enabled: !!aktiv,   // UK-08 : la même lecture que l'écran
+    queryFn: () => unterkunftEntscheidungRepository.beides() }), "entscheidung");
+  const qR = useNurGelesen(useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv }), "entscheidungRegeln");
+  const qLt = useNurGelesen(useQuery({ queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv }), "kraftstoff");
   const qFg = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
     queryFn: () => fahrgemeinschaftenRepository.liste(), enabled: !!aktiv });
   const qFgV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
-  const qD = useQuery({ queryKey: DISTANZ_QK,
-    queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
+  const qD = useNurGelesen(useQuery({ queryKey: DISTANZ_QK,
+    queryFn: () => distanzRepository.lesen(), enabled: !!aktiv }), "distanz");
   const verbrauch = useVerbrauchEinstellungen({ enabled: !!aktiv });   // W1-k : éteint, il ne lit rien
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
-  const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],
-    queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv });
-  const qRg = useQuery({ queryKey: ["unterkunft", "regeln"],
-    queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv });
+  const qVt = useNurGelesen(useQuery({ queryKey: ["unterkunft", "vertraege"],
+    queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv }), "vertrag");
+  const qRg = useNurGelesen(useQuery({ queryKey: ["unterkunft", "regeln"],
+    queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv }), "regeln");
 
   const qc = useQueryClient();
   const getan = useRef(new Set());
@@ -277,8 +277,8 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
-  const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, enabled: !!aktiv,   // UK-08 : même clé, même lecture
-    queryFn: () => unterkunftEntscheidungRepository.beides() });
+  const qEnt = useNurGelesen(useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, enabled: !!aktiv,   // UK-08 : même clé, même lecture
+    queryFn: () => unterkunftEntscheidungRepository.beides() }), "entscheidung");
   useEffect(() => {
     if (!aktiv) return;
     if (!qEnt.isSuccess || !Array.isArray(qEnt.data) || !gelesen.stamm) return;
@@ -307,8 +307,8 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   //  même dossier n'est pas retenté dans cette session.
   // ============================================================
   const kreis = planKreisAn();
-  const qEm = useQuery({ queryKey: UK_EL_MARKE_QK, enabled: !!aktiv && kreis,
-    queryFn: () => unterkunftElMarkeRepository.liste() });
+  const qEm = useNurGelesen(useQuery({ queryKey: UK_EL_MARKE_QK, enabled: !!aktiv && kreis,
+    queryFn: () => unterkunftElMarkeRepository.liste() }), "elMarke");
   const folgeVersucht = useRef(new Set());
   useEffect(() => {
     if (!aktiv || !kreis) return;

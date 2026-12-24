@@ -7,7 +7,7 @@
 //  zéro inventé), et rend le geste à l'appelant (`onGeste`) : elle n'ouvre
 //  rien elle-même, elle ne copie aucun dossier.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz } from "../../lib/planUngelesen.js";
+import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich } from "../../lib/planUngelesen.js";
 import { secIkone } from "./SecIkone.jsx";
 import { tt } from "../../i18n.js";
 import { postfach, DRINGLICHKEIT_WORT, POSTFACH_STAND } from "./postfachLogik.js";
@@ -35,7 +35,7 @@ export default function Postfach({ titel, anker = "postfach", quellen = [], quel
     <section className="sec" data-anker={anker}>
       <div className="sec-h"><span className="sec-n">{secIkone(ikone)}</span>
         <span className="sec-t">{tt(titel)}</span>
-        {box.n != null && <span className="lnp-zahl" data-anker="postfach.zahl">{box.n}</span>}</div>
+        {box.n != null && <span className="lnp-zahl" data-anker="postfach.zahl">{zahlOderStrich(box.n)}</span>}</div>
       <div className="sec-b">
         {box.stumm.map((s) => (
           <div key={s.id} className="lnp-refus" role="status" data-anker="postfach.stumm" data-quelle={s.id}>

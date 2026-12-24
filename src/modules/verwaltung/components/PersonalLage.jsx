@@ -1,12 +1,12 @@
 // A3-PERSONAL · 23.12.2026 — die Lage zuerst (INFO-STANDARD) in Personal, Abwesenheiten und Stammdaten.
 // Clé personal:lage_zuerst_1223, AUS = rien rendu, rien calculé. Aucune lecture de plus dans Dokumente et Stammdaten ;
 // Urlaub relit la liste des Anträge par la même porte et la même clé de cache que le panneau du Zwilling.
-import { useMemo } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
 import { useAbgelehnt } from "../../../lib/leseAbgelehnt.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
-import { useAntraegeLage } from "../personalLageLesen.js";
+import { useAntraegeLage } from "../personalLageLesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
 import { hinZu } from "../../gemeinsam/hinZu.js";
@@ -81,13 +81,14 @@ function Nachweise({ vw, mitarbeiter, weeks, einstellungen, vorsorge, ...rest })
 }
 
 function Urlaub({ vw, mitarbeiter, weeks, ...rest }) {
-  const q = useAntraegeLage();
+  const q = useAntraegeLage(), { refetch } = q, gefallen = !!useLeseFehler("state:antraege"), vorher = useRef(gefallen);
+  useEffect(() => { if (vorher.current && !gefallen) refetch(); vorher.current = gefallen; }, [gefallen, refetch]);   // S2 24.12 : eine gefallene Lesung gibt [] MIT Erfolg ; kommt sie zurück, wird neu gelesen
   const lage = useMemo(() => {
     if (q.isLoading) return null;
     const konten = vw.urlaubKonto || {}, aktiv = mitarbeiter.filter((m) => m && m.id && !m.deletedAt);
     const ohneAnspruch = aktiv.filter((m) => { const k = konten[m.id] || {}; return urlaubAnspruchAnzeige(k, urlaubAnspruchStandardFest(m, k.jahr)).wert == null; });
-    return urlaubLage({ antraege: q.isError || rest.antraegeUngelesen ? null : q.data, schichten: planEinsaetze(weeks || []), ohneAnspruch, konten: aktiv.length, heute: heuteIso(), uhrzeit: uhrBerlin() });
-  }, [q.isLoading, q.isError, q.data, rest.antraegeUngelesen, vw.urlaubKonto, mitarbeiter, weeks]);
+    return urlaubLage({ antraege: q.isError || gefallen ? null : q.data, schichten: planEinsaetze(weeks || []), ohneAnspruch, konten: aktiv.length, heute: heuteIso(), uhrzeit: uhrBerlin() });
+  }, [q.isLoading, q.isError, q.data, gefallen, vw.urlaubKonto, mitarbeiter, weeks]);
   return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
 }
 
@@ -110,8 +111,11 @@ function Psa({ vw, mitarbeiter, weeks, einstellungen, ...rest }) {
 }
 
 /** Personal : Dokumente, Medizinische Unterlagen (Vorsorge, qui lit la santé seulement) et Urlaub. */
+const LUECKE = Object.freeze({ satz: LUECKE_TEXT, faelle: [] });   // S2 24.12 : ohne Plan oder Personen wäre « niemand gesperrt » erfunden
 export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], ...rest }) {
+  const urteil = useUrteilMoeglich(rest.weeks, mitarbeiter);
   if (!personalLageAn() || !vw || vw.laedt || vw.lesefehler || vw.leseOhneDaten === true) return null;
+  if ((!urteil.plan || !urteil.stamm) && (["urlaubverw", "dokumente", "schulungen", "psakleidung"].includes(view) || (view === "medizinisch" && med))) return <LageZuerst lage={LUECKE} anker="personal.lage" knopf={() => null} />;
   if (view === "urlaubverw") return <Urlaub vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   if (view === "dokumente") return <Nachweise vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   if (view === "schulungen") return <Schulungen vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
@@ -122,10 +126,11 @@ export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], 
 /** Abwesenheiten : tout vient de l'écran, aucune lecture de plus. */
 export function AbwesenheitenLage({ liste, heuteWeg, antraege, weeks, mitarbeiter = [], heute, gelesen = true, drole = "", freigabeDarf = false, auDarf = false }) {
   useAbgelehnt("state:antraege", !(antraege || []).length);   // MA-1 24.12 : leer, weil abgelehnt ≠ « niemand abwesend » ; der Schirm fragt den Lesestand selbst
+  const urteil = useUrteilMoeglich(weeks, mitarbeiter), offen = !urteil.plan || !urteil.stamm;   // S2 24.12 : « 3 von 0 Kollegen »
   const freigaben = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), enabled: personalLageAn() }).data || null;   // dieselbe Liste wie der Block darunter
-  const lage = useMemo(() => (personalLageAn() ? abwesenheitLage({ liste, heuteWeg, antraege: antraege || [], freigaben, gelesen, heute: heute || heuteIso(), uhrzeit: uhrBerlin(),
+  const lage = useMemo(() => (offen && gelesen && personalLageAn() ? LUECKE : personalLageAn() ? abwesenheitLage({ liste, heuteWeg, antraege: antraege || [], freigaben, gelesen, heute: heute || heuteIso(), uhrzeit: uhrBerlin(),
     gesamt: mitarbeiter.filter((m) => m && !m.deletedAt).length, schichten: planEinsaetze(weeks || []), au: krankOhneAU(antraege || [], heute || new Date()) }) : null),
-  [liste, heuteWeg, antraege, weeks, mitarbeiter, freigaben, heute, gelesen]);
+  [offen, liste, heuteWeg, antraege, weeks, mitarbeiter, freigaben, heute, gelesen]);
   return <LageZuerst lage={lage} anker="abwesenheiten.lage" knopf={geste({ drole, freigabeDarf, auDarf })} />;
 }
 
@@ -134,12 +139,13 @@ export function StammLage({ sd, weeks = [], vw, qualis = null, kontaktLesbar = f
   useAbgelehnt("app:stammdaten", !(sd && (sd.mitarbeiter || []).length)); useAbgelehnt("state:verwaltung", !!(vw && vw.ohneWert));   // MA-1 24.12 : leer, weil abgelehnt ≠ leer
   const ungelesen = !!useLeseFehler("state:verwaltung") && !!(vw && vw.ohneWert);
   const an = personalLageAn() && !!vw && !vw.laedt && !vw.lesefehler && !ungelesen && !!sd;
+  const urteil = useUrteilMoeglich(weeks, sd && sd.mitarbeiter), offen = !urteil.plan || !urteil.stamm;   // S2 24.12 : nicht gelesen ist nicht « 0 Kollegen »
   const lage = useMemo(() => {
-    if (!an) return null;
+    if (!an) return null; if (offen) return LUECKE;
     const heute = heuteIso(), schichten = planEinsaetze(weeks);
     const befund = stammBefund({ sd, weeks, schichten, heute, qualis: Array.isArray(qualis) ? qualis : null, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {}, einstellungen: sd });
     return stammLage({ befundZeilen: befund.zeilen, mitarbeiter: sd.mitarbeiter || [], ohneAdresse: new Set([...new Set(schichten.filter((s) => s.datum >= heute).map((s) => clean(s.baustelle)))].filter((b) => b && b !== "—" && adressStatus(baustellenAdresseFelder(sd, b)) === "fehlt")), schichten, heute, uhrzeit: uhrBerlin(), kontaktLesbar });
-  }, [an, sd, weeks, vw, qualis, kontaktLesbar]);
+  }, [an, offen, sd, weeks, vw, qualis, kontaktLesbar]);
   if (!lage) return null;
   return <LageZuerst lage={lage} anker="stammdaten.lage" knopf={geste({ drole, stammDarf: kontaktLesbar })}
     verweis={lage.verweis && ansichtenVon(drole).includes(lage.verweis.view) ? <button type="button" className="linkbtn no-print" data-anker="lage-verweis" onClick={() => zuSchirm(lage.verweis.view, "")}>{lage.verweis.text}</button> : null} />;

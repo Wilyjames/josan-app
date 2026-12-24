@@ -135,6 +135,13 @@ function stoppen() {
  * un useEffect y casserait. AUS : `stoppen()` sans observateur ne fait rien — aucun effet, aucun état.
  * AN : l'observateur démarre une fois (idempotent) ; en sortant d'une vue de paie, un passage complet après le rendu.
  */
+export function hfTexteMa() {
+  // 24.12 : la Mitarbeiter-App n'a pas de ZentraleBand — MaNav appelle ici ; même clé, même observateur, rien d'autre.
+  if (!hfTexteAn()) { stoppen(); return; }
+  if (typeof document === "undefined" || !document.body) return;
+  aktuelleView = null;
+  starten();
+}
 export function hfTexteMelden(view) { v2RevueMelden();   // css:v2_lesbar_1222 (AUS : aucun nœud)
   if (!hfTexteAn()) { stoppen(); return; }
   if (typeof document === "undefined" || !document.body) return;

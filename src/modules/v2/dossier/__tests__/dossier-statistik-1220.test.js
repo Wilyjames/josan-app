@@ -109,13 +109,15 @@ describe("③ l'écran hôte « Entscheidung anlegen »", () => {
 });
 
 describe("④ le code", () => {
-  it("1 ligne dans plan.js ; migration écrite dans docs, rien dans supabase/ ; ni select ni px ni lookbehind", () => {
+  it("1 ligne dans plan.js ; migration écrite dans docs, rangée telle quelle dans supabase/ ; ni select ni px ni lookbehind", () => {
     expect(fs.readFileSync("src/modules/v2/pilot/plan.js", "utf8").split("\n").filter((l) => l.includes(`"${STATISTIK_SCHALTER}"`))).toHaveLength(1);
     const sql = fs.readFileSync("docs/plan-1217/compte3/besoins/concept-v2-dossier-statistik-1220.sql", "utf8");
     expect(sql).toContain("create table if not exists public.zwilling_entscheidung_bezuege");
     expect(fs.existsSync("docs/plan-1217/compte3/besoins/concept-v2-dossier-statistik-1220-inverse.sql")).toBe(true);
-    const mig = fs.readdirSync("supabase/migrations").filter((f) => /dossier_statistik|entscheidung_bezug/.test(f));   // noms seulement (aucune lecture : garde de paie)
-    expect(mig).toEqual([]);
+    const mig = fs.readdirSync("supabase/migrations").filter((f) => /dossier_statistik|entscheidung_bezug/.test(f));
+    // en production depuis, rangé dans supabase/ le 24.12.2026 : le fichier rangé porte le texte écrit, sans un mot changé
+    expect(mig).toEqual(["20261220700300_v2_dossier_statistik_1220.sql"]);
+    expect(fs.readFileSync("supabase/migrations/20261220700300_v2_dossier_statistik_1220.sql", "utf8")).toContain(sql);
     const code = ["src/modules/v2/ansicht/entscheidung/StatistikKette1220.jsx", "src/modules/v2/gedaechtnis/wirtschaft.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
     expect(code).not.toMatch(/<select/i);
     expect(code.replace(/\b1px\b/g, "")).not.toMatch(/\d+(\.\d+)?px\b/);

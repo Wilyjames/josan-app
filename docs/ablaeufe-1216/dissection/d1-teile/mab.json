@@ -926,7 +926,7 @@
     {"ecran": "Stunden (palette)", "ou": "src/modules/maDesign2/stunden/Stunden.jsx:154", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team (TeamMaB1 : Chats, Für dich, Gesendet, Fil, Disposition)", "ou": "src/modules/maTeamB1/TeamMaB1.jsx:67", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
-    {"ecran": "Navigation MA (barre / menu)", "ou": "src/modules/maTabbar/MaNav.jsx:22", "profils_vue": ["mitarbeiter"]}
+    {"ecran": "Navigation MA (barre / menu)", "ou": "src/modules/maTabbar/MaNav.jsx:23", "profils_vue": ["mitarbeiter"]}
   ],
   "doutes": [
     "maTeamB1.tauschAntworten est un geste MORT : team_tausch_antworten et team_tausch_lesen ont perdu EXECUTE pour authenticated (supabase/migrations/20261130230300_team_tausch_archiviert.sql:48-58) ; l'écran garde ses boutons « Annehmen/Ablehnen ».",
