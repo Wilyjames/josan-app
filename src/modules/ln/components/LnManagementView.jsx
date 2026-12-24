@@ -62,7 +62,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn, wocheIndexFuer } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
@@ -685,7 +685,7 @@ export default function LnManagementView(props) {
         </Sec>}
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
-      {seg === "lnw" && pflichtListeAn() && <PflichtListe onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined} onZumPlan={props.goto ? () => props.goto("plan", wi) : undefined} stammdaten={data.stammdaten} setStammdaten={pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined} toast={toast} />}{seg === "lnw" &&   /* HF15 : « Pflichtangaben nachtragen », sous ln:pflicht_liste */
+      {seg === "lnw" && pflichtListeAn() && <PflichtListe onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined} onZumPlan={props.goto ? (k, von) => props.goto("plan", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten={data.stammdaten} setStammdaten={pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined} toast={toast} />}{seg === "lnw" &&   /* HF15 : « Pflichtangaben nachtragen », sous ln:pflicht_liste */
         <Sec n="LNW" t="Leistungsnachweis vorbereiten" anker="ln.lnw-vorbereitung" rf="rf-ln-lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
