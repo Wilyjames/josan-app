@@ -9228,7 +9228,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
+     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9265,7 +9265,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1912) : cloches aux destinataires + umlauf app_gesendet"
+     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1914) : cloches aux destinataires + umlauf app_gesendet"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9294,7 +9294,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792) : fichier rangé, document « zurück erhalten »"
+     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794) : fichier rangé, document « zurück erhalten »"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9333,7 +9333,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1729) + Verlauf du document"
+     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1731) + Verlauf du document"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9385,7 +9385,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)"
+     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1769)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9412,7 +9412,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)"
+     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bearbeiten (LnwBearbeiten)",
@@ -9439,7 +9439,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003) : décision rangée avec le PDF contrôlé"
+     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005) : décision rangée avec le PDF contrôlé"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -9468,7 +9468,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154) ; dernière zone → retour automatique au LN-Manager"
+     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2156) ; dernière zone → retour automatique au LN-Manager"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) (chez le Sakra : MaDokument)",
@@ -9551,7 +9551,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130) : tâche au LN-Manager"
+     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132) : tâche au LN-Manager"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -15142,7 +15142,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
      "devrait": false
     }
@@ -15154,8 +15154,8 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
-    "src/modules/stammdaten/austrittLohnGlocke.js:80",
-    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+    "src/modules/stammdaten/austrittLohnGlocke.js:81",
+    "src/modules/stammdaten/austrittLohnGlocke.js:82"
    ],
    "ecrit": [
     {
@@ -23813,7 +23813,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:216)",
+      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:217)",
       "schwelle": "écart ≤ stammdaten.istToleranz (src/modules/zeitbefund/maIstHinweis.js:57) → proposer l'heure ; au-delà → case « offen » (src/modules/zeitbefund/abrechnung.js:384)",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523 ; marque « korrigiert » côté bureau",
       "zurueck": "réécriture par le bureau istSetzen src/modules/zeitbefund/repository.js:484 ; fehlt pour le Sakra lui-même une fois la case geprüft"
@@ -23915,7 +23915,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:444), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -24044,7 +24044,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:216), Meldung du Sakra (repository.js:503), check-in",
+      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:217), Meldung du Sakra (repository.js:503), check-in",
       "schwelle": "Meldung ou check-in = plan, ou écart ≤ istToleranz → reprendre (canal nach_plan, src/modules/zeitbefund/repository.js:1226) ; au-delà → case offen + cloche ist_abweichung",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt/zeitbefund_nach_plan (src/modules/zeitbefund/repository.js:1232), cloche ist_abweichung repository.js:535",
       "zurueck": "kastenNachPlanZuruecknehmen src/modules/zeitbefund/repository.js:1332"
@@ -24259,7 +24259,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:727), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -24374,7 +24374,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:569)",
+      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:576)",
       "schwelle": "Ist corrigée après décompte → correction « nachgemeldet » avec le texte de la Klärung",
       "sichtbar": "Verlauf zeitbefund_korrigiert src/modules/zeitbefund/repository.js:737",
       "zurueck": "fehlt (append-only, aucune porte de retrait)"
@@ -24575,16 +24575,16 @@
     "D4.zeitbefund.nachtrag"
    ],
    "weiter_extern": [
-    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
+    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:784) fait commander le décompte",
     "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "ereignis": {
     "art": "signal",
     "quoi": "file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung",
-    "ou": "src/modules/zeitbefund/abrechnung.js:728"
+    "ou": "src/modules/zeitbefund/abrechnung.js:736"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:728",
+    "heute": "src/modules/zeitbefund/abrechnung.js:736",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -24663,7 +24663,7 @@
     "ou": "src/modules/zeitbefund/repository.js:940"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:691",
+    "heute": "src/modules/zeitbefund/abrechnung.js:699",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -24674,7 +24674,7 @@
      "soll": false
     }
    ],
-   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:597)",
+   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:605)",
    "domaene": "lohn",
    "regler": {
     "wo": [
@@ -27147,7 +27147,7 @@
      "profil": "mitarbeiter",
      "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisch",
-     "auto_beleg": "src/lib/dokument/ablage.js:2154 (unterschreiben : retour automatique à la dernière signature)",
+     "auto_beleg": "src/lib/dokument/ablage.js:2156 (unterschreiben : retour automatique à la dernière signature)",
      "regel": {
       "akteur": "autopilot",
       "daten": "dernière zone signée",
@@ -27163,11 +27163,11 @@
       "5": "idem"
      },
      "ausfuehrung": {
-      "1": "src/lib/dokument/ablage.js:2154",
-      "2": "src/lib/dokument/ablage.js:2154",
-      "3": "src/lib/dokument/ablage.js:2154",
-      "4": "src/lib/dokument/ablage.js:2154",
-      "5": "src/lib/dokument/ablage.js:2154"
+      "1": "src/lib/dokument/ablage.js:2156",
+      "2": "src/lib/dokument/ablage.js:2156",
+      "3": "src/lib/dokument/ablage.js:2156",
+      "4": "src/lib/dokument/ablage.js:2156",
+      "5": "src/lib/dokument/ablage.js:2156"
      }
     }
    ],
@@ -27183,7 +27183,7 @@
     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899"
    },
    "erkennung": {
-    "heute": "src/lib/dokument/ablage.js:2154",
+    "heute": "src/lib/dokument/ablage.js:2156",
     "brancher": ""
    },
    "signal_aus": [
@@ -33152,7 +33152,7 @@
     {
      "art": "glocke",
      "typ": "austritt_lohn_schluss",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "soll": false
     },
     {
@@ -33162,7 +33162,7 @@
      "soll": true
     }
    ],
-   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
@@ -37554,7 +37554,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:82",
    "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep.",
    "lot": "stammGemeinsam"
   },
@@ -50315,7 +50315,7 @@
   {
    "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
    "plafond": "ancres de paie 2",
-   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728)",
+   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728)",
    "lot": "zeitbefund"
   },
   {

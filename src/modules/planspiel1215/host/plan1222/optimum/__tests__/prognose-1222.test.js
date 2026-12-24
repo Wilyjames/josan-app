@@ -11,13 +11,13 @@ describe("prognose par gare", () => {
   it("série constante : juste, erreur 0, fourchette fermée", () => {
     const g = gare(reihe(2, Array(8).fill(100)), 2);
     expect(g.letzte).toEqual({ montag: "2026-12-14", prognose: 100, ist: 100, fehler: 0, gestern: 100 });
-    expect(g.horizonte[0]).toMatchObject({ wert: 100, fehler: 0, geprueft: 5, spanne: { von: 100, bis: 100, geprueft: true }, besser: null });
-    expect(g.horizonte[1]).toMatchObject({ wert: 400, wochen: 4, geprueft: 2 });
+    expect(g.horizonte[0]).toMatchObject({ wert: 100, basis: 8, fehler: 0, geprueft: 7, spanne: { von: 100, bis: 100, geprueft: true }, besser: null });
+    expect(g.horizonte[1]).toMatchObject({ wert: 400, wochen: 4, geprueft: 4 });
   });
   it("calculé à la main : 10, 20, 30, 40 → prévu 20, arrivé 40, 20 de plus", () => {
     const g = gare(reihe(3, [10, 20, 30, 40]), 3);
     expect(g.letzte).toMatchObject({ prognose: 20, ist: 40, fehler: 20, gestern: 30 });
-    expect(g.horizonte[0]).toMatchObject({ wert: 25, geprueft: 1, fehler: 20, verzerrung: 20, fehlerEinfach: 10, besser: false });   // la règle simple fait mieux : c'est dit
+    expect(g.horizonte[0]).toMatchObject({ wert: 25, basis: 4, geprueft: 3, fehler: 15, verzerrung: 15, fehlerEinfach: 10, besser: false });   // 10 → 20, 15 → 30, 20 → 40 : 10, 15, 20 daneben   // la règle simple fait mieux : c'est dit
     expect(g.horizonte[0].spanne).toEqual({ von: 10, bis: 40, geprueft: false });
     expect(g.satz).toBe("Gemessen seit 23.11.2026, 4 Wochen. Woche ab 14.12.2026: 20 Std. vorhergesagt, 40 Std. eingetroffen, 20 Std. mehr.");
   });
@@ -33,8 +33,8 @@ describe("prognose par gare", () => {
   it("90 jours avec 12 semaines : jamais vérifiable, et la date du premier contrôle est juste", () => {
     const h = gare(reihe(4, Array(12).fill(50)), 4).horizonte[2];
     expect(h).toMatchObject({ key: "90t", wert: 650, geprueft: 0, fehler: null, spanne: { von: 650, bis: 650, geprueft: false } });
-    // émise après la 3e semaine lue ; 13 semaines plus tard, elles sont toutes closes
-    expect(h.ersterVergleich).toBe(plusTage(plusTage(DIESER, -7 * 9), 7 * 13));
+    // émise après la 1re semaine lue ; 13 semaines plus tard, elles sont toutes closes
+    expect(h.ersterVergleich).toBe(plusTage(plusTage(DIESER, -7 * 11), 7 * 13));
     const spaeter = prognoseJeGare(Array.from({ length: 16 }, (_, i) => ({ montag: plusTage(DIESER, -84 + 7 * i), glied: 4, stunden: 50 })), { heute: h.ersterVergleich });
     expect(spaeter.gares[3].horizonte[2].geprueft).toBe(1);
     const tagVorher = prognoseJeGare(Array.from({ length: 16 }, (_, i) => ({ montag: plusTage(DIESER, -84 + 7 * i), glied: 4, stunden: 50 })), { heute: plusTage(h.ersterVergleich, -1) });
@@ -46,11 +46,17 @@ describe("prognose par gare", () => {
     expect(r.gares[4]).toMatchObject({ nr: 5, wochen: 0, horizonte: [], satz: "Verlauf dieses Bahnhofs: nicht gelesen." });
     expect(r.gares[1].horizonte[0].spanne.von).toBe(100);
   });
-  it("trop peu, rien, pas lu : trois réponses différentes", () => {
-    expect(gare(reihe(2, [5, 5]), 2).horizonte[0]).toMatchObject({ wert: null, spanne: null, satz: "Noch keine Prognose: erst 2 von 3 nötigen Wochen gelesen." });
+  it("dès la première semaine : une prévision, sur combien de semaines, et pas de fourchette avant la deuxième", () => {
+    const [h7, h30] = gare(reihe(2, [5]), 2).horizonte;
+    expect(h7).toMatchObject({ wert: 5, basis: 1, spanne: null, geprueft: 0, satz: "5 Std. erwartet, gestützt auf 1 Woche, noch ohne Spanne. Noch nie prüfbar; erster Vergleich ab 28.12.2026." });
+    expect(h30).toMatchObject({ wert: 20, basis: 1, spanne: null }); expect(gare(reihe(2, [5]), 2).letzte).toMatchObject({ prognose: null, ist: 5 });
+    expect(gare(reihe(2, [4, 8]), 2).horizonte[0]).toMatchObject({ wert: 6, basis: 2, spanne: { von: 4, bis: 8, geprueft: false }, geprueft: 1, satz: "6 Std. erwartet, gestützt auf 2 Wochen, Spanne 4 bis 8 Std. 1 Mal nachgerechnet, im Mittel 4 Std. daneben; für eine geprüfte Spanne noch zu wenig." });
+    expect(gare(reihe(2, Array(12).fill(5)), 2).horizonte[0].basis).toBe(8);
+  });
+  it("rien, pas lu : deux réponses différentes, jamais une prévision inventée", () => {
     expect(prognoseJeGare([], { heute: HEUTE }).grund).toMatch(/Noch keine abgeschlossene Woche/);
     expect(prognoseJeGare(null, { heute: HEUTE }).grund).toMatch(/nicht gelesen/);
-    expect(vorhersagen([1, 2])).toBe(null);
+    expect(vorhersagen([])).toBe(null); expect(vorhersagen([null, null])).toBe(null); expect(vorhersagen([null, 7])).toBe(7);
   });
   it("une semaine folle ne tire pas la prévision", () => { expect(gare(reihe(2, [100, 100, 100, 100, 900, 100, 100]), 2).horizonte[0].wert).toBe(100); });
 });

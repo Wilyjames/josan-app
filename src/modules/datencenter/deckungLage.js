@@ -298,7 +298,7 @@ export function pflichtVorEinsatzAusLage(lage) {
     // LE MOTIF EST UNE CLÉ ALLEMANDE (la file s'affiche en six langues) : la
     // phrase du résultat, jamais un nombre ni un nom glissé dedans.
     grund: DECKUNG_SATZ[f.ergebnis],
-    stand: f.ergebnis, ...(f.medizinisch ? { medizinisch: true } : f.typFrei ? { typFrei: true } : null),
+    stand: f.ergebnis, ...typMarke(f),
     // Les vacations touchées se NOMMENT (qui, quand, quel chantier) : un
     // compte muet ne dirait pas où agir.
     betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
@@ -342,7 +342,7 @@ export function nachweisErinnerungenAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return [];
   return lage.faelle.filter((f) => f.blockierend !== true).map((f) => ({
     id: f.id, title: f.bezeichnung || f.person, person: f.person, baustelle: f.ersteSchicht.baustelle,
-    tag: f.ersteSchicht.tag, frist: f.ersteSchicht.tag || "", stand: f.ergebnis === DECKUNG.ABGELAUFEN ? DECKUNG.ABGELAUFEN : DECKUNG.FEHLT, grund: DECKUNG_SATZ[f.ergebnis], ...(f.medizinisch ? { medizinisch: true } : f.typFrei ? { typFrei: true } : null),
+    tag: f.ersteSchicht.tag, frist: f.ersteSchicht.tag || "", stand: f.ergebnis === DECKUNG.ABGELAUFEN ? DECKUNG.ABGELAUFEN : DECKUNG.FEHLT, grund: DECKUNG_SATZ[f.ergebnis], ...typMarke(f),
     betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
   }));
 }
@@ -379,4 +379,4 @@ export function radarAusLage(lage) {
   }
   return heute.size;
 }
-import { medizinFeld } from "../zwillingNeu/kern/nachweisName.js"; import { beurteilbareTypen, medizinVerdeckt } from "../verwaltung/medizinUrteil.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée
+import { medizinFeld, typMarke } from "../zwillingNeu/kern/nachweisName.js"; import { beurteilbareTypen, medizinVerdeckt } from "../verwaltung/medizinUrteil.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée

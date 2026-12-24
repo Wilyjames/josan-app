@@ -28,4 +28,11 @@ describe("QM : bei anderen Profilen", () => {
     an(["qm"]); expect(raum(qmLage(WELT), "qualifikationen")).toMatchObject({ offen: 2, beiAnderen: 0 });
     verteilungStandSetzen(null); _readFromFuerBank({}); expect(raum(qmLage(WELT), "qualifikationen").beiAnderen).toBe(0);
   });
+  it("Wunsch vom 24.12. : jeder Raum zeigt seine Aufgaben, die Regeln ohne Raum stehen offen da", () => {
+    const t = renderToStaticMarkup(h(QmUebersicht, { welt: WELT, profil: "qm", anfragen: [], antraege: [] }));
+    const l = qmLage(WELT, { profil: "qm" });
+    expect(t.split('data-anker="qm.raum.aufgaben"').length - 1).toBe(l.raeume.length);
+    if (l.ungeordnet.length) expect(t).toContain('<section class="qmu-rest" data-anker="qm.ungeordnet">');
+    expect(t).not.toContain("Mehr dazu");
+  });
 });

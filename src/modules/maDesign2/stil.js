@@ -33,6 +33,8 @@ html[data-theme="dark"] .maapp{--mx-team-ma14:${C.teamMa14Nacht};--mx-team-ma16:
 .maapp .mx-av.mx-q-ich{background:var(--mx-nacht3);padding:0}
 .maapp .mx-avs .mx-av.mx-q-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
 html:not([data-theme=dark]) .maapp .mx-avs .mx-av.mx-q-av{box-shadow:0 0 0 calc(var(--sp-1) / 2) var(--flaeche),inset 0 0 0 var(--sp-6) color-mix(in srgb,var(--tinte) 25%,transparent)}
+/* 24.12 : le violet restait à 4,15 pour 1 sous l'initiale blanche ; même teinte, un peu plus foncé (4,5) */
+html:not([data-theme=dark]) .maapp .mx-avs .mx-av.mx-q-av1{box-shadow:0 0 0 calc(var(--sp-1) / 2) var(--flaeche),inset 0 0 0 var(--sp-6) color-mix(in srgb,var(--tinte) 33%,transparent)}
 .maapp .mx-q-leise{color:var(--tx-muted)}
 .maapp .mx-q-voll{grid-column:1 / -1;align-items:center}
 .maapp .mx-q-pb0{padding-bottom:0}

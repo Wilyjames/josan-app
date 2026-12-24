@@ -69,7 +69,7 @@ describe("① le module pur", () => {
     const M = await import("../../lib/hotfixEntlasten1215.js");
     const fall = [["2026-12-15T05:30:00Z", "Guten Morgen", 6], ["2026-12-15T09:59:00Z", "Guten Morgen", 10], ["2026-12-15T10:00:00Z", "Guten Tag", 11],
       ["2026-12-15T13:30:00Z", "Guten Tag", 14], ["2026-12-15T16:59:00Z", "Guten Tag", 17], ["2026-12-15T17:00:00Z", "Guten Abend", 18],
-      ["2026-12-15T23:30:00Z", "Guten Abend", 0], ["2026-12-16T03:59:00Z", "Guten Abend", 4], ["2026-07-15T03:30:00Z", "Guten Morgen", 5],
+      ["2026-12-15T23:30:00Z", "Schöne Nacht", 0], ["2026-12-16T03:59:00Z", "Schöne Nacht", 4], ["2026-07-15T03:30:00Z", "Guten Morgen", 5],
       ["2026-07-15T09:30:00Z", "Guten Tag", 11], ["2026-07-15T15:30:00Z", "Guten Tag", 17], ["2026-07-15T16:30:00Z", "Guten Abend", 18]];
     for (const [iso, wort, stunde] of fall) {
       expect(M.berlinStunde(new Date(iso)), iso).toBe(stunde);

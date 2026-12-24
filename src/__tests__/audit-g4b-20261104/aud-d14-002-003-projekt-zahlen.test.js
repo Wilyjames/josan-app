@@ -19,6 +19,8 @@ describe("Projekte : pas de chiffre sans mesure", () => {
     expect(f.erloesFehlt).toBe(true);
     expect(f.margeSicherCt).toBe(-30000);
     expect(forecast({ istKostenCt: 30000, erloesGesichertCt: 50000 }).erloesFehlt).toBe(false);
-    expect(SRC).toContain("Marge nicht messbar — kein Erlös erfasst");
+    // P1 (24.12.2026) : la phrase vit dans auftragssumme1224.js (sans Auftragssumme, la marge prend les Rechnungen, et le dit).
+    expect(SRC).toContain("<MargeAusRechnungen projekt={projekt} kostenCt={f.kostenGesamtCt} />");
+    expect(readFileSync(new URL("../../modules/projekte/auftragssumme1224.js", import.meta.url), "utf8")).toContain("Marge nicht messbar — keine Auftragssumme eingetragen und keine Rechnung zum Projekt");
   });
 });

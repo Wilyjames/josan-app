@@ -51,6 +51,7 @@ src/modules/abwesenheit/zeitMeldungFolgeTor.js
 src/modules/abwesenheit/zeitraumZusatz.js
 src/modules/abwesenheit/zurueckziehenMaId.js
 src/modules/bestaetigung/absenz.js
+src/modules/bestaetigung/abwesendNachMaId1224.js
 src/modules/bestaetigung/befehle.js
 src/modules/bestaetigung/boardStil.js
 src/modules/bestaetigung/components/AblehnungKorrigieren.jsx
