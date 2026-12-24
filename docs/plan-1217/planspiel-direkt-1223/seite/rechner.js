@@ -85,7 +85,7 @@ var RECHNER = (() => {
     } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ nurHier(KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG)), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
     else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
     else if (f.art === 'person') r = KERN.rechnen(eingangPlus(an, Object.keys(maId).map(Number).filter(i => i !== f.p)), ev, { umfang: [f.sid], anzahl: 1 });   /* nur diese eine Person darf einspringen, die anderen behalten ihre Schichten */
-    else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
+    else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : f.wie === 'haus' ? { art: 'unterkunft_weg', hausId: f.hid } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
     else r = { gelesen: false, grund: 'Unbekannte Frage.' };
     return r;
   }
@@ -283,14 +283,14 @@ var RECHNER = (() => {
     const a = anN(an), welt = a.ab.length || a.aus.length || a.fz.length ? KERN.stoerungAnwenden(w.welt, stoerung(an, w.welt)) : w.welt, lauf = KERN.schwachstellenLauf(welt, { ...w.opt, bis: w.bis }); let x = lauf.next();
     while (!x.done) { if (fort) fort(x.value.fertig, x.value.von); x = lauf.next(); } const r = x.value;
     const bt = w.welt.betten || {}, uq = (bt.quellen || {})['Unterkünfte'] || 'nicht gelesen';
-    return { gelesen: true, uk: { gelesen: uq === 'gelesen', n: L(bt.unterkuenfte).length, betten: L(bt.unterkuenfte).reduce((m, u) => m + L(u.betten || u.plaetze).length, 0) }, n: r.geprueft, voll: !!r.vollstaendig, ng: L(r.nichtGelesen), satz: r.satz, p: r.punkte.map(q => ({ art: q.art, i: q.art === 'person' ? mi(q.id) : q.art === 'fahrzeug' ? fi(q.id) : -1, n: q.schichten, betr: q.minutenBetroffen, verl: q.minutenVerloren, bed: q.minutenBedingt, einzel: !!q.einzelpunkt, knapp: !!q.knapp, bn: q.baustellen, b: q.baustellen.map(bi), o: q.engagementIds.map(oi), fn: q.funktionen.map(x => KERN.funktionName(x)), grund: q.grund || '', text: q.text })), bau: r.baustellen.map(q => ({ b: bi(q.baustelle), bn: q.baustelle, n: q.punkte, min: q.minuten })) };
+    return { gelesen: true, uk: { gelesen: uq === 'gelesen', n: L(bt.unterkuenfte).length, betten: L(bt.unterkuenfte).reduce((m, u) => m + L(u.betten || u.plaetze).length, 0) }, n: r.geprueft, voll: !!r.vollstaendig, ng: L(r.nichtGelesen), satz: r.satz, p: r.punkte.map(q => ({ art: q.art, i: q.art === 'person' ? mi(q.id) : q.art === 'fahrzeug' ? fi(q.id) : -1, hid: q.art === 'haus' ? String(q.id) : '', hn: q.art === 'haus' ? String((L(bt.unterkuenfte).find(u => u && String(u.id) === String(q.id)) || {}).name || '') : '', n: q.schichten, betr: q.minutenBetroffen, verl: q.minutenVerloren, bed: q.minutenBedingt, einzel: !!q.einzelpunkt, knapp: !!q.knapp, bn: q.baustellen, b: q.baustellen.map(bi), o: q.engagementIds.map(oi), fn: q.funktionen.map(x => KERN.funktionName(x)), grund: q.grund || '', text: q.text })), bau: r.baustellen.map(q => ({ b: bi(q.baustelle), bn: q.baustelle, n: q.punkte, min: q.minuten })) };
   }
   /* Ein Punkt genau: Deckung, echter Ersatz, und der Rückfall, wenn auch der Ersatz absagt. */
   function punkt(f, an) {
-    const r = roh({ art: 'punkt', wie: f.wie, i: f.i }, an), s = schlank(r, an); if (!s.gelesen) return s; const o = s.opt[0] || null;
-    if (o && o.p.length) { const r2 = roh({ art: 'punkt', wie: f.wie, i: f.i, ohne: o.p }, an), s2 = schlank(r2, an); s.rueck = s2.gelesen ? { opt: s2.opt[0] || null, ohne: s2.ohne, off: s2.lage.d.off, voll: s2.suche.voll } : null; } else s.rueck = null;
+    const r = roh({ art: 'punkt', wie: f.wie, i: f.i, hid: f.hid }, an), s = schlank(r, an); if (!s.gelesen) return s; const o = s.opt[0] || null;
+    if (o && o.p.length) { const r2 = roh({ art: 'punkt', wie: f.wie, i: f.i, hid: f.hid, ohne: o.p }, an), s2 = schlank(r2, an); s.rueck = s2.gelesen ? { opt: s2.opt[0] || null, ohne: s2.ohne, off: s2.lage.d.off, voll: s2.suche.voll } : null; } else s.rueck = null;
     /* Fällt auch das Ersatzfahrzeug aus: dieselbe Frage noch einmal, das Ersatzfahrzeug als weitere Panne. */
-    if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f, voll: s3.suche.voll } : null; } else s.rueckFz = null;
+    if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i, hid: f.hid }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f, voll: s3.suche.voll } : null; } else s.rueckFz = null;
     return s;
   }
   /* Ein Mensch wählt die Person selbst: Darf sie, ist sie frei, was deckt sie? Derselbe Richter wie bei jedem Vorschlag ; k = sein Urteil je Platz, das beste zählt. */
@@ -307,7 +307,7 @@ var RECHNER = (() => {
   function* vorabFolge() {
     const ids = Object.keys(Z.faelle); yield { art: 'woche' }; for (const id of ids) yield { art: 'fall', id }; for (const id of ids) yield { art: 'gegen', id };
     const h = yield { art: 'halt' }, z = yield { art: 'ziel', zid: 'woche' }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
-    for (const p of L(h && h.p).slice(0, 40)) yield { art: 'punkt', wie: p.art, i: p.i };
+    for (const p of L(h && h.p).slice(0, 40)) yield p.hid ? { art: 'punkt', wie: p.art, i: p.i, hid: p.hid } : { art: 'punkt', wie: p.art, i: p.i };
   }
   /* Dieselbe Lage? Nur die Uhr ging weiter, keine Schicht hat dazwischen begonnen oder geendet, und es ist keine Viertelstunde her: dann gilt das Gerechnete weiter, mit SEINER Uhrzeit. */
   function gleicheLage(a, b) {

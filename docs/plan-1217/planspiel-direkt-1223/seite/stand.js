@@ -65,7 +65,7 @@ const R = (() => {
   function hole(f, an, halten) { if (ohne()) return OHNEW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
   return {
     hole, neu, hoerer, melde: zeige, AN0: RECHNER.AN0,
-    fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),
+    fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i, hid) => hole(hid ? { art: 'punkt', wie, i, hid } : { art: 'punkt', wie, i }),
     /* der Ausgangsplan, ohne Annahmen (zum Vergleichen) */
     basis: f => hole(f, RECHNER.AN0, 1),
     /* für die Vorschau: die Kette der sieben Bahnhöfe mit den Annahmen */

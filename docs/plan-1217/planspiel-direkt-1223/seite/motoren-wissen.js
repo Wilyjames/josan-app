@@ -29,7 +29,7 @@ const WISSEN = (() => {
   /* der Ausfall, der am meisten aufreißt, mit seiner ersten Schicht, die noch kommt */
   function schwach(h) {
     const l = h.p.slice().sort((a, b) => b.verl - a.verl || b.betr - a.betr), x = l[0], v = x.o.map(vonO).filter(m => m > J()).sort((a, b) => a - b)[0];
-    return `${x.verl ? 'Such' : 'Frag'} ${v ? `vor ${uhrM(v)} Uhr ` : ''}${x.verl ? 'einen' : 'den'} Ersatz für ${x.art === 'person' ? NM(x.i) : x.art === 'fahrzeug' ? FZN(x.i) : 'den größten Ausfall'}: ${zahl(x.n, 'Schicht hängt', 'Schichten hängen')} daran${x.bn.length === 1 ? `, „${x.bn[0]}“` : ''}.${dran(x.art === 'fahrzeug' ? 'Fuhrpark' : 'Einsatzleitung')}`;
+    return `${x.verl ? 'Such' : 'Frag'} ${v ? `vor ${uhrM(v)} Uhr ` : ''}${x.verl ? 'einen' : 'den'} Ersatz für ${x.art === 'person' ? NM(x.i) : x.art === 'fahrzeug' ? FZN(x.i) : x.art === 'haus' && x.hn ? 'die Unterkunft ' + x.hn : 'den größten Ausfall'}: ${zahl(x.n, 'Schicht hängt', 'Schichten hängen')} daran${x.bn.length === 1 ? `, „${x.bn[0]}“` : ''}.${dran(x.art === 'fahrzeug' ? 'Fuhrpark' : x.art === 'haus' ? 'Unterkunft' : 'Einsatzleitung')}`;
   }
   /* der erste Punkt der Vorhersage */
   const kommtT = () => { for (const i of [0, 1, 2, 3, 4]) for (const r of VORAUSK.liste(i)) { const s = r.l && r.l[0] && r.l[0].weg; if (s) return schritt(s); return `${r.t}.${r.hilfe ? ` Das hilft: ${r.hilfe}.` : ''}${haus(r.haus) ? dran(haus(r.haus)) : ''}`; } return 'Nichts'; };
