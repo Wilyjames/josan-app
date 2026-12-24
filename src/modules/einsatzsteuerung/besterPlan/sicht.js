@@ -68,8 +68,8 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
       continue;
     }
     if (!s.personId) continue;
-    if (/^Bett /.test(s.text)) {   // un lit n'est pas une case du plan : l'app le dit avant le Ja, et à côté de « Plan senden » s'il manque
-      if (/^Bett suchen/.test(s.text)) offen.push({ profil: "unterkunft", name: "Unterkunft", z: "f", titel: "Bett fehlt", text: `${s.person || "Die Person"}: ${s.text}.`, ids: [s.schichtId] });
+    if (/^Bett /.test(s.text)) {   // un lit n'est pas une case du plan : l'app le dit avant le Ja (une seule fois : le moteur le dit souvent déjà dans « Fehlt noch »)
+      if (/^Bett suchen/.test(s.text) && !sicht.fehlt.some((h) => h.profil === "unterkunft")) offen.push({ profil: "unterkunft", name: "Unterkunft", z: "f", titel: "Bett fehlt", text: `${s.person || "Die Person"}: ${s.text}.`, ids: [s.schichtId] });
       continue;
     }
     if (!s.person) return null;
