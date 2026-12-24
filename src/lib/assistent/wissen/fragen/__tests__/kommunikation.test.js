@@ -17,7 +17,7 @@ describe("S1-FRAGEN · Kommunikation", () => {
   });
   it("kom-f2: nur lebende Fäden ohne Antwort; ein Profil ohne Postfach erfährt es", () => {
     const f = "Welche Frage ist seit Stunden unbeantwortet?", e = frag(f); expect(e.antwort.kopf).toBe("2 Nachrichten warten seit mehr als einer Stunde auf Antwort, die älteste seit 3 Tagen."); expect(text(e)).not.toMatch(/GEHEIM|Anna/);
-    expect(frag(f, chefin, mit("chatFaeden", { abteilungen: [], faeden: [] })).antwort).toMatchObject({ gemessen: false, grenze: "Dein Profil hat kein eigenes Postfach für Mitarbeiter." });
+    expect(frag(f, chefin, mit("chatFaeden", { abteilungen: [], faeden: [] })).antwort).toMatchObject({ gemessen: false, recht: true, kopf: "Dein Profil hat kein eigenes Postfach für Mitarbeiter." });
   });
   it("kom-f3: geändert und nicht neu bestätigt, ab heute; die Grenze sagt, was nicht messbar ist", () => {
     const e = frag("Wer hat eine Planänderung noch nicht gelesen?"); expect(e.antwort.kopf).toBe("2 Personen haben eine geänderte Schicht noch nicht neu bestätigt.");

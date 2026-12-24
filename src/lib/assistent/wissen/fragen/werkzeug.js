@@ -100,8 +100,13 @@ export const uhr = (e) => (e.von && e.bis ? `${e.von}–${e.bis}` : txt(e.uhrzei
 export const rueckfrage = (kopf, namen = []) => ({ gemessen: true, rueckfrage: true, kopf, zeilen: namen.slice(0, 8).map((n) => ({ text: n })) });
 /** La source répond « refusé » ou « éteint » : la réponse le dit, jamais zéro. */
 export const nichtGelesen = (titel, warum = "", ziel = null) => ({ gemessen: false, kopf: `${titel}: nicht gelesen.`, zeilen: [], grenze: warum || "Diese Angabe konnte gerade nicht gelesen werden. Das ist keine Null.", ...(ziel ? { ziel } : {}) });
+/** Gelesen, aber leer (N1, 24.12) : was fehlt und wo man es einträgt. Nie « nicht gelesen », nie eine Null. */
+export const leerImFeld = (kopf, ziel = null, zeilen = []) => ({ gemessen: true, leer: true, kopf, zeilen, ...(ziel ? { ziel, grenze: "Eintragen kann es, wer diesen Bereich bearbeiten darf." } : {}) });
+/** Für diese Zeit steht keine Woche im Plan : ist sie gefallen, « nicht gelesen » (Josan holt sie selbst nach) ; ist der Plan gelesen, gibt es sie noch nicht. */
+export const ohnePlan = (x, titel, z = null, ziel = null) => { const U = x.welt && x.welt.ungelesen; return U && (U.fehlt("plan", z) || (!z && /Wochen/.test(U.teil("plan")))) ? nichtGelesen(titel, "Der Wochenplan ist gerade nicht geladen.", ziel) : leerImFeldOhneOrt(z && z.von && z.wort ? `${z.wort}: Dafür gibt es noch keinen Wochenplan.` : "Für diese Zeit gibt es noch keinen Wochenplan.", ziel); };
+const leerImFeldOhneOrt = (kopf, ziel) => ({ gemessen: true, leer: true, kopf, zeilen: [], ...(ziel ? { ziel } : {}) });
 /** Ce profil ne voit pas (ou pas tout) : la réponse le dit et nomme qui le voit, jamais « nichts ». */
-export const siehtNicht = (was, grenze, ziel = null) => ({ gemessen: false, kopf: `${was} siehst du mit deinem Profil nicht vollständig.`, zeilen: [], grenze, ...(ziel ? { ziel } : {}) });
+export const siehtNicht = (was, grenze, ziel = null) => ({ gemessen: false, recht: true, kopf: `${was} siehst du mit deinem Profil nicht vollständig.`, zeilen: [], grenze, ...(ziel ? { ziel } : {}) });
 
 /** Qui peut voir ce que ce profil ne voit pas : d'abord le métier du sujet, puis l'Einsatzleitung et la direction ; deux noms au plus, jamais « master ». Aucun droit n'est changé, il est seulement nommé. */
 const FACH = { plan: "einsatzleiter", pers: "verwaltung", ln: "lnb", lohn: "lohn", mat: "material", fz: "fuhrpark", fuel: "kraftstoff", unt: "unterkunft", fg: "fahrgemeinschaft", wi: "statistiker", pro: "projektmanager", qm: "qm" };

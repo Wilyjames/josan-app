@@ -67,6 +67,7 @@ const KUNDE_SIGN = /\b(?:kunde|bauleiter|auftraggeber|bahn)\b.*\b(?:unterschr\S*
 const FUELLWORT = /^(?:und|hier|uns|mir|bei|da|es|jetzt|noch|auch|leider|schon|heute|morgen|die|der|das|den|dem|ein\S*|mein\S*|unser\S*|kein\S*|zwei|drei|vier|ein paar|paar|\d+|fehlt|fehlen|ist|sind|ich|wir|habe?n?|find\S*|brauch\S*|neue\S*|alte\S*|große\S*|kleine\S*)$/iu;
 const dingIm = (q) => txt(q).replace(/[.,!?]/g, " ").split(/\s+/).find((w) => w.length > 2 && !FUELLWORT.test(w)) || "";
 const DING_FEHLT = /\b(?:fehlt|fehlen|(?:ist|sind)\s+(?:weg|kaputt|defekt|leer|verschwunden|verloren|nicht\s+da)|verloren|finde\S*\b.*\bnicht)\b/iu;
+export const MA_WORTE = Object.freeze({ FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB });   // les mêmes mots au bureau (unterwegsBaustelle.js)
 const KEIN_DING = /^(?:Kolleg\S*|Mann|Leute|Person\S*|Sakra|Sipo\S*|Unterschrift\S*|Plan|Schicht\S*|Geld|Lohn\S*|Gehalt|Vorschuss|Pause|Kunde\S*|Unterkunft|Zimmer|Bett|Heizung|Wohnung|Schlüssel|Adresse|Treffpunkt|Nachweis\S*|Papiere?|Dokument\S*|Tankbeleg\S*|Beleg\S*|Leistungsnachweis\S*|Stunden?|Zeit\S*|Urlaub\S*|Internet|Netz|App|Handy|Nachricht\S*|Führerschein|Bescheinigung|Krankmeldung|Personalausweis|weg|kaputt|leer|nicht|was|etwas|alles|nichts)$/iu;
 const TEAMFRAGE = /^(?:und\s+)?wer\s+(?:ist|kommt|kommen|arbeitet|sind)\b.*\b(?:dabei|heute|morgen|da|mit)\b/iu;
 const FEHLTFRAGE = /^(?:und\s+)?wer\s+(?:fehlt|ist\s+(?:heute\s+|morgen\s+)?(?:krank|nicht\s+da|abwesend)|hat\s+urlaub)\b/iu;

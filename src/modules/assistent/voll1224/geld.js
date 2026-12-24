@@ -2,6 +2,7 @@
 // Même forme que handelnBueroDritte.js : `lesen` prépare la carte et n'écrit rien ; la porte est celle de l'écran du module, qui juge le droit ; le retour est dans lib/assistent/widerruf1224/geld.js.
 import { PERSONEN_GESTEN, personenTueren } from "./geldPersonen.js";
 import { LOHN_GESTEN, lohnTueren } from "./geldLohn.js";
+import { LOHN5_GESTEN, lohn5Tueren } from "./geldLohnA5.js";
 import { PLAN_GESTEN, planTueren } from "./geldPlan.js";
 import { KRAFT_GESTEN, kraftTueren } from "./geldKraft.js";
 import { KOSTEN_GESTEN, kostenTueren } from "./geldKosten.js";
@@ -11,8 +12,8 @@ import { NAMEN_GESTEN, namenTueren } from "./geldNamen.js";
 import { SYSTEM_GESTEN, systemTueren } from "./geldSystem.js";
 import { NACHWEIS_GESTEN, nachweisTueren } from "./geldNachweis.js";
 
-export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
+export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...LOHN5_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
 /** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
 export const GELD_LESEN = Object.freeze({});
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren() });
+export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...lohn5Tueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren() });

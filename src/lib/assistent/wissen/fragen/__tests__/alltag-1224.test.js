@@ -103,7 +103,7 @@ describe("Alltag · eine Person", () => {
   });
   it("pers-f16 : die nächsten Geburtstage, über den Jahreswechsel, ohne Jahr", () => {
     const w = welt(), M = w.data.stammdaten.mitarbeiter; M[0] = { ...M[0], geburtstag: "1990-01-05" }; M[1] = { ...M[1], geburtstag: "1991-12-20" }; const [i, k, t] = ad("Wer hat bald Geburtstag?", "chefin", w);
-    expect(i).toBe("pers-f16"); expect(k).toBe("In den nächsten 30 Tagen: 2 Personen haben Geburtstag."); expect(t).toContain("Dienstag, 05.01.2027: Max Muster"); expect(t).not.toMatch(/199\d/); expect(ad("Wer hat heute Geburtstag?", "chefin", w)[1]).toBe("Mittwoch, 16.12.2026: Niemand hat Geburtstag."); expect(frag("chefin", "Wer hat Geburtstag?").antwort.gemessen).toBe(false);
+    expect(i).toBe("pers-f16"); expect(k).toBe("In den nächsten 30 Tagen: 2 Personen haben Geburtstag."); expect(t).toContain("Dienstag, 05.01.2027: Max Muster"); expect(t).not.toMatch(/199\d/); expect(ad("Wer hat heute Geburtstag?", "chefin", w)[1]).toBe("Mittwoch, 16.12.2026: Niemand hat Geburtstag."); expect(frag("chefin", "Wer hat Geburtstag?").antwort).toMatchObject({ leer: true, kopf: "Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen." });
   });
   it("wer im selben Haus wohnt", () => { const w = welt(), u = w.fragen.unterkunft, wert = { ...u.wert, liste: u.wert.liste.map((h) => (h.id === "u1" ? { ...h, belegungen: [...h.belegungen, { id: "b2", maId: "m2", name: "Beispiel Ben", von: "2026-12-07", bis: "" }] } : h)) }; expect(ad("Wer wohnt mit Max Muster zusammen?", "unterkunft", { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === "unterkunft" ? { ...u, wert } : t[k]) }) })[2]).toContain("Im selben Haus: Beispiel Ben"); });
 });

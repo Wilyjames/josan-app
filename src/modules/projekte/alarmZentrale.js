@@ -22,7 +22,7 @@
 //  Logique PURE (ni stockage, ni horloge implicite : `heute` est passé).
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js";
+import { LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js"; import { projektFertig } from "./projektFertig1224.js";
 import { STATUS as T_STATUS, statusVon } from "./tracker.js";
 import { trackerStand } from "./trackerDaten.js";
 import { trackerParameter } from "./trackerEinstellungen.js"; import { rechnungenOhneLv, stornierteNr } from "./rechnungOhneLv.js";   // 23.12.2026 : ein leeres LV ist nicht « bezahlt »
@@ -123,12 +123,13 @@ export function lvAlarmeTracker(projekte = [], ctx = {}) {
     meldungen.push({ id: mid, an, typ: LV_ALARM_TYP, prioritaet, titel, text, ziel: { view: "projekte" } });
   });
   (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
+    const fertig = projektFertig(p, tag(ctx.heute));   // 24.12.2026 : fini → seul un dépassement se dit, plus de Prognose
     const bloecke = schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(p)   // M10-C5 D3 : « le calcul suit UNIQUEMENT ce modèle » — mêmes blocs (modellLos.alarm), budget = Σ positions (D3 du modèle), doublon = 2e ligne (D4)
       ? modellStand(p, { reg: ctx.reg || [], zuordnung: ctx.zuordnung || {}, nachtraege: ctx.nachtraege || [] }, { heute: tag(ctx.heute) || "" }).lose.map((l) => l.alarm)
       : alarmZentrale(p, ctx);
     bloecke.forEach((lz) => {
-      const alarm = lz.zeilen.filter((z) => istAlarm(z.status));
-      const budgetAlarm = istAlarm(lz.budget.status);
+      const alarm = lz.zeilen.filter((z) => istAlarm(z.status) && !(fertig && !(z.restQuote < 0)));
+      const budgetAlarm = istAlarm(lz.budget.status) && !(fertig && !(lz.budget.restQuote < 0));
       const kopf = `${clean(p.titel)} · Los ${clean(lz.projektNr)}`;
       const zeile = (z) => `${z.nr} ${clean(z.kurztext)}: Rest ${pct(z.restQuote)}${z.ntBeantragt > 0 ? ` · NT ${deZ(z.ntBeantragt, 0)} beantragt` : ""}${z.ntInPruefung > 0 ? ` · NT ${deZ(z.ntInPruefung, 0)} in Prüfung` : ""}`;
       const erschoepft = alarm.some((z) => z.status === STATUS.ERSCHOEPFT) || lz.budget.status === STATUS.ERSCHOEPFT;
@@ -140,7 +141,7 @@ export function lvAlarmeTracker(projekte = [], ctx = {}) {
         leg(`${LV_ALARM_PRAEFIX}${p.id}:${lz.id}:${etage}`, titel, text, jetzt ? (erschoepft ? "kritisch" : "wichtig") : "wichtig");   // enum de la maison : info | wichtig | kritisch
         return;
       }
-      const prognose = lz.zeilen.filter((z) => z.ntBedarf > 0);
+      const prognose = fertig ? [] : lz.zeilen.filter((z) => z.ntBedarf > 0);
       if (prognose.length) leg(`${LV_ALARM_PRAEFIX}${p.id}:${lz.id}:prognose`, `${kopf}: Prognose — NT einplanen`,
         prognose.map((z) => `${z.nr} ${clean(z.kurztext)}: Bedarf ${deZ(z.ntBedarf, 0)} bis Projektende`).join(" · "), "info");
     });

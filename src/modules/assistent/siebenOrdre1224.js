@@ -146,8 +146,9 @@ export function siebenOrdre(q, { welt = null, kontext = null } = {}) {
   const neu = LESER[drole]({ t, klar, p, ort, leute, welt }); return neu && flachSatz(neu) !== flachSatz(roh) ? neu : null;
 }
 
+const UNFALL_LISTE = /^(?:arbeits)?unf(?:a|ae|ä)lle?\s+(?:(?:im|in)\s+)?(?:dies\S*|letzt\S*|vorig\S*|vergangen\S*)\s+(?:monat|jahr|quartal|wochen?)[?.!]*$/iu;   // « unfall diesen monat » demande la liste ; « unfall am gleis » appelle les secours
 /** Une question de ces profils (« wo muss ich noch prüfen, ob die Maßnahme … ») n'est pas une Meldung de la route. */
 export function siebenFragt(q, { welt = null, kontext = null } = {}) {
   const drole = kontext && kontext.drole; if (!istSieben(drole)) return false;
-  return FRAGT.test(flachSatz(woerterKlar(q))) && siebenFrage(q, { personen: maVon(welt).map((m) => txt(m && m.name)), baustellen: orteVon(welt) }, drole).startsWith("⇢");
+  const f = flachSatz(woerterKlar(q)); return (FRAGT.test(f) || UNFALL_LISTE.test(f)) && siebenFrage(q, { personen: maVon(welt).map((m) => txt(m && m.name)), baustellen: orteVon(welt) }, drole).startsWith("⇢");
 }

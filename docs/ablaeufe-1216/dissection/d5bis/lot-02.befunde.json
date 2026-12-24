@@ -10,7 +10,7 @@
         "beleg": "src/lib/zwilling/netzLauf.js:187"
       },
       "erkennung": {
-        "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:101)",
+        "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:139)",
         "fehlt_de": null
       },
       "signal": {
@@ -26,7 +26,7 @@
           "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben (Tabelle der Netz-Vorschlaege, Edge)",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:101",
+          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:139",
           "schirm": null,
           "stufen": {
             "1": "Informieren: melden-Zeile fuer den Schritt, dessen Aufgabe das Signal traegt (Stufe VORSCHLAGEN gesetzt, nichts ausgefuehrt)",
@@ -513,7 +513,7 @@
       "beleg": "src/lib/zwilling/netzLauf.js:291",
       "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
       "profil": "system",
-      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:101"
+      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:139"
     },
     {
       "id": "glocke.geschwisterQuittieren",

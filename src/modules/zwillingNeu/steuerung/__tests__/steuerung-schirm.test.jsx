@@ -21,6 +21,8 @@ describe("Zwilling-Steuerung : l'écran", () => {
     expect(vorn).not.toMatch(/Diese Woche|Gezählt sind|Schritte erledigt|Zuletzt umgestellt/); for (const t of ["Heute passiert", "Zuletzt umgestellt", "Gezählt sind"]) expect(h.slice(unten)).toContain(t); expect(h).not.toMatch(/<details[^>]* open/);
   });
   it("Ordre du Chef, 24.12. : les pages d'hier (Ziele, Glieder, Fristen …) sont sur la page, sans clic", () => {
-    const host = readFileSync(new URL("../Host.jsx", import.meta.url), "utf8"); expect(host).toContain('{da ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}'); expect(host).toContain("da = d !== null && !!bisher"); expect(host).not.toContain("onMehr");
+    const host = readFileSync(new URL("../Host.jsx", import.meta.url), "utf8"); expect(host).toContain('{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}'); expect(host).toContain("da = d !== null && !!bisher");
+    // 24.12., 14:32 (tranché par COORD) : seulement sous zwilling:ruhe_1224, elles sont derrière un clic ; clé éteinte, `ruhe` est faux : sans clic, comme ce matin
+    expect(host).toContain("const ruhe = ruheAn() && !!bisher"); expect(host).toContain("mehr = ruhe ? { onMehr:"); expect(host).toContain("useState(() => !!ziel)");
   });
 });

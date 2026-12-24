@@ -34,7 +34,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { berlinTag, dayDate } from "../../lib/dates.js";
-import { niemandVorOrt } from "../../lib/woche.js";
+import { niemandVorOrt } from "../../lib/woche.js"; import { wocheAbHeute } from "../../lib/wocheAbHeute1224.js";
 import { fgAktualitaet, fgNichtDabei } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -67,7 +67,7 @@ const norm = (s) => clean(s).toLowerCase();
  *  Un fait par covoiturage : ses personnes qui ne sont plus au plan de ce
  *  chantier ce jour-là, et ceux qui y sont sans aucune place.
  */
-export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschaften } = {}) {
+export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschaften, heute } = {}) {
   if (!week || !Array.isArray(einsaetze) || !Array.isArray(fahrgemeinschaften)) return undefined;
 
   // Le jour d un Einsatz se DÉRIVE du lundi et de son index (il ne porte pas
@@ -82,7 +82,7 @@ export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschafte
     if (!jeTag.has(datum)) jeTag.set(datum, []);
     jeTag.get(datum).push({ name: clean(e.name), maId: clean(e.maId), baustelle: clean(e.baustelle), status: e.status });
   }
-  const tage = new Set(jeTag.keys());
+  const ab = wocheAbHeute(week.monday, heute), tage = new Set([...jeTag.keys()].filter((t) => t >= ab));   // 24.12.2026 : un trajet passé ne se répare plus
 
   const faelle = [];
   for (const fg of fahrgemeinschaften) {
