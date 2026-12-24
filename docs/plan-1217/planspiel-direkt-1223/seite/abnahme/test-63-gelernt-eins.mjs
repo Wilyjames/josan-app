@@ -1,0 +1,14 @@
+// „Das habe ich gelernt“ aus dem Haus des Gedächtnisses (gelernt-eins.js): ohne das Feld der App nichts ; mit ihm eine ruhige Zeile mit der Zahl ; der Knopf ruft die App, führt selbst nichts aus.
+import { probe } from './lib.mjs';
+const gut = await probe('test-63-gelernt-eins', process.argv[2], async T => {
+  T.pruefe('Es gibt die Zeile im Code', await T.js(() => typeof GELERNTEINS !== 'undefined' && typeof ACT.gelerntApp === 'function')); if (await T.js(() => typeof GELERNTEINS === 'undefined')) return;
+  const auf = async g => { await T.js(g => { if (g === undefined) delete ZUSATZ.gelerntEins; else ZUSATZ.gelerntEins = g; act('modus:1'); act('verl:2'); }, g); return T.js(() => { const h = [...document.querySelectorAll('h2')].find(x => /Was die App gelernt hat/.test(x.textContent)), e = document.querySelector('.geins'); return { da: !!h, t: e ? e.querySelector('span').textContent : null, knopf: e ? !!e.querySelector('[data-do="gelerntApp"]') : false, n: document.querySelectorAll('.geins').length }; }); };
+  const ohne = await auf(undefined); T.pruefe('Die Tafel „Was die App gelernt hat“ ist offen', ohne.da); T.pruefe('Ohne das Feld der App: keine Zeile', ohne.t === null);
+  for (const g of [null, { an: false, n: 12 }, { an: true }, { an: true, n: 'viele' }]) T.pruefe('Kein gültiges Feld, keine Zeile: ' + JSON.stringify(g), (await auf(g)).t === null);
+  const a = await auf({ an: true, n: 12 }); T.pruefe('Mit dem Feld: eine Zeile mit der Zahl und dem Knopf', a.t === '12 Sachen gelernt.' && a.knopf && a.n === 1, JSON.stringify(a)); await T.hin('.geins', 'center'); await T.bild('zeile');
+  T.pruefe('Eine Sache steht in der Einzahl', (await auf({ an: true, n: 1 })).t === '1 Sache gelernt.'); const null0 = await auf({ an: true, n: 0 }); T.pruefe('Nichts gelernt: die Zahl, kein Knopf', null0.t === '0 Sachen gelernt.' && !null0.knopf);
+  await auf({ an: true, n: 12 }); const post = await T.js(() => new Promise(r => { const alt = parent.postMessage, da = []; if (parent !== window) parent.postMessage = function (d) { da.push(d); }; act('gelerntApp'); setTimeout(() => { if (parent !== window) parent.postMessage = alt; r({ da, sagt: document.getElementById('gelerntEinsSagt').textContent, allein: parent === window }); }, 300); }));
+  T.pruefe('Der Knopf ruft nur die App: eine Nachricht „gelernt-oeffnen“, oder der Satz, dass die App fehlt', post.allein ? /ohne die App/.test(post.sagt) : post.da.length === 1 && post.da[0].art === 'gelernt-oeffnen' && Object.keys(post.da[0]).length === 1, JSON.stringify(post));
+  T.pruefe('Nichts läuft über', await T.js(() => document.documentElement.scrollWidth <= innerWidth + 1 && (() => { const e = document.querySelector('.geins'), r = e.getBoundingClientRect(); return r.right <= innerWidth + 1 && r.width > 0; })()));
+});
+process.exit(gut ? 0 : 1);

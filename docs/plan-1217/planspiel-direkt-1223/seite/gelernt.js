@@ -239,7 +239,7 @@ const GED = (() => {
   function tafel(tabs) {
     const l0 = RE.m.gelernt.l, v = S.gv || 0, unten = (d, w) => `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}${d ? kn(d, w, '', 'vga') : ''}</div>`;   /* unten dieselbe ruhige Zeile wie bei „Was ist passiert?“ */
     if (!v && !S.gm) return tKurz(l0, tabs, unten);
-    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(v) + `<p class="kleinp" style="margin-top:12px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button>`);
+    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + (typeof GELERNTEINS !== 'undefined' ? GELERNTEINS.zeile() : '') + tabs + gvNav(v) + `<p class="kleinp" style="margin-top:12px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button>`);
     if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + unten('sim2gv', 'Zur Simulation');
     if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + unten();
     if (v === 3) return kopfT + band('echt') + tVor() + unten('modus:3', 'Je Bahnhof');
@@ -266,7 +266,7 @@ const GED = (() => {
     const aendert = !DA || !G.n ? '' : [
       ge.length ? z(`${ge.length === 1 ? 'Ein Vorschlag ist' : ge.length + ' Vorschläge sind'} dadurch jetzt anders.`, C.gelb, ge.map(q => fallVon(q.fall).n).slice(0, 3).join(', ')) : z(rech ? 'Die Vorschläge werden gerade neu gerechnet …' : 'Im Moment ändert sich dadurch kein Vorschlag.', C.soft, rech ? '' : 'In den besten Vorschlägen von heute steckt niemand, der einen Abzug hat.'),
       D && D.quoteAbzug != null && D.quoteOhne != null ? z(D.quoteAbzug > D.quoteOhne ? `Die Regel stimmt bisher: Wer einen Abzug hatte, sagte danach in ${pz(D.quoteAbzug)} der Fälle ab.` : 'Die Regel ist noch nicht belegt: Wer einen Abzug hatte, sagte danach nicht öfter ab.', D.quoteAbzug > D.quoteOhne ? C.mint : C.gelb, `Bei allen waren es ${pz(D.quoteOhne)}. Gestützt auf ${zahl(D.n, 'Woche', 'Wochen')}.`) : ''].join('');
-    return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(0)) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
+    return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + (typeof GELERNTEINS !== 'undefined' ? GELERNTEINS.zeile() : '') + tabs + gvNav(0)) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
       + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Alle Zahlen zeigen${ico('next')}</button></div>${unten()}`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
