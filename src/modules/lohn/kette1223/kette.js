@@ -21,7 +21,7 @@ export const SCHRITTE = Object.freeze([
   { id: "azk", name: "Arbeitszeitkonto", dran: "lohn", nach: ["stunden", "abwesenheit"] },
   { id: "pruefung", name: "Prüfung", dran: "lohn", nach: ["stunden", "abwesenheit"] },
   { id: "freigabe", name: "Freigabe je Person", dran: "lohn", nach: ["stunden", "abwesenheit", "abzuege", "vorschuss", "pruefung"] },
-  { id: "abschluss", name: "Monatsabschluss", dran: "lohn", nach: ["freigabe"] },
+  { id: "abschluss", name: "Monatsabschluss", dran: "lohn", nach: ["pruefung", "freigabe"] },
   { id: "datev", name: "Export für DATEV", dran: "lohn", nach: ["freigabe"] },
   { id: "abrechnung", name: "Abrechnung an die Mitarbeiter", dran: "lohn", nach: ["datev"] },
 ].map((s) => Object.freeze({ ...s, nach: Object.freeze(s.nach) })));
@@ -37,10 +37,13 @@ export const vorigerMonat = (m) => ab(`${m}-01`, -3).slice(0, 7);
 export const monatName = (m) => (/^\d{4}-\d{2}$/.test(txt(m)) ? `${m.slice(5, 7)}.${m.slice(0, 4)}` : txt(m));
 const geschlossen = (abschluss, m) => !!(abschluss && abschluss[m] && abschluss[m].status === "geschlossen");
 
-/** Le mois dont il s'agit aujourd'hui : le mois d'avant tant qu'il n'est pas clos, sinon le mois en cours. Clôtures non lues : le mois d'avant. */
-export function monatDran(abschluss, heute) {
+const istDatev = (x) => !!x && x.status !== "archiviert" && /datev/i.test(`${txt(x.typ)} ${txt(x.art)}`);
+/** La maison fait ce papier ici (il existe pour un autre mois), et pas encore pour celui-ci. Jamais fait ici, ou pas lu : on n'attend pas. */
+const fehltNoch = (l, m) => { const e = liste(l) || []; return e.some((x) => x && x.monat && x.monat !== m) && !e.some((x) => x && x.monat === m); };
+/** Le mois dont il s'agit aujourd'hui : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent ; sinon le mois en cours. Clôtures non lues : le mois d'avant. */
+export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null } = {}) {
   const jetzt = txt(heute).slice(0, 7), vor = vorigerMonat(jetzt);
-  return geschlossen(abschluss, vor) ? jetzt : vor;
+  return geschlossen(abschluss, vor) && !fehltNoch((liste(exporte) || []).filter(istDatev), vor) && !fehltNoch(abrechnungen, vor) ? jetzt : vor;
 }
 
 /** Une personne d'une étape. Le montant ne sort que pour qui lit la paie par personne (`D.jePerson`, posé par lesen.js). */
@@ -62,7 +65,7 @@ const JE = {
     const erster = punkte[0] ? punkte[0].id : "ist";
     return {
       offen: punkte.reduce((n, p) => n + p.offen, 0) + fehlt.length,
-      grund: [...punkte.map(punktText), ...(fehlt.length ? [mz(fehlt.length, "beendete Schicht ist ohne Ist-Zeit", "beendete Schichten sind ohne Ist-Zeit")] : [])],
+      grund: [...punkte.map(punktText), ...(fehlt.length ? [mz(fehlt.length, "beendete Schicht ist ohne Ist-Zeit", "beendete Schichten sind ohne Ist-Zeit")] : [])].map((t) => (laeuft ? `${t} (bis gestern)` : t)),
       personen: jeName(D, [...best, ...istO, ...fehlt], (n) => mz(n, "Schicht", "Schichten")),
       geste: { text: { bestaetigt: "Bestätigungen öffnen", ist: "Ist-Zeiten entscheiden", ln: "Leistungsnachweise öffnen", konstat: "Durchführung feststellen" }[erster], view: PUNKT_ZIEL[erster].view, anker: null },
     };
@@ -128,7 +131,7 @@ const JE = {
   },
   datev(D, { monat }) {
     const e = liste(D.exporte); if (!e) return { offen: null };
-    const da = e.filter((x) => x && x.monat === monat && x.status !== "archiviert" && /datev/i.test(`${txt(x.typ)} ${txt(x.art)}`));
+    const da = e.filter((x) => istDatev(x) && x.monat === monat);
     return { offen: da.length ? 0 : 1, zahl: da.length, grund: da.length ? [] : ["Es gibt noch keine DATEV-Datei für diesen Monat"], personen: [], geste: LOHN("monat", "DATEV-Datei erstellen", "lohn-export-datev") };
   },
   abrechnung(D, { monat }) {

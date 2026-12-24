@@ -70,6 +70,16 @@ describe("lohnKette", () => {
   it("beiMir : seulement le profil dont c'est l'étape", () => {
     expect(je(welt({ freigaben: {} }), { profil: "lohn" }).s.freigabe.beiMir).toBe(true); expect(je(welt({ freigaben: {} }), { profil: "chefin" }).s.freigabe.beiMir).toBe(false);
   });
+  it("solange die Prüfung offen ist, wird der Monat nicht zum Abschließen vorgelegt", () => {
+    const { s: x } = je(welt({ pruefung: { punkte: [punkt("klaerung", 1)] }, klaerungen: [{ id: "k1", name: "Muster 1", status: "geklärt" }], blocker: { gesamt: 0, ohneSatz: 0, anomalienHoch: 0, namen: [] } }));
+    expect(x.pruefung.stand).toBe("offen"); expect(x.freigabe.stand).toBe("fertig"); expect(x.abschluss.stand).toBe("wartet"); expect(x.abschluss.blockiert).toEqual(["Prüfung"]);
+  });
+  it("ein geschlossener Monat bleibt dran, bis seine DATEV-Datei und seine Abrechnungen da sind ; wer das hier nie macht, wartet nicht", () => {
+    const zu = { "2026-11": { status: "geschlossen" } }, D = (monat, o = {}) => ({ monat, typ: "DATEV", status: "neu", ...o }), dran = (o) => monatDran(zu, "2026-12-05", o);
+    expect(dran({ exporte: [D("2026-10")] })).toBe("2026-11"); expect(dran({ exporte: [D("2026-10"), D("2026-11", { status: "archiviert" })] })).toBe("2026-11");
+    expect(dran({ exporte: [D("2026-10"), D("2026-11")] })).toBe("2026-12"); expect(dran({ exporte: [{ monat: "2026-10", typ: "CSV" }] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
+    expect(dran({ abrechnungen: [{ monat: "2026-10" }] })).toBe("2026-11"); expect(dran({ abrechnungen: [{ monat: "2026-10" }, { monat: "2026-11" }] })).toBe("2026-12");
+  });
   it("les mois : bords d'année, mois dont il s'agit", () => {
     expect(naechsterMonat("2026-12")).toBe("2027-01"); expect(vorigerMonat("2026-01")).toBe("2025-12");
     expect(monatDran({}, "2026-12-05")).toBe("2026-11"); expect(monatDran({ "2026-11": { status: "geschlossen" } }, "2026-12-05")).toBe("2026-12"); expect(monatDran(null, "2026-12-05")).toBe("2026-11");

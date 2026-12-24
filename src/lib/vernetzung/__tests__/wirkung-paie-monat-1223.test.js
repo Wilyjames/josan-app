@@ -90,7 +90,7 @@ describe("das Ja", () => {
     const a = auftrag("freigabe"); R.ich = { ...LOHN, drole: "einsatzleiter" };
     expect(await gesteVon(a.geste).worauf(a.entwurf)).toBe(""); expect(await ja(a)).toMatchObject({ lief: false, grund: "kein_recht" }); expect(gelesen).toBe(0);
   });
-  it("wer keine Beträge je Person sieht, bekommt auch hier keine", async () => { D.jePerson = false; const t = await gesteVon(LOHN_FAELLE.freigabe).worauf(auftrag("freigabe").entwurf); expect(t).toBe("Lohn 11.2026: Hans Probe, Ina Probe"); });
+  it("wer keine Beträge je Person sieht, bekommt keinen Lohn-Auftrag", async () => { const a = auftrag("freigabe"); for (const drole of ["teamleiter", "qm", "verwaltung"]) { R.ich = { ...LOHN, drole }; expect(await gesteVon(a.geste).worauf(a.entwurf)).toBe(""); expect(await ja(a)).toMatchObject({ lief: false, grund: "kein_recht" }); } });
   it("die Freigabe nimmt genau die gezeigten Personen, mit dem gerechneten Monat", async () => {
     const a = auftrag("freigabe"); await gesteVon(a.geste).worauf(a.entwurf);
     expect(await ja(a)).toMatchObject({ lief: true });
