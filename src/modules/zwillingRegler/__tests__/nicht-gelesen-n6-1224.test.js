@@ -1,6 +1,6 @@
 // N6 · 24.12.2026 — die Bürobildschirme lesen, was da ist : echte Werte aus Plan, Anträgen, Fuhrpark, Kosten. Alles erfunden.
 import { describe, expect, it } from "vitest";
-import { schichtenAusBezug } from "../conceptReste/stundenBezug.js";
+import { bezugStand, schichtenAusBezug } from "../conceptReste/stundenBezug.js";
 import { bandMitStunden } from "../conceptReste/bandReste.js";
 import { kmImMonat, mitGelesenem, plaetzeImMonat, stillstandImMonat } from "../../fuhrpark/effizienzQuellen.js";
 import { tagImMinus, seitMinus } from "../../statistik/wirtschaftLage.js";
@@ -23,6 +23,21 @@ describe("Stunden im Spiel : der Bezug wird gelesen", () => {
     expect(ids({ regel: "tausch_offen", id: "tausch_offen:t1" }, { sonstige: [{ id: "t1", name: "Clara Probe", schichtRef: { weekTag: W, block: 1, tag: 3 } }] })).toEqual(["5"]);
     expect(ids({ regel: "ln_ruecklauf_zu_pruefen", id: `ln_ruecklauf_zu_pruefen:kl:${W}|1#ln-1` })).toEqual(["5"]);
     expect(ids({ regel: "unbekannt", id: "x" })).toBe(null);
+  });
+  it("jeder Fall am Leistungsnachweis findet seine Woche ; ein genannter Tag im Plan ohne Schicht ist gelesen, einer außerhalb nicht", () => {
+    expect(ids({ regel: "ln_unterschrift_fehlt", id: `ln_unterschrift_fehlt:kl:${W}|1` })).toEqual(["5"]);
+    expect(ids({ regel: "ln_abgelehnt", id: `ln_abgelehnt:${W}|1|6` })).toEqual([]);
+    expect(ids({ regel: "ln_abgelehnt", id: "ln_abgelehnt:01.06-07.06.26|1" })).toBe(null);   // andere Woche : nicht gelesen
+    expect(ids({ regel: "ln_fehlt", id: "ln_fehlt:x", baustelle: "Übung A" })).toEqual(["4"]);
+    expect(ids({ regel: "nachweis_laeuft_ab", id: "x", person: "Anna Beispiel", frist: "2026-12-26" })).toEqual(["2"]);
+    expect(ids({ regel: "fahrt_nach_planaenderung", id: "x", baustelle: "Übung Z", tag: "2026-12-25" })).toEqual([]);
+    expect(ids({ regel: "fahrt_nach_planaenderung", id: "x", baustelle: "Übung Z", tag: "2027-03-01" })).toBe(null);
+  });
+  it("ohne Stunden steht der wahre Grund : unterwegs, gefallen oder ohne Schicht", () => {
+    const f = [{ regel: "tausch_offen", id: "tausch_offen:t1" }];
+    expect(bezugStand(f, null)).toBe("wird gelesen");
+    expect(bezugStand(f, { fehlt: ["sonstige"] })).toBe("nicht gelesen");
+    expect(bezugStand(f, { sonstige: [] })).toBe("kein Bezug zum Plan");
   });
   it("leere Liste : 0 Stunden ; nur Geld oder Bestand : 0 und warum ; Plan unterwegs oder gefallen : gesagt, nie 0", () => {
     const leer = { faelle: [], stunden: null, beste: null };

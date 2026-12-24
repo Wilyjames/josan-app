@@ -7,7 +7,11 @@
 //    · Führerschein läuft ab            → die Schichten der Person nach dem Ablauf ;
 //    · TÜV läuft ab                     → die Schichten « nach dem Ablauf » der Person, die das Fahrzeug an dem Tag hat ;
 //    · Schichttausch offen              → die getauschte Schicht ;
-//    · Leistungsnachweis eingereicht    → die Schichten seiner Woche und Baustelle, deren LN eingereicht ist.
+//    · Leistungsnachweis eingereicht    → die Schichten seiner Woche und Baustelle, deren LN eingereicht ist ;
+//    · andere Fälle am Leistungsnachweis → die Schichten seiner Woche und Baustelle (Kennung « Woche|Block|Tag ») ;
+//    · Leistungsnachweis fehlt          → die vergangenen Schichten der Baustelle ohne LN ;
+//    · Nachweis läuft ab                → die Schichten der Person ab dem Ablauf ;
+//    · Fall nennt Schicht oder Tag      → der Plan ist gelesen und dort ist nichts mehr geplant : keine (nur im gelesenen Zeitraum).
 //  → Liste der Schichten (leer = gelesen, keine betroffen) oder null (kein Bezug bekannt oder Quelle nicht gelesen). Rein.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
@@ -21,19 +25,27 @@ const ABWESEND = new Set(["urlaub", "krank"]);   // dieselbe Regel wie die Quell
 
 /** Diese Fälle betreffen Geld, Bestand oder Rechte : keine Schicht fällt aus, solange sie offen sind. */
 export const OHNE_SCHICHT = new Set(["rechnung_ueberfaellig", "lv_alarm", "stunden_ohne_lv", "traeger_ohne_recht", "nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten",
-  "bestand_niedrig", "beleg_fehlt", "kraftstoff_offen", "aufgabe_ueberfaellig", "lohn_abrechnung_ungesehen", "monat_nicht_abschliessbar", "dokument_auffaelligkeit"]);
+  "bestand_niedrig", "beleg_fehlt", "kraftstoff_offen", "aufgabe_ueberfaellig", "lohn_abrechnung_ungesehen", "monat_nicht_abschliessbar", "dokument_auffaelligkeit",
+  "kontrolle_offen", "bericht_kritisch", "aufgabe_blockiert", "material_rueckgabe_ueberfaellig", "rechnung_fehlt", "lohn_ist_abweichung", "bg_anzeige_frist", "ln_scan_ohne_zuordnung", "ln_freigabe_ohne_empfaenger", "kette_schritt_wartet",
+  ...["ln", "kraftstoff", "verfuegbarkeit", "anschlaege", "checkliste"].map((f) => `anforderung_ueberfaellig_${f}`)]);
 export const BRAUCHT = Object.freeze({ abwesenheit_offen: "antraege", fahrzeug_tuev_laeuft_ab: "fuhrpark", tausch_offen: "sonstige" });
 
+/** Warum keine Stunden da stehen : die Quelle ist unterwegs, gefallen, oder kein Fall nennt eine Schicht. */
+export function bezugStand(faelle, bezug) {
+  const b = bezug || {}, offen = [...new Set((faelle || []).map((e) => e && BRAUCHT[e.regel]).filter((w) => w && !b[w]))];
+  return !offen.length ? "kein Bezug zum Plan" : offen.some((w) => (b.fehlt || []).includes(w)) ? "nicht gelesen" : "wird gelesen";
+}
+
 export function schichtenAusBezug(e, schichten, { heute = "", antraege = null, fuhrpark = null, sonstige = null } = {}) {
-  if (!e || !Array.isArray(schichten)) return null;
+  if (!e || !e.regel || !Array.isArray(schichten)) return null;
   const plan = schichten.filter((s) => s && s.geplant), nach = (t) => (t && t >= heute ? t : heute), id = txt(e.id);
-  if (e.regel === "schicht_unbestaetigt" && id.endsWith(":gesamt")) return plan.filter((s) => s.iso >= heute && !s.bestaetigt);
+  if ((e.regel === "schicht_unbestaetigt" && id.endsWith(":gesamt")) || e.regel === "anforderung_ueberfaellig_bestaetigung") return plan.filter((s) => s.iso >= heute && !s.bestaetigt);
   if (e.regel === "abwesenheit_offen" && id.endsWith(":gesamt")) {
     if (!Array.isArray(antraege)) return null;
     const l = antraege.filter((a) => a && !a.deletedAt && ABWESEND.has(a.typ) && abwesenheitUnentschieden(a.status) && tag(a.von));
     return plan.filter((s) => l.some((a) => gleicherName(s.name, a.name) && s.iso >= tag(a.von) && s.iso <= (tag(a.bis) || tag(a.von))));
   }
-  if (e.regel === "fuehrerschein_laeuft_ab" && txt(e.person)) { const ab = nach(tag(e.frist)); return plan.filter((s) => gleicherName(s.name, e.person) && s.iso >= ab); }
+  if ((e.regel === "fuehrerschein_laeuft_ab" || e.regel === "nachweis_laeuft_ab") && txt(e.person)) { const ab = nach(tag(e.frist)); return plan.filter((s) => gleicherName(s.name, e.person) && s.iso >= ab); }
   if (e.regel === "fahrzeug_tuev_laeuft_ab") {
     const fz = id.split(":").pop(), z = fuhrpark && Array.isArray(fuhrpark.zuordnungen) ? fuhrpark.zuordnungen.filter((x) => x && txt(x.fahrzeugId) === fz) : null, ab = nach(tag(e.frist));
     return z ? plan.filter((s) => s.iso >= ab && z.some((x) => gleicherName(s.name, x.mitarbeiterName) && tag(x.von) <= s.iso && (!txt(x.bis) || tag(x.bis) >= s.iso))) : null;
@@ -43,7 +55,18 @@ export function schichtenAusBezug(e, schichten, { heute = "", antraege = null, f
     return r ? plan.filter((s) => s.weekTag === r.weekTag && s.block === Number(r.block) && s.tag === Number(r.tag) && (!txt(a.name) || gleicherName(s.name, a.name))) : null;
   }
   if (e.regel === "ln_ruecklauf_zu_pruefen") { const m = /^[^:]+:(?:kl:)?([^|]+)\|(\d+)/.exec(id); return m ? schichten.filter((s) => s.weekTag === m[1] && s.block === Number(m[2]) && s.ln && s.ln.st === "eingereicht") : null; }
-  return null;
+  if (e.regel.startsWith("ln_")) {
+    const m = /^[^:]+:(?:kl:)?([^|]+)\|(\d+)(?:\|(\d+))?/.exec(id);
+    if (m && schichten.some((s) => s.weekTag === m[1])) return plan.filter((s) => s.weekTag === m[1] && s.block === Number(m[2]) && (m[3] == null || s.tag === Number(m[3])));
+    if (e.regel === "ln_fehlt" && txt(e.baustelle) && !txt(e.tag) && !txt(e.sid)) return plan.filter((s) => s.baustelle === txt(e.baustelle) && s.iso < heute && !(s.ln && s.ln.st));
+  }
+  return imZeitraum(e, schichten) ? [] : null;
+}
+/** Der Fall nennt seine Schicht oder seinen Tag, und dieser Tag liegt im gelesenen Plan : dann ist « keine » ein gelesenes Ergebnis. */
+function imZeitraum(e, schichten) {
+  const t = tag(e.tag) || tag(e.beginn), l = schichten.map((s) => s && s.iso).filter(Boolean);
+  if (!t || !l.length || !(txt(e.sid) || txt(e.baustelle) || txt(e.person))) return false;
+  return t >= l.reduce((a, b) => (a < b ? a : b)) && t <= l.reduce((a, b) => (a > b ? a : b));
 }
 
 const CACHE = {};
@@ -57,10 +80,11 @@ export function useBezugQuellen(an, faelle) {
       if (CACHE[w] && Date.now() - CACHE[w].am < 300000) continue;
       CACHE[w] = { am: Date.now(), wert: CACHE[w] ? CACHE[w].wert : null };
       const [k, form] = LESEN[w];
-      selbstLesen(async () => form(await (await import("../../../lib/storage.js")).sGet(k, null))).then((r) => { if (r.da) CACHE[w].wert = r.wert; else CACHE[w].am = 0; if (lebt) neu((n) => n + 1); });
+      selbstLesen(async () => form(await (await import("../../../lib/storage.js")).sGet(k, null))).then((r) => { if (r.da) { CACHE[w].wert = r.wert; CACHE[w].fehlt = false; } else { CACHE[w].am = 0; CACHE[w].fehlt = true; } if (lebt) neu((n) => n + 1); });
     }
     return () => { lebt = false; };
   }, [was]);
   const antraege = (CACHE.antraege || {}).wert || null, fuhrpark = (CACHE.fuhrpark || {}).wert || null, sonstige = (CACHE.sonstige || {}).wert || null;
-  return useMemo(() => ({ antraege, fuhrpark, sonstige }), [antraege, fuhrpark, sonstige]);
+  const fehlt = Object.keys(LESEN).filter((k) => (CACHE[k] || {}).fehlt).join(",");
+  return useMemo(() => ({ antraege, fuhrpark, sonstige, fehlt: fehlt ? fehlt.split(",") : [] }), [antraege, fuhrpark, sonstige, fehlt]);
 }
