@@ -7,7 +7,7 @@
 //  La règle (sortie ouverte → verlustBuchen ; sinon écriture nachträglich)
 //  est celle de verlustNachtraeglich.js ; la porte la rejuge.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (règle propre à Material, mat-lbl-zusatz)
 import { clean } from "../../../lib/format.js";
@@ -58,13 +58,18 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   const weg = !artikel || !clean(bs) ? null : lage.draussen > 0 ? "ausgabe" : "nachtraeglich";
   const meineVerluste = verluste.filter((v) => !v.storniert).slice(-5).reverse();
 
+  // A6 24.12 : une clef par déclaration, gardée tant que l'envoi n'a pas réussi. La réponse du serveur perdue, la personne
+  // reclique : la porte rend la perte déjà écrite. Avant, le stock baissait deux fois. Un contenu changé reçoit une clef neuve.
+  const laeuft = useRef(false), rufRef = useRef(null);
   const senden = async () => {
-    if (busy) return;
+    if (busy || laeuft.current) return;
     if (vorbereitung) { setFehler(tt("Datei wird vorbereitet …")); return; }   // G6
     const f = weg === "ausgabe" ? (!clean(grund) ? VERLUST_TEXTE.grundPflicht : null)
       : verlustNachtraeglichFehler({ artikel, baustelle: bs, menge, grund, imLager: lage.imLager, feststellung, vermutet, heute });
     if (f) { setFehler(tt(f)); return; }
-    setBusy(true); setFehler("");
+    const sig = JSON.stringify([artikelId, clean(bs), menge, clean(grund), feststellung, vermutet, clean(empfName), vg.id || null]);
+    if (!rufRef.current || rufRef.current.sig !== sig) rufRef.current = { sig, id: "vl-" + neueId() };
+    laeuft.current = true; setBusy(true); setFehler("");
     try {
       let fotoId = null, ohneNetz = false;
       if (foto) { const id = neueId(); const r = await anhangOderOhneNetz(id, foto); if (r.gespeichert) fotoId = id; else ohneNetz = true; }
@@ -72,7 +77,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
-        fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r);   // MA-04 : la clef de la reprise
+        fotoId, fotoName: foto ? foto.name : null, clientRequestId: rufRef.current.id, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r); rufRef.current = null;   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const verwaltung = await verlustVerschuldetMelden({ an: verschuldetFrage, verschuldet, ref: (r && r.eintrag && r.eintrag.id) || neueId(),   // C14 (vague 2) : après la perte écrite, best-effort
         artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
@@ -81,7 +86,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
       else { setErfolg(wort); setGrund(""); setFoto(null); setVerschuldet(false); }   // Lage n'a pas de toast : la feuille le dit elle-même
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
-    finally { setBusy(false); }
+    finally { laeuft.current = false; setBusy(false); }
   };
   const stornieren = async (v) => {
     const a = await frage({ titel: tt("Verlust stornieren"), text: `${v.artikel} · ${v.baustelle} · ${v.menge}`, gefahr: false,
