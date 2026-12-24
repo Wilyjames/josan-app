@@ -6,7 +6,7 @@
   "scripts": {
     "prepare": "node scripts/githooks-arm.mjs",
     "dev": "vite",
-    "build": "vite build && node scripts/ocr-assets.mjs && node scripts/sw-version.mjs && node scripts/pose/brotli-vorab-1221.mjs",
+    "build": "vite build && node scripts/ocr-assets.mjs && node scripts/stimme-assets.mjs && node scripts/sw-version.mjs && node scripts/pose/brotli-vorab-1221.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
@@ -58,6 +58,7 @@
     "jsqr": "^1.4.0",
     "puppeteer-core": "^25.5.0",
     "vite": "^8.1.1",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "vosk-browser": "0.0.8"
   }
 }
