@@ -14,7 +14,7 @@ import { lohnEntscheidAn } from "./lohnEntscheide1111.js";
 import { durchfuehrungEintrag, durchfuehrungTag } from "./woche.js";
 import { istEinsatz, konstatOffen, statusWirkung } from "./lohn.js";
 import { dayDate, isoDay } from "./dates.js";
-import { gleicherName } from "./format.js";
+import { gleicherName, namensSchluessel } from "./format.js";
 
 export const KRANK_TAG_SCHALTER = "lohn:krank_tag_antwort_1224";
 export const krankTagAn = () => lohnEntscheidAn(KRANK_TAG_SCHALTER);
@@ -49,6 +49,9 @@ export function krankRestZeile(e, minuten, istGilt = true) {
   const r = durchfuehrungEintrag(e.weekTag, e.name, e.block, e.tag, e.pi); if (!r || r.st !== "durchgefuehrt") return false;
   return r.tagAntwort === "frueher_weg" ? istGilt === true && (+e.net || 0) > (+minuten || 0) : r.tagAntwort === "gearbeitet" && durchfuehrungTag(e.weekTag, e.name, e.tag).some(krankAusgefallen);
 }
+
+/** Pour qui juge les conflits plan × absence : cette Schicht porte-t-elle « a travaillé » ou « parti malade » ? `state` : state:durchfuehrung relu à l'instant. */
+export const krankTagBeantwortet = (state, weekTag) => (e) => { const r = (((state || {})[`${weekTag}_${namensSchluessel(e.name)}`] || {}).schichten || {})[`b${e.block}:t${e.tag}:p${e.pi}`]; return !!r && r.st === "durchgefuehrt" && TAG_ANTWORTEN.includes(r.tagAntwort); };
 
 /** Les jours du mois où cette personne a une Schicht payée malgré un Krank, réponse donnée ou non : Map jour → { frage : la réponse (ou l'Ist-Zeit) manque encore, min : le reste jusqu'au plan (0 : aucun), voll : le jour fait en entier, nacht : parti pendant une Nachtschicht }. `istFuer(e)` : la case Ist de la Schicht.
  *  Une Schicht que la paie ne paie pas (pas confirmée, storniert) ne retire jamais le jour Krank : il ne resterait rien. */
