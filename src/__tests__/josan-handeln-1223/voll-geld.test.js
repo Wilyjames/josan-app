@@ -113,3 +113,36 @@ it("fuel-a3 : la retenue est proposée à la Lohnbuchhaltung, une fois ; le reto
   expect(grund(await karte("Schlag für Max Muster eine Einbehaltung von 5 € vor"))).toContain("ganze offene Betrag"); expect(grund(await karte("Schlag eine Einbehaltung für Erika Beispiel vor"))).toContain("keinen offenen Betrag"); expect(grund(await karte("Schlag eine Einbehaltung für Stefan vor"))).toContain("Mehrere Personen");
   const k = await karte("Schlag eine Einbehaltung für Max Muster vor", { kontext: als("kraftstoff") }); expect(k.blockiert, grund(k)).toBe(false); expect(wort(k)).toContain("nur die Lohnbuchhaltung"); const lk = await ja(k, als("kraftstoff")); expect(lk.ok, JSON.stringify(lk.bericht)).toBe(true); expect((await zurueck(lk)).ok).toBe(false); ruhig(["Wer hat eine Einbehaltung?"]);
 });
+
+// ---- wi-a2 ----
+const { queryClient } = await import("../../data/queryClient.js");
+const kostenHin = () => { queryClient.clear(); MEM["state:statistik"] = { zuordnungen: {}, einstellungen: { kostenmodell: {} }, eigeneKosten: [{ id: "k1", kategorie: "frei", kategorieFrei: "Werkzeug", bezeichnung: "Bohrer", betrag: 120.5, datum: tag2, baustelle: "Hanau" }, { id: "k2", kategorie: "frei", bezeichnung: "Seil", betrag: 30, datum: tag2 }] }; };
+const ent = () => Object.fromEntries(Object.entries(MEM["state:statistik"].zuordnungen).map(([k, v]) => [k, v.status]));
+it("wi-a2 : les propositions sont acceptées après le Ja, une fois ; le retour les rouvre ; changé entre-temps : rien", async () => {
+  kostenHin(); const b = await ist("Ordne die offenen Kosten zu.", "kosten-zuordnen"); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.slice(0, 2)).toEqual([["Kosten", "2"], ["Zusammen", "150,50 €"]]); expect(ent()).toEqual({});
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(ent()).toEqual({ k1: "bestaetigt", k2: "bestaetigt" }); const noch = await ja(b); expect(noch.bericht[0].ergebnis.ids).toEqual([]); expect(grund(await karte("Ordne die offenen Kosten zu."))).toContain("keine offenen Kosten");
+  expect((await zurueck(lauf)).ok).toBe(true); expect(ent()).toEqual({}); MEM["state:statistik"].eigeneKosten[1].betrag = 99; queryClient.clear(); expect((await ja(b)).ok).toBe(false); expect(ent()).toEqual({}); expect((await zurueck(lauf)).ok).toBe(false);
+});
+it("wi-a2 : variantes, un montant, chantier inconnu, lecture tombée, autre profil, question", async () => {
+  kostenHin(); for (const s of ["Übernimm die Vorschläge für die offenen Kosten", "Bitte ordne alle offenen Kosten zu", "Bestätige die Kosten-Vorschläge"]) expect((await ist(s, "kosten-zuordnen")).blockiert, s).toBe(false);
+  expect((await karte("Ordne die Kosten über 120,50 € zu")).entwurf.zeilen[0]).toEqual(["Kosten", "1"]); expect(grund(await karte("Ordne die offenen Kosten für Nirgendheim zu"))).toContain("Nirgendheim"); expect(grund(await karte("Ordne die offenen Kosten zu.", { lesen: { kosten: async () => null } }))).toContain("nicht ganz gelesen");
+  expect(grund(await karte("Ordne die offenen Kosten zu.", { kontext: als("unterkunft") }))).toContain("nicht zu deinem Bereich"); ruhig(["Welche Kosten sind noch offen?", "Wie hoch sind die offenen Kosten?"]);
+});
+
+// ---- lohn-a6 ----
+const monatHin = () => { queryClient.clear(); MEM["app:stammdaten"] = { mitarbeiter: MA.map((m) => ({ ...m })), kunden: [] }; MEM["state:lohnsaetze"] = { loehne: { m1: { std: 15 }, m2: { std: 15 } } }; };
+it("lohn-a6 : prêt, avec le mot SCHLIESSEN, le mois se ferme par la porte ; une fois ; le retour le rouvre", async () => {
+  monatHin(); planHin(); const jetzt = new Date(); const vor = new Date(jetzt.getFullYear(), jetzt.getMonth() - 1, 15); const M1 = `${vor.getFullYear()}-${String(vor.getMonth() + 1).padStart(2, "0")}`; const { monatText } = await import("../../modules/assistent/voll1224/geldHilfe.js");
+  const f = await ist(`Bereite den Abschluss des Monats ${monatText(M1)} vor.`, "monat-abschluss"); expect(f.blockiert).toBe(true); expect(grund(f)).toContain("SCHLIESSEN"); const s = grund(f).split("Sag: ")[1];
+  const b = await ist(s, "monat-abschluss"); expect(b.blockiert, grund(b)).toBe(false); expect(MEM["state:monatsabschluss"]).toBeUndefined(); const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); const st = () => MEM["state:monatsabschluss"][M1]; expect(st()).toMatchObject({ status: "geschlossen", erzwungen: false }); expect(st().schnappschuss).toBeTruthy();
+  expect((await ja(b)).bericht[0].ergebnis.neu).toBe(false); expect(grund(await karte(s))).toContain("schon abgeschlossen"); const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(st().status).not.toBe("geschlossen"); expect((await zurueck(lauf)).ok).toBe(false);
+});
+it("lohn-a6 : points ouverts nommés, mois en cours, pas lu, autre profil, question", async () => {
+  const D = { darf: true, jePerson: true, monat: "2026-11", sd: {}, abschluss: {}, res: { rows: [], summe: {} }, planFehlt: "", planFrueher: "", pruefung: { bereit: false, offenGesamt: 3, punkte: [{ id: "ist", label: "Ist-Zeiten entschieden", offen: 2 }, { id: "ln", label: "x", offen: 1 }] } }; const mitD = (d) => ({ lesen: { lohnMonat: async () => ({ ...D, ...d }) } });
+  const b = await karte("Schließ den Monat November 2026 ab, SCHLIESSEN", mitD({})); expect(b.blockiert).toBe(true); expect(b.entwurf.zeilen).toHaveLength(3); expect(grund(b)).toContain("Fordere die fehlenden Ist-Zeiten an"); expect(grund(await karte("Mach den Monatsabschluss", mitD({ pruefung: null })))).toContain("nicht ganz gelesen");
+  expect(grund(await karte("Mach den Monatsabschluss", mitD({ planFehlt: "KW 47" })))).toContain("KW 47"); expect(grund(await karte("Mach den Monatsabschluss", mitD({ monat: "2099-01" })))).toContain("läuft noch"); expect(grund(await karte("Mach den Monatsabschluss", mitD({ jePerson: false, pruefung: { bereit: true, offenGesamt: 0, punkte: [] } })))).toContain("Beträge je Person");
+  expect(grund(await karte("Mach den Monatsabschluss", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich"); ruhig(["Ist der Monat November abgeschlossen?", "Wer schließt den Monat ab?"]);
+});
+it("lohn-a6 : chaque phrase proposée est comprise par Josan", async () => {
+  const { HILFE } = await import("../../modules/assistent/voll1224/geldMonat.js"); for (const s of Object.values(HILFE)) expect((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero, s).toBeTruthy();
+});
