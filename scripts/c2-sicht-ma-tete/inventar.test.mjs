@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
 import { erreichbar, estPaie, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
 
-vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223"].includes(k) }));
+vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223", "planung:bester_plan_vor_senden_1224"].includes(k) }));
 vi.mock("../../src/modules/planspiel1215/host/schalter.js", async (o) => ({ ...(await o()), fassungAn: () => true }));
 
 const WURZEL = process.cwd();
@@ -35,7 +35,7 @@ export const MA_APP = Object.freeze([
 // 23.12 (soir) : la même porte sert aussi la liste d'Ersatz (7f3f3c9b313, 398300ef667 : handelnErsatz.js, antwort.js trois fois) et la liste
 // « Was brennt? » montrée tout de suite (fe19296cc4b : liegt.js deux fois). Tous sont dans zwillingAntwort, que Josan n'appelle qu'après un oui de zwillingFragt.
 export const NUR_BUERO = Object.freeze({
-  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1]],
+  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1], ["import('../../einsatzsteuerung/besterPlan/josan.js')", 2]],   // 24.12 (fe5bede39d8) : « beste Plan » (question et geste « Übernehmen »), à qui écrit au plan seulement
   // 24.12 (15ee740e5e7, S5) : « Josan macht es » lit les Stammdaten et les Anfragen seulement pour qui tatVon() rend un geste ; Mitarbeiter : toujours null, prouvé plus bas
   "src/modules/smart/josanTat.js": [['import("../planspiel1215/host/innen.js")', 1], ['import("../anforderungen/anforderungen.js")', 1]],
   // 24.12 (5a57d9559c5, planspiel:vorbereiten_1224, AUS) : prépare la ville au repos ; un compte qui n'est pas dans PLANSPIEL_PROFILE s'arrête après schalter.js, prouvé plus bas
@@ -86,12 +86,13 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
       expect((ohneBuero(f, t).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").match(/\bimport\(/g) || []).length).toBe(0);
     }
     const { zwillingFragt, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
-    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?"];
+    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?", "Was ist der beste Plan für diese Woche?"];
     expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual(fragen.map(() => true));   // contre-épreuve : la porte s'ouvre au bureau
     for (const drole of ["mitarbeiter", "", null, undefined]) {
       expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual(fragen.map(() => null));
       expect(zwillingFragt("Welche Rechnungen sind überfällig?", { drole })).toBe(null);   // 24.12 : le troisième chargement (« thema ») passe par la même porte du bureau
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
+      expect(zwillingOeffnen({ ziel: { uebernehmen: {} } }, { drole }).ok).toBe(false);   // le geste « Übernehmen » du meilleur plan : même porte
       expect(zwillingWaermen({ drole })).toBe(undefined);
     }
     const { tatVon } = await import("../../src/modules/smart/josanTat.js"), sache = { was: "Etwas fehlt", bei: "einsatzleiter" };
