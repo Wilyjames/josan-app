@@ -418,7 +418,7 @@
     {
      "nr": 1,
      "auch": [],
-     "schirm": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
+     "schirm": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:148",
      "schutz": null,
      "geste": "fuhrpark.zuordnenPeriode",
      "titel_de": "Fahrzeugvorschlag übernehmen (Zuordnung für den Zeitraum)",

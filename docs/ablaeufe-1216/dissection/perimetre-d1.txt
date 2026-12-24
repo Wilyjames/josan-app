@@ -26,6 +26,7 @@ src/modules/abwesenheit/deckung.js
 src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
 src/modules/abwesenheit/gespraechTerminFrage.js
+src/modules/abwesenheit/ketteAbwesend1224.js
 src/modules/abwesenheit/krankDfSchalter.js
 src/modules/abwesenheit/krankDfTexte.js
 src/modules/abwesenheit/krankIst.js

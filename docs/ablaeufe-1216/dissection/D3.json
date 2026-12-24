@@ -12369,7 +12369,7 @@
    "schreibt": [
     {
      "art": "befehl",
-     "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:360-375)",
+     "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:362-377)",
      "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191"
     },
     {
@@ -12395,7 +12395,7 @@
     "fahrgemeinschaft.speichern (la cloche dit « neue Analyse möglich », src/modules/fahrgemeinschaft/repository.js:867)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "src/lib/befehle.metier.js:363 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "src/lib/befehle.metier.js:365 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
