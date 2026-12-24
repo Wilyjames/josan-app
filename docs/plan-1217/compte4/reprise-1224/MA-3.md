@@ -8,6 +8,7 @@
 - 5a88c66025bb2095b6e6c2f6a9bd99b5f91d9303, c4/ma3-beleg-sicher-1224 : le Tankbeleg n'est plus perdu en panne. Clé `tank:beleg_ausgang_1224` à allumer avec.
 - fcbf5f41a998b088b18fbfe69a6de6852aad962e, c4/ma3-meldungen-panne-1224 : Unfall, Schaden, PSA, Bautagebuch, Tagesbericht en panne. Sans clé.
 - 9c6fc1f3faedf06c127acc851991eeaed7dbe321, c4/ma3-rueckfrage-1224 : répondre à une Rückfrage (Vorschuss, Tausch). Sans clé. Contient 5a88c66025b : à poser après lui, ou à sa place avec sa clé.
+- 811be327bb294b9c053ae072d5c02d4a32b657c2, c4/ma3-beleg-satz-1224 : le bandeau sans réseau (J1). Sans clé.
 
 ## Prochain pas exact
 Plus rien à coder. Ce qui a été vu et ce qui ne l'a pas été : prets/MA-3-SACHEN.md, lot 14.
