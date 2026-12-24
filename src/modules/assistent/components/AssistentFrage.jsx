@@ -469,7 +469,7 @@ export default function AssistentFrage({
       zaehler.current += 1;
       const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
       const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
-      setErgebnis(null); setFaden([eintragM]); setText(""); merken(q, fM, eintragM.zeit);
+      setErgebnis(null); setFaden((l) => (viel ? [...l, eintragM] : [eintragM])); setText(""); setReiter("gespraech"); merken(q, fM, eintragM.zeit);
       return;
     }
     // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.

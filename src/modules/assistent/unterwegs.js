@@ -17,7 +17,7 @@ import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohn
 import { korrigiert } from "./korrektur1224.js"; import { SACHE_FRAGE } from "../../lib/assistent/gesprochenZwilling1224.js"; import { antwortAufDeutsch } from "../../lib/assistent/antwortSprachen1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
+import { berlinTag, dayDate, isoDay, isoWeek, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -102,7 +102,7 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
   const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
   const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit » ; « … da sein soll » : ce « sein » est le verbe, il reste
-  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (x, e, i, g) => (!e && /^sein$/iu.test(x) && i + x.length === g.length ? x : `dein${e || ""}`)); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
+  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?|(?=\s+\S))\b/giu : /\bihr(e[nmrs]?)?\b/giu, (x, e, i, g) => (!e && /^sein$/iu.test(x) && i + x.length === g.length ? x : `dein${e || ""}`)); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
   if (du) return `du ${du} ${dein(m[2])}`;
   const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
 }
@@ -240,7 +240,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
-  if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
+  if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || planWoche(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf((!z.kontext.drole && jaNein(q)) || q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, { ...z, folge })); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
@@ -257,6 +257,13 @@ export function nichtsBereit(q, faden) {
 }
 // Z0 24.12 : « Öffne den 22.12. im Plan » ouvre le plan sur la semaine de ce jour. Un jour dit sans année est le plus proche d'aujourd'hui (le 22.12. dit le 24.12. est avant-hier, pas l'an prochain).
 const PLAN_TAG = new RegExp(`^(?:bitte\\s+)?(?:öffne|zeig\\S*|geh\\S*)\\s+(?:mir\\s+)?(?:(?:(?:den|zum|auf\\s+den)\\s+)?(${TAGWORT})\\s+im\\s+(?:wochen)?plan|(?:den\\s+)?(?:wochen)?plan\\s+(?:am|vom|für\\s+den|für)\\s+(${TAGWORT}))[.!]*$`, "iu");
+const PLAN_WOCHE = /^(?:bitte\s+)?(?:öffne|zeig\S*|geh\S*)\s+(?:mir\s+)?(?:den\s+|zum\s+)?(?:wochen)?plan\s+(?:für|von|der|in)?\s*(?:die\s+|der\s+)?(?:(diese|nächste|kommende|letzte|vorige)[rn]?\s+woche|kw\s*(\d{1,2}))[.!]*$/iu;
+/** « Zeig mir den Plan für nächste Woche » (S5 24.12) : der Plan geht auf dieser Woche auf. */
+function planWoche(q, z) {
+  const m = PLAN_WOCHE.exec(q); if (!m || !istSichtbar("plan", z.kontext)) return null; const l = ((z.welt && z.welt.data && z.welt.data.weeks) || []).filter((x) => x && x.monday), heute = berlinTag(z.jetzt), mo = (x) => berlinTag(new Date(x.monday));
+  const ziel = m[2] ? null : berlinTagPlus(heute, /^(?:nächste|kommende)/iu.test(m[1]) ? 7 : /^(?:letzte|vorige)/iu.test(m[1]) ? -7 : 0), w = m[2] ? l.filter((x) => isoWeek(new Date(x.monday)) === Number(m[2])).sort((a, b) => Math.abs(Date.parse(mo(a)) - Date.parse(heute)) - Math.abs(Date.parse(mo(b)) - Date.parse(heute)))[0] : l.find((x) => ziel >= mo(x) && ziel <= berlinTagPlus(mo(x), 6));
+  return w ? { oeffne: { view: "plan", weekTag: w.tag } } : { f: F("Diese Woche ist im Plan nicht angelegt.", { gesten: nurSichtbar([zuPlan()], z.kontext) }) };
+}
 function planTag(q, z) {
   const m = PLAN_TAG.exec(q); if (!m || !istSichtbar("plan", z.kontext)) return null; const wort = m[1] || m[2], d = /^(\d{1,2})\.(\d{1,2})\.$/u.exec(wort), heute = berlinTag(z.jetzt); let iso = d ? null : tagLesen(wort, z.jetzt);
   if (d) { const j = Number(heute.slice(0, 4)), k = [j - 1, j, j + 1].map((y) => `${y}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`), ab = (x) => Math.abs(Date.parse(`${x}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`)); iso = k.filter((x) => !Number.isNaN(Date.parse(`${x}T12:00:00Z`))).sort((a, b) => ab(a) - ab(b))[0] || null; }

@@ -10,5 +10,6 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   artikelPreisSetzen: { porte: "artikelPreisSetzenZurueck", text: "Den alten Preis wieder eintragen" },
   fahrzeugKostenEintragen: { porte: "fahrzeugKostenEintragenZurueck", text: "Die eingetragenen Kosten wieder entfernen" },
   versicherungEintragen: { porte: "versicherungEintragenZurueck", text: "Den Vertrag wieder wie vorher setzen" },
+  papierkorbHolen: { porte: "papierkorbHolenZurueck", text: "Wieder in den Papierkorb legen" },
   schadenBuchen: { porte: "schadenBuchenZurueck", text: "Den gebuchten Schaden oder Verlust wieder entfernen" },
 });

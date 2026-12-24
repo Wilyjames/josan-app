@@ -337,6 +337,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
     const erlaubt = new Set([
       "modules/ln/components/LnwTab.jsx",
       "lib/assistent/wissen/fragen/leser/smart.js",   // 24.12 (Z0, « Was lief beim letzten Mal schief? ») : Wily lit et cite les leçons, comme verbunden.js ; aucune porte, aucune écriture
+      "lib/assistent/wissen/fragen/leser/neben1224.js",   // 24.12 (S1, train 38) : Wily compte et cite les leçons (`lehreStand`) ; lecture seule
       "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
       "modules/material/components/MaterialVorschlaege.jsx",
       // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons

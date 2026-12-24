@@ -27,7 +27,7 @@ import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from 
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
-import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js";
+import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js"; import { useLehrenVorschlag, lehreAmOrt } from "../../erfahrung/lehrenVorschlag1224.js"; import { satzMitLehre } from "../../../lib/erfahrung/lehreWirkt1224.js"; import { baustelleIm } from "../../planenSmart/planung/saetze.js";
 // 08.10.2026 · Wortlaut 455, lot F : Tag et Schicht vorschlagen (§4.1), « Woche
 // vorschlagen für <Baustelle> » (V5 §7.4.5), la Schicht annulée (§6.2),
 // l'onglet Einstellungen complet (§3.3, V5 §7.4.3 et §7.4.4).
@@ -256,7 +256,7 @@ export default function PlanungsPanel({
   };
   const ablehnen = (z) => setStand((s) => ({ ...s, [schluessel(z)]: { abgelehnt: true } }));
 
-  const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];   const r36 = r36An(); const zStand = useZwillingStand(); const r36L = useLehrenFuerRang(r36 && ortImRangAn()); const r36W = useMemo(() => (r36 && r && r.gemessen && week && typeof ctxFuer === "function" ? vorschlaegeNachWirkung(r.zeilen, { ctxFuer: (z) => ctxFuer(dayDate(week.monday, z.d)), welt: (zStand && zStand.welt) || null, lehren: r36L, wochen: [week] }) : null), [r36, r, week, ctxFuer, zStand, r36L]); useEntwurfMelden({ week, r, ctxFuer, welt: (zStand && zStand.welt) || null, r36W });   // Z1 raccordement 3 : les propositions rangées par effet, les postes vides en heures
+  const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];   const r36 = r36An(); const zStand = useZwillingStand(); const lehrenV = useLehrenVorschlag(), r36L0 = useLehrenFuerRang(r36 && ortImRangAn()), r36L = lehrenV || r36L0; const r36W = useMemo(() => (r36 && r && r.gemessen && week && typeof ctxFuer === "function" ? vorschlaegeNachWirkung(r.zeilen, { ctxFuer: (z) => ctxFuer(dayDate(week.monday, z.d)), welt: (zStand && zStand.welt) || null, lehren: r36L, wochen: [week] }) : null), [r36, r, week, ctxFuer, zStand, r36L]); useEntwurfMelden({ week, r, ctxFuer, welt: (zStand && zStand.welt) || null, r36W });   // Z1 raccordement 3 : les propositions rangées par effet, les postes vides en heures
   // S125-5 : une par une, et chacune attend son verdict — sinon le compte des
   // lignes reprises serait celui des clics, pas celui des ecritures.
   const [alleStopp, setAlleStopp] = useState(null);   // fix:planungspanel_1218 ① : { r, uebernommen, gesamt, abgelehnt }
@@ -300,14 +300,14 @@ export default function PlanungsPanel({
   // ---- lot H : un Kasten depuis une phrase ----
   // 24.12 « un seul Ja » : ce que le geste lancé pour Josan est devenu se dit ici aussi, calmement, sous le champ ; et part à la carte de Josan.
   const [jaErg, setJaErg] = useState(null); const jaMelden = (e) => { setJaErg(e || null); planErgebnisMelden(e); };
-  const [befehl, setBefehl] = useState(null), satzNr = useRef(0);   // S6 : { tag, nr, b, satz } ; AUS : toujours null
+  const mitLehre = (r, tage) => (lehrenV && r && r.erkannt && r.fehlend.length ? satzMitLehre(r, lehreAmOrt(lehrenV, week, (baustelleIm((r.werte && r.werte.baustelle) || "", week) || {}).titel || r.werte.baustelle, { tage })) : r); const [befehl, setBefehl] = useState(null), satzNr = useRef(0);   // S6 : { tag, nr, b, satz } ; AUS : toujours null
   const satzLesen = (t = satz, auto = false) => {
     const b0 = smart && week ? satzVerstehen(t, { week, stammdaten }) : null, b = nurLesen && fragen ? alsFrage(b0 || (planSatz(t, { week }).erkannt ? { art: SATZ_ART.PLANEN } : null)) : b0; if (auto && b && b.art === NUR_FRAGEN) jaMelden({ offen: true, text: NUR_FRAGEN_TEXT });
     if (b && b.art === SATZ_ART.FUELLEN) { setBefehl(null); setGelesen(null); if (auto) autoFuellen.current = true; return vorschlagen(b.kaesten ? { art: "baustelle", kaesten: b.kaesten, tage: b.tage, baustelle: b.baustelle } : b.tage ? { art: "tag", tage: b.tage, d: b.tage.length === 1 ? b.tage[0] : null } : { art: "woche" }); }
     if (b && b.art === SATZ_ART.BEWERTBAR) { setBefehl(null); setGelesen(null); if (auto) jaMelden({ offen: true, text: "Der Plan zeigt dort, was der Woche fehlt. Eingetragen ist nichts." }); if (ein && typeof ein.reparaturen === "function") setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) }); setReiter("einstellungen"); setTimeout(() => document.querySelector('[data-anker="planung.verantwortung"]')?.scrollIntoView({ block: "center" }), 80); return setTiroir(true); }   // A1 SMART : la même liste que « Prüfen »
-    if (b) { satzNr.current += 1; setGelesen(null); return setBefehl({ tag: wochenTag, nr: satzNr.current, b, satz: t, auto }); }
+    if (b) { satzNr.current += 1; setGelesen(null); return setBefehl({ tag: wochenTag, nr: satzNr.current, b: b.art === SATZ_ART.PLANEN && b.satz ? { ...b, satz: mitLehre(b.satz, b.tage) } : b, satz: t, auto }); }
     if (auto) jaMelden({ offen: true, text: "Der Plan hat den Satz nicht als Auftrag gelesen. Er steht dort im Feld." });
-    setBefehl(null); return setGelesen({ tag: wochenTag, r: planSatz(t, { week }) });
+    setBefehl(null); { const r = planSatz(t, { week }); return setGelesen({ tag: wochenTag, r: mitLehre(r, r.erkannt && r.werte.d != null ? [r.werte.d] : null) }); }
   };
   const satzNeu = (t, auto = false) => { setSatz(t); setPostWeg(true); satzLesen(t, auto === true); };
   // La phrase déposée par Josan passe par la MÊME lecture que celle qu'on tape (AUS : planSatz seul, ligne satzR), une fois, quand la semaine est là.
@@ -433,7 +433,7 @@ export default function PlanungsPanel({
               </p>
               {satzR.werte.posten.length
                 ? <p className="pa2-gruende">{satzR.werte.posten.map((x) => `${x.anzahl} × ${x.funktion}`).join(" · ")}</p> : null}
-              {satzR.fehlend.length
+              {satzR.lehre ? satzR.lehre.map((x) => <p key={x} className="pa2-gruende" data-anker="planung.satz-lehre-wirkt">{tt(x)}</p>) : null}{satzR.fehlend.length
                 ? <p className="pa2-leer" data-anker="planung.satz-fehlt">{tt("Es fehlt noch")}: {satzR.fehlend.map((f) => tt(SATZ_FEHLT[f] || f)).join(", ")}.</p>
                 : (
                   <div className="pa2-akt">
