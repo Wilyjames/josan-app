@@ -24,7 +24,7 @@ describe("Postfach der Woche : ein Nein der Porte ist kein Erfolg", () => {
     for (const n of ["erwartungBestaetigen", "erwartungZuruecknehmen", "ausnahmeSetzen", "ausnahmeZuruecknehmen", "prioritaetSetzen", "kwSchliessen", "kwOeffnen"]) vi.spyOn(lnPostfachRepository, n).mockImplementation(nein);
     const ctx = { kw: "2026-KW51", sid: "s1", aufgabeId: "a1", stufe: "hoch" }, hin = ["postfachErwartungBestaetigen", "postfachErwartungZuruecknehmen", "postfachAusnahmeSetzen", "postfachAusnahmeZuruecknehmen", "postfachPrioritaetSetzen", "postfachKwSchliessen", "postfachKwOeffnen"];
     for (const id of hin) await expect(lauf(id, ctx), id).rejects.toThrow("Nein der Porte");
-    for (const id of hin) { const x = gesteVon(G + id); if (x.rueckgaengig) await expect(x.rueckgaengig(x.entwurf(ctx), {}, {}), id).rejects.toThrow("Nein der Porte"); }
+    for (const id of hin) { const x = gesteVon(G + id); if (x.rueckgaengig) await expect(x.rueckgaengig(x.entwurf(ctx), {}, {}), id).rejects.toThrow(/Nein der Porte|Inzwischen geändert/); }   // A1 24.12 : Priorität und KW öffnen haben jetzt ein Rückgängig ; ohne Ergebnis des Hinwegs ist nichts zurückzunehmen
   });
   it("ein Ja bleibt ein Ja", async () => {
     vi.spyOn(lnPostfachRepository, "ausnahmeSetzen").mockResolvedValue({ ausnahme: { sid: "s1" } });

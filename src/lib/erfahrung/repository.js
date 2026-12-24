@@ -41,6 +41,8 @@ import {
   lehreGelesen, lehreStand, naechsterRang, lehreRefus,
 } from "./lehren.js";
 
+import { darfAlleLehren, lehrenEigeneAn, lehreMeine, meinKonto, nurEigeneLehren } from "./lehrenEigen1224.js";
+
 export { LEHREN_KEY, LEHREN_QK, LEHREN_BEREICH } from "./lehren.js";
 
 const txt = (v) => clean(v);
@@ -105,6 +107,8 @@ async function glocke(l, art, { rang, grund }) {
 }
 
 const gelesen = (l) => lehreGelesen(l);
+/** Le droit étroit seul (24.12.) : la leçon d'un autre se lit, ne se clôt pas. */
+const fremde = (l) => !darfAlleLehren() && nurEigeneLehren() && !lehreMeine(l);
 
 const _lehrenRoh = {
   /** Lecture pure — hors file d'attente. `null` quand la lecture n'a PAS
@@ -161,7 +165,7 @@ const _lehrenRoh = {
       geltung: normGeltung(geltung),
       aktion: txt(aktion) || null,
       quelle: normQuelle(quelle),
-      autor: person || null, autorRolle: rolle || null, am,
+      autor: person || null, autorRolle: rolle || null, ...(lehrenEigeneAn() && meinKonto() ? { autorKonto: meinKonto() } : {}), am,
       ereignisse: [],
     };
     await sSet(LEHREN_KEY, [...alt, lehre]);
@@ -190,6 +194,7 @@ const _lehrenRoh = {
     const alt = nurListe(rohAlt);
     const l = findeL(alt, id);
     if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
+    if (fremde(l)) return lehreRefus("nicht_eigene");
     if (lehreStand(l) === "geschlossen") return lehreRefus("schon_geschlossen");
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
@@ -220,6 +225,7 @@ const _lehrenRoh = {
     const alt = nurListe(rohAlt);
     const l = findeL(alt, id);
     if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
+    if (fremde(l)) return lehreRefus("nicht_eigene");
     if (lehreStand(l) !== "geschlossen") return lehreRefus("nicht_geschlossen");
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
@@ -241,9 +247,10 @@ export const _lehrenRepositoryRoh = _lehrenRoh;
 /** La porte, dans la file d'écriture de SA clé, avec la garde de son domaine.
  *  `liste` et `holen` sont des LECTURES : le droit de regarder vit dans les
  *  vues des écrans hôtes, jamais dans la matrice d'écriture. */
+const nurEigeneLehren0 = () => nurEigeneLehren();
 export const lehrenRepository = seriellesRepository(LEHREN_KEY, _lehrenRoh, {
   nurLesen: ["liste", "holen"],
-  wache: torWache("erfahrung"),
+  wache: torWache("erfahrung", { auch: { lehreSchreiben: nurEigeneLehren0, lehreSchliessen: nurEigeneLehren0, lehreWiederoeffnen: nurEigeneLehren0 } }),
 });
 
 /** Le domaine, nommé pour les bancs et les écrans. */

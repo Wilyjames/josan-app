@@ -15,10 +15,11 @@ import { fileURLToPath } from "node:url";
 const lire = (p) => readFileSync(fileURLToPath(new URL(`../../${p}`, import.meta.url)), "utf8");
 const APP = lire("legacy/App.jsx");
 const TUER = lire("lib/assistent/planTuer.js");
+// 24.12.2026 : le grand écran de Wily se monte tel quel, ou derrière la porte de la plateforme (josan:wily_plattform_1224) avec les mêmes portes : l'une des deux écritures, une seule fois.
 const hostBloc = () => {
-  const i = APP.indexOf("<AssistentFrage gross");
-  expect(i).toBeGreaterThan(0);
-  return bisElementende(APP, i);
+  const l = ["<AssistentFrage gross", "<WilyTor Feld={AssistentFrage} gross"].flatMap((s) => [APP.indexOf(s), APP.lastIndexOf(s)]).filter((i) => i > 0);
+  expect(new Set(l).size).toBe(1);
+  return bisElementende(APP, l[0]);
 };
 
 describe("SOURCE · l'hôte donne la porte à l'assistant", () => {

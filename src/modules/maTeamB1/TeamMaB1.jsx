@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7). B1-r3 : Für dich est sur la palette (TeamFuerDich, TS-02) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { klartextBreit } from "../../lib/klartextBreit.js"; import { useCallback, useEffect, useRef, useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -15,7 +15,7 @@ import MeinStatus from "../chat/components/ChatStatus.jsx";
 import { FuerDichRechts } from "./TeamChats.jsx";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
-import TeamFil from "./TeamFil.jsx";
+import TeamFil from "./TeamFil.jsx"; import { WilyFaden, mitWilyZeile, mitWilyFuerDich, wilyFadenAn } from "../wilyTeam1224/imTeam.js";   // 24.12 : « Frag Wily », un chat de plus (clé team:wily_faden_1224 ; AUS : rien, ni ligne ni téléchargement)
 import { unterSchirmZiel } from "./teamUnterSchirm.js"; import { teamStartUnter } from "./teamZiel.js";
 // MA-13 : le plein écran de Team au bureau (ordre de Proprietaire : « il faut également le vollbild modus »)
 import { useTeamVollbild } from "./useTeamVollbild.js";
@@ -64,7 +64,7 @@ import { useBreit } from "./teamBreit.js";   // rev-mateam (N1) : une requête m
 //    même borne, même retour : vrai au bureau)
 //
 
-function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) { const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null, wily = null }) { const wilyAn = !!wily && wilyFadenAn(); const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
@@ -75,11 +75,11 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // 09.11 APRÈS-A (parité 2) : Tank / Material → onTeam(arg) → le fil de l'Abteilung s'ouvre au montage (même id que zurAbteilung)
   const startKonv = startAbteilung && startAbteilung.id ? abteilungKonvId(startAbteilung.id, name) : null;
   const startUnter = startKonv ? null : teamStartUnter(startAbteilung, { nurLesen });   // V-18 (ba-01) : Heute → le groupe / le Brett
-  const [ansicht, setAnsicht] = useState(() => (startKonv ? "fil" : "list"));   // list | todo | sent | fil | alle | gruppen | sakra | brett
+  const [ansicht, setAnsicht] = useState(() => (startKonv ? "fil" : wilyAn && startAbteilung && startAbteilung.wily ? "wily" : "list"));   // list | todo | sent | fil | alle | gruppen | sakra | brett | wily
   const [aktiv, setAktiv] = useState(() => (startKonv ? { art: "abteilung", konvId: startKonv, abteilung: { id: startAbteilung.id, label: startAbteilung.label }, vorlage: "" } : null));
   // consommé une fois : revenir plus tard sur Team rouvre la liste, pas ce fil
   useEffect(() => { if (startAbteilung && onStartGenutzt) onStartGenutzt(); }, [startAbteilung, onStartGenutzt]);
-  const [voll, setVoll] = useState(false);   // B1-r3 : « Alle Funktionen » → ChatFil de prod
+  const [wilyFrage, setWilyFrage] = useState(null); const [voll, setVoll] = useState(false);   // B1-r3 : « Alle Funktionen » → ChatFil de prod
   const [unter, setUnter] = useState(null);   // (d) le sous-écran de B2 ouvert : { art, id }
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
@@ -87,12 +87,12 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   useEffect(() => { const w = standWieder("team", null); if (!w || startKonv) return undefined; const t = setTimeout(() => { setAktiv(w.aktiv); setUnter(w.unter); setAnsicht(w.ansicht); }, 250); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- lu avant d'être réécrit dessous ; posé après les reculs d'historique de la feuille
   useEffect(() => { standHalten("team", ansicht === "list" ? null : { ansicht, aktiv, unter }); }, [ansicht, aktiv, unter]);   // h98 : la feuille Zwilling fermée, la même conversation
 /* AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT). */ const ausBlatt = useRef(false); useEffect(() => { if (typeof window === "undefined") return undefined; const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } }; window.addEventListener(EINREICHEN_ZURUECK_EVENT, h); return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h); }, [nurLesen]);   const michId = (me && me.id) || null;
-  const { zeilen, zahlen, privatFertig } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
+  const { zeilen, zahlen, privatFertig } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] }); const zeilenHier = useMemo(() => (wilyAn ? mitWilyZeile(zeilen, { nurLesen }) : zeilen), [wilyAn, zeilen, nurLesen, marke, ansicht]);   // eslint-disable-line react-hooks/exhaustive-deps -- `marke`, `ansicht` : de retour du chat, l'aperçu est sa dernière réponse
 
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen, toast });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
-  const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
+  const fdHaus = useTeamFuerDich({ me, nurLesen, toast, tt }); const fdDaten = useMemo(() => (wilyAn ? mitWilyFuerDich(fdHaus.daten, { name, nurLesen }) : fdHaus.daten), [wilyAn, fdHaus.daten, name, nurLesen, marke, ansicht]); /* eslint-disable-line react-hooks/exhaustive-deps -- de retour du chat, relu */ const fd = wilyAn ? { ...fdHaus, daten: fdDaten } : fdHaus;   // « Wartet auf dein Ja » de Wily (clé team:wily_faden_1224 ; AUS : le même objet)
   const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id }, fd.sonstige);   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const breit = useBreit(BREIT);
   // MA-13 : UN SEUL état de plein écran pour l'écran Team ; la liste et le fil portent chacun son geste
@@ -104,7 +104,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const fadenStart = useRef(startAbteilung && (startAbteilung.konvId || startAbteilung.dispo) ? startAbteilung : null);   // A5 : la cloche « Neue Nachricht » nomme SON fil
   const oeffne = useCallback(async (z) => {
     setFehler("");
-    if (z.art === "alle") return setAnsicht("alle");
+    if (z.art === "alle") return setAnsicht("alle"); if (z.art === "wily") { setWilyFrage(z.frage ? { frage: z.frage, auftrag: z.auftrag || null } : null); return setAnsicht("wily"); }
     const u = unterSchirmZiel(z, { nurLesen, b2: true });
     if (u && u.gesperrt) { setFehler(tt("In der Ansicht nicht verfügbar")); return; }   // viewAs : le groupe ne s'ouvre pas
     if (u && u.unter) { setUnter(u.unter); return setAnsicht("unter"); }
@@ -148,11 +148,11 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const startUnterRef = useRef(startUnter); useEffect(() => { if (startUnter) startUnterRef.current = startUnter; }, [startAbteilung]);   // eslint-disable-line react-hooks/exhaustive-deps -- 18.11 HF-GLOCKE-ZIEL : une cible venue de la cloche alors que Team est déjà ouvert s'applique aussi
   useEffect(() => { const u = startUnterRef.current; if (!u) return; if (u.art === "alle") { startUnterRef.current = null; standardOffen.current = true; setAnsicht("alle"); return; } startUnterRef.current = null; standardOffen.current = true; setUnter(u); setAnsicht("unter"); }, [startAbteilung]);   // pas le chantier d'office non plus
   // A5 (23.12) : la cloche d'un message ouvre CE fil, celle d'une Mitteilung le fil de la Disposition — aussi quand Team est déjà ouvert.
-  useEffect(() => { if (startAbteilung && (startAbteilung.konvId || startAbteilung.dispo)) fadenStart.current = startAbteilung; }, [startAbteilung]);
+  useEffect(() => { if (startAbteilung && (startAbteilung.konvId || startAbteilung.dispo || (wilyAn && startAbteilung.wily))) fadenStart.current = startAbteilung; }, [startAbteilung, wilyAn]);   // `wily` : le rond de Wily, Team déjà ouvert
   useEffect(() => {
     const s = fadenStart.current; if (!s) return;
     standardOffen.current = true;
-    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; }
+    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; } if (s.wily) { fadenStart.current = null; oeffne({ art: "wily" }); return; }
     const z = zeilen.find((x) => x.konvId === s.konvId || (x.fragmente || []).includes(s.konvId));
     if (!z && !(privatFertig && String(s.konvId).startsWith("d_"))) return;   // pas encore lu ; un fil inconnu laisse la liste
     fadenStart.current = null;
@@ -223,7 +223,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   const dispo = ansicht === "dispo" ? <DispoFaden me={me} name={name} msgs={msgs} setMsgs={setMsgs} toast={toast || (() => {})} tt={tt} nurLesen={nurLesen}
     quittiert={quittiert} topic={dispoThema} onZurueck={zurueck} onAbteilung={zurAbteilung} vb={vb} glocke={glocke} /> : null;
   if (fil && !breit) return fil;
-  if (dispo && !breit) return dispo;
+  if (dispo && !breit) return dispo; const wilyEl = wilyAn && ansicht === "wily" ? <WilyFaden wily={wily} name={name} onZurueck={zurueck} {...wilyFrage} /> : null; if (wilyEl && !breit) return wilyEl;
   // B1-r7 (C.rel-k4 rh9k b) : au bureau le sous-écran de B2 s'ouvre dans le panneau de DROITE, la liste reste à gauche
   const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
     baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /> : null;
@@ -248,14 +248,14 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetFehlt ? null : gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} hinweiseFehlen={glockeFehlt} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onHinweis={hinweisOeffnen}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onGesehen={fd.gesehen} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
+      onZiel={(z) => (z && z.wily ? oeffne({ ...z, art: "wily" }) : einreichen && einreichen({ tab: z }))} onNeu={fd.neu} onGesehen={fd.gesehen} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
-    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} mitteilungenFehlen={glockeFehlt} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
+    <TeamChats zeilen={zeilenHier} mitteilungen={mitteilungsListe} mitteilungenFehlen={glockeFehlt} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
-      onAntraege={antraege} einreichen={einreichen} onBlatt={setBlatt} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
+      onAntraege={antraege} einreichen={einreichen} onBlatt={setBlatt} breit={breit} rechts={wilyEl || fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);
 }

@@ -10,6 +10,7 @@
 // ============================================================
 import { tor } from "../../../zwillingRegler/leitstand/laden.js";
 import { AUFTRAG_PORTEN } from "../../../../lib/vernetzung/ausfuehren.js";
+import { auftraegeGanz } from "../../../../lib/vernetzung/auftraegeGanz.js";
 import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
 import { readFromKarte } from "../../../../lib/schalterKarte.js"; import { teilen, werLiest, nachStadt } from "../schnell1222.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
@@ -30,7 +31,7 @@ export const PULT_LESER = Object.freeze({
   karte: () => readFromKarte(),
   stufen: () => tor(PULT_RPC.stufenLesen, {}),
   autopilot: () => tor(PULT_RPC.autopilotLesen, {}),
-  auftraege: () => AUFTRAG_PORTEN.lesen({}),
+  auftraege: () => auftraegeGanz(AUFTRAG_PORTEN.lesen),
   netzVerlauf: () => nachStadt(teilen("netzVerlauf28", werLiest(), () => steuerungRepository.verlauf(28))),
 });
 

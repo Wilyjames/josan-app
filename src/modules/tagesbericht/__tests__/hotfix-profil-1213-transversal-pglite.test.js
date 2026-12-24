@@ -115,8 +115,17 @@ const KONTO_PROFILE_1223 = {
   "20261220700000_v2_pilot_passage_1220.sql · v2_pilot_passage_sieht": ["eigen", "qui peut lire le passage : un des quatre profils"], "20261220700000_v2_pilot_passage_1220.sql · v2_pilot_passage_darf": ["eigen", "qui peut poser un point : le profil du point"],
   "20261224000600_lohn_auszahlung_1224.sql · lohn_auszahlung_garde": ["ich", "GARDE DE DROIT : 42501 si l'appelant ne porte aucun des profils admis ; aucune distribution"],
   "20261223662000_zwilling_ja_nur_zustaendige_1223.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja : le profil de l'étape, sa Vertretung, son Träger, la Leitung"],
+  // Relues par FONCTIONS-2 le 24.12. (COORD, 20:42) :
+  "20261224003300_planspiel_qm_woche_1224.sql · planspiel_qm_woche_lesen": ["ich", "GARDE DE DROIT : ich = auth.uid() ; 42501 si l'appelant n'est ni « qm » ni à la Leitung ; ne rend que des nombres, sans personne"],
+  "20261224009100_planspiel_lesungen_schnell_1224.sql · planspiel_teile_kurz_1224": ["stand", "« ich.profile » de l'appelant, derrière zwilling_buero_garde ou zwilling_regler_garde (auth.uid(), 42501) ; n'écrit que ses empreintes"],
 };
+//  « stand » : comme « ich », où « ich » ne vient QUE des deux gardes du bureau, et où la SEULE écriture admise est la table d'empreintes sans contenu.
+const STAND_TABELLE = /\binsert\s+into\s+public\.planspiel_teile_stand_1224\b/gi, STAND_ICH = /^public\.zwilling_(?:buero|regler)_garde\(\)$/;
 const profilZeuge = (art, body) => {
+  if (art === "stand") {
+    const quellen = [...body.matchAll(/\bich\s*:=\s*([^;]+);/g)].map((m) => m[1].trim());
+    return [...profilZeuge("ich", body.replace(STAND_TABELLE, "")), ...(quellen.length && quellen.every((q) => STAND_ICH.test(q)) ? [] : ["« ich » ne vient pas d'une garde du bureau"])];
+  }
   const f = [], rufe = [...body.matchAll(/zwilling_konto_profile\(([^()]*(?:\(\))?)\)/g)].map((m) => m[1].trim());
   if (/\b(insert\s+into|update\s+public|delete\s+from)\b|glocke_|notif/i.test(body)) f.push("écrit ou sonne");
   if (!rufe.length || rufe.some((a) => a !== ({ ich: "ich", eigen: "auth.uid()" }[art] || "p_uid"))) f.push("lit les profils d'un autre compte");
@@ -296,6 +305,9 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     const gut = "declare ich uuid := public.zwilling_schirm_konto(); begin return to_jsonb(public.zwilling_konto_profile(ich)); end"; expect(profilZeuge("ich", gut)).toEqual([]);
     expect(profilZeuge("ich", gut + " insert into public.t values (1)")).toEqual(["écrit ou sonne"]); expect(profilZeuge("ich", gut + " public.zwilling_konto_profile(p_wer)")).toEqual(["lit les profils d'un autre compte"]);
     expect(profilZeuge("ich", gut.replace("public.zwilling_schirm_konto()", "p_wer"))).toEqual(["« ich » n'est pas l'appelant"]);
+    const stand = "declare ich uuid; begin ich := public.zwilling_buero_garde(); insert into public.planspiel_teile_stand_1224 values (1); return to_jsonb(public.zwilling_konto_profile(ich)); end"; expect(profilZeuge("stand", stand)).toEqual([]);
+    expect(profilZeuge("stand", stand + " insert into public.t values (1)")).toEqual(["écrit ou sonne"]); expect(profilZeuge("stand", stand.replace("public.zwilling_buero_garde()", "p_wer"))).toEqual(["« ich » ne vient pas d'une garde du bureau"]);
+    expect(profilZeuge("ich", stand)).toEqual(["écrit ou sonne"]);   // le même corps n'est pas admis sous « ich »
   });
   it("témoin C14 : le filtre de sortie ne lit les profils de l'appelant qu'en garde, n'écrit rien, appelle le corps renommé", () => {
     const f = F.filter((x) => `${x.datei} · ${x.name}` in KONTO_PROFILE_DATEI);
