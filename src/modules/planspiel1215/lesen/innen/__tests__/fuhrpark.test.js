@@ -138,4 +138,15 @@ describe("Intérieur Fuhrpark", () => {
     expect(regelLeserTransitiv(d)).toEqual([]);
     expect(regelPaie(d, src)).toEqual([]);
   });
+  it("N8, 24.12. : la forme des trajets lue depuis le 23.12. ({ tank, wagen }) et l'écran fermé ({ zu }) sont LUS, jamais « Fahrten: nicht gelesen. »", () => {
+    const neu = lesenInnenFuhrpark({ uebersicht: uebersicht(), signale, fahrten: { tank: true, wagen: [{ id: "fz-1", fahrten: [{ tag: "2026-12-03", km: 40 }, { tag: "2026-12-04", km: null }] }] } }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE });
+    expect(neu.nichtGelesen.map((x) => x.id)).not.toContain("fahrten");
+    expect(neu.objekte.find((o) => o.id === "fahrzeug:fz-1").werte.fahrten).toEqual({ anzahl: 2, km: 40 });
+    const ohneTank = lesenInnenFuhrpark({ uebersicht: uebersicht(), signale, fahrten: { tank: false, wagen: [{ id: "fz-1", fahrten: [{ tag: "2026-12-03", km: 40 }] }] } }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE });
+    expect(ohneTank.objekte.find((o) => o.id === "fahrzeug:fz-1").werte.fahrten).toEqual({ anzahl: 1 });
+    const zu = lesenInnenFuhrpark({ uebersicht: uebersicht(), signale, fahrten: { zu: true } }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE });
+    expect(zu.nichtGelesen.map((x) => x.id)).not.toContain("fahrten");
+    const nie = lesenInnenFuhrpark({ uebersicht: uebersicht(), signale }, { profil: "fuhrpark", heute: HEUTE, rechte: RECHTE });
+    expect(nie.nichtGelesen.map((x) => x.id)).toContain("fahrten");
+  });
 });
