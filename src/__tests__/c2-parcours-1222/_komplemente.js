@@ -790,6 +790,9 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 24.12 (fix:urlaub_nachholen_1224) : le décompte refait au retour du serveur
+    Object.freeze([" import { useUrlaubNachholen } from \"../modules/abwesenheit/urlaubNachholen1224.js\";", ""]),
+    Object.freeze(["useUrlaubNachholen(data,props.toast);", ""]),
     // Z5 24.12 (fix:monat_ungelesen_1224) : la phrase d'un Monatsabschluss pas lu, et la relecture
     Object.freeze(["monatWort } from \"../lib/monatUngelesen1224.js\"; import { monatUngelesenToast, useMonatRunde } from \"../lib/monatRunde1224.js\"; import { ", ""]),
     Object.freeze(["msg=monatUngelesenToast(msg,type);", ""]),
@@ -847,9 +850,9 @@ export const MA3_QUELLE = Object.freeze({
 // CSS-BUERO (24.12, huit écrans au téléphone, sans clé) : quatre sections d App.jsx se ferment sur leur titre (gemeinsam/SecFalte.jsx) ; des lignes existantes, aucune ajoutée.
 export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["SecZu } from \"../modules/gemeinsam/SecFalte.jsx\"; import { ", ""]),
-  Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
+  Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte={false}", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
-  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
+  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
   Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),

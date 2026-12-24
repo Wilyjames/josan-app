@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { heuteIso } from "../../../../lib/dates.js";
-import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
+import { appStand, appStandVersion } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { verlagertEcht, verlagertEchtAn } from "./verlagertEcht1222.js";
 
@@ -24,7 +24,7 @@ export function VerlagertBild({ r }) {
 }
 
 function Inhalt({ dossiers, stand, heute, lader }) {
-  useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
+  useSyncExternalStore(appStandLesend, appStandVersion, appStandVersion);
   const s = stand !== undefined ? stand : appStand(), weeks = (s && s.weeks) || null;
   const [zeilen, setZeilen] = useState(null);
   useEffect(() => {
