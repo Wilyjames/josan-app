@@ -16,7 +16,7 @@ import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
 import * as netzGeste from "../../gesten/netzSteuerung.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
-import { nurAnsehen } from "../../../../lib/planspielRechtPult1223.js"; import { pultFehler, grundOk, darfRegeln, rueckGrund } from "./regeln.js"; import { probeAn, probeKetten } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { nurAnsehen } from "../../../../lib/planspielRecht1223.js"; import { pultFehler, grundOk, darfRegeln, rueckGrund } from "./regeln.js"; import { probeAn, probeKetten } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 import { KETTE_MAX, NETZ_MAX, EINSPRUCH_MIN, EINSPRUCH_MAX, kettenZeilen, kettePlan, kettenMaximumPlan, kettenProjekteOffen, kettenAnwenden, kettenRueckPlan, netzStand, entwurfSetzen, netzMaximumEntwurf, entwurfZeilen } from "./motor.js";
 
 const SEITE = 12;
