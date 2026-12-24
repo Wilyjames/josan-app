@@ -10,3 +10,4 @@
 .maapp .mx-loes-t{flex:1 1 100%;font-size:var(--mx-fs-sm);line-height:1.4;overflow-wrap:break-word}
 .maapp .mx-loes-t.ok{color:var(--st-ok)}
 .maapp .mx-loes-t.nein{color:var(--st-gefahr)}
+@media (max-width:374px){.maapp .mx-loes-f>.mx-btn{padding:0 12px}}
