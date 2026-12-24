@@ -4,7 +4,7 @@
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] || "").startsWith("--") || !process.argv[i + 1] ? "ja" : process.argv[i + 1]; };
 if (arg("vergleich")) {
-  const [a, b] = process.argv.slice(process.argv.indexOf("--vergleich") + 1).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
+  const [a, b] = process.argv.slice(process.argv.indexOf("--vergleich") + 1).slice(0, 2).map((f) => JSON.parse(fs.readFileSync(f, "utf8")));
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[k], y = b[k]; if (!x || !y || x.fehler || y.fehler) { console.log(k, "—", (x && x.fehler) || "", (y && y.fehler) || "", x ? "" : "pas mesuré avant", y ? "" : "pas mesuré après"); continue; }
     console.log(`${k}\t${x.hoehe} → ${y.hoehe}`);
     const neu = y.boxen.filter((q) => !x.boxen.some((p) => p.wer === q.wer)); for (const q of neu) console.log(`   boîte neuve  ${q.wer}  ${q.sicht} / ${q.ganz}`);
@@ -20,7 +20,8 @@ for (const breite of breiten) {
   const s = await bank.sitzung({ drole: profil, breite, planspiel: false, ruhig: 250 }), page = s.page; await page.emulateMedia({ reducedMotion: "reduce" });
   for (const seite of liste(arg("seiten"))) { const k = `${seite}@${breite}`;
     try { await s.geh("/" + (seite === "start" ? "" : seite));
-      let alt = -1, gleich = 0; for (let i = 0; i < 40 && gleich < 3; i++) { const h = await page.evaluate(async () => { scrollTo({ top: 1e7, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); return document.querySelector(".laedt,.boot") ? -2 : document.documentElement.scrollHeight; }); gleich = h === alt && h > 0 ? gleich + 1 : 0; alt = h; await page.waitForTimeout(150); }
+      // la page est prête quand sa hauteur ET son nombre d'éléments ne bougent plus pendant 1,8 s (24.12. : Lohn (automatisch) grandit encore après une seconde de calme)
+      let alt = "", gleich = 0; for (let i = 0; i < 100 && gleich < 9; i++) { const h = await page.evaluate(async () => { scrollTo({ top: 1e7, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); return document.querySelector(".laedt,.boot") ? "" : document.documentElement.scrollHeight + "|" + document.getElementsByTagName("*").length; }); gleich = h === alt && h ? gleich + 1 : 0; alt = h; await page.waitForTimeout(140); }
       aus[k] = await page.evaluate(() => { scrollTo({ top: 0, behavior: "instant" }); const anker = {}, boxen = [], oben = (e) => Math.round(e.getBoundingClientRect().top + scrollY);
         const name = (e) => { const a = e.closest("[data-anker]"); return (a ? `[${a.dataset.anker}] ` : "") + e.tagName.toLowerCase() + "." + String(e.className?.baseVal ?? e.className).trim().split(/\s+/).slice(0, 3).join("."); };
         for (const e of document.querySelectorAll(".content [data-anker],main [data-anker]")) if (e.checkVisibility() && !(e.dataset.anker in anker)) anker[e.dataset.anker] = oben(e);
