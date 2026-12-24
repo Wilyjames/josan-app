@@ -2629,7 +2629,7 @@ const kv = {
       anMitarbeiter: 0, maMeldungen: [], zurueckgezogen: 0, gedrosselt: true };
     // S22 — la même lecture, chez le PORTEUR : une liste par homme concerné,
     // lue une seule fois (pas une par document), et jamais écrite.
-    const bestand = await ablaufBestandLesen([...new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))]);
+    const bestand = await ablaufBestandLesen([...new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))], liste);
     const schonDa = bestand.schonDa;
     const maSchonDa = bestand.maSchonDa;
     // Une passe qui a trébuché (lecture, envoi, retrait) n'est pas « jouée » :
