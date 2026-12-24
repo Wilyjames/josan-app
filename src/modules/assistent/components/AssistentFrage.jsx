@@ -70,7 +70,7 @@ import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { fuersOhr
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
-  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, vorlesenVorbereiten, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, vorlesenVorbereiten, wilyStimmeLaden, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
 import { diktierenWahl, dikatVerfuegbarWahl } from "../stimmeGeraet.js";
 
 
@@ -407,6 +407,8 @@ export default function AssistentFrage({
   const [zustimmung, setZustimmung] = useState(false);
   // Clause 458 : la raison nommee du silence de la voix, ou null.
   const [stimmFehler, setStimmFehler] = useState(null);
+  const [stimmeLaden, setStimmeLaden] = useState(null);   // 24.12. : { mb, anteil } — die Stimme von Wily wird ANGEBOTEN (nicht im WLAN), nie still geladen
+  const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };
   // Clause 536 : le code brut du navigateur, à côté de la phrase.
   const [stimmCode, setStimmCode] = useState(null);
   const [reiter, setReiter] = useState("gespraech");
@@ -631,6 +633,7 @@ export default function AssistentFrage({
         //  observe. Seul l'indicateur « qui parle » est garde par l'identite.
         onFehler: (grund) => { setStimmFehler(grund); nurMeines(); },
         onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); },
+        onLaden: (mb) => setStimmeLaden((x) => x || { mb, anteil: null }),
         onEnde: nurMeines });
     setSpricht(ok ? eintrag.id : null);
   };
@@ -697,7 +700,7 @@ export default function AssistentFrage({
   useEffect(() => {
     const s = sprichDann.current, x = s && s.id ? faden.find((y) => y.id === s.id) : faden[faden.length - 1]; if (!s || !x || (!s.id && (zaehler.current <= s.vor || x.id !== `a${zaehler.current}` || !fertigGelesen(x, WARTET)))) return;
     const wort = s.id ? ergebnisGesagt(x) : kurzGesagt(x, { fragt: darfFragen }); if (!wort) return; sprichDann.current = null; if (vorlesenVerfuegbar() !== true) return;
-    const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fuersOhr(wort, "de"), { sprache: "de", onFehler: aus, onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); }, onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)
+    const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fuersOhr(wort, "de"), { sprache: "de", onFehler: aus, onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); }, onLaden: (mb) => setStimmeLaden((y) => y || { mb, anteil: null }), onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)
   }, [faden, darfFragen]);
 
   const ausfuehren = async (eintrag, g) => { if (g && g.art === "zwilling") { const r = zwillingOeffnen(g, kontext); if (!r.ok) setErgebnis(r); return; } if (g && g.art === "auftrag") { if (laeuft) return; const r = gesteVoll(g, { tueren, kontext, welt: weltJetzt() }); if (r.refus) setErgebnis({ ok: false, art: "auftrag", refus: r.refus }); else stellen(r.satz, { befehlStatt: r.befehl }); return; }   // Z1 josan:voll_handeln_1213 : un geste « auftrag » ne fait RIEN — il pose l'Auftrag dans le fil, qui attend « Ja » (n'existe que sous la clé)
@@ -1001,6 +1004,13 @@ export default function AssistentFrage({
         <p className="ja-hinweis" role="alert" data-anker="assistent.stimme-fehlt">
           {tt(STIMME_TEXT[stimmFehler] || "Das Vorlesen ist nicht möglich.")}
           {stimmCode ? <span data-anker="assistent.stimme-code"> ({stimmCode})</span> : null}
+        </p>
+      ) : null}
+      {stimmeLaden ? (
+        <p className="ja-hinweis" data-anker="assistent.stimme-laden" role="status">
+          {stimmeLaden.anteil == null
+            ? <><button type="button" className="ja-btn" data-anker="assistent.stimme-laden-knopf" onClick={stimmeHolen}>{tt("Wilys Stimme laden")}, {stimmeLaden.mb} MB, {tt("einmal")}</button>{stimmeLaden.fehler ? <span> {tt("Das Laden hat nicht geklappt.")}</span> : null}</>
+            : <span>{tt("Wilys Stimme wird geladen")} … {Math.round(stimmeLaden.anteil * 100)} %</span>}
         </p>
       ) : null}
       <p className="ja-fuss">
