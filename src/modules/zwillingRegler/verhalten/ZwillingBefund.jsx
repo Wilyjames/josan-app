@@ -14,7 +14,7 @@
 import { zahlenOhneNull, leerSatz, nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { Component, useMemo, useState, useSyncExternalStore } from "react"; import { aufLeseFehler, abgelehnte, leseFehlerListe } from "../../../lib/leseFehler.js"; const lesestand = () => [...leseFehlerListe(), ...abgelehnte()].map((f) => f.key).join("|");   // MA-1 24.12 : die Regeln fragen beim Rechnen, was nicht gelesen ist — ändert sich das, wird neu gerechnet
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import BefundImBlock from "./BefundImBlock.jsx"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
+import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import BefundImBlock from "./BefundImBlock.jsx"; import { useBefundMelden } from "./befundStand1224.js"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -111,7 +111,7 @@ function Ansicht({ b: bRoh, anker }) {
 
 const FEHLER = Object.freeze({ fehler: true });
 function Rechner({ rechne, daten, anker, ueber }) {
-  const stand = useSyncExternalStore(aufLeseFehler, lesestand, lesestand); const b = useMemo(() => { try { return rechne(daten || {}); } catch { return FEHLER; } }, [rechne, daten, stand]);   // eslint-disable-line react-hooks/exhaustive-deps -- `stand` : siehe oben
+  const stand = useSyncExternalStore(aufLeseFehler, lesestand, lesestand); const b = useMemo(() => { try { return rechne(daten || {}); } catch { return FEHLER; } }, [rechne, daten, stand]); useBefundMelden(anker, b);   // eslint-disable-line react-hooks/exhaustive-deps -- `stand` : siehe oben ; useBefundMelden (C4) : die Bande sagt dasselbe wie diese Karte
   if (b === FEHLER) return <Ruhig anker={anker} ueber={ueber} text="Der Abgleich ist gerade nicht verfügbar." sub="Der Schirm arbeitet wie gewohnt weiter." fehler />;
   const karte = <Ansicht b={b ? { ueber, ...b } : null} anker={anker} />; return <BefundImBlock b={b} anker={anker} ueber={ueber} Ansicht={Ansicht} heute={b && b.unten ? <>{karte}<GanzUnten anker={`${anker}.info`} titel={ueber} satz={b.unten.titel || b.unten.ruhigText}><Ansicht b={{ ueber, ...b.unten, kurz1215: null, frei: true }} anker={`${anker}.alles`} /></GanzUnten></> : karte} />;   // seite:ein_block_1224 (AUS : `heute`) ; ressourcen:info_1223 : la version riche tout en bas, fermée
 }
