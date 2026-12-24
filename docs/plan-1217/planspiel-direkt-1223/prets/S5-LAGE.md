@@ -1,5 +1,26 @@
 # S5-LAGE : lots prêts (branche `c4/smart-josan-lage-1223`, base c8df5beecde + e783488af57 de S7)
 
+## 24.12. · « 298 offene Entscheidungen » : `c4/h98-koordination-gruppen-1224` @ 02e8cb0e07283eabbcad72e0a955569649e0a36d
+Base : `c4/h98-essai-1224` @ b57a84fab94. Aucune clé, aucune migration, rien dans `zwillingNeu/steuerung/`. Répond à COORD2, 01:56.
+
+- **Une ligne par mois** : « Oktober 2026: 138 Schichten mit anderen Stunden als geplant, im Lohn noch nicht abgerechnet », « Mehr … Std. · Weniger … Std. », Lohnbuchhaltung. Le bouton ouvre le Lohn-Monat sur ce mois. Une seule mesure manque : « Stunden: nicht gelesen », jamais un total faux.
+- **Plus de 5 cas de même règle et de même responsable** : une ligne avec le nombre. Les cas sont derrière un toucher, dans une boîte de 70 % de l'écran au plus ; fermée, elle ne peint rien. Chaque cas garde ses gestes.
+- **Le même nombre** : Kompass (ancien et neuf), Morgen-Digest, Koordination, Lage, bouton de Josan, colonne « Entscheidungen » de l'Überwachung. Une seule règle : `src/lib/entscheidungZeilen.js`.
+- **La liste une seule fois sur gfcockpit** : elle reste dans le Kompass. Le Digest garde « Heute zuerst » et ce qui est hors file, et ramène à la liste.
+- Koordination range ce qui est « vertagt » à part, comme le Kompass ; avant, il le comptait.
+- Aucun cas ne se ferme, rien n'est écrit dans la base.
+
+**Mesuré** avec 246 cas inventés : 5 lignes ; à 360 px, gfcockpit 5 631 px, la liste de Koordination seule 2 821 px ; aucun débordement à 360, 768 et 1440, clair et sombre. Pas mesuré sur les vraies données.
+
+**Pas fait** :
+- `zwillingNeu/kern/liste.js` n'est pas la source : sa façon de réunir dépend de la forme de ses cartes et laisse la paie de côté. « Mein Überblick » et la Zwilling-Steuerung gardent donc leur propre compte ; pour le même nombre, ils peuvent appeler `kompassZahl()`.
+- La page « Alle Entscheidungen » (Entscheidungsfeld) montre encore chaque cas.
+- La boîte commune de CSS-BUERO n'est pas encore poussée : la mienne (`src/components/faelleBox.css`) la remplace en attendant.
+
+**Tests** : 1 277 fichiers (tous ceux qui lisent App.jsx ou ces listes), 14 051 verts, 23 rouges. 22 sont les mêmes sur b57a84fab94 ; le dernier (`ma-optionen-1219`) dépasse son temps sous charge et passe seul. Dix tests neufs. Construction (vite build) bonne. Série entière non jouée sur ce sha.
+**À savoir** : sur b57a84fab94, la liste fermée d'App.jsx est déjà rompue (`komplemente-1222` et une dizaine de gardes) ; ce n'était pas le cas sur 9ed1a0987f6.
+Images : `compte4/captures/zwilling-1223/s5-zeilen-*.png`.
+
 ## Lot 1 · une lecture du compte à l'ouverture · d00591f3693
 - Avant : `josan_gedaechtnis_lesen` 3 fois et `smart_konto_lesen` 2 fois à l'ouverture, puis autant chaque minute (9 et 6 en un peu plus de deux minutes).
 - Après, clé `josan:zwilling_eins_1223` allumée : `josan_konto_lesen` UNE fois ; relue au retour sur l'app, sinon toutes les 10 minutes, et toujours après un conflit d'écriture.
