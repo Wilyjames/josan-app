@@ -82,6 +82,17 @@ it("tables neuves : fermées au client, classe dite ; reposés là où tout exis
   const vor = [...await ist()]; for (const n of [...LOTS.map((x) => x[0]), ...MEHR]) await hin(n); expect([...await ist()]).toEqual(vor);
 });
 
+it("douze index en double absents, comme en production ; chacun est couvert ; retour et repose", async () => {
+  // [l'index absent en production, celui qui commence par les mêmes colonnes]
+  const INDEXE = [["zuweisungen_schicht_idx","zuweisungen_schicht_id_mitarbeiter_id_key"],["konversationen_baustelle_idx","konversationen_tag_idx"],["plan_bloecke_woche_idx","plan_bloecke_woche_id_block_index_key"],["schichten_woche_idx","schichten_woche_block_tag_idx"],["schicht_zeilen_schicht_idx","schicht_zeilen_schicht_id_zeilen_index_key"],["schicht_bestaetigungen_woche_idx","schicht_bestaetigungen_woche_tag_namens_schluessel_schicht__key"],["bestaetigung_erinnerungen_woche_idx","bestaetigung_erinnerungen_woche_tag_namens_schluessel_erinn_key"],["sakra_kanal_lesungen_nachricht_idx","sakra_kanal_lesungen_nachricht_id_leser_key_key"],["lohn_stundensaetze_ma_idx","lohn_stundensaetze_eindeutig"],["wochenplan_versand_woche_idx","wochenplan_versand_einmal"],["nachtraege_projekt_idx","nachtrag_nr_je_projekt"],["baustellen_hinweise_woche_idx","baustellen_hinweise_woche_tag_block_key"]], N = "20261224001300_index_und_uhr_wie_produktion_1224";
+  const da = async () => (await q("select relname::text n from pg_class where relnamespace = 'public'::regnamespace and relkind = 'i'")).map((x) => x.n);
+  const erst = await da(); for (const [weg, bleibt] of INDEXE) { expect(erst).not.toContain(weg); expect(erst).toContain(bleibt); }
+  await her(N); const mit = await da(); for (const [weg] of INDEXE) expect(mit).toContain(weg);
+  const def = async (n) => (await q("select indexdef d from pg_indexes where indexname = $1", [n]))[0].d.replace(/^.*?\((.*?)\).*$/, "$1");
+  for (const [weg, bleibt] of INDEXE) expect((await def(bleibt)).startsWith(await def(weg)), weg).toBe(true);
+  await hin(N); expect((await da()).sort()).toEqual([...erst].sort()); await hin(N);
+});
+
 it("retour puis repose : le même état ; une saisie arrête le retour", async () => {
   const vor = [...await ist()];
   for (const [n] of LOTS) { await her(n); expect([...await ist()].length, n).toBeLessThan(vor.length); await hin(n); expect(new Map(await ist()), n).toEqual(new Map(vor)); }
