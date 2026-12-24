@@ -61,7 +61,7 @@ import { vertragsWochenstunden, STUNDENKONTO_STANDARD } from "./vertragsWochen.j
 import { urlaubstageListeLunVen, istArbeitstag, arbeitstageAnzahl } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous et sa liste forment une PAIRE : 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer. · T45 (17.11.2026) : la paire se déplace ENSEMBLE sous `lohn:gutschrift_personentage` — `urlaubstageListeVon` + `arbeitstageAnzahl`. Clé ÉTEINTE, on reste sur `urlaubstageListeLunVen` et sur le ÷ 5, à l'octet. ⚠ NE PAS « réaligner » ce fichier sur l'un des deux termes seulement */
 import { schalterAn } from "../../lib/schalterKarte.js";   /* T45 : la carte, comme lib/arbeitstage.js — pas backendFlag directement */
 import { antragGehoertZu } from "../verwaltung/antragZuordnung.js";
-import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { krankTagAn, krankRestZeile } from "../../lib/krankTagAntwort1224.js";
 
 export const GUTSCHRIFT_PERSONENTAGE_SCHALTER = "lohn:gutschrift_personentage";
 
@@ -166,6 +166,7 @@ export function stundenkontoGutschrift(sd, ma, einsaetze, tage, bis, standard = 
     const teiler = teilerVon(ma, vw, isoDay(mo));
     for (const t of (an && ma ? tageDerPerson(ma, isoDay(mo), isoDay(so)) : urlaubstageListeLunVen(isoDay(mo), isoDay(so)))) {
       const art = tage && tage[t];
+      if (art === "Krank" && t < bisIso && gearbeitet.has(t)) { const rest = krankTagAn() ? (einsaetze || []).reduce((n, e) => n + (e && e.date instanceof Date && isoDay(e.date) === t && e.sp && krankRestZeile(e, e.sp.echt) ? Math.max(0, (+e.net || 0) - (+e.sp.echt || 0)) : 0), 0) : 0; if (rest) liste.push({ tag: t, art, minuten: rest }); continue; }   // A6 1224 : krank gegangen, le reste de la Schicht
       if (!art || t >= bisIso || gearbeitet.has(t)) continue;
       liste.push({ tag: t, art, minuten: Math.round((h * 60) / teiler) });
     }

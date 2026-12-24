@@ -3,7 +3,7 @@
 **Position par défaut : AUS.** Clé CLIENT seule (aucune migration). Seul le texte `"an"` allume.
 
 ## Pour le Chef
-Quand une personne est déclarée malade et a une Schicht le même jour, l'app demande au constat ce qui est vrai, et ne paie plus que l'un des deux ; aujourd'hui les deux sont payés jusqu'à ce que quelqu'un corrige.
+Quand une personne est déclarée malade et a une Schicht le même jour, l'app demande au constat ce qui est vrai, et ne paie plus deux fois le même jour ; aujourd'hui les deux sont payés jusqu'à ce que quelqu'un corrige.
 
 Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat gearbeitet », « Hat nicht gearbeitet », « Ist krank gegangen ».
 
@@ -14,14 +14,21 @@ Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat
 | aucune, rien de constaté | pas encore payée (comme aujourd'hui) | payé |
 | Hat gearbeitet | payée | pas payé |
 | Hat nicht gearbeitet | pas payée | payé |
-| Ist krank gegangen, Ist-Zeit freigegeben | heures faites | pas payé |
+| Ist krank gegangen, Ist-Zeit freigegeben | heures faites | le reste de la Schicht prévue (8 h prévues, parti après 2 h : 2 h + 6 h) |
 | Ist krank gegangen, sans Ist-Zeit | comme sans réponse | comme sans réponse |
 
 - Le jour se juge en entier : avec deux Schichten, tant qu'une « Ist krank gegangen » attend son Ist-Zeit, tout reste comme sans réponse.
 - Des Schichten répondues mais décomptées à 0 minute : Krank reste payé.
 - La Krankmeldung n'est jamais réécrite : ses autres jours restent. La Verwaltung reçoit une cloche et juge si elle doit finir plus tôt.
 - Une Schicht que la paie ne paie pas (pas confirmée, annulée) ne retire jamais le jour Krank.
-- Le minimum de 8 heures par jour reste celui d'aujourd'hui, aussi pour qui part malade.
+- Heures faites + Krank ne dépassent jamais la Schicht prévue (minutes nettes, pause enlevée). Ces jours-là, l'Aufstockung sur 8 heures ne s'ajoute pas : elle paierait le même reste une deuxième fois.
+- Parti à la fin prévue ou plus tard : aucun Krank, et le minimum de 8 heures vaut comme pour tout le monde.
+- Une deuxième Schicht du même jour constatée « nicht durchgeführt, krank » est elle aussi payée comme Krank, pour ses heures prévues.
+- Nachtschicht : le reste compte au jour où la Schicht commence. Si la Krankmeldung ne commence que le lendemain, la question n'est pas posée : la Verwaltung met le début de la Krankmeldung au jour de la Schicht.
+- Le Lohn-Manager corrige par son décompte de la Schicht : les heures faites changent, le reste en Krank suit.
+- Le contrat décide comme pour tout Krank : s'il ne paie pas Krank, le reste est écrit, sans argent.
+- La fiche du mois montre deux lignes ce jour-là : la Schicht, et « Krank, Rest der Schicht ».
+- Si la Krankmeldung est retirée après la réponse, le Prüfassistent le dit : le reste de la Schicht n'est pas payé, et le mois ne se clôt pas.
 - Un mois clos ne change pas.
 
 ## Droits

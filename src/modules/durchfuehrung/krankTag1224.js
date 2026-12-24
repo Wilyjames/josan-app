@@ -11,7 +11,7 @@ export async function krankTagMelden({ antwort = "", tag, schichtKey, name, schi
     await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_tag_gearbeitet", prioritaet: "wichtig", id,
       titel: "Trotz Krankmeldung gearbeitet",
       text: `${clean(name)}${t ? `, ${berlinDatum(t)}` : ""}: ${antwort === "frueher_weg" ? "ist während der Schicht krank gegangen" : "hat gearbeitet"}${clean(akteur) ? `, festgestellt von ${clean(akteur)}` : ""}. `
-        + "An diesem Tag zählt nur die Schicht. Die Krankmeldung selbst ist unverändert: bitte prüfen, ob sie noch stimmt.",
+        + (antwort === "frueher_weg" ? "Die geleisteten Stunden zählen als Arbeit, der Rest der Schicht als Krank. " : "An diesem Tag zählt nur die Schicht. ") + "Die Krankmeldung selbst ist unverändert: bitte prüfen, ob sie noch stimmt.",
       ziel: { view: "antr" } });
   } catch (e) { console.warn("[durchfuehrung] Krank-Tag-Glocke", e); }
 }
