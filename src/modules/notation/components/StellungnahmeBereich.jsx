@@ -37,7 +37,7 @@ import {
 import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
 // R33 : l'écriture de la vue suit la matrice (`schreiben.notation`) — le
 // Teamleiter garde la VUE, il a perdu l'écriture le 24.10 (roles.js).
-import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { NOTATION_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { NOTATION_KEY } from "../repository.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** La clef d'idempotence d'un envoi de point objectif — une par (homme,
  *  motif), frappee au premier clic. Au MODULE : le corps d'un composant ne
@@ -47,7 +47,7 @@ const neueObjRufKlef = () => "r-" + Math.random().toString(36).slice(2, 12)
   + "-" + Date.now().toString(36);
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const maName = (mitarbeiter, id) => (mitarbeiter.find((m) => m.id === id) || {}).name || id;
+const maName = (mitarbeiter, id) => (mitarbeiter.find((m) => m.id === id) || {}).name || (id && namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : id);
 
 // Baustellen-Namen der aktuellen Woche (Vorschläge fürs Formular).
 function baustellenDerWoche(week) {
