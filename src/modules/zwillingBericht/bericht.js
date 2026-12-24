@@ -10,10 +10,17 @@
 // ============================================================
 import { spurenVon, amTag } from "../planspiel1215/host/plan1222/ville-autopilot/spuren.js";
 import { tagIso, uhrDe } from "../planspiel1215/host/plan1222/motor/_form.js";
+import { NICHT_GESCHRIEBEN_TEXTE } from "../zwillingNacht/ersatzTun.js";
 
 export const BERICHT_VERTRAG = "zwilling-bericht-1224/1";
 const n = (k, eins, viele) => `${k} ${k === 1 ? eins : viele}`;
 
+/** T5 lot 6 : un ordre pas réussi peut porter une phrase FIXE, sans nom (« Nichts geschrieben: … »). Elle seule est répétée ; tout autre texte d'un ordre reste non lu. */
+function festeSaetze(q) {
+  const m = new Map();
+  for (const a of Array.isArray(q && q.auftraege) ? q.auftraege : []) { const t = a && a.status === "fehler" && a.ergebnis && typeof a.ergebnis === "object" ? a.ergebnis.text : null; if (typeof t === "string" && NICHT_GESCHRIEBEN_TEXTE.includes(t)) m.set(`auftrag:${a.id}`, t); }
+  return m;
+}
 function zeile(s) {
   return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: s.name || "Ablauf ohne Namen", was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).join(" · "),   // « Auftrag » seul ne dit rien
     art: s.art === "getan" ? (s.nachJa ? "nachJa" : "allein") : s.art === "wartet" ? "angekuendigt" : s.art === "korrigiert" ? "zurueck" : "fehler",
@@ -24,7 +31,8 @@ function zeile(s) {
 export function berichtVon(q = {}, { jetzt } = {}) {
   const r = spurenVon(q, { jetzt }), tag = tagIso(jetzt);
   if (!r.spuren) return { vertrag: BERICHT_VERTRAG, gelesen: false, tag, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
-  const heute = r.spuren.filter((s) => amTag(s, tag)), von = (f) => heute.filter(f).map(zeile);
+  const fest = festeSaetze(q), mitSatz = (s) => { const z = zeile(s), t = z.art === "fehler" ? fest.get(s.id) : null; return t ? { ...z, ergebnis: t } : z; };
+  const heute = r.spuren.filter((s) => amTag(s, tag)), von = (f) => heute.filter(f).map(mitSatz);
   return { vertrag: BERICHT_VERTRAG, gelesen: true, tag,
     allein: von((s) => s.art === "getan" && !s.nachJa), nachJa: von((s) => s.art === "getan" && s.nachJa),
     angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map(zeile),

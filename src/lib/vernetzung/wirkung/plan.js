@@ -28,6 +28,7 @@ import { anforderungenRepository } from "../../../modules/anforderungen/anforder
 import { anforderungZeile } from "../../../modules/anforderungen/dispoAnsicht.js";
 import { berlinTag } from "../../dates.js";
 import { PLAN_REPRISE, PLAN_REPRISE_R2 } from "./planReprise.js";
+import { ERSATZ_GESTE, ERSATZ_STUFE_SCHALTER } from "./planErsatz1224.js";   // T5 lot 6 (24.12.) : clé zwilling:ersatz_stufe_1224 AUS → rien
 
 export const D = "plan";
 const FENSTER = "Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie";
@@ -360,6 +361,7 @@ export const PLAN_AUSLOESER = Object.freeze([
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of PLAN_GESTEN) gesteRegistrieren(g);
+  if (wirkungKarteLesen(ERSATZ_STUFE_SCHALTER)) gesteRegistrieren(ERSATZ_GESTE);   // T5 lot 6 (24.12., ordre du Chef de 18:24) : même id, avec exécuteur et Rückgängig (planErsatz1224.js)
   if (wirkungKarteLesen(ADMIN_TUER_SCHALTER)) for (const g of zugangTuerGesten(PLAN_GESTEN)) gesteRegistrieren(g);   // V9a : par-dessus, même id
   for (const a of PLAN_AUSLOESER) { const g = PLAN_GESTEN.find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }
