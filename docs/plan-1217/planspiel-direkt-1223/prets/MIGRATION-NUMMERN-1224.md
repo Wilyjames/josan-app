@@ -19,4 +19,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224004000 | ln_kw_fehlt_abgelehnter_tag_1224 (le job « LN fehlt » voit un jour refusé dans une carte acceptée) | LOTS-RESTES |
 
-**Prochain libre : 20261224004100**
+| 20261224004100 | stufe_rueck_administrator_1224 (« Rückgängig » d'une Stufe : le serveur accepte l'Administrator) | A4 |
+
+**Prochain libre : 20261224004200**
