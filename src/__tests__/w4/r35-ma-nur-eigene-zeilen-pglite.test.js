@@ -17,7 +17,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 const MIGRATION = "20261029180600_r35_ma_nur_eigene_zeilen.sql";
 // Ohne den Fix : auch der Nachzug (180100) fehlt, er baut auf 180000.
@@ -127,7 +127,7 @@ async function bauen(mitFix) {
   await db.exec(DECOR);
   // droits-fuites B2 (20261106120500) se greffe sur app_state_eigen_schreiben de r35 et LÈVE si le motif manque
   // (tour 3, M-3) : le monde sans r35 la laisse de côté, comme r35.
-  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql" || f === "20261106120520_droits_fuites_probe_lotb_angleichen.sql" || f === "20261106140300_glocke_meldungen_zwei_masken.sql" || f === "20261111304200_rev_verlauf_h5_direkt_lesen.sql" || f === "20261111304300_rev_verlauf_seite_maske.sql")) await spielen(db, f);   // train 32b (A.mig) : rev-verlauf 304200/304300 s'appuient sur verlauf_med_verdeckt (B2 120500, exclue de ce monde) — comme h2
+  for (const f of migrationsListe()) if (mitFix || !(NACH_R35.some((m) => f === m) || f === "20261106120500_droits_fuites_b2_verwaltung_medizin.sql" || f === "20261106120520_droits_fuites_probe_lotb_angleichen.sql" || f === "20261106140300_glocke_meldungen_zwei_masken.sql" || f === "20261111304200_rev_verlauf_h5_direkt_lesen.sql" || f === "20261111304300_rev_verlauf_seite_maske.sql")) { if (mitFix) await spielen(db, f); else await spielenOhne(db, f); }   // train 32b (A.mig) : rev-verlauf 304200/304300 s'appuient sur verlauf_med_verdeckt (B2 120500, exclue de ce monde) — comme h2
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

@@ -9,7 +9,7 @@ import { obj, arr, mehrzahl } from "./_form.js";
 import { bausteine } from "./organe.js";
 
 export const ANSCHLUESSE = Object.freeze([
-  { nr: 1, name: "Ein Zustand", ziel: "Alle Bildschirme lesen dieselbe Liste auf dem Server.", schluessel: ["zwilling:ein_zustand_1213"], braucht: "Ohne ihn zeigt das Leitwerk zwei Wahrheiten." },
+  { nr: 1, name: "Ein Zustand", ziel: "Alle Bildschirme lesen dieselbe Liste auf dem Server.", schluessel: ["zwilling:ein_zustand_1213"], braucht: "Ohne ihn zeigt der Digitale Zwilling zwei Wahrheiten." },
   { nr: 2, name: "Alle Sinne schreiben hinein", ziel: "Jeder Befund eines Assistenten kommt in diese Liste, mit Profil, Frist und Stunden.", schluessel: ["zwilling:alle_sinne_1213"] },
   { nr: 3, name: "Eine Reihung", ziel: "Alle Vorschläge sind nach ihrer Wirkung auf die Stunden geordnet.", schluessel: ["zwilling:raccord_36_1213"] },
   { nr: 4, name: "Ein Simulator", ziel: "Plan, Unterkunft, Fahrten und Fristen rechnen auf derselben Kopie.", schluessel: ["zwilling:leitstand_voll_1213"], braucht: "Ohne ihn mischt „Und wenn?“ diese Themen nicht." },

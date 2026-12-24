@@ -43,3 +43,7 @@
 .shell .content .konto-schirm>.zentrale[data-ueberlauf]{--sz-x:0rem}
 .shell .content .konto-schirm>.zentrale[data-ueberlauf]::after{background:linear-gradient(90deg,transparent,var(--grund))}
 .shell .content .konto-schirm>.zentrale[data-ueberlauf]::before{background:linear-gradient(270deg,transparent,var(--grund))}
+/* LE MODULE « MEIN DIGITALER ZWILLING » (ordre du Chef, 24.12.2026 : « tout les 3 seront sur l'entête, ligne horizontale, comme les autres modules »).
+   La ville prend tout l'écran ; la ligne des trois onglets, la même, se pose alors en haut et la ville commence dessous
+   (planspielFassung/host/band.js pose data-oben et la hauteur d'une barre « Kein Netz » éventuelle). Fermée, rien ne reste. */
+.shell .content .zentrale.zentrale[data-oben]{position:fixed;inset:var(--zwl-oben,0rem) 0 auto 0;z-index:9700;width:auto;max-width:none;margin:0;padding-top:calc(.5rem + env(safe-area-inset-top,0rem));padding-bottom:.5rem}

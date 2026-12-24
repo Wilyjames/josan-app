@@ -18,7 +18,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
+import { skriptLauf } from "../_c3-paie/bancGarde.js";
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -194,15 +194,9 @@ describe("④ AN : la phrase, le détail, 13 / 15", () => {
 
 describe("⑤ les règles du dépôt", () => {
   const basis = (f) => execFileSync("git", ["show", `${BASIS_SHA}:${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-  it("fichiers épinglés et touchés : nombre de lignes de la base, aucune ligne ajoutée", () => {
-    const EPINGLE = { "src/legacy/App.jsx": 22520, "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": 236, "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": 195,
-      "src/modules/zwillingRegler/premium/BandPremium.jsx": 91, "src/modules/dispoteam/komm/KommTeam.jsx": 1270, "src/modules/tagesbericht/components/NetzCockpit.jsx": 717, "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131 };
-    for (const [f, n] of Object.entries(EPINGLE)) if (fs.existsSync(path.join(WURZEL, f))) expect(lies(f).split("\n").length - (f.endsWith("NetzCockpit.jsx") ? 0 : 1), f).toBe(n);   // NetzCockpit : 717 compté comme ses propres bancs (split)
-    for (const f of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js",
-      `${VZ}/planZwilling.js`, `${VZ}/ZwillingBefund.jsx`, `${VZ}/EinsatzRuhig1215.jsx`, "src/lib/hotfixEinsatzRuhig1215.js"]) {
-      if (istPaieName(f)) { expect(geaendertSeit(BASIS_SHA, WURZEL).has(f), `${f} (paie : nom seul, jamais lu)`).toBe(false); continue; }   // C3 K-BANCS-ATTRAPE
-      if (fs.existsSync(path.join(WURZEL, f))) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);
-    }
+  it("les fichiers du lot restés tels quels : identiques à la base", () => {
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef, docs/plan-1217/compte2/GARDES-INVENTAIRE-1221.md, C et E) : nombre de lignes et égalité à un vieux commit retirés pour les hôtes qui ont évolué ; ce que la clé fait à l'écran est jugé au-dessus.
+    for (const f of [`${VZ}/planZwilling.js`, `${VZ}/EinsatzRuhig1215.jsx`, "src/lib/hotfixEinsatzRuhig1215.js"]) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);
     expect(lies(`${VZ}/AppZwilling.jsx`).split("\n").length).toBe(basis(`${VZ}/AppZwilling.jsx`).split("\n").length);
   });
   it("le neuf : aucun <select>, aucun champ date / time, aucun px, aucun #000, aucun « h » pour les heures", () => {

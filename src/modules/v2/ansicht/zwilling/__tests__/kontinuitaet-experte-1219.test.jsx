@@ -28,7 +28,7 @@ const ALT_WINDOW = globalThis.window;
 afterEach(() => { schalterLeserSetzen(null); if (ALT_WINDOW === undefined) delete globalThis.window; else globalThis.window = ALT_WINDOW; });
 
 const BASIS = { [V2_ECRAN_STEUERUNG]: "an", [V2_ECRAN_SZENARIEN]: "an", [V2_ECRAN_MODI]: "an", [V2_ZWILLING_SUITE]: "an", [V2_ZWILLING_ECHT]: "an", [V2_AUDIT_ZWILLING]: "an" };
-const TABS = [["ziele", "Ziele"], ["glieder", "Glieder"], ["fristen", "Fristen"], ["szenarien", "Szenarien"], ["vergleich", "Vergleich"], ["autonomie", "Selbstständigkeit"], ["schwellen", "Schwellen"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"], ["einstellen", "Einstellen"], ["planspiel", "Leitwerk"]];
+const TABS = [["ziele", "Ziele"], ["glieder", "Glieder"], ["fristen", "Fristen"], ["szenarien", "Szenarien"], ["vergleich", "Vergleich"], ["autonomie", "Selbstständigkeit"], ["schwellen", "Schwellen"], ["uebersicht", "Übersicht"], ["verlauf", "Verlauf"], ["einstellen", "Einstellen"], ["planspiel", "Digitaler Zwilling"]];
 
 /** Une fausse fenêtre : location + history.replaceState qui réécrit l'adresse (aucun rechargement). */
 function fenster(href = "https://app.test/zwilling?tab=1#oben") {

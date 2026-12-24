@@ -27,7 +27,7 @@
 //  d'homme n'a rien à cadencer.
 // ============================================================
 import { DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
-import { geocode, hav } from "../../lib/geo.js";
+import { geocodeMitGrund, hav } from "../../lib/geo.js";
 
 // ============================================================
 //  16.10.2026 · BUGS-947 S128-6 — « PAS TROUVE » ET « PAS JOIGNABLE » NE
@@ -47,7 +47,9 @@ import { geocode, hav } from "../../lib/geo.js";
 //  `{fehler:"netz"}`, le mot que `geoTakt` comprend comme « temporaire, on
 //  retentera », et rien ne s'écrit.
 //
-//  CE QUI RESTE A ROUTER (hors périmètre L10) : `src/lib/geo.js` doit
+//  FAIT LE 24.12.2026 : `geocodeMitGrund` rend le motif, et un refus (429, 403,
+//  503, délai) rend ici `{fehler:"netz"}`, lui aussi « temporaire ».
+//  CE QUI RESTAIT A ROUTER (hors périmètre L10) : `src/lib/geo.js` doit
 //  distinguer ses propres échecs. Tant que `geocode` rend `null` pour un
 //  429 comme pour une adresse inconnue, un refus de débit en ligne reste
 //  indiscernable d'une adresse introuvable. La réparation de fond y est :
@@ -59,6 +61,9 @@ import { geocode, hav } from "../../lib/geo.js";
  *  c'est un fait : aucune adresse n'a pu être cherchée. */
 const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine === false;
 
+/** Un point ; `null` : les cartes ont répondu, aucune ne le connaît ; `undefined` : une carte n'a pas répondu, on ne sait pas. */
+const punktVon = async (adresse) => { const r = await geocodeMitGrund(adresse); return r.punkt || (r.grund && r.grund !== "leer" ? undefined : null); };
+
 /** Une distance, ET SA SOURCE. C'est la seule différence avec `distanceKm`,
  *  et c'est toute la différence.
  *
@@ -68,9 +73,11 @@ const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine === 
  *  réponse et ne doit donc rien écrire (BUGS-947 S128-6, ci-dessus). */
 export async function holenMitQuelle(strecke) {
   if (ohneNetz()) return { fehler: "netz" };
-  const A = await geocode((strecke || {}).von);
+  const A = await punktVon((strecke || {}).von);
+  if (A === undefined) return { fehler: "netz" };
   if (!A) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Startadresse nicht gefunden" };
-  const B = await geocode((strecke || {}).nach);
+  const B = await punktVon((strecke || {}).nach);
+  if (B === undefined) return { fehler: "netz" };
   if (!B) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };
   try {
     const r = await fetch("https://router.project-osrm.org/route/v1/driving/"

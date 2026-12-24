@@ -51,7 +51,7 @@ export function teilEntscheidungen(eintraege, { STAND, HANDGRIFFE, AKTIONEN }) {
   const weg = new Set(eintraege.filter((e) => e && /zurueck/.test(e.aktion) && e.nachher === "zurueck").map((e) => e.ref));
   return eintraege.filter((e) => e && AKTIONEN.includes(e.aktion) && !/zurueck/.test(e.aktion) && e.nachher === "teilweise" && !weg.has(e.ref)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))).map((e) => {
     const s = liste((e.details || {}).schritte), zu = (x) => ({ text: titel[x.art] || "Unbekannter Schritt", grund: fertig.has(x.stand) ? null : GRUND[x.stand] || "nicht ausgeführt" });
-    return { id: `e:${e.id}`, titel: txt((e.details || {}).titel) || "Entscheidung im Leitwerk", wann: e.ts || null, fertig: s.filter((x) => fertig.has(x.stand)).map(zu), haengt: s.filter((x) => haengt.has(x.stand)).map(zu),
+    return { id: `e:${e.id}`, titel: txt((e.details || {}).titel) || "Entscheidung im Digitalen Zwilling", wann: e.ts || null, fertig: s.filter((x) => fertig.has(x.stand)).map(zu), haengt: s.filter((x) => haengt.has(x.stand)).map(zu),
       offen: s.filter((x) => !fertig.has(x.stand) && !haengt.has(x.stand)).map(zu), ort: "org.gedaechtnis" };
   });
 }

@@ -33,7 +33,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
-import { registreLesen } from "../../../scripts/v10/lauf4/liens-format.mjs";
+import { registreLesen, abweichung } from "../../../scripts/v10/lauf4/liens-format.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -102,8 +102,9 @@ beforeAll(async () => {
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("① le relevé est déterministe : deux courses, le même résultat", () => {
-    const ohneZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
-    expect(ohneZeit(zweite)).toBe(ohneZeit(erste));
+    const ohneZeit = (x) => ({ ...x, erzeugtAm: null });
+    // 24.12 : morceau par morceau, la chaîne entière dépasse la plus longue chaîne de Node ; rien n'est sauté
+    expect(abweichung(ohneZeit(zweite), ohneZeit(erste))).toBe(null);
     expect(erste.liens.length).toBeGreaterThan(0);
   });
 

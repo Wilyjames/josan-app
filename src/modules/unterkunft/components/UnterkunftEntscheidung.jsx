@@ -1347,7 +1347,7 @@ export default function UnterkunftEntscheidung({
               disent dans les mots de l'écran (« Unterkünfte », plus « unterkuenfte »), et une
               lecture PARTIELLE se dit (le tour compte, mais ne retire rien). */}
           <span>{laufZeile(letzterLauf, tt)}</span>
-          {(letzterLauf.bericht || []).length > 0 && (
+          {(letzterLauf.bericht || []).length > 0 && !(letzterLauf.fehlt || []).includes("mitarbeiter") && (
             <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
               {`${tt("Übergangen")}: `}
               {letzterLauf.bericht

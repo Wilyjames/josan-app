@@ -203,6 +203,9 @@ export function kontrollRisikoBefund({ faelle = null, nks = null, oeffnen = null
 const ZU = new Set(["erledigt", "geprueft", "storniert", "verworfen"]);
 const offenT = (t) => t && !ZU.has(txt(t.status) || "offen");
 
+/** La pastille « Cockpit » compte ce qui est rangé dans la Lage ; cette liste, tous les écrans du profil. Les deux parts se disent, sinon 59 et 67 semblent se contredire (24.12.). */
+const woListe = (l) => { const lage = l.filter((e) => e.ziel === "lage").length, rest = l.length - lage; return lage && rest ? `${lage} davon in der Lage, ${rest} in anderen Bereichen. ` : ""; };
+
 /** koord — Abweichung → Aufgabe ; Abweichung verschwunden → Abnahme vorgeschlagen. `abgleich` : entscheidungAbgleich(ids, welt). */
 export function koordAufgabenBefund({ faelle = null, todos = null, abgleich = null, jetzt = undefined } = {}) {
   if (!Array.isArray(todos)) return { titel: "Aufgaben nicht gelesen", ruhig: true, ruhigText: "Aufgaben nicht gemessen — die Koordination hat noch nicht geantwortet" };
@@ -220,7 +223,7 @@ export function koordAufgabenBefund({ faelle = null, todos = null, abgleich = nu
   ].sort((a, b) => a.rang - b.rang);
   return {
     titel: weg.length ? `${weg.length} ${plural(weg.length, "Aufgabe", "Aufgaben")} zur Abnahme: die Abweichung ist verschwunden` : ohne.length ? `${ohne.length} ${plural(ohne.length, "Abweichung", "Abweichungen")} ohne Aufgabe` : "Jede Abweichung hat ihre Aufgabe",
-    sub: "Aufgaben gegen die Entscheidungsliste: verschwindet der Fakt und hat seine Quelle geantwortet, wird die Aufgabe zur Abnahme vorgeschlagen. Nur Vorschläge — nichts wird geschlossen.",
+    sub: `${woListe(ohne)}Aufgaben gegen die Entscheidungsliste: verschwindet der Fakt und hat seine Quelle geantwortet, wird die Aufgabe zur Abnahme vorgeschlagen. Nur Vorschläge — nichts wird geschlossen.`,
     zahlen: [
       { n: weg.length, text: "zur Abnahme", ton: weg.length ? "orange" : "ok" },
       { n: ohne.length, text: "ohne Aufgabe", ton: ohne.some((e) => e.schwere === "rot") ? "rot" : ohne.length ? "orange" : "ok" },

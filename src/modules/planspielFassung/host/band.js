@@ -13,11 +13,14 @@ export function bandUnten(el, w = window) {
 const barreDrin = (l) => l.some((m) => { const e = m.target.nodeType === 1 ? m.target : m.target.parentElement; return (e && e.closest('.off-leiste')) || [...m.addedNodes, ...m.removedNodes].some((n) => n.nodeType === 1 && (n.matches('.off-leiste') || n.querySelector('.off-leiste'))) })
 /** Tient la place libre tant que le cadre `el` est ouvert ; rend l'arrêt. Une barre qui vient, part ou change de texte est mesurée avant la prochaine image :
  *  elle prend sa place et pousse la page, elle ne la couvre jamais. L'horloge reste pour ce qui bouge sans toucher au document (styles, fenêtre). */
+/** La ligne aux trois onglets (nav:zwilling_modul_1224) reste au-dessus de la ville, sous une barre « Kein Netz » : c'est la ligne de l'app elle-même, posée en haut tant que la ville est ouverte (zentraleBand.css, data-oben). */
+export const ZEILE = '.zentrale[data-anker="zentrale.zwilling"]'
 export function bandFolgen(el, w = window, alle = 1000) {
-  let alt = null
-  const messen = () => { const u = bandUnten(el, w); if (u === alt) return; alt = u; const wurzel = u ? parseFloat(w.getComputedStyle(w.document.documentElement).fontSize) || 16 : 16; if (u) { el.style.setProperty('--pfh-oben', `${u / wurzel}rem`); el.dataset.band = '1' } else { el.style.removeProperty('--pfh-oben'); delete el.dataset.band } }
+  let alt = null, z = null, zAlt = null
+  const zeile = (u) => { const da = w.document.querySelector(ZEILE); if (!da) { z = null; return u } if (da !== z || u !== zAlt) { z = da; zAlt = u; z.dataset.oben = ''; z.style.setProperty('--zwl-oben', `${u / (parseFloat(w.getComputedStyle(w.document.documentElement).fontSize) || 16)}rem`) } return u + z.getBoundingClientRect().height }
+  const messen = () => { const u = zeile(bandUnten(el, w)); if (u === alt) return; alt = u; const wurzel = u ? parseFloat(w.getComputedStyle(w.document.documentElement).fontSize) || 16 : 16; if (u) { el.style.setProperty('--pfh-oben', `${u / wurzel}rem`); el.dataset.band = '1' } else { el.style.removeProperty('--pfh-oben'); delete el.dataset.band } }
   messen(); const t = w.setInterval(messen, alle), auge = w.MutationObserver ? new w.MutationObserver((l) => { if (barreDrin(l)) messen() }) : null
   if (auge) auge.observe(w.document.body, { childList: true, subtree: true, characterData: true })
   if (w.addEventListener) w.addEventListener('resize', messen)
-  return () => { w.clearInterval(t); if (auge) auge.disconnect(); if (w.removeEventListener) w.removeEventListener('resize', messen) }
+  return () => { w.clearInterval(t); if (z) { delete z.dataset.oben; z.style.removeProperty('--zwl-oben') } if (auge) auge.disconnect(); if (w.removeEventListener) w.removeEventListener('resize', messen) }
 }

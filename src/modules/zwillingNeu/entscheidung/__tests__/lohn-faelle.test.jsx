@@ -73,7 +73,7 @@ describe("Lohn: wer es sieht", () => {
   });
   it("noch nicht gelesen ist kein « nichts »", () => {
     expect(text({ profil: "lohn", monate: undefined })).toMatch(/Wird gelesen/); expect(text({ profil: "lohn", monate: null })).toMatch(/nicht gelesen : Lohn|nicht gelesen: Lohn/);
-    const t = text({ profil: "lohn", monate: [voll({ punkte: null })] }); expect(t).toMatch(/soweit gelesen/); expect(t).toMatch(/Prüfung der Personen/); expect(t).not.toMatch(/gerade nichts/);
+    const t = text({ profil: "lohn", monate: [voll({ punkte: null })] }); expect(t).not.toMatch(/nichts zu entscheiden/i); expect(t).toMatch(/nicht gelesen/); expect(t).toMatch(/Prüfung der Personen/); expect(t).not.toMatch(/gerade nichts/);
   });
 });
 

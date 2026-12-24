@@ -7,15 +7,17 @@ Agit seulement avec `koordination:befund_wiederkehr` (déjà allumée en product
 aucune Aufgabe ne naissait. Son déclencheur était resté sur l'ancienne branche `feat/qcm-g1` @48a53638f61.
 
 **AN** : quand la Geschäftsführung ouvre son cockpit et fait un geste, l'app note les SORTES de problèmes du Morgen-Digest (« LN fehlt »,
-« Tankbeleg fehlt »), une fois par jour. Au troisième jour distinct en quatre semaines, une Aufgabe naît pour le Teamleiter :
-« Organisatorisches Problem klären: LN fehlt », avec sa cloche. Une seule reste ouverte par sorte de problème.
-Le titre ne porte jamais un projet, un nom ou un fait médical : le nom de la règle seulement.
+« Tankbeleg fehlt »). Une sorte vue trois jours distincts en quatre semaines entre dans **UNE seule Aufgabe** du Teamleiter
+(corrigé le 24.12 : avant, une Aufgabe par sorte, 22 d'un coup dans la base inventée) :
+- une nouvelle Aufgabe au plus par jour et par destinataire ; tant qu'elle est ouverte, une sorte neuve entre dans la même ;
+- le titre dit combien (« 22 organisatorische Probleme klären: LN fehlt, … und 19 weitere »), le texte nomme chaque sorte et son nombre ;
+- une sorte qui n'est plus là en sort ; quand il n'en reste aucune, l'Aufgabe se ferme d'elle-même (« erledigt », Verlauf « Automatisch ») ;
+- ce qui n'est pas lu (source en route, file du serveur absente, « nicht gemessen ») n'est jamais tenu pour réglé ;
+- aucune cloche. Le texte ne porte jamais un projet, un nom ou un fait médical : le nom de la règle seulement.
 
-**Différence avec l'ancienne branche** : elle comptait chaque chantier et chaque personne à part ; dix LN manquants auraient posé dix tâches au même titre.
+**À savoir avant d'allumer** : l'Aufgabe naît, change et se ferme quand la Geschäftsführung ouvre son cockpit, pas la nuit. Fermée à la main,
+une sorte ne revient qu'après trois jours de plus, et jamais dans une seconde Aufgabe le même jour.
 
-**À savoir avant d'allumer** : un problème présent tous les jours pose sa tâche au troisième jour. Close, elle revient si le problème reste
-trois jours de plus.
-
-**AUS / Rückweg** : plus aucun appel. Les Aufgaben déjà nées restent et se ferment à la main ; le journal déjà écrit n'est plus lu.
+**AUS / Rückweg** : plus aucun appel. L'Aufgabe déjà née reste et se ferme à la main ; le journal déjà écrit n'est plus lu.
 
 **Banc** : `src/modules/koordination/__tests__/anciens-1223-wiederkehr-melden.test.js`.

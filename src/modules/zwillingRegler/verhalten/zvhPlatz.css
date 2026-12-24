@@ -1,0 +1,10 @@
+/* CSS-BUERO (23.12.2026) : la place de la carte du Zwilling pendant la lecture (ZvhPlatz.jsx). Dès 768 ; au téléphone, voir la seconde règle.
+   Vide seulement : dès que la carte est là, c'est elle qui donne la hauteur. */
+@media screen and (min-width: 768px) {
+  .zvh-platz:not([data-zu]):empty { min-height: var(--zvh-platz); }
+}
+/* CSS-TELEFON (24.12.2026) : au téléphone la carte est plus haute que l'écran ; un écran de place suffit, ce qui grandit ensuite est hors de vue.
+   Une carte vide se dessine : on voit que quelque chose arrive. */
+@media screen and (max-width: 767.98px) {
+  .zvh-platz:not([data-zu]):empty { min-height: min(var(--zvh-platz), 85svh); border: 1px solid var(--linie); border-radius: var(--r-m); background: var(--flaeche); margin-bottom: var(--sp-3); }
+}

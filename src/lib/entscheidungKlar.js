@@ -66,6 +66,8 @@ export const folgeVon = (e) => FOLGE[regelFuerKarte(e)] || "";
  *  « TÜV läuft ab — … » ne porte aucune date, donc « ist fällig » : vrai avant comme après. */
 export function titelJetzt(e, jetzt = new Date()) {
   const t = txt(e && e.text);
+  // C2 O5 (24.12.) : dans le fait du serveur, le nombre compte des Zusagen (une par personne et Schicht), pas des Schichten ; le titre le dit
+  if (t === "Schicht nicht bestätigt" && e.zustandQuelle && e.anzahl > 1) return "Offene Zusagen";
   const f = fristWorte(e && e.frist, jetzt);
   if (f && f.vorbei) return t.replace("läuft ab", "ist abgelaufen");
   return !f && e && e.zustandQuelle === "ereignis" ? t.replace(/^TÜV läuft ab/, "TÜV ist fällig") : t;

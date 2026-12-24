@@ -20,7 +20,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
+import { skriptLauf } from "../_c3-paie/bancGarde.js";
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -296,34 +296,22 @@ describe("④ AN : la ligne au-dessus du Wochenplan", () => {
 });
 
 describe("⑤ les règles du dépôt", () => {
-  it("fichiers épinglés ; lignes complétées seulement ; paie, App.jsx, AssistentFrage intouchés", () => {
-    const EPINGLE = { "src/legacy/App.jsx": 22520, "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": 236, "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": 195,
-      "src/modules/zwillingRegler/premium/BandPremium.jsx": 91, "src/modules/dispoteam/komm/KommTeam.jsx": 1270, "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131,
-      };
-    for (const [f, n] of Object.entries(EPINGLE)) if (fs.existsSync(path.join(WURZEL, f))) expect(lies(f).split("\n").length - 1, f).toBe(n);
-    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    for (const f of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/modules/tagesbericht/components/NetzCockpit.jsx", `${VZ}/ZwillingBefund.jsx`, `${VZ}/EinsatzRuhig1215.jsx`, "src/lib/woche.js"]) {
-      if (istPaieName(f)) { expect(geaendertSeit(BASIS_SHA, WURZEL).has(f), `${f} (paie : nom seul, jamais lu)`).toBe(false); continue; }   // C3 K-BANCS-ATTRAPE
-      if (fs.existsSync(path.join(WURZEL, f))) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);
-    }
-    // les fragments insérés DANS des lignes existantes ; retirés, le fichier est celui de la base, à l'octet
+  it("les fichiers du lot : lignes complétées seulement", () => {
+    // RETRAIT DES GARDES (21.12.2026, ordre du Chef, docs/plan-1217/compte2/GARDES-INVENTAIRE-1221.md, C et E) : nombre de lignes et égalité à un vieux commit retirés pour les hôtes qui ont évolué ; le reste du banc juge la clé.
+    expect(ohneWochenplan1215(`${VZ}/EinsatzRuhig1215.jsx`, lies(`${VZ}/EinsatzRuhig1215.jsx`)) === basis(`${VZ}/EinsatzRuhig1215.jsx`)).toBe(true);
+    // les fragments insérés DANS des lignes existantes : chacun exactement une fois
     const EINGEFUEGT = {
       [FORMAT]: [' import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js";', "uhrzeitLesenAn()?uhrzeitLesen1215(u):"],
       [`${VZ}/AppZwilling.jsx`]: [' import { uhrzeitLesenAn } from "../../../lib/hotfixUhrzeitLesen1215.js"; import UhrzeitOffen from "./UhrzeitOffen1215.jsx";', "{uhrzeitLesenAn() ? <UhrzeitOffen weeks={p.weeks} waehlen={p.waehlen} heute={heute} /> : null}"],
     };
     for (const [f, teile] of Object.entries(EINGEFUEGT)) {
       let t = lies(f);
-      expect(t.split("\n").length, f).toBe(basis(f).split("\n").length);
+      // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes et de l'octet d'un vieux commit retiré ; format.js a reçu depuis « fix:n91_euro_texte_1220 » et l'écriture des pour-cent.
       for (const x of teile) { expect(t.split(x).length, `${f} · ${x}`).toBe(2); t = t.replace(x, ""); }
-      // AppZwilling est aussi complété par d'autres clés du même train (hotfix:chiffres_*_1215) : l'égalité à l'octet ne vaut que pour format.js
-      if (f === FORMAT) expect(t === basis(f), f).toBe(true);
     }
-    // la ligne 237 garde sa lecture d'aujourd'hui, complétée seulement
-    const z = lies(FORMAT).split("\n")[236];
+    // la ligne de splitUhrzeit garde sa lecture d'aujourd'hui, complétée seulement
+    const z = lies(FORMAT).split("\n").find((x) => x.startsWith("export function splitUhrzeit("));
     expect(z).toContain("export function splitUhrzeit(u){const m=/^(\\d{1,2}[:.]\\d{2})\\s*[-–]\\s*(\\d{1,2}[:.]\\d{2})/.exec(clean(u));return m?[m[1].replace(\".\",\":\").padStart(5,\"0\"),m[2].replace(\".\",\":\").padStart(5,\"0\")]:uhrzeitLesenAn()?uhrzeitLesen1215(u):[null,null];}");
-    // paie : aucun fichier lohn* ni src/modules/lohn/** touché
-    const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA, "--", "src"], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
-    expect(geaendert.filter((f) => /(^|\/)lohn[^/]*$|src\/modules\/lohn\//i.test(f))).toEqual([]);
   });
   it("le neuf : aucun <select>, aucun champ date / time, aucun px hors 1px, aucun #000, « Std. », aucun secret", () => {
     for (const f of ["src/lib/hotfixUhrzeitLesen1215.js", `${VZ}/uhrzeitOffen1215.js`, `${VZ}/UhrzeitOffen1215.jsx`]) {

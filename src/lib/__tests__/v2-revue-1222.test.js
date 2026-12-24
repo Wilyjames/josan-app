@@ -4,6 +4,7 @@
 //  ② AN : une seule <style> dans <head>, idempotente ; règles : rem seulement (1px excepté), aucun !important ;
 //  ③ le montage : hfTexte1214.js (deux lignes complétées) ; ZentraleBand.jsx intouché (ses lignes sont comptées par P1).
 // ============================================================
+import { vorModul1224 } from "../../__tests__/zwilling-modul-1224/_komplemente.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -76,6 +77,7 @@ describe("③ montage", () => {
     expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["24", "8"]);   // + Z4 23.12 : rien à réécrire → les parents ne sont pas cherchés (hf-texte-gleich-1223.test.js) ; + C2-VITESSE 23.12 : la zone de paie jugée une fois par élément (gesperrt), même réponse : hf-zone-einmal.test.js ; + C2-VITESSE 23.12 : la zone de paie jugée une fois par élément (gesperrt), même réponse : hf-zone-einmal.test.js
     // Chef, 23.12.2026, 23:02 : l'entête reste une ligne, exactement comme elle est. « Direkt zu » est retiré ; le fichier est celui d'alors, à l'octet.
     const ohne = (x) => x.trim();
-    expect(ohne(readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8"))).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
+    // Chef, 24.12.2026, 00:05 : la ligne à trois onglets de « Mein digitaler Zwilling », liste fermée ; sans elle, l'entête est celle d'alors, à l'octet
+    expect(ohne(vorModul1224("src/modules/gemeinsam/ZentraleBand.jsx", readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8")))).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
   });
 });

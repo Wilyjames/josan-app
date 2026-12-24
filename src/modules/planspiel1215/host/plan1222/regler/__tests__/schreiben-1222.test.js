@@ -31,7 +31,7 @@ const FAELLE = [
   ["soll.bedingung.unterkunft", 8, "bedingung", { key: "unterkunft", wert: 8 }], ["soll.bedingung.kraftstoff", 2, "bedingung", { key: "kraftstoff", wert: 2 }],
   ["selbst.global", 4, "selbst", { stufe: 4 }], ["selbst.bereich.terrain", "wie_ueberall", "selbst", { stufe: null, bereich: "terrain" }], ["autonomie.z1", 3, "autonomie", { id: "z1", stufe: 3 }],
   ["soll.profil.lnb.ln_3t", 0, "profilziel", { profil: "lnb", ziel: "ln_3t", wert: 0 }], ["soll.profil.qm.nk_5t", 1, "profilziel", { wert: 1 }],
-  ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Leitwerk eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
+  ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Digitalen Zwilling eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
 ];
 const stand = (w, id) => { const h = reglerNach(w.katalog(), id).heute; return [h.wert, h.text]; };
 

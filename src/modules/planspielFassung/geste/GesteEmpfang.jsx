@@ -53,7 +53,7 @@ function Offen({ punkte, haelt, stand }) {
     <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
       {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
     {haelt.length ? <p className="hd-grund" data-geste-haelt="">„Plan senden“ wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
-    {stand ? <p className="hd-neben">Nach dem Stand des Leitwerks von {stand}.</p> : null}</Teil>;
+    {stand ? <p className="hd-neben">Nach dem Stand des Digitalen Zwillings von {stand}.</p> : null}</Teil>;
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
@@ -84,7 +84,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel={wahl.titel} unter="Aus dem Leitwerk" onZu={zuGeste} fuss={da && !da.aktionen.length ? zuKnopf : null}>
+        <Blatt titel={wahl.titel} unter="Aus dem Digitalen Zwilling" onZu={zuGeste} fuss={da && !da.aktionen.length ? zuKnopf : null}>
           {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
           {!da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
@@ -131,5 +131,5 @@ export default function GesteEmpfang({ porten = null }) {
 function NurSatz({ satz, onZu }) {
   const ref = useRef(null);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } }, []);
-  return createPortal(<dialog ref={ref} className="pfg-dialog" aria-label="Übernahme aus dem Leitwerk" onCancel={(e) => { e.preventDefault(); onZu(); }}><style>{CSS}</style><div className="psd-wurzel" data-nacht=""><Blatt titel="Übernahme aus dem Leitwerk" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p>{satz}</p></Blatt></div></dialog>, document.body);
+  return createPortal(<dialog ref={ref} className="pfg-dialog" aria-label="Übernahme aus dem Digitalen Zwilling" onCancel={(e) => { e.preventDefault(); onZu(); }}><style>{CSS}</style><div className="psd-wurzel" data-nacht=""><Blatt titel="Übernahme aus dem Digitalen Zwilling" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p>{satz}</p></Blatt></div></dialog>, document.body);
 }

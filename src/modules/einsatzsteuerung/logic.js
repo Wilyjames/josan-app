@@ -218,7 +218,7 @@ export function namensPatch(sd, feld, wert) {
 //   "name"      — pas d'identifiant : ancienne semaine, lue par le nom.
 //   "unbekannt" — un nom est là, mais il ne désigne personne de sûr.
 //   ""          — la cellule est vide.
-export function personDerZelle(sd, zelle) {
+const stammLeer = (sd) => !((sd && sd.mitarbeiter) || []).length; export function personDerZelle(sd, zelle) {   // A4 24.12 : ohne Personalliste ist niemand « nicht mehr vorhanden »
   const z = zelle || {};
   const leer = { name: "", maId: "", ma: null, feld: "", quelle: "", eindeutig: true, grund: "" };
 
@@ -235,7 +235,7 @@ export function personDerZelle(sd, zelle) {
     // homonyme — avec l'assurance d'un enregistrement, en plus.
     if (!ma) {
       return { name, maId, ma: null, feld, quelle: "unbekannt", eindeutig: false,
-        grund: "Mitarbeiter nicht mehr vorhanden" };
+        grund: stammLeer(sd) ? "Name nicht gelesen" : "Mitarbeiter nicht mehr vorhanden" };
     }
     return { name, maId, ma, feld, quelle: "id", eindeutig: true, grund: "" };
   }
@@ -243,7 +243,7 @@ export function personDerZelle(sd, zelle) {
   const treffer = maSuchen(sd, name);
   if (!treffer.length) {
     return { name, maId: "", ma: null, feld, quelle: "unbekannt", eindeutig: false,
-      grund: "Kein Mitarbeiter mit diesem Namen" };
+      grund: stammLeer(sd) ? "Name nicht gelesen" : "Kein Mitarbeiter mit diesem Namen" };
   }
   if (treffer.length > 1) {
     // On rend quand même un candidat — éteindre la ligne ferait disparaître

@@ -20,7 +20,7 @@ import { istAdmin } from "./roles.js";
 export const PROFILE_SICHT_SCHALTER = "fix:profile_sicht_1216";
 export const REGLER_SICHT = Object.freeze(["master", "chefin"]);
 export const VORAUS_PERSONAL_SICHT = Object.freeze(["master", "chefin", "einsatzleiter"]);
-export const VORSCHLAEGE_HINWEIS = "Ja oder Nein gibt die Geschäftsführung im Digitalen Zwilling unter „Abläufe“.";
+export const VORSCHLAEGE_HINWEIS = "Ja oder Nein gibt die Geschäftsführung im Leitwerk unter „Abläufe“.";
 
 /** La clé est-elle allumée ? Sans carte, ou carte illisible : éteinte. */
 export function profileSichtAn() {
