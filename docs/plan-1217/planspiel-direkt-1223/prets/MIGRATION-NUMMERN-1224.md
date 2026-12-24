@@ -144,6 +144,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 **Prochain libre : 20261224008200**
 
 | 20261224008200 | server_heilung_leichter_1224 (`server_heilung_waechter` : lit une fois par minute les passages NEUFS de pg_cron au lieu de relire tout l'historique pour chacune des 74 tâches ; mêmes décisions) | Z0 |
-| 20261224008200 | schritt_traeger_im_fakt_1224 (le fait « Ein Schritt wartet » porte daten.traeger = ses titulaires ; la feuille du pas lit qui le porte) | JUMEAU-2 |
+| 20261224008300 | schritt_traeger_im_fakt_1224 (le fait « Ein Schritt wartet » porte daten.traeger = ses titulaires ; la feuille du pas lit qui le porte) | JUMEAU-2 |
 
-**Prochain libre : 20261224008300**
+**Prochain libre : 20261224008400**
