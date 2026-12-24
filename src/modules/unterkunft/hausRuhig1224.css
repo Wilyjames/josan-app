@@ -5,10 +5,10 @@
   .shell .content :is(.uk-bereich, .fg-bereich) .sec-b > .hint + .uk-karte { margin-top: 12px; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-kopf { gap: 4px 16px; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-name { font-size: 15px; line-height: 20px; font-weight: 600; }
-  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte:has(> .vb-leiste) > .uk-kopf { padding-inline-end: 140px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte:has(> .vb-leiste) > :is(.uk-kopf, .uk-fakten) { padding-inline-end: 140px; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte > .vb-leiste:not(:has(> :nth-child(2))) { position: absolute; inset-block-start: 12px; inset-inline-end: 0; width: auto; margin: 0; padding: 0; border: 0; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte > .vb-leiste > button { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
-  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte :is(.uk-kopf, .uk-fakten, .uk-zahlungen) > span:not(.grow) { min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte :is(.uk-kopf, .uk-fakten, .uk-zahlungen) > span:not(.grow, .uk-name) { min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-fakten { gap: 4px 16px; margin-top: 4px; }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-fakten > span { color: var(--tx-body); }
   .shell .content :is(.uk-bereich, .fg-bereich) .uk-akt { align-items: center; gap: 8px; }
