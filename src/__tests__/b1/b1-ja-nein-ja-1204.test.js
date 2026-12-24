@@ -64,7 +64,7 @@ describe("B1 · ✓ échoué → ✕ validé → ✓ : le dernier ✓ pose son p
   });
   it("le board invalide la clef opposée AVANT de poser la sienne", () => {
     const ub = readFileSync(new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
-    const iDel = ub.indexOf("OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort }));");
+    const iDel = ub.indexOf("OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, maId, umfang, schichtKey, antwort }));");
     const iSet = ub.indexOf("if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel");
     expect(iDel).toBeGreaterThan(0);
     expect(iDel).toBeLessThan(iSet);

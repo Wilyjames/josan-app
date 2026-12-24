@@ -146,7 +146,7 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
             {FILTER.map(([k, wort]) => <button key={k} className={zustand === k ? "on" : ""} data-anker={`projektierung-liste-filter-${k}`} onClick={() => setZustand(k)}>{tt(wort)} ({sicht.anzahl[k]})</button>)}
           </div>
           {!sicht.zeilen.length && <div className="hint" data-anker="projektierung-liste-kein-treffer">{tt("Keine Projektierung passt zu Suche und Filter.")}</div>}
-          {sicht.zeilen.length > 0 && <div className="table-scroll"><table className="tbl tbl-karten"><thead><tr>
+          {sicht.zeilen.length > 0 && <div className="table-scroll"><table className="tbl"><thead><tr>
             <th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Betriebsstelle / Strecke")}</th><th>{tt("Gültigkeit")}</th><th>{tt("Zustand")}</th><th className="r">{tt("Version")}</th>
             <th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th className="no-print" /></tr></thead>
             <tbody>{sicht.zeilen.map((z) => { const offen = aktivId === z.id; return (

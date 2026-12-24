@@ -53107,6 +53107,35 @@
    ]
   },
   {
+   "id": "tagesbericht_vertretungrpc",
+   "name": "Vertretung Rpc",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm MeineVertretung.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Vertretung Rpc: Kann Nicht",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Vertretung Rpc: Kann Nicht"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/repository.js:532",
+     "geste": "src/modules/tagesbericht/repository.js:532",
+     "schirm": "src/modules/tagesbericht/components/MeineVertretung.jsx:292",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "zwillingregler_roh",
    "name": "Roh",
    "profil": "master",

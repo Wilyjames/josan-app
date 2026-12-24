@@ -12,8 +12,8 @@
 // ============================================================
 import { namensSchluessel } from "../../lib/format.js";
 
-export const rufSchluesselFuer = ({ tag, name, umfang, schichtKey, antwort }) =>
-  `${tag}|${namensSchluessel(name)}|${umfang}|${schichtKey || ""}|${antwort === "abgelehnt" ? "abgelehnt" : "bestaetigt"}`;
+export const rufSchluesselFuer = ({ tag, name, maId, umfang, schichtKey, antwort }) =>
+  `${tag}|${namensSchluessel(name)}|${umfang}|${schichtKey || ""}|${antwort === "abgelehnt" ? "abgelehnt" : "bestaetigt"}${maId ? `|${maId}` : ""}`;
 
 //  M10-B1 (04.12.2026) — ET LA RÉPONSE OPPOSÉE PERD SA CLEF. ✓ dont la
 //  validation échoue (clef ✓ vivante), puis ✕ validé, puis ✓ quand l'homme se

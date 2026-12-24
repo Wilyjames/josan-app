@@ -288,8 +288,8 @@ describe("S02 ⑤ — LE PRÉALABLE : ce n'est pas la Funktion, c'est LA SEMAINE
 
   it("l'écran ne montre qu'UNE semaine, et elle se CHOISIT : la sonde la lit et la repose", () => {
     // La règle, dans le source servi.
-    expect(BOARD).toContain("const alleVon = (name) => weekEinsaetze(week)");
-    expect(BOARD).toContain(".filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, name));   // n°320");
+    expect(BOARD).toContain("const alleVon = (name, maId) => weekEinsaetze(week)");
+    expect(BOARD).toContain(".filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gehoertPerson(e, { name, maId }));   // n°320");
     // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 37d0a8c56 (O1, « le câblage
     // du stand A16 ») pose BestaetigungsStand AU-DESSUS du board, dans la même
     // branche `week?` — la même semaine, lue par les deux.

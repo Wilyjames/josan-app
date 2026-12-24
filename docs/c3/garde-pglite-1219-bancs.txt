@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 579, via une aide : 1240, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 580, via une aide : 1247, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -171,6 +171,7 @@ src/__tests__/k1/umzug-u4-material-pglite.test.js
 src/__tests__/k1sig/signatur-bau-pglite.test.js
 src/__tests__/k3-wiedervorlage-geteilt-pglite.test.js
 src/__tests__/k4-welle/k4-welle-kopf-stand-fiche-pglite.test.js
+src/__tests__/k4/a5-annahme-geht-allein-1224-pglite.test.js
 src/__tests__/k4/backfill-phase1-sicher-pglite.test.js
 src/__tests__/k4/dokumente-nachspielen-kollision-pglite.test.js
 src/__tests__/k4/duplikat-suche-pglite.test.js
@@ -699,6 +700,7 @@ src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
 src/__tests__/c2-dok-kaesten-1223/dok-kaesten-index-pglite.test.js
+src/__tests__/c2-dokumente-1223/koepfe-nur-geaenderte-pglite.test.js
 src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js
 src/__tests__/c2-einstellen-1223/einstellung-wirkt-server.test.js
@@ -712,6 +714,7 @@ src/__tests__/c2-einstellen-1223/ziele-standard-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
 src/__tests__/c2-heure-pleine-1223/heure-pleine-pglite.test.js
+src/__tests__/c2-index-doppelt-1223/index-doppelt-pglite.test.js
 src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
@@ -1282,12 +1285,16 @@ src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
 src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
+src/__tests__/srv2-schnell2-1223/lese-sicht-eine-zeile.test.js
 src/__tests__/srv2-schnell2-1223/ln-mail-aus-koepfen.test.js
 src/__tests__/srv2-schnell2-1223/ma-wer-bin-ich.test.js
 src/__tests__/srv2-schnell2-1223/ma-woche-eine-sicht.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
 src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
+src/__tests__/srv2-schnell2-1223/planspiel-zeit-tank-1224.test.js
 src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js
+src/__tests__/srv2-schnell2-1223/stufe5-verankert-1224.test.js
+src/__tests__/srv2-schnell2-1223/tagesbericht-team-recht-1224.test.js
 src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv2-schnell2-1223/vertretungsplan-ein-gang.test.js
@@ -1811,6 +1818,7 @@ src/modules/zwillingRegler/leitstand/__tests__/q2-kette-woche-wer-wann-pglite.te
 src/modules/zwillingRegler/messung/__tests__/messung-alles-1213-pglite.test.js
 src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-1223-pglite.test.js
 src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-klasse-1223-pglite.test.js
+src/modules/zwillingRegler/selbst/__tests__/schwellen-zahlen-1224-pglite.test.js
 src/modules/zwillingRegler/stufe5/__tests__/stufe5-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/alle-sinne-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/ausfall-1213-pglite.test.js
