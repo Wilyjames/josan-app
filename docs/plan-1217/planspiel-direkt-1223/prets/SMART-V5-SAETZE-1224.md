@@ -2,12 +2,12 @@
 
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 40 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 1 pas tranchée, 17 réponses à côté ; restent environ 65 réponses pas encore comparées ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 51 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 2 pas tranchées, 19 réponses à côté ; restent environ 50 réponses pas comparées (celles qui demandent de refaire tout un calcul de l'app : planbar, Ruhezeit, Audit, DB-Erklärung, Stundensatz) ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
-| répond sur le sujet | 109 |
-| répond À CÔTÉ de la question | 17 |
+| répond sur le sujet | 107 |
+| répond À CÔTÉ de la question | 19 |
 | ouvre un écran | 30 |
 | carte prête pour « Ja » | 29 |
 | carte : il manque une donnée | 27 |
@@ -66,7 +66,7 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle
 ## Réponses comparées à la base du banc
 La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
 
-### Juste (40)
+### Juste (51)
 | Phrase | Josan dit | La base dit |
 |---|---|---|
 | Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
@@ -108,8 +108,18 @@ La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <w
 | Soll gegen Ist von Musterstadt? | 5.355 von 3.600 Std. (Projekt Übung Eins) | Soll 2 520 + 1 080 ; Ist 714 lignes × 7,5 h pour les deux chantiers du projet |
 | Wie viele Nächte hat Enno Sandmark diesen Monat? | keine Nacht | 23 Schichten, toutes de jour |
 | Welche Ist-Zeiten fehlen? | 15 von 9 Personen, 10 nicht entschieden | 8 jusqu'à hier + 7 Schichten finies aujourd'hui (sans la Schicht annulée ni la personne malade) : 15, neuf personnes ; 10 Ist « offen » |
+| Was ist heute meine Schicht? / Lies mir meine Schicht vor. (Mitarbeiter) | 07:00–15:00, Musterstadt Gbf | sa ligne du 24.12. : 07:00-15:00, Musterstadt Gbf |
+| Wo ist der Treffpunkt? | Musterstadt Gbf | « Treffpunkt Musterstadt Gbf » dans la Schicht |
+| Wer fährt mit mir? | du fährst, mit dir zwei Personen | la Fahrgemeinschaft du 24.12. : lui au volant, les deux mêmes |
+| Wer hat keinen Platz? | 2 Personen am 25.12. | 8 personnes au plan, 6 dans deux voitures |
+| Welche Schulung endet wann? | keine Schulung | `schulungen` est vide : vrai |
+| Welche Maßnahmen sind überfällig? / Wessen Wirksamkeit ist zu prüfen? | keine | l'unique Abweichung n'a aucune Maßnahme |
+| Welche Protokolle fehlen? | bei 6 Fahrzeugen | 6 voitures données, aucun protocole dans la base |
+| Vergleiche November mit Oktober beim Kraftstoff. | keine Kosten erfasst | toutes les demandes de carburant sont de décembre |
+| Wie viele Überstunden hat das Team Beispielhausen? | keine Schicht länger als 8 Std. | toutes les Schichten durent 8 h |
 
 Douteux, à S1 : « Welche Nachträge sind fällig? » répond « Es ist kein Nachtrag offen » alors que la base a un Nachtrag à l'état « entwurf » (40 Std.). Un brouillon n'est pas « fällig », mais il n'est pas « kein Nachtrag offen ».
+Pas tranché : « Welche Anträge sind offen? » dit 3 ; la base a 2 absences « eingereicht » et 2 autres demandes « beantragt » (un échange, une avance) : 3 si la Verwaltung ne voit pas l'avance, sinon 4. À S1.
 Pas tranché : « Welche LN fehlen für KW 51? » dit 7 manquants (dont 1 refusé) et 7 à contrôler ; la base a 7 « hochgeladen » (juste), 1 refusé, et 5 ou 6 jours sans LN selon qu'on compte le LN « digital ». À S1.
 Après la réparation, vu à l'écran : « Was ist offen zu Musterstadt? » → « Bei Musterstadt Gbf ist keine Abweichung offen » ; « … zu Probeheim? » → l'écart de Probeheim.
 
@@ -118,7 +128,7 @@ Après la réparation, vu à l'écran : « Was ist offen zu Musterstadt? » → 
 |---|---|---|---|
 | Was ist offen zu Musterstadt? | « Baustelle : Musterstadt … Eine Abweichung ist offen » | la seule Abweichung est à Probeheim | le chantier lu dans la phrase filtre aussi après « zu / auf / für » (avant : seulement « in / bei ») ; 5 essais |
 
-### À côté de la question (17) : la valeur montrée est vraie, mais ce n'est pas ce qu'on a demandé
+### À côté de la question (19) : la valeur montrée est vraie, mais ce n'est pas ce qu'on a demandé
 | Phrase | Profil | Josan répond | À qui |
 |---|---|---|---|
 | Was fehlt bei den 26 Fällen? | einsatzleiter | « Heute ist keine Schicht für dich geplant » | S1 |
@@ -137,6 +147,8 @@ Après la réparation, vu à l'écran : « Was ist offen zu Musterstadt? » → 
 | Bereite die Audit-Probe für A-9001 vor | chefin | « noch keine Audit-Probe gezogen », pas de carte | S2 |
 | Schreib die Lektion „Treffpunkt vor Beginn klären“ für Musterstadt. | qm | les Fahrgemeinschaften | S2 |
 | Verschieb das auf Freitag. | teamleiter | la liste des absences | S2 |
+| Bestätige meine Schicht am Freitag. | ma | décrit la Schicht du vendredi (juste), mais ne confirme rien et ne propose pas de carte | MA-3 / S2 |
+| Zeig die AZK-Abweichungen | lohn | « Keine Abweichung ist offen », du registre de la qualité : ce n'est pas le compte de temps | A5 / S1 |
 
 ### Le monde du banc lui-même
 L'Abweichung du banc porte `baustelle` au lieu de `ziel` (la forme de l'app) : aucun filtre par chantier ne peut la trouver. À corriger dans le monde du banc (`scripts/planspiel-abnahme-1222/woche.mjs`), sinon « Welche Abweichungen sind offen in Probeheim? » ne se vérifie pas au banc.
