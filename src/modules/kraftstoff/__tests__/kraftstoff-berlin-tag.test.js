@@ -101,10 +101,10 @@ describe("③ Beleg stellvertretend — libellé de l'option au jour de Berlin (
   };
   for (const [x, soll, name] of FAELLE)
     it(`${name} : ${x} → ${soll}`, () => {
-      expect(option(x)).toMatch(new RegExp(`^T-7 · ${soll} · 40,00`));
+      expect(option(x)).toMatch(new RegExp(`^T-7 · ${soll.slice(8, 10)}\\.${soll.slice(5, 7)}\\.${soll.slice(0, 4)} · 40,00`));
     });
   it("sans gesendetAm : createdAt, au jour de Berlin", () => {
-    expect(option(undefined, "2026-11-28T23:30:00.000Z")).toMatch(/^T-7 · 2026-11-29 · /);
+    expect(option(undefined, "2026-11-28T23:30:00.000Z")).toMatch(/^T-7 · 29\.11\.2026 · /);
   });
   it("illisible : pas de faux jour", () => {
     expect(option("2026-11-29T99:99:00Z")).toMatch(/^T-7 · {2}· 40,00/);

@@ -41,7 +41,7 @@ const aktion = (vorgang, { aktion = "starten", von = "motor", sim = false, vor =
 // MINUIT BERLIN (pose m, 18.12) : la fonction compte le JOUR de Berlin ; « now() - 30 minutes » tombait la veille entre 23:00 et 24:00 UTC
 // (00:00-01:00 Berlin) → ③ versuche 2. Les actions datées partent de MIDI Berlin du jour courant (jamais près d'une borne, changement d'heure compris).
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261218160000_v2_selbst_faelle_2.sql", "20261219650000_selbst_recht_1219.sql", "20261219660000_selbst_eigene_1219.sql", "20261219670000_selbst_stopp_deckel_1219.sql"] });   // 150000 seule (le delta a son banc : selbst-faelle-2-1218-pglite) ; 650000 (AUDIT-SELBST D1) refait v2_selbst_faelle sur le corps de 160000 : exclue, avec 660000 et 670000 qui la suivent
+  db = await weltAufbauen({ ohne: ["20261218160000_v2_selbst_faelle_2.sql", "20261219650000_selbst_recht_1219.sql", "20261219660000_selbst_eigene_1219.sql", "20261219670000_selbst_stopp_deckel_1219.sql", "20261223149100_planspiel_alles_lesen_1_1223.sql", "20261223659100_planspiel_alles_lesen_schluessel_1223.sql"] });   // 150000 seule (le delta a son banc : selbst-faelle-2-1218-pglite) ; 650000 (AUDIT-SELBST D1) refait v2_selbst_faelle sur le corps de 160000 : exclue, avec 660000 et 670000 qui la suivent
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an" });
   const vorgang = (id, nr, stand, grund) => q(`insert into public.netz_motor_vorgaenge (id, ablauf_id, nr, anlass, herkunft, stand, geschlossen_am, geschlossen_von, grund)
     values ($1, 'banc_selbst', $2, 'banc', 'motor', $3, case when $3 = 'geschlossen' then now() end, case when $3 = 'geschlossen' then 'motor' end, $4)`, [id, nr, stand, grund]);

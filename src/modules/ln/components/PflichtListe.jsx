@@ -13,16 +13,18 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { erstNachAntwort } from "../erstNachAntwort.js";
 import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, brauchtFiche, projektVorbereitet, istProjektVorbereitet } from "../pflichtListe.js";
-import { PROJEKT_ZUSTAND } from "../lnProjektPostfach.js"; import { useBueroProjekte } from "../useBueroProjekte.js";
+import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, pflichtArt, brauchtFiche, projektVorbereitet, istProjektVorbereitet } from "../pflichtListe.js";
+import { PROJEKT_ZUSTAND } from "../lnProjektPostfach.js"; import { useBueroProjekte } from "../useBueroProjekte.js"; import PlanAbgleich from "./PlanAbgleich.jsx";
 import { kundeEntscheidung, LNW_TYPEN_MIT_MUSTER, LNW_TYP_LABEL } from "../../../lib/kunden.js";
 
 const tag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const zeitraumText = (z) => (z && z.von ? (z.bis && z.bis !== z.von ? `${tag(z.von)} – ${tag(z.bis)}` : tag(z.von)) : "");
 const LEISE = { color: "var(--tx-muted)", fontSize: "var(--fs-sm)" };   // un texte d'accompagnement, sans la boîte de `.hint`
+/** Les fiches lues entières (sous tables, la liste n'a que des têtes) : celles à qui il manque le Kunde, et celles que le plan peut compléter. */
+const brauchtGanz = (d) => brauchtFiche(d) || istProjektVorbereitet(d) || (!!d && (d.zuErgaenzen || []).some((z) => z && !z.quittung && pflichtArt(z) === "zeit"));
 const oeffne = (id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id });
 
-export default function PflichtListe({ dokumente = undefined, onZuStammdaten = undefined, onZumPlan = undefined, stammdaten = undefined, setStammdaten = undefined, toast = undefined }) {
+export default function PflichtListe({ dokumente = undefined, onZuStammdaten = undefined, onZumPlan = undefined, stammdaten = undefined, setStammdaten = undefined, toast = undefined, plan = undefined, drole = "" }) {
   const [wahl, setWahl] = useState(null);   // { kunde, typ } en attente de confirmation
   const [refus, setRefus] = useState("");
   const bestaetigen = () => {
@@ -35,7 +37,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
   const q = useQuery({ ...dokumenteListeAbfrage(), enabled: dokumente === undefined });
   const koepfe = dokumente === undefined ? q.data : dokumente;
   // Sous tables la liste est faite de têtes, sans le nom du Kunde : les pièces « LNW-Typ » sont lues entières ; en attendant, les têtes.
-  const voll = useVolleDokumente(koepfe, brauchtFiche);
+  const voll = useVolleDokumente(koepfe, brauchtGanz);
   const ganz = voll || koepfe;
   const quelle = useMemo(() => (Array.isArray(ganz) ? ganz.filter((d) => !istProjektVorbereitet(d)) : ganz), [ganz]);   // les LN de projets ont leur propre carte, au-dessus : chacun une seule fois
   const [art, setArt] = useState(null);
@@ -44,6 +46,10 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
   const gelesen = Array.isArray(quelle);
   const bueroProjekte = useBueroProjekte();
   const vorbereitet = useMemo(() => projektVorbereitet(ganz, bueroProjekte), [ganz, bueroProjekte]);   // 24.12 (Chef) : les LN préparés des projets, là où ils étaient
+  const fiche = useMemo(() => new Map((Array.isArray(ganz) ? ganz : []).map((d) => [d && d.id, d])), [ganz]);
+  /** Les manques d'un LN ; ceux que le Wochenplan sait fermer cèdent la place à son heure et à son geste (PlanAbgleich). */
+  const mitPlan = (d, von, kasten, zeile, nurZeit) => <PlanAbgleich dok={fiche.get(d.id)} data={plan} bueroProjekte={bueroProjekte} drole={drole} toast={toast} nurZeit={nurZeit} onZumPlan={onZumPlan ? () => onZumPlan(kasten, von) : null}
+    fehlt={(noch) => d.pflicht.filter(noch).map(zeile)} />;
   const zumZiel = (geste, kasten, von = null) => (geste.ziel === "kunde" ? onZuStammdaten : geste.ziel === "plan" && onZumPlan ? () => onZumPlan(kasten, von) : null);
   return (<>
     {vorbereitet.length > 0 && <section className="sec" data-anker="ln-projekte-vorbereitet">
@@ -58,7 +64,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
               {d.version > 1 && <span className="kf-chip grau">v{d.version}</span>}
               <span className="grow" /><button type="button" className="btn-ghost" data-anker="ln-projekt-oeffnen" onClick={() => oeffne(d.id)}>{tt("Dokument öffnen")}</button>
             </div>
-            {d.pflicht.map((p, i) => { const geste = pflichtGeste(p.art), ziel = zumZiel(geste, d.baustelle, d.zeitraum && d.zeitraum.von); return (
+            {mitPlan(d, d.zeitraum && d.zeitraum.von, d.baustelle, (p, i) => { const geste = pflichtGeste(p.art), ziel = zumZiel(geste, d.baustelle, d.zeitraum && d.zeitraum.von); return (
               <div key={p.feld + i} data-anker="ln-projekt-fehlt" data-art={p.art} style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--sp-2)" }}>
                 <span className="kf-chip orange" title={p.grund || undefined}>{tt("Fehlt")}: {p.label}</span><span style={LEISE}>{tt(geste.text)}</span>
                 {ziel && <button type="button" className="linkbtn" onClick={ziel}>{tt(geste.ziel === "kunde" ? "→ Kundenstammdaten" : "→ Wochenplan")}</button>}</div>); })}
@@ -114,13 +120,13 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
                     <b>{d.vorlage}</b>{zeitraumText(d.zeitraum) && <span>{zeitraumText(d.zeitraum)}</span>}{d.version > 1 && <span className="kf-chip grau">v{d.version}</span>}
                     <span className="grow" /><button type="button" className="btn-ghost" data-anker="ln-pflicht-oeffnen" onClick={() => oeffne(d.id)}>{tt("Dokument öffnen")}</button>
                   </div>
-                  {d.pflicht.map((p, i) => { const geste = pflichtGeste(p.art), ziel = zumZiel(geste, g.kasten, d.zeitraum && d.zeitraum.von); return (
+                  {mitPlan(d, d.zeitraum && d.zeitraum.von, g.kasten, (p, i) => { const geste = pflichtGeste(p.art), ziel = zumZiel(geste, g.kasten, d.zeitraum && d.zeitraum.von); return (
                     <div key={p.feld + i} data-anker="ln-pflicht-angabe" data-art={p.art} style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--sp-2)" }}>
                       <span className="kf-chip" title={p.grund || undefined}>{p.label}</span>
                       <span style={LEISE}>{tt(geste.text)}</span>
                       {ziel && <button type="button" className="linkbtn" onClick={ziel}>{tt(geste.ziel === "kunde" ? "→ Kundenstammdaten" : "→ Wochenplan")}</button>}
                     </div>
-                  ); })}
+                  ); }, true)}
                   {d.hinweise.length > 0 && <div style={LEISE} data-anker="ln-pflicht-hinweise">{tt("Hinweise (halten nichts auf)")}: {d.hinweise.map((h) => h.label).join(" · ")}</div>}
                 </div>
               ))}

@@ -33,6 +33,10 @@ const G2 = lies("supabase/migrations/20261204100050_netz_eskalation.sql");
 const T0 = lies("supabase/migrations/20261204200000_netz_geld_stufe1.sql");
 const S2 = lies("supabase/migrations/20261204100000_netz_signal_schwelle.sql");
 const K = { a1: korpus(A1, "netz_zwilling_verlauf"), g2: korpus(G2, "netz_zwilling_verlauf"), t0: korpus(T0, "netz_zwilling_verlauf"), s2: korpus(S2, "netz_zwilling_verlauf") };
+// 20261223149100 (Leitwerk, alles lesen) change UNE ligne du corps posé, nommée ici mot pour mot ; son propre banc la juge
+const WER = "v_wer uuid := public.netz_motor_leitung();";
+const WER_149100 = "v_wer uuid := case when public.netz_motor_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_motor_leitung() end;";
+const POSE = K.a1.replace(WER, () => WER_149100);
 const CLE_G2 = "zwilling:eskalation_1204";
 const CLE_T0 = "netz:geld_stufe1_1204";
 const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
@@ -102,8 +106,9 @@ describe("20261204200010 — netz_zwilling_verlauf = corps G2 + lignes « -- lot
     expect(INV).toContain("errcode = '55000'");
   });
 
-  it("② posé : le corps en vigueur est celui de 20261204200010 ; definer, search_path '', volatile ; authenticated + service_role, jamais anon ni public", async () => {
-    expect(await prosrc()).toBe(K.a1);
+  it("② posé : le corps en vigueur est celui de 20261204200010, avec la seule ligne de 20261223149100 ; definer, search_path '', volatile ; authenticated + service_role, jamais anon ni public", async () => {
+    expect(K.a1.split(WER).length - 1).toBe(1);
+    expect(await prosrc()).toBe(POSE);
     const p = await eins(`select prosecdef d, provolatile v, proconfig c, proacl::text acl from pg_proc where oid = '${SIG}'::regprocedure`);
     expect(p.d).toBe(true);
     expect(p.v).toBe("v");
@@ -202,7 +207,7 @@ describe("20261204200010 — netz_zwilling_verlauf = corps G2 + lignes « -- lot
       await db.exec("savepoint s1");
       try { await db.exec(INV); } catch (e) { code = e.code; await db.exec("rollback to savepoint s1"); }
       expect(code).toBe("55000");
-      expect(await prosrc()).toBe(K.a1);
+      expect(await prosrc()).toBe(POSE);
       await setze(undefined, "an");   // la clé T0 AN n'empêche pas : le corps rendu garde la ligne T0
       await db.exec(INV);
       expect(await prosrc()).toBe(K.t0);
@@ -211,7 +216,7 @@ describe("20261204200010 — netz_zwilling_verlauf = corps G2 + lignes « -- lot
       await db.exec(A1);
       expect(await prosrc()).toBe(K.a1);
     } finally { await db.exec("rollback"); }
-    expect(await prosrc()).toBe(K.a1);
+    expect(await prosrc()).toBe(POSE);
   });
 
   it("⑥ prérequis : sans netz_geld_stufe1_verlauf (200000 non posée) ou sans netz_eskalation_an (100050 non posée), la migration refuse 55000", async () => {
@@ -224,6 +229,6 @@ describe("20261204200010 — netz_zwilling_verlauf = corps G2 + lignes « -- lot
         expect(code, weg1).toBe("55000");
       } finally { await db.exec("rollback"); }
     }
-    expect(await prosrc()).toBe(K.a1);
+    expect(await prosrc()).toBe(POSE);
   });
 });

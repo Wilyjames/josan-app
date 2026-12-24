@@ -59,9 +59,13 @@ async function welt(jetzt, saat, n) {
 beforeAll(async () => { W = await weltAufbauen(); await W.exec(MIG); await W.exec(MIG) }, 600000)
 afterAll(async () => { if (W) await W.close() })
 
+// Les noms viennent depuis h97b d'une seule source (signalName.js) ; le script d'origine garde les anciens mots. Ces trois mots seuls changent, nommés ici ; tous les nombres restent comparés.
+const NAMEN_NEU = { 'TÜV wird fällig': 'TÜV läuft ab oder ist abgelaufen', 'Leistungsnachweis fehlt': 'LN fehlt', 'Beleg fehlt': 'Tankbeleg fehlt noch' }
+const mitNamen = (soll) => { let n = 0; const r = JSON.parse(J(soll), (_k, v) => (Object.hasOwn(NAMEN_NEU, v) ? (n++, NAMEN_NEU[v]) : v)); expect(n).toBeGreaterThan(0); return r }
+
 describe('Bauer kom · Z_kom', () => {
   it.each([['Dienstag, laufende Woche', Date.UTC(2026, 11, 22, 13, 3), 11, 400], ['Neujahrsnacht, KW 53', Date.UTC(2026, 11, 31, 23, 30), 77, 120], ['Sommerzeit, Sonntagabend', Date.UTC(2027, 5, 27, 22, 10), 4242, 60]])('① dieselben Werte wie das Ursprungsskript: %s', async (_n, jetzt, saat, n) => {
-    const soll = await welt(jetzt, saat, n), { b, z } = await bauen('chefin', jetzt)
+    const soll = mitNamen(await welt(jetzt, saat, n)), { b, z } = await bauen('chefin', jetzt)
     expect(b.grund).toBeUndefined(); const { dat, nichtGelesen, ...ist } = z
     expect(dat).toBeNull(); expect(nichtGelesen).toEqual({}); expect(ist).toEqual(soll); expect(Object.keys(ist)).toEqual(Object.keys(soll)); expect(ist.warn.n).toBeGreaterThan(50); expect(ist.meld.arten.length).toBe(5)
     console.log(`kom · ${_n} : ${b.ms} ms, ${Math.round(J(z).length / 1024)} KB`)

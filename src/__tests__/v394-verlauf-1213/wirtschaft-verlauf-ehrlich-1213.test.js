@@ -25,15 +25,16 @@ describe("V394 ③ · Wirtschaft · clé AUS = hier", () => {
 });
 
 describe("V394 ③ · Wirtschaft · clé AN", () => {
-  it("3 jours courus : pas de Prognose, ni de signal tiré d'elle ; la base est dite", () => {
-    an(); const a = A(lauf(3));
+  // 24.12.2026, ordre du Chef : plus de minimum (hier : quatorze jours). Sans aucun jour couru il n'y a pas de rythme, et c'est dit.
+  it("aucun jour couru : pas de Prognose, ni de signal tiré d'elle ; la base est dite", () => {
+    an(); const a = A(lauf(0));
     expect(a.prognose).toBe(null);
-    expect(a.prognoseVerlauf).toEqual({ tage: 3, mindest: 14, text: "Noch zu wenig Verlauf: 3 Tage gelaufen – Prognose ab 14 Tagen." });
+    expect(a.prognoseVerlauf).toEqual({ tage: 0, mindest: 1, text: "Noch zu wenig Verlauf: 0 Tage gelaufen – Prognose ab 1 Tag." });
     expect(a.status.gruende.join(" ")).not.toMatch(/Prognose/);
   });
-  it("20 jours courus : la ligne d'hier", () => {
-    aus(); const ref = JSON.stringify(lauf(20));
-    an(); expect(JSON.stringify(lauf(20))).toBe(ref);
+  for (const n of [1, 3, 20]) it(`${n} jour(s) couru(s) : la Prognose, comme clé AUS`, () => {
+    aus(); const ref = JSON.stringify(lauf(n));
+    an(); const r = lauf(n); expect(JSON.stringify(r)).toBe(ref); expect(A(r).prognose.art).toBe("geschaetzt");
   });
   it("aucun temps connu : rien de projeté, rien à dire (la ligne d'hier)", () => {
     aus(); const ref = JSON.stringify(A(lauf(3)) && pilotUebersicht({ zeilen: [zeile("BAU-B")] }));

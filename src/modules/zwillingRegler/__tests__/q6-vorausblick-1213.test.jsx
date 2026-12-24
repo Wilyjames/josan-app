@@ -54,6 +54,12 @@ describe("① AN : la prévision tirée des faits", () => {
     expect(x).not.toContain("regel_ohne_text_xyz");
     expect(x).not.toMatch(/<select|type="date"/);
   });
+  it("dit sur combien de semaines elle s'appuie, dès la première (24.12.2026) ; aucune semaine close : aucun chiffre", async () => {
+    const { verlaufText } = await import("../q6/FaktenVorausblick.jsx"), t = (n, stand = "gemessen") => verlaufText({ stand, verlauf_wochen: n });
+    expect([1, 2, 3, 4, 8].map((n) => t(n))).toEqual(["erwartet: wie letzte Woche, bisher gibt es nur eine", "erwartet: Schnitt aus 2 Wochen, mehr gibt es noch nicht",
+      "erwartet: Schnitt aus 3 Wochen, mehr gibt es noch nicht", "erwartet: Schnitt der letzten 4 Wochen", "erwartet: Schnitt der letzten 4 Wochen"]);
+    expect(t(0, "zu_wenig_verlauf")).toBe("noch keine abgeschlossene Woche"); expect(t(2, "zu_wenig_verlauf")).toBe("zu wenig Verlauf für eine Prognose");
+  });
   it("rien de lisible (refus, vide) : pas de carte", async () => {
     for (const v of [null, { regeln: [] }, undefined]) expect(await html({ [LS]: "an", [PREM]: "an", [Q6]: "an" }, v)).not.toContain("vorausblick-fakten");
   });

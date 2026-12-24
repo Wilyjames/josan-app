@@ -82,8 +82,49 @@ export function gewicht(sel) {
 }
 // le tiroir d'un sélecteur : une classe, un id, un attribut ou une balise dans son dernier maillon
 const hatFach = (sel) => { const z = zerlegen(maillons(sel).at(-1)); return !!z && z.some((x) => x.art === "klasse" || x.art === "id" || x.art === "attr" || (x.art === "tag" && x.name !== "*")); };
+// ---- 24.12.2026 (K11) : deux formes de plus, relevées avec le compteur de Chrome (« selector stats ») à l'ouverture de la Lage au téléphone ----
+//  Les 41 règles les plus chères jamais appliquées prenaient environ un quart du temps de style. Presque toutes : une liste que le navigateur ne peut
+//  pas écarter d'avance. Il garde les classes des ancêtres et saute en un pas `.a button` si aucun ancêtre n'est `.a` ; pas `:is(.a, .b) button`.
+/** Ajoute à un sélecteur de quoi monter de `von` à `auf` (jamais descendre : une priorité qui dépasse d'une balise passe d'abord par `:where()`, zéro). Les noms n'existent nulle part, `:not()` est donc toujours vrai. */
+const auffuellen = (a, von, auf) => { const d = [auf[0] - von[0], auf[1] - von[1], auf[2] - von[2]]; return d.some((x) => x < 0) ? (von[0] || von[1] || von[2] ? auffuellen(`:where(${a})`, [0, 0, 0], auf) : null) : a + ":not(#nie)".repeat(d[0]) + ":not(.nie)".repeat(d[1]) + ":not(nie)".repeat(d[2]); };
+/** `:has()` dans `:has()` est nul : `:is()` le pardonne, une liste simple perdrait toute la règle. */
+const hatInHat = (s) => { for (let i = 0; (i = s.indexOf(":has(", i)) >= 0; i += 5) { const x = innenVon(s.slice(i + 5)); if (x == null || x.includes(":has(")) return true; } return false; };
+/** Une règle entière dans une parenthèse, `:is(.a .b, .c .d):not(…)` → `.a .b:not(…), .c .d:not(…)`, chacune à la priorité de la plus forte. */
+function ganzeKlammer(s) {
+  if (!s.startsWith(":is(") || maillons(s).length !== 1) return null;
+  const z = zerlegen(s); if (!z || z[0].name !== "is" || z.slice(1).some((x) => x.art !== "pseudo" || x.name !== "not" || x.arg == null)) return null;
+  const args = teilen(z[0].arg, ",").map((a) => a.trim()); if (args.some((a) => !a || /^[>+~]/.test(a)) || !args.some((a) => maillons(a).length > 1)) return null;
+  const g = args.map(gewicht); if (g.some((x) => !x) || args.some(hatInHat)) return null;
+  const max = g.reduce((a, b) => (mehr(b, a) > 0 ? b : a)), hinten = z.slice(1).map((x) => x.text).join(""), aus = args.map((a, n) => auffuellen(a, g[n], max));
+  return aus.some((x) => !x) ? null : aus.map((x) => x + hinten);
+}
+const KLASSE = new RegExp(`^\\.${NAME}$`), NUR_TAG = new RegExp(`^(?:${NAME}|:where\\(${NAME}\\))`);
+export const MITTE_MAX = 60;
+/** Une liste de classes simples plus haut dans la règle, quand le dernier maillon n'est qu'une balise : `:is(.a, .b) button` → `.a button, .b button`. */
+function mitteEntfalten(s) {
+  const l = maillons(s); if (l.length < 2 || !NUR_TAG.test(l.at(-1))) return null;
+  const letzter = zerlegen(l.at(-1)); if (!letzter || letzter.some((x) => x.art === "klasse" || x.art === "id" || x.art === "attr")) return null;
+  let t = 0; for (let i = 0; i < s.length; i++) {
+    if (t === 0 && s.startsWith(":is(", i) && (i === 0 || COMB.includes(s[i - 1]))) {
+      const innen = innenVon(s.slice(i + 4)); if (innen == null) return null; const nach = s[i + 4 + innen.length + 1];
+      const args = teilen(innen, ",").map((a) => a.trim()); if (args.length < 2 || args.length > MITTE_MAX || !args.every((a) => KLASSE.test(a)) || !nach || !COMB.includes(nach)) return null;
+      const vorn = s.slice(0, i), hinten = s.slice(i + 4 + innen.length + 1); return args.map((a) => vorn + a + hinten);
+    }
+    if (s[i] === "(" || s[i] === "[") t++; else if (s[i] === ")" || s[i] === "]") t--;
+  }
+  return null;
+}
 /** Un sélecteur → la liste équivalente (lui-même s'il n'y a rien à sortir). */
 export function einSelektor(sel) {
+  const s = sel.trim(); if (/:is\(/.test(s) && !s.includes("&") && !s.includes("/*") && !s.includes("\\")) {
+    const g = ganzeKlammer(s); if (g) return g.flatMap((x) => einSelektor(x));
+    const m = mitteEntfalten(s); if (m) return m;
+    const e = endeEntfalten(s); if (e.length > 1) return e.flatMap((x) => mitteEntfalten(x) || [x]);   // une liste au milieu ET une à la fin : `:is(.a, .b) :is(p, li)`
+  }
+  return endeEntfalten(sel);
+}
+/** La forme de 23.12 : la liste du DERNIER maillon. */
+function endeEntfalten(sel) {
   const s = sel.trim(); if (!/:(?:is|where)\(/.test(s) || s.includes("&") || s.includes("/*")) return [sel];
   const letzter = teilen(s, COMB).at(-1), kopf = s.slice(0, s.length - letzter.length); if (!letzter) return [sel];
   const z = zerlegen(letzter); if (!z || z.some((x) => x.art === "klasse" || x.art === "id" || x.art === "attr" || x.art === "tag")) return [sel];   // déjà rangée, ou `*` écrit

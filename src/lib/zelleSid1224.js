@@ -13,9 +13,9 @@ const sidDer = (b, d) => clean(b && b.days && b.days[d] && b.days[d].sid);
 
 export function mitZelleSid(liste, week) {
   if (!folgtSchichtAn() || !week || !Array.isArray(liste)) return liste;
-  const blocks = week.blocks || [], wocheSids = new Set();
-  for (const b of blocks) for (let d = 0; d < 7; d++) { const s = sidDer(b, d); if (s) wocheSids.add(s); }
-  for (const e of liste) { const s = sidDer(blocks[e.block], e.tag); if (s) { e.zelleSid = s; e.wocheSids = wocheSids; } }
+  const blocks = week.blocks || [], wocheSids = new Set(), mehrfach = new Set();   // un sid écrit sur deux cellules : un seul décompte, la place tranche comme aujourd'hui
+  for (const b of blocks) for (let d = 0; d < 7; d++) { const s = sidDer(b, d); if (s) (wocheSids.has(s) ? mehrfach : wocheSids).add(s); }
+  for (const e of liste) { const s = sidDer(blocks[e.block], e.tag); if (s && !mehrfach.has(s)) { e.zelleSid = s; e.wocheSids = wocheSids; } }
   return liste;
 }
 
@@ -25,6 +25,6 @@ export function ortNachSid(z, wochen) {
   const o = z && z.ort, s = clean(z && z.sid);
   if (!o || !s || !folgtSchichtAn()) return z;
   const w = (wochen || []).find((x) => x && x.tag === o.weekTag);
-  const bi = w ? (w.blocks || []).findIndex((b) => sidDer(b, o.d) === s) : -1;
+  const stellen = w ? (w.blocks || []).map((b, i) => (sidDer(b, o.d) === s ? i : -1)).filter((i) => i >= 0) : [], bi = stellen.length === 1 ? stellen[0] : -1;
   return bi < 0 || bi === o.bi ? z : { ...z, ort: { ...o, bi } };
 }
