@@ -85,3 +85,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006500 | realtime_politik_einmal_1224 (règles du direct : le compte demandé une fois par lecture, mêmes droits) | SRV2 |
 
 **Prochain libre : 20261224006600**
+
+| 20261224006600 | kv_zeilen_neu_lesen_1224 (lecture par lignes : ne renvoie pas une valeur que l'app a déjà) | Z1 |
+
+**Prochain libre : 20261224006700**
