@@ -42,7 +42,7 @@ import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import InfoLage from "./InfoLage.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { baustelleLage } from "../baustelleLage.js"; import { periodenKey, periodenTitel } from "../logic.js"; import { heuteIso } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import Ohne from "./Ohne.jsx"; import { gegenSicht, ergebnisFuerUrteil, lohnAblageHinweis } from "../wirtschaftGleich1224.js"; import { berlinZeit } from "../../../lib/dates.js";
+import Ohne from "./Ohne.jsx"; import { gegenSicht, ergebnisFuerUrteil, lohnAblageHinweis, lohnLuecke } from "../wirtschaftGleich1224.js"; import { berlinZeit } from "../../../lib/dates.js";
 import { befundRepository } from "../befunde.js";
 import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -189,8 +189,8 @@ function WirtschaftInhalt({ ctx }) {
   const unbestaetigt = useMemo(() => (zeile ? einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker }).unbestaetigt[clean(zeile.baustelle).toLowerCase()] || 0 : 0),
     [zeile, geld, ctx.periode, ctx.anker]);
   const voll = useMemo(
-    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }) : [] }),
-    [zeile, stufen, vergleich, unbestaetigt]);
+    () => vollstaendigkeit({ luecken: zeile ? [...lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }), ...lohnLuecke(zeile, rentab)] : [] }),   // D2 : ohne Lohn ist das Bild nicht 100 %
+    [zeile, stufen, vergleich, unbestaetigt, rentab]);
   const urteil = useMemo(
     () => defizitUrteil({ ergebnis: ergebnisFuerUrteil(zeile, rentab), vollstaendig: voll }),
     [zeile, voll, rentab]);

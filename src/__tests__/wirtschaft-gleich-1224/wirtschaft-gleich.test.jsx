@@ -3,9 +3,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LohnAusAblage } from "../../modules/statistik/components/FinanzHinweise.jsx";
-import { verwaltungsPauschale, prognoseRechnen, projektZeitraeume, pilotUebersicht, doppelVerdacht, defizitUrteil } from "../../modules/statistik/wirtschaft.js";
+import { verwaltungsPauschale, prognoseRechnen, projektZeitraeume, pilotUebersicht, doppelVerdacht, defizitUrteil, vollstaendigkeit } from "../../modules/statistik/wirtschaft.js";
 import { wirtschaftLage } from "../../modules/statistik/wirtschaftLage.js";
-import { gegenSicht, ergebnisFuerUrteil, anschlussRentab, zeileWieRentab, pauschalZusatz, lohnAblageHinweis } from "../../modules/statistik/wirtschaftGleich1224.js";
+import { gegenSicht, ergebnisFuerUrteil, anschlussRentab, zeileWieRentab, pauschalZusatz, lohnAblageHinweis, lohnLuecke } from "../../modules/statistik/wirtschaftGleich1224.js";
 
 const lies = (p) => fs.readFileSync(new URL("../../" + p, import.meta.url), "utf8");
 const Z = [{ baustelle: "Nord", erloes: 5000, kosten: 3000, gewinn: 2000, marge: 40, anzahl: 30 },
@@ -196,5 +196,24 @@ describe("D3 · « Mitarbeiter ohne Lohnsatz » : ein Profil ohne Lohnsätze bek
     expect(renderToStaticMarkup(<LohnAusAblage an lohn={1} />)).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
     expect(lohnAblageHinweis({ ausAgregat: true })).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
     expect(lies("modules/statistik/components/StatistikBereich.jsx")).toContain('{". "}{tt(OHNE_SATZ_UNBEKANNT)}');
+  });
+});
+
+describe("D2 am Schirm gesehen (Bank, 24.12.) : zwei Fehler der ersten Fassung", () => {
+  const zeile = { baustelle: "Nord", erloes: 1, kosten: 21.07, gewinn: -20.07, marge: -2007, ohne: ["lohn"] };
+  const rentab = { lohnDatenFehlen: true, ausAgregat: false };
+  it("« ohne Lohn » steht nicht zweimal : die Zeile sagt es schon selbst", () => {
+    const g = gegenSicht(zeile, rentab);
+    expect(g.kosten).toBe("21,07 €");
+    expect(g.ergebnis).toBe("-20,07 €");
+    expect(g.hinweis).toMatch(/Ohne Lohnkosten/);
+    expect(gegenSicht({ ...zeile, ohne: undefined }, rentab).kosten).toBe("21,07 € (ohne Lohn)");
+  });
+  it("ohne Lohn ist das Datenbild nicht 100 % und ein Defizit nicht « bestätigt »", () => {
+    const v = vollstaendigkeit({ luecken: lohnLuecke(zeile, rentab) });
+    expect(v.prozent).toBeLessThan(100);
+    expect(v.darfDefizitHeissen).toBe(false);
+    expect(lohnLuecke(zeile, { lohnDatenFehlen: false })).toEqual([]);
+    expect(lies("modules/statistik/components/Wirtschaft.jsx")).toContain("...lohnLuecke(zeile, rentab)");
   });
 });
