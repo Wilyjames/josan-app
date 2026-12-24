@@ -1,0 +1,12 @@
+const rec = async () => { const r = (await db0.query("select value from public.app_state where key='state:dokumente'")).rows[0].value; return (typeof r === "string" ? JSON.parse(r) : r).find((x) => x.id === D0); };
+{ const r = (await db0.query("select value from public.app_state where key='state:dokumente'")).rows[0].value; const D = typeof r === "string" ? JSON.parse(r) : r; const mv = plus(MONTAG, -7), t = mv.replace(/-/g, ""); for (const d of D) if (d.id === D0) { d.sids = [`pa-${t}-B0`, `pa-${t}-B1`]; d.zeitraum = { von: mv, bis: plus(mv, 6) }; }
+  await db0.query("update public.app_state set value=$1, version=version+1 where key='state:dokumente'", [JSON.stringify(D)]); }
+const zeig = async (n) => { const d = await rec(); log(n, "sids", d.sids.length, d.sids.filter((x) => /-G/.test(x)).length, "Nächte · Blätter", Object.keys(d.tabellen).filter((x) => /^blatt/.test(x)).length, "· Zeilen", Object.entries(d.tabellen).filter(([k]) => /^blatt/.test(k)).flatMap(([, v]) => v).filter((r) => r.name).length, "· 20:00", JSON.stringify(d.tabellen).split('"von":"20:00"').length - 1); };
+await amt(); await s.geh("/ln"); await warte(1200); await zone("Woche"); await warte(); await seg("lnw");
+const K = `[data-dokument="${D0}"]`, N = K + ' [data-anker="ln-plan-zeile-nehmen"]'; await da(N); await zeig("vorher"); log("Karte", (await sicht(K).first().innerText()).replace(/\s+/g, " ").slice(0, 1200)); await sicht(K + ' [data-anker="ln-plan-geaendert"]').first().scrollIntoViewIfNeeded(); await bild("sechs");
+const nachtKnopf = () => sicht(K + ' [data-anker="ln-plan-neu"]').filter({ hasText: "20:00–06:00" }).first().locator("button");
+log("Nächte angeboten", await sicht(K + ' [data-anker="ln-plan-neu"]').filter({ hasText: "20:00–06:00" }).count());
+let n = 0; while (await nachtKnopf().count() && n < 9) { if (!(await klick("Zeile " + ++n, nachtKnopf()))) break; await warte(900); }
+await zeig("nach " + n + " Klicks"); await bild("genommen");
+if (process.env.ZURUECK) { for (let k = 0; k < 6; k++) { await klick("zurück", K + ' [data-anker="ln-plan-zurueck"]'); await warte(900); } await zeig("zurück"); }
+await ende();

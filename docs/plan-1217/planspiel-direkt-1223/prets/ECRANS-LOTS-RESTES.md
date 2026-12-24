@@ -59,3 +59,23 @@ Avant : a638160e5ba avec CLES-AVANT-1222-CORRIGE. Maintenant : h176 plus nos tro
 | « LN anfordern » devenu « Erneut erinnern » ; une carte déjà vérifiée passée sous « Erledigt » | état juste | rien |
 | LNW-Vorbereitung : puces « Alle, Sakra, Funktionscode » absentes | dans l'essai, les seuls LN incomplets sont ceux des projets, maintenant dans leur carte | rien |
 Aucun bouton hors de l'écran, aucune page trop large.
+
+## Kaiserlei : six nuits (20:00 à 06:00) au Wochenplan, pas au LN (24.12.)
+Images : `bilder-LOTS-RESTES/kaiserlei-sechs-naechte-1440.jpg` et `-390.jpg` (noms inventés).
+Rejoué dans l'application, à 1440 et à 390 : 6 clics, 6 nuits au LN avec leur Schicht, une feuille de plus, « Rückgängig » rend le LN d'avant.
+
+### Les gestes
+1. Menu « Leistungsnachweise », puis « Woche », puis « LNW-Vorbereitung ».
+2. En haut, « Vorbereitete Leistungsnachweise der Projekte », carte « Kaiserlei ».
+3. Sous « Plan seither geändert », chaque ligne « neu im Wochenplan: 20:00–06:00 » : bouton « Zeile aufnehmen ». Une fois par personne, 6 clics.
+4. Une erreur ? « Rückgängig » sur la même ligne.
+5. À faire avant la signature et avant « Zur Unterschrift senden » : après, les boutons n'existent plus.
+
+La ligne peut dire autre chose, selon ce que le LN porte déjà. Le nombre de clics reste le même, un par ligne :
+| La ligne dit | Bouton | Lot nécessaire |
+|---|---|---|
+| « neu im Wochenplan: 20:00–06:00 » | Zeile aufnehmen | b553a9053b0 |
+| « hier 22:00–06:00 · im Wochenplan 20:00–06:00 » | Übernehmen | a292993343e, sinon la Schicht reste « Fehlend » |
+| « 20:00–06:00 · im Wochenplan jetzt in einer anderen Schicht » | Übernehmen | a292993343e |
+
+Laquelle : lignes 401 à 405 de `LN-OFFENBACH-lecture.sql`, essayée sur le banc dans les trois cas.
