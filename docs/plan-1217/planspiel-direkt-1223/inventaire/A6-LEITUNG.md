@@ -153,4 +153,5 @@ FAIT aussi : tableaux de Lohn (automatisch), Dokumente et Stundenlöhne en carte
 FAIT aussi : migration 20261223550001 (pas posée) ; Freigabe fermée quand une lecture tombe ; Schaden, Lohnabzug, Tankbeleg et Leistungsnachweis cliqués, justes.
 FAIT aussi : `lohn:vertrag_ab_datum_1223` et `lohn:vorschuss_neue_faelligkeit_1223` rejouées sur 300 mois chacune, justes ; congés lus au contrat de l'an prochain, corrigé sous `urlaub:vertrag_am_1224` éteinte ; montant changé pendant « Lohn freigeben? » dit avant le Ja.
 FAIT aussi (`prets/A6-RELECTURE-Z4-1224.md`) : Z4 relu, faux seul, corrigé ; motif sous 8 heures dans Zeiterfassung ; tête d'A5 bonne ; congés justes côté bureau.
-RESTE : réponse de MA-RECETTE sur « Mein Urlaub » ; `b38eddb6cbc` à ajouter aux deux branches réunies.
+FAIT aussi : 300 mois sur la tête commune, 0 centime d'écart ; « Jahreswechsel buchen » juste avec `urlaub:vertrag_am_1224`.
+RESTE : réunir 6cbbf414bcf ; cliquer le règlement en groupe à l'écran ; un vrai téléphone.
