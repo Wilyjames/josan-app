@@ -27,7 +27,7 @@ async function aufgabeLesen(o) {
   const l = alle.filter((k) => k.kann); if (!l.length) return { halt: alle.length ? `Offen ist noch: ${alle.slice(0, 4).map((k) => k.titel).join(", ")}. Das ist erst fertig, wenn es gesendet ist. Sag mir einfach, was du senden willst.` : "Bei dir ist gerade nichts offen.", fertig: !alle.length };
   const nurListe = /\bcheckliste\b/iu.test(o.satz) ? l.filter((k) => k.punkte.length) : l, basis = nurListe.length ? nurListe : l, t = genannt(kahl(o.satz), basis, (k) => `${k.titel} ${k.text}`), nimm = t.length ? t : basis; const nenn = (k) => [k.titel, k.text].filter(Boolean).join(": ");
   if (nimm.length > 1) return { halt: "Welche meinst du? Nenn bitte ein Wort daraus dazu.", zeilen: nimm.slice(0, 6).map((k) => ["Offen", kurz(nenn(k), 100)]) }; const k = nimm[0];
-  return { zeilen: [["Für dich", kurz(nenn(k), 200)], ["Von", k.von], ...k.punkte.map((p, i) => [`Punkt ${i + 1}`, p])], offen: [k.punkte.length ? "Mit deinem Ja sind alle Punkte erledigt. Fehlt noch einer, sag Nein und hak ihn unter Heute ab." : "Das Büro sieht sofort, dass es erledigt ist. Das lässt sich nicht zurückholen."],
+  return { zeilen: [["Für dich", kurz(nenn(k), 200)], ["Von", txt(k.von).replace(/^Von\s+/u, "")], ...k.punkte.map((p, i) => [`Punkt ${i + 1}`, p])], offen: [k.punkte.length ? "Mit deinem Ja sind alle Punkte erledigt. Fehlt noch einer, sag Nein und hak ihn unter Heute ab." : "Das Büro sieht sofort, dass es erledigt ist. Das lässt sich nicht zurückholen."],
     schritt: { porte: MA9_TUER.ERLEDIGT, args: { id: k.id, antwort: k.punkte.length ? { punkte: k.punkte.map((_, i) => i) } : k.antwort }, text: k.punkte.length ? "Alle Punkte als erledigt melden" : "Als erledigt melden" } };
 }
 

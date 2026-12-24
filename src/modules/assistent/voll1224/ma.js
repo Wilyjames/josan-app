@@ -10,7 +10,7 @@
 import { euro } from "../../../lib/format.js"; import { weekEinsaetze } from "../../../lib/woche.js"; import { netMinutes } from "../../../lib/lohn.js";
 import { dayDate, isoDay, anzeigeTag, berlinTag, monthKey, berlinTagPlus } from "../../../lib/dates.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
-import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag, krankSeit, krankBis } from "./ma6.js"; import { kurzdeutsch, tageGerade, gesprochenGerade, laengerMinuten, alsMeldung } from "./ma7.js"; import { anUnbekannt } from "./ma8.js"; import { MA9_GESTEN, MA9_LESEN } from "./ma9.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
+import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag, krankSeit, krankBis } from "./ma6.js"; import { kurzdeutsch, tageGerade, gesprochenGerade, laengerMinuten, alsMeldung, maAussage } from "./ma7.js"; import { anUnbekannt } from "./ma8.js"; import { MA9_GESTEN, MA9_LESEN } from "./ma9.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
 const NUR_LESEN = "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.";
@@ -142,7 +142,7 @@ const geste = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_
 export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
 /** Une phrase courte ou en dialecte → la phrase entière, montrée comme elle a été dite (unterwegs.js) ; sinon null. */
 export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGerade(satz)), s = kurzdeutsch(s0) || (geste(s0, M) ? null : anUnbekannt(s0)); return s && klein(s) !== klein(satz) ? s : null; };
-vorrangSetzen(maVorrang, maKurz, alsMeldung);
+vorrangSetzen(maVorrang, maKurz, alsMeldung, maAussage);
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
 export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
   const satz = lesbar(roh), g = geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
