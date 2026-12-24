@@ -138,7 +138,7 @@ describe("C18 / C20–C22 : écrans", () => {
     expect(s).toContain("const r = await setzen({ [LN_BUCHSTABE_FELD]: b || null });");
   });
   it("C22 : une photo illisible le dit (AN)", () => {
-    expect(SRC("src/modules/projekte/components/KontrolleErfassung.jsx")).toContain('kaputt && lnAuditFixAn() ? ` — ${tt("nicht ladbar")}` : ""');
+    expect(SRC("src/modules/projekte/components/KontrolleErfassung.jsx")).toContain('tt(kaputt ? "Foto ist nicht ladbar" : "Foto wird geladen …")');
   });
 });
 

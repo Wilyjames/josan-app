@@ -5,7 +5,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { berlinTagPlus, heuteIso } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NK_ERGEBNIS_WORT, nkErgebnis } from "../../../lib/audit/nichtkonformitaeten.js";
@@ -48,6 +48,21 @@ export function ErgebnisPanel({ n, massnahmeId, busy, onAbbrechen, onPorte, Rahm
         <input className="nk-inp" type="text" value={nachweis} placeholder={tt("z. B. Kontrolle, Foto oder Protokoll")}
           onChange={(e) => setNachweis(e.target.value)} />
       </Feld>
+    </Rahmen>
+  );
+}
+
+/** Eine offene Maßnahme bekommt mehr Zeit ; vorgeschlagen sind 7 Tage. */
+export function FristPanel({ n, massnahmeId, busy, onAbbrechen, onPorte, Rahmen, Feld }) {
+  const m = ((n && n.massnahmen) || []).find((x) => x && x.id === massnahmeId) || {}, heute = heuteIso(), alt = String(m.frist || "");
+  const [tag, setTag] = useState(() => berlinTagPlus(alt > heute ? alt : heute, 7)), [grund, setGrund] = useState("");
+  if (!Rahmen || !Feld) return null;
+  return (
+    <Rahmen anker="nk.panel.frist" titel="Frist ändern" senden="Frist speichern" busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!tag && tag >= heute && tag !== alt}
+      grund="Bitte einen neuen Tag ab heute wählen." onSenden={() => onPorte("fristSetzen", { id: n.id, massnahmeId, frist: tag, grund })}>
+      <p className="nk-panel-hinweis">{m.text}</p>
+      <Feld label="Neue Frist" anker="nk.panel.frist-tag"><DatumFeld className="nk-inp" value={tag} onChange={(e) => setTag(e.target.value)} /></Feld>
+      <Feld label="Grund" anker="nk.panel.frist-grund"><input className="nk-inp" type="text" value={grund} placeholder={tt("freiwillig")} onChange={(e) => setGrund(e.target.value)} /></Feld>
     </Rahmen>
   );
 }
