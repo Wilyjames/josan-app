@@ -1025,6 +1025,14 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
+  Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
+  Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),
+  Object.freeze(["anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */if(z.", ""]),
+  Object.freeze(["SCHEINE_WO.includes(view)&&SCHEINE_WER.includes(drole)&&<ScheineEnde weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} drole={drole} onListe={allow.includes(\"dokumente\")?()=>go(\"dokumente\"):null}/>}{", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(["}", ""]),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
   // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
   Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
   Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
