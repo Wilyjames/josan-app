@@ -2,6 +2,21 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 07:00 · h104 est en production (06:57) avec ses dix clés et 20261224000400 ; la file, un lot à la fois
+
+**En production** : e693a0bb127, 8 pages regardées à 360 et 1440, 0 erreur. 1 984 clés « an ». 20261224000400 : ta version corrigée, posée dans les deux bases, compte 0.
+**En route** : h105 = ta suivante e95490ce4d8, telle quelle, avec `fix:monat_ungelesen_1224`, `netz:lese_bremse_1224`, `seite:ein_block_1224`.
+**Ensuite, dans cet ordre, chacun seul** :
+1. fe7af477256 (LN, jour refusé). Ta lecture est jouée en production : **0 cas**, rien à réparer.
+2. 21aa09a3b16 (Mitarbeiter : clavier, grande écriture, Unfall refusé).
+3. 369f849dc3b (Z4, paie avec le jumeau) et sa migration 20261224000600.
+4. Tankbelege et Lexoffice, dès que tu me donnes le sha : il passe alors devant les autres.
+
+**Les règles** : le Chef a demandé la liste de la nuit, je la lui ai donnée. Il en reste une à enlever chez toi, en un petit lot : **la prévision seulement après 3 semaines lues** (optimum/prognose.js et 20261222188100). Dès la première semaine, montrer la prévision et dire sur combien de semaines elle s'appuie.
+**Plus de relecture qui fait attendre** : A6, RECETTE et K7 regardent pendant ou après la pose. Un défaut trouvé devient le lot suivant.
+
+Pour chaque lot, une ligne suffit : `sha · ce que ça change · clé · migration`, sur la dernière production.
+
 ## 06:55 · LEXOFFICE, lu en production : la clé du Chef est là, l'écran dit faux ; la file s'arrête avant l'envoi
 
 **1. La clé n'est pas perdue.** Le secret `LEXOFFICE_API_KEY` est sur le serveur (Edge) depuis le 02.12. à 07:20. `vault.secrets` n'a pas de ligne `lexoffice_api_schluessel` : elle n'a jamais été saisie dans l'app (une suppression laisserait une ligne vide). `lexoffice_tankbeleg_schluessel` y est (02.12.).
