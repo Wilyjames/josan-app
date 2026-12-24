@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
@@ -226,11 +227,7 @@ export function mitwachsen(ende, dauer = 4000) {
   const karte = ende && ende.previousElementSibling;
   if (!karte || typeof ResizeObserver !== "function" || typeof ende.scrollIntoView !== "function") return () => {};
   const HAND = ["wheel", "touchstart", "pointerdown", "keydown"];
-  const zeig = () => {
-    const frei = window.innerHeight - 9 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - 80;
-    const offen = karte.querySelector("[data-anker='assistent.befehl'], [data-anker='assistent.praezisierung']");
-    if (offen || karte.offsetHeight <= frei) ende.scrollIntoView({ block: "nearest", behavior: "instant" });   // eine lange Antwort bleibt an ihrem Anfang stehen: den setzt useFragen.zeigen
-  };
+  const zeig = () => endeInsBild(karte, ende);   // eine lange Antwort bleibt an ihrem Anfang stehen
   const ro = new ResizeObserver(zeig); let uhr = 0;
   const aus = () => { ro.disconnect(); clearTimeout(uhr); HAND.forEach((h) => window.removeEventListener(h, aus, true)); };
   HAND.forEach((h) => window.addEventListener(h, aus, { capture: true, passive: true }));

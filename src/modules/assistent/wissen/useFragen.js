@@ -7,7 +7,7 @@
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
-import { fragenVorrat } from "./fragenLaden.js";
+import { fragenVorrat } from "./fragenLaden.js"; import { insBild } from "../insBild.js";
 
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
 const RUNDEN = 3;
@@ -15,7 +15,7 @@ const RUNDEN = 3;
 /** La question et le début de sa réponse en haut du fil (une réponse longue commençait hors de l'écran). L'écran de l'Assistent et le téléphone du Mitarbeiter ; seulement la dernière. */
 function zeigen() {
   if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
-  requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel"), e = l[l.length - 1]; if (e && e.scrollIntoView) e.scrollIntoView({ block: "start", behavior: "instant" }); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel"), e = l[l.length - 1]; insBild(e); }));
 }
 
 export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
