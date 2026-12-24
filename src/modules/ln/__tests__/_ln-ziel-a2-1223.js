@@ -2,7 +2,7 @@
 //  au caractère près, [aujourd'hui, avant] : la Baustelle visée sous les yeux, et « lu » seulement après l'ouverture réussie.
 //  Même règle que _ln-gros3-1208.js : la couche la plus récente se défait en premier ; toutes les paires, une fois chacune, sinon cela lève.
 export const PAARE_VUE = Object.freeze([
- ["ort { boxKarte } from \"./BoxKarte.jsx\"; import { boxAbgelehnt, boxDateien, boxDateiZuerstAn } from \"../boxDateien.js\";   /* M9 (03.12) LN-STRUKTUR A : les deux",
+ ["ort { boxKarte } from \"./BoxKarte.jsx\"; import { boxAbgelehnt, boxBleibtAbgelehnt, boxDateien, boxDateiZuerstAn } from \"../boxDateien.js\";   /* M9 (03.12) LN-STRUKTUR A : les deux",
   "ort { boxKarte } from \"./BoxKarte.jsx\";   /* M9 (03.12) LN-STRUKTUR A : les deux"],
  ["lnZielReiter } from \"../lnBereiche.js\"; import { lnZielElement, zielZeigen } from \"../zielZeigen.js\";   /* REV-LN 1111 · P032-1, P032-3 */ imp",
   "lnZielReiter } from \"../lnBereiche.js\";   /* REV-LN 1111 · P032-1, P032-3 */ imp"],
@@ -32,7 +32,7 @@ export const PAARE_VUE = Object.freeze([
   "    //  decision — le hook le dit a l ecran, la garde ne se referme pas."],
  ["    bump((x) => x + 1);",
   "    await ansicht.oeffnen(datei.fileId, datei.fname || tt(\"Leistungsnachweis\"));"],
- ["ungeleseneDateien(e, geoeffnet.current); const dateiZuerst = !boxDateiZuerstAn() ? null : (box) => { const offen = boxDateien(box, lnState, geoeffnet.current), lesen = (fileId, fname) => oeffnen(null, { fileId, fname }), d = offen.find((x) => !unlesbar.current.has(x.fileId)) || offen[0]; return { offen, zu: boxAbgelehnt(box, lnState), alle: boxDateien(box, lnState).length, lesen, weiter: () => lesen(d.fileId, d.fname), kaputt: offen.length > 0 && offen.every((x) => unlesbar.current.has(x.fileId)) }; };   // A2 23.12, lot 27",
+ ["ungeleseneDateien(e, geoeffnet.current); const dateiZuerst = !boxDateiZuerstAn() ? null : (box) => { const offen = boxDateien(box, lnState, geoeffnet.current), lesen = (fileId, fname) => oeffnen(null, { fileId, fname }), d = offen.find((x) => !unlesbar.current.has(x.fileId)) || offen[0]; return { offen, zu: boxAbgelehnt(box, lnState), bleibt: boxBleibtAbgelehnt(box, lnState), alle: boxDateien(box, lnState).length, lesen, weiter: () => lesen(d.fileId, d.fname), kaputt: offen.length > 0 && offen.every((x) => unlesbar.current.has(x.fileId)) }; };   // A2 23.12, lot 27",
   "ungeleseneDateien(e, geoeffnet.current);"],
  ["scheidungGesperrt(e, geoeffnet.current); const nichtLesbar = (e) => { const u = ungelesen(e); return u.length > 0 && u.every((d) => unlesbar.current.has(d.fileId)); };",
   "scheidungGesperrt(e, geoeffnet.current);"],

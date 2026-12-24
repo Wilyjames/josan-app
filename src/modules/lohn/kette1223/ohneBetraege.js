@@ -22,7 +22,7 @@ export function ohneBetraege(D) {
   return {
     darf: true, jePerson: false, monat: D.monat, planFehlt: D.planFehlt, planFrueher: D.planFrueher, sperren: D.sperren, ungeprueft: D.ungeprueft,
     sd: { mitarbeiter: (sd.mitarbeiter || []).map(person), ...(sd.austritte ? { austritte: Object.fromEntries(Object.entries(sd.austritte).map(([k, m]) => [k, person(m)])) } : {}) },
-    res: rows ? { rows: rows.map(nur(["maId", "name", "ohneSatz"])) } : null, freigaben: D.freigaben ? frei : null, abschluss: S,
+    res: rows ? { rows: rows.map((A) => ({ ...nur(["maId", "name", "ohneSatz"])(A), ...(A.auszahlung != null && +A.auszahlung <= 0 ? { nichts: true } : {}) })) } : null, ...(D.auszahlungen !== undefined ? { auszahlungen: alle(D.auszahlungen, ["monat", "person", "bezahltAm", "von", "zurueck"]) } : {}), freigaben: D.freigaben ? frei : null, abschluss: S,
     // « noch offen : ja » suffit à compter ; combien reste dedans
     zeilen: Array.isArray(D.zeilen) ? D.zeilen.map((z) => ({ ...nur(["maId", "name"])(z), vorschussOffen: +z.vorschussOffen > 0 })) : null,
     anomalien: alle(D.anomalien, ["maId", "name", "typ", "schwere", "ziel"]), blocker: D.blocker ? nur(["gesamt", "ohneSatz", "anomalienHoch", "namen"])(D.blocker) : null,
