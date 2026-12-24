@@ -7,7 +7,7 @@
 //  Le calcul est celui de l'écran (leitstandRechnen) ; ce qui demande une autre source (Soll, Engpass, Verlust à juger) attend.
 //  AUS : `zuerstFuer` rend null, laden.js lit comme hier.
 // ============================================================
-import { useEffect, useState } from "react"; import { flushSync } from "react-dom";
+import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import "./vorab1224.js";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { weltAbwarten, wochenGefallen } from "../../../lib/lesungVollstaendig1222.js";
 

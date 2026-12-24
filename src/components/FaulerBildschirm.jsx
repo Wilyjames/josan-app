@@ -183,7 +183,7 @@ class Grenze extends React.Component {
 //  le rechargement à chaud — react-refresh/only-export-components.)
 
 /** Un écran chargé à la demande, protégé. */
-export function faul(lade, { still = false, schmal = false, frueh = false } = {}) {   // S5 24.12 : `schmal` — une bande au-dessus d'un écran garde SA hauteur pendant l'attente (le gabarit entier poussait l'écran déjà prêt hors de la vue) ; `frueh` — son fichier part avec celui de l'app   // audit2 F2 : `still` — même filet (Grenze, rechargement du chunk), sans gabarit d'attente (pièce d'un écran déjà posé, fenêtre en portail)
+export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` — même filet (Grenze, rechargement du chunk), sans gabarit d'attente (pièce d'un écran déjà posé, fenêtre en portail)
   // EXT-08b (28.10.2026) : `F.vorladen()` charge le module SANS le poser. Une
   // instance montée ensuite le rend tout de suite, sans Suspense — c'est ce
   // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
@@ -196,7 +196,7 @@ export function faul(lade, { still = false, schmal = false, frueh = false } = {}
     const [direkt, setDirekt] = React.useState(() => fertig); const [gezeigt] = React.useState(() => { const g = { current: false }; if (!fertig) F.vorladen().then(() => { if (!g.current && fertig) setDirekt(() => fertig); }, () => { /* l'échec passe par React.lazy et la Grenze */ }); return g; });   // PR-gf-l-02 : fichier arrivé, gabarit encore là → l'écran se pose par un état ordinaire, sans les 300 ms que React impose à un Suspense déjà retombé ; contenu déjà posé (`Gezeigt`) : on n'y touche pas, pas de remontage. useState seul : des bancs appellent F hors rendu
     return (
     <Grenze>{direkt ? React.createElement(direkt, props) : (
-      <React.Suspense fallback={still ? null : schmal ? <div className="skel-schmal no-print" aria-busy="true" /> : <LadeWache kompakt>
+      <React.Suspense fallback={still ? null : <LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
@@ -210,7 +210,6 @@ export function faul(lade, { still = false, schmal = false, frueh = false } = {}
   };
   F.vorladen = () => nachladen().then(modulGeliefert)
     .then((m) => { fertig = m.default; return m; });
-  if (frueh && typeof document !== "undefined") F.vorladen().catch(() => { /* monté, il redemande et la Grenze parle */ });
   return F;
 }
 

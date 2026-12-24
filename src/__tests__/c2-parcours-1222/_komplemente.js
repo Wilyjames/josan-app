@@ -420,7 +420,7 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
   // S5 (24.12) : la bande du haut garde sa hauteur pendant qu'elle se charge, et son fichier part tôt
-  Object.freeze(["ZentraleBand.jsx\"),{schmal:true,frueh:true});", "ZentraleBand.jsx\"));"]),
+  Object.freeze(["import ZentraleBand from \"../modules/gemeinsam/zentraleBandTor.jsx\";", "const ZentraleBand=faul(()=>import(\"../modules/gemeinsam/ZentraleBand.jsx\"));"]),
   // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
   Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
   Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),

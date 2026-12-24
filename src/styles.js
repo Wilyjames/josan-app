@@ -7334,7 +7334,6 @@ input[type=month].inp{width:calc(15ch + 44px)}
      maison reste, sous le squelette. */
 .skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)} .content>.skel-lade,.content>*>.skel-lade:only-child{margin-bottom:100vh;margin-bottom:100svh} /* 23.12 CSS-SOCLE : tant que l ecran se charge, il garde la hauteur d une page ; la bande Zwilling de fin de page ne monte plus en haut pour etre repoussee ensuite */
 .skel-lade .fns{margin-top:var(--sp-2);line-height:1.55;display:block}
-.skel-schmal{min-height:3.75rem}
 
 /* — 15 · LA MARQUE DE RECTIFICATION : un compte se lit a chasse fixe, et
      des capitales serrees se collent. */
