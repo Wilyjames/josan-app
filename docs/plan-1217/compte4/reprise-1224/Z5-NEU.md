@@ -7,11 +7,12 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 | 12:03 | 65a26882fb1 | ln, lohn (début) | 3505 | 0 |
 | 12:08 | 65a26882fb1 | lohn (fin), zeitbefund, einsatzsteuerung (début) | 3597 | 4, lot h125 |
 | 12:13 | 85b7a206b38 | zeitbefund, einsatzsteuerung, ln (presque tout) | 3522 | 2, les mêmes de h125 |
-| 12:18 | 85b7a206b38 | ln (fin), zwillingRegler, koordination (début) | 3478 | 0 (2 rouges aussi sur h176) |
-| 12:21 | 85b7a206b38 | koordination, material | 3310 | 0 |
-| 12:25 | 85b7a206b38 | projekte, kraftstoff, zeitMeldung, projektierung, maHeute (début) | 4338 | 4, lot h125 (essais) |
+| 12:18 | 85b7a206b38 | ln (fin), zwillingRegler, koordination | 3478 | 0 (2 rouges aussi sur h176) |
+| 12:21 | 85b7a206b38 | material, projekte, kraftstoff (début) | 3310 | 0 |
+| 12:25 | 85b7a206b38 | kraftstoff (fin), zeitMeldung, projektierung, maHeute, ma-design (début) | 4338 | 4, lot h125 (essais) |
+| 12:38 | 85b7a206b38 | ma-design, maDesign2, statistik, v2 (début) | 4451 | 2, lot h125 (essais) ; 2 gardes d'App.jsx rouges aussi sur h176 |
 
-- **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 5944d730f16 (`c4/zug-h125-1224`), cinq fichiers d'essais. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
+- **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 471011292e7 (`c4/zug-h125-1224`), cinq fichiers d'essais et le jeu d'essai heuteSeed.js. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
 - Avant une série : rapporter les branches que des essais lisent (`coord/train-ecrans-5` et autres), sinon faux rouges.
 - `c4/z5-probe-1224` : ma réunion d'essai, à ne pas poser.
 - `band-handeln-1213` (rouge déjà sur h176) : réparé, aa190b92944, `c4/z5-essais-1224`. `modul-verhalten-f5b-app-1213` : empreinte d'App.jsx, une seule fois sur la dernière tête.
