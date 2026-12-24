@@ -71,7 +71,7 @@ export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folge
  * @returns {{ je: { [ding.id]: { wege: [{ kennung, namen, folgen, rest, g }], grund? } } } | null}   null : le plan n'est pas lu
  */
 export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), absagen = null, anzahl = 3, darf = null } = {}) {
-  const l = L(dinge), k = JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || ""]).sort()), da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
+  const l = L(dinge), k = JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || ""]).sort()), da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
   const p = wegeJetzt(l, { standVon, jetzt, absagen, anzahl, darf }); if (!standVon) { WISSEN.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) WISSEN.delete(k); }, () => WISSEN.delete(k)); } return p;
 }
 const darfLesen = async (darf) => darf || await rechte().catch(() => () => true);   // illisible : la main juge encore, à l'appui
@@ -80,7 +80,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf }) {
   const fern = dinge.flatMap((d) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(txt(d.id)); return m ? [{ datum: berlinTagPlus(m[1], Number(m[2])) }] : d.tag ? [{ datum: d.tag }] : []; }).filter((x) => x.datum >= heute);
   const stand = standVon || !fern.length ? roh : await mitFernenWochen(roh, fern, { heute: new Date(jetzt) }); if (!stand) return null;
   const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = {}, von = new Map(), kann = await darfLesen(darf);
-  for (const d of dinge) { const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name); von.set(d.id, { person, l: schichtenVon(d, alle, stand.weeks, { heute, person }) }); }
+  for (const d of dinge) { const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name); von.set(d.id, { person, l: schichtenVon(d, alle, stand.weeks, { heute, person }).filter((s) => !d.zeit || (s.iso >= d.zeit[0] && s.iso <= d.zeit[1])) }); }
   const S = [...new Map([...von.values()].flatMap((x) => x.l).map((s) => [s.id, s])).values()];
   if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: KEINE_SCHICHT }; return { je }; }
   const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set(), abwesend = await abwesendLeser(stand);
@@ -107,7 +107,12 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf }) {
     // qui est déjà promis au premier passage n'est pas promis une deuxième fois
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await suchen({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
-  return { je };
+  return { je, weeks: stand.weeks };
+}
+/** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */
+export async function freigabeWege(f, o = {}) {
+  const id = `mitarbeiter:${txt(f.maId)}`, r = await ersatzWege([{ id, name: txt(f.maName), zeit: [txt(f.von).slice(0, 10), txt(f.bis || f.von).slice(0, 10)] }], o), x = r && r.je[id];
+  return x ? { ...x, offen: x.grund === KEIN_ERSATZ, weeks: r.weeks || [] } : null;
 }
 /** « Zur selben Zeit auf zwei Baustellen » : la personne en garde une, l'autre reçoit un Ersatz. Même forme que ersatzWege. */
 export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), rechnen = zweiOrteRechnen, darf = null } = {}) {
