@@ -57,7 +57,7 @@ export function fuerBaustelle(lage, baustelle) {
 export const VERBRAUCHER = Object.freeze([
   { id: "bildschirme", name: "Lage, Wochenplan, Dossier, Vergleich, Krise", porte: "v2/ansicht (lignes complétées, LOT 4)", liest: "echt.js → lauf", schluessel: "concept:v2_echte_daten_1217" },
   { id: "mein_zwilling", name: "Mein Zwilling · Meine Signale (alle Profile, Terrain eingeschlossen)", porte: "signale1216/anbindung.js meinZwillingSignale", liest: "signale.js → lauf", schluessel: "concept:v2_signale_1218" },
-  { id: "josan", name: "Josan-Assistent", porte: "lib/assistent/wissen/stellen.js aktiveDomaenen", liest: "assistent.js → v2Lage", schluessel: "concept:v2_assistent_1218" },
+  { id: "josan", name: "Wily", porte: "lib/assistent/wissen/stellen.js aktiveDomaenen", liest: "assistent.js → v2Lage", schluessel: "concept:v2_assistent_1218" },
   { id: "selbst", name: "Selbstständigkeit", porte: "etape7/ReglerSeite.jsx (LOT 4 des écrans)", liest: "eigene Spur (zwilling_selbststaendigkeit_lesen, Automatik heute) — kein Personal-Modell", schluessel: "concept:v2_ecran_selbst_1217",
     grenze: "Zählt Dossiers der Autonomie-Spur; die Spur trägt noch keine Dossier-Id des Modells: gemeinsame Id erst mit einer Server-Lesung." },
 ]);

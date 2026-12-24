@@ -242,13 +242,15 @@ const FREMDE_ZEILEN = [...MA1_HEUTE_ZEILEN,
   "import { DeinStandKette, maEinfachAn } from \"../maHeute/components/DeinStand.jsx\"; import { v2TerrainHeld } from \"../v2/ansicht/terrain/V2TerrainMa.jsx\"; import { useBestaetigung as useBestaetigungA59 } from \"../bestaetigung/hooks.js\"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from \"../bestaetigung/logic.js\"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu",
 ];
 
+// WILY-1224 (ordre du Chef, 24.12.) : un texte porte le nouveau nom (l'autre est nommé dans _gewollt.js) ; liste fermée, tout le reste se compare comme avant.
+const vorWily = (q) => q.replace('tt("Wily denkt mit:")', () => 'tt("Wily denkt mit:")');
 describe("④ AUS à l'octet · forme des fichiers touchés", () => {
   it("même nombre de lignes qu'à la base prod (calculée) ; chaque ligne changée porte la clé", () => {
     let alt;
     const PROD = prodBasis();
     for (const d of DATEIEN) {
       alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
-      const neu = vorGewollt(d, vorMa3Zeilen(d, fs.readFileSync(path.join(WURZEL, d), "utf8"))).split("\n");
+      const neu = vorWily(vorGewollt(d, vorMa3Zeilen(d, fs.readFileSync(path.join(WURZEL, d), "utf8")))).split("\n");
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);

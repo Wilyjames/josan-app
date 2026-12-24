@@ -16,7 +16,7 @@ import { berlinMinuten, plusTage, tagVon } from "../kern/zeit.js";
 
 /** Chaque valeur par défaut, avec sa source (fichier:ligne du dépôt ou ligne du concept). */
 export const VOREINSTELLUNG = Object.freeze({
-  minPaare: Object.freeze({ wert: MIN_PAARE, quelle: "zwillingRegler/q6/wirkung.js:9 MIN_WOCHEN = 4 ; concept 15.1 Punkt 3 (auf ausgerichtete Paare)" }),
+  minPaare: Object.freeze({ wert: MIN_PAARE, quelle: "zwillingRegler/q6/wirkung.js MIN_WOCHEN = 2 (24.12.2026: kein Minimum von 4 mehr; unter zwei Wochen gibt es keinen Zusammenhang) ; concept 15.1 Punkt 3 (auf ausgerichtete Paare)" }),
   schwelle: Object.freeze({ wert: SCHWELLE, quelle: "zwillingRegler/q6/wirkung.js:10 SCHWELLE = 0.5 ; concept 15.1 Punkt 3" }),
   verlaufWochen: Object.freeze({ wert: 12, quelle: "zwillingRegler/q6/wirkung.js:26 slice(-12) ; concept 15.1 Punkt 3 « bis zu zwölf Wochen »" }),
   versatzWochen: Object.freeze({ wert: 1, quelle: "concept 15.1 Punkt 5 « délai d'une semaine », eigene Hypothese, vor der Rechnung angekündigt" }),

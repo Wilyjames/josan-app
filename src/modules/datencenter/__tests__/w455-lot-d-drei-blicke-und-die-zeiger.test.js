@@ -228,7 +228,7 @@ describe("CHAÎNE · confirmer et écarter passent par les portes, avec droit, m
     await registerRepository.ablegen(s.fiche, { von: "Semis", jetzt: JETZT });
     const r = await registerRepository.zeigerSetzen({ wurzel: s.fiche.wurzel, ziel: { art: "akte", id: "AKTE-2026-0001" },
       rolle: "betrifft", herkunft: "vorschlag", indizien: [{ art: "klausel19", text: "Gleiche A-Nummer auf dem Dokument, im Einsatzzeitraum des Kastens" }] },
-    { von: "Josan", jetzt: JETZT });
+    { von: "Wily", jetzt: JETZT });
     return r.zeiger;
   }
 

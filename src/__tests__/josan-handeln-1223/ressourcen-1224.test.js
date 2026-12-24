@@ -24,10 +24,11 @@ const MAT = { inventar: [{ id: "i1", name: "Warnleuchte (Übung)", bestand: 10, 
   rueckgaben: [{ id: "r1", status: "pruefung", artikelId: "i1", menge: 2, maName: "Erika Beispiel", baustelle: "Hanau" }], verbrauch: [] };
 const FP = { fahrzeuge: AUTOS, zuordnungen: [], protokolle: [], fuehrerscheine: {}, ereignisse: [{ id: "e1", typ: "panne", fahrzeugId: "f3", datum: "2027-01-02", panneStatus: "gemeldet" }], fahrzeugAnfragen: [] };
 const WELT = { file: {}, wissen: { r_fuhrpark: FP, r_kraftstoff: { anfragen: ANF }, r_material: MAT }, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [] } };
+const LESEN = { rsPause: 0, rsFuhrpark: async () => FP, rsKraftstoff: async () => ({ anfragen: ANF }), rsMaterial: async () => MAT };   // le même monde, lu en entier
 const K = (drole) => ({ drole, person: { name: "Mia Master" } });
-const karte = async (satz, drole = "master") => { const b = bueroBefehl(satz, { welt: WELT, kontext: K(drole), jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt: WELT, kontext: K(drole), jetzt: JETZT }) : b; };
+const karte = async (satz, drole = "master") => { const b = bueroBefehl(satz, { welt: WELT, kontext: K(drole), jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt: WELT, kontext: K(drole), jetzt: JETZT, lesen: LESEN }) : b; };
 const id = (satz, drole = "master") => { const b = bueroBefehl(satz, { welt: WELT, kontext: K(drole), jetzt: JETZT }); return (b && b.buero && b.buero.id) || null; };
-const halt = (b) => ((b.pruefungen || []).find((p) => p.art === "halt") || {}).text; const auf = (b) => b.auftrag.schritte.map((s) => [s.porte, s.args.view]);
+const halt = (b) => ((b.pruefungen || []).find((p) => p.art === "halt") || {}).text; 
 beforeEach(() => { schalterLeserSetzen(() => KARTE); for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an", "smart.staffelstab_lage": "ein" }); });
 
 it("le véhicule : plaque, nom, modèle, numéro ; deux du même nom restent deux", () => {
@@ -48,14 +49,15 @@ it("une nouvelle reste une nouvelle, une question une question ; sans le mot Tan
   const offen = [{ text: "Schreib Max", f: { kurz: true, art: "praezisierung", weiter: "Schick Max Muster eine Nachricht: ", saetze: [] } }]; expect(unterwegs("Nimm das Auto weg", { welt: WELT, kontext: K("master"), faden: offen, jetzt: JETZT })).not.toBe(null);
 });
 it("clé éteinte : rien de tout cela", () => { delete KARTE["josan:zwilling_eins_1223"]; for (const s of ["Gib Max Muster den Kleinwagen 8", "Nimm die Rückgabe an"]) { expect(bueroBefehl(s, { welt: WELT, kontext: K("master"), jetzt: JETZT })).toBe(null); expect(unterwegs(s, { welt: WELT, kontext: K("master") })).toBe(null); } });
-it("ces gestes montrent et ouvrent : aucun n'écrit, aucun ne part ; et pas de manuel à côté", async () => {
-  expect(GESTEN_RESSOURCEN.every((g) => g.auftrag === "oeffnen" && g.recht && g.ansichten)).toBe(true);
-  const f = [["Nimm Max Muster das Auto weg", "fzzuord"], ["Der Bus 5 ist wieder ganz", "fzereignis"], ["Nimm die Rückgabe an", "matverfolgung"], ["Die Warnleuchte ist kaputt", "material"], ["Lehn die Tankanfrage von Max Muster ab, zu teuer", "fuel"], ["Schick die Belege an Lexoffice", "fuel"]];
-  for (const [s, v] of f) { const b = await karte(s); expect([s, auf(b)]).toEqual([s, [["gehZu", v]]]); expect(handbuchNebenBefehl(b, s, null, "de", K("master"))).toBe(null); }
-  expect((await karte("Lehn die Tankanfrage von Max Muster ab, zu teuer")).entwurf.zeilen).toContainEqual(["Dein Grund", "zu teuer"]); expect((await karte("Nimm die Rückgabe an")).entwurf.zeilen).toEqual([["Erika Beispiel", "2 × Warnleuchte, Hanau"]]);
+it("ces gestes écrivent par une porte qui a son retour ; Lexoffice reste ouvert seulement ; et pas de manuel à côté", async () => {
+  expect(GESTEN_RESSOURCEN.filter((g) => g.auftrag === "oeffnen").map((g) => g.id)).toEqual(["kf_lex"]); expect(GESTEN_RESSOURCEN.every((g) => g.auftrag && g.recht && g.ansichten)).toBe(true); const { RESSOURCEN_WIDERRUF } = await import("../../lib/assistent/widerruf1224/ressourcen.js"), { ressourcenTueren } = await import("../../modules/assistent/handelnRessourcen.js"); const T = ressourcenTueren();
+  for (const [hin, w] of Object.entries(RESSOURCEN_WIDERRUF)) { expect([hin, typeof T[hin], typeof T[w.porte]]).toEqual([hin, "function", "function"]); } expect(Object.keys(T)).toHaveLength(2 * Object.keys(RESSOURCEN_WIDERRUF).length);
+  const f = [["Nimm Max Muster das Auto weg", "fahrzeugWegnehmen"], ["Der Bus 5 ist wieder ganz", "fahrzeugWiederDa"], ["Nimm die Rückgabe an", "rueckgabeAnnehmen"], ["Lehn die Tankanfrage von Max Muster ab, zu teuer", "tankanfrageAblehnen"], ["Schick die Belege an Lexoffice", "gehZu"]];
+  for (const [s, v] of f) { const b = await karte(s); expect([s, b.auftrag.schritte.map((x) => x.porte)]).toEqual([s, [v]]); expect(handbuchNebenBefehl(b, s, null, "de", K("master"))).toBe(null); }
+  expect((await karte("Lehn die Tankanfrage von Max Muster ab, zu teuer")).entwurf.zeilen).toContainEqual(["Dein Grund", "zu teuer"]); expect((await karte("Nimm die Rückgabe an")).entwurf.zeilen).toEqual([["Erika Beispiel", "2 × Warnleuchte (Übung), Hanau"]]);
 });
 it("ce qui manque se dit, avec ce qui est déjà su ; « dem Neuen » n'est pas deviné", async () => {
-  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toBe("Josan braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag");
+  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toBe("Wily braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag");
   expect(halt(await karte("Gib dem Neuen den Schlüssel"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib dem Neuen eine Warnleuchte"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib Erika Beispiel einen Helm"))).toBe("„Helm“ steht nicht im Material. Leg den Artikel dort zuerst an.");
   expect(halt(await karte("Lehn die Tankanfrage von Erika Beispiel ab"))).toBe("Von Erika Beispiel wartet keine Tankanfrage auf eine Entscheidung."); expect(halt(await karte("Der Kleinwagen 8 ist wieder da"))).toContain("schon verfügbar"); expect(halt(await karte("Gib Stefan den Bus 6"))).toContain("Mehrere Personen heißen so");
 });
@@ -74,6 +76,12 @@ it("les questions vont à la bonne réponse", () => {
 });
 it("et la réponse dit ce qui était demandé", () => {
   expect(alles(antwort("Welche Autos darf morgen keiner fahren?", "fuhrpark"))).toMatch(/2 Fahrzeuge dürfen nicht fahren.*Bus 5.*Werkstatt.*Sprinter.*TÜV abgelaufen/); expect(alles(antwort("Wer hat kein Auto?", "fuhrpark"))).toMatch(/3 Personen haben kein Fahrzeug/);
-  expect(alles(antwort("Ist die Anfrage von Max Muster ok?", "kraftstoff"))).not.toContain("€"); expect(alles(antwort("Ist die Anfrage von Erika Beispiel ok?", "kraftstoff"))).toContain("Von Erika Beispiel wartet keine Tankanfrage"); expect(alles(antwort("Was ist heute noch zu tun beim Tanken?", "kraftstoff"))).toContain("1 Tankanfrage entscheiden"); expect(alles(antwort("Welche Belege sind noch nicht in Lexoffice?", "kraftstoff"))).toContain("Josan schickt nichts an Lexoffice");
+  expect(alles(antwort("Ist die Anfrage von Max Muster ok?", "kraftstoff"))).not.toContain("€"); expect(alles(antwort("Ist die Anfrage von Erika Beispiel ok?", "kraftstoff"))).toContain("Von Erika Beispiel wartet keine Tankanfrage"); expect(alles(antwort("Was ist heute noch zu tun beim Tanken?", "kraftstoff"))).toContain("1 Tankanfrage entscheiden"); expect(alles(antwort("Welche Belege sind noch nicht in Lexoffice?", "kraftstoff"))).toContain("zweimal versucht");
   expect(alles(antwort("Wer hat noch was, obwohl er nicht mehr da ist?", "material"))).toMatch(/1 Person ist nicht mehr aktiv.*Ada Fort/); expect(alles(antwort("Wer hat die meisten Sachen?", "material"))).toContain("Am meisten hat Erika Beispiel: 4 Stück"); expect(alles(antwort("Welche Rückgaben muss ich noch prüfen?", "material"))).toMatch(/1 Rückgabe wartet.*Erika Beispiel: 2 Stück Warnleuchte/);
+});
+it("Lexoffice : l'état de chaque Beleg geprüft vient de notre table de suivi ; sans droit, jamais « keiner »", () => {
+  const a = (id, name, status = "geprueft") => ({ id, status: "abgeschlossen", maId: id, name, createdAt: "2027-01-02T08:00:00Z", schichtInfo: { datum: "2027-01-02" }, beleg: { id: `k${id}`, status } }); const anfragen = [a("1", "Max Muster"), a("2", "Erika Beispiel"), a("3", "Stefan Probe"), a("4", "Stefan Muster", "eingereicht")];
+  const frag = (lexoffice) => { const f = frage("Welche Belege sind noch nicht in Lexoffice?", "kraftstoff"); return alles(LESER[f.id].leser({ f, q: { kraftstoff: { anfragen, rueckzahlungen: [], belegdifferenzen: [], durchfuehrung: {}, lexoffice } }, weeks: [], sd: { mitarbeiter: MA }, leute: MA, jetzt: JETZT, heute: "2027-01-06" })); };
+  const t = frag({ recht: true, zeilen: [{ belegId: "k1", drin: true, text: "an Lexoffice gesendet" }, { belegId: "k2", drin: false, text: "Wartet auf Freigabe" }] }); expect(t).toContain("2 geprüfte Tankbelege sind noch nicht in Lexoffice."); expect(t).toContain("Schon in Lexoffice: 1"); expect(t).toMatch(/Erika Beispiel.*Wartet auf Freigabe/); expect(t).toMatch(/Stefan Probe.*noch nicht freigegeben/); expect(t).not.toMatch(/Max Muster|Stefan Muster/);
+  expect(frag({ recht: false })).toContain("nicht zu deinem Bereich"); expect(frag(null)).toContain("zweimal versucht"); expect(frag({ recht: true, zeilen: ["k1", "k2", "k3"].map((belegId) => ({ belegId, drin: true })) })).toContain("Alle 3 geprüften Tankbelege sind in Lexoffice");
 });

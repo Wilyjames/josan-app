@@ -71,7 +71,7 @@ describe("dieselbe Folge in den Listen", () => {
   });
 });
 
-describe("Josan vergleicht: ohne Jahr gilt das nächstliegende", () => {
+describe("Wily vergleicht: ohne Jahr gilt das nächstliegende", () => {
   const seiten = (text, jetzt) => { const r = fachFrageStellen(text, { drole: "chefin" }, { jetzt }); return r && r.parameter ? [r.parameter.a, r.parameter.b] : null; };
   it("am 04.01. ist der Dezember der von 2026", () => {
     expect(seiten("Vergleiche die Stunden Dezember mit Januar", "2027-01-04T09:00:00")).toEqual(["Dezember 2026", "Januar 2027"]);

@@ -40,8 +40,8 @@ describe("concept 11 · C2-EQUIPES · Schlüssel AUS und Reinheit", () => {
     expect(r.dateien.filter((d) => PAIE.test(d))).toEqual([]);
     expect(r.verboten).toEqual([]);
   });
-  it("15 Profile = DROLE_LABEL aus roles.js, gleiche Namen, gleiche Reihenfolge wie §11", () => {
-    const src = readFileSync(join(lot, "../../../lib/roles.js"), "utf8");
+  it("15 Profile = DROLE_LABEL aus profilWort.js, gleiche Namen, gleiche Reihenfolge wie §11", () => {
+    const src = readFileSync(join(lot, "../../../lib/profilWort.js"), "utf8");
     const m = src.match(/export const DROLE_LABEL=\{([^}]*)\}/);
     const label = Object.fromEntries([...m[1].matchAll(/(\w+):"([^"]+)"/g)].map((x) => [x[1], x[2]]));
     expect(PROFILE_15.length).toBe(15);

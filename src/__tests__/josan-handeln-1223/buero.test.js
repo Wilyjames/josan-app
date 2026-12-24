@@ -76,7 +76,7 @@ describe("demander ce qui manque", () => {
     expect(grund(await karte("Fordere die Ist-Zeiten von Stefan an"))).toContain("Mehrere Personen heißen so: Stefan");
     const n = await karte("Fordere die fehlenden Ist-Zeiten an", { lesen: { ist: async () => null } }); expect(n.blockiert).toBe(true); expect(grund(n)).toContain("nicht gelesen");
     expect(grund(await karte("Fordere die fehlenden Ist-Zeiten der KW 20 an"))).toContain("nicht geladen");
-    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toContain("nicht gelesen");
+    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toBe("Kein Tankbeleg fehlt.");   // N3 : pas chargé, Josan lit lui-même ; la base du banc est vide
   });
   it("déjà demandé aujourd'hui, sans compte : dit, et le retour ne touche pas la demande d'avant", async () => {
     const b = await karte("Fordere die fehlenden Ist-Zeiten an.");
@@ -156,7 +156,7 @@ describe("nouvelles et plan", () => {
   });
 });
 
-it("sous sa Stufe, Josan lit et montre, mais le seul bouton ouvre l'écran", async () => {
+it("sous sa Stufe, Wily lit et montre, mais le seul bouton ouvre l'écran", async () => {
   KARTE["josan:voll_handeln_1213"] = "an"; const { auftragZeile } = await import("../../lib/assistent/wissen/vollHandeln.js"); const id = auftragZeile("erinnern").zeile;
   const mit = (stufe) => ({ ...WELT, wissen: { zwillingAutonomie: { zeilen: [{ id, stufe, grenze: 5 }] } } });
   const b = await karte("Fordere die fehlenden Ist-Zeiten an.", { welt: mit(2) }); expect(b.auftrag.id).toBe("erinnern:vorbereitet"); expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]); expect(b.entwurf.zeilen).toContainEqual(["An (2)", "Max Muster, Erika Beispiel"]); expect(b.blockiert).toBe(false);

@@ -260,7 +260,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     expect(lu.items).toContain("6 Stk");
     expect(lu.items, "la section qui tombe le dit sur la feuille").toContain("entfällt");
     expect(lu.items, "les 600 m de FA du tiers").toContain("600 m");
-    expect(lu.text, "la firme étrangère est nommée, jamais « Josan »").toContain(FREMDFIRMA);
+    expect(lu.text, "la firme étrangère est nommée, jamais « Wily »").toContain(FREMDFIRMA);
   });
 
   it("l'annexe Personal porte les trois salariés et leurs intervalles", async () => {

@@ -81,7 +81,7 @@ export function V2Nachweis() {
         )}
       </div>
       {r ? r.dokument.zeilen.map((z) => <Zeile key={z.engagementId} z={z} zustand={ZUSTAND_AUS_TITEL(z, r.nachweis)} />) : null}
-      <p className="v2e-leise">{tt("Jede Änderung an einem verwendeten Element macht den Nachweis „neu prüfen“. Josan bucht, sendet und reserviert nichts.")}</p>
+      <p className="v2e-leise">{tt("Jede Änderung an einem verwendeten Element macht den Nachweis „neu prüfen“. Wily bucht, sendet und reserviert nichts.")}</p>
     </section>
   );
 }

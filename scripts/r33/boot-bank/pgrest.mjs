@@ -20,6 +20,7 @@
 const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
 
 const ident = (s) => {
+  const j = /^([A-Za-z_][A-Za-z0-9_]*)->>([A-Za-z_][A-Za-z0-9_]*)$/.exec(s); if (j) return '"' + j[1] + '"->>\'' + j[2] + "'";   // « daten->>zurueck_grund », comme PostgREST
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
 };

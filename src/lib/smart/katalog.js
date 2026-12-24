@@ -234,7 +234,7 @@ export const SMART_KATALOG = Object.freeze([
   E("wi-f6", "wirtschaft", ART.FRAGE, "Wie viele Stunden hat ein Kunde bekommen?", "monat"),
   // Wortlaut 455, lot C : la réponse est l'écran « Was hat Josan verhindert ? »,
   // dans la Lage des quatre profils qui le lisent (modules/smart/bilanzRepository.js).
-  E("wi-f7", "wirtschaft", ART.FRAGE, "Was hat Josan in dieser Woche verhindert?", "lage", null, null,
+  E("wi-f7", "wirtschaft", ART.FRAGE, "Was hat Wily in dieser Woche verhindert?", "lage", null, null,
     { anker: "bilanz.tor", nur: ["chefin", "master", "qm", "teamleiter"] }),
   E("wi-a1", "wirtschaft", ART.AUFTRAG, "Erstell den Wochenbericht.", "berichte"),
   E("wi-a2", "wirtschaft", ART.AUFTRAG, "Ordne die offenen Kosten zu.", "statzuord"),

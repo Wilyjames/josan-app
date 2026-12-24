@@ -175,7 +175,7 @@ describe("⑥ raccordement 6 — une seule mémoire", () => {
 });
 
 describe("⑦ raccordement 7 — une seule voix", () => {
-  it("la bande dépose son stand ; le tiroir de Josan le dit tel quel, sans recalcul", () => {
+  it("la bande dépose son stand ; le tiroir de Wily le dit tel quel, sans recalcul", () => {
     KARTE.an = new Set([MODUL_BAND_SCHALTER]);
     const band = { anzahl: 2, stunden: null, ungemessen: 0, modul: "Wochenplan", satz: "Schichten der Woche", schutz: null,
       beste: { id: "e1", text: "Einweisung fehlt", ursache: "Für die Schicht ist keine Einweisung eingetragen.", anker: "plan.x", beleg: {} } };

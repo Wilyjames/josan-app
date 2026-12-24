@@ -216,7 +216,7 @@ describe("③ roh survit au classement et a la confirmation", () => {
 // ------------------------------------------------------------
 //  ④ UN CHAMP INCONNU RESTE INCONNU
 // ------------------------------------------------------------
-describe("④ inconnu reste inconnu — jamais Josan par deduction", () => {
+describe("④ inconnu reste inconnu — jamais Wily par deduction", () => {
   it("toute valeur hors catalogue retombe sur unbekannt", () => {
     for (const w of ["", null, undefined, "JOSAN AG", "intern", "vielleicht", 42])
       expect(eigentumWert(w), String(w)).toBe(EIGENTUM_WERT.UNBEKANNT);

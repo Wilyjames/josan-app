@@ -66,7 +66,7 @@ export const istRelaisFrage = (meldung) =>
 /** Les refus et les phrases de ce module, en allemand ; l'écran les traduit. */
 export const RELAIS_TEXT = Object.freeze({
   FRAGE: "Das darf ich für dich nicht. Soll ich fragen?",
-  TITEL: "Frage von Josan, für eine andere Stelle",
+  TITEL: "Frage von Wily, für eine andere Stelle",
   ANTWORT_TITEL: "Antwort auf deine Frage",
   OHNE_TRAEGER: "Diese Frage darf hier niemand beantworten; sie geht an niemanden.",
   KEIN_RECHT_GRUND: "Dafür fehlt dir das Recht auf diesem Schirm.",

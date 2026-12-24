@@ -176,7 +176,7 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
       schichten: [{ baustelle: "B1", datum: "2026-06-02" }] });
     expect((await verwaltungRepository.einsatzFreigaben()).filter((f) => f.status === "offen")).toHaveLength(1);
 
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Wily", null, "Banc: Austritt");
 
     const S = await verwaltungRepository.uebersicht();
     // CE QUI EST VOULU (doctrine n°168/n°430) : les FAITS restent. Le compte
@@ -203,7 +203,7 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
     expect(spurF, "la fermeture s'écrit au Verlauf").toBeTruthy();
     expect(spurF.vorher).toBe("offen");
     expect(spurF.nachher).toBe("entfallen");
-    expect(spurF.akteur, "et elle NOMME son humain (n°227)").toBe("Chefin Josan");
+    expect(spurF.akteur, "et elle NOMME son humain (n°227)").toBe("Chefin Wily");
     // Ce que le retrait fait bien : il TRACE.
     const spur = await verlaufListe("verwaltung");
     expect(spur.some((e) => e.aktion === "urlaub_verbucht")).toBe(true);

@@ -77,9 +77,9 @@ export const KATALOG_ZIEL = Object.freeze({
 /** Les questions qui restent sans lecteur, et pourquoi (dit, jamais deviné). */
 export const OHNE_LESER = Object.freeze({
   "pers-f7": "Die Kosten der Schutzausrüstung liegen in keinem lesbaren Bereich.",
-  "lohn-f5": "Zuschläge einer Person sind Lohndaten: Josan nennt nur Art und Zuständigkeit.",
-  "lohn-f8": "Überstunden eines Teams sind Lohndaten: Josan nennt nur Art und Zuständigkeit.",
-  "lohn-f9": "Abrechnungsunterschiede sind Lohndaten: Josan nennt nur Art und Zuständigkeit.",
+  "lohn-f5": "Zuschläge einer Person sind Lohndaten: Wily nennt nur Art und Zuständigkeit.",
+  "lohn-f8": "Überstunden eines Teams sind Lohndaten: Wily nennt nur Art und Zuständigkeit.",
+  "lohn-f9": "Abrechnungsunterschiede sind Lohndaten: Wily nennt nur Art und Zuständigkeit.",
   "sys-f3": "Die Rechte einer Rolle stehen in der Rechteverwaltung, nicht in einem lesbaren Bereich.",
   "ma-f9": "Fachbegriffe aus Unterweisungen sind noch nicht als Wissen hinterlegt.",
   "mat-f6": "Der Materialverbrauch früherer Aufträge ist noch nicht je Auftrag vergleichbar hinterlegt.",

@@ -17,7 +17,7 @@ export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bit
 export const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*|frag\S*)\s+(?:mich|mir)\b/iu;
 export const NICHT_GELESEN = "Das ist gerade nicht gelesen. Es wird nichts gesendet.";
 export const nein = (code, text) => ({ ok: false, refus: { code, text } });
-export const RUECKNAHME = "Über Josan zurückgenommen";
+export const RUECKNAHME = "Über Wily zurückgenommen";
 /** L'écran le permet aussi : le même droit d'écriture que ses boutons (la porte et le serveur jugent encore après). */
 export const darf = (bereiche, kontext) => (bereiche || []).some((b) => { try { return darfSchreiben(b, kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } });
 
@@ -49,7 +49,7 @@ export function tagLesen(wort, jetzt = new Date()) {
 export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
 export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 export const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
-export const maVon = (welt) => leuteVon(welt);   // la liste des Stammdaten, ou les noms du plan pour un profil qui ne la lit pas
+export const maVon = (welt) => leuteVon(welt);
 /** « für Dezember », « im November 2026 » → « 2026-12 » ; sans année, le dernier déjà commencé. Une date (« 15. Dezember ») n'est pas un mois. */
 function monatIm(satz, jetzt) {
   const m = new RegExp(`(?:^|\\s)(${MONATE.filter((x) => x !== "mai").join("|")}|mai)(?![\\p{L}])(?:\\s+(20\\d{2}))?`, "iu").exec(datumZahlen(satz)); if (!m) return null; const n = MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m[1])) + 1, h = berlinTag(jetzt), j = m[2] ? Number(m[2]) : n > Number(h.slice(5, 7)) ? Number(h.slice(0, 4)) - 1 : Number(h.slice(0, 4)); return `${j}-${String(n).padStart(2, "0")}`;
@@ -69,7 +69,7 @@ export function unbekannt(satz, welt) {
   for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
   return null;
 }
-export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
+export const unbekanntText = (w) => `Wily findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
 /** Une panne : relire tout de suite ce qui est tombé, une fois. `keys` : ces magasins ; sans eux, tout ce qui est tombé, semaines du plan comprises. */
 export async function neuLesen(keys = null) {

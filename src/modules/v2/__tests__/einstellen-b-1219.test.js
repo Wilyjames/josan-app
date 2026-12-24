@@ -108,7 +108,7 @@ describe("concept 14.6 · ausführung : niveau par défaut 2, jamais plus d'auto
     const vorher = torPruefen(op, { karte }, { recht: true });
     const r = torPruefenEingestellt(op, { karte }, { recht: true });
     expect(vorher.modus).toBe("vorschlag");
-    expect(r).toMatchObject({ modus: "vorschlag", grund: "Stufe 2: Josan schlägt vor.", stufe: 2, voreingestellt: ["stufen"] });
+    expect(r).toMatchObject({ modus: "vorschlag", grund: "Stufe 2: Wily schlägt vor.", stufe: 2, voreingestellt: ["stufen"] });
   });
   it("même sortie qu'avant quand les niveaux sont lus ; paie toujours verboten", () => {
     const lage = { karte, stufen: { verw: 4 }, jetzt: T0 };

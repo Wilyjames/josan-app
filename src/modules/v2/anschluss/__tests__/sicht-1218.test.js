@@ -199,7 +199,7 @@ describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
     expect([...benannt].filter((p) => !draussen.includes(p))).toEqual([]);   // aucun nom périmé : chaque « ../ » nommé lit vraiment
     expect(leser.map((p) => basename(p)).sort()).toEqual([...LAUF_LESER].filter((n) => n !== "echt.js" && !n.startsWith("../")).sort());
   });
-  it("chaque sortie vers un humain (écrans, Josan, Meine Signale) importe le filtre", () => {
+  it("chaque sortie vers un humain (écrans, Wily, Meine Signale) importe le filtre", () => {
     for (const n of AUSGAENGE) expect(readFileSync(join(ANSCHLUSS, n), "utf8")).toMatch(/from "\.\/sicht\.js"/);
   });
 });

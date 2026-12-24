@@ -986,7 +986,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Même geste préparé par Josan (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:91) avec niveau de la ligne catalogue."
+   "doutes": "Même geste préparé par Wily (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:91) avec niveau de la ligne catalogue."
   },
   {
    "id": "todo.aufgabePruefen",
@@ -1745,9 +1745,9 @@
      "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos) › Zuweisen",
      "auto": "automatisierbar",
      "stufen": {
-      "1": "Josan ouvre l'écran (vorbereitet)",
-      "2": "Josan prépare l'Auftrag « Aufgabe zuweisen »",
-      "3": "Josan exécute après Ja",
+      "1": "Wily ouvre l'écran (vorbereitet)",
+      "2": "Wily prépare l'Auftrag « Aufgabe zuweisen »",
+      "3": "Wily exécute après Ja",
       "4": "attribuer seul selon VORSCHLAG_ROLLE",
       "5": "apprendre l'Abteilung choisie par type de source"
      },
@@ -1773,7 +1773,7 @@
    "weiter_extern": [],
    "ereignis": {
     "art": "eingabe",
-    "quoi": "commande Zuweisen du panneau, ou phrase à Josan « Aufgabe zuweisen »",
+    "quoi": "commande Zuweisen du panneau, ou phrase à Wily « Aufgabe zuweisen »",
     "ou": "src/modules/todo/components/AufgabePanel.jsx:309"
    },
    "erkennung": {
@@ -1801,7 +1801,7 @@
    "schutz": [],
    "trous": [
     "Les niveaux 1 et 2 font la même chose, 4 ne fait rien de plus que 3 — brancher l'exécution seule",
-    "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel"
+    "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "alt": [
     "aufgabe_delegieren"

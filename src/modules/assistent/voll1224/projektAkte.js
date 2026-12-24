@@ -19,7 +19,7 @@ function felderAus(text) {
 async function anlegenLesen(o) {
   const bsp = "Zum Beispiel: Lege die Baustelle Hanau aus dem Auftrag an. Oder: Lege ein Projekt an: Hanau Nord, Kunde Muster Bau, Nummer P-77";
   const projekte = await o.lesen.pjProjekte(); if (!projekte) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts angelegt." }; const { kopf, text } = teilen(o.satz); let f;
-  if (text) { f = felderAus(text); if (f.fremd) return { halt: `„${f.fremd}“ versteht Josan nicht. ${bsp}` }; if (!f.titel && !f.pnr) return { halt: `Es fehlt der Name des Projekts. ${bsp}` }; if (f.budget != null && zahlAusDe(f.budget) == null) return { halt: `Das Budget ist nicht lesbar. ${bsp}` }; }
+  if (text) { f = felderAus(text); if (f.fremd) return { halt: `„${f.fremd}“ versteht Wily nicht. ${bsp}` }; if (!f.titel && !f.pnr) return { halt: `Es fehlt der Name des Projekts. ${bsp}` }; if (f.budget != null && zahlAusDe(f.budget) == null) return { halt: `Das Budget ist nicht lesbar. ${bsp}` }; }
   else {
     const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const { unbekannteNummern } = await import("../../projekte/logic.js"); const offen = unbekannteNummern({ weeks, projekte }); const nenn = (v) => [txt(v.baustelle) || "ohne Namen", txt(v.pnr) || txt(v.anr), txt(v.kunde)].filter(Boolean).join(", ");
     const dits = offen.filter((v) => [v.pnr, v.anr].some((x) => txt(x) && enthaelt(kopf, x))); const l = dits.length ? dits : offen.filter((v) => txt(v.baustelle) && enthaelt(kopf, v.baustelle));
@@ -46,7 +46,7 @@ async function abschliessenLesen(o) {
   const bsp = "Zum Beispiel: Schließ die Baustelle Hanau ab"; const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts abgeschlossen." };
   const aktiv = alle.filter((p) => p && !p.archiviert && !p.geloescht); const r = einProjekt(o.satz, aktiv, bsp);
   if (r.halt) { const alt = projektFinden(o.satz, alle.filter((p) => p && p.archiviert)); return alt.projekt && !(projektFinden(o.satz, aktiv).mehrere || []).length ? { halt: "Dieses Projekt ist schon abgeschlossen und liegt im Archiv.", zeilen: kopfZeilen(alt.projekt) } : r; }
-  const p = r.projekt; const zeilen = kopfZeilen(p); const tag = new RegExp(`\\b(?:am|zum|ab)\\s+(${TAGWORT})`, "iu").exec(o.satz); if (tag && tagLesen(tag[1], o.jetzt) !== berlinTag(o.jetzt)) return { halt: `Josan schließt ein Projekt nur sofort ab, nicht für einen anderen Tag. ${bsp}`, zeilen };
+  const p = r.projekt; const zeilen = kopfZeilen(p); const tag = new RegExp(`\\b(?:am|zum|ab)\\s+(${TAGWORT})`, "iu").exec(o.satz); if (tag && tagLesen(tag[1], o.jetzt) !== berlinTag(o.jetzt)) return { halt: `Wily schließt ein Projekt nur sofort ab, nicht für einen anderen Tag. ${bsp}`, zeilen };
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT, zeilen }; const x = await offenePunkte(o, p, weeks); if (!x) return { halt: "Die Nachträge oder die Rechnungen sind nicht gelesen. Es wird nichts abgeschlossen.", zeilen };
   const orte = (p.baustellen || []).map(txt).filter(Boolean);
   return { zeilen: [...zeilen, ...(orte.length > 1 ? [["Gehört dazu", kurz(orte)]] : []), ["Noch offen", x.offen.length ? kurz(x.offen, 8) : "nichts"]],
@@ -69,7 +69,7 @@ async function nachtragLesen(o) {
   const zeilen = [...kopfZeilen(p), ...(los ? [["Los", losName(los)]] : []), ["Wofür", betreff || "fehlt"], ...(menge ? [["Menge", `${String(menge).replace(".", ",")} ${einheit}`]] : []), ["Betrag", betrag == null ? "fehlt" : `${euro(betrag)} netto`], ["Begründung", begruendung || "keine"]];
   if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(p)) return { halt: "In diesem Projekt entsteht ein Nachtrag aus den Positionen im LV. Das machst du im Projekt selbst.", zeilen };
   if (schalterAn(NACHTRAG_TRACKER_SCHALTER) && !los) return { halt: lose.length ? `Zu welchem Los? Es gibt: ${kurz(lose.map(losName))}. ${bsp.replace(", weil", ", Los 1, weil")}` : "Dieses Projekt hat noch kein Los. Erst das LV importieren, dann den Nachtrag.", zeilen };
-  if (!betreff || betrag == null || !(betrag > 0)) return { halt: `Josan braucht, wofür der Nachtrag ist, und den Betrag. ${bsp}`, zeilen };
+  if (!betreff || betrag == null || !(betrag > 0)) return { halt: `Wily braucht, wofür der Nachtrag ist, und den Betrag. ${bsp}`, zeilen };
   const nt = await o.lesen.pjNachtraege(); if (!nt) return { halt: "Die Nachträge sind nicht gelesen. Es wird nichts erfasst.", zeilen }; const gleich = nt.find((n) => n && n.projektId === p.id && !["abgelehnt", "storniert"].includes(n.status) && klein(n.betreff) === klein(betreff) && Number(n.betrag) === betrag);
   return { zeilen, offen: [...(gleich ? [`Es gibt schon den Nachtrag ${txt(gleich.nr)} mit demselben Betreff und Betrag. Dieser kommt dazu.`] : []), "Der Nachtrag wird nur erfasst. Zur Prüfung geben und beim Kunden einreichen machst du im Projekt."],
     schritt: { porte: AKTE_TUER.NACHTRAG, args: { projektId: p.id, ref: los ? `lv:${los.id}` : null, betreff, menge, einheit, betrag, begruendung, ruf: rufNeu() }, text: `Den Nachtrag über ${euro(betrag)} erfassen` } };

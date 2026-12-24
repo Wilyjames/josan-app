@@ -28,7 +28,7 @@ describe("einspringen für eine Person", () => {
     expect(um("Wer kann für Ben einspringen?", { ...opt, weeks: null })).toBe("Wer kann für Ben einspringen?");
     expect(um("Wer kann für Kim einspringen?", { ...opt, personen: ["Kim Eins", "Kim Zwei"] })).toBe("Wer kann für Kim einspringen?");
   });
-  it("Josan : mit Schlüssel seine Schicht, ohne Schlüssel wie gestern ; wer den Plan nicht sieht, erfährt nichts daraus", () => {
+  it("Wily : mit Schlüssel seine Schicht, ohne Schlüssel wie gestern ; wer den Plan nicht sieht, erfährt nichts daraus", () => {
     const t = "Wer kann morgen für Ben einspringen?", aus = frageStellen(t, EL, W); expect(aus.parameter.ort).toBe(null);
     schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
     expect(frageStellen(t, EL, W).parameter).toMatchObject({ datum: "2026-12-17", von: "22:00", bis: "06:00", ort: "Gleis Beispiel" });

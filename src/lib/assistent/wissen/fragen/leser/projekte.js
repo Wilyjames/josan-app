@@ -75,7 +75,7 @@ function fehltZeilen(a, r) {
   if (u) aus.push(`${wo}Unterkunft: ${{ [ZEILEN_STAND.GEDECKT]: "", [ZEILEN_STAND.ZU_BESTAETIGEN]: "Angebot noch bestätigen", [ZEILEN_STAND.NICHT_BEURTEILBAR]: "nicht gelesen" }[u.status] ?? "keine gebucht, falls ihr eine braucht"}`);
   return aus.filter((t) => !/: $/.test(t));
 }
-const MENSCH = "Josan prüft nur. Annehmen entscheidet ein Mensch, der Wochenplan bleibt unverändert.";
+const MENSCH = "Wily prüft nur. Annehmen entscheidet ein Mensch, der Wochenplan bleibt unverändert.";
 /** Gemeinsamer Anfang von pro-f1 und pro-f2: welcher Auftrag, und die Prüfung dazu. Rückgabe { ende } oder { name, laeufe }. */
 function auftragLage(x) {
   const offen = lebend(x.q.projekteListe.projekte).filter((p) => !(p.zeitraum && txt(p.zeitraum.bis) && txt(p.zeitraum.bis) < x.heute));
@@ -126,7 +126,7 @@ export const PROJEKTE = {
     titel: "Was für den Auftrag fehlt", quelle: "Machbarkeit (Wochenplan, Funktionen, Verfügbarkeit, Abwesenheiten, Material, Unterkunft)", braucht: ["projekteListe", "projekteMachbarkeit", "plan", "stammdaten"], gern: ["antraege"],
     leser(x) {
       const l = auftragLage(x); if (l.ende) return l.ende;
-      if (l.ohneAngaben) return satz(`Für ${l.name} fehlen zuerst Angaben im Projekt.`, l.ohneAngaben.map((t) => ({ text: t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Danach prüft Josan Personen, Material und Unterkunft." });
+      if (l.ohneAngaben) return satz(`Für ${l.name} fehlen zuerst Angaben im Projekt.`, l.ohneAngaben.map((t) => ({ text: t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Danach prüft Wily Personen, Material und Unterkunft." });
       const fehlt = l.laeufe.flatMap(({ a, r }) => fehltZeilen(a, r)), n = nichtGelesenWort(l.laeufe);
       return satz(fehlt.length ? `Für ${l.name} ${fehlt.length === 1 ? "ist noch 1 Punkt" : `sind noch ${fehlt.length} Punkte`} offen.` : n.length ? `Für ${l.name} fehlt nichts Bekanntes, aber nicht alles ist gelesen.` : `Für ${l.name} fehlt nichts.`, fehlt.map((t) => ({ text: t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: grenzeVon(l.laeufe) });
     },
@@ -226,7 +226,7 @@ export const PROJEKTE = {
       const l = lebend(x.q.projekteListe.projekte).filter((p) => !wasGefragt(x) || projektPasst(x, p)).map((p) => ({ p, v: liste(p.varianten).filter((v) => v.status === "erfasst").sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm))), ja: liste(p.varianten).some((v) => v.status === "angenommen") })).filter((k) => k.v.length && !k.ja)
         .sort((a, b) => txt(b.v[0].erfasstAm).localeCompare(txt(a.v[0].erfasstAm)));
       return satz(l.length ? `${zahlWort(l.length, "Projektanfrage wartet", "Projektanfragen warten")} auf eine Entscheidung.` : "Keine Projektanfrage wartet auf eine Entscheidung.",
-        l.map(({ p, v }) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}${v[0].erfasstAm ? `: geprüft am ${datum(tagVon(v[0].erfasstAm))}` : ""}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Gezählt sind Anfragen, die im Projekt mit « Machbarkeit prüfen » gespeichert sind. Post und E-Mails liest Josan dafür nicht." });
+        l.map(({ p, v }) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}${v[0].erfasstAm ? `: geprüft am ${datum(tagVon(v[0].erfasstAm))}` : ""}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Gezählt sind Anfragen, die im Projekt mit « Machbarkeit prüfen » gespeichert sind. Post und E-Mails liest Wily dafür nicht." });
     },
   },
 };

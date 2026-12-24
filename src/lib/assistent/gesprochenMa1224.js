@@ -1,5 +1,5 @@
 // JOSAN · WIE EIN MITARBEITER FRAGT (S1, 24.12.2026 ; clé josan:zwilling_eins_1223). Vor den Listen von gesprochen.js gelesen, nur für ihn. PUR.
-import { freiMa } from "./gesprochenFrei1224.js";
+import { freiMa } from "./gesprochenFrei1224.js"; import { smartMa } from "./gesprochenSmart1224.js";
 const DA = "(?: schon| noch| jetzt| heute)*(?: genehmigt| angenommen| angekommen| bestätigt| bewilligt| abgelehnt| bearbeitet| geprüft| da| durch| ausgezahlt| entschieden| beantwortet)?", IST = "(?:ist|sind|wurde|wurden|wird|was ist mit|was wurde aus|wie steht es (?:um|mit)|wie ist der stand (?:von|bei))";
 /** Ce qui est À LUI, dit comme sur un chantier (MA-1, 24.12) : ces phrases répondaient avec un manuel ou « gehört nicht zu deinem Bereich ». */
 const meins = ({ B: b, Z, ZEIT }, B = (q, n) => b(`(?:${q})`, n)) => [
@@ -13,7 +13,7 @@ const meins = ({ B: b, Z, ZEIT }, B = (q, n) => b(`(?:${q})`, n)) => [
   B(`(?:wann|um wie viel uhr) (?:habe|hab|mache|ist|bin) (?:ich)?${ZEIT}(?: ich)? (?:feierabend|schluss|fertig|schichtende)`, Z("ma-f1", "$1")),
   B(`wo (?:steige|holt|sammelt|nimmt|steigt)(?: ich| mich)?(?: der| die)?(?: fahrer| kollege| bus)?(?: mich)?${ZEIT} (?:ein|ab|mit|auf)`, Z("ma-f2", "$1")),
 ];
-export const maMehr = ({ B, Z, ZEIT, NACHWEIS = "(?:lns?|leistungsnachweise?)", AUTO = "(?:auto|wagen|fahrzeug|bus|transporter)" }) => [...meins({ B, Z, ZEIT }), ...freiMa({ B, Z, ZEIT }),
+export const maMehr = ({ B, Z, ZEIT, NACHWEIS = "(?:lns?|leistungsnachweise?)", AUTO = "(?:auto|wagen|fahrzeug|bus|transporter)" }) => [...meins({ B, Z, ZEIT }), ...smartMa({ B, Z }), ...freiMa({ B, Z, ZEIT }),
   B(`was (?:muss|soll|kann) ich${ZEIT}(?: noch| alles)* (?:machen|tun|erledigen)${ZEIT}`, Z("ma-f24")),
   B(`(?:muss|soll) ich${ZEIT}(?: noch)? (?:etwas|was|irgendwas|irgendetwas) (?:machen|tun|erledigen)`, Z("ma-f24")),
   B("(?:was|ist(?: noch)? (?:etwas|was)) (?:ist |bei mir |für mich |von mir )*(?:heute |noch |alles )*(?:offen|zu tun|fällig|unerledigt)(?: bei mir| für mich)?", Z("ma-f24")),

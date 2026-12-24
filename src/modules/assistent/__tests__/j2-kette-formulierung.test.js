@@ -13,7 +13,7 @@ const { frageStellen } = await import("../../../lib/assistent/faktenraum.js");
 const { formulieren } = await import("../../../lib/assistent/formulierung.js");
 const { ALLE_QUELLEN } = await import("../wissen/useWissenQuellen.js");
 
-describe("J2 — la chaîne dans l'écran de Josan", () => {
+describe("J2 — la chaîne dans l'écran de Wily", () => {
   it("« Was ist der Engpass? » : tête, faits, limite, et le bouton qui ouvre la Kette", () => {
     const e = frageStellen("Was ist der Engpass?", { drole: "chefin" }, zwillingWelt());
     const f = formulieren(e, "de");
@@ -22,7 +22,7 @@ describe("J2 — la chaîne dans l'écran de Josan", () => {
     expect(f.saetze.some((s) => /Baustelle Muster: 30 Std\. verloren an Nachgewiesen/.test(s.text))).toBe(true);
     expect(f.gesten[0]).toMatchObject({ art: "navigation", ziel: { view: "lage", anker: "zwilling.stundenkette" } });
   });
-  it("aucune source neuve : Josan lit ce que l'hôte et quellen-zwilling ont déjà chargé", () => {
+  it("aucune source neuve : Wily lit ce que l'hôte et quellen-zwilling ont déjà chargé", () => {
     expect(Object.keys(ALLE_QUELLEN)).toContain("zwillingSoll");
     expect(Object.keys(ALLE_QUELLEN).some((k) => /regelkreis|engpass|glieder|bedingung/i.test(k))).toBe(false);
   });

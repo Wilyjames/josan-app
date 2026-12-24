@@ -50,7 +50,7 @@ describe("besteWoche.js — la meilleure semaine comparable, lue", () => {
     const s = besteVergleichbareWoche(zeilen, { montag: "2026-12-14", angestrebtMinuten: ZIEL });
     expect(SPANNE).toBe(0.2);
     expect(s).toMatchObject({ gemessen: true, wert: "99 Std.", woche: "2026-11-23" });
-    expect(s.satz).toBe("Woche ab 23.11.2026: 99 Std. durchgeführt bei 118 Std. beauftragt · 3 von 4 gelesenen Wochen vergleichbar (± 20 %).");
+    expect(s.satz).toBe("Woche ab 23.11.2026: 99 Std. durchgeführt bei 118 Std. beauftragt · 3 von 4 vergangenen Wochen mit gemessenen Std. vergleichbar (± 20 %).");
   });
   it("égalité → la plus récente ; un 0 mesuré reste une valeur ; Durchgeführt absent → la semaine n'entre pas", () => {
     const gleich = [...K("2026-11-16", 100, 90), ...K("2026-11-30", 100, 90)];
@@ -65,7 +65,7 @@ describe("besteWoche.js — la meilleure semaine comparable, lue", () => {
   it("aucune semaine dans la marge → « nicht gemessen » avec le nombre de semaines lues", () => {
     const s = besteVergleichbareWoche([...K("2026-11-30", 300, 280), ...K("2026-12-07", 20, 18)], { montag: "2026-12-14", angestrebtMinuten: ZIEL });
     expect(s.gemessen).toBe(false);
-    expect(s.satz).toBe("Keine vergleichbare Woche (± 20 % von 100 Std. beauftragt) unter 2 gelesenen Wochen: nicht gemessen.");
+    expect(s.satz).toBe("Keine vergleichbare Woche (± 20 % von 100 Std. beauftragt) unter den 2 vergangenen Wochen mit gemessenen Std. in der Stundenkette: nicht gemessen.");
   });
   it("lignes illisibles ignorées ; montag tronqué au jour", () => {
     const w = wochenAusKette([null, { montag: "kaputt", glied: 1, stunden: 3 }, { montag: "2026-12-07T00:00:00Z", glied: 1, stunden: "12,5" }, { montag: "2026-12-07", glied: 4, stunden: "7" }]);

@@ -230,6 +230,7 @@ const DYNAMISCHE_STELLEN = [
   //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
   "lib/unterwegs-mappe.js  key",
   "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
+  "lib/wartetHier1224.js  k",   // MA-3 24.12.2026 : trois clefs écrites en clair dans le fichier (« ausstand:schreiben », « ausstand:fremd », « v2:beleg-ausgang »), lecture seule
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».

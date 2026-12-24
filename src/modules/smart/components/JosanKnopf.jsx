@@ -47,13 +47,13 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", 
   // ailleurs se dit dans le titre, sans se mêler au compte d'ici.
   const anderswo = z.gelesen && Number.isFinite(+z.anderswo) && +z.anderswo > 0;
   const titel = z.gelesen
-    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (z.zaehlt ? " · " + tt("Wird gezählt") : "") + (z.zeilen > 0 ? " · " + zeilenFaelle(z.zeilen, z.zahl) : "") + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
-    : tt("Josan hat die Warteschlange noch nicht gelesen.");
+    ? (beruf ? tt(beruf) : tt("Wily öffnen")) + (z.zaehlt ? " · " + tt("Wird gezählt") : "") + (z.zeilen > 0 ? " · " + zeilenFaelle(z.zeilen, z.zahl) : "") + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
+    : tt("Wily hat die Warteschlange noch nicht gelesen.");
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (
     <button type="button" ref={rolltWeg ? undefined : platz}
       className={"jd-knopf no-print" + (z.gelesen ? "" : " jd-knopf-stumm") + (dringend ? " jd-knopf-rot" : "") + (rollt ? " jd-knopf-rollt" : "")}
-      data-anker="josan-knopf" title={titel} aria-label={tt("Josan öffnen")}
+      data-anker="josan-knopf" title={titel} aria-label={tt("Wily öffnen")}
       onClick={onOeffnen}>
       <JosanMarke gross />
       {z.gelesen && Number.isFinite(+z.zahl) && +z.zahl > 0

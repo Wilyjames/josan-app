@@ -88,7 +88,7 @@ const ZEILEN = [
   ["app.istZeitEntscheiden", "app.istZeitBestaetigen", "Gemeldete Ist-Zeit bestätigen", LOHN],
   // V6.plan.2 — Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter (25 Abläufe, 60 pas ; schichtZelleSetzen
   // figure deux fois dans kontingentFreigabe : un seul geste)
-  ["app.josanHandeln", "app.josanTuerHandeln", "Josan im Plan handeln lassen", ASSISTENT],
+  ["app.josanHandeln", "app.josanTuerHandeln", "Wily im Plan handeln lassen", ASSISTENT],
   ["app.kastenAusstatten", "app.kastenHinweisSetzen", "Hinweis am Baustellenkasten setzen", FENSTER],
   ["app.kastenAusstatten", "app.schichtenAnlegen", "Schichten im Kasten anlegen", FENSTER],
   ["app.kastenAusstatten", "app.sollbesetzungSpeichern", "Sollbesetzung speichern", FENSTER],

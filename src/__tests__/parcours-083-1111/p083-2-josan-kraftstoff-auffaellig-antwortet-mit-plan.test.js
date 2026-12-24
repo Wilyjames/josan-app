@@ -40,7 +40,7 @@ describe("P083-2 · une question d'anomalie sur le Kraftstoff ne reçoit pas les
       const r = frageStellen(satz, { drole: "kraftstoff" }, WELT);
       expect(r.erkannt).toBe(true);
       expect(r.refus && r.refus.code).toBe("nicht_gemessen");
-      expect(r.refus.text).toMatch(/Kraftstoff misst Josan noch nicht/);
+      expect(r.refus.text).toMatch(/Kraftstoff misst Wily noch nicht/);
       expect(r.antwort).toBeNull();
     });
   }

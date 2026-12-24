@@ -12,7 +12,7 @@ import { bandGefaltet, bandInDerReihe, BAND_GEFALTET } from "../dispoReihenfolge
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
-describe("La bande Josan se plie sur Material-QR, au téléphone seulement", () => {
+describe("La bande Wily se plie sur Material-QR, au téléphone seulement", () => {
   it("la règle : téléphone + Material-QR", () => {
     expect(BAND_GEFALTET).toEqual(["matverfolgung"]);
     expect(bandGefaltet(true, "matverfolgung")).toBe(true);
@@ -25,7 +25,7 @@ describe("La bande Josan se plie sur Material-QR, au téléphone seulement", () 
     const i = APP.indexOf('<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&');
     expect(i).toBeGreaterThan(0);
     const bloc = APP.slice(i, APP.indexOf("</DispoFalte>", i));
-    expect(bloc).toContain('titel={tt("Josan denkt mit")}');
+    expect(bloc).toContain('titel={tt("Wily denkt mit")}');
     expect(bloc).toContain("{!bandUnten&&<JosanBand beifahrer={josanBeifahrer}");
     // sans phrase, pas de ligne vide : le dépliant ne se pose que s'il y a des points
     expect(bloc).toMatch(/telefon=\{bandGefaltet\(telefonHoch,view\)&&!!\(josanBeifahrer&&josanBeifahrer\.gelesen&&josanBeifahrer\.saetze&&josanBeifahrer\.saetze\.length/);

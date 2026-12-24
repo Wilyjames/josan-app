@@ -6,7 +6,7 @@
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
+import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
@@ -70,7 +70,7 @@ async function massnahmeLesen(o) {
   const p = eine(text, o); if (p.halt) return { ...p, zeilen: [["Abweichung", nenn(n)]] }; const m = FRIST.exec(text); const frist = m ? tagLesen(m[1], o.jetzt) : null;
   const was = text.replace(FRIST, "").split(/[,;]\s*/u).map(txt).filter((x) => x && !(p.person && klein(x.replace(/^(?:verantwortlich(?:\s+ist)?:?|durch|von|für)\s+/iu, "")) === klein(p.person.name))).join(", ").replace(/[.\s]+$/u, "");
   const zeilen = [["Abweichung", nenn(n)], ["Maßnahme", was || "fehlt"], ["Verantwortlich", p.person ? p.person.name : "fehlt"], ["Bis", frist ? anzeigeTag(frist) : "fehlt"]];
-  if (!was || !p.person || !frist) return { halt: `Josan braucht die Maßnahme, eine verantwortliche Person und eine Frist. ${bsp}`, zeilen };
+  if (!was || !p.person || !frist) return { halt: `Wily braucht die Maßnahme, eine verantwortliche Person und eine Frist. ${bsp}`, zeilen };
   return { zeilen, schritt: { porte: DRITTE_TUER.MASSNAHME, args: { id: n.id, text: was, verantwortlich: p.person.name, verantwortlichId: p.person.maId, frist, ruf: rufNeu(), profil: o.kontext.drole }, text: "Die Maßnahme in den Vorgang der Qualität eintragen" } };
 }
 
@@ -79,11 +79,11 @@ const ZEITRAUM = new RegExp(`[,;]?\\s*(?:\\bvo[nm]\\s+${TAGWORT}\\s+bis\\s+(?:zu
 async function schulungLesen(o) {
   const { kopf, text } = teilen(o.satz); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
   const thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, ""); const zeilen = [["Person", p.person ? p.person.name : "fehlt"], ["Thema", thema || "fehlt"], ["Zeitraum", wann ? spanne(wann) : "fehlt"], ...(ort ? [["Ort", ort]] : [])];
-  if (!p.person || !thema || !wann) return { halt: "Josan braucht die Person, das Thema und den Zeitraum. Zum Beispiel: Lege eine Schulung für Max Muster an: Erste Hilfe, von 12.01.2027 bis 13.01.2027", zeilen };
+  if (!p.person || !thema || !wann) return { halt: "Wily braucht die Person, das Thema und den Zeitraum. Zum Beispiel: Lege eine Schulung für Max Muster an: Erste Hilfe, von 12.01.2027 bis 13.01.2027", zeilen };
   const v = wissen(o, "r_verwaltung"); if (v && Array.isArray(v.schulungen) && v.schulungen.some((s) => s && txt(s.mitarbeiterId) === p.person.maId && klein(s.thema) === klein(thema) && txt(s.von || s.datum).slice(0, 10) === wann.von)) return { halt: "Diese Schulung steht schon in der App.", zeilen };
   const s = { mitarbeiterId: p.person.maId, thema, von: wann.von, bis: wann.bis, ort: ort || null }; const { schulungFehler } = await import("../verwaltung/logic.js"); const fehler = schulungFehler(s); if (fehler) return { halt: fehler, zeilen };
   const da = schichten(o, p.person.name, wann.von, wann.bis);
-  return { zeilen: [...zeilen, schichtZeile(da)], offen: [`An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Josan nicht ein. Das machst du bei den Schulungen."],
+  return { zeilen: [...zeilen, schichtZeile(da)], offen: [`An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
     schritt: { porte: DRITTE_TUER.SCHULUNG, args: { schulung: s, ruf: rufNeu() }, text: `Die Schulung für ${p.person.name} anlegen` } };
 }
 
@@ -92,11 +92,11 @@ async function unterweisungLesen(o) {
   const p = eine(o.satz, o); if (p.halt) return p; const r = await o.lesen.gruppen(); if (!r || !Array.isArray(r.gruppen)) return { halt: "Die Unterweisungen sind nicht gelesen. Es wird nichts geändert." };
   const alle = r.gruppen.filter((g) => g && g.typ === "unterweisung" && g.verwalter); if (!alle.length) return { halt: "Du verwaltest keine Unterweisung. Zuweisen kann, wer die Gruppe verwaltet." };
   const genannt = alle.filter((g) => klein(o.satz).includes(klein(g.name))); const l = genannt.length ? genannt : alle;
-  if (!p.person) return { halt: "Josan braucht eine Person. Zum Beispiel: Weise Max Muster die Pflichtunterweisungen zu", zeilen: [["Deine Unterweisungen", kurz(alle.map((g) => txt(g.name)))]] };
+  if (!p.person) return { halt: "Wily braucht eine Person. Zum Beispiel: Weise Max Muster die Pflichtunterweisungen zu", zeilen: [["Deine Unterweisungen", kurz(alle.map((g) => txt(g.name)))]] };
   const neu = []; const nicht = []; for (const g of l) { const k = await o.lesen.kandidaten(g.id); if (!Array.isArray(k)) return { halt: "Die Unterweisungen sind nicht gelesen. Es wird nichts geändert." }; const t = k.filter((x) => x && klein(x.name) === klein(p.person.name)); if (t.length > 1) return { halt: `${p.person.name}: mehrere Konten heißen so. Bitte in der Gruppe selbst auswählen.` }; if (t.length) neu.push({ gruppe: g.id, name: txt(g.name), profilId: t[0].id }); else nicht.push(txt(g.name)); }
   const zeilen = [["Person", p.person.name], ...(neu.length ? [["Neu dabei", kurz(neu.map((x) => x.name))]] : []), ...(nicht.length ? [["Schon dabei oder ohne Konto", kurz(nicht)]] : [])];
   if (!neu.length) return { halt: `${p.person.name} ist schon überall dabei oder hat kein Konto in der App.`, zeilen };
-  return { zeilen, offen: ["Unterweisungen, die andere verwalten, sieht Josan hier nicht."], schritt: { porte: DRITTE_TUER.UNTERWEISUNG, args: { gruppen: neu.map(({ gruppe, profilId, name }) => ({ gruppe, profilId, name })) }, text: `${p.person.name} in ${neu.length === 1 ? "diese Unterweisung" : `diese ${neu.length} Unterweisungen`} aufnehmen` } };
+  return { zeilen, offen: ["Unterweisungen, die andere verwalten, sieht Wily hier nicht."], schritt: { porte: DRITTE_TUER.UNTERWEISUNG, args: { gruppen: neu.map(({ gruppe, profilId, name }) => ({ gruppe, profilId, name })) }, text: `${p.person.name} in ${neu.length === 1 ? "diese Unterweisung" : `diese ${neu.length} Unterweisungen`} aufnehmen` } };
 }
 
 // ---- 6. sortir du matériel pour une Schicht ----------------------------------------------------
@@ -113,7 +113,7 @@ async function ausgabeLesen(roh) {
   const zeilen = [["Material", a ? txt(a.name) : "fehlt"], ["Menge", menge ? `${String(menge).replace(".", ",")} ${txt(a && a.einheit) || "Stück"}` : "fehlt"], ["Bekommt", p.person ? p.person.name : "fehlt"], ["Baustelle", ort || "fehlt"], ["Tag", anzeigeTag(tag)]];
   const weg = a ? null : artikelFehlt(o.satz, o.welt); if (weg) return { halt: weg, zeilen: p.person ? [["Bekommt", p.person.name]] : [] };
   if (wann && wann.von !== wann.bis) return { halt: `Bitte nur einen Tag nennen. ${bsp}`, zeilen };
-  if (l.length > 1) return { halt: "Mehrere Artikel heißen so. Bitte im Material selbst auswählen.", zeilen }; if (!a || !menge || !p.person || !ort) return { halt: (!p.person && werIstNeu(o.satz)) || (a && p.person && menge && !ort ? `Für welche Baustelle? ${p.person.name} ist an diesem Tag nicht eingeplant. ${bsp}` : `Josan braucht Menge, Material, Person und Baustelle. ${bsp}`), zeilen };
+  if (l.length > 1) return { halt: "Mehrere Artikel heißen so. Bitte im Material selbst auswählen.", zeilen }; if (!a || !menge || !p.person || !ort) return { halt: (!p.person && werIstNeu(o.satz)) || (a && p.person && menge && !ort ? `Für welche Baustelle? ${p.person.name} ist an diesem Tag nicht eingeplant. ${bsp}` : `Wily braucht Menge, Material, Person und Baustelle. ${bsp}`), zeilen };
   const { artikelStand } = await import("../material/logic.js"); const lager = artikelStand(a, q.bewegungen, { verbrauch: q.verbrauch }).imLager; zeilen.push(["Im Lager", String(lager).replace(".", ",")]);
   if (menge > lager) return { halt: "So viel ist nicht im Lager.", zeilen }; if (!eigene.some((x) => klein(x) === klein(ort))) return { halt: `${p.person.name} ist an diesem Tag dort nicht eingeplant. Mit einem Grund buchst du das im Material selbst.`, zeilen };
   return { zeilen, schritt: { porte: DRITTE_TUER.AUSGABE, args: { artikelId: a.id, menge, baustelle: ort, empfaenger: p.person.name, empfaengerId: p.person.maId, geplantFuer: tag > heute ? tag : null, orte: orteIm(o.welt), ruf: rufNeu(), ...profil(o) }, text: tag > heute ? `Die Ausgabe für den ${anzeigeTag(tag)} buchen` : "Die Ausgabe jetzt buchen" } };
@@ -122,13 +122,13 @@ async function ausgabeLesen(roh) {
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
 async function bedarfLesen(o) {
   const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "")).replace(/[.,;\s]+$/u, ""); const ort = orteIm(o.welt).find((x) => klein(kopf).includes(klein(x))) || null;
-  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Josan braucht die Baustelle, das Material und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
+  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, das Material und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
   return { zeilen: [...zeilen, ["Geht an", DROLE_LABEL.material || "Material"]], offen: ["Der Bedarf geht als Aufgabe an das Material. Im Plan ändert sich nichts."], schritt: { porte: "aufgabeAnlegen", args: { an: "material", titel: `Bedarf für ${ort}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an das Material geben" } };
 }
 
 // ---- 8. le rapport de la semaine ---------------------------------------------------------------------
 async function berichtLesen(o) {
-  const { kopf, text } = teilen(o.satz); const ich = o.kontext.drole; const mo = wocheVon(kopf, o.jetzt, true); if (!mo) return { halt: "Diese Woche versteht Josan nicht. Zum Beispiel: Erstell den Wochenbericht für KW 52" };
+  const { kopf, text } = teilen(o.satz); const ich = o.kontext.drole; const mo = wocheVon(kopf, o.jetzt, true); if (!mo) return { halt: "Diese Woche versteht Wily nicht. Zum Beispiel: Erstell den Wochenbericht für KW 52" };
   const s = await o.lesen.koordination(ich); if (!s || !Array.isArray(s.todos)) return { halt: "Die Aufgaben und Berichte sind nicht gelesen. Es wird nichts gesendet." }; const { istEndzustand, berichtFehler } = await import("../koordination/logic.js");
   const so = berlinTagPlus(mo, 6); const meine = s.todos.filter((t) => t && t.besitzerRolle === ich); const tag = (v) => (v ? berlinTag(new Date(v)) : ""); const heute = berlinTag(o.jetzt);
   const fertig = meine.filter((t) => tag(t.erledigtAm) >= mo && tag(t.erledigtAm) <= so); const offen = meine.filter((t) => !istEndzustand(t) && t.status !== "erledigt"); const spaet = offen.filter((t) => t.deadline && tag(t.deadline) < heute); const fest = offen.filter((t) => t.status === "blockiert");
@@ -140,7 +140,7 @@ async function berichtLesen(o) {
 
 // ---- 9. un accès à l'app : un vrai e-mail part, il ne se rappelle pas ----------------------------------
 async function einladungLesen(o) {
-  if (!darfMitarbeiterEinladen(o.kontext.drole)) return { halt: "Das gehört nicht zu deinem Bereich." }; const p = eine(o.satz, o); if (p.halt) return p; if (!p.person) return { halt: "Josan braucht eine Person aus der App. Zum Beispiel: Lade Max Muster zur App ein" };
+  if (!darfMitarbeiterEinladen(o.kontext.drole)) return { halt: "Das gehört nicht zu deinem Bereich." }; const p = eine(o.satz, o); if (p.halt) return p; if (!p.person) return { halt: "Wily braucht eine Person aus der App. Zum Beispiel: Lade Max Muster zur App ein" };
   const m = maVon(o.welt).find((x) => txt(x.id) === p.person.maId) || {}; const mail = txt(m.email); const zeilen = [["Person", p.person.name], ["E-Mail", mail || "fehlt"]];
   if (!mail) return { halt: "Bei dieser Person steht keine E-Mail. Bitte zuerst in den Stammdaten eintragen.", zeilen }; const konten = await o.lesen.konten(); if (!Array.isArray(konten)) return { halt: "Die Konten sind nicht gelesen. Es wird nichts gesendet.", zeilen };
   const { mailGleich } = await import("../verwaltung/einladung.js"); const k = konten.filter((c) => c && (txt(c.mitarbeiter_id) === p.person.maId || mailGleich(c.email, mail)));
@@ -155,8 +155,8 @@ export const GESTEN_DRITTE = Object.freeze([
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
-  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },
-  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: ausgabeLesen },
+  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", ausgabeLesen) },
+  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", ausgabeLesen) },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
   { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },

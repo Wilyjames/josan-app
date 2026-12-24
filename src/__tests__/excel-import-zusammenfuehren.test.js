@@ -23,7 +23,7 @@ const JETZT = new Date("2026-09-16T20:26:04.389Z");
 function maison() {
   return {
     verbrauch: 9.5, preis: 1.85, dispoPin: "4711",
-    psa: { "SIPO": ["Weste"] }, rollen: { ...ROLLEN_DEF, chefin: { ...ROLLEN_DEF.chefin, label: "Chefin (Josan)" } },
+    psa: { "SIPO": ["Weste"] }, rollen: { ...ROLLEN_DEF, chefin: { ...ROLLEN_DEF.chefin, label: "Chefin (Wily)" } },
     baustellenAdr: { "Lohr Am Main": "Bahnhofstr. 1" }, chefTel: "+49 170 1", fuelBudget: 500, zielStunden: 42,
     kunden: ["InfraGo", "Arge Stölting", "FWG"], funktionen: [{ code: "SAS", kuerzel: "SAS", name: "Sicherungsaufsicht" }],
     dokumentRegel: "auch_fehlend", istToleranz: 10, urlaubTage: 28, pausenregel: [{ h: 6, min: 30 }],
@@ -63,7 +63,7 @@ describe("stammdatenZusammenfuehren — KETTE : le 16.09, classeur sans feuille 
   });
   it("le PIN de la Disposition et les rôles de la maison restent", () => {
     expect(neu.dispoPin).toBe("4711");
-    expect(neu.rollen.chefin.label).toBe("Chefin (Josan)");
+    expect(neu.rollen.chefin.label).toBe("Chefin (Wily)");
     expect(Object.keys(neu.rollen).sort()).toEqual(Object.keys(ROLLEN_DEF).sort());
   });
   it("les Mitarbeiter sont intacts, fiche par fiche", () => {

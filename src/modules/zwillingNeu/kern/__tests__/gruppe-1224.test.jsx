@@ -47,7 +47,7 @@ describe("eine Sammelzeile sagt was und wie viel", () => {
   it("die Lage: derselbe Grund, aber zwei Zustände, sind zwei Zeilen", () => {
     const u = lageStart(lauf("chefin", FLOTTE), jetzt).flatMap((g) => g.ursachen); expect(u.map((x) => x.eintraege.length).sort()).toEqual([1, 6]);
   });
-  it("Josan sagt dasselbe: abgelaufen und ohne Datum getrennt; ohne das medizinische Recht bleibt die Zahl", () => {
+  it("Wily sagt dasselbe: abgelaufen und ohne Datum getrennt; ohne das medizinische Recht bleibt die Zahl", () => {
     const l = lauf("chefin", [...FLOTTE, nach(1, "A"), nach(2, "B")]), namen = liegtForm(l).saetze.map((x) => x.karte && x.karte.name); expect(namen).toContain("6 Fahrzeuge ohne TÜV-Datum"); expect(namen).toContain("2 Nachweise fehlen für heute");
     expect(themaVon("fahrzeug_tuev")(l).saetze[0].text).toBe("1 Fahrzeug braucht einen neuen TÜV, 6 Fahrzeuge haben kein TÜV-Datum.");
     expect(ohneMedizin(lauf("fuhrpark", [nach(1, "A"), nach(2, "B")]), "fuhrpark").karten.map((e) => [e.was, e.wo])).toEqual([["2 Nachweise fehlen für heute", "A, B"]]);

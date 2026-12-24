@@ -42,7 +42,7 @@ function Bett({ b }) {
         </div>
         {meldung ? <p className="v2e-leise" role="status">{tt(meldung)}</p> : null}
       </> : null}
-      <p className="v2e-leise"><b>{tt("Josan bucht nie selbst.")}</b> {tt("Du buchst, trägst die Buchung in Unterkunft ein, dann wird das Verdikt neu gerechnet. Bis dahin bleibt es „zu bestätigen“.")}</p>
+      <p className="v2e-leise"><b>{tt("Wily bucht nie selbst.")}</b> {tt("Du buchst, trägst die Buchung in Unterkunft ein, dann wird das Verdikt neu gerechnet. Bis dahin bleibt es „zu bestätigen“.")}</p>
       <details><summary>{tt("Verdikt im Einzelnen")}</summary><VerdiktBlock v={b} titel={tt("Bett · Baustelle C")} /></details>
     </div>
   );
