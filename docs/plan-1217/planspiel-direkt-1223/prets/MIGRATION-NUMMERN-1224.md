@@ -201,4 +201,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224015500 | dok_ablauf_bestand_ref_1224 (les cloches d'avant signale_v2, réunies) | Z1, c4/z1-dok-glocke-ref-1224, donné par COORD |
 | 20261224015700 | signal_name_krank_tag_1224 (une ligne dans `signal_namen_1223`) | Z1, c4/z1-hebung-einmal-1224 |
 | 20261224014900 | komm_rueckweg_1224 (table fermée `komm_rueckweg`, `komm_mit_rueckweg`, `komm_gruppe_angelegt`, `komm_zurueck` : onze gestes du chat d’équipe se reprennent) | JUMEAU-2, c4/jumeau2-suite-1224 |
-| 20261224014900 | zwilling_nacht_server_1224 (la nuit au serveur : table de travail fermée, portes du service, horloge 02:10–03:40 ; n'écrit jamais dans le plan) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224, donné par COORD |
+| 20261224015900 | zwilling_nacht_server_1224 (la nuit au serveur : table de travail fermée, portes du service, horloge 02:10–03:40 ; n'écrit jamais dans le plan) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224, donné par COORD |
