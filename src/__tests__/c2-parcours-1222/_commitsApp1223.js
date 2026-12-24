@@ -279,6 +279,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "4af22fab74c0e0c8f08a4a872578b07a7189015b",   // Wily : eine Plattform am Schreibtisch (Start, Gespräch, Smart), und « Start » als Startsei
   "177be5c1880e506e4f9f766e7fa416f1bf24407d",   // « Frag Wily » : ein Chat im Team des Mitarbeiters (team:wily_faden_1224, aus)
   "473375db4c477ca61756b51bd094f5ba58266fe0",   // Wily au micro : vor Ort, Feierabend, Team, Bautagebuch, et les heures en mots
+  "750f2430e64edf7ab6f9cf20e54300aac3181fb6",   // Zwilling löst: der Ersatz wartet auf die Antwort des Servers, und fehlendes Material verde
+  "0494a7ea6e68a648896ff9e6c0ef94aacd3150c5",   // Wily apprend : la liste tient sur le téléphone ; App.jsx garde ses lignes ; compléments re
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).

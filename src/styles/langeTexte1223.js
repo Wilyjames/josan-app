@@ -224,7 +224,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem!important;overflow-wrap:anywhere}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem!important;overflow-wrap:break-word}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
@@ -310,7 +310,7 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ⑲ MA-TELEFON 24.12, téléphone, Dokumente : le même tableau, des colonnes trois fois moins larges, le nom reste à gauche */
 @media (max-width:40rem){
- .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:anywhere}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:break-word}
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):not(:first-child){min-width:6.75rem;max-width:7.5rem;padding-inline:.375rem}
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):first-child{min-width:11rem;max-width:11rem}
 }

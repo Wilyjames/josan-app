@@ -52,6 +52,7 @@ const V2_LESER = ["src/modules/assistent/wissen/fragen-quellen/zwilling.js", "sr
   "src/modules/verwaltung/anforderungSammeln.js" /* JUMEAU-2 24.12. : fasst die Dokument-Bitten eines Laufs je Person in eine Glocke zusammen ; die Aufträge selbst laufen wie bisher */,
   "src/modules/zwillingNacht/ersatzTun.js" /* SMART-3 24.12. : der Ausführer des Schritts « Ersatz über die Ersatzkette einplanen » (nur im Kommentar genannt) */, "src/modules/zwillingNacht/sofortStufe.js" /* SMART-3 24.12. : liest die Stufe und stellt den Auftrag durch stufeHandeln, die gemeinsame Tür */,
   "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/auftraege.js", "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
+  "src/modules/assistent/voll1224/zwillingNacht.js" /* 24.12 : le Nein dit à Wily, après la carte et le « Ja », par la porte unique neinSagen */, "src/modules/zwillingNeu/steuerung/lesen.js" /* JUMEAU-2 24.12 : auftraegeGanz(AUFTRAG_PORTEN.lesen), la seule lecture */, "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 24.12 : gesteVon, le nom d'un geste, pur */,
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -100,7 +101,7 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   it("la source « Zwilling » de Wily ne fait que LIRE les ordres (24.12.)", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/assistent/wissen/fragen-quellen/zwilling.js"), "utf8");
-    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen"]);
+    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))].sort()).toEqual(["lesen", "stopp"]);   // « stopp » : la lecture zwilling_bereich_stopp_lesen, pour dire ce qui est arrêté
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {

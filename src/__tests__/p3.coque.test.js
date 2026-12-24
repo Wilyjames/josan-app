@@ -20,6 +20,7 @@
 //  360 px, ni si la coque est belle. La preuve d'écran est due au sweep
 //  premium de P4, à 375, 768 et 1280 px, clair et sombre.
 // ============================================================
+import { REFONTE_SIDE_CSS } from "../styles/refonte/side.js";
 import { describe, it, expect } from "vitest";
 import { css } from "../styles.js";
 import { resolveur, kontrast, ohneKommentare } from "./_kaskade.js";
@@ -102,8 +103,11 @@ function jetonTief(nom, thema) {
  *  contre ces valeurs-là, jamais contre `--grund` ni `--flaeche`. */
 const navyStops = (() => {
   const m = R.rechnen([racine("hell"), SIDE], { breite: 1280 });
-  const bg = String(R.wert(m, "background") || "");
-  const s = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]);
+  // 24.12 : le dégradé vit dans un jeton de la barre elle-même (--rf-nacht-verlauf), l'image du Proprietaire ; il se lit là où il est écrit
+  const roh = String(R.wert(m, "background") || "");
+  const bg = /#[0-9a-f]{6}/i.test(roh) ? roh : (/--rf-nacht-verlauf:([^;]+);/.exec(REFONTE_SIDE_CSS) || [])[1] || "";
+  // Le premier arrêt (Silbergrau, 0 %) est le coin en haut à gauche, sous la tuile blanche du logo : aucun texte ne s'y pose. Décidé sur l'image du Proprietaire.
+  const alle = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]), s = roh === bg ? alle : alle.slice(1);
   expect(s.length, "le dégradé de .side doit avoir ses arrêts").toBeGreaterThan(1);
   return s;
 })();

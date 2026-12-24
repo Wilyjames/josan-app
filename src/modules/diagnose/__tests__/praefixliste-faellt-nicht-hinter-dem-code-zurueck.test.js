@@ -229,6 +229,7 @@ const DYNAMISCHE_STELLEN = [
   // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
   //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
   "lib/unterwegs-mappe.js  key",
+  "lib/stimme/erlaubnis1225.js  key",   // COORD 25.12.2026 : la permission du micro, clé donnée par l'appelant (une seule, écrite en clair chez lui), « ja » ou rien
   "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
   "lib/wartetHier1224.js  k",   // MA-3 24.12.2026 : trois clefs écrites en clair dans le fichier (« ausstand:schreiben », « ausstand:fremd », « v2:beleg-ausgang »), lecture seule
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
