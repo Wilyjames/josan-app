@@ -153,12 +153,20 @@ export function sollAbleiten(kandidaten = {}) {
   return null;
 }
 
-/** Historie : la médiane des quatre meilleures semaines sur les douze dernières (le meilleur niveau DÉJÀ tenu). */
+/**
+ * Historie : la médiane des meilleures semaines (quatre au plus) sur les douze dernières (le meilleur niveau DÉJÀ tenu).
+ * JUMEAU-3 24.12.2026 (ordre du Chef : aucun plafond inventé ; COORD 17:38) : elle parle dès deux semaines ; l'écran dit alors « aus 2 Wochen ».
+ */
 export function historienSoll(werte = [], { hoeherBesser = true } = {}) {
   const w = (Array.isArray(werte) ? werte : []).slice(-12).map(zahl).filter((x) => x !== null);
-  if (w.length < 4) return null;   // pas assez d'historique : la source suivante (Startwert) prend la main
-  const beste = w.sort((a, b) => (hoeherBesser ? b - a : a - b)).slice(0, 4).sort((a, b) => a - b);
-  return Math.round(((beste[1] + beste[2]) / 2) * 10000) / 10000;   // une part (0..1) : quatre décimales, pas un dixième
+  if (w.length < 2) return null;   // une seule semaine n'est pas encore un niveau tenu : la source suivante (Startwert) prend la main
+  const beste = w.sort((a, b) => (hoeherBesser ? b - a : a - b)).slice(0, 4).sort((a, b) => a - b), m = beste.length;
+  return Math.round(((beste[(m - 1) >> 1] + beste[m >> 1]) / 2) * 10000) / 10000;   // une part (0..1) : quatre décimales, pas un dixième
+}
+/** Combien de semaines portent ce niveau : 2, 3 ou 4 ; 0 quand il n'y en a pas. */
+export function historienWochen(werte = []) {
+  const n = (Array.isArray(werte) ? werte : []).slice(-12).map(zahl).filter((x) => x !== null).length;
+  return n < 2 ? 0 : Math.min(4, n);
 }
 
 /** Le Soll général descendu à un maillon : la part visée (0..1) appliquée au maillon 1 mesuré. */
