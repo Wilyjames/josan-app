@@ -18,6 +18,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 8de4f3902e2d2bcae13082105232bc1265300e05 | c4/sakra-filter-zurueck-1224 | Sakra, « Zeiterfassung — mein Team » : les trois choix Baustelle, Person et Erfasst von sont de nouveau là, comme avant le 23.12. | — | —
 - 89c4c6b47dba402e2b8059d8c16bfb850b165240 | c4/lot-dossier-erste-note-1224 | Entscheidungen : une étape impossible (« geprüft » avant « gespeichert ») n'entre plus au journal d'un dossier (rien de visible pour le Chef) | 20261224001900, seule (supabase/migrations) ; attend le texte 91d9d630… en base, sinon avertit et ne change rien | aucune clé
 - ee341c9ac831b3ee6efa211307ebff0da411eea0 | c4/s2-ecrans-h108-1224 | Team : la liste des chats a repris sa hauteur, les Baustellen remontent, la page ne glisse plus. Baustellen-Postfach au téléphone : toutes les sections sont de nouveau ouvertes, « Dokument hinzufügen » compris ; les jours des LN attendus se lisent sans clic | — | —
+- bbe139722035f9abad0d148a3606155abf181f03 | c4/s2-ln-karte-oben-1224 | Baustellen-Postfach au bureau : la carte des Leistungsnachweise attendus est de nouveau en haut, comme le 22.12. (se réunit sans conflit avec ee341c9ac83 et 01beac38482) | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
