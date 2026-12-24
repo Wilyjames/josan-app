@@ -717,7 +717,7 @@
    ]
   },
   "src/modules/stammdaten/austrittLohnGlocke.js": {
-   "lignes": 83,
+   "lignes": 84,
    "tranches": [
     [
      1,
@@ -726,8 +726,8 @@
     ],
     [
      66,
-     83,
-     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà)."
+     84,
+     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -807,7 +807,7 @@
     [
      1,
      47,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -842,12 +842,12 @@
    ]
   },
   "src/modules/stammdaten/stammSchirm.js": {
-   "lignes": 79,
+   "lignes": 83,
    "tranches": [
     [
      1,
-     79,
-     "darfPersonalakte = darfSchreiben('verwaltung') (juge renommer/retirer), ordre CSS des sections, STAMM_SPRUENGE, zielStundenNormal (1–168, demi-heures), stammRechteZeile ; aucune écriture."
+     83,
+     "darfPersonalakte = darfSchreiben('verwaltung') (juge renommer/retirer), ordre CSS des sections, STAMM_SPRUENGE, zielStundenNormal (1–168, demi-heures), stammRechteZeile ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -927,7 +927,7 @@
     [
      754,
      821,
-     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      822,
@@ -1516,7 +1516,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
      "devrait": false
     }
@@ -1528,8 +1528,8 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
-    "src/modules/stammdaten/austrittLohnGlocke.js:80",
-    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+    "src/modules/stammdaten/austrittLohnGlocke.js:81",
+    "src/modules/stammdaten/austrittLohnGlocke.js:82"
    ],
    "ecrit": [
     {
@@ -2547,7 +2547,7 @@
     {
      "art": "glocke",
      "typ": "austritt_lohn_schluss",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "soll": false
     },
     {
@@ -2557,7 +2557,7 @@
      "soll": true
     }
    ],
-   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
@@ -3616,7 +3616,7 @@
    "raison": "localStorage.setItem (s.setItem) non attrapé par le grep : écriture technique locale (préférence de navigation)."
   },
   {
-   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:82",
    "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep."
   },
   {

@@ -27,5 +27,5 @@ Avant le prochain Lohn-Monat. Un mois déjà figé n'est pas recalculé par cett
 ## Banc
 `src/modules/zeitbefund/__tests__/abrechnung-trotz-abwesenheit-1224.test.js`.
 
-## Revenir
+## Revenir (retour)
 Retirer la clé.

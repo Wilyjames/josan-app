@@ -564,7 +564,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "abwesenheit/UrlaubArbeitHinweis",   // audit 10.11 Urlaub B1 : `if (!konflikte.length) return null` — sans Urlaub sur un jour travaillé, rien à dire ; sa liste est bancée dans lohn/__tests__/audit1011-urlaub-arbeit-geht-vor (④⑤)
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "arbeitsunfall/MeineUnfaelle",       // MA-2 (23.12) : sans déclaration lue, `return null` ; lecture ratée = dite ; peinte nourrie (`start`) par son banc
-      "antraege/MaSonstigeKurz",           // MA-3 (23.12) : sans Vorschuss ni Tausch, il rend la phrase vide de son hôte (`leer`), nue = null ; peinte nourrie : ma-profil/__tests__/ma-sachen-1223
+      "antraege/RueckfrageAntworten", /* MA-3 (24.12) : sans Rückfrage, pas de bouton ; peint nourri : __tests__/ma3-rueckfrage-antworten-1224 */ "antraege/MaSonstigeKurz",           // MA-3 (23.12) : sans Vorschuss ni Tausch, il rend la phrase vide de son hôte (`leer`), nue = null ; peinte nourrie : ma-profil/__tests__/ma-sachen-1223
       "anschlaege/AushangWarnung", "lohn/LohnUngeklaertSignal",   // `if (!offen.length) return null` · M3.w11d (22.11) : lohn:gruppe_maid_1122 AUS, ou rien sans maId au nom partagé → null ; peint nourri : m3-w11d-1122/lohn-ungeklaert-signal
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       "ln/LnErledigt",                     // M9 (03.12) LN-STRUKTUR C-2 : la coque « ✓ Erledigt » ne peint que ses enfants (aucun sans appelant) ; peinte nourrie : ln-struktur-1203/ln-struktur-c

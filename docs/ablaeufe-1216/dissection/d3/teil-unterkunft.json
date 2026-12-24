@@ -2018,7 +2018,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:53",
         "komponente": "KautionSchluessel (dans UnterkunftVertraege.jsx:310)",
         "knopf_de": "Buchen"
       },
@@ -2068,7 +2068,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:56",
         "komponente": "KautionSchluessel",
         "knopf_de": "Ausgeben"
       },
@@ -2109,7 +2109,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:84",
         "komponente": "KautionSchluessel",
         "knopf_de": "↩ zurück"
       },
@@ -2144,7 +2144,7 @@
         {
           "art": "datei",
           "ziel": "Fotos du protocole (saveFile, id ukprot-…)",
-          "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:59"
+          "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:60"
         },
         {
           "art": "kv",
@@ -2153,7 +2153,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:61",
         "komponente": "KautionSchluessel (protokollSenden)",
         "knopf_de": "Speichern"
       },
@@ -2169,7 +2169,7 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/components/KautionSchluessel.jsx:59",
+        "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
         "src/modules/unterkunft/kautionSchluessel.js:77",
         "src/modules/unterkunft/kautionSchluessel.js:165"
       ],

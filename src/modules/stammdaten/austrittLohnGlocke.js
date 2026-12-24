@@ -72,8 +72,9 @@ export async function austrittLohnMelden({ maId, name, datum, istGeschlossen, se
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) return null;
   let geschlossen;
   try {
-    const lies = istGeschlossen || (async (m) => (await import("../abschluss/repository.js")).abschlussRepository.istGeschlossen(m));
-    geschlossen = !!(await lies(tag.slice(0, 7)));
+    // A6 24.12 : `istGeschlossen` rend vrai aussi quand le mois est ILLISIBLE ; `sperrStand` le distingue.
+    const lies = istGeschlossen || (async (m) => { const s = await (await import("../abschluss/repository.js")).abschlussRepository.sperrStand(m); return s === "unbekannt" ? null : s === "zu"; });
+    const zu = await lies(tag.slice(0, 7)); geschlossen = zu === null ? null : !!zu;
   } catch { geschlossen = null; }
   const n = austrittLohnGlocke({ maId, name, datum: tag, geschlossen, urlaubsabgeltung: urlaubsabgeltungHinweisAn() });
   if (!n) return null;

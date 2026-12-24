@@ -351,7 +351,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}
       {alleGeladen && seg === "vertraege" &&
-        <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
+        <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege} mitarbeiter={baustellenPersonal(mitarbeiter || [])}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)

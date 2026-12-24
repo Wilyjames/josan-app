@@ -394,8 +394,8 @@
    "id": "verwaltung.plansperreZelleSetzen",
    "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
    "appels": [
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:143"
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:141"
    ],
    "ecrit": [
     {
@@ -408,7 +408,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
    "peutAussi": [
     "chefin",
     "master"
@@ -416,7 +416,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
      "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
@@ -587,7 +587,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:126",
+    "src/modules/verwaltung/hooks.js:131",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:139",
     "src/legacy/App.jsx:3718",
@@ -652,7 +652,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:111",
+    "src/modules/verwaltung/hooks.js:116",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403",
@@ -787,7 +787,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:118",
+    "src/modules/verwaltung/hooks.js:123",
     "src/legacy/App.jsx:4492",
     "src/modules/verwaltung/repository.js:1408",
     "src/modules/verwaltung/repository.js:1665"
@@ -830,7 +830,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:119",
+    "src/modules/verwaltung/hooks.js:124",
     "src/modules/verwaltung/repository.js:1745"
    ],
    "ecrit": [
@@ -869,7 +869,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:121",
+    "src/modules/verwaltung/hooks.js:126",
     "src/modules/verwaltung/repository.js:553",
     "src/modules/verwaltung/repository.js:555"
    ],
@@ -913,9 +913,9 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:76",
+    "src/modules/verwaltung/hooks.js:81",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -972,7 +972,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:93",
+    "src/modules/verwaltung/hooks.js:98",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894",
     "src/modules/verwaltung/repository.js:670",
     "src/modules/verwaltung/repository.js:3473"
@@ -1019,7 +1019,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:77",
+    "src/modules/verwaltung/hooks.js:82",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900",
     "src/modules/verwaltung/repository.js:698",
     "src/modules/verwaltung/repository.js:3457"
@@ -1063,7 +1063,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:78",
+    "src/modules/verwaltung/hooks.js:83",
     "src/modules/verwaltung/repository.js:730",
     "src/modules/verwaltung/repository.js:3462"
    ],
@@ -1107,7 +1107,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:79",
+    "src/modules/verwaltung/hooks.js:84",
     "src/modules/verwaltung/repository.js:763",
     "src/modules/verwaltung/repository.js:3467"
    ],
@@ -1151,7 +1151,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237",
     "src/modules/verwaltung/repository.js:3027",
     "src/modules/verwaltung/repository.js:3047",
@@ -1199,7 +1199,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:94",
+    "src/modules/verwaltung/hooks.js:99",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2553",
     "src/modules/verwaltung/repository.js:774",
@@ -1262,7 +1262,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:108",
+    "src/modules/verwaltung/hooks.js:113",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399",
@@ -1341,7 +1341,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:100",
+    "src/modules/verwaltung/hooks.js:105",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2649",
     "src/modules/verwaltung/repository.js:920"
@@ -1391,7 +1391,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:107",
+    "src/modules/verwaltung/hooks.js:112",
     "src/modules/verwaltung/repository.js:1060"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:102",
+    "src/modules/verwaltung/hooks.js:107",
     "src/modules/verwaltung/repository.js:987",
     "src/modules/verwaltung/repository.js:988",
     "src/modules/verwaltung/repository.js:998"
@@ -1497,7 +1497,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:127",
+    "src/modules/verwaltung/hooks.js:132",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
     "src/modules/verwaltung/repository.js:1790",
@@ -1599,7 +1599,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:128",
+    "src/modules/verwaltung/hooks.js:133",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685",
     "src/modules/verwaltung/repository.js:1945",
     "src/modules/verwaltung/schulungPose.js:300"
@@ -1648,7 +1648,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:129",
+    "src/modules/verwaltung/hooks.js:134",
     "src/modules/verwaltung/repository.js:1980",
     "src/modules/verwaltung/schulungPose.js:326"
    ],
@@ -1695,7 +1695,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:112",
+    "src/modules/verwaltung/hooks.js:117",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934",
     "src/modules/verwaltung/repository.js:2460"
    ],
@@ -1741,7 +1741,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:115",
+    "src/modules/verwaltung/hooks.js:120",
     "src/modules/verwaltung/repository.js:2495",
     "src/modules/verwaltung/repository.js:2496"
    ],
@@ -1785,7 +1785,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:140",
+    "src/modules/verwaltung/hooks.js:145",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011",
     "src/modules/verwaltung/repository.js:2154"
@@ -1830,7 +1830,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:132",
+    "src/modules/verwaltung/hooks.js:137",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101",
     "src/modules/verwaltung/urlaubSaisieFest.js:51",
     "src/modules/verwaltung/repository.js:2000",
@@ -1880,8 +1880,8 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:116",
-    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+    "src/modules/verwaltung/hooks.js:121",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
     "src/modules/verwaltung/repository.js:2515"
    ],
    "ecrit": [
@@ -1929,7 +1929,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:117",
+    "src/modules/verwaltung/hooks.js:122",
     "src/modules/verwaltung/repository.js:2547"
    ],
    "ecrit": [
@@ -1968,7 +1968,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:141",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2207",
@@ -2051,7 +2051,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:142",
+    "src/modules/verwaltung/hooks.js:147",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402",
     "src/modules/verwaltung/repository.js:2938",
     "src/modules/verwaltung/repository.js:2953",
@@ -2100,7 +2100,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:143",
+    "src/modules/verwaltung/hooks.js:148",
     "src/modules/verwaltung/repository.js:2987",
     "src/modules/verwaltung/repository.js:3000",
     "src/modules/verwaltung/repository.js:3006",
@@ -2187,7 +2187,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:120",
+    "src/modules/verwaltung/hooks.js:125",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631",
     "src/modules/verwaltung/repository.js:1770"
    ],
@@ -2262,7 +2262,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811",
     "src/modules/verwaltung/repository.js:3069",
     "src/modules/verwaltung/repository.js:3104",
@@ -2307,7 +2307,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/hooks.js:151",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833",
     "src/modules/verwaltung/repository.js:3125",
     "src/modules/verwaltung/repository.js:3134",
@@ -2351,7 +2351,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:147",
+    "src/modules/verwaltung/hooks.js:152",
     "src/modules/verwaltung/repository.js:3149",
     "src/modules/verwaltung/repository.js:3161",
     "src/modules/verwaltung/repository.js:3571"
@@ -2398,7 +2398,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/hooks.js:153",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892",
     "src/modules/verwaltung/repository.js:3180",
     "src/modules/verwaltung/repository.js:3208",
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:154",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
     "src/modules/verwaltung/repository.js:3221",
     "src/modules/verwaltung/repository.js:3244",
@@ -2493,7 +2493,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:152",
+    "src/modules/verwaltung/hooks.js:157",
     "src/modules/verwaltung/repository.js:3263",
     "src/modules/verwaltung/repository.js:3281",
     "src/modules/verwaltung/repository.js:3587"
@@ -2540,7 +2540,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/hooks.js:155",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935",
     "src/modules/verwaltung/repository.js:3299",
     "src/modules/verwaltung/repository.js:3336",
@@ -2584,7 +2584,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:151",
+    "src/modules/verwaltung/hooks.js:156",
     "src/modules/verwaltung/repository.js:3361",
     "src/modules/verwaltung/repository.js:3382",
     "src/modules/verwaltung/repository.js:3585"
@@ -3859,8 +3859,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:350",
-    "src/modules/statistik/components/Wirtschaft.jsx:673",
+    "src/modules/statistik/components/Wirtschaft.jsx:351",
+    "src/modules/statistik/components/Wirtschaft.jsx:678",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -3870,7 +3870,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:641)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:644)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3911,7 +3911,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:718",
+    "src/modules/statistik/components/Wirtschaft.jsx:724",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -3926,7 +3926,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:716)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:722)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3960,7 +3960,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:745",
+    "src/modules/statistik/components/Wirtschaft.jsx:751",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -3970,7 +3970,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:738)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:744)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -6759,7 +6759,7 @@
    "id": "zeitbefund.praesenzMelden",
    "titre_de": "Präsenz melden (Sakra)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:360",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:361",
     "src/modules/zeitbefund/repository.js:357",
     "src/modules/zeitbefund/repository.js:384",
     "src/modules/zeitbefund/repository.js:388"
@@ -6805,7 +6805,7 @@
    "id": "zeitbefund.istSakraMelden",
    "titre_de": "Ist-Zeit melden (Sakra / Mitarbeiter)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
     "src/modules/zeitbefund/repository.js:497",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -6857,7 +6857,7 @@
    "id": "zeitbefund.praesenzQualifizieren",
    "titre_de": "Präsenz qualifizieren (Einsatzleitung)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:364",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:365",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453",
     "src/modules/zeitbefund/repository.js:456"
@@ -6902,8 +6902,8 @@
    "id": "zeitbefund.kastenAlleAnwesend",
    "titre_de": "Kasten: Alle anwesend",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:560",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:578",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:561",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:579",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453"
    ],
@@ -6917,7 +6917,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:988)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:989)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -6945,7 +6945,7 @@
    "id": "zeitbefund.ruecknahmeQualifizierung",
    "titre_de": "Qualifizierung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:694",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
     "src/modules/zeitbefund/repository.js:1253",
     "src/modules/zeitbefund/repository.js:1270",
     "src/modules/zeitbefund/repository.js:1272"
@@ -6960,7 +6960,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7021,9 +7021,9 @@
    "id": "zeitbefund.istSetzen",
    "titre_de": "Ist-Zeit erfassen (Speichern)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:372",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:373",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:381",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -7068,7 +7068,7 @@
    "id": "zeitbefund.kastenNachPlan",
    "titre_de": "Kasten: Planzeiten übernehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:604",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
     "src/modules/zeitbefund/repository.js:1175",
     "src/modules/zeitbefund/repository.js:1207",
     "src/modules/zeitbefund/repository.js:1215"
@@ -7083,7 +7083,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:993)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:994)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7111,7 +7111,7 @@
    "id": "zeitbefund.ruecknahmeNachPlan",
    "titre_de": "Planzeiten-Übernahme zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:689",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
     "src/modules/zeitbefund/repository.js:1332",
     "src/modules/zeitbefund/repository.js:1359",
     "src/modules/zeitbefund/repository.js:1365"
@@ -7126,7 +7126,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7155,7 +7155,7 @@
    "id": "zeitbefund.durchfuehrungSetzen",
    "titre_de": "Durchführung befunden (Zeile)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:402",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:403",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:663",
     "src/modules/zeitbefund/repository.js:676"
@@ -7197,8 +7197,8 @@
    "id": "zeitbefund.kastenDurchgefuehrt",
    "titre_de": "Kasten durchgeführt",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:617",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:626",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:627",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:676"
    ],
@@ -7212,7 +7212,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7242,8 +7242,8 @@
    "id": "zeitbefund.abwesenheitEintragen",
    "titre_de": "Abwesenheit über einen Zeitraum eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:648",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:656",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:657",
     "src/modules/zeitbefund/repository.js:575",
     "src/modules/zeitbefund/repository.js:609",
     "src/modules/zeitbefund/repository.js:614",
@@ -7259,7 +7259,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7287,8 +7287,8 @@
    "id": "zeitbefund.ruecknahmeAbwesenheit",
    "titre_de": "Abwesenheit zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:698",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:702",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:703",
     "src/modules/zeitbefund/repository.js:1292",
     "src/modules/zeitbefund/repository.js:1305",
     "src/modules/zeitbefund/repository.js:1308",
@@ -7304,7 +7304,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7340,8 +7340,8 @@
    "id": "zeitbefund.korrigieren",
    "titre_de": "Korrektur eintragen (Kategorie + Text)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:422",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:433",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:423",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:434",
     "src/modules/zeitbefund/repository.js:701",
     "src/modules/zeitbefund/repository.js:732"
    ],
@@ -7351,7 +7351,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7386,8 +7386,8 @@
    "id": "zeitbefund.istFreigeben",
    "titre_de": "Ist-Zeit freigeben",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:391",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:392",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:394",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515"
    ],
@@ -7401,7 +7401,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7469,9 +7469,9 @@
    "id": "zeitbefund.abrechnungSetzen",
    "titre_de": "Stunden abrechnen (Lohn-Manager)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:463",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1469",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:464",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:466",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1470",
     "src/modules/zeitbefund/repository.js:834",
     "src/modules/zeitbefund/repository.js:918"
    ],
@@ -7481,7 +7481,7 @@
      "cible": "state:zeitbefunde (korrekturen : entrée art abrechnung, minutes, écart, version)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665)",
+   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666)",
    "bouton": "Stunden abrechnen / Neu abrechnen → Abrechnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7512,7 +7512,7 @@
    "id": "zeitbefund.abrechnungZuruecknehmen",
    "titre_de": "Abrechnung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:487",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:488",
     "src/modules/zeitbefund/repository.js:961",
     "src/modules/zeitbefund/repository.js:981"
    ],
@@ -7522,7 +7522,7 @@
      "cible": "state:zeitbefunde (entrée marquée zurueckgenommen)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)",
    "bouton": "Zurücknehmen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7547,8 +7547,8 @@
    "id": "zeitbefund.korrekturGesehen",
    "titre_de": "Abweichende Abrechnung als gesehen markieren",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:496",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:504",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:505",
     "src/modules/zeitbefund/repository.js:765",
     "src/modules/zeitbefund/repository.js:781"
    ],
@@ -7558,7 +7558,7 @@
      "cible": "state:zeitbefunde (gesehen + gesehenVon[rolle])"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)",
+   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)",
    "bouton": "Gesehen",
    "declencheur": "clic | événement: cloche zeitbefund_abgerechnet",
    "profil": "teamleiter",
@@ -7588,8 +7588,8 @@
    "id": "zeitbefund.abrechnungNachtragen",
    "titre_de": "Nachtrag nach Monatsabschluss eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:452",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:453",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:455",
     "src/modules/zeitbefund/repository.js:1029",
     "src/modules/zeitbefund/repository.js:1125"
    ],
@@ -7599,7 +7599,7 @@
      "cible": "state:zeitbefunde (entrée abrechnung avec nachtrag {grund, von, ts, monat})"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)",
    "bouton": "Nachtrag → Nachtrag eintragen",
    "declencheur": "clic",
    "profil": "chefin",
@@ -7627,7 +7627,7 @@
      "cible": "ist_person_zuordnen (state:ist : maId + marque zugeordnet, event_log ist_person_zugeordnet)"
     }
    ],
-   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
    "bouton": "Zuordnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -8575,7 +8575,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:402",
      "quoi": "LN eingegangen (au LN-Prüfer)",
      "devrait": true
     }
@@ -8584,15 +8584,15 @@
    "id": "dateien.lnHochladen",
    "titre_de": "Leistungsnachweis im Baustellen-Postfach hochladen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:395",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:400",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:404",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:408",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:388",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:393",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:397",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:401",
     "src/modules/dateien/logic.js:544",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1746",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1767",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1769",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1770"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1739",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1760",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1762",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1763"
    ],
    "ecrit": [
     {
@@ -8612,13 +8612,13 @@
      "cible": "plan:week:<tag> croix ln=\"X\" (updateWeek, logic.js:544)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 LN hochladen / 🗄 Aus Datencenter importieren",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:85 (DARF_LN) ; src/modules/dateien/components/BaustellenPostfach.jsx:289 rechtOderStandard(\"sonder.postfach_ln\") ; garde src/modules/dateien/components/BaustellenPostfach.jsx:738 useSchreibWache(\"dateien\") ; src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:85 (DARF_LN) ; src/modules/dateien/components/BaustellenPostfach.jsx:282 rechtOderStandard(\"sonder.postfach_ln\") ; garde src/modules/dateien/components/BaustellenPostfach.jsx:731 useSchreibWache(\"dateien\") ; src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "doutes": "Le Teamleiter peut déposer (DARF_LN) mais n'écrit ni plan ni ln : son dépôt reste « zu prüfen » sous ln.box_manuell_nur_ln (l.372). Le dépôt ne sonne chez personne : seul un toast local.",
    "lot": "dateien"
   },
@@ -8633,8 +8633,8 @@
    "id": "dateien.rechnungZuordnen",
    "titre_de": "Rechnung dem Zeitraum zuordnen (Postfach)",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:436",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:441",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:429",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:434",
     "src/modules/dateien/logic.js:556"
    ],
    "ecrit": [
@@ -8647,13 +8647,13 @@
      "cible": "plan:week:<tag> rechnr + re=\"X\" (planSchreiben, logic.js:556)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "🧾 Rechnung zuordnen",
    "suivants": [
     "dateien.rechnungZuordnungEntfernen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:86 (DARF_RECH) ; src/modules/dateien/components/BaustellenPostfach.jsx:290 rechtOderStandard(\"sonder.postfach_rechnung\") ; garde plan logic.js via schreibWacheFehler src/modules/dateien/logic.js:555",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:86 (DARF_RECH) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_rechnung\") ; garde plan logic.js via schreibWacheFehler src/modules/dateien/logic.js:555",
    "doutes": "La croix RE n'est posée que si le profil écrit le plan : lnb ne l'écrit pas (P016-F5), donc la Zuordnung existe sans croix pour lnb.",
    "lot": "dateien"
   },
@@ -8669,10 +8669,10 @@
    "id": "dateien.tankbelegHochladen",
    "titre_de": "Tankbeleg im Baustellen-Postfach hochladen und zuordnen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:498",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:491",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1713",
     "src/modules/dateien/components/BaustellenPostfach.jsx:1720",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1727",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:503"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:496"
    ],
    "ecrit": [
     {
@@ -8688,13 +8688,13 @@
      "cible": "lnManagementRepository.tankbelegMehrfachZuordnen → state:tankbelegzuordnung (ln/managementRepository.js:1224)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 Tankbeleg hochladen",
    "suivants": [
     "dateien.tankbelegEntfernen"
    ],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:291 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1722 ; src/lib/roles.js:1255 (kraftstoff)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:284 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1715 ; src/lib/roles.js:1255 (kraftstoff)",
    "doutes": "Le DOPPELBELEG refusé sonne chez le Kraftstoff-Manager côté repository (commentaire l.1707) — non vérifié dans ce lot.",
    "lot": "dateien"
   },
@@ -8722,7 +8722,7 @@
    "id": "dateien.fotoHinzufuegen",
    "titre_de": "Baustellen-Foto hochladen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:535",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:528",
     "src/modules/dateien/repository.js:401"
    ],
    "ecrit": [
@@ -8735,14 +8735,14 @@
      "cible": "state:baustellenfotos"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📷 Foto hochladen",
    "suivants": [
     "dateien.fotoVerschieben",
     "dateien.fotoLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:93 (DARF_FOTO) ; src/modules/dateien/components/BaustellenPostfach.jsx:292 ; porte src/modules/dateien/repository.js:376 darfDateien → src/lib/roles.js:1338 (dateien)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:93 (DARF_FOTO) ; src/modules/dateien/components/BaustellenPostfach.jsx:285 ; porte src/modules/dateien/repository.js:376 darfDateien → src/lib/roles.js:1338 (dateien)",
    "doutes": "La cloche va à TOUTE l'Einsatzleitung (dispo:einsatzleiter), y compris à l'auteur.",
    "lot": "dateien"
   },
@@ -8764,8 +8764,8 @@
    "id": "dateien.fotoLoeschen",
    "titre_de": "Baustellen-Foto in den Papierkorb legen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:976",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:999",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:969",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:992",
     "src/modules/dateien/repository.js:483",
     "src/modules/dateien/repository.js:524",
     "src/modules/dateien/repository.js:802"
@@ -8780,14 +8780,14 @@
      "cible": "statusEntfernen (state:dateien_status)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1538)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1531)",
    "bouton": "🗑 entfernen",
    "suivants": [
     "dateien.fotoWiederherstellen",
     "dateien.statusEntfernen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1552 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:747 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1545 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:740 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
    "doutes": "korbOhneFantome (l.802) est le nettoyage d'un rejeu croisé, rangé ici.",
    "lot": "dateien"
   },
@@ -8815,8 +8815,8 @@
    "id": "dateien.fotoWiederherstellen",
    "titre_de": "Baustellen-Foto aus dem Papierkorb zurückholen",
    "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1020",
     "src/modules/dateien/components/BaustellenPostfach.jsx:1027",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1034",
     "src/modules/dateien/repository.js:588",
     "src/modules/dateien/repository.js:603",
     "src/modules/dateien/repository.js:604"
@@ -8827,11 +8827,11 @@
      "cible": "state:baustellenfotos + state:baustellenfotos_papierkorb"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1587)",
+   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1580)",
    "bouton": "↩ Wiederherstellen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1597 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1590 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8858,8 +8858,8 @@
    "id": "dateien.fotoVerschieben",
    "titre_de": "Baustellen-Foto in ein anderes Postfach verschieben",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1062",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1074",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1055",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1067",
     "src/modules/dateien/repository.js:685"
    ],
    "ecrit": [
@@ -8868,11 +8868,11 @@
      "cible": "state:baustellenfotos (deux Kästen)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1555)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1548)",
    "bouton": "↪ verschieben / Verschieben",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1555 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1548 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8886,10 +8886,10 @@
    "id": "dateien.lnEntfernen",
    "titre_de": "Leistungsnachweise einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1092",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1110",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1114",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1115"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1085",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1103",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1107",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1108"
    ],
    "ecrit": [
     {
@@ -8901,13 +8901,13 @@
      "cible": "plan:week:<tag> ln=\"\" (planSchreiben)"
     }
    ],
-   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1382)",
+   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1375)",
    "bouton": "🗑 LN entfernen",
    "suivants": [
     "dateien.lnHochladen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1401 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:966 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1394 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:959 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
    "doutes": "Les croix LN effacées ne reviennent pas avec la restauration du Papierkorb LN : à reposer à la main (texte l.1091).",
    "lot": "dateien"
   },
@@ -8920,7 +8920,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1148",
      "quoi": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
      "devrait": false
     }
@@ -8929,9 +8929,9 @@
    "id": "dateien.rechnungZuordnungEntfernen",
    "titre_de": "Rechnungs-Zuordnung einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1130",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1156"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1123",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1148",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1149"
    ],
    "ecrit": [
     {
@@ -8943,13 +8943,13 @@
      "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
     }
    ],
-   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1433)",
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1426)",
    "bouton": "🗑 Rechnungs-Zuordnung entfernen",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1468 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:967",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1461 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:960",
    "doutes": "Sans corbeille (irréversible). Sous la clé AUS un Kasten sans entrée state:rechnungzuordnung sort muet (postfachRechnungAufheben.js:5).",
    "lot": "dateien"
   },
@@ -8965,10 +8965,10 @@
    "id": "dateien.tankbelegEntfernen",
    "titre_de": "Tankbeleg aus dem Baustellen-Postfach entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1196",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1221",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1225",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1230"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1189",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1214",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1218",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1223"
    ],
    "ecrit": [
     {
@@ -8980,11 +8980,11 @@
      "cible": "lnManagementRepository.tankbelegDateiLoeschen / tankbelegAufheben → state:tankbelegzuordnung"
     }
    ],
-   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1473)",
+   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1466)",
    "bouton": "🗑 (Tankbeleg entfernen)",
    "suivants": [],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1501 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:968 ; src/lib/roles.js:1255",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1494 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:961 ; src/lib/roles.js:1255",
    "lot": "dateien"
   },
   {
@@ -9228,10 +9228,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
+     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "PDF herunterladen / PDF erzeugen / Drucken / Per WhatsApp",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1122 (bouton présent si l'hôte câble le fil) ; hôte src/modules/phasec/PhaseCSchirme.jsx:105",
@@ -9265,10 +9265,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1912) : cloches aux destinataires + umlauf app_gesendet"
+     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1914) : cloches aux destinataires + umlauf app_gesendet"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "In der App senden",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1594 (dokument-senden, tous sauf qm) ; src/modules/dateien/components/DokumentAnsicht.jsx:1138 darfSenden",
@@ -9294,10 +9294,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792) : fichier rangé, document « zurück erhalten »"
+     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794) : fichier rangé, document « zurück erhalten »"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Unterschriebene Datei hinterlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1734 (darfSchreiben && !eingefroren) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9333,10 +9333,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1729) + Verlauf du document"
+     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1731) + Verlauf du document"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Als gesendet markieren / Als unterschrieben anerkennen / Ablehnung erfassen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1155 (darfSchreiben) ; uebergangPruefen src/modules/dateien/components/DokumentAnsicht.jsx:936 ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9364,7 +9364,7 @@
      "cible": "onNeueVersion → nouvelle version chaînée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Neue Version anlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1168 (darfSchreiben && (eingefroren || abgelehnt)) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9385,10 +9385,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)"
+     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1769)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Archivieren",
    "profil": "chefin",
    "droit": "src/lib/roles.js:1620 (dokument_archivieren : master, chefin) ; src/modules/dateien/components/DokumentAnsicht.jsx:1130 darfArchivieren",
@@ -9412,10 +9412,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)"
+     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bearbeiten (LnwBearbeiten)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) › Bearbeiten (LnwBearbeiten)",
    "bouton": "Bearbeiten",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:587 (darfSchreiben ou sakraPruefen) ; korrekturPruefen ; src/lib/roles.js:1159 (ln)",
@@ -9439,10 +9439,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003) : décision rangée avec le PDF contrôlé"
+     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005) : décision rangée avec le PDF contrôlé"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Zur Unterschrift freigeben / Zur Unterschrift senden",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:633 (onFreigeben && darfSchreiben && istLnw) ; src/lib/roles.js:1159",
@@ -9468,10 +9468,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154) ; dernière zone → retour automatique au LN-Manager"
+     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2156) ; dernière zone → retour automatique au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) (chez le Sakra : MaDokument)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) (chez le Sakra : MaDokument)",
    "bouton": "In der App unterschreiben / Unterschrift speichern",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:495 unterschriftPruefen (zone de sa personne, darfZoneUnterschreiben chez l'hôte) ; src/components/MaDokument.jsx:494",
@@ -9497,7 +9497,7 @@
      "cible": "kundenDirekt.oeffnen/unterschreiben → session client + signature datée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bauüberwacher-Pad",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) › Bauüberwacher-Pad",
    "bouton": "Bauüberwacher unterschreiben lassen / Fertig",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:500 (zone client, modus) ; src/components/MaDokument.jsx:494 (sakraFaeden)",
@@ -9528,7 +9528,7 @@
      "cible": "onZurueckAnManager → PDF signé rangé + cloche aux profils LN (gemeldet)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "An den LN-Manager zurück",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:611 (onZurueckAnManager && istLnw) ; refus sans signature src/modules/dateien/components/DokumentAnsicht.jsx:612",
@@ -9551,10 +9551,10 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130) : tâche au LN-Manager"
+     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132) : tâche au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Angaben stimmen nicht",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1110 (onKorrekturAnfordern && istLnw) ; src/components/MaDokument.jsx:494",
@@ -10807,7 +10807,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:392)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -10841,7 +10841,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:393)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -10867,7 +10867,7 @@
    "appels": [
     "src/modules/zeitMeldung/folge.js:119",
     "src/modules/zeitMeldung/folge.js:120",
-    "src/modules/abwesenheit/wirkung.js:315"
+    "src/modules/abwesenheit/wirkung.js:323"
    ],
    "ecrit": [
     {
@@ -10882,7 +10882,7 @@
     "zeitMeldung.folgeErledigen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/abwesenheit/wirkung.js:315 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "droit": "src/modules/abwesenheit/wirkung.js:323 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10904,7 +10904,7 @@
    "id": "zeitMeldung.folgeErledigen",
    "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
     "src/modules/zeitMeldung/folge.js:135",
     "src/modules/zeitMeldung/folge.js:137",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
@@ -15142,7 +15142,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
      "devrait": false
     }
@@ -15154,8 +15154,8 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
-    "src/modules/stammdaten/austrittLohnGlocke.js:80",
-    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+    "src/modules/stammdaten/austrittLohnGlocke.js:81",
+    "src/modules/stammdaten/austrittLohnGlocke.js:82"
    ],
    "ecrit": [
     {
@@ -15799,9 +15799,9 @@
    "id": "abschluss.monatSchliessen",
    "titre_de": "Lohnmonat schließen (Schnappschuss)",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:203",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:334",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:336",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:204",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:339",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:341",
     "src/modules/abschluss/repository.js:197",
     "src/modules/abschluss/repository.js:237"
    ],
@@ -15815,7 +15815,7 @@
      "cible": "state:monatsabschluss[<monat>] (status geschlossen, schnappschuss, verlauf)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "🔒 Monat schließen / 🔒 Trotzdem schließen",
    "declencheur": "clic",
    "suivants": [
@@ -15823,7 +15823,7 @@
     "abschluss.monatOeffnen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -15843,7 +15843,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
      "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
      "devrait": false
     }
@@ -15856,7 +15856,7 @@
    "titre_de": "Monatsbücher aller Abteilungen archivieren",
    "appels": [
     "src/modules/abschluss/repository.js:290",
-    "src/modules/abschluss/repository.js:419"
+    "src/modules/abschluss/repository.js:420"
    ],
    "ecrit": [
     {
@@ -15864,12 +15864,12 @@
      "cible": "dokumentationRepository.monatArchivieren (state:dokumentationen)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture)",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture)",
    "bouton": null,
    "declencheur": "geste:abschluss.monatSchliessen",
    "suivants": [],
    "profil": "lohn",
-   "droit": "src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/lib/roles.js:1142",
+   "droit": "src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/lib/roles.js:1142",
    "peutAussi": [
     "chefin",
     "master"
@@ -15877,7 +15877,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:560",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:571",
      "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
      "devrait": false
     }
@@ -15889,12 +15889,12 @@
    "id": "abschluss.monatOeffnen",
    "titre_de": "Lohnmonat wieder öffnen",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:242",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:453",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:247",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:446",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:458",
     "src/modules/abschluss/repository.js:302",
     "src/modules/abschluss/repository.js:333",
-    "src/modules/abschluss/repository.js:361"
+    "src/modules/abschluss/repository.js:362"
    ],
    "ecrit": [
     {
@@ -15910,14 +15910,14 @@
      "cible": "monatOeffnenSicherung (point de restauration lib/backup.js)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "Monat wieder öffnen → Öffnen",
    "declencheur": "clic",
    "suivants": [
     "abschluss.monatSchliessen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -15925,13 +15925,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/repository.js:364",
+     "ou": "src/modules/abschluss/repository.js:365",
      "quoi": "lohn/lohn_monat_wieder_geoeffnet",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/abschluss/repository.js:381",
+     "ou": "src/modules/abschluss/repository.js:382",
      "quoi": "lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)",
      "devrait": false
     }
@@ -17132,11 +17132,11 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:97)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:72)",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
       "schwelle": "neuGesperrt.length > 0 → question obligatoire",
       "sichtbar": "« Sperre verschärfen? » + toast",
       "zurueck": "remettre la case (même écran)"
@@ -17149,7 +17149,7 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:128",
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:126",
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
@@ -17881,7 +17881,7 @@
      "profil": "verwaltung",
      "ecran": "Sentinelle UebertragVerfallWaechter montée dans l'App (src/legacy/App.jsx:5568) ; onglet Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Verfall des Resturlaubs (01.04) dokumentieren",
       "2": "proposer « Verfall des Resturlaubs (01.04) dokumentieren » pré-rempli, un clic l'accepte",
@@ -17890,10 +17890,10 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Verfall des Resturlaubs (01.04) dokumentieren »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     },
@@ -18004,7 +18004,7 @@
      "profil": "verwaltung",
      "ecran": "Coquille Dispo (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:30) / Urlaub (effet VB:1815)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
      "stufen": {
       "1": "bandeau « Verfall gebucht »",
       "2": "—",
@@ -18016,7 +18016,7 @@
       "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2145",
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
-      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"
@@ -19254,7 +19254,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -20916,7 +20916,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:325)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:326)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -20943,7 +20943,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:716)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:722)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"
@@ -23813,7 +23813,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:216)",
+      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:217)",
       "schwelle": "écart ≤ stammdaten.istToleranz (src/modules/zeitbefund/maIstHinweis.js:57) → proposer l'heure ; au-delà → case « offen » (src/modules/zeitbefund/abrechnung.js:384)",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523 ; marque « korrigiert » côté bureau",
       "zurueck": "réécriture par le bureau istSetzen src/modules/zeitbefund/repository.js:484 ; fehlt pour le Sakra lui-même une fois la case geprüft"
@@ -23906,7 +23906,7 @@
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1234)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
      "teile": [
       [
        "zeitbefund.kastenAlleAnwesend"
@@ -23915,7 +23915,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:444), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -23938,7 +23938,7 @@
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24035,7 +24035,7 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1184)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
      "teile": [
       [
        "zeitbefund.kastenNachPlan"
@@ -24044,7 +24044,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:216), Meldung du Sakra (repository.js:503), check-in",
+      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:217), Meldung du Sakra (repository.js:503), check-in",
       "schwelle": "Meldung ou check-in = plan, ou écart ≤ istToleranz → reprendre (canal nach_plan, src/modules/zeitbefund/repository.js:1226) ; au-delà → case offen + cloche ist_abweichung",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt/zeitbefund_nach_plan (src/modules/zeitbefund/repository.js:1232), cloche ist_abweichung repository.js:535",
       "zurueck": "kastenNachPlanZuruecknehmen src/modules/zeitbefund/repository.js:1332"
@@ -24067,7 +24067,7 @@
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24170,7 +24170,7 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1281)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
      "teile": [
       [
        "zeitbefund.kastenDurchgefuehrt"
@@ -24255,11 +24255,11 @@
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:727), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -24282,7 +24282,7 @@
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24317,7 +24317,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:630"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
    },
    "erkennung": {
     "heute": null,
@@ -24370,11 +24370,11 @@
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:569)",
+      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:576)",
       "schwelle": "Ist corrigée après décompte → correction « nachgemeldet » avec le texte de la Klärung",
       "sichtbar": "Verlauf zeitbefund_korrigiert src/modules/zeitbefund/repository.js:737",
       "zurueck": "fehlt (append-only, aucune porte de retrait)"
@@ -24402,7 +24402,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "écart à expliquer sur une case",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:422"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423"
    },
    "erkennung": {
     "heute": null,
@@ -24447,7 +24447,7 @@
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -24561,13 +24561,13 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
     },
     {
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
     }
    ],
    "weiter": [
@@ -24575,16 +24575,16 @@
     "D4.zeitbefund.nachtrag"
    ],
    "weiter_extern": [
-    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
+    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:784) fait commander le décompte",
     "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "ereignis": {
     "art": "signal",
     "quoi": "file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung",
-    "ou": "src/modules/zeitbefund/abrechnung.js:728"
+    "ou": "src/modules/zeitbefund/abrechnung.js:736"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:728",
+    "heute": "src/modules/zeitbefund/abrechnung.js:736",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -24650,12 +24650,12 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
     }
    ],
    "weiter": [],
    "weiter_extern": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
    ],
    "ereignis": {
     "art": "signal",
@@ -24663,7 +24663,7 @@
     "ou": "src/modules/zeitbefund/repository.js:940"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:691",
+    "heute": "src/modules/zeitbefund/abrechnung.js:699",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -24674,7 +24674,7 @@
      "soll": false
     }
    ],
-   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:597)",
+   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:605)",
    "domaene": "lohn",
    "regler": {
     "wo": [
@@ -24704,7 +24704,7 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
     }
    ],
    "weiter": [
@@ -24716,7 +24716,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur découverte après la clôture du mois",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:452"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453"
    },
    "erkennung": {
     "heute": null,
@@ -24763,7 +24763,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -25910,14 +25910,14 @@
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "state:ln (BaustellenPostfach.jsx:357), cibles ablageZiele (logic.js:493), pièce entrante (Datencenter / canal)",
       "schwelle": "une seule cible non storniert, pas de LN geprüft sur le jour (lnZieleTeilen logic.js:614)",
       "sichtbar": "toast + LN « zu prüfen » au LnPostfach",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1110 (dateiLoeschen → Papierkorb LN)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1103 (dateiLoeschen → Papierkorb LN)"
      },
      "stufen": {
       "1": "cloche : « LN pour Kasten X arrivé, non rangé »",
@@ -25937,14 +25937,14 @@
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "rechnreg (ausgangNummern, BaustellenPostfach.jsx:313) et A-Nr du Kasten",
       "schwelle": "une seule Nr. du registre dont l'A-Nr correspond et LN coché sur tous les jours",
       "sichtbar": "ligne 🧾 + chip doppelt (l.1438)",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1155 (aufheben)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1148 (aufheben)"
      },
      "stufen": {
       "1": "signaler un Kasten LN complet sans Rechnung",
@@ -25970,7 +25970,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:348"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:341"
    },
    "erkennung": {
     "heute": null,
@@ -25980,29 +25980,29 @@
     {
      "art": "kv",
      "typ": "state:ln",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:395",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:388",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "ln_eingang",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:402",
      "soll": true
     }
    ],
-   "endSignal": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:443)",
+   "endSignal": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:436)",
    "regler": {
     "wo": [
      "src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:380 schalter ln.box_manuell_nur_ln",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:373 schalter ln.box_manuell_nur_ln",
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1148 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:368",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:361",
      "plafond": "garde-fou : Ja exigé pour remplacer un LN geprüft",
      "quoi": "frage « Geprüften Leistungsnachweis ersetzen? »"
     }
@@ -26084,7 +26084,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur de dépôt constatée dans le dossier",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1402"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1395"
    },
    "erkennung": {
     "heute": null,
@@ -26094,21 +26094,21 @@
     {
      "art": "verlauf",
      "typ": "aufheben (sous clé nr)",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1148",
      "soll": false
     }
    ],
    "endSignal": null,
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1148 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1151",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1144",
      "plafond": "garde-fou : Grund exigé",
      "quoi": "motif obligatoire"
     }
@@ -26129,14 +26129,14 @@
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "Beleg (montant betragAus l.172), cibles ablageZiele",
       "schwelle": "montant lisible, cible unique, pas DOPPELBELEG",
       "sichtbar": "toast + ligne ⛽ du dossier",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1221 (Papierkorb Tankbelege)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1214 (Papierkorb Tankbelege)"
      },
      "stufen": {
       "1": "cloche : Beleg reçu sans Kasten",
@@ -26188,7 +26188,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "ticket de carburant déposé",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:457"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:450"
    },
    "erkennung": {
     "heute": null,
@@ -26198,14 +26198,14 @@
     {
      "art": "kv",
      "typ": "state:tankbelegzuordnung",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:503",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:496",
      "soll": false
     }
    ],
-   "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:503)",
+   "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:496)",
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1722 darfDoppelbelegFreigeben"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1715 darfDoppelbelegFreigeben"
     ],
     "granularite": "aucun"
    },
@@ -26233,7 +26233,7 @@
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26352,7 +26352,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "photo de chantier prise",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:525"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:518"
    },
    "erkennung": {
     "heute": "src/modules/dateien/repository.js:442 (cloche à l'arrivée)",
@@ -26728,7 +26728,7 @@
     {
      "geste": "dateien.dokPdfAusgeben",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -26760,7 +26760,7 @@
     {
      "geste": "dateien.dokRueckgabeAblegen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26787,7 +26787,7 @@
     {
      "geste": "dateien.dokZustandSetzen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26867,7 +26867,7 @@
     {
      "geste": "dateien.dokNeueVersion",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26928,7 +26928,7 @@
     {
      "geste": "dateien.dokArchivieren",
      "profil": "chefin",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26994,7 +26994,7 @@
     {
      "geste": "dateien.dokKorrigieren",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -27021,7 +27021,7 @@
     {
      "geste": "dateien.dokFreigeben",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -27086,7 +27086,7 @@
     {
      "geste": "dateien.dokUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -27118,7 +27118,7 @@
     {
      "geste": "dateien.dokBauueberwacherUnterschrift",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -27145,9 +27145,9 @@
     {
      "geste": "dateien.dokZurueckAnManager",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisch",
-     "auto_beleg": "src/lib/dokument/ablage.js:2154 (unterschreiben : retour automatique à la dernière signature)",
+     "auto_beleg": "src/lib/dokument/ablage.js:2156 (unterschreiben : retour automatique à la dernière signature)",
      "regel": {
       "akteur": "autopilot",
       "daten": "dernière zone signée",
@@ -27163,11 +27163,11 @@
       "5": "idem"
      },
      "ausfuehrung": {
-      "1": "src/lib/dokument/ablage.js:2154",
-      "2": "src/lib/dokument/ablage.js:2154",
-      "3": "src/lib/dokument/ablage.js:2154",
-      "4": "src/lib/dokument/ablage.js:2154",
-      "5": "src/lib/dokument/ablage.js:2154"
+      "1": "src/lib/dokument/ablage.js:2156",
+      "2": "src/lib/dokument/ablage.js:2156",
+      "3": "src/lib/dokument/ablage.js:2156",
+      "4": "src/lib/dokument/ablage.js:2156",
+      "5": "src/lib/dokument/ablage.js:2156"
      }
     }
    ],
@@ -27183,7 +27183,7 @@
     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899"
    },
    "erkennung": {
-    "heute": "src/lib/dokument/ablage.js:2154",
+    "heute": "src/lib/dokument/ablage.js:2156",
     "brancher": ""
    },
    "signal_aus": [
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -28708,7 +28708,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:392"
    },
    "erkennung": {
     "heute": null,
@@ -28777,7 +28777,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:393"
    },
    "erkennung": {
     "heute": null,
@@ -28825,10 +28825,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "ou": "src/modules/abwesenheit/wirkung.js:315"
+    "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
-    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50 (minuterie 5 min, écran Dispo ouvert)",
     "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
    },
    "domaene": "plan",
@@ -29014,7 +29014,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1678)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29074,7 +29074,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -29107,7 +29107,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1650 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -29167,7 +29167,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1668) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1678) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -29178,7 +29178,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -33152,7 +33152,7 @@
     {
      "art": "glocke",
      "typ": "austritt_lohn_schluss",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "soll": false
     },
     {
@@ -33162,7 +33162,7 @@
      "soll": true
     }
    ],
-   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
@@ -34125,13 +34125,13 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     },
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "automatisch",
      "auto_beleg": "src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)",
      "stufen": {
@@ -34164,7 +34164,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
    },
    "signal_aus": [
     {
@@ -34186,13 +34186,13 @@
      "soll": false
     }
    ],
-   "endSignal": "state:monatsabschluss[<monat>].status = geschlossen (src/modules/abschluss/repository.js:237) ; les gardes istGeschlossen (src/modules/abschluss/repository.js:395) verrouillent ensuite le mois",
+   "endSignal": "state:monatsabschluss[<monat>].status = geschlossen (src/modules/abschluss/repository.js:237) ; les gardes istGeschlossen (src/modules/abschluss/repository.js:396) verrouillent ensuite le mois",
    "domaene": "lohn",
    "regler": {
     "wo": [
      "src/lib/roles.js:1142 (droit abschluss réglable par schreibRechte)",
-     "src/modules/abschluss/repository.js:461 (abschluss.laufender_monat_zu)",
-     "src/modules/abschluss/repository.js:449 (abschluss.erzwungen_mit_notiz)"
+     "src/modules/abschluss/repository.js:462 (abschluss.laufender_monat_zu)",
+     "src/modules/abschluss/repository.js:450 (abschluss.erzwungen_mit_notiz)"
     ],
     "granularite": "aucun"
    },
@@ -34204,7 +34204,7 @@
      "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
     },
     {
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:185",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:186",
      "plafond": "garde-fou 1",
      "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
     }
@@ -34225,7 +34225,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     }
    ],
@@ -34238,7 +34238,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:441"
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:446"
    },
    "erkennung": {
     "heute": null,
@@ -34248,17 +34248,17 @@
     {
      "art": "glocke",
      "typ": "lohn_monat_wieder_geoeffnet",
-     "ou": "src/modules/abschluss/repository.js:381",
+     "ou": "src/modules/abschluss/repository.js:382",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "lohn_monat_wieder_geoeffnet",
-     "ou": "src/modules/abschluss/repository.js:364",
+     "ou": "src/modules/abschluss/repository.js:365",
      "soll": false
     }
    ],
-   "endSignal": "state:monatsabschluss[<monat>].status = offen (src/modules/abschluss/repository.js:361)",
+   "endSignal": "state:monatsabschluss[<monat>].status = offen (src/modules/abschluss/repository.js:362)",
    "domaene": "lohn",
    "regler": {
     "wo": [
@@ -35670,10 +35670,10 @@
   {
    "id": "arbeitsunfall.warteschlange",
    "appels": [
-    "src/modules/arbeitsunfall/warteschlange.js:33",
-    "src/modules/arbeitsunfall/warteschlange.js:41",
-    "src/modules/arbeitsunfall/warteschlange.js:43",
-    "src/modules/arbeitsunfall/warteschlange.js:53",
+    "src/modules/arbeitsunfall/warteschlange.js:38",
+    "src/modules/arbeitsunfall/warteschlange.js:46",
+    "src/modules/arbeitsunfall/warteschlange.js:48",
+    "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
     "src/modules/arbeitsunfall/repository.js:72"
    ],
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:186"
+    "src/modules/verwaltung/medizinUrteil.js:189"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:194",
-    "src/modules/verwaltung/medizinUrteil.js:208",
-    "src/modules/verwaltung/medizinUrteil.js:216",
-    "src/modules/verwaltung/medizinUrteil.js:221"
+    "src/modules/verwaltung/medizinUrteil.js:121",
+    "src/modules/verwaltung/medizinUrteil.js:197",
+    "src/modules/verwaltung/medizinUrteil.js:211",
+    "src/modules/verwaltung/medizinUrteil.js:219",
+    "src/modules/verwaltung/medizinUrteil.js:224"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36364,7 +36364,7 @@
   },
   {
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1020"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1013"
    ],
    "raison": "fotoPapierkorb : lecture de la corbeille.",
    "lot": "dateien"
@@ -36409,7 +36409,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:101",
+    "src/modules/antraege/checkinStatus.js:123",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -36447,7 +36447,7 @@
   },
   {
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:43"
    ],
    "raison": "lecture de state:zeitbefunde",
    "lot": "antraege"
@@ -36650,7 +36650,7 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    ],
    "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)",
    "lot": "schale"
@@ -36882,7 +36882,7 @@
    "lot": "zeitbefund"
   },
   {
-   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
    "quoi": "« Gesehen » n'existe que pour un décompte ; une correction ordinaire (korrigieren) attend un gesehen qu'aucun bouton ne pose.",
    "lot": "zeitbefund"
   },
@@ -36897,7 +36897,7 @@
    "lot": "dateien"
   },
   {
-   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:404",
+   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:397",
    "quoi": "lnPlanMarkeSetzen et alsErhalten sont sur une même ligne sans accolades : seul lnPlanMarkeSetzen dépend de lnPruefer, alsErhalten part même pour un dépôt « zu prüfen ».",
    "lot": "dateien"
   },
@@ -36937,7 +36937,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50",
    "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert.",
    "lot": "antraege"
   },
@@ -37002,7 +37002,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
    "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu).",
    "lot": "schale"
   },
@@ -37344,17 +37344,17 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:408",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
    "raison": "setLnState (spiegelSchreiben state:ln)",
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1746",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1739",
    "raison": "lnPapierOhnePlantagAblegen",
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1767",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1760",
    "raison": "lnPapierMehrfachAblegen",
    "lot": "dateien"
   },
@@ -37554,7 +37554,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:82",
    "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep.",
    "lot": "stammGemeinsam"
   },
@@ -37639,7 +37639,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
    "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)",
    "lot": "schale"
   },
@@ -40615,7 +40615,7 @@
    "schritt": 5,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40623,7 +40623,7 @@
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40631,7 +40631,7 @@
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40639,7 +40639,7 @@
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40647,7 +40647,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -50315,7 +50315,7 @@
   {
    "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
    "plafond": "ancres de paie 2",
-   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728)",
+   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728)",
    "lot": "zeitbefund"
   },
   {
