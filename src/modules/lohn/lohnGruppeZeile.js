@@ -36,7 +36,7 @@ export function lohnZeileVorab(sd, A, args = {}) {
   const name = A && A.name;
   if (A && sd && lohnGruppeMaIdAn() && ohneFiche(sd, A))
     return args.monatZu ? lohnMonatZuText(args.monat) : tt("Kein Stammdatensatz — Lohn nicht freigebbar");
-  return freigabeVorabSperre({ ...args, name });
+  return freigabeVorabSperre({ ...args, name, maId: A && sd ? A.maId || lohnZeileFreigabeId(sd, name, A) : "" });
 }
 
 /** Le sélecteur du Verlauf : un choix par fiche. AUS → la valeur EST le nom (aujourd'hui), `maId` nul. AN → le nom
