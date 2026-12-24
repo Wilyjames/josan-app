@@ -25,6 +25,8 @@ export const V2T_CSS = `
 .v2t-leer{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm);color:var(--st-ok);font-weight:650}
 .v2t-mehr{align-self:flex-start;min-height:2.75rem;padding:0 .25rem;border:0;background:none;color:var(--akzent-tx);font:inherit;font-size:var(--fs-sm);font-weight:650;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer}
 .v2t-hinweis{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:.375rem}
+/* 24.12. (MA-TELEFON) : Stand und Herkunft sind Angaben, keine Felder : leiser Text ohne Rahmen */
+.v2t .v2t-kopf :is(.v2e-chip,[data-v2-stempel]),.v2t .v2e-karte>.v2e-chip[data-v2-arbeitsstand=real]{display:block;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted)}
 .v2t-stand{font-size:var(--fs-xs);color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .v2t-karten{display:flex;flex-direction:column;gap:.625rem}
 .v2t-vk{display:flex;flex-direction:column;gap:.5rem;padding:.875rem;border:1px solid var(--linie-weich);border-radius:1rem;background:var(--grund)}
