@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
 import { useAbgelehnt } from "../../../lib/leseAbgelehnt.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
-import { useAntraegeLage } from "../personalLageLesen.js";
+import { useAntraegeLage } from "../personalLageLesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
 import { hinZu } from "../../gemeinsam/hinZu.js";
@@ -110,8 +110,11 @@ function Psa({ vw, mitarbeiter, weeks, einstellungen, ...rest }) {
 }
 
 /** Personal : Dokumente, Medizinische Unterlagen (Vorsorge, qui lit la santé seulement) et Urlaub. */
+const LUECKE = Object.freeze({ satz: LUECKE_TEXT, faelle: [] });   // S2 24.12 : ohne Plan oder Personen wäre « niemand gesperrt » erfunden
 export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], ...rest }) {
+  const urteil = useUrteilMoeglich(rest.weeks, mitarbeiter);
   if (!personalLageAn() || !vw || vw.laedt || vw.lesefehler || vw.leseOhneDaten === true) return null;
+  if ((!urteil.plan || !urteil.stamm) && (["urlaubverw", "dokumente", "schulungen", "psakleidung"].includes(view) || (view === "medizinisch" && med))) return <LageZuerst lage={LUECKE} anker="personal.lage" knopf={() => null} />;
   if (view === "urlaubverw") return <Urlaub vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   if (view === "dokumente") return <Nachweise vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   if (view === "schulungen") return <Schulungen vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
@@ -134,12 +137,13 @@ export function StammLage({ sd, weeks = [], vw, qualis = null, kontaktLesbar = f
   useAbgelehnt("app:stammdaten", !(sd && (sd.mitarbeiter || []).length)); useAbgelehnt("state:verwaltung", !!(vw && vw.ohneWert));   // MA-1 24.12 : leer, weil abgelehnt ≠ leer
   const ungelesen = !!useLeseFehler("state:verwaltung") && !!(vw && vw.ohneWert);
   const an = personalLageAn() && !!vw && !vw.laedt && !vw.lesefehler && !ungelesen && !!sd;
+  const urteil = useUrteilMoeglich(weeks, sd && sd.mitarbeiter), offen = !urteil.plan || !urteil.stamm;   // S2 24.12 : nicht gelesen ist nicht « 0 Kollegen »
   const lage = useMemo(() => {
-    if (!an) return null;
+    if (!an) return null; if (offen) return LUECKE;
     const heute = heuteIso(), schichten = planEinsaetze(weeks);
     const befund = stammBefund({ sd, weeks, schichten, heute, qualis: Array.isArray(qualis) ? qualis : null, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {}, einstellungen: sd });
     return stammLage({ befundZeilen: befund.zeilen, mitarbeiter: sd.mitarbeiter || [], ohneAdresse: new Set([...new Set(schichten.filter((s) => s.datum >= heute).map((s) => clean(s.baustelle)))].filter((b) => b && b !== "—" && adressStatus(baustellenAdresseFelder(sd, b)) === "fehlt")), schichten, heute, uhrzeit: uhrBerlin(), kontaktLesbar });
-  }, [an, sd, weeks, vw, qualis, kontaktLesbar]);
+  }, [an, offen, sd, weeks, vw, qualis, kontaktLesbar]);
   if (!lage) return null;
   return <LageZuerst lage={lage} anker="stammdaten.lage" knopf={geste({ drole, stammDarf: kontaktLesbar })}
     verweis={lage.verweis && ansichtenVon(drole).includes(lage.verweis.view) ? <button type="button" className="linkbtn no-print" data-anker="lage-verweis" onClick={() => zuSchirm(lage.verweis.view, "")}>{lage.verweis.text}</button> : null} />;
