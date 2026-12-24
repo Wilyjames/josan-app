@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 01:00. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 01:36. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; les points S1 à S7 sont corrigés (S5 à S7 à relire par MA-1) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; les points S1 à S7 sont corrigés (S5 à S7 à relire par MA-1) ; pas FINI : restent S8 à S12 (Tanken, Profil, Heute, trois écrans du bureau), D6, D7, D16, un vrai téléphone et les suites de tests.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -36,6 +36,12 @@
 | S5 | Pendant la lecture, « Was das Büro für dich macht » change de nombre jusqu'à trois fois (1, 2, 5) | MA-RECETTE | FAIT sur 0917fea9265, rejoué dans l'app ; relecture de MA-1 attendue |
 | S6 | Pendant la lecture, Heute dit « Material bereit · Nichts eingetragen », puis montre du matériel | MA-RECETTE | FAIT sur 0917fea9265, rejoué dans l'app ; relecture de MA-1 attendue |
 | S7 | Pendant la lecture, Heute dit « deine Schicht bleibt geplant », puis « sonst fällt deine Schicht weg » | MA-RECETTE | FAIT sur 0917fea9265, rejoué dans l'app ; relecture de MA-1 attendue |
+| Do | Heute, « Dokumente » : liste vide et lecture refusée ou pas arrivée dit « Deine Dokumente sind gerade nicht zu sehen. » ; « Alles erledigt » seulement après une vraie lecture | MA-RECETTE | FAIT sur 1df828d520f, 36 lectures filmées et refus joué ; relecture de MA-1 attendue |
+| S8 | Tanken, serveur lent : « 0,00 € · Kein offener Betrag · noch keine Buchung · Meine Anfragen 0 » avant toute lecture, à quelqu'un qui doit un Tankbeleg | MA-3 | MANQUE (vu sur c6736a6237b) |
+| S9 | Tanken, lecture refusée : « Meine Woche » dit « Ausgezahlt 0,00 € · noch nichts ausgezahlt » | MA-3 | MANQUE (vu sur c6736a6237b) |
+| S10 | Profil, lecture refusée : « Die Fahrgemeinschaften konnten nicht geladen werden », puis « Aktuell bist du in keiner bestätigten Fahrgemeinschaft. » | MA-3 | MANQUE (vu sur c6736a6237b) |
+| S11 | Heute, le serveur refuse mais le réseau marche : la carte « Unterwegs » dit « Kein Netz » | MA-3 ou MA-1 | MANQUE (vu sur c6736a6237b) |
+| S12 | Bureau, lecture refusée : Notation « ☆ Gerade ist nicht alles geladen. Hier kann etwas fehlen. (25) » et « NOTEN-ÜBERSICHT (0) » ; Fahrgemeinschaft « VORSCHLÄGE (0) » ; Lage « Diese Woche 0 » alors que le plan manque | MA-3 | MANQUE (vu sur c6736a6237b) |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir
