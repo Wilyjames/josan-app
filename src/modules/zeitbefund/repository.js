@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
+import { zurueckInAlteSchluessel, eKey, homonymAn } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -908,7 +908,7 @@ const _roh = {
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
       kategorie: clean(kategorie), text: clean(text),
-      beleg: belegRef, feld: "abrechnung",
+      beleg: belegRef, feld: "abrechnung", ...(await abrechnungMaId(ort, person)),
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
@@ -1080,7 +1080,7 @@ const _roh = {
     const monat = monatVon(tag);
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
       kategorie: clean(kategorie), text: clean(text),
-      beleg: belegRef, feld: "abrechnung",
+      beleg: belegRef, feld: "abrechnung", ...(await abrechnungMaId(ort, person)),
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
@@ -1486,7 +1486,7 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet
   return genannt || vorher || "";
 }
 
-export { tageZwischen as _tageZwischen };
+/** Clé AUS zeitbefund:abrechnung_homonym_1224 : la fiche de la case décomptée, écrite dans le décompte. */ async function abrechnungMaId(ort, person) { const maId = homonymAn() ? await istMaIdFuer(ort, person, new Map()) : ""; return maId ? { maId } : {}; } export { tageZwischen as _tageZwischen };
 
 /** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
  *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une

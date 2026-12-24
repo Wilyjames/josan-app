@@ -280,7 +280,9 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //    n'est PAS une présence : elle explique pourquoi l'homme n'est pas là.
   zb.abwesenheit = antragFuerTag(listeAntraege, e.name, tag);
 
-  return mitZusatz(zb, Z);
+  mitZusatz(zb, Z);
+  if (zb.abrechnung && homonymAn() && zb.abrechnung.maId && clean(e.maId) && zb.abrechnung.maId !== clean(e.maId)) zb.abrechnung = null;   // le décompte d'un homonyme du même Kasten
+  return zb;
 }
 
 // ------------------------------------------------------------
@@ -630,6 +632,10 @@ export function zusatzOhneSid(zb, Z) {
     && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
   return treffer.length === 1 ? treffer[0] : null;
 }
+/** Clé AUS (fiche docs/schalter/zeitbefund-abrechnung-homonym-1224.md) : un décompte nomme la fiche (`maId`) de sa case ; un homonyme
+ *  du même Kasten ne le reçoit plus. */
+export const HOMONYM_SCHALTER = "zeitbefund:abrechnung_homonym_1224";
+export const homonymAn = () => { try { return zbSchalterAn(HOMONYM_SCHALTER) === true; } catch { return false; } };
 /** ANWESEN-1 (21.11.2026, OUI M3) — même forme que `istGehoertZu`, pour `state:anwesen` : interrupteur AUS
  *  `zeitbefund:anwesen_folgt_person_1121` (fiche docs/schalter/zeitbefund-anwesen-folgt-person-1121.md). AN : une entrée qui
  *  nomme une personne (maId, sinon nom — melden et qualifizieren écrivent le nom) n'est rendue qu'à elle ; une entrée sans

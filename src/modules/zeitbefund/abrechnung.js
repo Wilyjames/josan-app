@@ -507,7 +507,7 @@ export function abrechnungVon(zb) {
   const tag = clean(zb && zb.tag) || null;
   return {
     id: e.id || null,
-    minuten: minutenZahl(e.minuten, tag),
+    minuten: minutenZahl(e.minuten, tag), ...(clean(e.maId) ? { maId: clean(e.maId) } : {}),   // zeitbefund:abrechnung_homonym_1224
     kategorie: clean(e.kategorie) || null,
     label: abrechnungKategorieLabel(e.kategorie) || null,
     text: clean(e.text) || null,
