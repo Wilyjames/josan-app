@@ -173,7 +173,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
       ;
   }, [einsaetze, monat, q.data]);
 
-  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : ""); const wahl = useMemo(() => fallAuswahl(sd), [sd]); const anlegen = async ({ name, maId, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
+  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : ""); const wahl = useMemo(() => fallAuswahl(sd), [sd]); const anlegen = async ({ name: wert, maId: nr, schicht, grund, frist }) => { const p = !nr && wahl.find((m) => m.wert === wert), name = p ? p.name : wert, maId = p ? p.maId : nr;   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
     try {
       await lohnKlaerungRepository.anlegen({ name, maId, monat, schicht, grund, frist }, akteur);
       toast && toast(tt("Fall angelegt — Klärung erforderlich"));
@@ -292,7 +292,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     qu'échouer » — et que le formulaire de main n'appliquait pas. */}
                 {darfSchreibenLohn && <button className="btn-mini" data-testid="klaerung-fall-anlegen"
                   disabled={!String(fName).trim() || !String(fGrund).trim() || !!zuText(monat)} title={zuText(monat) || undefined}
-                  onClick={() => anlegen({ ...(wahl.find((m) => m.wert === fName) || { name: fName }), schicht: fSchicht, grund: fGrund, frist: fFrist })}>
+                  onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
                   ⚖ {tt("Fall anlegen")}</button>}
               </div>
             </div>
