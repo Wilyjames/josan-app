@@ -11,7 +11,7 @@ const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/
 const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
 const { SMART_KATALOG } = await import("../../lib/smart/katalog.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); const de = (iso) => iso.split("-").reverse().join(".");
 const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const MA = [{ id: "m1", name: "Max Muster", start: "Musterweg 1, 63450 Hanau" }, { id: "m2", name: "Erika Beispiel", start: "Musterweg 3, 63450 Hanau" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe", start: "Musterweg 5, 63450 Hanau" }];
 const mo = (() => { let d = T(14); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = plus(d, 1); return d; })(); const DI = plus(mo, 1), FR = plus(mo, 4);

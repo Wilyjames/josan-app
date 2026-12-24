@@ -10,7 +10,7 @@ const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/
 const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
 const { artikelStand } = await import("../../modules/material/logic.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const TS = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString();
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); const TS = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString();
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Probe" }];
 const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d)); const mo = (() => { let n = 0; while (new Date(`${T(n)}T12:00:00Z`).getUTCDay() !== 1) n -= 1; return T(n); })();
 const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [{ tag: "KWx", monday: mo, blocks: [{ titles: sieben(() => "Hanau"), days: sieben(() => ({ uhrzeit: "06:00-14:00" })), pers: [{ perDay: sieben(() => ({ gemeldet: "Max Muster", maId: "m1", funktion: "SI", status: "bestaetigt" })) }] }] }] } };
