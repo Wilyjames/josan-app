@@ -22,6 +22,10 @@ En cours : 768, 1024, 1906, autres profils, sombre.
 
 Au bureau, donc, rien n'a été ajouté : pas touché. Mesuré avec 30 lignes par liste.
 
+**Troisième lot, PRÊT : `c4/buero-boxen-1224` @ 5f7887e1e10** (sur zug15). 576 vues mesurées à 768, 1024 et 1906, clair et sombre, chaque écran une fois : montants coupés, texte trop pâle et saut du Lohn-Monat corrigés.
+Vu, pas corrigé : Lohn (automatisch) à 1024, « Kommt wieder » n'a que 153 px et les noms y prennent trois lignes (`lohnAutoZiele.css`, A5) ; Leitwerk, la page saute une fois quand les Dienste arrivent (`ReelModi.jsx`, Z1) ; Wochenplan à 1024, la ligne du matériel est coupée dans la carte ; « App installieren » (menu) à 4,27 de contraste, le menu ne se touche pas.
+En cours : les treize autres profils à 768 et 1440.
+
 Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), grand monde inventé, 22.12. → fbe13c6ac32 :
 
 | | 1440 | 360 |
