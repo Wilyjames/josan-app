@@ -5,6 +5,7 @@
 //        La dernière question et sa réponse restent en mémoire, pour « und am Samstag? », « warum? », « schick ihm das » (faden1224.js). UNE mémoire par compte et
 //        profil pour toute l'app : l'écran de l'Assistent, le téléphone, le champ du Wochenplan et la question venue du Zwilling. Aucun stockage, aucune écriture.
 // ============================================================
+import { dasAusAntwort } from "../../../lib/assistent/dasBezug1224.js";
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
@@ -64,7 +65,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       const alt = G(); if (!satz || !alt || !alt.satz || alt.satz === satz) { stand = e.frageStand || null; if (stand) { const neu = { ...(alt || {}), stand }; if (alt && alt === wartet) wartet = neu; setzen(neu); } else if (alt && alt !== wartet) setzen(null); }
       const laedt = e.laedt && e.laedt.length ? e.laedt : altOffen(e, vorrat.nachgelesen) ? ALT_NAMEN.map((l) => ({ ...l, marke: `alt:${e.frage}` })) : null;
-      if (!laedt) { runden.delete(id); if (e.antwort && e.antwort.panne && vorrat.vergessen) { vorrat.vergessen(); rueck.warten(id, satz, () => startTransition(nochmal)); } zeigen(); return null; }
+      if (!laedt) { runden.delete(id); if (e.antwort) dasAusAntwort(e.antwort); if (e.antwort && e.antwort.panne && vorrat.vergessen) { vorrat.vergessen(); rueck.warten(id, satz, () => startTransition(nochmal)); } zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
       return vorrat.holen(laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre

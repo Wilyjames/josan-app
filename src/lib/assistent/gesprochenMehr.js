@@ -9,8 +9,13 @@ const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], T
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
+const TAG = "(morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+  // Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag (Plan, Abwesende, Löcher) statt « Diese Frage kenne ich nicht »
+  B(`was (?:ist|liegt|läuft|passiert|haben wir|gibt es|geht)(?: denn| so| alles| bei uns)* ${TAG}(?: los| geplant| im plan| alles| so| bei uns| denn)*`, Z("plan-f28", "tageslage $1"), GANZ),
+  B(`wie (?:sieht|schaut)(?: es| der plan| der tag)?(?: denn)? ${TAG}(?: denn)? aus`, Z("plan-f28", "tageslage $1"), GANZ),
+  B(`(?:zeig(?:e)?(?: mir)?|gib mir)(?: bitte)?(?: den| die)? (?:tag|tageslage|lage|überblick|übersicht)(?: für| von| vom)? ${TAG}`, Z("plan-f28", "tageslage $1"), GANZ),
   // Über das Ganze (leser/ueberblick.js) : der Tag ist ein Tag, nie ein Name
   B(`(?:ist|sind|haben wir)(?: das| die)?(?: für)?${ZEIT}(?: schon| denn| wirklich| auch)*(?: alles| alle schichten| wir)(?: schon| denn| wirklich)* (?:bereit|fertig|vorbereitet|startklar|gut vorbereitet|geplant|komplett|ok|okay|in ordnung)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
   B(`(?:ist|sind)(?: alles| wir)(?: schon)?(?: für)?${ZEIT}(?: schon)? (?:bereit|fertig|vorbereitet|startklar)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
