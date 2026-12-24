@@ -15,7 +15,8 @@ function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has
 /* Was dieses Profil nicht liest und eine Schicht noch aufhalten kann (REST.kz, gerechnet in der App): Dann ist jede Summe nur ein Teil, und die Seite nennt, was fehlt. */
 const kopfFehlt = () => { const l = ((REST.kz || {}).luecke || {}).ng; return (Array.isArray(l) ? l : []).map(x => (typeof x === 'string' ? x : x.name)); };
 function gefahrWert(g, h, ohne) {
-  const n = zahl(g.length, 'Schicht', 'Schichten');
+  /* „ab jetzt“ endet nicht immer am Sonntag: Liegt eine Schicht in der nächsten Woche, steht der letzte Tag dabei (wie im Fenster). */
+  const so = KERN.plusTage(ZUSATZ.kern.heute, (7 - new Date(ZUSATZ.kern.heute + 'T12:00:00Z').getUTCDay()) % 7), letzter = g.map(q => q.tag).sort().pop(), n = zahl(g.length, 'Schicht', 'Schichten') + (letzter > so ? ' bis ' + KLAR.tagKurz(letzter) : '');
   const ab = 'In Gefahr ab jetzt';
   if ((ohne && (BALD || !g.length)) || (!g.length && kopfFehlt().length)) return [ab, NGW, C.gelb, '', 'gefahr'];
   if (g.length) return [ab, (ohne || kopfFehlt().length ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
