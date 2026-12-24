@@ -52,7 +52,7 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 - **Historique, Mitarbeiter** : son écran ne montre aucun historique et il n'en lit rien. Y ajouter une ligne est un droit donné exprès (l'app écrit ses gestes, dont une ligne « paie » à la correction après clôture), toujours sous son nom : pas de correction sans que le Chef le demande.
 - **Remarque, pas une faille d'écran** : les tables `berichte`, `bericht_anlagen`, `bericht_kennzahlen` se changent et s'effacent avec le seul droit de lecture `berichte.select`. L'app range les rapports ailleurs (magasin KV) et la table est vide au banc. À compter en production : si elle est vide, rien ne presse.
 
-**MA-2 · S2 et F3 (24.12, 15:20)** — les douze fonctions Edge, branche `c4/edge-audit-1224` @ 45b1f569c03, sur zug17-stand-1440. Migration 20261224005000 et son inverse.
+**MA-2 · S2 et F3 (24.12, 15:20)** — les douze fonctions Edge, branche `c4/edge-audit-1224` @ 5116cda595c, sur zug17-stand-1440. Migration 20261224005000 et son inverse.
 
 | Mesure (code livré, joué au banc) | Avant | Après |
 |---|---|---|
