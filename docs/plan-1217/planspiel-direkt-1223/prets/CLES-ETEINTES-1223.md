@@ -58,6 +58,15 @@ Clés : dernière carte de la production, lue à 00:24 ; COORD2 n'en a pas publi
 | `planung:vertrag_kontingent_sperre_1119` | refuse une Einplanung au-delà de 15 % du contrat |
 | `zwilling:aussetzen_1222` | arrête une action du Zwilling après deux erreurs ; le nombre deux n'est pas de lui |
 
+**4 b. Cinq clés du point 4, regardées de près (24.12., 01:20)**, app montée sur 9ed1a0987f6, données inventées
+| Clé | Vu | Un droit bouge ? | Tâches en un jour | Ordre écrit | Avis de K7 |
+|---|---|---|---|---|---|
+| `unterkunft:nachfassen_nach_recht_1223` | Teamleiter, QM, Fahrgemeinschaft : les 7 boutons « Noch aktuell » disparaissent ; aujourd'hui un clic leur répond « Keine Berechtigung ». Unterkunft, Geschäftsführung, Administrator, Einsatzleitung, Verwaltung : pareil | non | 0 | aucun ordre du Chef trouvé contre ; une note du 10.11. (`unterkunft/HORS-PERIMETRE-MOD-1111.md`) la propose | **allumer** |
+| `koordination:wiederkehr_melden_1223` | rien les deux premiers jours ; le troisième, 22 Aufgaben « Organisatorisches Problem klären » d'un coup chez le Teamleiter, une par genre de problème | non | **22 : une rafale** | aucun contre ; la règle « 3 fois en 4 semaines » est une recommandation (`docs/COCKPIT-TEST/STAND.md`, K23.7, encore notée « question ») | **pas ainsi** : corriger d'abord |
+| `planspiel:rechte_pult_1223` | pas joué : lu dans la fiche. Tout le bureau lit les réglages ; l'Einsatzleitung peut régler Fristen, Vertretungen, Zuständigkeiten ; la Geschäftsführung perd les boutons Soll, Abläufe, Motoren, « Wieder starten » | **oui**, à l'écran | 0 | le Chef lit et approuve chaque droit | **le Chef d'abord** |
+| `verlauf:personendaten_ohne_wert_1223` | essai de base : six profils lisent aujourd'hui Geburtstag, Adresse, Telefon, E-Mail d'avant et d'après ; ensuite plus personne, l'Administrator non plus. Les valeurs nouvelles ne sont plus écrites, elles ne reviennent pas | non dans la table, mais six profils voient moins | 0 | aucun trouvé, ni pour ni contre ; elle vient de la liste d'A3 | **le Chef d'abord**, comme pour 20261223520400 |
+| `zwilling:aussetzen_1222` | essais du 22 et 23.12. : après deux erreurs, l'action du Zwilling redescend à « er schlägt vor » | non | 0 | **contre** : « Je t'ai interdit la création des règles de prudence » (`ORDRE-CHEF-URGENT-2250.md`). Le nombre deux est de K7 | **ne pas allumer** ; K7 peut la retirer du code |
+
 **5. Éteintes par ordre du Chef**
 | Clé | Son ordre |
 |---|---|
