@@ -126,6 +126,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA (24.12) : ne touche que MaHeute.jsx (plan pas lu), ses lignes sont nommées dans _ma1-1223-zeilen.js ; App.jsx y porte une écriture du milieu
   "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
   "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
+  "f4099aed6e41f557461b31ad372174f30c0c03f4",   // S5 (24.12) : la bande du haut garde sa hauteur pendant qu'elle se charge
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
