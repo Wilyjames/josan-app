@@ -21,6 +21,7 @@ import { appStand, appStandMelden, appStandTeilMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { appTorTeil, appTorSetzen } from "../kern/appTor.js";
 import { aktuellerLeser } from "./sicht.js";
+import { aufNachgelesen } from "../../../lib/leseWiederDa.js";
 
 export const V2_WOCHE_SELBST = "fix:v2_wochenplan_selbst_1221";
 export const v2WocheSelbstSchalterAn = () => { try { return schalterAn(V2_WOCHE_SELBST) === true; } catch { return false; } };
@@ -55,12 +56,14 @@ function zusagenMelden(m) {
 }
 
 let zuletzt = -Infinity;
-let laeuft = null;
+let laeuft = null, horcht = null;
 const darfPlan = () => { try { const L = aktuellerLeser(); return !!(L && L.darf && L.darf.plan); } catch { return false; } };
 /** Lance la lecture (au plus une fois par `abstand`, sauf `sofort`). → la promesse (true/false) ou false. Ne lève jamais. */
 export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetzt = () => Date.now(), sofort = false, abstand = NEU_LESEN_MS } = {}) {
   try {
-    if (!an() || !darf()) return false;
+    if (!an()) return false;
+    if (!horcht) horcht = aufNachgelesen((f) => { wocheSelbstNachholen(f); });   // avant les droits : au démarrage ils ne sont pas encore lus
+    if (!darf()) return false;
     if (laeuft) return laeuft;
     const t = jetzt();
     if (!sofort && t - zuletzt < abstand) return false;   // un écran (re)monté : au plus une lecture par minute ; le minuteur : toutes les 5 minutes
@@ -86,5 +89,12 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     return laeuft;
   } catch { return false; }
 }
+/** MA-3 (24.12., netz:lese_bremse_1224) : la source du plan répond de nouveau. Une lecture tombée comptait comme faite, et l'accueil disait
+ *  « nicht gelesen » jusqu'au prochain passage (5 minutes). Rien de déposé → on relit maintenant ; une lecture encore en route d'abord. */
+export async function wocheSelbstNachholen(fams, opt = {}) {
+  if (!fams || !fams.has("plan") || appStand()) return false;
+  const lief = laeuft; if (lief && (await lief)) return true;
+  return appStand() ? false : wocheSelbstAnstossen({ ...opt, sofort: true });
+}
 /** Bancs seulement. */
-export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; }
+export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; if (horcht) horcht(); horcht = null; }

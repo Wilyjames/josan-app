@@ -198,7 +198,7 @@ describe("④ le déclenchement par la porte v2Zufuhr", () => {
   it("le module V2 n'importe ni woche.js ni la paie ; QuellenBand déclenche dans useAppStand", () => {
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/wocheSelbst1221.js"), "utf8");
     const imp = [...src.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);
-    expect(imp).toEqual(["../../../lib/schalterKarte.js", "./appStand.js", "./schalter.js", "../kern/appTor.js", "./sicht.js"]);
+    expect(imp).toEqual(["../../../lib/schalterKarte.js", "./appStand.js", "./schalter.js", "../kern/appTor.js", "./sicht.js", "../../../lib/leseWiederDa.js"]);   // MA-3 24.12. : la copie tombée se relit quand la source répond (leseWiederDa n'importe que data/leseBremse.js, sans base)
     const qb = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/QuellenBand.jsx"), "utf8");
     expect(qb).toContain("export const useAppStand = () => { useWocheSelbst(); return useSyncExternalStore(appStandAbonnieren, appStand, appStand); };");
     expect(qb).toContain("if (!wocheSelbstAn()) return undefined;");
