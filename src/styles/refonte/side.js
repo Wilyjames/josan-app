@@ -3,9 +3,8 @@
 //
 // LA BARRE LATÉRALE DE LA MAQUETTE (Sidebar.dc.html, captures Main.png et
 // Wochenplan.png), posée sur les classes qui existent déjà :
-//  · le fond nuit (--rf-nacht-verlauf, l'image du Chef du 24.12., le même dans les deux thèmes) et une
-//    lueur d'or au pied — en ombre intérieure : le plafond des dégradés et celui
-//    des !important (docs/DESIGN-PREMIUM.md) ne montent pas ;
+//  · le fond nuit (--rf-nacht-verlauf, l'image du Chef du 24.12., le même dans les deux thèmes),
+//    sans lueur au pied ;
 //  · le logo dans une tuile blanche de 44 px, rayon 12 ;
 //  · la recherche (la recherche globale existante, Ctrl/⌘ K) en champ sombre ;
 //  · FAVORITEN : le titre d'or revient au-dessus des favoris ;
@@ -25,7 +24,7 @@ export const REFONTE_SIDE_CSS = `
    Nachtblau ab 34 %, nach unten heller), am Schreibtisch, in der Schublade und in beiden Themen derselbe. */
 [data-theme=dark] .side.no-print{background:var(--rf-nacht-verlauf)}
 .side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
-.side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:inset 0 -150px 120px -110px color-mix(in srgb,var(--nacht-gold) 30%,transparent)}
+.side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:none}   /* 24.12.2026 : kein Goldschein am Fuß, das Bild zeigt den reinen Verlauf */
 
 /* -- le logo : une tuile blanche, rayon 12, sans liseré d'or -- */
 .side .side-brand.side-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 4px;border:0}
