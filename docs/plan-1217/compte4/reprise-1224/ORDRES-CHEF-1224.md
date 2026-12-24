@@ -119,3 +119,8 @@ Reste fermé : Stundensätze pour l'Einsatzleitung. Les autres droits ne bougent
 2. Le premier vrai envoi à Lexoffice : « au prealable le ticket doit etre rogner et il doit avoir une verification que le beleg n est pas deja dans lexoffice..si le beleg n y est pas ..l envoie doit se faire.. ».
 3. Le Kommentar d'au moins 10 signes facultatif (proposition d'A4) : « on suit taproposition ».
 Fait : c4/lexoffice-regeln-1224, 3d7a915379f, migration 20261224009800 ; en production depuis 18:41 (COORD).
+
+## 24.12., 18:48 (mot pour mot)
+« enleve la regle de limitation sur les droits »
+
+Compris par COORD : la règle « Ne touche ni … aux droits » ne vaut plus pour le travail. Un lot qui a besoin d'un droit le programme et part en production comme les autres, essais compris ; chaque changement de droit s'écrit ici, en une ligne (qui, quoi). Ça ne veut pas dire que tout s'ouvre à tout le monde : les bornes que le Chef a lues et acceptées à 18:44 restent (sans paie ni santé, seulement ses projets, Stundensätze fermés pour l'Einsatzleitung). Entête, menu et navigation : toujours pas touchés. Lexoffice : jamais automatique.
