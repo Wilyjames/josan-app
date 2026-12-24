@@ -61,12 +61,12 @@
    ]
   },
   "src/modules/lohn/components/LohnBetragHinweis.jsx": {
-   "lignes": 25,
+   "lignes": 38,
    "tranches": [
     [
      1,
-     25,
-     "Banner: wer nicht hatRecht lohn.betraege_lesen UND lohn.select hat (Z.19), sieht den Hinweis Beträge nur für Lohn/GF/Admin. Lesende Rechte-Anzeige, kein Schreiben, kein Ablauf."
+     38,
+     "Banner: wer nicht hatRecht lohn.betraege_lesen UND lohn.select hat (Z.19), sieht den Hinweis Beträge nur für Lohn/GF/Admin. Lesende Rechte-Anzeige, kein Schreiben, kein Ablauf. 24.12 (Z5) : zeigtBetraege : la phrase dit ce que l'écran montre vraiment (nein, ja, ohne_buero), par les mêmes droits que lui ; rien sur les Lohnabrechnungen quand les montants sont visibles. Affichage seul."
     ]
    ]
   },

@@ -81,10 +81,10 @@ export const LOHN_GELD = {
       }
       if (!Z.length || (!x.f.person && !jetzt.zeilen.length)) return satz(`${x.f.person || "Niemand"} hat für ${wort} ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
       const A = Z[0], ohne = ohneSatz(x, jetzt, A), wer = x.f.person || `${zahlWort(jetzt.zeilen.length, "Person", "Personen")} der Baustellen`;
-      if (x.f.person && /^abzug\b/.test(x.f.text)) return satz(A.abzuege ? `${wer}, ${wort}:${bisher} ${euro(A.abzuege)} Abzug.` : `${wer}, ${wort}:${bisher} kein Abzug.`, ohne ? [] : [{ text: `Auszahlung: ${euro(A.auszahlung)}`, ziel: MONAT }], { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben." });
+      if (x.f.person && /^abzug\b/.test(x.f.text)) return satz(A.abzuege ? `${wer}, ${wort}:${bisher} ${A.abzuege < 0 ? `${euro(-A.abzuege)} zurück, es war zu viel abgezogen.` : `${euro(A.abzuege)} Abzug.`}` : `${wer}, ${wort}:${bisher} kein Abzug.`, ohne ? [] : [{ text: `Auszahlung: ${euro(A.auszahlung)}`, ziel: MONAT }], { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben." });
       if (ohne && ohne >= A.count) return satz(`${wer}, ${wort}: Der Betrag lässt sich nicht sagen, der Stundensatz fehlt.`, [{ text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT }], { ziel: MONAT });   // gelesen ist, dass er fehlt : das steht oben, nicht unter « Zu beachten »
       return satz(`${wer}, ${wort}:${bisher}${ohne ? " mindestens" : ""} ${euro(A.auszahlung)}.`,
-        [...TEILE.filter(([k]) => A[k]).map(([k, w]) => ({ text: `${w}: ${k === "abzuege" ? "minus " : ""}${euro(A[k])}`, ziel: MONAT })), { text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT },
+        [...TEILE.filter(([k]) => A[k]).map(([k, w]) => ({ text: `${w}: ${k !== "abzuege" ? euro(A[k]) : A[k] < 0 ? `plus ${euro(-A[k])}, war zu viel abgezogen` : `minus ${euro(A[k])}`}`, ziel: MONAT })), { text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT },
           ...(ohne ? [{ text: `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz: Der Betrag ist zu niedrig`, ziel: MONAT }] : []), ...(x.f.person ? [{ text: A.frei ? "Lohn ist freigegeben" : "Lohn ist noch nicht freigegeben", ziel: MONAT }] : [])],
         { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben." });
     },

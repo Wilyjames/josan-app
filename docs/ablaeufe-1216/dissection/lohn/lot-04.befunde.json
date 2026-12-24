@@ -689,7 +689,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1137",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
      "stufen": {
       "1": "Hinweistext MINDEST_GRUND_HINWEIS am Schirm.",
       "2": "Regler ohne Wirkung: kein Grundvorschlag.",

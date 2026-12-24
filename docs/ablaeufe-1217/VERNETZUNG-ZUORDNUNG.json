@@ -21246,7 +21246,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Stufe 5 in der Premium-Selbstständigkeit (naechsteStufe)",
    "brancher": "Anzeige sagt 'Stufe 5 kommt später', obwohl stufe5 (zwilling_stufe5_setzen) existiert; an stufe5Frei koppeln.",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:203",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:204",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -40008,7 +40008,7 @@
   {
    "ablauf": "DL.lohn.pruefAnomalien",
    "nr": 2,
-   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:384) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",

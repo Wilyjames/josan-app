@@ -76,8 +76,8 @@ describe("ln-dossier-props · le mois clos se voit AVANT le clic (sous AUS ln:do
     const d = { id: "x", tage: [], dateien: [] };
     for (const rolle of Object.keys(DROLE_LABEL)) {
       const darf = darfSchreiben("ln", rolle, null);
-      const mit = Phase.entscheidungSperre({ dossier: d, darfSchreiben: darf, ungelesen: 0, monatZu: false, monatSatz: SATZ });
-      const ohne = Phase.entscheidungSperre({ dossier: d, darfSchreiben: darf, ungelesen: 0, monatZu: false, monatSatz: "" });
+      const mit = Phase.entscheidungSperre({ dossier: d, darfSchreiben: darf, monatZu: false, monatSatz: SATZ });
+      const ohne = Phase.entscheidungSperre({ dossier: d, darfSchreiben: darf, monatZu: false, monatSatz: "" });
       if (darf) expect(mit, rolle).toBe(SATZ);
       else expect(mit, rolle).toMatch(/kein Schreibrecht/);
       expect(ohne, rolle).not.toBe(SATZ);

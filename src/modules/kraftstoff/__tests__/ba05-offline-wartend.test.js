@@ -57,7 +57,7 @@ describe("câblage", () => {
   const anf = fs.readFileSync(new URL("../components/KraftstoffAnfrage.jsx", import.meta.url), "utf8");
   const hooks = fs.readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
   const meine = fs.readFileSync(new URL("../components/MeineAnfragen.jsx", import.meta.url), "utf8");
-  it("la quittance passe par anfrageQuittung(istOffline())", () => { expect(anf).toMatch(/anfrageQuittung\(istOffline\(\)\)/); });
+  it("la quittance passe par anfrageQuittung, hors ligne ou serveur en panne", () => { expect(anf).toMatch(/anfrageQuittung\(istOffline\(\) \|\| fuelreqWartet\(\)\)/); });
   it("useKraftstoff fusionne les demandes en file", () => { expect(hooks).toMatch(/mitWartenden\(maId, /); expect(hooks).toMatch(/wartendMerken\(maId, /); expect(hooks).toMatch(/useSyncExternalStore\(wartendAbonnieren/); });
   it("la carte dit « wartet auf Netz »", () => { expect(meine).toMatch(/(?:\(a\.offlineWartend \|\| a\.belegWartet\)) && /); });
 });

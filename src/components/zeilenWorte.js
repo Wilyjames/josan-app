@@ -1,6 +1,6 @@
 // S5 (24.12.2026) — les mots d'une ligne qui réunit plusieurs cas (lib/entscheidungZeilen.js), les mêmes dans le Kompass, la Koordination et le Digest.
 import { tt } from "../i18n.js";
-import { monthLabel } from "../lib/dates.js"; import { faelleZahl } from "../lib/entscheidungZeilen.js";
+import { monthLabel } from "../lib/dates.js"; import { faelleZahl } from "../lib/faelleZahl1224.js";
 import { lohnMonatWuenschen } from "../modules/lohn/monatWunsch1223.js";
 
 const std = (min) => `${(min / 60).toLocaleString("de-DE", { maximumFractionDigits: 2 })} ${tt("Std.")}`;
