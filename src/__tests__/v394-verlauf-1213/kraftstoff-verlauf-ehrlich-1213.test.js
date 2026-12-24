@@ -27,17 +27,14 @@ describe("V394 · Kraftstoff · clé AUS = hier", () => {
 });
 
 describe("V394 · Kraftstoff · clé AN", () => {
-  it("seuil 3 semaines", () => { expect(KRAFTSTOFF_MINDEST_WOCHEN).toBe(3); });
+  // 24.12.2026, ordre du Chef : plus de minimum (hier : trois semaines). La Prognose vaut dès la première semaine calculée.
+  it("dès la première semaine calculée", () => { expect(KRAFTSTOFF_MINDEST_WOCHEN).toBe(1); });
   it("aucune semaine : l'objet d'hier (l'écran dit déjà « Noch keine berechnete Woche »)", () => { an(); const p = pg(0); expect(fuelPrognoseEhrlich(p)).toBe(p); });
-  it("1 semaine : aucun chiffre, la base est dite", () => {
-    an(); const x = fuelPrognoseEhrlich(pg(1));
-    expect(x.prognoseEur).toBe(null); expect(x.prognoseL).toBe(null);
-    expect(x.verlauf.text).toBe("Noch zu wenig Verlauf: 1 berechnete Woche – Prognose ab 3. Berechne unten weitere Wochen.");
+  for (const n of [1, 2, 3]) it(`${n} semaine(s) : la Prognose, sans avertissement ; le nombre de semaines reste dans l'objet ; la puce`, () => {
+    an(); const p = pg(n), x = fuelPrognoseEhrlich(p);
+    expect(x).toBe(p); expect(x.verlauf).toBeUndefined(); expect(x.basisWochen).toBe(n); expect(x.prognoseEur).not.toBe(null); expect(anomalieBasisReicht(n)).toBe(true);
   });
-  it("2 semaines : idem, au pluriel ; pas d'« Anomalie » sur deux semaines", () => {
-    an(); expect(fuelPrognoseEhrlich(pg(2)).verlauf.text).toContain("2 berechnete Wochen"); expect(anomalieBasisReicht(2)).toBe(false);
-  });
-  it("3 semaines : la Prognose d'hier, et la puce", () => { an(); const p = pg(3); expect(fuelPrognoseEhrlich(p)).toBe(p); expect(anomalieBasisReicht(3)).toBe(true); });
+  it("aucune semaine : pas de puce « Anomalie »", () => { an(); expect(anomalieBasisReicht(0)).toBe(false); });
   it("l'écran : quatre lignes modifiées, la phrase d'hier quand la liste ne porte pas `verlauf`", () => {
     const s = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(s).toContain("const pg=fuelPrognoseEhrlich(fuelPrognose(data,fuelwk,week&&week.tag));");

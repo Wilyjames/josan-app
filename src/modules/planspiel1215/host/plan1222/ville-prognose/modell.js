@@ -163,7 +163,7 @@ export function prognoseTafel(L, { T, historie = null, weeks = null, projekte = 
 }
 
 function annahmen(h, L, v, V) {
-  if (h.art === "woche") return ["Die kommenden Wochen verlaufen wie die mittlere der letzten 8 gelesenen Wochen.", V.gelesen ? `Verlauf gelesen seit ${datum(V.seit)}, ${V.wochen} Wochen.` : "Verlauf der Kette: nicht gelesen.", "Neue Aufträge, Feiertage und Einstellungen sind nicht eingerechnet."];
+  if (h.art === "woche") return ["Die kommenden Wochen verlaufen wie die mittlere der letzten 8 gelesenen Wochen.", V.gelesen ? `Gestützt auf ${V.wochen === 1 ? "1 gelesene Woche" : `${V.wochen} gelesene Wochen`} seit ${datum(V.seit)}.` : "Verlauf der Kette: nicht gelesen.", "Neue Aufträge, Feiertage und Einstellungen sind nicht eingerechnet."];
   return [`Schichten in derselben Lage, gleich lange vor Beginn, verlaufen wie früher. Verglichen mit ${v.anzahl} abgeschlossenen Schichten.`, `Ein LN gilt als rechtzeitig, wenn er ${LN_TAGE} Tage nach der Schicht geprüft ist.`,
     "Für Posten ohne Person gibt es keinen Vergleich: Frühere Planstände sind nicht gespeichert.", ...(L.undatiert ? [`${L.undatiert} stornierte oder ausgefallene Schichten haben keine Uhrzeit der Änderung und zählen nicht mit.`] : [])];
 }
