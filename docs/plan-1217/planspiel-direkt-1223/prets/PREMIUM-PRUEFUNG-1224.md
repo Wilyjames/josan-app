@@ -71,8 +71,11 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | « Was wäre, wenn … » dans Finanzen | S5, 7e17228612e | **oui**, 390 clair et sombre | | peut partir |
 | `zwilling:nacht_woche_1224`, `zwilling:schon_ausgefallen_1224` | SMART-3, 97bc6b94c11 | **oui**, 390 clair et sombre | icône à la hauteur de la première ligne (petit) | peut partir |
 | `zwilling:autopilot_bericht_1224` | SMART-3, 97bc6b94c11 | **pas encore** | titres écrits comme dans le code, phrase de cinq lignes | corrections données à SMART-3 |
-| Anfragen, Rentabilität, Kraftstoff, Anträge | c4/ma-profile-telefon-1224 @ ee7addf63e2 | non | date coupée, phrase qui dépasse, « Tag » illisible en sombre, point sans icône | refait |
+| Anfragen, Rentabilität, Kraftstoff, Anträge | c4/ma-profile-telefon-1224 @ d07e34bfc02 | non | date coupée, phrase qui dépasse, « Tag » illisible en sombre, point sans icône | refait |
 | Anträge, une seule voix | SMART-2, dossier 13 | **oui**, 390 clair et sombre | | peut partir |
+| Zwilling dans Fuhrpark, ferne Woche, Urlaub, Material (SMART-2, dossiers 10, 11, 12, 14) | SMART-2 | **oui**, 390 clair et sombre ; 11 et 12 aussi à 360 | un mot : « Geben » → « An Einsatzleitung geben » | peut partir |
+| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, 81055a5ffb9 | **pas encore** | une pastille par compte et par ligne : trop long avec vingt comptes | corrections données à JUMEAU-3 ; sombre et 360 à voir |
+| Saisie des coûts qui manquent (`statistik:kosten_eintragen_1224`) | FONCTIONS-1, 4c7c618d780 | **oui** pour la forme, 390 clair et sombre | deux nombres différents sur le même écran (12 et 13 Artikel) | à égaliser avant la clé |
 <!-- /Telefon -->
 
 <!-- Büro -->
