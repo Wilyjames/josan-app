@@ -10,11 +10,15 @@ import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { ausfuehren, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
+import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck"]);
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
-const MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
+const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
+
+/** Die Stelle, an der nur ein Mensch entscheidet : als Adresse, die die Gesten der Stadt schon öffnen (direkt/gesten/anschluss.js). */
+const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
 export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, erinnert = erinnertLesen, darf = () => darfPlanspiel("lesen") } = {}) {
@@ -34,9 +38,10 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
       return Object.keys(schon).length ? m("loesung-schon", { ursache, schon }) : undefined;
     }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
-    const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w });
+    const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
+    const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
-    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", zurueck: !!r.zurueck });
+    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
   };
 }
 /** Écoute la page ; rend la fonction qui arrête. */

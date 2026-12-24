@@ -88,3 +88,14 @@ describe("la Gruppe, sur place", () => {
     expect(worte("nachricht", [mein])[0].id).toBe("nachricht-nochmal"); expect(await tu("nachricht", "nachricht-nochmal", [mein])).toMatchObject({ getan: ["gruppe:n2"], text: "Fuhrpark erinnert, 11:00" }); expect([...(await glocke("fuhrpark")).values()].filter((n) => /^zw-/.test(n.id)).map((n) => n.titel)).toEqual(["Bitte lies die Gruppe der Disposition"]);
   });
 });
+
+describe("de la ville à la porte, par le canal", () => {
+  it("la ligne réunie nomme ses copies ; la page dit la chose, l'app confirme toutes ses cloches et garde le retour", async () => {
+    const { loesenForm } = await import("../../../../modules/planspielFassung/direkt/bauer/loesen.js"), { empfangNeu } = await import("../../../../modules/planspielFassung/loesen/empfang.js"); welt(false); await laeute("a", "a2", "b");
+    const F = loesenForm({ o: [{ z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:a", auch: ["signal:a", "signal:a2"] } }], [{ o: { id: "signal:b", auch: ["signal:b"] } }]]); expect([F.i, F.a]).toEqual([{ 0: "signal:a", 1: "signal:b" }, { "signal:a": ["signal:a", "signal:a2"] }]);
+    const post = [], annehmen = empfangNeu({ wer: () => WER, erinnert: async () => ({}), darf: () => true }), ruf = (m) => annehmen({ v: 1, ...m }, (x) => post.push(x)), dinge = [{ id: "signal:a", name: "Meldung a", dran: "Fuhrpark", auch: F.a["signal:a"] }];
+    await ruf({ nr: "1", art: "loesung-lesen", ursache: "offen", dinge }); expect(post[0].knoepfe.map((k) => [k.knopf, k.kurz])).toEqual([["Bestätigen", "Bestätigen"], ["Fuhrpark jetzt erinnern", "Erinnern"], ["Aufgabe an Fuhrpark", "Aufgabe geben"]]);
+    await ruf({ nr: "2", art: "loesung-tun", ursache: "offen", loesung: "offen-bestaetigen", dinge }); expect(post.at(-1)).toMatchObject({ art: "loesung-stand", ok: true, zurueck: true, text: "1 Meldung bestätigt, 11:00" }); const b = async () => { const m = await glocke(); return ["a", "a2", "b"].map((i) => !!m.get(i).bestaetigt_am); }; expect(await b()).toEqual([true, true, false]);
+    await ruf({ nr: "3", art: "loesung-zurueck", von: "2" }); expect(post.at(-1)).toMatchObject({ ok: true, zurueckgenommen: true }); expect(await b()).toEqual([false, false, false]);
+  });
+});
