@@ -23,6 +23,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 const tagText = (iso) => { const [j, m, d] = String(iso).split("-"); return `${d}.${m}.${j}`; };
 const sicher = (f) => { try { return f(QUELLEN_WIDERSPRUCH_SCHLUESSEL) === true; } catch { return false; } };
 
+const standVon = (b, q) => (b.a.quelle === q ? b.a : b.b).stand;
 /**
  * @param o { stand: appStand() ({ weeks, antraege, … }), zeiten: appStandZeiten() ({ weeks, antraege } minutes), leser: L (sicht.js),
  *            jetzt: minute epoch, an: lecteur de clés }
@@ -49,8 +50,9 @@ export function lageWidersprueche({ stand = null, zeiten = {}, leser = null, jet
   const alle = widersprueche(lesungen, { readFrom: { [QUELLEN_WIDERSPRUCH_SCHLUESSEL]: "an" }, jetzt });
   const befunde = alle.slice(0, MAX).map((b) => {
     const quellen = mitWiderspruch([{ name: "Wochenplan", gelesen: true }, { name: "Abwesenheiten", gelesen: true }], [b]);
-    const [r] = schluesseNachQuellen([{ id: b.gegenstand, text: `Schicht ${schicht.get(b.gegenstand) || "—"} besetzt`, braucht: [{ quelle: "Wochenplan", fest: true }, { quelle: "Abwesenheiten" }] }], quellen, jetzt);
-    return { ...b, schluss: { folge: r.folge, text: r.text } };
+    const w0 = schicht.get(b.gegenstand) || "—"; const [r] = schluesseNachQuellen([{ id: b.gegenstand, text: `Schicht ${schicht.get(b.gegenstand) || "—"} besetzt`, braucht: [{ quelle: "Wochenplan", fest: true }, { quelle: "Abwesenheiten" }] }], quellen, jetzt);
+    const [name, am] = b.gegenstand.split(" · "), ort = w0.split(" · ")[0];   // A1 24.12 : la phrase dit qui, quand, où et quoi faire (avant : « abwesend (…) ≠ eingeteilt (…) »)
+    return { ...b, text: `${name} ist am ${am} abwesend (Abwesenheiten, ${standVon(b, "Abwesenheiten")}), steht im Wochenplan (${standVon(b, "Wochenplan")}) aber auf ${ort}.`, schluss: { folge: r.folge, text: r.folge === "ausgesetzt" ? "Die Schicht gilt nicht als besetzt, bis die Einsatzleitung den Plan oder die Abwesenheit ändert." : r.text } };
   });
   return { befunde, weitere: Math.max(0, alle.length - befunde.length) };
 }

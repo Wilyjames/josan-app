@@ -61,6 +61,9 @@ describe("clé AN", () => {
     expect(b.auftrag.schritte.at(-1)).toMatchObject({ porte: ERINNERT_TUER, args: { woche: "KW52", namen: ["Max Muster", "Erika Beispiel"] } });
     expect(b.pruefungen.map((p) => p.text)).toEqual(["Empfänger gefunden: 2", "Davon schon einmal erinnert: 1", "Bekommt nichts, weil keine eindeutige Person gefunden ist: Niemand"]);
     expect(b.blockiert).toBe(false);
+    // Le Teamleiter n'écrit pas dans les Bestätigungen : sa relance part, sans l'étape « vermerken » (elle serait refusée après l'envoi).
+    const tl = await ganz("Erinnere alle, die noch nicht bestätigt haben.", { lesen, kontext: { drole: "teamleiter", person: { name: "T" } } });
+    if (tl.auftrag && Array.isArray(tl.auftrag.schritte) && tl.auftrag.schritte.length) { expect(tl.auftrag.schritte.some((x) => x.porte === ERINNERT_TUER)).toBe(false); expect(tl.auftrag.vorschau.join(" ")).not.toContain("vermerken"); }
   });
   it("pas lu, pas dans son menu, semaine absente : rien ne part", async () => {
     const satz = "Erinnere alle Unbestätigten";

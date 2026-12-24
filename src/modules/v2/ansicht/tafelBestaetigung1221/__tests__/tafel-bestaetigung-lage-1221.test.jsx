@@ -128,6 +128,7 @@ describe("④ le relais Lage → Tafel", () => {
       let n7 = 0;
       for (let i = 0; i < neu.length; i++) { if (neu[i] === alt[i] || /return <TafelAnsicht bild=/.test(alt[i])) continue; if (neu[i].replace("useLaufRuhig(useAppStand(), heuteIso())", "useAppStand()") === alt[i]) continue;   // C2-VITESSE (perf:app_tempo_1223) : la ligne nommée de `stand` (AUS : le même objet)
         if (neu[i].replace('q.ungelesen === "Stammdaten" ? "Einsätze nicht beurteilt: Die Mitarbeiter sind gerade nicht geladen." : ', "") === alt[i]) continue;   // C4 (23.12) : ein Satz mehr, wenn die Stammdaten nicht gelesen sind
+        if (neu[i].replace('e.rolleTitel || "Offene Rolle"', '"Offene Rolle"') === alt[i]) continue;   // A1 (24.12) : fehlt Material, steht « Material fehlt » statt « Offene Rolle »
         if (p7(i)) { n7 += 1; continue; } expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true); }
       expect(n7, p).toBe(p.endsWith("V2LageVoll.jsx") ? 2 : 0);
     }

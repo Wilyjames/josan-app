@@ -36,10 +36,14 @@ const kurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || 
 const nf = (x) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(Math.max(0, Math.round(Number(x) || 0)));
 const zahlWort = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
+/** Un compte sans nom (le serveur rend « Ohne Namen ») se dit par son profil : « Konto Fuhrpark (ohne Namen) ». */
+const OHNE = "Ohne Namen";
+const personName = (t) => (t.name && t.name !== OHNE ? t.name : t.profil ? `Konto ${profilName(t.profil)} (ohne Namen)` : "Konto ohne Namen");
+
 /** Le titulaire, dit pour l'écran : la personne (et son profil), sinon le profil, sinon « ohne Träger ». */
 export function traegerName(t) {
   if (!t) return "Ohne Träger";
-  if (t.art === "person") return t.name || "Ohne Namen";
+  if (t.art === "person") return personName(t);
   if (t.art === "profil") return `Profil ${profilName(t.profil)}`;
   return "Ohne Träger";
 }
@@ -76,7 +80,7 @@ export function blockiertText(t) {
 export function vertretungText(t) {
   const v = t && t.vertretung;
   if (!v) return null;
-  if (v.art === "person") return `${v.name || "Ohne Namen"} (${profilName(v.profil)}) ist heute da und als Vertretung eingetragen.`;
+  if (v.art === "person") return `${personName(v)}${v.name && v.name !== OHNE ? ` (${profilName(v.profil)})` : ""} ist heute da und als Vertretung eingetragen.`;
   return `Profil ${profilName(v.profil)} ist als Vertretung eingetragen und heute besetzt.`;
 }
 

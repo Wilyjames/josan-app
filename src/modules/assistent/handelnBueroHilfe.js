@@ -2,7 +2,7 @@
 //  JOSAN HANDELN (S2-HANDELN, 23.12.2026) — LES OUTILS COMMUNS DES GESTES DU BUREAU : lire un jour, une période, un service, un nom ; dire
 //  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
 // ============================================================
-import { wocheFinden } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
+import { wocheFinden, leuteVon } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
 import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
@@ -49,7 +49,7 @@ export function tagLesen(wort, jetzt = new Date()) {
 export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
 export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 export const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
-export const maVon = (welt) => { const s = sdVon(welt); return s && Array.isArray(s.mitarbeiter) ? s.mitarbeiter : []; };
+export const maVon = (welt) => leuteVon(welt);   // la liste des Stammdaten, ou les noms du plan pour un profil qui ne la lit pas
 /** « für Dezember », « im November 2026 » → « 2026-12 » ; sans année, le dernier déjà commencé. Une date (« 15. Dezember ») n'est pas un mois. */
 function monatIm(satz, jetzt) {
   const m = new RegExp(`(?:^|\\s)(${MONATE.filter((x) => x !== "mai").join("|")}|mai)(?![\\p{L}])(?:\\s+(20\\d{2}))?`, "iu").exec(datumZahlen(satz)); if (!m) return null; const n = MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m[1])) + 1, h = berlinTag(jetzt), j = m[2] ? Number(m[2]) : n > Number(h.slice(5, 7)) ? Number(h.slice(0, 4)) - 1 : Number(h.slice(0, 4)); return `${j}-${String(n).padStart(2, "0")}`;
@@ -71,10 +71,14 @@ export function unbekannt(satz, welt) {
 }
 export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
+/** Une panne : relire tout de suite ce qui est tombé, une fois. `keys` : ces magasins ; sans eux, tout ce qui est tombé, semaines du plan comprises. */
+export async function neuLesen(keys = null) {
+  try { const [{ leseFehlerErneut }, { planNeuLesen, wochenUngelesen }] = await Promise.all([import("../../lib/leseFehler.js"), import("../../lib/planUngelesen.js")]); await leseFehlerErneut(keys); if (!keys && wochenUngelesen().length) await planNeuLesen(); } catch { /* la seconde lecture dira la vérité */ }
+}
 /** `leer` : ce que vaut un magasin LU qui n'a encore rien (jamais une panne). */
 export async function stand(schluessel, leer = null) {
   const { sGetStand } = await import("../../lib/storage.js");
-  const x = await sGetStand(schluessel, leer);
+  let x = await sGetStand(schluessel, leer); if (x && x.gefallen) { await neuLesen([schluessel]); x = await sGetStand(schluessel, leer); }   // ordre du Chef, 24.12 : une seconde lecture toute seule, avant de dire « nicht gelesen »
   return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
 }
 

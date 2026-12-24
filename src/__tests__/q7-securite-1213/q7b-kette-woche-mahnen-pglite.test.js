@@ -102,7 +102,7 @@ describe("Q7b-3 ③④ semaine absente, puis présente", () => {
     const n0 = (await glocken()).length;
     const r = await lauf(DIENSTAG);
     expect(r).toMatchObject({ lauf: "gelaufen", montag: VOR, gesichert: true, gesetzt: 0 });
-    expect(r.zurueckgezogen).toBe(n0);
+    expect(r.zurueckgezogen).toBe(0);   // 005800 : retirées dès que la semaine est écrite, sans attendre le job
     const g = await glocken();
     expect(g).toHaveLength(n0);                       // aucune ligne effacée
     expect(g.every((x) => x.weg)).toBe(true);         // toutes retirées

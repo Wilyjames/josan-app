@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1886,
+ "anzahl": 1888,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -372,6 +372,8 @@
   "src/__tests__/fautes-serveur-1112/p009-ma-stammdaten-noten-ein-pglite.test.js",
   "src/__tests__/fautes-serveur-1112/p010-stammdaten-noten-fremd-ein-pglite.test.js",
   "src/__tests__/fautes-serveur-1112/p082-material-schreibt-keine-stunden-ein-pglite.test.js",
+  "src/__tests__/fehlalarme-1224/ereignis-ausgang-pglite.test.js",
+  "src/__tests__/fehlalarme-1224/fehlalarme-ablaeufe-pglite.test.js",
   "src/__tests__/fehler-zaehler-1130/fehler-zaehler-pglite.test.js",
   "src/__tests__/fix-chiffres-1216/automatik-alle-1216-pglite.test.js",
   "src/__tests__/fix-chiffres-1216/frist-eine-1216-pglite.test.js",
