@@ -17,3 +17,9 @@ Mot pour mot : « Quand le zwilling est ouvert l entete doiz automatiquement se 
 ## 24.12., vers 15:17 (question du Chef, mot pour mot)
 > « U as integrer tt le smart ds le josan assistant xomme je te l aidemander? » « Quel est ton concept? »
 Répondu : pas encore tout. Concept = une seule tête (V5) : Smart réfléchit, Josan parle et agit, le Zwilling montre et joue, une seule liste pour les trois. Reste dehors : « Heute » de Josan sur la liste commune (Z0), Urlaub/Personal après « Ja » (A6), voix mesurée (FONCTIONS-2), phrases libres (S1), groupes et traduction (S2). Ces lots passent en premier.
+
+## 24.12., vers 15:40 (mot pour mot)
+> « Par rapport à voici tes beste planning fur die woche comment tu fais ça? Parce que il faille peut-être avoir une option de telle en sorte que ça lui soit proposé avant qu'il n'appuie sur plan senden. »
+
+> « Tout le concept SMART en profondeur doit être programmé et Josan Assistant doit être capable de faire les off-trigger. Tous les off-trigger et tous les gestes, qui doit être capable de faire tout ce qu'il devrait normalement faire parce qu'il y a tellement de choses qu'il doit faire dont c'est écrit nicht gelesen. Ça doit être corrigé urgemment. »
+(« off-trigger » = Aufträge.) → F/NICHT-GELESEN-1224.md, urgent, avant tout le reste.
