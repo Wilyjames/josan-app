@@ -14,3 +14,23 @@
 .gu-innen{padding:.25rem .875rem .875rem;min-width:0}
 /* téléphone : la phrase se lit en entier, sous le titre ; la flèche reste à droite du titre */
 @media(max-width:40rem){.gu-kopf{flex-wrap:wrap;gap:0 .625rem}.gu-kopf>b{flex:1 1 calc(100% - 2rem);min-width:0}.gu-kopf>span{order:2;flex:1 1 100%;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-sm)}.gu[open]>.gu-kopf>span{display:none}}
+/* EinBlock.jsx (seite:ein_block_1224) : tout le bas de page sous une ligne. */
+.eb-innen{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding-top:.5rem}
+.eb-innen>:empty{display:none}
+.eb-reihe{display:grid;grid-template-columns:minmax(0,1fr);gap:.625rem}.eb-reihe:empty{display:none}
+.eb-reihe>div{min-width:0}.eb-reihe>div:empty{display:none}
+.eb-teil{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;min-width:0}
+.eb-teil>h3{margin:0;font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
+.eb-karte>h4{margin:0 0 .375rem;font-size:var(--fs-md);font-weight:600}
+.eb-lage{margin:0}
+.eb-josan{list-style:none;margin:0;padding:0}
+.eb-woher{font-size:var(--fs-sm);color:var(--tx-muted)}.eb-woher>summary{cursor:pointer;min-height:2rem;display:inline-flex;align-items:center}
+.eb .zvh{margin:0}
+.eb-satz{margin:0 0 .375rem}.eb-satz:has(+.wl){display:none}
+.eb [data-anker="zwilling.durchfuehrung-abgleich"] .zvh-sub{display:none}
+/* téléphone : la phrase se lit en entier, sous le titre ; la flèche reste à droite du titre */
+@media(max-width:40rem){.gu-kopf{flex-wrap:wrap;gap:0 .625rem}.gu-kopf>b{flex:1 1 calc(100% - 2rem);min-width:0}.gu-kopf>span{order:2;flex:1 1 100%;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-sm)}.gu[open]>.gu-kopf>span{display:none}}
+.eb-mehr:has(>.gu-innen:empty){display:none}   /* une carte qui ne dit rien aujourd'hui ne laisse pas de ligne vide */
+.eb-mehr :is(.geld-banner,.card.ja,.v2e-karte,.lka){margin:0;padding:0;border:0;background:none;box-shadow:none}
+.eb-mehr .geld-banner.reihe>b:first-child,.eb-mehr .v2e-ueber{display:none}   /* le titre est déjà sur la ligne */
+:is(.content,.macontent):has(>.eb-platz) .iu-ort:empty{display:none}

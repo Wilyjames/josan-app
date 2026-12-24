@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94278
+  "lignes": 94420
  },
  "gestes": [
   {
@@ -172,7 +172,7 @@
     "src/modules/zwillingRegler/etape7/stand.js:44",
     "src/modules/zwillingRegler/etape7/stand.js:60",
     "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:76",
-    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78",
+    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:79",
     "src/modules/zwillingRegler/etape7/stand.js:62"
    ]
   },
@@ -329,7 +329,7 @@
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:51",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:119",
-    "src/modules/zwillingRegler/selbst/selbst.js:81"
+    "src/modules/zwillingRegler/selbst/selbst.js:83"
    ]
   },
   {
@@ -1137,8 +1137,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109",
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126"
    ]
   },
   {
@@ -1173,8 +1173,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:25",
-    "src/modules/zwillingZustand/laden.js:27"
+    "src/modules/zwillingZustand/laden.js:29",
+    "src/modules/zwillingZustand/laden.js:31"
    ]
   },
   {
@@ -1211,7 +1211,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:58"
+    "src/modules/zwillingZustand/laden.js:72"
    ]
   },
   {
@@ -1283,7 +1283,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:66"
+    "src/modules/zwillingZustand/laden.js:80"
    ]
   },
   {
@@ -1308,7 +1308,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:77"
+    "src/modules/zwillingZustand/laden.js:91"
    ]
   },
   {
@@ -1376,8 +1376,8 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/repository.js:175",
-    "src/lib/ketten/repository.js:723",
-    "src/lib/ketten/repository.js:746",
+    "src/lib/ketten/repository.js:724",
+    "src/lib/ketten/repository.js:747",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
    ]
@@ -1424,14 +1424,14 @@
     "ketten.freigeben"
    ],
    "signale": [
-    "src/lib/ketten/repository.js:556 cloche « Freigabe für einen Ketten-Schritt nötig » aux profils du bereich"
+    "src/lib/ketten/repository.js:557 cloche « Freigabe für einen Ketten-Schritt nötig » aux profils du bereich"
    ],
    "fuer": "profils du bereich de l'étape (schreibRollen)",
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:566",
-    "src/lib/ketten/repository.js:804",
+    "src/lib/ketten/repository.js:567",
+    "src/lib/ketten/repository.js:805",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
    ]
   },
@@ -1461,8 +1461,8 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/eineHand.js:104",
-    "src/lib/ketten/repository.js:913",
-    "src/lib/ketten/repository.js:945",
+    "src/lib/ketten/repository.js:914",
+    "src/lib/ketten/repository.js:946",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
    ]
   },
@@ -1484,7 +1484,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:351"
+    "src/lib/ketten/repository.js:352"
    ]
   },
   {
@@ -1517,7 +1517,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:399"
+    "src/lib/ketten/repository.js:400"
    ]
   },
   {
@@ -1550,7 +1550,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:438"
+    "src/lib/ketten/repository.js:439"
    ]
   },
   {
@@ -1577,7 +1577,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:465"
+    "src/lib/ketten/repository.js:466"
    ]
   },
   {
@@ -1612,7 +1612,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:511"
+    "src/lib/ketten/repository.js:512"
    ]
   },
   {
@@ -1635,11 +1635,11 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:115",
-    "src/lib/ketten/repository.js:1001",
-    "src/lib/ketten/repository.js:1005",
-    "src/lib/ketten/repository.js:1013",
-    "src/lib/ketten/repository.js:1022",
-    "src/lib/ketten/repository.js:1074",
+    "src/lib/ketten/repository.js:1002",
+    "src/lib/ketten/repository.js:1006",
+    "src/lib/ketten/repository.js:1014",
+    "src/lib/ketten/repository.js:1023",
+    "src/lib/ketten/repository.js:1075",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
    ]
   },
@@ -1662,7 +1662,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:1106",
+    "src/lib/ketten/repository.js:1107",
     "src/modules/ketten/steuerung.js:57",
     "src/modules/ketten/steuerung.js:62"
    ]
@@ -3201,7 +3201,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:142",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:143",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3209,10 +3209,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:78",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:88",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:79",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:86",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90"
    ]
   },
   {
@@ -3222,7 +3222,7 @@
    "ecran": "Planspiel › Einstellen (einfach)",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:88",
+   "recht": "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:86",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3230,8 +3230,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:92",
-    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:107"
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:90",
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:105"
    ]
   },
   {
@@ -3282,7 +3282,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:49",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3291,8 +3291,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:49",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:39"
    ]
   },
   {
@@ -3364,7 +3364,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:860"
+    "src/lib/ketten/repository.js:861"
    ]
   },
   {
@@ -3382,7 +3382,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:980"
+    "src/lib/ketten/repository.js:981"
    ]
   },
   {
@@ -3400,7 +3400,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:342"
+    "src/lib/ketten/repository.js:343"
    ]
   },
   {
@@ -3418,7 +3418,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:391"
+    "src/lib/ketten/repository.js:392"
    ]
   },
   {
@@ -3436,7 +3436,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:419"
+    "src/lib/ketten/repository.js:420"
    ]
   },
   {
@@ -3454,7 +3454,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:443"
+    "src/lib/ketten/repository.js:444"
    ]
   },
   {
@@ -3472,7 +3472,7 @@
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:504"
+    "src/lib/ketten/repository.js:505"
    ]
   },
   {
@@ -4828,7 +4828,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "LN-Management",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4836,7 +4836,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116"
    ]
   },
   {
@@ -4847,7 +4847,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "wie Auslöser",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:117",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:124",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4855,7 +4855,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126"
    ]
   },
   {
@@ -5170,7 +5170,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:51",
+   "recht": "src/modules/zwillingZustand/laden.js:65",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5178,7 +5178,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:58"
+    "src/modules/zwillingZustand/laden.js:72"
    ]
   },
   {
@@ -5208,7 +5208,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:64",
+   "recht": "src/modules/zwillingZustand/laden.js:78",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5216,7 +5216,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:66"
+    "src/modules/zwillingZustand/laden.js:80"
    ]
   },
   {
@@ -5226,7 +5226,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:75",
+   "recht": "src/modules/zwillingZustand/laden.js:89",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5234,7 +5234,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:77"
+    "src/modules/zwillingZustand/laden.js:91"
    ]
   },
   {
@@ -7110,7 +7110,7 @@
    "notiz": "D5bis, D5.ketten.baustellenende",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:1224"
+    "src/lib/ketten/repository.js:1225"
    ]
   },
   {
@@ -7147,7 +7147,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungFuehrerschein",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:66"
+    "src/lib/ketten/erneuerung.js:68"
    ]
   },
   {
@@ -7165,7 +7165,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungFuehrerschein",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:57"
+    "src/lib/ketten/erneuerung.js:59"
    ]
   },
   {
@@ -7183,7 +7183,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungMaterial",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:68"
+    "src/lib/ketten/erneuerung.js:70"
    ]
   },
   {
@@ -7201,7 +7201,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungMaterial",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:57"
+    "src/lib/ketten/erneuerung.js:59"
    ]
   },
   {
@@ -7219,7 +7219,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungNachweis",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:62"
+    "src/lib/ketten/erneuerung.js:64"
    ]
   },
   {
@@ -7237,7 +7237,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungNachweis",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:57"
+    "src/lib/ketten/erneuerung.js:59"
    ]
   },
   {
@@ -7255,7 +7255,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungTuev",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:64"
+    "src/lib/ketten/erneuerung.js:66"
    ]
   },
   {
@@ -7273,7 +7273,7 @@
    "notiz": "D5bis, D5.ketten.erneuerungTuev",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:57"
+    "src/lib/ketten/erneuerung.js:59"
    ]
   },
   {
@@ -7291,7 +7291,7 @@
    "notiz": "D5bis, D5.ketten.ersatzSchichten",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:73"
+    "src/lib/ketten/erneuerung.js:75"
    ]
   },
   {
@@ -7309,7 +7309,7 @@
    "notiz": "D5bis, D5.ketten.ersatzSchichten",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/erneuerung.js:75"
+    "src/lib/ketten/erneuerung.js:77"
    ]
   },
   {
@@ -7330,7 +7330,7 @@
    "notiz": "D5bis, D5.ketten.ersatzVorbereiten",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:581"
+    "src/lib/ketten/repository.js:582"
    ]
   },
   {
@@ -7350,7 +7350,7 @@
    "notiz": "D5bis, D5.ketten.ersatzVorbereiten",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:599"
+    "src/lib/ketten/repository.js:600"
    ]
   },
   {
@@ -8838,7 +8838,7 @@
    "id": "zwillingMa.bruecheZeigen",
    "titel": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
    "schreibt": "nichts (nur Anzeige)",
-   "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+   "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "buero",
@@ -8850,7 +8850,7 @@
    "notiz": "D5bis, D5.zwillingMa.kettenbruchErkennen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120"
+    "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119"
    ]
   },
   {
@@ -8991,7 +8991,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:64",
+   "recht": "src/modules/zwillingZustand/laden.js:78",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -9579,7 +9579,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:27"
+    "beleg": "src/modules/zwillingZustand/laden.js:31"
    },
    "endSignal": {
     "name": "Verlauf band_handeln gehandelt",
@@ -11910,7 +11910,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -11931,9 +11931,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -11962,9 +11962,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -11993,9 +11993,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12024,9 +12024,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12104,7 +12104,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -12125,9 +12125,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12156,9 +12156,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12187,9 +12187,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12218,9 +12218,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12249,9 +12249,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12300,7 +12300,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/repository.js:746",
+     "schreibt": "src/lib/ketten/repository.js:747",
      "liest": "supabase/migrations/20261204200210_netz_kette_start_d2.sql:70",
      "signal": "state:ketten Dossier kette aufnahme → Fakt kette:aufnahme → S12 startet neueinstellung (src/lib/zwilling/drahtVorschlaege.js:42), Schalter netz:kette_start_d2_1204"
     }
@@ -12342,7 +12342,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -12363,9 +12363,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12394,9 +12394,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12425,9 +12425,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12456,9 +12456,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12487,9 +12487,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12506,7 +12506,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 6,
      "titel_de": "Lektion beachten (nur wenn Kontext lektionSchritte traegt)",
-     "beleg": "src/lib/ketten/repository.js:1224",
+     "beleg": "src/lib/ketten/repository.js:1225",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12518,9 +12518,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12666,10 +12666,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -12678,7 +12678,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -12687,7 +12687,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "fuehrerschein_erneuern (Kern)",
-     "beleg": "src/lib/ketten/erneuerung.js:66",
+     "beleg": "src/lib/ketten/erneuerung.js:68",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12699,9 +12699,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12718,7 +12718,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "fuehrerschein_einsaetze_sichern (einsatzleiter)",
-     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "beleg": "src/lib/ketten/erneuerung.js:59",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12730,9 +12730,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12749,8 +12749,8 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:168",
-     "liest": "src/lib/ketten/erneuerung.js:71",
+     "schreibt": "src/lib/ketten/erneuerung.js:193",
+     "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
    ],
@@ -12778,10 +12778,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -12790,7 +12790,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -12799,7 +12799,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "materialrueckgabe_erneuern (Kern)",
-     "beleg": "src/lib/ketten/erneuerung.js:68",
+     "beleg": "src/lib/ketten/erneuerung.js:70",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12811,9 +12811,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12830,7 +12830,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "materialrueckgabe_einsaetze_sichern (einsatzleiter)",
-     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "beleg": "src/lib/ketten/erneuerung.js:59",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12842,9 +12842,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12861,8 +12861,8 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:168",
-     "liest": "src/lib/ketten/erneuerung.js:71",
+     "schreibt": "src/lib/ketten/erneuerung.js:193",
+     "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
    ],
@@ -12889,10 +12889,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -12901,7 +12901,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -12910,7 +12910,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "nachweis_erneuern (Kern)",
-     "beleg": "src/lib/ketten/erneuerung.js:62",
+     "beleg": "src/lib/ketten/erneuerung.js:64",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12922,9 +12922,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12941,7 +12941,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "nachweis_einsaetze_sichern (einsatzleiter)",
-     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "beleg": "src/lib/ketten/erneuerung.js:59",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -12953,9 +12953,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -12970,13 +12970,13 @@
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "profil_text": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
      "nr": 3,
      "titel_de": "Erneuerungskette als Dossier vorbereiten",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57",
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
      "stufen": {
       "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
       "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
@@ -12985,8 +12985,8 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42",
-      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:51",
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
       "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
@@ -12994,7 +12994,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57"
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -13005,13 +13005,13 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/repository.js:746",
+     "schreibt": "src/lib/ketten/repository.js:747",
      "liest": "supabase/migrations/20261204200210_netz_kette_start_d2.sql:70",
      "signal": "state:ketten Dossier kette erneuerung_nachweis → Fakt kette:erneuerung_nachweis → S17 startet nachweis_ablauf (src/lib/zwilling/drahtVorschlaege.js:47), Schalter netz:kette_start_d2_1204"
     },
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:168",
-     "liest": "src/lib/ketten/erneuerung.js:71",
+     "schreibt": "src/lib/ketten/erneuerung.js:193",
+     "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
    ],
@@ -13047,10 +13047,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -13059,7 +13059,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -13068,7 +13068,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "tuev_erneuern (Kern)",
-     "beleg": "src/lib/ketten/erneuerung.js:64",
+     "beleg": "src/lib/ketten/erneuerung.js:66",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13080,9 +13080,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13099,7 +13099,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "tuev_einsaetze_sichern (einsatzleiter)",
-     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "beleg": "src/lib/ketten/erneuerung.js:59",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13111,9 +13111,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13130,8 +13130,8 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:168",
-     "liest": "src/lib/ketten/erneuerung.js:71",
+     "schreibt": "src/lib/ketten/erneuerung.js:193",
+     "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
    ],
@@ -13169,7 +13169,7 @@
    },
    "endSignal": {
     "name": "kette_eroeffnet/kette_kontext_geaendert (Verlauf)",
-    "beleg": "src/lib/ketten/repository.js:726"
+    "beleg": "src/lib/ketten/repository.js:727"
    },
    "schritte": [
     {
@@ -13238,19 +13238,19 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
     "name": "kette:ersatz_schichten",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:193"
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -13259,7 +13259,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "ersatz_schichten_suchen (Kern)",
-     "beleg": "src/lib/ketten/erneuerung.js:73",
+     "beleg": "src/lib/ketten/erneuerung.js:75",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13271,9 +13271,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13290,7 +13290,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "ersatz_nachweis_pruefen (einsatzleiter)",
-     "beleg": "src/lib/ketten/erneuerung.js:75",
+     "beleg": "src/lib/ketten/erneuerung.js:77",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13302,9 +13302,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13371,7 +13371,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Ersatz in die Zelle schreiben (abgerechnet als)",
-     "beleg": "src/lib/ketten/repository.js:342",
+     "beleg": "src/lib/ketten/repository.js:343",
      "schreibt": "Wochenplan via planungRepository.writeWeekZusammengefuehrt (Felder abgerechnet/abMaId)",
      "auch": [
       "master",
@@ -13387,9 +13387,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:860",
-      "2": "src/lib/ketten/repository.js:860",
-      "3": "src/lib/ketten/repository.js:860",
+      "1": "src/lib/ketten/repository.js:861",
+      "2": "src/lib/ketten/repository.js:861",
+      "3": "src/lib/ketten/repository.js:861",
       "4": null,
       "5": null
      },
@@ -13406,7 +13406,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Bestaetigung beim Ersatz anfordern",
-     "beleg": "src/lib/ketten/repository.js:391",
+     "beleg": "src/lib/ketten/repository.js:392",
      "schreibt": "Notification schicht_bestaetigung an ma:<maId>",
      "auch": [
       "alle Profile (meldungen)"
@@ -13439,7 +13439,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Material, Fahrgemeinschaft und LN-Management informieren",
-     "beleg": "src/lib/ketten/repository.js:419",
+     "beleg": "src/lib/ketten/repository.js:420",
      "schreibt": "Notifications ersatz_information an dispo:material/fahrgemeinschaft/lnb (unumkehrbar)",
      "auch": [
       "alle Profile (meldungen)"
@@ -13472,7 +13472,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "Dokumente der Schicht nachfuehren (neue Version bei gesperrtem Inhalt)",
-     "beleg": "src/lib/ketten/repository.js:443",
+     "beleg": "src/lib/ketten/repository.js:444",
      "schreibt": "dokumentAblage.nachfuehren (state:dokumente, neue Version)",
      "auch": [
       "master",
@@ -13509,7 +13509,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 5,
      "titel_de": "Unterkunft und Fahrgemeinschaft fuer den Ersatz pruefen (zwei Aufgaben)",
-     "beleg": "src/lib/ketten/repository.js:581",
+     "beleg": "src/lib/ketten/repository.js:582",
      "schreibt": "Todos fuer unterkunft und fahrgemeinschaft",
      "auch": [
       "unterkunft",
@@ -13524,9 +13524,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:581",
-      "2": "src/lib/ketten/repository.js:581",
-      "3": "src/lib/ketten/repository.js:581",
+      "1": "src/lib/ketten/repository.js:582",
+      "2": "src/lib/ketten/repository.js:582",
+      "3": "src/lib/ketten/repository.js:582",
       "4": null,
       "5": null
      },
@@ -13543,7 +13543,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 6,
      "titel_de": "Kunden ueber den Personalwechsel informieren (Aufgabe beim Teamleiter)",
-     "beleg": "src/lib/ketten/repository.js:599",
+     "beleg": "src/lib/ketten/repository.js:600",
      "schreibt": "Todo an teamleiter; Versand selbst bleibt dokumentAblage.versenden des Menschen",
      "auch": [
       "teamleiter"
@@ -13557,9 +13557,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:599",
-      "2": "src/lib/ketten/repository.js:599",
-      "3": "src/lib/ketten/repository.js:599",
+      "1": "src/lib/ketten/repository.js:600",
+      "2": "src/lib/ketten/repository.js:600",
+      "3": "src/lib/ketten/repository.js:600",
       "4": null,
       "5": null
      },
@@ -13888,7 +13888,7 @@
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
-    "beleg": "src/lib/ketten/repository.js:1179"
+    "beleg": "src/lib/ketten/repository.js:1180"
    },
    "schritte": [
     {
@@ -13909,9 +13909,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13940,9 +13940,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -13971,9 +13971,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -14002,9 +14002,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -14033,9 +14033,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -14064,9 +14064,9 @@
       "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
      },
      "ausfuehrung": {
-      "1": "src/lib/ketten/repository.js:504",
-      "2": "src/lib/ketten/repository.js:504",
-      "3": "src/lib/ketten/repository.js:504",
+      "1": "src/lib/ketten/repository.js:505",
+      "2": "src/lib/ketten/repository.js:505",
+      "3": "src/lib/ketten/repository.js:505",
       "4": null,
       "5": null
      },
@@ -15483,10 +15483,10 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "LN anfordern (erste Anforderung)",
-     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
      "schreibt": "lnAnfrageRepository.anfordern (LN-Anforderung + Glocken an Verantwortliche der Box) + Verlauf zwilling_band_gehandelt; Rückweg lnAnfrageRepository.erledigen",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111",
      "stufen": {
       "1": "Bande zeigt den Fall, Anforderung bleibt Klick",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1",
@@ -19763,7 +19763,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19779,7 +19779,7 @@
      "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:74",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:63",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
      "stufen": {
       "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -19808,7 +19808,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:66",
+     "schreibt": "src/modules/zwillingZustand/laden.js:80",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -19850,7 +19850,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:77"
+    "beleg": "src/modules/zwillingZustand/laden.js:91"
    },
    "endSignal": {
     "name": "Fakt geschlossen durch Server bei Datumswechsel (laut Kommentar)",
@@ -19898,7 +19898,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:77",
+     "schreibt": "src/modules/zwillingZustand/laden.js:91",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -19908,7 +19908,7 @@
      "signal": "Netz-Vorschlag starten abwesenheit_ersatz (aus Fakt ausfall)"
     },
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:77",
+     "schreibt": "src/modules/zwillingZustand/laden.js:91",
      "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
      "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     }
@@ -19945,7 +19945,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19965,7 +19965,7 @@
       "unterkunft",
       "fuhrpark"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:63",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
      "stufen": {
       "1": "Startet das Server-Ablauf baustellenende.",
       "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.",
@@ -19994,7 +19994,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:66",
+     "schreibt": "src/modules/zwillingZustand/laden.js:80",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -20036,7 +20036,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    },
    "endSignal": {
     "name": "keins",
@@ -20052,7 +20052,7 @@
      "beleg": "src/modules/zwillingZustand/assistenten.js:89",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:63",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
      "stufen": {
       "1": "Meldet den abgelehnten LN; lnBefund zeigt ihn rot.",
       "2": "Regler ohne Wirkung: kein Neu-Einreichen vorgeschlagen.",
@@ -20081,7 +20081,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:66",
+     "schreibt": "src/modules/zwillingZustand/laden.js:80",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -20237,7 +20237,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20255,7 +20255,7 @@
      "auch": [
       "einsatzleiter"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:63",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
      "stufen": {
       "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -20284,7 +20284,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:66",
+     "schreibt": "src/modules/zwillingZustand/laden.js:80",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -20326,7 +20326,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20344,7 +20344,7 @@
      "auch": [
       "chefin"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:63",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
      "stufen": {
       "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).",
       "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.",
@@ -20373,7 +20373,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:66",
+     "schreibt": "src/modules/zwillingZustand/laden.js:80",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -20419,7 +20419,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:58"
+    "beleg": "src/modules/zwillingZustand/laden.js:72"
    },
    "endSignal": {
     "name": "Fakt schliesst, wenn Server ihn nicht mehr gemeldet bekommt (Gruppe)",
@@ -20445,7 +20445,7 @@
       "lnb",
       "qm"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:51",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:65",
      "stufen": {
       "1": "Fakt erscheint in der Warteschlange der Inhaber-Profile.",
       "2": "Regler ohne Wirkung: Vorschläge nur über Band-Aktion (D5.band.bandHandeln).",
@@ -20454,7 +20454,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingZustand/laden.js:58",
+      "1": "src/modules/zwillingZustand/laden.js:72",
       "2": null,
       "3": null,
       "4": null,
@@ -20889,7 +20889,7 @@
     },
     {
      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
-     "liest": "src/modules/tagesbericht/netzVorschlaege.js:60",
+     "liest": "src/modules/tagesbericht/netzVorschlaege.js:61",
      "signal": "tagesbericht_netz_vorschlaege → RPC tagesbericht_netz_vorschlaege_lesen → Karten im Netz-Cockpit (Bündelung nach Natur)"
     }
    ],
@@ -21194,10 +21194,10 @@
      "geste": "zwillingMa.bruecheZeigen",
      "profil": "jedes",
      "profil_text": "buero",
-     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
      "nr": 1,
      "titel_de": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
-     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
      "schreibt": "nichts (nur Anzeige)",
      "auch": [],
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
@@ -21879,7 +21879,7 @@
      "beleg": "src/modules/zwillingZustand/planAenderung.js:28",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:64",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:78",
      "stufen": {
       "1": "Meldet die Planänderung an alle Profile des Ereignisses.",
       "2": "Regler ohne Wirkung: kein Folgevorschlag.",
@@ -22697,7 +22697,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:27"
+    "beleg": "src/modules/zwillingZustand/laden.js:31"
    }
   },
   {
@@ -23068,9 +23068,9 @@
    "ablauf": "D5.ketten.erneuerungFuehrerschein",
    "art": "frist_cron",
    "text_de": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:143",
+   "beleg": "src/lib/ketten/erneuerung.js:168",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23082,9 +23082,9 @@
    "ablauf": "D5.ketten.erneuerungMaterial",
    "art": "frist_cron",
    "text_de": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:143",
+   "beleg": "src/lib/ketten/erneuerung.js:168",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23096,9 +23096,9 @@
    "ablauf": "D5.ketten.erneuerungNachweis",
    "art": "frist_cron",
    "text_de": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:143",
+   "beleg": "src/lib/ketten/erneuerung.js:168",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23110,9 +23110,9 @@
    "ablauf": "D5.ketten.erneuerungTuev",
    "art": "frist_cron",
    "text_de": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:143",
+   "beleg": "src/lib/ketten/erneuerung.js:168",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23138,14 +23138,14 @@
    "ablauf": "D5.ketten.ersatzSchichten",
    "art": "frist_cron",
    "text_de": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:143",
+   "beleg": "src/lib/ketten/erneuerung.js:168",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:168 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
     "name": "kette:ersatz_schichten",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:193"
    }
   },
   {
@@ -23999,7 +23999,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    }
   },
   {
@@ -24013,7 +24013,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:77"
+    "beleg": "src/modules/zwillingZustand/laden.js:91"
    }
   },
   {
@@ -24027,7 +24027,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    }
   },
   {
@@ -24041,7 +24041,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    }
   },
   {
@@ -24069,7 +24069,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    }
   },
   {
@@ -24083,7 +24083,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:66"
+    "beleg": "src/modules/zwillingZustand/laden.js:80"
    }
   },
   {
@@ -24097,7 +24097,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:58"
+    "beleg": "src/modules/zwillingZustand/laden.js:72"
    }
   },
   {
@@ -25064,7 +25064,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:83",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
    "lot": 8
   },
@@ -25112,7 +25112,7 @@
    "id": "row.lot09.ereignisStufe",
    "art": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
-   "beleg": "src/modules/zwillingZustand/laden.js:63",
+   "beleg": "src/modules/zwillingZustand/laden.js:77",
    "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
    "lot": 9
   },
@@ -27207,11 +27207,11 @@
    "id": "ln_anforderung",
    "urteil": "ersetzt",
    "durch": "D5.ln.lnAnfordern",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
    "lot": 8,
    "belege": [
     "src/modules/planspiel1215/lesen/signale.js:81",
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
     "src/modules/zwillingZustand/uploadsVerbunden1214.js:43",
     "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
     "supabase/migrations/20261203001200_ln_mail.sql:360"
@@ -29055,7 +29055,10 @@
    "text": "Duplikate (verkettung.json): bei zwei geltenden Körpern (Takt/Edge, Schirm/lib, planAenderung, mieteFristen) wurde die Id behalten, die die Logik bzw. den jüngsten Körper trägt; material.mieteFristen und material.mieteEnde läuten heute dieselbe Frist zweimal."
   }
  ],
- "beleg_fehler": [],
+ "beleg_fehler": [
+  "link D5.zustand.ausfallSchichtOffen>D5.q2.abwesenheitErsatz: src/modules/zwillingRegler/premium/BandPremium.jsx:80",
+  "D5.q2.abwesenheitErsatz.ereignis: src/modules/zwillingRegler/premium/BandPremium.jsx:80"
+ ],
  "zaehlung": {
   "ablaeufe": 127,
   "ereignisse": 127,

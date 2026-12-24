@@ -17,6 +17,8 @@
 //  Supabase est chargé à la demande, comme modules/dispoteam/komm/markiert.js.
 // ============================================================
 
+import { abmeldenPutzen } from "../../lib/abmeldePutz.js";
+
 export const ENTWURF_PRAEFIX = "tagesbericht:entwurf:";
 /** Durée de vie d'un brouillon (décision du propriétaire Q5). */
 export const ENTWURF_TAGE = 14;
@@ -109,9 +111,10 @@ export function entwuerfeListe(profil, jetzt = Date.now(), { raeumen = true } = 
   return raus.sort((x, y) => (x.datum < y.datum ? -1 : x.datum > y.datum ? 1 : 0));
 }
 
-/** ① : efface TOUS les brouillons du Tagesbericht (et rien d'autre). Appelée par AuthGate au seul
+/** ① : efface TOUS les brouillons du Tagesbericht, et ceux inscrits à lib/abmeldePutz.js (rien d'autre). Appelée par AuthGate au seul
  *  départ VOULU (signOut) ; jamais sur un SIGNED_OUT quelconque. */
 export function alleEntwuerfeLoeschen() {
+  abmeldenPutzen();   // MA-TELEFON 24.12 : le brouillon du téléphone part au même départ voulu
   const a = ablage();
   if (!a) return 0;
   const alle = entwurfSchluesselAlle(a);

@@ -16,6 +16,7 @@ import { anzeigeTag, berlinTeile } from "../../lib/dates.js";
 import { rhythmusWorte } from "../../lib/assistent/heute.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 
+import { mitZweiterFrage, antwortFehlt, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { laufOffen } from "../../lib/assistent/auftragLauf.js";
 import { personenIm } from "../planenSmart/gemeinsam/namen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -30,7 +31,8 @@ export const NEHMEN_REFUS = Object.freeze({
   stumm: { code: "server_stumm", text: "Der Server hat nicht geantwortet. Es wurde nichts ausgeführt." },
 });
 const DAUER_REFUS_TEXT = Object.freeze({ 22023: "Das hat der Server nicht angenommen. Höchstens zwanzig Daueraufträge laufen gleichzeitig.", 42501: "Dafür fehlt dir das Recht auf diesem Schirm." });
-const dauerRefus = (e) => ({ code: txt(e && e.code) || "server_stumm", text: DAUER_REFUS_TEXT[txt(e && e.code)] || "Der Server hat nicht geantwortet. Es wurde nichts gespeichert." });
+const SCHON_DAUER = Object.freeze({ code: "laeuft_schon", text: "Dieser Dauerauftrag läuft schon. Es wird kein zweiter angelegt." }); const SCHON_WACHE = Object.freeze({ code: "laeuft_schon", text: "Darauf achtet Josan schon. Es wird nichts doppelt notiert." });
+const dauerRefus = (e) => (antwortFehlt(e) ? ANTWORT_FEHLT : { code: txt(e && e.code) || "server_stumm", text: DAUER_REFUS_TEXT[txt(e && e.code)] || "Der Server hat das nicht angenommen. Es wurde nichts gespeichert." });
 /** Les veilles du serveur sur des faits (20261223304000) : leur mot, et l'écran où la personne les lit elle-même. */
 export const WACHE_FAKT = Object.freeze({
   bestaetigung: { wort: "Bestätigung", schritt: "Der Server schaut alle fünf Minuten nach; deine Glocke klingelt einmal, sobald keine Antwort mehr fehlt" },
@@ -39,13 +41,17 @@ export const WACHE_FAKT = Object.freeze({
   material: { wort: "Unter dem Mindestbestand", schritt: "Der Server schaut alle fünf Minuten nach; deine Glocke klingelt einmal, sobald ein Artikel neu darunter liegt" },
 });
 const WACHE_REFUS_TEXT = Object.freeze({ P0002: "Dazu steht nichts in den Daten. Es wurde nichts notiert.", PGRST202: "Darauf kann der Server noch nicht achten. Es wurde nichts notiert.",  22023: "Dieser Zeitpunkt liegt nicht in der Zukunft.", 42501: "Dafür fehlt dir das Recht.", 54000: "Josan achtet schon auf vierzig Dinge. Nimm zuerst etwas zurück.", 55000: "Der Server kann das gerade nicht beobachten. Es wurde nichts notiert." });
-const wacheRefus = (e) => ({ code: txt(e && e.code) || "server_stumm", text: WACHE_REFUS_TEXT[txt(e && e.code)] || "Der Server hat nicht geantwortet. Es wurde nichts notiert." });
+const wacheRefus = (e) => (antwortFehlt(e) ? ANTWORT_FEHLT : { code: txt(e && e.code) || "server_stumm", text: WACHE_REFUS_TEXT[txt(e && e.code)] || "Der Server hat das nicht angenommen. Es wurde nichts notiert." });
 /** La migration n'est pas encore posée (PostgREST ne connaît pas la fonction). */
 const fehltAmServer = (e) => ["PGRST202", "42883"].includes(txt(e && e.code));
 
 // ---- ① les ordres permanents, sur le compte --------------------------------
 export function dauerKonto({ rpc = standardRpc } = {}) {
-  const setzen = (a) => rpc("smart_dauerauftrag_setzen", { p_id: txt(a.id), p_satz: txt(a.satz), p_rhythmus: rhythmusLesen(a.rhythmus), p_stand: a.stand });
+  // 24.12 : sans réponse, la même demande une seconde fois ; le serveur reconnaît l'identifiant, rien ne se pose deux fois.
+  const setzen = (a) => mitZweiterFrage(() => rpc("smart_dauerauftrag_setzen", { p_id: txt(a.id), p_satz: txt(a.satz), p_rhythmus: rhythmusLesen(a.rhythmus), p_stand: a.stand }));
+  /** La même chose court-elle déjà ? Redire la phrase après une réponse perdue n'en pose pas une seconde. Pas de réponse : l'erreur remonte, rien ne part. */
+  const schonDa = async (feld, gleich) => { let r = null; try { r = await rpc("josan_dauer_lage", {}); } catch (e) { if (antwortFehlt(e)) throw e; } return !!r && Array.isArray(r[feld]) && r[feld].some(gleich); };
+  const klein = (t) => txt(t).replace(/\s+/g, " ").toLowerCase();
   return {
     /** Ordres et préparations en UNE lecture ; jette si le serveur se tait (l'écran dit « nicht gelesen »). */
     async lage() {
@@ -57,6 +63,7 @@ export function dauerKonto({ rpc = standardRpc } = {}) {
     async anlegen({ satz, rhythmus, id = null }) {
       const a = dauerauftragNeu({ satz, rhythmus });
       if (a.refus) return a.refus;
+      try { if (await schonDa("auftraege", (x) => x && x.stand === DAUER_STAND.AKTIV && x.id !== (id || a.id) && klein(x.satz) === klein(a.satz) && rhythmusGleich(x.rhythmus, a.rhythmus))) return SCHON_DAUER; } catch { return NICHTS_OHNE_ANTWORT; }
       try { await setzen({ ...a, id: id || a.id }); dauerMelden(); return null; } catch (e) { return dauerRefus(e); }
     },
     async stand(a, stand) {
@@ -65,20 +72,23 @@ export function dauerKonto({ rpc = standardRpc } = {}) {
     },
     /** Une veille (moment, ou LN attendu) : `null` si c'est noté, sinon le refus. */
     async wache(w) {
+      const um = (t) => (t ? Date.parse(t) : null);
+      try { if (await schonDa("wachen", (x) => x && x.art === w.art && x.id !== w.id && klein(x.satz) === klein(w.text) && um(x.faelligAm) === um(w.art === "zeit" ? w.am : x.faelligAm) && txt(x.baustelle) === txt(w.baustelle) && txt(x.kw) === txt(w.kw))) return SCHON_WACHE; } catch { return NICHTS_OHNE_ANTWORT; }
       if (WACHE_FAKT[w.art]) {
         try {
-          const r = await rpc("josan_wache_fakt_setzen", { p_id: w.id, p_art: w.art, p_satz: w.text, p_suche: w.suche || null, p_kw: w.kw || null, p_tage: w.tage ?? null }); dauerMelden();
+          const r = await mitZweiterFrage(() => rpc("josan_wache_fakt_setzen", { p_id: w.id, p_art: w.art, p_satz: w.text, p_suche: w.suche || null, p_kw: w.kw || null, p_tage: w.tage ?? null })); dauerMelden();
           return { ok: true, id: w.id, hinweis: r && Array.isArray(r.schon) && r.schon.length ? `Schon jetzt: ${r.schon.join(" · ")}` : null };
         } catch (e) { return wacheRefus(e); }
       }
-      try { await rpc("josan_wache_setzen", { p_id: w.id, p_art: w.art, p_satz: w.text, p_faellig_am: w.am || null, p_baustelle: w.baustelle || null, p_kw: w.kw || null }); dauerMelden(); return null; } catch (e) { return wacheRefus(e); }
+      try { await mitZweiterFrage(() => rpc("josan_wache_setzen", { p_id: w.id, p_art: w.art, p_satz: w.text, p_faellig_am: w.am || null, p_baustelle: w.baustelle || null, p_kw: w.kw || null })); dauerMelden(); return null; } catch (e) { return wacheRefus(e); }
     },
     async wacheWeg(id) {
-      try { const r = await rpc("josan_wache_weg", { p_id: txt(id) }); dauerMelden(); return r && r.zurueckgezogen > 0 ? null : { code: "schon_vorbei", text: "Das ist schon vorbei oder zurückgenommen." }; } catch (e) { return wacheRefus(e); }
+      try { let n = 1; const r = await mitZweiterFrage((k) => { n = k; return rpc("josan_wache_weg", { p_id: txt(id) }); }); dauerMelden(); if (n > 1 && r && r.zurueckgezogen === 0) return ANTWORT_FEHLT; return r && r.zurueckgezogen > 0 ? null : { code: "schon_vorbei", text: "Das ist schon vorbei oder zurückgenommen." }; } catch (e) { return wacheRefus(e); }
     },
     /** Le oui ou le non à une préparation : `null` = c'est à toi, sinon le refus (rien ne part). */
     async nehmen(v, ja) {
-      try { await rpc("smart_vorbereitung_antworten", { p_dauerauftrag_id: txt(v.dauerauftragId), p_faellig_am: txt(v.faelligAm), p_ja: !!ja }); dauerMelden(); return null; } catch (e) {
+      const a = { p_dauerauftrag_id: txt(v.dauerauftragId), p_faellig_am: txt(v.faelligAm), p_ja: !!ja }; const k = `v:${a.p_dauerauftrag_id}:${a.p_faellig_am}:${ja ? 1 : 0}`;
+      try { await mitRuf(k, (ruf) => rpc("josan_vorbereitung_nehmen", { ...a, p_ruf: ruf }), () => rpc("smart_vorbereitung_antworten", a)); dauerMelden(); return null; } catch (e) {
         dauerMelden(); return txt(e && e.code) === "P0002" ? NEHMEN_REFUS.schon : NEHMEN_REFUS.stumm;
       }
     },
@@ -94,6 +104,8 @@ export function dauerKonto({ rpc = standardRpc } = {}) {
  *  Les ordres que CET appareil tenait passent sur le compte, une fois. Ne passent que ceux de CETTE personne (nom noté dans l'ordre) et
  *  qui courent encore ; ceux du serveur priment (même identifiant). L'appareil garde sa copie, avec la marque de ce qui est passé.
  */
+const rhythmusGleich = (a, b) => { const x = rhythmusLesen(a), y = rhythmusLesen(b); return !!x && !!y && ["taeglich", "wochentag", "uhrzeit"].every((k) => (x[k] ?? null) === (y[k] ?? null)); };
+const NICHTS_OHNE_ANTWORT = Object.freeze({ code: "server_stumm", text: "Der Server hat nicht geantwortet. Es wurde nichts gespeichert." });   // seulement quand rien n'est parti
 export const UMZUG_KEY = "josan:assistent:dauerauftraege:umgezogen";
 export async function dauerUmziehen(speicher, serverListe, person, { rpc = standardRpc } = {}) {
   let alt, marke;
@@ -192,11 +204,23 @@ const NUR_OEFFNEN = new Set(["gehZu", "logEreignis", "antragVorbereiten", "planS
 export const mussEinmal = (auftrag) => !!auftrag && (auftrag.schritte || []).some((s) => s && !NUR_OEFFNEN.has(s.porte));
 
 export const laufIdNeu = () => `lauf-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+/**
+ *  LA PRISE SURVIT À UNE RÉPONSE PERDUE (24.12 ; migration 20261223308000). Le serveur avait pris l'ordre, la réponse s'est perdue : redemander
+ *  disait « schon beantwortet », et l'ordre ne partait plus jamais. Chaque Ja porte un `ruf` : le même ruf, tant qu'aucun résultat n'est écrit,
+ *  reçoit la même prise. Un autre appareil a un autre ruf : il lit « schon beantwortet ». Migration pas posée : la prise d'hier, demandée une fois.
+ */
+const RUFE = new Map();
+async function mitRuf(schluessel, neu, alt) {
+  const ruf = RUFE.get(schluessel) || laufIdNeu(); RUFE.set(schluessel, ruf);
+  let r; try { r = await mitZweiterFrage(() => neu(ruf)); } catch (e) { if (!fehltAmServer(e)) throw e; r = await alt(); }
+  RUFE.delete(schluessel); return r;   // le serveur a répondu : ce ruf ne sert plus, un second clic ne reprend pas
+}
 /** `null` = cet appareil peut y aller ; sinon le refus à montrer, et rien ne part. */
 export async function laufNehmen(schluessel, titel, { rpc = standardRpc } = {}) {
   if (!kontoHandelnAn() || !txt(schluessel)) return null;
   try {
-    const r = await rpc("josan_lauf_nehmen", { p_schluessel: txt(schluessel), p_titel: txt(titel).slice(0, 200) });
+    const a = { p_schluessel: txt(schluessel), p_titel: txt(titel).slice(0, 200) };
+    const r = await mitRuf(`l:${a.p_schluessel}`, (ruf) => rpc("josan_lauf_nehmen_ruf", { ...a, p_ruf: ruf }), () => rpc("josan_lauf_nehmen", a));
     return r && r.genommen === true ? null : NEHMEN_REFUS.schon;
   } catch (e) { return fehltAmServer(e) ? null : NEHMEN_REFUS.stumm; }
 }
@@ -227,12 +251,12 @@ export function gegenAuftrag(x) {
   if (!gesendet.length) return null;
   const titel = "Zweite Nachricht senden";
   const g = x.gegen;
-  const weg = g && (g.bericht || []).find((b) => b.stand === "gescheitert");
+  const weg = g && (g.bericht || []).find((b) => ["gescheitert", "unklar", "wartet"].includes(b.stand));
   return {
     id: "gegenmeldung", titel, stufe: STUFE.AUSFUEHREN,
     schritte: gesendet.map((s, i) => ({ porte: "sende", text: titel,
       args: { id: `josan-ruecknahme:${txt(x.laufId) || txt(x.id)}:${i}`, an: txt(s.args.an), typ: "mitteilung", titel: "Rücknahme", text: `Bitte nicht mehr beachten: „${txt(s.args.text) || txt(s.args.titel) || txt(s.args.betreff)}“` } })),
     vorschau: [titel], refus: x.gegenRefus || null,
-    gesendet: g ? { ok: !!g.ok, grund: g.ok ? null : (weg && weg.refus && weg.refus.text) || (g.refus && g.refus.text) || null } : null,
+    gesendet: g ? { ok: !!g.ok, offen: laufOffen(g), grund: g.ok ? null : (weg && weg.refus && weg.refus.text) || (g.refus && g.refus.text) || null } : null,
   };
 }

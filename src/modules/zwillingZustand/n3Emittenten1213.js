@@ -14,7 +14,7 @@
 // ============================================================
 import { useEffect } from "react";
 import { readFromKarte } from "../../lib/schalterKarte.js";
-import { kurzHash, ereignisEinmal } from "./assistenten.js";   import { projektKette } from "./objektSchluessel1213.js";   // Z1 N3 339 (2) : « projekt:<id> », la clé t7
+import { nichtAllesGeladen, planUngelesenAbonnieren } from "../../lib/planUngelesen.js"; import { kurzHash, ereignisEinmal } from "./assistenten.js";   import { projektKette } from "./objektSchluessel1213.js";   // Z1 N3 339 (2) : « projekt:<id> », la clé t7
 
 export const EMIT_SCHALTER = "n3:q2_reste_1213";
 export const n3EmitAn = () => { try { return readFromKarte()[EMIT_SCHALTER] === "an"; } catch { return false; } };
@@ -86,6 +86,11 @@ export function useNachweisEreignisse(vorschau) {
   const liste = an ? nachweisEreignisse(vorschau) : null;
   const sig = Array.isArray(liste) && liste.length ? JSON.stringify(liste) : "";
   useEffect(() => {
-    if (sig) for (const e of JSON.parse(sig)) n3Emittieren(e);
+    if (!sig) return undefined;
+    const los = () => { for (const e of JSON.parse(sig)) n3Emittieren(e); };
+    if (!nichtAllesGeladen()) { los(); return undefined; }
+    // A4 24.12 : une lecture tombée, rien ne part ; tout relu depuis 5 s (l'écran a eu le temps de recalculer), la pièce part.
+    let uhr = null; const pruefen = () => { clearTimeout(uhr); if (!nichtAllesGeladen()) uhr = setTimeout(los, 5000); }; const ab = planUngelesenAbonnieren(pruefen);
+    return () => { clearTimeout(uhr); ab(); };
   }, [sig]);
 }

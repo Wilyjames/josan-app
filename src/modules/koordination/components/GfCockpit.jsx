@@ -28,14 +28,14 @@ import { normFin } from "../../../lib/geld.js"; import { jahrPlatz, stTeile, ank
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
-import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { gfCockpitSchnellAn } from "../gfCockpitSchnell1220.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
+import { useKoordination } from "../hooks.js"; import { kennzahlWort } from "../kennzahlWorte.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { gfCockpitSchnellAn } from "../gfCockpitSchnell1220.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
 import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
-import { kompassZahl } from "../../../lib/entscheidungZeilen.js";
+import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
 import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { useWiederkehrMelden } from "../wiederkehrMelden1223.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} {digest.ausserhalb.length ? ` (${digest.ausserhalb.length})` : ""}</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")}</span>{/* Z5 24.12 : pas de nombre sans nom ici ; la phrase dit « Zeilen · Fälle », et le reste porte le sien plus bas */}</div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -601,7 +601,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 const ziel = ev.currentTarget.closest(".ko-gfcockpit")?.querySelector('[data-anker="kompass-gfcockpit"]');
                 if (ziel) ziel.scrollIntoView({ block: "start" });
               }}>
-              {kompassZahl(kompass)} {tt(kompassZahl(kompass) === 1 ? "offene Entscheidung" : "offene Entscheidungen")}: {tt("zur Liste")}
+              {zeilenFaelle(kompassZahl(kompass), kompassFaelle(kompass))}: {tt("zur Liste")}
             </button>
           ) : null}
           {/* CE QUE LA FILE NE PORTE PAS — et qui ne disparaît pas pour
@@ -610,7 +610,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           {digest.ausserhalb.length
             ? (
               <div className="d4-ausser" data-anker={`${D4_ANKER.digest}-ausserhalb`}>
-                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")}</span>
+                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")} ({digest.ausserhalb.length})</span>
                 <div className="kf-liste">
                   {digest.ausserhalb.map((p) => (
                     <div key={p.schluessel} className="warnrow koo-warn koo-warnzeile"
@@ -985,7 +985,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                         BerichtLeser : « Stunden: 160 » s'affichait
                         « 160,00 € ». C'est le NOM de la grandeur qui dit si
                         c'est de l'argent, pas sa taille. */}
-                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{kennzahlWert(kk, vv)}</b></span>)}
+                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{tt(kennzahlWort(kk, b.abteilung))}: <b>{kennzahlWert(kk, vv)}</b></span>)}
                   </div>
                 )}
                 {/* 05.09.2026 — LA PIÈCE JOINTE et L'ACCUSÉ. Le PDF de la Lage
@@ -1114,7 +1114,7 @@ export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <
   // alors la clé ABSENTE et la file écrit « nicht gemessen ». Un `null` par
   // défaut dirait la même chose, mais un `[]` ferait annoncer « aucun écart »
   // à qui n'a rien lu — le n°450 sur une règle qui parle d'argent.
-  lohnAbrechnungUngesehen = undefined, rechnreg = undefined, ist = undefined,   // 26.10.2026 : les factures et l'Ist, comme la Statistik « Jahr »
+  lohnAbrechnungUngesehen = undefined, lohnStunden = undefined, rechnreg = undefined, ist = undefined,   // 26.10.2026 : les factures et l'Ist, comme la Statistik « Jahr »
   // 01.10.2026 · S2 (Wortlaut 274) — LES TITRES, POUR LA VORSCHAU D'UNE
   // ÉCHÉANCE. `state:qualis` est la seule source que ce cockpit n'a pas et dont
   // la Vorschau a besoin : il tient déjà le plan, l'effectif, le réglage et le
@@ -1204,10 +1204,10 @@ export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <
     // pas dans `useGfZahlen`, qui ne reçoit ni le sidecar ni les quatre
     // magasins de la saisie — exactement comme les deux sources des tâches
     // vingt lignes plus haut.
-    lohnAbrechnungUngesehen,
+    lohnAbrechnungUngesehen, lohnStunden,   // S5 24.12 : seulement les heures de la ligne du mois ; la règle, elle, vient du serveur
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
     nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
-  }), [zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
+  }), [zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, lohnStunden, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {

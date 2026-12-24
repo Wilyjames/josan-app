@@ -6,6 +6,7 @@ import { fahrzeugAndersBesetzt, zweitesFahrzeugText, fuehrerscheinSperrText, fah
 const opt = (p) => { const w = p.wer(); return { rolle: w.drole, schreibRechte: p.rechte() }; };
 const fzName = (f) => [f.kennzeichen, f.name].map(txt).filter(Boolean).join(" · ") || "Fahrzeug";
 
+const wirdFrei = (p, id) => !!txt(id) && ((p && p.davor) || []).some((a) => a && a.art === ART.fahrzeug && txt((a.werte || {}).fahrzeugId) === txt(id) && !txt(a.werte.mitarbeiterId));
 export const fahrzeug = {
   art: ART.fahrzeug, titel: "Fahrzeug zuordnen", bereich: "fuhrpark", neu: [["fuhrpark"]],
   async lesen(w, p) {
@@ -16,14 +17,16 @@ export const fahrzeug = {
     return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "",
       // AU-4.2e : la serrure du Fuhrpark (TÜV expiré) est dite avant le Ja, sans clé ; rendre un véhicule libre reste possible
       ...(((t) => (t || p.accord ? { tuev: t || "" } : {}))(txt(w.mitarbeiterId) ? fahrzeugNutzungssperre(f, p.jetzt()) : "")),
+      ...(!txt(w.mitarbeiterId) && txt(f.mitarbeiterId) && fahrzeugNutzungssperre(f, p.jetzt()) ? { bleibtFrei: true } : {}),   // sans TÜV, le Fuhrpark ne le redonnerait à personne : « Rückgängig » ne se promet pas
       ...(txt(w.mitarbeiterId) && fahrzeugWarnung(f) ? { achtung: fahrzeugWarnung(f) } : {}),   // n°418 : l'atelier se dit avant le Ja, rien n'est refusé
       // VILLE-FRISTEN 22.12 (accord : clé planspiel:ville_fristen_1222) : les refus du Fuhrpark (permis, deuxième véhicule sans motif) sont dits AVANT le Ja, dans son ordre, avec ses fonctions et ses phrases
-      ...(p.accord ? { schein: w.mitarbeiterId && s.fuehrerscheine ? fuehrerscheinSperrText(s.fuehrerscheine[w.mitarbeiterId], w.mitarbeiterName, p.jetzt()) || "" : "", zweites: ((a) => (a && !txt(w.grund) ? zweitesFahrzeugText(txt(w.mitarbeiterName), a) : ""))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
+      ...(p.accord ? { schein: w.mitarbeiterId && s.fuehrerscheine ? fuehrerscheinSperrText(s.fuehrerscheine[w.mitarbeiterId], w.mitarbeiterName, p.jetzt()) || "" : "", ...((a) => (a && !txt(w.grund) ? { zweites: zweitesFahrzeugText(txt(w.mitarbeiterName), a), zweitesId: txt(a.id) } : { zweites: "" }))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
   },
-  pruefen: (w, l) => (l.schein || l.tuev || l.zweites ? l.schein || (l.tuev && `${l.tuev}.`) || l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
+  // un pas d'avant dans la même liste rend l'ancien véhicule libre : au moment du geste, la personne n'en a plus d'autre
+  pruefen: (w, l, p) => (l.schein || l.tuev || (l.zweites && !wirdFrei(p, l.zweitesId)) ? l.schein || (l.tuev && `${l.tuev}.`) || l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von + (l && l.achtung ? ` Achtung: ${l.achtung.replace(/\s—\s/, ". ")}.` : ""); },
   betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
-  zurueck: { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." },
+  zurueck: (w, l) => (l && l.bleibtFrei ? { moeglich: false, satz: "Nicht rückgängig: mit abgelaufenem TÜV darf das Fahrzeug an niemanden gehen." } : { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." }),
   async tun(w, l, p) {
     await (await p.fuhrpark()).zuordnen({ fahrzeugId: w.fahrzeugId, mitarbeiterId: w.mitarbeiterId || null, mitarbeiterName: w.mitarbeiterName || "", akteur: p.wer().name, erwartetMaId: l.maId || null, grund: w.grund || null, ...opt(p) });
     return { merk: { maId: l.maId || null, person: l.person || "" }, schluessel: ["state:fuhrpark"] };

@@ -107,5 +107,9 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
+  // les Schichten avec d'autres heures que le plan, de tous les mois : calculées seulement si la feuille les demande (stunden1224). Un magasin pas lu est déjà sorti plus haut (RECHNEN) : ici, absent veut dire « encore aucun décompte »
+  const magazine = { anwesen: anwesen ?? null, ist, durchfuehrung, antraege, conf: conf2, zusatz: zeitbefunde || {} };
+  D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };
+  D.ungesehen = async (rolle) => { const { ungeseheneGruppen } = await import("../stunden1224/faelle.js"); return inRuhe(ungeseheneGruppen({ weeks, magazine, rolle })); };
   return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
 }

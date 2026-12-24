@@ -206,7 +206,9 @@ describe("⑥ le relais dit ce qui s'est passé", () => {
     const r = await auftragAusfuehren(relais, { akteur, tueren: { sende: async () => { throw new Error("Keine Verbindung zum Server."); } }, speicher: speicherNeu() });
     expect(r.ok).toBe(false);
     expect(r.refus, "le livre ne met pas le motif d'une étape dans `refus`").toBeNull();
-    expect(relaisErgebnis(r)).toMatchObject({ ok: false, refus: { text: "Keine Verbindung zum Server." } });
+    expect(relaisErgebnis(r)).toMatchObject({ ok: false, refus: { code: "antwort_fehlt", text: expect.stringMatching(/nicht geantwortet/) } });   // 24.12 : sans réponse du serveur, ce n'est pas un refus
+    const n = await auftragAusfuehren(relais, { akteur, tueren: { sende: async () => { throw new Error("Keine Berechtigung für diese Abteilung."); } }, speicher: speicherNeu() });
+    expect(relaisErgebnis(n)).toMatchObject({ ok: false, refus: { text: "Keine Berechtigung für diese Abteilung." } });
   });
 
   it("refusé avant de partir (personne sans nom) : le motif du livre", async () => {

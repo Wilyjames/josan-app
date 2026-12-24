@@ -16,7 +16,7 @@ import NotificationCenter from "./NotificationCenter.jsx"; import AndereProfile 
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
-import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+import { wartetInSchlange } from "../../../lib/ehrlicheRueckmeldung.js"; import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 import { relaisBeantworten, josanRelaisAn, josanRelaisBeantworten } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11) : la réponse ferme aussi la ligne de la Lage (AUS : aucun appel)
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
@@ -82,7 +82,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const [vorListe, setVorListe] = useState(null); const panelZu = useRueckTaste(open, () => setOpen(false));   // PR-ma-f-03 : le Retour ferme le panneau (même ligne : les fiches citent ce fichier à la ligne)
   const [gemerkt, setGemerkt] = useState(null); const glKey = notifKey(who); const gesehen = gemerkt && gemerkt.schluessel === glKey ? gemerkt.gesehen : null; const setGesehen = (g) => setGemerkt({ schluessel: glKey, gesehen: g });   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — après un changement de profil, la première liste lue n'est pas une arrivée (comme au chargement)
   const [ruf, setRuf] = useState(null); if (ruf && gemerkt && gemerkt.schluessel !== glKey) setRuf(null);   // … et la carte du profil d'avant s'en va
-  if (bereit && list !== vorListe) {
+  const [, nochmal] = useState(0), zuFrueh = bereit && list !== vorListe && wartetInSchlange("state:notifv2"); useEffect(() => { if (!zuFrueh) return undefined; const t = setInterval(() => nochmal((n) => n + 1), 500); return () => clearInterval(t); }, [zuFrueh]); if (bereit && list !== vorListe && !zuFrueh) {   // 24.12 : solange die Glocke nur auf diesem Gerät liegt, ruft sie nicht (« Vorschuss genehmigt » vor dem Server)
     setVorListe(list);
     const r = neueAnkuenfte(gesehen, list);
     setGesehen(r.gesehen);

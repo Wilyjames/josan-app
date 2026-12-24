@@ -40,7 +40,7 @@
 //     quand l'hôte offre cette porte. Rien ne part sans le oui.
 // ============================================================
 import { readFromKarte, schalterAn } from "../../data/backendFlag.js";
-import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js";
+import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
 import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
@@ -276,7 +276,7 @@ function antragArtFuer(befehl, karte) {
 export function entwurfNachLauf(speicher, id, lauf, jetzt = null) {
   if (!id) return null;
   if (lauf && lauf.ok) return entwurfSchliessen(speicher, id, true, jetzt);
-  const r = lauf && lauf.refus;
+  const g = gefallenerSchritt(lauf && lauf.bericht); const r = (lauf && lauf.refus) || (laufOffen(lauf) && g && g.refus) || null;
   const grund = (r && typeof r === "object" ? (r.text || r.grund) : r) || "Nicht ausgeführt.";
   return auftragSetzen(speicher, id, STAND.GESCHEITERT, String(grund), jetzt);
 }
