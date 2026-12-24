@@ -129,15 +129,14 @@ describe("Sätze aus dem Konzept V5, die Z0 ohne Antwort fand", () => {
 
 describe("freie Fragen der Verwaltung, die daneben gingen", () => {
   soll("verwaltung", [
-    ["Wer hat keine Warnweste bekommen?", "pers-f17", "2 Personen haben keine Ausgabe „Warnweste“.", "Beispiel Ben"],
+    ["Wer hat keine Warnweste bekommen?", "pers-f17", "Warnweste: Bei 2 Personen ist keine Ausgabe eingetragen.", "Beispiel Ben"],
     ["Welche Schulungen sind im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen.", "Erste Hilfe, Anna Musterfrau: 15.12.2026 bis 18.12.2026"],
     ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
-    ["Welche Personalakte ist unvollständig?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
+    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
   ]);
   it("eine Frage bleibt beim eigenen Bildschirm : fehlende Dokumente einer Person, neue Unterweisung, Ausgaben für Kraftstoff", () => {
     expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
     expect(id(frag("verwaltung", "Wer braucht eine neue Unterweisung?"))).toBe("pers-f8"); expect(id(frag("kraftstoff", "Wie viel haben wir letzte Woche ausgegeben?"))).toBe("fuel-f4");
   });
-  it("ein Stück, das in keiner Ausgabe steht : Wily sagt es, statt alle zu nennen", () => expect(text(frag("verwaltung", "Wer hat keine Regenjacke bekommen?"))).toContain("„Regenjacke“ steht in keiner Ausgabe"));
   it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));
 });

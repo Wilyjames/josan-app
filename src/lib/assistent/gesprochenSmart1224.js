@@ -70,9 +70,8 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, "Prüfe den Monat $1 und sag mir, was auffällt", ["lohn"]),
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
   // freie Fragen der Verwaltung, die noch daneben gingen : ein Stück Schutzausrüstung, das jemandem fehlt ; Schulungen eines Zeitraums ; lückenhafte Akten
-  B(`wer hat(?: noch| bisher)? (?:keine|keinen|kein)(?: neue[ns]?)? (warnweste|warnjacke|warnhose|regenjacke|jacke|hose|helm|schutzhelm|sicherheitsschuhe|schuhe|handschuhe|gehörschutz|schutzbrille|brille)(?: bekommen| erhalten| gekriegt)?`, Z("pers-f17", "ohne $1")),
   B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
-  B(`welche personalakten? (?:ist|sind)(?: noch)? (?:unvollständig|nicht vollständig|lückenhaft|nicht komplett)|bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere|etwas in der (?:akte|personalakte))|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
+  B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
   // der Satz, den ein Dauerauftrag später allein stellt (« Sag mir jeden Abend, was morgen ansteht »)
   B(`zeig mir,? was (morgen|heute) ansteht|was (morgen|heute) ansteht`, "Wer arbeitet $1$2"),   // wie « Was steht morgen an? » (gesprochen.js)
   // Sätze, die bei einem Leser landeten, den das Profil nicht hat : die Frage gehört zum eigenen Bildschirm
