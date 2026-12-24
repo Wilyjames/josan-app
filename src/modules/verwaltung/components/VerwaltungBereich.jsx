@@ -2462,7 +2462,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
             </div>
           </details>
         )}
-       <div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div></div>
+       <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div></div>
       </div>
     </section>
   );
