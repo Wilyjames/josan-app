@@ -56,5 +56,6 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 50 | Où passe le temps AUJOURD'HUI en production | `prets/SRV2-SCHNELL-jour.sql` | | ATTEND COORD2 |
 | 51 | 30 fonctions de la production absentes d'une base neuve | 13 fichiers, `c4/h98-prod-gleich-1224` | 4 811 empreintes égales, plus rien ne manque | FAIT au banc ; rien à poser en production |
 | 52 | Colonnes, contraintes, index : pareils ? | `prets/SRV2-SCHNELL-empreintes-tables.sql` | | ATTEND COORD2 |
+| 53 | Ouverture de la Ville : `planspiel_lese_sicht_1223` juge 2 001 lignes du Verlauf pour dire « offen » | 20261224001100, `c4/h98-schnell-3-1224` | environ 100 → 65 ms (Geschäftsführung), 15 profils × 634 tables : même réponse | FAIT au banc ; à poser |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
