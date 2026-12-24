@@ -47,18 +47,6 @@ const memeJson = (a, b) => {
   for (;;) { const m = x.next(), n = y.next(); if (m.done || n.done) return m.done === n.done; if (m.value !== n.value) return false; }
 };
 
-/** Le premier endroit où deux registres diffèrent (clefs, ordre, contenu), ou null. */
-function abweichung(a, b) {
-  if (J(Object.keys(a)) !== J(Object.keys(b))) return "clefs";
-  for (const k of Object.keys(b)) {
-    const x = a[k], y = b[k];
-    if (!y || typeof y !== "object") { if (x !== y) return k; continue; }
-    if (Array.isArray(x) !== Array.isArray(y) || J(Object.keys(x)) !== J(Object.keys(y))) return `${k} : clefs`;
-    for (const i of Object.keys(y)) if (J(x[i]) !== J(y[i])) return `${k} · ${i}`;
-  }
-  return null;
-}
-
 /** LA BORNE, en octets. Fixée le 11.11.2026 ; on ne la remonte jamais. */
 const BORNE_OCTETS = 20_000_000;
 
