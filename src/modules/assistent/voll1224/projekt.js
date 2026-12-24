@@ -3,11 +3,13 @@
 import { AKTE_GESTEN, akteTueren } from "./projektAkte.js"; import { LN_GESTEN, LN_LESEN, lnTueren } from "./projektLn.js";
 import { UEBERSETZEN_GESTEN, UEBERSETZEN_LESEN } from "./uebersetzen.js"; import { RECHNEN_GESTEN, RECHNEN_LESEN } from "./rechnen.js"; import { NACHWEIS_GESTEN, NACHWEIS_LESEN, nachweisTueren } from "./projektNachweis.js"; import { QM_GESTEN, QM_LESEN, qmTueren } from "./projektQm.js"; import { VARIANTE_GESTEN, VARIANTE_LESEN, varianteTueren } from "./projektVariante.js";
 import { NK_GESTEN, nkTueren } from "./qmRegister.js"; import { SCHULUNG_GESTEN, SCHULUNG_LESEN, schulungTueren } from "./qmSchulung.js";
+import { mitKlar, qmKlar } from "./qmWorte.js"; import { GESTEN_MEHR } from "../handelnBueroMehr.js";
 import { stand } from "../handelnBueroHilfe.js"; import { lies } from "./projektHilfe.js";
 
 export const PROJEKT_GESTEN = Object.freeze([...AKTE_GESTEN, ...LN_GESTEN, ...NACHWEIS_GESTEN, ...QM_GESTEN, ...VARIANTE_GESTEN, ...RECHNEN_GESTEN, ...UEBERSETZEN_GESTEN]);
 /** Z3 24.12 : les autres boutons du registre et des Schulungen. AVANT « Maßnahme anlegen », « Abweichung erfassen » et « Schulung anlegen » (handelnBuero.js), dont les mots sont plus larges. */
-export const QM_VOR = Object.freeze([...NK_GESTEN, ...SCHULUNG_GESTEN]);
+const ABW = GESTEN_MEHR.find((g) => g.id === "abweichung"), MANGEL = { ...ABW, id: "nk-mangel", re: /^erfasse\s+eine\s+abweichung\b/iu, passt: (s) => qmKlar(s) !== String(s).replace(/\s+/g, " ").trim() };   // « Trag einen Mangel ein »
+export const QM_VOR = Object.freeze([MANGEL, ...NK_GESTEN.map((g) => (g.id === "nk-fragen" ? { ...g, passt: (s, welt, k) => !/^(?:bitte\s+)?frag/iu.test(s) || /mangel|abweichung/iu.test(s) || (k && k.drole === "qm") } : g)), ...SCHULUNG_GESTEN].map(mitKlar));
 /** Préfixe `pj` : ces lectures se mêlent à celles des autres groupes (handelnBuero.js, STANDARD_LESEN). */
 export const PROJEKT_LESEN = Object.freeze({
   pjProjekte: () => lies("state:projekte", []), pjNachtraege: () => lies("state:nachtraege", []),

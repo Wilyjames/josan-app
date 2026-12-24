@@ -1,6 +1,7 @@
 // JOSAN · Zwanzig weitere Fragen für die QUALITÄT (S1-FRAGEN, 24.12.2026). Was ein Profil sieht, sagt nkSichtbarFuer ; wer nur Eigenes sieht, hört es (qualitaet.js#eigene). PUR.
 import { satz, zahlWort, zeitraum, inZeit, datum, txt, tagVon } from "../werkzeug.js";
 import { nkSichtbarFuer, nkSichtbareMassnahmen, NK_ART_WORT } from "../../../../audit/nichtkonformitaeten.js";
+import { nkFehlendeSchritte, NK_FEHLT_WORT } from "../../../../audit/nichtkonformitaeten.js"; import { qmKontrollen } from "../../../../../modules/audit/qmTeile2.js";
 import { eigene, ungelesen } from "./qualitaet.js";
 
 const ABW = { view: "abweichungen" }, klein = (s) => txt(s).toLowerCase();
@@ -45,5 +46,22 @@ export const MEHR_QUALITAET = {
         l.map((n) => ({ text: `${name(n)}: ${[wo(n), datum(tagVon(n.erfasstAm)) ? `erfasst am ${datum(tagVon(n.erfasstAm))}` : "", n.abschluss ? "abgeschlossen" : "offen"].filter(Boolean).join(", ")}`, ziel: ABW })), { ziel: ABW, grenze: "Den Bericht des Prüfers selbst führt die App nicht. Was ein Prüfer heute finden würde, sage ich dir mit „Sind wir bereit für das Audit?“." });
     },
   },
+  "qm-f15": {   // Z3 24.12 : « Welche Kontrollen fehlen? », die Zahl der Tafel des QM (qmTeile2.js#qmKontrollen)
+    titel: "Fehlende Kontrollen", quelle: "Wochenplan und Kontrollen auf der Baustelle", braucht: ["dokMappe"], ohneRegister: true,
+    leser(x) {
+      const ziel = { view: "qmcockpit" }, t = qmKontrollen({ ...x.q.dokMappe, heute: x.heute }); if (!t.gelesen) return { gemessen: false, kopf: "Fehlende Kontrollen: nicht gelesen.", zeilen: [], grenze: "Der Wochenplan oder die Kontrollen konnten gerade nicht ganz gelesen werden. Das ist keine Null.", ziel };
+      const l = t.faelle.filter((f) => !x.f.baustelle || klein(f.wo) === klein(x.f.baustelle)), tage = l.reduce((n, f) => n + (f.stueck || 0), 0);
+      return satz(l.length ? `Auf ${zahlWort(l.length, "Baustelle fehlt", "Baustellen fehlen")} ${l.length === 1 ? "eine Kontrolle" : "Kontrollen"}: ${zahlWort(tage, "Schicht-Tag", "Schicht-Tage")} ohne Kontrolle.` : `Es fehlt keine Kontrolle${ortWort(x)}. Jeder beendete Schicht-Tag dieser Woche ist kontrolliert.`, l.map((f) => ({ text: `${f.wo}: ${f.warum}`, ziel })), { ziel, grenze: "Gezählt sind Baustellen, auf denen diese Woche oder später gearbeitet wird." });
+    },
+  },
+  "qm-f16": {
+    titel: "Was bis zum Schließen fehlt", quelle: "Register der Abweichungen (Schritte und offene Fragen)",
+    leser(x) {
+      const R = register(x); if (!R) return ungelesen("Was bis zum Schließen fehlt"); const l = R.filter((n) => !n.abschluss); if (!l.length) return satz(`Es ist keine Abweichung offen${ortWort(x)}.`, [], { ziel: ABW });
+      const zeile = (n) => { const f = nkFehlendeSchritte(n).filter((k) => k !== "abschluss").map((k) => NK_FEHLT_WORT[k] || k), wer = (n.erklaerungen || []).filter((e) => e && !e.antwortAm && !e.zurueckgezogenAm).map((e) => txt(e.name)).filter(Boolean); return { fertig: !f.length, wer, text: `${[wo(n), name(n)].filter(Boolean).join(": ")}: ${f.length ? `es fehlt ${f.join(", ")}` : "alles da, sie kann geschlossen werden"}${wer.length ? `. Eine Erklärung schuldet noch: ${wer.join(", ")}` : ""}`, ziel: ABW }; };
+      let z = l.map(zeile); const nurFragen = /^erklärung\b/.test(txt(x.f.text)); if (nurFragen) { z = z.filter((y) => y.wer.length); return satz(z.length ? `${zahlWort(new Set(z.flatMap((y) => y.wer)).size, "Person muss", "Personen müssen")} noch eine Erklärung abgeben.` : "Niemand schuldet noch eine Erklärung.", z.map(({ text, ziel }) => ({ text, ziel })), { ziel: ABW }); }
+      const fertig = z.filter((y) => y.fertig).length; return satz(`${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${ortWort(x)}, ${fertig ? `${fertig} ${fertig === 1 ? "kann" : "können"} geschlossen werden` : "keine kann schon geschlossen werden"}.`, z.map(({ text, ziel }) => ({ text, ziel })), { ziel: ABW });
+    },
+  },
 };
-for (const id of Object.keys(MEHR_QUALITAET)) { const L = MEHR_QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }
+for (const id of Object.keys(MEHR_QUALITAET).filter((k) => !MEHR_QUALITAET[k].ohneRegister)) { const L = MEHR_QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }

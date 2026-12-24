@@ -35,7 +35,7 @@ async function zahlLesen(o) {
 }
 const BIS = new RegExp(`\\bbis\\s+(?:zum\\s+)?(${TAGWORT})`, "iu");
 async function gueltigLesen(o) {
-  const bsp = "Zum Beispiel: Die Schulung Erste Hilfe von Max Muster gilt bis 31.12.2027"; const satz = txt(o.satz).replace(/[.!]+$/u, ""), m = BIS.exec(satz), bis = m ? tagLesen(m[1], o.jetzt) : null; const r = await schulung(o, satz.replace(BIS, " "), bsp); if (r.halt) return r; const alt = txt(r.s.ablaufAm).slice(0, 10) || null, zeilen = [["Schulung", r.nenn(r.s)], ["Gültig bis", bis ? anzeigeTag(bis) : "fehlt"], ...(alt ? [["Bisher", anzeigeTag(alt)]] : [])];
+  const bsp = "Zum Beispiel: Die Schulung Erste Hilfe von Max Muster gilt bis 31.12.2027"; const satz = txt(o.satz).replace(/[.!]+$/u, "").replace(/\bbis\s+(?:zum\s+)?ende\s+(20\d\d)\b/iu, "bis 31.12.$1"), m = BIS.exec(satz), bis = m ? tagLesen(m[1], o.jetzt) : null; const r = await schulung(o, satz.replace(BIS, " "), bsp); if (r.halt) return r; const alt = txt(r.s.ablaufAm).slice(0, 10) || null, zeilen = [["Schulung", r.nenn(r.s)], ["Gültig bis", bis ? anzeigeTag(bis) : "fehlt"], ...(alt ? [["Bisher", anzeigeTag(alt)]] : [])];
   if (!bis) return { halt: `Bis wann gilt sie? ${bsp}`, zeilen }; if (bis === alt) return { halt: "Das steht schon so in der App.", zeilen }; return { zeilen, schritt: S(o, "schulungAendern", { id: r.s.id, neu: { ablaufAm: bis }, alt: { ablaufAm: alt } }, "Das Datum eintragen, bis wann die Schulung gilt") };
 }
 async function pflichtLesen(o) {
