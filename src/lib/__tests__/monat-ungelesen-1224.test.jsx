@@ -64,7 +64,7 @@ describe("la boîte « Grund »", () => {
 describe("à l'écran", () => {
   it("le message porte « Erneut laden » ; « Erneut laden » relit, et les écrans qui attendaient sont prévenus une fois", async () => {
     welt.tot = true; await abschlussRepository.istGeschlossen(M); await abschlussRepository.istGeschlossen("2026-12");
-    const html = renderToStaticMarkup(monatUngelesenToast(SATZ, "err")); expect(html).toContain(U.UNGELESEN_SATZ); expect(html).toContain("Erneut laden</button>"); expect(html).not.toContain("abgeschlossen");
+    const html = renderToStaticMarkup(monatUngelesenToast(SATZ, "err")); expect(html).toContain(U.UNGELESEN_SATZ); expect(html).toContain("Erneut laden</button>"); expect(html).toContain("pointer-events:auto"); expect(html).not.toContain("abgeschlossen");
     let n = 0; U.aufMonatGelesen(() => { n += 1; }); expect(await U.monatNeuLaden(M)).toBe("unbekannt"); expect([n, U.istUngelesen(M)]).toEqual([0, true]);
     welt.tot = false; expect(await U.monatNeuLaden(M)).toBe("offen"); expect([n, U.istUngelesen(M), U.istUngelesen("2026-12")]).toEqual([1, false, false]);
   });
