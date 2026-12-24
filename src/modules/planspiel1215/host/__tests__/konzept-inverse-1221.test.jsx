@@ -55,6 +55,8 @@ describe("② le modèle sur le monde inventé", () => {
     const z = zielSuchen(s, { heute: w.von, rolle: "chefin" });
     expect(z.gelesen).toBe(true);
     expect(z.mandat).toHaveLength(4);
+    // N8, 24.12. : la ligne du levier suit la lecture du registre des Qualifikationen
+    expect(z.mandat[2]).toBe(z.nichtGelesen.includes("Qualifikationen") ? "Hebel: nur Personen, die die Funktion im Plan schon tragen (Qualifikationen nicht gelesen)." : "Hebel: Personen, die frei und nicht abwesend sind und die Funktion laut Qualifikationsregister oder Plan tragen.");
     expect(z.mandat[1]).toMatch(/^Robustheit: die engste Nacht \(\d{2}\.\d{2}\.\d{4}\)/);
     expect(z.varianten.map((v) => v.platz)).toEqual(z.varianten.map((_, i) => i + 1));
     expect(JSON.stringify(z)).not.toMatch(/(^|[^\d,])0 € bekannt/);
