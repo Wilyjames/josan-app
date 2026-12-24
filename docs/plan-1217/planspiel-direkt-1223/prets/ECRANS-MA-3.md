@@ -1,0 +1,16 @@
+# Écrans du Mitarbeiter : Anträge, Tank, Material, Nachweise (MA-3, 24.12.2026)
+
+Comparé dans l'app montée : a638160e5ba avec les clés du 22.12. et e693a0bb127 avec les clés d'aujourd'hui, mêmes données inventées, 390 et 360. Cinq personnes (conducteur Sakra, Nachweis dépassé, équipe de nuit, sans Schicht, compte neuf), environ 100 écrans ouverts par le doigt.
+
+| Écran | Avant | Aujourd'hui | Cause | Remis |
+|---|---|---|---|---|
+| Anträge › Leistungsnachweise, « Akzeptiert » | toutes les lignes (112 au banc) | dix lignes, le reste derrière « Alle zeigen » | commit 821cf1db41d, sans clé | **0d98beafd11** : toutes les lignes, dans la boîte qui défile |
+| Anträge : Kraftstoff, Urlaub, Krank, Gespräch, Sonstiger Antrag, Tausch, Vorschuss, Check-in | là | là, à la même place ; une phrase d'aide et la réponse en plus | — | rien à remettre |
+| Tank : Neue Anfrage (cinq étapes), Meine Anfragen, détail, Konto, Woche, Archiv | là | là, même ordre ; « Ohne Anfrage getankt? », « Betrag korrigieren », « Zurückziehen » en plus | — | rien à remettre |
+| Material : scan, Noch bei mir, Baustellen, Prüfung, Verlauf, Zurückbringen | là | là, même ordre ; « Verlust melden » en plus | — | rien à remettre |
+| Profil › Meine Nachweise, Unterweisungen, Lohnabrechnungen, Unterschriften | là | là, mêmes boutons ; la raison en plus | — | rien à remettre |
+| « Josan denkt mit » en bas | « Vorschau », deux fois la même carte | une carte, plus de geste (« Neuen Nachweis schicken ») | — | mieux, reste |
+
+## Vu en passant, pas à moi
+- MA-1, Heute : la carte « Fahrgemeinschaft: Ich komme? » (Fr., 25.12.) n'est plus là pour un conducteur dont le véhicule est bloqué (TÜV dépassé).
+- MA-TELEFON : « Tutorial » (menu du portrait) et « Ersteinrichtung ansehen (erste Anmeldung) » (Profil) ne sont plus là ; « App installieren » et « Diese Seite erklären » sont venus à leur place.
