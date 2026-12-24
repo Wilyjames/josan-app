@@ -32,7 +32,7 @@ Comparé dans l'app montée : a638160e5ba avec la carte des clés du 22.12. 08:1
 
 # Unterkunft, Fahrgemeinschaften, Einstellungen (S2, 24.12.2026, deuxième partie)
 
-**À prendre, dans la file :** `c4/s2-flex-antrag-1224` @ `38cef096a40` et, après h153, `c4/s2-stamm-telefon-1224` @ `7b76cda502d` (remplace 64b8b2af3c1). Aucune clé neuve, aucune migration.
+**À prendre, dans la file :** `c4/s2-flex-antrag-1224` @ `38cef096a40` et, après h153, `c4/s2-stamm-telefon-1224` @ `be91c3880f6` (remplace 64b8b2af3c1). Aucune clé neuve, aucune migration.
 
 Comparé dans l'app montée, mêmes données inventées : a638160e5ba (clés du 22.12.) contre 5377c162bdf + mon lot (clés de production, avec `css:info_unten_1223`, `planung:kasten_fluss_1121` et `seite:ein_block_1224` éteintes), à 1440 et à 390.
 - Unterkunft et Fahrgemeinschaft : Geschäftsführung avec les onglets de chaque page ; première vue pour les autres profils qui les ont (Administrator, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Verwaltung, Fuhrpark, QM).
@@ -58,7 +58,7 @@ Comparé dans l'app montée, mêmes données inventées : a638160e5ba (clés du 
 
 **Laissé, à savoir**
 - Unterkunft, profils qui lisent seulement (Teamleiter, Fahrgemeinschaft, QM) : les champs vides pour saisir une offre n'y sont plus. Ces profils ne pouvaient déjà rien enregistrer. Gardé.
-- « Planung nach Vertrag » revient tout en haut avec `stammdaten:wie_vorher_1224` (lot d'ABNAHME-2), comme avant le 21.12. ; au bureau, la liste des Mitarbeiter commence donc environ 535 px plus bas. La carte du Zwilling reste en bas.
+- « Planung nach Vertrag » : en bas, à sa place du 22.12. (décision de COORD4) ; la liste des Mitarbeiter reste la première chose vue. La carte du Zwilling reste en bas.
 - Unterkunft et Fahrgemeinschaft au téléphone : les listes défilent dans leur boîte dès deux ou trois cartes ; CSS-TELEFON rend les listes courtes ouvertes (488ada20abf, dans la file).
 
 **Bancs** : 12 391 verts (Stammdaten, Lohn, Verwaltung, gemeinsam, lib), puis 1 938 verts sur la tête réunie avec le lot de Z5.
