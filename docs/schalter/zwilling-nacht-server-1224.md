@@ -19,7 +19,7 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 - L'état lu porte des noms. Il reste dans une table fermée à tous, sans la paie, et il est effacé dès que le calcul est fini ou tombé.
 - Les Zusagen ne sont pas lues : elles changent des phrases, pas le plan gardé.
 
-## Mesurer (projet de test, clé service)
+## Mesurer (projet de test, clé service ou signature de la base : `prets/SMART3-MESSEN-NACHT-1224.sql`)
 `{"messen": true}` : lit et calcule une tranche, n'écrit rien, rend des nombres (`ms`, `kb`, `pannen`). `"ab": 10` commence à la onzième panne. Le temps de processeur se lit dans le journal de la fonction.
 
 ## Mettre en place (COORD)
