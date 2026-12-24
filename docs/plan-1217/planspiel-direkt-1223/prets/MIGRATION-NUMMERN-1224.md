@@ -176,3 +176,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224010700 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
 
 **Prochain libre : 20261224010800**
+
+| 20261224008800 | zwilling_nacht_teilen_1224 (T3 : table fermée `zwilling_nacht_probe` et deux portes ; le résultat de la répétition d'un bureau est gardé pour les autres ; aucun calcul au serveur) | ZWILLING-SMART-3, c4/zwilling-smart-3-1224 @ 97bc6b94c11 |
+| 20261224008900 | (rendu par ZWILLING-SMART-3 : pas utilisé, le numéro est libre) | libre |
