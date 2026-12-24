@@ -101,7 +101,7 @@ describe("① AUS : le comportement d'hier", () => {
     expect(src).toMatch(/^import GespraechTerminHeuteKarte from "\.\.\/abwesenheit\/components\/GespraechTerminHeuteKarte\.jsx";$/m);
     expect(src).not.toMatch(/import\(["'][^"']*GespraechTerminHeuteKarte/);
     // dans la case `aufgaben` : les deux mises en page (bureau, téléphone) la placent sans que leur ordre écrit change
-    expect(src).toMatch(/const aufgaben = <><AufgabenKarte [^\n]*\n[^\n]*\/><GespraechTerminHeuteKarte nurLesen=\{nurLesen\} jetzt=\{zeit\} \/(?:\{stand \? <div [^\n]* : null\}\{morgenKarte\})?<\/>;/);
+    expect(src).toMatch(/const aufgaben = <><AufgabenKarte [^\n]*\n[^\n]*\/><GespraechTerminHeuteKarte nurLesen=\{nurLesen\} jetzt=\{zeit\} \/>(?:\{stand \? <div [^\n]* : null\}\{morgenKarte\})?<\/>;/);
     expect(src.match(/<GespraechTerminHeuteKarte /g)).toHaveLength(1);
     expect(src).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}");
   });
