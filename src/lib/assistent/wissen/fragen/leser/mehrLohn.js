@@ -37,6 +37,7 @@ export const MEHR_LOHN = {
     leser(x) {
       const z = zeitraum(x.f, "monat"), frei = /feiertag/i.test(x.f.text), beide = frei && /ruhetag/i.test(x.f.text), F = new Set([z.von, z.bis].flatMap((d) => deutscheFeiertage(+d.slice(0, 4), x.sd)));
       const passt = (iso) => (frei && F.has(iso)) || ((!frei || beide) && new Date(`${iso}T12:00:00`).getDay() === 0), was = beide ? "Sonn- oder Feiertag" : frei ? "Feiertag" : "Sonntag";
+      if (/^feiertage\b/i.test(x.f.text)) { const t = [...F].filter((d) => inZeit(d, z)).sort(); return satz(t.length ? `${z.wort}: ${zahlWort(t.length, "Feiertag", "Feiertage")}.` : `${z.wort}: In dieser Zeit liegt kein Feiertag.`, t.map((d) => ({ text: tagWort(d), ziel: PLAN })), { ziel: PLAN, grenze: "Das ist der Kalender, mit dem der Lohn die Feiertage rechnet." }); }   // « Wie viele Feiertage hat der November? »
       if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es keinen Wochenplan.`, [], { ziel: PLAN });
       const l = schichtenIn(x, z).filter((e) => passt(e.iso) && istPerson(x, e.name, e.maId) && istOrt(x, e.baustelle)), je = new Map(); for (const e of l) { const k = txt(e.name); if (!je.has(k)) je.set(k, new Set()); je.get(k).add(e.iso); }
       const r = [...je].map(([n, t]) => ({ n, t: [...t].sort() })).sort((a, b) => b.t.length - a.t.length || a.n.localeCompare(b.n)), tage = frei && !beide ? [...F].filter((d) => inZeit(d, z)).sort() : [];
