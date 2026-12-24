@@ -40,9 +40,9 @@ export function tagWort(tag, heute) {
 }
 
 /** L'événement donné au moteur pour une panne (les champs de simkern/_vertrag.js, FELDER). */
-export function ereignisVon(art, id, tag) {
-  if (art === "person") return { art: "ausfall", personId: id, von: tag, bis: tag };
-  if (art === "fahrzeug") return { art: "panne", fahrzeugId: id, von: tag, bis: tag };
+export function ereignisVon(art, id, tag, bis = tag) {
+  if (art === "person") return { art: "ausfall", personId: id, von: tag, bis };
+  if (art === "fahrzeug") return { art: "panne", fahrzeugId: id, von: tag, bis };
   return { art: "unterkunft_weg", hausId: id };
 }
 
@@ -71,9 +71,9 @@ export function abdruckVon(option) {
 }
 
 /** UNE panne → son PLAN. Le seul calcul : `rechnen`. */
-export function einePanne(EIN, { art, id }, tag, merk = null) {
-  const ereignis = ereignisVon(art, id, tag), key = `${art}:${id}`;
-  const r = rechnen(EIN, [ereignis], { anzahl: 1, bis: tag, ...(merk ? { merk } : {}) });
+export function einePanne(EIN, { art, id }, tag, merk = null, bis = tag) {
+  const ereignis = ereignisVon(art, id, tag, bis), key = `${art}:${id}`;
+  const r = rechnen(EIN, [ereignis], { anzahl: 1, bis, ...(merk ? { merk } : {}) });
   if (!r.gelesen || liste(r.abgelehnt).length) {
     return { plan: null, key, art, id, grund: r.gelesen ? txt(r.abgelehnt[0] && r.abgelehnt[0].grund) || "Dieser Ausfall lässt sich nicht rechnen." : r.grund, nichtGelesen: liste(r.nichtGelesen) };
   }
@@ -81,7 +81,7 @@ export function einePanne(EIN, { art, id }, tag, merk = null) {
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : verlust;
   const zustand = !verlust ? "ruhig" : !o || rest >= verlust ? "ohne" : rest ? "teil" : liste(o.aktionen).length ? "bereit" : "hand";
   const option = o && zustand !== "ruhig" ? { id: o.id, titel: o.titel, satz: o.satz, stunden: o.stunden, schritte: o.schritte, aktionen: o.aktionen, handarbeit: o.handarbeit, warum: o.warum } : null;
-  return { plan: { key, art, id, tag, ereignis, zustand, schichten: liste(r.schichten).filter((s) => s.danach !== s.vorher).length, minutenVerlust: verlust, minutenRest: rest,
+  return { plan: { key, art, id, tag, ...(bis !== tag ? { bis } : {}), ereignis, zustand, schichten: liste(r.schichten).filter((s) => s.danach !== s.vorher).length, minutenVerlust: verlust, minutenRest: rest,
     bestaetigungOffen: !!o && o.minutenSicher < o.minutenGerettet, option, ohneOption: zustand === "ohne" || zustand === "teil" ? r.ohneOption || null : null, abdruck: abdruckVon(option) },
   key, art, id, grund: null, nichtGelesen: liste(r.nichtGelesen), ergebnis: r };
 }
@@ -136,22 +136,29 @@ export function planFuer(probe, { art, id }) {
 
 /**
  * AU MOMENT de la panne : le même calcul, avec l'entrée de cette minute. Rien n'est repris de la nuit sans être rejoué.
- * → { gelesen, grund, plan (celui de maintenant), gleich (le plan de la nuit tient tel quel), satz }
+ * `plan` : { art, id, tag, bis?, zustand?, abdruck? }. Sans `abdruck` (l'appareil n'en garde qu'une empreinte courte), `vergleich` vaut « neu »
+ * et l'appelant compare lui-même (planSatz).
+ * → { gelesen, grund, plan (celui de maintenant), gleich, vergleich: "gleich" | "anders" | "neu", satz }
  */
 export function planPruefen(EIN, plan, opt = {}) {
   const r = { ...planPruefenMitErgebnis(EIN, plan, opt) };
   delete r.ergebnis;
   return r;
 }
-/** … avec l'ERGEBNIS entier de `rechnen` (`ergebnis`) : ce que la feuille « Übernehmen » lit pour bâtir son geste. */
-export function planPruefenMitErgebnis(EIN, plan, { merk = null } = {}) {
-  if (!plan || !plan.art) return { gelesen: false, grund: "Kein Plan zum Prüfen.", plan: null, gleich: false, satz: "", ergebnis: null };
-  const e = einePanne(EIN, { art: plan.art, id: plan.id }, plan.tag, merk);
-  if (!e.plan) return { gelesen: false, grund: e.grund, plan: null, gleich: false, satz: "", ergebnis: null };
-  const gleich = e.plan.zustand === plan.zustand && e.plan.abdruck === plan.abdruck, p = e.plan;
+/** La phrase d'un plan rejoué. `vergleich` : gleich (le plan de la nuit tient) · anders (il a changé) · neu (aucun plan gardé pour cette panne). */
+export function planSatz(p, vergleich) {
   const kern = p.zustand === "ruhig" ? "Dieser Ausfall öffnet keine Schicht." : p.zustand === "ohne" ? `${stundenText(p.minutenVerlust)} werden offen, und es gibt noch keine Lösung.`
     : p.zustand === "teil" ? `${stundenText(p.minutenVerlust)} werden offen. Der Ersatzplan rettet einen Teil, ${stundenText(p.minutenRest)} bleiben offen.`
       : p.zustand === "hand" ? `${stundenText(p.minutenVerlust)} werden offen. Der Weg steht fest, er ist von Hand zu gehen.`
         : `${stundenText(p.minutenVerlust)} werden offen. Der Ersatzplan deckt alles${p.bestaetigungOffen ? ", eine Bestätigung steht noch aus" : ""}.`;
-  return { gelesen: true, grund: null, plan: p, gleich, ergebnis: e.ergebnis, satz: `${gleich ? "Der Ersatzplan von heute Nacht ist gerade neu geprüft und hält." : "Seit heute Nacht hat sich etwas geändert, der Ersatzplan ist neu gerechnet."} ${kern}` };
+  const vorn = vergleich === "gleich" ? "Der Ersatzplan von heute Nacht ist gerade neu geprüft und hält." : vergleich === "anders" ? "Seit heute Nacht hat sich etwas geändert, der Ersatzplan ist neu gerechnet." : "Gerade mit dem Stand dieser Minute gerechnet.";
+  return `${vorn} ${kern}`;
+}
+/** … avec l'ERGEBNIS entier de `rechnen` (`ergebnis`) : ce que la feuille « Übernehmen » lit pour bâtir son geste. */
+export function planPruefenMitErgebnis(EIN, plan, { merk = null } = {}) {
+  if (!plan || !plan.art) return { gelesen: false, grund: "Kein Plan zum Prüfen.", plan: null, gleich: false, vergleich: "neu", satz: "", ergebnis: null };
+  const e = einePanne(EIN, { art: plan.art, id: plan.id }, plan.tag, merk, plan.bis || plan.tag);
+  if (!e.plan) return { gelesen: false, grund: e.grund, plan: null, gleich: false, vergleich: "neu", satz: "", ergebnis: null };
+  const p = e.plan, vergleich = plan.abdruck === undefined ? "neu" : p.zustand === plan.zustand && p.abdruck === plan.abdruck ? "gleich" : "anders";
+  return { gelesen: true, grund: null, plan: p, gleich: vergleich === "gleich", vergleich, ergebnis: e.ergebnis, satz: planSatz(p, vergleich) };
 }
