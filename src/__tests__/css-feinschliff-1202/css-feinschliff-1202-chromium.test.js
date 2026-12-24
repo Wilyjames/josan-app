@@ -35,7 +35,7 @@ async function buendeln(quelle) {
           if (/[?&]url(&|$)/.test(id)) return "\0leer-url";
           return extra && extra.kind === "dynamic-import" ? { id, external: true } : null;   // comme netz-echt-text-1202-chromium
         },
-        load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; },
+        load(id) { return id === "\0leer-url" || /\.(?:css|webp)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; },
         // la lecture des lignes Lexoffice : la table simulée de la page (window.__lexZeilen), à la place du import() de supabase
         transform(code, id) {
           if (!/lexofficeStatus\.js$/.test(id)) return null;
