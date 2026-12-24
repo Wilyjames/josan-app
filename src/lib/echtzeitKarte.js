@@ -19,7 +19,7 @@ export const ECHTZEIT_KARTE = {
   "chat:nach_abschluss_tage": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:ruecknahme_glocke_1121": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:schreiben": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["team-alle"],["team-gruppen-meine"]],
-  "chat:teamchat_id_drossel": [["ketten"],["papierkorb"],["team-gruppen-meine"]],
+  "chat:teamchat_id_drossel": [["josan"],["ketten"],["papierkorb"],["team-gruppen-meine"]],
   "demo:alleprofil": [["alle-profil"],["team-alle"],["team-gruppen-meine"]],
   "file:demo-mat-rueckgabe-foto": [["erloeszuordnung"],["material"],["n3"],["verwaltung"],["zwilling-ma"]],
   "file:kfd-demo-5": [["alle-profil"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["material"],["sonstige_antraege"],["team-gruppen-meine"],["unterkunft"],["zwilling-ma"]],
