@@ -81,11 +81,18 @@ async function brennt(b, rechne) {
   return fertig([satz(`Offene Fälle: ${[ganz && dir.length === l.length ? '' : n(dir, 'bei dir'), ganz ? n(l, 'im ganzen Betrieb') : ''].filter(Boolean).join(', ')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Digitalen Zwilling.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
 }
 
+/** Ce qui reste à faire pour CHAQUE personne de la liste, dit une seule fois dessous (CSS-BUERO, 24.12. : quatre fois le même texte) ; sous un nom, seulement ce qui n'est qu'à elle. */
+function einmalDarunter(personen) {
+  const l = personen.length > 1 && personen.every((p) => !!p.tun === !!personen[0].tun) ? personen[0].offen.filter((t) => personen.every((p) => p.offen.includes(t))) : []
+  return { alle: l, je: personen.map((p) => p.offen.filter((t) => !l.includes(t))) }
+}
+const OFFEN_WORT = (p) => (p.tun ? 'Noch zu tun' : 'Noch zu bestätigen')
 /** Une place et la liste du Planungsassistent (assistent/handelnErsatz.js) : mêmes personnes, même ordre, ce qui manque dit sous chaque nom. */
-const ersatzKarte = (s, mitWem) => ({ name: `${s.baustelle || 'ohne Titel'} · ${s.funktion}`, pastille: `${new Date(s.iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'short', timeZone: 'UTC' })} ${T(s.iso)}`, zeile: [
+const ersatzKarte = (s, mitWem, E = einmalDarunter(s.personen)) => ({ name: `${s.baustelle || 'ohne Titel'} · ${s.funktion}`, pastille: `${new Date(s.iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'short', timeZone: 'UTC' })} ${T(s.iso)}`, zeile: [
   s.zeit ? `${s.zeit} Uhr.` : '',
   mitWem && s.ersetzt ? `Eingeteilt ist ${s.ersetzt}.` : '',
-  ...s.personen.map((p, i) => `${i + 1}. ${p.name}${p.gut.length ? `: ${p.gut.join(' · ')}` : ''}${p.offen.length ? `\n${p.tun ? 'Noch zu tun' : 'Noch zu bestätigen'}: ${p.offen.join(' · ')}` : ''}`),
+  ...s.personen.map((p, i) => `${i + 1}. ${p.name}${p.gut.length ? `: ${p.gut.join(' · ')}` : ''}${E.je[i].length ? `\n${OFFEN_WORT(p)}: ${E.je[i].join(' · ')}` : ''}`),
+  E.alle.length ? `${OFFEN_WORT(s.personen[0])}, bei jeder Person: ${E.alle.join(' · ')}` : '',
   s.personen.length ? '' : ende(s.keiner || 'Niemand kommt in Frage'),
 ].filter(Boolean).join('\n') })
 const ersatzZahl = (l) => { const n = l.filter((s) => s.personen.length).length, k = l.filter((s) => s.personen.length && s.personen[0].offen.length).length
@@ -204,8 +211,8 @@ function zahlF(q, b) {
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Digitalen Zwilling öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Digitalen Zwilling öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
   const jetzt = r.zahl ? wasJetzt(q.id, { gemessen: true, zeilen: [r.zahl] }, b.k === 'ad' ? 'master' : b.k === 'gf' ? 'chefin' : null) : []
-  const h0 = b.kern && b.kern.heute, tun = jetzt.length && b.k === 'gf' && h0 ? loesungFuer(q.id, { gemessen: true, zeilen: [r.zahl] }, { kontext: { drole: 'chefin' }, morgen: T(plusTage(h0, 1)), tag: T(h0) }) : null   // josan:loesung_knopf_1224 : der Knopf, der es löst
-  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : []), ...(tun ? [{ text: tun.frage, block: 'loesung' }] : [])], knopf, tun ? { kurz: true, ohneWort: true, vorschlaege: [{ text: tun.text, frage: tun.satz }] } : {})
+  const h0 = b.kern && b.kern.heute, tun = jetzt.length && b.k === 'gf' && h0 ? loesungFuer(q.id, { gemessen: true, zeilen: [r.zahl], stelle: (r.dinge[0] || L(r.karten)[0] || {}).n || (L(r.karten)[0] || {}).name || "" }, { kontext: { drole: 'chefin' }, morgen: T(plusTage(h0, 1)), tag: T(h0) }) : null   // josan:loesung_knopf_1224 : der Knopf, der es löst
+  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : []), ...(tun ? [{ text: tun.frage, block: 'loesung' }] : [])], knopf, tun ? { kurz: true, ohneWort: true, vorschlaege: [{ text: tun.text, frage: tun.satz, ...(tun.ziel ? { ziel: tun.ziel, worte: tun.worte } : {}) }] } : {})
 }
 
 /**
