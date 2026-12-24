@@ -11,7 +11,7 @@
 //  échéance est `zahlungStatus` (logic.js). Chaque entrée renvoie à l'onglet
 //  qui la traite (`geste.seg`). Interrupteur AUS read_from["postfach:unterkunft"].
 // ============================================================
-import { zahlungStatus, zahlungDifferenz } from "./logic.js";
+import { zahlungStatus, zahlungDifferenz, vertragFortgesetzt } from "./logic.js";
 import { euro } from "../../lib/format.js";
 import { POSTFACH_STAND, quelleOk, quelleStumm } from "../gemeinsam/postfachLogik.js"; import { berlinTag } from "../../lib/dates.js";
 
@@ -61,7 +61,7 @@ export function zahlungenQuelle(zahlungen, { heuteIso = "", unterkuenfte = [], f
 export function vertraegeQuelle(vertraege, { heuteIso = "", unterkuenfte = [], fehler = null } = {}) {
   return lesen("vertraege", vertraege, fehler, (l) => {
     const h = tag(heuteIso); if (!h) return [];
-    return (Array.isArray(l) ? l : []).filter((v) => v && v.status === "Aktiv" && tag(v.bis) && tag(v.bis) >= h && tag(v.bis) <= plusTage(h, 30))
+    return (Array.isArray(l) ? l : []).filter((v) => v && v.status === "Aktiv" && tag(v.bis) && tag(v.bis) >= h && tag(v.bis) <= plusTage(h, 30) && !vertragFortgesetzt(v, l))
       .map((v) => ({ id: "vertrag:" + v.id, domaene: "unterkunft", art: "vertrag",
         titel: `Vertrag endet am ${tag(v.bis)} · ${hausName(unterkuenfte, v.unterkunftId)}${v.partner ? " · " + v.partner : ""}`,
         objekt: v.unterkunftId || null, zeitraum: tag(v.bis).slice(0, 7), frist: tag(v.bis), stand: POSTFACH_STAND.NEU,

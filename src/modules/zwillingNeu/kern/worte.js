@@ -94,8 +94,8 @@ export const ohneTag = (titel, tag) => (tag ? String(titel).replace(` am ${tag}`
 /** L'alarme du LV-Wächter porte dans son titre « Projekt · Los N: LV fast verbraucht (…) — Nachtrag prüfen » : le lieu d'un côté, une phrase simple de l'autre. Autre forme : null. */
 export function lvSatz(titel) {
   const m = /^LV-Wächter\s*·\s*(.+?):\s*(.+)$/.exec(String(titel || "").trim()); if (!m) return null;
-  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
-  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
+  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), ganz = /ganz verbraucht/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !ganz && !fast) return null;
+  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : ganz ? "Alles Bestellte ist abgerufen" : "Fast alles ist abgerufen", geste: /Nachtrag läuft/.test(m[2]) ? "Beim Nachtrag nachfassen" : mehr || ganz ? "Nachtrag beantragen" : "Nachtrag prüfen" };
 }
 /** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
 const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });

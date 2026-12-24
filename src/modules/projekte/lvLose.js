@@ -24,7 +24,7 @@
 //  position (LV + Nachtrag).
 // ============================================================
 import { clean, euro } from "../../lib/format.js"; import { mengeGenehmigtVon } from "./trackerStatus.js";   // T51 W3
-import { isRegStorno, istGutschrift } from "../../lib/geld.js";
+import { isRegStorno, istGutschrift } from "../../lib/geld.js"; import { projektFertig } from "./projektFertig1224.js";
 
 export const LV_REST_SCHWELLE = 0.25;
 export const LV_ABWEICHUNG_SCHWELLE = 0.02;
@@ -257,9 +257,10 @@ export function lvAlarme(projekte = [], ctx = {}) {
       titel, text, ziel: { view: "projekte" } });
   });
   (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
-    const s = projektLvStand(p, ctx);
-    s.lose.forEach((l) => {
-      if (!l.alarm) return;
+    const s = projektLvStand(p, ctx), nurUeber = projektFertig(p, ctx.heute);   // 24.12.2026 : projet fini → seul un dépassement se dit
+    s.lose.forEach((l0) => {
+      const l = !nurUeber ? l0 : { ...l0, budget: l0.budget.rest < 0 ? l0.budget : { ...l0.budget, stufe: "ok" }, alarmPositionen: l0.alarmPositionen.filter((x) => x.rest < 0) };
+      if (!l.alarm || (nurUeber && !l.alarmPositionen.length && l.budget.stufe === "ok")) return;
       const stufen = [l.budget.stufe, ...l.alarmPositionen.map((x) => x.stufe)].filter((k) => ALARM.includes(k));
       const stufe = stufen.reduce((a, k) => (RANG[k] > RANG[a] ? k : a), "nachtrag");
       const budget = ALARM.includes(l.budget.stufe)
@@ -268,7 +269,7 @@ export function lvAlarme(projekte = [], ctx = {}) {
       leg(`${LV_ALARM_PRAEFIX}${p.id}:${l.id}:${stufe}`, `${clean(p.titel)} · Los ${clean(l.projektNr)}: ${STUFE_TEXT[stufe]}`,
         [...budget, ...pos].join(" · "), stufe);
     });
-    if (ALARM.includes(s.gesamtStufe)) {
+    if (ALARM.includes(s.gesamtStufe) && !(nurUeber && !(s.rest < 0))) {
       leg(`${LV_ALARM_PRAEFIX}${p.id}:gesamt:${s.gesamtStufe}`, `${clean(p.titel)}: Gesamtsumme ${STUFE_TEXT[s.gesamtStufe]}`,
         `Rest ${eur(s.rest)} von ${eur(s.soll)} (${pctTxt(s.rest, s.soll)}) über ${s.lose.length} ${s.lose.length === 1 ? "Los" : "Lose"}`, s.gesamtStufe);
     }

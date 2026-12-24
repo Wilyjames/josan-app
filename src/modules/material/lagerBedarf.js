@@ -29,7 +29,7 @@
 //  Ce fichier ne lit ni le magasin ni l'horloge : l'appelant lui passe ses
 //  lecteurs (`logic.js#materialEngpass`). Une seule assemblée, un seul calcul.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinDatum, berlinTag } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinDatum, berlinTag, dayDate } from "../../lib/dates.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 import { artikelZuName, materialBasis, materialSchluessel, einheitFamilie, einheitWort, artikelEinheit } from "./materialName.js";
 
@@ -41,6 +41,16 @@ function kastenZeile(weeks, v) {
   const w = (weeks || [])[v.wi];
   const b = w && w.blocks && w.blocks[v.bi];
   return (b && b.mat && b.mat[v.mi]) || null;
+}
+
+/** 24.12.2026 (falsche Alarme) — LE BESOIN D'HIER NE MANQUE PLUS. Le plan additionnait toute la semaine : jeudi, l'alerte réclamait encore les pièces de
+ *  lundi. Une ligne est derrière nous si son jour est passé ET : elle est « täglich » (chaque jour a la sienne), ou son Kasten n'a plus de jour devant lui.
+ *  Une Vorhaltung dont le Kasten continue reste due ; une ligne sans jour écrit vaut pour tout le Kasten. */
+function vorbei(weeks, v, heuteTag, ohneAusgang) {
+  if (!v.dateIso || !heuteTag || berlinTag(v.dateIso) >= heuteTag) return false;
+  const m = kastenZeile(weeks, v), w = (weeks || [])[v.wi], b = w && w.blocks && w.blocks[v.bi]; if (!b) return true;
+  if (v.regel === "taeglich" && m && m.tag != null) return true;
+  return ![0, 1, 2, 3, 4, 5, 6].some((d) => { const D = (b.days || [])[d] || {}; return (clean((b.titles || [])[d]) || clean(D.uhrzeit)) && !ohneAusgang(D.status) && berlinTag(dayDate(w.monday, d)) >= heuteTag; });
 }
 
 /**
@@ -55,7 +65,7 @@ export function lagerPositionen(zeilen, inventar = [], {
   weeks = [], now = new Date(), ende = () => null, ohneAusgang = () => false, mengeZahl = Number,
 } = {}) {
   const box = artikelZuName("Box", inventar); const zuName = new Map(), enden = new Map(); const treffen = (n, id) => { const k = `${typeof n}:${n}\u0001${typeof id}:${id}`; if (!zuName.has(k)) zuName.set(k, artikelZuName(n, inventar, id)); return zuName.get(k); }; const endeVon = (bs) => { if (!enden.has(bs)) enden.set(bs, ende(bs)); return enden.get(bs); }; // K4-PERF-MATERIAL 30.10 : un rattachement par (nom, id) et une fin par Baustelle, pas par ligne
-  const gruppen = new Map();
+  const gruppen = new Map(), heuteTag = berlinTag(now);
   const nehmen = (v, { name, artikelId, menge, einheit, quelle }) => {
     const treffer = treffen(name, artikelId);
     const art = treffer.artikel;
@@ -85,6 +95,7 @@ export function lagerPositionen(zeilen, inventar = [], {
     if (!v || !clean(v.name) || !clean(v.baustelle)) continue;
     // Un jour storniert ou Ausfall ne sort pas de matériel (n°182, Wortlaut 116).
     if (ohneAusgang(v.dayStatus)) continue;
+    if (vorbei(weeks, v, heuteTag, ohneAusgang)) continue;
     const e = endeVon(v.baustelle);
     if (e && e < now) continue; // chantier passé : pas d'alerte
     nehmen(v, { name: v.name, artikelId: v.artikelId, menge: mengeZahl(v.menge) || 0, einheit: v.einheit, quelle: "plan" });

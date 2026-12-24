@@ -123,7 +123,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (an.fahrzeug_bedarf) {
       w.fahrzeugBedarf = fpD === undefined || !data ? undefined : fpD === null ? null
         : fahrzeugBedarfQuelle(fahrzeugBedarf({ data, montage: bedarfWochen(new Date(`${tag}T12:00:00`)), mitarbeiter: (data.stammdaten && data.stammdaten.mitarbeiter) || [],
-          fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }));
+          fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }), tag);
     }
     if (an.rechnung_fehlt && !n3An(N3_SCHALTER.rechnungFehltAlle)) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche), tag, { nurVergangen: zwillingEinsAn() }) : undefined;   // C2-UEBUNG M4 : la règle d’hier seulement sans la clé ; sans droit LN, un profil ne mesure rien
     if (n3.fehlt) w.rechnungFehlt = !data || lnD === undefined || dokD === undefined || regD === undefined ? undefined : lnD === null ? null   // Z1 N3 HAUT 6 + storno : toutes les semaines à LN accepté

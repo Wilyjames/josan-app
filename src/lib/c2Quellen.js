@@ -66,12 +66,13 @@ export function bestandNiedrigQuelle(notifs, praefix) {
 }
 
 /** Le besoin de véhicule (fahrzeugBedarf, MÊME calcul que la cloche fuhrpark:bedarf_glocke) : les besoins OUVERTS. */
-export function fahrzeugBedarfQuelle(bedarf) {
+// 24.12.2026 (falsche Alarme) : avec `heute`, un besoin dont tous les jours sont passés ne se dit plus, et le jour nommé est le prochain, pas lundi.
+export function fahrzeugBedarfQuelle(bedarf, heute = "") {
   if (bedarf === undefined) return undefined;
   const l = liste(bedarf);
   if (!l) return null;
-  return l.filter((b) => b && b.status === "offen" && b.schluessel)
-    .map((b) => ({ id: text(b.schluessel), tag: text(b.von), baustelle: text((b.tage && b.tage[0] && b.tage[0].baustelle) || "") }));
+  return l.filter((b) => b && b.status === "offen" && b.schluessel && !(heute && b.bis && text(b.bis) < heute))
+    .map((b) => { const tage = b.tage || [], t = (heute && tage.find((x) => x && text(x.datum) >= heute)) || tage[0]; return { id: text(b.schluessel), tag: text((heute && t && t.datum) || b.von), baustelle: text((t && t.baustelle) || "") }; });
 }
 
 /** rechnungOffenListe (todo/logic.js, la même que le Vorschlag « Rechnung fehlt ») → la source de la file.
