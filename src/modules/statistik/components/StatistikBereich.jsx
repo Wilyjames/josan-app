@@ -63,7 +63,7 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
-import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { mitLueckenDrin, ohneText } from "../quellenGelesen1224.js"; import { breiteFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
+import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import KostenFehlenZeile from "./KostenFehlenZeile.jsx"; import { mitLueckenDrin, ohneText } from "../quellenGelesen1224.js"; import { breiteFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
 // 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
 import Wirtschaft from "./Wirtschaft.jsx"; import ErloesSchirm from "../../ln/components/ErloesSchirm.jsx"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // G1 · QCM A1 (K1-ERLOES)
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -2141,10 +2141,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
   if (view === "rentab")    return (<>{suchKopf}
-    <WirtschaftCockpit ctx={ctx} />
+    <WirtschaftCockpit ctx={ctx} /><KostenFehlenZeile drole={drole} goto={goto} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;
+  if (view === "statkosten") return <>{suchKopf}<KostenFehlenZeile drole={drole} goto={goto} /><KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
   // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
   // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
