@@ -8,6 +8,8 @@ import { tt } from "../../../../i18n.js";
 import { terminAn, terminEcht, datumText } from "./neueBaustelleTermin1224.js";
 
 const OBEN = 3;
+/** Les groupes de boutons côte à côte, à la ligne quand la place manque (téléphone). */
+const REIHE = { display: "flex", flexWrap: "wrap", gap: "0.25rem 1.5rem", alignItems: "center" };
 
 export function NeueBaustelleTermin({ stand, heute }) {
   const an = terminAn();
@@ -31,7 +33,7 @@ export function NeueBaustelleTermin({ stand, heute }) {
       <p className="v2e-satz" data-termin-satz="">{tt(t.satz)}</p>
       {frueh.map(zeile)}
       <p className="v2e-leise">{tt("Schicht wie die häufigste im Plan")}: {t.schicht.text} · {tt("Team")}:</p>
-      {t.funktionen.map((f) => (
+      <div data-termin-team="" style={REIHE}>{t.funktionen.map((f) => (
         <div key={f} className="v2e-wahl" role="group" aria-label={`${tt("Funktion")} ${f}`} data-termin-funktion={f}>
           <span><b>{zahl(f)}</b> × {f}</span>
           <button type="button" data-schritt="n-" disabled={zahl(f) < 1} onClick={() => aendern(f, -1)}>{tt("eine weniger")}</button>
@@ -42,7 +44,7 @@ export function NeueBaustelleTermin({ stand, heute }) {
         <span><b>{t.naechte}</b> {t.naechte === 1 ? tt("Schicht") : tt("Schichten hintereinander")}</span>
         <button type="button" data-schritt="s-" disabled={t.naechte <= 1} onClick={() => setNaechte((x) => Math.max(1, x - 1))}>{tt("eine weniger")}</button>
         <button type="button" data-schritt="s+" onClick={() => setNaechte((x) => x + 1)}>{tt("eine mehr")}</button>
-      </div>
+      </div></div>
       {t.zeilen.length ? <details data-termin-alle=""><summary>{`${tt("Alle geprüften Tage")} (${t.tageGeprueft})`}</summary>{t.zeilen.map(zeile)}</details> : null}
       {t.nichtGelesen.length ? <p className="v2e-leise" data-fehlt="">{tt("nicht gelesen")}: {tt("Wochen ab")} {t.nichtGelesen.map(datumText).join(", ")}</p> : null}
       <p className="v2e-leise">{t.grenzen.map((g) => tt(g)).join(" ")}</p>
