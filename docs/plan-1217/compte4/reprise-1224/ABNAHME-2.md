@@ -21,7 +21,7 @@ Essai réuni : h176 (2cb1d990d49) + 285419308ed + 7b48407b725, seuls conflits le
 
 Avec un jour décompté à 6 h : « Hat gearbeitet » 2.915,88 € ; « krank gegangen » 2.950,88 € (6 h + 2 h). À 360 px : trois boutons entiers, rien ne déborde.
 
-## 3. PAS BON : deux points
+## 3. PAS BON à ce moment, corrigé depuis (section 10) : deux points
 1. **Payé deux fois tant que personne n'a répondu**, même avec les trois clés : Linus 3.085,75 € au lieu de 2.980,75 € (production : 3.098,13 €). C'est écrit ainsi dans la fiche ; ce n'est pas ce que COORD4 a tranché. Point bloquant au Prüfassistent, mais « Trotzdem schließen » existe (pas joué).
 2. **Le chemin vers la question** : « Abwesend und trotzdem Stunden » ouvre la semaine EN COURS (KW 52) au lieu de novembre (`lohn/pruefassistent.js:340`, but sans weekTag) ; et dans la bonne semaine l'écran dit « Nichts offen » : la question ne se voit qu'après « Alle » (`DurchfuehrungBoard.jsx:104`, le filtre ne garde que les constats « offen »).
 
@@ -73,7 +73,7 @@ Les deux clés du décompte restent BON : aucun des deux défauts ne vient d'ell
 | `abwesenheit:nach_maid_1224` | BON | éteinte, l'autre personne tombe à 2.632 € ; allumée, 2.788 € |
 | `lohn:nachtrag_ausgleich_1224` | BON | décembre +17,50 € |
 | `lohn:schon_ausgezahlt_frage_1224` | BON | « Nein » sur zug11 ; « Ja » sur a07f4e972b5 seulement |
-| `lohn:krank_tag_antwort_1224` | PAS BON | section 6 |
+| `lohn:krank_tag_antwort_1224` | PAS BON ici, BON depuis | section 10 |
 
 Clôture : 35.314,13 / 35.158,13 € (zug5 avec trois clés, zug11 avec six). Après un Nachtrag, Brutto et Auszahlung disent maintenant la même phrase.
 
@@ -82,11 +82,37 @@ Clôture : 35.314,13 / 35.158,13 € (zug5 avec trois clés, zug11 avec six). Ap
 - Reprendre une retenue de novembre fermé : refusé avec une phrase claire, rien n'est écrit.
 - Kraftstoff : 40 € pour novembre fermé reportés en décembre ; avec 25 € de plus, 2.304 → 2.239 € ; un repris, 2.264 €.
 
-## 10. Reste
-- La clé Krank avec le sha corrigé de Z4 : `krank/11.js`, clôture avec une question ouverte, lien du point vers la bonne semaine, « Trotzdem schließen ».
-- Tour des écrans fini (`rollen/rundgang.js`, zug11 @ 80dd03f9558, clés de production) : 353 ouvertures, cinq profils, 1440 et 360 px (Verwaltung à 360 seulement). Aucun plantage, aucune page vide, rien ne déborde à 360. « Konten nicht gelesen (HTTP 404) » : le banc n'a pas ce service, pas de conclusion. Chaque écran est ouvert, pas ses gestes.
-- Lot 2 de la paie quand A6 le donne.
+## 10. Dernier état : zug14 (d9186f7dcc1) et zug18 (f72cb2cff4c), toutes les clés de paie allumées
+Remplace les « PAS BON » des sections 3, 6 et 8 et le point du Teamleiter de la section 7. Données inventées.
+
+| Clé | Verdict | Preuve |
+|---|---|---|
+| `lohn:krank_tag_antwort_1224` | BON, zug18 | Répondu puis Wochenplan ouvert : rien n'est défait. Wochenplan ouvert d'abord : la réponse de l'Einsatzleitung confirme et paie (2.648,00 €) ; sans ce droit, Krank reste payé et l'écran le dit ; Schicht refusée, reste refusée |
+| `zeitbefund:abrechnung_homonym_1224` | BON, zug14 | la bonne 162:00 h, l'autre 165:00 h |
+| `urlaub:einheit_jahreswechsel_1224` | BON, zug14 | 5 → 3 jours |
+| `urlaub:rueckgabe_einheit_1224` | BON, zug14 | reste 16 → 18 |
+| `urlaub:prorata_fiche_1224` | BON, zug14 | 24 → 6 ; la liste « bitte prüfen » nomme la personne et ne change rien |
+| `urlaub:uebertrag_halbtag_1224` | BON, zug14 | 2 → 1 |
+| `lohn:abzug_erstattung_1224` | BON pour le montant, zug14 | 75,69 € rendus une fois, en décembre |
+| `kraftstoff:teil_rueckforderung_1224` | BON, zug14 | 20 € puis 20 € = 40 € (éteinte : 60 €) |
+| `lohn:wieder_offen_zeigen_1224` | BON, zug18 | Lohn, Zwilling : « Lohn-Monat 11.2026 · neu prüfen: Export für DATEV, Auszahlung ». Profil Administrator : ligne absente, clé éteinte ou allumée |
+
+**Clôture de décembre, horloge au 04.01.2027 : BON (zug18, mêmes montants que zug14).** Tout réglé : fermée à 42.258,50 €, somme des 24 lignes égale ; janvier rend ce que l'AZK avait retenu. Forcée avec 138 points : motif et mot SCHLIESSEN obligatoires, gardés.
+
+**Congé du 28.12. au 08.01. : BON (zug14).** 4 + 5 jours, un par année ; « Jahreswechsel 2027 für alle buchen » écrit ce qu'il annonce.
+
+**« Trotzdem schließen » avec des questions Krank ouvertes (zug14).** L'app paie la Schicht, pas le Krank, et note les points ouverts. Défaut non bloquant, donné à Z4 : dans le mois fermé, les boutons de réponse disparaissent et rien ne dit de rouvrir le mois ; l'écart reste payé (24 € pour une personne sur cinq). Mois rouvert, tout revient et se corrige : 35.347,88 / 35.491,88 €. Pas rejoué sur zug18.
+
+**Lot 3 (zug14) : BON.** Statistik = Lohn-Monat (35.587,88 €, puis 36.013,13 € après un décompte à 6 h). Zuschlag daté dans un mois fermé : refusé, rien d'écrit. Verlauf, CSV et PDF : pas de fichier si Anträge, Kraftstoff-Anfragen ou Sonstige Anträge ne sont pas lus. Lohnabrechnungen propose le mois passé. Vorschuss repris chez deux personnes du même nom : montant et cloche à la bonne.
+
+## 11. Reste
+- Bandeau du Teamleiter : juste quand les taux sont dans leur propre case, faux s'ils sont encore dans le bloc Stammdaten. À vérifier en production.
+- A6 : le Mitarbeiter-Verlauf du Teamleiter affiche 0,00 € au lieu de « nicht gelesen ».
+- Pas joué : « Ist krank gegangen » avec Wochenplan ouvert d'abord ; refus d'export quand les Bestätigungen ne sont pas lues ; Doppelzeile dans la Statistik (essai automatique vert seulement).
+- Tour des écrans : 353 ouvertures sur zug11, cinq profils, 1440 et 360 px (Verwaltung à 360 seulement), rien de cassé, rien ne déborde. Chaque écran est ouvert, pas ses gestes. Pas refait sur zug14 ni zug18.
 - Homonymes dans la Zeiterfassung : lignes identiques, on ne voit pas laquelle on décompte (aucun montant faux).
+
+Rejouer : `krank/30.js` (réponse qui confirme), `krank/20`, `22`, `27`, `28` (clôture forcée), `monat/31` et `32` (décembre), `monat/20` et `21` (mois rouvert), `lot3/`, `urlaub/`, `kraftstoff/`. Toujours `monat/01.js` d'abord.
 
 **Piège du banc** : renommer le dossier d'un banc ouvert ne le ferme pas, il continue d'écrire au même endroit. Le fermer avec `ENDE`, puis prendre un nom neuf.
 
