@@ -156,7 +156,7 @@ describe("nouvelles et plan", () => {
   });
 });
 
-it("sous sa Stufe, Josan lit et montre, mais le seul bouton ouvre l'écran", async () => {
+it("sous sa Stufe, Wily lit et montre, mais le seul bouton ouvre l'écran", async () => {
   KARTE["josan:voll_handeln_1213"] = "an"; const { auftragZeile } = await import("../../lib/assistent/wissen/vollHandeln.js"); const id = auftragZeile("erinnern").zeile;
   const mit = (stufe) => ({ ...WELT, wissen: { zwillingAutonomie: { zeilen: [{ id, stufe, grenze: 5 }] } } });
   const b = await karte("Fordere die fehlenden Ist-Zeiten an.", { welt: mit(2) }); expect(b.auftrag.id).toBe("erinnern:vorbereitet"); expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]); expect(b.entwurf.zeilen).toContainEqual(["An (2)", "Max Muster, Erika Beispiel"]); expect(b.blockiert).toBe(false);

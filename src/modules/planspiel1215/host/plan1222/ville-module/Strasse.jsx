@@ -161,7 +161,7 @@ export function ModulStrassen({ ort, app = null }) {
   return (
     <div className="vm-fuss" data-pied="ville-module">
       <style>{UNIVERS_BILD_CSS + CSS}</style>
-      <h2>Was Josan hier tut</h2>
+      <h2>Was Wily hier tut</h2>
       {l.map((m) => <ModulStrasse key={m.id} s={sichtVon(m)} />)}
     </div>
   );

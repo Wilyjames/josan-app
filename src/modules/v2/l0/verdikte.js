@@ -32,7 +32,7 @@ export function bettVerdikt({ engagementId, segment, ergebnis, quellen = {} }) {
   if (ergebnis.offen > 0) {
     fehlend.push({ typ: "bett", segment, anzahl: ergebnis.offen });
     gruende.push({ code: GRUND.FEHLT, quelle: "unterkunft",
-      text: `${ergebnis.gedeckt} von ${ergebnis.benoetigt} Personen-Nächten gedeckt, ${ergebnis.offen} offen. Suche ein Bett über die Links der Unterkunft; Josan bucht nicht selbst.` });
+      text: `${ergebnis.gedeckt} von ${ergebnis.benoetigt} Personen-Nächten gedeckt, ${ergebnis.offen} offen. Suche ein Bett über die Links der Unterkunft; Wily bucht nicht selbst.` });
   }
   if (ergebnis.namentlich < ergebnis.gedeckt) {
     gruende.push({ code: GRUND.FEHLT, quelle: "unterkunft",

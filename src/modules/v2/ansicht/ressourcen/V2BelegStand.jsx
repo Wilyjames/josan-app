@@ -32,7 +32,7 @@ export function V2BelegStand() {
           Q.laedt ? <p className="v2e-leise" role="status">{tt("Belege werden gelesen …")}</p> : <p className="v2e-ng" data-nicht-gelesen="">{tt("Belege: nicht gelesen")}</p>
         )}
         {Q.rest.map((t) => <p key={t} className="v2e-leise" data-beleg-rest="">{t}</p>)}
-        <p className="v2e-leise">{tt("Erhalten, Zuordnung, Prüfung und Annahme werden nie zusammengelegt. Josan ordnet nichts selbst zu.")}</p>
+        <p className="v2e-leise">{tt("Erhalten, Zuordnung, Prüfung und Annahme werden nie zusammengelegt. Wily ordnet nichts selbst zu.")}</p>
       </div>
     </section>
   );

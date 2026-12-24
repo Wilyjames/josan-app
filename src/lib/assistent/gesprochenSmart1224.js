@@ -46,6 +46,8 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`welche aufträge (?:sind|warten)(?: noch| gerade)*(?: offen| auf mein ja| auf mich)|was wartet(?: noch)? auf mein ja|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:das|mein) auftragsbuch`, Z("sm-f8", "offen")),
   // Fachbegriff : nur ein Wort aus dem Glossar, sonst antworten die Handbücher wie bisher
   [...B(`was (?:bedeutet|heißt)(?: das wort| die abkürzung| der begriff| eine?| der| die| das)? (.+?)(?: genau| eigentlich)?|was ist eine? (.+?)(?: genau| eigentlich)?`, Z("sm-f9", "$1$2")), imGlossar],
+  // Einspringen ohne Namen : die offenen Posten des Tages und wer mit der Funktion frei ist
+  B(`für welche posten kann((?: heute| morgen| übermorgen| am \\S+)?) jemand einspringen`, Z("plan-f32", "$1")),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),

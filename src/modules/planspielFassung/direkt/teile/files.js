@@ -14,8 +14,8 @@ export const teil = {
   tabellen: ['app_state#state:antraege', 'zwilling_fakten', 'zwilling_katalog', 'zwilling_vertretung', 'tagesbericht_fenster', 'app_config'],
   kopieSelbst: ['state:antraege'],
   async rechne(K) {
-    const [LA, ZU, AN, D, EN, RL, RS, SK, ST, Q2] = await Promise.all([import('../../../zwillingZustand/laden.js'), import('../../../zwillingZustand/zustand.js'), import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
-      import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/entscheidungen.js'), import('../../../../lib/roles.js'), import('../../../../lib/rechteSpeicher.js'), import('../../../../lib/schalterKarte.js'), import('../../../zwillingRegler/stand.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js')])
+    const [LA, ZU, AN, D, EN, RL, RS, SK, ST, Q2, WK] = await Promise.all([import('../../../zwillingZustand/laden.js'), import('../../../zwillingZustand/zustand.js'), import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
+      import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/entscheidungen.js'), import('../../../../lib/roles.js'), import('../../../../lib/rechteSpeicher.js'), import('../../../../lib/schalterKarte.js'), import('../../../zwillingRegler/stand.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'), import('../../../zwillingZustand/werKann1224.js')])
     const da = ZU.zustandStand(), alter = da && da.gelesenAm ? K.jetzt - Date.parse(da.gelesenAm) : Infinity
     const [stand, buero, katalog] = await Promise.all([alter < JUNG_MS ? da : LA.zustandLesen({ an: () => true }), rpc(K, 'zwilling_buero_offen_lesen').then((r) => r, () => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen'))])
     if (!stand) throw new Error('Offene Fälle: nicht gelesen')
@@ -29,6 +29,7 @@ export const teil = {
       if (!leitung && !stand.ich.includes(p)) { FILES[p] = { faelle: null, regelStand: {}, am: null, ich: [p], n: null, ohneInhalt: 0, grund: 'für dein Profil nicht sichtbar' }; continue }
       // sans la lecture du bureau, seule la session connaît sa liste ; les autres sont « nicht gelesen », jamais vides
       if (!buero && !stand.ich.includes(p)) { FILES[p] = { faelle: null, regelStand: {}, am: null, ich: [p], n: null, ohneInhalt: 0, grund: 'nicht gelesen' }; continue }
+      je[p] = WK.nurWerKann(p, je[p])   // A1 24.12 : la même liste que celle que ce profil lit chez lui
       const f = AN.faelleDesProfils(p, { fakten: je[p], ich: [p], gelesenAm: stand.gelesenAm }, { jetzt: new Date(K.jetzt) })
       FILES[p] = { ...f, ich: [p], n: je[p].length, ohneInhalt: ohneInhalt[p], ...(stand.ich.includes(p) ? {} : { hinweis: HINWEIS }), ...(ungeprueft[p] ? { ungeprueft: ungeprueft[p] } : {}) }
     }

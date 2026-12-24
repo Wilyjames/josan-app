@@ -22,7 +22,7 @@ import { istBaustelleArchiviert, mitBaustelleArchiviert } from "../../../lib/bau
 const SCHALTER = "ui:toast_rueckgaengig";
 // Données inventées : aucun nom de personne, aucune donnée de paie.
 const SD = () => ({
-  firma: "Josan", baustellenAdr: { "Bf Musterheim": "Beispielweg 1, 00000 Musterheim" },
+  firma: "Wily", baustellenAdr: { "Bf Musterheim": "Beispielweg 1, 00000 Musterheim" },
   baustellenOrt: { "Bf Musterheim": { lat: 49, lon: 8 } }, mitarbeiter: [{ id: "x1" }],
 });
 
@@ -61,7 +61,7 @@ describe("T29 · archiver se défait", () => {
     expect(p.etat.sd.baustellenAdr).toEqual(vorher.baustellenAdr);   // rien d'autre n'a bougé
     expect(p.etat.sd.baustellenOrt).toEqual(vorher.baustellenOrt);
     expect(p.etat.sd.mitarbeiter).toEqual(vorher.mitarbeiter);
-    expect(p.etat.sd.firma).toBe("Josan");
+    expect(p.etat.sd.firma).toBe("Wily");
     expect(archivStand(p.etat.sd, "Bf Musterheim")).toBe("frei");
   });
 

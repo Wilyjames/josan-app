@@ -99,11 +99,11 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
   return (
     <section className="tb-josan" aria-labelledby={titelId} data-anker="tagesbericht.josan">
       <header className="tb-josan-kopf">
-        <h3 id={titelId}>{tt("Josan · Dein Tag")}</h3>
+        <h3 id={titelId}>{tt("Wily · Dein Tag")}</h3>
         <span className="tb-josan-meta">{tt("Vorschlag – nicht gespeichert")}</span>
       </header>
       <p className="tb-josan-text">
-        {tt("Josan schlägt nur vor: Nichts kommt ohne deinen Klick in den Tagesbericht. Status und Zeiten setzt du selbst.")}
+        {tt("Wily schlägt nur vor: Nichts kommt ohne deinen Klick in den Tagesbericht. Status und Zeiten setzt du selbst.")}
       </p>
       <div className="tb-werkzeug">
         <button type="button" className="tb-knopf" aria-expanded={offen ? "true" : "false"} onClick={() => setOffen((o) => !o)}>
@@ -111,8 +111,8 @@ export default function JosanAbendKarte({ themen = [], onNehmen, lesen = buchLes
         </button>
       </div>
       {!offen ? null : !daten ? <p className="tb-josan-meta" role="status">{tt("Wird gelesen …")}</p>
-        : !daten.gelesen ? <p className="tb-josan-meta" role="status">{tt("Josans Auftragsbuch wurde nicht gelesen.")}</p>
-          : !daten.erledigt.length && !daten.offen.length ? <p className="tb-josan-meta" role="status">{tt("Heute hat Josan nichts vorzuschlagen.")}</p>
+        : !daten.gelesen ? <p className="tb-josan-meta" role="status">{tt("Wilys Auftragsbuch wurde nicht gelesen.")}</p>
+          : !daten.erledigt.length && !daten.offen.length ? <p className="tb-josan-meta" role="status">{tt("Heute hat Wily nichts vorzuschlagen.")}</p>
             : (<>
               {gruppe("Heute erledigt — für „Erledigt“", daten.erledigt, "tagesbericht.josan.erledigt")}
               {gruppe("Noch offen — für „Geplant“", daten.offen, "tagesbericht.josan.offen")}

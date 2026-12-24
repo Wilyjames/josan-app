@@ -63,7 +63,7 @@ const CSS = `
 .zww-seg button:focus-visible,.zww-chip:focus-visible,.zww-pas button:focus-visible,.zww-los:focus-visible,.zww-link:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .zww-satz{margin:0;max-width:72ch;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
 .zww-koerper{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 32px;align-items:start;min-width:0}
-@media(min-width:1100px){.zww-koerper{grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);justify-content:start}}
+@media(min-width:1100px){.zww-koerper{grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);justify-content:start}}@container (max-width:760px){.zww-koerper{grid-template-columns:minmax(0,1fr)}}
 .zww-eingaben{display:flex;flex-direction:column;gap:12px;min-width:0}
 .zww-felder{display:flex;flex-direction:column;gap:12px;min-width:0}
 .zww-feld{display:flex;flex-direction:column;gap:6px;min-width:0}

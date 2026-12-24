@@ -164,7 +164,7 @@ describe("n°1020 · droits de lecture : non lisible → « nicht gemessen »", 
       expect(html).toMatch(new RegExp(`data-rolle="${r}" data-gemessen="nein"`));
     }
     expect(html).not.toContain("150,00");   // 120 + 30 Fuhrpark de la KW
-    expect(html).toContain("nicht gemessen");
+    expect(html).toContain("nicht dein Bereich"); expect(html).toContain("kostenblick-abteilung.kein-recht"); expect(html).not.toContain("nicht gemessen");   // N6 24.12 : kein Recht ist keine fehlende Lesung
     expect(html).toContain("Gesamt (gemessen)");
     expect(betragVon(html, "kraftstoff")).toBe("98.50");
   });

@@ -230,7 +230,7 @@ describe("④ Fuhrpark : véhicule proposé d'après le plan, TÜV/Führerschein
   });
   it("AUS : rien ; vue hors de la liste : rien ; monté sur une ligne existante du Fuhrpark (la tête « kopf »)", () => {
     expect(r(h(FuhrparkZwillingPanel, { view: "fzliste", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
-    expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
+    expect(mitClient(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
     expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzliste", fp: { fahrzeuge: FZ }, data: { weeks: [] }, heute: "2026-12-13" }))).toContain("Alle geplanten Fahrten");
     aufBestehenderZeile("src/modules/fuhrpark/components/FuhrparkBereich.jsx", "<FuhrparkZwillingPanel view={view} fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} />");
     for (const v of ["fzliste", "fzzuord", "fzwartung", "fzfuehrerschein", "fzereignis"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }
@@ -396,7 +396,7 @@ describe("⑨ Kraftstoff : montant du trajet planifié — seulement au Leitstan
     expect(r(h(KraftstoffPlanHinweis, { schichtId: "s1", vorschlag: 20, an: false }))).toBe("");
     expect(r(h(KraftstoffPlanHinweis, { schichtId: "", vorschlag: 20, an: true }))).toBe("");
   });
-  it("jamais dans la bande, la file, Josan : le module ne parle à aucune file ; aucun lien avec la paie", () => {
+  it("jamais dans la bande, la file, Wily : le module ne parle à aucune file ; aucun lien avec la paie", () => {
     for (const f of ["src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js", "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx"]) {
       const t = lies(f).replace(/\/\/[^\n]*/g, "").replace(/\/\*[^]*?\*\//g, "");
       expect(t, f).not.toMatch(/useAssistentMelden|useEreignisseMelden|useModulBandMelden|melde\(|notifications|lohn|josan/i);

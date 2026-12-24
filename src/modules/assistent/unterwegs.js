@@ -8,12 +8,12 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
-import { istLohnOrdre } from "./voll1224/geldLohnA5.js";
+import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
-import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
+import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js";
+import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -88,15 +88,23 @@ const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|st
 
 const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
 
+const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", soll: "sollst", darf: "darfst", will: "willst", mag: "magst", "weiß": "weißt", hat: "hast" };
+/** Das Verb der dritten Person in der zweiten ; `""` : kein Verb der Einzahl (dann bleibt der Satz). */
+const duForm = (v) => { const k = klein(v); return DU_FORM[k] || (/(?:[sßzx]t)$/u.test(k) ? k : /\p{L}{2}t$/u.test(k) ? `${k.slice(0, -1)}st` : ""); };
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
-export function ausNebensatz(s) {
+export function ausNebensatz(s, { anPerson = false } = {}) {
   const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)\s+(.+?)\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
   if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
-  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); const v = m && /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
+  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
+  const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
+  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit »
+  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (_, e) => `dein${e || ""}`); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
+  if (du) return `du ${du} ${dein(m[2])}`;
+  const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q)) return null;
+  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istHausOrdre(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
@@ -104,15 +112,19 @@ function nachricht(q, { welt, jetzt }) {
     const wort = klein(O.ort).split(/\s+/).find((w) => W(q).includes(W(w))) || klein(O.ort), i = klein(k).lastIndexOf(wort), ganz = klein(k).indexOf(klein(O.ort));
     let rest = k.slice(ganz >= 0 ? ganz + O.ort.length : i + wort.length); return brief(`dem Team von ${O.ort} am ${anzeigeTag(iso)}`, `dem Team in ${O.ort}`, rest);
   }
-  const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
+  const vorDass = /,?\s+dass\s+/iu.test(q) ? q.split(/,?\s+dass\s+/iu)[0] : q;   // « Sag X, dass er mit Y fährt » : der Brief geht an X, Y steht im Text
+  const p = personenImSatz(vorDass, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
   const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
   return brief(n, n, i < 0 ? "" : k.slice(i + t.length));
 }
 function brief(an, wem, rest) {
-  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""));
+  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem });
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
 }
+/** Wer Abwesenheiten selbst einträgt, wird nicht gefragt, ob es die Verwaltung tun soll (ABNAHME-2, 24.12.) : ein Auftrag oder ein Zeitraum geht an voll1224/personalAbwesenheit.js, mit beiden Tagen auf der Karte. */
+const traegtEin = (k) => !!(k && k.drole) && k.drole !== "mitarbeiter" && darfSchreiben("abwesenheit", k.drole, schreibRechteAktuell());
+const SELBST = /^(?:bitte\s+)?(?:trag\S*|nimm|erfass\S*|notier\S*)\b|\b(?:bis|seit|ab)\b/iu;
 const wahl = (frage, liste, satz, kopf = "Das habe ich.") => ({ f: F(kopf, { frage, chips: liste.slice(0, 6).map((o) => ({ text: o, frage: satz(o) })) }) });
 
 function verspaetet(q, { welt, jetzt }) {
@@ -124,16 +136,18 @@ function verspaetet(q, { welt, jetzt }) {
 }
 
 function fehlt(q, { welt, kontext, jetzt }) {
-  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q)) return null;
+  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
   if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
-  const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(q, jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
+  const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(ohneNamen(q, [x]), jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
   const kopf = A === undefined ? `Ob ${x.name} schon abgemeldet ist, ist gerade nicht gelesen.` : A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : A ? `Für ${x.name} liegt ${t} schon eine Meldung vor, sie ist noch nicht entschieden.` : `${x.name} ist ${t} noch nicht als abwesend eingetragen.`;
   const ein = E === null ? "Der Wochenplan für diesen Tag ist nicht gelesen." : E.length ? `Eingeteilt: ${wo(E)}.` : `Im Wochenplan steht ${x.name} ${t} nicht.`;
+  // selbst eintragen : den Grund sagt die Person ; hat sie ihn nicht gesagt, fragt Wily danach und rät nicht
+  const selbst = traegtEin(kontext), tagS = anzeigeTag(iso), krank = { text: "Abwesenheit eintragen", frage: `Trag ${x.name} am ${tagS} krank ein` }, gesagt = /\bkrank/iu.test(q);
   const melden = { text: "Abwesenheit eintragen lassen", frage: `Weise der Verwaltung eine Aufgabe zu: Abwesenheit von ${x.name} am ${anzeigeTag(iso)} eintragen, bis ${anzeigeTag(iso)}` };
   const gesten = nurSichtbar([zuPlan(E && E[0] && E[0].weekTag, E && E[0] ? E[0].bi : undefined), zu("antr", "Abwesenheiten öffnen")], kontext);
-  if (E && E.length && darf(["plan"], kontext)) return { f: F(kopf, { mehr: [ein], frage: "Soll ich Ersatz suchen?", chips: [{ text: "Ja, Ersatz suchen", frage: `Wer kann am ${anzeigeTag(iso)} für ${x.name} einspringen?` }, ...(A === null ? [melden] : [])], gesten, tag: iso }) };
-  return { f: F(kopf, { mehr: [ein], ...(A === null ? { frage: "Soll die Verwaltung die Abwesenheit eintragen?", chips: [{ ...melden, text: "Ja, eintragen lassen" }] } : {}), gesten, tag: iso }) };
+  if (E && E.length && darf(["plan"], kontext)) return { f: F(kopf, { mehr: [ein], frage: "Soll ich Ersatz suchen?", chips: [{ text: "Ja, Ersatz suchen", frage: `Wer kann am ${anzeigeTag(iso)} für ${x.name} einspringen?` }, ...(A === null ? [!selbst ? melden : gesagt ? krank : zu("antr", "Abwesenheit eintragen")].filter((c) => c.frage) : [])], gesten, tag: iso }) };
+  return { f: F(kopf, { mehr: [ein], ...(A === null ? (!selbst ? { frage: "Soll die Verwaltung die Abwesenheit eintragen?", chips: [{ ...melden, text: "Ja, eintragen lassen" }] } : gesagt ? { frage: "Soll ich die Abwesenheit eintragen?", chips: [{ ...krank, text: "Ja, eintragen" }] } : { frage: "Was soll ich eintragen?", chips: [{ text: "Krankmeldung", frage: krank.frage }, { text: "Urlaub", frage: `Trag für ${x.name} Urlaub ein vom ${tagS} bis ${tagS}` }] }) : {}), gesten, tag: iso }) };
 }
 
 function ersatz(q, o) {
@@ -154,13 +168,13 @@ function ersatz(q, o) {
 }
 
 function urlaub(q, { welt, kontext, jetzt }) {
-  if (!FREI.test(q) || /^(?:wer|wie|wann|welche)\b/iu.test(q)) return null;
+  if (!FREI.test(q) || /^(?:wer|wie|wann|welche)\b/iu.test(q) || (/^(?:bitte\s+)?trag\S*\b/iu.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
-  const x = p.personen[0], T = tagIm(q, jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
+  const x = p.personen[0], T = tagIm(ohneNamen(q, [x]), jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
   const t = tagWort(T.iso, heute), E = schichtenAm(welt, x, T.iso), A = abwesendHeute(welt, x, T.iso);
   const kopf = E === null ? `Der Wochenplan ${t} ist nicht gelesen.` : E.length ? `${x.name} ist ${t} eingeteilt: ${wo(E)}.` : `${x.name} ist ${t} nicht eingeteilt.`, gesten = nurSichtbar([zu("antr", "Abwesenheiten öffnen"), zuPlan(E && E[0] && E[0].weekTag)], kontext);
   if (A) return { f: F(A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : `Für ${x.name} liegt ${t} schon ein Antrag vor, er ist noch nicht entschieden.`, { gesten, tag: T.iso }) };
-  return { f: F(kopf, { mehr: [A === undefined ? "Ob schon ein Antrag da ist, ist nicht gelesen." : "Ein Antrag liegt noch nicht vor."], frage: "Soll die Verwaltung den Urlaub prüfen und eintragen?", chips: [{ text: "Ja, an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub von ${x.name} am ${anzeigeTag(T.iso)} prüfen und eintragen, bis ${anzeigeTag(T.iso > heute ? berlinTagPlus(heute, 1) : heute)}` }], gesten, tag: T.iso }) };
+  return { f: F(kopf, { mehr: [A === undefined ? "Ob schon ein Antrag da ist, ist nicht gelesen." : "Ein Antrag liegt noch nicht vor."], ...(traegtEin(kontext) ? { frage: "Soll ich den Urlaub eintragen?", chips: [{ text: "Ja, Urlaub eintragen", frage: `Trag für ${x.name} Urlaub ein vom ${anzeigeTag(T.iso)} bis ${anzeigeTag(T.iso)}` }] } : { frage: "Soll die Verwaltung den Urlaub prüfen und eintragen?", chips: [{ text: "Ja, an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub von ${x.name} am ${anzeigeTag(T.iso)} prüfen und eintragen, bis ${anzeigeTag(T.iso > heute ? berlinTagPlus(heute, 1) : heute)}` }] }), gesten, tag: T.iso }) };
 }
 
 function defekt(q, { welt, kontext, jetzt }) {
@@ -223,7 +237,9 @@ function verfuegbar(q, { welt, jetzt }) {
 const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) => ({ schichten: schichtenAm(z.welt, p, iso), weg: abwesendHeute(z.welt, p, iso) }), zumPlan: (weekTag) => nurSichtbar([zuPlan(weekTag)], z.kontext), kennt: (wer, welt) => { const p = personenImSatz(wer, maVon(welt)); return p.personen.length + p.mehrdeutig.length > 0; },
   anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
+  if (istLohnOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  if (z.kontext && z.kontext.drole && teamSatz(q) && orteIm(z.welt).some((o) => klein(q).includes(klein(o)))) return null;   // S2 24.12 : « Schick dem Team in Hanau die Adresse » : le geste lit l'équipe et l'adresse dans le plan (avant : le texte envoyé était « … die Adresse. »)
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));
 }

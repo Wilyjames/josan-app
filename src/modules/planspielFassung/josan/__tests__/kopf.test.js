@@ -16,7 +16,7 @@ const CHEFIN = { drole: 'chefin', person: { name: 'Probe Eins' } }, alt = () => 
 beforeEach(() => { AN.eins = AN.fassung = true; fallLegen(null); zielErledigt() })
 
 describe('la porte', () => {
-  it('clé éteinte, ville fermée, ou profil sans la ville : null, le Josan d’hier', () => {
+  it('clé éteinte, ville fermée, ou profil sans la ville : null, le Wily d’hier', () => {
     expect(zwillingFragt('Was brennt heute?', CHEFIN).q).toEqual({ art: 'brennt' }); expect(zwillingFragt('Guten Tag', CHEFIN)).toBe(null)
     for (const d of ['mitarbeiter', null]) expect([d, zwillingFragt('Was brennt heute?', { drole: d })]).toEqual([d, null]);
     for (const d of ['einsatzleiter', 'fuhrpark']) { expect([d, zwillingFragt('Was brennt heute?', { drole: d })]).toEqual([d, { q: { art: 'liegt' }, fall: null }]); expect([d, zwillingFragt('Wer kann einspringen?', { drole: d })]).toEqual([d, null]) } expect(zwillingFragt('Was brennt heute?', null)).toBe(null)
@@ -86,7 +86,7 @@ describe('le moteur', () => {
     const da = [], W = werkNeu({ ruheMs: 30, arbeiter: (u) => { const w = arbeiter(u); da.push(w); return w } }), b = stadt(), [x, y] = await Promise.all([W.frage(b, { art: 'woche' }), W.frage(b, { art: 'woche' })]); expect([x.gelesen, y.gelesen, da.length]).toEqual([true, true, 1]); await new Promise((r) => setTimeout(r, 80)); expect(da[0].zu).toBe(true)
   }, 15000)
 })
-describe('la poste entre la ville et Josan', () => {
+describe('la poste entre la ville et Wily', () => {
   it('un cas : deux textes courts, rien d’autre ; dit une fois, gardé dix minutes', () => {
     expect(fallAus({ fall: { id: 'a-1', titel: ' T ', geld: 5 } })).toEqual({ id: 'a-1', titel: 'T' }); for (const f of [null, 'a', { id: '<b>' }, { id: 7 }, { id: 'x'.repeat(200) }]) expect(fallAus({ fall: f })).toBe(null)
     fallLegen({ id: 'a' }, 0); expect(fallZeigen(1)).toEqual({ id: 'a' }); expect(fallZeigen(2)).toBe(null); expect(fallNehmen(3)).toEqual({ id: 'a' }); expect(fallNehmen(FALL_FRIST_MS + 1)).toBe(null)

@@ -68,3 +68,30 @@ describe("Smart bei Josan : Rechte und Ehrlichkeit", () => {
     expect(id(frag("einsatzleiter", "Was ist der Treffpunkt in Bahnhof Muster?"))).not.toBe("sm-f9");
   });
 });
+
+describe("Vier Antworten aus der Runde in der Produktion (COORD2, 24.12.)", () => {
+  it("Wer ist heute krank? : die Krankmeldung, wie die Seite sie zeigt ; « abwesend » ohne Art bleibt ohne Art", () => {
+    const w = welt(); w.antraege = [...w.antraege, { id: "k1", typ: "krank", name: "Beispiel Ben", maId: "m2", von: "2026-12-16", bis: "2026-12-17", status: "genehmigt", grund: "GEHEIMER-GRUND" }, { id: "k2", typ: "abwesend", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "genehmigt" }];
+    const a = text(frag("einsatzleiter", "Wer ist heute krank?", w));
+    expect(a).toContain("1 Person ist krank gemeldet."); expect(a).toContain("Beispiel Ben: 16.12.2026 bis 17.12.2026"); expect(a).toContain("Bei 1 weiteren Person steht nur „abwesend“, ohne Art."); expect(a).not.toMatch(/GEHEIM/);
+    const w2 = welt(); w2.antraege = [...w2.antraege, { id: "k2", typ: "abwesend", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "genehmigt" }];
+    expect(text(frag("einsatzleiter", "Wer ist heute krank?", w2))).toContain("Keine Krankmeldung, die dein Profil mit der Art sieht.");
+  });
+  it("Können wir nächste Woche noch einen Auftrag annehmen? : frei je Funktion", () => {
+    const e = frag("chefin", "Können wir nächste Woche noch einen Auftrag annehmen?"); expect(id(e)).toBe("plan-f29");
+    expect(text(e)).toMatch(/an jedem Tag mindestens \d+ frei/); expect(text(e)).toContain("Wer mehrere Funktionen hat, zählt bei jeder mit.");
+  });
+  it("Wer kann morgen einspringen? : die offenen Posten des Tages, je Posten wer mit der Funktion frei ist", () => {
+    const e = frag("einsatzleiter", "Für welche Posten kann am 17.12.2026 jemand einspringen"); expect(id(e)).toBe("plan-f32");
+    expect(text(e)).toContain("Donnerstag, 17.12.2026: 1 Posten ist ohne Person."); expect(text(e)).toMatch(/Bahnhof Muster, 06:00-14:00, 1 × .*(frei mit dieser Funktion|niemand mit dieser Funktion ist frei)/);
+    const f = frag("einsatzleiter", "Für welche Posten kann heute jemand einspringen"); expect(id(f)).toBe("plan-f32"); expect(text(f)).toContain("Kein Posten ist ohne Person.");
+  });
+});
+
+describe("Sperrpausen : wirklich gelesen, nicht nur ein anderer Satz (N1)", () => {
+  it("steht eine in den Angaben am Tag, wird sie genannt ; sonst : keine eingetragen, mit der Zahl der gelesenen Tage", () => {
+    expect(text(frag("projektmanager", "Welche Sperrpausen haben wir?"))).toMatch(/Bei keiner Baustelle ist eine Sperrpause eingetragen\.\n.*\d+ Tage von Baustellen gelesen/);
+    const w = welt(); for (const k of w.data.weeks) for (const b of k.blocks) (b.days || []).forEach((d, i) => { if (d && (b.titles || [])[i] === "Bahnhof Muster") d.z = { ...(d.z || {}), hinweise: [{ text: "Sperrpause 01:10 bis 03:40, Gleis 2" }] }; });
+    const a = text(frag("projektmanager", "Welche Sperrpausen haben wir diese Woche?", w)); expect(a).toContain("steht eine Sperrpause in den Angaben"); expect(a).toContain("(Hinweis): Sperrpause 01:10 bis 03:40, Gleis 2");
+  });
+});

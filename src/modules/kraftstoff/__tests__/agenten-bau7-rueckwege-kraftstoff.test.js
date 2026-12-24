@@ -132,12 +132,12 @@ describe("PORTE — un Tankbeleg contrôlé se remet en question", () => {
     await expect(kraftstoffRepository.pruefungWiederOeffnen({ belegId, grund: "  ", ...KF }))
       .rejects.toThrow(/Grund ist Pflicht/);
 
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(kraftstoffRepository.pruefungWiederOeffnen({ belegId, grund: MOTIF, ...KF }),
       "un mois arrêté ne se corrige pas dans le dos de la clôture")
       .rejects.toThrow(new RegExp(MONAT));
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Tankbeleg",
-      akteur: "Frau Josan", rolle: "master" });
+      akteur: "Frau Wily", rolle: "master" });
 
     await kraftstoffRepository.pruefungWiederOeffnen({ belegId, grund: MOTIF, ...KF });
     await expect(kraftstoffRepository.pruefungWiederOeffnen({ belegId, grund: MOTIF, ...KF }))
@@ -300,11 +300,11 @@ describe("PORTE — une Rückzahlung soldée par erreur redevient une créance",
     await expect(kraftstoffRepository.rueckzahlungWiederOeffnen({ id, grund: "  ", ...KF }))
       .rejects.toThrow(/Grund ist Pflicht/);
 
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(kraftstoffRepository.rueckzahlungWiederOeffnen({ id, grund: "x", ...KF }))
       .rejects.toThrow(new RegExp(MONAT));
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur",
-      akteur: "Frau Josan", rolle: "master" });
+      akteur: "Frau Wily", rolle: "master" });
 
     await kraftstoffRepository.rueckzahlungWiederOeffnen({ id, grund: "ok", ...KF });
     await expect(kraftstoffRepository.rueckzahlungWiederOeffnen({ id, grund: "ok", ...KF }))

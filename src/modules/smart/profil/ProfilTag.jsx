@@ -35,7 +35,7 @@ function Zeile({ z, erste, onGehZu, josan = null }) {
   return (
     <li data-anker="profil.tag.zeile" data-zeile={z.id} data-art={z.art}>
       {geh ? <button type="button" className={cls} onClick={geh}>{inhalt}</button> : <div className={cls}>{inhalt}</div>}
-      {josan ? <button type="button" className="pt-josan" data-anker="profil.tag.josan" aria-label={`Josan: ${tt(josan.wort)}, ${tt(z.wort)}`} onClick={josan.tun}>Josan: {tt(josan.wort)}</button> : null}
+      {josan ? <button type="button" className="pt-josan" data-anker="profil.tag.josan" aria-label={`Wily: ${tt(josan.wort)}, ${tt(z.wort)}`} onClick={josan.tun}>Wily: {tt(josan.wort)}</button> : null}
     </li>);
 }
 
@@ -64,7 +64,7 @@ export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben
           {e.aufgaben === null && e.auftraege === null ? <p className="pt-leise">{tt("nicht gelesen")}</p>
             : getan.length ? <ul>{getan.slice(0, 5).map((s, i) => <li key={i} className="pt-leise">{s}</li>)}{getan.length > 5 ? <li className="pt-leise">+{getan.length - 5} {tt("weitere")}</li> : null}</ul>
               : <p className="pt-leise">{tt("Heute ist noch nichts als erledigt eingetragen.")}</p>}
-          {e.wartenAufJa ? <p className="pt-leise">{tt("Aufträge an Josan, die auf dein Ja warten")}: <b>{e.wartenAufJa}</b></p> : null}
+          {e.wartenAufJa ? <p className="pt-leise">{tt("Aufträge an Wily, die auf dein Ja warten")}: <b>{e.wartenAufJa}</b></p> : null}
         </div>) : null}
       {abend && (offen.length || z0) ? <h4>{tt("Für morgen noch offen")}</h4> : null}
       {z0 || offen.length || stand.length ? <ul>
@@ -79,7 +79,7 @@ export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben
         <ul>{gut.map((z) => <li key={z.id} className="pt-leise">{z.satz ? tt(z.satz) : `${tt(z.wort)}: ${z.fremd ? `0 ${tt("bei dir")}, ${z.fremd} ${tt("bei anderen")}` : 0}`}</li>)}</ul>
       </details> : null}
       {onAuftrag && t.auftraege.length ? <div data-anker="profil.tag.auftraege">
-        <h4>{tt("Josan übernimmt für dich")}</h4>
+        <h4>{tt("Wily übernimmt für dich")}</h4>
         <div className="pt-knoepfe">{t.auftraege.map((a) => <button key={a.id} type="button" data-auftrag={a.id} onClick={() => onAuftrag({ satz: a.satz, ergaenzen: true })}>{tt(a.satz)}</button>)}</div>
       </div> : null}
     </section>

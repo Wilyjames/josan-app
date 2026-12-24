@@ -16,7 +16,7 @@ export function bisherAn() { try { return schalterAn(BISHER_SCHALTER) === true &
 export const ORTE = Object.freeze({
   stadt: {}, steuerpult: { titel: "Steuerpult des Zwillings" }, motor: { titel: "Motor einstellen" }, verdikte: { titel: "Verdikte dieser Woche" },
   pruefungen: { titel: "Rundgang der Prüfungen" }, pilot: { titel: "Pilot der V2" }, quartiere: { knopf: "Quartiere" }, liste: { geste: "planspiel-liste-liste" },
-  kennzahlen: { ort: "g7" }, abwaegen: { ort: "zw.tuerme" }, ergebnis: { ort: "org.gedaechtnis", dann: "Ergebnis und Nutzen ansehen" }, tausch: { ort: "ort.kanal" }, josan: { ort: "org.stimme", dann: "Josan-Assistent fragen" }, vergleich: { ort: "org.sim", dann: "Und wenn? ausprobieren" },
+  kennzahlen: { ort: "g7" }, abwaegen: { ort: "zw.tuerme" }, ergebnis: { ort: "org.gedaechtnis", dann: "Ergebnis und Nutzen ansehen" }, tausch: { ort: "ort.kanal" }, josan: { ort: "org.stimme", dann: "Wily fragen" }, vergleich: { ort: "org.sim", dann: "Und wenn? ausprobieren" },
 });
 const KNOPF = '[data-geste="planspiel-fassung-bisher"]', TOR = ".ps1215-tor";
 const kurz = (e) => (e.textContent || "").replace(/\s+/g, " ").trim(), sichtbar = (e) => e.getClientRects().length > 0;

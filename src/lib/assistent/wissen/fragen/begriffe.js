@@ -139,7 +139,7 @@ export const BEGRIFFE = Object.freeze({
   vergleiche: "vergleich compar karsilastir porownaj",
   stundenkunde: "bekommen geleistet erhalten recu livre received delivered =aldi verildi otrzymal primit",
   verhindert: "verhindert vermieden empeche evite prevent avoided onledi engelledi zapobieg uniknal prevenit evitat impiedicat uniknieto =evitat =gebracht",
-  josan: "=josan josans",
+  josan: "=josan josans =wily =wilys =willy =wyli =vily",
   // --- Projekte
   annehmen: "annehmen =nehmen accepter accept =take_on kabul przyjac accepta =schaffen =stemmen",
   fueruns: "=uns =dafur nous =us =bize =bizde =nam =ne",

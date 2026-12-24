@@ -40,7 +40,7 @@ const P = { id: ID, art: "uebernahme", kennzeichen: "XX-TE 1", maName: "Testfahr
   formular: { version: "josan-uep-2026-11", bestaetigt: { fuehrerschein: true, sauberkeit: true, haftung: true }, bestaetigtUm: "2026-11-18T10:00:00.000Z" } };
 const kante = (a) => (a.align === "center" ? [a.x - a.w / 2, a.x + a.w / 2] : a.align === "right" ? [a.x - a.w, a.x] : [a.x, a.x + a.w]);
 
-describe("① pied du PDF Josan : les deux textes ne se chevauchent pas", () => {
+describe("① pied du PDF Wily : les deux textes ne se chevauchent pas", () => {
   for (const id of [ID, `${ID}-${ID.slice(0, 8)}`]) {
     it(`id de ${id.length} signes`, async () => {
       AUFRUFE.length = 0;
@@ -116,22 +116,22 @@ async function pdfNachKlick(an, breite) {
   return { roh, masse, fehler, name: dl.suggestedFilename() };
 }
 
-describe("② ProtokollAnsicht lit la clé Josan avant josanPdfLaden ; ③ 390/1280 sans débordement", () => {
+describe("② ProtokollAnsicht lit la clé Wily avant josanPdfLaden ; ③ 390/1280 sans débordement", () => {
   for (const breite of [390, 1280]) {
     it(`AUS, ${breite} px : la pièce porte formular, et pourtant l'ancien PDF (l'écran d'aujourd'hui)`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       const r = await pdfNachKlick(false, breite);
       expect(r.fehler).toEqual([]);
       expect(r.roh.startsWith("%PDF")).toBe(true);
-      expect(r.roh.includes("Fahrzeugverwaltung"), "AUS : pas le pied Josan").toBe(false);
+      expect(r.roh.includes("Fahrzeugverwaltung"), "AUS : pas le pied Wily").toBe(false);
       expect(r.masse.doc[0]).toBeLessThanOrEqual(r.masse.doc[1]);
       for (const [sw, cw] of r.masse.modal) expect(sw).toBeLessThanOrEqual(cw);
     }, 60000);
-    it(`AN, ${breite} px : le PDF Josan`, async (ctx) => {
+    it(`AN, ${breite} px : le PDF Wily`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       const r = await pdfNachKlick(true, breite);
       expect(r.fehler).toEqual([]);
-      expect(r.roh.includes("Fahrzeugverwaltung"), "AN : le pied Josan").toBe(true);
+      expect(r.roh.includes("Fahrzeugverwaltung"), "AN : le pied Wily").toBe(true);
       expect(r.masse.doc[0]).toBeLessThanOrEqual(r.masse.doc[1]);
       for (const [sw, cw] of r.masse.modal) expect(sw).toBeLessThanOrEqual(cw);
     }, 60000);

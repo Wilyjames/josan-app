@@ -12,7 +12,7 @@ import { NICHT_GELESEN } from "./daten.js";
 export const SCHLUESSEL = Object.freeze({ katalog: "zwilling:katalog_verteilung_1213", rueckbau: "zwilling:alt_rueckbau_1213", eine: "zwilling:eine_verteilung_1213" });
 const LISTE = Object.freeze([
   { id: "kompass", label: "Kompass", was: "Die Liste der Entscheidungen jedes Profils." },
-  { id: "band", label: "Josan denkt mit", was: "Die Bande oben auf jedem Fenster." },
+  { id: "band", label: "Wily denkt mit", was: "Die Bande oben auf jedem Fenster." },
   { id: "schritte", label: "Meine Schritte", was: "Die Schritte der Abläufe im Tagesbericht." },
   { id: "motor", label: "Motor der Abläufe", was: "Bringt jeden Schritt zum Träger der Funktion." },
 ]);

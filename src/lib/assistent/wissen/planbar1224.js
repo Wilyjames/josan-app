@@ -19,7 +19,7 @@ export const planbarFrageAn = () => { try { return schalterAn(PLANBAR_FRAGE_SCHA
 
 const klar = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/['’]/g, " ").replace(/\s+/g, " ").trim();
 /** Un mot de question en tête, dans les six langues. « quand », « when », « kiedy » disent aussi « dès que » (« Quand le LN est là, dis-le-moi ») : seulement avec un point d'interrogation. */
-const FRAGEWORT = /^(?:(?:hallo|hey|hi|josan|sag mal|und|also|bitte)[ ,!]+)*(?:warum|wieso|weshalb|wer|wen|wem|wessen|wann(?! immer)|wie ?viele?|wie lange|wie oft|pourquoi|combien|why|who|whose|how many|how much|how long|neden|nicin|kac|dlaczego|czemu|kto|ile|de ce|cine|cati|cate)\b/;
+const FRAGEWORT = /^(?:(?:hallo|hey|hi|josan|w[iy]l+(?:[iy]e?|ey)|sag mal|und|also|bitte)[ ,!]+)*(?:warum|wieso|weshalb|wer|wen|wem|wessen|wann(?! immer)|wie ?viele?|wie lange|wie oft|pourquoi|combien|why|who|whose|how many|how much|how long|neden|nicin|kac|dlaczego|czemu|kto|ile|de ce|cine|cati|cate)\b/;
 const NUR_MIT_ZEICHEN = /^(?:quand|qui|when|kiedy|cand|kim|ne zaman)\b.*\?\s*$/;
 /** Cette phrase est une question : elle ne prépare jamais un ordre. */
 export const istFrageSatz = (text) => { const t = klar(text); return FRAGEWORT.test(t) || NUR_MIT_ZEICHEN.test(t); };

@@ -31,7 +31,7 @@ function postenNetto(w, o) {
 }
 
 /** Les sources du lecteur, depuis le Leitstand déjà lu (pur sauf weekEinsaetze, la fonction du Wochenplan de l'app). */
-export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = weekEinsaetze, offen = offenePosten, echt = werteEchtAn } = {}) {
+export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = weekEinsaetze, offen = (w) => offenePosten(w, { ohneFunktion: true }), echt = werteEchtAn } = {}) {   // 24.12 : une Schicht sans personne et sans fonction est un poste ouvert (fonction vide, heures de la Schicht)
   if (!obj(daten) || !Array.isArray(daten.weeks)) return null;
   const r = kette(daten, heute);
   if (!r) return null;

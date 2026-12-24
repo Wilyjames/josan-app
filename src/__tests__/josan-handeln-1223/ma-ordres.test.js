@@ -41,7 +41,7 @@ describe("les ordres du Mitarbeiter", () => {
   it("confirmer : la prochaine, un jour, la semaine ; jamais celle d'un autre ; et le retour", async () => {
     const b = await karte("Bestätige meine Schicht."); expect(b.blockiert).toBe(false); expect(b.auftrag.schritte.map((s) => s.args.sid)).toEqual(["do"]); expect(b.pruefungen.map((p) => p.text).join()).toContain("wartet noch 1 Schicht");
     expect((await karte("Bestätige meine Woche")).auftrag.schritte.map((s) => s.args.sid)).toEqual(["do", "fr"]); expect((await karte("Bestätige meine Schicht am Freitag")).auftrag.schritte.map((s) => s.args.sid)).toEqual(["fr"]);
-    const l = await ja(b); expect(l.ok).toBe(true); expect(S.bst).toEqual([["do", "bestaetigt", null]]); expect(K.setConf).toHaveBeenCalled(); expect((await zurueck(l)).ok).toBe(true); expect(S.bst[1]).toEqual(["do", "pendeln", "Über Josan zurückgenommen"]);
+    const l = await ja(b); expect(l.ok).toBe(true); expect(S.bst).toEqual([["do", "bestaetigt", null]]); expect(K.setConf).toHaveBeenCalled(); expect((await zurueck(l)).ok).toBe(true); expect(S.bst[1]).toEqual(["do", "pendeln", "Über Wily zurückgenommen"]);
     expect((await karte("Bestätige meine Schicht", { l: lesen({ do: "bestaetigt", fr: "bestaetigt" }) })).pruefungen.at(-1).text).toBe("Alles ist schon bestätigt."); expect((await karte("Bestätige meine Schicht", { w: welt({ frei: () => false }) })).pruefungen.at(-1).text).toContain("noch nicht an dich gesendet");
     expect((await karte("Bestätige meine Schicht", { l: { ...lesen(), maBestaetigung: async () => null } })).blockiert).toBe(true);
   });
@@ -60,7 +60,7 @@ describe("les ordres du Mitarbeiter", () => {
   });
   it("matériel et écart : la carte, la porte, le retour", async () => {
     expect((await karte("Melde Material als nicht erhalten.")).pruefungen.at(-1).text).toContain("Welches Material"); const b = await karte("Melde Material als nicht erhalten: Signalhorn"); const l = await ja(b); expect(l.ok).toBe(true); expect(K.material.nichtErhaltenMelden.mock.calls[0][0]).toMatchObject({ artikelId: "a1", person: "Max Muster", baustelle: "Hanau" });
-    expect((await zurueck(l)).ok).toBe(true); expect(K.material.nichtErhaltenZuruecknehmen).toHaveBeenCalledWith("ne1", "Über Josan zurückgenommen", "Max Muster", { rolle: "mitarbeiter" });
+    expect((await zurueck(l)).ok).toBe(true); expect(K.material.nichtErhaltenZuruecknehmen).toHaveBeenCalledWith("ne1", "Über Wily zurückgenommen", "Max Muster", { rolle: "mitarbeiter" });
     expect((await karte("Melde eine Abweichung.")).pruefungen.at(-1).text).toContain("Was ist passiert"); const a = await ja(await karte("Melde eine Abweichung in Hanau: Die Absperrung fehlt. Zug kam sehr nah.")); expect(a.ok).toBe(true); expect(S.nk[0]).toMatchObject({ herkunft: "meldung", titel: "Die Absperrung fehlt", drole: "mitarbeiter", von: "Max Muster" });
     expect((await zurueck(a)).ok).toBe(true); expect(S.nk[1]).toMatchObject({ titel: "Die Absperrung fehlt" }); expect(S.nk[1].beschreibung).toContain("nimmt ihre Meldung zurück");
   });

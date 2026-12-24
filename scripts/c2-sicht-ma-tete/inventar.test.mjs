@@ -8,9 +8,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
-import { erreichbar, estPaie, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
+import { erreichbar, estPaie, HINTER_TUER, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
 
-vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223"].includes(k) }));
+vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223", "planung:bester_plan_vor_senden_1224", "zwilling:stadt_sprechen_1224", "zwilling:nacht_probe_1224"].includes(k) }));
+const { ersatzplanGezeigt } = vi.hoisted(() => ({ ersatzplanGezeigt: vi.fn() }));
+vi.mock("../../src/modules/zwillingNacht/sofortZeigen.jsx", () => ({ sofortZeigen: ersatzplanGezeigt }));
+const { markenTorGeladen } = vi.hoisted(() => ({ markenTorGeladen: vi.fn(async () => false) }));
+vi.mock("../../src/modules/v2/anschluss/SignalMarken.jsx", () => ({ torLaden: markenTorGeladen }));
 vi.mock("../../src/modules/planspiel1215/host/schalter.js", async (o) => ({ ...(await o()), fassungAn: () => true }));
 
 const WURZEL = process.cwd();
@@ -35,7 +39,10 @@ export const MA_APP = Object.freeze([
 // 23.12 (soir) : la même porte sert aussi la liste d'Ersatz (7f3f3c9b313, 398300ef667 : handelnErsatz.js, antwort.js trois fois) et la liste
 // « Was brennt? » montrée tout de suite (fe19296cc4b : liegt.js deux fois). Tous sont dans zwillingAntwort, que Josan n'appelle qu'après un oui de zwillingFragt.
 export const NUR_BUERO = Object.freeze({
-  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1]],
+  ...HINTER_TUER,
+  // le second chargement du même fichier : marken.js, l'état des marques en mémoire (aucun écran), derrière la même porte
+  "src/modules/signale1216/anbindung.js": [...HINTER_TUER["src/modules/signale1216/anbindung.js"], ['import("../v2/anschluss/marken.js")', 1]],
+  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 4], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 4], ["import('../stadtSprechen/antwort.js')", 1], ["import('../../assistent/handelnErsatz.js')", 1], ["import('../../einsatzsteuerung/besterPlan/josan.js')", 2]],   // 24.12 (fe5bede39d8) : « beste Plan » (question et geste « Übernehmen »), à qui écrit au plan seulement
   // 24.12 (15ee740e5e7, S5) : « Josan macht es » lit les Stammdaten et les Anfragen seulement pour qui tatVon() rend un geste ; Mitarbeiter : toujours null, prouvé plus bas
   "src/modules/smart/josanTat.js": [['import("../planspiel1215/host/innen.js")', 1], ['import("../anforderungen/anforderungen.js")', 1]],
   // 24.12 (5a57d9559c5, planspiel:vorbereiten_1224, AUS) : prépare la ville au repos ; un compte qui n'est pas dans PLANSPIEL_PROFILE s'arrête après schalter.js, prouvé plus bas
@@ -86,14 +93,28 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
       expect((ohneBuero(f, t).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").match(/\bimport\(/g) || []).length).toBe(0);
     }
     const { zwillingFragt, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
-    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?"];
+    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?", "Was ist der beste Plan für diese Woche?", "Zeig mir, was morgen gefährlich ist."];
     expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual(fragen.map(() => true));   // contre-épreuve : la porte s'ouvre au bureau
     for (const drole of ["mitarbeiter", "", null, undefined]) {
       expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual(fragen.map(() => null));
       expect(zwillingFragt("Welche Rechnungen sind überfällig?", { drole })).toBe(null);   // 24.12 : le troisième chargement (« thema ») passe par la même porte du bureau
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
+      expect(zwillingOeffnen({ ziel: { uebernehmen: {} } }, { drole }).ok).toBe(false);   // le geste « Übernehmen » du meilleur plan : même porte
       expect(zwillingWaermen({ drole })).toBe(undefined);
     }
+    // « Ersatzplan » (sofortTor.js) : la porte de rôle est avant le chargement ; contre-épreuve : la cheffe le reçoit
+    const { ausfallSofort, fahrzeugSofort } = await import("../../src/modules/zwillingNacht/sofortTor.js"), { akteurLeserSetzen } = await import("../../src/lib/akteurKarte.js");
+    const { setRechteZeilen } = await import("../../src/lib/rechteSpeicher.js");
+    setRechteZeilen([{ rolle: "geschaeftsfuehrung", permission: "ansicht.plan" }]);   // la table des droits, lue : le Mitarbeiter n'y a pas le Wochenplan
+    for (const drole of ["mitarbeiter", "", null]) { akteurLeserSetzen(() => ({ drole })); ausfallSofort({ maId: "p1" }); fahrzeugSofort("F1"); }
+    akteurLeserSetzen(() => ({ drole: "chefin" })); ausfallSofort({ maId: "p1" });
+    await vi.waitFor(() => expect(ersatzplanGezeigt).toHaveBeenCalled()); await new Promise((r) => setTimeout(r, 50));
+    expect(ersatzplanGezeigt.mock.calls).toEqual([[{ antrag: { maId: "p1" } }]]); akteurLeserSetzen(null); setRechteZeilen([]);
+    // « Schon getan » (anbindung.js) : les marques des signaux ne sont jamais chargées pour un Mitarbeiter ; contre-épreuve : la cheffe
+    const { signalMarkenBereit } = await import("../../src/modules/signale1216/anbindung.js");
+    for (const drole of ["mitarbeiter", "", null, undefined]) await signalMarkenBereit(drole);
+    expect(markenTorGeladen).not.toHaveBeenCalled();
+    await signalMarkenBereit("chefin"); expect(markenTorGeladen).toHaveBeenCalledTimes(1);
     const { tatVon } = await import("../../src/modules/smart/josanTat.js"), sache = { was: "Etwas fehlt", bei: "einsatzleiter" };
     expect(tatVon(sache, "chefin")).toMatchObject({ art: "relais" });   // contre-épreuve : au bureau, Josan a un geste
     for (const drole of ["mitarbeiter", "", null, undefined]) for (const e of [sache, { ...sache, bei: "" }, { ...sache, meins: false }]) expect(tatVon(e, drole)).toBe(null);

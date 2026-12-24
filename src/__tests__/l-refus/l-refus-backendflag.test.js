@@ -60,4 +60,12 @@ describe("L-REFUS · backendFlag.js:62 — lecture groupée (garde tenue)", () =
     await ruhe();
     expect(faux.anfragen).toEqual(["app_config"]);
   });
+  it("Z1 24.12 : le paquet d'ouverture attend la lecture sans la prendre ; la planung la reprend, une seule requête", async () => {
+    faux.session = { user: { id: "u-1" } };
+    const F = await frisch();
+    await Promise.all([F.appConfigAbwarten(), F.appConfigAbwarten()]);
+    expect(Array.isArray(await F.appConfigZeilen())).toBe(true); expect(await F.appConfigZeilen()).toBe(undefined);
+    await F.appConfigAbwarten(); await ruhe();
+    expect(faux.anfragen).toEqual(["app_config"]);
+  });
 });

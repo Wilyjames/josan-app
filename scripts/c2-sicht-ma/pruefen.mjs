@@ -43,6 +43,15 @@ export const MA_WURZELN = Object.freeze([
 // quand le compte n'a pas de profil du bureau (banc vorbereiten.test.js, « ein Mitarbeiter ») ; ses imports, tous à la demande, ne sont donc jamais ceux d'un Mitarbeiter.
 const NIE_DURCH = /(^|\/)(legacy\/App\.jsx|planspielFassung\/vorbereiten\/anstoss\.js)$/;
 
+// Un chargement à la demande derrière une porte de rôle DANS LE MÊME FICHIER : nommé mot pour mot (ce fichier-là, ce texte-là ; un autre
+// importeur de la même cible reste atteint). Le banc c2-sicht-ma-tete compte chacun et prouve qu'un Mitarbeiter n'y passe pas.
+export const HINTER_TUER = Object.freeze({
+  // 24.12 (T3) : « Ersatzplan » après une absence ou une panne ; sofortTor.js ne charge la feuille qu'avec le droit sur le Wochenplan
+  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 1]],
+  // 24.12 (JUMEAU-2) : « Schon getan » lit les marques des signaux (droit « plan ») ; jamais pour le profil mitarbeiter
+  "src/modules/signale1216/anbindung.js": [['import("../v2/anschluss/SignalMarken.jsx")', 1]],
+});
+
 // ── Motifs relevés ───────────────────────────────────────────────────────────────────────────────────────────────
 export const GARDEN = Object.freeze({
   profilListe: /\bPROFILE\s*=\s*Object\.freeze\(\[|BUERO_PROFILE|\bBUERO\b\s*=/,
@@ -85,6 +94,21 @@ export function lecteurGit(ref) {
   const cache = new Map();
   let alle = null;
   return {
+    // Tout un étage de la fermeture en UN seul « git cat-file --batch » (un « git show » par fichier : plus de 1 600 processus).
+    // Un fichier de paie n'est jamais demandé à git.
+    vorladen(rels) {
+      const neu = rels.filter((r) => !estPaie(r) && !cache.has(r));
+      if (!neu.length) return;
+      const aus = execFileSync("git", ["cat-file", "--batch"], { cwd: RACINE, input: neu.map((r) => `${ref}:${r}\n`).join(""), maxBuffer: 1 << 28, stdio: ["pipe", "pipe", "ignore"] });
+      let i = 0;
+      for (const r of neu) {
+        const nl = aus.indexOf(10, i), kopf = aus.toString("utf8", i, nl), m = /^[0-9a-f]+ blob (\d+)$/.exec(kopf);
+        i = nl + 1;
+        if (!m) { cache.set(r, null); continue; }   // « <nom> missing »
+        cache.set(r, aus.toString("utf8", i, i + Number(m[1])));
+        i += Number(m[1]) + 1;
+      }
+    },
     existe(rel) { if (!alle) alle = new Set(git("ls-tree", "-r", "--name-only", ref, "src").split("\n").filter(Boolean)); return alle.has(rel); },
     lire(rel) {
       if (estPaie(rel)) throw new Error(`paie : ${rel} n'est jamais lu`);
@@ -117,10 +141,14 @@ export function erreichbar(wurzeln, leser) {
   const parent = new Map();
   const file = [];
   for (const w of wurzeln) if (leser.existe(w)) { parent.set(w, null); file.push(w); }
+  const gelesenWird = (f) => !(estPaie(f) || NIE_DURCH.test(f) || !/\.(m?jsx?)$/.test(f));
+  let etage = 0;
   while (file.length) {
+    if (!etage) { etage = file.length; leser.vorladen?.(file.filter(gelesenWird)); }
+    etage--;
     const f = file.shift();
-    if (estPaie(f) || NIE_DURCH.test(f) || !/\.(m?jsx?)$/.test(f)) continue;
-    const t = leser.lire(f);
+    if (!gelesenWird(f)) continue;
+    const t = (HINTER_TUER[f] || []).reduce((x, [i]) => x.replaceAll(i, "null"), leser.lire(f) || "");
     for (const s of importsDe(t)) {
       const z = aufloesen(f, s, (x) => leser.existe(x));
       if (!z || parent.has(z) || NIE_DURCH.test(z)) continue;

@@ -9,7 +9,7 @@ async function lade(karte) {
 }
 const GLIED = ["beauftragt", "geplant", "bestätigt", "durchgeführt", "nachgewiesen", "freigegeben"].map((w) => `Wie viele Stunden sind diese Woche ${w}?`);
 const ANDERS = ["Wie viele Stunden hat Mustermann diese Woche geplant?", "Wie viele Stunden sind letzte Woche bestätigt?", "Meine Stunden: sind sie freigegeben?", "Welche Schichten sind nicht bestätigt?", "Wie viele Stunden sind morgen geplant?", "Wo sind Ist-Zeiten offen?"];
-describe("Josan, un maillon", () => {
+describe("Wily, un maillon", () => {
   it("AN : les six questions vont à la chaîne ; une personne, un autre temps, une liste : comme hier", async () => {
     const aus = await lade(K), vorher = ANDERS.map((t) => aus(t)), glAus = GLIED.map((t) => aus(t));
     const an = await lade({ ...K, "fix:ein_fenster_1222": "an" });
