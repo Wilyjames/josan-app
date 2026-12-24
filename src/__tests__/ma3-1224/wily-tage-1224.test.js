@@ -7,7 +7,7 @@ vi.mock("../../modules/bautagebuch/repository.js", () => ({ ausstehend: () => []
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => k === "doku:bautagebuch" }));
 vi.mock("../../lib/woche.js", async (o) => { const w = await o(); return { ...w, weekEinsaetze: (x) => (x && x.test ? x.test : w.weekEinsaetze(x)) }; });
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { bueroBefehl, bueroLesen, mitBueroTueren } from "../../modules/assistent/handelnBuero.js"; import { auftragAusfuehren } from "../../lib/assistent/auftragLauf.js";
+import { bueroBefehl, bueroLesen } from "../../modules/assistent/handelnBuero.js";
 import { maKurz } from "../../modules/assistent/voll1224/ma.js"; import * as ZB from "../../modules/zeitbefund/zeiterfassung.js";
 
 const E = (id, name, maId, funktion, pi) => ({ id, sid: `s-${id}`, tag: 2, pi, von: "07:00", bis: "15:00", uhrzeit: "07:00-15:00", name, maId, baustelle: "Hanau", block: 0, net: 450, funktion, status: "Bestätigt" });

@@ -150,10 +150,6 @@ const SELBST = [
   [/\b(?:psa|schutzausrüstung|unterweisung|kontrollbogen|checkliste|dokument)\b.*\b(?:unterschreib\S*|bekommen|erhalten|verstanden|bestätig\S*|vollständig|gelesen)\b|\bunterschreib\S*\b/iu, "Unterschrift", { tab: "profil" }, "Dein Profil öffnen", "Unterschreiben kannst nur du selbst. Alles Offene steht dort unter Meine Unterschriften."],
   [/\b(?:dokument|führerschein|nachweis|ausweis|zertifikat|schein)\b.*\b(?:hochladen|einreichen|abgeben|hinzufügen)\b|\blade?\b.*\b(?:dokument|führerschein|nachweis|ausweis|zertifikat|schein)\b.*\bhoch\b/iu, "Dokument", { tab: "profil" }, "Dein Profil öffnen", "Dort wählst du unter Nachweise die Datei und das Ablaufdatum."],
   [/\bpasswort\b.*\b(?:vergessen|zurücksetzen)\b|\b(?:passwort)\b.*\b(?:ändern|neu\S*|wechseln)\b|^(?:ändere?|wechsle)\s.*\bpasswort\b/iu, "Passwort", { tab: "profil" }, "Dein Profil öffnen", "Dein Passwort gibst nur du selbst ein."],
-  [/\b(?:app|sprache)\b.*\bauf\s+(?:türkisch|polnisch|rumänisch|englisch|französisch|deutsch)\b|\bsprache\b.*\b(?:ändern|umstellen|wechseln)\b/iu, "Sprache", { tab: "profil" }, "Dein Profil öffnen", "Dort wählst du deine Sprache. Mit mir kannst du immer in deiner Sprache reden."],
-  [/\bplan\b.*\bauf\s+(?:türkisch|polnisch|rumänisch|englisch|französisch|deutsch)\b/iu, "Plan in deiner Sprache", { tab: "profil" }, "Dein Profil öffnen", "Stell dort deine Sprache um. Danach steht auch dein Plan in dieser Sprache."],
-  [/\baushang\S*\b.*\b(?:gelesen|verstanden|unterschreib\S*)\b/iu, "Aushang", { tab: "team" }, "Team öffnen", "Dass du ihn gelesen hast, bestätigst nur du selbst, mit einem Tippen am Aushang."],
-  [/^(?:die|meine|diese)\s+aufgabe\b.*\b(?:erledigt|fertig|gemacht)\b/iu, "Aufgabe", { tab: "heute" }, "Heute öffnen", "Tippe dort bei der Aufgabe auf den Knopf, dann ist sie erledigt."],
   [/^(?:weck\S*)\b.*\b(?:mich|um|uhr)\b|^stell\S*\b.*\bwecker\b/iu, "Wecker", { tab: "plan" }, "Den Plan öffnen", "Den Wecker stellt dein Telefon, nicht ich. Im Plan lädst du mit „Wecker laden“ alle deine Schichten auf einmal."],
 ];
 const selbstTreffer = (s) => SELBST.find(([re]) => re.test(s)) || null;
