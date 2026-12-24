@@ -1,0 +1,19 @@
+// JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
+// Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
+import { satz, txt } from "../werkzeug.js";
+
+/** Schlüssel → [der Satz, was es stattdessen gibt]. */
+export const FUEHRT_NICHT = Object.freeze({
+  pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
+  bank: ["Bankverbindungen führt die App nicht.", "Sie stehen beim Steuerbüro oder bei der Bank."],
+  abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
+});
+export const FUEHRT = {
+  "koo-f7": {
+    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", braucht: [],
+    leser(x) {
+      const k = (/^(?:⇢koo-f7\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+      return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
+    },
+  },
+};

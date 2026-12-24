@@ -21,5 +21,7 @@ import { MITARBEITER } from "./mitarbeiter.js";
 import { REST } from "./rest.js";
 import { EINSATZ } from "./einsatz.js";
 import { MEHR } from "./mehr.js";
+import { MEHR_LOHN } from "./mehrLohn.js";
+import { FUEHRT } from "./fuehrtNicht.js";
 
-export const LESER = Object.freeze({ ...PLANUNG, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ, ...MEHR });
+export const LESER = Object.freeze({ ...PLANUNG, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ, ...MEHR, ...MEHR_LOHN, ...FUEHRT });
