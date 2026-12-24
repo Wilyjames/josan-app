@@ -1,15 +1,17 @@
-# MA-2 · état du 24.12., 12:50 (compte 5)
+# MA-2 · état du 24.12., 13:30 (compte 5)
 
 **Mission** : l'app du Mitarbeiter et le Lohn, chaque essai rouge. La tête de paie est celle de A6 ; je lui donne des sha.
 
 | Branche | sha | État |
 |---|---|---|
-| `c4/rueck-person-1224` | 15272256961 | **prêt**, dans la file : la réponse prise au téléphone vaut pour la bonne personne quand deux portent le même nom |
-| `c4/paie-nummer-1224` | 5a265dc20ab | pour A6 : contient sa tête 47a26844469, s'y ajoute sans conflit ; registres refaits |
+| `c4/rueck-person-1224` | 20667cca270 | **prêt**, dans la file : la réponse prise au téléphone vaut pour la bonne personne quand deux portent le même nom |
+| `c4/paie-nummer-1224` | e98bbc1895a | pour A6 : contient sa tête 47a26844469, s'y ajoute sans conflit ; registres refaits |
 
 **Fait depuis la reprise** : Klärung par personne (7 essais verts) ; « Kommt wieder », Verlauf et Firmenkosten par personne ; Vorschuss de deux homonymes au Verlauf ; un essai pour le Check-in, un pour les cartes du Prüfassistent (vrais clics dans Chromium) ; `band-handeln` à 82 ; registres du lot 1. Détail des défauts : `prets/PAIE-AUDIT-1224.md`, MA2-13 à MA2-18.
 **Essais** : lohn, antraege, statistik, planenSmart, m3-w, m8-nuit : 6 198 verts sur l'état d'avant la réunion avec 47a26844469 ; le seul rouge citait ma ligne, corrigé.
-**En cours** : `src/lib`, puis `src/__tests__`, sur 5a265dc20ab.
+**`src/lib` entier** : 1 121 fichiers, 16 rouges trouvés, tous réparés (495dee14972).
+**En cours** : `src/__tests__` sur e98bbc1895a, d'abord les 1 702 essais que l'écart avec h198 touche.
+**Trouvé, pas réparé** : « Plan senden » avec deux personnes du même nom envoie UN message, à une seule, avec le plan des deux ; l'autre ne reçoit rien et la semaine passe pour envoyée (`planSenden.js`, `planEmpfaenger`, clé `state:wa` par nom). Lu dans le code, pas joué.
 **Pièges nouveaux** : `git fetch --unshallow --filter=blob:none` complète l'histoire en quelques minutes au lieu de 10 Go ; pas plus de 185 fichiers et 3 ouvriers par paquet, sinon la mémoire manque ; en réunion avec A6, prendre SES registres, puis réancrer depuis SON sha.
 
 ---
