@@ -97,7 +97,7 @@ import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTa
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
 import { dokumentBaustellenAn } from "./vitesseServeurFix1222.js"; import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { folgeLnPlan, ganzeKette } from "./folgeLn.js"; import { lnFolgeLnAn } from "./lnL1Schalter.js"; import { lnAnnehmenNachZuordnungAn, dokFreigabeJeFassungAn } from "./lnL2Schalter.js";   // P75 · QCM D4 (30.10.2026), sous ln:folge_ln ; P76 (T41)
-import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
+import { ketteMitVordruck } from "./vorlaeufigerVordruck1224.js"; import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 import { istAbgeleiteteSid } from "../schichtId.js";   // AUD-D08-407 (04.11.2026)
@@ -670,8 +670,8 @@ const _ablageRoh = {
     const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
-    const kandidaten = liste
-      .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
+    const kandidaten = ketteMitVordruck(liste, vorlage,
+      (d) => (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
     const letzte0 = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null; const d4 = lnFolgeLnAn() && istLnwVorlage(vorlage) ? folgeLnPlan(kandidaten, { tabellen, sids, ohneGeste }) : { art: "normal" }; if (d4.art === "archiviert" || d4.art === "eingefroren") return c1Nach(d4.dokument, { art: "unveraendert", dokument: d4.dokument, [d4.art]: true }); if (d4.art === "folge") { tabellen = d4.tabellen; sids = d4.sids; } const letzte = d4.art === "folge" ? d4.basis : letzte0;   // P75 · QCM D4 (folgeLn.js, AN ln:folge_ln ; AUS : d4 = normal, la base d'hier) : signierte Fassung eingefroren, neue Tage in den Folge-LN, archivierte Kette ohne Geste nicht nachgeführt   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
@@ -691,7 +691,7 @@ const _ablageRoh = {
     // champ que `normDokument` complète ne doit pas passer pour un changement.
     zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); ({ felder, zuErgaenzen } = bueroKopfUebernehmen(letzte, { felder, tabellen, zuErgaenzen }));   /* 12.12 (ln:buero_kopf_1212, AUS = les mêmes objets) : la tête du LN Büro (numéro, corrections à la main) passe sur la fassung recomposée */ // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
-    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return c1Nach(letzte, { art: "unveraendert", dokument: letzte }); if (nurGeburt) return c1Nach(letzte, { art: "unveraendert", gehalten: true, dokument: letzte });   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
+    if (letzte.vorlage === vorlage && fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return c1Nach(letzte, { art: "unveraendert", dokument: letzte }); if (nurGeburt) return c1Nach(letzte, { art: "unveraendert", gehalten: true, dokument: letzte });   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
     const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() && !(lnAuditFixAn() && String(letzte.lnProjekt || "").trim()),   /* M3 AUDIT C17 (clé ln:audit_fix_1208) : AN, un LN Büro (lnProjekt) ne reprend pas la Freigabe de vN — elle porte le PDF de vN (nachher.dateiId), que ln_mail_lns enverrait pour vN+1 */
       nurBeiAenderung: { akte: nummer, zeitraum } });   // DOK-SCHLANK B : la seconde serrure (objekt.js#neueVersion) — le contenu doit AVOIR changé
     // La seconde serrure dit la MÊME chose que la première, et de la même
@@ -705,7 +705,7 @@ const _ablageRoh = {
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
-    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
+    const neu = { ...r.dokument, ...(letzte.vorlage !== vorlage ? { vorlage, vorlageVersion, ...(String(c1Args.lnProjekt || "").trim() ? { lnProjekt: String(c1Args.lnProjekt).trim() } : {}) } : {}), akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
       ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}), ...(dokumentBaustellenAn() && kaesten.size ? { baustellen: [...kaesten].sort() } : {}) };   /* C2-ROUGES p15 (fix:dokument_baustellen_1222) : la version neuve porte les Kästen de la grappe d'aujourd'hui */ const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) { neu.lnNummer = c1Neu.lnNummer; bueroKopfAmDokument(neu); }   /* 12.12 (ln:buero_kopf_1212) */   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
@@ -2435,12 +2435,12 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
   const nr = String(anr || "").trim().toLowerCase();
   const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
     .map((k) => String(k || "").trim()).filter(Boolean));
-  const letzte = liste
-    .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407
+  const letzte = ketteMitVordruck(liste, vorlage,
+    (d) => (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407
       && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum))
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
-  if (!letzte) return null;
+  if (!letzte || letzte.vorlage !== vorlage) return null;
   zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); ({ felder, zuErgaenzen } = bueroKopfUebernehmen(letzte, { felder, tabellen, zuErgaenzen }));   /* 12.12 (ln:buero_kopf_1212, AUS = les mêmes objets) : la tête du LN Büro (numéro, corrections à la main) passe sur la fassung recomposée */ // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
   // R35 : même comparatif que la porte et que la signature (fassungInhalt.js#fassungKandidatGleich).
   return fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) ? { art: "unveraendert", dokument: letzte } : null;
@@ -2463,7 +2463,7 @@ async function nachfuehrenAbgleich() {
     },
   };
 }
-Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return ketteMitVordruck(liste, vorlage, (d) => (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
 // W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
 // chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
 // refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le

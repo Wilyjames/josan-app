@@ -5566,7 +5566,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5578,7 +5578,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5590,7 +5590,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5602,7 +5602,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5614,7 +5614,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -20118,7 +20118,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/ln/hooks.js:1358",
+   "ref": "src/modules/ln/hooks.js:1363",
    "ablauf": null,
    "gestes": [
     "ln.lnAnfordern",
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:713",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -20410,7 +20410,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/SchichtenSerie.jsx:45",
+   "ref": "src/modules/projektierung/components/SchichtenSerie.jsx:46",
    "ablauf": null,
    "gestes": [
     "projektierung.schichtenSerieAnlegen"
@@ -21106,7 +21106,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
    "brancher": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag.",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -29436,7 +29436,7 @@
    "quelle": "D2",
    "id": "D2.ln2.23",
    "was": "Gardes d'écriture du LN-Management : torWache('ln'), je dateien (lnHochladen, boxManuellZuordnen, dateiLoeschen, tankbelegAufheben/DateiLoeschen/MehrfachZuordnen), tankbeleg_zuordnung (tankbelegZuordnen)",
-   "beleg": "src/modules/ln/managementRepository.js:1296-1297",
+   "beleg": "src/modules/ln/managementRepository.js:1310-1297",
    "art": "stufe",
    "standard": 1,
    "paie": false,
@@ -29446,7 +29446,7 @@
    "quelle": "D2",
    "id": "D2.ln2.24",
    "was": "Reprises (akzeptanzZuruecknehmen, entkoppeln, boxZuordnungAufheben) : rôle lnEntscheider exigé + motif obligatoire",
-   "beleg": "src/modules/ln/managementRepository.js:193-197",
+   "beleg": "src/modules/ln/managementRepository.js:202-197",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29696,7 +29696,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.49",
    "was": "Nachtrag : droit nachtrag (erfassen) / nachtrag_entscheiden (genehmigt/abgelehnt) séparés",
-   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:759",
+   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:760",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29786,7 +29786,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.58",
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "beleg": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193",
+   "beleg": "src/modules/projekte/lvImport.js:122 ; src/modules/projekte/lvDb.js:193",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29816,7 +29816,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.61",
    "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
-   "beleg": "src/modules/projekte/repository.js:705-702",
+   "beleg": "src/modules/projekte/repository.js:706-702",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29826,7 +29826,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.62",
    "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
-   "beleg": "src/modules/projekte/repository.js:709 ; src/modules/projekte/trackerStatus.js:146-158",
+   "beleg": "src/modules/projekte/repository.js:710 ; src/modules/projekte/trackerStatus.js:146-158",
    "art": "stufe",
    "standard": 0,
    "paie": false,
@@ -30706,7 +30706,7 @@
    "quelle": "D4",
    "id": "D4.statistikA.13",
    "was": "entscheidungUmsetzen — Wirkung mesurée, jamais posée",
-   "beleg": "src/lib/befehle.metier.js:339",
+   "beleg": "src/lib/befehle.metier.js:341",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -30845,7 +30845,7 @@
   {
    "quelle": "D4",
    "id": "D4.zeitbefund.27",
-   "was": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) — ancres de paie 2",
+   "was": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728) — ancres de paie 2",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
    "art": "stufe",
    "standard": 0,
@@ -32781,7 +32781,7 @@
    "quelle": "DL",
    "id": "DL.S.lohn.freigabe_garden",
    "was": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1403",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1412",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32791,7 +32791,7 @@
   {
    "quelle": "DL",
    "id": "DL.S.lohn.export_garden",
-   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:889) verhindern Export/Abschluss mit falschem Plafond.",
+   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:891) verhindern Export/Abschluss mit falschem Plafond.",
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
    "art": "stufe",
    "standard": 3,
@@ -34568,7 +34568,7 @@
   {
    "ablauf": "D2.ln.pruefung",
    "nr": 1,
-   "text": "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:303) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
+   "text": "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:312) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "ln",
@@ -34628,7 +34628,7 @@
   {
    "ablauf": "D2.ln.selbstHochladen",
    "nr": 1,
-   "text": "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1647) ne sont dites à personne.",
+   "text": "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1661) ne sont dites à personne.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "ln",
@@ -34688,7 +34688,7 @@
   {
    "ablauf": "D2.ln.zeitraum",
    "nr": 1,
-   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:545) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
+   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "ln",
@@ -40008,7 +40008,7 @@
   {
    "ablauf": "DL.lohn.pruefAnomalien",
    "nr": 2,
-   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:363) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2798) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2800) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
@@ -41616,6 +41616,7 @@
    "id": "strafzettel",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/gesprochenMehr.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

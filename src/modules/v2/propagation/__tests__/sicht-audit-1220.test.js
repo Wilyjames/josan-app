@@ -220,8 +220,10 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
     expect(fiche).toContain("where j.jobname = 'v2-sicht-audit-purge'");
     expect(fiche).toContain("**2 mois** (décision du Chef, 20.12.2026 22:37Z)");
   });
-  it("aucun fichier du lot dans supabase/", () => {
-    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).some((f) => /sicht_audit/.test(f))).toBe(false);
+  it("supabase/ : le seul fichier du lot, au texte écrit", () => {
+    // en production depuis, rangé dans supabase/ le 24.12.2026 : le fichier rangé porte le texte écrit, sans un mot changé ; aucun autre fichier du lot
+    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /sicht_audit/.test(f))).toEqual(["20261220700400_v2_sicht_audit_1220.sql"]);
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261220700400_v2_sicht_audit_1220.sql"), "utf8")).toContain(ALLER);
   });
 });
 

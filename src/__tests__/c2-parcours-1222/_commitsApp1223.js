@@ -3,6 +3,17 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
+  "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
+  "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
+  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // lu le 24.12 (Z5) : Lohn-Monat au téléphone, de nouveau un tableau ; deux classes de moins, aucun montant
+  "168c4e86904076ac9a0714c80b56ac17f3c2f64e",   // lu le 24.12 (Z5) : le bloc unique ne reçoit plus « Josan denkt mit » ; un import et une valeur de moins
+  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "0910c2000a1cb4bd92eafc748ab21a53ba9b05a1",   // A6, lu le 24.12 : l'absence se lit au numéro de la personne (abwesenheit:nach_maid_1224, éteinte) ; un import et deux appels
+  "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
+  "dda8e8a7bc6308465d7c57a83f55d44cfc8b64a5",   // MA-TELEFON (24.12) : « 📎 AU » seulement pour une Krankmeldung ; une ligne changée, aucune ajoutée
+  "3e0f3ac431359938e67600cf8c459c2fff8d1762",   // MA-TELEFON (24.12) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; un import et une porte d'oeffneZiel
   "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
   "99fb017ae8b7e0c1191ad2545e7937fb968c955c",   // Z4 (24.12) : Material au téléphone, les deux tables comme le 22.12. (18 paires de moins dans A6_APP)
@@ -206,7 +217,10 @@ export const COMMITS_APP_1223 = Object.freeze([
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
-  "6691e3435016df152641e335680fba9d12cd9b8a",   // COORD4 : c2/h104-1224 @ bcf34c09662 réuni (la tête B est dedans)
+  "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
+  "3391edd44b14c0fe942bca8bf1deb5152790feab",   // lu le 24.12 (Z5) : l'appel de GfAbteilungLeiste, les valeurs des deux côtés
+  "ef9dc22138646184eb426cf980cf7a694857e0c9",   // lu le 24.12 (Z5) : une ligne, falte={false} (Anträge ouverts) ; rien d'autre
+  "6691e3435016df152641e335680fba9d12cd9b8a",   // A6, lu le 24.12 : réunion de h104 : chaque ligne vient d'un des deux côtés, aucune ligne neuve
   "eaaa3caa7dced378184ab92e5c592199f56ee7ea",   // Z5 : Urlaub refait au retour du serveur, sur e95490ce4d8 (un import, un appel)
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
   "88a938327601268e1fafb9e41a0156b4e2e93495",   // A4 24.12 : la correction de la production dans la tête ; un import en double retiré (nichtAllesGeladen était déjà là)
@@ -220,6 +234,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "4034e5230009ec57b7edee1119542988267c0df0",   // MA-3 lot 8 : dans la fusion, chaque nombre du Dashboard lié à ses propres lectures (QUELLE, q) ; App.jsx seul
   "db2ce567bfe65ac48f4ba4ede6c99a2440a9277b",   // h100 : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, App.jsx ligne 35 (un import de plus)
   "60ea5136dd5e9eee9c854d3e7cbd5320a50e929c",   // Réunion : c4/h98-suite-1224 @ ff9c5fb8196 dans les lots MA-3 ; App.jsx ligne 35, les deux imports
+  "0af0f86b75b9f23fefd2cb01e4afc9aac8b1ce21",   // MA-3 24.12 : « Antworten » auf eine Rückfrage (Vorschuss, Tausch)
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
   "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
@@ -244,7 +259,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
-  "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
   "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 (c4/app-a1-union-1223) dans la grande version
   "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
   "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version
@@ -282,6 +296,4 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
-  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
-  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
 ]);

@@ -76,7 +76,7 @@
     [
      1,
      108,
-     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -211,12 +211,12 @@
    ]
   },
   "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js": {
-   "lignes": 146,
+   "lignes": 147,
    "tranches": [
     [
      1,
-     146,
-     "Pure Schwellenlernlogik: fristVorschlag wählt kleinste ganze Werktagsfrist mit mindestens 80 Prozent fristgerecht aus gemessenen Varianten (Stichprobe mindestens 8), sollVorschlag Median der 4 besten Wochen nur bei Leitungs-Soll; schreibAuftrag mappt auf fristSetzen/sollSetzen; vorschlagUebernehmen einzige Schreibung über P-Port nach Ja; Verwerfen in localStorage; nie automatische Übernahme, auch nicht bei Stufe 5."
+     147,
+     "Pure Schwellenlernlogik: fristVorschlag wählt kleinste ganze Werktagsfrist mit mindestens 80 Prozent fristgerecht aus gemessenen Varianten (Stichprobe mindestens 8), sollVorschlag Median der 4 besten Wochen nur bei Leitungs-Soll; schreibAuftrag mappt auf fristSetzen/sollSetzen; vorschlagUebernehmen einzige Schreibung über P-Port nach Ja; Verwerfen in localStorage; nie automatische Übernahme, auch nicht bei Stufe 5. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -471,7 +471,7 @@
     [
      1,
      134,
-     "Pure Monatslogik: wochenAusZeilen aus zwilling_kette_woche, bisGlied letztes gemessenes Glied, monatsTempo Anteil erreichter beauftragter Stunden je Monat (Bilanz Glied 7 nicht gemessen ehrlich gekennzeichnet); sollKaskade bricht Gesamt-Soll auf Monat, Projekt-Woche, Tagesprofile je Glied und zu bestätigende Schichten herunter."
+     "Pure Monatslogik: wochenAusZeilen aus zwilling_kette_woche, bisGlied letztes gemessenes Glied, monatsTempo Anteil erreichter beauftragter Stunden je Monat (Bilanz Glied 7 nicht gemessen ehrlich gekennzeichnet); sollKaskade bricht Gesamt-Soll auf Monat, Projekt-Woche, Tagesprofile je Glied und zu bestätigende Schichten herunter. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
@@ -496,7 +496,7 @@
     [
      1,
      75,
-     "BeobachterBlock: unter q6-Schalter beobachterSchaetzen für Glieder 4 Durchgeführt und 5 LN eingegangen, zeigt geschätzte/gemessene Stunden, Untergrenze, Totzeit, Quote und Gründe ohne Schätzung, Hotfix-Texte und ZeilenKnopf-Navigation; Freigegeben (Lohn) nicht geschätzt; keine Schreibzugriffe; Import chiffresLage am Dateiende."
+     "BeobachterBlock: unter q6-Schalter beobachterSchaetzen für Glieder 4 Durchgeführt und 5 LN eingegangen, zeigt geschätzte/gemessene Stunden, Untergrenze, Totzeit, Quote und Gründe ohne Schätzung, Hotfix-Texte und ZeilenKnopf-Navigation; Freigegeben (Lohn) nicht geschätzt; keine Schreibzugriffe; Import chiffresLage am Dateiende. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -536,12 +536,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/FaktenVorausblick.jsx": {
-   "lignes": 36,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     36,
-     "Karte Aus den Fakten: zeigt je benannter Regel Fälle dieser Woche, Erwartung nächste Woche (Schnitt 4 Wochen), Fristen heute/morgen bereits vorgewarnt (zwilling_vorwarnung_melden serverseitig) und Ungewöhnliches; nur Anzeige."
+     45,
+     "Karte Aus den Fakten: zeigt je benannter Regel Fälle dieser Woche, Erwartung nächste Woche (Schnitt 4 Wochen), Fristen heute/morgen bereits vorgewarnt (zwilling_vorwarnung_melden serverseitig) und Ungewöhnliches; nur Anzeige. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -621,7 +621,7 @@
     [
      1,
      95,
-     "Pure Beobachter-Schätzung: aus fälligen bestätigten Schichten und Totzeit-p90 je Glied 4/5 gemessen, belegt (LN), unterwegs, überfällig, Quote reifer Schichten, Schätzung mit Spanne; ohne Quelle oder zu wenig Verlauf kein Wert; Untergrenze wenn nur LN gelesen; Lohn-Glied nie geschätzt; keine Schreibzugriffe."
+     "Pure Beobachter-Schätzung: aus fälligen bestätigten Schichten und Totzeit-p90 je Glied 4/5 gemessen, belegt (LN), unterwegs, überfällig, Quote reifer Schichten, Schätzung mit Spanne; ohne Quelle oder zu wenig Verlauf kein Wert; Untergrenze wenn nur LN gelesen; Lohn-Glied nie geschätzt; keine Schreibzugriffe. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -696,12 +696,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/simAbsicht.js": {
-   "lignes": 32,
+   "lignes": 35,
    "tranches": [
     [
      1,
-     32,
-     "Was-wäre-wenn-Verweis: gemeinsamerSimulator liefert Ziel Regler-Reiter szenarien außer bei Lohnschutz (m.schutz lohn) oder ohne Band; simAbsichtSetzen/Nehmen übergeben den Reiter einmalig per sessionStorage; nur Navigation."
+     35,
+     "Was-wäre-wenn-Verweis: gemeinsamerSimulator liefert Ziel Regler-Reiter szenarien außer bei Lohnschutz (m.schutz lohn) oder ohne Band; simAbsichtSetzen/Nehmen übergeben den Reiter einmalig per sessionStorage; nur Navigation. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -941,17 +941,17 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx": {
-   "lignes": 130,
+   "lignes": 131,
    "tranches": [
     [
      1,
      47,
-     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      48,
-     130,
-     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     131,
+     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

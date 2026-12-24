@@ -157,17 +157,17 @@
    ]
   },
   "src/modules/antraege/checkinStatus.js": {
-   "lignes": 123,
+   "lignes": 145,
    "tranches": [
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     123,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     145,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -227,7 +227,7 @@
     [
      1,
      126,
-     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur."
+     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      127,
@@ -252,7 +252,7 @@
     [
      701,
      875,
-     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen)."
+     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen). · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      876,
@@ -272,7 +272,7 @@
     [
      1,
      69,
-     "Imports (dont ../lohn/rechte.js et ./lohnAuditFix1208.js — paie, non lus), checkinAbwesenheitFehler (l.54-66) : LECTURE de state:antraege et state:verwaltung pour refuser un check-in un jour d'absence accordée. Aucune écriture."
+     "Imports (dont ../lohn/rechte.js et ./lohnAuditFix1208.js — paie, non lus), checkinAbwesenheitFehler (l.54-66) : LECTURE de state:antraege et state:verwaltung pour refuser un check-in un jour d'absence accordée. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -312,7 +312,7 @@
     [
      768,
      945,
-     "kv.vorschussAbziehen (coupe sur la paie, n°115) : garde darfLohn('lohn_abzuege'), vorschussZielMonat / vorschussSperrstandPruefen (paie, non lus), mois clos via abschlussRepository, interdits vorschussAbzugFehler, plafond abzugKappung ; ÉCRIT la coupe (sSet l.903), Verlauf (l.919), cloche vorschuss_abgezogen au MA (l.926), retrait de la cloche Lohn si soldé (l.938). Geste de paie : appelé depuis lohn/components/LohnabzuegeTab.jsx (non lu). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kv.vorschussAbziehen (coupe sur la paie, n°115) : garde darfLohn('lohn_abzuege'), vorschussZielMonat / vorschussSperrstandPruefen (paie, non lus), mois clos via abschlussRepository, interdits vorschussAbzugFehler, plafond abzugKappung ; ÉCRIT la coupe (sSet l.903), Verlauf (l.919), cloche vorschuss_abgezogen au MA (l.926), retrait de la cloche Lohn si soldé (l.938). Geste de paie : appelé depuis lohn/components/LohnabzuegeTab.jsx (non lu). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      946,
@@ -327,7 +327,7 @@
     [
      1102,
      1231,
-     "kv.abzugStornieren (retour d'une coupe de paie) : garde darfLohn('lohn_abzuege'), motif, mois clos ; déplace la coupe dans abzugStornos, statut abgezogen → genehmigt, échéance selon l'interrupteur antraege:vorschuss_storno_gleicher_monat (sSet l.1207) ; Verlauf (l.1208) ; cloches au MA « Lohnabzug zurückgenommen » (l.1214) et au Lohn « vom Lohn abziehen » (l.1221). Geste de paie (LohnabzuegeTab, non lu)."
+     "kv.abzugStornieren (retour d'une coupe de paie) : garde darfLohn('lohn_abzuege'), motif, mois clos ; déplace la coupe dans abzugStornos, statut abgezogen → genehmigt, échéance selon l'interrupteur antraege:vorschuss_storno_gleicher_monat (sSet l.1207) ; Verlauf (l.1208) ; cloches au MA « Lohnabzug zurückgenommen » (l.1214) et au Lohn « vom Lohn abziehen » (l.1221). Geste de paie (LohnabzuegeTab, non lu). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1232,
@@ -362,7 +362,7 @@
     [
      1635,
      1744,
-     "kv.checkinKorrigieren : droit darfSchreiben('durchfuehrung', rolle, schreibRechte), motif, heure lisible, mois clos des deux côtés (abschlussRepository) ; ÉCRIT la nouvelle heure + korrekturen (sSet l.1704), retire l'ancien point/proposition (puenktlichkeitStornieren l.1719) et repose (puenktlichkeitBuchen l.1721), Verlauf (l.1727), cloche checkin_korrigiert au MA (l.1734)."
+     "kv.checkinKorrigieren : droit darfSchreiben('durchfuehrung', rolle, schreibRechte), motif, heure lisible, mois clos des deux côtés (abschlussRepository) ; ÉCRIT la nouvelle heure + korrekturen (sSet l.1704), retire l'ancien point/proposition (puenktlichkeitStornieren l.1719) et repose (puenktlichkeitBuchen l.1721), Verlauf (l.1727), cloche checkin_korrigiert au MA (l.1734). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1745,
@@ -377,22 +377,22 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
      357,
-     "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
      457,
-     "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
+     "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442). · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      458,
      571,
-     "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -402,7 +402,7 @@
     [
      1,
      99,
-     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      100,
@@ -422,7 +422,7 @@
     [
      446,
      597,
-     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      598,
@@ -457,7 +457,7 @@
     [
      1,
      124,
-     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -477,7 +477,7 @@
     [
      1,
      215,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -507,7 +507,7 @@
     [
      1,
      61,
-     "Pur : tauschWochen (semaines N, N+1, N+2 du jour de Berlin) et tauschSchichten (Schichten du MA, ayant lieu, pas une rangée ausKopie, aujourd'hui ou après) pour le <select> du formulaire Tausch. Aucune écriture."
+     "Pur : tauschWochen (semaines N, N+1, N+2 du jour de Berlin) et tauschSchichten (Schichten du MA, ayant lieu, pas une rangée ausKopie, aujourd'hui ou après) pour le <select> du formulaire Tausch. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -547,41 +547,41 @@
    ]
   },
   "src/modules/arbeitsunfall/repository.js": {
-   "lignes": 87,
+   "lignes": 89,
    "tranches": [
     [
      1,
-     44,
-     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre."
+     45,
+     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     45,
-     87,
-     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86)."
+     46,
+     89,
+     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/arbeitsunfall/warteschlange.js": {
-   "lignes": 57,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     57,
-     "File hors ligne de la déclaration dans localStorage, clé josan:arbeitsunfall:warten:<uid> : minimal (champs de la RPC seulement, jamais le binaire), wartende (lecture), schreiben (l.33, setItem/removeItem), einreihen (l.41), entfernen (l.43), nachholen (rejoue, efface ce qui est pris, marque fehler l.53 sur refus serveur, s'arrête sans réseau). Brouillon local : technique."
+     62,
+     "File hors ligne de la déclaration dans localStorage, clé josan:arbeitsunfall:warten:<uid> : minimal (champs de la RPC seulement, jamais le binaire), wartende (lecture), schreiben (l.33, setItem/removeItem), einreihen (l.41), entfernen (l.43), nachholen (rejoue, efface ce qui est pris, marque fehler l.53 sur refus serveur, s'arrête sans réseau). Brouillon local : technique. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/arbeitsunfall/logic.js": {
-   "lignes": 131,
+   "lignes": 133,
    "tranches": [
     [
      1,
-     50,
-     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal."
+     52,
+     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     51,
-     131,
+     53,
+     133,
      "Pur : unfallGlocken — cloche « Arbeitsunfall gemeldet » à dispo:verwaltung (vue medizinisch, l.66) et dispo:einsatzleiter (vue plan, l.68), sans rien de médical ; sous zwilling:q5_t7_1213 aussi dispo:qm (l.84) et dispo:fuhrpark (l.86) ; unfallSpur (Verlauf idempotent par id) ; VERBANDBUCH_KOPF, verbandbuchZeilen ; clé arbeitsunfall:bearbeitung_1130 et unfallStand (offen / bg_offen / erledigt). Aucune écriture."
     ]
    ]
@@ -592,12 +592,12 @@
     [
      1,
      73,
-     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      74,
      133,
-     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -742,12 +742,12 @@
    ]
   },
   "src/modules/zeitMeldung/components/FolgeWaechter.jsx": {
-   "lignes": 43,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     43,
-     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert."
+     54,
+     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1667,9 +1667,9 @@
    "id": "arbeitsunfall.unfallMelden",
    "titre_de": "Arbeitsunfall melden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:49",
     "src/modules/arbeitsunfall/repository.js:22",
-    "src/modules/arbeitsunfall/repository.js:61",
+    "src/modules/arbeitsunfall/repository.js:62",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
     "src/modules/arbeitsunfall/foto.js:26"
@@ -1697,13 +1697,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "quoi": "arbeitsunfall_gemeldet",
      "devrait": false
     }
@@ -1714,9 +1714,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:70",
-    "src/modules/arbeitsunfall/repository.js:85",
+    "src/modules/arbeitsunfall/repository.js:71",
     "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/repository.js:87",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -1737,7 +1737,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
@@ -1748,7 +1748,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:76",
+    "src/modules/arbeitsunfall/repository.js:77",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -1771,7 +1771,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:80",
+    "src/modules/arbeitsunfall/repository.js:81",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -1853,7 +1853,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:392)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -1886,7 +1886,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:393)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -1911,7 +1911,7 @@
    "appels": [
     "src/modules/zeitMeldung/folge.js:119",
     "src/modules/zeitMeldung/folge.js:120",
-    "src/modules/abwesenheit/wirkung.js:315"
+    "src/modules/abwesenheit/wirkung.js:323"
    ],
    "ecrit": [
     {
@@ -1926,7 +1926,7 @@
     "zeitMeldung.folgeErledigen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/abwesenheit/wirkung.js:315 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "droit": "src/modules/abwesenheit/wirkung.js:323 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -1947,7 +1947,7 @@
    "id": "zeitMeldung.folgeErledigen",
    "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
     "src/modules/zeitMeldung/folge.js:135",
     "src/modules/zeitMeldung/folge.js:137",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
@@ -2979,7 +2979,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -3023,13 +3023,13 @@
     {
      "art": "glocke",
      "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "arbeitsunfall_gemeldet",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "soll": false
     }
    ],
@@ -3088,7 +3088,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:74)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:75)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -3116,7 +3116,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
-    "ou": "src/modules/arbeitsunfall/logic.js:66"
+    "ou": "src/modules/arbeitsunfall/logic.js:68"
    },
    "erkennung": {
     "heute": "supabase/migrations/20261213200200_n3_bg_frist.sql:87 (cron n3-bg-frist 06:17, n3_bg_frist_ticken)",
@@ -3216,7 +3216,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:392"
    },
    "erkennung": {
     "heute": null,
@@ -3284,7 +3284,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:393"
    },
    "erkennung": {
     "heute": null,
@@ -3331,10 +3331,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "ou": "src/modules/abwesenheit/wirkung.js:315"
+    "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
-    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50 (minuterie 5 min, écran Dispo ouvert)",
     "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
    },
    "domaene": "plan",
@@ -3518,12 +3518,12 @@
   {
    "id": "arbeitsunfall.warteschlange",
    "appels": [
-    "src/modules/arbeitsunfall/warteschlange.js:33",
-    "src/modules/arbeitsunfall/warteschlange.js:41",
-    "src/modules/arbeitsunfall/warteschlange.js:43",
-    "src/modules/arbeitsunfall/warteschlange.js:53",
+    "src/modules/arbeitsunfall/warteschlange.js:38",
+    "src/modules/arbeitsunfall/warteschlange.js:46",
+    "src/modules/arbeitsunfall/warteschlange.js:48",
+    "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:72"
+    "src/modules/arbeitsunfall/repository.js:73"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
   }
@@ -3545,7 +3545,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:101",
+    "src/modules/antraege/checkinStatus.js:123",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"
@@ -3578,7 +3578,7 @@
   },
   {
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:43"
    ],
    "raison": "lecture de state:zeitbefunde"
   }
@@ -3609,17 +3609,17 @@
    "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
   },
   {
-   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50",
    "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert."
   }
  ],
  "manques": [
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:76",
+   "ort": "src/modules/arbeitsunfall/repository.js:77",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:80",
+   "ort": "src/modules/arbeitsunfall/repository.js:81",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
   },
   {

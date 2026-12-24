@@ -159,6 +159,17 @@ describe("Six nuits au plan, pas au LN : quel que soit le chemin, elles finissen
     for (let n = 0; n < 6; n += 1) expect((await P.planGeste(A, id, "zurueck", (await ab()).genommen[0], { von: "P-LN" })).refus).toBeUndefined();
     const w = await lies(); expect(inhalt(w)).toEqual(inhalt(d0)); expect(w.sids.slice().sort()).toEqual(d0.sids.slice().sort());
   }, 60000);
+  it("« Alle übernehmen » : une seule écriture, le même LN que les boutons un par un ; « Alle rückgängig » rend le LN d'avant ; ce qui n'était pas montré reste", async () => {
+    const jetzt = woche(heute); jetzt[0].blocks[0].days[1].uhrzeit = "00:00-10:00"; const { durchziehen } = await import("../../inSchritten1223.js"), ohneZeit = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === "am" || k === "geaendertAm" || k === "verlauf" ? undefined : v)));
+    const lauf = async (alle) => { const g = await geboren({ weeks: woche(null), sd }), d0 = await g.lies(), e = durchziehen(g.P.planEntwurfSchritte({ weeks: jetzt, stammdaten: sd }, d0, [PROJEKT])), ab = async () => g.P.planAbgleich(await g.lies(), e);
+      const l = g.P.planPosten(await ab(), { buero: true }); expect(l.map((x) => x[0]).sort()).toEqual(["zeile", "zeile", "zeile", "zeile", "zeile", "zeile", "zeit", "zeit"]); let n = 0; const o = { von: "P-LN", entwurf: e };
+      const sp = vi.spyOn(g.A, "speichern"); if (alle) { const r = await g.P.planGeste(g.A, g.id, "alle", l, o); expect([r.refus, r.zahl, r.hinweis]).toEqual([undefined, 8, null]); } else for (;;) { const [p] = g.P.planPosten(await ab(), { buero: true }); if (!p) break; await g.P.planGeste(g.A, g.id, p[0], p[1], o); }
+      n = sp.mock.calls.length; return { g, d0, n, ab, o, v: await g.lies() }; };
+    const einzeln = await lauf(false), v1 = ohneZeit(einzeln.v); window.storage.set("state:dokumente", "[]"); const x = await lauf(true);
+    expect([einzeln.n, x.n]).toEqual([8, 1]); const gl = (d) => { const { id, wurzel, erstelltAm, ...r } = ohneZeit(d); void id; void wurzel; void erstelltAm; return r; }; expect(gl(x.v)).toEqual(gl(v1)); expect(x.v.verlauf.length).toBe(einzeln.v.verlauf.length);
+    const gen = (await x.ab()).genommen.map((y) => ["zurueck", y]); expect((await x.g.P.planGeste(x.g.A, x.g.id, "alle-zurueck", gen, x.o)).zahl).toBe(8); const w = await x.g.lies(); expect(inhalt(w)).toEqual(inhalt(x.d0)); expect(w.sids.slice().sort()).toEqual(x.d0.sids.slice().sort());
+    const l = x.g.P.planPosten(await x.ab(), { buero: true }); await x.g.P.planGeste(x.g.A, x.g.id, "alle", l.slice(0, 3), x.o); expect(x.g.P.planPosten(await x.ab(), { buero: true })).toHaveLength(5);
+  }, 60000);
   it("un LN d'un mois entier se compare aussi ; plus d'un mois, jamais (InfraGO n'imprime que le jour)", async () => {
     const { P, lies } = await geboren({ zeit0: "00:00-08:00" }), { durchziehen } = await import("../../inSchritten1223.js"), d = await lies();
     const mit = (von, bis) => P.planAbgleich({ ...d, zeitraum: { von, bis } }, durchziehen(P.planEntwurfSchritte({ weeks: plan({ zeit0: "00:00-08:00", mehr: "20:00-06:00" }), stammdaten: SD }, { ...d, zeitraum: { von, bis } }, [PROJEKT])));

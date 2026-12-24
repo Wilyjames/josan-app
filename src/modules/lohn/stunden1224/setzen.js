@@ -29,7 +29,7 @@ export async function gruppeAbrechnen({ faelle, kategorie, text, grund = "", for
   for (const f of faelle) {
     try {
       const r = ist[f.istKey];
-      if (!r || s(r.st) !== "ok" || s(r.von) !== f.ist.von || s(r.bis) !== f.ist.bis) throw new Error(SETZEN_TEXT.geaendert);
+      if (!r || s(r.st) !== "ok" || s(r.von) !== f.ist.von || s(r.bis) !== f.ist.bis || s(r.pause) !== s(f.ist.pause)) throw new Error(SETZEN_TEXT.geaendert);
       const x = { sid: f.sid, tag: f.tag, person: f.person, ort: f.ort, minuten: f.minuten, kategorie, text, vorschlagMinuten: f.vorschlag, satzCentProStunde: f.satzCent, funktion: f.funktion, andereMinuten: f.andere, akteur: i.name, rolle: i.drole, clientRequestId: `${lauf}:${f.id}`, glocken: false };
       if (f.zu) await P.nachtragen({ ...x, grund }); else await P.setzen({ ...x, erwartetAbrechnung: null });
       fertig.push(f.id);

@@ -228,8 +228,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const ma = maByName(sd, name);
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
-  const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */ const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all, befund });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
-  const { konto, yr } = urlaubMaKonto(kontoRoh, now, { standard: std, belegt: belegtU });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
+  const stdKonto = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */ const belegtU = belegteTageAusFakten({ ma, konto: kontoRoh, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all, befund });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+  const { konto, yr, std } = urlaubMaKonto(kontoRoh, now, { standard: stdKonto, belegt: belegtU, ma });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
   const anz = urlaubAnspruchAnzeige(konto, std);
   // VW-18 : `yr` vient de urlaubMaKonto (l.226) — AUS : « uebernommen ? année courante : année écrite », comme avant.
   const total = anz.wert == null ? 0 : anz.wert;
@@ -291,7 +291,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
-          <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>h</small></h2>
+          <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>Std.</small></h2>
           <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {planFehlt ? NG : `${fmtH(qNet)} h`}</span></div>
         </section>{planKarte}</>
   );

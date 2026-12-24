@@ -38,7 +38,7 @@ import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js"; import { lohnZeitWunsch } from "../../lohn/monatWunsch1223.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js"; import { lohnZeitIds, lohnZeitWunsch } from "../../lohn/monatWunsch1223.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
@@ -50,7 +50,7 @@ import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js"; import { 
 import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";   // P022-2
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
-import { zeitbefundAus } from "../adapter.js";
+import { zeitbefundAus } from "../adapter.js"; import { fichenStand } from "../../../lib/fichenBekannt1224.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
   praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
@@ -196,7 +196,7 @@ export default function Zeiterfassung({
   const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
-  const [marken, setMarken] = useState(() => (sicht === "lohn" && lohnZeitWunsch() ? ["abweichung"] : [])); const [nur, setNur] = useState(null);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
+  const [marken, setMarken] = useState(() => (sicht === "lohn" && lohnZeitWunsch() && !lohnZeitIds() ? ["abweichung"] : [])); const [nur, setNur] = useState(() => (sicht === "lohn" ? lohnZeitIds() : null)); const zuDenFaellen = useRef(!!nur);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
   const [wahl, setWahl] = useState({ baustelle: "", person: "", kanal: "" });
   const [zelle, setZelle] = useState("");            // la case au clavier
   const [offen, setOffen] = useState("");            // la case dépliée
@@ -287,7 +287,7 @@ export default function Zeiterfassung({
     const m = String(monat || "").slice(0, 7);
     return m ? out.filter((z) => String(z.tag || "").slice(0, 7) === m) : out;
   }, [zeitbefunde, wochenListe, anwesenL, istL, durchfuehrungL, antraege, conf,
-    zusatzQ.data, monat]);
+    zusatzQ.data, monat, fichenStand()]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
   const alleZeilen = useAndereMinutenBezahlt(useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
@@ -296,7 +296,8 @@ export default function Zeiterfassung({
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
   const zeilen = useMemo(() => { const l = filtern(alleZeilen, { marken, ...wahl }); return nur && l ? l.filter((z) => nur.includes(z.id)) : l; },
-    [alleZeilen, marken, wahl, nur]);
+    [alleZeilen, marken, wahl, nur]); const faelleDa = !!(zeilen && zeilen.length);
+  useEffect(() => { if (!zuDenFaellen.current || !faelleDa) return undefined; const t = setTimeout(() => { zuDenFaellen.current = false; const e = typeof document === "undefined" ? null : document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start" }); }, 60); return () => clearTimeout(t); }, [faelleDa]);   // MA-TELEFON 24.12 : venu du Lohn-Monat, l'écran s'ouvre sur les Schichten à régler, pas 5 000 px plus haut
   const gruppen = useMemo(() => gruppieren(zeilen), [zeilen]);
   const flach = useMemo(() => flachAusGruppen(gruppen) || [], [gruppen]);
   const kastenNr = useMemo(() => {
@@ -1101,7 +1102,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   // « abwesend » OUVRE le champ sans rien écrire, et c'est le motif saisi qui
   // pose l'absence par la même porte. Aucune règle n'est assouplie : sans
   // motif, rien ne part.
-  const [abwesendOffen, setAbwesendOffen] = useState(false);
+  const [abwesendOffen, setAbwesendOffen] = useState(false); const [ausfallOffen, setAusfallOffen] = useState(false);   // même verrou mort pour « nicht durchgeführt » : le choix ouvre les motifs, le motif écrit
   const zeigtAbwesend = z.praesenz.status === "abwesend" || abwesendOffen;
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
@@ -1222,7 +1223,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
           onAbrechnen={onAbrechnen} onAbrechnungZurueck={onAbrechnungZurueck}
-          onGesehen={onGesehen} nachtrag={nachtrag} details={abrechnungDetailsZeigen(sicht)} />
+          onGesehen={onGesehen} nachtrag={nachtrag} details={abrechnungDetailsZeigen(sicht)} />{z.abrechnungNurFuerEine ? <span className="field-hilfe" data-anker="ze-abr-nur-eine">{tt("Zwei Personen haben diesen Namen. Die Abrechnung gilt nur für eine davon. Für die andere zählt ihre Ist-Zeit, sonst der Plan.")}</span> : null}
       </td>
       {/* LE STATUT SE LIT DANS SA PASTILLE. Le contrôle à côté ne porte aucune
           couleur d'état : charte 4B.6, [[faux-vert-picto-du-bouton]]. */}
@@ -1276,18 +1277,18 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         </span>}
         <div className="ze-zeit" data-zelle={zid("durchfuehrung")} tabIndex={0}
           onFocus={() => setZelle(zid("durchfuehrung"))}>
-          {rolleAus ? <span className={`wchip ${z.durchfuehrung.chip} ze-chip ze-durch-lesen`} data-anker="ze-durch-lesen">{z.durchfuehrung.status === "offen" ? tt("trägt das Büro ein") : durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
+          {rolleAus ? <span className={`wchip ${z.durchfuehrung.chip} ze-chip ze-durch-lesen`} data-anker="ze-durch-lesen">{z.durchfuehrung.status === "offen" ? tt("trägt das Büro ein") : durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={ausfallOffen ? "nicht_durchgefuehrt" : z.durchfuehrung.status}
             aria-label={tt("Durchführung")} data-anker="ze-durch-wahl"
             disabled={!!sperrGrund || laeuft} title={sperrGrund}
-            onChange={(e) => onDurchfuehrung(z, e.target.value, z.durchfuehrung.grundId)}>
+            onChange={(e) => { const wert = e.target.value, ohneGrund = wert === "nicht_durchgefuehrt" && !z.durchfuehrung.grundId; setAusfallOffen(ohneGrund); if (!ohneGrund && !(ausfallOffen && wert === z.durchfuehrung.status)) onDurchfuehrung(z, wert, z.durchfuehrung.grundId); }}>
             {DURCH_STATUS.map((s) =>
               <option key={s} value={s}>{tt(durchMeta(s).label)}</option>)}
           </JosanWahl>}
-          {z.durchfuehrung.status === "nicht_durchgefuehrt" && !rolleAus ? (
+          {(z.durchfuehrung.status === "nicht_durchgefuehrt" || ausfallOffen) && !rolleAus ? (
             <JosanWahl className="inp ze-inp" value={z.durchfuehrung.grundId || ""}
               aria-label={tt("Grund")} data-anker="ze-durch-grund"
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
-              onChange={(e) => onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value)}>
+              onChange={(e) => { if (ausfallOffen && !e.target.value) return; setAusfallOffen(false); onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value); }}>
               <option value="">{tt("Grund wählen")}</option>
               {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}{z.durchfuehrung.grundId === GRUND_NEUTRAL.id ? <option value={GRUND_NEUTRAL.id} disabled>{tt(GRUND_NEUTRAL.label)}</option> : null}{/* 22.11 sakra:grund_neutral_1122 (serveur) : le motif neutre d'un collègue s'affiche, il ne se choisit pas */}
             </JosanWahl>
@@ -1379,7 +1380,7 @@ function stundenWort(min, datum = null) {
   if (m == null) return null;
   const h = Math.floor(m / MIN_JE_STUNDE);
   const r = m % MIN_JE_STUNDE;
-  return `${h} h ${String(r).padStart(2, "0")}`;
+  return `${h}:${String(r).padStart(2, "0")} Std.`;
 }
 
 /** D'où vient la proposition, dit en un mot. `null` n'est pas « zéro heure » :
@@ -1451,6 +1452,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
   // pure : l'écran ne se donne pas raison à sa place.
   const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
     || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund, andereMinuten: z.andereMinutenTag || 0 });   // ⑨ · audit 10.11 Lohn m2 : par jour
+  // MA-TELEFON 24.12 : le champ s'ouvre avec le nombre déjà écrit à côté (l'Abrechnung en place, sinon le Vorschlag) ; un Vorschlag inconnu reste vide, une saisie gardée reste.
+  const oeffnen = (art) => { const m = abr && abr.minuten != null ? abr.minuten : vor.minuten; if (minuten === "" && m != null) setMinuten(String(m)); setOffen(art); };
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
   // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
@@ -1601,7 +1604,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
           ) : null}
           <label className="ze-abr-feld">
             <span className="ze-abr-l">{tt("Minuten")}</span>
-            <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
+            <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten" sichern pauseMs={300}
               className="inp ze-inp" inputMode="numeric"
               aria-label={tt("Abgerechnete Minuten")}
               placeholder={tt("Minuten")}
@@ -1663,13 +1666,13 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
         <div className="ze-abr-tat">
           {!rolleAus && <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-oeffnen"
             disabled={!!sperre || laeuft} title={sperre}
-            onClick={() => setOffen("abrechnung")}>
+            onClick={() => oeffnen("abrechnung")}>
             {abr ? tt("Neu abrechnen") : tt("Stunden abrechnen")}
           </button>}
           {nachtragZeigen ? (
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-nachtrag"
               disabled={laeuft} title=""
-              onClick={() => setOffen("nachtrag")}>
+              onClick={() => oeffnen("nachtrag")}>
               {tt("Nachtrag")}
             </button>
           ) : null}

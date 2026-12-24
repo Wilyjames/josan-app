@@ -24,7 +24,7 @@ export function blattZeilen(ws) {
   const rows = [];
   for (let r = a.r; r <= b.r; r++) {
     const zeile = [];
-    for (let c = 0; c <= b.c; c++) { const x = ws[colBuchst(c) + (r + 1)]; zeile.push(x ? (x.v ?? x.w ?? "") : ""); }
+    for (let c = 0; c <= b.c; c++) { const x = ws[colBuchst(c) + (r + 1)]; zeile.push(!x ? "" : x.t === "e" ? clean(x.w) || "#FEHLER" : (x.v ?? x.w ?? "")); }   // P1 24.12 : une cellule en erreur porte le CODE de l'erreur en `v` (« #REF! » = 23) : c'était lu comme un prix
     rows.push(zeile);
   }
   return rows;
@@ -37,6 +37,8 @@ const zahl = (v) => {
   const de = zahlAusDe(t); const n = de != null ? de : +t.replace(/,/g, "");   // revue 11.11 (P-17, TRANCHÉ) : la règle de la maison (« 1.150 » = 1150, « 1.234.567 » lisible — avant : 1,15 et 0) ; « 1,5 », « 1.234,56 » inchangés
   return Number.isFinite(n) ? n : 0;
 };
+// P1 24.12 : une cellule remplie dont `zahl` ne tire rien (« nach Aufwand », « ca. 100 », « #REF! ») valait 0 sans un mot. Vide ou tiret = 0, voulu.
+const unlesbar = (v) => { if (typeof v === "number") return false; const t = clean(v instanceof Date ? "Datum" : v).replace(/[€\s]/g, ""); return !!t && !/^[-–—]+$/.test(t) && zahlAusDe(t) == null && !Number.isFinite(+t.replace(/,/g, "")); };
 const deDatum = (s) => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null; };
 export function zeitraumAus(text) {
   const t = clean(text instanceof Date ? "" : text);
@@ -63,27 +65,45 @@ function blattLesen(ws, name) {
   const col = (n) => h.indexOf(n);
   const cNr = col("positionen"), cText = col("kurztext"), cPreis = col("preis"), cLV = col("mengelv"), cNT = col("mengent");
   const lnCols = h.map((x, j) => (/^ln\d+$/.test(x) ? { j, ln: +x.slice(2) } : null)).filter(Boolean);
-  const positionen = [], abrufe = lnCols.map((c) => ({ ln: `LN ${c.ln}`, datum: null, rechnungNr: "", mengen: {}, ausImport: true }));
+  const hinweise = [], nrn = new Set(); const positionen = [], abrufe = lnCols.map((c) => ({ ln: `LN ${c.ln}`, datum: null, rechnungNr: "", mengen: {}, ausImport: true }));
   rows.slice(kopf + 1).forEach((r) => {
     const nr = clean(r[cNr]).replace(/\.+$/, "");
     if (!nr || !/^\d/.test(nr)) return;
     const { einheit } = einheitAusKurztext(r[cText]);
+    if (nrn.has(nr)) hinweise.push({ blatt: name, nr, feld: "doppelt" }); nrn.add(nr);
+    [[cPreis, "Preis"], [cLV, "Menge - LV"], [cNT, "Menge - NT"], ...lnCols.map((c) => [c.j, `LN ${c.ln}`])].forEach(([j, feld]) => { if (j >= 0 && unlesbar(r[j])) hinweise.push({ blatt: name, nr, feld }); });
     positionen.push({ nr, kurztext: clean(r[cText]), einheit, preis: zahl(r[cPreis]), mengeLV: zahl(r[cLV]), mengeNT: cNT >= 0 ? zahl(r[cNT]) : 0 });
     lnCols.forEach((c, k) => { const m = zahl(r[c.j]); if (m) abrufe[k].mengen[nr] = m; });
   });
   return {
     blatt: name, ...meta, zeitraum: zeitraumAus(meta.zeitraum || ""),
-    positionen, abrufe: abrufe.filter((a) => Object.keys(a.mengen).length),
+    hinweise, positionen, abrufe: abrufe.filter((a) => Object.keys(a.mengen).length),
   };
 }
 
-/** Workbook SheetJS → { vertrag, lose[], fehler[] }. */
+/** Ce que l'import dit après l'écriture (les deux écrans) : [phrase, art]. Rien à signaler = la phrase d'hier, sans art. */
+export function importMeldung(r, tt = (x) => x) {
+  const f = r.fehler || [], h = r.hinweise || [], doppelt = f.filter((x) => x.grund === "projektnr_doppelt"), ohne = f.filter((x) => x.grund !== "projektnr_doppelt");
+  const teile = [`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}`];
+  if (ohne.length) teile.push(`${tt("nicht als LV gelesen")}: ${ohne.map((x) => x.blatt).join(", ")}`);
+  if (doppelt.length) teile.push(`${tt("nicht importiert, Projekt-Nr. steht schon auf einem anderen Blatt")}: ${doppelt.map((x) => `${x.blatt} (${x.projektNr})`).join(", ")}`);
+  const zeigen = (liste) => liste.slice(0, 5).join(", ") + (liste.length > 5 ? ` … (${liste.length})` : "");
+  const leer = h.filter((x) => x.feld !== "doppelt"), zwei = h.filter((x) => x.feld === "doppelt");
+  if (leer.length) teile.push(`${tt("nicht lesbar, als 0 übernommen")}: ${zeigen(leer.map((x) => `${x.blatt} ${x.nr} ${x.feld}`))}`);
+  if (zwei.length) teile.push(`${tt("Position doppelt")}: ${zeigen(zwei.map((x) => `${x.blatt} ${x.nr}`))}`);
+  return [teile.join(" · "), teile.length > 1 ? "warn" : undefined];
+}
+
+/** Workbook SheetJS → { vertrag, lose[], fehler[], hinweise[] }. */
 export function lvAusWorkbook(wb) {
   const fehler = [], lose = [];
   (Array.isArray(wb && wb.SheetNames) ? wb.SheetNames : []).forEach((n) => {   // SheetJS : SheetNames est posé par la bibliothèque
     const b = blattLesen(wb.Sheets[n], n);
     if (!b) { fehler.push({ blatt: n, grund: "kein_lv_kopf" }); return; }
     if (!b.positionen.length) { fehler.push({ blatt: n, grund: "keine_positionen" }); return; }
+    // P1 24.12 : la Projekt-Nr. est l'identité du Los (ré-import, Nachträge). Deux feuilles du même numéro posaient deux Lose au même `id`.
+    const nr = clean(b.projektNr || b.blatt);
+    if (lose.some((l) => clean(l.projektNr || l.blatt) === nr)) { fehler.push({ blatt: n, grund: "projektnr_doppelt", projektNr: nr }); return; }
     lose.push(b);
   });
   const erster = lose[0] || {};
@@ -94,7 +114,7 @@ export function lvAusWorkbook(wb) {
       zeitraum: b.zeitraum, bestellNr: b.bestellNr && b.bestellNr.toLowerCase() !== "x" ? b.bestellNr : "",
       positionen: b.positionen, abrufe: b.abrufe, rechnungsSchluessel: [],
     })),
-    fehler,
+    fehler, hinweise: lose.flatMap((b) => b.hinweise),
   };
 }
 

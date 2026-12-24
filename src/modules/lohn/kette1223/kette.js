@@ -52,11 +52,21 @@ const nochPapier = ({ datev, abrechnungen, auszahlungen, freigaben }, m) => {
   return (!!d && !d.some((x) => x.monat === m)) || (!!a && a.filter((x) => x && x.monat === m).length < Math.max(1, frei)) || (!!liste(auszahlungen) && unbezahlt([...auszahlungen, { monat: "", person: "" }], freigaben, m));
 };
 /** Le mois dont il s'agit aujourd'hui : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent ; sinon le mois en cours. Clôtures non lues : le mois d'avant. */
-export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null, auszahlungen = null, freigaben = null } = {}) {
+export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null, auszahlungen = null, freigaben = null, wiederOffen = false } = {}) {
   const jetzt = txt(heute).slice(0, 7), vor = vorigerMonat(jetzt);
   if (geschlossen(abschluss, vor) && frischZu(abschluss, vor, heute) && nochPapier({ datev: liste(exporte) && exporte.filter(istDatev), abrechnungen, auszahlungen, freigaben }, vor)) return vor;
+  if (wiederOffen && geschlossen(abschluss, vor) && frischZu(abschluss, vor, heute) && neuPruefen({ abschluss, exporte }, vor, datevIm({ exporte }, vor).map((x) => x.ts))) return vor;   // lohn:wieder_offen_zeigen_1224 : refermé, l'export date d'avant
   return geschlossen(abschluss, vor) && !fehltNoch((liste(exporte) || []).filter(istDatev), vor) && !fehltNoch(abrechnungen, vor) && !unbezahlt(auszahlungen, freigaben, vor) ? jetzt : vor;
 }
+
+const ms = (t) => { const n = Date.parse(txt(t)); return Number.isNaN(n) ? null : n; };
+const datevIm = (D, m) => (liste(D.exporte) || []).filter((x) => istDatev(x) && x.monat === m);
+/** Un mois rouvert (24.12) : ce qui a été fait reste fait, mais le dit, jusqu'à un export plus récent que la nouvelle clôture. `zeiten` : quand cette étape a été faite. Rend la phrase, ou "". */
+const neuPruefen = (D, m, zeiten) => {
+  const a = (D.abschluss && D.abschluss[m]) || {}, auf = ms(a.wiedergeoeffnetAm), zu = a.status === "geschlossen" ? ms(a.geschlossenAm) : null, danach = (t) => zu != null && ms(t) != null && ms(t) >= zu;
+  if (auf == null || !zeiten.length || zeiten.every(danach) || datevIm(D, m).some((x) => danach(x.ts))) return "";
+  return zeiten.some((t) => ms(t) != null && ms(t) < auf) ? "Vor dem Wiederöffnen gemacht, nach dem Schließen neu prüfen" : "Der Monat wurde wieder geöffnet, nach dem Schließen neu prüfen";
+};
 
 /** Une personne d'une étape. Le montant ne sort que pour qui lit la paie par personne (`D.jePerson`, posé par lesen.js). */
 const person = (D, { maId = null, name, text = "", betrag = null }) => ({ maId, name: txt(name) || "Ohne Namen", text, ...(D.jePerson && betrag != null ? { betrag: R2(betrag) } : {}) });
@@ -64,6 +74,11 @@ const jeName = (D, schichten, text) => {
   const je = new Map();
   for (const s of schichten) { const k = s.maId || s.name; const v = je.get(k) || { maId: s.maId || null, name: s.name, n: 0 }; v.n += 1; je.set(k, v); }
   return [...je.values()].sort((a, b) => b.n - a.n).map((v) => person(D, { ...v, text: text(v.n) }));
+};
+/** Qui est nommé dans `l` ({ maId, name }) : par l'id ; par le nom seulement si l'id n'est pas celui d'une autre ligne du mois. Deux homonymes : ce qui est à l'un n'est pas à l'autre. */
+const nennt = (D, z, l) => {
+  const id = (A) => txt(A.maId || lohnZeileFreigabeId(D.sd, A.name, A)), zeilen = new Set(z.map(id)), ids = new Set(l.map((x) => txt(x.maId)).filter(Boolean)), namen = new Set(l.filter((x) => !zeilen.has(txt(x.maId))).map((x) => txt(x.name).toLowerCase()).filter(Boolean));
+  return (A) => ids.has(id(A)) || namen.has(txt(A.name).toLowerCase());
 };
 /** Ce qu'une étape sait dire d'elle-même : { offen, grund, personen, geste, fehlt } ; `offen` null = pas lu. */
 const JE = {
@@ -120,15 +135,15 @@ const JE = {
     const kl = punkte.find((p) => p.id === "klaerung");
     return { offen: punkte.reduce((n, p) => n + p.offen, 0),
       grund: [...(b.ohneSatz ? [mz(b.ohneSatz, "Schicht hat keinen Stundensatz", "Schichten haben keinen Stundensatz")] : []), ...(b.anomalienHoch ? [mz(b.anomalienHoch, "schwere Auffälligkeit", "schwere Auffälligkeiten")] : []), ...(kl ? [punktText(kl)] : [])],
-      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
+      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { maId: f.maId || null, name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
       geste: !b.gesamt && kl ? LOHN("klaerung", "Klärungen öffnen") : LOHN("monat", "Auffälligkeiten prüfen", "lohn-pruefassistent") };
   },
   freigabe(D, { monat, vorher }) {
     const z = D.res && liste(D.res.rows); if (!z || !D.freigaben) return { offen: null };
     const ohne = z.filter((A) => !istFreigegeben(D.freigaben, monat, lohnZeileFreigabeId(D.sd, A.name, A), A));
     // la porte de l'écran juge par personne : sans Stundensatz, avec une Klärung ou un document manquant, elle refuse ; qui a encore une heure ou une retenue ouverte attend aussi
-    const hat = new Set(vorher.flatMap((v) => v.personen || []).flatMap((p) => [p.maId, txt(p.name).toLowerCase()]).filter(Boolean)), alle = (liste(D.klaerungen) || []).some((f) => !txt(f.name));
-    const id = (A) => A.maId || lohnZeileFreigabeId(D.sd, A.name, A), hatOffen = (A) => alle || hat.has(A.maId) || hat.has(txt(A.name).toLowerCase());
+    const hat = nennt(D, z, vorher.flatMap((v) => v.personen || [])), alle = (liste(D.klaerungen) || []).some((f) => !txt(f.name));
+    const id = (A) => A.maId || lohnZeileFreigabeId(D.sd, A.name, A), hatOffen = (A) => alle || hat(A);
     // jeder Grund wird genannt : wer keinen Stundensatz hat und dessen Dokumente fehlen, ist im Bildschirm Lohn-Monat auch gesperrt
     const gruende = (A) => [+A.ohneSatz > 0 ? "ohne Stundensatz" : "", D.sperren && D.sperren.has(id(A)) ? (D.ungeprueft && D.ungeprueft.has(id(A)) ? "Dokumente nicht geprüft" : "Dokumente nicht in Ordnung") : ""].filter(Boolean);
     // pourquoi une Freigabe déjà donnée ne vaut plus : reprise par quelqu'un (avec sa raison), ou l'heure ou le taux a changé depuis. Reprise : jamais dans un Ja groupé, quelqu'un avait une raison
@@ -145,14 +160,13 @@ const JE = {
     return { offen: zu ? 0 : 1, grund: zu ? [] : ["Der Monat ist noch offen"], personen: [], geste: LOHN("monat", "Monat abschließen", "lohn-abschluss-schliessen") };
   },
   datev(D, { monat }) {
-    const e = liste(D.exporte); if (!e) return { offen: null };
-    const da = e.filter((x) => istDatev(x) && x.monat === monat);
-    return { offen: da.length ? 0 : 1, zahl: da.length, grund: da.length ? [] : ["Es gibt noch keine DATEV-Datei für diesen Monat"], personen: [], geste: LOHN("monat", "DATEV-Datei erstellen", "lohn-export-datev") };
+    if (!liste(D.exporte)) return { offen: null };
+    const da = datevIm(D, monat), letzte = da.length ? [da.map((x) => x.ts).sort((a, b) => (ms(b) || 0) - (ms(a) || 0))[0]] : [], hinweis = neuPruefen(D, monat, letzte);
+    return { offen: da.length ? 0 : 1, zahl: da.length, hinweis, grund: da.length ? [hinweis].filter(Boolean) : ["Es gibt noch keine DATEV-Datei für diesen Monat"], personen: [], geste: LOHN("monat", "DATEV-Datei erstellen", "lohn-export-datev") };
   },
   abrechnung(D, { monat }) {
     const a = liste(D.abrechnungen), z = D.res && liste(D.res.rows); if (!a || !z) return { offen: null };
-    const da = new Set(a.filter((x) => x && x.monat === monat).flatMap((x) => [txt(x.maId), txt(x.name).toLowerCase()]).filter(Boolean));
-    const ohne = z.filter((A) => !da.has(txt(lohnZeileFreigabeId(D.sd, A.name, A))) && !da.has(txt(A.name).toLowerCase()));
+    const da = nennt(D, z, a.filter((x) => x && x.monat === monat)), ohne = z.filter((A) => !da(A));
     return { offen: ohne.length, zahl: z.length, leer: !z.length, grund: ohne.length ? [mz(ohne.length, "Person hat ihre Abrechnung noch nicht", "Personen haben ihre Abrechnung noch nicht")] : [],
       personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: "Abrechnung fehlt" })), geste: { text: "Abrechnungen hochladen", view: "lohn", anker: null } };
   },
@@ -163,9 +177,10 @@ const JE = {
     const null0 = (A) => A.nichts === true || (A.auszahlung != null && +A.auszahlung <= 0), satz = (A) => null0(A) && +A.ohneSatz > 0;
     const mit = z.filter((A) => !null0(A) || satz(A)), ohne = mit.filter((A) => !bezahlt(A)), frei = ohne.filter((A) => !satz(A) && istFreigegeben(D.freigaben, monat, lohnZeileFreigabeId(D.sd, A.name, A), A)), fertig = mit.filter(bezahlt), oS = ohne.filter(satz), warten = ohne.length - frei.length - oS.length;
     const wort = (A) => { const x = je.get(id(A)); if (satz(A)) return "ohne Stundensatz"; return x && x.zurueck ? `Zahlung zurückgenommen${x.zurueck.grund ? `: ${x.zurueck.grund}` : ""}` : frei.includes(A) ? "noch nicht als bezahlt bestätigt" : "noch nicht freigegeben"; };
-    return { offen: ohne.length, bereit: frei.length, bereite: frei.map((A) => ({ id: id(A), name: txt(A.name) || "Ohne Namen", auszahlung: A.auszahlung ?? null })), zahl: mit.length, leer: !z.length,
+    const hinweis = neuPruefen(D, monat, fertig.map((A) => bezahlt(A).ts));
+    return { offen: ohne.length, hinweis, bereit: frei.length, bereite: frei.map((A) => ({ id: id(A), name: txt(A.name) || "Ohne Namen", auszahlung: A.auszahlung ?? null })), zahl: mit.length, leer: !z.length,
       bezahlt: fertig.map((A) => ({ id: id(A), name: txt(A.name) || "Ohne Namen", am: bezahlt(A).bezahltAm, von: bezahlt(A).von })),
-      grund: [...(frei.length ? [`Bei ${mz(frei.length, "Person", "Personen")} ist der Lohn freigegeben und noch nicht als bezahlt bestätigt`] : []), ...(warten ? [`${mz(warten, "Person ist", "Personen sind")} noch nicht freigegeben`] : []), ...(oS.length ? [`Bei ${mz(oS.length, "Person", "Personen")} fehlt der Stundensatz`] : [])],
+      grund: [...(frei.length ? [`Bei ${mz(frei.length, "Person", "Personen")} ist der Lohn freigegeben und noch nicht als bezahlt bestätigt`] : []), ...(warten ? [`${mz(warten, "Person ist", "Personen sind")} noch nicht freigegeben`] : []), ...(oS.length ? [`Bei ${mz(oS.length, "Person", "Personen")} fehlt der Stundensatz`] : []), ...(hinweis ? [hinweis] : [])],
       personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: wort(A), betrag: satz(A) ? null : A.auszahlung })), geste: { text: "Auszahlung ansehen", view: "tagesberichte_team", anker: "abn.lohn-auszahlung" } };
   },
 };
@@ -174,7 +189,7 @@ const JE = {
  * LE MOIS ENTIER.
  * @param D ce que lohnKetteLesen a rendu ; `darf: false` (pas de droit Lohn) → null, rien n'est dit
  * @param o { monat, heute: "JJJJ-MM-TT", profil }
- * @returns { monat, name, laeuft, bis, schritte, aktuell, offen, fertig, nichtGelesen, geschlossen } — `aktuell` : la première étape où quelqu'un peut agir
+ * @returns { monat, name, laeuft, bis, schritte, aktuell, offen, fertig, neuPruefen, nichtGelesen, geschlossen } — `neuPruefen` : les étapes faites avant une réouverture ; `aktuell` : la première étape où quelqu'un peut agir
  */
 export function lohnKette(D, { monat, heute, profil = null } = {}) {
   if (!D || D.darf === false || !/^\d{4}-\d{2}$/.test(txt(monat))) return null;
@@ -196,10 +211,10 @@ export function lohnKette(D, { monat, heute, profil = null } = {}) {
     const v = { id: s.id, name: s.name, stand, wort: STAND_WORT[stand], zahl: vorbei ? 0 : w.offen, menge: w.zahl ?? null, dran: s.dran, beiMir: !!profil && tun && (s.dran === profil || profil === "master"),
       grund: vorbei ? [] : stand === "nicht_gelesen" ? [D.planFehlt ? `Nicht gelesen: ${D.planFehlt}` : "Nicht gelesen"] : w.leer ? ["Es gibt noch keine Schichten in diesem Monat"] : w.grund || [],
       blockiert: stand !== "wartet" ? [] : vor.length && !laeuft ? vor.map((x) => x.name) : laeuft ? [`Der Monat läuft bis ${ab(`${naechsterMonat(monat)}-01`, -1).split("-").reverse().join(".")}`] : [],
-      geste: tun ? w.geste || null : null, personen: vorbei ? [] : w.personen || [], ...(w.bereite ? { bereite: tun ? w.bereite : [] } : {}), ...(w.bezahlt ? { bezahlt: w.bezahlt } : {}) };
+      geste: tun ? w.geste || null : null, personen: vorbei ? [] : w.personen || [], ...(w.bereite ? { bereite: tun ? w.bereite : [] } : {}), ...(w.bezahlt ? { bezahlt: w.bezahlt } : {}), ...(w.hinweis ? { neuPruefen: true } : {}) };
     je.set(s.id, v); schritte.push(v);
   }
   const tut = schritte.filter((v) => v.stand === "offen" || v.stand === "haengt");
   return { monat, name: `Lohn-Monat ${monatName(monat)}`, laeuft, geschlossen: zu, bis: `${naechsterMonat(monat)}-${ZAHLTAG}`, schritte, aktuell: tut[0] || null,
-    offen: tut.reduce((n, v) => n + v.zahl, 0), fertig: schritte.every((v) => v.stand === "fertig"), nichtGelesen: schritte.filter((v) => v.stand === "nicht_gelesen").map((v) => v.name) };
+    offen: tut.reduce((n, v) => n + v.zahl, 0), fertig: schritte.every((v) => v.stand === "fertig"), neuPruefen: schritte.filter((v) => v.neuPruefen).map((v) => v.name), nichtGelesen: schritte.filter((v) => v.stand === "nicht_gelesen").map((v) => v.name) };
 }

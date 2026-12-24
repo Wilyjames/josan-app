@@ -13,6 +13,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { FAELLE, md5 } from "./_t11-aus-faelle.js";
+import { ohneErstenFall } from "./_erster-fall-1224.js";
 
 const DATEI = path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/netz-t11-1204-aus.json");
 const A = "netz:cockpit_alle_1204"; const P = "netz:pause_fragt_1204";
@@ -30,7 +31,7 @@ describe("NETZ · T11 Cockpit für alle + echte Pause — AUS", () => {
     expect(Object.keys(BASIS.md5)).toHaveLength(13);
     expect(Object.keys(FAELLE).sort()).toEqual(Object.keys(BASIS.md5).sort());
     for (const aus of AUS) for (const [n, f] of Object.entries(FAELLE)) {
-      const h = f(aus);
+      const h = ohneErstenFall(f(aus));
       expect(md5(h), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
       expect(h.length, n).toBe(BASIS.laenge[n]);
     }

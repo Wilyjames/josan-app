@@ -37,8 +37,10 @@ describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière va
     //    l'extinction ne fait qu'une lecture de plus de sa propre part, sans rien écrire.
     //  - netz:lese_bremse_1224 (24.12, MA-3) : le frein des lectures en panne agit AVANT toute carte (app_config peut être la source tombée) ;
     //    une valeur gardée après l'extinction ne fait qu'attendre 2 à 10 s une lecture déjà tombée, jamais une écriture.
+    //  - kraftstoff:offline_wartet_netz et tank:beleg_ausgang_1224 (24.12, MA-1) : app rouverte sans réseau, Tank disait « eingereicht, wird
+    //    geprüft » pour ce qui est encore sur le téléphone ; une valeur gardée après l'extinction ne change que cette phrase-là, et garde le Beleg.
     expect([...GEMERKTE_SCHALTER]).toEqual([
-      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224",   // MSK.A : la coque MA lit le bloc avant toute carte
+      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224",   // MSK.A : la coque MA lit le bloc avant toute carte
     ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {

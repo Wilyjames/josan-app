@@ -33,6 +33,7 @@ import {
   schichtEnde, selbstAntwortErlaubt, faelligeVon, offeneVon,
   nichtBestaetigbareTage, rueckwirkendeFaellige, schichtEndeAusSnap,
 } from "../logic.js";
+import { alsBerlin, berlinTeile } from "../../../lib/dates.js";
 import { unbestaetigteZeilen, stufeFuer } from "../rueck.js";
 import { relanceStufe, RELANCE_REGELN_STANDARD } from "../versionierung.js";
 
@@ -68,7 +69,7 @@ const am = (n, h = 0, m = 0) => {
   const d = new Date(MONTAG.getTime());
   d.setDate(d.getDate() + n);
   d.setHours(h, m, 0, 0);
-  return d;
+  return h || m ? alsBerlin(d) : d;   // une heure de Schicht est une heure de Berlin (h125) ; sans heure : le jour, tel quel
 };
 const isoTag = (n) => {
   const d = am(n);
@@ -272,11 +273,11 @@ describe("R09 · A11 — les minutes que la confirmation ouvre", () => {
 describe("R09 · A12 — la fin de Schicht, la fenetre de relance, la tardive", () => {
   it("la fin de Schicht est l'heure REELLE, minuit franchi compris", () => {
     const e = { tag: 1, von: "07:00", bis: "15:00" };
-    expect(schichtEnde(e, MONTAG.toISOString()).getHours()).toBe(15);
+    expect(berlinTeile(schichtEnde(e, MONTAG.toISOString())).stunde).toBe(15);
     const nuit = { tag: 1, von: "22:00", bis: "06:00" };
     const fin = schichtEnde(nuit, MONTAG.toISOString());
     expect(fin.getDate()).toBe(am(2).getDate());   // le lendemain du mardi, pas le mardi
-    expect(fin.getHours()).toBe(6);
+    expect(berlinTeile(fin).stunde).toBe(6);
   });
 
   it("le salarie repond lui-meme JUSQU'A la fin, pas apres — a la minute", () => {
@@ -288,7 +289,7 @@ describe("R09 · A12 — la fin de Schicht, la fenetre de relance, la tardive", 
 
   it("la porte de la SEMAINE lit la meme heure depuis le SNAPSHOT — un seul juge", () => {
     const snap = { d: isoTag(1), u: "07:00-15:00", b: "Kaiserslautern Hbf" };
-    expect(schichtEndeAusSnap(snap).getHours()).toBe(15);
+    expect(berlinTeile(schichtEndeAusSnap(snap)).stunde).toBe(15);
     expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],
       am(1, 14, 0))).toHaveLength(0);
     expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],

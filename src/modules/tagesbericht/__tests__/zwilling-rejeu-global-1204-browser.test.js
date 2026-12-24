@@ -66,6 +66,13 @@ async function simulieren(page, art) {
 }
 const wahl = async (page, k, text) => { await page.click(`[data-regel-wahl='${k}']`); await page.getByRole("option", { name: text, exact: true }).click(); };
 
+// 24.12.2026 (e04a97ec1e3, ordre du Chef) : le motif est facultatif. L'empreinte d'hier n'est PAS refaite : ces deux différences, et elles seules, sont
+// remises comme hier avant de comparer ; sans l'une d'elles dans la page, l'essai rougit.
+const GRUND_FREI = [
+  ['</label><div style="display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0px;"><button type="button" class="tb-knopf-prim" data-regel-geste="uebernehmen" style=',
+    '</label><p class="tb-hinweis" style="color: var(--tx-muted);">Bitte einen Grund angeben (3–300 Zeichen).</p><div style="display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0px;"><button type="button" class="tb-knopf-prim" data-regel-geste="uebernehmen" disabled="" title="Bitte einen Grund angeben" style='],
+];
+const wieGestern = (h) => GRUND_FREI.reduce((s, [neu, alt]) => { expect(s.split(neu).length, "le motif facultatif, une fois").toBe(2); return s.replace(neu, alt); }, h);
 /** Le parcours du lot R : l'empreinte du DOM de la carte à chaque étape. */
 async function parcours(global) {
   const page = await seite({ global });
@@ -77,7 +84,7 @@ async function parcours(global) {
   await wahl(page, "art", "Träger eines Schritts");
   await wahl(page, "wert", "Disposition");
   await simulieren(page, "traeger");
-  dom.traeger = md5(await karteHtml(page));
+  dom.traeger = md5(wieGestern(await karteHtml(page)));
   await page.click("[data-regel-geste='verwerfen']");
   await page.evaluate((e) => window.__entwurf(e), KETTE);
   await page.waitForSelector("[data-regel-kette]");
@@ -90,7 +97,7 @@ async function parcours(global) {
   await page.click("[data-regel-geste='verwerfen']");
   await page.evaluate((e) => window.__entwurf(e), STUFE);
   await simulieren(page, "stufe");
-  dom.stufe = md5(await karteHtml(page));
+  dom.stufe = md5(wieGestern(await karteHtml(page)));
   await page.click("[data-regel-geste='verwerfen']");
   dom.verworfen = md5(await karteHtml(page));
   const rufe = await page.evaluate(() => window.__rufe);

@@ -37,7 +37,7 @@ const ZYKLUS_WORT = { monatlich: "monatlich", woechentlich: "wöchentlich",
 
 export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   zahlungen = [], regeln = {}, toast, akteur = "Verwaltung", drole = "verwaltung",
-  schreibRechte = null }) {
+  schreibRechte = null, mitarbeiter = [] }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const [regelForm, setRegelForm] = useState(null);
 
@@ -307,7 +307,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {+v.kaution > 0 && !ukKautionSchluesselAn() && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
                   {v.notiz && <span>📝 {v.notiz}</span>}
-                </div>{ukKautionSchluesselAn() && <KautionSchluessel vertrag={v} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />}
+                </div>{ukKautionSchluesselAn() && <KautionSchluessel vertrag={v} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} />}
 
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
                 {eigene.length > 0 &&

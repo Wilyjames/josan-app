@@ -9,7 +9,7 @@
 //  Les Schulungen suivent déjà `mitarbeiterId` ; le Büro (`buero`) suit déjà `maId`.
 //  Module à part : nachweis.js est cité par numéro de ligne, on n'y insère rien (banc sim5 ⑩).
 // ============================================================
-import { lohnGruppeMaIdAn, fichenMitNamen } from "./lohnGruppeMaId.js";
+import { lohnGruppeMaIdAn, fichenMitNamen, trenntVonAusgetretenen } from "./lohnGruppeMaId.js";
 import { gleicherName } from "../../lib/format.js";
 import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 
@@ -18,6 +18,7 @@ const geteilt = (ma, sd) => !!(sd && ma && ma.id && lohnGruppeMaIdAn() && fichen
 
 /** Les sources de `kategorienAusDaten` pour CETTE fiche, ou `null` (AUS, nom non partagé…) : l'appelant garde les siennes. */
 export function kategorienQuellenJeFiche({ ma, antraege, einsaetze, sd }) {
+  const trennt = trenntVonAusgetretenen(sd, ma); if (trennt) return { antraege: (antraege || []).filter(trennt), einsaetze: (einsaetze || []).filter(trennt) };   // MA-2 24.12 : ein Ausgetretener mit gleichem Namen
   if (!geteilt(ma, sd)) return null;
   const meins = (x) => { if (!x) return x; const id = kqId(x); if (id) return id === ma.id ? (gleicherName(x.name, ma.name) ? x : { ...x, name: ma.name }) : null; return gleicherName(x.name, ma.name) ? null : x; };
   const sieb = (l) => (l || []).map(meins).filter((x) => x !== null);

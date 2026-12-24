@@ -1,6 +1,9 @@
 // MA-1 · 23.12.2026 — son Lohn dans « Alles, was über dich läuft » : les états, qui est dran, et jamais un « pas là » pour un « pas lu ». DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
 import { lohnFaeden, istLage, vormonat, monatZaehlen, PROFIL_LOHN } from "../../modules/zwillingMa/lohnEigen.js";
+import { lohnTage } from "../../modules/zwillingMa/quellen.js";
+import { lohnVoll, normSd } from "../../lib/lohn.js";
+import { emptyBlock, setDurchfuehrung, weekEinsaetze } from "../../lib/woche.js";
 import { ketteBauen } from "../../modules/zwillingMa/kette.js";
 import { maKetteOhneLohnwort } from "../../modules/zwillingMa/maWortfilter.js";
 import { wirdGeprueft } from "../../modules/maDesign2/stunden/Stunden.jsx";
@@ -43,6 +46,29 @@ describe("le mois passé", () => {
     const l = lauf({ abrechnungen: [{ monat: "2026-10", fileId: "a", ts: "2026-11-05" }, { monat: "2026-11", fileId: "b", ts: "2026-12-05T08:00:00Z" }] });
     expect(l.map((x) => x.id)).toEqual(["lohn:da:2026-11"]); expect(l[0]).toMatchObject({ titel: "Lohnabrechnung November 2026", zustand: "ist da", geste: { ziel: { profil: PROFIL_LOHN } } });
     expect(lauf({ abrechnungen: [{ monat: "2026-11", fileId: "", ts: "" }] })[0].zustand).toBe("Datei nicht mehr vorhanden");
+  });
+});
+
+describe("une Schicht que la paie retient (ni constat, ni Ist-Zeit libérée) ne compte pas le plan", () => {
+  const satz = (ist, offen) => f(lauf({ tage: [NOV[0], { ...t("2026-11-03", ist), konstatOffen: offen }] }), "lohn:monat:2026-11").grund;
+  it("sans Ist-Zeit, refusée ou en Prüfung", () => {
+    for (const ist of [null, nein]) expect(satz(ist, true)).toBe("Eine Schicht ohne gültige Ist-Zeit zählt erst, wenn das Büro sie geprüft hat. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen.");
+    expect(satz(offen, true)).toBe("Eine Schicht zählt erst, wenn das Büro sie geprüft hat.");
+  });
+  it("la source dit ce que la paie fait : retenue sans constat, payée avec un constat ou une Ist-Zeit libérée", () => {
+    const b = emptyBlock(), leer = { funktion: "", gemeldet: "", abgerechnet: "", auto: "" }; b.titles[0] = "Probe Nord"; b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:30", kunde: "K" };
+    b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (d ? leer : { ...leer, funktion: "100 SI", gemeldet: "Mia Erfunden", maId: "m1" })) }];
+    const w = { tag: "02.11-08.11.26", monday: new Date(2026, 10, 2).toISOString(), blocks: [b] }, sd = normSd({ mitarbeiter: [{ id: "m1", name: "Mia Erfunden" }], loehne: { m1: { std: 20 } } });
+    const bild = (ist = {}) => { const e = weekEinsaetze(w)[0], x = lohnTage([w], ist, () => true)[0]; return [x.datum, x.konstatOffen, lohnVoll(sd, e, new Date(2026, 10, 2, 12), x.ist).total > 0]; };
+    try {
+      setDurchfuehrung({}); const id = weekEinsaetze(w)[0].id;
+      expect(bild()).toEqual(["2026-11-02", true, false]); expect(bild({ [id]: offen })).toEqual(["2026-11-02", true, false]); expect(bild({ [id]: ok })).toEqual(["2026-11-02", false, true]);
+      setDurchfuehrung({ "02.11-08.11.26_mia erfunden": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } }); expect(bild()).toEqual(["2026-11-02", false, true]);
+    } finally { setDurchfuehrung({}); }
+  });
+  it("avec un constat : les phrases d'hier", () => {
+    expect(satz(null, false)).toBe("Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen.");
+    expect(satz(offen, false)).toBe("Bis zur Prüfung zählt der Plan.");
   });
 });
 

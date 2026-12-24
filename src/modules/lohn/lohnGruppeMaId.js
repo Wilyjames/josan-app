@@ -171,7 +171,7 @@ export function lohnFicheSchluessel(sd, ma) {
   const id = clean(ma && ma.id);
   if (!id) return k;
   const f = fichenMitNamen(sd || {}, ma.name);
-  return f.length > 1 && f.includes(id) ? "#" + id : k;
+  return (f.length > 1 && f.includes(id)) || (f.length && !f.includes(id) && (reg(sd)[id] || {}).datum) ? "#" + id : k;   // MA-2 24.12 : un sorti dont un vivant porte le nom : SA clé, pas celle du vivant
 }
 
 /** T3 : la clé d'une LIGNE de paie (`A` de `berechneLohnMonat`, ou une ligne de photo `{ name, maId }`) dans une
@@ -242,4 +242,24 @@ export async function lohnSonderfallNameSchreiben({ name, maId = null, sdLesen, 
   const id = clean(maId);
   if (!id || !f.includes(id)) throw new Error(SONDERFALL_FICHE_FEHLT);
   return "#" + id;
+}
+
+/** MA-2 · 24.12.2026 — EINE AKTIVE UND EINE AUSGETRETENE PERSON MIT GLEICHEM NAMEN. `fichenMitNamen` nennt dann nur die aktive, also galt
+ *  der Name als nicht geteilt : Urlaub, Krank, Arbeitstage und AZK der einen zählten bei der anderen mit. Rend `null` (AUS, oder kein solcher
+ *  Fall), sonst die Frage « gehört dieser Eintrag zu `ma` ? » : die ausgetretene nur mit ihrer Nummer ; die aktive alles außer den Nummern der
+ *  Ausgetretenen — ein Eintrag ohne Nummer bleibt bei ihr, wie seine Lohnzeile (`lohnGruppeResolver.einsatz`). */
+export function trenntVonAusgetretenen(sd, ma) {
+  if (!lohnGruppeMaIdAn() || !sd || !ma || !ma.id || !ma.name) return null;
+  const id = clean(ma.id), aktiv = namenIndex(lebende(sd)).get(namensSchluessel(ma.name));
+  if (!aktiv || !aktiv.length) return null;
+  const weg = new Set(ausgetreteneNeben(sd, ma.name));
+  if (weg.has(id)) return (x) => clean(x && x.maId) === id;
+  return aktiv.length === 1 && weg.size ? (x) => !weg.has(clean(x && x.maId)) : null;
+}
+
+/** Die Nummern der Ausgetretenen, deren Namen heute eine aktive Person trägt ; ohne aktive Person : keine (dann gilt `fichenMitNamen`). */
+export function ausgetreteneNeben(sd, name) {
+  const aktiv = namenIndex(lebende(sd)).get(namensSchluessel(name));
+  if (!aktiv || !aktiv.length) return [];
+  return Object.entries(reg(sd)).filter(([x, e]) => e && e.datum && e.name && !aktiv.includes(x) && gleicherName(e.name, name)).map(([x]) => x);
 }

@@ -11,7 +11,7 @@ export function lohnAusgleichSaetze({ mk, ausgleichMonat = null, ausgleichEigen 
   const out = [];
   if (ausgleichMonat && ausgleichMonat.summe && ausgleichMonat.summe.personen > 0) {
     const s = ausgleichMonat.summe;
-    out.push({ art: "vormonat", text: `↺ ${ausgleichMonat.alteRegel ? tt("Ausgleich aus dem nach der alten Regel ausgezahlten Monat") : tt("Ausgleich aus dem wieder geöffneten Monat")} ${monthLabel(ausgleichMonat.monat)}: ${ausgleichMonat.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} ${euro(s.bereitsAusgezahlt)} · ${tt("neu")} ${euro(s.neu)} → ${tt("Ausgleich")} ${vz(s.ausgleich)}${euro(s.ausgleich)} (${s.personen} ${tt(s.personen === 1 ? "Person" : "Personen")}). ${tt("Verrechnet in „Lohn (automatisch)“ (Lohnart 1012 / 1013) — diese Unteransicht und ihr Export rechnen ihn nicht ein.")}` });
+    out.push({ art: "vormonat", text: `↺ ${ausgleichMonat.alteRegel ? tt("Ausgleich aus dem nach der alten Regel ausgezahlten Monat") : ausgleichMonat.nachtrag ? tt("Nachtrag nach dem Abschluss von") : tt("Ausgleich aus dem wieder geöffneten Monat")} ${monthLabel(ausgleichMonat.monat)}: ${ausgleichMonat.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} ${euro(s.bereitsAusgezahlt)} · ${tt("neu")} ${euro(s.neu)} → ${tt("Ausgleich")} ${vz(s.ausgleich)}${euro(s.ausgleich)} (${s.personen} ${tt(s.personen === 1 ? "Person" : "Personen")}). ${tt("Verrechnet in „Lohn (automatisch)“ (Lohnart 1012 / 1013) — diese Unteransicht und ihr Export rechnen ihn nicht ein.")}` });
   }
   if (ausgleichEigen && ausgleichEigen.gesamt) {
     const g = ausgleichEigen.gesamt;

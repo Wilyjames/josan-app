@@ -47,6 +47,7 @@ src/modules/dokumentation/regeln.js
 src/modules/dokumentation/repository.js
 src/modules/dokumentation/zip.js
 src/modules/ln/abgelehntSchliesst.js
+src/modules/ln/abgelehnteTage.js
 src/modules/ln/abrechenbarGlocke.js
 src/modules/ln/anfordernEinmal.js
 src/modules/ln/anforderungSchliessen.js
@@ -96,6 +97,7 @@ src/modules/ln/components/LnwVorbereitung.jsx
 src/modules/ln/components/NachtraegeAbrechenbar.jsx
 src/modules/ln/components/PflichtListe.jsx
 src/modules/ln/components/PflichtOffen.jsx
+src/modules/ln/components/PlanAbgleich.jsx
 src/modules/ln/components/RechnungAbgleich.jsx
 src/modules/ln/components/SakraKanal.jsx
 src/modules/ln/components/SakraLnBereich.jsx
@@ -125,6 +127,7 @@ src/modules/ln/kanalRepository.js
 src/modules/ln/kastenNachweise.js
 src/modules/ln/kastenNummern.js
 src/modules/ln/ketteLnSchirm1223.js
+src/modules/ln/ketteLnSchirmLesen1224.js
 src/modules/ln/klaerung.js
 src/modules/ln/klaerungFrist.js
 src/modules/ln/kompassWoche.js
@@ -192,7 +195,9 @@ src/modules/ln/sucheQuellen.js
 src/modules/ln/unterschriftAnfordern.js
 src/modules/ln/useBueroProjekte.js
 src/modules/ln/useLnDossiers.js
+src/modules/ln/usePlanAbgleich.js
 src/modules/ln/useRechnregEineQuelle1213.js
+src/modules/ln/useVorbereitetZahl.js
 src/modules/ln/vorabUrteil.js
 src/modules/ln/zeitbefundLn1214.js
 src/modules/ln/zeitbefundLnRegel1214.js
@@ -213,6 +218,7 @@ src/modules/projekte/akteVerbundenWelt.js
 src/modules/projekte/akteVerlaufAbfrage.js
 src/modules/projekte/aktenAbfrage.js
 src/modules/projekte/alarmZentrale.js
+src/modules/projekte/auftragssumme1224.js
 src/modules/projekte/behinderungKandidaten.js
 src/modules/projekte/components/AbrufRechnungVorschlag.jsx
 src/modules/projekte/components/AbrufVorschlaege.jsx
@@ -228,6 +234,7 @@ src/modules/projekte/components/LvDbPanel.jsx
 src/modules/projekte/components/LvLosePanel.jsx
 src/modules/projekte/components/LvWaechter.jsx
 src/modules/projekte/components/MachbarkeitPanel.jsx
+src/modules/projekte/components/MargeAusRechnungen.jsx
 src/modules/projekte/components/MehrleistungMelden.jsx
 src/modules/projekte/components/MehrleistungenListe.jsx
 src/modules/projekte/components/NachtragModellPanel.jsx
@@ -239,12 +246,14 @@ src/modules/projekte/components/ProjektAuftrag.jsx
 src/modules/projekte/components/ProjektDokuModul.jsx
 src/modules/projekte/components/ProjektDokumentation.jsx
 src/modules/projekte/components/ProjektFacette.jsx
+src/modules/projekte/components/ProjektLnListe.jsx
 src/modules/projekte/components/ProjektLnModus.jsx
 src/modules/projekte/components/ProjektSpur1223.jsx
 src/modules/projekte/components/ProjektStammdaten.jsx
 src/modules/projekte/components/ProjektUnklar.jsx
 src/modules/projekte/components/ProjekteBereich.jsx
 src/modules/projekte/components/ProjekteLage.jsx
+src/modules/projekte/components/SchrittZumPlan.jsx
 src/modules/projekte/components/SollLvMatrix.jsx
 src/modules/projekte/components/TrackerAlarm.jsx
 src/modules/projekte/components/TrackerAntrag.jsx
@@ -257,7 +266,9 @@ src/modules/projekte/components/TrackerLv.jsx
 src/modules/projekte/components/TrackerMengeGenehmigt.jsx
 src/modules/projekte/components/TrackerParameter.jsx
 src/modules/projekte/components/TrackerRegister.jsx
+src/modules/projekte/components/WarteKnopf.jsx
 src/modules/projekte/components/trackerStil.js
+src/modules/projekte/ehrlichToast1224.js
 src/modules/projekte/eingabe.js
 src/modules/projekte/einsatzProjekt.js
 src/modules/projekte/export.js
@@ -268,6 +279,7 @@ src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js
 src/modules/projekte/kontrolleErfassungSpeichern.js
 src/modules/projekte/lage1223.js
+src/modules/projekte/lnDesProjekts.js
 src/modules/projekte/lnStandMassgeblich.js
 src/modules/projekte/lnVersand/LnVersandBadge.jsx
 src/modules/projekte/lnVersand/LnVersandLage.jsx
@@ -308,6 +320,7 @@ src/modules/projekte/nachtragPremium1213.js
 src/modules/projekte/nachtragTerrain.js
 src/modules/projekte/nachtragTerrainRepository.js
 src/modules/projekte/ntAntrag.js
+src/modules/projekte/nurBekannt1224.js
 src/modules/projekte/ohneLvPosition1213.js
 src/modules/projekte/pjBereiche.js
 src/modules/projekte/pjKopf.js
@@ -325,6 +338,7 @@ src/modules/projekte/punktFolge.js
 src/modules/projekte/qmFreigabe.js
 src/modules/projekte/rechnungOhneLv.js
 src/modules/projekte/repository.js
+src/modules/projekte/schrittZumPlan.js
 src/modules/projekte/sollLvGruppen1212.js
 src/modules/projekte/spur1223.js
 src/modules/projekte/sucheQuellen.js
@@ -527,7 +541,9 @@ src/modules/projektierung/verbindung.js
 src/modules/projektierung/vorschlagKontext.js
 src/modules/projektierung/weichen.js
 src/modules/projektierung/weitereProjektierungen.js
+src/modules/projektierung/werktag1224.js
 src/modules/projektierung/wochenplan.js
+src/modules/projektierung/wochenplanAntwort1224.js
 src/modules/projektierung/wochenplanBindung.js
 src/modules/projektierung/zentraleKm.js
 src/modules/projektierung/zwischenablage.js
@@ -723,6 +739,7 @@ src/modules/tagesbericht/verteilungDienst.js
 src/modules/tagesbericht/verteilungStil.jsx
 src/modules/tagesbericht/vorrat.js
 src/modules/tagesbericht/vorratDemo.js
+src/modules/tagesbericht/vorratKurz1224.js
 src/modules/tagesbericht/vorratRuhe.js
 src/modules/tagesbericht/vorschlag.js
 src/modules/tagesbericht/vorschlagEindeutig.js

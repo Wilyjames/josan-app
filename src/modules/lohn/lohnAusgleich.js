@@ -57,11 +57,28 @@ export function wiedergeoeffnet(abschluss) {
  *  `{ erstelltAm, brutto, jeMitarbeiter: [{ maId, name, brutto, ausgleich, azkEinbehalten, azkEinbehaltenStunden }] }` oder null. */
 export function bereitsAusgezahltStand(abschluss) {
   const s = abschluss && abschluss.schnappschuss;
+  if (s && s.lohn && nichtAusgezahlt(abschluss)) return bereitsAusgezahltAus({ ...s, bereitsAusgezahlt: null });   // D1
   return s && (s.bereitsAusgezahlt || s.lohn) ? bereitsAusgezahltAus(s) : null;
 }
 
+/** D1 (24.12.2026, lohn:schon_ausgezahlt_frage_1224) — beim Wieder-Öffnen beantwortet : « Wurde dieser Monat schon ausgezahlt? » → Nein.
+ *  Dann ist die LETZTE Photo der Stand, nicht die erste : zu 3.064,50 geschlossen, geöffnet, zu 3.028,50 geschlossen, dann ein Nachtrag von
+ *  −36 € → der Folgemonat zieht 36 € ab, nicht 72 €. Solange er offen ist, wird er selbst noch ausgezahlt : kein Ausgleich im Folgemonat.
+ *  Ohne Antwort (vor der Frage geöffnet) oder mit « Ja » : die erste Photo, wie immer. « Alte Regel » ist immer ausgezahlt. */
+export const nichtAusgezahlt = (abschluss) => { const s = abschluss && abschluss.schnappschuss, b = s && s.bereitsAusgezahlt;
+  return !!abschluss && abschluss.ausgezahlt === "nein" && !abschluss.alteRegel && !(b && b.alteRegel); };
+
+/** D1b (24.12.2026, lohn:nachtrag_ausgleich_1224) — ein geschlossener, nie geöffneter Monat, dessen Photo sagt « ein Nachtrag zählt » (beim Schließen
+ *  gesetzt, MonatsAbschluss.jsx) : was sich danach ändert, gleicht der Folgemonat aus. Eine Photo ohne das Zeichen bleibt, was sie war. */
+export const nurNachtrag = (abschluss) => { const s = abschluss && abschluss.schnappschuss;
+  return !!s && s.nachtragZaehlt === true && abschluss.status === "geschlossen" && !wiedergeoeffnet(abschluss) && !abschluss.alteRegel && !(s.bereitsAusgezahlt && s.bereitsAusgezahlt.alteRegel); };
+
+/** Muss die Frage gestellt werden ? Nicht, wenn die Auszahlung schon feststeht (mit « Ja » beantwortet, oder « alte Regel »). */
+export const ausgezahltFrageNoetig = (abschluss) => { const s = abschluss && abschluss.schnappschuss, b = s && s.bereitsAusgezahlt;
+  return !!s && !!(s.lohn || b) && abschluss.ausgezahlt !== "ja" && !abschluss.alteRegel && !(b && b.alteRegel); };
+
 /** Braucht der Folgemonat einen Ausgleich ? Wieder geöffnet UND ein ausgezahlter Stand. */
-export const ausgleichNoetig = (abschluss) => { const st = bereitsAusgezahltStand(abschluss); return !!st && (wiedergeoeffnet(abschluss) || !!abschluss.alteRegel || !!st.alteRegel); };   // 05.11.2026 : ein geschlossener Monat der Liste « alte Regel » (Photo mit bereitsAusgezahlt.alteRegel) gleicht aus, auch nie geöffnet
+export const ausgleichNoetig = (abschluss) => { const st = bereitsAusgezahltStand(abschluss); return !!st && !(nichtAusgezahlt(abschluss) && abschluss.status !== "geschlossen") && (wiedergeoeffnet(abschluss) || nurNachtrag(abschluss) || !!abschluss.alteRegel || !!st.alteRegel); };   // 05.11.2026 : ein geschlossener Monat der Liste « alte Regel » (Photo mit bereitsAusgezahlt.alteRegel) gleicht aus, auch nie geöffnet
 
 /** 05.11.2026 · LN-ABGLEICH — DER ERSTE ABSCHLUSS EINES MONATS « NACH DER ALTEN REGEL AUSGEZAHLT ».
  *  Die Photo ginge vor ; photographierte sie nur das neue Brutto, wäre der Ausgleich alt → neu verloren. Darum hält der
@@ -72,7 +89,7 @@ export const ausgleichNoetig = (abschluss) => { const st = bereitsAusgezahltStan
  *  Verlauf), `sperre` = Grund, nicht zu schließen (der Stand « alte Regel » ist noch nicht gerechnet). */
 export function abschlussVorher({ monat, abschluss = null, bezahltAlt = null, eigen = null } = {}) {
   const s = abschluss && abschluss.schnappschuss;
-  if (s && (s.bereitsAusgezahlt || s.lohn)) return { vorher: s, abschluss, sperre: null };
+  if (s && (s.bereitsAusgezahlt || s.lohn)) return { vorher: nichtAusgezahlt(abschluss) ? null : s, abschluss, sperre: null };   // D1 : nicht ausgezahlt → die neue Photo erbt nichts, sie ist der Stand
   if (!Array.isArray(bezahltAlt) || !bezahltAlt.includes(monat)) return { vorher: null, abschluss, sperre: null };
   const st = eigen && eigen.alteRegel && eigen.bereitsAusgezahlt;
   if (!st || !Array.isArray(st.jeMitarbeiter)) return { vorher: null, abschluss, sperre: "Dieser Monat ist nach der alten Regel ausgezahlt; der Stand « bereits ausgezahlt (alte Regel) » ist noch nicht berechnet — bitte einen Moment warten und erneut schließen." };
@@ -115,6 +132,7 @@ function vorMonatsende(monat, erstelltAm) {
  *  azkBereitsAusgezahltEuro, nachberechnung, unbekannt }` (Euro ; `ausgleich` = neu − bereits ausgezahlt). */
 export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // lohn:gruppe_maid_1122 (T3) : `sd` — AN, la clé de la ligne suit la fiche (lohnZeileSchluessel) ; AUS ou sans sd, le nom
   if (!ausgleichNoetig(abschluss) || !res || !Array.isArray(res.rows)) return null;
+  const nachtrag = nurNachtrag(abschluss); if (nachtrag && !res.rows.length) return null;   // D1b : ein Monat ohne eine Zeile ist nicht geladen, nicht « alles zurück »
   const stand = bereitsAusgezahltStand(abschluss);
   const jm = stand.jeMitarbeiter || [];
   const jeMa = new Map();
@@ -149,6 +167,7 @@ export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // 
     const z = zeile(j.name, j.maId, null, j); alle.push(z);
     if (z.ausgleich || z.unbekannt) jeMa.set(lohnZeileSchluessel(sd, j), z);
   });
+  if (nachtrag && !jeMa.size) return null;   // unverändert : nichts zu sagen
   const zs = [...jeMa.values()];
   const summe = { bereitsAusgezahlt: R2(zs.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(zs.reduce((s, z) => s + z.neu, 0)),
     ausgleich: R2(zs.reduce((s, z) => s + z.ausgleich, 0)), azkBereitsAusgezahltEuro: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltEuro, 0)),
@@ -156,7 +175,7 @@ export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // 
   const gesamt = { bereitsAusgezahlt: R2(alle.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(alle.reduce((s, z) => s + z.neu, 0)),
     ausgleich: summe.ausgleich, personen: alle.length };
   const alteRegel = !!(abschluss.alteRegel || stand.alteRegel);
-  return { monat, alteRegel, bereitsAusgezahlt: stand, stand: { erstelltAm: stand.erstelltAm || null, vorMonatsende: !alteRegel && vorMonatsende(monat, stand.erstelltAm), alteRegel }, jeMa, alle, summe, gesamt };
+  return { monat, ...(nachtrag ? { nachtrag } : {}), alteRegel, bereitsAusgezahlt: stand, stand: { erstelltAm: stand.erstelltAm || null, vorMonatsende: !alteRegel && vorMonatsende(monat, stand.erstelltAm), alteRegel }, jeMa, alle, summe, gesamt };
 }
 
 const monatDavor = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 1 ? `${+t[1] - 1}-12` : `${t[1]}-${String(+t[2] - 1).padStart(2, "0")}`; };
@@ -176,3 +195,8 @@ export function ausgleichFuer({ monat, abschluesse = {}, rechne, rechneAlt = nul
 }
 
 export const naechsterMonat = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 12 ? `${+t[1] + 1}-01` : `${t[1]}-${String(+t[2] + 1).padStart(2, "0")}`; };
+
+/** Die Zeile « Auszahlung » nach einem Nachtrag (24.12.2026, ABNAHME-2) : dasselbe Wort wie beim Brutto, solange es dieselbe Summe ist. Hat sich
+ *  auch ein Abzug geändert, ist es eine andere : der Folgemonat gleicht nur das Brutto aus, dann bleibt « Bitte erklären ». */
+export const nachtragGleichtAus = (abschluss, abweichung) => nurNachtrag(abschluss) && !!abweichung && abweichung.differenz != null
+  && Math.abs((+abweichung.differenz || 0) - (+abweichung.auszahlungDifferenz || 0)) < 0.01;

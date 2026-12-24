@@ -151,7 +151,7 @@ export default function LnwTab({
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
     [weeks, gewaehlt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), weeks, ...(sd ? { stammdaten: sd } : {}) }), [weeks, sd]);   // PLAN SMART 12.11 · CH5 : le plan que l'onglet a lu ; la file des LN n'est pas lue ici (« nicht gelesen »)
 
-  const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
+  const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege, bueroProjekte }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege, bueroProjekte]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
     () => (grundlage ? grundlage.bund : null),
     [grundlage]);
 

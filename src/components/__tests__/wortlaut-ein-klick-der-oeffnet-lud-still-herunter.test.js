@@ -223,11 +223,11 @@ describe("⑪ `App.jsx` · `Antraege` — l'AU-Bescheinigung de l'homme s'ouvre 
 });
 
 describe("⑫ `App.jsx` · `LNView` — le Leistungsnachweis s'ouvre (côté Dispo)", () => {
-  it("`download(r)` ouvre, et la marque « lu » du n°209 reste", () => {
+  it("`download(r)` ouvre (24.12.2026 : ouvrir n'est plus une condition, la marque « lu » est partie)", () => {
     const b = geste(APP, "const download=async(r)=>{", "// S06 (KONF2)");
     expect(b, "LNView : le geste ne télécharge plus en silence").not.toContain("downloadDataUrl(");
-    expect(b, "`setSeen` est ce qui débloque `lnMustRead` — le perdre rouvrirait le n°209")
-      .toContain("setSeen(");
+    expect(b).toContain("setLnVorschau(");
+    expect(APP, "plus aucun verrou « ouvrir d'abord » dans la liste LN").not.toContain("lnMustRead");
   });
 });
 

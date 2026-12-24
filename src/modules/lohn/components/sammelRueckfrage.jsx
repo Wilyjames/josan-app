@@ -26,7 +26,7 @@ export function sammelRueckfrage(plan, monat) {
         </>}
         {(plan.schon || []).length > 0 &&
           <div className="muted">{tt("Schon freigegeben")}: {plan.schon.length}</div>}
-        <div>{tt("Nach der Freigabe sind Stunden und Sätze dieses Monats für diese Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht.")}</div>
+        <div>{tt("Die Freigabe gilt genau für diese Beträge. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}</div>
       </div>
     ),
     gefahr: true,

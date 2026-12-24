@@ -1,3 +1,4 @@
+import { FREI_VUE, FREI_EINTRAG } from "./_ln-frei-1224.js";
 // A2-TERRAIN · 23.12.2026, lot 20 (ordre de COORD4 d'après ABNAHME-3 et MA-TELEFON) — ce que le lot change dans la vue LN et dans EintragKarte.jsx,
 //  au caractère près, [aujourd'hui, avant] : la Baustelle visée sous les yeux, et « lu » seulement après l'ouverture réussie.
 //  Même règle que _ln-gros3-1208.js : la couche la plus récente se défait en premier ; toutes les paires, une fois chacune, sinon cela lève.
@@ -67,8 +68,8 @@ const ohne = (s, paare, wo) => {
   if (n.some((x) => x !== 1)) throw new Error(`A2-ZIEL (${wo}) : paires trouvées ${n.join("/")} fois`);
   return paare.reduce((t, [jetzt, vorher]) => t.replace(jetzt, () => vorher), s);
 };
-export const vorZielA2 = (vue) => ohne(vue, PAARE_VUE, "vue");
-export const vorZielA2Eintrag = (karte) => ohne(karte, PAARE_EINTRAG, "EintragKarte");
+export const vorZielA2 = (vue) => ohne(ohne(vue, FREI_VUE, "vue, 24.12."), PAARE_VUE, "vue");
+export const vorZielA2Eintrag = (karte) => ohne(ohne(karte, FREI_EINTRAG, "EintragKarte, 24.12."), PAARE_EINTRAG, "EintragKarte");
 export const vorZielA2Box = (karte) => {
   const n = PAARE_BOX.map(([jetzt]) => karte.split(jetzt).length - 1);
   if (n.every((x) => x === 0)) return karte;

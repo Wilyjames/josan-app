@@ -20,7 +20,7 @@ import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, vertragZusammenf
 import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import TrackerAntrag from "./TrackerAntrag.jsx"; import { trackerStand, trackerParam } from "../trackerDaten.js"; import { alarmZentrale } from "../alarmZentrale.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js"; import { insBild } from "../rechnungOhneLv.js";
-import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
+import { lvAusWorkbook, importMeldung, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
 import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LnStandKarte from "./LnStandKarte.jsx"; import { useLnStandDaten, lnStandFuer } from "../useLnStand.js"; import { lnStandProjekt, lnVerbrauch, verbrauchKurz, lnStandUebersicht } from "../lnStandMassgeblich.js"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js"; import { premiumAn, mengeDe } from "../projektPremium.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
@@ -256,7 +256,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
       const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
       if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV)."), "err"); return; }
       if (!(await speichern((p) => ({ vertrag: vertragZusammenfuehren(p.vertrag, r.vertrag, an), lose: loseZusammenfuehren(p.lose || [], r.lose, { an }) })))) return;   // audit 11.11 : pas de « importiert » après un refus
-      melde(`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}${r.fehler.length ? ` · ${tt("nicht als LV gelesen")}: ${r.fehler.map((x) => x.blatt).join(", ")}` : ""}`, r.fehler.length ? "warn" : undefined);
+      melde(...importMeldung(r, tt));
     } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
   const nachtrag = async (s) => {

@@ -75,12 +75,12 @@ export const lohnPruefRegelnMitStandard = (r) => ({ ...LOHN_PRUEF_REGELN_STANDAR
 export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   statusMap = null, sd = null } = {}) {
   const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
-  const zeilen = (res.rows || []).map((r) => {
+  const zeilenIds = new Set((res.rows || []).map((r) => r && r.maId).filter(Boolean)), beiAnderer = (id, r) => !!id && id !== r.maId && zeilenIds.has(id);   /* deux du même nom : ce qui porte la maId d'une autre ligne est à elle */ const zeilen = (res.rows || []).map((r) => {
     // n°321 : le nom d'une avance ou d'un ticket carburant est SAISI ; celui
     // de la ligne de paie vient de la cellule du plan. La branche par `maId`
     // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
     // précisément la porte qui doit VOIR avant qu'on clôture le mois.
-    const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId)).filter((v) => vorschussImLohnMonat(v, res.monat));   // M9 L4 (30.11) : sous lohn:pruef_vorschuss_faellig, seulement le Vorschuss que la porte laisse couper CE mois (hier : aussi celui qui n'est dû qu'au mois suivant — la règle ⑦ bloquait la clôture d'un mois où l'Abzug est refusé)
+    const vor = vorschuesse.filter((v) => (gleicherName(v.name, r.name) && !beiAnderer(v.mitarbeiterId, r)) || (r.maId && v.mitarbeiterId === r.maId)).filter((v) => vorschussImLohnMonat(v, res.monat));   // M9 L4 (30.11) : sous lohn:pruef_vorschuss_faellig, seulement le Vorschuss que la porte laisse couper CE mois (hier : aussi celui qui n'est dû qu'au mois suivant — la règle ⑦ bloquait la clôture d'un mois où l'Abzug est refusé)
     // « La retenue carburant en attente est INVISIBLE au Prüfassistent »
     // (02.09.2026, agents). Les objets qui arrivent ici sont les Lohnabzüge du
     // module Kraftstoff (LohnBereich.jsx → useLohnabzuege().offen), fabriqués
@@ -93,7 +93,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     // Verbunden n'a pas l'écran du Lohn) : la retenue reste inconnue
     // (`undefined`), jamais « 0 € », et la règle ⑧ ne se prononce pas.
     const kr = Array.isArray(kraftstoff)
-      ? kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
+      ? kraftstoff.filter((k) => (gleicherName(k.maName || k.name, r.name) && !beiAnderer(k.maId || k.mitarbeiterId, r))
         || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)))
       : null;
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
@@ -184,6 +184,21 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
         .map((k) => k.kuerzel || ""),
     };
   }); if (res.abgelehntMitIst) Object.defineProperty(zeilen, "abgelehntMitIst", { value: res.abgelehntMitIst, enumerable: false }); return zeilen;   // 17.11 (M6) : für die Meldung « abgelehnt, aber Istzeit freigegeben »
+}
+
+/** MA-TELEFON 24.12 : « Abwesend und trotzdem Stunden » mène au mois, à la personne et aux jours en cause. Sans jour connu : l'écran seul, comme avant. */
+function abwesendZiel(z, tage) {
+  if (!tage.length) return { view: "abwesenheiten" };
+  const faelle = (z.schichten || []).filter((s) => s && +s.stunden > 0 && tage.includes(s.datum))
+    .map((s) => ({ name: String(z.name || "").trim(), tag: s.datum, von: s.von || "", bis: s.bis || "", stunden: s.stunden, baustelle: s.baustelle || "" }));
+  return { view: "abwesenheiten", monat: tage[0].slice(0, 7), name: String(z.name || "").trim(), faelle };
+}
+/** La cible d'un groupe : celle du premier point ; plusieurs personnes dans les Abwesenheiten : le mois et tous les jours en cause, sans choisir une personne. */
+function gruppenZiel(liste) {
+  const z = (liste.find((p) => p.ziel) || {}).ziel || null;
+  if (!z || z.view !== "abwesenheiten" || !z.monat) return z;
+  const alle = liste.map((p) => p.ziel).filter((x) => x && x.view === "abwesenheiten");
+  return { ...z, name: new Set(alle.map((x) => x.name)).size > 1 ? "" : z.name, faelle: alle.flatMap((x) => x.faelle || []) };
 }
 
 /** Ce qui doit EMPÊCHER de fermer un mois : les anomalies graves, plus les
@@ -337,7 +352,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
+        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : abwesendZiel(z, tage));   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
     }
 
     // ④ bis (A6 1224) : krank gegangen, die Krankmeldung ist weg — der Rest der Schicht ist mit nichts bezahlt
@@ -580,7 +595,7 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
       anzahl: anzahlVon(liste),
       personen: [...new Set(liste.map((p) => p.name).filter(Boolean))],
       verantwortlich,
-      ziel: (liste.find((p) => p.ziel) || {}).ziel || null,
+      ziel: gruppenZiel(liste),
       blockiert: liste.some((p) => blockiert(p.typ, p.schwere)),
       punkte: liste,
     };
@@ -627,15 +642,15 @@ export function abschlussAngabe(ab) {
 export function pruefGedaechtnis(monate = null) {
   if (!Array.isArray(monate)) return { gemessen: false, wiederholt: [] };
   const drei = monate.filter((m) => m && Array.isArray(m.anomalien)).slice(0, 3);
-  const je = new Map();
+  const je = new Map(), nummern = new Map(); for (const m of drei) for (const a of m.anomalien) if (a && a.maId) { const n = clean(a.name); nummern.set(n, (nummern.get(n) || new Set()).add(a.maId)); }   // MA-2 24.12 : zwei Personen mit gleichem Namen — einmal hier, einmal dort ist keine Wiederholung
   for (const m of drei) {
     const gesehen = new Set();
     for (const a of m.anomalien) {
       if (!a) continue;
-      const k = `${clean(a.name)}\u0000${a.typ}`;
+      const nr = a.maId && (nummern.get(clean(a.name)) || new Set()).size > 1 ? a.maId : "", k = `${clean(a.name)}\u0000${a.typ}\u0000${nr}`;
       if (gesehen.has(k)) continue;
       gesehen.add(k);
-      const e = je.get(k) || { name: clean(a.name), typ: a.typ, monate: [] };
+      const e = je.get(k) || { name: clean(a.name), typ: a.typ, ...(nr ? { maId: nr } : {}), monate: [] };
       e.monate.push(clean(m.monat));
       je.set(k, e);
     }

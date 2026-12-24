@@ -16,16 +16,17 @@ const inverseVon = (f) => f.replace(/\.sql$/, "_inverse.sql");
 const lesen = (f) => ohneSupabaseExtension(fs.readFileSync(path.join(ROLLBACK, inverseVon(f)), "utf8"));
 const versuch = async (fn) => { try { await fn(); return "ok"; } catch (e) { return String(e.message || e).split("\n")[0]; } };
 
+// ein Recht, genommen und wieder gegeben, steht in der Liste an anderer Stelle : die Reihe zählt nicht, nur wer was darf
 const SNAP = {
   spalten: `select table_schema||'.'||table_name||'.'||column_name k, data_type||'|'||is_nullable||'|'||coalesce(column_default,'')||'|'||row_number() over (partition by table_schema, table_name order by ordinal_position) v
               from information_schema.columns where table_schema not in ('pg_catalog','information_schema') and table_schema not like 'pg_%'`,
   funktionen: `select n.nspname||'.'||p.proname||'('||pg_get_function_identity_arguments(p.oid)||')' k,
-                      pg_get_functiondef(p.oid)||'|acl='||coalesce(p.proacl::text,'') v
+                      pg_get_functiondef(p.oid)||'|acl='||coalesce((select string_agg(x::text,',' order by x::text) from unnest(p.proacl) x),'') v
                  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                 where p.prokind in ('f','p') and n.nspname not in ('pg_catalog','information_schema') and n.nspname not like 'pg_%'`,
   policies: `select schemaname||'.'||tablename||'.'||policyname k,
                     permissive||'|'||array_to_string(roles,',')||'|'||cmd||'|'||coalesce(qual,'')||'|'||coalesce(with_check,'') v from pg_policies`,
-  relationen: `select n.nspname||'.'||c.relname k, c.relkind::text||'|rls='||c.relrowsecurity||'/'||c.relforcerowsecurity||'|acl='||coalesce(c.relacl::text,'') v
+  relationen: `select n.nspname||'.'||c.relname k, c.relkind::text||'|rls='||c.relrowsecurity||'/'||c.relforcerowsecurity||'|acl='||coalesce((select string_agg(x::text,',' order by x::text) from unnest(c.relacl) x),'') v
                  from pg_class c join pg_namespace n on n.oid = c.relnamespace
                 where c.relkind in ('r','v','m','S','p','f') and n.nspname not in ('pg_catalog','information_schema') and n.nspname not like 'pg_%'`,
   spaltenrechte: `select n.nspname||'.'||c.relname||'.'||a.attname k, a.attacl::text v from pg_attribute a join pg_class c on c.oid = a.attrelid
@@ -93,6 +94,7 @@ export const GEWOLLT = Object.freeze({
   20261223304000: { tabellen: ["josan_wachen"], sonst: [], grund: "die Bitten einer Person bleiben, drei Spalten und die weitere Regel mit ihnen" },
   20261223650000: { tabellen: ["sicherung_kv", "sicherung_kv_werte"], sonst: ["sicherung_einstellung_lesen", "sicherung_einstellungen_schreiben", "sicherung_kv_ausduennen", "sicherung_kv_schreiben", "wiederherstellung_kv"].map((n) => `funktionen · neu : public.${n}(`), grund: "die Sicherungen bleiben, ihre Funktionen zu" },
   20261224000200: { tabellen: [], sonst: ["constraints · geändert : public.zwilling_frist.zwilling_frist_portee_check"], grund: "« not valid » : Fristen eines Kunden bleiben, inaktiv" },
+  20261224003800: { tabellen: ["zwilling_schwelle_zahl"], sonst: ["zwilling_schwelle_setzen", "zwilling_schwelle_zahl", "zwilling_schwellen_admin_an", "zwilling_schwellen_lesen"].map((n) => `funktionen · neu : public.${n}(`), grund: "die Zahlen des Administrators bleiben, 10, 30 und 5 gelten wieder, die Türen sind zu" },
 });
 const gewollt = (g, z) => g.sonst.some((s) => z.replace(/^zurück · /, "").startsWith(s)) || (/^(zurück · )?(spalten|relationen|indexe|constraints) · (neu|geändert) : /.test(z) && g.tabellen.some((x) => new RegExp(`: public\\.${x}([._]|$)`).test(z)));
 const offen = (f, zeilen) => zeilen.filter((z) => !(f ? [GEWOLLT[f.slice(0, 14)]].filter(Boolean) : Object.values(GEWOLLT)).some((g) => gewollt(g, z)));

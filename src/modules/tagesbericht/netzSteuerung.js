@@ -232,8 +232,8 @@ export const GLOBAL_FELDER = Object.freeze([
   { key: "testmodus", text: "Testmodus (alles nur simuliert)", art: "bool" },
   { key: "stufe_max", text: "Höchste erlaubte Stufe", art: "stufe" },
   { key: "einspruch_stunden", text: "Einspruchsfrist Stufe 2 (Stunden, 1–168)", art: "zahl", min: 1, max: 168 },
-  { key: "max_aktionen_pro_lauf", text: "Höchstens Gesten pro Lauf (0–500)", art: "zahl", min: 0, max: 500 },
-  { key: "max_glocken_pro_lauf", text: "Höchstens Glocken-Empfänger pro Lauf (0–200)", art: "zahl", min: 0, max: 200 },
+  { key: "max_aktionen_pro_lauf", text: "Höchstens Gesten pro Lauf", art: "zahl", min: 0, max: 2000000000 },
+  { key: "max_glocken_pro_lauf", text: "Höchstens Glocken-Empfänger pro Lauf", art: "zahl", min: 0, max: 2000000000 },
   ...AKTIONEN.map((a) => ({ key: `stufen_standard.${a}`, text: `Standardstufe · ${AKTION_TEXT[a]} (global höchstens 1; 2/3 je Element)`, art: "stufe01" })),
   ...PALIER_NAMEN.map((p) => ({ key: `paliers.${p}`, text: `Eskalation · ${PALIER_TEXT[p]} nach Werktagen (1–60)`, art: "zahl", min: 1, max: 60 })),
 ]);

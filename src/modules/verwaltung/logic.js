@@ -9,8 +9,8 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { datumFehlt, SCHULUNG_DATUM_TEXT } from "./schulungDatumPflicht.js";   /* T44 VW-06 : la date exigee des qu un champ autre que « paye » change, sous cle AUS. Pose DANS la ligne, pas a sa fin : elle se termine par un // qui avalerait l import en silence. Ce fichier est cite par numero de ligne (1473) */ import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { jahrFuerJahr, mitJahresregeln, mitSpaeterKrankheit, uebertragMinus, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubFeiertagFesteTage, ohneMonatZuFest } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
+import { clean } from "../../lib/format.js"; import { datumFehlt, SCHULUNG_DATUM_TEXT } from "./schulungDatumPflicht.js";   /* T44 VW-06 : la date exigee des qu un champ autre que « paye » change, sous cle AUS. Pose DANS la ligne, pas a sa fin : elle se termine par un // qui avalerait l import en silence. Ce fichier est cite par numero de ligne (1473) */ import { uebertragJahrVon, uebertragNachBascule } from "./uebertragJahr.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu, schichtenOhneNamensgleiche } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt } from "./jahreswechsel.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   /* P1 P37 (couloir LU) : le passage d'année 18-H1/H4 + U2 sous urlaub:jahreswechsel_18h */ // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js"; import { maFuerRueckgabe, verbrauchteTage } from "./urlaubTage1224.js"; import { jahrFuerJahr, mitJahresregeln, mitSpaeterKrankheit, uebertragMinus, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubFeiertagFesteTage, ohneMonatZuFest } from "./urlaubMonatZu.js";   /* 28.11 : lohn:urlaub_mois_clos_fige_1128 (AUS) */   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -1146,8 +1146,8 @@ export function wirksameUrlaubstage(eintrag, ma = null) {
  *  question finiraient par diverger — c'est le piège du SINGLE_SOURCE.
  *  Sources = celles que le Nachweis lit : Krank/Urlaub approuvés, Büro
  *  VALIDÉ, Schulungen (UP), Feiertage. */
-export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [], einsaetze = null, heute = undefined, ist = null, befund = null }) {   // audit 10.11.2026 · Urlaub B1 (décision A) : `einsaetze` (le plan, optionnel) — un jour avec une Schicht PAYÉE (`arbeitsTageVon`, la question de la paie) n'est pas un jour de congé pris : il revient au compte, nommé « Arbeit »
-  if (!ma) return {};
+export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [], einsaetze = null, heute = undefined, ist = null, befund = null, konto = null }) {   // `konto` : urlaub:rueckgabe_einheit_1224 · audit 10.11.2026 · Urlaub B1 (décision A) : `einsaetze` (le plan, optionnel) — un jour avec une Schicht PAYÉE (`arbeitsTageVon`, la question de la paie) n'est pas un jour de congé pris : il revient au compte, nommé « Arbeit »
+  if (!ma) return {}; const mz = maFuerRueckgabe(ma, konto);
   const liste = [];
   for (const b of buero) {
     if (!b || b.maId !== ma.id || !b.geprueft || !b.datum) continue;
@@ -1163,7 +1163,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!a || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;   // r33 (V3) : l identifiant d abord, le nom en repli
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
-    for (const t of urlaubstageListe(a.von, a.bis, ma)) liste.push({ datum: t, kuerzel });
+    for (const t of urlaubstageListe(a.von, a.bis, mz)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
     // 05.09.2026 · S23 — LE TROISIÈME LECTEUR QUE LE n°425 AVAIT MANQUÉ.
@@ -1180,16 +1180,16 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     if (!s || !s.von) continue;
     const wer = clean(s.mitarbeiterId);
     if (wer && wer !== ma.id) continue;
-    for (const t of urlaubstageListe(s.von, s.bis, ma)) liste.push({ datum: t, kuerzel: "UP" });
+    for (const t of urlaubstageListe(s.von, s.bis, mz)) liste.push({ datum: t, kuerzel: "UP" });
   }
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
     if (!iso) continue;
-    for (const t of urlaubstageListe(iso, iso, ma)) liste.push({ datum: t, kuerzel: "Feiertag" });   /* T44 · P1 P54 (d2), tranché par M3 (9xv6) : un férié qui tombe un jour NON travaillé n'est pas un jour de la personne */
+    for (const t of urlaubstageListe(iso, iso, mz)) liste.push({ datum: t, kuerzel: "Feiertag" });   /* T44 · P1 P54 (d2), tranché par M3 (9xv6) : un férié qui tombe un jour NON travaillé n'est pas un jour de la personne */
   }
   const out = {};
   for (const e of einTagEineKategorie(liste)) out[e.datum] = e.kuerzel;
-  if (Array.isArray(einsaetze) && Object.values(out).includes("Urlaub")) for (const t of arbeitsTageVon(einsaetze, ma.name, null, heute === undefined ? berlinTag(new Date()) : heute, istLeserFuer(ist, befund))) if (out[t] === "Urlaub") out[t] = "Arbeit"; return out;
+  if (Array.isArray(einsaetze) && Object.values(out).includes("Urlaub")) for (const t of arbeitsTageVon(schichtenOhneNamensgleiche(einsaetze, ma.id), ma.name, null, heute === undefined ? berlinTag(new Date()) : heute, istLeserFuer(ist, befund))) if (out[t] === "Urlaub") out[t] = "Arbeit"; return out;
 }
 
 /** Les jours BOOKÉS d'un compte d'Urlaub — tous Anträge confondus, dédoublonnés. */
@@ -1336,7 +1336,7 @@ export function uebertragGueltig(konto, now = new Date()) {
   if (!(+k.uebertrag > 0)) return false;
   const jahr = uebertragJahrVon(k) || now.getFullYear(); if (luAn(LU_SCHALTER.JAHRESWECHSEL)) return !uebertragVerfallWirkt(k, now, jahr, uebertragVerfaelltAm);   // AD-2 : le report se juge sur SON année (uebertragJahr), à défaut celle du compte // P1 P37 (AN) · QCM U2 : à partir du report 2027, la déchéance ne joue qu'après l'avertissement inscrit au compte
   return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
-} /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = mitSpaeterKrankheit(konto || {}, belegtDurch, verdraengteUrlaubstage); if (uebertragMinus(k)) return uebertragMinus(k); const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = uebertragJahrVon(k) || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)).length; const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
+} /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = mitSpaeterKrankheit(konto || {}, belegtDurch, verdraengteUrlaubstage); if (uebertragMinus(k)) return uebertragMinus(k); const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = uebertragJahrVon(k) || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = verbrauchteTage(gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)), () => halbeUrlaubstage(k, wirksameUrlaubstage)); const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {
     const v = k && k[f];

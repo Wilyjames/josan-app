@@ -1218,7 +1218,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:63",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:64",
       "3": null,
       "4": null,
       "5": null
@@ -1339,11 +1339,11 @@
      "nr": 2,
      "geste": "fuhrpark.lohnEntscheidungenLesen",
      "titel_de": "Fuhrpark liest den Entscheid ohne Betrag über RPC",
-     "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:32",
+     "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:33",
      "schreibt": "nichts (RPC fuhrpark_abzug_entscheid_status)",
      "profil": "fuhrpark",
      "auch": [],
-     "rechtZeile": "src/modules/fuhrpark/lohnEntscheidung.js:39",
+     "rechtZeile": "src/modules/fuhrpark/lohnEntscheidung.js:40",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: -",
@@ -1362,7 +1362,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:33"
+      "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:34"
      },
      "schutz": null
     }

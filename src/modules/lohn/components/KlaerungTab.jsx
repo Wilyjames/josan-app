@@ -5,7 +5,7 @@
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { monatSatz } from "../../../lib/monatUngelesen1224.js"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { gleicheFallPerson, fallAuswahl, fallPersonText } from "../klaerungPerson.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
@@ -167,15 +167,15 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
 
   // Les cas que la paie ne peut pas trancher seule — un clic les ouvre.
   const kandidaten = useMemo(() => {
-    const schon = new Set((q.data || []).map((f) => `${f.name}|${f.schicht}`));
+    const jeSchicht = new Map(); for (const f of q.data || []) jeSchicht.set(f.schicht, [...(jeSchicht.get(f.schicht) || []), f]);
     return klaerungsKandidaten(einsaetze, monat)
-      .filter((k) => !schon.has(`${k.name}|${schichtLabel(k)}`))
+      .filter((k) => !(jeSchicht.get(schichtLabel(k)) || []).some((f) => gleicheFallPerson(f, k)))
       ;
   }, [einsaetze, monat, q.data]);
 
-  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : ""); const anlegen = async ({ name, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
+  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : ""); const wahl = useMemo(() => fallAuswahl(sd), [sd]); const anlegen = async ({ name: wert, maId: nr, schicht, grund, frist }) => { const p = !nr && wahl.find((m) => m.wert === wert), name = p ? p.name : wert, maId = p ? p.maId : nr;   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
     try {
-      await lohnKlaerungRepository.anlegen({ name, monat, schicht, grund, frist }, akteur);
+      await lohnKlaerungRepository.anlegen({ name, maId, monat, schicht, grund, frist }, akteur);
       toast && toast(tt("Fall angelegt — Klärung erforderlich"));
       setFName(""); setFSchicht(""); setFGrund(""); setFFrist("");
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
@@ -252,10 +252,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 && !alleKandidaten ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
               {(alleKandidaten ? kandidaten : kandidaten.slice(0, 20)).map((k, i) => (
                 <div key={i} className="rowbtns klr-kandidat">
-                  <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
+                  <span className="fns"><b>{fallPersonText(sd, k)}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
                   {darfSchreibenLohn && <button className="btn-mini" data-anker="lohn-klaerung-anlegen" disabled={!!zuText(monat)} title={zuText(monat) || undefined} onClick={() =>
-                    anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
+                    anlegen({ name: k.name, maId: k.maId, schicht: schichtLabel(k), grund: k.grund })}>
                     {tt("Fall anlegen")}</button>}
                 </div>))}
               {kandidaten.length > 20 && <button type="button" className="btn-ghost sm no-print" data-testid="lohn-klaerung-alle" onClick={() => setAlleKandidaten((a) => !a)}>{tt(alleKandidaten ? "weniger zeigen" : "alle zeigen")}</button>}
@@ -268,7 +268,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <label>{tt("Mitarbeiter")}
                 <JosanWahl className="inp" value={fName} onChange={(e) => setFName(e.target.value)}>
                   <option value="">{tt("— Mitarbeiter wählen —")}</option>
-                  {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+                  {wahl.map((m) => <option key={m.maId || m.wert} value={m.wert}>{m.text}</option>)}
                 </JosanWahl></label>
               <label>{tt("Schicht/Baustelle (optional)")}
                 <input className="inp" value={fSchicht} onChange={(e) => setFSchicht(e.target.value)} /></label>
@@ -338,7 +338,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                   est nommé au lieu d'être deviné. */}
               <div className="uk-kopf klr-kopf">
                 {f.nummer && <span className="klr-nr">{f.nummer}</span>}
-                <b className="uk-name">{f.name}</b>
+                <b className="uk-name">{fallPersonText(sd, f)}</b>
                 {f.monat && <span className="klr-monat">{monthLabel(f.monat)}</span>}
                 <span className="grow" />
                 <span className={"wchip " + (STATUS_FARBE[f.status] || "")}>{tt(f.status)}</span>

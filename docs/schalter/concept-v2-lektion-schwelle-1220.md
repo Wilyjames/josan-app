@@ -32,6 +32,7 @@ ne le reliait aux niveaux (Stufen) ni au minimum de cas du §15.1 (« quatre pai
 Plus `register-profil.test.js`, `reinheit.test.js`, `lektion-libelle-1219.test.js`. UTC et Europe/Berlin, sous la wache.
 
 **Standardwerte** : plancher de 5 cas rejoués et 5 cas observés (`SCHWELLE_MINDEST_FAELLE`, tiré du §15.1 : quatre ne suffisent pas ; l'appelant peut l'élever, jamais l'abaisser) ;
+**24.12.2026 (JUMEAU-3, ordre du Chef de 07:18 : toutes les règles enlevées)** : le plancher de 5 cas est enlevé (`SCHWELLE_MINDEST_FAELLE = 1`) ; une mesure rejouée et une mesure observée avec avantage suffisent, seul l'appelant demande plus (`mindestFaelle`). Rien n'est jamais exécuté ici, aucun écran n'appelle cette fonction.
 modus : 1–2 vorschlag · 3 nach_ja · 4–5 allein (le contrat commun `vertragsModus`) ; niveau 5 indisponible = plafonné à 4 par `effektiveStufe`.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune paie, aucun Projekt, aucun motif d'absence, aucun nom de personne.

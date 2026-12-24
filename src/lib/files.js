@@ -144,7 +144,7 @@ let indexStapel=null; export const UNFALL_OHNE_INDEX_SCHALTER="arbeitsunfall:unf
 export async function dateiIndexieren(id){
   const dateiId=String(id||"");
   if(!dateiId)throw new Error("Datei ist leer");  if(unfallOhneIndex(dateiId))return false;   // FAUTE-ARBEITSUNFALL-01c (13.11, AUS par défaut) : sous AN, une pièce « unfall-… » (santé) n'entre pas dans state:fileindex, lu par les 15 Dispo ; rend false = non indexé EXPRÈS (pas null : dateiIndexNachholen continue). Fiche docs/schalter/arbeitsunfall-unfall-ohne-fileindex.md
-  if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
+  if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];for(let versuch=1;;versuch++){   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
     // l-revue-b (11.11.2026) : UNE LECTURE TOMBÉE N'EST PAS UN INDEX VIDE. Hors
     // ligne / 503, `sGet` rend le repli `[]` sans lever ; sur un appareil sans
@@ -161,9 +161,10 @@ export async function dateiIndexieren(id){
     // fichier déjà indexé sous forme d'objet prendrait une SECONDE ligne.
     const da=new Set(fileindexIds(idx)),fehlt=ids.filter((x)=>!da.has(x));if(!fehlt.length)return idx;
     const neu=[...idx,...fehlt];
-    await sSet(FILEINDEX_KEY,neu);
-    return neu;
-  });}
+    // MA-1 24.12.2026 : le serveur ne montre à un Mitarbeiter que ses fichiers DÉJÀ rattachés (LN, Antrag). Rattaché entre la lecture et l'écriture, l'un d'eux
+    // manque dans `neu` : « bestehende Einträge werden nicht entfernt », et le téléphone annonçait une saisie perdue. On relit et on ajoute de nouveau.
+    try{await sSet(FILEINDEX_KEY,neu,{nurAnhang:true});return neu;}catch(err){if(versuch>=3||!indexRechtRefus(err))throw err;await new Promise((r)=>setTimeout(r,versuch*400));}
+  }});}
   indexStapel.ids.add(dateiId);return indexStapel.lauf;}
 // ------------------------------------------------------------
 //  05.09.2026, S39 (confirmation KONF2) — LA PIÈCE PARTAIT, LE FICHIER
@@ -351,7 +352,6 @@ export async function anhangOderOhneNetz(id,f,{einmal=false,nurIn=null}={}){   /
 //  c'est-à-dire toujours, pour un Mitarbeiter.
 //  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
 // ============================================================
-// eslint-disable-next-line no-unused-vars -- préexistant (base 4de960805e) : plus appelé, gardé tel quel (HOTFIX 07.12 : eslint 0 sur le fichier touché)
 function indexRechtRefus(e){
   return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
 }
