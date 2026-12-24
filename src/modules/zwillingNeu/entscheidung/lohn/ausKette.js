@@ -17,6 +17,7 @@ export const SCHRITT = Object.freeze({
   abschluss: ["Den Monat ansehen und abschließen.", "Der Stand wird festgehalten. Danach ist jede Änderung sichtbar."],
   datev: ["Die Datei für die Lohnabrechnung erstellen.", "Die Zahlen des Monats gehen an die Lohnabrechnung."],
   abrechnung: ["Die Abrechnungen bereitstellen.", "Jede Person kann ihre Abrechnung ansehen."],
+  auszahlung: ["Die Löhne überweisen und hier bestätigen.", "Der Monat ist bezahlt. Der Tag und wer es bestätigt hat, bleiben sichtbar."],
 });
 /** Un Vorschuss demandé se décide avant de s'abattre du Lohn. */
 const BEANTRAGT = ["Den Vorschuss annehmen oder ablehnen.", "Ein angenommener Vorschuss wird mit dem Lohn verrechnet."];

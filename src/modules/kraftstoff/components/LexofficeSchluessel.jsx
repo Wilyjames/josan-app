@@ -50,7 +50,7 @@ export default function LexofficeSchluessel({ toast = null, startStatus = null, 
       const s = await api.loeschen();
       if (s) setStatus(s);
       setFrage(false);
-      melden("✓ " + tt("Lexoffice-Schlüssel entfernt — Testbetrieb (trocken)"));
+      melden("✓ " + tt("Lexoffice-Schlüssel aus der App entfernt"));
     } catch (e) {
       melden(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")), "err");
     } finally { setBusy(false); }
@@ -78,7 +78,7 @@ export default function LexofficeSchluessel({ toast = null, startStatus = null, 
           {status && status.gesetzt && frage && <div role="group" data-anker="kraftstoff.lexoffice-schluessel-frage"
             style={{ flexBasis: "100%", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
             {/* M9 (02.12) audit M3 P1-a / P3 : groupe propre, bouton de danger sans ✓ (hier : bst-ok vert) */}
-            <span className="hint" style={{ flexBasis: "100%", margin: 0 }}>{tt("Schlüssel wirklich entfernen? Danach Testbetrieb (trocken).")}</span>
+            <span className="hint" style={{ flexBasis: "100%", margin: 0 }}>{tt("Schlüssel wirklich aus der App entfernen? Ein Schlüssel auf dem Server gilt weiter.")}</span>
             <button className="btn-danger sm" data-anker="kraftstoff.lexoffice-schluessel-entfernen" data-wert="bestaetigen" disabled={busy}
               onClick={entfernen}>{busy ? tt("wird entfernt …") : tt("Entfernen")}</button>
             <button className="btn-ghost sm" disabled={busy} onClick={() => setFrage(false)}>✕ {tt("Abbrechen")}</button>
