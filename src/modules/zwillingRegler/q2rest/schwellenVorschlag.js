@@ -9,9 +9,9 @@
 //      au moins 80 % des étapes des 4 dernières semaines auraient été tenues. Valeurs mesurées : la Frist actuelle et les
 //      variantes que le serveur rejoue déjà (−1, +1, +2) ; hors de ce champ mesuré, AUCUNE proposition (jamais deviner).
 //      La mesure est celle de l'« Ist » du Regler : une étape ouverte compte en retard dès que sa Frist est dépassée.
-//   ② le Soll % d'un objectif réglé par la Leitung : la valeur atteignable mesurée (médiane des 4 meilleures semaines
-//      ayant au moins 3 étapes — la règle même du serveur), arrondie au pour-cent entier.
-//  Trop peu de données → pas de proposition (« zu wenig Daten »). Le seuil d'alarme LV n'est PAS proposé : aucun
+//   ② le Soll % d'un objectif réglé par la Leitung : la valeur atteignable mesurée (médiane des 4 meilleures semaines,
+//      ou de toutes quand il y en a moins), arrondie au pour-cent entier.
+//  Dès le premier cas (ordre du Chef, 24.12.2026 : plus de minimum inventé) : la phrase dit toujours sur combien de cas elle s'appuie ; sans aucun cas, rien à proposer. Le seuil d'alarme LV n'est PAS proposé : aucun
 //  historique réel de consommation par projet n'est lu par le Regler (limite documentée).
 // ============================================================
 import { readFromKarte } from "../../../lib/schalterKarte.js";
@@ -23,12 +23,12 @@ export function schwellenAn() {
 }
 
 export const ZIEL_ANTEIL = 0.8;        // 80 % des étapes tenues
-export const MIN_STICHPROBE = 8;       // en dessous : aucune proposition
+export const MIN_STICHPROBE = 1;       // hier 8
 export const SICHER_AB = 12;           // à partir de là : proposition « sicher »
 export const MIN_FRIST = 1;            // plancher : jamais moins d'un Werktag
-export const MIN_WOCHEN = 4;           // Soll : semaines mesurées (≥ 3 étapes) exigées — comme le serveur
+export const MIN_WOCHEN = 1;           // hier 4
 export const SICHER_WOCHEN = 8;
-export const MIN_SCHRITTE_WOCHE = 3;
+export const MIN_SCHRITTE_WOCHE = 1;   // hier 3
 export const MIN_ABSTAND_SOLL = 3;     // en points : un écart plus petit ne vaut pas une proposition
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
@@ -55,7 +55,7 @@ export function fristVorschlag(z, p) {
   if (aktuell == null || !p || !/^[a-z0-9_]{2,40}#[1-8]$/.test(String(p.element || ""))) return { ohne: { ...basis, grund: "Keine Frist hinterlegt.", stichprobe: 0 } };
   const heute = zeileVon(z && z.ist, nr);
   const n = heute ? heute.anzahl : 0;
-  if (n < MIN_STICHPROBE) return { ohne: { ...basis, grund: `Zu wenig Daten — ${n} von mindestens ${MIN_STICHPROBE} Schritten in 4 Wochen.`, stichprobe: n } };
+  if (n < MIN_STICHPROBE) return { ohne: { ...basis, grund: "Noch kein gemessener Schritt in 4 Wochen.", stichprobe: n } };
   // les points MESURÉS : la Frist actuelle et les variantes rejouées, sur le même échantillon
   const punkte = [{ wert: aktuell, ...heute }];
   for (const v of (p.varianten || [])) {
@@ -68,10 +68,10 @@ export function fristVorschlag(z, p) {
     const max = ganz[ganz.length - 1];
     return { ohne: { ...basis, stichprobe: n, grund: max ? `Selbst mit ${wtText(max.wert)} wären nur ${pz(max.anzahl - max.spaet, n)} % fristgerecht — kein verlässlicher Vorschlag.` : "Keine ganzen Werktage gemessen." } };
   }
-  if (treffer.wert === aktuell) return { ohne: { ...basis, stichprobe: n, grund: `Passt: ${pz(n - heute.spaet, n)} % der letzten ${n} Schritte waren fristgerecht.` } };
+  if (treffer.wert === aktuell) return { ohne: { ...basis, stichprobe: n, grund: n === 1 ? "Passt: Der eine gemessene Schritt war fristgerecht." : `Passt: ${pz(n - heute.spaet, n)} % der letzten ${n} Schritte waren fristgerecht.` } };
   const ok = treffer.anzahl - treffer.spaet;
   const begruendung = treffer.wert < aktuell
-    ? `${pz(ok, n)} % der letzten ${n} Schritte waren in ${wtText(treffer.wert)} erledigt (${ok} von ${n}).`
+    ? (n === 1 ? `Der eine gemessene Schritt war in ${wtText(treffer.wert)} erledigt.` : `${pz(ok, n)} % der letzten ${n} Schritte waren in ${wtText(treffer.wert)} erledigt (${ok} von ${n}).`)
     : `Mit ${wtText(aktuell)} waren nur ${pz(n - heute.spaet, n)} % fristgerecht; mit ${wtText(treffer.wert)} wären es ${pz(ok, n)} % gewesen (${ok} von ${n}).`;
   return { vorschlag: { ...basis, id: `frist:${p.element}:${aktuell}>${treffer.wert}`, art: "frist", modell: z && z.modell,
     aktuell, vorschlag: treffer.wert, einheit: "werktage", richtung: treffer.wert < aktuell ? "enger" : "weiter",
@@ -86,17 +86,18 @@ export function sollVorschlag(z) {
   const n = wochen.length;
   const soll = z && z.soll && endlich(z.soll.wert) ? z.soll : null;
   if (!soll || !/^ablauf_fristgerecht:[a-z0-9_]{2,40}$/.test(String((z && z.objektiv) || ""))) return { ohne: { ...basis, grund: "Kein Soll hinterlegt.", stichprobe: n } };
-  if (n < MIN_WOCHEN) return { ohne: { ...basis, stichprobe: n, grund: `Zu wenig Daten — ${n} von mindestens ${MIN_WOCHEN} gemessenen Wochen.` } };
+  if (n < MIN_WOCHEN) return { ohne: { ...basis, stichprobe: n, grund: "Noch keine gemessene Woche." } };
   if (soll.herkunft !== "leitung") return { ohne: { ...basis, stichprobe: n, grund: soll.herkunft === "verlauf" ? "Das Soll folgt schon dem gemessenen Verlauf." : "Das Soll ist nicht von der Leitung gesetzt — der Zwilling leitet es selbst ab." } };
   const beste = wochen.map((w) => Number(w.quote)).sort((a, b) => b - a).slice(0, 4).sort((a, b) => a - b);
-  const median = (beste[1] + beste[2]) / 2;
+  const mitte = beste.length / 2, median = (beste[Math.ceil(mitte) - 1] + beste[Math.floor(mitte)]) / 2;
   const vorschlag = Math.max(0, Math.min(100, Math.round(median)));
   const aktuell = Number(soll.wert);
   if (Math.abs(vorschlag - aktuell) < MIN_ABSTAND_SOLL) return { ohne: { ...basis, stichprobe: n, grund: `Passt: erreichbar sind ${vorschlag} %.` } };
   const schritte = wochen.reduce((s, w) => s + Number(w.anzahl), 0);
   return { vorschlag: { ...basis, id: `soll:${z.objektiv}:${zahl(aktuell)}>${vorschlag}`, art: "soll", modell: z.modell,
     aktuell, vorschlag, einheit: "prozent", richtung: vorschlag < aktuell ? "weiter" : "enger",
-    begruendung: `Die 4 besten von ${n} gemessenen Wochen lagen im Median bei ${zahl(median)} % fristgerecht (${schritte} Schritte in 12 Wochen).`,
+    begruendung: n === 1 ? `Die eine gemessene Woche lag bei ${zahl(median)} % fristgerecht (${schritte} ${schritte === 1 ? "Schritt" : "Schritte"} in 12 Wochen).`
+      : `Die ${beste.length} besten von ${n} gemessenen Wochen lagen im Median bei ${zahl(median)} % fristgerecht (${schritte} Schritte in 12 Wochen).`,
     stichprobe: n, sicher: n >= SICHER_WOCHEN } };
 }
 

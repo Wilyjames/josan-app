@@ -33,7 +33,7 @@ export const ERFAHRUNG_ANKER_EINTRAEGE = Object.freeze([
   zone("erfahrung.ungelesen", "la carte quand ses sources n'ont pas répondu : « nicht gelesen », jamais « aucune leçon »"),
   zone("erfahrung.statistik", "la statistique du LN avec son périmètre"),
   zone("erfahrung.statistik-aussage", "la phrase : dossiers comparables, motif, nombre"),
-  zone("erfahrung.statistik-keine-aussage", "sous trois cas, ou sans motif rangé : le compte, et aucune conclusion"),
+  zone("erfahrung.statistik-keine-aussage", "sans aucun cas, ou sans motif rangé : le compte, et aucune conclusion"),
   zone("erfahrung.statistik-definition", "la définition de « vergleichbar », critère par critère"),
   zone("erfahrung.statistik-umfang", "la période, les Baustellen, le nombre de dossiers"),
   zone("erfahrung.statistik-grenzen", "les limites nommées de la statistique"),

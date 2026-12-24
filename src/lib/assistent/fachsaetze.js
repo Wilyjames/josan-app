@@ -109,6 +109,8 @@ function anomalie(a, satz) {
   if (k === "anomalie.nichts_gelesen") { satz("Es wurde keine Woche gelesen; ich kann keine Auffälligkeit nennen.", null, "plan", true, { kopf: true }); return []; }
   if (k === "anomalie.reihe_zu_kurz") {
     satz("Zu wenige Werte gelesen ({gelesen}, nötig sind mindestens {mindestens}); ich nenne keine Auffälligkeit.", { gelesen: a.gelesene, mindestens: a.mindestens }, "plan", true, { kopf: true });
+  } else if (k === "anomalie.reihe_flach" && a.gelesene === 1) {
+    satz("Erst ein Wert gelesen: Es gibt noch nichts zum Vergleichen.", null, "plan", false, { kopf: true });
   } else if (k === "anomalie.reihe_flach") {
     satz("Alle {gelesen} gelesenen Werte sind gleich: nichts sticht heraus.", { gelesen: a.gelesene }, "plan", false, { kopf: true });
   } else if (!a.ausreisser.length) {
