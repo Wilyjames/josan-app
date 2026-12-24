@@ -9,7 +9,7 @@
 //   · mehrleistungUebernehmen (pas 2, le Projektmanager) — droit `nachtrag` seul.
 //  Aucune porte ne touche un montant, un statut, une facture ou la paie.
 // ============================================================
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell } from "../../lib/storage.js"; import { nurBekannt } from "./nurBekannt1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { uid, clean } from "../../lib/format.js";
 import { logEreignis, akteurPerson } from "../../lib/verlauf.js";
@@ -48,7 +48,7 @@ export const nachtragTerrainRepository = {
     let neu = null, schon = null;
     const crid = clean(felder && felder.clientRequestId);
     await sSeriell(MEHRLEISTUNG_KEY, async () => {
-      const alle = await sGet(MEHRLEISTUNG_KEY, []);
+      const lage = {}; const alle = nurBekannt(lage, await sGet(MEHRLEISTUNG_KEY, null, lage));   // P1 24.12 : jamais lue et serveur muet → le dire, le formulaire reste
       const liste = Array.isArray(alle) ? alle : [];
       if (crid) schon = liste.find((x) => x && x.clientRequestId === crid) || null;   // un geste = une Mehrleistung (double tap, rejeu)
       if (schon) return;

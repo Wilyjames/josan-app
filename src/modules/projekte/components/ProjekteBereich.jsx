@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query"; import { premiumAn, mitLvBudge
 import { tt } from "../../../i18n.js"; import { infoProjekteAn } from "../lage1223.js"; import ProjekteLage from "./ProjekteLage.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { nachtragGruppeAn } from "../nachtragGruppe1223.js"; import { gruppeErfassen } from "../nachtragGruppeGeste1223.js"; import { ProjekteZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx"; /* Z1 F5b (13.12) : LV-Hülle vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb LV beim Planen, clé zwilling:modul_verhalten_1213 (AUS : rien) */  import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js";
+import { euro, prozent, stunden } from "../../../lib/format.js"; import { ehrlichToast } from "../ehrlichToast1224.js";
 import { FUNKTIONEN } from "../../../lib/woche.js"; import { useProjektVorlage, ProjektVorlageNotiz } from "../../zwillingRegler/q6/projektVorlage.js";   // Z1 · Q6 l.166 (13.12) : « Neue Baustelle » übernommen (clé zwilling:q6_konzept_1213 ; AUS : rien)
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
@@ -138,7 +138,7 @@ function MetaZahl({ label, wert, titel, hinweis = null, hinweisAnker }) {
 // ce sont des états de l'application, pas des magasins que ce module lit.
 // Absents, ils entrent à `null` dans « Machbarkeit prüfen », qui dit alors
 // « nicht gelesen » au lieu de rendre « faisable ».
-export default function ProjekteBereich({ data, drole, akteur: akteurName, toast, verf = null, antraege = null, qualis = null }) {
+export default function ProjekteBereich({ data, drole, akteur: akteurName, toast: rohToast, verf = null, antraege = null, qualis = null }) { const toast = useMemo(() => ehrlichToast(rohToast), [rohToast]);   // P1 24.12 : « ✓ » seulement quand le serveur a la saisie
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   // 01.10.2026 · QUI DÉCIDE A UN NOM (Wortlaut 260, n°159).
   //  Cette ligne déduisait l'acteur du PROFIL : « Administrator »,
@@ -657,7 +657,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div></div>}
           </div>
         </div>
-      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
+      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={rohToast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={rohToast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
     </div>
   ); }
 
