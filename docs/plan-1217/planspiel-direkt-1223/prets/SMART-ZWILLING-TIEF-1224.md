@@ -78,6 +78,38 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 3 | « Mach das » : le Weg proposé devient un Auftrag, carte « Ja », exécution par le chemin existant, Rückgängig ; la ville montre ensuite le résultat. | neufs + `befehlStatt` |
 | 4 | Voix : la même chose dite, dans l'assistant et dans la barre de la ville (branché sur FONCTIONS-2 et sur `fragtZurueck` de A5). « Mach weiter ». | selon FONCTIONS-2 |
 ### T2 · ZWILLING-SMART-2
+État des lieux (24.12., 17:05, lu dans `c4/zug25-stand-1620` ; rien lancé encore). Branche `c4/zwilling-smart-2-1224`, clé `zwilling:folgen_vor_geste_1224`.
+
+**Ce qui existe et marche (clés allumées en production, liste H96)**
+| Quoi | Où | Clé |
+|---|---|---|
+| Le volet « Vorschau … Wirkung ansehen » sous huit gestes : Urlaub genehmigen, Person in die Schicht, Schichttausch, Rückmeldung der Woche, Plan senden, Einweisung, Bett zuweisen, Fahrgemeinschaft ändern | `zwillingRegler/etape5/ImpaktVorschau.jsx` + `impakt.js` ; montages : App.jsx 10947 et 13596, `SonstigeAntraegeBereich`, `UnbestaetigtBoard`, `PlanSendenKnopf`, `SchichtDetail`, `UnterkunftBedarf`, `FahrgemeinschaftBereich` | `zwilling:modul_band_1213`, `zwilling:raccord_7_1213`, `zwilling:impakt_mehr_1213` |
+| Lit, Einweisung et Material qui suivent la personne, dans ce volet | `zwillingRegler/q2rest/impaktFolgen.js` | `n3:q2_reste_1213` |
+| « + Mitarbeiter » : heures et Besetzung « comme si », avant le clic | `zwillingRegler/vorSpeichern/WirkungVorab.jsx` | `concept:impakt_vor_speichern_1214` |
+| « Was wäre wenn? » de la bande, sur une copie | `zwillingRegler/etape5/WasWaerePanel.jsx` | `zwilling:was_waere_ueberall_1213` |
+| La carte avant « Plan senden » (FONCTIONS-1) : chiffre, phrase, Übernehmen, Ansehen | `einsatzsteuerung/besterPlan/` | `planung:bester_plan_vor_senden_1224` |
+
+**Pourquoi ce n'est pas assez** : le volet ne calcule pas. Il compte les Schichten et les heures du plan et récite une liste fixe de profils (« Fahrgemeinschaft: Fahrt neu ordnen »). Il ne dit pas QUELLES heures restent ouvertes après le meilleur remplacement, quel lit, quel trajet, quel Nachweis, quel LN ; il ne propose personne ; il n'a ni bouton pour prendre la solution ni lien vers la ville. Il est fermé par défaut (un mot « Vorschau », il faut ouvrir).
+
+**Ce qui dort (écrit, jamais appelé avant un geste)**
+- Le moteur de panne de la ville, `simkern/index.js rechnen(EIN, [événement])` : `krank`, `ausfall`, `plan_aenderung` (avec `faelltAus`), `panne`, `unterkunft_weg`, `material_fehlt`. Il rend exactement ce que T2 demande : `summe` (heures ouvertes), `bedingungen` (Fahrzeug, Fahrt, Unterkunft, Nachweis, Material, LN), `profile`, `optionen[0]` (qui remplace, véhicule, lit, `aktionen` exécutables, `handarbeit`), `optionKosten`. Aujourd'hui seuls la page de la ville et Wily (« Was passiert, wenn … ausfällt? ») l'appellent.
+- `freigabeImpakt` (Einsatz freigeben quand un Urlaub touche une Schicht) : bâti, jamais monté.
+- La feuille « Übernehmen » (Ja, Rückgängig) : `zwillingNeu/entscheidung/anschluss.js uebergeben(geste)` ; `stadtOeffnen({ ausfall })` ouvre la panne dans la ville. Aucun écran de geste ne s'en sert.
+
+**Ce qui manque**
+1. Aucune suite avant : Krankmeldung (bureau), Schicht absagen, Fahrzeug tauschen ou sperren (Fuhrpark), Material ausgeben, Unterkunft beenden, Präsenz feststellen, Einsatz freigeben.
+2. Une seule pièce : aujourd'hui trois habits (ziv-, zp-, zvs-) et trois calculs.
+3. Le coût, pour qui voit les coûts.
+
+**La pièce commune** : `src/modules/zwillingFolgen/` — `geste → événement du moteur → une ligne`. Même entrée que la carte de FONCTIONS-1 (`eingangAusApp(appStand())`), même moteur que la ville et Wily : le même nombre aux trois endroits, tenu par un essai. Même habit et mêmes mots que la carte « Plan senden » : chiffre fort, phrase, **Übernehmen** (feuille existante, Ja, Rückgängig), **Ansehen**, **Im Zwilling öffnen**. Calcul après l'affichage, hors du fil de l'écran ; le bouton du geste n'attend jamais la ligne.
+
+**Mes lots**
+| Lot | Ce que la personne vit | Où |
+|---|---|---|
+| 1 | La pièce et son premier geste : Urlaub genehmigen. « 15 Std. offen in 2 Schichten. Beste Lösung: 1 Person springt ein, danach nichts offen. » · Übernehmen · Ansehen · Im Zwilling öffnen ; ouverte : lit, trajet, Nachweis, LN, coût | neufs dans `zwillingFolgen/` ; branchée DANS `ImpaktVorschau` (aucune ligne d'App.jsx) |
+| 2 | Les sept autres gestes déjà équipés prennent la même ligne ; Krankmeldung et Schicht absagen | `ImpaktVorschau`, `SchichtDetail`, écran des Abwesenheiten |
+| 3 | Fahrzeug tauschen ou sperren, Unterkunft zuweisen et beenden, Material ausgeben | Fuhrpark, Unterkunft, Material |
+| 4 | « Plan senden » : la même pièce avec FONCTIONS-1 ; Wily dit la même ligne (« Was passiert, wenn ich … genehmige? ») | avec FONCTIONS-1 et ZWILLING-SMART-1 |
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
 
