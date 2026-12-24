@@ -14,6 +14,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "c1fc1d9d8c5cf22ae0cdf50357d126d9bc317e59",   // lu le 24.12 (Z3) : Krank und Schicht im geschlossenen Monat, le chemin vers le Monatsabschluss, l.5770
   "d91e0d1d5022d79500141ef85824b066b43b6a47",   // lu le 24.12 (Z3) : la ligne « Lizenzen » de Konto, l.18127
   "4e7ef92ba20deae2c66ccd907659844050fc5873",   // lu le 24.12 (Z3) : un seul Ja dans Wily, l.6958, 8301, 11339 ; ses 6 lignes de plus remises sur les lignes existantes
+  "ebcff833120dcaad716ba56464685c4fb514aa91",   // Z3 (24.12) : les 6 lignes de 4e7ef92ba20 remises sur les lignes existantes ; App.jsx de nouveau à 22521 lignes
   "543fa3d424b08b7ac9907e527cc0b4c5041071b8",   // Statistik-Gegenprobe (24.12.2026) : la paie prise dans la photo du mois se dit ; l.584, 17527, 17538, liste fermée ZUG25_APP
   "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // lu le 24.12 (Z5) : Wochenplan, les Hinweise lisent planSaetze seulement sur le Plan
   "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // lu le 24.12 (Z5) : Wochenplan, même appel derrière view===plan
