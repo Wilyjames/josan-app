@@ -19,7 +19,7 @@
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand, nachweiseOffenText } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
-import { tt } from "../../../i18n.js";
+import "../wochenplanMitte1224.css"; import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";

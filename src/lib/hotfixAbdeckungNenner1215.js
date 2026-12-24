@@ -66,7 +66,7 @@ export function nennerKachel(w) {
     const n = w.nenner;
     if (!n) return null;
     if (!n.offen) return { wert: "✓", fuss: n.ab ? "ab heute kein Posten offen" : "kein Posten offen", ton: "ok" };
-    const teile = [n.zuBestaetigen ? "Posten ohne sichere Person" : fehlenWort(n.ohneSicher), `${n.offen} offen`];
+    const teile = [n.zuBestaetigen ? "Posten noch nicht sicher besetzt" : fehlenWort(n.ohneSicher), `${n.offen} offen`];
     if (n.bloecke) teile.push(`in ${n.bloecke} ${n.bloecke === 1 ? "Block" : "Blöcken"}`);
     if (n.zuBestaetigen) teile.push(`${n.zuBestaetigen} zu bestätigen`);
     if (!n.gemeinsam) teile.push("je Block einzeln geprüft");
@@ -95,5 +95,5 @@ export function nennerHinweis() {
   const wie = paarAn()
     ? "Eine Person zählt je Zeitfenster nur einmal, über alle Blöcke."
     : "Jeder Block wird einzeln geprüft: dieselbe Person kann in zwei Blöcken zählen.";
-  return `Gezählt wie „Deckung je KW“: Posten je Tag ab heute, ohne sichere Person — dort alle Posten des Plans, hier die offenen. ${wie} Block = eine Baustelle an einem Tag. Nichts wird geschrieben.`;
+  return `Gezählt wie „Deckung je KW“: Posten je Tag ab heute, noch nicht sicher besetzt — dort alle Posten des Plans, hier die offenen. ${wie} Block = eine Baustelle an einem Tag. Nichts wird geschrieben.`;
 }

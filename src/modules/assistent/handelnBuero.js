@@ -282,7 +282,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   else { try { r = await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { r = { halt: NICHT_GELESEN }; } }
   // Un profil qui propose sans attribuer (QM) : tout geste qui finirait par donner une tâche le dit AVANT le « Ja », pas après un envoi à moitié fait.
   if (!r.halt && [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].some((x) => x && x.porte === "aufgabeAnlegen")) { const { darfAufgabeZuweisen } = await import("../koordination/logic.js"); if (!darfAufgabeZuweisen(kontext && kontext.drole)) r = { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen: r.zeilen }; }
-  const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt }] : [])];
+  const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt, ...(r.fertig ? { fertig: true } : {}) }] : [])];
   const entwurf = { art: "buero", zeilen: r.zeilen || [] }; if (r.antwort) return { ...befehl, blockiert: true, entwurf, pruefungen: [], antwort: r.antwort };   // un calcul : la réponse remplace la carte, rien n'attend un « Ja »
   if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };

@@ -36,7 +36,7 @@ export const wegWenn = (regel) => (WEG_WENN[regel] ? `Weg, wenn ${WEG_WENN[regel
 
 /** Une chose → ses phrases. La raison que le fait ne porte pas se dit : « nicht eingetragen ». */
 export function grundVon(e, profil, jetzt = Date.now()) {
-  if (geschuetzt(e)) return ['Das ist ein geschützter Bereich. Den Grund sagt Josan hier nicht, du siehst ihn dort.']
+  if (geschuetzt(e)) return ['Das ist ein geschützter Bereich. Den Grund sagt Wily hier nicht, du siehst ihn dort.']
   const p = punktVon(e, jetzt), an = s(e.dran), warum = s(p.warum), regel = s((regelVon(regelIn(e)) || {}).ursache)
   return [warum ? `Grund: ${punkt(warum)}` : regel ? `Grund: ${punkt(regel)}` : 'Der genaue Grund ist nicht eingetragen.', p.seit ? `Offen seit ${punkt(p.seit.replace(/^seit /, ''))}` : '', p.folge ? `Sonst: ${punkt(p.folge)}` : '', an && an !== profil && DROLE_LABEL[an] ? `Zuständig: ${DROLE_LABEL[an]}.` : '', wegWenn(regelIn(e))].filter(Boolean)
 }
@@ -56,6 +56,6 @@ export const warumVon = (frage, profil, { schreibRechte = null, jetzt = Date.now
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: eins ? 'Darum steht das in deiner Lage:' : frage.wovon || eben.length ? 'Darum stehen diese Sachen in deiner Lage:' : 'Darum stehen die ersten Sachen in deiner Lage:', kopf: true },
     ...zeigen.map(({ e, mehr }) => ({ text: '', block: 'zwilling_warum', karte: { name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: [geschuetzt(e) ? '' : [e.wo, e.wann].filter(Boolean).join(' · '), ...grundVon(e, profil, t), mehr ? `Davon stehen noch ${mehr} in deiner Lage.` : ''].filter(Boolean).join('\n') } })),
-    ...[taten.some(Boolean) ? 'Josan bereitet es vor. Es passiert erst etwas nach deinem Ja.' : eins ? 'Das entscheidest du selbst. Der Knopf öffnet die richtige Stelle.' : 'Das entscheidest du selbst. Die Knöpfe öffnen die richtige Stelle.', sorten.length > HOECHSTENS ? 'Frag nach einer Sache, zum Beispiel: Warum steht die Rechnung hier?' : '', offen ? 'Deine Liste ist noch nicht ganz gelesen.' : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
+    ...[taten.some(Boolean) ? 'Wily bereitet es vor. Es passiert erst etwas nach deinem Ja.' : eins ? 'Das entscheidest du selbst. Der Knopf öffnet die richtige Stelle.' : 'Das entscheidest du selbst. Die Knöpfe öffnen die richtige Stelle.', sorten.length > HOECHSTENS ? 'Frag nach einer Sache, zum Beispiel: Warum steht die Rechnung hier?' : '', offen ? 'Deine Liste ist noch nicht ganz gelesen.' : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
   ], gesten: gestenVon(l, vorn, vorn.length), ...(vorschlaege.length ? { vorschlaege } : {}) }
 }

@@ -83,7 +83,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
         <>
           {befehl.wartetAufJa ? (
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
-              <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
+              <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
@@ -98,7 +98,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
               {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
             </ol>
           </>}
-          {stand === "offen" ? (
+          {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert
                 ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={onJa}>{tt("Ja, ausführen")}</button>

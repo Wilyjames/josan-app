@@ -7,7 +7,7 @@ let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} 
 const bis = async (f, max = 90000) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(100); } return null; };
 const TAB = (t) => `[data-anker="zentrale.zwilling.mein_zwilling.${t}"]:visible`;
 /* endroit → le mot qui prouve qu'on y est */
-const BEWEIS = { steuerpult: /Steuerpult des Zwillings/, motor: /Motor einstellen/, verdikte: /Verdikte dieser Woche/, pruefungen: /Rundgang der Prüfungen/, pilot: /Pilot der V2/, quartiere: /QUARTIER/i, liste: /Alles in der Stadt, als Liste/, kennzahlen: /Zähler und Nenner/i, abwaegen: /Reihenfolge beim Abwägen/, ergebnis: /Ergebnis, Beweise, Lektion/, tausch: /Tausch und Erinnerungen/, josan: /Josan-Assistent fragen/, vergleich: /Vergleich, Strategie und Abwägung/, stadt: /Dein Betrieb als Stadt/ };
+const BEWEIS = { steuerpult: /Steuerpult des Zwillings/, motor: /Motor einstellen/, verdikte: /Verdikte dieser Woche/, pruefungen: /Rundgang der Prüfungen/, pilot: /Pilot der V2/, quartiere: /QUARTIER/i, liste: /Alles in der Stadt, als Liste/, kennzahlen: /Zähler und Nenner/i, abwaegen: /Reihenfolge beim Abwägen/, ergebnis: /Ergebnis, Beweise, Lektion/, tausch: /Tausch und Erinnerungen/, josan: /Wily fragen/, vergleich: /Vergleich, Strategie und Abwägung/, stadt: /Dein Betrieb als Stadt/ };
 const TITEL = ["steuerpult", "motor", "verdikte", "pruefungen", "pilot"];
 try {
   const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:bisher_orte_1224"], dist: arg("dist") });
@@ -21,6 +21,7 @@ try {
       await p.click(TAB("stadt")); const f = await bis(stadt); if (!f) { ok(N + ort + " · die neue Stadt steht", false); break; }
       const kn = f.locator(`#tafelR [data-do="bisher:${ort}"]`); if (!(await bis(() => kn.count(), 30000))) { ok(N + ort + " · eine Zeile in der neuen Stadt", false); continue; }
       /* am Telefon liegt der Abschnitt wie alle Übersichten in einer Zeile (kurz.js): sie nennt die Zahl der Orte, ein Tipp öffnet sie */
+      /* ville calme au téléphone (zwilling:ruhe_1224) : le Blatt est levé à « Alles », comme le fait un doigt ; clé éteinte : rien */ const HOCH = async () => { const g = document.getElementById("griff"), r = document.getElementById("rahmen"); if (document.getElementById("ruheSuche") && g && r && r.dataset.blatt) for (let i = 0; i < 2 && r.dataset.blatt !== "gross"; i++) { g.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })); await new Promise((x) => setTimeout(x, 350)); } }; await f.evaluate(HOCH);
       const gruppe = f.locator('#tafelR details.kuz:not([open]):has([data-do^="bisher:"])'); if (await gruppe.count()) { if (ort === orte[0]) ok(N + "am Telefon eine Zeile mit der Zahl der Orte", /Aus der bisherigen Stadt\s*14/.test(await gruppe.first().locator("summary").innerText().then((x) => x.replace(/\s+/g, " ")))); await gruppe.first().locator("summary").click(); await warte(400); }
       if (ort === orte[0]) {
         const l = await f.evaluate(() => [...document.querySelectorAll('#tafelR [data-do^="bisher:"]')].map((e) => [e.dataset.do.slice(7), Math.round(e.getBoundingClientRect().height), !e.closest("details:not([open])")])); const hat = l.map((x) => x[0]);

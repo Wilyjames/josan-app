@@ -19,7 +19,7 @@ import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib
 
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? `${t}.` : ""; };
+const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? (/\?$/u.test(t) ? t : `${t}.`) : ""; };   // une question garde son « ? » seul (avant : « ?. », et le micro ne se rouvrait pas ; T1, 24.12.)
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 export const tagWort = (iso, heute) => (iso === heute ? "heute" : iso === berlinTagPlus(heute, 1) ? "morgen" : `am ${TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`);
 /** Le jour dit, sinon aujourd'hui ; `gesagt` : la personne l'a nommé. */
@@ -200,10 +200,10 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
 const k0 = (q) => klein(q);
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
 function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
-  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
+  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (x && x.f && x.f.nachfrage && !x.befehl && (ja || nein)) return nein ? { f: F("Gut, ich frage nicht.") } : { satz: x.f.vorschlaege[0].frage, ...(x.f.vorschlaege[0].sofort ? { sofort: true } : {}) }; if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
   if (x.befehl && x.stand === "offen") { const paket = x.paket ? faden.filter((y) => y.paket === x.paket && y.stand === "offen" && !y.befehl.blockiert) : []; if (nein) return paket.length > 1 ? { nein: x, alle: paket } : { nein: x }; if (!ja) { const k = korrigiert(q, x, { welt }); return !k || (!/^(?:nein|nee|doch|lieber|sondern|ich\s+mein)/iu.test(k0(q)) && ordre && ordre(q)) ? null : k.nein ? { nein: x } : { satz: k.satz, statt: x }; } if (paket.length > 1) return { ja: x, alle: paket }; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
-  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage, ...(v[0].sofort ? { sofort: true } : {}) }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && (ordre && ordre(q) || lesen(q, z)))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }

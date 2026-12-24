@@ -1222,7 +1222,7 @@ export function zeileAlsMeldung(z, profil = null) {
     ...ohneAnrufFelder(daten),
     ...(melder ? { [ANRUFEN_MA]: melder } : {}),
     id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
-    titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
+    titel: ohneZusatz(z.titel), text: ohneZusatz(z.text) || "", ziel: z.ziel || null, deadline: z.deadline || null,
     created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
@@ -2658,7 +2658,7 @@ export async function schichtSoldeNachholen() {
 //  Die Wächter kommen nie hierher : ohne Karte laufen sie nicht (lib/automatikTor.js, waechterTor.js).
 //  Ohne Sitzung oder ohne Speicher des Geräts : ein Fehler, den der Aufrufer sieht, nie ein stilles « gesendet ».
 // ============================================================
-import * as backendKarte from "../../data/backendFlag.js"; import { automatikWarten } from "../../lib/automatikTor.js";
+import { ohneZusatz } from "../../lib/ablaufZusatz.js"; import * as backendKarte from "../../data/backendFlag.js"; import { automatikWarten } from "../../lib/automatikTor.js";
 function karteNichtGelesen() { if (DEMO) return false; try { notificationsBackend(); return backendKarte.karteFehlt() === true; } catch { return false; /* banc sans cette porte : comme avant */ } }
 let karteWartet = false;
 function nachDerKarte() {

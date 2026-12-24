@@ -746,7 +746,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   });
                   if (!a || !a.ok) return;
                   try {
-                    await unterkunftRepository.loeschen(u.id, akteur, a.text);
+                    const zw = await import("../../zwillingNacht/sofortTor.js").then((m) => m.hausSofortVor(u.id)).catch(() => null); await unterkunftRepository.loeschen(u.id, akteur, a.text); if (zw) zw();   /* T3 (24.12.) : clé zwilling:nacht_probe_1224 AUS → rien */
                     toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>

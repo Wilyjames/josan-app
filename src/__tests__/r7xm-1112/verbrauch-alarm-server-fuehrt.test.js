@@ -51,11 +51,12 @@ const ruhe = async () => { for (let k = 0; k < 6; k += 1) await new Promise((r) 
 afterEach(() => {
   vi.useRealTimers(); vi.resetModules();
   vi.doUnmock("react"); vi.doUnmock("../../modules/kraftstoff/hooks.js"); vi.doUnmock("../../modules/notifications/repository.js");
-  vi.doUnmock("../../lib/dates.js");
+  vi.doUnmock("../../lib/dates.js"); vi.doUnmock("../../modules/kraftstoff/ksServerStand.js");
 });
 
-/** Monte VerbrauchAlarm avec `readFrom` comme carte d'interrupteurs ; rend le geste « le montant change ». */
-async function montieren(readFrom) {
+/** Monte VerbrauchAlarm avec `readFrom` comme carte d'interrupteurs ; rend le geste « le montant change ».
+ *  `laeuft` : ce que la base répond à « le serveur tourne-t-il ? » (K7 24.12, ksServerStand.js). */
+async function montieren(readFrom, { laeuft = true } = {}) {
   vi.resetModules();
   const mini = miniReact();
   vi.doMock("react", async (orig) => ({ ...(await orig()), ...mini.hooks }));
@@ -64,12 +65,14 @@ async function montieren(readFrom) {
   const repo = { sendeAlle: vi.fn(async () => ({})), raeumeAuf: vi.fn(async () => ({})) };
   vi.doMock("../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: repo }));
   vi.doMock("../../lib/dates.js", async (orig) => ({ ...(await orig()), heuteIso: () => HEUTE }));
+  const stand2 = { gefragt: 0 };
+  vi.doMock("../../modules/kraftstoff/ksServerStand.js", () => ({ ksServerLaeuft: async () => { stand2.gefragt += 1; return laeuft; } }));
   const flag = await import("../../data/backendFlag.js");
   flag._readFromFuerBank(readFrom);
   const { VerbrauchAlarm } = await import("../../modules/kraftstoff/components/VerbrauchWoche.jsx");
   const props = { lt: null, weeks: [{ tag: "KW46", days: ["09.11.2026", "10.11.2026", "11.11.2026", "12.11.2026", "13.11.2026"] }], mitarbeiter: [] };
   const montant = async (eur) => { stand.wochen = [woche(eur)]; mini.rendern(() => VerbrauchAlarm(props)); await ruhe(); };
-  return { repo, montant };
+  return { repo, montant, stand: stand2 };
 }
 
 describe("r7xm · VerbrauchAlarm se tait quand le serveur mène (read_from[\"kraftstoff:alarm_server\"] = \"an\")", () => {
@@ -104,5 +107,18 @@ describe("r7xm · VerbrauchAlarm se tait quand le serveur mène (read_from[\"kra
       await montant(150);
       expect(repo.sendeAlle, wert).toHaveBeenCalledTimes(1);
     }
+  });
+
+  it("⑤ AN mais le serveur n'a pas tourné (pas déployé) : l'écran pose la cloche, comme sous AUS — elle ne reste pas muette", async () => {
+    const { repo, montant } = await montieren({ "kraftstoff:alarm_server": "an" }, { laeuft: false });
+    await montant(150);
+    expect(repo.sendeAlle).toHaveBeenCalledTimes(1);
+    expect(repo.sendeAlle.mock.calls[0][0][0].id).toMatch(/^ks-schaetzung:KW46:/);   // le même identifiant que le serveur : une ligne par destinataire
+  });
+
+  it("⑥ AUS : la base n'est même pas interrogée", async () => {
+    const { montant, stand } = await montieren({}, { laeuft: true });
+    await montant(150);
+    expect(stand.gefragt).toBe(0);
   });
 });

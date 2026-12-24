@@ -68,17 +68,20 @@ export function wochenLesen(satz, welt, jetzt) {
   return l.length ? l : null;
 }
 export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
-/** Z0 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf »), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée. */
+const erstesWort = (x) => klein(x).split(/[\s\-/]+/u)[0] || "";
+/** Z0 et S2, 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf », dès 4 lettres), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée, on demande. */
 export function orteImSatz(satz, welt) {
   const k = klein(satz), alle = orteIm(welt), ganz = alle.filter((x) => k.includes(klein(x))); if (ganz.length) return ganz;
-  const w = new Set(k.split(/[^\p{L}\p{N}-]+/u).filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = klein(x).split(/\s+/u)[0]; return erst.length >= 4 && erst !== klein(x) && w.has(erst); });
+  const w = new Set([...k.split(/[^\p{L}\p{N}-]+/u), ...k.split(/[^\p{L}\p{N}]+/u)].filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = erstesWort(x); return erst.length >= 4 && w.has(erst); });
   return kurz.length === 1 ? kurz : [];
 }
+/** Une seule Baustelle, ou null. */
+export const ortGenannt = (satz, welt) => orteImSatz(satz, welt)[0] || null;
 export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
 export function unbekannt(satz, welt) {
-  const orte = orteImSatz(satz, welt).map(klein); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
-  for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
+  const orte = orteImSatz(satz, welt).map(klein); const teil = orteIm(welt).map(erstesWort).filter((w) => w.length >= 4); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
+  for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w)) && !teil.includes(w)) return m[1]; }
   return null;
 }
 export const unbekanntText = (w) => `Wily findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
