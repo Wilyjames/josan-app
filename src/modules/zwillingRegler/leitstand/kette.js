@@ -372,7 +372,7 @@ export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {},
 
 /**
  * Ce que l'historique dit d'un Soll (parts 0..1, les plus récentes à la fin) :
- *   erreichbar  : la médiane des 4 meilleures des 12 dernières semaines (historienSoll), null sans 4 semaines ;
+ *   erreichbar  : la médiane des meilleures (4 au plus) des 12 dernières semaines (historienSoll), null sans 2 semaines ; `wochen` dit combien ;
  *   gehalten    : le Soll tenu les 4 dernières semaines → proposition de resserrer (vers l'atteignable, au plus +2 points) ;
  *   nieErreicht : 8 semaines ou plus, jamais atteint → signal.
  */

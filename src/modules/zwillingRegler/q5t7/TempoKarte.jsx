@@ -141,9 +141,9 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
               <ul className="zq7-liste">
                 {l.monate.slice(-2).map((m) => (
                   <li key={m.monat} data-monat={m.monat}><span>{tt(m.name)}</span><b>{pz(m.ist)}</b>
-                    <small>{m.prognose == null ? tt("Keine Prognose: weniger als vier Wochen davor.") : `${tt("Prognose")} ${pz(m.prognose)} · ${pkt(m.abweichung_pkt)} · ${tt(m.getroffen ? "getroffen" : "verfehlt")}`}</small></li>
+                    <small>{m.prognose == null ? tt("Keine Prognose: weniger als zwei Wochen davor.") : `${tt("Prognose")} ${pz(m.prognose)} · ${pkt(m.abweichung_pkt)} · ${tt(m.getroffen ? "getroffen" : "verfehlt")}`}</small></li>
                 ))}
-                <li data-stufe="schwelle"><span>{tt("Erreichbar heute")}</span><b>{pz(l.schwelle)}</b><small>{tt("Mitte der vier besten der letzten zwölf Wochen")}</small></li>
+                <li data-stufe="schwelle"><span>{tt("Erreichbar heute")}</span><b>{pz(l.schwelle)}</b><small>{tt(l.schwelleAus >= 2 && l.schwelleAus < 4 ? `aus ${l.schwelleAus} Wochen` : "Mitte der vier besten der letzten zwölf Wochen")}</small></li>
               </ul>
               {eU !== undefined ? (eU ? <p className="zq7-klein" data-engpass={eU.nr} data-regel={eU.regel}>{`${tt("Engpass")}: „${tt(eU.label)}“ ${tt(ENGPASS_REGEL[eU.regel])} · ${std(eU.stunden)} · ${tt(DROLE_LABEL[eU.profil] || eU.profil)}`}</p> : null) : l.engpass ? <p className="zq7-klein" data-engpass={l.engpass.nr}>{`${tt("Am meisten verliert")} „${tt(l.engpass.label)}“ (${std(l.engpass.verlust_h)}) · ${tt(DROLE_LABEL[l.engpass.profil] || l.engpass.profil)}`}</p> : null}
               {l.vorschlag ? (
