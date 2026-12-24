@@ -18,6 +18,7 @@ async function fragen(satz, { quellen = {}, app = async () => {}, welt = {}, k =
 describe("selbstLesen", () => {
   it("liest beim ersten Fehlschlag von selbst noch einmal", async () => { const f = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce([1]); expect(await selbstLesen(f, { pause: 0, dazwischen: async () => {} })).toEqual({ da: true, wert: [1] }); expect(f).toHaveBeenCalledTimes(2); });
   it("vor dem zweiten Versuch wird neu geholt, was der App gefallen ist", async () => { const d = vi.fn(async () => {}), f = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(1); await selbstLesen(f, { pause: 0, dazwischen: d }); expect(d).toHaveBeenCalledTimes(1); });
+  it("zwei Fehlschläge : ein dritter, späterer Versuch", async () => { const f = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(null).mockResolvedValueOnce([1]); expect(await selbstLesen(f, { pause: 0, dazwischen: async () => {} })).toEqual({ da: true, wert: [1] }); expect(f).toHaveBeenCalledTimes(3); });
   it("eine leere Liste ist gelesen", async () => { const f = vi.fn().mockResolvedValue([]); expect(await selbstLesen(f, { pause: 0, dazwischen: async () => {} })).toEqual({ da: true, wert: [] }); expect(f).toHaveBeenCalledTimes(1); });
   it("zweimal nichts, eine Ausnahme oder die Frist : nicht da, und es wirft nie", async () => { vi.spyOn(console, "warn").mockImplementation(() => {}); expect((await selbstLesen(async () => { throw new Error("weg"); }, { pause: 0, dazwischen: async () => {} })).da).toBe(false); expect((await selbstLesen(() => new Promise(() => {}), { pause: 0, frist: 5, dazwischen: async () => {} })).da).toBe(false); });
 });
@@ -26,7 +27,7 @@ describe("Die Frage holt selbst, was ihr fehlt", () => {
   it("die Quelle fällt einmal : die Antwort kommt trotzdem, ohne ein Wort davon", async () => { let n = 0; const { e } = await fragen("Welche Projekte laufen gerade?", { quellen: { projekteListe: async () => (n++ ? projekte : null) } }); expect(e.antwort.gemessen).toBe(true); expect(JSON.stringify(e.antwort)).not.toContain("nicht gelesen"); });
   it("die Quelle fällt immer : ein Satz und « Nochmal lesen », keine Schleife", async () => {
     const q = vi.fn().mockResolvedValue(null), { e, runden } = await fragen("Welche Projekte laufen gerade?", { quellen: { projekteListe: q } });
-    expect(e.antwort).toMatchObject({ gemessen: false, panne: true }); expect(e.antwort.grenze).toContain("zweimal versucht"); expect(runden).toBeLessThan(4); expect(q.mock.calls.length).toBeLessThan(4);
+    expect(e.antwort).toMatchObject({ gemessen: false, panne: true }); expect(e.antwort.grenze).toContain("mehrmals versucht"); expect(runden).toBeLessThan(4); expect(q.mock.calls.length).toBeLessThan(4);
     expect(formulieren(e, "de").vorschlaege).toEqual([expect.objectContaining({ art: "nochmal", text: "Nochmal lesen" })]);
   });
   it("nach einer Panne liest der nächste Versuch sofort neu", async () => { const { v } = await fragen("Welche Projekte laufen gerade?", { quellen: { projekteListe: async () => null } }); v.vergessen(); expect(Object.keys(v.welt)).toEqual([]); expect(v.nachgelesen.has("projekteListe")).toBe(false); });

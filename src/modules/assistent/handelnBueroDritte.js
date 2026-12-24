@@ -6,7 +6,7 @@
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
+import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
@@ -64,7 +64,8 @@ async function massnahmeLesen(o) {
   const { kopf, text } = teilen(o.satz); const alle = await o.lesen.abweichungen(); if (!Array.isArray(alle)) return { halt: "Die Abweichungen sind nicht gelesen. Es wird nichts geändert." };
   const offen = alle.filter((n) => n && !n.abschluss && !n.deletedAt); if (!offen.length) return { halt: "Es gibt keine offene Abweichung." };
   const bsp = "Zum Beispiel: Lege eine Maßnahme zu Hanau an: Absperrung erneuern, Max Muster, bis 15.01.2027"; const k = klein(kopf.replace(/["„“”»«]/gu, "")); const ort = (n) => txt((n.ziel || {}).bezeichnung || (n.ziel || {}).id); const nenn = (n) => [ort(n), txt(n.titel)].filter(Boolean).join(": ");
-  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && k.includes(klein(n.titel))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && k.includes(klein(ort(n)))); const n = l.length === 1 ? l[0] : null;
+  const gesagt = klein(((/["„“»«]([^"„“”»«]{4,})["“”»«]/u.exec(kopf)) || [])[1] || "");   // « zu „Absperrung unvollständig“ » : le début du titre suffit, s'il n'en désigne qu'un
+  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt)))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && k.includes(klein(ort(n)))); const n = l.length === 1 ? l[0] : null;
   if (!n) return { halt: `${l.length ? "Mehrere Abweichungen passen. Nenn bitte ihren Titel." : "Zu welcher Abweichung?"} ${bsp}`, zeilen: [["Offene Abweichungen", kurz((l.length ? l : offen).map(nenn), 4)]] };
   const p = eine(text, o); if (p.halt) return { ...p, zeilen: [["Abweichung", nenn(n)]] }; const m = FRIST.exec(text); const frist = m ? tagLesen(m[1], o.jetzt) : null;
   const was = text.replace(FRIST, "").split(/[,;]\s*/u).map(txt).filter((x) => x && !(p.person && klein(x.replace(/^(?:verantwortlich(?:\s+ist)?:?|durch|von|für)\s+/iu, "")) === klein(p.person.name))).join(", ").replace(/[.\s]+$/u, "");
@@ -154,8 +155,8 @@ export const GESTEN_DRITTE = Object.freeze([
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
-  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },
-  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: ausgabeLesen },
+  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", ausgabeLesen) },
+  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", ausgabeLesen) },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
   { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },

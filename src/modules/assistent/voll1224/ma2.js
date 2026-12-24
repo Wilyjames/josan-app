@@ -46,8 +46,8 @@ async function nachrichtLesen(o) {
 // ---- 4. une demande libre : au Teamleiter --------------------------------------------------------
 const DING = "handschuh\\S*|arbeitshose\\S*|hose\\S*|jacke\\S*|warnweste\\S*|weste\\S*|schuhe?|sicherheitsschuh\\S*|arbeitsschuh\\S*|stiefel|helm\\S*|brille|schutzbrille|gehörschutz|arbeitskleidung|kleidung|regenjacke|shirts?|t-shirts?|mütze|ausweis";
 async function anliegenLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz));
-  return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", "Teamleitung"]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz)), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
+  return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
 const kahl = (s) => txt(s).replace(/^(?:josan[,:]?\s+|bitte\s+|kannst\s+du\s+)+/iu, "").replace(/\s+bitte(?=[.!]*$)/iu, "");

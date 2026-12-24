@@ -34,6 +34,13 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-inhalt{padding-bottom:0}
 .pfg-dialog .psd-blatt-inhalt>.psd-teil:last-child,.pfg-dialog .psd-blatt-inhalt>.hd-neben:last-child{padding-bottom:var(--psd-a4)}
 .pfg-selbst{list-style:none;margin:0;padding:0}
+.pfg-dialog .hd-pas-kopf{flex-wrap:nowrap;align-items:flex-start}
+.pfg-dialog .hd-pas-kopf>strong{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:.9375rem;line-height:1.35}
+.pfg-dialog .hd-pas-kopf>:not(strong){flex:0 0 auto;white-space:nowrap}
+.pfg-dialog .hd-pas p{font-size:.875rem}
+.pfg-dialog .hd-pas :is(.hd-neben,.hd-grund),.pfg-dialog [data-hand-stand]{font-size:.78125rem}
+.pfg-dialog [data-hand-stand]{margin:var(--psd-a3,.75rem) 0 0}
+.pfg-dialog [data-hand] .psd-teil+.psd-teil{margin-top:var(--psd-a4,1rem)}
 `;
 const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);
 
@@ -48,10 +55,11 @@ function Selbst({ liste, porten }) {
 
 const Z_WORT = { x: ["blockiert", "geht so nicht"], f: ["blockiert", "fehlt"], w: ["spaet", "noch zu bestätigen"] };
 /** Avant le Ja : ce qui reste ouvert, le plus grave d'abord ; les points du même genre sous un seul titre. */
-function Offen({ punkte, fehlt, stand }) {
+function Offen({ punkte, fehlt: alle, stand }) {
+  const gesagt = (s) => punkte.some((q) => q.titel === s || q.text === s), fehlt = alle.filter((s) => !gesagt(s));   // une chose, une ligne : pas redite en phrase sous la liste
   if (!punkte.length && !fehlt.length) return null;
   const gr = new Map(); for (const z of ["x", "f", "w"]) for (const q of punkte.filter((x) => x.z === z)) { const k = z === "w" && q.name ? `w|${q.name}` : `${z}|${q.titel}`; gr.set(k, [...(gr.get(k) || []), q]); }
-  return <Teil titel="Vor deinem Ja noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
+  return <Teil titel="Noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
     <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
       {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
     {fehlt.length ? <p className="hd-grund" data-geste-fehlt="">Noch offen: {fehlt.join(" · ")}. Du kannst den Plan trotzdem senden.</p> : null}
@@ -63,6 +71,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
+  const nacht = useMemo(() => { try { return !!document.querySelector('.ps1215-tor[data-ps-tor="planspiel"]'); } catch { return true; } }, []);   // devant la ville : sa nuit ; ailleurs (« Mein Zwilling », Wochenplan, Josan) : le jour ou la nuit de l'app
   useEffect(() => { handStilSetzen(); const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [], punkte: [], fehlt: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
   // l'app vient de s'ouvrir (retour de la page pleine) : ses semaines arrivent encore, on relit quelques fois avant de le dire
@@ -92,16 +101,15 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
       <style>{CSS}</style>
-      <div className="psd-wurzel" data-nacht="">
+      <div className="psd-wurzel" data-nacht={nacht ? "" : undefined}>
         <Blatt titel={wahl.titel} unter="Aus dem Digitalen Zwilling" onZu={zuGeste} fuss={sperre || (da && !da.aktionen.length) ? zuKnopf : null}>
           {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
           {sperre ? <Teil titel={sperre.titel}><p className="hd-satz" role="status" data-geste-sperre={sperre.art}>{sperre.satz}</p>{sperre.art === "teilweise" ? <Gesten><Knopf onClick={rest}>Offenen Rest prüfen</Knopf></Gesten> : null}</Teil>
             : !da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
-                <Offen punkte={da.punkte} fehlt={da.fehlt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} nachTor={E ? E.fertig : null} schonFertig />
-                  : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} nachTor={E ? E.fertig : null} schonFertig standUnten nach={<Offen punkte={da.punkte} fehlt={da.fehlt} stand={uhr(wahl.stand)} />} />
+                  : <><Offen punkte={da.punkte} fehlt={da.fehlt} stand={uhr(wahl.stand)} /><p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p></>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}
         </Blatt>
