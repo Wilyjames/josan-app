@@ -16,16 +16,16 @@ const schonAlsAuftrag = (l) => (a) => txt(a.titel).startsWith(ENTWURF_PRAEFIX) &
  *  `{ id, titel, frage, zeit, stand, standText, grund, zurueck: [phrases de ce que le retour ferait] }` ; `zurueck` vide : rien à défaire d'ici. */
 export function wilyAuftraege({ person, speicher = geraeteSpeicher() } = {}) {
   const l = auftraegeLesen(speicher); if (!Array.isArray(l)) return null; const name = txt(person && typeof person === "object" ? person.name : person), doppelt = schonAlsAuftrag(l);
-  return l.filter((a) => a && txt(a.person) === name && !doppelt(a)).map((a) => { const g = laufFinden(a.id, name), weg = !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
+  return l.filter((a) => a && txt(a.person) === name && !doppelt(a)).map((a) => { const g = laufFinden(a.id, name), weg = a.zurueck === true || !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
     return { id: a.id, titel: txt(a.titel).startsWith(ENTWURF_PRAEFIX) ? txt(a.titel).slice(ENTWURF_PRAEFIX.length) : txt(a.titel), frage: a.frage || null, zeit: a.geaendert || a.zeit, stand, standText: WILY_STAND[stand] || stand, grund: a.grund || null,
       zurueck: g && !weg ? rueckgaengigPlan(g).filter((p) => p.art === "widerruf").map((p) => p.text) : [] }; });
 }
 
 /** Défaire un ordre de l'onglet, après le « Ja » de la personne. `{ ok, text, gegen }` ; `gegen` : la seconde nouvelle à proposer quand un message est déjà parti. */
-export async function wilyZurueck(id, { tueren, akteur, ausstand = ausstehendeSchreibungen } = {}) {
+export async function wilyZurueck(id, { tueren, akteur, ausstand = ausstehendeSchreibungen, speicher = geraeteSpeicher() } = {}) {
   const g = laufFinden(id, akteur && akteur.name); if (!g) return { ok: false, text: "Dieser Auftrag lässt sich hier nicht mehr zurücknehmen. Ändere ihn dort, wo er steht.", gegen: null };
   if (g.zurueck) return { ok: false, text: "Dieser Auftrag ist schon zurückgenommen.", gegen: null };
-  const lauf = { auftragId: g.id, rueckgaengig: g.rueckgaengig }, zurueck = await rueckgaengigAusfuehren(lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur, wahl: true, ausstand });
+  const lauf = { auftragId: g.id, rueckgaengig: g.rueckgaengig }, zurueck = await rueckgaengigAusfuehren(lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur, wahl: true, ausstand, speicher });
   const weg = gefallenerSchritt(zurueck.bericht);
   return { ok: zurueck.ok, text: zurueck.ok ? "Zurückgenommen." : txt(weg && weg.refus && weg.refus.text) || "Das ließ sich nicht zurücknehmen.", gegen: gegenAuftrag({ zurueck, lauf, laufId: g.id }) };
 }

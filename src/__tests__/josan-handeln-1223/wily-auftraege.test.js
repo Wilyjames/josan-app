@@ -17,6 +17,14 @@ describe("l'onglet « Aufträge »", () => {
     expect((await wilyZurueck(r.auftragId, { tueren: basis, akteur: eva })).text).toContain("schon zurückgenommen"); G.favoritUmschalten(sp, "Wer arbeitet morgen?");
     await rueckgaengigAusfuehren(r, { tueren: mitBueroTueren(basis), akteur: eva, wahl: true }); expect(G.favoritenLesen(sp)).toEqual(["Wer arbeitet morgen?"]);   // la carte ne le défait pas une seconde fois
   });
+  it("retiré, il le reste après une nouvelle connexion : le livre le garde, pas seulement la fenêtre — par la carte comme par l'onglet ; à moitié retiré, il ne le dit pas", async () => {
+    const stand = () => wilyAuftraege({ person: eva }).map((z) => z.standText), neueFenster = () => laeufeVergessen();
+    const r = await tun(); await rueckgaengigAusfuehren(r, { tueren: mitBueroTueren(basis), akteur: eva, wahl: true }); neueFenster(); expect(stand()).toEqual(["Zurückgenommen"]);   // la carte
+    const s = await tun(); expect(stand()).toEqual(["Ausgeführt", "Zurückgenommen"]); expect((await wilyZurueck(s.auftragId, { tueren: basis, akteur: eva })).ok).toBe(true); neueFenster(); expect(stand()).toEqual(["Zurückgenommen", "Zurückgenommen"]);   // l'onglet
+    expect(JSON.parse(lager.get("josan:assistent:auftraege"))[0]).toMatchObject({ stand: "erledigt", zurueck: true });
+    const h = await tun(), nein = { ...mitBueroTueren(basis), selbstFrageVergessen: async () => ({ ok: false, refus: { code: "x", text: "Gerade nicht." } }) };
+    await rueckgaengigAusfuehren(h, { tueren: nein, akteur: eva, wahl: true }); neueFenster(); expect(stand()[0]).toBe("Ausgeführt");
+  });
   it("un « Ja » se montre une fois : l'ordre exécuté, pas aussi son brouillon ; un brouillon qui attend, ou seul à le dire, reste", async () => {
     const t0 = "2026-12-24T08:00:00.000Z", befehl = { wartetAufJa: true, auftrag }, titel = () => wilyAuftraege({ person: eva }).map((z) => [z.titel, z.standText]);
     const id = entwurfMerken(sp, befehl, { akteur: eva, frage: "Merk dir das", jetzt: t0 }); expect(titel()).toEqual([["Frage merken", "Wartet auf dein Ja"]]);

@@ -179,6 +179,15 @@ export function auftragSetzen(speicher, id, stand, grund = null, zeit = null) {
   return listeSchreiben(speicher, neu) ? { liste: neu, auftrag } : { refus: AUFTRAG_REFUS.ungelesen };
 }
 
+/** 24.12.2026 — UN ORDRE FAIT, PUIS RETIRÉ. Son état reste « erledigt » (il a eu lieu) ; la ligne porte en plus son retour et son heure. Avant, seule la fenêtre
+ *  ouverte le savait : après une nouvelle connexion, « Aufträge » redisait « Ausgeführt ». Rend la liste, ou `null` si rien n'a été noté. */
+export function auftragZurueck(speicher, id, zeit = null) {
+  const alt = auftraegeLesen(speicher), da = (a) => a && txt(a.id) === txt(id) && txt(a.stand) === STAND.ERLEDIGT;
+  if (alt === null || !alt.some(da)) return null;
+  const neu = alt.map((a) => (da(a) ? { ...a, zurueck: true, zurueckAm: zeit || new Date().toISOString() } : a));
+  return listeSchreiben(speicher, neu) ? neu : null;
+}
+
 /**
  *  CE QUE LA LISTE DIT, pour l'écran et pour le briefing.
  *
