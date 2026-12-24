@@ -10,7 +10,7 @@
 // ============================================================
 import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
-import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js";
+import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js"; import { planOrdre, planKurz } from "./voll1224/planOrdres.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein, meinst } from "../../lib/assistent/maStimme1224.js";
 import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet, notfallJetzt, beinaheUnfall } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
@@ -120,7 +120,7 @@ function nachricht(q, { welt, jetzt }) {
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
-    if (!O.ort) return null;
+    if (!O.ort) return teamRuht(q, k, { welt, jetzt, iso });
     const wort = klein(O.ort).split(/\s+/).find((w) => W(q).includes(W(w))) || klein(O.ort), i = klein(k).lastIndexOf(wort), ganz = klein(k).indexOf(klein(O.ort));
     let rest = k.slice(ganz >= 0 ? ganz + O.ort.length : i + wort.length); return brief(`dem Team von ${O.ort} am ${anzeigeTag(iso)}`, `dem Team in ${O.ort}`, rest);
   }
@@ -129,6 +129,11 @@ function nachricht(q, { welt, jetzt }) {
   const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
   const rest = i < 0 ? "" : k.slice(i + t.length); if (/^(?:bitte\s+)?(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b/iu.test(q) || (/^(?:bitte\s+)?(?:schick|send)/iu.test(q) && !/\bdass\b/iu.test(q) && SACHE.test(txt(rest)) && !nurSache(txt(rest)))) return null;   // examen de Z0 : « schick Alba die Adresse » : la chose, pas ces mots-là
   return brief(n, n, rest);
+}
+/** A1 24.12 : « Sag den Jungs in Probeheim morgen: … », aber morgen ist dort niemand eingeplant. Wily sagt es und bietet die nächsten Tage an, an denen dort jemand arbeitet (auch heute, wenn die Nacht bis morgen früh geht). */
+function teamRuht(q, k, { welt, jetzt, iso }) {
+  const O = ortImSatz(q, orteIm(welt)); if (!O.ort) return null; const heute = berlinTag(jetzt), da = Array.from({ length: 15 }, (_, i) => berlinTagPlus(iso, i - 1)).filter((t) => t >= heute && t !== iso && orteAm(welt, t).includes(O.ort)).slice(0, 2), wort = klein(O.ort).split(/\s+/).find((w) => W(q).includes(W(w))) || klein(O.ort), i = klein(k).lastIndexOf(wort), ganz = klein(k).indexOf(klein(O.ort)), rest = i < 0 ? "" : k.slice(ganz >= 0 ? ganz + O.ort.length : i + wort.length);
+  return { f: F(`${gross(tagWort(iso, heute))} ist in ${O.ort} niemand eingeplant.`, da.length ? { frage: "An wen soll die Nachricht gehen?", chips: da.map((t) => ({ text: `Team ${tagWort(t, heute)}`, frage: (brief(`dem Team von ${O.ort} am ${anzeigeTag(t)}`, `dem Team in ${O.ort}`, rest).satz) || `Schick dem Team von ${O.ort} am ${anzeigeTag(t)} eine Nachricht: ` })) } : {}) };
 }
 /** « Schick Enno seine Abrechnung », « … die Adresse und den Code », « … als PDF » : eine Sache, kein Text. Wily hängt nichts an ; er sagt es und fragt, was er schreiben soll (Z0, Prüfung 24.12.). */
 const DATEI = /\b(?:\p{L}*abrechnung(?:en)?|lohnzettel|adressen?|code|pdf|excel|belege?|tankbelege?|\p{L}*listen?|\p{L}*nachweise?|rechnung(?:en)?|vertr(?:ag|äge)|formulare?|dokumente?|datei(?:en)?|fotos?|\p{L}*bericht|wochenplan|dienstplan)\b/iu;
@@ -245,6 +250,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
+  if (z.kontext.drole && !folge) { if (planOrdre(q, z.welt)) return null; const pk = planKurz(q, z); if (pk) return { satz: pk, zeigt: q }; }   // A1 24.12 : die Plan-Aufträge liest handelnBuero.js, niemand davor
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || planWoche(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   if (!folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter) && !(z.kontext.drole && SCHREIB.test(q)) && (notfallJetzt(q) || (z.kontext.drole !== "qm" && beinaheUnfall(q)))) { const n = z.kontext.drole ? unfallGemeldet(q, { jetzt: z.jetzt }) : unterwegsMa(q, z); if (n) return n.f ? n : { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips }) }; }   // Z0 24.12 : un blessé passe avant tout ordre
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
