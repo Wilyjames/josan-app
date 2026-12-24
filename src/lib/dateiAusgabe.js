@@ -162,7 +162,7 @@ function tabOeffnen(blob) {
  *  un PDF, sinon le téléchargement. Rend l'issue (AUSGABE). */
 function ohneTeilen(blob, name, { titel, ansehen, mobil }) {
   const pdf = istPdf(blob, name);
-  if (pdf && !mobil && ansehen && tabOeffnen(blob)) return AUSGABE.GEOEFFNET;
+  if (pdf && !mobil && ansehen && tabOeffnen(new Blob([blob], { type: "application/pdf" }))) return AUSGABE.GEOEFFNET;   // S3 : un onglet « à voir » n'ouvre qu'un PDF, jamais le HTML rangé sous un nom en .pdf
   if (pdf && (mobil || ansehen) && lesen(blob, name, titel)) return AUSGABE.GELESEN;
   return blobHerunterladen(blob, name) ? AUSGABE.GELADEN : AUSGABE.NICHTS;
 }

@@ -4,6 +4,7 @@
 //  Aller  : { art: 'geste-oeffnen', nr, pfad, ln?: [lundi, Kasten, jour], unteransicht?: 'zeitraum' | 'postfach' … }      Retour : { art: 'geste-antwort', nr, ok, grund? }
 //  Rien n'est écrit : un écran s'ouvre, par l'adresse de l'app ; le droit est jugé par l'app (`go`), comme pour un lien. Retour du navigateur → la page.
 // ============================================================
+import { harmlos } from "../../host/harmlos.js";
 import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigation/adresse.js'
 import { lnKey } from '../../../ln/logic.js'
 import { QM_AN_MARKE, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
@@ -43,7 +44,7 @@ export function gestenAnschliessen({ rahmen, fenster = window, oeffnen = gesteOe
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== GESTE) return
     const seite = rahmen(); if (!seite || e.source !== seite) return
     const grund = oeffnen(e.data, fenster)
-    try { seite.postMessage({ art: ANTWORT, nr: e.data.nr, ok: !grund, ...(grund ? { grund } : {}) }, fenster.location.origin) } catch { /* la page est déjà partie */ }
+    try { seite.postMessage(harmlos({ art: ANTWORT, nr: e.data.nr, ok: !grund, ...(grund ? { grund } : {}) }), fenster.location.origin) } catch { /* la page est déjà partie */ }
   }
   fenster.addEventListener('message', hoeren)
   try { if (qmInfoAn()) fenster.sessionStorage.setItem(QM_AN_MARKE, '1'); else fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* sans mémoire : la ville garde ses boutons cachés */ }

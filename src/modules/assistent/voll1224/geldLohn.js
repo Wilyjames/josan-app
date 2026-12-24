@@ -1,7 +1,7 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Trag die fehlenden Stundensätze ein. » : Josan nomme qui n'a pas de taux ; avec une personne, un montant et une date,
 // la version datée passe par la porte de l'écran « Stundenlöhne » (lohnRepository.konditionenSetzen), qui refuse un mois clos.
 import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { eine, euro, betragIm, monatWort, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
+import { eine, euro, betragIm, monatWort, monatText, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
 import { berlinTag } from "../../../lib/dates.js";
 
 export const LOHN_TUER = Object.freeze({ SATZ: "stundensatzSetzen" });
@@ -26,6 +26,11 @@ async function saetze() {
   const { verschmelzen } = await import("../../../lib/lohnsaetze.js"); return { sd: verschmelzen(sd, ls), k, buero };
 }
 const NICHT = "Die Stundensätze sind nicht gelesen. Es wird nichts eingetragen.";
+/** Le mois fermé que ce taux toucherait : la même règle que la porte (`konditionGeschlossenerMonat`). Une lecture tombée ne refuse rien ici, la porte juge après le « Ja ». */
+async function monatZu(q, maId, wert, ab) {
+  const A = await stand("state:monatsabschluss", {}); if (!A || typeof A !== "object" || A.gefallen) return null; const [{ geschlosseneMonate }, { konditionGeschlossenerMonat }] = await Promise.all([import("../../abschluss/logic.js"), import("../../lohn/konditionen.js")]);
+  const zu = geschlosseneMonate(A), monat = konditionGeschlossenerMonat(q.k, { art: "grundlohn", mitarbeiterId: maId, wert, gueltigAb: ab }, zu); return monat ? { monat, letzter: zu.at(-1) } : null;
+}
 const fingerabdruck = (s, version) => JSON.stringify([s.satz ?? null, version ? [version.id, version.wert, version.gesetztAm] : null]);
 const lage = async (q, maId, ab) => {
   const [{ stundensatzAm }, { konditionAm, konditionSchluessel }] = await Promise.all([import("../../lohn/stundensatz.js"), import("../../lohn/konditionen.js")]);
@@ -48,6 +53,8 @@ async function satzLesen(o) {
   if (wert > 100) return { halt: "Das ist ein ungewöhnlich hoher Stundensatz. Trag ihn bitte selbst bei den Stundenlöhnen ein.", zeilen };
   const g = await lage(q, p.person.maId, ab); zeilen.splice(1, 0, ["Bisher an diesem Tag", g.s.satz == null ? "kein Stundensatz" : euro(g.s.satz)]);
   if (g.s.satz === wert) return { halt: "Dieser Stundensatz gilt an diesem Tag schon.", zeilen };
+  const zu = await monatZu(q, p.person.maId, wert, ab);   // ABNAHME-2 (24.12) : un mois fermé se dit AVANT le « Ja », avec ce qui va
+  if (zu) { const [j, m] = zu.letzter.split("-").map(Number), danach = `${m === 12 ? j + 1 : j}-${String(m === 12 ? 1 : m + 1).padStart(2, "0")}-01`; return { zeilen: [...zeilen, ["Geschlossen", monatText(zu.monat)]], halt: `${monatText(zu.monat)} ist abgeschlossen, dieser Stundensatz würde ihn ändern. Das geht: ein Beginn ab ${tagWort(danach)}. Oder zuerst den Monat wieder öffnen, sag: Öffne den Monat ${monatText(zu.monat)} wieder.` }; }
   return { zeilen, offen: [...(g.spaeter ? [`Ab ${tagWort(txt(g.spaeter.gueltigAb))} gilt schon ein anderer Satz: ${euro(g.spaeter.wert)}. Der bleibt.`] : []), "Zuschläge für Funktionen ändern sich nicht. Schichten vor dem Beginn behalten ihren Satz.", "Geschäftsführung und Lohnbuchhaltung bekommen eine Nachricht."],
     schritt: { porte: LOHN_TUER.SATZ, args: { maId: p.person.maId, name: p.person.name, wert, ab, stempel: g.stempel, ...wer(o) }, text: `${euro(wert)} je Stunde für ${p.person.name} ab ${tagWort(ab)} eintragen` } };
 }

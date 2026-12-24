@@ -1,4 +1,5 @@
 // PLANSPIEL-FASSUNG · JOSAN ANTWORTET IN DER STADT — le côté de l'app : écouter la page, répondre, ne rien ouvrir. À côté de josan/anschluss.js (qui ouvre l'assistant), sans le toucher.
+import { harmlos } from "../host/harmlos.js";
 import { FRAGE, STAND, MARKE, frageRein } from "./vertrag.js";
 import { josanStadtAn } from "./schalter.js";
 import { planspielRechte } from "../rechte/planspielRechte.js";
@@ -14,7 +15,7 @@ export function josanStadtAnschliessen({ rahmen, stand, profil, k, fenster = win
   const hoeren = async (e) => {
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== FRAGE) return;
     const seite = rahmen(), f = frageRein(e.data); if (!seite || e.source !== seite) return;
-    const sag = (x) => { if (zu) return; const s = rahmen(); try { if (s) s.postMessage({ von: "josan-app", art: STAND, nr: e.data.nr, ...x }, fenster.location.origin); } catch { /* la page est déjà partie */ } };
+    const sag = (x) => { if (zu) return; const s = rahmen(); try { if (s) s.postMessage(harmlos({ von: "josan-app", art: STAND, nr: e.data.nr, ...x }), fenster.location.origin); } catch { /* la page est déjà partie */ } };
     if (!f || !an() || !darf(profil)) return sag({ stand: "nein" });
     sag({ stand: "liest" });
     try {

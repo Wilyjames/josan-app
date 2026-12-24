@@ -19,13 +19,16 @@ const mitFrist = (p, ms) => { let u; return Promise.race([p, new Promise((_, nei
  * @param lesen () => Promise<Wert> ; null, undefined, eine Ausnahme oder die Frist heißen « nicht da »
  * @returns { da: true, wert } | { da: false, wert: null }
  */
-export async function selbstLesen(lesen, { versuche = 2, pause = PAUSE_MS, frist = FRIST_MS, gut = (v) => v !== null && v !== undefined } = {}) {
+export async function selbstLesen(lesen, { versuche = 2, pause = PAUSE_MS, frist = FRIST_MS, gut = (v) => v !== null && v !== undefined, dazwischen = gefallenesNeuLesen } = {}) {
   for (let i = 0; i < versuche; i++) {
-    if (i) await warten(pause);
+    if (i) { await warten(pause); await dazwischen(); }
     try { const wert = await mitFrist(Promise.resolve().then(() => lesen(i)), frist); if (gut(wert)) return { da: true, wert }; } catch (e) { if (i === versuche - 1 && typeof console !== "undefined") console.warn("[josan] zweimal nicht gelesen:", e && e.message); }
   }
   return { da: false, wert: null };
 }
+
+/** « Erneut laden », von Josan selbst gedrückt : jede Lesung der App, die gerade gefallen ist, wird neu geholt. Ohne gefallene Lesung : nichts. Wirft nie. */
+export async function gefallenesNeuLesen({ frist = FRIST_MS } = {}) { try { await mitFrist(leseFehlerErneut(null), frist); return true; } catch { return false; } }
 
 // aus Wörtern gebaut (wie lib/planUngelesen.js) : dieses Modul ist kein Leser dieser Schlüssel
 const Z = (...n) => n.map((x) => "state" + ":" + x), ANTWORTEN = Z("conf", "conf2");
