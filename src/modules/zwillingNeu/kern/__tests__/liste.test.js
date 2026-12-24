@@ -75,7 +75,7 @@ describe("was man trägt und was man nur mitsieht", () => {
     for (const p of ["material", "fuhrpark", "statistiker"]) expect(lauf(p, "einsatzleiter").vorn[0]).toMatchObject({ warumDu: `Zuständig ist Einsatzleitung. Du siehst es als ${DROLE_LABEL[p]}.`, folge: "Der Ablauf wartet auf Einsatzleitung.", meins: false });
     expect(lauf("fuhrpark", "fuhrpark", [schritt], { rolle: "einsatzleiter", fuer: "einsatzleiter" }).vorn[0]).toMatchObject({ warumDu: "Du vertrittst heute Einsatzleitung.", meins: true });
   });
-  // JUMEAU-2 24.12 : le fait porte lui-même son porteur (daten.traeger, miroir du serveur 20261224008200) ; il est lu quand le calcul de l'écran n'a pas le dossier
+  // JUMEAU-2 24.12 : le fait porte lui-même son porteur (daten.traeger, miroir du serveur 20261224008300) ; il est lu quand le calcul de l'écran n'a pas le dossier
   it("fehlt der Ablauf in der Rechnung des Schirms, nennt der Fakt selbst den Träger (aus der Datenbank), statt „nicht gelesen“", () => {
     const mit = (t) => [{ ...schritt, traeger: t }];
     for (const d of [null, ""]) {

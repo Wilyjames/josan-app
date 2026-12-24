@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224008200 · JUMEAU-2 (24.12.2026) — LE FAIT « EIN SCHRITT WARTET » DIT LUI-MÊME QUI PORTE LE PAS.
+-- 20261224008300 · JUMEAU-2 (24.12.2026) — LE FAIT « EIN SCHRITT WARTET » DIT LUI-MÊME QUI PORTE LE PAS.
 -- À poser après 20261224004300 et 20261224004400 (avant ou après 20261224004900, les deux vont).
 --
 -- CONSTAT : dans « Mein digitaler Zwilling », la feuille d'un pas d'Ablauf disait « Wer dran ist: nicht gelesen. » quand le
@@ -8,7 +8,7 @@
 -- ICI : à la fin du miroir, chaque fait ouvert d'un pas d'Ablauf (`netz:funktion_folge:…`) reçoit `daten.traeger` = ses
 -- titulaires. Une écriture seulement quand la valeur change. Aucune lecture, aucun droit, aucune autre sorte de fait touchée.
 -- Méthode : un remplacement contrôlé dans la définition EN VIGUEUR ; motif introuvable ou double : échec, rien n'est changé.
--- Rejouable. Aucune table de paie. Inverse : supabase/rollback/20261224008200_schritt_traeger_im_fakt_1224_inverse.sql
+-- Rejouable. Aucune table de paie. Inverse : supabase/rollback/20261224008300_schritt_traeger_im_fakt_1224_inverse.sql
 -- =============================================================================
 do $mig$
 declare
@@ -20,10 +20,10 @@ declare
    where z.quelle = ''netz'' and z.offen and z.id like ''netz:funktion\_folge:%'' and (z.daten -> ''traeger'') is distinct from to_jsonb(z.inhaber);';
   c int;
 begin
-  if position('JUMEAU-2 1224 traeger' in d) > 0 then raise notice '20261224008200 : déjà posée'; return; end if;
-  if position('JUMEAU-2 1224 : le titulaire du fait' in d) = 0 then raise exception '20261224008200 : poser d''abord 20261224004300'; end if;
+  if position('JUMEAU-2 1224 traeger' in d) > 0 then raise notice '20261224008300 : déjà posée'; return; end if;
+  if position('JUMEAU-2 1224 : le titulaire du fait' in d) = 0 then raise exception '20261224008300 : poser d''abord 20261224004300'; end if;
   c := (length(d) - length(replace(d, a, ''))) / length(a);
-  if c <> 1 then raise exception '20261224008200 : repère trouvé % fois (attendu : 1) dans public.zwilling_netz_spiegeln()', c; end if;
+  if c <> 1 then raise exception '20261224008300 : repère trouvé % fois (attendu : 1) dans public.zwilling_netz_spiegeln()', c; end if;
   execute replace(d, a, n);
 end
 $mig$;
