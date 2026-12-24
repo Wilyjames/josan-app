@@ -23,6 +23,7 @@ export const LISTEN_BOX_1224_CSS = `
 .shell .content .sec-falte>summary.sec-h>.sec-t{flex:1 1 0;min-width:0;font-size:var(--fs-md);letter-spacing:0}
 .shell .content .sec-falte>summary.sec-h>.sec-act{flex:none;width:auto;margin:0}
 .shell .content .sec-falte>summary.sec-h::after{content:"";display:block;position:static;flex:none;width:.45rem;height:.45rem;margin:0 .25rem .2rem .25rem;color:var(--tx-muted);border:solid;border-width:0 2px 2px 0;background:none;transform:rotate(45deg)}
+.sec-falte-akt{display:flex;justify-content:flex-end;padding:var(--sp-2) 0 0}
 .shell .content .sec-falte[open]>summary.sec-h::after{transform:rotate(225deg);margin-bottom:-.2rem}
 @media (max-width:400px){.shell .content .sec-falte>summary.sec-h>.sec-t{font-size:var(--fs-sm)}}
 .wis-falte>summary{display:flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}

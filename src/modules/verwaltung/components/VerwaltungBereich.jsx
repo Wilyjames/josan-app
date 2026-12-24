@@ -24,7 +24,7 @@ import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./P
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
 import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; import { uebertragHinweisAm, UEBERTRAG_HINWEIS_AB } from "../jahreswechsel.js"; /* P1 P37 (couloir LU) : le Jahreslauf pour tous et l'avertissement U2, sous urlaub:jahreswechsel_18h */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
-import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js"; import PlansperreJeFunktion from "./PlansperreJeFunktion.jsx";   // HOTFIX PLANSPERRE 11.11.2026
+import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js"; import PlansperreJeFunktion from "./PlansperreJeFunktion.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx";   // HOTFIX PLANSPERRE 11.11.2026
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltungRepository } from "../repository.js"; import { ablaufEingabeNeu, ablaufPasseSpielen } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
@@ -743,15 +743,13 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   };
 
   return (
-    <section className="sec">
-      <div className="sec-h"><span className="sec-n">{secIkone("🗂️")}</span>
-        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span>
-        <span className="grow" />
-        {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+    <SecFalte
+      kopf={<><span className="sec-n">{secIkone("🗂️")}</span>
+        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span></>}
+      akt={!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
             voraussetzungFuerFunktionen: [],
-            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
-      </div>
+            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}>
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schreibwache-refus">🔒 {wacheFehler}</div>}
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
           {regel === "auch_fehlend"
@@ -949,7 +947,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
             </div>
           </details>)}
       </div>
-    </section>
+    </SecFalte>
   );
 }
 

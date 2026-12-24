@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -94,20 +94,12 @@ const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 
 /** `falte` (24.12.) : une section qui informe est fermée sur son titre et son nombre au téléphone (la page faisait treize écrans) ; au bureau, rien ne change. */
 function Sec({ ic, t, sub, chip, falte = false, children }) {
-  const [zu] = useState(() => falte && typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width:620px)").matches);
-  const chipT = chip != null && <span className="sec-act">{chip}</span>;
-  if (zu) return (
-    <details className="sec sec-falte">
-      <summary className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>{chipT}</summary>
-      {sub && <div className="sec-sub">{tt(sub)}</div>}
-      <div className="sec-b">{children}</div>
-    </details>);
   return (
-    <section className="sec">
-      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>{chipT}</div>
+    <SecFalte falte={falte} kopf={<><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
+      {chip != null && <span className="sec-act">{chip}</span>}</>}>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
-    </section>);
+    </SecFalte>);
 }
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 

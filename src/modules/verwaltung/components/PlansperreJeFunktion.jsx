@@ -13,7 +13,7 @@
 //  diagnostic : on voit que Helfer n'a rien qui bloque), il ne s'écrit pas.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import { plansperreHauptAn } from "../plansperreHaupt1223.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV2 (04.12, porte visuelle) : les icônes du design system au lieu des emoji isolés   // Wortlaut 459 : pas de liste native (src/__tests__/wortlaut-459-keine-nativen-listen.test.js)
 import { tt } from "../../../i18n.js";
@@ -92,9 +92,9 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
   };
 
   return (
-    <section className="sec" data-anker="verwaltung.plansperre-je-funktion" data-testid="plansperre-je-funktion">
-      <div className="sec-h"><span className="sec-n">{secIkone("🚦")}</span>
-        <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>
+    <SecFalte data-anker="verwaltung.plansperre-je-funktion" data-testid="plansperre-je-funktion" offen={!plansperreHauptAn() || !!wacheFehler || !!typenFehlen}
+      kopf={<><span className="sec-n">{secIkone("🚦")}</span>
+        <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></>}>
       <div className="sec-b">
         <PlansperreHaupt typen={typen} mitarbeiter={mitarbeiter} maDokumente={vw.maDokumente} maFunktionen={vw.maFunktionen} einstellungen={einstellungen} rolle={rolle} toast={toast} />
         {/* BA-06 (11.11.2026) : la phrase ne montre plus la clé de l'interrupteur au lecteur — elle reste dans title/data-schalter (diagnostic). */}
@@ -151,7 +151,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
         </div>
         </>}
       </div>
-    </section>
+    </SecFalte>
   );
 }
 import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
