@@ -42,7 +42,7 @@ describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
     const h = html(vier);
     expect(h).toContain("PROJEKTE (4)"); expect(h).toContain("PFLICHTANGABEN NACHTRAGEN (0)");
     expect((h.match(/Vorbereitet · zu ergänzen/g) || []).length).toBe(3); expect((h.match(/Vorbereitet · zur Unterschrift/g) || []).length).toBe(1);
-    expect((h.match(/Uhrzeit der Schicht im Wochenplan eintragen/g) || []).length).toBe(3); expect((h.match(/→ Wochenplan/g) || []).length).toBe(3);
+    expect((h.match(/Uhrzeit im Dokument oder im Wochenplan eintragen/g) || []).length).toBe(3); expect((h.match(/→ Wochenplan/g) || []).length).toBe(3);
   });
   it("« → Wochenplan » ouvre la semaine du LN, pas celle qu'on regarde", () => {
     const weeks = [{ tag: "07.12-13.12.26" }, { tag: "14.12-20.12.26" }, { tag: "28.12-03.01.27" }];
@@ -64,6 +64,10 @@ describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
     expect(html([signiert])).toContain("Büro unterschrieben · zu versenden"); expect(html([signiert])).not.toContain("zur Unterschrift");
     const frei = { ...signiert, entscheidungen: [{ art: D_FREIGABE, version: 1, von: "P-Übung", am: "2026-12-24T09:00:00.000Z" }] };
     expect(letzteFreigabe(frei)).toBeTruthy(); expect(projektVorbereitet([frei])).toEqual([]);
+  });
+  it("un manque confirmé avec motif (« Entwurf ») : le LN reste dans la carte, prêt à signer", () => {
+    const d = { ...mit[0], zustand: "Entwurf", zuErgaenzen: [{ feld: "funktion_275", label: "Funktionscode 275 → infrago", pflicht: true, quittung: { von: "P-Übung", motiv: "geklärt" } }] };
+    expect(projektVorbereitet([d]).map((x) => [x.zustand, x.pflicht])).toEqual([["entwurf", []]]);
   });
   it("sans nom de Baustelle : le titre du projet, jamais la clé du Kasten ; rien de préparé : pas de carte vide", () => {
     const p = PROJEKTE[0];
