@@ -19,7 +19,7 @@ describe("playwright-schnell · les gros scripts des bancs", () => {
     const s = await seite();
     const griff = await s.page.addScriptTag({ content: GROSS('window.__a = "Überstunden é €"; var global1224 = 7;') });
     expect(await s.page.evaluate(() => [window.__a, window.global1224])).toEqual(["Überstunden é €", 7]);
-    expect(await griff.evaluate((e) => e.tagName + (e.src ? " adresse" : " texte"))).toBe("SCRIPT adresse");
+    expect(await griff.evaluate((e) => e.tagName + (e.src ? " adresse" : " en ligne"))).toBe("SCRIPT en ligne");
     expect(s.netz).toEqual([]); expect(s.gehoert).toEqual([]); expect(s.fehler).toEqual([]);
     await s.ctx.close();
   }, 60000);
@@ -28,6 +28,12 @@ describe("playwright-schnell · les gros scripts des bancs", () => {
     const s = await seite(); await s.page.addScriptTag({ content: GROSS('window.__f = fetch("https://nirgends.invalid/x").then(() => "durch", () => "zu");') });
     expect(await s.page.evaluate(() => window.__f)).toBe("zu");
     expect(s.netz).toEqual(["https://nirgends.invalid/x"]); expect(s.gehoert).toEqual(["https://nirgends.invalid/x"]);
+    await s.ctx.close();
+  }, 60000);
+  it("un import() relatif se résout comme dans un script en ligne : aucune requête (ecrans-172-1217)", async (c) => {
+    if (!browser) return c.skip("Chromium absent");
+    const s = await seite(); await s.page.addScriptTag({ content: GROSS('window.__i = import("./nirgends.js").then(() => "da", () => "weg");') });
+    expect(await s.page.evaluate(() => window.__i)).toBe("weg"); expect(s.netz).toEqual([]); expect(s.gehoert).toEqual([]);
     await s.ctx.close();
   }, 60000);
   it("une erreur du script est dite, avec son texte", async (c) => {
