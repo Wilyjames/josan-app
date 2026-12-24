@@ -1,7 +1,7 @@
 import json,sys,re
-w,b=sys.argv[1:3]; only=sys.argv[3] if len(sys.argv)>3 else ''
+w,b=sys.argv[1:3]; only=''
 def L(x): return {r['name']:r for r in map(json.loads,open(f'of-{x}/{w}-{b}-schirme.jsonl'))}
-A,J=L('alt'),L('jet')
+A,J=L('alt'),L(sys.argv[3] if len(sys.argv)>3 else 'jet')
 n=lambda t: re.sub(r'\s+',' ',re.sub(r'\d+([.,:]\d+)*','#',t)).strip(' ›▾▸⌄·').lower()
 alles=' '.join(n(z[1]) for r in J.values() for z in r['z'])+' '.join(n(r['text']) for r in J.values())
 for k,a in A.items():
