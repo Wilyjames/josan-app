@@ -1,4 +1,15 @@
-# « nicht gelesen » disparaît, et Josan fait tous les Aufträge (ordre du Chef, 24.12., 15:40, URGENT)
+# Josan et le Zwilling LISENT la donnée, et Josan fait tous les Aufträge (ordres du Chef, 24.12., 15:40 et 16:19, URGENT)
+
+## LE SENS DE L'ORDRE (le Chef, 16:19, mot pour mot ; passe avant tout ce qui suit)
+> « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire..que ca soit le jumeau ou le josan assistant »
+
+Changer la phrase n'est PAS le travail. Le travail : la donnée existe quelque part, le Zwilling ou Josan va la chercher, la lit et s'en sert. Pour CHAQUE endroit :
+1. Où vit la donnée ? (table, `app_state` / `kv_zeilen`, fonction du serveur, fichier). La nommer.
+2. Pourquoi l'app ne la lit pas ? Jamais demandée ; demandée seulement par un autre écran ; mauvais endroit ou ancien format ; fonction du serveur absente ; droit refusé à un profil qui l'a déjà ailleurs ; trop lente, abandonnée.
+3. Brancher la vraie lecture, par la porte commune (S1 pour Josan, le lecteur de la ville pour le Zwilling), pour les deux à la fois : ce que l'un sait lire, l'autre le sait aussi.
+4. La preuve : la VRAIE valeur à l'écran ou dans la réponse, égale à celle de la base du banc.
+« nicht eingetragen » seulement si la source a été lue et que le champ est vide. Les droits des profils ne changent pas.
+**Le compte à rendre, trois nombres :** données vraiment lues maintenant · champs lus et vides · seulement la phrase changée (ce dernier est un travail à refaire). Une phrase changée sans lecture branchée ne compte pas comme réparée.
 
 ## Le constat
 « nicht gelesen » / « nicht gemessen » / « konnte gerade nicht gelesen werden » est écrit environ 4 900 fois dans le code, pour quatre choses différentes. Exemple faux : « Jubiläen: nicht gelesen. Bei niemandem ist der Eintritt eingetragen. » : la liste EST lue, il manque une saisie.
@@ -59,3 +70,10 @@ Dans le Planungsassistent, juste au-dessus de la ligne « Plan senden » (`einsa
 
 ## Écrans premium seulement (ordre du Chef, 24.12., 15:45)
 Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 et 390, clair et sombre, données avec la ligne du lot. CSS-BUERO (bureau) et MA-TELEFON (téléphone) les jugent avant que la clé s'allume.
+
+## Josan explique et règle chaque alerte (P1, 24.12., 16:25, pas fini : S1 et S2 prennent la suite)
+1. **Fait** : `c4/josan-alertes-1224` @ 78a8b219026 (base zug24-stand-1600, poussé). « Warum steht das hier? », « Warum steht die Rechnung hier? », « Wie bekomme ich das weg? » : la raison du fait, depuis quand, ce qui arrive sinon, « Weg, wenn … ». Clé existante `josan:zwilling_eins_1223`, aucune migration.
+2. **Compte, 83 sortes** : raison pour 78 (si le fait n'en porte pas : celle de la règle, sinon « nicht eingetragen »), 5 sujets protégés (paie, absence) disent seulement « geschützter Bereich ». Geste : 40 phrases prêtes pour « Ja » (certaines préparent un écran ou écrivent à la personne), 14 où il manque une date ou un texte, 4 qui interrogent un autre métier, 25 qui ouvrent seulement l'écran (une personne y décide).
+3. **Vérifié** : 224 essais verts dans planspielFassung/josan et smart/profil ; chaque phrase y est comprise avec le droit du profil. **Pas vérifié** : la grande série (1012 fichiers, lancée, aucun résultat), l'écran à 1440 et 390, une exécution « Ja » jusqu'à Rückgängig. Donc pas encore dans la file « À poser ».
+4. **Reste** : voir l'écran ; « Warum? » juste après la liste ; un vrai geste pour les 25 sortes de `OEFFNET` (S2 écrit « unterschrift », à brancher sur `ln_unterschrift_fehlt`) ; Schichttausch : le fait ne porte pas le nom.
+5. **Fichiers** : neufs `planspielFassung/josan/warum1224.js`, `warumFrage1224.js`, `__tests__/warum1224.test.js` ; changés `smart/profil/auftrag.js` (sorte → phrase, le seul endroit à compléter), `josan/kopf.js`, `josan/liegt.js`, `assistent/components/AssistentFrage.jsx`, `lib/assistent/lesart.js`.
