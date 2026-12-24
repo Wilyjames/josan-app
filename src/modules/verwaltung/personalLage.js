@@ -251,15 +251,16 @@ export function schulungLage({ schulungen = [], unterweisung = [], mitarbeiter =
   }
   // Une cause = une ligne : la même Unterweisung échue chez plusieurs = une ligne (Thema), les personnes dans la liste.
   const jeThema = new Map();
-  for (const z of unterweisung) if (z.art === "ablauf") { if (!jeThema.has(z.was)) jeThema.set(z.was, []); jeThema.get(z.was).push(z); }
+  for (const z of unterweisung) if (z.art === "ablauf" || z.art === "fehlt") { const k = `${z.art}|${z.was}`; if (!jeThema.has(k)) jeThema.set(k, []); jeThema.get(k).push(z); }   // fehlt (N6 24.12) : Pflicht-Thema, nie eingetragen
   const betroffen = (z) => vorne(schichten, heute, uhrzeit).filter((x) => x.datum >= z.datum && passt(x, { maId: z.maId, name: z.wer }));
-  for (const [thema, zz] of jeThema) {
+  for (const zz of jeThema.values()) {
+    const thema = zz[0].was, fehlt = zz[0].art === "fehlt";
     const sch = zz.flatMap(betroffen).sort((a, b) => (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0)); if (!sch.length) continue;
     const t = schichtenText(sch);
     faelle.push({
-      id: `uw|${thema}`, gruppe: gruppeVon(sch[0], heute, uhrzeit), faellig: sch[0].datum, stunden: 0, anzahl: zz.length,
-      was: `Unterweisung „${thema}“ gilt nicht mehr für alle geplanten Schichten`, wen: `${n1(zz.length, "Kollege", "Kollegen")}, ${t.text}`,
-      seit: `erste Schicht danach ${naechste(sch[0], heute)}`, warum: "Eine neuere Unterweisung zu diesem Thema ist nicht eingetragen",
+      id: fehlt ? `uw|fehlt|${thema}` : `uw|${thema}`, gruppe: gruppeVon(sch[0], heute, uhrzeit), faellig: sch[0].datum, stunden: 0, anzahl: zz.length,
+      was: fehlt ? `Pflicht-Unterweisung „${thema}“ fehlt vor der Schicht` : `Unterweisung „${thema}“ gilt nicht mehr für alle geplanten Schichten`, wen: `${n1(zz.length, "Kollege", "Kollegen")}, ${t.text}`,
+      seit: `erste Schicht ${fehlt ? "" : "danach "}${naechste(sch[0], heute)}`, warum: fehlt ? "Das Thema ist bei den Schulungen als Pflicht markiert, bei diesen Kollegen steht es nicht" : "Eine neuere Unterweisung zu diesem Thema ist nicht eingetragen",
       folge: "Die Kollegen arbeiten ohne gültige Unterweisung. Der Wochenplan sperrt sie dafür nicht",
       woher: "aus den Schulungen und dem Wochenplan", liste: zz.map((z) => [z.wer, z.grund].filter(Boolean).join(" · ")), listeText: "Kollegen",
       tun: { art: "schulung", text: "Schulung eintragen", dran: "Verwaltung" },
@@ -271,7 +272,7 @@ export function schulungLage({ schulungen = [], unterweisung = [], mitarbeiter =
     was: "Eingeplant, aber keine einzige Schulung oder Unterweisung eingetragen", wen: n1(ohne.length, "Kollege", "Kollegen"),
     seit: `die erste Schicht ist ${iso(ohne.map((z) => z.datum).sort()[0]) === heute ? "heute" : `am ${tagKurz(ohne.map((z) => z.datum).sort()[0])}`}`,
     warum: "Weder eine eigene noch eine Gruppenschulung steht in der App", folge: "Bei einer Kontrolle fehlt der Beleg, dass sie unterwiesen sind",
-    woher: "aus den Schulungen und dem Wochenplan. Eine Liste der Pflicht-Themen ist nicht eingetragen", liste: ohne.map((z) => [z.wer, `erste Schicht ${z.tag}`].filter(Boolean).join(" · ")), listeText: "Kollegen",
+    woher: "aus den Schulungen und dem Wochenplan", liste: ohne.map((z) => [z.wer, `erste Schicht ${z.tag}`].filter(Boolean).join(" · ")), listeText: "Kollegen",
     tun: { art: "schulung", text: "Schulung eintragen", dran: "Verwaltung" } });
   const satz = `${jetzt.length ? `Heute ${jetzt.length === 1 ? "läuft eine Schulung" : `laufen ${jetzt.length} Schulungen`}` : "Heute läuft keine Schulung"}, ${kommt.length ? `${n1(kommt.length, "weitere kommt", "weitere kommen")} noch` : "geplant ist keine weitere"}${faelle.length ? "." : ". Keine Schicht liegt in einer Schulung."}`;
   return { satz, faelle: ordnen(faelle) };

@@ -28,6 +28,13 @@ export function ohneAlteAblaeufe(liste, idVon = (x) => x && x.ablauf_id, karte =
   return liste.filter((x) => !istAltAblauf(idVon(x)));
 }
 
+/** JUMEAU-2 (24.12.2026) : LA règle de « Laufend », une seule pour tout l'écran : un dossier né d'un ancien Ablauf supprimé n'attend plus personne,
+ *  il ne se montre ni ne se compte (C2-BLOCKADEN 23.12). Le Monatsabschluss (paie) reste. Clé AUS : toujours faux. */
+export function istAltesDossier(kette, karte = null) {
+  const m = kette && kette.kontext && kette.kontext.folge && kette.kontext.folge.modell, id = m ? m.id : null;
+  return altWegAn(karte) && istAltAblauf(id) && !/lohn/i.test(String(id));
+}
+
 /** K8b : la sorte d'une demande de la MA-App (zwillingMa/kette.js ABLAUF_ZU) → l'Ablauf ACTUEL qui la reprend
  *  ({ id, name, schritte }), null si le catalogue n'en a aucun, undefined pour une sorte inconnue. Clé non lue ici. */
 export function maAblaufZu(sorte) {

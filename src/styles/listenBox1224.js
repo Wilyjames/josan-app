@@ -40,7 +40,7 @@ ${BLATT_FUSS_1224_CSS}
 .wis-falte>summary::before{content:"▸";margin-right:var(--sp-2);color:var(--tx-muted)}
 .wis-falte[open]>summary::before{content:"▾"}
 .wis-falte>summary::-webkit-details-marker{display:none}
-.shell .content{--lb-schatten:rgba(20,28,43,.16)}
+.shell .content{--lb-schatten:color-mix(in srgb,#141C2B 16%,transparent)}
 [data-theme=dark] .shell .content{--lb-schatten:rgba(0,0,0,.6)}
 @media screen{
  .shell .content :is(${BOXEN_1224.join(",")})[data-lb-mehr]::after{${SCHATTEN}}

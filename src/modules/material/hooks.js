@@ -6,7 +6,7 @@
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
-import { useQuery } from "@tanstack/react-query";
+import { materialPapierkorb } from "./papierkorb1224.js"; import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository, MATERIAL_KEY } from "./repository.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { lagerUngelesen } from "./logic.js"; import { uebergabeAntworten } from "./uebergabeWarten.js";
 import { materialNichtBereitQuelle } from "./nichterhalten.js";
@@ -51,7 +51,7 @@ export function useMaterial() {
       nichtErhalten: q.data === undefined || ungelesen ? null : (daten.nichtErhalten || []),
       vorschlagEntscheidungen: daten.vorschlagEntscheidungen || {},
       qrEinzelKategorien: daten.qrEinzelKategorien || {},
-      audit: daten.audit || [], miete: daten.miete || [],   // 10.11.2026 · Mietmaterial : le tiroir des locations (miete.js) — ligne neutre (hooks.js est cité par numéro)
+      audit: daten.audit || [], miete: daten.miete || [], papierkorb: daten.papierkorb || [], wiederherstellen: aktion((a) => materialPapierkorb.wiederherstellen(a)),   // 10.11.2026 · Mietmaterial : le tiroir des locations (miete.js) — ligne neutre (hooks.js est cité par numéro)
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
       inventarFeld: aktion((id, feld, wert, opt) => materialRepository.inventarFeld(id, feld, wert, opt)),   // BA-05 : { rolle, schreibRechte } pour l'interrupteur material_inventarfeld_recht
