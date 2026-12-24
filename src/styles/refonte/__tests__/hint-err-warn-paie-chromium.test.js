@@ -341,7 +341,7 @@ describe("⑤ garde statique", () => {
     L(APP, 5620, '<div className="content">'); L(APP, 5847, '<div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"');
     L(APP, 5856, '{abwVolet==="uebersicht"&&<AbwesenheitenView ');
     L(APP, 5878, '{view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
-    L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
+    L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
     L(LAT, 457, "<>"); L(LAT, 459, '<section className="sec">'); L(LAT, 471, '<div className="sec-b">'); L(LAT, 472, '<div className="hint">');
     L(ABW, 525, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'); L(ABW, 526, '<section className="sec">');
     L(ABW, 535, '<div className="sec-b">'); L(ABW, 536, '<div className="hint">');
