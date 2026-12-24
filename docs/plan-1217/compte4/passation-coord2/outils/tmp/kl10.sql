@@ -1,0 +1,1 @@
+select k, (select value ->> k from public.app_config where key='read_from') as wert from unnest(array['ma:krank_heute_1223','fix:team_chats_zahl_1224','fix:adressen_server_1224','lohn:vorschuss_neue_faelligkeit_1223','planspiel:vorbereiten_1224','fix:tank_adressen_bekannt_1224','urlaub:vertrag_am_1224']) k

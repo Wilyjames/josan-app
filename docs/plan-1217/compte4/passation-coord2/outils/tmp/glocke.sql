@@ -1,0 +1,2 @@
+select jsonb_agg(jsonb_build_object('p',p,'typ',jsonb_typeof(z),'laenge',case jsonb_typeof(z) when 'array' then jsonb_array_length(z) when 'object' then (select count(*) from jsonb_object_keys(z)) end,'konten',(select count(*) from public.profiles x where x.drole=p and coalesce(x.aktiv,true) and x.role='disposition'),'md5',left(md5(z::text),8)) order by p) erg
+from (select p, public.zwilling_glocke_ziele(array[p]) z from (select distinct profil p from public.zwilling_vertretung union select unnest(array['master','chefin','einsatzleiter','lohn','qm','fuhrpark'])) q) w

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-h94 'h102c: Lange Listen am Telefon kurz, Fall „LN fehlt“ bleibt offen, bis er wirklich erledigt ist, Stunden in Gruppen klären ohne Lohnänderung, Nachtaufgaben mit Namen'

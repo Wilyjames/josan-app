@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-hotma 'Zehn Karten ganz unten und zu, Meldungen der Dokumente, Ersatz findet echte Personen (28 Schlüssel an)'

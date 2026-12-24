@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/431028195639/scratchpad/wt-h94
+TZ=UTC nice npx vitest run --maxWorkers=2 --testTimeout=150000 src/__tests__/schirme-nach-abbildung.test.js src/__tests__/audit-schirm-rendu.test.js src/__tests__/c3-dossier-audit-3-1219/dossier-audit-3-hote-1219.test.js src/__tests__/vt-lns/statistik/vt-lns-statistik-gesten.test.js src/lib/__tests__/n320-sein-eigener-plan-verschwand-vor-seinen-augen.test.js src/lib/__tests__/app2-c2-montage.test.jsx src/lib/__tests__/c2-quellen.test.jsx src/__tests__/c2-css-has-eben-1222.test.js src/__tests__/q9-textes-garde-1213.test.jsx > /tmp/h101-rot.log 2>&1
+echo "FERTIG $(date +%H:%M:%S)" >> /tmp/h101-rot.log

@@ -1,0 +1,1 @@
+select json_build_object('verbindungen', (select count(*) from pg_stat_activity where datname=current_database()), 'aktiv', (select count(*) from pg_stat_activity where state='active' and pid<>pg_backend_pid()), 'langsam', (select count(*) from pg_stat_activity where state='active' and now()-query_start > interval '20 seconds' and pid<>pg_backend_pid())) as j;

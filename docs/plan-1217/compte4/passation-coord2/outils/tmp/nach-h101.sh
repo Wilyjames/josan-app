@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-h94 'h101: dieselbe Zahl überall (Mein Überblick, Lage, Kompass, Knopf J), Telefon kürzer, erstes Öffnen schneller, Adressen und Erstöffnen vorbereitet (Schalter aus)'
