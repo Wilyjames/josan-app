@@ -43,8 +43,9 @@ export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 export const SPRACHEN = Object.freeze(["de"]);
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
 export const STILLE_MS = 9000;
-/** Längste Aufnahme : danach wird gesagt, was gehört wurde. */
-export const HOECHSTENS_MS = 45000;
+/** Vosk schließt einen Satz nach 20 s Ton von selbst, auch mitten im Wort. Ab so viel Ton gilt sein Satzende nicht als Pause :
+ *  es wird weiter zugehört und angehängt ; erst wenn WEITER_MS lang kein neues Wort kommt, ist der Auftrag zu Ende. */
+export const SCHNITT_S = 17, WEITER_MS = 1800;
 
 const fenster = () => (typeof window === "undefined" ? null : window);
 export const geraetAn = () => schalterAn(GERAET_SCHALTER);
@@ -140,13 +141,18 @@ export function ordreRichten(text) {
 //  Vosk ZWEIFELT : der Satz ist lang, oder seine Wörter sind unsicher. Sein Laden (280 MB) geschieht nie von selbst.
 export const ZWEIT_SCHALTER = "josan:stimme_zweit_1224";
 export const ZWEIT_AB_WOERTERN = 8, ZWEIT_UNTER_SICHER = 0.8, ZWEIT_WARTET_MS = 45000;
-const ZWEIT_TAKT = 16000, ZWEIT_HOECHSTENS = ZWEIT_TAKT * 30;
+const ZWEIT_TAKT = 16000;
 export const zweitAn = () => { try { return schalterAn(ZWEIT_SCHALTER); } catch { return false; } };
 /** Zweifelt Vosk an diesem Satz ? `sicher` : mittlere Sicherheit seiner Wörter (0…1) oder null. */
 export function zweifelt(text, sicher = null) {
   const n = String(text || "").trim().split(/\s+/).filter(Boolean).length;
   if (!n) return false;
   return n >= ZWEIT_AB_WOERTERN || (typeof sicher === "number" && sicher < ZWEIT_UNTER_SICHER && n >= 3);
+}
+/** Hat der zweite Hörer einen Teil des Auftrags verloren (leer, oder weniger als zwei Drittel der Wörter) ? Dann gilt der Satz von Vosk. */
+export function verliert(erst, zweiter) {
+  const n = (t) => String(t || "").trim().split(/\s+/).filter(Boolean).length;
+  return n(zweiter) * 3 < n(erst) * 2 || !n(zweiter);
 }
 /** Ton des Mikrofons → 16 000 Hz, gemittelt (kein Pfeifen aus den hohen Tönen). */
 export function auf16k(daten, takt) {
@@ -175,7 +181,8 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
   let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
-  let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrMax = null;
+  let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
+  let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
   if (zweitAn()) Promise.resolve().then(() => zweit.stand()).then((s) => { zweitStand = s || null; if (s && s.kann && s.da) zweit.bereit().catch(() => {}); }, () => {});
   const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
@@ -183,7 +190,6 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
 
   const aufraeumen = () => {
     if (uhrStille != null) w.clearTimeout(uhrStille);
-    if (uhrMax != null) w.clearTimeout(uhrMax);
     try { if (abbruch) abbruch.abort(); } catch { /* schon abgebrochen */ }
     try { if (knoten) { knoten.onaudioprocess = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
     try { if (quelle) quelle.disconnect(); } catch { /* schon getrennt */ }
@@ -200,10 +206,10 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
       else if (aufnahmeLaenge > ZWEIT_TAKT / 2) {
         //  Das Mikrofon geht sofort zu ; der Satz von Vosk steht schon im Feld ; der zweite Hörer hört nach.
         gesagt = true; wartetZweit = true; aufraeumen(); zustand("genauer", { text: erst });
-        const ton = new Float32Array(Math.min(aufnahmeLaenge, ZWEIT_HOECHSTENS)); let p = 0; for (const a of aufnahme) { if (p >= ton.length) break; ton.set(a.subarray(0, ton.length - p), p); p += a.length; }
+        const ton = new Float32Array(aufnahmeLaenge); let p = 0; for (const a of aufnahme) { ton.set(a, p); p += a.length; }
         const schluss2 = (text) => { if (!wartetZweit) return; wartetZweit = false; if (!verworfen && onText) onText(text, true); fertig = true; if (onEnde) onEnde(g); };
-        const uhr = w.setTimeout(() => schluss2(erst), ZWEIT_WARTET_MS);
-        Promise.resolve().then(() => zweit.hoere({ ton, sprache })).then((r) => { w.clearTimeout(uhr); const t2 = ordreRichten(String((r && r.text) || "").replace(/\s+/g, " ").trim()); schluss2(t2 || erst); }, () => { w.clearTimeout(uhr); schluss2(erst); });
+        const uhr = w.setTimeout(() => schluss2(erst), ZWEIT_WARTET_MS * Math.max(1, Math.ceil(aufnahmeLaenge / (ZWEIT_TAKT * 25))));   // je 25 s Ton einmal die Wartezeit
+        Promise.resolve().then(() => zweit.hoere({ ton, sprache })).then((r) => { w.clearTimeout(uhr); const t2 = ordreRichten(String((r && r.text) || "").replace(/\s+/g, " ").trim()); schluss2(verliert(erst, t2) ? erst : t2); }, () => { w.clearTimeout(uhr); schluss2(erst); });
         return;
       }
     }
@@ -248,13 +254,20 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
     const takt = ctx.sampleRate;
     h = geraet.hoerer({
       onTeil: (t) => {
-        if (fertig || verworfen || !t || t === gehoert) return;
-        gehoert = t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
-        if (onText) onText(textAufbereiten(t), false);
+        if (fertig || verworfen || !t || (vorher ? `${vorher} ${t}` : t) === gehoert) return;
+        gehoert = vorher ? `${vorher} ${t}` : t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
+        if (onText) onText(textAufbereiten(gehoert), false);
       },
       onText: (t, mehr) => {   // Vosk hat das Satzende selbst erkannt (Pause)
         if (fertig || gestoppt || !String(t || "").trim()) return;
-        gehoert = String(t); sicher = mehr && typeof mehr.sicher === "number" ? mehr.sicher : null;
+        gehoert = vorher ? `${vorher} ${t}` : String(t); const s1 = mehr && typeof mehr.sicher === "number" ? mehr.sicher : null;
+        sicher = vorher && sicher != null && s1 != null ? Math.min(sicher, s1) : s1;
+        const lang = tonS >= SCHNITT_S; tonS = 0;
+        if (lang && !verworfen) {   // von der Länge geschnitten, nicht von einer Pause : weiter zuhören
+          vorher = gehoert; if (onText) onText(textAufbereiten(gehoert), false);
+          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, WEITER_MS);
+          return;
+        }
         ende("ende");   // sagt den Satz ; zweifelt Vosk, hört am Rechner der zweite Hörer nach
       },
     });
@@ -263,14 +276,13 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
       knoten = ctx.createScriptProcessor(4096, 1, 1);
       knoten.onaudioprocess = (ev) => {
         if (fertig || gestoppt) return; const d = ev.inputBuffer.getChannelData(0);
-        if (zweitStand && zweitStand.kann && zweitStand.da && aufnahmeLaenge < ZWEIT_HOECHSTENS) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
-        h.ton(d, takt);
+        if (zweitStand && zweitStand.kann && zweitStand.da) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
+        tonS += d.length / takt; h.ton(d, takt);
       };
       quelle.connect(knoten); knoten.connect(ctx.destination);
     } catch { return ende("fehler:audio-capture"); }
     zustand("hoert");
     uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);
-    uhrMax = w.setTimeout(schluss, HOECHSTENS_MS);
   })();
 
   return {

@@ -137,7 +137,7 @@ describe("eine Aufnahme mit dem Motor auf dem Gerät", () => {
 });
 
 // ─── Der zweite Hörer (josan:stimme_zweit_1224) ───────────────────────────────────────────────────────────────────
-import { zweifelt, auf16k, zweitLaden, ordreRichten, ZWEIT_SCHALTER } from "../../modules/assistent/stimmeGeraet.js";
+import { zweifelt, verliert, auf16k, zweitLaden, ordreRichten, ZWEIT_SCHALTER } from "../../modules/assistent/stimmeGeraet.js";
 function zweitFalsch({ da = true, kann = true, text = "Plane Arvid am Montag von 6 bis 14 Uhr in Testdorf ein.", bricht = false } = {}) {
   const z = { rufe: [], ton: null };
   z.stand = async () => { z.rufe.push("stand"); return { kann, da, mb: 280, fehltMb: da ? 0 : 280 }; };
@@ -160,6 +160,10 @@ describe("der zweite Hörer hört lange Sätze nach", () => {
     expect(ordreRichten("Plan Arvid Brachfeld am Montag von 6 bis 14 Uhr in Testdorf ein.")).toBe("Plane Arvid Brachfeld am Montag von 6 bis 14 Uhr in Testdorf ein.");
     expect(textAufbereiten("plan arvid am montag ein")).toBe("Plane arvid am montag ein"); expect(ordreRichten("Plane Arvid ein")).toBe("Plane Arvid ein");
     expect(ordreRichten("Plan für morgen")).toBe("Plan für morgen"); expect(ordreRichten("Der Plan ist ein Entwurf")).toBe("Der Plan ist ein Entwurf"); expect(ordreRichten("")).toBe("");
+  });
+  it("verliert der zweite Hörer einen Teil des Auftrags, gilt der Satz von Vosk", () => {
+    expect(verliert(LANG, "Genehmige den Urlaub.")).toBe(true); expect(verliert(LANG, "")).toBe(true); expect(verliert(LANG, "Plane Arvid am Montag von 6 bis 14 Uhr in Testdorf ein.")).toBe(false);
+    expect(verliert("streiche die nacht schicht am sonntag in test dorf", "Streiche die Nachtschicht am Sonntag in Testdorf.")).toBe(false);   // zusammengeschriebene Wörter sind kein Verlust
   });
   it("der Ton wird auf 16 000 Hz gebracht", () => {
     expect(auf16k(new Float32Array(4800).fill(0.5), 48000).length).toBe(1600); expect(auf16k(new Float32Array(4800).fill(0.5), 48000)[7]).toBeCloseTo(0.5);
@@ -195,6 +199,23 @@ describe("der zweite Hörer hört lange Sätze nach", () => {
     diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => t2.push([t, e]), w: b.w, geraet: g2, zweit: z2 });
     await vi.waitFor(() => expect(g2.rufe).toContain("hoerer")); b.sprich(); g2.o.onText(LANG); expect(t2.at(-1)).toEqual(["Plane arvid am montag von 6 bis 14 Uhr in testdorf ein", true]); expect(z2.rufe).toEqual([]);
     expect(await zweitLaden({ zweit: z2 })).toBe(false);
+  });
+});
+
+describe("ein langer Auftrag wird nicht abgeschnitten", () => {
+  beforeEach(() => { schalterLeserSetzen(null); });
+  const los = async () => { an(); const a = welt(), g = geraetFalsch(), texte = [], enden = []; diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), onEnde: (x) => enden.push(x), w: a.w, geraet: g }); await vi.waitFor(() => expect(g.rufe).toContain("hoerer")); await warte(); return { a, g, texte, enden }; };
+  const sekunden = (a, s) => { for (let i = 0; i < Math.ceil((s * 48000) / 4096); i++) a.sprich(4096); };
+  it("Vosk schließt nach 20 s von selbst : es wird weiter zugehört und angehängt ; die Pause danach beendet", async () => {
+    const { a, g, texte, enden } = await los(); sekunden(a, 20); g.o.onText("genehmige den urlaub von elif übungs");
+    expect(enden).toEqual([]); expect(texte.at(-1)).toEqual(["Genehmige den urlaub von elif übungs", false]);
+    g.o.onTeil("berg vom"); expect(texte.at(-1)).toEqual(["Genehmige den urlaub von elif übungs berg vom", false]);
+    sekunden(a, 3); g.o.onText("berg vom vierten januar"); expect(enden).toEqual(["ende"]); expect(texte.at(-1)).toEqual(["Genehmige den urlaub von elif übungs berg vom 4. Januar", true]);
+  });
+  it("kommt nach dem Schnitt nichts mehr, endet der Auftrag von selbst ; ein kurzer Satz endet wie immer sofort", async () => {
+    const x = await los(); sekunden(x.a, 20); x.g.o.onText("streiche die schicht"); expect(x.enden).toEqual([]);
+    await vi.waitFor(() => expect(x.enden).toEqual(["ende"]), { timeout: 4000 }); expect(x.texte.at(-1)).toEqual(["Streiche die schicht", true]);
+    const y = await los(); sekunden(y.a, 3); y.g.o.onText("streiche die schicht"); expect(y.enden).toEqual(["ende"]);
   });
 });
 

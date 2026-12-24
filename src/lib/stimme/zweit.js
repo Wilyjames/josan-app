@@ -14,7 +14,7 @@ import { fehler, lagerBauen } from "./lager.js";
 
 export const LAGER = "josan-stimme-zweit";
 export const RUHE_MS = 300000;
-export const TAKT = 16000, MAX_S = 30;   // Whisper écoute 30 secondes au plus
+export const TAKT = 16000, STUECK_S = 25;   // Whisper écoute par tranches de 30 s qui se recouvrent (zweit-arbeiter.js) : 25 s neuves à chaque fois, aucune limite de durée
 const START_MS = 120000, SATZ_MS = 90000;
 const WORTE = { fehlt: "Das genaue Hören ist noch nicht geladen.", beschaedigt: "Ein Teil des genauen Hörens kam nicht richtig an.",
   speicher: "Dieses Gerät hat zu wenig Speicher für das genaue Hören.", browser: "Dieser Browser kann das genaue Hören auf dem Gerät nicht." };
@@ -60,13 +60,13 @@ export function zweitBauen(welt = globalThis, L = LISTE) {
   /** Prépare l'écouteur (plusieurs secondes) : dès que la personne commence une dictée au bureau. */
   const bereit = () => motorHolen().then(() => { ausruhen(); return true; });
 
-  /** Une phrase : `ton` (Float32Array, 16 000 Hz, mono, 30 s au plus) → { text }. `signal` : une phrase en attente n'est plus écoutée. */
+  /** Une phrase : `ton` (Float32Array, 16 000 Hz, mono, de toute durée) → { text }. `signal` : une phrase en attente n'est plus écoutée. */
   function hoere({ ton, sprache = "de", signal } = {}) {
     if (!ton?.length) return Promise.reject(fehler("laenge", "Kein Ton."));
-    const kurz = ton.length > TAKT * MAX_S ? ton.slice(0, TAKT * MAX_S) : ton.slice();
+    const kurz = ton.slice(), ms = SATZ_MS * Math.max(1, Math.ceil(kurz.length / (TAKT * STUECK_S)));
     const seit = halte, halt = () => { if (signal?.aborted || halte !== seit) throw fehler("abgebrochen", "Abgebrochen"); };
     offen++; motorHolen().catch(() => {});
-    const p = kette.then(async () => { halt(); const m = await motorHolen(); halt(); const r = await m.frage({ art: "hoere", ton: kurz, sprache: sprache === "de" ? "german" : sprache }, SATZ_MS, "hoeren", [kurz.buffer]); halt(); return { text: r.text }; })
+    const p = kette.then(async () => { halt(); const m = await motorHolen(); halt(); const r = await m.frage({ art: "hoere", ton: kurz, sprache: sprache === "de" ? "german" : sprache }, ms, "hoeren", [kurz.buffer]); halt(); return { text: r.text }; })
       .finally(() => { offen--; ausruhen(); });
     kette = p.then(() => {}, () => {}); return p;
   }

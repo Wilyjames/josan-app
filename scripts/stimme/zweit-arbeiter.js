@@ -27,7 +27,7 @@ self.onmessage = async ({ data: x }) => {
       hoerer = await pipeline("automatic-speech-recognition", MODELL, { dtype: "q8", device: "wasm" });
       dateien = new Map(); self.postMessage({ nr: x.nr, bereit: true }); return;
     }
-    const r = await hoerer(x.ton, { language: x.sprache || "german", task: "transcribe" });
+    const r = await hoerer(x.ton, { language: x.sprache || "german", task: "transcribe", ...(x.ton.length > 16000 * 30 ? { chunk_length_s: 30, stride_length_s: 2.5 } : {}) });   // plus de 30 s : par tranches qui se recouvrent
     self.postMessage({ nr: x.nr, text: String((r && r.text) || "").trim() });
   } catch (f) { self.postMessage({ nr: x.nr, fehler: String((f && f.message) || f).slice(0, 300) }); }
 };

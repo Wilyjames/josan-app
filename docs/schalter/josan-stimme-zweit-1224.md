@@ -13,7 +13,19 @@
 
 Si le second écouteur échoue ou ne répond pas en 45 s, la phrase de Vosk part. Une phrase courte et sûre ne l'attend jamais. AUS : la dictée d'aujourd'hui, à l'octet ; le Worker et le modèle ne sont jamais touchés.
 
-Mesuré le 24.12. : 40 phrases de Josan, Whisper small 21/40 exactes et 15 % de mots faux (Vosk : 16/40, 25 %) ; dans le bruit 19/40 (Vosk 12/40). Dans le navigateur, sous les en-têtes de la production, sans fils parallèles : prêt en 4,5 s, puis environ 13 s par phrase. Pas prouvé : un vrai micro, un vrai bureau.
+Si le second texte a perdu plus d'un tiers des mots, la phrase de Vosk reste. Aucune limite de durée : au-delà de 30 s, le son est écouté par tranches qui se recouvrent.
+
+Mesuré le 24.12. DANS L'APP (60 phrases dites au micro de la page, voix de synthèse « Thorsten », 40 propres et 20 avec bruit de chantier, noms rapprochés par `josan:namen_1224`) :
+
+| | Vosk seul | avec le second écouteur |
+|---|---|---|
+| les 60 phrases, justes | 24 | 26 |
+| les 24 phrases réécoutées, justes | 6 | 10 |
+| les 24 phrases réécoutées, mots faux | 25 % | 18 % |
+| les 24 phrases réécoutées, noms justes | 27 sur 40 | 32 sur 40 |
+| temps jusqu'à la question | 5 s | 18 s pour une phrase réécoutée |
+
+3 des 24 phrases sont plus mauvaises après la réécoute. Dix ordres dictés d'une traite (36 s) : les dix arrivent, mais la question part 46 s après la première écoute. Pas prouvé : une vraie voix, un vrai micro, un vrai bureau.
 
 Fichiers : `src/lib/stimme/zweit.js`, `src/lib/stimme/zweit-liste.js` et `public/stimme/whisper-small-1/` (écrits par `scripts/stimme/zweit-packen.mjs`), `scripts/stimme/zweit-arbeiter.js`, `src/modules/assistent/stimmeGeraet.js`. Licences : Whisper (MIT), Transformers.js (Apache-2.0), onnxruntime-web (MIT) — `public/lizenzen.html`.
 

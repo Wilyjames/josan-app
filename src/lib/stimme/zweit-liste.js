@@ -4,9 +4,9 @@ export const LISTE = Object.freeze({
  "basis": "/stimme/whisper-small-1/",
  "teilGroesse": 4194304,
  "motor": {
-  "datei": "motor-d52730c4a240.js",
-  "bytes": 506949,
-  "sha": "d52730c4a240387131048ec1ff23f362d3831a1e3dc926b8c49861c7028a00b4"
+  "datei": "motor-fa9c2643bd09.js",
+  "bytes": 507016,
+  "sha": "fa9c2643bd09c348061437256a32fdfbbbdc90f98bb8d91102269f68d167493d"
  },
  "kleber": {
   "datei": "rechnen-0966b6105cd9.mjs",
