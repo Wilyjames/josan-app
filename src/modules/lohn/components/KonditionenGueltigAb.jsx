@@ -143,7 +143,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   });
 
   const laeuft = setzen.isPending || zurueck.isPending;
-  const knopfGrund = ohneRecht || zuText(entwurf && entwurf.gueltigAb) || (fehler ? tt(fehler) : (laeuft ? tt("Wird gespeichert …") : tt("Kondition mit Gültig-ab speichern")));
+  const knopfGrund = ohneRecht || (gefallen ? tt("Zuerst „Erneut laden“: die gespeicherten Konditionen sind nicht gelesen") : "") || zuText(entwurf && entwurf.gueltigAb) || (fehler ? tt(fehler) : (laeuft ? tt("Wird gespeichert …") : tt("Kondition mit Gültig-ab speichern")));
 
   // LE TAUX DU JOUR CHOISI, pour l'homme du brouillon : la preuve, à l'écran,
   // que la date change le nombre. `satz === null` veut dire « kein_satz » —
@@ -287,7 +287,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
 
         <div className="kge-aktionen" data-anker="kondition.aktionen">
           <button type="button" className="btn-prim" data-anker="kondition.speichern" data-testid="kge-speichern"
-            disabled={!darf || !!fehler || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}
+            disabled={!darf || !!fehler || gefallen || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}
             onClick={() => setzen.mutate({ ...entwurf, wert: Number(String(entwurf.wert).replace(",", ".")) })}>
             {tt("Speichern")}
           </button>

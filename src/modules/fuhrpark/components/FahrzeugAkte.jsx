@@ -159,9 +159,9 @@ export function AkteJournal({ f, maName = (id) => id }) {
   const liste = journalFuerFahrzeug(alle, f.id);
   return (<>
     <h4 className="fz-akte-h">{tt("Journal")} ({q.isError && keinFalschesGruenAn() ? "—" : alle && alle.unvollstaendig && dossierAuditAn() ? (liste.length ? `${tt("mind.")} ${liste.length}` : "—") : liste.length})</h4>
-    {alle && alle.unvollstaendig && <p className="hint">{tt("Journal unvollständig — Quelle nur teilweise gelesen.")}</p>}
+    {alle && alle.unvollstaendig && !gefallen && <p className="hint">{tt("Journal unvollständig — Quelle nur teilweise gelesen.")}</p>}
     {q.isError && <p className="hint">{tt("nicht gemessen")}</p>}
-    {gefallen && <LeseFehlerHinweis fehler className="hint" text={tt("Das Journal konnte nicht gelesen werden. Es kann Einträge haben.")} onErneut={q.refetch} />}
+    {gefallen && <LeseFehlerHinweis fehler className="hint" text={tt("Journal unvollständig — es konnte nicht gelesen werden.")} onErneut={q.refetch} />}
     <VerlaufFrisch domaene="fuhrpark" liste={alle} gefallen={gefallen} bereit={!q.isFetching} neuLesen={q.refetch} mehr={(z) => qc.setQueryData(["eventlog", "fuhrpark"], (l) => dazu(l || [], z))} />
     <ol className="fz-akte-chronik" data-anker="fp.akte-journal" data-id={f.id}>
       {liste.slice(0, 200).map((e, i) => {
