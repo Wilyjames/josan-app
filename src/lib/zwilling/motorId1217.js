@@ -23,6 +23,11 @@ export function motorId(id) {
   return `${s.slice(0, 31).replace(/_+$/, "")}_${fnv1a(s)}`;
 }
 
+/** L'id d'un Ablauf du catalogue comme id de MODÈLE d'un dossier (^[a-z0-9_]{2,40}$) : c'est lui que porte un Ablauf démarré à la main (« + Neu »). */
+export function modellId(id) {
+  return motorId(String(id == null ? "" : id).trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""));
+}
+
 /** « ablauf#nr » (ou « ablauf ») → la même chose avec l'id moteur. */
 export function motorSchritt(v) {
   if (typeof v !== "string") return v;
