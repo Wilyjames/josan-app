@@ -14,7 +14,7 @@ const nein = (grund) => ({ ok: false, grund }), ID = /^[A-Za-z0-9_:.-]{1,120}$/;
 /** Relu champ par champ. → { ok: true, wahl: { ruf, aktion } } | { ok: false, grund } */
 export function weiterWahl(roh) {
   if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "weiter") return nein("Das ist keine Anfrage zum Weitermachen.");
-  if (roh.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
+  if (roh.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = typeof roh.ruf === "string" ? roh.ruf.trim().slice(0, 80) : ""; if (!ruf) return nein("Die Anfrage hat keine Kennung.");
   if (typeof roh.aktion !== "string" || !ID.test(roh.aktion)) return nein("Diese Aktion ist nicht bekannt. Nichts wurde geöffnet.");
   return { ok: true, wahl: { ruf, aktion: roh.aktion } };

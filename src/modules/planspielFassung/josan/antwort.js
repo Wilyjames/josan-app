@@ -146,11 +146,11 @@ async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   const plan = p && liste ? await liste({ person: n, von: heute, bis: sonntag }).catch(() => null) : null
   if (!S.length) {   // le moteur ne nomme que les Schichten qui CHANGENT : celles d'une personne au Nachweis périmé sont déjà ouvertes chez lui. « Keine Schicht » serait faux, elle en a.
     if (!p) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
-    if (!plan || !plan.gelesen) return fertig([satz(`Fällt ${n} aus (${zeit}), kommt im Leitwerk keine neue offene Schicht dazu.`), grenze('Ob diese Person in der Zeit eingeteilt ist, konnte ich gerade nicht lesen.'), grenze(NUR_GERECHNET)], knopf)
+    if (!plan || !plan.gelesen) return fertig([satz(`Fällt ${n} aus (${zeit}), kommt im Digitalen Zwilling keine neue offene Schicht dazu.`), grenze('Ob diese Person in der Zeit eingeteilt ist, konnte ich gerade nicht lesen.'), grenze(NUR_GERECHNET)], knopf)
     if (!plan.stellen.length) return fertig([satz(`${n} hat in dieser Zeit (${zeit}) keine Schicht. Fällt die Person aus, wird nichts offen.`), grenze(NUR_GERECHNET)], knopf)
     const f = (faelleVon(b) || []).find((x) => String(x.ti || '').includes(n))
     return fertig([satz(`Fällt ${n} aus (${zeit}), ${plan.stellen.length === 1 ? 'fehlt die Person in 1 Schicht' : `fehlt die Person in ${plan.stellen.length} Schichten`}. ${ersatzZahl(plan.stellen)}`), ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
-      grenze(`Das Leitwerk zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])])
+      grenze(`Der Digitale Zwilling zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])])
   }
   if (plan && plan.gelesen && plan.stellen.length) return fertig([
     satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${ersatzZahl(plan.stellen)}`),

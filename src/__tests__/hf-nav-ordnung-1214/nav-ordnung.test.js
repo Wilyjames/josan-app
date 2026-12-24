@@ -123,7 +123,7 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
       if (v.includes("Mein Konto")) expect(v[v.length - 1]).toBe("Mein Konto");
       // la propriétaire : Kommunikation et Lohn & Gehalt dans les 10 premiers ; le Zwilling juste après Koordination
       for (const w of ["Kommunikation", "Lohn & Gehalt"]) if (v.includes(w)) expect(v.indexOf(w), `${p} : ${w}`).toBeLessThan(10);
-      const zw = v.findIndex((x) => ["Leitwerk", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht"].includes(x));
+      const zw = v.findIndex((x) => ["Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht"].includes(x));
       if (zw !== -1) expect(v[zw - 1], `${p} : avant le Zwilling`).toBe(v.includes("Koordination") ? "Koordination" : "Cockpit");
       // les têtes de Zentrale : les mêmes écrans repliés qu'aujourd'hui
       for (const it of flach(n)) {
@@ -136,12 +136,12 @@ describe("AN : Cockpit en tête, sections, aucun accès changé", () => {
   }
   it("chefin : l'ordre exact de la barre", () => {
     karte({ ...PROD, [K]: "an" });
-    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Leitwerk", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht", "Disposition", "Kraftstoff", "Kommunikation", "Lohn & Gehalt", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
+    expect(sichtbar(menu("chefin").nav)).toEqual(["Cockpit", "Koordination", "Digitaler Zwilling", "Mein digitaler Zwilling", "Zwilling-Steuerung", "Mein Tagesbericht", "Disposition", "Kraftstoff", "Kommunikation", "Lohn & Gehalt", "Projekte", "Leistungsnachweise", "Controlling", "Qualitätsmanagement",
       "Personal", "Material", "Fuhrpark", "Unterkunft", "Fahrgemeinschaften",
       "Protokoll & Archiv", "Verwaltung & System", "Mein Konto"]);
     const v = sichtbar(menu("chefin").nav);
     expect(v[0]).toBe("Cockpit");
-    expect(v.indexOf("Mein digitaler Zwilling")).toBe(v.indexOf("Leitwerk") + 1);
+    expect(v.indexOf("Mein digitaler Zwilling")).toBe(v.indexOf("Digitaler Zwilling") + 1);
     expect(v.indexOf("Zwilling-Steuerung")).toBe(v.indexOf("Mein digitaler Zwilling") + 1);
   });
   it("Nach Nutzung ordnen : l'ordre de la maison tient (COCKPIT premier) ; la barre du bas du téléphone ne bouge pas", () => {

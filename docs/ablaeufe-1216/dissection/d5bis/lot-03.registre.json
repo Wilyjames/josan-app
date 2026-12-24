@@ -376,16 +376,16 @@
    ]
   },
   "src/modules/planspiel1215/host/PlanspielTor.jsx": {
-   "lignes": 191,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     197,
-     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     208,
+     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     198,
-     191,
+     209,
+     202,
      "Reiter-Stile, FINITION_CSS, PlanspielReiter nur fuer PLANSPIEL_PROFILE (Profil aus verlaufAkteur().drole), sonst altes Mein-Zwilling-Bild; mitPlanspiel umhuellt Inner nur wenn planspielAn() und nicht eingebettet. Reine Anzeige-Weiche, keine Stufe."
     ]
    ]
@@ -526,7 +526,7 @@
     [
      1,
      91,
-     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -671,7 +671,7 @@
     [
      267,
      354,
-     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier."
+     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -69,7 +69,7 @@ export function WeiterBlatt({ wahl, porten, onEnde, onZu }) {
     <dialog ref={ref} className="pfs-dialog" aria-label={T} data-pfs="weiter" onCancel={(e) => { e.preventDefault(); zu(); }}>
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel={T} unter="Aus dem Leitwerk" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfs-ja="" gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={ja}>Ja, wieder selbst</Knopf><Knopf gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={zu}>Abbrechen</Knopf></> : <Knopf onClick={zu}>Schließen</Knopf>}</Gesten>}>
+        <Blatt titel={T} unter="Aus dem Digitalen Zwilling" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfs-ja="" gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={ja}>Ja, wieder selbst</Knopf><Knopf gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={zu}>Abbrechen</Knopf></> : <Knopf onClick={zu}>Schließen</Knopf>}</Gesten>}>
           {!s ? <Laden>Der Stand wird gelesen …</Laden>
             : aus ? (aus.stand === "ganz" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !s.gelesen ? <Fehler titel="Der Stand ist nicht gelesen."><Gesten><Knopf onClick={() => { setS(null); setNr((n) => n + 1); }}>Neu lesen</Knopf></Gesten></Fehler>

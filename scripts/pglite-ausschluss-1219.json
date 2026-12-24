@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1829,
+ "anzahl": 1828,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -44,7 +44,6 @@
   "src/__tests__/antraege-motiv-1117/motiv-restfelder-1223-pglite.test.js",
   "src/__tests__/antraege-motiv-1117/verlauf-motiv-1223-pglite.test.js",
   "src/__tests__/antraege-motiv-1117/verlauf-personendaten-1223-pglite.test.js",
-  "src/__tests__/antraege-motiv-1117/verlauf-saetze-1223-pglite.test.js",
   "src/__tests__/app-audit-ln/ln-ma-eingang-glocke-intern-pglite.test.js",
   "src/__tests__/app-audit-ln/ln-ma-eingang-glocke-pglite.test.js",
   "src/__tests__/app-audit-ln/ln-papier-haken-r9-pglite.test.js",

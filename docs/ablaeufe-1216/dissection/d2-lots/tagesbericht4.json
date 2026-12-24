@@ -7,12 +7,12 @@
     [
      1,
      300,
-     "Interrupteurs du module (clé tagesbericht:modul et clés propres : erinnerung, datenschutz, schnell, lernen, vertretung, vorrat, auftrag, vorschlag, josan, diktat, uebergabe, uebergabe_quittung, rueckgabe) : lecteurs purs schalterAn sous try/catch, AUS = écran d'hier ; menu Regler (zwilling:regler_1213) réservé chefin/master (l.103-105) ; aucune écriture, aucun niveau d'autonomie lu."
+     "Interrupteurs du module (clé tagesbericht:modul et clés propres : erinnerung, datenschutz, schnell, lernen, vertretung, vorrat, auftrag, vorschlag, josan, diktat, uebergabe, uebergabe_quittung, rueckgabe) : lecteurs purs schalterAn sous try/catch, AUS = écran d'hier ; menu Regler (zwilling:regler_1213) réservé chefin/master (l.103-105) ; aucune écriture, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "darfTagesberichtStand (Leitung ou sonder.tagesbericht_stand, standard master/chefin/qm l.305-311), istHauptprofil, tagesberichtMenue / tagesberichtNav (ajout des vues tagesbericht, tagesberichte_team, stand, mein_zwilling, zwilling_regler ; GF sans « Mein Tagesbericht » sous hotfix:anzeige_1214 l.334), instantané de repeinte par bits, clés dialog, ziele, ablauf, netz, zielgespraech, design, kompakt, fristen, zielgespraech_termin, vorrat_ruhe, signale, ungedeckt, anhang, status_allein. Rien n'écrit."
+     "darfTagesberichtStand (Leitung ou sonder.tagesbericht_stand, standard master/chefin/qm l.305-311), istHauptprofil, tagesberichtMenue / tagesberichtNav (ajout des vues tagesbericht, tagesberichte_team, stand, mein_zwilling, zwilling_regler ; GF sans « Mein Tagesbericht » sous hotfix:anzeige_1214 l.334), instantané de repeinte par bits, clés dialog, ziele, ablauf, netz, zielgespraech, design, kompakt, fristen, zielgespraech_termin, vorrat_ruhe, signale, ungedeckt, anhang, status_allein. Rien n'écrit. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,

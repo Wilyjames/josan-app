@@ -86,7 +86,7 @@
     [
      1,
      101,
-     "MODUL_KARTE: je App-Ansicht Bereich, Modul, Satz (was der Zwilling tun WIRD), Simulator (SIM_PLAN/SIM_NETZ), Faden; Lohn-Ansichten lohn/lohnauto/lohnmonat/loehne tragen schutz 'lohn' und leeren Faden (Band zeigt nur Fortschritt); Zwilling-Ansichten ohneBand. modulFuer. Reine Konfiguration ohne Schreiben und ohne Stufen."
+     "MODUL_KARTE: je App-Ansicht Bereich, Modul, Satz (was der Zwilling tun WIRD), Simulator (SIM_PLAN/SIM_NETZ), Faden; Lohn-Ansichten lohn/lohnauto/lohnmonat/loehne tragen schutz 'lohn' und leeren Faden (Band zeigt nur Fortschritt); Zwilling-Ansichten ohneBand. modulFuer. Reine Konfiguration ohne Schreiben und ohne Stufen. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -241,7 +241,7 @@
     [
      134,
      210,
-     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      211,
