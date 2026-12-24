@@ -13,7 +13,7 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".zp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
