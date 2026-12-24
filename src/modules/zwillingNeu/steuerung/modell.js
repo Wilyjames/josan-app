@@ -2,6 +2,7 @@
 //  Z2-STEUERUNG — CE QUE L'ÉCRAN DIT, calculé depuis le Steuerpult du Planspiel (lesen/pupitre.js) : aucun deuxième calcul des niveaux.
 //  daten : { pult, stopp, woche, heute, verlauf, gelesenAm } (lesen.js). Une part à null = « nicht gelesen », jamais 0. PUR.
 // ============================================================
+import { gesteVon } from "../../../lib/vernetzung/gesten.js";   // JUMEAU-2 24.12 : un Ablauf hors du Steuerpult garde le nom de son geste, comme chez Wily
 import { BEREICH_VON, BEREICH_MAX, bereichPlan, einzelPlan, stufenWahl } from "../../planspiel1215/host/pupitre/regeln.js";
 import { probeBereich, probeAblauf, probeStopp } from "../../planspiel1215/host/pupitre/probe.js";
 import { STOPP_BEREICHE, AUFTRAEGE_HALTEN } from "../../planspiel1215/host/pupitre/stopp.js";
@@ -148,7 +149,7 @@ export function heuteSicht(heute, pult) {
     getan: z("ausgefuehrt"), zurueck: z("rueckgaengig"), fehler: z("fehler"), wartet: heute.wartet_ja == null ? null : Number(heute.wartet_ja) || 0,
     liste: L(heute.liste).filter((a) => ["ausgefuehrt", "rueckgaengig", "fehler"].includes(a.status)).map((a) => {
       const ab = ablaufVon(pult, a.ablauf), s = ab && L(ab.schritte).find((x) => x.id === a.schritt);
-      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text && ablaufName(s.text, ab.id)) || (ab && nameVon(ab)) || "Schritt ohne Namen", objekt: objektVon(a), bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, ja: typeof a.entschieden_name === "string" ? a.entschieden_name.trim() : "", auftrag: a };
+      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text && ablaufName(s.text, ab.id)) || (ab && nameVon(ab)) || (gesteVon(a.geste) || {}).text || "Schritt ohne Namen", objekt: objektVon(a), bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, ja: typeof a.entschieden_name === "string" ? a.entschieden_name.trim() : "", auftrag: a };
     }),
   };
 }

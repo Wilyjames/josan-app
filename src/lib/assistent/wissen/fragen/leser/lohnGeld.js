@@ -184,7 +184,7 @@ export const LOHN_GELD = {
         return satz(mit.length ? `Bei ${mit.length} von ${zahlWort(S0.length, "Person", "Personen")} ist ein Grundlohn eingetragen.` : "Es ist noch kein Grundlohn eingetragen.", mit.map((s) => ({ text: `${s.name}: ${eur(s.std)}`, ziel: LOHNZ })), { ziel: LOHNZ, max: 30, grenze: "Ohne Zuschläge und ohne Sätze je Funktion." });
       }
       if (x.f.person) return satz(!zeileVon(x, jetzt).length ? `${x.f.person} hat für ${wort} keine Abrechnung bei den Baustellen.` : l.length ? `${x.f.person}, ${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}. Sie ${n === 1 ? "zählt" : "zählen"} mit 0 €.` : `${x.f.person}, ${wort}: Kein Stundensatz fehlt.`, [], { ziel: MONAT });
-      return satz(l.length ? `${wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Stundensatz, ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €.` : `${wort}: Kein Stundensatz fehlt.`, l.map((z) => ({ text: `${z.name}: ${zahlWort(z.ohneSatz, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT });
+      return satz(l.length ? `${wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Stundensatz, ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €.` : `${wort}: Kein Stundensatz fehlt.`, l.map((z) => ({ text: `${z.name}: ${zahlWort(z.ohneSatz, "Schicht", "Schichten")}`, ziel: x.menu.includes("loehne") ? { view: "loehne", name: z.name } : MONAT })), { ziel: MONAT });
     },
   },
 };

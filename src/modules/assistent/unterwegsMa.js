@@ -103,7 +103,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
   if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: [`Danach melden: ${problem}`, "Eingetragen ist noch nichts."], gesten: melden }) };
-  if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
+  if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Es gab einen Unfall" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
   const spr = UMSTELLEN.exec(q); if (spr && !/:\s/u.test(q)) { const w = spr[1] ? `${spr[1][0].toUpperCase()}${spr[1].slice(1).toLowerCase()}` : ""; return { f: F("Die App gibt es nur auf Deutsch, auch deinen Plan.", { mehr: ["Umstellen kann man das nicht.", ...(!w || SPRICHT.test(w) ? [`Mit mir kannst du aber ${w ? `auf ${w}` : "in deiner Sprache"} reden. Ich antworte auf Deutsch.`] : [])] }) }; }

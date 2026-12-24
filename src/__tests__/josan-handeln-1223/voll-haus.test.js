@@ -11,7 +11,7 @@ const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/
 const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
 const { SMART_KATALOG } = await import("../../lib/smart/katalog.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });   /* le jour de Berlin, comme l app : en UTC, ce banc tombait chaque nuit entre 0 h et 1 h */ const de = (iso) => iso.split("-").reverse().join(".");
 const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const MA = [{ id: "m1", name: "Max Muster", start: "Musterweg 1, 63450 Hanau" }, { id: "m2", name: "Erika Beispiel", start: "Musterweg 3, 63450 Hanau" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe", start: "Musterweg 5, 63450 Hanau" }];
 const mo = (() => { let d = T(14); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = plus(d, 1); return d; })(); const DI = plus(mo, 1), FR = plus(mo, 4);
@@ -146,6 +146,7 @@ it("plan-a11 : la dernière chose posée par Wily pour cette personne revient pa
 it("plan-a11 : une ligne changée depuis ne bouge pas ; un retour déjà fait ne se propose plus ; la Schicht de plan-a3 revient aussi", async () => {
   letzteVergessen(); const h = hoest(); await h.lauf(h.plan); const b = await karte(LETZTER, { welt: h.welt }); h.cell().gemeldet = "Erika Beispiel"; expect(grund(await karte(LETZTER, { welt: h.welt }))).toContain("seitdem geändert"); const r = await h.lauf(b); expect(r.ok).toBe(false); expect(h.cell().gemeldet).toBe("Erika Beispiel");
   letzteVergessen(); const g = hoest(); const lauf = await g.lauf(g.plan); expect((await rueckgaengigAusfuehren(lauf, { tueren: g.tueren(), akteur: { name: "Mia Master" } })).ok).toBe(true); expect((await karte(LETZTER, { welt: g.welt })).blockiert).toBe(true);
+  letzteVergessen(); const k = hoest(); const kopie = JSON.parse(JSON.stringify(await k.lauf(k.plan))); expect((await rueckgaengigAusfuehren(kopie, { tueren: k.tueren(), akteur: { name: "Mia Master" } })).ok).toBe(true); expect((await karte(LETZTER, { welt: k.welt })).blockiert, "eine Kopie des Ergebnisses zählt auch").toBe(true);
   planSetzen(); await ja(await karte(NACHT)); expect(kaesten()).toHaveLength(2); const c = await karte("Mach die letzte Änderung im Plan rückgängig"); expect(zeile(c, "Was")).toBe("Nachtschicht angelegt"); expect((await ja(c)).ok).toBe(true); expect(kaesten()).toHaveLength(1);
 });
 it("plan-a11 : la phrase du catalogue ; dans une conversation, le Rückgängig de l'écran la prend d'abord", async () => {

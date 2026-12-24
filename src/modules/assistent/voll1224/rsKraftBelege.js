@@ -48,6 +48,7 @@ const maName = (a, o) => txt(a.name || a.maName) || txt((maVon(o.welt).find((m) 
 const teile = (b) => Array.isArray(b.teile) && b.teile.length > 0;
 async function tageVon(a) { const L = await import("../../kraftstoff/logic.js"); const b = a.beleg || {}; const iso = (v) => { const d = new Date(v || ""); return Number.isFinite(d.getTime()) ? berlinTag(d) : ""; }; return { tag: txt(L.anfrageZeitpunkt(a) || (a.schichtInfo || {}).datum).slice(0, 10) || iso(b.createdAt), alle: [txt(L.anfrageZeitpunkt(a)).slice(0, 10), iso(b.createdAt), iso(b.eingereichtAm), ...((b.ocrTickets || []).map((t) => txt(t && t.datum).slice(0, 10)))].filter(Boolean) }; }
 const betragVon = (b) => (b.belegBetrag != null ? +b.belegBetrag : null);
+export const belegBild = (a) => bild(a);
 const bild = (a) => { const b = a.beleg || {}; return JSON.stringify([b.id || null, b.status || null, b.belegBetrag ?? null, b.ocrBetrag ?? null, b.dateien || [b.dateiId || null], b.kmStand ?? null, (b.teile || []).length, a.status, !!a.belegVerlust]); };
 const mitTag = (x) => [x.wer, x.tag ? anzeigeTag(x.tag) : "", x.geld == null ? "ohne Betrag" : euro(x.geld)].filter(Boolean).join(", ");
 /** Les Belege visés, ou ce qui manque pour le savoir. `neu(x)` : la phrase complète d'un bouton. */

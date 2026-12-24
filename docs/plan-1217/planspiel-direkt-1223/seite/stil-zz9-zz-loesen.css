@@ -1,0 +1,30 @@
+/* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
+   Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
+   Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.
+   .loes > .loes-haupt > .loes-ja, .loes-weg … + .loes-w (ein Satz, .nein = abgelehnt)   .loes.fertig > i, p > b + small, .loes-weg   .loes-r > .zeile + .loes-z oder .loes-s */
+.loes{display:grid;gap:var(--a2,8px);margin:var(--a3,12px) 0 var(--a4,16px)}
+.loes-haupt{display:flex;flex-wrap:wrap;gap:var(--a2,8px)}
+:is(.loes,.loes-r) :is(.loes-ja,.loes-weg,.loes-z){flex:0 0 auto;width:auto;max-width:100%;min-height:40px;margin:0;padding:0 var(--a4,16px);border:0;border-radius:var(--r1,8px);font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-align:center;white-space:normal;cursor:pointer;transition:background .16s ease-out,box-shadow .16s ease-out,color .16s ease-out}
+.loes .loes-ja{background:var(--mint,#61ebc5);color:#06151c}
+.loes .loes-ja:hover{background:#7df1d1}
+.loes .loes-ja:active{background:#4fd6b1}
+.loes .loes-weg,.loes-r .loes-z{background:none;color:var(--txt,#eef4f9);box-shadow:inset 0 0 0 1px #ffffff24}
+.loes .loes-weg:hover,.loes-r .loes-z:hover{background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff40}
+:is(.loes,.loes-r) button:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
+:is(.loes,.loes-r) button[aria-busy=true]{opacity:.62;cursor:progress}
+:is(#fenster,.loes) .loes-w{margin:0;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
+:is(#fenster,.loes) .loes-w.nein{color:#ffb3a6}
+/* getan */
+.loes.fertig{grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:0 var(--a3,12px)}
+.loes.fertig>i{width:8px;height:8px;border-radius:50%;background:var(--mint,#61ebc5)}
+:is(#fenster,.loes) .loes.fertig p,.loes.fertig p{margin:0;min-width:0}
+.loes.fertig b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--txt,#eef4f9);font-variant-numeric:tabular-nums}
+.loes.fertig small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);overflow-wrap:anywhere}
+/* die Zeile: links wie immer (öffnet die Sache), rechts ihr eigener Knopf */
+.loes-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3,12px);padding-right:28px}
+.loes-r>.zeile{position:static;min-width:0}
+/* der Pfeil der Zeile bleibt ganz rechts, wie ohne Knopf */
+.loes-r>.zeile>.st>.ico:last-child{position:absolute;right:0;top:50%;translate:0 -50%}
+.loes-r .loes-z{min-height:36px;padding:0 var(--a3,12px)}
+.loes-r .loes-s{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){:is(.loes,.loes-r) button{transition:none}}

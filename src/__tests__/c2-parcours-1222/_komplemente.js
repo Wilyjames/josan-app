@@ -333,7 +333,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
   Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),   // avant la paire suivante, qui contient la même ligne d'import
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import { zielImFeld } from \"../lib/navigation/zielImFeld1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze([", zwillingBlaseNachruecken } from \"../modules/einsatzsteuerung/zwillingBlase.js\"; import { kastenMerken, zwillingZellen } from \"../modules/einsatzsteuerung/zwillingAbschluss1223", " } from \"../modules/einsatzsteuerung/zwillingBlase"]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
   Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
@@ -406,7 +406,7 @@ export const A1_APP = Object.freeze([
   Object.freeze([",wochen=null", ""]),
   Object.freeze(["const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(\" · \");", ""]),
   Object.freeze(["(mat?\"<div class=logi style=margin-top:5px>📦 \"+tt(\"Material\")+\": \"+mat+\"</div>\":\"\")+", ""]),
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import { zielImFeld } from \"../lib/navigation/zielImFeld1224.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", ""]),
   Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["VorausNachholen({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwSchale},view!==\"lage\"&&!!prognoseArt(view)&&allow.includes(\"lage\")&&zwillingVorausblickAn());use", ""]),
@@ -847,7 +847,7 @@ export const NEXT_APP = Object.freeze([
   Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),
   Object.freeze(["(status===\"genehmigt\"?(a&&a.typ===\"krank\"?\"Krankmeldung bestätigt\":\"Antrag genehmigt\"):status===", "(status===\"genehmigt\"?\"Antrag genehmigt\":status==="]),
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import { zielImFeld } from \"../lib/navigation/zielImFeld1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
 ]);
 
 /** C2-SPERRE (23.12.2026, ordre du Chef : ohne Sperre kein Blockieren), sans clé, prouvé par c2-sperre-1223 : mot pour mot [aujourd'hui, avant].
@@ -967,6 +967,9 @@ export const ZS2_APP = Object.freeze([
   // lot 4 : « Schicht absagen » — la question discrète sous le sélecteur de statut du Kasten ; clé éteinte : FolgenTor rend null, rien n'est chargé.
   Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),
   Object.freeze(["{!nurLesen&&D.status!==\"Storniert\"&&<FolgenTor geste=\"schicht_absagen\" frage=\"Was löst eine Absage aus?\" sonst=\"Diese Schicht liest der Zwilling gerade nicht.\" daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||\"\"}}/>}", ""]),
+  // lot 21 (clé wochenplan:zwei_orte_1224) : la même personne à la même heure sur deux Baustellen se dit en rouge ; clé éteinte : un objet vide, la ligne d'avant.
+  Object.freeze(["import { zweiOrteWarnung } from \"../lib/planung/zweiOrte1224.js\"; ", ""]),
+  Object.freeze([",...zweiOrteWarnung(d,{rot:C.red,tagWort:tt(DAYS[d.tag]),nach:doppelOrte(d)})", ""]),
 ]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
@@ -1097,7 +1100,7 @@ const ZUG25_APP = Object.freeze([
   Object.freeze([" import { handFensterLeihen } from \"../modules/planspiel1215/host/plan1222/hand/leihe.js\";", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["const bauen=(week)=>{const kontext=planungsKontext", "const kontext=planungsKontext"]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["};return Object.assign(bauen(week),{fuer:bauen});   /* T5 lot 6c (24.12.) : le même jugement pour une autre semaine que celle à l écran */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
-  Object.freeze(["handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  Object.freeze(["handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   // Train 37 (24.12), lu (A4) : la corbeille du Material (JUMEAU-3, sous sa clé, en lecture sans le droit) ; Z0 suit l'ancre d'une cible, l'écran déjà permis par go()
   Object.freeze([" import MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\";", ""]),
   Object.freeze(["if(z.anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */", ""]),

@@ -1,5 +1,5 @@
 // JOSAN · DER ZWILLING, BEI WILY ERFRAGT (JUMEAU-2, 24.12.2026 ; ordre du Chef : Wily auf jeder Seite des Zwillings). PUR.
-// zw-f1 was auf mein Ja wartet · zw-f2 was der Zwilling heute getan hat · zw-f3 was er von selbst tut · zw-f4 was hängt · zw-f5 bei wem der nächste Schritt liegt · zw-f6 was ich bei EINER Sache tun soll.
+// zw-f1 was auf mein Ja wartet · zw-f2 was der Zwilling heute getan hat · zw-f3 was er von selbst tut · zw-f4 was hängt · zw-f5 bei wem der nächste Schritt liegt · zw-f6 was ich bei EINER Sache tun soll · zw-f7 was er heute Nacht allein tut.
 // Die Zahlen sind die der Seiten « Mein digitaler Zwilling » und « Abläufe » (fragen-quellen/zwilling.js). Nicht gelesen : gesagt, nie eine Null. Der Lohn nennt keinen Namen und keinen Betrag.
 import { satz, zahlWort, txt, liste, nichtGelesen } from "../werkzeug.js";
 
@@ -10,6 +10,12 @@ const ab = (A) => (A.mindestens ? "Mindestens " : "");
 const uhrVon = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " um") + " Uhr" : ""; };
 const gruppeText = (g) => `${txt(g.thema)}: ${g.anzahl}`;
 const ohneAuftraege = (x, titel) => (x.q.zwAuftraege ? null : nichtGelesen(titel, "Die Aufträge des Zwillings konnten gerade nicht gelesen werden. Das heißt nicht, dass es keine gibt.", MEIN));
+/** « Ansehen » : die Liste « Heute passiert » der Zwilling-Steuerung, mit « Rückgängig » an jeder Zeile. */
+const HEUTE = { view: "zwilling_regler", anker: "zst.heute" };
+const personenWort = (g) => (g.personen ? ` (${zahlWort(g.personen, "Person", "Personen")})` : "");
+const uhrTag = (t) => `${t.slice(11)} Uhr am ${t.slice(8, 10)}.${t.slice(5, 7)}.`;
+/** Wie es nach dem Schritt weitergeht, nur wo die Regel des Schritts es sagt (wirkung/verwVerwaltungDok.js : eine offene Anfrage wird nicht wiederholt). */
+const NACHFASSEN = Object.freeze({ "vw.nachweisAblauf.dokumentAnfordern": "Solange die Anfrage offen ist, fragt er nicht doppelt." });
 const name = (e) => [txt(e.name), txt(e.anlass)].filter(Boolean).join(", ");
 const punkt = (t) => txt(t).replace(/[.\s]+$/, "");
 /** Die Leitung öffnet den Schirm der ganzen Firma, die anderen ihre eigene Seite. */
@@ -48,12 +54,24 @@ export const ZWILLING = {
     },
   },
   "zw-f2": {
-    titel: "Was der Zwilling heute getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwAuftraege"],
+    titel: "Was der Zwilling heute getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwTag"],
     leser(x) {
-      const nein = ohneAuftraege(x, "Was der Zwilling heute getan hat"); if (nein) return nein;
-      const G = x.q.zwAuftraege.getan; if (!G) return nichtGelesen("Was der Zwilling heute getan hat", "Was heute erledigt wurde, konnte gerade nicht gelesen werden.", MEIN);
-      const z = liste(G.zeilen), a = liste(G.andere).length + (Number(G.mehr) || 0), dazu = a ? `Dazu ${a === 1 ? "kommt 1 Schritt" : `kommen ${a} Schritte`} für andere im Büro.` : "";
-      return satz(z.length ? `Heute hat der Zwilling ${zahlWort(z.length, "Schritt", "Schritte")} für dich getan.` : a ? "Für dich hat der Zwilling heute noch nichts getan." : "Heute hat der Zwilling noch nichts getan.", z.map((y) => ({ text: `${y.um} Uhr: ${txt(y.was)}${y.rueck ? " (lässt sich rückgängig machen)" : ""}`, ziel: MEIN })), { ziel: MEIN, max: 8, ...(dazu ? { grenze: dazu } : {}) });
+      const T = x.q.zwTag; if (!T) return nichtGelesen("Was der Zwilling heute getan hat", "Was heute erledigt wurde, konnte gerade nicht gelesen werden.", MEIN);
+      const h = T.heute, ziel = T.ganz ? HEUTE : MEIN, ansehen = { ...ziel, wort: "Ansehen" }, fuer = T.ganz ? "" : " für dich", nachJa = h.nachJa ? `${h.allein} allein, ${h.nachJa} nach einem Ja` : "alle allein";
+      const grenze = [h.zurueck ? `${zahlWort(h.zurueck, "Schritt wurde", "Schritte wurden")} zurückgenommen.` : "", h.fehler ? `${zahlWort(h.fehler, "Schritt hat", "Schritte haben")} nicht geklappt.` : "", T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : "", T.ganz ? "Schritte der Lohnabrechnung zählen hier nicht mit." : ""].filter(Boolean).join(" ");
+      return satz(h.zahl ? `Heute hat der Zwilling ${zahlWort(h.zahl, "Schritt", "Schritte")}${fuer} erledigt${h.zahl > 1 || h.nachJa ? `: ${h.zahl === 1 ? "nach einem Ja" : nachJa}` : ""}.` : `Heute hat der Zwilling${fuer} noch nichts erledigt.`,
+        h.sorten.map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort(g)}`, ziel })), { ziel: ansehen, max: 12, ...(grenze ? { grenze } : {}) });
+    },
+  },
+  "zw-f7": {
+    titel: "Was der Zwilling heute Nacht allein tut", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwTag"],
+    leser(x) {
+      const T = x.q.zwTag; if (!T) return nichtGelesen("Was der Zwilling heute Nacht tut", "Was für heute Nacht angekündigt ist, konnte gerade nicht gelesen werden.", MEIN);
+      const n = T.nacht, halt = n.angehalten == null ? "Ob ein Bereich angehalten ist, ist nicht gelesen." : n.angehalten ? `${zahlWort(n.angehalten, "Schritt ist", "Schritte sind")} angehalten und ${n.angehalten === 1 ? "läuft" : "laufen"} nicht.` : "";
+      const grenze = [n.zahl ? `Gezählt ist, was bis ${n.bis} Uhr von selbst läuft.` : "", halt, T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : ""].filter(Boolean).join(" ");
+      return { ...satz(n.zahl ? `Heute Nacht macht der Zwilling ${zahlWort(n.zahl, "Schritt", "Schritte")} allein${n.personen ? `, bei ${zahlWort(n.personen, "Person", "Personen")}` : ""}.` : "Heute Nacht macht der Zwilling nichts allein.",
+        n.sorten.map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort(g)}${g.ab ? `, ab ${uhrTag(g.ab)}` : ", als Nächstes"}${NACHFASSEN[g.geste] ? `${g.ab ? "" : "."} ${NACHFASSEN[g.geste]}` : ""}`, ziel: MEIN, ...(g.ids.length ? { tun: { text: "Stoppen", frage: `Stoppe „${g.thema}“ vom Zwilling heute Nacht`, sofort: true } } : {}) })), { ziel: { ...MEIN, wort: "Ansehen" }, max: 12, ...(grenze ? { grenze } : {}) }),
+        ...(n.sorten.filter((g) => g.ids.length).length > 1 ? { nachfrage: { frage: "Soll davon heute Nacht nichts laufen?", text: "Alles davon stoppen", satz: "Stoppe, was der Zwilling heute Nacht allein macht", sofort: true } } : {}) };
     },
   },
   "zw-f3": {

@@ -452,3 +452,16 @@ export const distanzRepository =
   // 17.09.2026 — domaine `plan` (DistanzKorrektur.jsx / GeoLauf.jsx).
   wache: torWache("plan"),
 });
+// JUMEAU-2 (24.12.2026) — Rückgängig : une réponse retirée redevient valable ; sa marque de retrait part, le Verlauf garde les deux pas.
+_faelle.antwortWiederherstellen = async function antwortWiederherstellen({ schluessel, wer, text, am, bereich = "", grund }, akteur) {
+  if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+  const alle = await _faelle.lesen(), faden = alle[schluessel] && Array.isArray(alle[schluessel].antwort) ? alle[schluessel].antwort : [];
+  const i = faden.findIndex((x) => x && x.zurueckgezogen && x.wer === wer && x.text === text && x.am === am && (x.bereich || "") === (bereich || ""));
+  if (i < 0) throw Object.assign(new Error("Diese Antwort ist nicht mehr zurückgezogen. Nichts geändert."), { sagbar: true });
+  const antwort = faden.map((x, j) => { if (j !== i) return x; const rest = { ...x }; delete rest.zurueckgezogen; return rest; });
+  await sSet(FAELLE_KEY, { faeden: { ...alle, [schluessel]: { antwort } } });
+  await logEreignis({ domaene: "einsatzsteuerung", aktion: "fall_antwort_wiederhergestellt", akteur, ref: schluessel, grund: String(grund).trim(), vorher: "zurückgezogen", nachher: `${wer}: ${text}`, details: { wer, am, bereich: bereich || null, text } });
+  invalidiere();
+  return { fall: { schluessel, antwort } };
+};
+faelleRepository.antwortWiederherstellen = seriellesRepository(FAELLE_KEY, { antwortWiederherstellen: _faelle.antwortWiederherstellen }, { wache: torWache("plan") }).antwortWiederherstellen;
