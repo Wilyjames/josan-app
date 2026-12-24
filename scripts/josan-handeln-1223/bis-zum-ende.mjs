@@ -17,9 +17,7 @@ const bank = await bankStarten({ karte: KARTE, an: ["josan:zwilling_eins_1223"],
   // de courriel d'exercice, la règle des Fahrtkosten.
   const hol = async (k) => { const r = (await db.query("select value from public.app_state where key=$1", [k])).rows[0]; if (!r) return null; const t = typeof r.value === "string"; return { t, w: t ? JSON.parse(r.value) : r.value }; };
   const setz = (k, w, t = true) => db.query("insert into public.app_state (key, value, version) values ($1, ($2::text)::jsonb, 900003) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [k, t ? JSON.stringify(JSON.stringify(w)) : JSON.stringify(w)]);
-  const wk = await hol("plan:week:28.12-03.01.27"); if (wk && wk.w.blocks[4] && wk.w.blocks[4].p[0] && !wk.w.blocks[4].p[0][3][1]) { wk.w.blocks[4].p[0][3] = ["150 SA", "Otto Nirgendwo", "", "", "", ""]; await setz("plan:week:28.12-03.01.27", wk.w, wk.t); }
-  const sd = await hol("app:stammdaten"); if (sd && Array.isArray(sd.w.mitarbeiter)) { const m = sd.w.mitarbeiter.find((x) => x && x.name === "Enno Sandmark"); if (m && !m.email) { m.email = "enno.sandmark@uebung.invalid"; await setz("app:stammdaten", sd.w, sd.t); } }
-  const fr = await hol("state:unterkunft_entscheidung_regeln"); if (!fr || !fr.w || !fr.w.fahrtRegel) await setz("state:unterkunft_entscheidung_regeln", { ...((fr && fr.w) || {}), fahrtRegel: "km_satz", kmSatzEuro: 0.3, weitereFahrtkostenEuro: 0 }, fr ? fr.t : true);
+  void hol; void setz;
 } }), db = bank.db; fs.writeFileSync(aus, "");
 const LAERM = /^(event_log|josan_|smart_|app_state_signal|app_state_datei|push|client_|netz_|zwilling_(?!fall|entscheid)|kv_|vernetzung|signale|waechter|app_state$|app_state_hist|edge_|tagesbericht_|jumeau|ma_quittung|chat_kv|.*_kv_|.*_uhr$|.*_kopf_|dokumente_kopf|schicht_zeilen|plan_bloecke|plan_wochen|ist_zeiten|app_config|gestern|presence|geo_|audit_kette|event_idempotenz|aufgaben_kv)/;
 const LAERM_KEY = /^(state:eventlog|state:dispopraesenz|geo:|state:smart|state:josan|state:hinweise$|plan:index|state:aufgabenerinnerung|state:notif)/;

@@ -49,7 +49,7 @@ export function tagLesen(wort, jetzt = new Date()) {
 export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
 export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 export const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
-export const maVon = (welt) => leuteVon(welt);   // la liste des Stammdaten, ou les noms du plan pour un profil qui ne la lit pas
+export const maVon = (welt) => leuteVon(welt);
 /** « für Dezember », « im November 2026 » → « 2026-12 » ; sans année, le dernier déjà commencé. Une date (« 15. Dezember ») n'est pas un mois. */
 function monatIm(satz, jetzt) {
   const m = new RegExp(`(?:^|\\s)(${MONATE.filter((x) => x !== "mai").join("|")}|mai)(?![\\p{L}])(?:\\s+(20\\d{2}))?`, "iu").exec(datumZahlen(satz)); if (!m) return null; const n = MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m[1])) + 1, h = berlinTag(jetzt), j = m[2] ? Number(m[2]) : n > Number(h.slice(5, 7)) ? Number(h.slice(0, 4)) - 1 : Number(h.slice(0, 4)); return `${j}-${String(n).padStart(2, "0")}`;
