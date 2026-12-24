@@ -36,7 +36,7 @@ const praesenzLesen = (st) => async (o) => {
   return { zeilen, offen: ["Diese Meldung lässt sich nicht zurückholen."], schritt: { porte: MA3_TUER.PRAESENZ, args: { weekTag: x.week.tag, sid: x.e.id, st, anw: stand ? { st: stand.st, ts: stand.ts || null } : null }, text: st === "vorort" ? "Melden, dass du vor Ort bist" : "Deinen Feierabend melden" } };
 };
 
-async function alsSakra(o) {
+export async function alsSakra(o) {
   const r = await jetztige(o); if (r.halt) return r; const { M, x } = r; const [{ sakraOf, weekEinsaetze }, { sakraBinIch, istIchZelle }] = await Promise.all([import("../../../lib/woche.js"), import("../../../lib/sakraMaId.js")]);
   const alle = weekEinsaetze(x.week), sak = sakraOf(x.week, x.e.block, x.e.tag, { mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] }, alle); if (!sakraBinIch(sak, { eins: alle, block: x.e.block, tag: x.e.tag }, M.name, M.maId)) return { halt: "Das macht der Sakra dieser Schicht.", zeilen: [r.zeile, ...(sak && txt(sak.name) ? [["Sakra", txt(sak.name)]] : [])] };
   return { ...r, team: alle.filter((y) => y.block === x.e.block && y.tag === x.e.tag && !istIchZelle(y, M.name, M.maId) && txt(y.name)) };

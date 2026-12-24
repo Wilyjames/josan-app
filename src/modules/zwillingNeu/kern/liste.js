@@ -73,9 +73,12 @@ const gesteFuer = (regel, ziel, geste) => (regel === "rechnung_ueberfaellig" && 
 /** La clé de l'objet sur l'écran ouvert (kern/zeigen.js). Une absence est protégée : le fait n'en dit que le nombre, l'écran montre alors sa première demande sans réponse qui touche une Schicht. */
 const ANTRAG_IM_PLAN = "einsatzleiter-antr-krank-decider";
 const ANFRAGE_WARTET = "kraftstoff.anfrage.wartet";   // une Tankanfrage : le fait n'en dit aussi que le nombre
+const RECHNUNGSFELD = "kasten-rechnr";   // das Feld « Rechnungs-Nr. » des geöffneten Kastens
 export function suchVon(regel, id) {
   const nr = s(id).slice(s(regel).length + 1);
   if (regel === "tausch_offen") return nr && nr !== "gesamt" ? [`antrag:${nr}`] : [];
+  if (regel === "rechnung_ueberfaellig") return nr ? [`rechnung:${nr}`] : [];   // FONCTIONS-1 24.12 : die Rechnung selbst, in LN-Management › Rechnungen
+  if (regel === "rechnung_fehlt") return /\|\d+$/.test(nr) ? [RECHNUNGSFELD] : [];
   if (regel === "kraftstoff_offen") return [ANFRAGE_WARTET];
   return regel === "abwesenheit_offen" ? [ANTRAG_IM_PLAN] : [];
 }

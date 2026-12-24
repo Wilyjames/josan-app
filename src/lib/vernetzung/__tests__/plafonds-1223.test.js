@@ -100,6 +100,16 @@ describe("C2-PLAFONDS", () => {
     const foto = S.von("dateien.fotoLoeschen")[0]; await faelligeAusfuehren({}, S);
     expect(R.rufe).toEqual([]); expect(S.hebungHalt.mock.calls.map(([x]) => x.p_id)).not.toContain(foto.id); expect(foto.status).toBe("faellig");
   });
+  it("③ Z1 24.12 : fait disparu et déjà noté au serveur : plus aucun appel avant 24 h ; après 24 h ou heure illisible, l'appel repart ; le fait revenu, l'ordre part", async () => {
+    setzen(PLAFONDS_SCHALTER); const S = server(); await passage(S); S.tick(); const anf = R.anf;
+    R.anf = []; R.fotos = {}; R.zeiger = []; R.psa = []; R.tank = []; R.vw = { ...R.vw, maDokumente: [] };
+    const seit = (ms) => { for (const x of S.db.values()) x.ergebnis = { fakt_fehlt_seit: ms == null ? "?" : new Date(Date.now() - ms).toISOString() }; }, H = 3600000;
+    const mal = async () => { _bancPlafondsLeeren(); S.hebungHalt.mockClear(); const r = await faelligeAusfuehren({}, S); return [S.hebungHalt.mock.calls.length, r.fakt_weg, r.ausgefuehrt]; };
+    expect(await mal()).toEqual([7, 7, 0]);
+    seit(23 * H); expect(await mal()).toEqual([0, 7, 0]);
+    seit(24 * H + 1000); expect(await mal()).toEqual([7, 7, 0]); seit(null); expect(await mal()).toEqual([7, 7, 0]);
+    seit(H); R.anf = anf; expect((await mal()).slice(0, 1)).toEqual([0]); expect(R.rufe.length).toBeGreaterThan(0);
+  });
   it("③ sans session, ou sans le droit d'écrire : rien, aucun ordre en erreur ; une autre session le fait", async () => {
     setzen(PLAFONDS_SCHALTER); const S = server(); await passage(S); S.tick();
     person(null); await faelligeAusfuehren({}, S); person("mitarbeiter"); await faelligeAusfuehren({}, S); expect(R.rufe).toEqual([]);

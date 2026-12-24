@@ -417,6 +417,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "state:dokumentkatalog",
   "state:fileindex",
   "state:nachfassen",
+  "state:verfuegbar",
   "state:zwilling-vorhersage"
 ];
 
