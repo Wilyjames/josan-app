@@ -292,7 +292,7 @@ Lu dans le code en production (h96g @ 309f79cdf0e), `registre/stand-prod.json` d
 | B5.1 | Module Lohn : audit et corrections | PRÊT | inventaire/P7-LOHN.md : 30 trouvés, 29 corrigés, 1 restant (TOTAL-APP) ; c4/app-lohn-1223@e7598075239, +25 ; 20261223460000 pas en prod ; RECETTE BON | COORD4 (tête), COORD2 |
 | B5.2 | Sept clés de paie, décidées « oui » | PRÊT | compte4/DECISIONS-1223.md ; aucune clé lohn:…_1223 dans stand-prod.json | COORD2 : nombre de cas d’abord, puis allumer (austritt et nach_austritt ensemble) |
 | B5.3 | Nombre de cas déjà payés | À FAIRE | prets/P7-LOHN-lecture.sql ; aucun résultat trouvé | COORD2 |
-| B5.4 | Vrais clics : Vorschuss, Sammel-PDF, sortant, DATEV, Excel | À FAIRE | inventaire/P7-LOHN.md « MANQUE » : seulement par bancs | PERSONNE (P7 archivée ; ligne « une semaine de Lohn » de la réserve non prise) |
+| B5.4 | Vrais clics : Vorschuss, Sammel-PDF, sortant, DATEV, Excel | PRÊT | prets/A5-B54-LOHN-KLICKS.md : cinq gestes joués avant et après, deux défauts réparés sur c4/lohn-rouges-1223 | COORD4 (tête) |
 | B5.5 | Trois questions : contrat changé en milieu de mois, échéance d’un Vorschuss repris, Krank après licenciement | À FAIRE | inventaire/P7-LOHN.md « Questions pour le Chef » 1 à 3 ; absentes de DECISIONS-1223 | PERSONNE |
 | B5.6 | Lohn : écran « Stundenlöhne », grand vide | À FAIRE | inventaire/CSS-BUERO.md « Chez d’autres » | PERSONNE |
 | B5.7 | Controlling : salaire annuel compté comme mesuré | PRÊT | c4/controlling-jahreslohn-h96d-1223@bf2f1650248, dans h97 (597fdd950ec) ; clé fix:controlling_jahreslohn_1223 absente en prod, décidée oui | C2-ROUGES-SUITE, COORD2 |
