@@ -4,7 +4,7 @@
 //  Tout se charge au « Ja » ; clé éteinte, rien n'est appelé. Chaque aller a son retour (widerruf1224/ma.js), sauf l'envoi d'un Tankbeleg.
 // ============================================================
 import { nein, RUECKNAHME, txt } from "../handelnBueroHilfe.js";
-import { meine } from "./ma.js";
+import { meine } from "./ma.js"; import { ma2Tueren } from "./ma2Tueren.js";
 
 const ZU = nein("nur_lesen", "Du siehst hier die App einer anderen Person. Josan schreibt in dieser Ansicht nichts.");
 const WEG = nein("schicht_weg", "Diese Schicht steht nicht mehr so in deinem Plan. Es ist nichts gesendet.");
@@ -79,7 +79,7 @@ export function maTueren(K) {
     maIstZeit: tuer(ist), maIstZeitZurueck: tuer(istZurueck), maAntragSenden: tuer(antrag), maAntragZurueck: tuer(antragZurueck),
     maMaterialFehlt: tuer(async (a) => { const r = await K.material.nichtErhaltenMelden({ sid: a.sid, weekTag: a.weekTag, block: a.block, tag: a.tag, datum: a.datum, beginn: a.beginn, baustelle: a.baustelle, artikel: a.artikel, artikelId: a.artikelId, menge: a.menge, person: K.name, wer: K.name, rolle: "mitarbeiter" }); return { ok: true, id: r && r.id, schon: !!(r && r.wiederholt) }; }),
     maMaterialFehltZurueck: tuer(async (a) => { const e = a.ergebnis || {}; if (!e.id) return nein("unbekannt", "Diese Meldung findet Josan nicht mehr."); if (e.schon) return nein("schon_da", "Diese Meldung stand schon vorher da. Josan nimmt sie nicht zurück."); await K.material.nichtErhaltenZuruecknehmen(e.id, RUECKNAHME, K.name, { rolle: "mitarbeiter" }); return { ok: true }; }),
-    maAbweichung: tuer((a) => abweichung(a)), maAbweichungZurueck: tuer((a) => abweichung(a, true)), maTankbeleg: tuer(beleg),
+    maAbweichung: tuer((a) => abweichung(a)), maAbweichungZurueck: tuer((a) => abweichung(a, true)), maTankbeleg: tuer(beleg), ...ma2Tueren(K, tuer),
   };
 }
 

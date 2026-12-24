@@ -33,6 +33,14 @@ export function abteilungIm(kopf) {
   return l.length === 1 ? l[0] : null;
 }
 export const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
+const MONATE = ["jan(?:uar)?", "feb(?:ruar)?", "märz|maerz", "apr(?:il)?", "mai", "juni", "juli", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dez(?:ember)?"];
+const MIT_MONAT = new RegExp(`\\b(\\d{1,2})\\.\\s*(${MONATE.join("|")})(?![\\p{L}])\\.?(?:\\s+(20\\d{2}))?`, "giu");
+/** « vom 11. bis 15. Januar » → « vom 11.01. bis 15.01. » : les lecteurs ne connaissent que des chiffres. Le texte après « : » reste tel qu'il est dit. */
+export function datumZahlen(satz) {
+  const s = txt(satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : "";
+  const zahl = kopf.replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
+  return zahl.replace(/(^|[^\d.])(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|und|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${t.padStart(2, "0")}.${m.padStart(2, "0")}.${j || ""}${r}`) + rest;
+}
 /** Un jour dit, en ISO, jamais passé ; sinon `null`. */
 export function tagLesen(wort, jetzt = new Date()) {
   const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);

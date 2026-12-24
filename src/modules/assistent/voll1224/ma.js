@@ -10,7 +10,7 @@
 import { weekEinsaetze } from "../../../lib/woche.js"; import { netMinutes } from "../../../lib/lohn.js";
 import { dayDate, isoDay, anzeigeTag, berlinTag, monthKey } from "../../../lib/dates.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
-import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js";
+import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
 const NUR_LESEN = "Du siehst hier die App einer anderen Person. Josan schreibt in dieser Ansicht nichts.";
@@ -114,11 +114,12 @@ const V = "^(?:bitte\\s+|kannst\\s+du\\s+|josan,?\\s+)*";
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
   { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\s+(?:heute\\s+|morgen\\s+|leider\\s+)*krank\\b|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
+  ...MA2_GESTEN,
   { id: "ma_urlaub", titel: "Urlaub beantragen", auftrag: "urlaub-beantragen", re: new RegExp(`${V}(?:beantrag\\S*\\b.*\\burlaub\\b|(?:ich\\s+(?:möchte|will|brauche|hätte)\\b.*\\burlaub\\b)|urlaub\\b.*\\bbeantragen\\b)`, "iu"), lesen: antragLesen("urlaub") },
   { id: "ma_material", titel: "Material nicht erhalten", auftrag: "material-fehlt", re: new RegExp(`${V}meld\\S*\\b.*\\b(?:nicht\\s+(?:erhalten|bekommen|da|gekommen)|fehlt|fehlendes\\s+material)\\b`, "iu"), passt: (s) => !/\babweichung\b/iu.test(s), lesen: materialLesen },
   { id: "ma_abweichung", titel: "Abweichung melden", auftrag: "abweichung-melden", re: new RegExp(`${V}meld\\S*\\b.*\\babweichung\\b`, "iu"), lesen: abweichungLesen },
   { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: new RegExp(`${V}(?:meld|trag|erfass|schreib)\\S*\\b.*\\b(?:ist-?\\s?zeit(?:en)?|arbeitszeit(?:en)?|stunden|zeiten)\\b`, "iu"), lesen: istLesen },
-  { id: "ma_beleg", titel: "Tankbeleg senden", auftrag: "tankbeleg-hochladen", re: new RegExp(`${V}(?:lad|schick|send|reich)\\S*\\b.*\\b(?:tank)?(?:beleg|quittung)\\b`, "iu"), lesen: belegLesen },
+  { id: "ma_beleg", titel: "Tankbeleg senden", auftrag: "tankbeleg-hochladen", re: new RegExp(`${V}(?:(?:lad|schick|send|reich)\\S*\\b.*\\b(?:tank)?(?:beleg|quittung)\\b|ich\\s+(?:will|möchte|muss)\\b.*\\btank(?:beleg|quittung)\\b.*(?:laden|schicken|senden|reichen|abgeben))`, "iu"), lesen: belegLesen },
   { id: "ma_ja", titel: "Schicht bestätigen", auftrag: "schicht-bestaetigen", re: new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu"), lesen: jaLesen },
 ]);
 export const maGeste = (satz) => MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null;
@@ -138,6 +139,7 @@ export function vorleseSatz(M, jetzt = new Date()) {
 }
 
 export const MA_LESEN = Object.freeze({
+  ...MA2_LESEN,
   /** tag de semaine → Map(id de Schicht → { st }) ; `null` : une lecture est tombée. */
   maBestaetigung: async (wochen) => {
     const [{ bestaetigungRepository }, { wochenStatus }, { antwortenUngelesen }] = await Promise.all([import("../../bestaetigung/repository.js"), import("../../bestaetigung/logic.js"), import("../../../lib/antwortenUngelesen.js")]);

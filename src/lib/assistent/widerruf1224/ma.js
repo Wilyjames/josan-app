@@ -4,5 +4,7 @@ export const MA_WIDERRUF = Object.freeze({
   maIstZeit: { porte: "maIstZeitZurueck", text: "Deine Ist-Zeit wieder auf den alten Stand setzen" },
   maAntragSenden: { porte: "maAntragZurueck", text: "Den Antrag zurückziehen, solange niemand entschieden hat" },
   maMaterialFehlt: { porte: "maMaterialFehltZurueck", text: "Die Meldung zum Material zurückziehen" },
+  maTausch: { porte: "maTauschZurueck", text: "Die Tauschanfrage zurückziehen, solange niemand entschieden hat" },
+  maAnliegen: { porte: "maAntragZurueck", text: "Dein Anliegen zurückziehen, solange niemand entschieden hat" },
   maAbweichung: { porte: "maAbweichungZurueck", text: "Zur Meldung nachtragen, dass sie zurückgenommen ist" },
 });
