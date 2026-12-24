@@ -11,7 +11,7 @@ let fabrik = () => new Worker(new URL("./folgen.worker.js", import.meta.url), { 
 export function _workerFabrik(f) { const alt = fabrik; fabrik = f; return () => { fabrik = alt; }; }
 
 /** Le calcul dans un Worker → ERGEBNIS, ou null (pas de Worker, entrée qui ne se copie pas, panne, délai) : l'appelant calcule dans la page. */
-export async function imHintergrund(EIN, ereignisse, { maxMs = WORKER_MAX_MS } = {}) {
+export async function imHintergrund(EIN, ereignisse, { maxMs = WORKER_MAX_MS, opt = null } = {}) {
   let w = null, uhr = null;
   try {
     if (!fabrik || typeof Worker === "undefined") return null;
@@ -20,7 +20,7 @@ export async function imHintergrund(EIN, ereignisse, { maxMs = WORKER_MAX_MS } =
       try {
         w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert ? null : d.wert); }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null);
         uhr = setTimeout(() => ja(null), maxMs);
-        w.postMessage({ nr: 1, EIN, ereignisse, karte: { ...SK.readFromKarte() }, werkzeuge: Object.keys(WT.v2Werkzeuge()) });
+        w.postMessage({ nr: 1, EIN, ereignisse, ...(opt ? { opt } : {}), karte: { ...SK.readFromKarte() }, werkzeuge: Object.keys(WT.v2Werkzeuge()) });
       } catch { ja(null); }
     });
   } catch { return null; } finally { clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } }
@@ -55,6 +55,11 @@ export function mitSchichtId(ereignisse, stand) {
 export function vorherSetzen(stand, ereignisse) {
   let st = stand;
   const ev = ereignisse.map((e) => {
+    if (e && e.zeilen) {   // une personne retirée : l'équipe d'avant revient dans son Kasten, pour ce calcul seulement
+      const { zeilen: z, ...ohne } = e;
+      if (Array.isArray(st && st.weeks)) st = { ...st, weeks: st.weeks.map((w) => (w && txt(w.tag) === z.woche && Array.isArray(w.blocks) && w.blocks[z.block] ? { ...w, blocks: w.blocks.map((b, i) => (i === z.block ? { ...b, pers: z.pers } : b)) } : w)) };
+      return ohne;
+    }
     if (!e || e.vorher == null) return e;
     const { vorher, ...ohne } = e, c = e.schicht;
     if (c && Array.isArray(st && st.weeks)) st = { ...st, weeks: st.weeks.map((w) => (w && Array.isArray(w.blocks) && w.blocks[c.block] && Array.isArray(w.blocks[c.block].days) && mitSchichtId([{ schicht: c }], { weeks: [w] })[0].schichtId
@@ -140,6 +145,52 @@ export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon =
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, [{ datum: ausgabe && ausgabe.datum }], { laden: fernLaden, heute: new Date(jetzt) });
   if (!weit) return null;
   return MA.ausgabeSicht({ material: weit.material || null, weeks: weit.weeks, werkzeuge: werkzeugeVon ? werkzeugeVon() : WT.v2Werkzeuge(), ausgabe });
+}
+/** Un geste qui n'est pas un événement du moteur (un jour copié, un Tausch) : la semaine d'avant et celle d'après passent par le même moteur, sans événement.
+ *  Si l'après ouvre des heures, le moteur cherche ensuite la meilleure solution pour CES Schichten-là seulement (`umfang`), sans déplacer personne d'autre. */
+async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, jetzt) {   // `ohne` : des absences pour la recherche seule (qui veut rendre sa Schicht ne la reprend pas)
+  const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
+  const mit = async (w1, opt = null, ev = []) => {
+    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt });
+    const r = await imHintergrund(EIN, ev, { opt }); if (r) return r;
+    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt || {});
+  };
+  const vor = await mit(alt), nach = await mit(neu), ids = offeneIds(vor, nach);
+  return { vor, nach, r: ids.length ? await mit(neu, { umfang: ids }, ohne) : null, stand: { ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? neu : w)) }, titelVon: MO.optionsTitel };
+}
+/** L'état que l'app a lu, avec ses véhicules, lits et trajets. Pas lu : null. */
+async function standLesen(standVon) {
+  const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
+  if (!standVon) { await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }); try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : AS.appStand();
+  return roh && Array.isArray(roh.weeks) ? roh : null;
+}
+/** « Jour copié » : ce que la copie laisse ouvert, et ce qui le comblerait (sicht.js#kopieSicht).
+ *  @param k { woche, alt, neu, zellen } : la semaine avant et après le geste, les cases copiées
+ *  @returns {{ sicht, r, stand, titelVon }} | null */
+export async function kopieRechnen(k, { standVon = null, jetzt = Date.now(), geld = false } = {}) {
+  const SI = await import("./sicht.js"), roh = await standLesen(standVon);
+  if (!roh || !roh.weeks.some((w) => w && txt(w.tag) === k.woche)) return null;
+  const ids = k.zellen.map((z) => `${k.woche}|${z.block}|${z.tag}`), e = await nachherRechnen(roh, k, (vor, nach) => SI.nachherOffen(vor, nach, ids).map((x) => x.schichtId), jetzt);
+  const sicht = SI.kopieSicht(e.vor, e.nach, ids, { r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon } : null;
+}
+/** « Schichttausch genehmigen » : l'échange est posé sur une COPIE de la semaine par la règle de l'app (antraege/logic.js#tauschImPlan, celle de « im Plan eintragen »),
+ *  puis le moteur juge avant et après. L'app refuserait l'échange : son motif, dans ses mots. Rien n'est écrit.
+ *  @returns {{ sicht, r, stand, titelVon }} | null */
+export async function tauschRechnen(antrag, { standVon = null, fernLaden = null, jetzt = Date.now(), geld = false } = {}) {
+  const [SI, LG] = await Promise.all([import("./sicht.js"), import("../antraege/logic.js")]), a = antrag || {}, ref = a.schichtRef || {}, roh0 = await standLesen(standVon);
+  if (!roh0) return null;
+  const roh = standVon && !fernLaden ? roh0 : await mitFernenWochen(roh0, [{ datum: ref.datum }], { laden: fernLaden, heute: new Date(jetzt) });
+  const alt = roh && roh.weeks.find((w) => w && txt(w.tag) === txt(ref.weekTag)), ma = ((roh && roh.sd && roh.sd.mitarbeiter) || []).find((m) => m && txt(m.id) === txt(a.zielMitarbeiterId));
+  if (!alt || !ma || !txt(ma.name)) return null;
+  const neu = structuredClone(alt), v = LG.tauschImPlan(neu, ref, ma.name, { maId: ma.id, vonName: a.name, vonMaId: a.mitarbeiterId });
+  if (!v || !v.ok) return { sicht: SI.tauschNein(v, LG.TAUSCH_REFUS_TEXT), r: null, stand: roh, titelVon: null };
+  const ohne = mitPersonId(mitSchichtId([{ art: "ausfall", personId: txt(a.mitarbeiterId) || `name:${txt(a.name)}`, zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }], roh), roh).filter((x) => x.von);
+  const e = await nachherRechnen(roh, { woche: txt(alt.tag), alt, neu, ohne }, (vor, nach) => SI.nachherOffen(vor, nach).map((x) => x.schichtId), jetzt);
+  const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon } : null;
 }
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {

@@ -1,0 +1,90 @@
+// JOSAN · DER ZWILLING, BEI WILY ERFRAGT (JUMEAU-2, 24.12.2026 ; ordre du Chef : Wily auf jeder Seite des Zwillings). PUR.
+// zw-f1 was auf mein Ja wartet · zw-f2 was der Zwilling heute getan hat · zw-f3 was er von selbst tut · zw-f4 was hängt · zw-f5 bei wem der nächste Schritt liegt · zw-f6 was ich bei EINER Sache tun soll.
+// Die Zahlen sind die der Seiten « Mein digitaler Zwilling » und « Abläufe » (fragen-quellen/zwilling.js). Nicht gelesen : gesagt, nie eine Null. Der Lohn nennt keinen Namen und keinen Betrag.
+import { satz, zahlWort, txt, liste, nichtGelesen } from "../werkzeug.js";
+
+const MEIN = { view: "mein_zwilling" }, LEITUNG = { view: "tagesberichte_team" };
+const summe = (l) => l.reduce((n, g) => n + (Number(g.anzahl) || 0), 0);
+const meine = (A, status) => liste(A.gruppen).filter((g) => g.meins && g.status === status);
+const ab = (A) => (A.mindestens ? "Mindestens " : "");
+const uhrVon = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " um") + " Uhr" : ""; };
+const gruppeText = (g) => `${txt(g.thema)}: ${g.anzahl}`;
+const ohneAuftraege = (x, titel) => (x.q.zwAuftraege ? null : nichtGelesen(titel, "Die Aufträge des Zwillings konnten gerade nicht gelesen werden. Das heißt nicht, dass es keine gibt.", MEIN));
+const name = (e) => [txt(e.name), txt(e.anlass)].filter(Boolean).join(", ");
+const punkt = (t) => txt(t).replace(/[.\s]+$/, "");
+/** Die Leitung öffnet den Schirm der ganzen Firma, die anderen ihre eigene Seite. */
+const tuer = (A) => (A && A.ganz ? LEITUNG : MEIN);
+const NUR_DEINE = "Du siehst hier nur die Abläufe, die bei dir liegen. Alle Abläufe der Firma sieht die Geschäftsführung.";
+const ablZeile = (ABL) => (e) => ({ text: `${name(e)}: ${e.jetzt ? `Schritt ${e.schritt} von ${e.von}, ${punkt(e.jetzt)}, ` : ""}bei ${txt(e.wer) || "niemandem"}${e.beiMir ? " (du)" : ""}${liste(e.haengt)[0] ? `. ${punkt(e.haengt[0])}` : ""}${e.tag ? `, ${e.tag}` : ""}`, ziel: ABL });
+const klein = (t) => txt(t).toLowerCase().replace(/[„“"»«‚‘']/g, "").replace(/[\s,.:;?!()]+/g, " ").trim();
+/** Die Sache aus dem Satz : der längste Titel der Liste, der im Satz steht ; steht der Ort auch darin, geht sie vor. */
+export function sacheAus(satzText, l) {
+  const t = ` ${klein(satzText)} `, wert = (e) => { const was = [e.was, e.kurz].map(klein).filter((w) => w.length > 3 && t.includes(` ${w} `)).sort((a, b) => b.length - a.length)[0]; return was ? was.length + (klein(e.wo) && t.includes(klein(e.wo)) ? 1000 : 0) : 0; };
+  const m = liste(l).map((e) => [e, wert(e)]).filter(([, w]) => w), best = Math.max(0, ...m.map(([, w]) => w));
+  return m.filter(([, w]) => w === best).map(([e]) => e);
+}
+
+export const ZWILLING = {
+  "zw-f1": {
+    titel: "Was auf dein Ja wartet", quelle: "Aufträge des Zwillings und Auftragsbuch von Wily", ansicht: "assistent", braucht: ["zwAuftraege"], gern: ["smartAuftraege"],
+    leser(x) {
+      const nein = ohneAuftraege(x, "Was auf dein Ja wartet"); if (nein) return nein;
+      const A = x.q.zwAuftraege, g = meine(A, "wartet_ja"), n = summe(g), v = summe(meine(A, "vorschlag")), buch = x.q.smartAuftraege && x.q.smartAuftraege.liste, eigene = liste(buch).filter((a) => a.stand === "offen");
+      const zeilen = [...g.map((y) => ({ text: gruppeText(y), ziel: MEIN })), ...eigene.map((a) => ({ text: `Dein Auftrag an Wily: ${txt(a.titel)}` }))];
+      const grenze = [v ? `Dazu ${v === 1 ? "kommt 1 Vorschlag" : `kommen ${v} Vorschläge`} des Zwillings, die du ansehen kannst.` : "", Array.isArray(buch) ? "" : "Deine eigenen Aufträge an Wily sind gerade nicht gelesen.", n ? "Dein Ja gibst du auf „Mein digitaler Zwilling“ unter „Vorschläge“." : ""].filter(Boolean).join(" ");
+      const kopf = n + eigene.length ? `${ab(A)}${zahlWort(n + eigene.length, "Sache wartet", "Sachen warten")} auf dein Ja.` : "Auf dein Ja wartet gerade nichts.";
+      return satz(kopf, zeilen, { ziel: MEIN, max: 8, ...(grenze ? { grenze } : {}) });
+    },
+  },
+  "zw-f2": {
+    titel: "Was der Zwilling heute getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwAuftraege"],
+    leser(x) {
+      const nein = ohneAuftraege(x, "Was der Zwilling heute getan hat"); if (nein) return nein;
+      const G = x.q.zwAuftraege.getan; if (!G) return nichtGelesen("Was der Zwilling heute getan hat", "Was heute erledigt wurde, konnte gerade nicht gelesen werden.", MEIN);
+      const z = liste(G.zeilen), a = liste(G.andere).length + (Number(G.mehr) || 0), dazu = a ? `Dazu ${a === 1 ? "kommt 1 Schritt" : `kommen ${a} Schritte`} für andere im Büro.` : "";
+      return satz(z.length ? `Heute hat der Zwilling ${zahlWort(z.length, "Schritt", "Schritte")} für dich getan.` : a ? "Für dich hat der Zwilling heute noch nichts getan." : "Heute hat der Zwilling noch nichts getan.", z.map((y) => ({ text: `${y.um} Uhr: ${txt(y.was)}${y.rueck ? " (lässt sich rückgängig machen)" : ""}`, ziel: MEIN })), { ziel: MEIN, max: 8, ...(dazu ? { grenze: dazu } : {}) });
+    },
+  },
+  "zw-f3": {
+    titel: "Was der Zwilling von selbst tut", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwAuftraege"],
+    leser(x) {
+      const nein = ohneAuftraege(x, "Was der Zwilling von selbst tut"); if (nein) return nein;
+      const A = x.q.zwAuftraege, g = [...meine(A, "einspruch_frist"), ...meine(A, "faellig")], n = summe(g), ja = summe(meine(A, "wartet_ja")), G = A.getan, z = G ? liste(G.zeilen).length : null;
+      const grenze = [ja ? `${zahlWort(ja, "Sache wartet", "Sachen warten")} auf dein Ja: Das tut er nicht von selbst.` : "", z ? `Heute hat er schon ${zahlWort(z, "Schritt", "Schritte")} für dich getan.` : ""].filter(Boolean).join(" ");
+      return satz(n ? `${ab(A)}${zahlWort(n, "Schritt läuft", "Schritte laufen")} von selbst, wenn du nichts sagst.` : "Gerade tut der Zwilling für dich nichts von selbst.", g.map((y) => ({ text: `${gruppeText(y)}${uhrVon(y.bis) ? `, frühestens am ${uhrVon(y.bis)}` : ""}`, ziel: MEIN })), { ziel: MEIN, max: 8, ...(grenze ? { grenze } : {}) });
+    },
+  },
+  "zw-f4": {
+    titel: "Abläufe, die hängen", quelle: "Laufende Abläufe", ansicht: "assistent", braucht: ["zwAblaeufe"],
+    leser(x) {
+      const A = x.q.zwAblaeufe; if (!A) return nichtGelesen("Abläufe", "Die laufenden Abläufe konnten gerade nicht gelesen werden.", MEIN);
+      const ABL = tuer(A); if (!A.zahl) return satz(A.ganz ? "Gerade läuft kein Ablauf." : "Bei dir liegt gerade kein Ablauf.", [], { ziel: ABL, ...(A.ganz ? {} : { grenze: NUR_DEINE }) });
+      const l = liste(A.eintraege).filter((e) => e.zustand !== "gruen");
+      const eins = A.zahl === 1, kopf = !A.haengt ? (eins ? "Der eine Ablauf läuft gut." : `Alle ${A.zahl} Abläufe laufen gut.`) : A.ganz ? `${A.haengt} von ${zahlWort(A.zahl, "Ablauf", "Abläufen")} ${A.haengt === 1 ? "hängt" : "hängen"}.` : `${zahlWort(A.haengt, "Ablauf hängt", "Abläufe hängen")} bei dir.`;
+      return satz(kopf, l.map(ablZeile(ABL)), { ziel: ABL, max: 6, ...(!A.ganz ? { grenze: NUR_DEINE } : A.beiMir ? { grenze: `${zahlWort(A.beiMir, "Ablauf liegt", "Abläufe liegen")} bei dir.` } : {}) });
+    },
+  },
+  "zw-f5": {
+    titel: "Bei wem der nächste Schritt liegt", quelle: "Laufende Abläufe", ansicht: "assistent", braucht: ["zwAblaeufe"],
+    leser(x) {
+      const A = x.q.zwAblaeufe; if (!A) return nichtGelesen("Abläufe", "Die laufenden Abläufe konnten gerade nicht gelesen werden.", MEIN);
+      const ABL = tuer(A); if (!A.zahl) return satz(A.ganz ? "Gerade läuft kein Ablauf." : "Bei dir liegt gerade kein Ablauf.", [], { ziel: ABL, ...(A.ganz ? {} : { grenze: NUR_DEINE }) });
+      const mir = liste(A.eintraege).filter((e) => e.beiMir);
+      if (!A.ganz) return satz(`Bei dir liegt der nächste Schritt in ${zahlWort(A.beiMir, "Ablauf", "Abläufen")}.`, mir.map(ablZeile(ABL)), { ziel: ABL, max: 6, grenze: NUR_DEINE });
+      const je = new Map(); for (const e of liste(A.eintraege)) { const w = txt(e.wer) || "Niemand zugeteilt"; je.set(w, (je.get(w) || 0) + 1); }
+      const wer = [...je].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de")).map(([w, n]) => ({ text: `${w}: ${zahlWort(n, "Ablauf", "Abläufe")}`, ziel: ABL }));
+      return satz(A.beiMir ? `Bei dir liegt der nächste Schritt in ${zahlWort(A.beiMir, "Ablauf", "Abläufen")} von ${A.zahl}.` : `Bei dir liegt kein Schritt. ${A.zahl === 1 ? "1 Ablauf läuft" : `${A.zahl} Abläufe laufen`} bei anderen.`, [...mir.slice(0, 4).map(ablZeile(ABL)), ...wer], { ziel: ABL, max: 10 });
+    },
+  },
+  "zw-f6": {
+    titel: "Was bei dieser Sache zu tun ist", quelle: "Liste von „Mein digitaler Zwilling“", ansicht: "assistent", braucht: ["zwListe"], nenntSelbst: true,
+    leser(x) {
+      const l = x.q.zwListe; if (!Array.isArray(l)) return nichtGelesen("Diese Sache", "Die Liste deines Zwillings konnte gerade nicht gelesen werden.", MEIN);
+      const da = sacheAus(txt(x.f.roh) || txt(x.f.text), l), e = da[0];
+      if (!e) return satz("Diese Sache steht gerade nicht mehr in deiner Liste.", [], { ziel: MEIN, grenze: "Vielleicht ist sie schon erledigt. Was offen ist, zeigt „Mein digitaler Zwilling“." });
+      const mal = da.length > 1 ? `Das steht ${da.length} Mal in deiner Liste. Zuerst: ` : "", titel = `${punkt(e.was)}${e.wo && !e.was.includes(e.wo) ? `, ${e.wo}` : ""}`;
+      return satz(`${mal}${titel}.`, [e.geste ? { text: `Zu tun: ${punkt(e.geste)}`, ...(e.ziel ? { ziel: e.ziel } : {}) } : null, e.wann ? { text: `Wann: ${punkt(e.wann)}` } : null, e.folge ? { text: `Sonst: ${punkt(e.folge)}` } : null, e.warumDu ? { text: `Warum du: ${punkt(e.warumDu)}` } : null,
+        ...da.slice(1, 5).map((y) => ({ text: `Auch: ${punkt(y.was)}${y.wo ? `, ${y.wo}` : ""}${y.wann ? `, ${punkt(y.wann)}` : ""}`, ...(y.ziel ? { ziel: y.ziel } : {}) }))].filter(Boolean), { ziel: e.ziel || MEIN, max: 9, ...(e.meins ? {} : { grenze: "Das liegt nicht bei dir, du siehst es nur mit." }) });
+    },
+  },
+};

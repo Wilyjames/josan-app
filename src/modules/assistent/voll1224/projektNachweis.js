@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — NACHWEIS-PAKET, SCAN ZUORDNEN, DOKUMENTATION EINES MONATS. Les fonctions sont celles des écrans : Datencenter (paquet), Postfach der Leistungsnachweise (Scan), Dokumentation.
 import { txt, nein, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTag, isoDay } from "../../../lib/dates.js";
 import { kurz, enthaelt, planWochen, PLAN_FEHLT, zeitDit, eineBaustelle, bundVon, zeitZeile, monatDit, monatWort, monatEnde } from "./projektHilfe.js";
 
 export const NACHWEIS_TUER = Object.freeze({ PAKET: "nachweisPaketGeben", SCAN: "scanZuordnen", DOKU: "monatDokumentieren" });
@@ -19,6 +19,8 @@ async function paketLesen(o) {
 
 // ---- 2. un scan reçu, pas encore rangé ----------------------------------------------------------------------------
 const scanName = (d) => txt(d.rueckgabe && d.rueckgabe.name) || txt(d.lnNummer) || "Scan ohne Namen"; const scanVon = (d) => txt((d.eingang && d.eingang.am) || (d.rueckgabe && d.rueckgabe.am) || d.erstelltAm).slice(0, 10);
+const NUMMER = /(?:^|[\s,])(?:nummer|nr\.?)\s*(\d{1,2})\b/iu;   // la même Baustelle deux fois dans une semaine : le numéro de la liste montrée
+const einsatzZeile = (k) => { const v = k.von ? anzeigeTag(isoDay(k.von)) : "", b = k.bis ? anzeigeTag(isoDay(k.bis)) : ""; return [txt(k.title), v && b && v !== b ? `${v} bis ${b}` : v, (k.anrs || []).length ? `A-Nummer ${k.anrs.join(", ")}` : "", txt(k.addr)].filter(Boolean).join(", "); };
 const scanZeile = (d) => [scanName(d), scanVon(d) ? `vom ${anzeigeTag(scanVon(d))}` : ""].filter(Boolean).join(", ");
 async function scanLesen(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const alle = await o.lesen.pjDokumente(); if (!alle) return { halt: "Die Scans sind nicht gelesen. Es wird nichts zugeordnet." };
@@ -27,8 +29,12 @@ async function scanLesen(o) {
   const bsp = `Zum Beispiel: Ordne den Scan ${scanName(offen[0])} der Baustelle Hanau zu, KW 52`; const genannt = offen.filter((d) => [scanName(d), scanName(d).replace(/\.[a-z\d]{2,4}$/iu, "")].some((n) => enthaelt(o.satz, n))); const wahl = genannt.length ? genannt : offen.length === 1 && !/\.(?:pdf|jpe?g|png|heic|tiff?)\b/iu.test(o.satz) ? offen : [];
   if (wahl.length !== 1) return { halt: `${wahl.length > 1 ? "Mehrere Scans heißen so. Diesen ordnest du bei den Leistungsnachweisen zu." : `Welcher Scan? ${bsp}`}`, zeilen: [["Noch ohne Baustelle", kurz((wahl.length ? wahl : offen).map(scanZeile))]] };
   const d = wahl[0]; const ohneName = [scanName(d), scanName(d).replace(/\.[a-z\d]{2,4}$/iu, "")].reduce((s, n) => s.split(n).join(" "), o.satz); const zeilen = [["Scan", scanZeile(d)]]; const b = await eineBaustelle(ohneName, weeks, bsp); if (b.halt) return { halt: b.halt, zeilen: [...zeilen, ...b.zeilen] };
-  const gesagt = zeitDit(ohneName, o.jetzt); if (gesagt && gesagt.falsch) return { halt: `${ZEIT_FALSCH} ${bsp}`, zeilen }; const zeit = gesagt || (d.zeitraum ? { ab: txt(d.zeitraum.von).slice(0, 10), bis: txt(d.zeitraum.bis).slice(0, 10) } : null); const { ab, bis, kaesten, bund } = await bundVon(weeks, b.gruppe, zeit); const ziel = [...zeilen, ["Baustelle", b.name], ...(b.kunde ? [["Kunde", b.kunde]] : [])];
-  if (!kaesten.length) return { halt: "In diesem Zeitraum steht diese Baustelle nicht im Plan.", zeilen: [...ziel, zeitZeile(ab, bis)] }; if (kaesten.length > 1) return { halt: `Diese Baustelle läuft in mehreren Wochen. Nenn bitte die Woche. ${bsp}`, zeilen: [...ziel, zeitZeile(ab, bis)] };
+  const gesagt = zeitDit(ohneName, o.jetzt); if (gesagt && gesagt.falsch) return { halt: `${ZEIT_FALSCH} ${bsp}`, zeilen }; const zeit = gesagt || (d.zeitraum ? { ab: txt(d.zeitraum.von).slice(0, 10), bis: txt(d.zeitraum.bis).slice(0, 10) } : null); const { ab: ab0, bis: bis0, kaesten: imBund, bund } = await bundVon(weeks, b.gruppe, zeit);
+  const genannteK = imBund.filter((k) => enthaelt(ohneName, k.title) || (k.anrs || []).some((n) => txt(n) && enthaelt(ohneName, txt(n)))), alleK = genannteK.length ? genannteK : imBund;   // l'Akte réunit parfois deux Baustellen (même Projekt-Nr) : celle que la phrase nomme passe devant
+  const nr = NUMMER.exec(o.satz), eineWoche = new Set(alleK.map((k) => k.weekTag)).size === 1; const kaesten = nr && eineWoche && alleK[Number(nr[1]) - 1] ? [alleK[Number(nr[1]) - 1]] : alleK; const nurEr = !zeit && kaesten.length === 1 && imBund.length > 1 && kaesten[0].von && kaesten[0].bis ? kaesten[0] : null, ab = nurEr ? isoDay(nurEr.von) : ab0, bis = nurEr ? isoDay(nurEr.bis) : bis0; const ziel = [...zeilen, ["Baustelle", b.name], ...(b.kunde ? [["Kunde", b.kunde]] : [])];
+  if (!kaesten.length) return { halt: "In diesem Zeitraum steht diese Baustelle nicht im Plan.", zeilen: [...ziel, zeitZeile(ab, bis)] }; if (kaesten.length > 1 && eineWoche) return { halt: "In dieser Woche steht die Baustelle mehrmals im Plan. Welche Nummer? Zum Beispiel: Nummer 1", zeilen: [...ziel, ...kaesten.map((k, i) => [`Nummer ${i + 1}`, einsatzZeile(k)])] };
+  if (kaesten.length > 1) return { halt: "Diese Baustelle läuft in mehreren Wochen. Welche Woche? Zum Beispiel: KW 52", zeilen: [...ziel, zeitZeile(ab, bis)] };
+  if (alleK.length > 1) ziel.push(["Einsatz", einsatzZeile(kaesten[0])]);
   const arbeit = bund.zeitraum && !gesagt && !d.zeitraum ? { von: ab, bis } : null; const zeitraum = gesagt ? { von: gesagt.ab, bis: gesagt.bis } : arbeit; const war = { baustelle: d.baustelle || null, kunde: d.kunde || null, zeitraum: !!d.zeitraum }; const zurueck = war.baustelle !== kaesten[0].key;
   return { zeilen: [...ziel, zeitZeile(ab, bis)], offen: ["Der Scan wird nur zugeordnet. Geprüft und angenommen ist er damit nicht.", zurueck ? `Nimmst du es zurück, ist die Zuordnung wieder weg.${zeitraum ? " Der Zeitraum bleibt eingetragen." : ""}` : "Zurücknehmen geht hier nicht: ein eingetragener Zeitraum lässt sich nur ändern, nicht leeren."],
     schritt: { porte: NACHWEIS_TUER.SCAN, args: { id: d.id, baustelle: kaesten[0].key, zeitraum, kunde: b.kunde || null, revision: d.geaendertAm || d.erstelltAm || null, war, zurueck }, text: `Den Scan der Baustelle ${b.name} zuordnen` } };

@@ -7,6 +7,7 @@
 import { leitungRepository, steuerungRepository } from "../../../../tagesbericht/netzVorschlaege.js";
 import { reglerPorten } from "../../../../zwillingRegler/etape7/stand.js";
 import { AUFTRAG_PORTEN } from "../../../../../lib/vernetzung/ausfuehren.js";
+import { auftraegeGanz } from "../../../../../lib/vernetzung/auftraegeGanz.js";
 import { ausfuehrerAn } from "../../../../../lib/vernetzung/leser.js";
 import { zustandStand, zustandAn, zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
 import { zustandLesen } from "../../../../zwillingZustand/laden.js";
@@ -37,7 +38,7 @@ export const MOTOR_LESER = Object.freeze({
   leitung: () => leitungRepository.lesen(),
   netzVerlauf: () => steuerungRepository.verlauf(28),
   autonomie: () => reglerPorten().autonomieLesen(),
-  auftraege: () => (ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null),
+  auftraege: () => (ausfuehrerAn() ? auftraegeGanz(AUFTRAG_PORTEN.lesen) : null),
   stand: async () => (zustandAn() ? zustandStand() || zustandLesen() : null),
   unfaelle: async () => (verlaufGanzAus() ? null : unfaelleAus(await verlaufListeGezielt({ aktionen: [UNFALL_AKTION] }), { sicher: verlaufModus() === "tables" })),   // Verlauf éteint : pas lu, jamais « ruhig »
   karte: () => readFromKarte(),

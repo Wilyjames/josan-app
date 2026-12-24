@@ -133,6 +133,15 @@ it("Scan : on choisit parmi les reçus sans Baustelle ; rangé après le oui ; l
   const c = await karte("Ordne den Scan blatt-zwei der Baustelle Kassel zu"); gut(c); const l2 = await ja(c); lief(l2); const id2 = l2.bericht[0].ergebnis.id; await new Promise((r) => { setTimeout(r, 5); }); await dokumentAblage.zuordnen(id2, { baustelle: "KWx|0", von: "Eva Probe" }); expect((await zurueck(l2)).ok).toBe(false); expect((await dokumentAblage.liste()).find((d) => d.id === id2).baustelle).toBe("KWx|0");
 });
 
+it("Scan : la même Baustelle deux fois dans la semaine : Wily les montre, le numéro choisit", async () => {
+  const w = WELT.data.weeks[0], ZWEIMAL = { ...WELT, data: { ...WELT.data, weeks: [{ ...w, blocks: [...w.blocks, block("Hanau", "Muster Bau GmbH", "A-1", MA[1])] }] } }; await dokumentAblage.papierLnAnlegen({ datei: { name: "blatt-drei.pdf", type: "application/pdf", data: `data:application/pdf;base64,${btoa("drei")}` }, von: "Eva Probe" });
+  const s = "Ordne den Scan blatt-drei.pdf der Baustelle Hanau zu", a = await karte(s, { welt: ZWEIMAL }); expect(grund(a)).toContain("Welche Nummer?"); expect(Object.keys(zeilenVon(a))).toEqual(expect.arrayContaining(["Nummer 1", "Nummer 2"]));
+  const b = await karte(`${s}, Nummer 2`, { welt: ZWEIMAL }); gut(b); expect(b.auftrag.schritte[0].args.baustelle).toBe("KWx|2"); expect(zeilenVon(b).Einsatz).toContain("A-1");
+  expect(grund(await karte(`${s}, Nummer 7`, { welt: ZWEIMAL }))).toContain("Welche Nummer?");
+  const nah = block("Fulda", "Muster Bau GmbH", "A-1", MA[1]), NAH = { ...WELT, data: { ...WELT.data, weeks: [{ ...w, blocks: [nah, ...w.blocks] }] } };   // la même A-Nummer sous deux noms : une seule Akte, mais la phrase nomme Hanau
+  const c = await karte(s, { welt: NAH }); gut(c); expect(c.auftrag.schritte[0].args.baustelle).toBe("KWx|1");
+});
+
 it("Dokumentation : Abteilung et mois, une pièce numérotée ; deux fois la même : une seule ; pas de retour, et c'est dit avant", async () => {
   const b = await karte("Erstell die Dokumentation Fuhrpark für November 2026"); gut(b); expect(b.entwurf.zeilen).toEqual([["Abteilung", "Fuhrpark"], ["Monat", "November 2026"]]); expect(wort(b)).toContain("Zurücknehmen geht danach nicht"); expect(MEM["state:dokumentationen"]).toBeUndefined();
   const lauf = await ja(b); lief(lauf); expect(lauf.bericht[0].ergebnis.nummer).toMatch(/^DOK-/u); expect(lauf.bericht[0].ergebnis.hinweis).toContain("Fassung 1"); const zwei = await ja(b); lief(zwei); expect(zwei.bericht[0].ergebnis.hinweis).toContain("keine zweite"); expect((await zurueck(lauf)).bericht[0].stand).toBe("nicht_versucht");
@@ -177,4 +186,15 @@ it("Variante A : les candidats d'une autre Baustelle, sinon elle se refuse ; et 
   MEM["state:projekte"] = [P()]; const satz = (w) => `Speichere die ${w} für Hanau: 5 SA vom ${de(T(40))} bis ${de(T(41))}, 22:00-06:00, weil der Kunde angefragt hat`; for (const w of ["Variante A", "Variante B", "Variante C"]) { const b = await karte(satz(w)); gut(b); lief(await ja(b)); } expect((await projekte())[0].varianten.map((v) => v.option)).toEqual(["A", "B", "C"]); expect((await projekte())[0].varianten[0].schnappschuss.option_A.length).toBeGreaterThan(0);
   const MEINE = { scanzu: ["ln-a2", "dok-a1"], nachweispaket: ["ln-a6", "qm-a4"], dokumonat: ["dok-a2"], auditprobe: ["qm-a3"], lektion: ["qm-a5"], meldungag: ["qm-a6"], monatsbericht: ["wi-a4"], variante: ["wi-a5"], projektneu: ["pro-a2"], projektab: ["pro-a3"], kundentermin: ["pro-a4"], nachtrag: ["pro-a5"], lnbereit: ["ln-a1"] };
   for (const e of SMART_KATALOG) { const b = bueroBefehl(e.satz, { welt: WELT, kontext: M }); const id = b && b.buero && b.buero.id; if (MEINE[id]) expect(MEINE[id], e.satz).toContain(e.id); }
+});
+it("Kontrollbogen (Z0, droit 4 du Chef) : la carte nomme Baustelle et Schicht ; le « Ja » ouvre « Kontrolle vorbereiten » là, rien n'est écrit ; seulement qui en a le droit", async () => {
+  const { phaseCHostSetzen } = await import("../../lib/phasec.js"); const auf = []; const zu = phaseCHostSetzen((d) => auf.push(d));
+  for (const s of ["Erstell den Kontrollbogen für Hanau", "Bereite die Kontrolle für Hanau vor", "Mach die Baustellenkontrolle für Hanau fertig"]) { const b = await karte(s); expect(b && b.buero && b.buero.id, s).toBe("kontrollbogen"); gut(b); expect(b.entwurf.zeilen).toEqual([["Baustelle", "Hanau"], ["Schicht", de(mo)]]); }
+  const b = await karte(`Erstell den Kontrollbogen für Hanau am ${de(new Date(Date.parse(`${mo}T12:00:00Z`) + 864e5).toISOString().slice(0, 10))}`); const vor = JSON.stringify(MEM); lief(await ja(b)); expect(JSON.stringify(MEM["state:dokumente"] || null)).toBe(JSON.stringify(JSON.parse(vor)["state:dokumente"] || null));
+  expect(auf).toHaveLength(1); expect(auf[0]).toMatchObject({ schirm: "kontrolle", baustelleKey: "KWx|0", tag: 1 }); zu();
+  expect(grund(await karte("Erstell den Kontrollbogen"))).toContain("Zum Beispiel"); for (const s of ["Wer macht die Baustellenkontrolle?", "Welche Kontrollen fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  const ZWEI = { ...WELT, data: { ...WELT.data, weeks: [{ ...WELT.data.weeks[0], blocks: [block("Kassel", "Muster Bau GmbH", "A-1", MA[1]), block("Hanau", "Muster Bau GmbH", "A-1", MA[0])] }] } };   // même A-Nummer, un seul dossier : la Baustelle dite, pas sa voisine
+  for (const [n, i] of [["Hanau", 1], ["Kassel", 0]]) { const z = await karte(`Erstell den Kontrollbogen für ${n}`, { welt: ZWEI }); expect(z.entwurf.zeilen[0]).toEqual(["Baustelle", n]); expect(z.auftrag.schritte[0].args.kasten).toBe(`KWx|${i}`); }
+  const wer = []; for (const d of ["master", "chefin", "projektmanager", "teamleiter", "einsatzleiter", "lnb", "qm", "lohn", "material", "verwaltung"]) if (!(await karte("Erstell den Kontrollbogen für Hanau", { kontext: { drole: d, person: { name: "Eva Probe" } } })).blockiert) wer.push(d);
+  expect(wer).toEqual(["master", "projektmanager", "einsatzleiter", "qm"]);
 });

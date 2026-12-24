@@ -21,7 +21,7 @@
 // ============================================================
 import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht, buildAbsences, isAbsent } from "../woche.js"; import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js"; import { nichtAllesGeladen, QUELLE } from "../planUngelesen.js";
-import { splitUhrzeit } from "../format.js";
+import { splitUhrzeit } from "../format.js"; import { schichtBestaetigt } from "../abwesendGedeckt1224.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren, ungelesenVon } from "../lesbarErledigt1215.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -119,13 +119,15 @@ export function dispoBestaetigung(ub, week) {
     abgelehnt += Array.isArray(z.abgelehnt) ? z.abgelehnt.length : 0;
     if (z.ueberfaellig) ueberfaellig += 1;
   }
-  const gesamt = weekEinsaetze(week).filter((e) => e && geplanteSchicht(e) && !istKeinName(e.name)).length;
+  const plan = weekEinsaetze(week).filter((e) => e && geplanteSchicht(e) && !istKeinName(e.name)), gesamt = plan.length;
   const offen = wartend + abgelehnt;
+  // JUMEAU-1 24.12. : « offen » = à relancer (une absence n'y est pas) ; « bestätigt » = la même règle que la Kette et le Wochenplan. Une place ni confirmée ni à relancer n'est pas « bestätigt ».
+  const ohneJa = plan.filter((e) => !schichtBestaetigt(e, true)).length;
   const mo = dayDate(week.monday, 0);
   const kw = mo ? isoWeek(mo) : NaN;
   return {
     wocheTag: Number.isFinite(kw) ? `KW ${kw}` : (txt(week.tag) || null), leute: ub.zeilen.length, schichten: offen, abgelehnt, ueberfaellig,
-    gesamt, bestaetigt: Math.max(0, gesamt - offen),
+    gesamt, bestaetigt: Math.max(0, gesamt - Math.max(offen, ohneJa)),
     rueckmeldungen: Array.isArray(ub.offeneRueck) ? ub.offeneRueck.length : 0,
   };
 }

@@ -6,6 +6,7 @@ export const BLATT_FUSS_1224_CSS = `/* 24.12 (CSS-TELEFON, demandé par COORD4) 
  .modal-bg>.modal>:not(.modal-h) :is(.m-actions,.btn-row,.kf-lt-akt):last-child:has(>.btn-prim){background:var(--bf);border-top:1px solid var(--linie-weich);padding-block:var(--sp-3);box-shadow:0 1.5rem 0 var(--bf)}
  .modal-bg>.modal>.modal-b>.btn-prim:is(:last-child,.dup-bogen>*){box-shadow:0 0 0 .5rem var(--bf),0 1.5rem 0 .5rem var(--bf)}
  .modal-bg>.modal>.m-actions.m-actions{background:var(--bf)}
+ .modal-bg.frage-bg>.modal.frage-box>.m-actions.m-actions{background:var(--bf);margin-top:var(--sp-3);padding-block:var(--sp-3) 0;box-shadow:0 2.5rem 0 var(--bf)}   /* A6 : eine lange Frage (Jahreswechsel) lief durch die Knöpfe hindurch */
  /* Kontrollbogen : seulement tant que rien ne suit la rangée ; un bogen déjà rangé s'affiche dessous, et elle ne doit pas le couvrir */
  .phc-voile>.phc-panel>.kvb>.kvb-akt[data-anker="kontrolle.aktionen"]:last-child{position:sticky;bottom:calc((var(--voile-luft,0px) + var(--sicher-unten))*-1);z-index:2;background:var(--flaeche);padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
 }

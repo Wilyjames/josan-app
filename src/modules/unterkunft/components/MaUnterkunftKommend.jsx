@@ -12,7 +12,7 @@
 import { useQuery } from "@tanstack/react-query"; import { telefonLink } from "../schirmRegeln.js"; import { heuteIso } from "../../../lib/dates.js";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
-import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
+import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js"; import { ohneStille } from "../stilleSicht.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
 
 const lies = () => unterkunftRepository.liste();
 
@@ -43,7 +43,7 @@ export function SchichtUnterkunftAnzeige({ unterkuenfte = [], maId = "", name = 
 
 export function SchichtUnterkunft(props) {
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: lies });
-  return <SchichtUnterkunftAnzeige unterkuenfte={q.data || []} {...props} />;
+  return <SchichtUnterkunftAnzeige unterkuenfte={ohneStille(q.data || [])} {...props} />;
 }
 
 /** La liste « kommend », PURE. Vide = rien n'est rendu (le panneau du dessus
@@ -67,7 +67,7 @@ export function MaUnterkunftKommendListe({ unterkuenfte = [], maId = "", name = 
 
 export function MaUnterkunftKommend(props) {
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: lies });
-  return <MaUnterkunftKommendListe unterkuenfte={q.data || []} {...props} />;
+  return <MaUnterkunftKommendListe unterkuenfte={ohneStille(q.data || [])} {...props} />;
 }
 
 export default MaUnterkunftKommendListe;

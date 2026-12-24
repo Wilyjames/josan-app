@@ -7,7 +7,7 @@
 // ============================================================
 import { leerSatz } from "../../../../lib/planUngelesen.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { quellenEhrlich, lvEhrlich } from "../quellenEhrlich1223.js"; import { usePlanUngelesen } from "../../../../lib/planUngelesenHook.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
+import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import FragWerEsWeiss from "../../../planenSmart/gemeinsam/FragWerEsWeiss.jsx"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { quellenEhrlich, lvEhrlich } from "../quellenEhrlich1223.js"; import { usePlanUngelesen } from "../../../../lib/planUngelesenHook.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -154,7 +154,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
         <>
           <div className="z6v-teil" data-teil="abdeckung">
             <h4>{tt("Abdeckung je KW")}</h4>
-            {ab.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p> : (
+            {ab.stand === NICHT_GEMESSEN ? <><p className="z6v-hinweis">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p><FragWerEsWeiss grund={ab.grund} /></> : (
               <>
                 <ul className="z6v-kw">
                   {ab.wochen.map((w) => (

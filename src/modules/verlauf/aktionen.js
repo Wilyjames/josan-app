@@ -567,7 +567,7 @@ export const AKTION_LABEL = {
   fahrzeug_anfrage_gestellt: "Fahrzeug angefragt",
   fahrzeug_angelegt: "Fahrzeug angelegt",
   fahrzeug_dokument_angelegt: "Fahrzeugdokument angelegt",
-  fahrzeug_dokument_geloescht: "Fahrzeugdokument gelöscht",
+  fahrzeug_dokument_geloescht: "Fahrzeugdokument gelöscht", fahrzeug_dokument_wiederhergestellt: "Fahrzeugdokument wiederhergestellt", fahrzeug_wiederhergestellt: "Fahrzeug wiederhergestellt",
   fahrzeug_ereignis_angelegt: "Fahrzeugereignis angelegt",
   fahrzeug_ereignis_geaendert: "Fahrzeugereignis geändert",
   fahrzeug_ereignis_geloescht: "Fahrzeugereignis gelöscht",
@@ -638,7 +638,7 @@ export const AKTION_LABEL = {
   kette_schritt_zurueckgezogen: "Ketten-Schritt zurückgezogen",
   kfz_kosten_erfasst: "Fahrzeugkosten erfasst",
   kfz_kosten_geaendert: "Fahrzeugkosten geändert",
-  kfz_kosten_geloescht: "Fahrzeugkosten gelöscht",
+  kfz_kosten_geloescht: "Fahrzeugkosten gelöscht", kfz_kosten_wiederhergestellt: "Fahrzeugkosten wiederhergestellt",
   klaerung_abgeschlossen: "Klärung abgeschlossen",
   klaerung_beantwortet: "Klärung beantwortet",
   klaerung_gefragt: "Klärung angefragt",
@@ -694,7 +694,7 @@ export const AKTION_LABEL = {
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
-  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
+  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", material_lohnabzug_vorgeschlagen: "Material-Lohnabzug vorgeschlagen", material_lohnabzug_bestaetigt: "Material-Lohnabzug bestätigt", material_lohnabzug_abgelehnt: "Material-Lohnabzug abgelehnt", material_lohnabzug_zurueckgezogen: "Material-Lohnabzug zurückgezogen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
   // ============================================================
   //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
   //  ALLEMAND BRUT, DANS LES SIX LANGUES.
@@ -924,7 +924,7 @@ export const AKTION_LABEL = {
   verdraengt: "Vom Schwarzen Brett verdrängt",
   versicherung_angelegt: "Versicherung angelegt",
   versicherung_geaendert: "Versicherung geändert",
-  versicherung_geloescht: "Versicherung gelöscht",
+  versicherung_geloescht: "Versicherung gelöscht", versicherung_wiederhergestellt: "Versicherung wiederhergestellt",
   vertrag_angelegt: "Vertrag angelegt",
   vertrag_beendet: "Vertrag beendet",
   vertrag_geaendert: "Vertrag geändert",
@@ -1266,7 +1266,7 @@ export const AKTION_LABEL = {
   empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
   // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
   mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
-  fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
+  fahrt_wiederhergestellt: "Fahrt wiederhergestellt", vorschlag_wiederhergestellt: "Vorschlag wiederhergestellt",
   fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",

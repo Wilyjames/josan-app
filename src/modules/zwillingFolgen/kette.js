@@ -27,9 +27,26 @@ export function nachGeste({ istDa, dann, bleibt = () => true, bis = 90000, takt 
 /** Banc : arrête la chaîne en cours. */
 export function _ketteHalt() { LAUF += 1; }
 
-/** Le bouton du geste, à côté de la ligne (Anträge : « Genehmigen » dans la même rangée), ou null. */
-export function gesteKnopf(el) {
-  try { const r = el && el.closest ? el.closest(".antrag-btns") : null, b = r ? r.querySelector("button.ok") : null; return b && !b.disabled ? b : null; } catch { return null; }
+/** Où se trouve le bouton du geste, par geste : la rangée de l'écran et son bouton. */
+const REIHE = { urlaub: [".antrag-btns", "button.ok"], krank: [".antrag-btns", "button.ok"], bestaetigung: [".ub-erf", "button.bst-nein.solid"] };
+/** @returns { knopf } prêt | { gesperrt: phrase } la rangée est là, son bouton est éteint (ou parti) : la chaîne ne part pas | null pas de rangée ici */
+export function gesteStelle(el, geste) {
+  const [r, b] = REIHE[geste] || []; if (!r) return null;
+  let reihe = null; try { reihe = el && el.closest ? el.closest(r) : null; } catch { reihe = null; }
+  if (!reihe) return null;
+  const k = reihe.querySelector(b);
+  return k && !k.disabled ? { knopf: k } : { gesperrt: (k && String(k.title || "").trim()) || (geste === "bestaetigung" ? "Bitte zuerst den Grund angeben." : "Diese Entscheidung ist hier gerade nicht möglich.") };
+}
+/** Les Schichten de la personne que la solution remplace (`ids` : « semaine|bloc|jour »). « Ganze Woche abgelehnt » ne vaut que pour les Schichten à venir : attendre
+ *  aussi les jours passés n'aboutirait jamais. Aucune en commun : toutes. */
+export function ersetzteEinsaetze(einsaetze, ids) {
+  const l = Array.isArray(einsaetze) ? einsaetze : [], M = new Set((ids || []).map(String)), t = l.filter((e) => e && M.has(`${e.weekTag}|${e.block}|${e.tag}`));
+  return t.length ? t : l;
+}
+/** Le refus est-il inscrit pour TOUTES ces Schichten ? `status` : la carte de l'app (bestaetigung/logic.js#wochenStatus), relue au serveur. */
+export function alleAbgelehnt(status, einsaetze) {
+  const l = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => e && String(e.status || "") !== "Storniert");
+  return !!status && typeof status.get === "function" && l.length > 0 && l.every((e) => (status.get(e.id) || {}).st === "abgelehnt");
 }
 /** La demande est-elle accordée ? `stand.antraege` : la liste relue là où l'app l'écrit (state:antraege), pas une copie en mémoire. */
 export function antragGenehmigt(stand, id) {

@@ -3047,7 +3047,7 @@
   },
   "fahrgemeinschaft.ablauf.vorschlag": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -3071,7 +3071,7 @@
   },
   "fuhrpark.ablauf.flotte": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 7,
    "paie": false
   },

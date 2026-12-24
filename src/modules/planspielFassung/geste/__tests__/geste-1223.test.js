@@ -131,6 +131,7 @@ describe("Vom Weg zum Schritt", () => {
     x.welt.fz[0].tuevBis = "2026-01-01"; const r = await los(); expect(arten(r)).toEqual(["plan.ersatz", "fahrzeug.zuordnen", "plan.senden"]); expect(r.fehlt[0]).toContain("kann nicht übergeben werden");
     x.welt.fz[0].tuevBis = ""; x.welt.fz[0].status = "werkstatt"; const y = await los(); expect(arten(y)).toContain("plan.senden");
     const plan = await handPlan(y.aktionen, { porten: x.p }); expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen")).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Achtung: Fahrzeug in der Werkstatt") });
+    expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen").satz).toMatch(/Der Wechsel gilt sofort, geplant ist er für \d\d\.\d\d\.\d{4}\.$/);   // der Fuhrpark kennt kein « ab » : gesagt vor dem Ja
   });
   it("die Person, die der Fall nennt, geht vor einer anderen Kranken derselben Schicht", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"], ["Cora Probe", "150"]] } }]), los = async (faelltAus) => (await uebersetzen(lies(M({ schichten: [S()], faelltAus })), x.p)).aktionen[0];
