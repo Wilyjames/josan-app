@@ -29,6 +29,12 @@ describe("laufTakt1221", () => {
     expect(laufTaktKarte(AN, { laden: d.laden, umgebung: null, jetzt: 1e12 })).toBeNull();
     expect(laufTaktKarte(AN, { laden: d.laden, umgebung: { document: { hidden: true } }, jetzt: 1e12 })).toBeNull();
   });
+  it("Z1 24.12 : des ordres retenus parce que leur fait manque ne font pas un second passage ; un ordre resté pour autre chose, oui", async () => {
+    const fois = async (f) => { _bancTaktLeeren(); const d = doublure(); d.a.faelligeAusfuehren = vi.fn(async () => f); await laufTaktKarte(AN, { laden: d.laden, umgebung: fenster, jetzt: 1e12 }); return d.a.faelligeAusfuehren.mock.calls.length; };
+    expect(await fois({ gelesen: 69, ausgefuehrt: 0, fehler: 69, fakt_weg: 69 })).toBe(1);
+    expect(await fois({ gelesen: 70, ausgefuehrt: 0, fehler: 69, fakt_weg: 69 })).toBe(2);
+    expect(await fois({ gelesen: 2, ausgefuehrt: 1, fehler: 1 })).toBe(2);
+  });
   it("une panne du passage ne lève jamais", async () => {
     await expect(laufTaktKarte(AN, { laden: async () => { throw new Error("x"); }, umgebung: fenster, jetzt: 1e12 })).resolves.toBeNull();
   });

@@ -1,7 +1,7 @@
 // PLAN 1222 · HAND — « Person einplanen » (Zelle frei / statt), « Vorgang weitergeben », et la mémoire. Portes factices, jamais la vraie base.
 import { describe, it, expect } from "vitest";
 import { handPlan, handAusfuehren, handZurueck } from "../index.js";
-import { nurDieseZeile, zeileZurueck } from "../handgriffe/besetzen.js";
+import { nurDieseZeile, zeileWeg, zeileZurueck } from "../handgriffe/besetzen.js";
 import { planSchreibenTuer } from "../../../../../../lib/assistent/planTuer.js";
 import { lehreAus, tagebuchAus, letzteMessung } from "../tagebuch.js";
 import { handFuer } from "../gesten.js";
@@ -141,5 +141,11 @@ describe("T2 lot 17 · eine gelöschte Zeile kommt als freier Platz zurück", ()
   });
   it("nie über einen Namen, nie ohne Angabe, nie in einen Kasten, den es nicht gibt", () => {
     for (const o of [{ block: 0, tag: 1, pi: 0, neueZeile: "150 SA" }, { block: 0, tag: 1, pi: 1 }, { block: 4, tag: 1, pi: 0, neueZeile: "150 SA" }]) expect(zeileZurueck(woche(), o)).toEqual(woche());
+  });
+  it("„Rückgängig“ nimmt genau diese Zeile wieder weg, nie eine benutzte und nie eine, die nicht die letzte ist", () => {
+    const o = { block: 0, tag: 1, pi: 1, neueZeile: "150 SA" }, mit = () => zeileZurueck(woche(), o); expect(zeileWeg(mit(), o)).toEqual(woche());
+    const name = mit(); name.blocks[0].pers[1].perDay[3].gemeldet = "Dora Probe"; expect(zeileWeg(name, o).blocks[0].pers).toHaveLength(2);
+    const mehr = mit(); mehr.blocks[0].pers.push(woche().blocks[0].pers[0]); expect(zeileWeg(mehr, o).blocks[0].pers).toHaveLength(3);
+    expect(zeileWeg(woche(), { ...o, pi: 0 })).toEqual(woche());
   });
 });
