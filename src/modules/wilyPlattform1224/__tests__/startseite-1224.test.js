@@ -6,6 +6,7 @@
 //  ⑤ le choix personnel « direkt auf den Plan » passe avant ;
 //  ⑥ le code de « Start » part avant l'écran, une fois, et seulement si cette ouverture mène à « Start » ;
 //  ⑦ tant que le code n'est pas là : la nuit et ses places vides, sans un nombre ni un bouton ; une question apportée ouvre la conversation.
+//  ⑧ l'app ouverte sur un lien (Mail, Glocke) : sa page, sans un éclair de nuit ni un téléchargement pour « Start ».
 // ============================================================
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
@@ -19,7 +20,7 @@ import { WilyTor, wilyStartVorab } from "../index.js";
 
 const KARTE = (k) => { setRollenSchalter(() => k); schalterLeserSetzen(() => k); };
 const BEIDE = { [WILY_PLATTFORM_SCHALTER]: "an", [WILY_STARTSEITE_SCHALTER]: "an" };
-afterEach(() => { setRollenSchalter(null); schalterLeserSetzen(null); qcmP1SchirmSetzen(null); });
+afterEach(() => { setRollenSchalter(null); schalterLeserSetzen(null); qcmP1SchirmSetzen(null); vi.unstubAllGlobals(); });
 
 describe("« Start » de Wily, page d'accueil du bureau", () => {
   it("① les deux clés : les quinze profils arrivent sur « Start », une vue qu'ils ont", () => {
@@ -82,5 +83,15 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     expect(warten).toContain('data-anker="wily.warten"'); expect(warten).toContain("wpl-warten-nacht"); expect(warten).not.toContain("<button"); expect(warten).not.toContain("skel");
     expect(warten.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<[^>]*>/g, " ")).not.toMatch(/\d/);
     expect(renderToStaticMarkup(createElement(WilyTor, { Feld, startText: "Wer fehlt morgen?" }))).not.toContain("wily.warten");
+  });
+
+  it("⑧ un lien ouvre sa page : « Start », monté un instant avant elle, ne montre rien ; ouvert sur sa propre adresse, ou clé d'accueil éteinte, la nuit est là tout de suite", async () => {
+    const Feld = () => createElement("p", null, "Feld");
+    const auf = async (pathname, k) => { vi.resetModules(); vi.stubGlobal("location", { pathname }); const { WilyTor: T } = await import("../index.js");
+      (await import("../../../lib/schalterKarte.js")).schalterLeserSetzen(() => k); return renderToStaticMarkup(createElement(T, { Feld })); };
+    expect(await auf("/plan", BEIDE)).toBe("");
+    for (const p of ["/", "/assistent", "/assistent/"]) expect(await auf(p, BEIDE), p).toContain("wily.warten");
+    expect(await auf("/plan", { [WILY_PLATTFORM_SCHALTER]: "an" })).toContain("wily.warten");
+    expect(await auf("/plan", {})).toContain("Feld");
   });
 });

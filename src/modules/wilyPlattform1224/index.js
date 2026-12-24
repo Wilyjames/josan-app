@@ -28,9 +28,20 @@ let bereit = false, laeuft = null;
 const bereiten = (Feld) => laeuft || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
   .then(() => { bereit = true; }, () => { laeuft = null; }));
 
+/** L'app s'ouvre sur un lien (Mail, Glocke) : « Start », page d'accueil, n'est monté qu'un instant avant la page demandée — rien ne part pour lui,
+ *  et sa nuit ne se montre pas. */
+const HEIM = /^\/(assistent\/?)?$/, KURZ = 150;
+let link = typeof location === "object" && !HEIM.test(location.pathname);
+
 function WilyAn({ Feld, ...props }) {
   const [da, sag] = useState(() => bereit || !!props.startText);   // une question apportée d'ailleurs : la conversation, sans la scène
-  useEffect(() => { if (da) return undefined; let lebt = true; bereiten(Feld).then(() => { if (lebt) sag(true); }); return () => { lebt = false; }; }, [da, Feld]);
+  const [nurKurz, bleibt] = useState(() => link && wilyStartseiteAn());
+  useEffect(() => {
+    link = false; if (!nurKurz) return undefined;
+    const uhr = setTimeout(() => bleibt(false), KURZ); return () => clearTimeout(uhr);
+  }, [nurKurz]);
+  useEffect(() => { if (da || nurKurz) return undefined; let lebt = true; bereiten(Feld).then(() => { if (lebt) sag(true); }); return () => { lebt = false; }; }, [da, nurKurz, Feld]);
+  if (nurKurz) return null;
   return da ? createElement(Plattform, { Feld, ...props }) : createElement(LadeWache, { kompakt: true }, createElement(Warten));
 }
 
@@ -46,7 +57,7 @@ export function wilyStartVorab(Feld, { karte = () => import("../../data/backendF
     if (!drole || getan) return false;
     try {
       await karte();
-      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || !/^\/(assistent\/?)?$/.test(ort())) return false;
+      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || !HEIM.test(ort())) return false;
       getan = true; await los(); return true;
     } catch { return false; }
   };
