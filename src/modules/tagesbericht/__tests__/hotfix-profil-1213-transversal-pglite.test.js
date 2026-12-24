@@ -224,7 +224,9 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     expect(fehler).toEqual([]);
   });
   it("lire `.drole =` d'un profil (le principal SANS le Träger choisi) : seulement les fonctions revues", () => {
-    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
+    // Z4 (24.12.2026) : le corps de 005100 cherchait « p.drole = 'einsatzleiter' » ; 007400 le remplace par glocke_empfaenger. Le corps qui VIT est le dernier : lui ne doit plus rien chercher seul
+    const ersetzt = (x) => x.datei.startsWith("20261224005100_") && x.name === "team_anforderung_antwort_glocke" && F.filter((y) => y.name === x.name).pop() !== x;
+    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name] && !ersetzt(x)).map((f) => `${f.datei} · ${f.name}`);
     expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
   });
   // le témoin : chaque `X.drole =` doit suivre `X.id = auth.uid()` (ou `X.id = ich`, ich := auth.uid()) dans LA MÊME requête —
