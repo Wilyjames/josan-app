@@ -106,4 +106,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224007100 | glocken_rest_geregelt_1224 (Glocken, deren Sache geregelt ist : Schicht vorbei, Antrag bei Lohn entschieden, Abwesenheit vorbei, alte Auskunft) | Z4 |
 
-**Prochain libre : 20261224007200**
+| 20261224007200 | wily_name_1224 (S5 : l'assistant s'appelle Wily dans les textes du serveur : cloches, droits, catalogues ; inverse) |
+
+**Prochain libre : 20261224007300**
