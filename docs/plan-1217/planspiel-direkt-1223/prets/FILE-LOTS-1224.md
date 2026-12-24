@@ -15,6 +15,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - aeec8da58d62b86bc3ca4d2b6398727713af034a | c4/h98-eine-zahl-1224 | Au téléphone, les trois premières choses de « Bei dir » se lisent à 1,6 s pendant que l'app se charge ; Koordination, Radar et bouton J disent le même nombre ; contient aussi 626af639c0c de Z0 (un nombre pas fini dit « Wird gezählt ») | — | —
 - 308c2b829d3 | c4/h98-krank-gearbeitet-1224 | Krankmeldung et Schicht le même jour : la Durchführung demande ce qui est vrai, un seul des deux est payé ; et la vraie raison quand il ne reste rien à constater | — | `lohn:krank_tag_antwort_1224` reste éteinte (elle change des montants ; à allumer après la relecture de Z4)
 - 7dddbe4a723ccead99ba7e0bdd537266e5e32285 | c4/h98-typ-unbekannt-1224 | Ketten et faits publiés : un papier dont le type n'est plus dans les Stammdaten s'appelle « Dokument » avec sa date, même si son nom paraît anodin ; qui a le droit médical lit le vrai nom | 20261224003100 (supabase/migrations), avec l'app, après 20261224000400 qui reste telle quelle ; inverse dans supabase/rollback | aucune clé
+- 8de4f3902e2d2bcae13082105232bc1265300e05 | c4/sakra-filter-zurueck-1224 | Sakra, « Zeiterfassung — mein Team » : les trois choix Baustelle, Person et Erfasst von sont de nouveau là, comme avant le 23.12. | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
