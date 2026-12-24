@@ -6956,8 +6956,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Wortlaut 374 : la feuille de duplication d'un jour et son annulation.
   // Posés en tête : un hook ne vit jamais derrière le retour anticipé
   // « Noch keine Woche vorhanden ».
-  const weeksJetzt=useRef(null);weeksJetzt.current=data.weeks;   /* 24.12 : l'ordre venu de Josan relit si la semaine copiée est là */
-  const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
+  const weeksJetzt=useRef(null);weeksJetzt.current=data.weeks;   /* 24.12 : l'ordre venu de Josan relit si la semaine copiée est là */ const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
   const [dupZurueck,setDupZurueck]=useState(null); // {bi,vorher,nachher,bis}
   // 14.10.2026 · Übertragen : la feuille, et ce que le planificateur a touché
   // dans CE Kasten pendant la session (`${weekTag}|${bi}|${tag}` → postes).
@@ -11337,12 +11336,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
            panneau garde alors la phrase. */
         if((werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onDuplizieren={nurLesen?null:(bi,von,ziele,opt)=>{const b=week.blocks[bi];if(!b)return;const bogen={bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))};
-        /* 24.12 (« un seul Ja suffit dans Josan ») : le Ja déjà donné et aucune décision ouverte (aucun jour cible occupé) : la même `dupAusfuehren` que le bouton « Duplizieren », avec toutes ses gardes. Un jour cible occupé : la feuille s'ouvre et demande, comme toujours. */
-        if(opt&&opt.ja&&ziele.length&&ziele.every(d=>bogen.modi[d])){let nein=null;return frischDann(week,()=>dupAusfuehren(bogen),(t)=>{nein=tt(t);toast(nein,"warn");}).then((ok)=>ok===true?true:(nein||tt("Der Plan hat Nein gesagt: Der Grund steht dort.")));}
-        setDupBogen(bogen);}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>{const m=revDate(week&&week.monday);if(!m)return tt("Diese Woche hat kein Datum.");const n=new Date(m);n.setDate(m.getDate()+7);const zt=weekTagFor(n);
-        if(data.weeks.some(x=>x.tag===zt)){toast(tt("Zielwoche existiert bereits"),"warn");return tt("Zielwoche existiert bereits");}
-        copyWeek(wi,tuerFuerName);return new Promise(res=>setTimeout(()=>res((weeksJetzt.current||[]).some(x=>x.tag===zt)?true:tt("Der Plan hat die Woche nicht kopiert. Der Grund steht dort.")),700));}} onKastenOeffnen={(bi)=>openKasten(bi)}
+      onDuplizieren={nurLesen?null:(bi,von,ziele,opt)=>{const b=week.blocks[bi];if(!b)return;const bogen={bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))}; /* 24.12 (« un seul Ja suffit dans Josan ») : le Ja déjà donné et aucune décision ouverte (aucun jour cible occupé) : la même `dupAusfuehren` que le bouton « Duplizieren », avec toutes ses gardes. Un jour cible occupé : la feuille s'ouvre et demande, comme toujours. */ if(opt&&opt.ja&&ziele.length&&ziele.every(d=>bogen.modi[d])){let nein=null;return frischDann(week,()=>dupAusfuehren(bogen),(t)=>{nein=tt(t);toast(nein,"warn");}).then((ok)=>ok===true?true:(nein||tt("Der Plan hat Nein gesagt: Der Grund steht dort.")));} setDupBogen(bogen);}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>{const m=revDate(week&&week.monday);if(!m)return tt("Diese Woche hat kein Datum.");const n=new Date(m);n.setDate(m.getDate()+7);const zt=weekTagFor(n); if(data.weeks.some(x=>x.tag===zt)){toast(tt("Zielwoche existiert bereits"),"warn");return tt("Zielwoche existiert bereits");} copyWeek(wi,tuerFuerName);return new Promise(res=>setTimeout(()=>res((weeksJetzt.current||[]).some(x=>x.tag===zt)?true:tt("Der Plan hat die Woche nicht kopiert. Der Grund steht dort.")),700));}} onKastenOeffnen={(bi)=>openKasten(bi)}
       /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
          Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
          la porte du choix de l'ordre, les réparations de la semaine (calculées
