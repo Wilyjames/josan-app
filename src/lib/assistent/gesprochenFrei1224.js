@@ -11,7 +11,8 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`wie viele ${LEUTE} habe ich${ZEIT}(?: eingeplant| im plan| im einsatz| draußen| auf der baustelle)?${ZEIT}`, Z("frei-f1", "wie viele mitarbeiter eingeplant$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: noch| immer)* nicht (?:eingecheckt|vor ort|da|angekommen|auf der baustelle|gemeldet|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "fehlt$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: schon| bereits)* (?:eingecheckt|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "$1$2")),
-  B(`wer ist(?: der| die)? (?:chef|sakra|verantwortliche|aufsicht|zuständige|sas|sicherungsaufsicht)${ZEIT}(?: auf (?:der|den) baustellen?)?`, Z("plan-f23", "sakra$1")),
+  B(`wer ist(?: der| die)? (?:chef|sakra|verantwortliche|aufsicht|zuständige|sas|sicherungsaufsicht)${ZEIT}(?: auf (?:der|den) baustellen?)?`, Z("plan-f23", "Sakra$1")),
+  B(`wer leitet(?: denn)?${ZEIT}(?: die| unsere)? (?:schicht|schichten|baustelle|baustellen|nachtschicht)${ZEIT}(?: (?:auf|in|bei) (.+))?`, Z("plan-f23", "Sakra$1$2 〔$3〕")),
   P(`(?:hat|hätte) (.+?)${ZEIT} (?:zeit|luft)${ZEIT}`, Z("plan-f17", "〔$1〕$2$3"), 1),
   P(`wer (?:springt|kann)${ZEIT} (?:ein|einspringen),? (?:wenn|falls) (.+?)${ZEIT} (?:ausfällt|fehlt|krank ist|krank wird|nicht kommt)`, "Wer kann$1$3 für $2 einspringen", 2),
   P(`(?:wer|wen) (?:kann|könnte)(?: ich)?${ZEIT}(?: für)? (.+?)${ZEIT} (?:ersetzen|vertreten)`, "Wer kann$1$3 für $2 einspringen", 2),
@@ -57,7 +58,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("(?:was|wie viel) kosten(?: uns)? die (?:fahrten|fahrgemeinschaften)(?: .*)?", Z("koo-f7", "fahrtkosten")),
   B(`welche (?:autos|fahrzeuge|fahrten)(?: haben| machen| mit)${ZEIT} (?:probleme|ein problem|ärger)`, Z("frei-f6", "problem$1"), ["fahrgemeinschaft"]),
   // Leistungsnachweise
-  B("(?:welche|gibt es) (?:lns?|leistungsnachweise) (?:sind |die )?(?:älter als|länger offen als|seit mehr als) (\\S+) (tage?n?|wochen?|monate?n?)(?: sind| offen)*", Z("frei-f3", "ln älter als $1 $2")),
+  B("(?:welche|gibt es) (?:lns?|leistungsnachweise) (?:sind |die )?(?:älter als|länger offen als|seit mehr als) (?!eine[rn]? woche)(\\S+) (tage?n?|wochen?|monate?n?)(?: sind| offen)*", Z("frei-f3", "ln älter als $1 $2")),
   B("was (?:kann|darf|soll) ich (?:dem|den|unserem|unseren) kunden? (?:schicken|senden|vorlegen|geben)", Z("ln-f7")),
   B("wer hat (?:den ln (?:von|für) |die ln (?:von|für) )?(.+?) geprüft", Z("koo-f7", "lnpruefer"), ["lnb", "chefin", "master", "teamleiter", "einsatzleiter"]),
   B("(?:ist|sind)(?: die)? (kw ?\\d+)(?: schon)? (?:komplett|vollständig|fertig|durch|erledigt)", Z("ln-f4", "$1"), ["lnb"]),
