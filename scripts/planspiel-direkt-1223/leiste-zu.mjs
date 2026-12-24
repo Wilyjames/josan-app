@@ -16,7 +16,8 @@ try {
     for (const mal of [1, 2]) {
       await p.click(K); ok(N + `${mal}. Mal: die Stadt steht`, !!(await bis(stadt))); await s.ruhig(12000);
       const f = await bis(stadt), tief = await p.evaluate(() => history.length);
-      const kn = '#leiste li[data-lm="mein_zwilling"] .lm'; if (breite < 951) { await f.evaluate(() => act("menue")); await warte(400); }
+      const kn = '#leiste li.hier .lm';   // die eigene Zeile, wie auch immer das Modul heißt (nav:zwilling_modul_1224)
+      if (breite < 951) { await f.evaluate(() => act("menue")); await warte(400); }
       await bild(mal + "-vor"); for (let k = 0; k < 4 && await rahmen(); k++) { const g = await bis(stadt), n = await p.evaluate(() => document.querySelectorAll('.pfh iframe').length); try { if (breite < 951) await g.locator(kn).tap({ timeout: 4000 }); else await g.locator(kn).click({ timeout: 4000 }); break; } catch (e) { if (!/detached|Timeout/.test(e.message)) throw e; console.log(`     Seite getauscht, noch einmal (${n} Rahmen)`); await warte(700); } }   // une lecture neuve peut remplacer la page pendant le clic
       const zu = await bis(async () => !(await rahmen()), 6000); ok(N + `${mal}. Mal: „Mein digitaler Zwilling“ schließt die Stadt`, !!zu); await warte(700);
       ok(N + `${mal}. Mal: der Bildschirm darunter steht da, dieselbe Adresse`, (await p.evaluate(() => location.pathname)) === "/mein_zwilling" && await p.locator(K).isVisible()); ok(N + "keine Einträge im Verlauf des Browsers angehäuft", (await p.evaluate(() => history.length)) <= tief); await bild(mal + "-nach");
