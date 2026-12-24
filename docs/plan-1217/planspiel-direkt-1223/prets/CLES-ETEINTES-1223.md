@@ -69,7 +69,7 @@ Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 
 **B. Neuf cartes « Was jetzt zählt »**, dès que `c4/h98-karten-unten-1223` est en production (défauts au § 7) : `arbeitsunfall:lage_zuerst_1223`, `controlling:info_standard_1223`, `durchfuehrung:lage_zuerst_1223`, `personal:lage_zuerst_1223`, `projekte:info_standard_1223`, `qm:lage_zuerst_1223`, `ressourcen:info_1223`, `tagesbericht:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`.
 
-**C. Paie et congés, 11 clés.** Aucun défaut vu, mais je n'ai comparé aucune paie : un montant ou un solde change. A5 compare `lohn:vertrag_ab_datum_1223` ; `vernetzung:wirkung_lohn_1217` attend l’essai de Z4 (COORD4, 23:57), je l’ai sortie de la liste. Les trois `urlaub:` seulement ensemble, avant le premier « Jahreswechsel buchen ».
+**C. Paie et congés, 11 clés.** Toutes allumées en production. A6 a comparé les dix autres que `lohn:vertrag_ab_datum_1223` une à une, novembre et décembre, données inventées (`A6-CLES-PAIE-1223.md`) : aucune à retirer. Trois changent le fichier DATEV : `lohn:datev_stunden_bezahlt_1223` (heures Krank, même montant), `lohn:nach_austritt_unbezahlt_1223`, `lohn:austritt_abwesenheit_1223`. **Cette dernière ne s'allume jamais sans `lohn:nach_austritt_unbezahlt_1223`** ; si l'on éteint la seconde, éteindre la première aussi. A5 compare `lohn:vertrag_ab_datum_1223` ; `vernetzung:wirkung_lohn_1217` attend l’essai de Z4 (COORD4, 23:57), je l’ai sortie de la liste. Les trois `urlaub:` seulement ensemble, avant le premier « Jahreswechsel buchen ».
 ```
 {
 "lohn:austritt_abwesenheit_1223": "an",

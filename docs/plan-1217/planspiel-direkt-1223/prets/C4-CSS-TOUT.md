@@ -86,3 +86,11 @@ Tests : 5432 verts, 7 rouges, les 7 mêmes sur la branche de CSS-BUERO seule.
 ## Quality Manager à 360
 
 `c4/qm-reste-1223` @ 8d7553b9e5e (remplace 8a97dc434f7). « 7 Rechnungen fehlen » dans le titre, « 7 ältere Wochen » devant le lieu, « 1 Fall » sur une ligne, bouton « Vorbereiten ». Image : `inventaire/css-1223/qm-360-rechnungen-fehlen.png` (texte exact posé dans une vraie ligne ; le monde inventé n'a pas ce cas, et les deux boutons du haut disent en vrai « Klären »). 1897 tests verts.
+
+## Mitarbeiter à 360, avec les cartes en bas (24.12.)
+
+Regardé sur `c4/h98-karten-unten-1223` @ 3038fb6c6af, long noms, thème clair : Heute, Plan, Stunden, Team, Tank, Material, Anträge, Profil. Deux fois : clés d'aujourd'hui, puis 124 clés `_1223` de plus allumées (sans `nav:`). Aucune carte en trop, aucun écran différent.
+- Corrigé, `c4/css-spruenge-tel-1223` @ 0c89e7e142f (remplace 99ea0224679) : « Alles zur Schicht », les pastilles des Kontakte écrasaient les noms sur neuf lignes ; elles passent dessous. Image `inventaire/css-1223/ma-kontakte-360-414.jpg`.
+- Trouvé, pas corrigé : à la toute première ouverture de l'app sur un appareil, « Heute » s'affiche environ deux secondes sans le thème du téléphone (« 800 » sous les jours, titre sur deux lignes), puis tout se met en place. Cause : `data-tel-premium` attend la carte des clés, gardée ensuite sur l'appareil. C'est aussi l'origine du saut de 0,26 noté au lot 6, et non l'en-tête comme je l'avais écrit.
+- Pour la réunion : `c4/css-spruenge-tel-1223` et `c4/h98-karten-unten-1223` viennent des deux têtes, qui sont en conflit entre elles sur une centaine de fichiers. Aucun fichier de ce lot n'est en conflit. `c4/qm-reste-1223` se réunit sans conflit avec les cartes en bas.
+Tests : 3197 verts, 4 rouges, déjà rouges sur la branche de CSS-BUERO seule.

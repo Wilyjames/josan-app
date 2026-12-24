@@ -1,5 +1,10 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
+**Puce « n Mitarbeiter ohne Lohnsatz », vue** · `c4/h98-lohn-entscheidungen-1223` @ 54de0ed86ad
+- Zahlen-Cockpit, monde inventé : « 10 Mitarbeiter ohne Lohnsatz » à 360, 768, 1440 en clair ; même nombre que dans le bloc Lohn. Sombre vu à 360 et 1440 avant la retouche. Corrigé : la puce collait au bord et au trait quand elle passe à la ligne.
+- Le QM la voit aussi, comme il voit déjà Marge et Lohn sur cet écran (un nombre, aucun nom).
+- Tests : 1 994 réussis, 2 rouges (`code-anker-register`, ② et ⑱), déjà rouges dans le konto et chez Z4 : le bouton `data-geste="lohn-monat"` de `ablaeufe/LohnMonat.jsx` prend un nom réservé. À Z4 de le renommer.
+
 **Lohn, ouvert tout seul** · `c4/h98-lohn-entscheidungen-1223` @ 097ebb8130e (contient `c4/zwilling-lohn-1223` @ 481224229d1 et le konto)
 - Sur Entscheidungen, le bloc Lohn s'affiche sans toucher, après les décisions du plan. Il relit quand un magasin de la paie change (`lohnHoeren` dans `lohnSicht.js`).
 - 360, processeur ×4, 9 ouvertures : plan 0,8 à 3,0 s, Lohn 3,4 à 6,6 s. Dépassements de 200 ms : 218 ms une fois ; 459 ms une fois, 6 s après le Lohn ; cause pas trouvée. Une ouverture ×1 à froid : 5,7 s et un bloc de 220 ms.

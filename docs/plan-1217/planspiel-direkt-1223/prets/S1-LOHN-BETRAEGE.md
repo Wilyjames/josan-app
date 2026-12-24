@@ -1,6 +1,6 @@
 # S1 : le Lohn avec les montants, puis clients, offres et réclamations
 
-Branche `c4/smart-josan-fragen-1223` @ e2517eabd0c (contient d72d4200a8b, 7b0b7f07743, bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
+Branche `c4/smart-josan-fragen-1223` @ 656055295ae (contient e2517eabd0c, d72d4200a8b, 7b0b7f07743, bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
 
 ## Le Lohn
 | Question | Réponse |
@@ -32,14 +32,15 @@ Branche `c4/smart-josan-fragen-1223` @ e2517eabd0c (contient d72d4200a8b, 7b0b7f
 - `kern-seite.test.js` : vert (21 sur 21) sur `c4/h98-konto-1223` @ 951edcbcf66, donc déjà réparé là-bas.
 
 ## Tests
-Verts en UTC et à Berlin : 2567 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le changement du livre Lohn. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
+Verts en UTC et à Berlin : 2568 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le changement du livre Lohn. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
 
 Images : `compte4/captures/zwilling-1223/s1-lohn-warum-360.jpg`, `s1-lohn-ohne-satz-360-dunkel.jpg`, `s1-kunde-auftraege-360.jpg`.
 
-## À côté de Z4 et de MA-1 (code lu, pas joué ensemble)
-Z4 : `c4/zwilling-lohn-1223` @ 481224229d1. MA-1 : `c4/h98-ma-lohn-1223` @ 314be967fb3. Leurs branches ne sont pas dans la mienne.
-- **Pareil :** la recette de l'écran, la règle de la Freigabe, les contrôles de l'Abschluss. Les montants par personne vont exactement aux profils de `siehtLohnJePerson` (un test le vérifie pour chaque profil).
-- **Mois sans mois dit :** les deux prennent le mois d'avant tant qu'il est ouvert. Une fois clos, Z4 et mes questions sur l'Abschluss passent au mois en cours ; mes montants, Freigaben et Stundensätze restent sur le dernier mois fini, et la réponse nomme le mois.
-- **DATEV :** Z4 dit si le fichier existe ; Josan ajoute s'il a vieilli.
-- **Mitarbeiter :** mots alignés sur MA-1 (« noch nicht da. Sobald sie da ist, steht sie in deinem Profil. »).
-À la fusion, un essai commun reste à faire : même mois, mêmes nombres dans la chaîne et chez Josan.
+## À côté de Z4 et de MA-1
+**Joué avec Z4** (`c4/zwilling-lohn-1223` @ e3adb9b6458) : même maison inventée, chaque version construite à part, la fusion des deux branches ayant des conflits. MA-1 (`c4/h98-ma-lohn-1223` @ 314be967fb3) : code lu seulement.
+- **Égal :** Lohnsumme 12.798,00 € en novembre et 10.327,50 € en décembre, une personne, 165 et 122 Schichten sans Stundensatz, 15 de 15 Freigaben ouvertes, un Vorschuss en attente, pas de DATEV-Datei.
+- **Défaut trouvé chez moi, corrigé :** « Was blockiert den Abschluss? » disait que rien ne bloquait novembre, alors que 165 Schichten n'ont pas de Stundensatz. Josan le dit maintenant. À un profil sans droit sur les montants, il dit que ce point n'est pas vérifié.
+- **Même mot, deux nombres, à trancher :** en décembre, « Schichten sind nicht bestätigt » vaut 4 chez Z4 (jusqu'à hier) et 24 chez Josan (tout le mois).
+- **À regarder par Z4 :** pour le Teamleiter, `lohnKetteLesen` rend `res` avec les montants par personne, alors que l'écran les lui cache. `lohnKette` ne les affiche pas, mais ils arrivent dans ses données.
+- **Mois sans mois dit :** le mois d'avant tant qu'il est ouvert. Une fois clos, Z4 et mes questions sur l'Abschluss passent au mois en cours ; mes montants, Freigaben et Stundensätze restent sur le dernier mois fini, et la réponse nomme le mois.
+- **Mitarbeiter :** mots alignés sur MA-1.
