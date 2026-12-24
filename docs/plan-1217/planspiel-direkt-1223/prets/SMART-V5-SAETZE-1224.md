@@ -171,13 +171,13 @@ Lu dans le code de la base 0a910d012b5 et dans les tableaux des autres fenêtres
 | §12.5 et §12.6 la bande et la boucle mesurées | FAIT, en ligne | « 30 % der Hinweise … » ; il faut des semaines de vraies données |
 
 ## Droits : Josan dit qui peut voir, et propose de demander
-Le concept donne ces phrases à ce profil ; les droits d'aujourd'hui non. Au Chef de dire si un droit change. Rien n'est changé ici.
+POUR LE CHEF, sept phrases : le concept V5 les donne à ce profil, les droits d'aujourd'hui non. Faut-il ouvrir ce droit au profil, ou la phrase reste-t-elle « demander à qui peut » ? Rien n'est changé ici.
+Les sept autres réponses « gehört nicht zu deinem Bereich » ne sont pas des questions de droit mais des phrases mal lues (Lohn : quatre ; Mitarbeiter : trois) : elles sont dans « Ce qui ne va pas ».
 
 | Phrase | Profil | Josan dit |
 |---|---|---|
 | Was hat sich seit gestern im Plan geändert? | einsatzleiter | « Änderungen im Plan » : Geschäftsführung oder Teamleiter |
 | Zeig mir die 24 ohne Stundensatz | einsatzleiter | « Fehlende Stundensätze » : Lohnbuchhaltung oder Geschäftsführung |
-| Speichere die Variante | einsatzleiter | pas pour ce profil |
 | Welche Dokumente fehlen für Musterstadt? | verwaltung | « Fehlende Dokumente » : Geschäftsführung oder Qualitätsmanagement |
 | Was wurde gestern geändert und von wem? | verwaltung | « Änderungen » : Geschäftsführung oder Teamleiter |
 | Zeig mir den Verlauf von Enno Sandmark diese Woche. | verwaltung | « Verlauf » : Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator |
