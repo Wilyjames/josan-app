@@ -1287,7 +1287,7 @@ function verlaufBeobachten(id, lauf) {
   // remonterait en « unhandled rejection ».
   if (verlaufRejeu) return verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
   const id = verlaufSpurId();
-  let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
+  let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e, ...(verlaufKonto() ? { konto: verlaufKonto() } : {}) }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
@@ -1324,7 +1324,7 @@ export async function verlaufNachholen() { if (verlaufGanzAus()) return;
   let n = 0;
   for (const ok of await Promise.all([...VERLAUF_UNTERWEGS.values()])) if (ok) n++;
   for (const z of verlaufOffeneListe()) {
-    if (!z || typeof z !== "object" || !z.id || !z.e) continue;
+    if (!z || typeof z !== "object" || !z.id || !z.e || !verlaufDran(z)) continue;
     const unterwegs = VERLAUF_UNTERWEGS.get(z.id);
     if (unterwegs) { if (await unterwegs) n++; continue; }
     let lauf; verlaufRejeu = true; try { lauf = logEreignis(z.e); } catch (err) { lauf = Promise.reject(err); } finally { verlaufRejeu = false; }
@@ -1341,7 +1341,7 @@ let verlaufRejeu = false, verlaufRejeuLaeuft = false, verlaufRejeuSperreBis = 0;
 const VERLAUF_REJEU_PAUSE_MS = 60_000;
 function verlaufNachholenBald() {
   if (verlaufRejeuLaeuft || Date.now() < verlaufRejeuSperreBis) return;
-  if (!verlaufOffeneListe().some((z) => z && z.id && z.e && !VERLAUF_UNTERWEGS.has(z.id))) return;
+  if (!verlaufOffeneListe().some((z) => z && z.id && z.e && verlaufDran(z) && !VERLAUF_UNTERWEGS.has(z.id))) return;
   verlaufRejeuLaeuft = true;
   verlaufNachholen().then((n) => { if (!n) verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; },
     () => { verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; }).finally(() => { verlaufRejeuLaeuft = false; });
@@ -1351,7 +1351,7 @@ try { if (typeof window !== "undefined" && window && typeof window.addEventListe
 /** Ce qui attend encore d'être écrit au journal — pour le dire, et pour les
  *  bancs. Jamais pour décider : le Verlauf ne commande rien. */
 export function verlaufOffen() {
-  return verlaufOffeneListe().map((z) => (z && z.e) || null).filter(Boolean);
+  return verlaufOffeneListe().filter((z) => !(z && z.konto && verlaufKonto() && z.konto !== verlaufKonto())).map((z) => (z && z.e) || null).filter(Boolean);
 }
 
 // ============================================================
@@ -1780,3 +1780,25 @@ function verlaufOffline() {
   catch { return false; }
 }
 function verlaufOfflineFehler() { return new Error("network offline — die Verlauf-Zeile wartet auf dem Gerät (verlaufNachholen)"); }
+
+// ============================================================
+//  MA-TELEFON 24.12.2026 (J6 de MA-RECETTE) — UNE LIGNE QUI ATTEND EST À QUELQU'UN.
+//  Vu au banc : A demande un Vorschuss sans réseau et se déconnecte ; le réseau revient sur l'écran de connexion. La ligne partait
+//  sans compte, tombait dans la file des saisies « Ohne angemeldetes Konto gespeichert », et B, connecté ensuite, la voyait.
+//  Ici : la ligne porte le compte qui l'a faite. Personne n'est connecté : rien ne part. Un autre est connecté : la ligne attend et
+//  ne se montre pas. Son compte revient : elle part. Une ligne d'avant ce jour (sans compte) part comme avant, dès que quelqu'un est
+//  connecté. Un hôte qui ne connaît pas les comptes (local, bancs) garde son comportement.
+// ============================================================
+function verlaufKonto() {
+  try {
+    const s = typeof window !== "undefined" && window ? window.storage : null;
+    if (!s || typeof s.kontoId !== "function") return undefined;
+    const k = s.kontoId(); return typeof k === "string" && k ? k : null;
+  } catch { return undefined; }
+}
+function verlaufDran(z) {
+  const k = verlaufKonto();
+  return k === undefined || (k !== null && (!z.konto || z.konto === k));
+}
+/* Le compte revient (connexion, app rouverte) : sa ligne part sans attendre un « online » ni une autre écriture. */
+aufAkteur(() => { setTimeout(() => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }, 3000); });
