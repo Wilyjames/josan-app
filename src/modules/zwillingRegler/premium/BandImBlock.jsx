@@ -9,8 +9,8 @@ import { BandFaelle } from "./BandFaelle.jsx";
 import { ZpGehandelt } from "./bandPremiumReste.jsx";
 import { Zp, ZpAktion } from "./Teile.jsx";
 
-/** Le seul portail du fichier : une pièce dans sa place du bloc, dès que la place existe. */
-const hin = (ziel, was) => (ziel ? createPortal(was, ziel) : null);
+/** Le seul portail du fichier : une pièce dans sa place du bloc. `was` est une fonction : rien n'est calculé tant que la place n'existe pas (une bande sans simulateur n'a pas de « Was wäre wenn? »). */
+const hin = (ziel, was) => (ziel ? createPortal(was(), ziel) : null);
 const FARBE = { gefahr: "var(--st-gefahr)", warn: "var(--st-warn)" };
 
 export default function BandImBlock({ s, view, drole, welt, go, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {
@@ -24,11 +24,11 @@ export default function BandImBlock({ s, view, drole, welt, go, prognose = null,
   const wenn = useBlockTeil("zwilling.modul-band.wenn", wasWaere || s.simulator ? { art: "wenn" } : null);
   const satz = prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: FARBE[prognose.ton] || "var(--tx-body)" }}>{tt(prognose.text)}</p> : null;
   return <>
-    {hin(wartet, faelle.length ? <Zp><section data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")}>
+    {hin(wartet, () => faelle.length ? <Zp><section data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")}>
       <BandFaelle s={s} faelle={faelle} view={view} drole={drole} welt={welt} go={go} reste={reste} faden={faden} gesten={gesten.von} /></section></Zp> : null)}
-    {hin(warnung, <Zp>{satz}</Zp>)}
-    {hin(gut, <Zp>{handeln ? <ZpGehandelt h={handeln} /> : null}{warnt ? null : satz}</Zp>)}
-    {hin(wenn, <Zp>{wasWaere ? <><div><ZpAktion art="leise" aria-expanded={wasWaere.offen} data-geste="was-waere-inline" onClick={wasWaere.umschalten}>{tt("Was wäre wenn?")}</ZpAktion></div>{wasWaere.panel}</>
+    {hin(warnung, () => <Zp>{satz}</Zp>)}
+    {hin(gut, () => <Zp>{handeln ? <ZpGehandelt h={handeln} /> : null}{warnt ? null : satz}</Zp>)}
+    {hin(wenn, () => <Zp>{wasWaere ? <><div><ZpAktion art="leise" aria-expanded={wasWaere.offen} data-geste="was-waere-inline" onClick={wasWaere.umschalten}>{tt("Was wäre wenn?")}</ZpAktion></div>{wasWaere.panel}</>
       : <div><ZpAktion art="leise" data-geste="was-waere-wenn" onClick={() => { simAbsichtSetzen(s.simulator); if (typeof go === "function") go(s.simulator.view); }}>{tt(s.simulator.text)}</ZpAktion></div>}</Zp>)}
   </>;
 }
