@@ -84,7 +84,7 @@ Clôture : 35.314,13 / 35.158,13 € (zug5 avec trois clés, zug11 avec six). Ap
 
 ## 10. Reste
 - La clé Krank avec le sha corrigé de Z4 : `krank/11.js`, clôture avec une question ouverte, lien du point vers la bonne semaine, « Trotzdem schließen ».
-- Tour des écrans (`rollen/rundgang.js`) : 1440 px sans défaut pour Geschäftsführung, Lohn, Teamleiter ; Einsatzleiter et 360 px en cours.
+- Tour des écrans fini (`rollen/rundgang.js`, zug11 @ 80dd03f9558, clés de production) : 353 ouvertures, cinq profils, 1440 et 360 px (Verwaltung à 360 seulement). Aucun plantage, aucune page vide, rien ne déborde à 360. « Konten nicht gelesen (HTTP 404) » : le banc n'a pas ce service, pas de conclusion. Chaque écran est ouvert, pas ses gestes.
 - Lot 2 de la paie quand A6 le donne.
 - Homonymes dans la Zeiterfassung : lignes identiques, on ne voit pas laquelle on décompte (aucun montant faux).
 
