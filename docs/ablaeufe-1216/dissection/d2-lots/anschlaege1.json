@@ -182,17 +182,17 @@
    ]
   },
   "src/modules/bautagebuch/repository.js": {
-   "lignes": 139,
+   "lignes": 158,
    "tranches": [
     [
      1,
-     70,
-     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66)."
+     87,
+     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66). · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
     ],
     [
-     71,
-     139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     88,
+     158,
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
     ]
    ]
   },
@@ -227,17 +227,17 @@
    ]
   },
   "src/modules/bautagebuch/components/BautagebuchEintrag.jsx": {
-   "lignes": 188,
+   "lignes": 199,
    "tranches": [
     [
      1,
-     105,
-     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     114,
+     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Deux appareils : la feuille envoie ce qu'elle montrait à l'ouverture et dit la réunion. Même geste « Speichern »."
     ],
     [
-     106,
-     188,
-     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 84fe6c37d29) ; le contenu du changement n'est pas relu ici."
+     115,
+     199,
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 84fe6c37d29) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Deux appareils : la feuille envoie ce qu'elle montrait à l'ouverture et dit la réunion. Même geste « Speichern »."
     ]
    ]
   },

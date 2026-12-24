@@ -287,36 +287,41 @@
    ]
   },
   "src/modules/tagesbericht/components/TagEditor.jsx": {
-   "lignes": 1358,
+   "lignes": 1402,
    "tranches": [
     [
      1,
      300,
-     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider)."
+     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider). · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
      301,
-     506,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+     330,
+     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider). · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     507,
-     611,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+     331,
+     536,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     612,
-     911,
-     "markenSenden : marque « aus Vorschlag » envoyée par herkunftQ.setzen APRÈS enregistrement du champ (:618) ; effets : changement de jour/version, onLokal (semaine), envoi immédiat à pagehide/visibilitychange/online, nettoyage des brouillons d'autres profils (:675) ; repli téléphone ; sonde diktat au premier focus ; minuterie Josan jusqu'à 16 h ; aendern/planen ; C1 « In Geplant übernehmen » (Wochenvorrat, :778) ; F1 punktUebernehmen ; F2 uebernehmen (ajoute une ligne, jamais d'écrasement) ; F3 josanNehmen ; F4 diktatNehmen ; restNehmen."
+     537,
+     655,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     912,
-     1160,
+     656,
+     955,
+     "markenSenden : marque « aus Vorschlag » envoyée par herkunftQ.setzen APRÈS enregistrement du champ (:618) ; effets : changement de jour/version, onLokal (semaine), envoi immédiat à pagehide/visibilitychange/online, nettoyage des brouillons d'autres profils (:675) ; repli téléphone ; sonde diktat au premier focus ; minuterie Josan jusqu'à 16 h ; aendern/planen ; C1 « In Geplant übernehmen » (Wochenvorrat, :778) ; F1 punktUebernehmen ; F2 uebernehmen (ajoute une ligne, jamais d'écrasement) ; F3 josanNehmen ; F4 diktatNehmen ; restNehmen. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
+    ],
+    [
+     956,
+     1204,
      "neuLaden (sortie de conflit) ; schwaerzenFragen (:909) : confirmation « endgültig schwärzen » puis onSchwaerzen avec version lue (Leitung en lecture) ; calculs d'affichage : statusAllein (HOTFIX TB-28 : un statut de travail sans texte n'est pas « abgegeben »), « Wie immer » statut+heure, repli des tâches, focus du jour, Geplant du jour (kompakt) ; rendu de l'en-tête : date ‹ ›, pastille « Gespeichert · hh:mm », statut par StatusPuecke ou JosanWahl, EingabeRest."
     ],
     [
-     1161,
-     1358,
+     1205,
+     1402,
      "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]

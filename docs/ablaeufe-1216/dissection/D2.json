@@ -25797,7 +25797,8 @@
     "src/modules/bautagebuch/repository.js:129",
     "src/modules/bautagebuch/repository.js:153",
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:78"
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:78",
+    "src/modules/bautagebuch/repository.js:72"
    ],
    "raison": "bautagebuch_schicht_lesen / bautagebuch_liste : lectures RPC (entrée du jour, liste de la période, livre Einsatzleitung).",
    "lot": "anschlaege1"

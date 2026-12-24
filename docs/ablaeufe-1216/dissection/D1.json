@@ -3535,7 +3535,9 @@
     "src/legacy/App.jsx:13314",
     "src/legacy/App.jsx:13321",
     "src/legacy/App.jsx:13324",
-    "src/legacy/App.jsx:13179"
+    "src/legacy/App.jsx:13179",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57"
    ],
    "ecrit": [
     {
@@ -3579,7 +3581,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
@@ -3596,7 +3598,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Vaut « genehmigt » tout de suite si darfEntscheiden(typ) (App.jsx:13300), sinon « eingereicht ». unterkunft/fahrgemeinschaft ont le droit mais pas la vue antr (DISPO_ALLOW).",
+   "doutes": "Vaut « genehmigt » tout de suite si darfEntscheiden(typ) (App.jsx:13300), sinon « eingereicht ». unterkunft/fahrgemeinschaft ont le droit mais pas la vue antr (DISPO_ALLOW). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3641,7 +3643,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -3656,7 +3658,10 @@
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
     "src/legacy/App.jsx:13447",
-    "src/legacy/App.jsx:13179"
+    "src/legacy/App.jsx:13179",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57",
+    "src/modules/abwesenheit/ohneSchirm1224.js:93"
    ],
    "ecrit": [
     {
@@ -3700,7 +3705,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
@@ -3711,7 +3716,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Pour un Antrag « sonstige/gespraech » le droit est sonder.antrag_sonstige [chefin, teamleiter, master] (App.jsx:13171), mais teamleiter n'a plus `abwesenheit` → profil effectif chefin. Tausch/Vorschuss sortis de cette liste (module P5). Chevauchement → retombe en « rueckfrage » (App.jsx:13400/13414).",
+   "doutes": "Pour un Antrag « sonstige/gespraech » le droit est sonder.antrag_sonstige [chefin, teamleiter, master] (App.jsx:13171), mais teamleiter n'a plus `abwesenheit` → profil effectif chefin. Tausch/Vorschuss sortis de cette liste (module P5). Chevauchement → retombe en « rueckfrage » (App.jsx:13400/13414). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3721,7 +3726,10 @@
     "src/legacy/App.jsx:13595",
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57",
+    "src/modules/abwesenheit/ohneSchirm1224.js:93"
    ],
    "ecrit": [
     {
@@ -3760,12 +3768,12 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
    ],
-   "doutes": "Les Ist déjà saisis ces jours-là repassent à « offen » (setIst, état relu par sGet avant).",
+   "doutes": "Les Ist déjà saisis ces jours-là repassent à « offen » (setIst, état relu par sGet avant). Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites).",
    "teil": "app3"
   },
   {
@@ -3774,7 +3782,10 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13447",
-    "src/legacy/App.jsx:13458"
+    "src/legacy/App.jsx:13458",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57",
+    "src/modules/abwesenheit/ohneSchirm1224.js:83"
    ],
    "ecrit": [
     {
@@ -3820,7 +3831,8 @@
      "devrait": false
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.antragStornieren",
@@ -3828,7 +3840,9 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57"
    ],
    "ecrit": [
     {
@@ -3861,7 +3875,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
@@ -3872,7 +3886,8 @@
      "devrait": true
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.antragWiederOeffnen",
@@ -3880,7 +3895,9 @@
    "appels": [
     "src/legacy/App.jsx:13409",
     "src/legacy/App.jsx:13437",
-    "src/legacy/App.jsx:13447"
+    "src/legacy/App.jsx:13447",
+    "src/modules/abwesenheit/ohneSchirm1224.js:56",
+    "src/modules/abwesenheit/ohneSchirm1224.js:57"
    ],
    "ecrit": [
     {
@@ -3911,7 +3928,8 @@
      "devrait": false
     }
    ],
-   "teil": "app3"
+   "teil": "app3",
+   "doutes": "Même geste, sans l'écran, par Josan après le « Ja » de la personne : abwesenheit/ohneSchirm1224.js (mêmes droit, statut vu, verrou du mois, portes et suites)."
   },
   {
    "id": "app.lnPerWhatsappErhalten",
@@ -6879,7 +6897,7 @@
    "id": "einsatzsteuerung.planAnAlleSenden",
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135",
     "src/modules/einsatzsteuerung/planSenden.js:904",
     "src/modules/einsatzsteuerung/planSenden.js:906",
     "src/modules/einsatzsteuerung/planSenden.js:918",
@@ -6921,7 +6939,7 @@
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde PlanSendenKnopf.jsx:45 darfSchreiben(\"plan\") ; serveur : state:wa = schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen (supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:152), state:msgs = schreiben.nachrichten|schreiben.plan (même migration :158), state:wa_ohne = même droit que state:wa (20261113432940_lauf4_wa_ohne_schluessel.sql:16)",
-   "doutes": "Deux surfaces, un corps : le libellé devient « Nicht gesendete Schichten senden » quand la semaine est déjà partie (PlanSendenKnopf.jsx:154, sous mae:client). L'écran WhatsApp (sendAll) n'est montré que si darfConf (App.jsx:13067) — droit bestaetigung, pas plan : deux gardes différentes pour le même geste. Le suivant côté MA (confirmer/refuser) est dans la part bestdurch : ids devinés.",
+   "doutes": "Deux surfaces, un corps : le libellé devient « Nicht gesendete Schichten senden » quand la semaine est déjà partie (PlanSendenKnopf.jsx:155, sous mae:client). L'écran WhatsApp (sendAll) n'est montré que si darfConf (App.jsx:13067) — droit bestaetigung, pas plan : deux gardes différentes pour le même geste. Le suivant côté MA (confirmer/refuser) est dans la part bestdurch : ids devinés.",
    "teil": "einsatz"
   },
   {
@@ -15125,7 +15143,7 @@
    "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
    "appels": [
     "src/modules/abwesenheit/wirkung.js:278",
-    "src/modules/abwesenheit/wirkung.js:333"
+    "src/modules/abwesenheit/wirkung.js:336"
    ],
    "ecrit": [
     {
@@ -15137,7 +15155,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:330)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:333)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15162,7 +15180,7 @@
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)",
      "devrait": false
     }
@@ -15175,7 +15193,7 @@
    "appels": [
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:26",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27",
-    "src/modules/abwesenheit/wirkung.js:328"
+    "src/modules/abwesenheit/wirkung.js:331"
    ],
    "ecrit": [
     {
@@ -18660,7 +18678,7 @@
    "id": "projekte.planLvGlockeSenden",
    "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138"
    ],
    "ecrit": [
     {
@@ -24580,6 +24598,14 @@
    ],
    "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit",
    "teil": "bestdurch"
+  },
+  {
+   "id": "ma-design.planGeoeffnetMelden",
+   "appels": [
+    "src/modules/ma-design/planGeoeffnet1224.js:31"
+   ],
+   "raison": "trace technique automatique à l'ouverture de Heute / Woche (rpc ma_plan_geoeffnet_melden, au plus une par heure ; clé ma:plan_geoeffnet_1224, éteinte) — aucun geste de la personne",
+   "teil": "app4"
   }
  ],
  "nonEcritures": [
@@ -25158,6 +25184,23 @@
     "src/modules/abwesenheit/urlaubNachholen1224.js:34"
    ],
    "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
+   "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/trittAn1224.js:26",
+    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:170",
+    "src/modules/ma-design/planGeoeffnet1224.js:40",
+    "src/modules/ma-design/planGeoeffnet1224.js:42"
+   ],
+   "raison": "retrait d'un élément d'un Set ou d'une Map en mémoire (abonné, ligne décochée, trace d'envoi) — rien n'est écrit",
+   "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/usePersonenLage1224.js:19"
+   ],
+   "raison": "lecture (verwaltungRepository.einsatzFreigaben)",
    "teil": "abwma"
   }
  ],

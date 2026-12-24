@@ -27,27 +27,32 @@
    ]
   },
   "src/modules/tagesbericht/ablaufRepository.js": {
-   "lignes": 327,
+   "lignes": 336,
    "tranches": [
     [
      1,
      300,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches."
     ],
     [
      301,
-     301,
+     309,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches."
+    ],
+    [
+     310,
+     310,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     302,
-     304,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     311,
+     313,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches."
     ],
     [
-     305,
-     327,
-     "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
+     314,
+     336,
+     "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches."
     ]
    ]
   },
@@ -72,16 +77,16 @@
    ]
   },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
-   "lignes": 380,
+   "lignes": 381,
    "tranches": [
     [
      1,
-     191,
-     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     192,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : onGeste : l'écran porteur relit sa liste après un geste réussi."
     ],
     [
-     192,
-     380,
+     193,
+     381,
      "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]

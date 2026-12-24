@@ -2667,7 +2667,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -2761,7 +2761,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3077,7 +3077,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3247,7 +3247,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3351,7 +3351,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanSendenZeile — src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3492,7 +3492,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -5505,7 +5505,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -5597,7 +5597,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -7431,7 +7431,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7439,12 +7439,12 @@
      "geste": "projekte.planLvGlockeSenden",
      "profil": "einsatzleiter",
      "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213) (aucun signal hors écran)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2848"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2852"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2381",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2385",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2478",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1998"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2482",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2002"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2596",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2236"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2600",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2075"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2079"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25624,26 +25624,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:120"
    },
    "schritte": [
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:120",
      "beleg": "src/modules/lohn/pruefassistent.js:216"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:120",
      "beleg": "src/modules/lohn/pruefassistent.js:612"
     },
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:137",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:148",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:120"
     }
    ],
    "endSignal": {
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2801) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2805) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
