@@ -127,9 +127,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
       for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const r = nach ? await onErgaenzen(args) : await onEinreichen(args, { geschrieben: fertig });
       fertig(r);
-    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err);
-      else if (gelegt && belegSollWarten(err)) { belegWartenLassen(gelegt); toast && toast(tt(BELEG_BLEIBT_TEXT)); onClose && onClose(); }
-      else { if (gelegt) belegErledigt(gelegt); toast && toast(...tankFehlerMeldung(err)); } }
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else if (gelegt && belegSollWarten(err)) { belegWartenLassen(gelegt); toast && toast(tt(BELEG_BLEIBT_TEXT)); onClose && onClose(); } else { if (gelegt) belegErledigt(gelegt); toast && toast(...tankFehlerMeldung(err)); } }
     sperre.current.geben();
     if (!quittiert) setBusy(false);
   };
