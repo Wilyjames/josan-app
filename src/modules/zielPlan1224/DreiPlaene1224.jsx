@@ -79,7 +79,7 @@ function ZielWahl({ r, setZiel, heute, adresse = null }) {
   );
 }
 
-function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon }) {
+function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon, bettenVon }) {
   const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
   const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -105,6 +105,14 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
     Promise.resolve().then(() => onWocheLaden(fehltMontag)).then((x) => { if (!(x && x.ok)) nein(x); }, () => nein(null));
   }, [fehltMontag, onWocheLaden, versuch]);
   const vor = vorS.marke === marke ? vorS.a : null, eingetragen = !!getan && getan.status === "eingetragen";
+  //  ce qui sera écrit, lits compris (betten.js) : lu au moment du clic, montré avant le oui
+  const [vorbereitet, setVorbereitet] = useState(false);
+  const vorbereiten = async () => {
+    setFehler(""); const a = auftragAus(gewaehlt, r, stand, { adresse: txt(ziel && ziel.adresse) });
+    if (!bettenVon || !a.ok) { setVor({ marke, a }); return; }
+    setVorbereitet(true); let x; try { x = await bettenVon(a, stand); } catch { x = { ...a, offen: ["Die Unterkünfte sind nicht gelesen: kein Bett wird reserviert.", ...a.offen] }; }
+    setVorbereitet(false); setVor({ marke, a: x });
+  };
   const ja = async () => {
     if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
@@ -178,7 +186,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
               ) : gewaehlt ? (
                 <div className="zp-fuss" data-gewaehlt-fuss="">
                   <p><b>{`${tt("Plan")} ${gewaehlt.buchstabe} · ${tt(gewaehlt.titel)}`}</b>: {tt(gewaehlt.satz)}</p>
-                  {tueren ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => { setFehler(""); setVor({ marke, a: auftragAus(gewaehlt, r, stand) }); }}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button>
+                  {tueren ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} disabled={vorbereitet} onClick={vorbereiten}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button>
                     : onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
                 </div>
               ) : null}
@@ -203,10 +211,11 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
  * @param ziel           le but de départ { baustelle, anzahl, kw … } (Wily le remplit depuis la phrase)
  * @param tueren         les deux portes de uebernehmen.js (`zielPlanTueren()`) : la carte demande elle-même le « Ja », écrit, puis offre « Rückgängig » ;
  *                       l'hôte ne les donne qu'à qui a le droit d'écrire le plan. Absent : `onUebernehmen`.
+ * @param bettenVon      (ordre, stand) → l'ordre avec les lits à réserver (betten.js `mitBetten`) ; absent : le plan seul, comme avant
  * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
  */
-export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null }) {
+export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
   if (!an()) return null;
-  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} />;
+  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }

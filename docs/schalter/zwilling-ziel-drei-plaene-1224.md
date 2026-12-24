@@ -36,6 +36,8 @@ Matériel dans le même « Ja » (décision COORD 24.12, b) : si le chantier a d
 
 Lit réservé en silence (décision COORD 24.12, c) : `unterkunftBelegen` accepte `still` ; le séjour est écrit et compté, aucune cloche ne part, et les écrans de la personne ne le montrent pas encore (`unterkunft/stilleBetten.js`). « Plan senden » l'annonce à qui vient de recevoir son plan (clé allumée ; éteinte : rien n'est lu). Repris avant l'envoi : la personne n'en sait rien. Si l'annonce est refusée, l'écran nomme les personnes. Avant d'éteindre la clé, envoyer les plans déjà pris : sinon leurs lits restent muets. Preuve : `unterkunft/__tests__/stille-betten-1224.test.js`.
 
+Les lits dans le même « Ja » (`betten.js`) : qui a besoin d'un lit vient de la règle de la maison Unterkunft (`ukBedarf`) ; la maison proche avec de la place vient de `haeuserInDerNaehe` ; une maison « loin ou inconnue » n'est jamais prise. La carte montre les maisons avant le oui. Un refus reprend tout en ordre inverse et l'écran nomme le pas (« Unterkunft: … »). « Rückgängig » rend les lits puis le Kasten ; si le Kasten a changé, rien ne bouge. Le même chemin sert la page et Wily. L'adresse du chantier, si elle est connue, entre dans le Kasten. Preuve : `zielPlan1224/__tests__/betten-1224.test.js`.
+
 Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
 
 ## Ce qui ne change pas
