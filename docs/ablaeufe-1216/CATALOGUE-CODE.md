@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6384 |
+| fichiers lus | 6378 |
 | fonctions qui écrivent | 753 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 299 |
@@ -145,10 +145,10 @@
 |---|---|---|---|---|---|---|
 |  dateien Repository Roh | 1. Status Setzen | `src/modules/dateien/repository.js:128` | `src/modules/anschlaege/components/SchwarzesBrett.jsx:208` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
 |  dateien Repository Roh | 2. Status Entfernen | `src/modules/dateien/repository.js:214` | `src/modules/datencenter/components/DatencenterView.jsx:379` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
-|  dateien Repository Roh | 3. Foto Hinzufuegen | `src/modules/dateien/repository.js:374` | `src/modules/dateien/components/BaustellenPostfach.jsx:527` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
-|  dateien Repository Roh | 4. Foto Loeschen | `src/modules/dateien/repository.js:454` | `src/modules/dateien/components/BaustellenPostfach.jsx:991` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
-|  dateien Repository Roh | 5. Foto Wiederherstellen | `src/modules/dateien/repository.js:572` | `src/modules/dateien/components/BaustellenPostfach.jsx:1026` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
-|  dateien Repository Roh | 6. Foto Verschieben | `src/modules/dateien/repository.js:665` | `src/modules/dateien/components/BaustellenPostfach.jsx:1066` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
+|  dateien Repository Roh | 3. Foto Hinzufuegen | `src/modules/dateien/repository.js:374` | `src/modules/dateien/components/BaustellenPostfach.jsx:535` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
+|  dateien Repository Roh | 4. Foto Loeschen | `src/modules/dateien/repository.js:454` | `src/modules/dateien/components/BaustellenPostfach.jsx:999` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
+|  dateien Repository Roh | 5. Foto Wiederherstellen | `src/modules/dateien/repository.js:572` | `src/modules/dateien/components/BaustellenPostfach.jsx:1034` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
+|  dateien Repository Roh | 6. Foto Verschieben | `src/modules/dateien/repository.js:665` | `src/modules/dateien/components/BaustellenPostfach.jsx:1074` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
 | Dateien | 1. Seede Demo Dateien | `src/modules/dateien/repository.js:743` | `src/legacy/App.jsx:1468` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (module, `src/lib/roles.js:1338`) |
 
 ## Module datencenter
@@ -289,7 +289,7 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 | Kv | 1. Einreichen | `src/modules/kraftstoff/repository.js:552` | `src/legacy/App.jsx:21432` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Kv | 2. Tankbeleg Direkt Loeschen | `src/modules/kraftstoff/repository.js:952` | `src/modules/dateien/components/BaustellenPostfach.jsx:1213` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Kv | 2. Tankbeleg Direkt Loeschen | `src/modules/kraftstoff/repository.js:952` | `src/modules/dateien/components/BaustellenPostfach.jsx:1221` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kv | 3. Verbrauch Regeln Speichern | `src/modules/kraftstoff/repository.js:1137` | `src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx:43` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kv | 4. Weg Toleranz Speichern | `src/modules/kraftstoff/repository.js:1176` | `src/modules/kraftstoff/components/WegToleranzEinstellung.jsx:37` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kv | 5. Wochen Begruendung Speichern | `src/modules/kraftstoff/repository.js:1218` | `src/modules/kraftstoff/components/Wochenprognose.jsx:89` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
@@ -385,7 +385,7 @@
 |  ln Postfach Repository Roh | 5. Ausnahme Setzen | `src/modules/ln/postfachRepository.js:387` | `src/modules/ln/components/LnPostfach.jsx:484` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  ln Postfach Repository Roh | 6. Ausnahme Zuruecknehmen | `src/modules/ln/postfachRepository.js:413` | `src/modules/ln/components/LnPostfach.jsx:487` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  ln Postfach Repository Roh | 7. Prioritaet Setzen | `src/modules/ln/postfachRepository.js:451` | `src/modules/ln/components/LnPostfach.jsx:494` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  rechnung Repository Roh | 1. Zeitraum Zuordnen | `src/modules/ln/rechnungRepository.js:247` | `src/modules/dateien/components/BaustellenPostfach.jsx:428` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  rechnung Repository Roh | 1. Zeitraum Zuordnen | `src/modules/ln/rechnungRepository.js:247` | `src/modules/dateien/components/BaustellenPostfach.jsx:436` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  rechnung Repository Roh | 2. Aufheben | `src/modules/ln/rechnungRepository.js:371` | `src/legacy/App.jsx:16895` | einsatzleiter | — | plan (appelant, `src/legacy/App.jsx:16856`) |
 |  rechnung Repository Roh | 3. Bestaetigen | `src/modules/ln/rechnungRepository.js:196` | `src/legacy/App.jsx:17068` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  rechnung Repository Roh | 4. Ablehnen | `src/modules/ln/rechnungRepository.js:306` | `src/legacy/App.jsx:6010` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (appelant, `src/legacy/App.jsx:6139`) |
@@ -533,9 +533,9 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  befunde | 1. Befund Anlegen | `src/modules/statistik/befunde.js:127` | `src/modules/statistik/components/Wirtschaft.jsx:351` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  befunde | 2. Befund Abschliessen | `src/modules/statistik/befunde.js:217` | `src/modules/statistik/components/Wirtschaft.jsx:751` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  befunde | 3. Aufgabe Verknuepfen | `src/modules/statistik/befunde.js:284` | `src/modules/statistik/components/Wirtschaft.jsx:724` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 1. Befund Anlegen | `src/modules/statistik/befunde.js:127` | `src/modules/statistik/components/Wirtschaft.jsx:350` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 2. Befund Abschliessen | `src/modules/statistik/befunde.js:217` | `src/modules/statistik/components/Wirtschaft.jsx:745` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 3. Aufgabe Verknuepfen | `src/modules/statistik/befunde.js:284` | `src/modules/statistik/components/Wirtschaft.jsx:718` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 1. Vorschlagen | `src/modules/statistik/entscheidungen.js:75` | `src/modules/statistik/components/WirtschaftCockpit.jsx:561` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 2. Korrigieren | `src/modules/statistik/entscheidungen.js:191` | `src/modules/statistik/components/WirtschaftCockpit.jsx:644` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 3. Wirkung Erfassen | `src/modules/statistik/entscheidungen.js:276` | `src/modules/statistik/components/WirtschaftCockpit.jsx:970` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
