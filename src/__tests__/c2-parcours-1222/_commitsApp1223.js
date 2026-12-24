@@ -255,6 +255,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
   "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
   "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
+  "aeab859d114bcf1511202db2e76d81d98bbd3847",   // 24.12 K7 : Wochenplan à deux (fix:wochenplan_beides_gespeichert_1224)
   "0c302055a1ad6dccec347563cb8abc65a7cf64ba",   // Gardes : les lignes neuves nommées une par une, le rappel du Nachweis en dernier
   "3c470aeafbc912932946cadca498e290ddc840dc",   // Lage, Plan, Bereitschaft : chaque chiffre dit ce qu'il compte et ce qui manque (points 10,
   "1cbf138d3e90651eda65d057c8d557158c98c6b1",   // Wochenplan : une ligne de cinq jours supprimée, un seul message ; véhicule : le changement
