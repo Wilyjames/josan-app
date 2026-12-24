@@ -15,10 +15,14 @@ Lot 5 (ce commit) : la lecture unique. `gedaechtnisEins()` (pur) prend les quatr
 
 Corriger passe par les portes qui existent : une Lehre se clôt ou se rouvre avec un motif (droit « erfahrung » de la matrice) ; un « weniger davon » de Wily se remet à zéro, pour soi seulement. Une ligne comptée (réponses, décisions) ne se corrige pas ici : elle change avec les faits.
 
+Lot 7 : la page calme « Das habe ich gelernt » (`src/modules/gedaechtnisEins1224/Gelernt1224.jsx`) : le nombre, la phrase, les lignes par source. Une seule action par ligne et seulement pour qui a le droit : « Stimmt nicht mehr » (clore une Lehre, motif obligatoire), « Gilt wieder », « Zurücksetzen ». Images : `docs/captures/ein-gedaechtnis-1224/`.
+
 ## Ce qui ne change pas
 
-Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. Aucun écran ne lit encore cette liste (lot 7).
+Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La page n'est pas encore montée dans Wily, Smart et la ville (à faire avec JUMEAU-1 et S2).
 
 ## Essais
+
+`src/modules/gedaechtnisEins1224/__tests__/gelernt-1224-chromium.test.js` : 1440 et 390, clair et sombre ; le nombre de la tête = les lignes comptées ; corriger puis relire ; sans droit, sans la ville, la ville qui tombe.
 
 `src/lib/gedaechtnisEins1224/__tests__/ein-gedaechtnis-1224.test.js` (monde inventé) : même forme et même nombre ; Lehre close lisible et non comptée ; pas lu ≠ rien appris ; clé éteinte = aucune lecture ; trois demandes = une lecture, le même objet ; correction par la porte de la source.
