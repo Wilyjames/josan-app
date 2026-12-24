@@ -4,7 +4,7 @@
 //  src/ (perf-0511/diagnose-register-projektion-lecteurs ②). L'edge les importe d'ici (comme lnNummerKern.js de M9)
 //  et kern.js les ré-exporte : son API ne change pas. Aucun import, aucun réseau.
 // ============================================================
-export const FUNKTION_VERSION = "ln-mail 2026-12-03.3";   // revue M3 : /sendMail + marque, pas de brouillon (Mail.ReadWrite non accordé)
+export const FUNKTION_VERSION = "ln-mail 2026-12-24.1";   // revue M3 : /sendMail + marque, pas de brouillon (Mail.ReadWrite non accordé)
 export const SCHALTER = "ln:mail_ms_1203";
 export const ZEITZONE = "Europe/Berlin";
 /** Graph /sendMail : une requête JSON reste sous 4 Mo. Pièces regroupées en parties de ≤ 2,9 Mo de base64 ; un PDF

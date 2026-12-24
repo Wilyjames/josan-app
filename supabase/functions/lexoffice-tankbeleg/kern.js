@@ -31,7 +31,7 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-02.5";   // M9 (02.12) lexoffice-schluessel-app : la clé saisie dans l'app (hier : 2026-12-02.4, env seule)
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-24.1";   // M9 (02.12) lexoffice-schluessel-app : la clé saisie dans l'app (hier : 2026-12-02.4, env seule)
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
 // N7 / R3 (revues M3) : chaque appel — réponse ET lecture du corps — est coupé après ZEITLIMIT_MS (AbortController +
@@ -542,6 +542,12 @@ export function schonDaMeldung(treffer) {
 
 /** Un appel Lexware sous le métronome et le délai du passage (même forme que `rufe` de verarbeiten). */
 async function rufeLexware(f, takt, zeitlimitMs, url, init) {
+  const r = await rufeLexwareEinmal(f, takt, zeitlimitMs, url, init);
+  // F3 (24.12.2026) : une LECTURE perdue en route (réseau, délai, 502/503/504) est redemandée une fois ; un POST jamais.
+  const verloren = r.res === null || (r.res && [502, 503, 504].includes(r.res.status));
+  return verloren && init.method === "GET" ? rufeLexwareEinmal(f, takt, zeitlimitMs, url, init) : r;
+}
+async function rufeLexwareEinmal(f, takt, zeitlimitMs, url, init) {
   if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };
   await takt.vor();
   if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };
@@ -674,6 +680,8 @@ export function bearerToken(kopf) {
 }
 const ID_RE = /^[A-Za-z0-9_.:-]{1,120}$/;
 /** Le code SQL d'une erreur PostgREST → le statut HTTP de la réponse. */
+/** S2 (24.12.2026) : essais répétés. `frei(uid)` compte les recherches et les refus de droit ; false = 429. */
+const ZU_VIELE = Object.freeze({ status: 429, body: { fehler: "zu_viele_anfragen" } });
 function torStatus(e) {
   const c = e && typeof e === "object" ? String(e.code || "") : "";
   if (c === "42501") return 403;
@@ -690,7 +698,7 @@ function torStatus(e) {
  *   melden(id, meldung)      → marque bereits_in_lexoffice (service_role) ;
  *   env, fetch, takt.
  */
-export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftrag, melden, protokoll = () => {},
+export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftrag, melden, frei = async () => true, protokoll = () => {},
   takt = neuerTakt(), zeitlimitMs = STRENG_ZEITLIMIT_MS }) {
   if (!token) return { status: 401, body: { fehler: "jwt_fehlt" } };
   let u = null;
@@ -703,6 +711,7 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
   let a;
   try { a = await auftrag(token, belegId, teilId); } catch (e) {
     const st = torStatus(e);
+    if (st === 403 && !(await frei(u.id))) return ZU_VIELE;   // un compte sans droit qui insiste
     return { status: st, body: { fehler: st === 403 ? "recht" : st === 409 ? "aus" : st === 404 ? "unbekannt" : st === 401 ? "jwt_ungueltig" : "auftrag" } };
   }
   if (!a || typeof a !== "object" || a.id == null) return { status: 404, body: { fehler: "unbekannt" } };
@@ -718,6 +727,7 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
   if (md !== "echt") return { status: 200, body: { schon_da: false, geprueft: false, modus: md } };   // TROCKEN : rien ne part chez Lexware
   const ct = b.betrag != null && b.betrag !== "" ? centRund(b.betrag) : null;
   const betrag = ct != null && ct > 0 ? zwei(ct) : a.betrag;
+  if (!(await frei(u.id))) return ZU_VIELE;
   const suche = neueSchonDaSuche({ key: String(env.LEXOFFICE_API_KEY || "").trim(), fetch: f, takt, zeitlimitMs });
   const p = await suche.pruefen({ betrag, datum: a.beleg_datum, nummer: a.voucher_nummer || null, name: a.kontakt_name || null });
   if (p.fehler) {

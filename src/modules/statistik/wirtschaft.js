@@ -1476,7 +1476,7 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     if (!e || !inPeriode(e.date, periode, anker)) continue;
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
-    if (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
+    if (!e.abwesendBezahlt && (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e)))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
     const net = netBy ? +(netBy[e.id] || 0) : +e.net; if (e.wirk && e.wirk.zaehlt && net > 0) stunden[k] = (stunden[k] || 0) + net / 60;   // D9 : heures du Lohn si netBy
   }
   return { stunden, unbestaetigt };

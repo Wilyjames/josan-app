@@ -20,10 +20,15 @@ import { gesamtRechnen, DOMAENE_NAME, SCHICHT_DOMAENEN } from "../../anschluss/g
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn } from "../../anschluss/juges/richter.js";
 import { v2Werkzeuge } from "../../anschluss/werkzeugTor.js";
 import { fahrerEchtAn } from "../../anschluss/fahrerEchtSchalter1219.js";
-import { schlechtester } from "../../kern/verdikt.js"; import { stundenText } from "../../kern/zeit.js";
+import { schlechtester } from "../../kern/verdikt.js"; import { stundenText, berlinMinuten, berlinTeile } from "../../kern/zeit.js";
 
 export const ZIEL_ALLE_QUELLEN_SCHALTER = "zwilling:ziel_alle_quellen_1224";
 export const zielAlleQuellenAn = (an = schalterAn) => { try { return an(ZIEL_ALLE_QUELLEN_SCHALTER) === true; } catch { return false; } };
+//  DEUXIÈME PAS (24.12, clé `zwilling:ziel_mittel_suche_1224`, AUS par défaut ; fiche docs/schalter/zwilling-ziel-mittel-suche-1224.md) :
+//  véhicule, lit et matériel sont recalculés par le moteur AVEC L'ÉQUIPE DE CHAQUE VARIANTE (plus « wie geplant »), et la Langzeitmiete
+//  est une option calculée. N'a de sens qu'avec la première clé allumée.
+export const ZIEL_MITTEL_SUCHE_SCHALTER = "zwilling:ziel_mittel_suche_1224";
+export const zielMittelSucheAn = (an = schalterAn) => { try { return an(ZIEL_ALLE_QUELLEN_SCHALTER) === true && an(ZIEL_MITTEL_SUCHE_SCHALTER) === true; } catch { return false; } };
 
 /** Le nom que `realZustand` donne à la source ← les sources du registre qui la portent. */
 export const MITTEL_QUELLEN = Object.freeze({ Fahrzeuge: ["Fahrzeuge", "Fahrzeug-Zuordnungen"], Unterkunft: ["Unterkünfte"], Material: ["Material", "Material-Bewegungen"] });
@@ -31,6 +36,22 @@ const WORT = Object.freeze({ bereit: "bereit", zu_bestaetigen: "zu bestätigen",
 const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "fuehrerscheine", "bestaetigungen"];
 const L = (v) => (Array.isArray(v) ? v : null);
 let ZULETZT = null;   // une lecture par état de l'app et par horizon (les deux cartes et leurs lignes la partagent)
+
+/** Les verdicts du moteur, rangés : par Schicht (`je`), par domaine (`zeilen`), et l'état d'ensemble. `nur` : seulement ces Schichten. */
+function auswerten(g, nur = null) {
+  const je = new Map(), zahl = Object.fromEntries(SCHICHT_DOMAENEN.map((d) => [d, { bereit: 0, zu_bestaetigen: 0, nicht_moeglich: 0, minuten: 0 }]));
+  for (const e of g.jeEngagement || []) {
+    if (nur && !nur.has(e.engagementId)) continue;
+    const d = e.domaene || {}, da = SCHICHT_DOMAENEN.filter((x) => d[x]);
+    for (const x of da) if (zahl[x][d[x].zustand] != null) { zahl[x][d[x].zustand] += 1; if (d[x].zustand === "nicht_moeglich") zahl[x].minuten += (e.minuten && e.minuten.gefordert) || 0; }
+    je.set(e.engagementId, { zustand: da.length ? schlechtester(da.map((x) => d[x].zustand)) : "bereit",
+      offen: da.filter((x) => d[x].zustand === "zu_bestaetigen").map((x) => DOMAENE_NAME[x]), blockiert: da.filter((x) => d[x].zustand === "nicht_moeglich").map((x) => DOMAENE_NAME[x]),
+      fahrzeug: d.fahrzeug ? d.fahrzeug.zustand : null, fahrerFehlt: !!(d.fahrzeug && Array.isArray(d.fahrzeug.fehlend) && d.fahrzeug.fehlend.some((f) => f && f.funktion === "fahrer")), domaene: Object.fromEntries(da.map((x) => [x, { zustand: d[x].zustand }])), minuten: (e.minuten && e.minuten.gefordert) || 0, baustelle: e.baustelle, segment: e.segment });
+  }
+  const zeilen = SCHICHT_DOMAENEN.filter((d) => zahl[d].bereit + zahl[d].zu_bestaetigen + zahl[d].nicht_moeglich > 0)
+    .map((d) => `${DOMAENE_NAME[d]}: ${["bereit", "zu_bestaetigen", "nicht_moeglich"].filter((z) => zahl[d][z] || z === "bereit").map((z) => `${zahl[d][z]} ${WORT[z]}${z === "nicht_moeglich" && zahl[d].minuten ? ` (${stundenText(zahl[d].minuten)})` : ""}`).join(", ")}`);
+  return { je, zeilen, zustand: je.size ? schlechtester([...je.values()].map((x) => x.zustand)) : "bereit" };
+}
 
 /**
  * La lecture du moteur sur l'horizon. → null (clé AUS, ou plan non chargé), sinon
@@ -51,16 +72,7 @@ export function mittelImHorizont(stand, von, bis, { an = zielAlleQuellenAn, lese
     const { g } = rechnen(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });
     const q = a.quellen || {};
     const quellen = Object.fromEntries(Object.entries(MITTEL_QUELLEN).map(([name, l]) => [name, l.every((x) => q[x] === "gelesen") ? "gelesen" : "nicht gelesen"]));
-    const je = new Map(), zahl = Object.fromEntries(SCHICHT_DOMAENEN.map((d) => [d, { bereit: 0, zu_bestaetigen: 0, nicht_moeglich: 0, minuten: 0 }]));
-    for (const e of g.jeEngagement || []) {
-      const d = e.domaene || {}, da = SCHICHT_DOMAENEN.filter((x) => d[x]);
-      for (const x of da) if (zahl[x][d[x].zustand] != null) { zahl[x][d[x].zustand] += 1; if (d[x].zustand === "nicht_moeglich") zahl[x].minuten += (e.minuten && e.minuten.gefordert) || 0; }
-      je.set(e.engagementId, { zustand: da.length ? schlechtester(da.map((x) => d[x].zustand)) : "bereit",
-        offen: da.filter((x) => d[x].zustand === "zu_bestaetigen").map((x) => DOMAENE_NAME[x]), blockiert: da.filter((x) => d[x].zustand === "nicht_moeglich").map((x) => DOMAENE_NAME[x]) });
-    }
-    const zeilen = SCHICHT_DOMAENEN.filter((d) => zahl[d].bereit + zahl[d].zu_bestaetigen + zahl[d].nicht_moeglich > 0)
-      .map((d) => `${DOMAENE_NAME[d]}: ${["bereit", "zu_bestaetigen", "nicht_moeglich"].filter((z) => zahl[d][z] || z === "bereit").map((z) => `${zahl[d][z]} ${WORT[z]}${z === "nicht_moeglich" && zahl[d].minuten ? ` (${stundenText(zahl[d].minuten)})` : ""}`).join(", ")}`);
-    wert = Object.freeze({ quellen, je, zeilen, zustand: je.size ? schlechtester([...je.values()].map((x) => x.zustand)) : "bereit" });
+    wert = Object.freeze({ quellen, ...auswerten(g), lesung: a, stand: s, opt: { werkzeuge: W, fahrerEcht: fahrerEchtAn() } });
   } catch { wert = null; }   // un état illisible : comme la clé éteinte (« nicht gelesen »), jamais une page cassée
   ZULETZT = { k, wert };
   return wert;
@@ -79,4 +91,71 @@ export function zustandMitMitteln(zustand, engagementIds, m) {
   if (!m) return zustand;
   const offen = (Array.isArray(engagementIds) ? engagementIds : []).some((id) => { const z = (m.je.get(id) || {}).zustand; return z && z !== "bereit"; });
   return offen ? schlechtester([zustand, "zu_bestaetigen"]) : zustand;
+}
+
+// ------------------------------------------------------------
+//  DEUXIÈME PAS · `zwilling:ziel_mittel_suche_1224` (AUS : rien de ce qui suit n'est appelé).
+// ------------------------------------------------------------
+const liste = (v) => (Array.isArray(v) ? v : []);
+const sig = (z) => `${z.ressourceId}|${z.engagementId}|${z.rolle}`;
+const OFFEN = 9e12;   // « pas de fin connue », comme ressourcen/lesen/fahrzeugeLesen.js
+
+/**
+ * Véhicule, lit et matériel des Schichten d'UNE variante, recalculés par le moteur avec l'équipe de cette variante : les personnes
+ * qu'elle place tiennent leur poste, donc le conducteur, la Zuordnung du Fuhrpark et le nombre de lits sont ceux de CETTE équipe.
+ * Un renfort externe est une personne fictive (jamais sûre). → null (clé AUS, pas de lecture) ou { je, zeilen, zustand }.
+ */
+export function mittelMitTeam(m, variante, { an = zielMittelSucheAn, rechnen = gesamtRechnen } = {}) {
+  if (!m || !m.lesung || !variante || !an()) return null;
+  try {
+    const e0 = m.lesung.eingabe, nur = new Set(liste(variante.abgedeckt));
+    const da = new Set(liste(e0.zuteilungen).map(sig));
+    const neu = liste(variante.zuteilungen).filter((z) => z && z.ressourceId && z.engagementId && z.segment && !da.has(sig(z)));
+    if (!neu.length) return auswerten({ jeEngagement: [...m.je].map(([engagementId, x]) => ({ engagementId, baustelle: x.baustelle, segment: x.segment, minuten: { gefordert: x.minuten }, domaene: x.domaene })) }, nur);
+    const bekannt = new Set(liste(e0.ressourcen).map((r) => r.id)), fremd = new Map();
+    for (const z of neu) {
+      if (bekannt.has(z.ressourceId)) continue;
+      const r = fremd.get(z.ressourceId) || { typ: "person", id: z.ressourceId, verfuegbar: [], eigenschaften: { funktionen: {}, fiktiv: true } };
+      r.verfuegbar.push({ ...z.segment });
+      const f = r.eigenschaften.funktionen[z.rolle] || { gueltig: [], offen: [], abgelaufen: [], gesperrt: [] };
+      f.offen.push({ ...z.segment }); r.eigenschaften.funktionen[z.rolle] = f; fremd.set(z.ressourceId, r);
+    }
+    const a2 = { ...m.lesung, eingabe: { ...e0, zuteilungen: [...liste(e0.zuteilungen), ...neu.map((z) => ({ ressourceId: z.ressourceId, engagementId: z.engagementId, segment: { ...z.segment }, rolle: z.rolle }))],
+      ressourcen: [...liste(e0.ressourcen), ...fremd.values()] } };
+    return auswerten(rechnen(a2, m.stand, m.opt).g, nur);
+  } catch { return null; }
+}
+
+/**
+ * La Langzeitmiete, calculée : `anzahl` véhicules de location de plus à partir de `ab` (AAAA-MM-JJ), le moteur des véhicules refait
+ * tout son couplage. Une Schicht compte si son véhicule était « nicht möglich » et ne l'est plus. Un véhicule de location n'est
+ * jamais « bereit » (le loueur n'a pas confirmé) et ses places ne sont pas mesurées : rien n'est supposé.
+ * → null (clé AUS, véhicules non lus) ou { minuten, schichten: [{ engagementId, baustelle, segment }], anzahl,
+ *   ohneFahrer : Schichten qui restent « nicht möglich » parce que le conducteur manque (une location n'y change rien) }.
+ */
+export function langzeitmieteRechnen(m, { ab, anzahl = 1 } = {}, { an = zielMittelSucheAn, rechnen = gesamtRechnen } = {}) {
+  if (!m || !m.lesung || !ab || !an() || m.quellen.Fahrzeuge !== "gelesen") return null;
+  try {
+    const fz = m.lesung.welt.fahrzeug, n = Math.max(1, Math.trunc(Number(anzahl) || 1));
+    if (!fz || !Array.isArray(fz.fahrzeuge)) return null;
+    const miet = Array.from({ length: n }, (_, i) => ({ typ: "fahrzeug", id: `langzeitmiete:${i + 1}`, verfuegbar: [{ von: berlinMinuten(ab, "00:00"), bis: OFFEN }],
+      eigenschaften: { kennzeichen: "Mietfahrzeug", status: "verfuegbar", sperre: null, sitze: null, reserve: null, zulaessigFuer: null, extern: true } }));
+    const a2 = { ...m.lesung, welt: { ...m.lesung.welt, fahrzeug: { ...fz, fahrzeuge: [...fz.fahrzeuge, ...miet] } } };
+    const nach = auswerten(rechnen(a2, m.stand, m.opt).g).je;
+    const schichten = [...m.je].filter(([id, x]) => x.fahrzeug === "nicht_moeglich" && nach.get(id) && nach.get(id).fahrzeug !== "nicht_moeglich")
+      .map(([engagementId, x]) => ({ engagementId, baustelle: x.baustelle, segment: x.segment, minuten: x.minuten }));
+    const ohneFahrer = [...m.je].filter(([id, x]) => x.fahrzeug === "nicht_moeglich" && nach.get(id) && nach.get(id).fahrzeug === "nicht_moeglich" && nach.get(id).fahrerFehlt).length;
+    return { minuten: schichten.reduce((s, x) => s + x.minuten, 0), schichten, anzahl: n, ohneFahrer };
+  } catch { return null; }
+}
+const datum = (min) => { const t = berlinTeile(min); return `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.${t.tag.slice(0, 4)} ${t.uhr}`; };
+/** Sous l'option « Langzeitmiete » : la même forme que entlastungAusZustand (jamais « Belegt » : le loueur n'a pas confirmé). */
+export function langzeitmieteEntlastung(m, option, mit = {}) {
+  const l = option && option.art === "langzeitmiete" ? langzeitmieteRechnen(m, { ab: option.verfuegbarAb, anzahl: option.anzahl }, mit) : null;
+  if (!l) return null;
+  const n = l.schichten.length, wort = l.anzahl === 1 ? "1 Mietfahrzeug" : `${l.anzahl} Mietfahrzeuge`;
+  const schichten = l.schichten.map((x) => Object.freeze({ baustelle: x.baustelle && x.baustelle !== "—" ? x.baustelle : "eine Baustelle", von: datum(x.segment.von), bis: datum(x.segment.bis) }));
+  return Object.freeze({ gelesen: true, belegt: false, minuten: l.minuten, schichten, verloren: 0, offen: l.anzahl, quellenFehlen: [],
+    text: n ? `Prüfhinweis: ${stundenText(l.minuten)} möglich in ${n} ${n === 1 ? "Schicht" : "Schichten"}, erst prüfen – ${wort} noch nicht bestätigt; Plätze nicht gemessen`
+      : `Prüfhinweis: keine Schicht wird durch ${wort} möglich${l.ohneFahrer ? `; in ${l.ohneFahrer} ${l.ohneFahrer === 1 ? "Schicht" : "Schichten"} fehlt der Fahrer, nicht das Fahrzeug` : ""}` });
 }

@@ -21,6 +21,7 @@ import { describe, it, expect } from "vitest";
 const MIG = path.join(process.cwd(), "supabase/migrations");
 const NAMEN = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
 const ERLAUBT = NAMEN;   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie retirée : toutes les migrations sont lues (① « périmètre » supprimé).
+const IM_BLOCK = "20261224005200_rollen_einmal_1224.sql";
 const cache = new Map();
 const text = (f) => {
   if (!cache.has(f)) cache.set(f, fs.readFileSync(path.join(MIG, f), "utf8"));
@@ -58,6 +59,9 @@ describe("② R30 · Vertretung expirée : les droits serveur tombent à l'éch�
     const l = letzte("fix_vertretung_rollen_dazu");
     expect(l.koerper).toMatch(GUELTIG);
     expect(zuKlient("fix_vertretung_rollen_dazu", l.rest)).toBe(true);
+    // 24.12.2026 (Z1) : le corps neuf, posé par un bloc qui garde l'entête et les droits : la même borne, aux deux endroits où il lit la table
+    const neu = ohneKommentare(text(IM_BLOCK)).split("('public.fix_vertretung_rollen_dazu(")[1].split("$koerper$")[1];
+    expect(neu.match(new RegExp(GUELTIG.source, GUELTIG.flags.replace("g", "") + "g"))?.length).toBe(neu.match(/from public\.zwilling_vertretung_recht/g).length);
   });
   it("rollen_von (d'où authorize, hat_recht_fuer et les policies héritent) n'ajoute ces rôles que sous la clé, et nulle part ailleurs", () => {
     const l = letzte("rollen_von");
@@ -69,7 +73,7 @@ describe("② R30 · Vertretung expirée : les droits serveur tombent à l'éch�
       expect(davor).toMatch(/fix_vertretung_recht_1217_an\(\)/);
     }
     const ausserhalb = ERLAUBT.filter((f) => f !== l.datei && /fix_vertretung_rollen_dazu\s*\(/.test(ohneKommentare(text(f)))
-      && !kopf("fix_vertretung_rollen_dazu").test(text(f)));
+      && !kopf("fix_vertretung_rollen_dazu").test(text(f)) && f !== IM_BLOCK);
     expect(ausserhalb).toEqual([]);
   });
   it("l'écran (meine_vertretung_rechte) : même borne ; expiré = [] ; clé AUS = []", () => {
