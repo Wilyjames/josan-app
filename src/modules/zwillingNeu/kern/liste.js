@@ -44,6 +44,7 @@ import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/dir
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
+import { istRegisterLeer } from "../../ln/rechnungWochen1223.js"; import { darfImportieren, lnOffenbachImportAn } from "../../lohn/rechnungsausgangImport.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, vorbei, wannText } from "./zeit.js";
 
@@ -78,6 +79,7 @@ export function suchVon(regel, id) {
 }
 /** L'endroit exact dans l'app : { view, anker, reiter, pfad }. Une Schicht nommée ouvre son Kasten dans le Wochenplan. */
 export function zielVon(f, profil, heute = null) {
+  if (istRegisterLeer(f)) return { view: "ln", anker: darfImportieren(profil) && lnOffenbachImportAn() ? "lohn-rechnungsausgang" : null, reiter: "rechnung", unteransicht: "rechnung", pfad: "/ln" };
   const auf = GENAUER[f.regel] && istProfil(profil) ? ansichtenVon(profil) : [], view = (GENAUER[f.regel] || []).find((v) => auf.includes(v)) || zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), rg = /^rechnung_fehlt:[\d.]+-[\d.]+\|(\d+)$/.exec(s(f.id)), kasten = m ? m[4] : rg ? rg[1] : null;   // « Rechnung fehlt » porte sa semaine et son Kasten dans son numéro
   const pfad = wochenPfad(view, isoTag(f.tag), heute, kasten && view === "plan" ? `/kasten-${kasten}` : "");   // sans Kasten connu : au moins la bonne semaine
@@ -369,7 +371,7 @@ export const einheitVon = (n) => (n === 1 ? "offener Punkt" : "offene Punkte");
 /** Par sujet : le même compte que le Planspiel (PROFILE.dran.jeArt), le plus grand d'abord. Le geste ouvre la liste entière de ce sujet. */
 function gruppenVon(offen, jede, profil, heute) {
   const g = new Map();
-  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, ziel = zielVon({ regel: f.regel, ziel: f.ziel }, profil, heute), e = g.get(k) || { thema: w.thema, anzahl: 0, geste: gesteFuer(k, ziel, w.geste), ziel, regel: k, rot: 0, ids: [], such: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); e.such = [...new Set([...e.such, ...suchVon(f.regel, f.id)])]; g.set(k, e); });
+  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, ziel = zielVon({ regel: f.regel, ziel: f.ziel, ...(istRegisterLeer(f) ? { id: f.id } : null) }, profil, heute), e = g.get(k) || { thema: w.thema, anzahl: 0, geste: gesteFuer(k, ziel, w.geste), ziel, regel: k, rot: 0, ids: [], such: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); e.such = [...new Set([...e.such, ...suchVon(f.regel, f.id)])]; g.set(k, e); });
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }

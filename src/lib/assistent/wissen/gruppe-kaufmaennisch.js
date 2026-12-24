@@ -26,7 +26,7 @@ import { istStorniert } from "../../istStorniert.js";
 import { dayDate, isoDay } from "../../dates.js";
 import { projektIstRand } from "../../../modules/projekte/logic.js";
 import { nachtragUebersicht, NACHTRAG_STATUS_WORT } from "../../../modules/projekte/nachtrag.js";
-import { mapStatus } from "../../../modules/ln/logic.js";
+import { mapStatus } from "../../../modules/ln/logic.js"; import { kaestenVon } from "../../../modules/ln/rechnungWochen1223.js";
 import { monatLaeuftNoch, abschliessbarAb } from "../../../modules/abschluss/logic.js";
 import { PRUEF_URSACHE } from "../../../modules/lohn/pruefassistent.js";
 import { anforderungenAnsicht } from "../../../modules/anforderungen/dispoAnsicht.js";
@@ -462,7 +462,7 @@ function leserVerlauf(p, welt) {
 function leserRechnungen(p, welt) {
   const titel = "Rechnungen";
   const ziel = zielIn(p, ["finanzen", "ln"]);
-  let liste = fileVon(welt, "rechnungFehlt");
+  let liste = kaestenVon(fileVon(welt, "rechnungFehlt"));
   const nachLn = n3An(N3_SCHALTER.rechnungFehltAlle);   // C2-UEBUNG M4 : seulement après un LN accepté ; sans la file, Josan ne sait pas
   if (!istListe(liste)) {
     const weeks = nachLn ? null : wochenVon(welt);

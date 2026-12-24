@@ -54,7 +54,7 @@ function vorbei(weeks, v, heuteTag, ohneAusgang) {
 }
 
 /**
- *  `lagerPositionen(zeilen, inventar, { weeks, now, ende, ohneAusgang, mengeZahl })`
+ *  `lagerPositionen(zeilen, inventar, { weeks, now, ende, ohneAusgang, mengeZahl, ohneVergangenes })`
  *
  *  `zeilen` : les lignes de `materialVerlauf(weeks)`. Rend une position par
  *  article (ou par nom non rattaché) et par Baustelle :
@@ -62,7 +62,7 @@ function vorbei(weeks, v, heuteTag, ohneAusgang) {
  *     fremd, einheitKonflikt, regel, dateIso, zeilen }`.
  */
 export function lagerPositionen(zeilen, inventar = [], {
-  weeks = [], now = new Date(), ende = () => null, ohneAusgang = () => false, mengeZahl = Number,
+  weeks = [], now = new Date(), ende = () => null, ohneAusgang = () => false, mengeZahl = Number, ohneVergangenes = false,
 } = {}) {
   const box = artikelZuName("Box", inventar); const zuName = new Map(), enden = new Map(); const treffen = (n, id) => { const k = `${typeof n}:${n}\u0001${typeof id}:${id}`; if (!zuName.has(k)) zuName.set(k, artikelZuName(n, inventar, id)); return zuName.get(k); }; const endeVon = (bs) => { if (!enden.has(bs)) enden.set(bs, ende(bs)); return enden.get(bs); }; // K4-PERF-MATERIAL 30.10 : un rattachement par (nom, id) et une fin par Baustelle, pas par ligne
   const gruppen = new Map(), heuteTag = berlinTag(now);
@@ -95,7 +95,7 @@ export function lagerPositionen(zeilen, inventar = [], {
     if (!v || !clean(v.name) || !clean(v.baustelle)) continue;
     // Un jour storniert ou Ausfall ne sort pas de matériel (n°182, Wortlaut 116).
     if (ohneAusgang(v.dayStatus)) continue;
-    if (vorbei(weeks, v, heuteTag, ohneAusgang)) continue;
+    if (ohneVergangenes && vorbei(weeks, v, heuteTag, ohneAusgang)) continue;
     const e = endeVon(v.baustelle);
     if (e && e < now) continue; // chantier passé : pas d'alerte
     nehmen(v, { name: v.name, artikelId: v.artikelId, menge: mengeZahl(v.menge) || 0, einheit: v.einheit, quelle: "plan" });

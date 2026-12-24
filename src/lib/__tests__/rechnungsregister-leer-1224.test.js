@@ -1,0 +1,52 @@
+// 24.12.2026 (COORD) : le Rechnungsregister est vide, 22 lignes « Rechnung fehlt » étaient ouvertes. La cause se dit une fois, avec le bouton de l'import. Noms inventés.
+import { afterEach, describe, expect, it } from "vitest";
+import * as F from "../../data/backendFlag.js";
+import * as W from "../../modules/ln/rechnungWochen1223.js";
+import { rechnungFehltQuelle } from "../c2Quellen.js";
+import { rechnungFehltFuerTodo } from "../../modules/ln/rechnungFehltStand.js";
+import { autoTodos } from "../../modules/todo/logic.js";
+import { entscheidungen } from "../entscheidungen.js";
+import { zielVon } from "../../modules/zwillingNeu/kern/liste.js";
+import { rechnung } from "../../modules/planspielFassung/direkt/faelle/nachlauf.js";
+import { wortZu } from "../../modules/zwillingNeu/kern/worte.js";
+
+const HEUTE = "2026-12-24", LEER = { rows: [], stand: "2026-10-02" };
+const roh = [["14.12-20.12.26|0", "Abzweig", "2026-12-18"], ["14.12-20.12.26|1", "Brücke", "2026-12-17"], ["16.11-22.11.26|0", "Abzweig", "2026-11-20"], ["09.11-15.11.26|0", "Abzweig", "2026-11-13"]]
+  .map(([key, baustelle, d]) => ({ key, baustelle, datum: new Date(`${d}T12:00:00`), grund: "ohne_re" }));
+const quelle = (rechnreg, l = roh) => rechnungFehltQuelle(l, HEUTE, { rechnreg });
+afterEach(() => F._readFromFuerBank({}));
+
+describe("Rechnungsregister ist leer", () => {
+  it("gelesen und leer : une ligne, qui dit combien de Kästen attendent", () => {
+    const l = quelle(LEER); expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ id: "register-leer", stand: "register_leer" }); expect(l[0].satz).toMatch(/^4 Kästen /);
+    expect(quelle(LEER, roh.slice(0, 1))[0].satz).toMatch(/^Ein Kasten /);
+  });
+  it("jamais quand on ne sait pas : pas lu, illisible, clé absente, sans liste ; ni avec une facture ; ni sans Kasten", () => {
+    for (const r of [undefined, null, {}, { rows: null }, { rows: [], ungelesen: true }, { rows: [{ nr: "1" }] }]) expect(quelle(r).some((x) => x.id === "register-leer"), JSON.stringify(r)).toBe(false);
+    expect(quelle(LEER, [])).toEqual([]); expect(quelle(LEER, null)).toBe(null);
+  });
+  it("la Lage : un seul fait, son propre texte, compté une fois", () => {
+    F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an", "business:rechnung_fehlt_alle_wochen_1213": "an" });
+    const e = entscheidungen({ rechnungFehlt: quelle(LEER) }).filter((x) => x.regel === "rechnung_fehlt");
+    expect(e).toHaveLength(1); expect(e[0]).toMatchObject({ id: "rechnung_fehlt:register-leer", text: "Rechnungsregister ist leer", anzahl: 1 }); expect(e[0].ursache).toMatch(/^4 Kästen /);
+  });
+  it("les mots et le bouton : l'import pour qui en a le droit, l'onglet Rechnungen pour les autres", () => {
+    const f = { id: "rechnung_fehlt:register-leer", regel: "rechnung_fehlt", ziel: "plan" };
+    for (const id of [f.id, `kompass:${f.id}`]) expect(wortZu({ ...f, id }).was).toBe("Rechnungsregister ist leer");
+    expect(zielVon(f, "lnb", HEUTE)).toMatchObject({ view: "ln", unteransicht: "rechnung" });
+    F._readFromFuerBank({ "ln:offenbach_signal_1208": "an" }); expect(zielVon(f, "lnb", HEUTE).anker).toBe("lohn-rechnungsausgang"); expect(zielVon(f, "einsatzleiter", HEUTE).anker).not.toBe("lohn-rechnungsausgang");
+    expect(wortZu({ id: "rechnung_fehlt:14.12-20.12.26|0", regel: "rechnung_fehlt" }).was).toBe("Die Rechnung für diese Woche fehlt");
+  });
+  it("les Aufgaben : une proposition ; Josan garde chaque Baustelle", () => {
+    const t = autoTodos({ rechnungOffen: rechnungFehltFuerTodo(quelle(LEER)) }).filter((x) => String(x.vorschlagKey).startsWith("auto:re:"));
+    expect(t.map((x) => x.titel)).toEqual(["Rechnungsregister ist leer"]);
+    expect(W.kaestenVon(quelle(LEER)).map((x) => x.baustelle)).toEqual(quelle({ rows: [{ nr: "1" }] }).map((x) => x.baustelle)); expect(W.kaestenVon(null)).toBe(null);
+  });
+  it("le Planspiel dit la même cause, même si d'anciens faits sont encore ouverts", () => {
+    const fakten = (ids) => ids.map((id) => ({ id: `kompass:rechnung_fehlt:${id}`, daten: { ursache: id === "register-leer" ? "U" : "alt", objekte: [], baustelle: "Abzweig" } }));
+    const fall = (ids) => rechnung({ K: { BAU: {} }, FW: { fakten: () => fakten(ids), startF: () => null, WK: "KW", de: (x) => x, iso: (x) => x }, H: { nachFrist: (l) => l, faktTag: () => null, gemeldet: () => null } });
+    expect(fall(["14.12-20.12.26|0", "register-leer"])).toMatchObject({ titel: "Rechnungsregister ist leer", was: "U", eintraege: [] });
+    expect(fall(["14.12-20.12.26|0"]).titel).toBe("Für 1 Baustellen-Woche fehlt die Rechnung");
+  });
+});

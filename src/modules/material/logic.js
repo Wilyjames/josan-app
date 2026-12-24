@@ -3040,7 +3040,7 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(),
   //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
   //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
   // ============================================================
-  const positionen = lagerPositionen(materialVerlauf(weeks), inventar, {
+  const positionen = lagerPositionen(materialVerlauf(weeks), inventar, { ohneVergangenes: true,
     weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
     ende: baustelleEnden(weeks),   // r3638 TEMPO-MAT : dieselbe Antwort, der Plan einmal gelesen
   });

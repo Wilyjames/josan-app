@@ -45,7 +45,7 @@ export function n3Abfragen(drole = null) {
   const traeger = profil && torDarf(drole);   // Z1 N3 Q2 · 6.V5 : clé n3:q2_reste_1213, Administrator / GF (profil principal) seulement
   return { fehlt, ueber, bg, ohneLv, ...(traeger ? { traeger } : {}), sig: [fehlt && "f", ueber && "u", bg && "b", ohneLv && "o", traeger && "t"].filter(Boolean).join("") };
 }
-
+/** Le registre, et si on l'a vraiment lu : clé absente (`ungelesen`) n'est pas « leer » ; lecture tombée sans copie : null. */ const registerLesen = async () => { const r = await sGetStand("state:rechnreg", null); return r.wert || (r.gefallen ? null : { rows: [], ungelesen: true }); };
 export const C2_LEER = Object.freeze({});
 
 /** Les clés C2 allumées (« an » seulement ; carte illisible = rien). */
@@ -94,7 +94,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     ab.fuhrpark && { name: "fp", queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() },
     n3.fehlt && { name: "ln", queryKey: ["ln", "state"], queryFn: () => lnRepository.list() },   // Z1 N3 : mêmes clés de cache que le module LN
     n3.fehlt && { name: "dok", ...dokumenteListeAbfrage() },
-    (n3.fehlt || n3.ueber) && { name: "reg", queryKey: ["n3", "rechnreg"], queryFn: () => sGet("state:rechnreg", { rows: [] }), staleTime: 60000 },
+    (n3.fehlt || n3.ueber) && { name: "reg", queryKey: ["n3", "rechnreg"], queryFn: registerLesen, staleTime: 60000 },
     n3.ueber && { name: "zuo", queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() },
     n3.traeger && { name: "tor", queryKey: TOR_QK, queryFn: () => traegerOhneRechtLesen(), retry: false, staleTime: 60000 },   // Z1 N3 Q2 · 6.V5
     n3.bg && { name: "vb", queryKey: ["n3", "verbandbuch"], queryFn: () => arbeitsunfallRepository.verbandbuch(), retry: false, staleTime: 60000 },
@@ -127,7 +127,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     }
     if (an.rechnung_fehlt && !n3An(N3_SCHALTER.rechnungFehltAlle)) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche), tag, { nurVergangen: zwillingEinsAn() }) : undefined;   // C2-UEBUNG M4 : la règle d’hier seulement sans la clé ; sans droit LN, un profil ne mesure rien
     if (n3.fehlt) w.rechnungFehlt = !data || lnD === undefined || dokD === undefined || regD === undefined ? undefined : lnD === null ? null   // Z1 N3 HAUT 6 + storno : toutes les semaines à LN accepté
-      : rechnungFehltQuelle(rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() }), tag, { nurVergangen: zwillingEinsAn() });   // C2-UEBUNG M4 : sans la semaine en cours
+      : rechnungFehltQuelle(rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() }), tag, { nurVergangen: zwillingEinsAn(), rechnreg: regD });   // C2-UEBUNG M4 : sans la semaine en cours
     if (n3.ueber) w.rechnungUeberfaellig = regD === undefined || zuoD === undefined ? undefined : regD === null || zuoD === null ? null : rechnungUeberfaelligListe(regD, zuoD, tag); if (n3.ueber) genauMerken("rechnung_ueberfaellig", w.rechnungUeberfaellig, (x) => { const wo = data ? wocheDerRechnung(x.id, data.weeks, regD) : null; return { view: "ln", such: [`rechnung:${x.id}`], ...(wo ? { weekTag: wo.tag, pfad: `/ln/${kwSegment(wo.monday)}` } : {}) }; });   // Z1 N3 HAUT 5 · MA-2 23.12 : la semaine de la facture, pour son bouton
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV

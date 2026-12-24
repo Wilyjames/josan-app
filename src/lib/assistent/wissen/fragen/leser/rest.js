@@ -9,7 +9,7 @@ import { darfLohnGeld, verpflegungAntwort } from "./lohnGeld.js";
 import { satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen } from "../werkzeug.js";
 import { fzName, wagen } from "./fuhrpark.js";
 import { monatsKostenAntwort } from "./wirtschaft.js";
-import { meineNummern } from "./mitarbeiter.js";
+import { meineNummern } from "./mitarbeiter.js"; import { kaestenVon } from "../../../../../modules/ln/rechnungWochen1223.js";
 
 const PSA = { view: "psakleidung" }, LNZ = { view: "ln" }, LOHNZ = { view: "lohn" }, ABW = { view: "abweichungen" }, MAT = { tab: "material" }, PROFIL = { tab: "profil" };
 const AUS_PSA = "In der App ist nicht eingeschaltet, dass die Ausgabe von Schutzausrüstung festgehalten wird.";
@@ -103,7 +103,7 @@ export const REST = {
     titel: "Fehlende Rechnungen", quelle: "Statistik (Rentabilität) und Lage (Wochen ohne Rechnung)", ansicht: ["finanzen", "ln"], braucht: ["wirtschaftBild"], gern: ["file"],
     leser(x) {
       const menu = x.menu || [], ziel = { view: menu.includes("ln") ? "ln" : "finanzen" }, B = x.q.wirtschaftBild, ganz = B && !B.verborgen && Array.isArray(B.baustellen) ? B.baustellen.filter((k) => k.erloesFehlt && istOrt(x, k.titel)).sort((a, b) => txt(a.titel).localeCompare(txt(b.titel))) : null;
-      const F = x.welt.file && x.welt.file.rechnungFehlt, alleWochen = menu.includes("ln"), W = Array.isArray(F) && (alleWochen || !ganz) ? F.filter((e) => istOrt(x, e.baustelle)) : null, je = new Map(); for (const e of W || []) { const k = txt(e.baustelle) || "Ohne Namen"; if (!je.has(k)) je.set(k, []); je.get(k).push(txt(e.tag)); }
+      const F = x.welt.file && kaestenVon(x.welt.file.rechnungFehlt), alleWochen = menu.includes("ln"), W = Array.isArray(F) && (alleWochen || !ganz) ? F.filter((e) => istOrt(x, e.baustelle)) : null, je = new Map(); for (const e of W || []) { const k = txt(e.baustelle) || "Ohne Namen"; if (!je.has(k)) je.set(k, []); je.get(k).push(txt(e.tag)); }
       const wochen = [...je].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])), satzW = W && `${W.length ? `${zahlWort(W.length, "gearbeitete Woche hat", "gearbeitete Wochen haben")} noch keine Rechnung, auf ${zahlWort(je.size, "Baustelle", "Baustellen")}` : "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung"}`;
       const alt = (t) => t.filter(Boolean).sort()[0], zeileW = ([ort, t]) => ({ text: `${ort}: ${zahlWort(t.length, "Woche", "Wochen")}${alt(t) ? `, die älteste bis ${datum(alt(t))}` : ""}`, ziel }), regel = "Gezählt sind Wochen mit angenommenem Leistungsnachweis und die laufende Woche.";
       if (!ganz && !W) return nichtGelesen("Fehlende Rechnungen", "Die Liste der Wochen ohne Rechnung ist gerade nicht gelesen. Das ist keine Null.", ziel);
