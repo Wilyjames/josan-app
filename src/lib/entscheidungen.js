@@ -86,7 +86,7 @@ import { einNameAn, lageText } from "../modules/signale1216/einName1223.js"; imp
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
-import { DAYS, berlinTag } from "./dates.js";
+import { DAYS, berlinTag } from "./dates.js"; import { ausfallVorbei } from "./ausfallVorbei1224.js";
 // P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
@@ -1120,7 +1120,7 @@ export function entscheidungRang(e, jetzt) {
   const x = e || {};
   const now = alsZeit(jetzt);
   let rang = 0;
-  if (x.stand === AELTER_STAND) return (RANG_IMPAKT[x.impakt] || 0) + (RANG_SCHWERE[x.schwere] || 0);   // A2 23.12 : les vieilles semaines réunies ne passent pas devant cette semaine
+  if (x.stand === AELTER_STAND || (now != null && ausfallVorbei(x, now))) return (RANG_IMPAKT[x.impakt] || 0) + (RANG_SCHWERE[x.schwere] || 0);   // A2 23.12 : les vieilles semaines réunies ne passent pas devant cette semaine ; A1 24.12 : ni la Schicht sans Besetzung d'un jour passé
 
   // ① LE DÉPART PROCHE. `beginn` est l'heure de prise de poste de la Schicht ;
   //    à défaut, le jour de la Schicht. Une entrée qui ne porte ni l'un ni

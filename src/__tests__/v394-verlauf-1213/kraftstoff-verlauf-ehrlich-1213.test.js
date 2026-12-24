@@ -7,7 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { fuelPrognose } from "../../modules/kraftstoff/logic.js";
-import { fuelPrognoseEhrlich, anomalieBasisReicht, KRAFTSTOFF_MINDEST_WOCHEN } from "../../modules/kraftstoff/prognoseVerlauf.js";
+import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../../modules/kraftstoff/prognoseVerlauf.js";
 import { VERLAUF_EHRLICH_SCHALTER } from "../../lib/zwilling/verlaufEhrlichText.js";
 
 const an = () => schalterLeserSetzen(() => ({ [VERLAUF_EHRLICH_SCHALTER]: "an" }));
@@ -27,14 +27,9 @@ describe("V394 · Kraftstoff · clé AUS = hier", () => {
 });
 
 describe("V394 · Kraftstoff · clé AN", () => {
-  // 24.12.2026, ordre du Chef : plus de minimum (hier : trois semaines). La Prognose vaut dès la première semaine calculée.
-  it("dès la première semaine calculée", () => { expect(KRAFTSTOFF_MINDEST_WOCHEN).toBe(1); });
-  it("aucune semaine : l'objet d'hier (l'écran dit déjà « Noch keine berechnete Woche »)", () => { an(); const p = pg(0); expect(fuelPrognoseEhrlich(p)).toBe(p); });
-  for (const n of [1, 2, 3]) it(`${n} semaine(s) : la Prognose, sans avertissement ; le nombre de semaines reste dans l'objet ; la puce`, () => {
-    an(); const p = pg(n), x = fuelPrognoseEhrlich(p);
-    expect(x).toBe(p); expect(x.verlauf).toBeUndefined(); expect(x.basisWochen).toBe(n); expect(x.prognoseEur).not.toBe(null); expect(anomalieBasisReicht(n)).toBe(true);
+  it("ordre du Chef, 24.12.2026 : la Prognose dès la première semaine, avec sa base ; aucune semaine : aucun chiffre", () => {
+    an(); for (const n of [0, 1, 2, 3]) { const p = pg(n), x = fuelPrognoseEhrlich(p); expect(x).toBe(p); expect(x.basisWochen).toBe(n); expect(x.verlauf).toBeUndefined(); expect(x.prognoseEur == null).toBe(n === 0); expect(anomalieBasisReicht(n)).toBe(true); }
   });
-  it("aucune semaine : pas de puce « Anomalie »", () => { an(); expect(anomalieBasisReicht(0)).toBe(false); });
   it("l'écran : quatre lignes modifiées, la phrase d'hier quand la liste ne porte pas `verlauf`", () => {
     const s = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(s).toContain("const pg=fuelPrognoseEhrlich(fuelPrognose(data,fuelwk,week&&week.tag));");
