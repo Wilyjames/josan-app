@@ -74,7 +74,7 @@ export function wissenStellenFuerDomain(domainId, text, kontext = null, welt = n
   const absichten = absichtenAus(text);
   const kopf = { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, verstanden: [] };
   if (!darfDomain(d, kontext)) {
-    return { ...kopf, frage: `wissen:${d.id}`, parameter: {}, refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.` } };
+    return { ...kopf, frage: `wissen:${d.id}`, parameter: {}, refus: { code: "kein_recht", text: nichtDeinBereich(d.titel) } };
   }
   const zeit = (() => { try { return zeitAus(text, welt && welt.jetzt); } catch { return null; } })();
   const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext };
@@ -112,7 +112,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
         antwort: { art: "wissen", domain: "abwesenheit", titel: "Abwesenheiten", quelle: "Anträge (Abwesenheiten)", gemessen: true, kopf: "Abwesenheiten anderer: nicht freigegeben.", zeilen: [], grenze: "Wer fehlt und warum, sieht nur das Büro." } };
       return { ...kopf, frage: `wissen:${d.id}`, parameter: {},
         // La boîte Relais, juste en dessous, propose déjà de passer la question : pas de seconde phrase.
-        refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.` } };
+        refus: { code: "kein_recht", text: nichtDeinBereich(d.titel) } };
     }
     const a = sicher(() => d.leser(p, welt || {}), d.titel);
     return { ...kopf, frage: `wissen:${d.id}`, parameter: { absicht: absichten[0] },
@@ -136,3 +136,6 @@ export function wissenStellen(text, kontext = null, welt = null) {
   }
   return null;
 }
+
+/** 24.12, à la voix : le nom du domaine entre guillemets (« „Rechnungen“ gehört … ») ; clé josan:zwilling_eins_1223 éteinte = la phrase d'hier. */
+function nichtDeinBereich(titel) { return schalterAn("josan:zwilling_eins_1223") === true ? `„${titel}“ gehört nicht zu deinem Bereich.` : `${titel} gehört nicht zu deinem Bereich.`; }
