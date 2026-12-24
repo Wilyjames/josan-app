@@ -2,6 +2,8 @@
 // L'ordre compte : la première règle qui reconnaît le nom. Le banc vérifie que chaque tâche du registre a sa phrase.
 const REGELN = Object.freeze([
   [/^sicherung-taeglich$/, "Es fehlt eine Sicherung der Daten."],
+  [/^sicherung-waechter$/, "Eine fehlende Sicherung bliebe unbemerkt."],
+  [/^dok-glocken-geregelt$/, "Meldungen zu geregelten Dokumenten bleiben stehen."],
   [/^push-uhr$/, "Nachrichten kommen nicht aufs Handy."],
   [/^push-abo-erinnerung$/, "Niemand wird erinnert, Nachrichten aufs Handy einzuschalten."],
   [/^ln-mail$/, "Leistungsnachweise gehen nicht per E-Mail raus."],
