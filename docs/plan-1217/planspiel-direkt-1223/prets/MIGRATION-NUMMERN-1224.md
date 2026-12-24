@@ -44,8 +44,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
 | 20261224004900 | archiv_nur_kette_1224 (`dokument_version_archivieren`) | SRV2 |
 
-**Prochain libre : 20261224005000**
-
 | 20261224005000 | edge_grenzen_1224 (frein des fonctions Edge ln-mail, backfill, lexoffice ; « Erneut senden » une seule fois) | MA-2 |
+| 20261224005100 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
 
-**Prochain libre : 20261224005100**
+**Prochain libre : 20261224005200**
