@@ -646,7 +646,7 @@
    "id": "zeitbefund.praesenzMelden",
    "titre_de": "Präsenz melden (Sakra)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:360",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:361",
     "src/modules/zeitbefund/repository.js:357",
     "src/modules/zeitbefund/repository.js:384",
     "src/modules/zeitbefund/repository.js:388"
@@ -691,7 +691,7 @@
    "id": "zeitbefund.istSakraMelden",
    "titre_de": "Ist-Zeit melden (Sakra / Mitarbeiter)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
     "src/modules/zeitbefund/repository.js:497",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -742,7 +742,7 @@
    "id": "zeitbefund.praesenzQualifizieren",
    "titre_de": "Präsenz qualifizieren (Einsatzleitung)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:364",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:365",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453",
     "src/modules/zeitbefund/repository.js:456"
@@ -786,8 +786,8 @@
    "id": "zeitbefund.kastenAlleAnwesend",
    "titre_de": "Kasten: Alle anwesend",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:560",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:578",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:561",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:579",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453"
    ],
@@ -801,7 +801,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:988)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:989)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -828,7 +828,7 @@
    "id": "zeitbefund.ruecknahmeQualifizierung",
    "titre_de": "Qualifizierung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:694",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
     "src/modules/zeitbefund/repository.js:1253",
     "src/modules/zeitbefund/repository.js:1270",
     "src/modules/zeitbefund/repository.js:1272"
@@ -843,7 +843,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -903,9 +903,9 @@
    "id": "zeitbefund.istSetzen",
    "titre_de": "Ist-Zeit erfassen (Speichern)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:372",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:373",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:381",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -949,7 +949,7 @@
    "id": "zeitbefund.kastenNachPlan",
    "titre_de": "Kasten: Planzeiten übernehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:604",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
     "src/modules/zeitbefund/repository.js:1175",
     "src/modules/zeitbefund/repository.js:1207",
     "src/modules/zeitbefund/repository.js:1215"
@@ -964,7 +964,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:993)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:994)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -991,7 +991,7 @@
    "id": "zeitbefund.ruecknahmeNachPlan",
    "titre_de": "Planzeiten-Übernahme zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:689",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
     "src/modules/zeitbefund/repository.js:1332",
     "src/modules/zeitbefund/repository.js:1359",
     "src/modules/zeitbefund/repository.js:1365"
@@ -1006,7 +1006,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1034,7 +1034,7 @@
    "id": "zeitbefund.durchfuehrungSetzen",
    "titre_de": "Durchführung befunden (Zeile)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:402",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:403",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:663",
     "src/modules/zeitbefund/repository.js:676"
@@ -1075,8 +1075,8 @@
    "id": "zeitbefund.kastenDurchgefuehrt",
    "titre_de": "Kasten durchgeführt",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:617",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:626",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:627",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:676"
    ],
@@ -1090,7 +1090,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1119,8 +1119,8 @@
    "id": "zeitbefund.abwesenheitEintragen",
    "titre_de": "Abwesenheit über einen Zeitraum eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:648",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:656",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:657",
     "src/modules/zeitbefund/repository.js:575",
     "src/modules/zeitbefund/repository.js:609",
     "src/modules/zeitbefund/repository.js:614",
@@ -1136,7 +1136,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1163,8 +1163,8 @@
    "id": "zeitbefund.ruecknahmeAbwesenheit",
    "titre_de": "Abwesenheit zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:698",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:702",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:703",
     "src/modules/zeitbefund/repository.js:1292",
     "src/modules/zeitbefund/repository.js:1305",
     "src/modules/zeitbefund/repository.js:1308",
@@ -1180,7 +1180,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1215,8 +1215,8 @@
    "id": "zeitbefund.korrigieren",
    "titre_de": "Korrektur eintragen (Kategorie + Text)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:422",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:433",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:423",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:434",
     "src/modules/zeitbefund/repository.js:701",
     "src/modules/zeitbefund/repository.js:732"
    ],
@@ -1226,7 +1226,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1260,8 +1260,8 @@
    "id": "zeitbefund.istFreigeben",
    "titre_de": "Ist-Zeit freigeben",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:391",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:392",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:394",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515"
    ],
@@ -1275,7 +1275,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1341,9 +1341,9 @@
    "id": "zeitbefund.abrechnungSetzen",
    "titre_de": "Stunden abrechnen (Lohn-Manager)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:463",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1469",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:464",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:466",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1470",
     "src/modules/zeitbefund/repository.js:834",
     "src/modules/zeitbefund/repository.js:918"
    ],
@@ -1353,7 +1353,7 @@
      "cible": "state:zeitbefunde (korrekturen : entrée art abrechnung, minutes, écart, version)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665)",
+   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666)",
    "bouton": "Stunden abrechnen / Neu abrechnen → Abrechnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1383,7 +1383,7 @@
    "id": "zeitbefund.abrechnungZuruecknehmen",
    "titre_de": "Abrechnung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:487",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:488",
     "src/modules/zeitbefund/repository.js:961",
     "src/modules/zeitbefund/repository.js:981"
    ],
@@ -1393,7 +1393,7 @@
      "cible": "state:zeitbefunde (entrée marquée zurueckgenommen)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)",
    "bouton": "Zurücknehmen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1417,8 +1417,8 @@
    "id": "zeitbefund.korrekturGesehen",
    "titre_de": "Abweichende Abrechnung als gesehen markieren",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:496",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:504",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:505",
     "src/modules/zeitbefund/repository.js:765",
     "src/modules/zeitbefund/repository.js:781"
    ],
@@ -1428,7 +1428,7 @@
      "cible": "state:zeitbefunde (gesehen + gesehenVon[rolle])"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)",
+   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)",
    "bouton": "Gesehen",
    "declencheur": "clic | événement: cloche zeitbefund_abgerechnet",
    "profil": "teamleiter",
@@ -1457,8 +1457,8 @@
    "id": "zeitbefund.abrechnungNachtragen",
    "titre_de": "Nachtrag nach Monatsabschluss eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:452",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:453",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:455",
     "src/modules/zeitbefund/repository.js:1029",
     "src/modules/zeitbefund/repository.js:1125"
    ],
@@ -1468,7 +1468,7 @@
      "cible": "state:zeitbefunde (entrée abrechnung avec nachtrag {grund, von, ts, monat})"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)",
    "bouton": "Nachtrag → Nachtrag eintragen",
    "declencheur": "clic",
    "profil": "chefin",
@@ -1495,7 +1495,7 @@
      "cible": "ist_person_zuordnen (state:ist : maId + marque zugeordnet, event_log ist_person_zugeordnet)"
     }
    ],
-   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
    "bouton": "Zuordnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1574,7 +1574,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:216)",
+      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:217)",
       "schwelle": "écart ≤ stammdaten.istToleranz (src/modules/zeitbefund/maIstHinweis.js:57) → proposer l'heure ; au-delà → case « offen » (src/modules/zeitbefund/abrechnung.js:384)",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523 ; marque « korrigiert » côté bureau",
       "zurueck": "réécriture par le bureau istSetzen src/modules/zeitbefund/repository.js:484 ; fehlt pour le Sakra lui-même une fois la case geprüft"
@@ -1666,7 +1666,7 @@
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1234)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
      "teile": [
       [
        "zeitbefund.kastenAlleAnwesend"
@@ -1675,7 +1675,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:444), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:445), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -1698,7 +1698,7 @@
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -1794,7 +1794,7 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1184)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
      "teile": [
       [
        "zeitbefund.kastenNachPlan"
@@ -1803,7 +1803,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:216), Meldung du Sakra (repository.js:503), check-in",
+      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:217), Meldung du Sakra (repository.js:503), check-in",
       "schwelle": "Meldung ou check-in = plan, ou écart ≤ istToleranz → reprendre (canal nach_plan, src/modules/zeitbefund/repository.js:1226) ; au-delà → case offen + cloche ist_abweichung",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt/zeitbefund_nach_plan (src/modules/zeitbefund/repository.js:1232), cloche ist_abweichung repository.js:535",
       "zurueck": "kastenNachPlanZuruecknehmen src/modules/zeitbefund/repository.js:1332"
@@ -1826,7 +1826,7 @@
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -1928,7 +1928,7 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1281)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
      "teile": [
       [
        "zeitbefund.kastenDurchgefuehrt"
@@ -2012,7 +2012,7 @@
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2039,7 +2039,7 @@
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2074,7 +2074,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:630"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
    },
    "erkennung": {
     "heute": null,
@@ -2126,7 +2126,7 @@
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2158,7 +2158,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "écart à expliquer sur une case",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:422"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423"
    },
    "erkennung": {
     "heute": null,
@@ -2202,7 +2202,7 @@
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2315,13 +2315,13 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
     },
     {
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
     }
    ],
    "weiter": [
@@ -2403,12 +2403,12 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
     }
    ],
    "weiter": [],
    "weiter_extern": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
    ],
    "ereignis": {
     "art": "signal",
@@ -2456,7 +2456,7 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
     }
    ],
    "weiter": [
@@ -2468,7 +2468,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur découverte après la clôture du mois",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:452"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453"
    },
    "erkennung": {
     "heute": null,
@@ -2514,7 +2514,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2715,7 +2715,7 @@
    "quoi": "Repli démo du renommage : torWache(zeitbefund) refuse un profil verwaltung (roles.js:1137), l'échec est avalé par .catch(console.warn) App.jsx:3050."
   },
   {
-   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
    "quoi": "« Gesehen » n'existe que pour un décompte ; une correction ordinaire (korrigieren) attend un gesehen qu'aucun bouton ne pose."
   }
  ],

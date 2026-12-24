@@ -518,14 +518,14 @@
    },
    "signal": {
     "name": "Vorschlagsliste schwellenVorschlaege",
-    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:104"
+    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:105"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "regler.schwelleUebernehmen",
      "titel_de": "Vorgeschlagene Frist bzw. Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
      "schreibt": "RPC zwilling_frist_setzen bzw. zwilling_regler_soll_setzen + Verlauf",
      "profil": "chefin",
      "auch": [
@@ -710,7 +710,7 @@
    "id": "ROW.schwellenStufe5",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
    "anschluss_de": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag."
   },
   {
@@ -904,7 +904,7 @@
   },
   {
    "id": "regler.schwelleUebernehmen",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:130",
    "schreibt": "zwilling_frist_setzen bzw. zwilling_regler_soll_setzen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"

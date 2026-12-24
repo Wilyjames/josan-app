@@ -1043,8 +1043,8 @@
    "id": "verwaltung.plansperreZelleSetzen",
    "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
    "appels": [
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:143"
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:141"
    ],
    "ecrit": [
     {
@@ -1057,7 +1057,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
    "peutAussi": [
     "chefin",
     "master"
@@ -1065,7 +1065,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
      "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
@@ -1182,7 +1182,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:126",
+    "src/modules/verwaltung/hooks.js:131",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:139"
    ],
@@ -1220,7 +1220,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:111",
+    "src/modules/verwaltung/hooks.js:116",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403"
@@ -1326,7 +1326,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:118"
+    "src/modules/verwaltung/hooks.js:123"
    ],
    "ecrit": [
     {
@@ -1354,7 +1354,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:119"
+    "src/modules/verwaltung/hooks.js:124"
    ],
    "ecrit": [
     {
@@ -1380,7 +1380,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:121"
+    "src/modules/verwaltung/hooks.js:126"
    ],
    "ecrit": [
     {
@@ -1406,7 +1406,7 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:76",
+    "src/modules/verwaltung/hooks.js:81",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:93",
+    "src/modules/verwaltung/hooks.js:98",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894"
    ],
    "ecrit": [
@@ -1470,7 +1470,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:77",
+    "src/modules/verwaltung/hooks.js:82",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900"
    ],
    "ecrit": [
@@ -1500,7 +1500,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:78"
+    "src/modules/verwaltung/hooks.js:83"
    ],
    "ecrit": [
     {
@@ -1526,7 +1526,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:79"
+    "src/modules/verwaltung/hooks.js:84"
    ],
    "ecrit": [
     {
@@ -1552,7 +1552,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237"
    ],
    "ecrit": [
@@ -1586,7 +1586,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:94",
+    "src/modules/verwaltung/hooks.js:99",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349"
    ],
    "ecrit": [
@@ -1622,7 +1622,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:108",
+    "src/modules/verwaltung/hooks.js:113",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399"
@@ -1658,7 +1658,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:100",
+    "src/modules/verwaltung/hooks.js:105",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376"
    ],
    "ecrit": [
@@ -1688,7 +1688,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:107"
+    "src/modules/verwaltung/hooks.js:112"
    ],
    "ecrit": [
     {
@@ -1714,7 +1714,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:102"
+    "src/modules/verwaltung/hooks.js:107"
    ],
    "ecrit": [
     {
@@ -1740,7 +1740,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:127",
+    "src/modules/verwaltung/hooks.js:132",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635"
    ],
    "ecrit": [
@@ -1802,7 +1802,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:128",
+    "src/modules/verwaltung/hooks.js:133",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685"
    ],
    "ecrit": [
@@ -1831,7 +1831,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:129"
+    "src/modules/verwaltung/hooks.js:134"
    ],
    "ecrit": [
     {
@@ -1858,7 +1858,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:112",
+    "src/modules/verwaltung/hooks.js:117",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934"
    ],
    "ecrit": [
@@ -1891,7 +1891,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:115"
+    "src/modules/verwaltung/hooks.js:120"
    ],
    "ecrit": [
     {
@@ -1917,7 +1917,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:140",
+    "src/modules/verwaltung/hooks.js:145",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011"
    ],
@@ -1949,7 +1949,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:132",
+    "src/modules/verwaltung/hooks.js:137",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101"
    ],
    "ecrit": [
@@ -1977,8 +1977,8 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:116",
-    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43"
+    "src/modules/verwaltung/hooks.js:121",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44"
    ],
    "ecrit": [
     {
@@ -2007,7 +2007,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:117"
+    "src/modules/verwaltung/hooks.js:122"
    ],
    "ecrit": [
     {
@@ -2033,7 +2033,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:141",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369"
    ],
@@ -2093,7 +2093,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:142",
+    "src/modules/verwaltung/hooks.js:147",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402"
    ],
    "ecrit": [
@@ -2122,7 +2122,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:143"
+    "src/modules/verwaltung/hooks.js:148"
    ],
    "ecrit": [
     {
@@ -2182,7 +2182,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:120",
+    "src/modules/verwaltung/hooks.js:125",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631"
    ],
    "ecrit": [
@@ -2244,7 +2244,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811"
    ],
    "ecrit": [
@@ -2274,7 +2274,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/hooks.js:151",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833"
    ],
    "ecrit": [
@@ -2303,7 +2303,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:147"
+    "src/modules/verwaltung/hooks.js:152"
    ],
    "ecrit": [
     {
@@ -2329,7 +2329,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/hooks.js:153",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892"
    ],
    "ecrit": [
@@ -2359,7 +2359,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:154",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916"
    ],
    "ecrit": [
@@ -2388,7 +2388,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:152"
+    "src/modules/verwaltung/hooks.js:157"
    ],
    "ecrit": [
     {
@@ -2414,7 +2414,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/hooks.js:155",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935"
    ],
    "ecrit": [
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:151"
+    "src/modules/verwaltung/hooks.js:156"
    ],
    "ecrit": [
     {
@@ -2799,11 +2799,11 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:97)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:72)",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
       "schwelle": "neuGesperrt.length > 0 → question obligatoire",
       "sichtbar": "« Sperre verschärfen? » + toast",
       "zurueck": "remettre la case (même écran)"
@@ -2816,7 +2816,7 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:128",
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:126",
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
@@ -3587,7 +3587,7 @@
      "profil": "verwaltung",
      "ecran": "Coquille Dispo (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:30) / Urlaub (effet VB:1815)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
      "stufen": {
       "1": "bandeau « Verfall gebucht »",
       "2": "—",
@@ -3599,7 +3599,7 @@
       "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2145",
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
-      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"

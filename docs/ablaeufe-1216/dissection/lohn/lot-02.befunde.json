@@ -1683,7 +1683,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern einer Kondition mit Gueltig-ab.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:291"
    },
    "erkennung": {
     "heute": null,
@@ -1696,12 +1696,12 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:286",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:289",
      "schutz": "lohn.buero.monatGeschlossen",
      "nr": 1,
      "geste": "lohn.konditionenSetzen",
      "titel_de": "Version mit Gueltig-ab speichern",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
      "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -1715,7 +1715,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:291",
       "4": null,
       "5": null
      },
@@ -1727,12 +1727,12 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 2,
      "geste": "lohn.konditionenZuruecknehmen",
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
      "schreibt": "Lohn-Konditionen (zurueckgenommen)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -1746,7 +1746,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
       "4": null,
       "5": null
      },
@@ -1759,7 +1759,7 @@
    ],
    "endSignal": {
     "name": "Toast 'Kondition gespeichert'",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:128"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:130"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -2346,14 +2346,14 @@
   },
   {
    "id": "lohn.konditionenSetzen",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
    "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
   },
   {
    "id": "lohn.konditionenZuruecknehmen",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
    "schreibt": "Lohn-Konditionen (zurueckgenommen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
