@@ -98,8 +98,8 @@ describe("„Übernehmen“: das Blatt der App, nichts geht vorher hinaus", () =
     const mit = sofortSicht(pr, namen), ohne = sofortSicht(pr, { ...namen, abwesenheitDa: true });
     expect(JSON.stringify(mit.karte.klaeren)).toMatch(/Zuerst die Abwesenheit/);
     expect(JSON.stringify(ohne.karte.klaeren)).not.toMatch(/Abwesenheit/);
-    expect(JSON.stringify(sofortGeste(pr, mit, { ruf: "a" }).offen)).toMatch(/Abwesenheit eintragen/);
-    expect(JSON.stringify(sofortGeste(pr, ohne, { ruf: "b" }))).not.toMatch(/Abwesenheit eintragen/);
+    expect(JSON.stringify(sofortGeste(pr, mit, { ruf: "a" }).offen)).toMatch(/Zuerst die Abwesenheit von Person p1 eintragen/);   // la feuille dit pour qui
+    expect(JSON.stringify(sofortGeste(pr, ohne, { ruf: "b" }))).not.toMatch(/Abwesenheit( von [^"]+?)? eintragen/);
     expect(pr.ergebnis.optionen[0].handarbeit.some((h) => /Abwesenheit eintragen/.test(h.text))).toBe(true);   // l'ERGEBNIS du moteur n'est pas modifié
   });
   it("mit Fahrzeug: der Fahrer wechselt mit", () => {
