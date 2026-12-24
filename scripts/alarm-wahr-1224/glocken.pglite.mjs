@@ -5,12 +5,12 @@ import process from "node:process";
 import { weltAufbauen } from "../../src/__tests__/m2-s-droits/_welt.js";
 import { spielen, migrationsListe } from "../../src/__tests__/bugs947/l15/_pglite-dekor.js";
 
-const M = "20261224006300_glocken_geregelt_1224";
+const M = "20261224006300_glocken_geregelt_1224", M2 = "20261224007100_glocken_rest_geregelt_1224";
 let schlecht = 0;
 const pruef = (was, ist, soll) => { const ok = JSON.stringify(ist) === JSON.stringify(soll); if (!ok) schlecht++; console.log(`${ok ? "ok " : "ROT"} ${was}${ok ? "" : ` — ist ${JSON.stringify(ist)}, soll ${JSON.stringify(soll)}`}`); };
-const inv = fs.readFileSync(`supabase/rollback/${M}_inverse.sql`, "utf8");
+const inv2 = fs.readFileSync(`supabase/rollback/${M2}_inverse.sql`, "utf8"), inv = fs.readFileSync(`supabase/rollback/${M}_inverse.sql`, "utf8");
 if (!migrationsListe().includes(M + ".sql")) throw new Error("Migration fehlt im Baum");
-const db = await weltAufbauen(); await db.exec(inv);
+const db = await weltAufbauen(); await db.exec(inv2); await db.exec(inv);
 const q = async (s, p) => (await db.query(s, p)).rows;
 const HEUTE = (await q("select ((now() at time zone 'Europe/Berlin')::date)::text d"))[0].d;
 const plus = (n) => { const t = new Date(`${HEUTE}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
@@ -37,6 +37,8 @@ console.log("\n— VOR der Migration —"); pruef("alle vierzehn bleiben offen",
 
 console.log("\n— NACH der Migration —");
 await spielen(db, M + ".sql"); await spielen(db, M + ".sql");
+pruef("20261224006300 allein sieht die namenlosen Kopien nicht", (await q("select count(*)::int n from public.dok_glocken_urteil_1224(null)"))[0].n, 6);
+await spielen(db, M2 + ".sql"); await spielen(db, M2 + ".sql");
 pruef("die Lesung zählt, ohne zu schreiben", (await q("select grund, count(*)::int n from public.dok_glocken_urteil_1224(null) group by 1 order by 1")).map((x) => [x.grund, x.n]).sort(), [["Dokument erneuert", 1], ["Dokument gelöscht", 1], ["Person ausgetreten", 1], ["anderes Datum", 1], ["der Tag ist vorbei", 2], ["nächste Stufe hat geklingelt", 1], ["steht schon mit Namen da", 1]].sort());
 pruef("das Aufsetzen allein zieht nichts zurück", (await offen()).length, 14);
 const vor = Number((await q("select count(*)::int n from public.notifications"))[0].n);
@@ -56,6 +58,7 @@ await dok(22, 6, plus(30)); await glocke("m mit Namen", `dok-ablauf:k22:${plus(3
 pruef("eine neue Kopie geht im selben Augenblick, die Glocke mit Namen bleibt", (await offen()).filter((x) => /^[mn] /.test(x)), ["m mit Namen"]);
 pruef("Rechte : nur der Server", await q("select has_function_privilege('authenticated', 'public.dok_glocken_geregelt_1224(uuid,timestamptz)', 'execute') a, has_function_privilege('authenticated', 'public.dok_glocken_urteil_1224(uuid,date)', 'execute') b, has_function_privilege('service_role', 'public.dok_glocken_geregelt_1224(uuid,timestamptz)', 'execute') c"), [{ a: false, b: false, c: true }]);
 
-console.log("\n— Die Inverse —"); await db.exec(inv);
+console.log("\n— Die Inverse —"); await db.exec(inv2);
+pruef("20261224007100 zurück : die Funktionen von 006300 sind wieder die alten", (await q("select count(*)::int n from pg_proc where proname in ('dok_glocken_urteil_1224', 'dok_glocken_nach_glocke_1224') and prosrc like '%sv2%'"))[0].n, 0); await db.exec(inv);
 pruef("Funktionen und Auslöser weg", [(await q("select count(*)::int n from pg_proc where proname like 'dok\\_glocken\\_%1224'"))[0].n, (await q("select count(*)::int n from pg_trigger where tgname in ('trg_70_dok_glocke_stufe', 'trg_70_glocken_geregelt', 'trg_70_glocken_geregelt_neu')"))[0].n], [0, 0]);
 await db.close(); console.log(schlecht ? `\n${schlecht} ROT` : "\nalles grün"); process.exit(schlecht ? 1 : 0);

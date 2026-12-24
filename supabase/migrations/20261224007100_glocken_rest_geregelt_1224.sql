@@ -9,12 +9,76 @@
 --   ② Neuer Antrag bei Lohn : der Antrag ist entschieden, zurückgenommen, gelöscht oder nicht mehr da (bisher blieb Lohn ausgenommen).
 --   ③ Abwesenheit trifft eine Schicht : der Tag, den der Text nennt, ist vorbei.
 --   ④ Baustelle aus dem Plan entfernt (Person) : alle Wochen, die ihr Name nennt, sind vorbei.
+--   ⑥ « Dokument läuft ab », die namenlosen Kopien (« …:sv2:verwaltung », « Ein Nachweis läuft in N Tagen ab. » ; Produktion : 681, ohne Dokument und ohne ref) : dieselbe Person hat
+--      dieselbe Sache schon mit dem Namen des Dokuments, oder der gemeinte Tag ist vorbei. Zwei Funktionen von 20261224006300 bekommen diese Regel dazu ; eine neue Kopie geht sofort.
 --   ⑤ Eine reine Auskunft (signal_namen_1223, Priorität « info ») im Büro nach 14 Tagen, ebenso « Unterschriebenes Dokument ist zurück » ; bei der Person « Schicht erfasst ». Nie bei Lohn.
 -- SOFORT : schreibt jemand state:antraege oder state:sonstige_antraege, gehen die Glocken der entschiedenen Anträge im selben Augenblick ; ①, ③, ④, ⑤ hängen am Tag : jede Stunde.
 -- Was keinen lesbaren Tag nennt, bleibt.
 -- Inverse : supabase/rollback/20261224007100_glocken_rest_geregelt_1224_inverse.sql · Bank : node scripts/alarm-wahr-1224/rest.pglite.mjs (erfundene Daten)
 -- =============================================================================
 
+-- ⑥ die zwei Funktionen von 20261224006300, sonst Wort für Wort gleich
+create or replace function public.dok_glocken_urteil_1224(p_ma uuid default null, p_heute date default null)
+returns table (id uuid, grund text)
+language sql stable security definer set search_path = '' as $$
+  with t as (select coalesce(p_heute, (now() at time zone 'Europe/Berlin')::date) as heute),
+  d as (
+    select x.id, x.mitarbeiter_id, x.typ_id, x.ablauf_am, x.deleted_at, coalesce(nullif(x.source_key, ''), x.id::text) as kv
+      from public.ma_dokumente x where p_ma is null or x.mitarbeiter_id = p_ma
+  ), n as (
+    select g.id, g.empfaenger_id, g.typ, g.created_at, g.text, d.id as dok, d.mitarbeiter_id, d.typ_id, d.ablauf_am, d.deleted_at,
+           case when g.quelle_id ~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:[^:]+$' then left(split_part(g.quelle_id, ':', 3), 10) end as sagt,
+           case when g.quelle_id ~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:[^:]+$' then split_part(g.quelle_id, ':', 1) else 'ohne' end as art,
+           case when g.quelle_id ~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:abgelaufen$' then -1
+                when g.quelle_id ~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:\d{1,4}$' then split_part(g.quelle_id, ':', 4)::int
+                when g.text ~ 'läuft in \d{1,4} Tagen ab' then substring(g.text from 'läuft in (\d{1,4}) Tagen ab')::int end as stufe
+      from public.notifications g
+      join d on d.kv = split_part(g.quelle_id, ':', 2) and g.quelle_id ~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:[^:]+$'
+     where g.typ = 'dokument_ablauf' and g.zurueckgezogen_am is null
+    union all
+    select g.id, g.empfaenger_id, g.typ, g.created_at, g.text, d.id, d.mitarbeiter_id, d.typ_id, d.ablauf_am, d.deleted_at, null, 'ohne',
+           case when g.text ~ 'läuft in \d{1,4} Tagen ab' then substring(g.text from 'läuft in (\d{1,4}) Tagen ab')::int end
+      from public.notifications g join d on d.id = g.ref_id and g.ref_tabelle = 'ma_dokumente'
+     where g.typ in ('dokument_ablauf', 'eskalation_dokument_ablauf') and g.zurueckgezogen_am is null and coalesce(g.quelle_id, '') !~ '^dok-ablauf(-ma)?:[^:]+:[^:]*:[^:]+$'
+  ), u as (
+    select n.id, case
+        when n.deleted_at is not null then 'Dokument gelöscht'
+        when n.sagt is not null and n.sagt is distinct from coalesce(n.ablauf_am::text, '') then 'anderes Datum'
+        when exists (select 1 from public.mitarbeiter m, t where m.id = n.mitarbeiter_id and (m.deleted_at is not null or not m.aktiv or m.austritt < t.heute)) then 'Person ausgetreten'
+        when exists (select 1 from public.ma_dokumente y, t where y.mitarbeiter_id = n.mitarbeiter_id and y.typ_id = n.typ_id and y.id <> n.dok and y.deleted_at is null
+                        and (y.ablauf_am is null or (y.ablauf_am > n.ablauf_am and y.ablauf_am >= t.heute))
+                        and coalesce(y.daten -> 'pruefung' ->> 'status', case when y.created_at < '2026-08-04' then 'geprueft' end) = 'geprueft') then 'Dokument erneuert'
+        when exists (select 1 from n z where z.dok = n.dok and z.empfaenger_id = n.empfaenger_id and z.typ = n.typ and z.art = n.art and z.id <> n.id and z.stufe < n.stufe) then 'nächste Stufe hat geklingelt'
+        when n.stufe >= 0 and n.text ~ 'läuft in \d{1,4} Tagen ab' and n.ablauf_am < (select t.heute from t) then 'der Tag ist vorbei' end as grund
+      from n
+  ), k as (   -- die Kopien nennen kein Dokument : ihr Tag ist der Tag, an dem sie kamen, plus N ; die Glocke mit Namen trägt genau diesen Tag und diese Stufe
+    select g.id, g.empfaenger_id, s.n, (g.created_at at time zone 'Europe/Berlin')::date + s.n::int as ende
+      from public.notifications g, lateral (select substring(g.text from 'läuft in (\d{1,4}) Tagen ab') as n) s
+     where (p_ma is null or p_ma = '00000000-0000-0000-0000-000000000000') and g.typ in ('dokument_ablauf', 'eskalation_dokument_ablauf') and g.zurueckgezogen_am is null
+       and g.ref_id is null and g.quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}:sv2:' and s.n is not null
+  )
+  select u.id, u.grund from u where u.grund is not null
+  union all
+  select k.id, case when z.da then 'steht schon mit Namen da' else 'der Tag ist vorbei' end
+    from k, lateral (select exists (select 1 from public.notifications y where y.empfaenger_id = k.empfaenger_id and y.typ = 'dokument_ablauf' and y.quelle_id like 'dok-ablauf:%'
+                                       and left(split_part(y.quelle_id, ':', 3), 10) = k.ende::text and split_part(y.quelle_id, ':', 4) = k.n) as da) z
+   where z.da or k.ende < (select t.heute from t)
+$$;
+
+create or replace function public.dok_glocken_nach_glocke_1224()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare v_ma uuid;
+begin
+  select d.mitarbeiter_id into v_ma from public.ma_dokumente d
+   where (new.ref_tabelle = 'ma_dokumente' and d.id = new.ref_id) or coalesce(nullif(d.source_key, ''), d.id::text) = split_part(new.quelle_id, ':', 2) limit 1;
+  -- ohne Dokument : nur die Kopien ansehen (die Null-Person hat keine Dokumente)
+  if v_ma is not null or new.quelle_id like '%:sv2:%' then perform public.dok_glocken_geregelt_1224(coalesce(v_ma, '00000000-0000-0000-0000-000000000000')); end if;
+  return null;
+exception when others then return null;
+end;
+$$;
+
+-- ①
 create or replace function public.signal_schicht_vorbei_typen()
 returns text[] language sql immutable set search_path = '' as $$
   select array['bestaetigung_erinnerung', 'bestaetigung_offen', 'bestaetigung_zurueckgenommen', 'schicht_zuweisung', 'schicht_kritisch', 'schicht_abgelehnt_ohne_ersatz',
