@@ -70,3 +70,16 @@ export function hinZeigen(q, f, oeffne) {
   const z = q && q.art === 'gefahr' && q.zeig && f && f.zeig; if (!z) return false
   try { return oeffne(z.fall ? { fall: z.fall, zeig: true } : z) === true } catch { return false }
 }
+
+/**
+ * La ville est arrivée sans ses cas : Wily relit tout seul et complète sa réponse, sans bouton. Pendant ce temps la réponse dit « Ich lese die Fälle noch. ».
+ * Une lecture incomplète ne vaut que HALB_MS (josan/lesung.js) : on attend ce temps, puis on relit ; trois fois au plus, ensuite la réponse dit ce qui manque et garde « Noch einmal lesen ».
+ * @param o.hole () => blocs ; o.bau (blocs) => réponse ; o.zeig (réponse) => l'écran
+ */
+export const NOCHMAL = 3
+export async function mitFaellen(b, o, { pauseMs = 5200, warte = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const ganz = (x) => !!(x && x.D2 && Array.isArray(x.D2.f)); if (ganz(b)) return o.bau(b)
+  let bb = b
+  for (let i = 0; i < NOCHMAL && !ganz(bb); i++) { try { o.zeig(await o.bau({ ...bb, liestNoch: true })) } catch { /* l'écran attend la suite */ } await warte(pauseMs); try { bb = (await o.hole()) || bb } catch { /* la prochaine lecture */ } }
+  return o.bau(bb)
+}

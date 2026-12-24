@@ -82,7 +82,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
   const l = alle.filter((s) => (q.tag ? s.tag === q.tag : s.tag <= so)), wann = q.tag ? gross(tagWort(q.tag, heute)) : `Ab jetzt bis ${WT[wt(so)]}, ${T(so)}`
   const ohneFaelle = !(b.D2 && Array.isArray(b.D2.f)), sicht = faelleVon(b) || []
   const haus = { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Digitalen Zwilling öffnen: Wochenplan' }
-  if (!l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(`${wann} ist keine Schicht in Gefahr.`), ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : [])], gesten: [haus], zeig: q.zeig ? haus.ziel : null }
+  if (!l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(`${wann} ist keine Schicht in Gefahr.`), ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : [])], gesten: [haus], zeig: q.zeig ? haus.ziel : null }
   // « Mach weiter » (q.ab) : la Schicht suivante de la même liste, une seule carte ; la liste finie se dit
   const ab = q.ab || 0; gefahrMerken({ tag: q.tag, zeig: q.zeig, ab: Math.min(ab, l.length) })
   if (ab >= l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(l.length === 1 ? `Das war die einzige Schicht in Gefahr, ${klein(wann)}.` : `Das waren alle ${l.length} Schichten in Gefahr, ${klein(wann)}.`)], gesten: [haus], zeig: null, vorschlaege: [] }
@@ -101,12 +101,12 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     satz(ab ? `Die nächste Schicht in Gefahr: ${erste.bn}, ${T(erste.tag)}, ${uhr(erste.von)} Uhr.` : `${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
     ...(ab ? [{ text: `Das ist Schicht ${ab + 1} von ${l.length}.` }] : []),
     ...(!ab && l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
-    ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
+    ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
     ...(tun ? [{ text: tun.satz }] : []),   // la question finit la phrase : dite à voix haute, le micro se rouvre (unterwegs.js#fragtZurueck) et « Mach das » ou « Ja » suffit ; « dort » = la Schicht nommée dans « Zuerst »
     ...(ab ? [] : [grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')]), grenze(NUR_GERECHNET),
   ], gesten, zeig: q.zeig ? gesten[0].ziel : null,
     // « Mach das », « Ja », « ok » : unterwegs.js#antwortDarauf prend la première proposition qui commence par « Ja » d'une réponse `kurz`
     ...(tun ? { kurz: true } : {}),
-    vorschlaege: [...(tun ? [{ text: tun.text, frage: tun.frage }] : []), ...(ohneFaelle && q.roh ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }, ...(l.length > ab + 1 ? [{ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] : [])] }
+    vorschlaege: [...(tun ? [{ text: tun.text, frage: tun.frage }] : []), ...(ohneFaelle && q.roh && !b.liestNoch ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }, ...(l.length > ab + 1 ? [{ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] : [])] }
 }
 

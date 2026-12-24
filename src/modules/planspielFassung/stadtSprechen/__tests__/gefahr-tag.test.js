@@ -4,7 +4,7 @@ const AN = { sprechen: true, eins: true, fassung: true }
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'zwilling:stadt_sprechen_1224' ? AN.sprechen : k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
-import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen } from '../frage.js'
+import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL } from '../frage.js'
 import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
@@ -125,7 +125,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const b = welt(); b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
     const f = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, { ...b, D2: { f: [FAELLE[1]] } }, async () => ({ gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] }] }), { heute: HEUTE })
     const o = { kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f }] }
-    for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
+    for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das', 'Ja, mach das.', 'Ja bitte', 'mach', 'ok mach das', 'Ok, mach es bitte!']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
     const ohne = await frag('Was ist morgen gefährlich?'); expect((unterwegs('Mach das', { ...o, faden: [{ id: 'a1', f: ohne }] }) || {}).satz).toBe(undefined)
   })
   it('la chaîne et ce qui manque, seuls', () => {
@@ -183,6 +183,20 @@ describe('« Mach weiter » : la Schicht en danger suivante, sans rien répéter
   })
   it('une phrase que Josan lisait déjà reste à lui, même après une réponse « gefährlich »', async () => {
     await gefahrAntwort({ art: 'gefahr', tag: null, zeig: false }, b(), rechne, { heute: HEUTE }); expect(lies('Was brennt heute?')).toEqual({ art: 'brennt' }); expect(lies('Zeig mir, was morgen gefährlich ist.')).toMatchObject({ art: 'gefahr', zeig: true }); expect(lies('Zeig mir, was morgen gefährlich ist.').ab).toBeUndefined(); gefahrMerken(null)
+  })
+})
+
+describe('la ville arrive sans ses cas : Wily relit tout seul et complète, sans bouton', () => {
+  const OFFEN = { drole: 'chefin' }, alt = () => ({ saetze: [{ text: 'wie gestern' }] }), ganz = () => ({ ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }), ohne = () => ({ ...ganz(), D2: null, nichtGelesen: ['faelle'] })
+  it('la deuxième lecture a les cas : d’abord « Ich lese die Fälle noch. » sans bouton, puis la réponse entière, et la ville ne s’ouvre qu’alors', async () => {
+    let mal = 0; const bilder = [], auf = vi.fn(() => true), lesung = { holen: async () => (mal++ ? ganz() : ohne()) }
+    const f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: true, roh: 'Zeig mir, was diese Woche gefährlich ist.' }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: auf, pauseMs: 1, zeig: (x) => bilder.push(x) })
+    expect(mal).toBe(2); expect(bilder).toHaveLength(1); const t0 = bilder[0].saetze.map((x) => x.text).join(' '); expect(t0).toContain('Ich lese die Fälle noch.'); expect(t0).toContain('mindestens'); expect(bilder[0].vorschlaege.some((v) => v.text === 'Noch einmal lesen')).toBe(false)
+    const t = f.saetze.map((x) => x.text).join(' '); expect(t).not.toMatch(/mindestens|nicht gelesen|lese die Fälle/); expect(f.gesten[0].ziel.fall).toBeTruthy(); expect(auf).toHaveBeenCalledTimes(1); expect(auf).toHaveBeenCalledWith({ fall: f.gesten[0].ziel.fall, zeig: true })
+  })
+  it('les cas ne viennent jamais : trois relectures, puis la vérité et « Noch einmal lesen »', async () => {
+    let mal = 0; const bilder = [], f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: false, roh: 'Was ist diese Woche gefährlich?' }, fall: null }, OFFEN, { alt, lesung: { holen: async () => { mal++; return ohne() } }, werk: { frage: async () => null }, pauseMs: 1, zeig: (x) => bilder.push(x) })
+    expect(mal).toBe(1 + NOCHMAL); expect(bilder).toHaveLength(NOCHMAL); expect(f.saetze.map((x) => x.text).join(' ')).toContain('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.'); expect(f.vorschlaege.some((v) => v.text === 'Noch einmal lesen')).toBe(true)
   })
 })
 
