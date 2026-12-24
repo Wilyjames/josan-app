@@ -39,7 +39,7 @@ import { wochenEintrag } from "../../lib/wochenEintrag.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { leererZeitbefund, zeitbefundId, quelleVon,
   PRAESENZ_STATUS } from "./logic.js";
-import { abrechnungVon } from "./abrechnung.js";
+import { abrechnungVon, abrechnungsEintraege } from "./abrechnung.js";
 import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 /** La clé de `state:anwesen` ET de `state:ist` — la MÊME, et c'est `e.id`
@@ -468,12 +468,14 @@ export function zusatzFuerZeitbefund(zb, Z) {
   if (!(zb && zb.id && Z && typeof Z === "object")) return null;
   if (zb.zelleSid) {   // zeitbefund:abrechnung_folgt_schicht_1224 : le décompte suit SA Schicht, pas la place du Kasten
     const z = Z[zeitbefundId({ sid: zb.zelleSid, person: zb.person })];
-    if (z && String(z.tag || "") === zb.tag) return z;
+    if (z && String(z.tag || "") === zb.tag && !(nurTagAbgerechnet(z, Z[zb.id]))) return z;
   }
   const genau = Z[zb.id];
-  if (genau && !genau.ort && zb.ort && trotzAbwesenheitAn() && ohneSidAn()) return zusatzOhneSid(zb, Z) || genau;   // l'entrée d'une absence du jour ne cache plus le décompte de l'Einsatz
+  if (genau && !genau.ort && zb.ort && trotzAbwesenheitAn() && ohneSidAn()) { const z = zusatzOhneSid(zb, Z); return z && !nurTagAbgerechnet(z, genau) ? z : genau; }   // l'entrée d'une absence du jour ne cache plus le décompte de l'Einsatz
   return genau || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null);
 }
+/** Le décompte est sur l'entrée du JOUR et la Schicht n'en a jamais eu (une présence, une note) : l'entrée du jour commande, comme aujourd'hui. */
+const nurTagAbgerechnet = (z, tag) => !!(tag && !tag.ort && abrechnungVon(tag) && !abrechnungsEintraege(z.korrekturen).length);
 function mitZusatz(zb, Z) {
   const z = zusatzFuerZeitbefund(zb, Z);   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
   if (!z || typeof z !== "object") return zb;
