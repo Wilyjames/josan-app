@@ -22,7 +22,7 @@
 // `useQuellenSynchron`) vaut donc aussi pour la veille, sans attendre le balayage.
 import { QUELLEN_QK } from "./hooks.js";
 import { useSpaeter } from "../../lib/start1223/spaeter.js";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { berlinTag } from "../../lib/dates.js";
 import { datencenterRepository } from "./repository.js";
 import { registerRepository } from "./registerRepository.js";
 import { leseDatencenter } from "../../lib/dokument/leser.js";
@@ -38,7 +38,7 @@ export function auffaelligkeitenAusQuellen({ quellen = null, register = null, ze
     person: Array.isArray(quellen.mitarbeiter) ? new Set(quellen.mitarbeiter.map((m) => String(m.id))) : undefined,
     fahrzeug: fz ? new Set(fz.map((f) => String(f.id))) : undefined,
   };
-  return auffaelligkeitenQuelle(veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null }));
+  return auffaelligkeitenQuelle(veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null, heute: berlinTag(new Date()) }));
 }
 
 /** Pur : la veille COMPLÈTE (art, wurzeln, werte, vorschlag) sur la lecture que le
@@ -53,7 +53,7 @@ export function veilleAusLesung({ eintraege = null, stand = null, quellen = null
     person: Array.isArray(quellen.mitarbeiter) ? new Set(quellen.mitarbeiter.map((m) => String(m.id))) : undefined,
     fahrzeug: fz ? new Set(fz.map((f) => String(f.id))) : undefined,
   };
-  const erg = veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null });
+  const erg = veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null, heute: berlinTag(new Date()) });
   return Array.isArray(erg.anomalien) ? erg : null;
 }
 

@@ -166,6 +166,7 @@ function abwSzene(quelle) {
     isoDay: (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
     abwesenheitUnentschieden: (s) => s === "eingereicht",
     antraege: [{ typ: "urlaub", status: "eingereicht", name: "Max Muster", maId: "m-2", von: "2026-01-05", bis: "2026-01-05" }],
+    geplanteSchicht: (e) => clean(e.status) !== "Storniert",   // Z4 24.12 : storniert ou Ausfall ne compte plus
     ...(quelle === "alt" ? {} : { tranche1Fix: fix }),
   };
   return new Function(...Object.keys(deps), `"use strict"; return (${ausdruck});`)(...Object.values(deps));
