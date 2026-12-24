@@ -8,7 +8,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { echtesZiel } from "../../anschluss/zielEcht.js";
@@ -22,7 +22,7 @@ export const zielEchtAn = () => { try { return schalterAn(V2_ZIEL_ECHT_SCHALTER)
  *  `steuerung` (K-STEUERUNG-ECHT) : la Steuerung réelle compte aussi (clé concept:v2_steuerung_echt_1219) et la chaîne des
  *  heures est lue (steuerungEcht.jsx) ; clé AUS → rien n'est lu, la colonne d'hier. `ketteLesen` : injectable (banc). */
 export function useZielEcht(z, { an = zielEchtAn, steuerung = false, ketteLesen = undefined } = {}) {
-  const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+  const stand = useSyncExternalStore(appStandLesend, appStand, appStand);
   const L = useLeser();
   const kette = useKetteEcht({ an: steuerung ? steuerungEchtAn : () => false, lesen: ketteLesen });   // AUS → undefined, rien n'est lu
   const ein = an() || (steuerung && steuerungEchtAn());

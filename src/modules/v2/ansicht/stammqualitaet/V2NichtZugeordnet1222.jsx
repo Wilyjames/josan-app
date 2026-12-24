@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { heuteIso } from "../../../../lib/dates.js";
-import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
+import { appStand, appStandVersion } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { plusTage } from "../../kern/zeit.js";
 import { nichtZugeordnet, kopfSatz, stundenText, RUECKBLICK_WOCHEN } from "../../stammqualitaet/nichtZugeordnet1222.js";
@@ -50,7 +50,7 @@ function Personen({ p }) {
 }
 
 export function V2NichtZugeordnet1222({ onGehZu = null, stand, heute = "", lader = ueberTor }) {
-  const version = useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
+  const version = useSyncExternalStore(appStandLesend, appStandVersion, appStandVersion);
   const s = stand !== undefined ? stand : appStand();
   const weeks = (s && s.weeks) || null, von = plusTage(heute || heuteIso(), -7 * RUECKBLICK_WOCHEN);
   const [zeilen, setZeilen] = useState(undefined);   // undefined : en cours ; null : non lu
