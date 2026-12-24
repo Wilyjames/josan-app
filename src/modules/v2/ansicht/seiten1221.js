@@ -28,7 +28,7 @@ export const PAKETE = Object.freeze([
   Object.freeze({ schluessel: "css:v2_krise_szenarien_dossier_1221", seiten: Object.freeze(["Szenarien", "Krise", "Dossier", "Ziele"]),
     anker: Object.freeze(["v2.szenarien", "v2.krise", "v2.nachweis", "v2.fristen", "v2.dossier", "v2.steuerung", "v2.modi"]) }),
   Object.freeze({ schluessel: "css:v2_vergleich_selbst_pilot_1221", seiten: Object.freeze(["Vergleich", "Selbst", "Pilot"]),
-    anker: Object.freeze(["v2.vergleich", "v2.choix", "v2.strategie", "v2.selbst", "v2.ueberwachung", "v2.pilot", "v2.nutzen"]),
+    anker: Object.freeze(["v2.vergleich", "v2.choix", "v2.strategie", "v2.inverse", "v2.selbst", "v2.ueberwachung", "v2.pilot", "v2.nutzen"]),
     // Selbst : cartes repliées (<details class="v2e-karte">) sans vide sous le résumé, résumé en texte courant (les « · »
     // ne deviennent plus des colonnes flex) ; Vergleich (seul : Nutzen garde l'étiquette large) au téléphone : deux colonnes fixes (40 % / 60 %), valeurs
     // alignées à gauche : chaque valeur commence au même endroit.
@@ -39,6 +39,11 @@ export const PAKETE = Object.freeze([
       `${S} details.v2e-karte>summary{display:block;min-height:0;padding:.75rem 0;line-height:1.4}`,
       `${S} details.v2e-karte>summary::before{display:inline-block;margin:0 .625rem .125rem .125rem;vertical-align:middle}`,
       `@container v2e (max-width:30rem){${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile:not(:has(>button)){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile>:last-child{text-align:left}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel{align-items:flex-start}${S}:is([data-anker^="v2.vergleich"]) .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-start}}`,
+      // Strategie sur le plan réel (sous le Vergleich) : une option = son nom et son gain sur une ligne, puis l'hypothèse, le contrôle et les boutons
+      // chacun sur toute la largeur. Avant : cinq colonnes, des mots coupés et des boutons de quatre lignes.
+      `${S}:is([data-anker^="v2.inverse.echt"]) .v2e-vgl-zeile[data-option]{display:grid;grid-template-columns:minmax(0,1fr) fit-content(55%);gap:.375rem 1rem;padding:.875rem 0}`,
+      `${S}:is([data-anker^="v2.inverse.echt"]) .v2e-vgl-zeile[data-option]>span:first-child{font-weight:650}`,
+      `${S}:is([data-anker^="v2.inverse.echt"]) .v2e-vgl-zeile>:nth-child(n+3){grid-column:1/-1;text-align:left}`,
     ] }),
   Object.freeze({ schluessel: "css:v2_wochenplan_terrain_ergebnis_1221", seiten: Object.freeze(["Wochenplan", "Terrain · MA", "Ergebnis", "Stadt"]),
     anker: Object.freeze(["v2.zeit", "v2.wochenplan", "v2.terrain.ma", "v2.ma.optionen", "v2.ergebnis", "v2.stadt"]),

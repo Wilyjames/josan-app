@@ -66,7 +66,7 @@ describe("Lohn und Kosten", () => {
     const e = frag("statistiker", "Wie hoch sind die Fahrtkosten im November?"); expect(id(e)).toBe("wi-f9"); expect(e.antwort.kopf).toMatch(/^November 2026: 900,00.€ für Kraftstoff\.$/); expect(e.antwort.grenze).toContain("Fahrtkosten als eine Zahl führt die App nicht.");
     const a = frag("statistiker", "Wie hoch sind die Kosten im November?"); expect(a.antwort.kopf).toMatch(/^November 2026: 1\.200,00.€ Kosten\.$/); expect(a.antwort.grenze).toBe("Löhne sind hier nicht dabei.");
   });
-  it("Was hat Josan eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Josan eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
+  it("Was hat Wily eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Wily eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
 });
 
 describe("Rechnungen : ein Wort, eine Zahl", () => {

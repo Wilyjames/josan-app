@@ -39,7 +39,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`welche baustelle (?:ist|war|kostet|kostete)${ZEIT}(?: die| am)? (?:teuerste|teuersten|meisten|meiste geld|am teuersten)${ZEIT}|(?:welche baustelle|was) kostet(?: uns)?${ZEIT} am meisten(?: geld)?${ZEIT}`, Z("wi-f15", "teuerste$1$2$3$4")),
   B("wie viele (?:kilometer|km) (?:sind|haben|fahren) (?:wir|alle|unsere autos)(?: .*)?(?: gefahren| zurückgelegt)?", Z("koo-f7", "kilometer")),
   // Unterkunft
-  P(`wie lange (?:bleibt|wohnt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft)+`, Z("unt-f3", "〔$1〕"), 1),
+  P(`wie lange (?:bleibt|wohnt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft)+`, Z("unt-f3", "bis 〔$1〕"), 1),
   P(`(?:zieht|ziehen) (.+?)${ZEIT} aus`, Z("unt-f3", "〔$1〕$2"), 1),
   B(`wer zieht(?: aus)? ?(?:am )?(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)?${ZEIT}(?: aus)? (?:bei|in|von) (.+?)(?: aus)?`, Z("frei-f9", "auszug $1$2 〔$3〕")),
   B(`(?:welche|gibt es|haben wir) (?:schäden|mängel|einen schaden)(?: gibt es| haben wir| sind offen)?(?: in den (?:unterkünften|wohnungen|häusern))?`, Z("frei-f9", "schaden"), ["unterkunft"]),
@@ -86,7 +86,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("(?:ist|läuft|warum ist)(?: denn)? (?:der server|die app|das system)(?: gerade| heute| so| zu)* (?:langsam|schnell genug|träge|hängt)", Z("sys-f1"), ["master", "chefin"]),
   B("welche daten (?:fehlen|sind falsch|passen nicht|sind doppelt)", Z("sys-f5"), ["master"]),
   B(`(?:welcher|welche|wer|gibt es) ?(?:mitarbeiter|leute)? (?:hat|haben|sind)(?: noch)? (?:kein konto|ohne konto|keinen zugang|ohne zugang)`, Z("sys-f6", "ohne")),
-  B("was (?:macht|erledigt|tut) (?:josan|die app|das system)(?: alles)? (?:automatisch|von selbst|allein|von allein)", Z("koo-f7", "automatik")),
+  B("was (?:macht|erledigt|tut) (?:josan|w[iy]l+(?:[iy]e?|ey)|die app|das system)(?: alles)? (?:automatisch|von selbst|allein|von allein)", Z("koo-f7", "automatik")),
   B(`welche (?:benachrichtigungen|nachrichten|mitteilungen|push) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "glocke")),
   B(`welche (?:e-?mails?|mails?) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "maillauf")),
 ];

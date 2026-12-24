@@ -40,7 +40,7 @@ const hatKlasse = (html, k) => [...html.matchAll(/class="([^"]*)"/g)].some((m) =
 const EIN = () => setSmartSchalterLeser(() => ({ "smart.ziele_44": "ein" }));
 afterEach(() => setSmartSchalterLeser(null));
 
-describe("SMART · cibles tactiles ≥ 44 px (Lage, Josan Assistant)", () => {
+describe("SMART · cibles tactiles ≥ 44 px (Lage, Wily)", () => {
   it("le module existe", () => {
     expect(typeof m().zieleStilEinsetzen, "src/modules/smart/zieleStil.js manque").toBe("function");
   });

@@ -396,7 +396,7 @@ describe("⑨ Kraftstoff : montant du trajet planifié — seulement au Leitstan
     expect(r(h(KraftstoffPlanHinweis, { schichtId: "s1", vorschlag: 20, an: false }))).toBe("");
     expect(r(h(KraftstoffPlanHinweis, { schichtId: "", vorschlag: 20, an: true }))).toBe("");
   });
-  it("jamais dans la bande, la file, Josan : le module ne parle à aucune file ; aucun lien avec la paie", () => {
+  it("jamais dans la bande, la file, Wily : le module ne parle à aucune file ; aucun lien avec la paie", () => {
     for (const f of ["src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js", "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx"]) {
       const t = lies(f).replace(/\/\/[^\n]*/g, "").replace(/\/\*[^]*?\*\//g, "");
       expect(t, f).not.toMatch(/useAssistentMelden|useEreignisseMelden|useModulBandMelden|melde\(|notifications|lohn|josan/i);

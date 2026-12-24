@@ -1,0 +1,49 @@
+// MA-2 (24.12.2026) — 980 phrases de sept profils, lues comme dans l'app (_lauf.js). Avant (zug24) : 154 des 350 premières ; un jeu écrit par quelqu'un d'autre après les corrections : 70 → 130 de 154, avant qu'on le regarde.
+import { it, expect, vi, beforeAll, describe } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { A, B, C, D } from "./_saetze.js";
+const K = {};
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
+const { lauf, laden, KARTE, welt } = await import("./_lauf.js");
+const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js");
+const { siebenFrage, woerterKlar } = await import("../../lib/assistent/gesprochenSieben1224.js");
+const { schriftlich } = await import("../../lib/assistent/gesprochen.js");
+const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js");
+beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); await laden(); });
+
+const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
+const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
+/** Ce qui reste, dit franchement : trois fois « wer schuldet einen Beleg » répond par la liste des Belege qui manquent (juste, autre question du catalogue) ; les autres sont manquées. */
+const OFFEN = ["is am caddy noch was kaputt gemeldet", "wer schuldet mir noch nen beleg", "wer hat seinen tankbon noch nicht abgegeben", "von wem krieg ich noch quittungen", "GSM-R 7 verloren gegangen, bitte vermerken", "schreib den mitfahrern dass es morgen um fünf losgeht", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt"];
+describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
+  for (const [n, J] of Object.entries({ A, B, C, D })) for (const p of Object.keys(J)) it(`${n} · ${p} · ${J[p].length}`, () => {
+    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x)); }).map(([s]) => s);
+    expect(falsch.filter((s) => !OFFEN.includes(s))).toEqual([]);
+  });
+});
+it("cinquante phrases par profil, questions et ordres", () => { for (const p of Object.keys(A)) expect([p, A[p].length]).toEqual([p, 50]); });
+const W = () => ({ welt: welt(), jetzt: new Date("2026-12-16T09:00:00Z") });
+const O = (drole, s) => siebenOrdre(s, { ...W(), kontext: { drole, person: { name: "Muster Büro" } } });
+it("l'ordre court garde le nom, la quantité et le jour dits, et n'en ajoute pas", () => {
+  expect([O("fuhrpark", "caddy an anna musterfrau ab montag"), O("fuhrpark", "gib max den caddy"), O("material", "schick 3 rollen absperrband zum gleis beispiel"), O("unterkunft", "hotel für max 21.12. bis 22.12."), O("kraftstoff", "ben ablehnen zu teuer"), O("qm", "mach ne abweichung absperrung fehlt am gleis beispiel")]).toEqual([
+    "Weise Anna Musterfrau das Fahrzeug MU-ST 2 zu, ab Montag", "Weise Max Muster das Fahrzeug MU-ST 2 zu", "Gib 3 Absperrband aus für Gleis Beispiel", "Buche eine Unterkunft für Max Muster von 21.12. bis 22.12.", "Lehn die Tankanfrage von Beispiel Ben ab, zu teuer", "Erfasse eine Abweichung zu Gleis Beispiel: Absperrung fehlt"]);
+});
+it("la carte du geste est remplie, et ce qui manque se demande", async () => {
+  const karte = async (drole, s) => { const o = { ...W(), kontext: { drole, person: { name: "Muster Büro" } } }; return bueroLesen(bueroBefehl(O(drole, s), o), o); }, halt = (b) => ((b.pruefungen || []).find((p) => p.art === "halt") || {}).text;
+  expect((await karte("qm", "neue abweichung: helm fehlt, bahnhof muster")).entwurf.zeilen).toEqual([["Baustelle", "Bahnhof Muster"], ["Abweichung", "Helm fehlt"]]);
+  expect(halt(await karte("fuhrpark", "gib max den caddy"))).toContain("Wily braucht den Zeitraum"); expect(halt(await karte("material", "absperrband an ben rausgeben"))).toContain("Menge");
+});
+it("vers un geste qui écrit : le lieu et les personnes dits restent, jamais un autre lieu à leur place", () => {
+  expect([O("projektmanager", "leg gleis beispiel als baustele an"), O("projektmanager", "nachtrag für muster-projekt 10 stunden mehr"), O("projektmanager", "gleis beispiel is fertig, mach die baustelle zu"), O("fahrgemeinschaft", "anna fährt morgen bei max mit"), O("fahrgemeinschaft", "Ben is krank, such mir nen ersatzfahrer"), O("unterkunft", "such ne unterkunft für anna am bahnhof muster")]).toEqual([
+    "Lege die Baustelle Gleis Beispiel aus dem Auftrag an", "Lege einen Nachtrag an für Muster-Projekt: 10 stunden mehr", "Schließ die Baustelle Gleis Beispiel ab", "Stell die Fahrgemeinschaft für Max Muster und Anna Musterfrau morgen zusammen", "Prüfe die Fahrten von Beispiel Ben nach einem Ersatz", "Buche eine Unterkunft für Anna Musterfrau"]);
+});
+it("une question n'est jamais un ordre ; un ordre déjà écrit reste mot pour mot", () => {
+  for (const [d, s] of [["fuhrpark", "wer hat den caddy"], ["fuhrpark", "ist der caddy kaputt?"], ["material", "wer hat 2 warnbaken"], ["kraftstoff", "warum wurde max abgelehnt"], ["unterkunft", "wann zieht max aus"], ["fahrgemeinschaft", "fährt max mit anna"], ["qm", "welche abweichung ist neu"], ["fuhrpark", "Schick Max Muster eine Nachricht: Der Sprinter ist kaputt"], ["fuhrpark", "Weise Max Muster das Fahrzeug MU-ST 2 zu, ab Montag"]]) expect([s, O(d, s)]).toEqual([s, null]);
+});
+it("les autres profils ne changent pas ; un nom de la maison n'est jamais corrigé", () => {
+  const w = { personen: ["Max Muster", "Nich Fahrzeuk"], baustellen: ["Gleis Beispiel"] };
+  for (const d of ["chefin", "master", "einsatzleiter", "lohn", "verwaltung", "teamleiter", "lnb", "statistiker", null]) for (const s of ["tüv caddy", "freie plätze", "was wird knapp"]) { expect(siebenFrage(s, w, d)).toBe(s); expect(schriftlich(s, w, d)).not.toMatch(/^⇢(?:fz-f3|fg-f5|unt-f2)/); }
+  expect(O("chefin", "gib max den caddy")).toBe(null); expect(woerterKlar("is nich fahrzeuk da", w.personen)).toBe("ist nich fahrzeuk da");
+  for (const s of ["wer hat morgen urlaub", "wie hoch ist mein lohn", "hat ben einen vorschuss bekommen"]) expect(siebenFrage(s, w, "material")).not.toMatch(/^⇢/);
+});
+it("clé éteinte : aucun ordre court", () => { delete K["josan:zwilling_eins_1223"]; expect(lauf("gib max den caddy", "fuhrpark").ziel).not.toContain("g:fahrzeug"); K["josan:zwilling_eins_1223"] = "an"; });

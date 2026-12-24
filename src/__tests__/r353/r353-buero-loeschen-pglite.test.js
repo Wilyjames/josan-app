@@ -13,7 +13,7 @@ import { r32Base, ok, abgewiesen } from "../w4/_r32.js";
 const KEY = "app:stammdaten";
 const MARKE = { von: "Test", rolle: "lohn", am: "2026-10-15", grund: "Doppelt angelegt" };
 const SD = () => ({
-  firma: "Josan", schreibrechte: {},
+  firma: "Wily", schreibrechte: {},
   mitarbeiter: [
     { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" },
     { id: "olga-o", name: "Olga Office", einsatzbereich: "buero", einsatzbereichAb: "2026-10-01", eintritt: "2026-10-01", tel: "", start: "" },

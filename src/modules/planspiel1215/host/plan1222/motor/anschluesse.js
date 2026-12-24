@@ -15,7 +15,7 @@ export const ANSCHLUESSE = Object.freeze([
   { nr: 4, name: "Ein Simulator", ziel: "Plan, Unterkunft, Fahrten und Fristen rechnen auf derselben Kopie.", schluessel: ["zwilling:leitstand_voll_1213"], braucht: "Ohne ihn mischt „Und wenn?“ diese Themen nicht." },
   { nr: 5, name: "Eine Hand", ziel: "Alles, was ausführt, folgt derselben Stufe 1 bis 5.", schluessel: ["zwilling:alle_sinne_1213", "zwilling:autopilot_1214", "vernetzung:ausfuehrer_1217"], braucht: "Ohne ihn führt „Übernehmen“ nicht dieselben Aktionen aus wie die Simulation." },
   { nr: 6, name: "Ein Gedächtnis", ziel: "Was einmal gelernt wurde, lesen alle Assistenten.", schluessel: ["zwilling:raccord_36_1213"] },
-  { nr: 7, name: "Eine Stimme", ziel: "Josan spricht überall für den Zwilling.", schluessel: ["zwilling:raccord_7_1213"] },
+  { nr: 7, name: "Eine Stimme", ziel: "Wily spricht überall für den Zwilling.", schluessel: ["zwilling:raccord_7_1213"] },
 ]);
 export const URTEIL_WORT = Object.freeze({ verbunden: "verbunden", teilweise: "teilweise verbunden", nicht: "noch nicht verbunden" });
 

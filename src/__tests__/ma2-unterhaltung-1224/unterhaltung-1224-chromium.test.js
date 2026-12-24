@@ -9,7 +9,7 @@ let B = null, page = null;
 beforeAll(async () => { B = await chromiumOeffnen(); if (!B.browser) return; page = await B.seite(await szeneBauen()); await page.waitForFunction(() => window.__bereit === true); }, 120000);
 afterAll(async () => { if (B && B.browser) await B.browser.close(); });
 
-describe("Josan behält den Faden", () => {
+describe("Wily behält den Faden", () => {
   it("es sind zwanzig Gespräche mit je fünf Sätzen", () => { expect(GESPRAECHE.map((g) => g[2].filter(Array.isArray).length)).toEqual(Array(20).fill(5)); });
   for (const [name, wo, zuege] of GESPRAECHE) it(name, async ({ skip }) => {
     if (!page) return skip();

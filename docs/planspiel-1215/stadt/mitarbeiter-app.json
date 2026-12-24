@@ -231,7 +231,7 @@
     "einsatzleiter"
    ],
    "kanal": "Glocke",
-   "folge": "Antwort auf die Anfrage des Planungsassistenten (Josan); Schalter assistent:verfuegbarkeit_antwort_glocke_1130 (Prod: an); Katalogzeile 7ae02e83fd",
+   "folge": "Antwort auf die Anfrage des Planungsassistenten (Wily); Schalter assistent:verfuegbarkeit_antwort_glocke_1130 (Prod: an); Katalogzeile 7ae02e83fd",
    "quelle": "src/lib/assistent/verfuegbarkeitAntwort.js:1-46; Anfrage: src/lib/assistent/faktenraum.js:623"
   },
   {
@@ -389,10 +389,10 @@
    "quelle": "src/modules/notifications/ereignisse.js:1836-1842; src/modules/maTeamB1/dispoFaden.js:13-23; supabase/functions/notify/index.ts:24-26"
   },
   {
-   "e": "Zwilling / Josan → Mitarbeiter: Check-in-Erinnerung, Feierabend-Erinnerung, Anfrage zur Verfügbarkeit, Heute-Reiter",
+   "e": "Zwilling / Wily → Mitarbeiter: Check-in-Erinnerung, Feierabend-Erinnerung, Anfrage zur Verfügbarkeit, Heute-Reiter",
    "von": [],
-   "kanal": "Glocke + Push; Josan",
-   "inhalt": "Autopilot Terrain A4 (15 Min.) und A5 (1 Std.); Glocke verfuegbarkeit_anfrage; Josan-Reiter „Heute“ für den Mitarbeiter (josan.ma_heute, Prod: ein)",
+   "kanal": "Glocke + Push; Wily",
+   "inhalt": "Autopilot Terrain A4 (15 Min.) und A5 (1 Std.); Glocke verfuegbarkeit_anfrage; Wily-Reiter „Heute“ für den Mitarbeiter (josan.ma_heute, Prod: ein)",
    "quelle": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:1; src/lib/assistent/faktenraum.js:623; src/modules/assistent/maHeute.js:1; src/lib/assistent/heute.js:1"
   }
  ],
@@ -492,7 +492,7 @@
    "quelle": "src/lib/format.js:321; src/lib/kontakt.js:8-9; src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:673"
   },
   {
-   "kanal": "Josan (Stimme)",
+   "kanal": "Wily (Stimme)",
    "quelle": "src/modules/assistent/components/AssistentFrage.jsx:1-110; Schalter josan.ma_heute (Prod: ein)"
   },
   {

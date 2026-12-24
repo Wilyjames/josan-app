@@ -98,12 +98,12 @@ How many hours per customer? / how many hours did Muster AG receive
 Müşteri başına kaç saat? / Muster AG kaç saat aldı
 Ile godzin na klienta? / ile godzin otrzymał klient Muster AG
 Câte ore pe client? / câte ore a primit Muster AG`),
-  "wi-f7": z(`Was hat Josan diese Woche verhindert? / Was wurde durch Josan vermieden
-Qu'est-ce que Josan a évité cette semaine ? / qu'a empêché Josan
-What did Josan prevent this week? / what has Josan avoided
-Josan bu hafta neyi önledi? / Josan neyi engelledi
-Czemu Josan zapobiegł w tym tygodniu? / czego dzięki Josan uniknięto
-Ce a prevenit Josan săptămâna aceasta? / ce a evitat Josan`),
+  "wi-f7": z(`Was hat Wily diese Woche verhindert? / Was wurde durch Wily vermieden
+Qu'est-ce que Wily a évité cette semaine ? / qu'a empêché Wily
+What did Wily prevent this week? / what has Wily avoided
+Wily bu hafta neyi önledi? / Wily neyi engelledi
+Czemu Wily zapobiegł w tym tygodniu? / czego dzięki Wily uniknięto
+Ce a prevenit Wily săptămâna aceasta? / ce a evitat Wily`),
   "pro-f1": z(`Können wir A-9001 annehmen? / Kann ich den Auftrag A-9001 annehmen
 Pouvons-nous accepter A-9001 ? / peut-on accepter la commande A-9001
 Can we accept A-9001? / can we take on order A-9001

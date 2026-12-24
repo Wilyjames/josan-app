@@ -61,7 +61,7 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
     const R = readFileSync("src/modules/chat/repository.js", "utf8");
     expect(R).toMatch(/if \(error\) throw new Error\("alsGelesen: " \+ error\.message\);\n[^\n]*\n {4}await kv\.alsGelesen\(konvId, michId\)\.catch/);
   });
-  it("⑦ capture de Proprietaire (Josan Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
+  it("⑦ capture de Proprietaire (Wily Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
     expect(CSS).toContain("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient(");
     const i = CSS.indexOf("#komm-maquette.teamapp #chead .who>.av.km-av-foto,");
     expect(i).toBeGreaterThan(CSS.indexOf("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient("));

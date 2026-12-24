@@ -88,7 +88,7 @@ export const RELAIS_AUSGANG = Object.freeze({ ANTWORT: "antwort", ERLEDIGT: "erl
 const RELAIS_FEHLER = Object.freeze({
   P0002: "In dieser Stelle hat niemand ein aktives Konto. Die Frage wurde nicht gesendet.",
   42501: "Dafür fehlt dir das Recht auf diesem Schirm.",
-  22023: "Diese Frage kann Josan so nicht weitergeben.",
+  22023: "Diese Frage kann Wily so nicht weitergeben.",
 });
 const fehler = (e, sonst) => { if (antwortFehlt(e)) return Object.assign(new Error(ANTWORT_FEHLT.text), { code: ANTWORT_FEHLT.code }); const f = new Error(RELAIS_FEHLER[e && e.code] || sonst); f.code = (e && e.code) || "server_stumm"; return f; };
 

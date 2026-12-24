@@ -31,7 +31,7 @@ const fremd = () => {
   return z;
 };
 
-describe("S130-8 · une firme ne se pose pas sur une mesure Josan", () => {
+describe("S130-8 · une firme ne se pose pas sur une mesure Wily", () => {
   it("la porte refuse, avec son motif", () => {
     expect(() => eigentumSetzen(josan(), "firma", "Beispielbau GmbH"))
       .toThrow(/Fremdfirma/);
@@ -48,7 +48,7 @@ describe("S130-8 · une firme ne se pose pas sur une mesure Josan", () => {
     expect(eigentumNormalisieren(z.eigentum).firma).toBe("Beispielbau GmbH");
   });
 
-  it("sur une mesure inconnue, la firme s'ecrit aussi — on ne devine pas Josan", () => {
+  it("sur une mesure inconnue, la firme s'ecrit aussi — on ne devine pas Wily", () => {
     const z = eigentumSetzen({}, "firma", "Beispielbau GmbH");
     expect(eigentumNormalisieren(z.eigentum).firma).toBe("Beispielbau GmbH");
     const u = eigentumSetzen(eigentumSetzen({}, "massnahme", EIGENTUM_WERT.UNBEKANNT),

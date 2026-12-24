@@ -356,7 +356,7 @@ export function formulieren(ergebnis, sprache = "de") {
   //  l'app (lib/assistent/wissen). Le domaine a déjà écrit ses phrases en allemand ; ici,
   //  seulement la mise en page : la tête, les faits en bloc, la limite, et « öffnen ».
   if (a.art === "wissen") {
-    const q = a.titel || "Josan"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
+    const q = a.titel || "Wily"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: woher });
     for (const k of a.jetzt || []) satz(`${k.name}: ${k.zeile}${k.pastille ? ` ${k.pastille}.` : ""}`, null, "frage", false, { block: "was_jetzt", karte: k, quelleText: "" });   // INFO-STANDARD : la suite, avant la liste
     for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher });   // « Was kannst du? » : des exemples, pas des faits

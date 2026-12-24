@@ -169,13 +169,13 @@ describe("② comportement (miniHooks)", async () => {
     expect(t).toContain("Karten der KW 48 prüfen");
     expect(t).toContain("Einsatzplanung: 14 Vorgänge im Cockpit");
     expect(t).toContain("für: Belege abgleichen");
-    expect(t).toContain("Aufträge an Josan: nicht gelesen");
+    expect(t).toContain("Aufträge an Wily: nicht gelesen");
     expect(t).not.toMatch(/Josan[^.]*: 0/);
     expect(zeilen(b)).toHaveLength(3);   // Geplant d'hier + 2 groupes
     D.vorschlag = vorschlagVon({ ...VORSCHLAG, verlauf: null, auftragsbuch: { erledigt: 0 } });
     b = await rendern(e, R);
     expect(alles(b)).toContain("Cockpit-Verlauf: nicht gelesen");
-    expect(alles(b)).toContain("An diesem Tag keine erledigten Aufträge an Josan");
+    expect(alles(b)).toContain("An diesem Tag keine erledigten Aufträge an Wily");
     D.vorschlag = vorschlagVon({ ...VORSCHLAG, verlauf: { anzahl: 0, gruppen: [] } });
     b = await rendern(e, R);
     expect(alles(b)).toContain("An diesem Tag keine Vorgänge im Cockpit erfasst");

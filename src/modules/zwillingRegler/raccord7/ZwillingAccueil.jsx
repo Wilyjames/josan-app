@@ -94,7 +94,7 @@ export function GewichtKarte({ drole = "", g = null }) {
 export default function ZwillingAccueil({ drole = "", kompass = null, onGehZu = null, welt = undefined, MeinZwillingKomponente = null, mitMeinZwilling = undefined } = {}) {
   const stand = useZwillingStand();
   const w = welt !== undefined ? welt : (stand && stand.welt) || null;
-  usePlanUngelesen(); const luecke = nichtAllesGeladen(), roh = useMemo(() => profilGewicht({ profil: drole, welt: w }), [drole, w, luecke]), fehlt = useWasFehlt(), g = fehlt && roh && roh.gelesen ? { gelesen: false, glied: roh.glied } : roh;   // relu quand une lecture tombe ou revient
+  usePlanUngelesen(); const luecke = nichtAllesGeladen(), roh = useMemo(() => profilGewicht({ profil: drole, welt: w, meine: kompass && kompass.gelesen === true ? kompass.aufgaben : null }), [drole, w, luecke, kompass]), fehlt = useWasFehlt(), g = fehlt && roh && roh.gelesen ? { gelesen: false, glied: roh.glied } : roh;   // relu quand une lecture tombe ou revient
   const mz = mitMeinZwilling === undefined ? meinZwillingAn() : !!mitMeinZwilling;
   const MZ = MeinZwillingKomponente || MeinZwillingFaul;
   return (

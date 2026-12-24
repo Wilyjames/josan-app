@@ -18,6 +18,7 @@
 //  Ohne die Migration : alles rot.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -189,7 +190,7 @@ describe("K3-F2-STATISTIK · Lohn ② ③ ④ Register und Tabellen-RLS", () => 
 
   it("④ Tabellen-RLS : sichtbar ⇔ KV sichtbar, je Rolle und Schlüssel ; kein Schreiben über die API", async () => {
     for (const d of F2_LOHN) await kv(F2_LOHN_WERTE[d][0].key, F2_LOHN_WERTE[d][0].wert);
-    expect(await q("select cmd, qual from pg_policies where tablename = $1", [TABELLE])).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    expect(nachSchluesselZeilen(await q("select cmd, qual from pg_policies where tablename = $1", [TABELLE]))).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
     expect(await rlsLuecken()).toEqual([]);
     const ma = await als("mitarbeiter", () => q(`select count(*)::int n from public.${TABELLE} where quelle = 'state:lohn'`));
     expect(ma[0].n, "MA liest die Abrechnungen der ganzen Firma nicht aus der Tabelle").toBe(0);

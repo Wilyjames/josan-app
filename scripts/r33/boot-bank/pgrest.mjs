@@ -20,6 +20,7 @@
 const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
 
 const ident = (s) => {
+  const j = /^([A-Za-z_][A-Za-z0-9_]*)->>([A-Za-z_][A-Za-z0-9_]*)$/.exec(s); if (j) return '"' + j[1] + '"->>\'' + j[2] + "'";   // « daten->>zurueck_grund », comme PostgREST
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
 };
@@ -44,14 +45,18 @@ function inListe(s) {
   return aus;
 }
 
+/** Eine Bedingung in einem « or=(…) » : or(…), and(…) oder spalte.op.wert. */
+function bedingungSql(x, werte, praefix) {
+  const g = /^(or|and)\((.*)\)$/s.exec(x); if (g) return filterSql([[g[1], `(${g[2]})`]], werte, praefix).slice(7);
+  const p = x.indexOf("."), wert = x.slice(p + 1), ohne = wert.replace(/^([a-z]+)\."(.*)"$/s, (_, o, w) => `${o}.${w.replace(/\\(.)/g, "$1")}`);
+  return x.slice(0, p) === "updated_at" ? (werte.push(ohne.slice(ohne.indexOf(".") + 1)), `${praefix}updated_at ${ohne.startsWith("neq.") ? "<>" : "="} $${werte.length}::text::timestamptz`) : filterSql([[x.slice(0, p), ohne]], werte, praefix).slice(7);
+}
+
 function filterSql(params, werte, praefix = "") {
   const where = [];
   for (const [k, roh] of params) {
     if (["select", "order", "limit", "offset", "on_conflict", "columns"].includes(k)) continue;
-    if (k === "or" || k === "and") {   // Z3 24.12 : or=(a.gt.x,b.is.null), ohne Verschachtelung
-      const teile = spaltenTeilen(roh.replace(/^\(|\)$/g, "")).map((t) => { const p = t.indexOf("."); return filterSql([[t.slice(0, p), t.slice(p + 1)]], werte, praefix).replace(/^ where /, ""); });
-      where.push(`(${teile.join(` ${k} `)})`); continue;
-    }
+    if (k === "or" || k === "and") { where.push(`(${spaltenTeilen(roh.replace(/^\(|\)$/g, "")).map((x) => bedingungSql(x, werte, praefix)).join(` ${k} `)})`); continue; }
     let v = roh; let nicht = false;
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
@@ -75,8 +80,8 @@ function filterSql(params, werte, praefix = "") {
 
 /** Teilt an den Kommas außerhalb von Klammern : „a,kind(b,c)“ → ["a", "kind(b,c)"]. */
 export function spaltenTeilen(sel) {
-  const aus = []; let tief = 0, wort = "";
-  for (const z of String(sel || "")) { if (z === "(") tief++; if (z === ")") tief--; if (z === "," && !tief) { aus.push(wort); wort = ""; } else wort += z; }
+  const aus = []; let tief = 0, wort = "", zitat = false;
+  for (const z of String(sel || "")) { if (z === '"' && !wort.endsWith("\\")) zitat = !zitat; if (z === "(" && !zitat) tief++; if (z === ")" && !zitat) tief--; if (z === "," && !tief && !zitat) { aus.push(wort); wort = ""; } else wort += z; }
   return wort ? [...aus, wort] : aus;
 }
 /** `kinder` : Map Kindtabelle → { spalte, eltern } (Fremdschlüssel auf die gelesene Tabelle) ; „kind(a,b)“ wird eine Liste, wie bei PostgREST. */
@@ -89,10 +94,6 @@ function selectSql(sel, kinder = null) {
     if (kind) return `coalesce((select json_agg(json_build_object(${m[2].split(",").map((x) => `'${ident(x.trim())}', k.${ident(x.trim())}`).join(", ")})) from public.${ident(m[1])} k where k.${ident(kind.spalte)} = ${kind.eltern}.id), '[]'::json) as ${ident(m[1])}`;
     if (/\(/.test(c)) throw new Error("Einbettung nicht unterstützt: " + c);
     const [name, alias] = c.includes(":") ? c.split(":").reverse() : [c, null];
-    if (name.includes("->")) {   // Z3 24.12 : daten->>akte, wie bei PostgREST (Spalte heißt wie der letzte Schlüssel)
-      const [spalte, ...weg] = name.split(/(->>|->)/); let aus = `(${ident(spalte)})::jsonb`; for (let i = 0; i < weg.length; i += 2) aus += `${weg[i]}'${ident(weg[i + 1]).slice(1, -1)}'`;
-      return `${aus} as ${ident(alias || weg[weg.length - 1])}`;
-    }
     return alias ? `${ident(name)} as ${ident(alias)}` : ident(name);
   }).join(", ");
 }

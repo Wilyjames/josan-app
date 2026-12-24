@@ -34,13 +34,13 @@ export const SERVER_JOBS = Object.freeze([
   "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
   "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
   // 24.12, Zug 25 : posés avec 20261224005600, 005700, 005900, 006100, 006300
-  "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich",
+  "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich", "zwilling-ereignis-ausgang",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 
 /** Les jobs des migrations du dépôt PAS ENCORE posées (24.12, Zug 25 : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
  *  « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_NOCH_NICHT = Object.freeze([]);
+export const SERVER_JOBS_NOCH_NICHT = Object.freeze(["glocken-rest-geregelt"]);   // 24.12 : 20261224007100
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
@@ -63,7 +63,7 @@ const BEREICH_NACH_NAME = [
   [/^(ma-|dok-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|ketten-|zwilling-|signale-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|ketten-|zwilling-|signale-|glocken-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 

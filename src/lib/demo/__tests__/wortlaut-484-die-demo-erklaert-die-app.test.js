@@ -28,7 +28,7 @@ import { wocheVon } from "../../smart/bilanzWoche.js";
 /** La table : l'écran, la clé qu'il lit, le semis qui la remplit. */
 const TABLE = Object.freeze([
   { schirm: "Dossiers (Lage, DossierListe)", key: "state:dossiers", schritt: "smart" },
-  { schirm: "Was hat Josan verhindert ? (Bilanz)", key: "state:smart-bilanz", schritt: "smart" },
+  { schirm: "Was hat Wily verhindert ? (Bilanz)", key: "state:smart-bilanz", schritt: "smart" },
   { schirm: "Audit-Mappe", key: "state:auditmappen", schritt: "auditMappe" },
   { schirm: "Wörterbuch des Hauses", key: "state:woerterbuch", schritt: "smart" },
   { schirm: "Datencenter, Register", key: "state:dokumentregister", schritt: "datencenter" },
@@ -129,7 +129,7 @@ describe("Wortlaut 484 : la démo explique l'app", () => {
   });
 
   it("③ aucune personne hors de la démo n'est écrite par les semis neufs", () => {
-    const erlaubt = new Set([...MA, "Demo", "Josan", null, undefined, ""]);
+    const erlaubt = new Set([...MA, "Demo", "Wily", null, undefined, ""]);
     const dossiers = JSON.parse(schnappErst["state:dossiers"]);
     for (const x of dossiers) {
       expect(erlaubt.has(x.angelegtVon), x.angelegtVon).toBe(true);

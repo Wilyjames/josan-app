@@ -253,8 +253,8 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     // fichier entier (et tout serait « dans `.content` »), soit presque rien.
     expect(bloc.length, "le bloc avale tout le fichier").toBeLessThan(app.length / 2);
     expect(bloc.length, "le bloc est trop court pour être `.content`").toBeGreaterThan(5000);
-    expect(bloc, "la bande de Josan vit DANS `.content`").toContain("<JosanBand");
-    expect(bloc, "le bouton de Josan vit HORS de `.content`").not.toContain("<JosanKnopf");
+    expect(bloc, "la bande de Wily vit DANS `.content`").toContain("<JosanBand");
+    expect(bloc, "le bouton de Wily vit HORS de `.content`").not.toContain("<JosanKnopf");
 
     expect(bloc).toContain("<MatVerfolgungStandalone");
     // aucun élément intermédiaire : le montage est `{view===... && <Vue/>}`

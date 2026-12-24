@@ -42,7 +42,7 @@ const HEBEL = Object.freeze({
 });
 export const MODUS_WORT = Object.freeze({
   aus: "ausgeschaltet", verboten: "nicht erlaubt", mensch: "nur ein Mensch", netz: "führt der Netz-Motor", server: "führt der Server",
-  vorschlag: "nur Vorschlag", nach_ja: "nach deinem Ja", ankuendigen: "erst ankündigen", warten_einspruch: "Einspruchsfrist läuft", allein: "macht Josan allein",
+  vorschlag: "nur Vorschlag", nach_ja: "nach deinem Ja", ankuendigen: "erst ankündigen", warten_einspruch: "Einspruchsfrist läuft", allein: "macht Wily allein",
 });
 
 /** Les niveaux lus (autopilot_stufen_lesen) → { domaine: n } ; formes tolérées : objet, ou liste [{ domaene|bereich, stufe }]. */
@@ -73,7 +73,7 @@ export function hebelAus(eng, { tor = null, lage = {}, recht } = {}) {
 export function stufeSatz(domaene, stufen) {
   const n = stufen && Number.isInteger(stufen[domaene]) ? stufen[domaene] : null;
   if (n == null) return { stufe: null, satz: `Stufe für „${domaene}“: nicht gelesen (nur die Leitung liest sie).` };
-  const S = { 1: "Josan informiert.", 2: "Josan schlägt vor.", 3: "Josan macht es nach deinem Ja.", 4: "Josan macht es selbst, du kannst widersprechen. Kunde oder nicht umkehrbar: erst ankündigen, 24 Std. Einspruch.", 5: "Josan passt auch seine Schwellen an." };
+  const S = { 1: "Wily informiert.", 2: "Wily schlägt vor.", 3: "Wily macht es nach deinem Ja.", 4: "Wily macht es selbst, du kannst widersprechen. Kunde oder nicht umkehrbar: erst ankündigen, 24 Std. Einspruch.", 5: "Wily passt auch seine Schwellen an." };
   return { stufe: n, satz: `Stufe ${n} für „${domaene}“: ${S[n] || ""}`.trim() };
 }
 

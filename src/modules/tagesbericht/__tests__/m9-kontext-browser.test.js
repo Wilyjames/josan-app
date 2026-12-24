@@ -67,11 +67,11 @@ const josanMessen = () => {
   };
 };
 
-describe("M9 · Design n° 15 — la carte du soir de Josan dans la colonne de contexte", () => {
+describe("M9 · Design n° 15 — la carte du soir de Wily dans la colonne de contexte", () => {
   it("① clé AN, 1500 px : une seule carte, dans la colonne de contexte, sous la semaine — plus dans le jour", async () => {
     const m = await szene(["design", "josan"], 1500, josanMessen);
     expect(m.n).toBe(1);
-    expect(m.titel).toContain("Josan · Dein Tag");
+    expect(m.titel).toContain("Wily · Dein Tag");
     expect(m.imFach).toBe(true);
     expect(m.imTag).toBe(false);
     expect(m.karte.left, "à droite du travail").toBeGreaterThanOrEqual(m.arbeit.right);

@@ -48,7 +48,7 @@ beforeAll(async () => {
   await roh("insert into public.profiles (id, email, role, drole, name, mitarbeiter_id) values ($1, 'ma@c2.test', 'mitarbeiter', null, 'Anna', 'anna-c2'), ($2, 'el@c2.test', 'disposition', 'einsatzleiter', 'Erik', null)", [MA, EL]);
   // die Akte des MA (app_state_ma_akte : profiles.mitarbeiter_id → app:stammdaten) : der Schlüssel « <tag>_anna » ist SEIN Eintrag
   await roh("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value",
-    [JSON.stringify({ firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-c2", name: "Anna", email: "ma@c2.test", tel: "1" }] })]);
+    [JSON.stringify({ firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-c2", name: "Anna", email: "ma@c2.test", tel: "1" }] })]);
   await roh("insert into public.app_state (key, value, version) values ('state:conf2', '{}', 1) on conflict (key) do nothing");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });

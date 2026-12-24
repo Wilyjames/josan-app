@@ -16,7 +16,7 @@ import { txt, klein } from "./handelnBueroHilfe.js";
 const F = (kopf, { mehr = [], frage = "", chips = [], gesten = [] } = {}) => ({ sprache: "de", art: frage ? "praezisierung" : "antwort", kurz: true,
   saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: t })), ...(frage ? [{ text: frage }] : [])], gesten: gesten.filter(Boolean), ...(chips.length ? { vorschlaege: chips } : {}) });
 const zu = (tab, text) => ({ id: tab, art: "navigation", ziel: { tab }, text });
-const TEAM = zu("chat", "Team öffnen");
+const TEAM = zu("chat", "Team öffnen"), PROFIL_TUER = zu("profil", "Profil öffnen");
 
 /** Sa Schicht de ce jour, pour l'ouvrir dans le Plan ; rien si la semaine n'est pas là. */
 function meineSchicht(welt, person, iso) {
@@ -67,6 +67,10 @@ const KUNDE_SIGN = /\b(?:kunde|bauleiter|auftraggeber|bahn)\b.*\b(?:unterschr\S*
 const FUELLWORT = /^(?:und|hier|uns|mir|bei|da|es|jetzt|noch|auch|leider|schon|heute|morgen|die|der|das|den|dem|ein\S*|mein\S*|unser\S*|kein\S*|zwei|drei|vier|ein paar|paar|\d+|fehlt|fehlen|ist|sind|ich|wir|habe?n?|find\S*|brauch\S*|neue\S*|alte\S*|große\S*|kleine\S*)$/iu;
 const dingIm = (q) => txt(q).replace(/[.,!?]/g, " ").split(/\s+/).find((w) => w.length > 2 && !FUELLWORT.test(w)) || "";
 const DING_FEHLT = /\b(?:fehlt|fehlen|(?:ist|sind)\s+(?:weg|kaputt|defekt|leer|verschwunden|verloren|nicht\s+da)|verloren|finde\S*\b.*\bnicht)\b/iu;
+const WIE_TUN = /^(?:wie\s+(?:melde|bekomm\S*|krieg\S*|beantrag\S*|mach\S*|geht)|was\s+(?:mach\S*|muss|soll|tu\S*)|wo\s+(?:melde|beantrag\S*|bekomm\S*|krieg\S*))\b/iu;
+const POST = /^(?:hab\S*\s+ich\s+(?:eine\s+|neue\s+|noch\s+)*(?:nachricht(?:en)?|post)|gibt\s+es\s+(?:neue\s+)?nachrichten(?:\s+für\s+mich)?|was\s+hat\s+(?:mir\s+)?(?:das\s+büro|die\s+\S+)\s+(?:mir\s+)?geschrieben|wo\s+(?:sind|finde\s+ich)\s+(?:meine\s+|die\s+)?nachrichten)\b/iu;
+const DATEN = /\b(?:adresse|anschrift|startpunkt|telefonnummer|handynummer|nummer|bankverbindung|iban|name\S*)\b/iu, AENDERN = /(?:^|[^\p{L}])(?:änder|aender|umgezogen|neue|wechsel)/iu, DOKUMENTE = /^wo\s+(?:sind|find\S*\s+ich|seh\S*\s+ich|steh\S*)\s+(?:meine\s+|die\s+)?(?:dokumente|papiere|unterlagen|nachweise)\b/iu, SPRACHE = /\bsprache\b/iu;   // « Meine Daten », « Meine Nachweise » : là où son Profil les porte
+const LOHN_WIEVIEL = /^(?:wie\s*viel\s+(?:geld|lohn|gehalt|verdien\S*)\b.*|was\s+verdien\S*\s+ich\b.*|wie\s+hoch\s+ist\s+mein\S*\s+(?:stundenlohn|lohn|gehalt)\b.*|was\s+ist\s+mein\s+(?:stundenlohn|lohn|gehalt)\b.*)/iu;
 export const MA_WORTE = Object.freeze({ FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB });   // les mêmes mots au bureau (unterwegsBaustelle.js)
 const KEIN_DING = /^(?:Kolleg\S*|Mann|Leute|Person\S*|Sakra|Sipo\S*|Unterschrift\S*|Plan|Schicht\S*|Geld|Lohn\S*|Gehalt|Vorschuss|Pause|Kunde\S*|Unterkunft|Zimmer|Bett|Heizung|Wohnung|Schlüssel|Adresse|Treffpunkt|Nachweis\S*|Papiere?|Dokument\S*|Tankbeleg\S*|Beleg\S*|Leistungsnachweis\S*|Stunden?|Zeit\S*|Urlaub\S*|Internet|Netz|App|Handy|Nachricht\S*|Führerschein|Bescheinigung|Krankmeldung|Personalausweis|weg|kaputt|leer|nicht|was|etwas|alles|nichts)$/iu;
 const TEAMFRAGE = /^(?:und\s+)?wer\s+(?:ist|kommt|kommen|arbeitet|sind)\b.*\b(?:dabei|heute|morgen|da|mit)\b/iu;
@@ -83,6 +87,14 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}
 
   if (UNFALL.test(q) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   if (FRAGE.test(q)) {
+    if (WIE_TUN.test(q) && UNFALL.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
+    if (WIE_TUN.test(q) && /\b(?:panne|schaden|unfallschaden|kratzer|beule)\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“."], gesten: [TEAM] }) };
+    if (WIE_TUN.test(q) && /\bvorschuss\b/iu.test(q)) return { f: F("Einen Vorschuss beantragst du im Bereich Team.", { mehr: ["Tippe dort oben auf „Vorschuss“."], gesten: [TEAM] }) };
+    if (DOKUMENTE.test(q)) return { f: F("Deine Dokumente stehen im Profil.", { mehr: ["Dort unter „Meine Nachweise“, auch die von der Verwaltung."], gesten: [PROFIL_TUER], chips: [{ text: "Läuft ein Nachweis von mir ab?", frage: "Läuft ein Nachweis von mir ab?" }] }) };
+    if (SPRACHE.test(q) && (AENDERN.test(q) || /\b(?:um)?stell\S*/iu.test(q))) return { f: F("Die App gibt es nur auf Deutsch.", {}) };
+    if (/^(?:wie|wo)\b/iu.test(q) && DATEN.test(q) && AENDERN.test(q)) return { f: F("Das änderst du im Profil, unter „Meine Daten“.", { mehr: [/\b(?:bank\S*|iban|name\S*)\b/iu.test(q) ? "Tippe dort auf „Änderung melden“, die Verwaltung trägt es ein." : "Adresse und Telefon änderst du selbst, dann auf „Speichern“."], gesten: [PROFIL_TUER] }) };
+    if (POST.test(q)) return { f: F("Deine Nachrichten stehen im Bereich Team.", { mehr: ["Dort siehst du auch die Antworten der Abteilungen."], gesten: [TEAM] }) };
+    if (LOHN_WIEVIEL.test(q)) return { f: F("Deinen Lohn rechne ich hier nicht aus.", { mehr: ["Er steht in deiner Lohnabrechnung, im Profil. Fragen dazu beantwortet die Lohnbuchhaltung."], gesten: [PROFIL_TUER], chips: [{ text: "Ist meine Lohnabrechnung da?", frage: "Ist meine Lohnabrechnung da?" }] }) };
     if (FEHLTFRAGE.test(q)) return { f: F("Wer fehlt, sieht nur das Büro.", { mehr: ["Wer mit dir eingeteilt ist, kann ich dir sagen."], chips: [{ text: "Wer ist mit mir eingeteilt?", frage: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" }] }) };
     if (TEAMFRAGE.test(q) && !CHEF.test(q)) return { satz: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" };
     if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };

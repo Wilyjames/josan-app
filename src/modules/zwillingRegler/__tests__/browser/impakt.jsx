@@ -59,7 +59,7 @@ else if (g === "plan") inhalt = <section className="sec"><div className="sec-b">
 else {
   zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: { anzahl: 3, stunden: 24, ungemessen: 0, modul: "Wochenplan", satz: "Wer wo arbeitet — Schichten, Besetzung, Bestätigung.", schutz: null,
     beste: { id: "e1", regel: "schicht_problem", text: "Schicht auf Problem-Status — Ursache klären", ursache: "Die Schicht ist als Problem markiert — die Ursache ist noch nicht geklärt.", anker: "plan.x", beleg: {} } } });
-  inhalt = <JosanTiroir offen onZu={() => {}} beruf="Josan" kontext={[{ id: "schirm", wort: "Schirm", wert: "Wochenplan" }, { id: "woche", wort: "Woche", wert: "KW 51" }]}
+  inhalt = <JosanTiroir offen onZu={() => {}} beruf="Wily" kontext={[{ id: "schirm", wort: "Schirm", wert: "Wochenplan" }, { id: "woche", wort: "Woche", wert: "KW 51" }]}
     beifahrer={{ gelesen: true, saetze: [], weitere: 0, anderswo: 2 }} onGehZu={() => {}} onLage={() => {}} onGanz={() => {}} />;
 }
 

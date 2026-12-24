@@ -47,7 +47,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         </ZpChips>
         {erst ? (
           <ZpErst ueber={erst.nurSehen ? "Zur Kenntnis" : undefined} titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={`${erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}${erst.nurSehen ? werEntscheidet(erst, tt) : grundOrdnung(erst)}`}
+            grund={`${erst.wo ? `${erst.wo} · ` : ""}${erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("hängen daran")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}${erst.nurSehen ? werEntscheidet(erst, tt) : grundOrdnung(erst)}`}
             knopf={erst.aktion && erst.aktion.view && !geh(erst, 0) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(erst.regel)}</span> : <ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt(erst.nurSehen ? "Ansehen" : "Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
@@ -60,13 +60,13 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
               ))}
             </ZpListe>
           </ZpAbschnitt>
-          <ZpAbschnitt titel={tt("Danach")} zahl={tt(r.ordnungRegel ? (r.messung ? "nach Dringlichkeit, dann freigegebenen Stunden" : "nach freigegebenen Stunden") : "nach freigegebenen Stunden")}>
+          <ZpAbschnitt titel={tt("Danach")} zahl={tt(r.ordnungRegel ? (r.messung ? "nach Dringlichkeit, dann nach Stunden" : "nach Stunden, die daran hängen") : "nach Stunden, die daran hängen")}>
             {r.ordnungRegel ? <p className="zp-zeile-meta" data-ordnung-regel="">{tt(r.ordnungRegel)}</p> : null}
             {weiter.length ? (
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={`${a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}${a.nurSehen ? werEntscheidet(a, tt) : grundOrdnung(a)}`}
+                    meta={`${a.wo ? `${a.wo} · ` : ""}${a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("hängen daran")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}${a.nurSehen ? werEntscheidet(a, tt) : grundOrdnung(a)}`}
                     rechts={a.aktion && a.aktion.view && !geh(a, i + 1) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(a.regel)}</span> : <ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>

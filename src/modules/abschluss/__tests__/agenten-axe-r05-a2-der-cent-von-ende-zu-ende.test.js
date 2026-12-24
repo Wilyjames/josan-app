@@ -176,11 +176,11 @@ describe("R05 A13 — l'historique des verrous se lit", () => {
   });
 
   it("avec une session ouverte, le QUI est bien la PERSONNE — et le profil garde sa colonne", async () => {
-    setVerlaufAkteur({ name: "Sandra Josan", rolle: "chefin" });
+    setVerlaufAkteur({ name: "Sandra Wily", rolle: "chefin" });
     try {
       await abschlussRepository.schliessen({ monat: MONAT, rolle: "chefin", akteur: "Geschäftsführung" });
       const e = (await verlaufListe("lohn"))[0];
-      expect(e.akteur).toBe("Sandra Josan");
+      expect(e.akteur).toBe("Sandra Wily");
       // Le profil DE LA SESSION prime sur le libellé passé par l'écran : la
       // trace nomme la personne et son profil réel, jamais deux fois le rôle.
       expect(e.rolle).toBe("chefin");
