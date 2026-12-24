@@ -38,18 +38,21 @@ import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
 import { hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
+import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
-import { maStimme } from "../../lib/assistent/maStimme1224.js";
+import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
 export const SPRACHEN = Object.freeze(["de"]);
-/** Schalter `josan:stimme_sprachen_1224` : auch Französisch, Englisch, Türkisch und Polnisch hört der Motor auf dem Gerät, jede Sprache mit ihrem kleinen Modell, eines je Gerät. */
-export const SPRACHEN_SCHALTER = "josan:stimme_sprachen_1224", MEHR_SPRACHEN = Object.freeze(["fr", "en", "tr", "pl"]);
+/** Schalter `josan:stimme_sprachen_1224` : auch Französisch, Englisch, Türkisch, Polnisch und Rumänisch hört der Motor auf dem Gerät, jede Sprache mit ihrem kleinen Modell, eines je Gerät. */
+export const SPRACHEN_SCHALTER = "josan:stimme_sprachen_1224", MEHR_SPRACHEN = Object.freeze(["fr", "en", "tr", "pl", "ro"]);
 const hoertSprache = (s) => { if (SPRACHEN.includes(s)) return true; try { return MEHR_SPRACHEN.includes(s) && schalterAn(SPRACHEN_SCHALTER) === true; } catch { return false; } };
+/** 2 : Wily kennt jedes Wort und versteht den Satz ; 1 : er versteht ihn, obwohl ein Wort fremd ist ; 0 : gar nicht. */
+export const sicherVerstanden = (t, sprache) => (!maStimme(t) ? 0 : ideen(t, sprache) ? 2 : 1);
 /** Der gehörte Satz einer anderen Sprache : Ziffern, wo Josan Ziffern liest ; versteht Wily den Satz nur in Wörtern, bleiben die Wörter. */
 export function textDerSprache(roh, sprache) {
-  const t = String(roh || "").replace(/i\u0307/g, "i").replace(/\s+/g, " ").trim(), z = zahlenSchreiben(t, sprache), x = z !== t && !maStimme(z) && maStimme(t) ? t : z;
+  const t = String(roh || "").replace(/i\u0307/g, "i").replace(/\s+/g, " ").trim(), z = zahlenSchreiben(t, sprache), x = z !== t && sicherVerstanden(z, sprache) < sicherVerstanden(t, sprache) ? t : z;
   return x ? x[0].toLocaleUpperCase(sprache) + x.slice(1) : "";
 }
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
@@ -185,7 +188,7 @@ export const hausAn = () => { try { return schalterAn(HAUS_SCHALTER) === true; }
 const hausMerk = { schluessel: null, liste: null };
 /** Die Liste für die Namen, die dieser Schirm schon zeigt ; einmal gebaut, solange die Namen gleich bleiben. */
 export async function hausBereit(geraet, namen, sprache = "de") {
-  if (sprache !== "de") { if (hausMerk.schluessel === sprache) return hausMerk.liste; const da = await geraet.vokabeln(); if (!da) return null; hausMerk.liste = sprachListe(sprache, (x) => da.has(x)); hausMerk.schluessel = sprache; return hausMerk.liste; }
+  if (sprache !== "de") { if (hausMerk.schluessel === sprache) return hausMerk.liste; const da = await geraet.vokabeln(); if (!da) return null; hausMerk.liste = (sprache === "ro" ? rumaenischListe : (k) => sprachListe(sprache, k))((x) => da.has(x)); hausMerk.schluessel = sprache; return hausMerk.liste; }
   const n = namen || {}, personen = Array.isArray(n.personen) ? n.personen : [], orte = [...(Array.isArray(n.baustellen) ? n.baustellen : []), ...(Array.isArray(n.haeuser) ? n.haeuser : [])];
   const schluessel = JSON.stringify([personen, orte]); if (hausMerk.schluessel === schluessel) return hausMerk.liste;
   const worte = await geraet.vokabeln(); if (!worte) return null;
@@ -194,11 +197,12 @@ export async function hausBereit(geraet, namen, sprache = "de") {
 /** Noch einmal hören, mit der Liste. → { text, vertraut, gleich } oder null. */
 export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }) {
   if (!liste || !woerter.length) return null; const zwei = [];
-  if (sprache !== "de") { const erst = textDerSprache(woerter.map((x) => x.word).join(" "), sprache); if (maStimme(erst)) return { text: erst, vertraut: true, gleich: null }; }   // Wily versteht den Satz schon : nichts wird daran geändert, auch nicht vom zweiten Hörer
+  const erst = sprache === "de" ? "" : textDerSprache(woerter.map((x) => x.word).join(" "), sprache), fertig = (text) => ({ text, vertraut: true, gleich: null });
+  if (erst && sicherVerstanden(erst, sprache) === 2) return fertig(erst);   // Wily versteht den Satz schon, Wort für Wort : nichts wird daran geändert, auch nicht vom zweiten Hörer
   const h = geraet.hoerer({ saetze: [...liste.saetze, ...sichereStuecke(woerter, liste)], onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
-  if (!zwei.length) return null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
-  if (sprache !== "de") { const t = textDerSprache(liste.zurueck(roh), sprache); return maStimme(t) ? { text: t, vertraut: true, gleich: null } : null; }   // nur, wenn Wily ihn DANACH versteht
+  if (!zwei.length) return erst && maStimme(erst) ? fertig(erst) : null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
+  if (erst) { const neu = textDerSprache(liste.zurueck(roh), sprache), n = sicherVerstanden(neu, sprache), e = sicherVerstanden(erst, sprache); return n > e ? fertig(neu) : e ? fertig(erst) : null; }   // das zweite Hören gilt nur, wenn Wily es besser versteht
   return roh ? { text: mitKomma(textAufbereiten(liste.zurueck(roh))), vertraut, gleich: liste.gleich(roh) } : null;
 }
 
@@ -214,7 +218,7 @@ const mikroGrund = (e) => {
  *  lib/stimme/geraet.js : platz, speicher, browser, netz, beschaedigt …), « nicht_verfuegbar », « nicht_erlaubt ».
  *  `geraet` : nur für Bänke. */
 export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet: motor = null, zweit = ZWEIT, namen = null } = {}) {
-  const fremd = sprache !== "de", geraet = motor || (fremd ? GERAET.geraetFuer(sprache) : GERAET), schreiben = (x) => (fremd ? textDerSprache(x, sprache) : textAufbereiten(x)), nachAn = () => fremd || hausAn();   // eine andere Sprache hört immer zweimal
+  const fremd = sprache !== "de", geraet = motor || (fremd ? GERAET.geraetFuer(sprache) : GERAET), nurListe = sprache === "ro", schreiben = (x) => (fremd ? textDerSprache(nurListe && haus ? haus.zurueck(x) : x, sprache) : textAufbereiten(x)), nachAn = () => fremd || hausAn();   // eine andere Sprache hört immer zweimal
   const nichts = { stop: () => {}, verwerfen: () => {} };
   if (geraetVerfuegbar(w) !== true || !hoertSprache(sprache) || !geraet) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
@@ -242,7 +246,7 @@ const hausHolen = () => (nachAn() && typeof geraet.vokabeln === "function" ? Pro
     if (fertig || wartetZweit) return;
     const liefern = !gesagt && !verworfen && gehoert.trim() && (g === "ende" || gestoppt);
     const kannZweit = !!(liefern && zweitStand && zweitStand.kann && zweifelt(gehoert, sicher)), hoertZweit = kannZweit && zweitStand.da && aufnahmeLaenge > ZWEIT_TAKT / 2;
-    const hoertHaus = !!(liefern && haus && woerter.length && aufnahmeLaenge > ZWEIT_TAKT / 4);
+    const hoertHaus = !!(liefern && haus && !nurListe && woerter.length && aufnahmeLaenge > ZWEIT_TAKT / 4);
     if (kannZweit && !zweitStand.da && !hoertHaus) zustand("zweit_fehlt", { mb: zweitStand.fehltMb || zweitStand.mb });   // der Schirm BIETET das Laden an ; dieser Satz geht mit Vosk
     if (hoertHaus || hoertZweit) {
       //  Das Mikrofon geht sofort zu ; der Satz von Vosk steht schon im Feld ; dann wird derselbe Ton nachgehört.
@@ -323,7 +327,7 @@ const hausHolen = () => (nachAn() && typeof geraet.vokabeln === "function" ? Pro
     if (fertig || (gestoppt && (frisch || !nimmtAuf))) return ende("ende");
 
     // ③ Zuhören. Der Motor startet im Hintergrund ; was währenddessen gesagt wird, wartet und geht nicht verloren.
-    const hoeren = () => geraet.hoerer({
+    const hoeren = () => geraet.hoerer({ saetze: nurListe && haus ? haus.saetze : null,   // Rumänisch : das italienische Modell hört nur in den Sätzen des Berufs
       onTeil: (t) => {
         if (fertig || verworfen || !t || (vorher ? `${vorher} ${t}` : t) === gehoert) return;
         gehoert = vorher ? `${vorher} ${t}` : t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
@@ -347,8 +351,8 @@ const hausHolen = () => (nachAn() && typeof geraet.vokabeln === "function" ? Pro
     if (frisch) { vorrat.length = 0; aufnahme.length = 0; aufnahmeLaenge = 0; tonS = 0; }
     if (!nimmtAuf) { if (!(await anschliessen())) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); }
     if (nimmtAuf) {   // die Liste entsteht nur beim ersten Mal (höchstens 5 s) ; der Ton wartet solange im Vorrat
-      let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, 5000); })]); w.clearTimeout(uhr); }
-      if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
+      let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, nurListe ? 30000 : 5000); })]); w.clearTimeout(uhr); }
+      if (!fertig && nurListe && !haus) return motorFehler({ code: "start" }); if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
     }
     zustand("hoert");
     uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);

@@ -47,11 +47,24 @@ gdzie jest mój pasek wypłaty|gdzie jest mój pasek|czy jest już pasek z wypł
 gdzie jest moja umowa|chcę zobaczyć umowę o pracę|kiedy kończy się moje prawo jazdy|do kiedy jest ważne moje prawo jazdy|kiedy mam następne szkolenie|kiedy jest szkolenie|czy dostałem odzież roboczą|czy są już moje buty robocze|potrzebuję nowe buty robocze|potrzebuję kask|mój kask jest zepsuty|jaką odzież ochronną potrzebuję {T}|jakie narzędzia mam na sobie|jakie materiały mam|brakuje materiału|samochód się zepsuł
 czy brakuje raportu pracy|co mam jeszcze do zrobienia|co mam zrobić|potwierdzam|potwierdzam zmianę|potwierdzam moją zmianę|potwierdzam zmianę na {T}|potwierdź moją zmianę|dobrze przyjdę {T}|będę {T}|jestem na miejscu|jestem na budowie|jestem w drodze|skończyłem|skończyłem pracę|pracowałem od siódmej do piętnastej|gdzie jest toaleta|kiedy jest przerwa
 zapytaj biuro o mój urlop|zapytaj biuro o wypłatę|zapytaj w biurze o moją umowę|zapytaj biuro o pasek|powiedz mi co wieczór gdzie jutro pracuję|pisz mi co wieczór na jaką budowę jadę|przypominaj mi każdego wieczora gdzie jutro jadę|przypominaj mi co wieczór|tak|nie|dziękuję|dobrze`;
+/** Rumänisch : dafür gibt es kein Modell. Das italienische hört es, wenn man ihm die Wörter in italienischen Stücken gibt (rumaenisch.js). */
+const RO = `
+lucrez {T}|lucrez {T} sau nu|am de lucru {T}|trebuie să lucrez {T}|unde lucrez {T}|unde merg {T}|unde trebuie să merg {T}|pe ce șantier lucrez {T}|pe ce șantier sunt {T}|la ce oră încep {T}|când încep {T}|de la ce oră lucrez {T}|la ce oră termin {T}|când termin {T}|până la ce oră lucrez {T}|cât lucrez {T}|ce fac {T}|când e următoarea mea tură|când am următoarea tură|ce program am {T}|arată-mi programul
+cu cine lucrez {T}|cine lucrează cu mine {T}|cine e în echipă {T}|cine este în echipa mea {T}|cu cine merg {T}|cu cine merg {T} cu mașina|cine conduce {T}|cine mă ia {T}|cine vine după mine {T}|la ce oră plecăm {T}|când plecăm {T}|ce mașină am {T}|cu ce mașină merg {T}|ce dubă am {T}
+unde este punctul de întâlnire {T}|unde ne întâlnim {T}|unde ne vedem {T}|care e adresa șantierului|care este adresa {T}|dă-mi adresa șantierului|adresa pentru navigație|unde dorm {T}|unde stau {T}|la ce hotel stau {T}|unde sunt cazat {T}
+cine e șeful meu {T}|cine este șeful de echipă {T}|cine e responsabil {T}|pe cine pot să sun|pe cine sun dacă am o problemă|ce număr pot să sun|dă-mi numărul de la birou|numărul șefului
+câte ore am luna asta|câte ore am făcut luna asta|câte ore am lucrat săptămâna asta|câte ore am lucrat luna trecută|câte ore suplimentare am|ce ore suplimentare am|când am liber|când e următoarea mea zi liberă|sunt liber {T}|am liber {T}
+cât concediu mi-a rămas|câte zile de concediu mai am|câte zile de concediu mi-au rămas|vreau concediu|vreau să iau concediu|aș vrea concediu|mi s-a aprobat concediul|concediul meu e aprobat|sunt bolnav|sunt bolnav {T}|sunt bolnav nu pot să vin|nu pot să vin {T}|nu pot să vin la muncă|nu vin {T}|am febră|o să întârzii|întârzii|vin mai târziu|sunt blocat în trafic
+unde e fluturașul meu de salariu|unde este fluturașul de salariu|a venit fluturașul|când intră salariul|când vine salariul|când primesc banii|am nevoie de un avans|vreau un avans|am nevoie de un avans de două sute de euro|mi s-a aprobat avansul|avansul meu e aprobat|am nevoie de bani de motorină|am nevoie de bani de benzină|s-au aprobat banii de motorină|trebuie să alimentez|a ajuns bonul de motorină
+unde e contractul meu|vreau să văd contractul de muncă|când îmi expiră permisul|până când e valabil permisul|până când e valabil carnetul meu de șofer|când am următorul curs|în ce zi e instruirea mea|când e instructajul|am primit echipamentul de protecție|am primit bocancii și casca|a venit echipamentul meu|am nevoie de bocanci noi|am nevoie de o cască|casca mea e stricată|ce echipament îmi trebuie {T}|ce scule am|ce materiale am|lipsesc materiale|mașina s-a stricat
+lipsește o fișă de lucru|ce mai am de făcut|ce trebuie să fac|confirm|confirm tura|confirm tura mea|confirm tura de {T}|confirm că vin {T}|bine vin {T}|vin {T}|am ajuns|sunt pe șantier|sunt pe drum|am terminat|am terminat lucrul|am lucrat de la șapte la cincisprezece|unde e toaleta|când e pauza
+întreabă biroul de concediul meu|întreabă la birou de fluturașul meu|întreabă biroul ce e cu fluturașul meu|întreabă biroul de contractul meu|spune-mi în fiecare seară unde lucrez a doua zi|în fiecare seară trimite-mi șantierul de a doua zi|amintește-mi în fiecare seară|da|nu|mulțumesc|bine`;
 const TAGE = Object.freeze({
   fr: "aujourd'hui|demain|après-demain|cette semaine|la semaine prochaine|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain matin|ce soir",
   en: "today|tomorrow|the day after tomorrow|this week|next week|on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday|tomorrow morning|tonight",
   tr: "bugün|yarın|öbür gün|bu hafta|gelecek hafta|haftaya|pazartesi|salı günü|çarşamba günü|perşembe günü|cuma günü|cumartesi günü|pazar günü|yarın sabah|bu akşam",
   pl: "dzisiaj|jutro|pojutrze|w tym tygodniu|w przyszłym tygodniu|w poniedziałek|we wtorek|w środę|w czwartek|w piątek|w sobotę|w niedzielę|jutro rano|dziś wieczorem",
+  ro: "azi|mâine|poimâine|săptămâna asta|săptămâna viitoare|luni|marți|miercuri|joi|vineri|sâmbătă|duminică|mâine dimineață|diseară",
 });
 /** Worte des Berufs, die das Modell NICHT kennt : was es stattdessen hören kann (bekannte Wörter, die fast gleich klingen). Der Weg zurück gilt nur, wenn Wily den Satz danach versteht. */
 const OHR = Object.freeze({
@@ -61,12 +74,17 @@ const OHR = Object.freeze({
   en: { payslip: "pay slip|pace lip|pays lip" },
   pl: { "rozchorowałem": "rozchorował em|roz chorowałem|ross chorowałem", "nocuję": "nocuje", "brygadzistą": "brygadzista" },
 });
-const ROH = Object.freeze({ fr: FR, en: EN, tr: TR, pl: PL });
+const ROH = Object.freeze({ fr: FR, en: EN, tr: TR, pl: PL, ro: RO });
 /** Wort → was das Modell stattdessen hören kann : [Text, …], leer ohne Eintrag. */
 export const ohrFuer = (sprache, wort) => { const w = (OHR[sprache] || {})[wort]; return w ? w.split("|") : []; };
+/** Rumänisch hört nur, was in den Sätzen steht : darum auch die Uhrzeiten, die Beträge, die Tage. */
+const STUNDE_RO = "șase șapte opt nouă zece unsprezece doisprezece treisprezece paisprezece cincisprezece șaisprezece șaptesprezece optsprezece".split(" ");
+const TAG_RO = [..."unu doi trei patru cinci șase șapte opt nouă zece unsprezece doisprezece treisprezece paisprezece cincisprezece șaisprezece șaptesprezece optsprezece nouăsprezece douăzeci".split(" "), ..."unu doi trei patru cinci șase șapte opt nouă".split(" ").map((x) => `douăzeci și ${x}`), "treizeci", "treizeci și unu"];
+const MONAT_RO = "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split(" ");
+const MIT_ZAHLEN_RO = [...TAG_RO.map((t, i) => `vreau concediu de la ${t} la ${TAG_RO[(i + 7) % 31]} ${MONAT_RO[i % 12]}`), ...TAG_RO.map((t, i) => `am nevoie de liber pe ${t} ${MONAT_RO[(i + 5) % 12]}`), ...STUNDE_RO.map((h, i) => `am lucrat de la ${h} la ${STUNDE_RO[(i + 6) % 13]}`), ...STUNDE_RO.map((h) => `am lucrat până la ${h}`), ...["cincizeci de", "o sută de", "două sute de", "trei sute de", "patru sute de", "cinci sute de", "o mie de"].flatMap((n) => [`am nevoie de un avans de ${n} euro`, `vreau un avans de ${n} euro`])];
 /** Die Sätze einer Sprache, jeder Tag kommt vor ; [] für eine Sprache ohne Liste. */
 export function saetzeDer(sprache) {
-  const roh = ROH[sprache]; if (!roh) return []; const tage = TAGE[sprache].split("|"); let d = 0; const aus = [...tage];
+  const roh = ROH[sprache]; if (!roh) return []; const tage = TAGE[sprache].split("|"); let d = 0; const aus = [...tage, ...(sprache === "ro" ? MIT_ZAHLEN_RO : [])];
   for (const s of roh.split(/[|\n]/).map((x) => x.trim()).filter(Boolean)) for (let i = 0; i < (s.includes("{T}") ? 3 : 1); i++) aus.push(s.replace("{T}", () => tage[d++ % tage.length]));
   return aus;
 }

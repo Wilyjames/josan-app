@@ -126,6 +126,39 @@ const T = 4194304, KURZ = {
    ["ivector/online_cmvn.conf", 53915976, 20, 0],
    ["ivector/splice.conf", 53915996, 45, 35]
   ]
+ },
+ "ro": {
+  "version": "vosk-ro-1",
+  "bytes": 50223449,
+  "teile": [
+   "caef3dd841f9f72f1ab3009912371207f44a5e977ff7c4a002bfbe0b12866f35",
+   "ce4583cabc509c26e60c1ed682e26248e2dd4d9f0c0a8c69c2f3a1167497b089",
+   "b0b173723a613463f6e555ba0c65d30ce8e79d47b4fd6966f2013843e992ebd1",
+   "f68feec9684a7b9e29279df6085ace89978d4eaf408ed6e5d95dcf3cd2d00b47",
+   "e7d6b5626ffc1e5a776260654d61525f59d9062427177faa023353976d94b559",
+   "6213072b19b2bf8d346b073a532f5ca48fd0a65f3acbe29ad070082e61c71f48",
+   "5f76e91033f50c48fa10a72ec6ac4b79c068c6985aef3223d28fa2ee828ff9c3",
+   "d2361f379d8ee61a87c564f908316f3d3176b115072bf89e320341a3ca3e3c06",
+   "8e892e4889174c220905af3d65e644e1cbaac89e28dfa101753484c604adee50",
+   "2869ffcc8f48f42a9430b396cff9f64893ba804008986eecd936e42a5eabb53c",
+   "0e1d2fb77f5b961c4ec49f033e46f0a0a49e09ee18a6448c872506fdb4456238",
+   "2d8cf29ea45a7599cf5d4a8020a32fb10ad713d9fcfe9c181e660d48660d46bb"
+  ],
+  "dateien": [
+   ["am/final.mdl", 0, 14625349, 15955896],
+   ["conf/mfcc.conf", 14625349, 119, 153],
+   ["conf/model.conf", 14625468, 172, 290],
+   ["graph/Gr.fst", 14625640, 19640758, 33238113],
+   ["graph/HCLr.fst", 34266398, 6257594, 31961138],
+   ["graph/disambig_tid.int", 40523992, 70, 125],
+   ["graph/phones/word_boundary.int", 40524062, 417, 1671],
+   ["ivector/final.dubm", 40524479, 153606, 168048],
+   ["ivector/final.ie", 40678085, 9502064, 9927287],
+   ["ivector/final.mat", 50180149, 42780, 44975],
+   ["ivector/global_cmvn.stats", 50222929, 455, 1070],
+   ["ivector/online_cmvn.conf", 50223384, 20, 0],
+   ["ivector/splice.conf", 50223404, 45, 35]
+  ]
  }
 };
 /** Dieselbe Form wie LISTE in geraet-liste.js ; das Programm ist das deutsche, es liegt nur einmal auf der Seite. */

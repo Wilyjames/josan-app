@@ -1,7 +1,7 @@
 // =============================================================================
 //  scripts/stimme/vosk-sprachen.mjs <dossier>        (FONCTIONS-2, 24.12.2026)
 //  Prépare UNE FOIS les modèles des AUTRES langues du Mitarbeiter, comme vosk-packen.mjs prépare l'allemand : chaque fichier en gzip, le tout en morceaux de 4 Mio, chacun avec son
-//  empreinte. Le moteur est le même programme : celui de vosk-de-015-1, il n'est pas copié. <dossier> contient x-fr-0.22/, x-en-us-0.15/, x-tr-0.3/, x-pl-0.22/ dépliés
+//  empreinte. Le moteur est le même programme : celui de vosk-de-015-1, il n'est pas copié. <dossier> contient x-fr-0.22/, x-en-us-0.15/, x-tr-0.3/, x-pl-0.22/, x-it/ (italien, pour le roumain) dépliés
 //  (https://alphacephei.com/vosk/models, tous Apache 2.0). Écrit public/stimme/vosk-<langue>-1/ et src/lib/stimme/geraet-sprachen.js. Rejouable : mêmes entrées, mêmes octets.
 // =============================================================================
 import fs from "node:fs";
@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { LISTE as DE } from "../../src/lib/stimme/geraet-liste.js";
 
 const VON = process.argv[2], TEIL = 4 * 1024 * 1024, sha = (b) => createHash("sha256").update(b).digest("hex");
-const MODELLE = { fr: ["x-fr-0.22", "vosk-model-small-fr-0.22"], en: ["x-en-us-0.15", "vosk-model-small-en-us-0.15"], tr: ["x-tr-0.3", "vosk-model-small-tr-0.3"], pl: ["x-pl-0.22", "vosk-model-small-pl-0.22"] };
+const MODELLE = { fr: ["x-fr-0.22", "vosk-model-small-fr-0.22"], en: ["x-en-us-0.15", "vosk-model-small-en-us-0.15"], tr: ["x-tr-0.3", "vosk-model-small-tr-0.3"], pl: ["x-pl-0.22", "vosk-model-small-pl-0.22"], ro: ["x-it", "vosk-model-small-it-0.22"] /* italienisch : src/lib/stimme/rumaenisch.js */ };
 const lizenz = fs.readFileSync(path.join("public", "stimme", DE.version, "LIZENZ.txt"), "utf8"), apache = lizenz.slice(lizenz.indexOf("\n\n") + 2), listen = {};
 for (const [sprache, [a, name]] of Object.entries(MODELLE)) {
   const modell = path.join(VON, a, name), version = `vosk-${sprache}-1`, ziel = path.join("public", "stimme", version), dateien = [], packen = [];
