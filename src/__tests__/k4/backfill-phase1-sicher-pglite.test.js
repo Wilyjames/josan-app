@@ -108,6 +108,7 @@ function dienstClient({ configFehler = null } = {}) {
     async rpc(name, args = {}) {
       spur.rpc.push(name);
       if (name === "hat_recht_fuer") return { data: true, error: null };   // gestellt : das Recht ist nicht Gegenstand dieser Bank
+      if (name === "edge_drossel_zaehlen") return { data: true, error: null };   // der Zähler der Aufrufe (24.12.) schreibt keine Fachdaten
       spur.schreib.push(`rpc ${name}`);
       const k = Object.keys(args);
       try {
