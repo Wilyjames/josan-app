@@ -1,0 +1,43 @@
+# Passation MA-1 · « Meine Arbeit » (24.12.2026)
+
+**Mission** : app Mitarbeiter, Heute, Plan et Schicht : remettre ce qui était visible le 22.12. (ordre du Chef), puis J2 et J4 de MA-RECETTE, puis « lecture refusée n'est pas vide » pour les petits Verlauf.
+
+## Fini, dans prets/FILE-LOTS-1224.md
+| Sha | Branche | Quoi | État |
+|---|---|---|---|
+| 48af4fdcf21 | c4/ma-nummern-zurueck-1224 | SAP-Nr. et Share-ID sur la feuille de la Schicht | en production, h156 |
+| 740abb6dc000662defe61b626063a99018451a89 | c4/ma-heute-reihe-1224 (sur h157, contient 36290fc2cb5) | Heute dans l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » ; « Fahrgemeinschaft: Ich komme? » aussi pour le conducteur | **à poser**, sans clé ni migration ; vu à 390, 360, 1440 |
+| d67aba7cb77 | c4/lot-verlauf-sparsam-1224 | grand Verlauf : seulement les nouvelles lignes toutes les 30 s | à poser |
+| 08acdc77901 | c4/lot-buero-leer-1224 (contient d67aba7cb77) | bureau : une lecture refusée ne se lit plus comme vide | à poser |
+
+- **ma:platz_1223** : éteinte en production à 09:21. Vérifié clé éteinte avec c246dc4469d (MA-3) : Tank, Material, Stunden comme le 22.12.
+- **J4** : rien à coder, la clé `fix:monat_ungelesen_1224` suffit. Vu : J4b avec tout en 503, et « Zeiten erfassen » avec la seule lecture du Monatsabschluss coupée : « Monatsabschluss nicht gelesen ». **Pas joué** : J4a avec tout en 503.
+- Comparaison 22.12. / aujourd'hui : prets/ECRANS-MA-1.md et ma partie de prets/ECRANS-RECETTE.md.
+
+## À moitié fait, NE PAS POSER
+**1. J2 : c4/ma-fahrt-wartet-1224 @ af9da22b783700f6aaf35e74065f9314c53cb919** (sur 740abb6dc00)
+But : sans réseau, « Kann nicht mitfahren » doit dire « wartet auf Netz », pas « Die Einsatzleitung organisiert neu ».
+`src/modules/fahrgemeinschaft/components/FgWartet.jsx` est posé dans Plan.jsx, SchichtFahrgemeinschaft.jsx et ProfilMaquette.jsx ; les bancs sont verts. **Dans l'app montée, la phrase n'a PAS changé** (compte « dabei », Plan, 360, réseau coupé ; l'Absage arrive bien en base au retour).
+Prochain pas : pendant la coupure, lire ce que `zeileWartet("state:fahrgemeinschaften", id, "fahrgemeinschaften")` (src/lib/storage.js, l. 3657) voit dans la file : l'écriture est-elle sous cette clé, sous quelle forme, et l'id est-il le même ? Cause pas trouvée. Puis `outils/j24.js` avec `["netz"]`.
+
+**2. Petits Verlauf : c4/ma1-wip-kleine-verlaeufe @ c2e043351c17b8834bdc024e8bbe9699bbf7969a**
+Fahrzeug-Akte, onglet Verlauf des LN, Historie de la Zeiterfassung, « gültig ab » des Konditionen : une panne dit « nicht gelesen » et « Erneut laden ». Vu dans l'app.
+Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.js`, `entete-alle-1058-c.test.jsx` (lignes de LnManagementView), `ba03-freigabe-zeile-vorab.test.js` (ligne Speichern de KonditionenGueltigAb). Puis réunir avec la production, rejouer, une ligne dans la file.
+
+## Pièges
+- `src/legacy/App.jsx` est tenu par une douzaine de gardes : ne pas y toucher.
+- `MaHeute.jsx` garde son nombre de lignes. Une ligne changée se déclare à trois endroits : `_gewollt.js`, `_ma1-1223-zeilen.js` (paires, `MA1_REIHE_PAARE` en premier), et le sha du commit dans `_commitsApp1223.js` (donc plus d'amend après).
+- Rouges aussi sur h157, pas à nous : ma-optionen-1219 et titel-normal-ma-1222 (App.jsx, 2514f7a68e5), terrain-1218, design.schrift-einheitlich. S1 a les rouges d'App.jsx.
+- Le banc `src/modules/v2/ansicht` efface le fichier suivi `vergleich.basis-fermeture-1219.tmp.js` : le rendre avant de committer.
+- Plus de 200 bancs d'un coup épuisent la mémoire : `--maxWorkers=4`, par paquets.
+- Une lecture refusée rend 200 sans ligne ; `app_state_lesbar` fait la différence.
+- L'app s'ouvre sur Plan : toucher d'abord `[data-anker=ma-tab-heute]`.
+
+## Outils : `reprise-1224/ma1-outils/`
+`bau7.mjs <dist>` construit ; `K=<cles.tsv> bash start2.sh <port> <dist>` ouvre la base inventée ; `M=<s> P=<port> bash q.sh < x.js` joue. `cles-heute.tsv` = clés du jour, `cles-alt.tsv` = 22.12. `ord.js` = hauteurs des blocs de Heute, `tk.js` = Tank, Material, Stunden, `j24.js` = J2 et J4 (`weg2.js` avant, pour enlever des Ist). Les chemins du dossier de travail sont écrits dedans : à remplacer.
+
+## J'attends
+- **COORD4** : « Geändert seit deiner Bestätigung » (ajouté le 23.12.) reste-t-il tout en haut de Heute, ou descend-il aussi après « Noch offen » ? Pas touché.
+- **COORD2** : la pose de 740abb6dc00.
+
+**Pas essayé** : un vrai téléphone, Safari, le mode sombre, la vraie base.

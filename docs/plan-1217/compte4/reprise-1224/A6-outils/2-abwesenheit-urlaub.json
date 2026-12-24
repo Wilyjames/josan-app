@@ -1,0 +1,518 @@
+{
+ "fichiers": [
+  {
+   "p": "src/modules/abwesenheit/aenderung.js",
+   "lignes": 99,
+   "lu": "1-99",
+   "note": "règle pure : raccourcir ou annuler un Urlaub accordé"
+  },
+  {
+   "p": "src/modules/abwesenheit/aenderungGlocke.js",
+   "lignes": 51,
+   "lu": "1-51",
+   "note": "cloches de la demande d'Änderung et de son refus"
+  },
+  {
+   "p": "src/modules/abwesenheit/aenderungMaId.js",
+   "lignes": 34,
+   "lu": "1-34",
+   "note": "garde par fiche (maId) de la demande d'Änderung"
+  },
+  {
+   "p": "src/modules/abwesenheit/aenderungSpur.js",
+   "lignes": 12,
+   "lu": "1-12",
+   "note": "traces Verlauf de l'Änderung"
+  },
+  {
+   "p": "src/modules/abwesenheit/antragMaId.js",
+   "lignes": 30,
+   "lu": "1-30",
+   "note": "pose le maId sur le dépôt du Mitarbeiter"
+  },
+  {
+   "p": "src/modules/abwesenheit/arbeitStattUrlaub.js",
+   "lignes": 67,
+   "lu": "1-67",
+   "note": "liste les jours d'Urlaub qui cèdent au travail"
+  },
+  {
+   "p": "src/modules/abwesenheit/ausDurchfuehrung.js",
+   "lignes": 61,
+   "lu": "1-61",
+   "note": "Krankmeldung ouverte puis retirée par la Durchführung"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx",
+   "lignes": 85,
+   "lu": "1-85",
+   "note": "sentinelle des AU manquantes"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx",
+   "lignes": 37,
+   "lu": "1-37",
+   "note": "liens « Ersatz suchen » et bandeau du haut"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/MaAntragAktionen.jsx",
+   "lignes": 34,
+   "lu": "1-34",
+   "note": "motif, info et réponse sous la demande du MA"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx",
+   "lignes": 70,
+   "lu": "1-70",
+   "note": "bouton de retrait de sa demande par le MA"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/MaAuNachreichen.jsx",
+   "lignes": 69,
+   "lu": "1-69",
+   "note": "dépôt tardif de l'AU par le MA"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
+   "lignes": 72,
+   "lu": "1-72",
+   "note": "formulaire MA « Änderung beantragen »"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
+   "lignes": 84,
+   "lu": "1-84",
+   "note": "liste du bureau pour trancher les Änderungen"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx",
+   "lignes": 41,
+   "lu": "1-41",
+   "note": "avertissement Urlaub sur jour travaillé"
+  },
+  {
+   "p": "src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx",
+   "lignes": 17,
+   "lu": "1-17",
+   "note": "ligne « Rest vorher → nachher » sur la carte"
+  },
+  {
+   "p": "src/modules/abwesenheit/deckung.js",
+   "lignes": 83,
+   "lu": "1-83",
+   "note": "une Schicht est-elle couverte par une absence accordée"
+  },
+  {
+   "p": "src/modules/abwesenheit/ersatzSchichten.js",
+   "lignes": 32,
+   "lu": "1-32",
+   "note": "Schichten encore tenues par un absent"
+  },
+  {
+   "p": "src/modules/abwesenheit/krankDfSchalter.js",
+   "lignes": 14,
+   "lu": "1-14",
+   "note": "lecteur de clé krank_df"
+  },
+  {
+   "p": "src/modules/abwesenheit/krankDfTexte.js",
+   "lignes": 4,
+   "lu": "1-4",
+   "note": "texte de cloche non envoyée"
+  },
+  {
+   "p": "src/modules/abwesenheit/krankIst.js",
+   "lignes": 87,
+   "lu": "1-87",
+   "note": "Ist en conflit avec une AU confirmée"
+  },
+  {
+   "p": "src/modules/abwesenheit/krankOffenHinweis.js",
+   "lignes": 66,
+   "lu": "1-66",
+   "note": "marque « Krankmeldung offen » au plan"
+  },
+  {
+   "p": "src/modules/abwesenheit/logic.js",
+   "lignes": 802,
+   "lu": "1-802",
+   "note": "listes, filtres, grille, CSV, relances AU, chevauchement, contrôle de dates"
+  },
+  {
+   "p": "src/modules/abwesenheit/luSchalter.js",
+   "lignes": 37,
+   "lu": "1-37",
+   "note": "clés du couloir Urlaub"
+  },
+  {
+   "p": "src/modules/abwesenheit/maAntragListe.js",
+   "lignes": 44,
+   "lu": "1-44",
+   "note": "motif et formulaire dans la liste du MA"
+  },
+  {
+   "p": "src/modules/abwesenheit/maAu.js",
+   "lignes": 29,
+   "lu": "1-29",
+   "note": "quelle Krankmeldung attend son AU"
+  },
+  {
+   "p": "src/modules/abwesenheit/regeln.js",
+   "lignes": 55,
+   "lu": "1-55",
+   "note": "règles partagées : AU, unbezahlt, en vigueur, motifs"
+  },
+  {
+   "p": "src/modules/abwesenheit/repository.js",
+   "lignes": 484,
+   "lu": "1-484",
+   "note": "porte d'écriture de state:antraege"
+  },
+  {
+   "p": "src/modules/abwesenheit/resturlaub.js",
+   "lignes": 43,
+   "lu": "1-43",
+   "note": "colonne Resturlaub des Abwesenheiten"
+  },
+  {
+   "p": "src/modules/abwesenheit/rueckzugGlocke.js",
+   "lignes": 108,
+   "lu": "1-108",
+   "note": "cloches de retrait et de décision"
+  },
+  {
+   "p": "src/modules/abwesenheit/sucheQuellen.js",
+   "lignes": 35,
+   "lu": "1-35",
+   "note": "sources de recherche des absences"
+  },
+  {
+   "p": "src/modules/abwesenheit/urlaubFeiertageQuelle.js",
+   "lignes": 80,
+   "lu": "1-80",
+   "note": "source des Feiertage pour le décompte"
+  },
+  {
+   "p": "src/modules/abwesenheit/urlaubGenehmigung.js",
+   "lignes": 130,
+   "lu": "1-130",
+   "note": "aperçu et textes de l'accord d'un Urlaub"
+  },
+  {
+   "p": "src/modules/abwesenheit/useAbwesenheitsPruefer.js",
+   "lignes": 27,
+   "lu": "1-27",
+   "note": "crochet du prédicat de couverture"
+  },
+  {
+   "p": "src/modules/abwesenheit/useBerlinTag.js",
+   "lignes": 23,
+   "lu": "1-23",
+   "note": "jour de Berlin à l'écran"
+  },
+  {
+   "p": "src/modules/abwesenheit/useIstFuerUrlaub.js",
+   "lignes": 23,
+   "lu": "1-23",
+   "note": "lecture de l'Ist pour les écrans Urlaub"
+  },
+  {
+   "p": "src/modules/abwesenheit/useUrlaubVorschau.js",
+   "lignes": 46,
+   "lu": "1-46",
+   "note": "données de l'aperçu d'accord"
+  },
+  {
+   "p": "src/modules/abwesenheit/vorschussTag.js",
+   "lignes": 22,
+   "lu": "1-22",
+   "note": "un Vorschuss ouvert par jour"
+  },
+  {
+   "p": "src/modules/abwesenheit/wirkung.js",
+   "lignes": 350,
+   "lu": "1-350",
+   "note": "suites d'une absence : compte, cloches, messages"
+  },
+  {
+   "p": "src/modules/abwesenheit/zeitMeldungFolgeTor.js",
+   "lignes": 39,
+   "lu": "1-39",
+   "note": "marque « erledigt » d'une Nachmeldung"
+  },
+  {
+   "p": "src/modules/abwesenheit/zeitraumZusatz.js",
+   "lignes": 9,
+   "lu": "1-9",
+   "note": "période affichée une seule fois"
+  },
+  {
+   "p": "src/modules/abwesenheit/zurueckziehenMaId.js",
+   "lignes": 38,
+   "lu": "1-38",
+   "note": "garde par fiche du retrait"
+  },
+  {
+   "p": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx",
+   "lignes": 75,
+   "lu": "1-75",
+   "note": "bouton Jahreswechsel pour tous"
+  },
+  {
+   "p": "src/modules/verwaltung/components/UrlaubVoraus.jsx",
+   "lignes": 9,
+   "lu": "1-9",
+   "note": "puce « +n für Folgejahr »"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubAnspruch.js",
+   "lignes": 52,
+   "lu": "1-52",
+   "note": "Anspruch à stocker et source affichée"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubAnteilig.js",
+   "lignes": 166,
+   "lu": "1-166",
+   "note": "prorata d'entrée et de sortie"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubEinheit.js",
+   "lignes": 205,
+   "lu": "1-205",
+   "note": "unité du compte (lun-ven ou personne), mesure et conversion"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubEinheitSchreiben.js",
+   "lignes": 111,
+   "lu": "1-111",
+   "note": "porte d'écriture de la conversion d'unité"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubFreigabenLesen.js",
+   "lignes": 63,
+   "lu": "1-63",
+   "note": "lecture sûre des Freigaben"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubHalbtag.js",
+   "lignes": 27,
+   "lu": "1-27",
+   "note": "demi-journée au registre"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubJahresregeln.js",
+   "lignes": 113,
+   "lu": "1-113",
+   "note": "règles du passage d'année (Dezember, volles Jahr, minus)"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubMaAnzeige.js",
+   "lignes": 23,
+   "lu": "1-23",
+   "note": "compte tel que le MA le voit"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubMinimum.js",
+   "lignes": 128,
+   "lu": "1-128",
+   "note": "avertissement sous le minimum légal"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubMonatZu.js",
+   "lignes": 111,
+   "lu": "1-111",
+   "note": "gel d'affichage d'un mois clos"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubMonatZuApp.js",
+   "lignes": 28,
+   "lu": "1-28",
+   "note": "branchement de la lecture du verrou de mois"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubNichtNegativ.js",
+   "lignes": 33,
+   "lu": "1-33",
+   "note": "bornes de saisie non négatives"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubOp.js",
+   "lignes": 81,
+   "lu": "1-81",
+   "note": "identité d'une opération du compte"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubSaisieFest.js",
+   "lignes": 92,
+   "lu": "1-92",
+   "note": "Anspruch saisi, fiche vers compte, droit standard"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubVertragAm.js",
+   "lignes": 21,
+   "lu": "1-21",
+   "note": "contrat de l'année du compte"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubVoraus1223.js",
+   "lignes": 24,
+   "lu": "1-24",
+   "note": "jours déjà accordés pour l'an prochain"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubZahlZelle.js",
+   "lignes": 16,
+   "lu": "1-16",
+   "note": "style de cellule"
+  },
+  {
+   "p": "src/lib/arbeitstage.js",
+   "lignes": 193,
+   "lu": "1-193",
+   "note": "jours de travail datés de la personne"
+  },
+  {
+   "p": "src/lib/feiertagListe.js",
+   "lignes": 101,
+   "lu": "1-101",
+   "note": "édition de la liste des Feiertage"
+  },
+  {
+   "p": "src/lib/feiertageLand.js",
+   "lignes": 162,
+   "lu": "1-162",
+   "note": "Feiertage par Land et Land du chantier"
+  },
+  {
+   "p": "src/lib/urlaubRegel.js",
+   "lignes": 149,
+   "lu": "1-149",
+   "note": "règle réglable du droit annuel"
+  },
+  {
+   "p": "src/lib/vertragsWochen.js",
+   "lignes": 106,
+   "lu": "1-106",
+   "note": "heures hebdomadaires du contrat et Soll"
+  }
+ ],
+ "defauts": [
+  {
+   "p": "src/modules/verwaltung/urlaubSaisieFest.js:46",
+   "titre": "Enregistrer « Urlaub/J. » sur la fiche supprime le prorata d'entrée ou de sortie",
+   "cas": "Eintritt 01.10.2026, Urlaub/J. 24 : 6 jours avant l'enregistrement par la fiche ; la même saisie écrit anspruch=24 au compte, l'écran montre 24 (+18 jours)",
+   "attendu": "6 : la fiche docs/schalter/verwaltung-ad4-urlaub-anteilig.md donne « Urlaub/J. » comme base du prorata ; seul un Anspruch saisi dans le compte y échappe",
+   "effet": "jours",
+   "combien": "toute entrée ou sortie en cours d'année dont Urlaub/J. a été enregistré par Stammdaten ou Büro-Personal ; nombre en prod non mesuré",
+   "cle": "verwaltung:urlaub_saisie_fest = ein ET verwaltung:ad4_urlaub_anteilig = ein (allumées)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc E -> « vor dem Speichern der Fiche: Anspruch 6 / nach dem Speichern: Konto.anspruch 24 gezeigt 24 »",
+   "sur": "certain",
+   "correction": "urlaubAnspruchAusFiche : l'année d'une entrée ou d'une sortie, laisser anspruch \"\" au compte (la fiche fait déjà foi). Des droits baissent ; les comptes déjà écrits restent à revoir à la main : décision du propriétaire"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubEinheit.js:74",
+   "titre": "Après le Jahreswechsel, un compte resté vide décompte lundi-vendredi au lieu des jours de la personne",
+   "cas": "Semaine lu-me, compte 2026 sans congé pris : avant le passage lu-ve coûte 3 jours, après « Jahreswechsel buchen » 5. Droit 12 = 2,4 semaines au lieu de 4. Le compte n'est ensuite plus convertible (« aucune demande datée »)",
+   "attendu": "3 jours avant comme après",
+   "effet": "jours",
+   "combien": "personnes avec jours de travail cochés autres que lu-ve et compte encore vide au 31.12 ; à partir du premier passage en janvier 2027 ; nombre non mesuré",
+   "cle": "lohn:urlaub_regel, lohn:urlaub_regel_tage, urlaub:jahreswechsel_18h = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai2.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie2.txt, bloc K et K2 -> « vor dem Wechsel folgt der Person: true / nach dem Wechsel: false / gebucht: 5 »",
+   "sur": "certain",
+   "correction": "jahresUebergangRechnen/mitJahresregeln : figer einheit \"personne\" au passage si kontoFolgtPerson(compte d'avant). Des jours décomptés changent (moins)"
+  },
+  {
+   "p": "src/modules/verwaltung/logic.js:1166",
+   "titre": "AU dans l'Urlaub : un compte encore en lundi-vendredi ne récupère que les jours cochés de la personne",
+   "cas": "Semaine lu-me, compte ancien (lun-ven) : Urlaub lu-ve décompte 5 ; Krank lu-ve avec AU rend 3 ; effectif 4 au lieu de 2 : 2 jours perdus",
+   "attendu": "5 jours rendus, dans l'unité où ils ont été pris",
+   "effet": "jours",
+   "combien": "mêmes personnes, comptes non convertis, à chaque AU (ou Schulung, ou Feiertag) dans un congé",
+   "cle": "lohn:urlaub_regel_tage = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc C -> « abgezogen 5 einheit lun-ven / zurueck 3 effektiv genommen 4 (vorher 2) »",
+   "sur": "certain",
+   "correction": "belegteTageAusFakten : recevoir le compte et ne passer ma à urlaubstageListe que si kontoFolgtPerson(konto). Le solde affiché monte"
+  },
+  {
+   "p": "src/modules/abwesenheit/urlaubGenehmigung.js:47",
+   "titre": "En janvier, avant le passage d'année, l'aperçu de l'accord ne déduit rien et tait le solde négatif",
+   "cas": "11.01.2027, compte encore 2026, reste 2027 = 3, demande de 5 jours en février : « Konto 2026 bleibt gleich (Rest 3) ». Le 3 est le reste de 2027 ; après le passage : « Rest 3 → -2 · Konto geht ins Minus »",
+   "attendu": "Rest 3 → -2 et l'avertissement Minus",
+   "effet": "texte",
+   "combien": "chaque accord d'un congé 2027 pour un compte dont le passage n'est pas encore enregistré",
+   "cle": "urlaub:jahreswechsel_18h = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc B",
+   "sur": "certain",
+   "correction": "urlaubGenehmigungVorschau : prendre jahr et compte de urlaubKontoAnzeige(konto, now, { standard, belegtDurch }).konto. Aucun montant stocké ne change"
+  },
+  {
+   "p": "src/modules/abwesenheit/resturlaub.js:31",
+   "titre": "En janvier, téléphone et liste des absences calculent 2027 avec le droit de 2026",
+   "cas": "a) Eintritt 01.10.2026, 24 j : Verwaltung 2027 Anspruch 24, Rest 30 ; téléphone 2027 Anspruch 6, Rest 12 ; Abwesenheiten « 12 (2026) ». b) Vollzeit jusqu'au 31.12.2026 puis Teilzeit : Verwaltung 12, téléphone 24",
+   "attendu": "le même reste partout, droit de l'année montrée",
+   "effet": "jours",
+   "combien": "entrées 2026, sorties 2027, changements de contrat au 01.01, jusqu'au passage enregistré ; même calcul : maDesign2/stunden/Stunden.jsx:231, legacy/App.jsx:21329, lib/assistent/wissen/fragen/leser/mitarbeiter.js:311 ; useUrlaubVorschau.js:43 passe aussi le droit de l'année du compte",
+   "cle": "urlaub:jahreswechsel_18h, urlaub:vertrag_am_1224 = an ; verwaltung:ad4_urlaub_anteilig = ein",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc A ; essai2.mjs / sortie2.txt bloc A2 (calculs des écrans rejoués, écrans non montés)",
+   "sur": "certain",
+   "correction": "après le repli du compte, relire urlaubAnspruchStandardFest(ma, konto.jahr) pour Anspruch et Rest ; garder le droit de l'ancienne année pour le report. Affichage seul"
+  },
+  {
+   "p": "src/modules/abwesenheit/repository.js:76",
+   "titre": "Homonymes : la porte des absences bloque la seconde personne, et sa correction annule la Krankmeldung de l'autre",
+   "cas": "Adem A en congé 01.-05.03 : la demande d'Adem B 03.-04.03 est refusée. Durchführung « krank » pour A puis B le même jour : B « schon erfasst », ni Krankmeldung ni cloche ; constat de B repris : la Krankmeldung de A passe storniert",
+   "attendu": "chaque fiche (maId) jugée seule",
+   "effet": "jours",
+   "combien": "deux personnes au même nom, absentes en même temps ; rare",
+   "cle": "zeit:zf_mineurs absente (éteinte) ; même allumée, le refus reste, car alsAbwesenheit ne transmet pas maId. Retrait : abwesenheit:krank_df_zuruecknehmen = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc H ; essai2.mjs / sortie2.txt bloc I",
+   "sur": "certain",
+   "correction": "alsAbwesenheit : ajouter maId, puis allumer zeit:zf_mineurs ; ausDurchfuehrungErledigen (l.272) et son appelant durchfuehrung/repository.js:352 : passer et comparer maId"
+  },
+  {
+   "p": "src/modules/verwaltung/logic.js:1339",
+   "titre": "Report échu : une demi-journée prise avant le 01.04 sauve un jour entier de report",
+   "cas": "Report 5, deux demi-journées en février (1,0 jour), 5 jours en juin : report encore compté 2 au lieu de 1 (+0,5 par demi-journée)",
+   "attendu": "1",
+   "effet": "jours",
+   "combien": "employés du Büro avec « Urlaub ½ » entre janvier et mars et report non épuisé ; dès 2027 seulement si l'avertissement est inscrit au compte",
+   "cle": "verwaltung:urlaub_saisie_fest = ein",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc F -> « wirksamer Uebertrag 2 (verbraucht vor 01.04.: 1,0) »",
+   "sur": "certain",
+   "correction": "uebertragWirksam : sommer 0,5 pour les jours de halbeUrlaubstage, comme gebuchteTageImJahr. Le reste baisse de 0,5 par cas"
+  },
+  {
+   "p": "src/modules/abwesenheit/urlaubGenehmigung.js:46",
+   "titre": "Semaine de 3 jours : l'aperçu et la liste annoncent 5 jours, le compte en prend 3",
+   "cas": "Compte vide ou converti, lu-me, demande lu-ve : aperçu « Rest 12 → 7 (−5 Tage) », décompte réel 3 ; liste et CSV des Abwesenheiten : 5",
+   "attendu": "3 partout",
+   "effet": "texte",
+   "combien": "personnes aux jours cochés dont le compte suit la personne",
+   "cle": "lohn:urlaub_regel_tage = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc D",
+   "sur": "certain",
+   "correction": "passer ma (si kontoFolgtPerson) à neueUrlaubstage dans l'aperçu ; même règle dans logic.js:213 (urlaubTageOhneFeiertag). Aucun montant stocké"
+  },
+  {
+   "p": "src/modules/verwaltung/urlaubMinimum.js:116",
+   "titre": "Avertissement « unter 4 Wochen » faux dans les deux sens",
+   "cas": "a) Eintritt 01.10.2026, prorata 6 : « gesetzliche Minimum sind 4 Wochen (20 Tage) », alors que le prorata est légal (§ 5 BUrlG). b) lu-me, compte lun-ven, Anspruch 12 = 2,4 semaines : aucun avertissement. Voisin : urlaubAnspruch.js:31 annonce « Leer = aus Stammdaten (24) » quand vide donne 6",
+   "attendu": "a) rien ; b) avertissement ; champ : 6",
+   "effet": "texte",
+   "combien": "a) entrées après le 30.06 et sorties en première moitié d'année sans nombre saisi ; b) temps partiels non convertis",
+   "cle": "verwaltung:urlaub_unter_minimum = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/essai.mjs, sortie /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-2-abwesenheit-urlaub/sortie.txt, bloc C (dernière ligne) et E",
+   "sur": "certain",
+   "correction": "urlaubUnterMinimum : se taire si teilurlaubMonate rend un nombre, compter 5 jours si le compte est lun-ven ; anspruchQuelle : passer eigen par ad4Anteil. Aucun montant"
+  }
+ ],
+ "doutes": [
+  "repository.js:446 aenderungEntscheiden : Kürzung d'un congé commencé dans un mois clos. Le serveur (lohn:monat_zu_antraege_1118 = an) la refuse dès state:antraege, donc pas d'écart ; mais elle reste impossible sans rouvrir le mois. Lu, pas joué.",
+  "verwaltung/logic.js#urlaubStornoPlan : une demi-journée annulée sous une semaine entière transfère le jour, genommen reste 4,5 au lieu de 5 (joué, essai.mjs bloc G). Très rare.",
+  "wirkung.js#feiertageZeitraum s'arrête à 5 ans : un registre gebuchteAntraege de plus de 5 ans ne verrait plus les Feiertage de la dernière année. Pas avant 2031.",
+  "jahreswechsel.js : un reste négatif au 31.12 n'est pas reporté (max 0) ; seul un Übertrag négatif saisi à la main compte. Écrit comme règle dans l'en-tête, donc non signalé.",
+  "arbeitStattUrlaub.js et belegteTageAusFakten lisent les Schichten par nom : un homonyme qui travaille rendrait un jour de congé à l'autre. Lu, pas joué.",
+  "Nombre de personnes touchées : aucune donnée de prod lue (jours cochés, comptes convertis, fiches enregistrées)."
+ ]
+}

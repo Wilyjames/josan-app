@@ -1,0 +1,47 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { it, expect } from "vitest";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { setSchreibRechteAktuell } from "../../../lib/roles.js";
+import { normSd } from "../../../lib/lohn.js";
+import { emptyBlock } from "../../../lib/woche.js";
+import { weekEinsaetze } from "../../../lib/woche.js"; import { schnappschuss, fingerprint, sKey } from "../../../lib/schichtKern.js"; import { wKey } from "../../bestaetigung/logic.js"; import { eKey } from "../../zeitbefund/adapter.js";
+import { _resetDemo } from "../../notifications/repository.js";
+import { lohnKetteLesen } from "../kette1223/lesen.js";
+import { gruppeAbrechnen } from "../stunden1224/setzen.js";
+const maison = Object.fromEntries(readFileSync(process.env.P7_CLES, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t")));
+let x = +(process.env.SEED || 23); const z = (n) => (x = (x * 48271) % 2147483647) % n, pick = (l) => l[z(l.length)], p2 = (n) => String(n).padStart(2, "0");
+const plus = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10), kurz = (i) => `${i.slice(8, 10)}.${i.slice(5, 7)}`;
+const V = ["vollzeit_168", "vollzeit_168", "geringfuegig_40", "teilzeit_80", "teilzeit_80_oz", "teilzeit_100", "werkstudent_80"], ZEIT = [["07:00", "17:00"], ["08:00", "16:00"], ["06:00", "14:30"], ["22:00", "06:00"], ["20:00", "05:00"], ["18:00", "23:30"], ["08:00", "12:00"]];
+const ver = (t, min) => { const m = ((+t.slice(0, 2) * 60 + +t.slice(3) + min) % 1440 + 1440) % 1440; return `${p2(Math.floor(m / 60))}:${p2(m % 60)}`; };
+const kern = (D) => JSON.parse(JSON.stringify({ rows: ((D.res || {}).rows || []).map((r) => ({ ...r, rows: (r.rows || []).map((q) => ({ d: q.date && String(q.date).slice(0, 24), f: q.funktion, L: q.L && { ...q.L, abrechnung: undefined, lmEntschieden: undefined } })) })), summe: (D.res || {}).summe, azk: D.azk }));
+const unterschied = (a, b, pfad = "") => { if (JSON.stringify(a) === JSON.stringify(b)) return []; if (typeof a !== "object" || typeof b !== "object" || !a || !b) return [[pfad, a, b]]; return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => unterschied(a[k], b[k], `${pfad}.${k}`)); };
+it("300 Monate : in Gruppen abgerechnet, vorher gegen nachher", async () => {
+  _readFromFuerBank(maison); const zahl = { monate: 0, faelle: 0, einzeln: 0, geregelt: 0, abgelehnt: 0, brutto: 0, ohneFall: 0 }, falsch = [], gruende = {}, einzelnTest = { bewegt: 0, gleich: 0 }; let fehler = {};
+  for (let i = 0; i < +(process.env.N || 300); i++) {
+    for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setGlobalDemo(false); setSchreibRechteAktuell(null); _resetDemo(); setVerlaufAkteur({ name: "Lohn Erfunden", drole: "lohn" });
+    const j = 2026 + z(2), m = j === 2026 ? 9 + z(4) : 1 + z(12), monat = `${j}-${p2(m)}`, leute = ["Nora", "Timo", "Lena", "Olaf", "Rita"].map((n, k) => ({ id: `ma-${k}`, name: `${n} Erfunden`, vertrag: pick(V), eintritt: "2024-01-01", ...(z(6) === 0 ? { vertragVerlauf: [{ bis: `${monat}-${p2(5 + z(18))}`, vertrag: pick(V) }] } : {}) }));
+    const sd = normSd({ istToleranz: 15, mitarbeiter: leute, loehne: Object.fromEntries(leute.map((l) => [l.id, { std: 14 + z(10) + z(4) / 4, ...(z(3) ? {} : { "150 SA": 22 }), zusaetze: z(2) ? { 100: 1.5 } : {} }])) });
+    const start = `${monat}-01`, mo0 = plus(start, -((new Date(start + "T12:00:00Z").getUTCDay() + 6) % 7)), weeks = [], ist = {}, conf2 = {}, durch = {}, antraege = [];
+    for (let w = 0; w < 6; w++) { const mo = plus(mo0, 7 * w), tag = `${kurz(mo)}-${kurz(plus(mo, 6))}.${plus(mo, 6).slice(2, 4)}`, blocks = [];
+      for (let bi = 0; bi < 2; bi++) { const b = emptyBlock(), zeit = []; for (let d = 0; d < 7; d++) { b.titles[d] = `Probe ${bi ? "Süd" : "Nord"}`; const q = pick(ZEIT); zeit.push(q); b.days[d] = { ...b.days[d], uhrzeit: q.join("-") }; }
+        const wer = bi ? leute.slice(3).concat(leute[0]) : leute.slice(0, 4);
+        b.pers = wer.map((l) => ({ perDay: Array(7).fill(null).map((_, d) => { const da = z(100) < (d < 5 ? (bi ? 35 : 65) : 15); return { funktion: da ? pick(["100 SI", "100 SI", "150 SA", "300 SAS", "999"]) : "", gemeldet: da ? l.name : "", ...(da ? { maId: l.id } : {}), abgerechnet: "", auto: "" }; }) }));
+        if (process.env.HART) { const dop = Array(7).fill(null).map((_, d) => { const q = b.pers[z(b.pers.length)].perDay[d]; return z(100) < 15 && q.gemeldet ? { ...q, funktion: "300 SAS" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" }; }); b.pers.push({ perDay: dop }); for (let d = 0; d < 7; d++) if (z(8) === 0) b.days[d].status = pick(["Storniert", "Ausfallschicht unbezahlt", "Ausfallschicht bezahlt", "Ausfallschicht"]); }
+        b.pers.forEach((p, pi) => p.perDay.forEach((c, d) => { if (!c.gemeldet || z(100) >= 70) return; const [von, bis] = zeit[d], art = z(10); const r = { von: art < 5 ? von : ver(von, (z(9) - 4) * 15), bis: art < 3 ? bis : ver(bis, (z(17) - 8) * 15), st: z(12) ? "ok" : "offen", ...(z(3) ? { maId: c.maId } : {}), ...(z(5) ? {} : { pause: pick([0, 15, 30, 60]) }) }; ist[eKey(tag, bi, d, pi)] = r; }));
+        blocks.push(b); }
+      weeks.push({ tag, monday: new Date(+mo.slice(0, 4), +mo.slice(5, 7) - 1, +mo.slice(8)).toISOString(), blocks }); }
+    for (const l of leute) if (z(3) === 0) { const t = 1 + z(22); antraege.push({ id: `a-${l.id}`, typ: pick(["krank", "urlaub"]), status: "genehmigt", name: l.name, maId: l.id, mitarbeiterId: l.id, von: `${monat}-${p2(t)}`, bis: `${monat}-${p2(t + z(4))}`, ts: "2026-01-01T00:00:00Z", decidedAt: "2026-01-01T00:00:00Z" }); }
+    if (process.env.HART) for (const w of weeks) for (const e of weekEinsaetze(w)) { const q = z(5); if (q > 2) continue; const wk = wKey(w.tag, e.gemeldet || e.name), sn = schnappschuss(e, w.monday); (conf2[wk] ||= { ts: "2026-01-01T00:00:00Z", schichten: {} }).schichten[sKey(e)] = { st: q === 0 ? "abgelehnt" : "bestaetigt", ts: "2026-01-01T00:00:00Z", quelle: "app", v: fingerprint(sn), sna: sn, snap: sn }; }
+    await sSet("app:stammdaten", sd); await sSet("state:ist", ist); await sSet("state:antraege", antraege); await sSet("state:conf2", conf2); await sSet("state:durchfuehrung", durch); await sSet("plan:index", weeks.map((w) => w.tag));
+    if (z(2)) await sSet("state:lohnkonfig", { nurBestaetigt: false }); const heute = plus(`${monat}-28`, 20), nach = new Date(Date.UTC(j, m, 1)).toISOString().slice(0, 7);
+    const lesen = async (mm) => lohnKetteLesen({ monat: mm, profil: "master", heute, welt: { weeks, stammdaten: sd }, jetztMs: Date.parse(heute + "T12:00:00Z") });
+    const D = await lesen(monat), D1 = await lesen(nach); if (!D.res) { if (i<1) console.error("DBG", JSON.stringify({ ...D, sd: 0 }).slice(0, 500)); fehler.res = (fehler.res || 0) + 1; continue; } (globalThis.SUMMEN ||= []).push([monat, JSON.stringify(kern(D)), JSON.stringify(kern(D1))]); if (process.env.NUR_SUMMEN) { zahl.monate++; zahl.brutto += ((D.res.summe || {}).brutto || 0); continue; } const faelle = await D.stunden(); const vor = kern(D), vor1 = kern(D1); zahl.monate++; zahl.faelle += faelle.length; if (!faelle.length) zahl.ohneFall++; zahl.brutto += ((D.res.summe || {}).brutto || 0);
+    const frei = faelle.filter((f) => !f.einzeln), ein = faelle.filter((f) => f.einzeln); zahl.einzeln += ein.length; const r = await gruppeAbrechnen({ faelle: frei, kategorie: "schicht_vor_ort_geaendert", text: "Erfunden" }); zahl.geregelt += r.fertig.length; zahl.abgelehnt += r.nicht.length; for (const q of r.nicht) gruende[q.text] = (gruende[q.text] || 0) + 1;
+    const N = await lesen(monat), N1 = await lesen(nach), d = [...unterschied(vor, kern(N)), ...unterschied(vor1, kern(N1))]; if (d.length) falsch.push({ monat, d: d.slice(0, 40), n: d.length, frei: frei.length, tage: (() => { const a = []; for (const A of vor.rows) { const B = kern(N).rows.find((q) => q.name === A.name); if (B && B.brutto !== A.brutto) { const mine = faelle.filter((f) => f.person.name === A.name).map((f) => [f.tag, f.funktion, f.plan.von + "-" + f.plan.bis, f.ist.von + "-" + f.ist.bis, f.minuten, f.andere, f.vorschlag, f.einzeln && "einzeln"]); a.push([A.name, sd.mitarbeiter.find((q) => q.name === A.name).vertrag, A.brutto, B.brutto, mine, A.rows.map((q) => [q.d, q.f, q.L && q.L.net, q.L && q.L.ist])]); } } return a; })() });
+    const rest = (await N.stunden()).filter((f) => !f.einzeln); if (rest.length !== r.nicht.length) falsch.push({ monat, rest: rest.length });
+    if (process.env.EINZELN && ein.length) { const f = ein[0]; if (f.minuten) { const { zeitbefundRepository: T } = await import("../../zeitbefund/repository.js"); try { await T.abrechnungSetzen({ sid: f.sid, tag: f.tag, person: f.person, ort: f.ort, minuten: f.minuten, kategorie: "schicht_vor_ort_geaendert", text: "x", mindestGrund: "früher Schluss", funktion: f.funktion, andereMinuten: f.andere, akteur: "L", rolle: "lohn", erwartetAbrechnung: null }); const q = await lesen(monat); einzelnTest[unterschied(kern(N), kern(q)).length ? "bewegt" : "gleich"]++; } catch (e) { einzelnTest[e.message.slice(0, 60)] = (einzelnTest[e.message.slice(0, 60)] || 0) + 1; } } }
+  }
+  writeFileSync(process.env.VAD_OUT, JSON.stringify({ zahl, gruende, fehler, einzelnTest, falsch, summen: globalThis.SUMMEN }, null, 1)); expect(zahl.monate).toBeGreaterThan(0);
+}, 1700000);

@@ -1,0 +1,302 @@
+{
+ "1.1": {
+  "sha": "ae322365976",
+  "prod": "**non**, lot 1",
+  "cle": "`zeitbefund:abrechnung_trotz_abwesenheit_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "1.2": {
+  "sha": "a482b397db0",
+  "prod": "**non**, lot 1",
+  "cle": "`zeitbefund:abrechnung_folgt_schicht_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "1.3": {
+  "sha": "4e427883d63",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "1.4": {
+  "sha": "4e427883d63",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "1.5": {
+  "sha": "b1315b9f680",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "1.6": {
+  "sha": "adf78387bf1",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "1.7": {
+  "sha": "d58455b0321",
+  "prod": "**non**, lot 1",
+  "cle": "`zeitbefund:abrechnung_homonym_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "1.8": {
+  "sha": "c830b990826",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "2.1": {
+  "sha": "3827079d771",
+  "prod": "**non**, lot 2",
+  "cle": "`urlaub:prorata_fiche_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "2.2": {
+  "sha": "e904812ccfd",
+  "prod": "**non**, lot 2",
+  "cle": "`urlaub:einheit_jahreswechsel_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "2.3": {
+  "sha": "a2294ffdf41",
+  "prod": "**non**, lot 2",
+  "cle": "`urlaub:rueckgabe_einheit_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "2.4": {
+  "sha": "4b2ec778afd",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "2.5": {
+  "sha": "bd7b5aff86f",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "2.6": {
+  "sha": "4b7a5e81699",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "2.7": {
+  "sha": "a02da46cea6",
+  "prod": "**non**, lot 2",
+  "cle": "`urlaub:uebertrag_halbtag_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "2.8": {
+  "sha": "4b2ec778afd, 20f6f6e22e8",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "2.9": {
+  "sha": "fcbb69b5d57",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "3.1": {
+  "sha": "c3d408c9225",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "3.2": {
+  "sha": "95aaff7080d",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "3.3": {
+  "sha": "a4d66922355, 632d700c372",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "3.4": {
+  "sha": "94c75a6f82f",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "3.5": {
+  "sha": "f95507a7061",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "3.6": {
+  "sha": "1b1b965ac24",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "4.1": {
+  "sha": "b8998f717de",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.2": {
+  "sha": "896dbb13f31",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.3": {
+  "sha": "70572db6370",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.4": {
+  "sha": "8a7e322dd77",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.5": {
+  "sha": "a122a815a83",
+  "prod": "**non**, lot 2",
+  "cle": "`kraftstoff:teil_rueckforderung_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "4.6": {
+  "sha": "d82cf377258",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.7": {
+  "sha": "ee4d0438d3f",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.8": {
+  "sha": "5ad4d41d7d9 (cloche), 7ab161baf08 (bouton)",
+  "prod": "**non**, lot 2",
+  "cle": "cloche sans clé ; bouton `lohn:abzug_erstattung_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "4.9": {
+  "sha": "6780b58be8a",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.10": {
+  "sha": "4ab075f2384",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "4.11": {
+  "sha": "ba8190d9511",
+  "prod": "**non**, lot 2",
+  "cle": "—",
+  "ok": true
+ },
+ "5.1": {
+  "sha": "0910c2000a1, migration 20261224003500",
+  "prod": "**non**, lot 1",
+  "cle": "`abwesenheit:nach_maid_1224` éteinte, à allumer avec le lot",
+  "ok": true
+ },
+ "5.2": {
+  "sha": "f6e7e13114d",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "5.3": {
+  "sha": "17888371bac",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "5.4": {
+  "sha": "4985a83733d",
+  "prod": "**non**, lot 1",
+  "cle": "—",
+  "ok": true
+ },
+ "6.1": {
+  "sha": "fe1578538d6",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.2": {
+  "sha": "cd50a992442",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.3": {
+  "sha": "d21143445d0",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.4": {
+  "sha": "0e046690b8b",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.5": {
+  "sha": "0b75d27e34a",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.6": {
+  "sha": "c7755b8887c",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.7": {
+  "sha": "c7755b8887c",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.8": {
+  "sha": "c85dced6a6e",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.9": {
+  "sha": "6f6a4f96fac",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.10": {
+  "sha": "69f723ad744",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.11": {
+  "sha": "3bbc6403883",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ },
+ "6.12": {
+  "sha": "229b3dcc857",
+  "prod": "**non**, lot 3",
+  "cle": "—",
+  "ok": true
+ }
+}

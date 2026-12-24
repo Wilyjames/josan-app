@@ -1,5 +1,7 @@
 # Écrans remis (S5 : la Lage et les cockpits de la direction, 24.12.)
 
+**À recompter (24.12., 10:05) :** l'« avant » du 22.12. a été monté sans les clés de valeur « ein ». Les colonnes « Avant » peuvent être incomplètes. Base juste : controle/CLES-AVANT-1222-CORRIGE.tsv.
+
 Comparé dans l'app montée, données inventées, 1440 et 390 : a638160e5ba avec les clés du 22.12., contre la production avec ses clés d'aujourd'hui. Aucune clé éteinte, aucune migration.
 
 | Écran | Avant | Aujourd'hui | Cause | Remis |

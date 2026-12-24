@@ -1,0 +1,20 @@
+geht alles
+Welche Funktion ist kaputt?
+Wer hat sich heute angemeldet?
+Wer hat welche Rechte?
+Welche Daten sind doppelt?
+Wann war die letzte Sicherung?
+Wie viele Nutzer haben wir?
+Wer ist gerade online?
+Was wurde heute geändert?
+Wer hat den Plan geändert?
+Welche Benutzer haben kein Konto?
+Welche Schalter sind an?
+Gibt es Fehler im System?
+Wer ist gesperrt?
+Welche Version haben wir?
+Wer hat das Passwort vergessen?
+Wie viele Mails sind nicht rausgegangen?
+Qui a changé les droits ?
+Wer darf den Lohn sehen?
+Welches Gerät hat eine alte Version?
