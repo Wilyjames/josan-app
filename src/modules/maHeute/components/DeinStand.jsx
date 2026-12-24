@@ -146,18 +146,18 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const unterkunft = uh === undefined ? undefined : uh ? { name: (uh.unterkunft && uh.unterkunft.name) || "", bis: uh.belegung && uh.belegung.bis } : null;
   // Le matériel : la Mappe du jour s'il s'agit de la Schicht d'aujourd'hui (attendu à recevoir), sinon la carte du Plan.
   const ms = e && q && q.mappe ? mappeSchichtVon(q.mappe, e) : null;
-  const material = !schicht ? [] : ms && ms.material && Array.isArray(ms.material.erwartet) ? ms.material.erwartet.map((m) => ({ name: m.name, menge: m.menge })) : schicht.material;
+  const material = !schicht ? [] : ms && ms.material && Array.isArray(ms.material.erwartet) ? ms.material.erwartet.map((m) => ({ name: m.name, menge: m.menge })) : (q && !q.mappe) || ms ? (Array.isArray(schicht.material) && schicht.material.length ? schicht.material : undefined) : schicht.material;   // 24.12 : la Mappe pas encore là, ou sa demande pas lue (`erwartet` null) : « noch nicht bekannt », jamais « Nichts eingetragen »
   const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean), sperrt: !!dd.stueck && dd.stueck.quelle === "maDokument" })) : undefined;   // `sperrt` : la porte du plan ferme (vorschauAblauf) ; un Schein libre ne ferme rien
+    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean), sperrt: dd.stueck && dd.stueck.quelle === "maDokument" ? true : nw.dokumenteGelesen === false ? undefined : false })) : undefined;   // `sperrt` : la porte du plan ferme (vorschauAblauf) ; un Schein libre ne ferme rien
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
   const unterschreiben = zurUnterschrift && zurUnterschrift.gemessen ? (zurUnterschrift.liste || []).filter((x) => x && x.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
   const aush = Array.isArray(aushaenge) ? aushaenge.length : undefined;
-  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute, jetzt: zeit };
+  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush, ...(ablauf === undefined || nw.dokumenteGelesen === false || unterschreiben === undefined || aush === undefined ? { nichtZuSehen: true } : {}) }, heute, jetzt: zeit };   // 24.12 : « Alles erledigt » seulement après une vraie lecture
 }
 
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };

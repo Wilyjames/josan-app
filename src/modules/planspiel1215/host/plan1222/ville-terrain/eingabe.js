@@ -65,7 +65,7 @@ export function letzteSchicht({ eins, person, q, k, jetzt }) {
 export function ablaufVon({ person, q, k, jetzt }) {
   const p = q.papiere; if (!p || !Array.isArray(q.weeks)) return undefined;
   const v = k.vorschauFuerPerson({ ...p, weeks: q.weeks, sd: q.sd || null, person, jetzt, horizontTage: 30 }); if (!v) return undefined;
-  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: d.stueck.quelle === "maDokument" }));
+  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: d.stueck.quelle === "maDokument" ? true : ((v.stand && v.stand.fehlendeQuellen) || []).includes("maDokumente") ? undefined : false }));
   return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
 }
 /** Pourquoi quelque chose n'est pas lu : l'écran que ce profil n'a pas. */

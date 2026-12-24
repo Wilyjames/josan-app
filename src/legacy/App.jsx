@@ -198,7 +198,7 @@ import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, 
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx"; import LnDateiVorschau from "../modules/ln/components/LnDrehAnsicht.jsx";   /* HF22 : l'aperçu LN de l'ancien écran porte l'outil « drehen » (clé ln:drehen) */
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { istOkInWoche } from "../lib/start1223/istWoche.js";import { useSpaeter } from "../lib/start1223/spaeter.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";import { useC2Quellen } from "../hooks/useC2Quellen.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
-import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
+import DatumFeld from "../components/DatumFeld.jsx"; import RueckTaste from "../modules/maB3/RueckTaste.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 // 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
@@ -21981,7 +21981,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
     // (chevauchement S25, vue empruntée n°303) l'homme doit pouvoir corriger
     // et renvoyer — un verrou qui ne se rouvre jamais est une seconde panne.
     sendetRef.current=false;setBusy(false);};
-  return(<div className={"modal-bg"+(typ==="urlaub"?" mx-q-ub-bg":"")} onClick={e=>e.target===e.currentTarget&&onClose()}>
+  return(<div className={"modal-bg"+(typ==="urlaub"?" mx-q-ub-bg":"")} onClick={e=>e.target===e.currentTarget&&onClose()}><RueckTaste zu={onClose}/>
     <div className={"modal"+(typ==="urlaub"?" mx-q-ub":"")} role="dialog" aria-modal="true" aria-label={tt(M.label)}>
       <div className={"modal-h"+(typ==="urlaub"?" mx-q-ub-h":"")}>{typ==="urlaub"?<span className="mx-tic mx-q-ub-ic" aria-hidden="true"><LinienIcon name="sonne" size={19}/></span>:<span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>}
         <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZielMitGlocke(typ))}</b><button className={"m-x"+(typ==="urlaub"?" mx-q-ub-x":"")} onClick={onClose} aria-label={tt("Schließen")}>{typ==="urlaub"?<LinienIcon name="kreuz" size={18}/>:tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZielMitGlocke(typ))}

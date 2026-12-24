@@ -33,7 +33,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
-import { registreLesen } from "../../../scripts/v10/lauf4/liens-format.mjs";
+import { registreLesen, abweichung } from "../../../scripts/v10/lauf4/liens-format.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -102,14 +102,9 @@ beforeAll(async () => {
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("① le relevé est déterministe : deux courses, le même résultat", () => {
-    // 23.12.2026 : le relevé entier dépasse la plus longue chaîne de Node (« Invalid string length ») ; chaque liste se compare ligne par ligne.
-    const { erzeugtAm: _z1, ...e } = erste, { erzeugtAm: _z2, ...z } = zweite;
-    expect(Object.keys(z)).toEqual(Object.keys(e));
-    for (const k of Object.keys(e)) {
-      if (!Array.isArray(e[k])) { expect(JSON.stringify(z[k]), k).toBe(JSON.stringify(e[k])); continue; }
-      expect(z[k].length, k).toBe(e[k].length);
-      expect(e[k].findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(z[k][i])), `${k} : première ligne différente`).toBe(-1);
-    }
+    const ohneZeit = (x) => ({ ...x, erzeugtAm: null });
+    // 24.12 : morceau par morceau, la chaîne entière dépasse la plus longue chaîne de Node ; rien n'est sauté
+    expect(abweichung(ohneZeit(zweite), ohneZeit(erste))).toBe(null);
     expect(erste.liens.length).toBeGreaterThan(0);
   });
 

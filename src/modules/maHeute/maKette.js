@@ -11,7 +11,7 @@
 
 import { isoDay } from "../../lib/dates.js";
 
-export const NICHT_BEKANNT = "noch nicht bekannt";
+export const NICHT_BEKANNT = "noch nicht bekannt", DOKUMENTE_NICHT_ZU_SEHEN = "Deine Dokumente sind gerade nicht zu sehen.";   // COORD4 24.12 : lecture refusée ou pas arrivée, et rien trouvé
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
 /** « 2026-12-14 » → « Mo 14.12. » (jour de Berlin tel qu'écrit, sans heure : midi local). */
@@ -41,7 +41,7 @@ export function schichtBegonnen(schicht, jetzt) {
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
- * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt }] }
+ * @param dokumente     { nichtZuSehen?: true (une de ses lectures manque), unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
  * @param jetzt         Date : dès que cette Schicht a commencé, l'aller est fait ; on ne dit plus « sonst fällt … weg » (M6, 23.12). Absent : comme avant
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
@@ -129,7 +129,7 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
     const tage = (a.schichtTage || []).map((x) => (x instanceof Date ? isoDay(x) : x)).filter((t) => t && !(begonnen && String(t).slice(0, 10) === schicht.datum)).sort();   // MA-1 23.12 : le dossier donne des Date — « am weg » avait perdu son jour ; MA-2 : la Schicht en cours ne « fällt » plus
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
-    const folge = !tage.length ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
+    const folge = !tage.length ? "" : a.sperrt === undefined ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
     teile.push(`${a.name} ${vorbei ? `ist am ${datumVoll(a.bis)} abgelaufen` : `läuft am ${datumVoll(a.bis)} ab`}${folge}`);
     dStand = a.sperrt === true && (tage.length || vorbei) ? "gefahr" : "warn";   // 23.12. : sans Sperre activée, un rappel
     const rest = teile[0].slice(a.name.length + 1);
@@ -138,8 +138,8 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
   }
   if (d.unterschreiben > 0) { teile.push(`${d.unterschreiben} zum Unterschreiben`); if (dStand === "ok") dStand = "offen"; }
   if (d.aushaenge > 0) { teile.push(plural(d.aushaenge, "Aushang zu lesen", "Aushänge zu lesen")); if (dStand === "ok") dStand = "offen"; }
-  const unbekannt = ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
-  if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: NICHT_BEKANNT, stand: "ungemessen" });
+  const unbekannt = d.nichtZuSehen === true || ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
+  if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: d.nichtZuSehen ? DOKUMENTE_NICHT_ZU_SEHEN : NICHT_BEKANNT, stand: "ungemessen" });
   else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
 
   const bereit = glieder.every((g) => GUT.has(g.stand));

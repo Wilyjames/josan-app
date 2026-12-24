@@ -106,6 +106,8 @@
 .zn-rolle .zn-zeile-text{padding:0}
 .zn-rolle .zn-zeile-text strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:var(--fs-md);line-height:1.28;font-weight:620;letter-spacing:-.008em;overflow-wrap:anywhere;hyphens:auto}
 .zn-rolle .zn-zeile-text small{margin-top:.125rem;line-height:1.35}
+/* am Telefon höchstens 56 px, auch wenn der Titel zwei Zeilen braucht (Chef, 23.12., 19:40): nichts abgeschnitten, nur dichter */
+@media(max-width:47.99rem){.zn-rolle .zn-zeile{padding-block:.0625rem}.zn-rolle .zn-zeile-text strong{line-height:1.15}.zn-rolle .zn-zeile-text small{margin-top:0;line-height:1.2}}
 .zn-rolle .zn-zeile>.zn-knopf{min-width:5.75rem;border-color:var(--zn-linie);border-radius:.625rem;background:var(--zn-flaeche);color:var(--zn-taste-tinte);font-weight:600}
 .zn-rolle .zn-zeile>.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf);background:var(--zn-knopf);color:var(--zn-knopf-tinte)}
 .zn-rolle .zn-zwischen{position:sticky;top:0;z-index:1;margin:0;padding:.625rem 1rem .3125rem;background:var(--zn-flaeche);font-size:var(--fs-sm);line-height:1.3;font-weight:620;color:var(--zn-gold)}

@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { materialRepository } from "../repository.js"; import { verlustWort } from "../verlustWort.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { normName, meinMaterial } from "../logic.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C8, clé fuhrpark:audit_fix_1208)
-import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import RueckTaste from "../../maB3/RueckTaste.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // jamais « tt.mm.jjjj » nu (agenten-datumfeld ③)
 import { verlustMaAn, verlustMaBaustellen, verlustMaFehler, verlustMaStand, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
 
@@ -73,7 +73,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
   const standWort = (m) => { const e = verlustMaStand(m, entscheide); return e ? tt(VERLUST_MA_TEXTE[e.entscheid] || e.entscheid) + (e.grund ? " — " + e.grund : "") : tt(VERLUST_MA_TEXTE.offen); };
 
   return (
-    <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
+    <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}><RueckTaste zu={onClose} />
       <div className="modal mat-aktion-sheet ma-mat-sheet" data-anker="ma-material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">

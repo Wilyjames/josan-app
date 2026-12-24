@@ -26,7 +26,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
-import { infoProjekteAn } from "../lage1223.js"; import { ABRUF_DOK_QK, dokumenteLesen } from "../abrufDokumente.js";
+import { ABRUF_DOK_QK, dokumenteLesen } from "../abrufDokumente.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10), comme ProjekteBereich
 import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
@@ -144,7 +144,6 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
                   })}
                 </ul>
                 <div className="abv-fuss">
-                  {!v.zeilen.length && infoProjekteAn() && <p className="abv-hinweis" role="status" data-testid={`lv-abruf-leer-${v.ln}`}>{tt("Dieser Nachweis nennt keine Stunden. Bitte die Mengen unten über „Leistungsnachweis erfassen“ eintragen, mit derselben Nummer.")}</p>}
                   {n.offen > 0 && <p className="abv-hinweis" role="status" data-testid={`lv-abruf-offen-${v.ln}`}>{offenText(n.offen)}</p>}
                   <button type="button" className="btn-ghost" data-testid={`lv-abruf-uebernehmen-${v.ln}`}
                     disabled={!!laeuft || !abruf} title={!abruf ? tt("Keine Zeile mit Position") : ""}
