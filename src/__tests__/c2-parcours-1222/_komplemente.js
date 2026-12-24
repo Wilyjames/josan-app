@@ -364,6 +364,10 @@ export const Z4_HEUTE_APP = Object.freeze([
 ]);
 /** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
 const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
+// Z5 : à retirer AVANT A1_APP, dont la paire porte la ligne d'import entière d'ErsatzSuchenLinks.
+const ERSATZ_OBEN_ERST = Object.freeze([
+  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
+]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
@@ -415,10 +419,11 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
   Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
-  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
+  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { offeneWocheMelden } from \"../lib/offeneWoche1224.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
   // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
   Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
   Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
+  Object.freeze(["offeneWocheMelden(week,data&&data.weeks,weekIndexForDate(data,today0()));", ""]),   // feuilleter le plan ne ferme plus de faits au serveur
 ]);
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
@@ -702,7 +707,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox, { Rolle } from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -82,9 +82,9 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
               </ZpZahlen>
             ) : null}
             {aufgaben.length ? (
-              <Rolle anzahl={zeilen.length} label={tt("Offene Entscheidungen")}><ZpListe label={tt("Offene Entscheidungen")}>
+              <ZpListe label={tt("Offene Entscheidungen")}>
                 {zeilen.map((a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; })}
-              </ZpListe></Rolle>
+              </ZpListe>
             ) : <ZpLeer titel={tt("Für diese Rolle steht nichts offen.")} text={tt("Die Warteschlange wurde gelesen.")} anker="kompass-leer" />}
             <ZpRuhig anzahl={vertagt.length} wort={vertagt.length === 1 ? "vertagte Entscheidung" : "vertagte Entscheidungen"} anker="kompass-vertagt-box">
               <ZpListe>{vertagt.map((a) => <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onAblehnen={onAblehnen} />)}</ZpListe>

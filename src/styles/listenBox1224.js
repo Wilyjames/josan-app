@@ -13,10 +13,18 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
+.shell .content .sec-falte>summary.sec-h{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-2);cursor:pointer;list-style:none;min-height:var(--tap,44px);padding-block:var(--sp-2)}
+.sec-falte>summary::-webkit-details-marker{display:none}
+.shell .content .sec-falte:not([open])>summary.sec-h{border-bottom:0}
+.shell .content .sec-falte>summary.sec-h>.sec-t{flex:1 1 0;min-width:0;font-size:var(--fs-md);letter-spacing:0}
+.shell .content .sec-falte>summary.sec-h>.sec-act{flex:none;width:auto;margin:0}
+.shell .content .sec-falte>summary.sec-h::after{content:"";display:block;position:static;flex:none;width:.45rem;height:.45rem;margin:0 .25rem .2rem .25rem;color:var(--tx-muted);border:solid;border-width:0 2px 2px 0;background:none;transform:rotate(45deg)}
+.shell .content .sec-falte[open]>summary.sec-h::after{transform:rotate(225deg);margin-bottom:-.2rem}
+@media (max-width:400px){.shell .content .sec-falte>summary.sec-h>.sec-t{font-size:var(--fs-sm)}}
 .wis-falte>summary{display:flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
 .wis-falte>summary>.wis-h3{margin:0}
 .wis-falte>summary::before{content:"▸";margin-right:var(--sp-2);color:var(--tx-muted)}

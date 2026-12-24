@@ -39,7 +39,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
 import { zielMitAnker } from "../sichten.js";
-import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox, { Rolle } from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 /** La pastille d'une sévérité — le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. Les trois
@@ -245,7 +245,7 @@ export default function EntscheidungsSicht({
           </div>
         )
         : (
-          <Rolle anzahl={zeilen.length} label={tt("Offene Entscheidungen")}><div className={listenKlasse} data-anker={ankerBasis ? `${ankerBasis}-liste` : undefined}>
+          <div className={listenKlasse} data-anker={ankerBasis ? `${ankerBasis}-liste` : undefined}>
             {zeilen.map((e) => (e.gruppe
               ? <GruppenZeile key={e.id} z={e} profil={profil} istErreichbar={istErreichbar} onOeffnen={onOeffnen} kompakt={kompakt} ankerBasis={ankerBasis} />
               : <EntscheidungsZeile
@@ -258,7 +258,7 @@ export default function EntscheidungsSicht({
                 ankerBasis={ankerBasis}
               />
             ))}
-          </div></Rolle>
+          </div>
         )}
 
       {stummListe.length
