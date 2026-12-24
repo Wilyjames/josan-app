@@ -5,6 +5,6 @@ export function leererSatz(suche) {
   const kasten = suche && suche.closest ? suche.closest(".sec") : null;
   const felder = kasten ? kasten.querySelectorAll('[data-lohnfeld$=":std"]') : [], feld = felder.length === 1 ? felder[0] : null;
   if (!feld || feld.disabled || feld.readOnly || (feld.value && !feld.dataset.satzZiel)) return suche;
-  if (!feld.dataset.satzZiel) { feld.dataset.satzZiel = "1"; feld.focus({ preventScroll: true }); }
+  if (!feld.dataset.satzZiel) { feld.dataset.satzZiel = "1"; feld.focus({ preventScroll: true }); if (feld.scrollIntoView) feld.scrollIntoView({ behavior: "instant", block: "center", inline: "center" }); }
   return feld;
 }
