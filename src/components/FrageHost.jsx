@@ -69,7 +69,7 @@ export default function FrageHost() {
       eingabe={aktuelle.eingabe || null}
       geheimnis={aktuelle.geheimnis || null} ic={aktuelle.ic || null}
       onOk={(freitext) => antworten(true, freitext)}
-      onAbbrechen={() => antworten(false)}
+      onAbbrechen={() => antworten(false)} zurueckSchliesst
     />
   );
 }
