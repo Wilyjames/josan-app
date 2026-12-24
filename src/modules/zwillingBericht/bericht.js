@@ -41,13 +41,13 @@ export function berichtVon(q = {}, { jetzt, name = (t) => t } = {}) {
     allein: von((s) => s.art === "getan" && !s.nachJa), nachJa: von((s) => s.art === "getan" && s.nachJa),
     angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map((s) => zeile(s, name, tag)),
     zurueck: von((s) => s.art === "korrigiert"), fehler: von((s) => s.art === "fehler" || s.art === "steckt"),
-    lohn: r.lohn > 0, gekuerzt: r.gekuerzt, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
+    lohn: r.lohn > 0, gekuerzt: r.gekuerzt, netzRecht: q.netzRecht === true, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
 }
 
 /** La phrase de la Lage. Rien lu : null (la ligne ne se montre pas). */
 export function berichtSatz(b) {
   if (!b || !b.gelesen) return null;
-  const a = b.allein.length, t = [a ? `Der Zwilling hat heute ${n(a, "Schritt", "Schritte")} allein erledigt.` : "Der Zwilling hat heute noch nichts allein erledigt."];
+  const a = b.allein.length, t = [a ? `Wily hat heute ${n(a, "Schritt", "Schritte")} allein erledigt.` : "Wily hat heute noch nichts allein erledigt."];
   if (b.nachJa.length) t.push(`${n(b.nachJa.length, "weiterer", "weitere")} nach einem Ja.`);
   if (b.angekuendigt.length) t.push(`${b.angekuendigt.length === 1 ? "1 ist angekündigt" : `${b.angekuendigt.length} sind angekündigt`}, Einspruch ist noch möglich.`);
   if (b.zurueck.length) t.push(`${b.zurueck.length === 1 ? "1 wurde" : `${b.zurueck.length} wurden`} zurückgenommen.`);
@@ -68,7 +68,10 @@ export function berichtSicht(b) {
   if (!satz) return null;
   const gruppen = GRUPPEN.map(([k, titel]) => ({ k, titel, zeilen: gleicheZusammen(b[k]) })).filter((g) => g.zeilen.length);
   const fuss = [];
-  if (b.nichtGelesen.length) fuss.push(`Nicht gelesen: ${b.nichtGelesen.join(", ")}.`);
+  // MA-TELEFON, 24.12. : « Verlauf des Netzes (liest nur die Leitung) » ne se comprenait pas → ce qui manque, et qui peut le lire
+  const nurLeitung = b.nichtGelesen.filter((x) => /^Verlauf des Netzes/.test(x)), rest = b.nichtGelesen.filter((x) => !nurLeitung.includes(x));
+  if (nurLeitung.length) fuss.push(`Die Schritte in den Abläufen fehlen hier: ${b.netzRecht ? "Sie waren gerade nicht lesbar." : "Dafür braucht man den Vollzugriff."}`);
+  if (rest.length) fuss.push(`Nicht gelesen: ${rest.join(", ")}.`);
   if (b.gekuerzt) fuss.push("Die ältesten Aufträge sind nicht gelesen.");
   if (b.lohn) fuss.push("Schritte der Lohnabrechnung sind hier nicht aufgeführt.");
   return { satz, tag: b.tag, gruppen, fuss: fuss.join(" "), zahl: { allein: b.allein.length, nachJa: b.nachJa.length, angekuendigt: b.angekuendigt.length, zurueck: b.zurueck.length, fehler: b.fehler.length } };

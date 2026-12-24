@@ -262,6 +262,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
   "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
   "01cfdea65bd62eb974380945b39149f3bc5d3d5f",   // Material : ein gelöschter Artikel und ein zurückgesetztes Journal liegen im Papierkorb und
+  "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : une Absage passée n'est plus une alarme, même écrite « 18.11.26 » ; « Baustellen
+  "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily, die 60 häufigen Sätze : zwei neue Aufträge im Plan (herausnehmen, versetzen) und zwa
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).

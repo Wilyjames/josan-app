@@ -1,0 +1,14 @@
+/* « FRAG WILY » · CE QUE LE CHAT DU TÉLÉPHONE ET LE TIROIR DU BUREAU ONT EN COMMUN (lot 5) : le filet d'or, le corps de la conversation, ce qui ne se lit qu'à voix haute, le contour
+   du focus. « :is(#wily-faden,.wpl-lade) » pèse un identifiant, dans les deux lieux. #wily-faden : Team › « Frag Wily », ses jetons dans grund.css. .wpl-lade : le tiroir du rond « W »
+   (wilyPlattform1224), ses jetons chez lui. La même portée dans zeichen, feld, antwort, ja et hoert ; grund et start restent au téléphone. */
+/* le filet d'or d'une carte : un seul dessin, partout */
+:is(#wily-faden,.wpl-lade) :is(.ja-antwort,.ja-eingabe,section.jab)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--wtm-rand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+:is(#wily-faden,.wpl-lade) :is(button,input,a):focus-visible{outline:.125rem solid #d9b867;outline-offset:.125rem}
+
+/* la section d'AssistentFrage : le corps du chat */
+:is(#wily-faden,.wpl-lade)>.ja{position:static;display:flex;flex-direction:column;flex:1 1 0;min-height:0;gap:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+:is(#wily-faden,.wpl-lade)[data-wtm="start"]>.ja{flex:none}
+:is(#wily-faden,.wpl-lade) .ja-fuss{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ce que le champ montre sur « Heute » autour de lui : son étiquette et sa note restent pour les lecteurs d'écran ; le vers du jour et ses quatre exemples restent sur « Heute » */
+:is(#wily-faden,.wpl-lade)>.ja>.lbl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(#wily-faden,.wpl-lade)>.ja>:is(.ja-beispiele,[data-anker="assistent.vers"]){display:none}

@@ -14,7 +14,7 @@ import WilyKopf from "./WilyKopf.jsx";
 import WilyStart, { WER_ICH_BIN } from "./WilyStart.jsx";
 import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
 import { tuerenImTeam, erstDerFinger } from "./tueren.js";
-import "./stil/grund.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
+import "./stil/grund.css"; import "./stil/gemeinsam.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
 
 const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
 const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
