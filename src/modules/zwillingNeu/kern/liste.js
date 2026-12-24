@@ -30,7 +30,7 @@
 //  Un eintrag : { id, art, was, wo, wann, warumDu, folge, bis, dringend, ziel, quelle } + { geste, regel, anzahl, rang, ids, person, tag, warum, fall }.
 //    id = celui du cas dans le Planspiel quand il y est, sinon celui du fait de la Lage ; ids = tous les numéros que cette ligne couvre.
 // ============================================================
-import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
+import { entscheidungRang, kritischZuerst, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
@@ -199,7 +199,7 @@ function ausVorgang(v, profil, heute, jetzt) {
   };
 }
 
-const nachRang = (a, b) => b.rang - a.rang || s(a.tag || "9").localeCompare(s(b.tag || "9")) || a.id.localeCompare(b.id);
+const nachRang = (a, b) => kritischZuerst(a, b) || b.rang - a.rang || s(a.tag || "9").localeCompare(s(b.tag || "9")) || a.id.localeCompare(b.id);
 /** Une chose lointaine et sans gravité vient plus tard ; elle reste comptée. */
 const spaeter = (e, heute) => e.schwere !== "rot" && !e.dringend && !!e.tag && e.tag > tagePlus(heute, DANACH_TAGE);
 
