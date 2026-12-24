@@ -211,6 +211,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
     person: { name: e.name, maId: null },
     ort: { weekTag, bi: e.block, d: e.tag, pi: e.pi },
   });
+  if (!sid && e.zelleSid) { zb.zelleSid = e.zelleSid; zb.wocheSids = e.wocheSids; }   // lib/zelleSid1224.js, clé AUS : jamais posé
 
   // ① LE PLAN — copie de lecture, jamais réécrite (règle ① de logic.js).
   zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
@@ -463,6 +464,10 @@ export function antragFuerTag(antraege, name, tag) {
  *  exportée pour la paie (istGilt.js, clé lohn:gilt_case_nach_plan_1119 : la case par le PLAN, pas par l'ort stocké). */
 export function zusatzFuerZeitbefund(zb, Z) {
   if (!(zb && zb.id && Z && typeof Z === "object")) return null;
+  if (zb.zelleSid) {   // zeitbefund:abrechnung_folgt_schicht_1224 : le décompte suit SA Schicht, pas la place du Kasten
+    const z = Z[zeitbefundId({ sid: zb.zelleSid, person: zb.person })];
+    if (z && String(z.tag || "") === zb.tag) return z;
+  }
   const genau = Z[zb.id];
   if (genau && !genau.ort && zb.ort && trotzAbwesenheitAn() && ohneSidAn()) return zusatzOhneSid(zb, Z) || genau;   // l'entrée d'une absence du jour ne cache plus le décompte de l'Einsatz
   return genau || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null);
@@ -619,7 +624,8 @@ export function zusatzOhneSid(zb, Z) {
   if (!zb || !zb.id || !/^t:/.test(zb.id) || !Z || typeof Z !== "object") return null;
   const p = namensSchluessel((zb.person && zb.person.name) || ""); const o = zb.ort || {};
   if (!p || !zb.tag) return null;
-  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag
+  const fremd = (z) => !!(zb.wocheSids && z.sid && z.sid !== zb.zelleSid && zb.wocheSids.has(z.sid));   // l'entrée d'une AUTRE Schicht encore au plan
+  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag && !fremd(z)
     && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
     && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
   return treffer.length === 1 ? treffer[0] : null;
