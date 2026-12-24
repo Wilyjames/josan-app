@@ -15,11 +15,11 @@ export const ART = Object.freeze({ PLANEN: "planen", FUELLEN: "fuellen", ERSATZ:
 export const FRAGE = Object.freeze({
   PERSON: "Welche Person meinst du? Schreib bitte den ganzen Namen.", BAUSTELLE: "Welche Baustelle dieser Woche meinst du?", TAG: "An welchem Tag?", ZWEI_TAGE: "Von welchem Tag auf welchen Tag?",
   ZWEI_PERSONEN: "Welche zwei Personen? Schreib bitte beide Namen.", ANDERE_WOCHE: "Zeig bitte zuerst diese Woche an, dann wiederhole den Satz.", NUR_FOLGEWOCHE: "Kopiert wird immer die angezeigte Woche auf die nächste.",
-  STRATEGIE: "Welche Reihenfolge? Zum Beispiel: Ausgewogen, günstigste, wenigste Änderungen.",
+  STRATEGIE: "Welche Reihenfolge? Zum Beispiel: Ausgewogen, günstigste, kurze Wege, wenigste Änderungen.",
 });
 /** Des exemples, montrés quand rien n'est compris (et par « ? » à côté du champ). */
 export const BEISPIELE = Object.freeze(["Plane Hanau Montag bis Freitag, 22 bis 6, eine SA und zwei SI", "Fülle die offenen Posten am Freitag", "Such einen Ersatz für Adel am Freitag", "Tausche Adel und Stefan am Freitag",
-  "Dupliziere Hanau Dienstag auf Mittwoch", "Kopiere die Woche auf die nächste", "Wie weit ist Adel von Hanau?", "Wer wohnt am nächsten an Hanau?", "Welche Strecken sind nicht berechnet?", "Warum Adel und nicht Stefan?", "Was wäre, wenn Adel ausfällt?", "Zurück auf Ausgewogen",
+  "Dupliziere Hanau Dienstag auf Mittwoch", "Kopiere die Woche auf die nächste", "Wie weit ist Adel von Hanau?", "Wer wohnt am nächsten an Hanau?", "Welche Strecken sind nicht berechnet?", "Warum Adel und nicht Stefan?", "Was wäre, wenn Adel ausfällt?", "Bevorzuge kurze Wege", "Zurück auf Ausgewogen",
   "Vergleiche günstigste mit wenigste Änderungen", "Speichere die Variante", "Zeig die gemerkten Varianten", "Fordere die Ist-Zeiten an", "Was fehlt, damit die Woche bewertbar ist?", "Merke dir für Hanau: Treffpunkt vorher klären", "Welche Lehren gelten für Hanau?"]);
 
 const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
@@ -55,7 +55,7 @@ const kwIm = (n) => { const m = /\b(?:kw|woche|kalenderwoche)\s*(\d{1,2})\b/.exe
 export const kwVon = (week) => { const mo = week && week.monday ? isoWeek(dayDate(week.monday, 0)) : null; if (Number.isFinite(mo)) return mo; const m = /(\d{1,2})/.exec(String((week && week.tag) || "")); return m ? Number(m[1]) : null; };
 
 const STRATEGIE_WORT = [[/ausgewogen|standard/, STRATEGIE.AUSGEWOGEN], [/gunstig|guenstig|billig/, STRATEGIE.GUENSTIG], [/wenig\w*\s+(?:wie\s+moglich\s+)?ander|wenigste|stabil/, STRATEGIE.WENIGSTE_AENDERUNGEN],
-  [/gemeldet|freiwillig/, STRATEGIE.FREIWILLIGE], [/erfahren|erfahrung/, STRATEGIE.ERFAHRUNG], [/gleichmassig|gerecht|verteil/, STRATEGIE.LAST_TEILEN]];
+  [/gemeldet|freiwillig/, STRATEGIE.FREIWILLIGE], [/erfahren|erfahrung/, STRATEGIE.ERFAHRUNG], [/gleichmassig|gerecht|verteil/, STRATEGIE.LAST_TEILEN], [/\bkurz\w*\s+(?:anfahrt|weg)|\bnah(?:e|en|er)?\b|\bnahesten\b/, STRATEGIE.KURZE_WEGE]];
 
 /** Le texte d'une leçon : ce qui est entre guillemets, sinon ce qui suit le premier « : ». Rien d'autre n'est deviné. */
 export function lehrText(text) {
