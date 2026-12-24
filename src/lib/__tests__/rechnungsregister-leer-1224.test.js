@@ -6,7 +6,7 @@ import { rechnungFehltQuelle } from "../c2Quellen.js";
 import { rechnungFehltFuerTodo } from "../../modules/ln/rechnungFehltStand.js";
 import { autoTodos } from "../../modules/todo/logic.js";
 import { entscheidungen } from "../entscheidungen.js";
-import { zielVon } from "../../modules/zwillingNeu/kern/liste.js";
+import { wasLiegtBei, zielVon } from "../../modules/zwillingNeu/kern/liste.js";
 import { rechnung } from "../../modules/planspielFassung/direkt/faelle/nachlauf.js";
 import { wortZu } from "../../modules/zwillingNeu/kern/worte.js";
 
@@ -35,7 +35,9 @@ describe("Rechnungsregister ist leer", () => {
     const f = { id: "rechnung_fehlt:register-leer", regel: "rechnung_fehlt", ziel: "plan" };
     for (const id of [f.id, `kompass:${f.id}`]) expect(wortZu({ ...f, id }).was).toBe("Rechnungsregister ist leer");
     expect(zielVon(f, "lnb", HEUTE)).toMatchObject({ view: "ln", unteransicht: "rechnung" });
-    F._readFromFuerBank({ "ln:offenbach_signal_1208": "an" }); expect(zielVon(f, "lnb", HEUTE).anker).toBe("lohn-rechnungsausgang"); expect(zielVon(f, "einsatzleiter", HEUTE).anker).not.toBe("lohn-rechnungsausgang");
+    F._readFromFuerBank({ "ln:offenbach_signal_1208": "an" }); expect(zielVon(f, "lnb", HEUTE).anker).toBe("lohn-rechnungsausgang"); expect(zielVon(f, "einsatzleiter", HEUTE).view).toBe("plan");   // pas de menu LN
+    const karte = (profil) => wasLiegtBei({ profil, jetzt: `${HEUTE}T09:00:00Z`, teile: { FILES: { [profil]: { faelle: [{ ...f, text: "Rechnungsregister ist leer", schwere: "orange", anzahl: 1 }] } } } }).vorn[0].geste;
+    expect([karte("lnb"), karte("einsatzleiter")]).toEqual(["Rechnungsliste importieren", "Wochenplan öffnen"]); F._readFromFuerBank({}); expect(karte("lnb")).toBe("Rechnungen öffnen");
     expect(wortZu({ id: "rechnung_fehlt:14.12-20.12.26|0", regel: "rechnung_fehlt" }).was).toBe("Die Rechnung für diese Woche fehlt");
   });
   it("les Aufgaben : une proposition ; Josan garde chaque Baustelle", () => {

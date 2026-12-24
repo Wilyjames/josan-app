@@ -67,8 +67,9 @@ const ortVon = (regel, view) => (ORT[regel] && ORT[regel][view]) || null;
 /** Ces écrans s'ouvrent sur une semaine ; une demande de Kraftstoff sans date : la semaine en cours, pas celle qu'on a regardée avant. */
 const WOCHE = new Set(["plan", "fuel"]);
 const wochenPfad = (view, tag, heute, rest = "") => { const t = WOCHE.has(view) ? tag || (view === "fuel" ? heute : null) : null; if (!t) return `/${view}`; const d = new Date(`${t}T12:00:00`); return `/${view}/kw${isoWeek(d)}-${isoJahr(d)}${rest}`; };
+const IMPORT = "lohn-rechnungsausgang";   // le bloc de l'import, dans LN-Management › Rechnungen
 /** Le bouton, quand le profil n'arrive pas à la chose elle-même mais à sa Baustelle. */
-const gesteFuer = (regel, ziel, geste) => (regel === "rechnung_ueberfaellig" && ziel.view === "rentab" ? "Baustelle ansehen" : geste);
+const gesteFuer = (regel, ziel, geste) => (regel === "rechnung_ueberfaellig" && ziel.view === "rentab" ? "Baustelle ansehen" : ziel.anker === IMPORT ? "Rechnungsliste importieren" : geste === "Rechnungen öffnen" && ziel.view !== "ln" ? "Wochenplan öffnen" : geste);
 /** La clé de l'objet sur l'écran ouvert (kern/zeigen.js). Une absence est protégée : le fait n'en dit que le nombre, l'écran montre alors sa première demande sans réponse qui touche une Schicht. */
 const ANTRAG_IM_PLAN = "einsatzleiter-antr-krank-decider";
 const ANFRAGE_WARTET = "kraftstoff.anfrage.wartet";   // une Tankanfrage : le fait n'en dit aussi que le nombre
@@ -80,7 +81,7 @@ export function suchVon(regel, id) {
 }
 /** L'endroit exact dans l'app : { view, anker, reiter, pfad }. Une Schicht nommée ouvre son Kasten dans le Wochenplan. */
 export function zielVon(f, profil, heute = null) {
-  if (istRegisterLeer(f)) return { view: "ln", anker: darfImportieren(profil) && lnOffenbachImportAn() ? "lohn-rechnungsausgang" : null, reiter: "rechnung", unteransicht: "rechnung", pfad: "/ln" };
+  if (istRegisterLeer(f) && (!istProfil(profil) || ansichtenVon(profil).includes("ln"))) return { view: "ln", anker: darfImportieren(profil) && lnOffenbachImportAn() ? IMPORT : null, reiter: "rechnung", unteransicht: "rechnung", pfad: "/ln" };
   const auf = GENAUER[f.regel] && istProfil(profil) ? ansichtenVon(profil) : [], view = (GENAUER[f.regel] || []).find((v) => auf.includes(v)) || zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), rg = /^rechnung_fehlt:[\d.]+-[\d.]+\|(\d+)$/.exec(s(f.id)), kasten = m ? m[4] : rg ? rg[1] : null;   // « Rechnung fehlt » porte sa semaine et son Kasten dans son numéro
   const pfad = wochenPfad(view, isoTag(f.tag), heute, kasten && view === "plan" ? `/kasten-${kasten}` : "");   // sans Kasten connu : au moins la bonne semaine
