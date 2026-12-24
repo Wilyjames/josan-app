@@ -50,32 +50,38 @@ function lage(x) {
 }
 const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung: LOHNZ, konstat: AUTO };
 const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
+/** Der Prüfpunkt « Stundensatz » des Bildschirms, für wen die Beträge gelesen werden dürfen (Quelle lohnGeld ; sonst null). Nur derselbe Monat zählt. Ungelesen : die Antwort sagt es. */
+const satzPunkt = (x, L) => { const g = x.q.lohnGeld; return g && g.mk === L.mk && g.jetzt ? g.jetzt.zeilen.reduce((n, z) => n + z.ohneSatz, 0) : null; };
+const satzText = (n) => `${zahlWort(n, "Schicht hat", "Schichten haben")} keinen Stundensatz`;
+const grenzeGeld = (n) => (n == null ? `Ob Stundensätze fehlen, ist hier nicht geprüft. ${OHNE_GELD}` : OHNE_GELD);
 const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob der Monat fertig ist, kann ich so nicht sagen.`, [], { ziel: MONAT });
 /** Les Zeitbefunde des Schichten d'une période, comme l'écran : une journée passée, avec du monde sur place. */
 const befunde = (x, z, beendet = (zb) => zb.tag < x.heute) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
   .filter((zb) => zb.plan && inZeit(zb.tag, z) && beendet(zb) && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
 const name = (zb) => txt(zb.person && zb.person.name);
+/** Pendant le mois, la chaîne compte « bis gestern » ; Josan compte le mois entier, et le dit. */
+const punktWort = (p, L) => (p.id === "bestaetigt" && L.laeuft ? `${punktText(p).replace("nicht bestätigt", "im ganzen Monat nicht bestätigt")}` : punktText(p));
 const PRUEF = ["lohnPruefung", "antraege"];
 
 export const LOHN = {
   "lohn-f1": {
-    titel: "Lohn-Monat prüfen", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF],
+    titel: "Lohn-Monat prüfen", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
     leser(x) {
       const L = lage(x); if (!L.im.length) return leer(L);
-      const auf = L.punkte.filter((p) => p.offen), gut = L.punkte.filter((p) => !p.offen), leute = einmal(L.im.map((e) => e.name)).length;
+      const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], gut = L.punkte.filter((p) => !p.offen), leute = einmal(L.im.map((e) => e.name)).length;
       return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt fällt", "Punkte fallen")} auf` : "Mir fällt nichts auf"} (${zahlWort(L.im.length, "Schicht", "Schichten")}, ${zahlWort(leute, "Person", "Personen")})${L.zu ? ". Der Monat ist schon geschlossen" : L.laeuft ? ". Der Monat läuft noch" : ""}.`,
-        [...auf.map((p) => ({ text: punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...gut.map((p) => ({ text: `In Ordnung: ${txt(p.label)}`, ziel: MONAT }))], { ziel: MONAT, grenze: OHNE_GELD });
+        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...gut.map((p) => ({ text: `In Ordnung: ${txt(p.label)}`, ziel: MONAT }))], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
   "lohn-f2": {
-    titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF],
+    titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
     leser(x) {
       const L = lage(x);
       if (L.zu) return satz(`${L.wort} ist schon geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
       if (!L.im.length) return leer(L);
-      const auf = L.punkte.filter((p) => p.offen), frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
+      const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
       return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : "Der Monat ist noch offen. Kein geprüfter Punkt hält den Abschluss auf."}`,
-        [...auf.map((p) => ({ text: punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: OHNE_GELD });
+        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
   "lohn-f3": {
@@ -142,7 +148,7 @@ export const LOHN = {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
-      if (x.f.person) return satz(`Überstunden einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
+      if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;
       if (!l.length) return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: Im geladenen Plan steht keine Schicht.`, [], { ziel: MONAT });
       for (const e of l) { const a = je.get(e.baustelle) || { min: 0, n: 0, wer: new Set() }, m = Math.max(0, (e.net || 0) - UEZ_REFERENZ_STANDARD * 60); a.min += m; a.n += m ? 1 : 0; a.wer.add(e.name); je.set(e.baustelle, a); }

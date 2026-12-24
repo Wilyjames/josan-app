@@ -59,7 +59,7 @@ describe("Beträge", () => {
   it("die Teile geben zusammen genau den Unterschied", () => { const g = welt().fragen.lohnGeld.wert, a = g.davor.zeilen[0], n = g.jetzt.zeilen[0], K = ["grund", "zuschlagSum", "katBetrag", "mindest", "azkAuszahlung", "ausgleich", "vma", "rundung"]; expect(K.reduce((s, k) => s + n[k] - a[k], 0) - (n.abzuege - a.abzuege)).toBe(n.auszahlung - a.auszahlung); });
   it("laufender Monat, erster Monat, Monat davor nicht gelesen, Name doppelt: nie ein halber Vergleich", () => {
     const F = "Warum hat Max Muster weniger bekommen?";
-    expect(frag(F, mit("lohnGeld", (g) => ({ ...g, mk: "2026-12", vor: "2026-11" }))).antwort.kopf).toBe("Dezember 2026 läuft noch. Der Vergleich mit November 2026 geht erst am Monatsende.");
+    expect(frag(F, mit("lohnGeld", (g) => ({ ...g, mk: "2026-12", vor: "2026-11" }))).antwort.kopf).toBe("Max Muster: Dezember 2026 läuft noch. Der Vergleich mit November 2026 geht erst am Monatsende.");
     expect(frag("Warum hat Beispiel Ben mehr bekommen?").antwort.kopf).toBe("Beispiel Ben hat erst ab November 2026 eine Abrechnung: 1.200,00 €.");
     const e = frag(F, mit("lohnGeld", (g) => ({ ...g, davor: null }))); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toContain("€");
     expect(frag(F, mit("lohnGeld", (g) => ({ ...g, jetzt: { ...g.jetzt, zeilen: [g.jetzt.zeilen[0], g.jetzt.zeilen[0]] } }))).antwort.kopf).toContain("steht mehrmals");
@@ -95,4 +95,12 @@ it("die Quelle gibt keinen Inhalt weiter", () => { const q = String(FRAGEN_QUELL
 
 describe("dieselben Augen wie der Lohn-Monat", () => {
   it("Beträge je Person: genau die Profile, die sie auf dem Bildschirm sehen", () => { for (const p of Object.keys(DROLE_LABEL)) expect(darfLohnGeld(p), p).toBe(!!siehtLohnJePerson(p)); });
+});
+
+describe("was den Abschluss wirklich aufhält", () => {
+  it("fehlende Stundensätze zählen mit, wie im Lohn-Monat und in der Kette", () => {
+    const offen = (geld) => { const w = welt(), P = w.fragen.lohnPruefung, G = w.fragen["lohnGeld|2026-11"] || w.fragen.lohnGeld; return { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === "lohnPruefung" ? { ...P, wert: { ...P.wert, abschluss: {} } } : String(k).startsWith("lohnGeld") ? { ...G, wert: geld ? { ...G.wert, mk: "2026-12" } : null } : t[k]) }) }; };
+    const e = frag("Was blockiert den Abschluss im Dezember?", offen(true)); expect(text(e)).toMatch(/Schicht(en)? ha(t|ben) keinen Stundensatz/); expect(e.antwort.kopf).not.toContain("Kein geprüfter Punkt");
+    const n = frag("Was blockiert den Abschluss im Dezember?", offen(false)); expect(n.antwort.grenze).toContain("Ob Stundensätze fehlen, ist hier nicht geprüft."); expect(text(n)).not.toContain("keinen Stundensatz");
+  });
 });

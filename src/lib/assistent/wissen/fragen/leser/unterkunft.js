@@ -83,13 +83,14 @@ export const UNTERKUNFT = {
       }
       if (!x.f.person) {
         const l = alle.map((u) => ({ u, wer: liste(u.belegungen).filter((b) => maUnterkunftAm([u], txt(b.maId) || txt(b.name), tag) && beruehrt(b.von, b.bis || "9999-12-31", { von: tag, bis: tag })) })).filter((h) => h.wer.length && (!x.f.haus || gleicherName(h.u.name, x.f.haus)));
+        if (x.f.haus) { const wer = l.flatMap((h) => einmal(h.wer.map((b) => b.name))); return satz(wer.length ? `${x.f.haus}: ${zahlWort(wer.length, "Person wohnt", "Personen wohnen")} dort am ${datum(tag)}.` : `${x.f.haus}: Am ${datum(tag)} ist niemand eingetragen.`, wer.map((n) => ({ text: n, ziel: UK })), { ziel: UK, max: 30 }); }
         if (!l.length) return satz(`${tagWort(tag)}: Niemand ist in einem Haus eingetragen.`, [], { ziel: UK });
         return rueckfrage(`Für welche Person? Am ${datum(tag)} wohnen dort:`, l.map((h) => `${h.u.name}: ${einmal(h.wer.map((b) => b.name)).join(", ")}`));
       }
       const m = x.leute.find((p) => gleicherName(p.name, x.f.person)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, x.f.person, tag);
       if (!d) return satz(`${x.f.person} ist am ${datum(tag)} in keiner Unterkunft eingetragen.`, [], { ziel: UK });
-      const b = d.belegung;
-      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, Bett ${txt(b.bett)}` : ""}.`, [{ text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : [])], { ziel: UK });
+      const b = d.belegung, mit = einmal(liste(d.unterkunft.belegungen).filter((o) => beruehrt(o.von, o.bis || "9999-12-31", { von: tag, bis: tag }) && !gleicherName(o.name, x.f.person)).map((o) => o.name));
+      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, ${/^bett/i.test(txt(b.bett)) ? "" : "Bett "}${txt(b.bett)}` : ""}.`, [...(mit.length ? [{ text: `Im selben Haus: ${mit.join(", ")}`, ziel: UK }] : []), { text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : [])], { ziel: UK });
     },
   },
   "unt-f4": {
@@ -140,6 +141,10 @@ export const UNTERKUNFT = {
       const H = haeuser(x).filter((u) => txt(u.status) !== "Beendet" && istOrt(x, u.baustelle) && (!x.f.haus || gleicherName(u.name, x.f.haus))).map((u) => ({ u, h: vertragsHinweis(u, x.q.unterkunft.vertraege, mittag(x.heute)) }));
       if (!H.length) return satz("Es ist keine laufende Unterkunft eingetragen.", [], { ziel: UK });
       if (x.f.haus && H.length === 1) { const { u, h } = H[0]; return satz(!h.ende ? `${txt(u.name)}: Es ist kein Enddatum eingetragen.` : h.tage < 0 ? `${txt(u.name)} ist seit ${datum(h.ende)} abgelaufen.` : `${txt(u.name)} ist bis ${datum(h.ende)} gebucht, ${h.tage === 0 ? "also bis heute" : `noch ${zahlWort(h.tage, "Tag", "Tage")}`}.`, [], { ziel: UK }); }
+      if (x.f.zeit.genannt) {   // « diese Woche », « im Januar » : seulement ce qui finit dans la période dite
+        const z = zeitraum(x.f), l = H.filter((a) => a.h.ende && inZeit(a.h.ende, z)).sort((a, b) => a.h.ende.localeCompare(b.h.ende)), offen = H.filter((a) => !a.h.ende).length;
+        return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Unterkunft endet", "Unterkünfte enden") : "Keine Unterkunft endet"}.`, l.map(({ u, h }) => ({ text: `${txt(u.name)}${txt(u.baustelle) ? ` (${txt(u.baustelle)})` : ""}: am ${datum(h.ende)}`, ziel: UK })), { ziel: UK, ...(offen ? { grenze: `Bei ${zahlWort(offen, "Unterkunft", "Unterkünften")} ist kein Enddatum eingetragen.` } : {}) });
+      }
       const mit = H.filter((a) => a.h.ende).sort((a, b) => a.h.ende.localeCompare(b.h.ende)), vorbei = mit.filter((a) => a.h.art === "abgelaufen"), kommt = mit.filter((a) => a.h.art !== "abgelaufen"), ohne = H.length - mit.length;
       const grenze = ohne ? `Bei ${zahlWort(ohne, "Unterkunft", "Unterkünften")} ist kein Enddatum eingetragen.` : "";
       if (!mit.length) return satz("Bei keiner Unterkunft ist ein Enddatum eingetragen.", [], { ziel: UK });
@@ -168,6 +173,10 @@ export const UNTERKUNFT = {
       const faellig = zahlungen.filter(lebt).map((n) => ({ n, u: je.get(n.unterkunftId), s: zahlungStatus(n, x.heute) })).filter((e) => passt(e.u) && ["Fällig", "Überfällig", "Teilbezahlt", "In Klärung"].includes(e.s)).map((e) => ({ name: txt(e.u.name), monat: txt(e.n.monat), rest: zahlungDifferenz(e.n), wort: e.s === "In Klärung" ? "in Klärung" : e.s === "Teilbezahlt" ? "zum Teil bezahlt" : e.s === "Fällig" ? "heute fällig" : `überfällig seit ${datum(e.n.faelligAm)}` }));
       const ohne = [...je.values()].filter(passt).flatMap((u) => rueckstandOhneFaelligkeit(u, mk, zahlungen, vertraege).zeilen.filter((m) => m.soll > m.ist).map((m) => ({ name: txt(u.name), monat: m.monat, rest: m.soll - m.ist, wort: m.ist > 0 ? "zum Teil bezahlt" : "keine Zahlung eingetragen" })));
       const l = [...faellig, ...ohne].filter((e) => e.rest > 0).sort((a, b) => a.monat.localeCompare(b.monat) || a.name.localeCompare(b.name));
+      if (/nächste/i.test(x.f.text)) {
+        const N = zahlungen.filter(lebt).filter((n) => passt(je.get(n.unterkunftId)) && txt(n.faelligAm).slice(0, 10) >= x.heute && zahlungDifferenz(n) > 0).sort((a, b) => txt(a.faelligAm).localeCompare(txt(b.faelligAm)));
+        return satz(N.length ? `Die nächste Miete ist am ${datum(N[0].faelligAm)} fällig: ${txt(je.get(N[0].unterkunftId).name)}, ${euro(zahlungDifferenz(N[0]))}.` : "Ab heute ist keine Miete mit Datum eingetragen.", [...N.slice(1, 6).map((n) => ({ text: `${datum(n.faelligAm)}: ${txt(je.get(n.unterkunftId).name)}, ${euro(zahlungDifferenz(n))}`, ziel: UK })), ...(l.length ? [{ text: `Schon offen: ${zahlWort(l.length, "Miete", "Mieten")}, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}`, ziel: UK }] : [])], { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
+      }
       if (!l.length) return satz(`${x.f.haus ? `${x.f.haus}: ` : ""}Keine Miete ist offen.`, [], { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
       return satz(`${zahlWort(l.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}.`, l.map((e) => ({ text: `${e.name}, ${monatWort(e.monat) || "ohne Monat"}: ${euro(e.rest)}, ${e.wort}`, ziel: UK })), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
     },

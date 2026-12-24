@@ -1,7 +1,7 @@
 // JOSAN · Fragen des Katalogs : ICH ALS MITARBEITER (ma-f1 … ma-f15). Seulement SES données : par son maId sous la clé ma:sicht_nur_ich_1219, sinon par la règle des écrans d'hier.
 // Les calculs sont ceux de ses écrans (Heute, Stunden, Mein Urlaub, Meine Unterkunft, Meine Fahrgemeinschaft, Zur Unterschrift). Heures : des heures, jamais un montant.
 import { nextShifts, allEinsaetze, weekEinsaetze, bestaetigungsStand } from "../../../../woche.js";
-import { schichtModell } from "../../../../planNachricht.js";
+import { schichtModell, kontaktText } from "../../../../planNachricht.js";
 import { treffpunktTeile } from "../../../../treffpunkt.js";
 import { isoDay, dayDate, berlinTageDiff } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js";
@@ -104,7 +104,55 @@ function naechsteSchicht(x, titel) {
   return n ? satz(`Deine nächste Schicht ist ${sag(n)}.`, [...tp(n), ...l.slice(1, 4).map(zeile)], { ziel: zielTag(n) }) : satz("In den geladenen Wochen steht keine Schicht mehr für dich.", [], { ziel: PLAN });
 }
 
+/** Ce que SA carte du plan montre, ni plus ni moins : l'équipe pour tous, l'adresse et le contact seulement où l'écran les montre (schichtModell). */
+const karte = (x, e) => { try { return schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }); } catch { return null; } };
+
 export const MITARBEITER = {
+  "ma-f17": {
+    titel: "Mein Team", quelle: "Mein Wochenplan", braucht: ["plan"],
+    leser(x) {
+      const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
+      const { z, e, l, geladen } = dieSchicht(x); if (!geladen) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
+      if (!e) return satz(z ? `${wann(x, z.von)} hast du keine Schicht.` : "Du hast keine kommende Schicht im Plan.", [], { ziel: PLAN });
+      const je = (z ? l : [e]).map((s) => ({ s, m: karte(x, s) })); if (je.some((g) => !g.m)) return nichtGelesen(this.titel, "Dein Team konnte gerade nicht gelesen werden.", PLAN);
+      const T = je.map(({ s, m }) => ({ s, team: liste(m.team).filter((p) => txt(p.name) && !gleicherName(p.name, name(x))) })), alle = einmal(T.flatMap((g) => g.team.map((p) => p.name)));
+      return satz(alle.length ? `${wann(x, e.iso)} arbeitest du mit ${alle.join(", ")}.` : `${wann(x, e.iso)} bist du allein eingeplant.`, T.flatMap(({ s, team }) => [{ text: schicht(s), ziel: zielTag(s) }, ...team.filter((p) => txt(p.funktion)).map((p) => ({ text: `${p.name}: ${alsWas(p.funktion)}`, ziel: zielTag(s) }))]), { ziel: zielTag(e) });
+    },
+  },
+  "ma-f18": {
+    titel: "Mein Auto", quelle: "Mein Fahrzeug (Fuhrpark) und mein Wochenplan", braucht: ["plan", "maFahrzeug"],
+    leser(x) {
+      const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
+      const f = x.q.maFahrzeug.fahrzeug, { e } = dieSchicht(x), m = e && karte(x, e), F = m && m.fahrzeug, mit = F ? einmal(liste(F.mit).map((p) => p.name)) : [];
+      const fahrt = F ? [{ text: `${wann(x, e.iso)}: ${F.du ? "Du fährst" : mit.length ? `Du fährst mit ${mit.join(", ")}` : "kein Auto im Plan"}`, ziel: zielTag(e) }] : [];
+      return satz(f ? `Du hast das Auto ${txt(f.kennzeichen) || "ohne Kennzeichen"}.` : "Dir ist gerade kein Auto zugeordnet.", [...(f && datum(f.tuevBis) ? [{ text: `TÜV bis ${datum(f.tuevBis)}`, ziel: PROFIL }] : []), ...fahrt], { ziel: PROFIL });
+    },
+  },
+  "ma-f19": {   // le premier jour sans Schicht à lui, dans les semaines chargées ; une nuit qui finit le matin occupe aussi ce matin
+    titel: "Mein nächster freier Tag", quelle: "Mein Wochenplan", braucht: ["plan"],
+    leser(x) {
+      const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
+      if (!wochenIn(x, { von: x.heute, bis: x.heute }).length) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
+      const l = amTag(x, { von: plusTage(x.heute, -1), bis: "9999-12-31" }), belegt = new Set(l.map((e) => e.iso)), frei = [];
+      for (let i = 0; i < 60 && frei.length < 5; i += 1) { const t = plusTage(x.heute, i); if (!wochenIn(x, { von: t, bis: t }).length) break; if (!belegt.has(t)) frei.push(t); }
+      if (!frei.length) return satz("In den geladenen Wochen hast du an jedem Tag eine Schicht.", [], { ziel: PLAN });
+      const nacht = l.find((e) => e.iso === plusTage(frei[0], -1) && e.von && e.bis && e.bis <= e.von), n = l.find((e) => e.iso > frei[0]);
+      return satz(`${wann(x, frei[0]).replace(/^Am /, "Dein nächster freier Tag ist ").replace(/^(Heute|Morgen)$/, "$1 hast du frei")}.`, [...(nacht ? [{ text: `Davor geht deine Nachtschicht noch bis ${nacht.bis} Uhr`, ziel: zielTag(nacht) }] : []), ...frei.slice(1).map((t) => ({ text: `Auch frei: ${tagWort(t)}`, ziel: PLAN })), ...(n ? [{ text: `Danach die nächste Schicht: ${tagWort(n.iso)}, ${schicht(n)}`, ziel: zielTag(n) }] : [])], { ziel: PLAN, grenze: "Frei heißt hier: keine Schicht im Plan." });
+    },
+  },
+  "ma-f20": {
+    titel: "Meine Baustelle", quelle: "Mein Wochenplan", braucht: ["plan"],
+    leser(x) {
+      const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
+      const { z, e, geladen } = dieSchicht(x); if (!geladen) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
+      if (!e) return satz(z ? `${wann(x, z.von)} hast du keine Schicht.` : "Du hast keine kommende Schicht im Plan.", [], { ziel: PLAN });
+      const m = karte(x, e); if (!m) return nichtGelesen(this.titel, "Deine Schicht konnte gerade nicht gelesen werden.", PLAN);
+      const tp = treffpunktTeile(e.tp).text, ziel = zielTag(e), K = liste(m.kontakte).map((k) => kontaktText(k)).filter(Boolean), kein = "In deinem Plan steht kein Ansprechpartner.";
+      const wer = [txt(m.ap), ...K].filter(Boolean), ort = txt(m.addr);
+      if (/ansprechpartner|wen rufe/i.test(x.f.text) && !/wo ist/i.test(x.f.text)) return satz(wer.length ? `${wann(x, e.iso)}, ${txt(e.baustelle)}: Dein Ansprechpartner ist ${wer[0]}.` : `${wann(x, e.iso)}, ${txt(e.baustelle)}: ${kein}`, wer.slice(1).map((text) => ({ text, ziel })), { ziel, ...(wer.length ? {} : { grenze: "Frag im Chat deiner Schicht nach." }) });
+      return satz(`${wann(x, e.iso)} ist deine Baustelle ${txt(e.baustelle)}${ort ? `, ${ort}` : ""}.`, [...(ort ? [] : [{ text: "Adresse: steht nicht in deinem Plan", ziel }]), ...(tp ? [{ text: `Treffpunkt: ${tp}`, ziel }] : []), { text: wer.length ? `Ansprechpartner: ${wer.join(", ")}` : kein, ziel }], { ziel });
+    },
+  },
   "ma-f1": {
     titel: "Meine Schicht", quelle: "Mein Wochenplan", braucht: ["plan"],
     leser(x) {

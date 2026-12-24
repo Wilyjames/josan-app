@@ -23,6 +23,10 @@ const hatAnsicht = (drole, v) => { try { return (ansichtenVon(drole) || []).incl
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
 
+/** Au plus 5 s sans rien de vrai à montrer : Josan le dit, avec un doigt pour redemander. La réponse, si elle arrive encore, prend la place. */
+export const FRIST_MS = 5000
+export const NOCH_NICHT = Object.freeze({ sprache: 'de', art: 'praezisierung', saetze: [{ text: 'Die Antwort ist noch nicht gelesen. Kommt sie gleich noch, steht sie hier.', kopf: true }], gesten: [], vorschlaege: [{ art: 'nochmal', text: 'Noch einmal', einsetzen: '' }] })
+
 /** « Wer kann … übernehmen? » sans Schicht ouverte : Josan dit qui est libre, et un doigt mène à la semaine dans la ville. */
 const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, gesten: [...(f.gesten || []), { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Digitalen Zwilling öffnen: Wochenplan' }] } : f)
 
@@ -45,7 +49,11 @@ async function weltMitPlan(plan, maxMs = 8000) {
  * @param v ce que zwillingFragt a rendu ; `alt` : () => la réponse d'hier (si la ville ne sait pas répondre)
  * @param zeig (f) => void : la réponse sur la dernière lecture, avec son heure, pendant que la neuve arrive
  */
-export async function zwillingAntwort(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
+export async function zwillingAntwort(v, kontext, o = {}) {
+  let da = false; const zeig = o.zeig || (() => {}), uhr = setTimeout(() => { if (!da) zeig(NOCH_NICHT) }, o.fristMs || FRIST_MS)
+  try { return await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(f) } }) } finally { da = true; clearTimeout(uhr) }
+}
+async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   if (v.q && v.q.art === 'thema') { if (!zwillingNeuAn()) return themaOhneLage(v.q.thema) || alt(); try { const M1 = await import('./liegt.js'); const f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M1.themaVon(v.q.thema, v.q.tag, kontext.drole) }); return f.leer ? alt() : f } catch { return alt() } }
   // qui remplace qui : la liste du Planungsassistent, sur la semaine que l'app a déjà lue

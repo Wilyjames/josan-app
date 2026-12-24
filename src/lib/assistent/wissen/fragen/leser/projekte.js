@@ -132,8 +132,9 @@ export const PROJEKTE = {
     },
   },
   "pro-f3": {
-    titel: "Soll gegen Ist", quelle: "Projekte (Soll-Stunden) und Wochenplan (geleistete Stunden bis heute)", braucht: ["projekteListe", "plan"],
+    titel: "Soll gegen Ist", quelle: "Projekte (Soll-Stunden) und Wochenplan (geleistete Stunden bis heute)", nenntSelbst: true, braucht: ["projekteListe", "plan"],
     leser(x) {
+      if (x.f.unbekannt && !wasGefragt(x)) return rueckfrage(`„${x.f.unbekannt}“ finde ich nicht. Welches Projekt meinst du?`, lebend(x.q.projekteListe.projekte).map(projektName));
       const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle, grenze = "Gezählt sind die Stunden im Wochenplan bis heute. Geplante Stunden zählen nicht mit.";
       if (!P.length) return satz(wasGefragt(x) ? `${wasGefragt(x)} gehört zu keinem Projekt. Ohne Projekt gibt es kein Soll.` : "Es ist kein Projekt angelegt.", [], { ziel: PROJEKTE_ZIEL });
       const l = P.map((p) => ({ p, h: sollIst(x, p) })).sort((a, b) => (b.h.mehr || 0) - (a.h.mehr || 0) || (b.h.quote || 0) - (a.h.quote || 0));
@@ -194,12 +195,12 @@ export const PROJEKTE = {
       }
       // Der Kunde beim Namen : aus der Frage, sonst der ganze Name im Satz (der längste zuerst).
       const s = ` ${teile(x.f.text).join(" ")} `, name = txt(x.f.kunde) || ([...je.values()].map((g) => g.name).filter((n) => s.includes(` ${teile(n).join(" ")} `)).sort((a, b) => b.length - a.length)[0] || "");
-      const l = [...je.values()].filter((g) => !name || klein(g.name) === klein(name)).sort((a, b) => b.a.size - a.a.size || b.n - a.n || a.name.localeCompare(b.name)), auf = (g) => zahlWort(g.a.size, "Auftrag", "Aufträge");
+      const l = [...je.values()].filter((g) => !name || klein(g.name) === klein(name)).sort((a, b) => (x.f.wenig ? a.a.size - b.a.size || a.n - b.n : b.a.size - a.a.size || b.n - a.n) || a.name.localeCompare(b.name)), auf = (g) => zahlWort(g.a.size, "Auftrag", "Aufträge");
       const grenze = `Gezählt sind die A-Nummern mit Schichten im Wochenplan.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Kunden und zählen nicht mit.` : ""}`;
       if (!l.length) return satz(`${z.wort}: ${name ? `Für ${name} ist keine Schicht` : "Es ist keine Schicht mit Kunde"} geplant.`, [], { ziel: MONAT, grenze });
       if (name) return satz(`${z.wort}: ${l[0].name} hat ${auf(l[0])}.`, [{ text: `${zahlWort(l[0].n, "Schicht", "Schichten")}`, ziel: MONAT }], { ziel: MONAT, grenze });
       const vorn = l.filter((g) => g.a.size === l[0].a.size);
-      return satz(vorn.length === 1 ? `${z.wort}: ${l[0].name} hat die meisten Aufträge, ${l[0].a.size} von ${new Set(l.flatMap((g) => [...g.a].map((a) => `${g.name}|${a}`))).size}.` : `${z.wort}: ${`${vorn.slice(0, -1).map((g) => g.name).join(", ")} und ${vorn[vorn.length - 1].name}`} haben gleich viele Aufträge, je ${l[0].a.size}.`,
+      return satz(vorn.length === 1 ? `${z.wort}: ${l[0].name} hat die ${x.f.wenig ? "wenigsten" : "meisten"} Aufträge, ${l[0].a.size} von ${new Set(l.flatMap((g) => [...g.a].map((a) => `${g.name}|${a}`))).size}.` : `${z.wort}: ${`${vorn.slice(0, -1).map((g) => g.name).join(", ")} und ${vorn[vorn.length - 1].name}`} haben gleich viele Aufträge, je ${l[0].a.size}.`,
         l.map((g) => ({ text: `${g.name}: ${auf(g)}, ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT, grenze });
     },
   },

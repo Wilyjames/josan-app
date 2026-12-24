@@ -8,7 +8,7 @@
 import { DROLE_LABEL } from "../../../roles.js";
 
 export const FOLGEN = Object.freeze({
-  "plan-f4": { folge: "Ohne Zusage ist nicht sicher, dass die Person kommt.", tun: "Erinnern oder anrufen. Kommt keine Antwort, Ersatz suchen.", dran: "einsatzleiter" },
+  "plan-f4": { wenn: (a) => !/abgesagt|Absagen/.test(a.kopf || ""), folge: "Ohne Zusage ist nicht sicher, dass die Person kommt.", tun: "Erinnern oder anrufen. Kommt keine Antwort, Ersatz suchen.", dran: "einsatzleiter" },
   "plan-f5": { folge: "So eingeteilt fehlt der Person die nötige Ruhe zwischen zwei Schichten.", tun: "Beginn verschieben oder eine andere Person einteilen.", dran: "einsatzleiter" },
   "plan-f6": { folge: "Fehlt einer, kann das Team nicht arbeiten: Die Stunden fallen aus.", tun: "Ersatz suchen. Frag mich: „Wer kann das übernehmen?“", dran: "einsatzleiter" },
   "plan-f7": { folge: "Wer eingeteilt ist, weiß nicht alles, was er für die Schicht braucht.", tun: "Die fehlenden Angaben im Wochenplan eintragen.", dran: "einsatzleiter" },
