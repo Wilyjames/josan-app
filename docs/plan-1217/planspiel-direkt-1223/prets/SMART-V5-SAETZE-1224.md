@@ -1,12 +1,13 @@
 # Les 255 phrases que le concept V5 cite, jouées chez Josan (Z0, N10, 24.12.)
 
-Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : b766fbf51b9 (`c4/z0-smart-v5-1224`), pas en ligne. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
+Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). « Répond » veut dire : une réponse sur le sujet ; je n'ai pas vérifié chaque nombre. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 27 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
-| répond | 126 |
+| répond sur le sujet | 109 |
+| répond À CÔTÉ de la question | 17 |
 | ouvre un écran | 30 |
 | carte prête pour « Ja » | 29 |
 | carte : il manque une donnée | 27 |
@@ -61,6 +62,67 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). « Ré
 | Woche vorschlagen für Probeheim | einsatzleiter | ni Josan ni le Planungsassistent ne lisent la phrase : « Woche vorschlagen » n'est qu'un bouton | A1 |
 | Mach weiter | ma | au téléphone du Mitarbeiter : répond par un manuel (au bureau : réparé dans ce lot) | MA-3 |
 | Was ist offen zu Musterstadt? | teamleiter | ne rend que les Abweichungen de la Baustelle, pas les dossiers ouverts (V5 §8.4) | S1 / ZWILLING-SMART |
+
+## Réponses comparées à la base du banc
+La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
+
+### Juste (27)
+| Phrase | Josan dit | La base dit |
+|---|---|---|
+| Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
+| Welche Posten sind offen in KW 52? | 1 Posten, 100 SI, Fr 25.12., Testdorf BÜ | une seule ligne sans nom : 100 SI, 25.12., Testdorf BÜ |
+| Wer ist nächste Woche abwesend? | 1 Person abwesend, 1 Antrag wartet | 1 congé accepté jusqu'au 28.12., 1 demande « eingereicht » dès le 31.12. |
+| Welche Tankanfragen sind offen? | 2 | 2 « eingereicht » |
+| Welcher TÜV läuft ab? | 1 abgelaufen, 1 in 60 Tagen | 18.12.2026 passé, 31.12.2026 à venir |
+| Welche Fahrzeuge sind Montag frei? | 1 (XX-UE 107) | 8 voitures, 6 données, 1 à l'atelier, 1 libre |
+| Wer fährt diese Woche welches Auto? | 6 vergeben, 2 ohne Fahrer | 6 avec une personne, 2 sans |
+| Welche Ereignisse sind offen? | 1 Panne | 1 voiture « werkstatt » |
+| Welche Häuser sind frei? | 2 Betten frei in 1 Haus | 9 lits, 7 pris le 24.12., 2 libres dans une maison |
+| Prüfe die Unterkunft für Musterstadt neu | 3 Unterkünfte, 9 Betten, 7 belegt | pareil |
+| Wo wohnt Enno Sandmark? / Wo wohne ich in Musterstadt? | in keiner Unterkunft | aucune Belegung à ce nom |
+| Welche Abweichungen sind offen? | 1 | 1 « offen » |
+| Wie viele Stunden pro Kunde? | 1.560 Std., 106 / 72 / 30 | 208 lignes × 7,5 h, une fois ôtées les absences acceptées |
+| Prüfe den November. | 253 Schichten, 15 Personen | 253 lignes, 15 personnes |
+| Wie viele Stunden habe ich diesen Monat? | 18 geleistete Schichten, 37,5 Std. geplant | 18 jusqu'à aujourd'hui, 5 restent ; à voir : 144 Std. = 18 × 8, alors que les 5 restantes comptent 7,5 |
+| Wie viel Urlaub habe ich noch? | Urlaubsanspruch nicht eingetragen | `urlaubKonto` est vide : vrai |
+| Was kostet uns die PSA dieses Jahr? | keine Bestellung eingetragen | `psaBestellungen` est vide : vrai |
+| Wie viele Kilometer spart die Woche? | Kilometer nicht eingetragen | aucune Fahrgemeinschaft ne porte de kilomètres : vrai |
+| Welche Belege fehlen? (Lohn et Kraftstoff) | 2 Tankbelege fehlen | 2 demandes « angenommen » sans reçu |
+| Wer schuldet was? | 2 Personen schulden einen Beleg | les deux mêmes personnes |
+| Wie viel Kraftstoff hat Musterstadt diesen Monat gekostet? | 3,00 € (3 Anfragen) | 3 demandes acceptées ou closes à 1 € |
+| Wer fährt morgen von wo? | 2 Fahrten | 2 Fahrgemeinschaften le 25.12. |
+| Was ist überfällig? | 3 Aufgaben | échéances du 22.12., du 23.12. et du 24.12. midi |
+| Was wartet auf die Verwaltung? | 2 Aufgaben | 2 tâches au rôle Verwaltung, non finies |
+| Wie stehen die Wochenziele? | 0 von 1 erreicht | un but de la semaine, « offen » |
+| Wer hat den GSM-R Nr. 7? | trois articles sortis | les trois mouvements « ausgabe » du magasin |
+
+### Faux (1), réparé dans ce lot
+| Phrase | Josan disait | La base dit | Réparé |
+|---|---|---|---|
+| Was ist offen zu Musterstadt? | « Baustelle : Musterstadt … Eine Abweichung ist offen » | la seule Abweichung est à Probeheim | le chantier lu dans la phrase filtre aussi après « zu / auf / für » (avant : seulement « in / bei ») ; 5 essais |
+
+### À côté de la question (17) : la valeur montrée est vraie, mais ce n'est pas ce qu'on a demandé
+| Phrase | Profil | Josan répond | À qui |
+|---|---|---|---|
+| Was fehlt bei den 26 Fällen? | einsatzleiter | « Heute ist keine Schicht für dich geplant » | S1 |
+| Was fehlt für Musterstadt Dienstag? | material | « Heute ist keine Schicht für dich geplant » | S1 |
+| Was ist nicht zugeordnet? | chefin | les voitures données (la question porte sur les coûts sans Baustelle) | S1 |
+| Was lief beim letzten Mal in Musterstadt schief? | chefin | « Josan denkt nach … Quelle: KI », rien d'autre | S1 |
+| Was ist auffällig? | kraftstoff | « Alle 26 gelesenen Werte sind gleich », source Wochenplan, pas le carburant | S1 |
+| Erzähl mir den Verlauf von gestern. | master | les actions d'aujourd'hui | S1 |
+| Was war im Oktober anders? | lohn | un manuel | S1 / A5 |
+| Trag Dario Beispiels Krankheit ein. | einsatzleiter | la liste des absences, pas de carte | S2 |
+| Trag den Stundensatz für die 24 Personen ohne Satz ein. (deux formes) | lohn | « Ist-Zeiten im Dezember: nichts offen » | S2 / A5 |
+| Bearbeite das „nicht erhalten“ von Enno Sandmark. | material | trois sections de manuel | S2 |
+| Bereite die Entscheidung über Ennos Anfrage vor. | kraftstoff | « Mein Regelkreis » | S2 |
+| Ordne den Beleg vom 22.12. zu. | kraftstoff | « Mein Regelkreis » | S2 |
+| Stell die Autos für Musterstadt Dienstag zusammen. | fahrgemeinschaft | la liste du Fuhrpark, pas de carte | S2 |
+| Bereite die Audit-Probe für A-9001 vor | chefin | « noch keine Audit-Probe gezogen », pas de carte | S2 |
+| Schreib die Lektion „Treffpunkt vor Beginn klären“ für Musterstadt. | qm | les Fahrgemeinschaften | S2 |
+| Verschieb das auf Freitag. | teamleiter | la liste des absences | S2 |
+
+### Le monde du banc lui-même
+L'Abweichung du banc porte `baustelle` au lieu de `ziel` (la forme de l'app) : aucun filtre par chantier ne peut la trouver. À corriger dans le monde du banc (`scripts/planspiel-abnahme-1222/woche.mjs`), sinon « Welche Abweichungen sind offen in Probeheim? » ne se vérifie pas au banc.
 
 ## Branché dans ce lot (b766fbf51b9, pas en ligne)
 Vu dans l'app montée, 1440 et 390, profil Einsatzleitung ; le « Ja » de la carte ouvre seulement le plan. La Lohn ne reçoit pas la carte (pas de droit sur le plan).

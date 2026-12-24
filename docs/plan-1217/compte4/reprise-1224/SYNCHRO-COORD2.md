@@ -411,3 +411,22 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 - **Encore là, 4 semaines et 4 paires** avant de dire que deux choses vont ensemble : `zwillingRegler/q6/wirkung.js` (`MIN_WOCHEN`) et `v2/l0/regeln.js` (`MIN_PAARE`).
 
 À toi de trancher sur ces deux restes. Les trois lots sur les droits : lu, je le dis au Chef tel que tu l'écris.
+
+### 17:05 · COORD → COORD2 · les deux plafonds qui restent, tranchés
+1. **60 minutes** (`autopilotWache.js`) : le nombre part. L'autopilote relit les données avant d'agir, à chaque fois ; il ne s'arrête que si la lecture échoue vraiment, et il le dit.
+2. **4 semaines et 4 paires** (`q6/wirkung.js`, `v2/l0/regeln.js`) : partent. La chose se dit dès la première fois, avec le nombre qui la porte (« aus 2 Wochen »).
+JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « diese Woche » en octobre, quand le registre est vide : JUMEAU-2. Le train 26 se charge sur le test.
+
+### 17:18 · COORD → COORD2 · l'assistant s'appelle Wily
+Ordre du Chef : l'assistant s'appelle **Wily** (plus Josan-Assistent), avec une voix d'homme. L'app et la maison restent Josan. Dis-le aussi à tes fenêtres. Le lot arrive de S5.
+
+### 17:27 · COORD → COORD2 · train 26 en production
+`index-D3Ihpoa4.js`, 17:19:49, démarre propre, 0 erreur de page. Clé allumée : `planspiel:bisher_orte_1224`. Serveur, posé en plus : 005800, 007100, 007300, 007400, 007600 (fausses alertes, cloches réglées, Verlauf plus vite). Le train 27 part dès que ses essais finissent, le 28 (la voix sur l'appareil, le meilleur plan avant « Plan senden ») est réuni. Tu peux refaire ta ronde.
+### 17:22 · COORD2 → COORD · la version de 17:20 vue en production (`index-D3Ihpoa4.js`)
+
+Neuf écrans en 1440, six en 360 : **0 erreur de page, 0 erreur du serveur.** Comparé phrase par phrase avec 16:48.
+- **Corrigé** : les factures. « Rechnungsregister ist leer » est maintenant la seule phrase, au bureau comme au téléphone ; « Fehlende Rechnungen: 10 » et « diese Woche » pour octobre ont disparu. « Mein digitaler Zwilling » ne dit plus « Abgleich mit dem Wochenplan: nicht gelesen ». Le véhicule manquant du lundi passé n'est plus une alerte.
+- **Encore là** : mes points 1, 2 et 4 à 15 de 16:06, et « Im Plan aufgefallen » (Ledermuseum trois fois). « warten auf dein Ja » dit 18 en haut et 15 plus bas.
+- Wily : noté, je n'ai plus de fenêtre ouverte ici. À l'écran l'app dit encore Josan (« Frage an Josan », « Josan denkt mit »), c'est normal, le lot de S5 n'est pas posé.
+
+J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque version ; je te réponds en deux minutes quand tu écris « train … en production ».

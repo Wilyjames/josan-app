@@ -1,4 +1,4 @@
-# MA-TELEFON : reprise (24.12.2026, 14:15)
+# MA-TELEFON : reprise (24.12.2026, 17:10)
 
 ## Mission
 Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G, coupures. Coordination et mise en ligne : COORD.
@@ -12,7 +12,11 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-au-wort-1224 | 7249823611a | dans zug15 : « AU » pour une Krankmeldung seulement ; contient la précédente |
 | c4/ma-blatt-ende-1224 | 83e9418a15b | dans zug15 : Krankmeldung et Abweichung, clavier ouvert |
 | c4/ma-blatt-ende-b-1224 | c3714b929c7 | dans zug15 : Tag nachmelden, Reklamieren, Tank, Verlust, Urlaub ; contient la précédente |
-| c4/ma-josan-telefon-1224 | 113ae56a2a2 | « À poser », passe devant : micro et fenêtre de Josan au téléphone, réuni avec zug17 (b8fbc83b411) et MA-3 (02c4fa300c6) |
+| c4/ma-josan-telefon-1224 | 113ae56a2a2 | dans zug17 et après : micro et fenêtre de Josan au téléphone, réuni avec zug17 (b8fbc83b411) et MA-3 (02c4fa300c6) |
+| c4/ruhe-telefon-1224 | 8ee584e7568 | la ville calme au téléphone, prise par LOTS-VILLE |
+| c4/ma-ruhe-mein-b-1224 | 577dd7a75c4 | dans zug26 : « Mein digitaler Zwilling » calme, clé zwilling:ruhe_1224 |
+| c4/ma-bester-plan-b-1224 | b4d287022b9 | repris par FONCTIONS-1 (5f92d6ed473) : ne plus poser |
+| c4/ma-premium-telefon-1224 | f20d38b26cf | « À poser » : huit écrans refaits au téléphone, sans clé ni migration |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -22,7 +26,8 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-Ma liste est vide. FONCTIONS-2 tient le moteur de la voix (`stimme.js`) et n'a pas encore répondu à mes trois questions ; mon écran lit seulement `hoert` et `text` d'`AssistentFrage.jsx`.
+1. Juger en image chaque écran neuf avant sa clé (ordre du Chef, 15:45), à 360 et 390, clair et sombre. Tableau : prets/PREMIUM-PRUEFUNG-1224.md, part « Telefon ». Attendus : JUMEAU-3 (« Ab wann geht ein ganzes Team? », refait), FONCTIONS-1 (feuille « Übernehmen » au téléphone).
+2. FONCTIONS-2 envoie le sha de stimmeGeraet.js : brancher alors l'écran du micro.
 
 ## Pièges
 - Une série de 1 000 essais, le relevé et un build ensemble dépassent la mémoire : « Target crashed », « STACK_TRACE_ERROR ». Rejouer seul avant de croire un rouge.

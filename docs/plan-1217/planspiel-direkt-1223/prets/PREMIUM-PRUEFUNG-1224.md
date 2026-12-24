@@ -5,6 +5,16 @@ Verdicts : **peut partir** · **à refaire** (avec la liste) · **refait** (avec
 
 ## Bureau (CSS-BUERO) : 768, 1024, 1440, 1906, clair et sombre
 
+| Écran | Avis (bureau) | À poser avec lui |
+|---|---|---|
+| Carte « Bester Plan » au-dessus de « Plan senden » (5f92d6ed473) | **oui** | la fenêtre « Übernehmen » refaite : 85b01834586eac0188c6f53baf296f7499a8b8bc, `c4/buero-uebernehmen-1224` (claire dans l'app claire, états à droite, rien répété, « Ja » et « Abbrechen » toujours visibles) |
+| « Neue Baustelle: ab wann » (39c76953f64) | **oui, avec** | 9834e3bd924fc1ed2d4d08322e37abe18dac458b, `c4/buero-karte-baustelle-1224` (réglages − et +, la date en titre, trois jours pareils ne se répètent plus) |
+| Page calme : Zwilling-Steuerung et Vergleich (train 27, clé allumée) | **oui** | rien |
+| Page calme : Mein Überblick (train 27, clé allumée) | **oui** | petit reste pour JUMEAU-2 : « Alle zeigen (22) » à côté de « 40 Zeilen », dire de quoi 22 est le compte |
+| Ville calme | **oui pour la page de** 5c2077789bcf2e1d08738a6f569728e65b381ee9 | la page du train 27 n'est pas encore la ville calme : clé allumée, elle reste celle d'aujourd'hui (112 boutons, 300 mots). Ne pas l'annoncer avant que LOTS-VILLE l'ait bâtie |
+
+Images : `captures/ruhe-1224/bureau-avis-zug27.jpg`, `bureau-uebernehmen.jpg`, `bureau-neue-baustelle.jpg`, `bureau-tafel-1440.jpg`.
+
 ### « Besserer Plan » : fenêtre « Übernehmen » (FONCTIONS-1, 6f3de539209) — **à refaire**
 Image : `images-fonctions-1/05-bester-plan-uebernehmen-1440.png` (1440, app claire ; les autres tailles et le sombre manquent).
 1. **La même chose dite trois fois** : le titre, puis « Warum » avec la même phrase mot pour mot. « Warum » doit dire la raison (qui manque, quel jour), ou disparaître ; les 22,5 Std. vont sous le titre.
@@ -25,15 +35,23 @@ L'image à 1440 ne montre que le bas de la carte. On y voit « FEHLT NOCH » en 
 ### Strategie (Zwilling-Steuerung › Vergleich) — **refait, essais en cours**
 `c4/buero-jumeaux-1224` : cinq colonnes serrées → une ligne nom et gain, puis hypothèse, contrôle et boutons sur toute la largeur ; vu à 390, 768, 1024, 1440, 1906, clair et sombre. Et « Alles anhalten » à côté du titre à 1024.
 
-## Telefon (MA-TELEFON) : 360, 390, clair et sombre
-
 ## Telefon (MA-TELEFON)
-Regardé dans l'app montée, données inventées, à 390 et 360, clair et sombre. Images : captures/premium-1224/ et captures/ruhe-1224/.
+Regardé en images dans l'app montée, données inventées. Images : captures/premium-1224/ et captures/ruhe-1224/.
+**Passage complet** sur zug23 et zug25 : les 68 écrans de la Geschäftsführung à 390, clair et sombre, et à 360 ; onze écrans de l'app du Mitarbeiter à 390, clair et sombre, en partie à 360. Ce qui n'était pas premium est refait ci-dessous ; le reste peut partir. Pas regardé : les fenêtres et sous-onglets un par un, les autres profils du bureau, un vrai téléphone, Safari.
 
 | Écran | Lot | Premium ? | Ce qui manquait | État |
 |---|---|---|---|---|
-| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 6f3de539209 | non, tel quel | deux liens soulignés à la place de boutons, « Übernehmen » avant la liste, 💡, tout du même poids | refait : c4/ma-bester-plan-b-1224 @ b4d287022b9, sur 765bc84acb1 ; **oui** avec ce commit. Reste chez FONCTIONS-1 : des pas du lundi 28.12. sont comptés dans la KW 52, et l'essai hf10 est rouge |
-| Mein digitaler Zwilling, calme | 577dd7a75c4 | oui | | à poser |
+| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 5f92d6ed473 | **oui**, à 390 clair et sombre | un mot : « +22,5 Std. besetzt » | peut partir ; feuille « Übernehmen » au téléphone et 360 : images demandées |
+| « Ab wann geht ein ganzes Team? » | JUMEAU-3, 39c76953f64 | **non** | boutons pas alignés, phrase grasse de cinq lignes, « Schicht » mêlée au team | à refaire par JUMEAU-3, liste envoyée |
+| Fahrgemeinschaft, « echte Daten » | c4/ma-premium-telefon-1224 @ f20d38b26cf | non | un bloc de texte gras | refait : un chiffre, une note, une ligne par proposition |
+| Heute du Mitarbeiter | idem | non | « Stand » et « Aus deinem echten Plan » en pastilles criardes | refait : texte calme |
+| Verlauf | idem | non | police de machine, auteur en pastille | refait |
+| « Warum? » des lignes du Zwilling | idem | non | le mot se mettait n'importe où dans la ligne | refait : toujours dessous, au même bord |
+| Zahlen-Cockpit et avertissements | idem | non | surface manquante, bouton tantôt à gauche, tantôt à droite | refait |
+| Lohn, recherche | idem | non | champ étroit | refait : toute la largeur |
+| Material, « Materialprüfung vor Einsatz » | idem | non | à 360 la date était coupée (« AB 2… ») | refait : « fehlt 3 Stück · Probeheim Strecke · ab 24.12. » |
+| Rentabilität, pastille « Status » | idem | non | pastille étirée à 44 px | refait : 24 px à voir, 44 px à toucher |
+| Mein digitaler Zwilling, calme | 577dd7a75c4 | oui | | dans zug26 |
 | Ville, calme | 8ee584e7568 | oui | | chez LOTS-VILLE |
 | Zwilling-Steuerung, calme | JUMEAU-3, a6e4669f1a1 | en haut oui | les pages d'hier restent ouvertes dessous, 7 000 px (ordre du Chef) | rien à refaire |
 <!-- /Telefon -->

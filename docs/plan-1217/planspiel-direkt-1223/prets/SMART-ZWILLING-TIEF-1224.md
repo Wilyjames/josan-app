@@ -78,8 +78,93 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 3 | « Mach das » : le Weg proposé devient un Auftrag, carte « Ja », exécution par le chemin existant, Rückgängig ; la ville montre ensuite le résultat. | neufs + `befehlStatt` |
 | 4 | Voix : la même chose dite, dans l'assistant et dans la barre de la ville (branché sur FONCTIONS-2 et sur `fragtZurueck` de A5). « Mach weiter ». | selon FONCTIONS-2 |
 ### T2 · ZWILLING-SMART-2
+État des lieux (24.12., 17:05, lu dans `c4/zug25-stand-1620` ; rien lancé encore). Branche `c4/zwilling-smart-2-1224`, clé `zwilling:folgen_vor_geste_1224`.
+
+**Ce qui existe et marche (clés allumées en production, liste H96)**
+| Quoi | Où | Clé |
+|---|---|---|
+| Le volet « Vorschau … Wirkung ansehen » sous huit gestes : Urlaub genehmigen, Person in die Schicht, Schichttausch, Rückmeldung der Woche, Plan senden, Einweisung, Bett zuweisen, Fahrgemeinschaft ändern | `zwillingRegler/etape5/ImpaktVorschau.jsx` + `impakt.js` ; montages : App.jsx 10947 et 13596, `SonstigeAntraegeBereich`, `UnbestaetigtBoard`, `PlanSendenKnopf`, `SchichtDetail`, `UnterkunftBedarf`, `FahrgemeinschaftBereich` | `zwilling:modul_band_1213`, `zwilling:raccord_7_1213`, `zwilling:impakt_mehr_1213` |
+| Lit, Einweisung et Material qui suivent la personne, dans ce volet | `zwillingRegler/q2rest/impaktFolgen.js` | `n3:q2_reste_1213` |
+| « + Mitarbeiter » : heures et Besetzung « comme si », avant le clic | `zwillingRegler/vorSpeichern/WirkungVorab.jsx` | `concept:impakt_vor_speichern_1214` |
+| « Was wäre wenn? » de la bande, sur une copie | `zwillingRegler/etape5/WasWaerePanel.jsx` | `zwilling:was_waere_ueberall_1213` |
+| La carte avant « Plan senden » (FONCTIONS-1) : chiffre, phrase, Übernehmen, Ansehen | `einsatzsteuerung/besterPlan/` | `planung:bester_plan_vor_senden_1224` |
+
+**Pourquoi ce n'est pas assez** : le volet ne calcule pas. Il compte les Schichten et les heures du plan et récite une liste fixe de profils (« Fahrgemeinschaft: Fahrt neu ordnen »). Il ne dit pas QUELLES heures restent ouvertes après le meilleur remplacement, quel lit, quel trajet, quel Nachweis, quel LN ; il ne propose personne ; il n'a ni bouton pour prendre la solution ni lien vers la ville. Il est fermé par défaut (un mot « Vorschau », il faut ouvrir).
+
+**Ce qui dort (écrit, jamais appelé avant un geste)**
+- Le moteur de panne de la ville, `simkern/index.js rechnen(EIN, [événement])` : `krank`, `ausfall`, `plan_aenderung` (avec `faelltAus`), `panne`, `unterkunft_weg`, `material_fehlt`. Il rend exactement ce que T2 demande : `summe` (heures ouvertes), `bedingungen` (Fahrzeug, Fahrt, Unterkunft, Nachweis, Material, LN), `profile`, `optionen[0]` (qui remplace, véhicule, lit, `aktionen` exécutables, `handarbeit`), `optionKosten`. Aujourd'hui seuls la page de la ville et Wily (« Was passiert, wenn … ausfällt? ») l'appellent.
+- `freigabeImpakt` (Einsatz freigeben quand un Urlaub touche une Schicht) : bâti, jamais monté.
+- La feuille « Übernehmen » (Ja, Rückgängig) : `zwillingNeu/entscheidung/anschluss.js uebergeben(geste)` ; `stadtOeffnen({ ausfall })` ouvre la panne dans la ville. Aucun écran de geste ne s'en sert.
+
+**Ce qui manque**
+1. Aucune suite avant : Krankmeldung (bureau), Schicht absagen, Fahrzeug tauschen ou sperren (Fuhrpark), Material ausgeben, Unterkunft beenden, Präsenz feststellen, Einsatz freigeben.
+2. Une seule pièce : aujourd'hui trois habits (ziv-, zp-, zvs-) et trois calculs.
+3. Le coût, pour qui voit les coûts.
+
+**La pièce commune** : `src/modules/zwillingFolgen/` — `geste → événement du moteur → une ligne`. Même entrée que la carte de FONCTIONS-1 (`eingangAusApp(appStand())`), même moteur que la ville et Wily : le même nombre aux trois endroits, tenu par un essai. Même habit et mêmes mots que la carte « Plan senden » : chiffre fort, phrase, **Übernehmen** (feuille existante, Ja, Rückgängig), **Ansehen**, **Im Zwilling öffnen**. Calcul après l'affichage, hors du fil de l'écran ; le bouton du geste n'attend jamais la ligne.
+
+**Mes lots**
+| Lot | Ce que la personne vit | Où |
+|---|---|---|
+| 1 | La pièce et son premier geste : Urlaub genehmigen. « 15 Std. offen in 2 Schichten. Beste Lösung: 1 Person springt ein, danach nichts offen. » · Übernehmen · Ansehen · Im Zwilling öffnen ; ouverte : lit, trajet, Nachweis, LN, coût | neufs dans `zwillingFolgen/` ; branchée DANS `ImpaktVorschau` (aucune ligne d'App.jsx) |
+| 2 | Les sept autres gestes déjà équipés prennent la même ligne ; Krankmeldung et Schicht absagen | `ImpaktVorschau`, `SchichtDetail`, écran des Abwesenheiten |
+| 3 | Fahrzeug tauschen ou sperren, Unterkunft zuweisen et beenden, Material ausgeben | Fuhrpark, Unterkunft, Material |
+| 4 | « Plan senden » : la même pièce avec FONCTIONS-1 ; Wily dit la même ligne (« Was passiert, wenn ich … genehmige? ») | avec FONCTIONS-1 et ZWILLING-SMART-1 |
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
+État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
+
+**T4 · ce qui existe et marche**
+| Quoi | Où |
+|---|---|
+| La recherche par but sur le plan réel, trois variantes (Referenz, Sparsam, Robust), juge du personnel (repos 11 Std., absences, titres) | `v2/ziel/varianten.js zielSuche`, `lesen/realZustand.js`, `rbPruefer.js` ; écran « Ziel suchen » (`ansicht/inverse/reelWelt.js zielEcht`) |
+| Un chantier neuf : quels jours une équipe entière est libre, véhicule de l'équipe jugé | `neueBaustelleTermin1224.js terminEcht` (JUMEAU-3, clé éteinte) |
+| Véhicule, lit, matériel avec l'équipe de CHAQUE plan ; un départage « ce plan préfère … » | `alleQuellen1224.js mittelMitTeam`, `ohneMittel` ; `mandat.vorzug` (`ziel/vorzugRang.js`) |
+| Les montants seulement pour qui les voit | `ziel/rahmen.js betraegeFuer` + `reelSchalter.js betraegeDarf` (droit `sonder.gewinn_sehen`) |
+| Chez Wily : carte « Ja », plusieurs pas, un seul Rückgängig dans l'ordre inverse | `lib/assistent/auftragLauf.js` (`auftragAusfuehren`, `rueckgaengigAusfuehren`, table `WIDERRUF`), `AuftragKarte.jsx`, `stellen(…, { befehlStatt })` |
+| Poser une Schicht par une seule écriture de semaine, relue au serveur, retour gardé par empreinte | `assistent/voll1224/haus-plan.js schichtAnlegen` / `schichtWeg` |
+
+**T4 · ce qui dort ou reste à moitié**
+- `zielEcht` ne rend que des lignes réduites (heures, état, coût) : ni les personnes ni les Schichten du plan choisi ne sortent ; rien ne peut donc être exécuté depuis « Ziel suchen ». « Vorschlag ins Mandat übernehmen » ne fait que cocher une case.
+- `terminEcht` dit QUELS jours, pas QUI.
+- Le renfort externe n'est créé que pour les postes ouverts du plan lu, jamais pour un chantier neuf.
+- `robust` n'existe que si une autre solution résiste à la panne : A/B/C ne sont pas garantis par le moteur seul.
+
+**T4 · ce qui manque**
+1. Lire le but : « Baustelle X, 12 Leute, KW 2 ». Aujourd'hui `planSatz` exige jour, heures et sigles ; il ignore KW et « Leute ».
+2. Le but comme mandat : les Schichten du chantier neuf (une par jour de la KW) dans l'état de la recherche, avec leur juge.
+3. Trois plans complets et différents, chacun avec ses personnes (Nachweis, repos), véhicule, lit, matériel, coût.
+4. La page calme A/B/C.
+5. Une porte « Kasten + personnes » en un geste, avec son retour : aucune n'existe (`plan.besetzen` exige un Kasten déjà là ; `onKastenAnlegen` n'a pas de retour).
+6. Wily : la phrase, la carte « Ja », le Rückgängig.
+
+**T4 · mes lots**
+| Lot | Ce que la personne vit | Fichiers |
+|---|---|---|
+| 1 | Le calcul : un but → trois plans complets, sur le moteur existant (aucun deuxième). Essais sur monde inventé : même nombre que « Ziel suchen » pour la même semaine sans but | neufs dans `src/modules/zielPlan1224/` |
+| 2 | La page calme : le but en une ligne, A/B/C côte à côte (bureau) ou l'un sous l'autre (téléphone), le reste replié ; images 1440 et 390, clair et sombre | neufs ; montage sous « Ziel suchen » : une ligne chez JUMEAU-3, demandée d'abord |
+| 3 | Le choix s'exécute : un « Ja », un « Rückgängig » (Schichten, personnes, puis message / véhicule / lit par les Aufträge existants) | neufs dans `assistent/voll1224/` et `widerruf1224/` |
+| 4 | Wily lit « Baustelle X, 12 Leute, KW 2 », montre A/B/C dans le fil et la ville | une entrée dans `GESTEN` |
+
+**T6 · la preuve : où chacun écrit et lit aujourd'hui**
+| Mémoire | Écrit dans | Qui écrit, quand | Lu et montré | Corrigeable |
+|---|---|---|---|---|
+| Wily | table `josan_gedaechtnis` (verlauf, favoriten, wachen) ; `josan_rueckmeldung` (Ja/Nein « hilfreich ») | chaque question posée ; chaque clic Ja/Nein | l'historique ; « Weniger davon, weil du 3× Nein gesagt hast » | l'avis se reprend ; **aucun fait du métier n'y est** |
+| Smart « Erfahrung » | `state:lehren` (aussi `planung_kv_eintraege`) | à la main seulement (`lehreSchreiben`), droit `erfahrung` : master, chefin, teamleiter | carte « Erfahrungsgedächtnis », « Lehren für diese Woche », Lage, fiche de profil ; Wily la lit déjà | fermer avec motif, rouvrir ; une leçon ne vise jamais une personne (refusé par le code) |
+| Ville « Gelernt » | **rien de propre** : recalculé à chaque ouverture depuis `state:conf`, `state:conf2`, `state:wa`, `state:unterkunft_entscheidungen` et le RPC `planspiel_gedaechtnis_zahlen` | personne | onglets Überblick, Entscheidungen, Antworten, Vorhersage, Auf Dauer ; Wily le lit déjà | non |
+| Journal des gestes de la ville | `event_log` (`szenario_uebernommen`, `erwartetStunden`, `messung`) | à chaque « Übernehmen » | « So wurde schon n-mal entschieden … » | non |
+| `v2_lektion` | table, GF/Admin décident | **personne n'insère** (`lektionAusEngagement` n'a que des essais) | `LernenKarte` | Übernehmen / Ablehnen |
+
+Les ponts qui existent : Wily lit `state:lehren` et le « Gelernt » de la ville ; le Zwilling lit `state:lehren` (`r36/gedaechtnis.js`). Aucun pont n'écrit. **Nulle part n'est écrit : proposition acceptée → ce qui s'est vraiment passé → leçon.** Le plus proche : `n3_prognose_ist`, `planspiel_prognose_datiert` (prévision de la semaine contre le réel) et le journal des gestes (heures attendues).
+
+**T6 · ce qui dort** : `v2/gedaechtnis/lernenLn1220.js` et `lektionSchalter.js` (aucun appelant) ; `lernen1219.js lektionAusEngagement` (essais seulement, donc `v2_lektion` reste vide).
+
+**T6 · mes lots**
+| Lot | Ce que la personne vit | Où |
+|---|---|---|
+| 5 | Une seule lecture : `gedaechtnisEins()` réunit les quatre sources en une liste de même forme (quoi, d'où, depuis quand, combien de fois, a-t-il eu raison) ; Wily, Smart et la ville lisent CETTE liste. Même nombre aux trois endroits, tenu par un essai | neufs dans `src/lib/gedaechtnisEins1224/` |
+| 6 | Prévu → réel : chaque plan pris par « Ja » (lot 3) garde ce qu'il promettait ; une semaine après, le réel est lu (Schicht tenue, personne venue, heures) et la ligne « prévu 60 Std., tenu 52 » s'écrit | une table (numéro de migration à demander à COORD) |
+| 7 | « Das habe ich gelernt » : la page, pour qui a déjà le droit `erfahrung` : lire, corriger, fermer avec motif ; la prochaine proposition s'en sert par `mandat.vorzug` et le dit (« bevorzugt, weil … ») | neufs ; montage dans la Lage, Wily (« Was hast du gelernt? »), onglet « Gelernt » de la ville (avec JUMEAU-1) |
 
 ## Les moteurs, comment les appeler, ce qui dort (JUMEAU-3, 24.12., pour ZWILLING-SMART-3 et -4)
 Lu dans le code de `c2/zug21-stand-1534`. « Dort » = aucun fichier de l'app ne l'importe (compté par grep, hors essais).
@@ -109,4 +194,10 @@ La ville lit **la semaine d'aujourd'hui** (`montagDes(heute)`), jamais celle aff
 | `v2/gedaechtnis/lernenLn1220.js` | relie chaque LN à sa semaine de prestation et mesure le délai (T6) | aucun appelant ; clé `concept:v2_lernen_ln_1220` |
 | `v2/szenario/arbeit11Tor.js` | droits comparés, comptes absents, première échéance à risque | aucun appelant |
 
-Je prends le premier : `terminSuche` sur le plan réel (JUMEAU-3).
+**Mis à jour à 18:10 (JUMEAU-3) : ce qui ne dort plus.** Tout est sur une seule branche, `c4/jumeau3-ziel-fahrer-zuerst-1224` (885c2de8a43), clés éteintes :
+- `terminSuche` est branché : carte « Neue Baustelle: ab wann geht ein ganzes Team? » (`ansicht/inverse/neueBaustelleTermin1224.js`, clé `zwilling:neue_baustelle_termin_1224`). Appel : `terminEcht(stand, { heute, tage, posten, naechte })`. Le véhicule de l'équipe y est jugé par le moteur des véhicules (`fahrzeugJeTag`).
+- Les heures d'un plan sans les Schichten que véhicule, lit ou matériel refusent : `ohneMittel(mittelMitTeam(m, plan), plan.abgedeckt)` (clé `zwilling:ziel_mittel_stunden_1224`).
+- Un départage de plus dans la recherche : `mandat.vorzug` = fonction (affectation) → nombre (`ziel/vorzugRang.js`) ; premier usage `fahrerVorzug` (clé `zwilling:ziel_fahrer_zuerst_1224`). Pour T4 : c'est le crochet à prendre pour « ce plan préfère … », sans toucher au classement 8.2.
+- `weltBruecke.js` reste non branchée, et il ne faut pas la brancher telle quelle : dans l'app un véhicule suit une personne (Zuordnung du Fuhrpark) ; le juge des véhicules de la recherche (`kreuzRichter.js`) ne connaît pas l'équipe au moment de juger et refuserait le véhicule de l'équipe elle-même (« belegt »). Le véhicule se juge donc APRÈS la recherche, avec l'équipe du plan : `mittelMitTeam`.
+- `gewinnRechnen` ne dort pas (je l'avais mal compté) : `ansicht/tafelZusatz/gewinnTafel.js` l'appelle.
+Dorment encore : `lektionSchalter.js`, `lernenLn1220.js` (T6), `arbeit11Tor.js`.

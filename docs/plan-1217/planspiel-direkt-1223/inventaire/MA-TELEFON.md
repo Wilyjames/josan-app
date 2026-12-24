@@ -155,3 +155,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 137 | « Mein digitaler Zwilling » au téléphone, version calme : 28 boutons, 155 mots | fait, c4/ma-ruhe-mein-b-1224 @ 577dd7a75c4, même clé : trois choses à faire, un bouton plein, ce qui attend un « Ja », le reste sous « Mehr » ; clé éteinte : même HTML (96 rendus comparés) |
 | 138 | « Zwilling-Steuerung » au téléphone, version calme (JUMEAU-3) | regardée à 390 et 360 : 18 boutons avec le cadre, aucune cible sous 44 px ; les pages d'hier restent dessous (ordre du Chef), dit à JUMEAU-3 |
 | 139 | « Bester Plan » au-dessus de « Plan senden » (FONCTIONS-1) : liens soulignés, « Übernehmen » avant la liste | refait, c4/ma-bester-plan-1224 @ 64c57cf15a6, à prendre par FONCTIONS-1 |
+| 140 | Les écrans de zug1 à zug25 au téléphone sont-ils premium ? (ordre du Chef, 15:45) | 68 écrans de la Geschäftsführung (360, 390, clair et sombre) et 11 du Mitarbeiter regardés ; huit défauts refaits, c4/ma-premium-telefon-1224 @ f20d38b26cf ; tableau dans prets/PREMIUM-PRUEFUNG-1224.md |
+| 141 | Material à 360 : la date de « … AB 24.12. » coupée ; Rentabilität : pastille « Rot » étirée | fait, même branche |
+| 142 | « Ab wann geht ein ganzes Team? » (JUMEAU-3) | pas premium : liste envoyée, à revoir quand le sha arrive |
+| 143 | « Besserer Plan möglich » réuni (FONCTIONS-1, 5f92d6ed473) | peut partir à 390 ; feuille « Übernehmen » au téléphone à voir |

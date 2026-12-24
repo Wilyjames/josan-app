@@ -120,6 +120,36 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 <!-- S2-ENDE -->
 
 <!-- S1-ANFANG -->
+
+## Part de FONCTIONS-2 : la reconnaissance de la voix sur l'appareil
+
+Ordre du Chef, 24.12., 13:19. Commencé à 15:50 seulement (les messages attendaient dans ma file).
+
+**Mesure (pas 1).** Essai A : 40 phrases de Josan (questions, ordres, noms inventés, heures), une bonne voix de synthèse allemande à 5 vitesses, propre puis avec bruit de chantier 10 dB sous la voix. Essai B : 33 vraies voix allemandes (FLEURS), propre puis même bruit. Outils : `compte4/reprise-1224/fonctions2-outils/voix/`.
+
+| Moteur | À charger | A propre : phrases justes au mot près · mots faux · noms | A bruit | B : mots faux propre / bruit | Sous notre CSP, dans Chromium |
+|---|---|---|---|---|---|
+| Vosk petit allemand | 46 Mo | 16/40 · 25 % · 11/34 | 12/40 · 27 % · 9/34 | 21 % / 41 % | publié : ne démarre pas (demande `unsafe-eval`) ; corrigé par nous : démarre, 1 s par phrase, mots pendant qu'on parle |
+| Whisper base (q8) | 77 Mo | 14/40 · 20 % · 17/34 | 10/40 · 37 % · 11/34 | 24 % / 54 % | démarre ; 3,5 s par phrase (pas de fils parallèles sans un en-tête de plus) |
+| Whisper small (q8) | 249 Mo | 21/40 · 15 % · 18/34 | 19/40 · 15 % · 18/34 | 11 % / 27 % | démarre ; 11 s par phrase |
+| Whisper tiny | 41 Mo | écarté : 54 % de mots faux | | | |
+
+Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossier avec la liste de la maison donne 11 → 28 noms sur 34 pour Vosk : c'est la part de Z4 (`namen1224.js`).
+
+| Chose | État | Où |
+|---|---|---|
+| Moteur sur l'appareil pour la question de Josan, allemand, bureau et téléphone | écrit, clé `josan:stimme_geraet_1224` éteinte, à poser | 7f9f00cbd69, `c4/fonctions-2-stimme-geraet-1224` |
+| Question dite au faux micro de Chromium → posée → réponse de Josan | prouvé à 1440 et 390 dans l'app montée ; aucune demande hors de la maison | images `compte4/captures/fonctions-2/voix-1-josan-*.jpg` |
+| Un seul modèle : le micro appelle le modèle gardé de SRV2 (`lib/stimme/geraet.js`) | écrit, à poser | ed0e357146e, `c4/fonctions-2-stimme-einig-1224` |
+| Noms rapprochés de nos listes | prouvé au faux micro avec `josan:namen_1224` (Z4, à la porte de la question) : « musterstadt güterbahnhof » → « Musterstadt Gbf », « brach fällt » → « Arvid Brachfeld ». Pas rattrapé : « albert test man » (Wily propose alors « Alba Testmann » à toucher) | ed0e357146e |
+| Liste de mots donnée à Vosk | mesuré, écarté : il refuse tout nom absent de son dictionnaire ; avec la liste exacte des 177 mots des 40 phrases, 9 phrases justes au lieu de 16 | `fonctions2-outils/voix/vosk_g.py` |
+| Ordres longs à la voix (« Plane Arvid Brachfeld am Montag von sechs bis vierzehn Uhr … ein ») | encore mal entendus une fois sur deux (« Plan a wie … ») : limite du petit modèle | — |
+| Même moteur pour les dictées du Tagesbericht et du Chat | pas fait | — |
+| fr, en, tr, pl, ro | pas fait : la dictée du navigateur reste pour ces langues | — |
+| Whisper small comme deuxième moteur au bureau | pas fait | — |
+| 60 phrases dites dans l'app, temps jusqu'au texte, téléphone lent | pas fait (SRV2 mesure le poids et le temps) | — |
+| Vrai téléphone, iPhone installé, vrai micro, accent | pas prouvé | — |
+
 ## Part de S1 : les questions
 Mesure : 507 questions libres écrites à la main, 16 profils, jouées au banc de calcul, monde inventé (« aujourd'hui » = 16.12.2026). « Avant » = mon lot 2 (52cde28ba05). « Maintenant » = 3e2e104eb80, zug22 réuni. « Répond » veut dire : une réponse sur le sujet ; je n'ai pas relu chacune mot à mot. Aucune n'a été posée sur la vraie base.
 
