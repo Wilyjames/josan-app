@@ -10,7 +10,7 @@
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon } from "../../lib/roles.js";
 import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
-import { anzeigeTag, berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js";
 import { personenImSatz } from "./handelnEmpfaenger.js";
 import { txt, klein, homonym, maVon } from "./handelnBueroHilfe.js";
 
@@ -61,7 +61,7 @@ async function kaputtLesen(o) {
 async function ganzLesen(o) {
   const a = autoIm(o); if (a.halt) return a; const zeilen = await kopfVon(o, a.f); const q = quelle(o.welt, "r_fuhrpark");
   const offen = Array.isArray(q.ereignisse) ? q.ereignisse.filter((e) => e && !e.deletedAt && e.typ === "panne" && e.fahrzeugId === a.f.id && e.panneStatus !== "erledigt" && e.status !== "erledigt") : null;
-  zeilen.push(["Offene Pannen", offen === null ? "nicht gelesen" : offen.length ? offen.map((e) => (e.datum ? anzeigeTag(txt(e.datum).slice(0, 10)) : "ohne Datum")).join(" · ") : "keine"]);
+  zeilen.push(["Offene Pannen", offen === null ? "nicht gelesen" : offen.length ? String(offen.length) : "keine"]);
   if (offen && !offen.length && !["werkstatt", "stillgelegt"].includes(a.f.status)) return { halt: "Dieses Fahrzeug ist in der App schon verfügbar. Es ist nichts zu ändern.", zeilen };
   return { zeilen, schritt: offen && offen.length ? oeffnen("fzereignis", "Die Ereignisse öffnen; die Panne schließt du dort ab") : oeffnen("fzliste", "Die Fahrzeugliste öffnen; den Status änderst du dort") };
 }
