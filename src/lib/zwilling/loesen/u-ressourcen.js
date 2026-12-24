@@ -11,7 +11,7 @@ const art = (...a) => (d) => a.includes(teile(d).art), mit = (a, re) => (d) => a
 const args = (dinge, { eingabe = "" } = {}) => ({ dinge: dinge.map((d) => d.id), namen: Object.fromEntries(dinge.filter((d) => txt(d.name)).map((d) => [d.id, txt(d.name)])), eingabe });
 const satz = (s) => () => s, leute = (dinge) => new Set(dinge.flatMap((d) => (d.leute && d.leute.length ? d.leute : d.namen || []))).size;
 
-/** Was die Tür `rsWissen` vorher gelesen hat : { [ding.id]: { reparatur?: "geben" | "bitten" | "freigeben", woanders?: false, niemand?: true } } ; null : alles vergessen. So steht kein Knopf da, der gleich nein sagt. */
+/** Was die Tür `rsWissen` vorher gelesen hat : { [ding.id]: { reparatur?: "geben" | "bitten" | "freigeben", woanders?: false, rest?: false, niemand?: true } } ; null : alles vergessen. So steht kein Knopf da, der gleich nein sagt. */
 const WISSEN = new Map(), weiss = (d) => WISSEN.get(d.id) || {}; export function ressourcenWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(id, w); }
 const TUEV = /TÜV/u, POLICE = /Versicherung/u, WERK = /Werkstatt|stillgelegt|Panne|Reparatur/iu, SCHEIN = /Führerschein/u, UEB = /Übernahme/u, FZ = ["fahrzeug"];
 const KF = { recht: ["kraftstoff"], args }, FP = { recht: ["fuhrpark"], args }, MT = { recht: ["material"], args }, PSA = { recht: ["verwaltung"], args };
@@ -74,7 +74,7 @@ export const LOESUNGEN = Object.freeze([
   { ...MT, id: "material-da", ursache: "material", passt: art("nichterhalten"), haupt: false, einzeln: true, porte: "rsMeldungWeg", knopf: (n) => n1(n, "Ist doch angekommen", (z) => `${z} sind doch angekommen`), wirkung: satz("Nimmt die Meldung zurück. Am Bestand ändert sich nichts.") },
   { ...MT, id: "material-bestellen", ursache: "material", wissen: "rsWissen", passt: art("bedarf"), haupt: true, einzeln: true, porte: "rsBestellAufgabe", knopf: (n) => n1(n, "Fehlende Menge bestellen", (z) => `Für ${z} Stellen bestellen`), wirkung: satz("Es wird eine Aufgabe für das Material, mit Artikel, fehlender Menge und Baustelle. Beim Händler bestellt die App nicht selbst.") },
   { ...MT, id: "material-umbuchen", ursache: "material", passt: (d) => art("bedarf")(d) && weiss(d).woanders !== false, haupt: false, einzeln: true, nurEinzeln: true, porte: "rsUmbuchen", eingabe: { art: "wahl", wort: "Von welcher Baustelle?", quelle: "rsUmbuchenWahl" }, knopf: satz("Von anderer Baustelle holen"), wirkung: satz("Bucht die fehlende Menge auf diese Baustelle um. Wer dort eingeteilt ist, nimmt sie an und bekommt Bescheid.") },
-  { ...MT, id: "material-rest", ursache: "material", passt: art("bedarf"), haupt: false, einzeln: true, porte: "rsAusgeben", knopf: satz("Ausgeben, was da ist"), wirkung: satz("Gibt aus, was im Lager liegt. Der Rest fehlt weiter.") },
+  { ...MT, id: "material-rest", ursache: "material", passt: (d) => art("bedarf")(d) && weiss(d).rest !== false, haupt: false, einzeln: true, porte: "rsAusgeben", knopf: satz("Ausgeben, was da ist"), wirkung: satz("Gibt aus, was im Lager liegt. Der Rest fehlt weiter.") },
 
   // --- Ausgabe aus dem Lager fehlt
   { ...MT, id: "lager-ausgeben", ursache: "lager", passt: art("bedarf"), haupt: true, einzeln: true, porte: "rsAusgeben", knopf: (n) => n1(n, "Ausgabe buchen", (z) => `${z} Ausgaben buchen`), wirkung: satz("Bucht die Menge aus dem Lager an eine eingeteilte Person dieser Baustelle, zuerst an die Sakra.") },

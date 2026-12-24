@@ -201,7 +201,7 @@ export const TUEREN = {
   /** Liest nur : was gleich nein sagen würde, wird gar nicht erst angeboten. */
   async rsWissen({ dinge }, wer) { const je = {}; for (const d of L(dinge)) try { const a = teile(d).art;
     if (["fahrzeug", "panne"].includes(a)) { const { weg } = await reparatur(d.id, wer); je[d.id] = weg ? { reparatur: weg } : {}; }
-    else if (a === "bedarf") { const x = await bedarf(d.id, d.name ? { [d.id]: d.name } : {}, wer); je[d.id] = x.grund ? {} : { woanders: Object.entries(x.s.jeBaustelle || {}).some(([o, m]) => m > 0 && o !== "—" && klein(o) !== klein(x.ort)) }; }
+    else if (a === "bedarf") { const x = await bedarf(d.id, d.name ? { [d.id]: d.name } : {}, wer); je[d.id] = x.grund ? {} : { rest: Math.min(x.offen, x.frei) > 0, woanders: Object.entries(x.s.jeBaustelle || {}).some(([o, m]) => m > 0 && o !== "—" && klein(o) !== klein(x.ort)) }; }
     else if (a === "draussen") { const x = await draussen(d.id); je[d.id] = !x.grund && !x.bei.some((t) => t.id) ? { niemand: true } : {}; } } catch (e) { console.warn("[zwilling-loesen] rsWissen", wort(e)); } ressourcenWissenSetzen(je); return { gelesen: true }; },
   async rsZurueck({ schritte }, wer) {
     const T = await HAUS.wily(), w = { profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name }, gut = new Set(), nicht = [];
