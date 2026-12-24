@@ -194,6 +194,11 @@ function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
+/** S2 24.12 : la réécriture d'un ordre court (siebenOrdre) ne remplace pas un ordre que Josan lit déjà quand elle en perdrait quelque chose :
+ *  le texte dit après « : », un nombre (date, heure, quantité), ou un mot écrit avec une majuscule (nom, Baustelle, chose). Mesuré sur zug27 :
+ *  « Such einen Ersatz für … » devenait « Buche eine Unterkunft für … », « Erfass eine Abweichung zu X: … » devenait « …: Zu : … ». */
+const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f = klein(neu);
+  return (alt.match(/\d+(?:[.:,]\d+)*/gu) || []).some((x) => !f.includes(x)) || alt.split(/\s+/u).slice(1).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "")).some((w) => w.length > 3 && /^\p{Lu}/u.test(w) && !f.includes(klein(w))); };
 /**
  *  @param o.welt · o.kontext · o.faden (le fil de l'écran) · o.jetzt
  *  @returns `null` (la phrase d'hier, le chemin d'hier) · { satz } à poser à sa place · { f } la réponse · { lies(welt) } une réponse à lire ·
@@ -202,7 +207,7 @@ function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
-  const frei = !folge && !(offen && offen.f && offen.f.weiter), kurzO = frei ? siebenOrdre(q, z) : null; if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
+  const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && z.ordre && z.ordre(q) && verliert(q, neuO) ? null : neuO;   /* S2 24.12 : voir `verliert` */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
