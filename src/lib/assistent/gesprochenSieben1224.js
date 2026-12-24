@@ -27,7 +27,7 @@ const FACH_SATZ = new Set(FACH.map(([f]) => f)), LASS = new Set(["mitfahren", "m
 export function woerterKlar(text, namen = []) {
   const eigen = new Set(namen.flatMap((n) => flachSatz(n).split(" ")));
   return String(text == null ? "" : text).replace(/[\p{L}\p{N}]+/gu, (wort) => {
-    const w = flachSatz(wort); if (eigen.has(w)) return wort; if (Object.hasOwn(WORT, w)) return WORT[w];
+    const w = flachSatz(wort); if (eigen.has(w) || (w === "offne" && /^(?:ö|oe)/iu.test(wort))) return wort; if (Object.hasOwn(WORT, w)) return WORT[w];
     if (!FACH_SATZ.has(w) && /(?:[bcdfgkptsz]|ll|rr|hr|er|eit)n$/u.test(w) && w.length >= 5 && !/ern$|gern|fern/.test(w)) return wort.replace(/n$/u, "en");   // « prüfn », « baustelln »
     if (w.length < 6 || FACH_SATZ.has(w) || LASS.has(w)) return wort;
     const da = FACH.filter(([f]) => f[0] === w[0] && fastGleich(w, f)); return da.length && !FACH.some(([f]) => f.length > w.length + 2 && f.startsWith(w)) ? da[0][1] : wort;
@@ -194,7 +194,7 @@ const HAUS_DAVOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unt
 function ganzeNamen(satz, w) {
   const leute = (w.personen || []).map(String), orte = new Set((w.baustellen || []).flatMap((n) => flachSatz(n).split(" "))), da = flachSatz(satz).split(" ");
   const voll = ` ${flachSatz(satz)} `, haus = new Set((w.haeuser || []).map((n) => flachSatz(n)).filter((n) => n && voll.includes(` ${n} `)).flatMap((n) => n.split(" "))); let vor = "";   // « Pension Probe » : ein Haus, nicht Herr Probe (A5, 24.12.) ; die Häuser sind vielleicht noch nicht gelesen, darum zählt auch das Wort davor
-  return satz.replace(/[\p{L}]+/gu, (wort) => { const k = flachSatz(wort), v = vor; vor = k; if (k.length < 3 || orte.has(k) || haus.has(k) || HAUS_DAVOR.has(v)) return wort; const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
+  return satz.replace(/[\p{L}]+/gu, (wort, stelle) => { const k = flachSatz(wort), v = vor; vor = k; if (k.length < 3 || orte.has(k) || haus.has(k) || HAUS_DAVOR.has(v) || satz[stelle - 1] === "-" || satz[stelle + wort.length] === "-") return wort;   /* S1 24.12 : « Audit-Probe » ist kein Name, auch wenn jemand Probe heißt */ const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
 }
 /** Le bout de phrase capté, avec ses umlauts : la réponse le cite (« „Funkgerät“ finde ich nicht »). */
 function urwort(satz, flach) { const w = [...satz.matchAll(/[\p{L}\p{N}]+/gu)], z = flach.split(" "); for (let i = 0; i + z.length <= w.length; i += 1) if (z.every((k, j) => flachSatz(w[i + j][0]) === k)) return satz.slice(w[i].index, w[i + z.length - 1].index + w[i + z.length - 1][0].length); return flach; }

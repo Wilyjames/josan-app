@@ -32,7 +32,7 @@
 //  Ein GESCHLOSSENER Wirkungsmonat friert den Entscheid ein (die Porte verweigert) ; wieder geöffnet, änderbar.
 // ============================================================
 
-import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // audit 10.11 Lohn M3
+import { azkImKontoGilt } from "../../lib/lnOptimierung.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinTag } from "../../lib/dates.js";   // audit 10.11 Lohn M3
 export const AZK_ENTSCHEID_ART = "monatsentscheid";
 export const ENTSCHEID_FELDER = Object.freeze(["vormonatAufbau", "abbau"]);
 export const AUFBAU_WAHL = Object.freeze(["auszahlen", "vortragen"]);
@@ -136,6 +136,11 @@ export function abbauStunden(wert, defizit) {
   return R2(Math.max(0, +wert || 0));
 }
 
+/** 24.12.2026 (Z4) — solange der Monat läuft, ist er immer unter dem Soll : der Vorschlag leerte am 2. Januar das Konto von jedem im Urlaub oder krank.
+ *  AN : ein laufender oder kommender Monat schlägt keinen Abbau vor ; der Entscheid von Hand und die Schlussauszahlung beim Austritt gelten weiter. */
+export const AZK_ABBAU_MONATSENDE_SCHALTER = "lohn:azk_abbau_monatsende_1224";
+export const abbauWartet = (monat, heute = new Date()) => { try { return schalterAn(AZK_ABBAU_MONATSENDE_SCHALTER) === true && MONAT_RE.test(String(monat || "")) && String(monat) >= berlinTag(heute).slice(0, 7); } catch { return false; } };
+
 /** Für nachweis.js : den Entscheid auf das Konto des Monats legen, VOR azkFolgemonat. Setzt `azk.abbau`
  *  (Stunden, noch nicht am Saldo gedeckelt) und rend die Stunden des Vormonats-Aufbaus für die Auszahlung,
  *  dazu `info` (Vorschlag, Wahl, Autor) — nach azkFolgemonat mit `entscheidAbschliessen` vervollständigt. */
@@ -145,11 +150,11 @@ export function azkEntscheidAnwenden(azk, { liste = null, monat, maId = null, vo
   const aufVorschlag = imKonto ? 0 : verfuegbar;
   const auf = aufbauAuszahlungStunden(e.vormonatAufbau && e.vormonatAufbau.wert, verfuegbar, aufVorschlag);
   const defizit = R2(Math.max(0, +(azk && azk.abbau) || 0));
-  const roh = abbauStunden(e.abbau && e.abbau.wert, defizit);
+  const wartet = abbauWartet(monat), roh = wartet && !e.abbau ? 0 : abbauStunden(e.abbau && e.abbau.wert, defizit);
   if (azk) azk.abbau = roh;
   return { vormonatAufbau: auf, info: {
     vormonatAufbau: { verfuegbar, vorschlag: aufVorschlag, wert: e.vormonatAufbau ? e.vormonatAufbau.wert : null, eintrag: e.vormonatAufbau ? e.vormonatAufbau.eintrag : null },
-    abbau: { defizit, vorschlagRoh: defizit, wert: e.abbau ? e.abbau.wert : null, eintrag: e.abbau ? e.abbau.eintrag : null },
+    abbau: { defizit, vorschlagRoh: wartet ? 0 : defizit, ...(wartet ? { wartet } : {}), wert: e.abbau ? e.abbau.wert : null, eintrag: e.abbau ? e.abbau.eintrag : null },
     entschieden: !!(e.vormonatAufbau || e.abbau),
   } };
 }
@@ -158,7 +163,7 @@ export function azkEntscheidAnwenden(azk, { liste = null, monat, maId = null, vo
 export function entscheidAbschliessen(info, azk) {
   if (!info || !azk) return info;
   const saldoVor = R2((+azk.vormonat || 0) + (+azk.korrektur || 0));
-  const vorschlagAbbau = R2(Math.min(info.abbau.defizit, Math.max(0, saldoVor)));
+  const vorschlagAbbau = info.abbau.wartet ? 0 : R2(Math.min(info.abbau.defizit, Math.max(0, saldoVor)));
   return { ...info, saldoVor,
     abbau: { ...info.abbau, vorschlag: vorschlagAbbau, stunden: R2(azk.abbau), bezahlt: R2(azk.abbauBezahlt) },
     vormonatAufbau: { ...info.vormonatAufbau, stunden: R2(azk.ausgezahlt) } };

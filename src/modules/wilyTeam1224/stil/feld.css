@@ -1,0 +1,21 @@
+/* « FRAG WILY » · LE CHAMP — une pilule de 56 px dans une rangée de 80 (68 clavier ouvert). Vide : le micro rond, en or, à droite. Un mot écrit : la flèche
+   d'envoi prend sa place (le bouton « Fragen » d'AssistentFrage, le même geste). Texte 17 px : jamais moins de 16, sinon l'iPhone zoome. */
+#wily-faden .ja-eingabe{position:relative;inset:auto;z-index:4;flex:none;order:2;display:flex;align-items:center;gap:.5rem;width:auto;min-height:0;height:3.5rem;margin:.75rem var(--wtm-luft);padding:0 .375rem 0 1.375rem;border:0;border-radius:1.75rem;background:var(--wtm-karte);box-shadow:0 .9rem 1.9rem -1.1rem #0b162652,0 .125rem .375rem -.125rem #0b162614}
+#wily-faden .ja-eingabe::after{padding:.0875rem}
+#wily-faden[data-wtm="start"]>.ja{position:relative;z-index:3;background:var(--wtm-blatt)}
+#wily-faden .ja-eingabe .ja-inp{order:1;flex:1 1 0;min-width:0;width:auto;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;font:inherit;font-size:var(--wtm-17);letter-spacing:-.012em;color:var(--wtm-tinte);text-overflow:ellipsis}
+#wily-faden .ja-eingabe .ja-inp::placeholder{color:var(--wtm-blass);opacity:1}
+#wily-faden .ja-eingabe:focus-within{box-shadow:0 .9rem 1.9rem -1.1rem #0b162652,0 0 0 .1875rem #d9b86738}
+#wily-faden .ja-eingabe :is(.ja-ic-gross,.ja-btn-stark){position:relative;z-index:1;order:2;flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--wtm-goldknopf);color:var(--wtm-goldknopf-text);box-shadow:inset 0 1px 0 #ffffff80,0 .375rem .875rem -.375rem #a8812fa6;cursor:pointer}
+#wily-faden .ja-eingabe .ja-ic-gross svg{display:block;width:1.3125rem;height:1.3125rem}
+#wily-faden .ja-eingabe .ja-btn-stark{order:3;font-size:0}
+#wily-faden .ja-eingabe .ja-btn-stark::before{content:"";width:1.3125rem;height:1.3125rem;background:currentColor;-webkit-mask:var(--wtm-senden) center/contain no-repeat;mask:var(--wtm-senden) center/contain no-repeat}
+#wily-faden .ja-eingabe .ja-btn-stark:disabled{opacity:.5}
+#wily-faden .ja-inp:placeholder-shown~.ja-ic-gross~.ja-btn-stark{display:none}
+#wily-faden .ja-inp:not(:placeholder-shown)~.ja-ic-gross:not(.ja-ic-an){display:none}
+html[data-tastatur] #wily-faden .ja-eingabe{margin-block:.375rem}
+
+/* la permission du micro, et une voix qui se tait : une feuille calme au-dessus du champ */
+#wily-faden>.ja>:is(.ja-zustimmung,.ja-hinweis){position:relative;inset:auto;z-index:4;order:1;flex:none;margin:.75rem var(--wtm-luft) 0;padding:1.125rem;border:0;border-radius:1.375rem;background:var(--wtm-karte);box-shadow:var(--wtm-schatten),0 0 0 1px var(--wtm-haar);font-size:var(--wtm-14);line-height:1.5;color:var(--wtm-neben)}
+#wily-faden .ja-zustimmung p{margin:0;font-size:inherit;line-height:inherit;color:inherit}
+#wily-faden .ja-zustimmung .ja-gesten{display:grid;grid-template-columns:1.35fr 1fr;gap:.625rem;margin:.875rem 0 0;padding:0;border:0}

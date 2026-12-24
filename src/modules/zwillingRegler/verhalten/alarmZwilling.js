@@ -28,6 +28,7 @@
 import { maPlanbar, funktionsSchluessel, funktionenVon } from "../../verwaltung/logic.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { schichtStunden, stundenSumme } from "../etape5/impakt.js";
+import { offeneStuecke, typenDerAnforderung } from "../../verwaltung/anforderungSammeln.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { maFgStatusAm } from "../../fahrgemeinschaft/logic.js";
 import { arbeitsTage, tageVon, deckt, aktiv } from "./unterkunftZwilling.js";
@@ -173,7 +174,7 @@ export function passendeAnfrage(d, { eintraege = [], typen = [], anfragen = [] }
   for (const a of Array.isArray(anfragen) ? anfragen : []) {
     if (!a || !a.id) continue;
     const id = String(a.id);
-    let trifft = id === `dokument-angefordert:${e.mitarbeiterId}:${e.typId}`;
+    let trifft = id.startsWith(`dokument-angefordert:${e.mitarbeiterId}:`) && typenDerAnforderung(a).includes(e.typId) && !offeneStuecke(a, liste).length;   // eine Liste von Stücken : erst wenn das letzte da ist
     if (!trifft && id.startsWith("unterlage-angefordert:md:")) {
       const alt = liste.find((x) => x && String(x.id) === id.slice("unterlage-angefordert:md:".length));
       trifft = !!alt && String(alt.id) !== eid && alt.mitarbeiterId === e.mitarbeiterId && alt.typId === e.typId;

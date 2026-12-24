@@ -22,11 +22,11 @@ export const materialErfassung = (material, positionenOhnePreis) => ({ bewegunge
   ohnePreis: (positionenOhnePreis || []).filter((p) => !(+p.betrag > 0)).map((p) => p.datum || null) });
 
 /**
- * → [{ key, wort, grund, zahl?, view, tab? }]
+ * → [{ key, wort, grund, zahl?, view, tab?, wochen?, personen? }]   `personen` : [{ id, name }], donné seulement à qui a « Stundenlöhne » au menu
  * `st` : useStatistik ; `geld` : buildGeld ; `weeks` : le plan ; `sd` : Stammdaten ; `agregatTs` : date de la somme de Lohn lue à la place des taux (null : calculée ici) ;
  * `lohnFehlt` : ni taux ni somme ; `ohneSatz` : personnes sans Lohnsatz ; `mieteOhnePreis` : location sans droit au prix ; `quellenUngelesen` : absences ou Büro non lus.
  */
-export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = null, sd = null, periode, anker, agregatTs = null, lohnFehlt = false, ohneSatz = 0, mieteOhnePreis = false, quellenUngelesen = [], schaetzungFehlt = false, heute = berlinTag(new Date()) } = {}) {
+export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = null, sd = null, periode, anker, agregatTs = null, lohnFehlt = false, ohneSatz = 0, personen = null, mieteOhnePreis = false, quellenUngelesen = [], schaetzungFehlt = false, heute = berlinTag(new Date()) } = {}) {
   const aus = [], dazu = (key, wort, grund, view, mehr = {}) => aus.push({ key, wort, grund, view, ...mehr });
   const ankerIso = anker instanceof Date ? berlinTag(anker) : anker, gross = ["monat", "quartal", "jahr"].includes(periode), drin = (d) => !!d && inPeriode(d, periode, ankerIso);
   const alle = expandRecurring(st.alleKosten || [], { bis: kostenHorizont(periode, ankerIso) }), ungelesen = st.ungelesen || {};
@@ -34,7 +34,7 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
   if (lohnFehlt) dazu("lohn", "Lohn", "für diesen Zeitraum keine Summe da", "lohnauto", { tab: "monat" });
   else {
     const tag = agregatTs && berlinTag(new Date(agregatTs)); if (tag && tag < heute) dazu("lohnstand", "Lohn", "Stand {datum}", "lohnauto", { tab: "monat", zahl: datumDe(tag), platz: "{datum}" });
-    if (+ohneSatz > 0) dazu("lohnsatz", "Lohnsätze", +ohneSatz === 1 ? "{n} Person ohne Satz" : "{n} Personen ohne Satz", "loehne", { zahl: +ohneSatz });
+    if (+ohneSatz > 0) dazu("lohnsatz", "Lohnsätze", +ohneSatz === 1 ? "{n} Person ohne Satz" : "{n} Personen ohne Satz", "loehne", { zahl: +ohneSatz, ...(personen && personen.length ? { personen } : {}) });
   }
   for (const k of quellenUngelesen || []) dazu(`ungelesen:${k}`, k, "nicht gelesen", "lohnauto", { tab: "monat" });
   if (sd && !arbeitgeberSatz(sd, ankerIso)) dazu("arbeitgeber", "Arbeitgeberanteile", "nicht enthalten", "lohnauto", { tab: "konditionen" });
@@ -52,7 +52,7 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
   else if (geld && Array.isArray(geld.all)) {
     const echt = st.echterKraftstoff || new Set(), wochen = new Set();
     for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !echt.has(clean(e.baustelle)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) wochen.add(w.tag); }
-    if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size });
+    if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size, wochen: [...wochen] });
   }
   for (const [key, wort, passt, spalte, view] of QUELLEN) {
     if (ungelesen[spalte]) { if (!aus.some((x) => x.wort === wort)) dazu(key, wort, "nicht gelesen", view); continue; }

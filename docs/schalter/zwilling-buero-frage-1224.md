@@ -1,7 +1,7 @@
 # zwilling:buero_frage_1224 — « Wer fehlt im Büro? » wieder erreichbar (JUMEAU-3, 24.12.2026)
 
 **Clé** : `read_from["zwilling:buero_frage_1224"] = "an"`. Client seulement ; aucune écriture.
-Modules : `src/modules/v2/ansicht/zwilling/bueroFrage1224.jsx` ; une ligne dans `V2Zwilling.jsx` (`V2Szenarien`, branche « semaine réelle »).
+Modules : `src/modules/v2/ansicht/zwilling/bueroFrage1224.jsx`, `bueroAnsicht1224.jsx` (la présentation, relue par CSS-BUERO et MA-TELEFON ; `BueroEcht.jsx` calcule et la lui passe) ; une ligne dans `V2Zwilling.jsx` (`V2Szenarien`, branche « semaine réelle »).
 
 **Empfehlung: an.**
 
@@ -19,7 +19,7 @@ Conditions, toutes requises : cette clé, `concept:v2_zwilling_echt_1218`, `conc
 
 ## Ce qui ne change pas
 
-La question « Einstellen oder schulen » n'est pas reprise ici : elle a son écran sous « Vergleich ». Aucune règle CSS neuve : la feuille existante du Zwilling (`stil.js`) est posée avec la carte, sans elle les quatre listes sortaient sans mise en forme. Les profils sont dits par leur nom (`DROLE_LABEL`), plus par leur code. Rien n'est écrit ; la lecture du serveur ne part qu'à l'appui sur la question.
+La question « Einstellen oder schulen » n'est pas reprise ici : elle a son écran sous « Vergleich ». La feuille existante du Zwilling (`stil.js`) est posée avec la carte, sans elle les quatre listes sortaient sans mise en forme. Les profils sont dits par leur nom (`DROLE_LABEL`), plus par leur code. Rien n'est écrit ; la lecture du serveur ne part qu'à l'appui sur la question.
 
 ## Essais
 

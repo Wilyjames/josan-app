@@ -5,7 +5,7 @@ vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), scha
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL } from '../frage.js'
-import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
+import { gefahrAntwort, ketteVon, tagWort, tunVon, mitErsatz } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
 import { antwortAus } from '../../josan/antwort.js'
@@ -132,6 +132,13 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das', 'Ja, mach das.', 'Ja bitte', 'mach', 'ok mach das', 'Ok, mach es bitte!']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
     const ohne = await frag('Was ist morgen gefährlich?'); expect((unterwegs('Mach das', { ...o, faden: [{ id: 'a1', f: ohne }] }) || {}).satz).toBe(undefined)
   })
+  it('« Besten Weg übernehmen » : premier bouton, seulement pour qui écrit au plan ; « Mach das » et « zeig mir » restent', async () => {
+    const b = { ...welt(), D2: { f: [FAELLE[1]] } }; b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const re = async () => ({ gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl: [{ id: '21.12-27.12.26|0|3', bn: 'Musterbau', von: 5, beginn: 5, bes: [{ p: 1, fn: '150 SA' }] }] }] }), q = { art: 'gefahr', tag: MORGEN, zeig: true, roh: 'x' }
+    const mit = await gefahrAntwort(q, b, re, { heute: HEUTE, uebernehmen: true }), ohne = await gefahrAntwort(q, b, re, { heute: HEUTE })
+    expect(mit.gesten[0]).toMatchObject({ id: 'weg_uebernehmen', art: 'zwilling', ziel: { uebernehmen: { fall: 'posten-b', schichten: [{ bau: 'Musterbau', personen: [{ name: 'Marco Muster', funktion: '150 SA' }] }] } } })
+    expect(mit.gesten.slice(1)).toEqual(ohne.gesten); expect(mit.zeig).toEqual(ohne.zeig); expect(mit.vorschlaege).toEqual(ohne.vorschlaege); expect(ohne.gesten.some((g) => g.id === 'weg_uebernehmen')).toBe(false)
+  })
   it('la chaîne et ce qui manque, seuls', () => {
     expect(ketteVon(FAELLE[1]).map((q) => [q.wer, q.std, q.z, q.haus])).toEqual([['Einsatzleitung', 7.5, 'x', 'wochenplan'], ['LN-Management', 7.5, 'w', 'berichte'], ['Kraftstoff', null, 'w', 'kraftstoff']])
     expect(ketteVon(null)).toEqual([])
@@ -233,7 +240,11 @@ describe('« Mach das » après chaque proposition de Wily : une réponse qui pr
   })
   it('deux boutons d’ordre, aucun bouton, un refus, ou autre chose que oui : rien de neuf', () => {
     const zwei = { sprache: 'de', art: 'antwort', saetze: [{ text: 'x', kopf: true }], gesten: [g('a'), g('b')] }, ohne = { ...zwei, gesten: [{ id: 'nav', art: 'navigation' }] }
-    expect(unterwegs('Mach das', o(zwei))).toBe(null); expect(unterwegs('Mach das', o(ohne))).toBe(null); expect(unterwegs('Wer arbeitet morgen?', o({ ...zwei, gesten: [g('a')] }))).toBe(null)
+    const sagt = (f) => { const r = unterwegs('Mach das', o(f)); expect([r.satz, r.geste, r.ja]).toEqual([undefined, undefined, undefined]); return r.f.saetze.map((x) => x.text).join(' ') }
+    expect(sagt(zwei)).toMatch(/^Ich habe dir 2 Wege vorgeschlagen\. Tippe oben auf den, den du willst\./); expect(sagt(ohne)).toBe('Hier wartet nichts, was ich ausführen kann. Sag mir, was ich tun soll.')
+    expect(sagt({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })).toBe('Ich rechne noch. Warte bitte, bis meine Antwort da ist.')
+    expect(unterwegs('Ja', o(ohne))).toBe(null)
+    expect(unterwegs('Wer arbeitet morgen?', o({ ...zwei, gesten: [g('a')] }))).toBe(null)
     expect((unterwegs('Mach das', o({ ...zwei, art: 'refus', gesten: [g('a')] })) || {}).geste).toBeUndefined()
   })
 })
@@ -265,5 +276,24 @@ describe('branché : l’assistant et la ville lisent la même phrase', () => {
     expect(a.knoepfe.map((k) => k.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(a.quelle).toEqual({ art: 'gefahr' }); expect(a.zeig).toEqual({ fall: 'fahrzeug-c' })   // « zeig mir » : la page va au cas elle-même (seite/stadt-sprechen.js)
     const ohne = await stadtAntwort({ text: 'Was ist morgen gefährlich?' }, { ...welt(), gelesen: 0, quelle: 'direkt', nichtGelesen: [] }, null, { jetzt: () => Date.parse('2026-12-23T09:00:00Z') }); expect('zeig' in ohne).toBe(false)
     AN.sprechen = false; expect(await stadtAntwort({ text: 'Zeig mir, was morgen gefährlich ist.' }, { ...welt(), gelesen: 0, quelle: 'direkt', nichtGelesen: [] }, null)).toBe(null); AN.sprechen = true
+  })
+})
+
+describe('« Was wäre, wenn X ausfällt? » puis « Mach das »', () => {
+  const platz = { iso: '2026-12-25', zeit: '06:00-14:00', baustelle: 'Testdorf BÜ', funktion: '325 BÜP', ersetzt: 'Joris Fernbach', keiner: '', personen: [{ name: 'Kira Vorlage', gut: [], offen: ['kein Nachweis für 325 erfasst'], tun: false }] }, leer = { ...platz, iso: '2026-12-24', personen: [] }
+  const b = { D1: { ma: [{ n: 'Joris Fernbach' }], o: [], bs: [] }, kern: { f: [], jetzt: 0 } }, q = { art: 'wenn', wer: 'joris fernbach' }
+  const r = (summe, n = 1) => async () => ({ gelesen: true, schichten: Array.from({ length: n }, () => ({ bn: 'Testdorf BÜ', wann: 'Fr' })), summe, opt: [], ng: [] }), frag = (summe, stellen, n) => antwortAus(q, b, r(summe, n), { heute: HEUTE, liste: async () => ({ gelesen: true, stellen }) })
+  it('Wily demande s’il cherche l’Ersatz ; « Mach das » rend la phrase d’ordre, la première Schicht qui a quelqu’un', async () => {
+    const f = mitErsatz(await frag(480, [leer, platz])), satz = 'Such einen Ersatz für Joris Fernbach am 25.12.2026 in Testdorf BÜ'
+    expect(f.saetze.filter((x) => !x.grenze).at(-1).text).toBe('Soll ich für Joris Fernbach am 25.12.2026 in Testdorf BÜ einen Ersatz suchen?')
+    for (const t of ['Mach das', 'Ja', 'ok']) expect([t, (unterwegs(t, { kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f }] }) || {}).satz]).toEqual([t, satz])
+  })
+  it('personne ne peut entrer, ou aucune liste : rien n’est proposé, la réponse reste la même', async () => {
+    const ohne = await frag(480, [leer]); expect(mitErsatz(ohne)).toBe(ohne); expect(mitErsatz(null)).toBe(null); const x = { saetze: [] }; expect(mitErsatz(x)).toBe(x)
+  })
+  it('une Schicht déjà ouverte : jamais « 0 Std. », les mots de la carte avant le geste', async () => {
+    const eins = (await frag(0, [platz])).saetze[0].text, zwei = (await frag(0, [platz, platz], 2)).saetze[0].text
+    expect(eins).toContain('verliert 1 schon offene Schicht noch eine Person.'); expect(zwei).toContain('verlieren 2 schon offene Schichten noch je eine Person.'); expect(eins + zwei).not.toMatch(/0 Std/); expect((await frag(0, [platz])).saetze[1].block).toBe('zwilling_schichten_schon'); expect((await frag(480, [platz])).saetze[1].block).toBe('zwilling_schichten')
+    expect((await frag(480, [platz])).saetze[0].text).toContain('reißt das 8 Std. auf, in 1 Schicht.')
   })
 })

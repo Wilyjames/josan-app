@@ -28,7 +28,7 @@ export function zahlenVon(S, { bereich = null } = {}) {
     S.lohn ? `${mehrzahl(S.lohn, "Schritt", "Schritte")} zum Lohn sind nicht dabei.` : null,
     bereich == null || bereich === "geld" ? "Geld: Belege gehen nur nach deiner Prüfung an Lexoffice." : null,
     "Was hinfällig wurde oder nur eine Probe war, zählt nicht.",
-    S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
+    S.gekuerzt ? "Von den Aufträgen sind die ältesten nicht gelesen." : null,
     ...S.nichtGelesen.map((x) => `Nicht gelesen: ${x.name}.`),
   ].filter(Boolean);
   return { gelesen: !!S.spuren, teil, tage: TAGE, zahlen, ausnahmen };

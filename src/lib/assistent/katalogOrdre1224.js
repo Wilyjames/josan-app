@@ -73,6 +73,7 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   const s = a.schritte[0], view = txt(s.args && (s.args.view || s.args.ziel)), name = SCHIRM_NAME[view]; if (s.porte !== "gehZu" || !name) return null;
   let darf; try { darf = (ansichtenVon(kontext && kontext.drole) || []).includes(view); } catch { darf = false; }
   const satz = (text, x = {}) => ({ text, ...x });
+  const roh = txt((kat && kat.satz) || (befehl.lesart && befehl.lesart.roh)); if (!darf && !(kontext && kontext.drole) && roh && !OEFFNE.test(roh)) return { ziel: null, f: { sprache: "de", art: "refus", kurz: true, gesten: [], saetze: [satz("Diese Frage kenne ich nicht.", { kopf: true })] } };   // MA-1 24.12 : « wo ist hier Toilette » bekam « Das geht im Bereich Wochenplan »
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],

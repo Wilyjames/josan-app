@@ -107,7 +107,7 @@ const LESER = {
   },
   qm({ t, klar, p, ort }) {
     const z = zeitWorte(klar), ORT = ort ? [nameWeg(ort)] : [];
-    if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";
+    if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t) && !/^(?:bitte )?(?:zeig|offne|offene|geh zu|wo|wie|was|welche|wann|wer)/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";
     if (/\bnachweis ?paket\b|\b(?:nachweise|unterlagen|mappe)\b.*\b(?:zusammenstellen|vorbereiten|packen|zusammen|sammeln)\b|\b(?:stell|bereite|pack|sammel)\w*\b.*\b(?:nachweise|unterlagen)\b.*\baudit/.test(t)) return ort ? fuge("Bereite das Nachweis-Paket für", `${ort}${z ? "," : ""}`, z, "vor") : "Bereite das Nachweis-Paket vor.";
     if (/\b(?:qualitatsbericht|bericht|meldung)\b/.test(t) && /\b(?:kunden?|auftraggeber|ag|gmbh)\b/.test(t)) return ort ? `Bereite die Meldung an den Auftraggeber für ${ort} vor` : "Bereite die Meldung an den Auftraggeber vor.";
     if (/\blektion\b|\bschreib\w*\b.*\blehre\b|\blehre\b.*\b(?:daraus|aufschreiben|schreiben|festhalten)\b|\bdaraus lernen\b/.test(t)) return ort ? `Schreib eine Lektion für ${ort}` : "Schreib eine Lektion für eine Baustelle.";

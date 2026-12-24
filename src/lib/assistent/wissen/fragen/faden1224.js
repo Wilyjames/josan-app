@@ -37,7 +37,7 @@ const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese ant
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
-const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr))*$/iu;
+const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:[\s,]+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr|und|tschüss|tschüß|ciao|bis\s+(?:morgen|dann|bald|später)))*$/iu;
 const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend|zahl|überweis|kündig)\p{L}*(?=\s)/iu;
 const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis wann (?:wohnt|bleibt) (?:er|sie)(?: dort| noch)*)$/iu;
 /** Ein Auftrag mit « ihm », « ihn », « seine Unterkunft » : der Name der Person, von der gerade die Rede war. `null` : kein Auftrag, kein Fürwort, oder « das/es » (das schickt schicken()). */

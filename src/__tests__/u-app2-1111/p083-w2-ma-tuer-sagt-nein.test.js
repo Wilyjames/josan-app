@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import { zeile, klammerAb, ausfuehren } from "./_app.js";
 
 function tuer() {
-  const z = zeile("tueren={{gehZu:(z)=>{if(!z)return;");
+  const z = zeile("wilyTueren={gehZu:(z)=>{if(!z)return;");   // 24.12.2026 : la même porte, mot pour mot, a un nom (l.19778) : « Heute » et le chat « Frag Wily » de Team la partagent
   const ab = z.indexOf("gehZu:(z)=>{") + "gehZu:(z)=>".length;
   const rufe = [];
   const merke = (name) => (...a) => { rufe.push([name, ...a]); };

@@ -75,7 +75,7 @@ describe("V6.verw.1d · ① gestes et plafonds", () => {
     const d = (id) => gesteDeckel(gesteVon(id), {});
     expect(Object.fromEntries(VERW_DATEIEN_GESTEN.map((g) => [g.id, d(g.id)]))).toEqual({
       "dateien.lnHochladen": 1, "dateien.rechnungZuordnen": 1, "dateien.lnEntfernen": 1, "dateien.rechnungEntfernen": 1,
-      "dateien.tankbelegHochladen": 1, "dateien.tankbelegEntfernen": 3, "dateien.fotoHinzufuegen": 1, "dateien.fotoVerschieben": 1,
+      "dateien.tankbelegHochladen": 1, "dateien.tankbelegEntfernen": 4, "dateien.fotoHinzufuegen": 1, "dateien.fotoVerschieben": 1,
       "dateien.fotoLoeschen": 3, "dateien.fotoWiederherstellen": 1, "dateien.statusSetzen": 1, "dateien.statusEntfernen": 1,
       "dateien.lnFreigeben": 2, "dateien.alleFreigeben": 1, "dateien.auFreigeben": 1 });
     expect(gesteGrenzeText(gesteVon("dateien.alleFreigeben"))).toBe("Die Listen (LN, AU, Lohn) rechnet nur die Speicher-Ansicht des offenen Fensters: kein Schreibweg ohne sie: höchstens Stufe 1");   // V6.reprise
@@ -104,9 +104,9 @@ describe("V6.verw.1d · ② les déclencheurs", () => {
   });
 });
 
-describe("V6.verw.1d · ③ le passage complet (niveau 4 du domaine)", () => {
+describe("V6.verw.1d · ③ le passage complet (niveau 3 du domaine)", () => {
   it("tout attend le Ja (ou reste un Vorschlag) ; Ja → corbeille ; Rückgängig rend la photo", async () => {
-    karte(ALLE); autopilot(4); await wirkungLaden();
+    karte(ALLE); autopilot(3); await wirkungLaden();
     R.fotos = FOTOS;
     R.store["state:fuelreq"] = { belege: [{ id: "B1", dateiId: "d1", createdAt: "2026-12-01" }, { id: "B2", dateiId: "d1", createdAt: "2026-12-02" }] };
     R.store["state:ln"] = { "2026-03-02|0|2026-03-02": { fileId: "a", st: "geprueft" } };
@@ -133,7 +133,7 @@ describe("V6.verw.1d · ④ Dokumente", () => {
     expect(VERW_DOKUMENTE_GESTEN.length).toBe(10);
     expect(new Set(VERW_DOKUMENTE_GESTEN.map((g) => g.ablauf)).size).toBe(5);
     expect(Object.fromEntries(VERW_DOKUMENTE_GESTEN.map((g) => [g.id, gesteDeckel(gesteVon(g.id), {})]))).toEqual({
-      "dok.ausgeben": 1, "dok.rueckgabe": 1, "dok.unterschrieben": 3, "dok.neueVersion": 3, "dok.archivieren": 3,
+      "dok.ausgeben": 1, "dok.rueckgabe": 1, "dok.unterschrieben": 4, "dok.neueVersion": 4, "dok.archivieren": 4,
       "dok.korrigieren": 1, "dok.freigeben": 1, "dok.unterschreiben": 1, "dok.bauueberwacher": 1, "dok.zurueckAnManager": 1 });
     expect(gesteGrenzeText(gesteVon("dok.unterschreiben"))).toBe("Eine Unterschrift leistet nur ein Mensch: höchstens Stufe 1");
     R.dok = DOK;
@@ -142,8 +142,8 @@ describe("V6.verw.1d · ④ Dokumente", () => {
     expect(await f("dok.neueVersion")).toEqual([{ schluessel: "dok.neueVersion:D2", ctx: { id: "D2", version: 1 } }]);   // D3 a déjà sa suivante
     expect(await f("dok.archivieren")).toEqual([{ schluessel: "dok.archivieren:D3", ctx: { id: "D3", nachfolger: "D3b" } }]);   // D5 déjà archivé
   });
-  it("niveau 4 : tout attend le Ja ; Ja → les portes du magasin ; un refus → fehler", async () => {
-    karte(ALLE); autopilot(4); await wirkungLaden();
+  it("niveau 3 : tout attend le Ja ; Ja → les portes du magasin ; un refus → fehler", async () => {
+    karte(ALLE); autopilot(3); await wirkungLaden();
     R.dok = [...DOK, { id: "verweigert", zustand: "zurück erhalten", rueckgabe: {}, version: 1 }];
     const S = server();
     expect((await vernetzungLauf(S)).ergebnisse).toEqual({ wartet_ja: 4 });
