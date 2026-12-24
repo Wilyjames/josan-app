@@ -26,3 +26,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004200 | fuenf_tabellen_mit_klasse_1224 (cinq tables entrent dans la photo de nuit) | SRV2 |
 
 **Prochain libre : 20261224004300**
+
+| 20261224004300 | ablauf_schritt_an_traeger_1224 (le fait « Ein Schritt wartet » va aussi au profil qui porte le pas) | JUMEAU-2 |
+
+**Prochain libre : 20261224004400**
