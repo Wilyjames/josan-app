@@ -45,6 +45,7 @@ const INAPP = (() => {
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
     L.stand = String(d.stand); L.satz = String(d.satz || ''); clearTimeout(uhr); zeigen();
+    if (L.stand === 'entschieden') return heim();   /* jemand anderes war schneller: nichts mehr zu übernehmen, die Stadt zeigt den Stand von jetzt */
     if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) { PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' }); heim(); }
   });
   /* Die App hat wirklich etwas geändert: Die Probe dieses Weges ist vorbei. Fenster zu und zurück auf „Jetzt“, sonst wartet der neue Stand, bis jemand von Hand „Jetzt zeigen“ drückt,
