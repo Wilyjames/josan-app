@@ -8,6 +8,8 @@ export const quellen = () => ({
     ],
     zuordnungen: [{ id: "z1", unterkunftId: "u2", baustelle: "Gleis Beispiel", von: "2026-12-14", bis: "2026-12-20", geplant: 1, tatsaechlich: 0 }],
     regeln: { bedarfAbStufe: "fern" },
+    vertraege: [{ id: "v1", unterkunftId: "u1", von: "2026-10-01", bis: "2026-12-22", status: "Aktiv", betrag: 900, nebenkosten: 100, zyklus: "monatlich" }],
+    zahlungen: [{ id: "za1", unterkunftId: "u1", vertragId: "v1", monat: "2026-10", betragSoll: 1000, betragIst: 1000, faelligAm: "2026-10-05" }, { id: "za2", unterkunftId: "u1", vertragId: "v1", monat: "2026-11", betragSoll: 1000, betragIst: 400, faelligAm: "2026-11-05" }, { id: "za3", unterkunftId: "u1", vertragId: "v1", monat: "2026-12", betragSoll: 1000, betragIst: 0, faelligAm: "2026-12-05" }],
   },
   unterkunftPruefung: {
     entscheidungen: [

@@ -237,7 +237,7 @@
     [
      93,
      171,
-     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -517,12 +517,12 @@
     [
      810,
      955,
-     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      956,
      1158,
-     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1159,

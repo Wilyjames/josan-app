@@ -21,7 +21,7 @@ import { ereignisAn, lueckenAn } from "./leser.js";
 import { gestenAlle } from "./gesten.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { vorabRpc, REGEL } from "../refusVorab1218.js";
-import { laufQuellen, wirkungAn } from "./lauf.js";
+import { anfrageQuellen, wirkungAn } from "./lauf.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 /** LOT 55 : les champs simples d'un objet (nombre, texte, booléen, null) — ce qu'un brouillon peut porter. */
@@ -80,7 +80,7 @@ export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null, o
   if (!a || !r || !t) return { lief: false, grund: "eingabe" };
   let j;
   try { j = await journal({ p_art: t, p_ref: r, p_ablauf: a, p_ausgeloest_von: txt(ausgeloestVon) || null }); } catch { j = null; }
-  const quellen = laufQuellen();
+  const quellen = anfrageQuellen();   // 24.12 : le compte du serveur (lauf.js)
   const folgen = [];
   for (const f of folgenVon(a)) {
     if (f.paie && !wirkungAn("lohn")) { folgen.push({ folge: f.nach, tun: "paie", stufe: 0 }); continue; }   // LOT 54 : clé vernetzung:wirkung_lohn_1217 AN → la suite de paie part comme les autres

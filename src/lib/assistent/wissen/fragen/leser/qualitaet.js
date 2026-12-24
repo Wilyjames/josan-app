@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : QUALITÄT (qm-f1 … qm-f7). Abweichungen: abweichungenAntwort (faktenraum.js) mit seiner Sicht je Profil. Nachweise: die Audit-Mappe (wochenBefunde, ketteFuer).
+// JOSAN · Fragen des Katalogs : QUALITÄT (qm-f1 … qm-f10). Abweichungen: abweichungenAntwort (faktenraum.js) mit seiner Sicht je Profil. Nachweise: die Audit-Mappe (wochenBefunde, ketteFuer).
 // DB-Erklärung: die Matrix von lib/audit/db-anforderungen.js. Ihr Stand ist erklärt, nicht geprüft: die Antwort sagt es.
 import { abweichungenAntwort } from "../../../faktenraum.js";
 import { nkSichtbarFuer, NK_STATUS_WORT, NK_SCHWERE_WORT } from "../../../../audit/nichtkonformitaeten.js";
@@ -7,9 +7,14 @@ import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit
 import { DB_ANFORDERUNGEN, DB_STAND } from "../../../../audit/db-anforderungen.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
 import { entscheidungenFuer, regelkreisLesen } from "../../../../entscheidungen.js";
+import { hatRecht } from "../../../../rechte.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen, wochenJeBaustelle } from "../werkzeug.js";
 
 const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
+/** Eine Ansicht, die jedes Büro-Profil im Menü hat. */
+const BUERO_ANSICHT = ["assistent", "kommunikation", "plan"];
+/** Wer das Verbandbuch lesen darf (lesen.verbandbuch, 20261130160200) : Verwaltung, Lohn, Geschäftsführung, Administrator. */
+export const darfVerbandbuch = (drole) => !!drole && hatRecht("lesen.verbandbuch", drole, ["master", "chefin", "verwaltung", "lohn"]);
 const klein = (s) => txt(s).toLowerCase();
 const SCHWERE = ["hoch", "mittel", "gering"];
 const rang = (k) => { const i = SCHWERE.indexOf(k.schwere); return i < 0 ? 1.5 : i; };
@@ -27,7 +32,7 @@ const HAUS = { "qm-f1": ["nk_bewertung_offen", "Abweichung ist", "Abweichungen s
 function imHaus(x, id) {
   if (!HAUS[id] || !x.welt.file) return null; const [regel, ein, viele, was] = HAUS[id];
   // Das Gerät kennt nur, was dieses Profil sehen darf (nkLage.js) ; die Lage zeigt dazu, was ein anderer Platz an den Server gemeldet hat. Darum beide Wege, das Größere (jeder Fall einmal).
-  let hier = 0, lage = 0;
+  let hier = 0, lage;
   try { const r = regelkreisLesen(x.drole, [regel], x.welt.file)[regel]; if (r && r.gemessen) hier = r.faelle || 0; } catch { hier = 0; }
   try { lage = entscheidungenFuer(x.drole, x.welt.file).filter((f) => f.regel === regel && !f.nichtGemessen).reduce((n, f) => n + (f.anzahl > 0 ? Math.trunc(f.anzahl) : 1), 0); } catch { lage = 0; }
   const n = Math.max(hier, lage); return n > 0 ? `${zahlWort(n, ein, viele)} ${was}` : null;
@@ -71,6 +76,27 @@ export const QUALITAET = {
       const wann = z ? `${z.wort}: ` : "";
       if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
       return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW });
+    },
+  },
+  "qm-f8": {   // l'origine « Reklamation eines Auftraggebers » du registre
+    titel: "Offene Reklamationen", quelle: "Register der Abweichungen (Reklamation eines Auftraggebers)",
+    leser(x) {
+      const a = register(x); if (!a) return ungelesen("Offene Reklamationen");
+      const R = new Set(liste(x.welt.abweichungen).filter((n) => txt(n.herkunft && typeof n.herkunft === "object" ? n.herkunft.art : n.herkunft) === "reklamation").map((n) => txt(n.id)));
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter((k) => R.has(txt(k.id))).filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), wann = z ? `${z.wort}: ` : "", grenze = "Gezählt ist, was im Register als Reklamation eines Auftraggebers eingetragen ist.";
+      return satz(l.length ? `${wann}${zahlWort(l.length, "Reklamation ist", "Reklamationen sind")} offen${wo(x)}.` : `${wann}Es ist keine Reklamation offen${wo(x)}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW, grenze });
+    },
+  },
+  "qm-f9": {   // aucune date d'Audit dans l'app (verwAudit.js : « Kein Auditdatum im System »)
+    titel: "Termin für das nächste Audit", quelle: "App (dort ist kein Feld für einen Audit-Termin)", ansicht: BUERO_ANSICHT,   // niemand hat das Datum : jedes Büro-Profil hört dasselbe
+    leser: (x) => satz("Den Termin für das nächste Audit kennt die App nicht.", [], !["qmcockpit", "auditmappe"].every((v) => x.menu.includes(v)) ? {} : { ziel: MAPPE, grenze: "Ob die Nachweise bereit sind, kann ich prüfen. Frag mich: « Sind wir bereit für das Audit? »" }),
+  },
+  "qm-f10": {   // SANTÉ : le nombre seul (vertrag.js). Ni nom, ni lieu, ni blessure ; qui les lit les trouve au Verbandbuch
+    titel: "Arbeitsunfälle", ansicht: ["medizinisch", "lohnauto"], quelle: "Verbandbuch (gemeldete Arbeitsunfälle)", darf: darfVerbandbuch, braucht: ["unfaelle"],
+    leser(x) {
+      const jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` }, l = x.q.unfaelle.filter((u) => inZeit(u.tag, z)), offen = l.filter((u) => u.offen).length, ohne = x.q.unfaelle.filter((u) => !u.tag).length;
+      return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Arbeitsunfall ist", "Arbeitsunfälle sind")} gemeldet${offen ? `, ${offen} noch nicht fertig bearbeitet` : ""}.` : `${z.wort}: Es ist kein Arbeitsunfall gemeldet.`, [],
+        { grenze: `Namen und Einzelheiten nenne ich nicht. Sie stehen im Verbandbuch.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` });
     },
   },
   "qm-f2": {
@@ -150,4 +176,4 @@ export const QUALITAET = {
     },
   },
 };
-for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }
+for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4", "qm-f8"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }

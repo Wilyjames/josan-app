@@ -34,6 +34,7 @@ function UebertragVerfallWaechter({ mitarbeiter }) {   // eslint-disable-line re
 
   useEffect(() => {
     if (!luAn(LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) || vw.laedt || !vw.uebertragVerfallBuchen) return;
+    if (vw.ohneWert || vw.lesefehler) return;   // MA-1 24.12 : ohne gelesene Konten kein « Verfall gebucht, niemand betroffen »
     const now = new Date();
     const jahr = now.getFullYear();
     const marken = vw.uebertragVerfallGebucht || {};

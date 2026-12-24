@@ -19,6 +19,8 @@ import { geraetTeile } from '../../../../lib/geraetTeile1224.js'
 export const LIEST_AUCH = Object.freeze({ netz_zwilling_verlauf: 'nur wegen gen_random_uuid (Pseudonyme je Lesung), 20261204200010' })
 /** So weist sich der Rechner des Planspiels beim Server aus : « alles lesen » gilt nur für seine Anfragen (planspiel_alles_lesen, 20261223149100). Eine Kopfzeile, die der Server schon durchlässt. */
 export const WER_FRAGT = 'josan-planspiel'
+/** K7 (24.12.2026) : `supabase.rest.fetch` setzt diese Kopfzeile nicht selbst. Ohne sie liest das Büro vorab nur, was es sonst sieht : Absagen, oder Tabellen mit zu wenig Zeilen, die als ganz gelten. */
+export const mitAusweis = (init = {}) => ({ ...init, headers: { ...init.headers, 'X-Client-Info': WER_FRAGT } })
 const RUFE = new Set([...LESE_RUFE, ...Object.keys(LIEST_AUCH)])
 /** Une demande qui ne change rien au serveur ? */
 export function istLesen(url, methode = 'GET', koerper = null) {

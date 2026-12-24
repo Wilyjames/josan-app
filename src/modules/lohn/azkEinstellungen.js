@@ -14,7 +14,7 @@
 //     erfährt es über die Glocke (Setzen und Rücknahme) ; ein Doppelklick
 //     legt keine zweite Zeile an (Garde des Inhalts, wie azk.js).
 // ============================================================
-import { seriellesRepository, sGet, sSet } from "../../lib/storage.js";
+import { seriellesRepository, sGet, sSet } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -76,7 +76,7 @@ const _roh = {
     const p = einstellungPruefen({ ziel, ab, werte }, alle);
     if (p.fehler) throw new Error(p.fehler.join(" · "));
     const zu = await geschlossenAbOderNach(ab);
-    if (zu) throw new Error(`${tt("Der Monat")} ${zu} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
+    if (zu) throw zuFehler(`${tt("Der Monat")} ${zu} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
     const z = clean(ziel);
     const eintrag = {
       id: `azke-${ab}-${z}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
@@ -119,7 +119,7 @@ const _roh = {
     const zu = alt.art === AZK_ENTSCHEID_ART
       ? ((((await abschlussRepository.list()) || {})[alt.monat] || {}).status === "geschlossen" ? alt.monat : null)
       : await geschlossenAbOderNach(alt.ab);
-    if (zu) throw new Error(`${tt("Der Monat")} ${zu} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
+    if (zu) throw zuFehler(`${tt("Der Monat")} ${zu} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`);
     const marke = { grund: clean(grund), akteur: akteurVon(akteur), ts: new Date().toISOString() };
     await sSet(AZK_EINSTELLUNGEN_KEY, alle.map((e) => (e && e.id === id ? { ...e, zurueckgenommen: marke } : e)));
     try {

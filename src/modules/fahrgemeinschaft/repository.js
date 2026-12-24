@@ -4,7 +4,7 @@
 //  (Einsatzplanung + Fuhrpark) : les deux profils écrivent ICI, la file
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
-import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js"; import * as storageModul from "../../lib/storage.js";   // PR-verw-c-09 : la porte nachPruefungSetzen (a/l-storage-1111), lue si elle existe
+import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import * as storageModul from "../../lib/storage.js";   // PR-verw-c-09 : la porte nachPruefungSetzen (a/l-storage-1111), lue si elle existe
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -62,7 +62,7 @@ async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   
   const m = String(datum || "").slice(0, 7);
   const geschlossen = await monatGeschlossen(datum, { hintergrund });
   if (geschlossen)
-    throw Object.assign(new Error(geschlossen === "unlesbar" ? `Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt (${m}): ${was} wird nicht ausgeführt.` : `Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`), { monatUnlesbar: geschlossen === "unlesbar" });   // H3 · tour 3 : la marque que l'annonce lit (kaskadeRefus.js)
+    throw Object.assign(zuFehler(geschlossen === "unlesbar" ? `Stand des Monatsabschlusses nicht lesbar — wie geschlossen behandelt (${m}): ${was} wird nicht ausgeführt.` : `Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`), { monatUnlesbar: geschlossen === "unlesbar" });   // H3 · tour 3 : la marque que l'annonce lit (kaskadeRefus.js)
 }
 
 /** Bloc 25 — combien de véhicules roulent DÉJÀ vers ce chantier ce jour-là

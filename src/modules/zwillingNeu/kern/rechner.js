@@ -7,7 +7,7 @@ import { supabase } from "../../../supabase.js";
 import { _readFromFuerBank as karteSetzen, schalterAn } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { frischEreignis } from "../../../lib/frische.js";
-import { rechteLaden } from "../../../lib/rechte.js";
+import { rechteLaden, rechteLeihen } from "../../../lib/rechte.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
@@ -15,7 +15,7 @@ import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { VORRAT } from "../../planspielFassung/direkt/arbeiter/klient.js";
 import { AUS_SCHALTER } from "../../planspielFassung/direkt/arbeiter/buendel.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { teileLaden } from "./faelle.js";
 import { kontenEinmal, oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";
@@ -36,9 +36,9 @@ function einrichten({ profil, karte, akteur, geliehen, vorrat, senden }) {
   // le Worker a son propre client, qui n'écrit jamais dans le magasin : la lecture unique de l'ouverture (S5) s'ouvre ici aussi, 20 s, et oublie à chaque sonnette
   // `vorrat` : ce que la page vient de lire (josan:zwilling_eins_1223 seulement)
   oeffnungsFenster(supabase, { vorrat, schreibtNie: true }); kontenEinmal(supabase);
-  const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechte();
+  const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechteLeihen(geliehen && geliehen.rechte) ? Promise.resolve() : rechte();   // SRV2 : die Tabelle der Seite, wenn sie sie leiht (zwilling:rechte_geliehen_1223)
   return {
-    schicken, da: () => rechteDa, /** `eben` : le premier passage garde ce que la page vient de prêter ; tous les autres oublient d'abord. */ kontext: (alt, eben = false) => { if (!eben) frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); }, karte: karteSetzen, leihe,
+    schicken, da: () => rechteDa, rechteLeihen, /** `eben` : le premier passage garde ce que la page vient de prêter ; tous les autres oublient d'abord. */ kontext: (alt, eben = false) => { if (!eben) frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); }, karte: karteSetzen, leihe,
     /** Schlüssel, die gleich einzeln gebraucht werden, in einer Anfrage. Fällt sie aus, liest jeder wie bisher. */
     async vorher(keys) { oeffnungsFenster(supabase, { schreibtNie: true }); try { await window.storage.getViele([...keys]); } catch { /* einzeln */ } },
     /** Des tables ont changé : les mémoires de lecture et les droits d'abord. */
@@ -62,7 +62,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, vorrat, se
     async nachricht(d) {
       if (d.art === "karte") return E.karte(d.karte);
       if (d.art === "geliehen") return E.leihe(d.geliehen);
-      if (d.art === "los") { gezeigt = gezeigt || !!d.schon; if (vorrat && d.vorrat) oeffnungsFenster(supabase, { vorrat: d.vorrat, schreibtNie: true }); await E.da(); return D.start(); }
+      if (d.art === "los") { gezeigt = gezeigt || !!d.schon; if (d.rechte) E.rechteLeihen(d.rechte); if (vorrat && d.vorrat) oeffnungsFenster(supabase, { vorrat: d.vorrat, schreibtNie: true }); await E.da(); return D.start(); }
       if (d.art === "geaendert") { await E.gehoert(d.tabellen); return D.geaendert(d.tabellen); }
       // les calculs que l'écran Entscheidungen demande après la liste : même Worker, même mémoire, mêmes droits
       if (d.gruppe) return (await (neben ||= import("../entscheidung/rechner.js").then((m) => m.gruppenNeu({ E, senden })))).nachricht(d);

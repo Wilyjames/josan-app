@@ -14,7 +14,7 @@ import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
-import { urteil, ANTWORT_FEHLT } from "../assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../antwortSpur.js"; import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
+import { urteil, ANTWORT_FEHLT, WARTET_AUF_NETZ, ausstandBild, neuImAusstand } from "../assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../antwortSpur.js"; import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
   try {
@@ -122,9 +122,26 @@ export const STUMM_TEXT = Object.freeze({
   ja: "Der Server hat nicht geantwortet. Vielleicht ist dein Ja schon gespeichert: bitte lies den Stand neu, bevor du es noch einmal sagst.",
   ergebnis: "Der Schritt ist gemacht, aber der Server hat das Ergebnis nicht bestätigt. Bitte prüfen, bevor du es noch einmal machst.",
   rueck: "Der Server hat nicht geantwortet. Bitte prüfen, ob es zurückgenommen ist.",
+  wartet: `${WARTET_AUF_NETZ.text} Bitte danach prüfen.`,
+  rueckWartet: "Das Zurücknehmen ist noch nicht auf dem Server. Es wartet auf diesem Gerät und geht von selbst raus, sobald wieder Netz da ist. Bitte danach prüfen.",
 });
 const stumm = (r) => !r || (r.fehler && !codeIstUrteil(r.code) && r.code !== "FREIGABE");
 const beimServer = (r, text) => ({ lief: false, grund: "server", code: r ? r.code : "", ...(stumm(r) ? { text } : {}) });
+/** 24.12 (essai monté) : beaucoup de gestes écrivent par la file de l'appareil (storage.js). En panne ils ne lèvent rien : la saisie attend ici, et l'ordre
+ *  se disait « ausgeführt ». On compare la file avant et après ; une saisie neuve a un court délai pour partir. Bancs : porten.ausstand. */
+const PAUSE = 700, schlaf = (ms) => new Promise((ja) => { setTimeout(ja, ms); });
+const ausstandVon = async (porten) => { try { return ausstandBild(porten && porten.ausstand ? porten.ausstand : porten === AUFTRAG_PORTEN ? (await import("../storage.js")).ausstehendeSchreibungen : null); } catch { return new Map(); } };
+async function wartetHier(vor, porten) {
+  for (let i = 0; i < 3; i += 1) { if (!neuImAusstand(vor, await ausstandVon(porten))) return false; await schlaf(PAUSE); }
+  return neuImAusstand(vor, await ausstandVon(porten));
+}
+/** Le résultat n'a pas de réponse : la même annonce une seconde fois, puis le serveur dit s'il la tenait déjà. Sans cela l'ordre restait « faellig » et repartait seul. */
+async function sicherMelden(melden, auftrag, porten) {
+  const r = await melden(); if (!stumm(r)) return r;
+  await schlaf(PAUSE); const zwei = await melden(); if (zwei && !zwei.fehler) return zwei;
+  const l = typeof porten.lesen === "function" ? await Promise.resolve(porten.lesen({ p_status: ["ausgefuehrt"] })).catch(() => null) : null;
+  return (Array.isArray(l) && l.find((x) => x && x.id === auftrag.id && x.status === "ausgefuehrt")) || r;
+}
 /** Qui a dit Ja à cet ordre : cette session (`mensch`), une autre (`person`, nommée par le serveur), ou personne. */
 const mitPerson = (a, ctx) => (ctx && ctx.mensch === true ? ctx : a.stufe !== 3 ? ctx : a.entschieden_ich === true ? { ...ctx, mensch: true } : a.entschieden_name ? { ...ctx, person: String(a.entschieden_name) } : ctx);
 /** null = ce geste peut s'exécuter ici. « andere_person » : rien d'écrit, l'ordre attend sa session. « ohne_person » : personne n'en répond, refusé. */
@@ -152,11 +169,12 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (marke && res.wiederholt && !(g && g.wiederholbar)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
   if (!g || !g.ausfuehren) { await melden(false, { fehler: "ohne_ausfuehrer" }); return { lief: false, grund: "ohne_ausfuehrer" }; }
   if (halt4) { await melden(false, { fehler: halt4.grund, text: halt4.text }); return halt4; }
-  let ergebnis; const ab = spurJetzt();
+  let ergebnis; const vorher = await ausstandVon(porten), ab = spurJetzt();
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
   catch (x) { if (urteil(x, ab).art !== "nein") { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar", text: ANTWORT_FEHLT.text }; }   // 24.12 : peut-être fait → la liste « unklar », une personne regarde
     const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
-  const r = await melden(true, flach(ergebnis));
+  if (await wartetHier(vorher, porten)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "wartet", text: STUMM_TEXT.wartet }; }   // la saisie part plus tard de cet appareil : pas « ausgeführt », et jamais refaite toute seule
+  const r = await sicherMelden(() => melden(true, flach(ergebnis)), auftrag, porten);
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.ergebnis } : {}) };
 }
@@ -243,7 +261,8 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
-  const ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
+  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
+  if (await wartetHier(vorher, porten)) return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet };
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
 }
@@ -253,9 +272,10 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
 async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   if (rueckVerweigert()) return { lief: false, grund: "kein_recht" };   // A44 : compte sans profil de bureau → aucun appel (zwilling_regler_garde)
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
-  if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "" };
-  const ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
+  if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "", ...(stumm(res) ? { text: "Der Server hat nicht geantwortet. Nichts wurde zurückgenommen." } : {}) };
+  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
   catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler" }; }
+  if (await wartetHier(vorher, porten)) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
 }

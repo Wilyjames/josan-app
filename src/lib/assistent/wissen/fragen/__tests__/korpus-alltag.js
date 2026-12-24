@@ -736,4 +736,18 @@ export const ALLTAG = Object.freeze([
   ["ma-f7", "In welcher Unterkunft bin ich?"],
   ["ma-f8", "Mit welchem Auto fahre ich morgen?"],
   ["ma-f15", "Wem sage ich, dass ich krank bin?"],
+  // Lohn, Fuhrpark, Unterkunft, Verwaltung, LN-Management : ihre eigenen Fragen (23.12.)
+  ["plan-f12", "Wie viele Stunden hat Max Muster diese Woche?"],
+  ["plan-f9", "Welche Nachtschichten gab es diese Woche?"],
+  ["pers-f10", "Wer ist neu bei uns?"],
+  ["pers-f7", "Wer braucht noch Arbeitskleidung?"],
+  ["ln-f7", "Wie viele LN haben wir letzte Woche geprüft?"],
+  ["ln-f7", "Welche Leistungsnachweise muss ich noch prüfen?"],
+  ["ln-f7", "Welche Leistungsnachweise sind heute eingegangen?"],
+  ["fz-f8", "Welches Auto ist in der Werkstatt?"],
+  ["fz-f8", "Wo ist der Sprinter?"],
+  ["unt-f8", "Welcher Einzug steht morgen an?"],
+  ["unt-f9", "Welche Miete ist noch nicht bezahlt?"],
+  ["unt-f9", "Gibt es offene Mieten?"],
+  ["unt-f7", "Bis wann ist das Haus Muster gebucht?"],
 ]);

@@ -10,7 +10,7 @@
 import { useProfilSoll, profilzielWirktAn } from "../eineSeite/sollZiele.js";
 import { einFenster, startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 (fix:ein_fenster_1222)
 import { useMemo } from "react";
-import { tt } from "../../../i18n.js";
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText } from "../etape4/profilRegelkreis.js";
 import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";   // C2-ROLLEN16 (23.12) : ouvrir seulement un écran du menu
@@ -159,7 +159,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                     <button type="button" className="zpv-aktion" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i)} disabled={!geh(a, i)} title={!geh(a, i) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>
                       <span className="zpv-nr">{i + 1}</span>
                       <b>{tt(a.text)}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</b>
-                      {a.stunden != null ? <span className="zpv-frei">{a.stundenArt === "geschaetzt" ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpv-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}</span>}
+                      {a.stunden != null ? <span className="zpv-frei">{a.stundenArt === "geschaetzt" ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpv-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}{werEntscheidet(a, tt) || null}</span>}
                     </button>
                     {a.ordnung ? (() => { const g = ordnungGrund(a.ordnung, { rotDatum: rotDatumOrdnung() }); return g ? <small className="zpv-hinweis" data-ordnung-grund={a.ordnung.art} data-ton={g.ton || undefined}>{tt(g.text)}</small> : null; })() : null}
                   </li>

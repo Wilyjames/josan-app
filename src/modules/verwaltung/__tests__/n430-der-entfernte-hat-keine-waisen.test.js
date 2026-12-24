@@ -89,7 +89,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   it("④ KETTE — la suppression à l'écran Stammdaten appelle la cascade", () => {
     const app = quelle();
     expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id", null, null, "Banc: Austritt");
-    expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
+    expect(app, "la boîte le DIT").toContain("Seine Dokumente, Nachweise und Abwesenheiten werden archiviert");
   });
 });
 

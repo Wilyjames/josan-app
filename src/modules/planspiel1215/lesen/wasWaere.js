@@ -40,6 +40,7 @@ import { entwurfAuswerten, ergebnisKurz } from "../../tagesbericht/netzSteuerung
 import { simuliereEinstellung, elementSchutz } from "../../../lib/zwilling/reglerSimulation.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { chiffresC1217An, zeitraumKurz } from "../../../lib/hotfixChiffresC1217.js";   // C8 17.12 C6 (hotfix:chiffres_c_1217) : « 18.11.–16.12. » ; AUS : les dates ISO
 import { zielHebel } from "../../zwillingRegler/q1Konzept/aktoren.js";
+import { EINSTELLEN_PROFILE, rechteInKarte } from "../../../lib/planspielRechtRein1223.js";
 import { extraZiele } from "../../zwillingRegler/messung/ziele.js";
 // 15.12 (REPRISE, garde H4 ④) : un lecteur ne tire jamais supabase, même transitivement. Les tables et fonctions de l'app que ce
 //  lecteur emploie (kette.js, stundenKette.js, fristenWirken.js, selbst.js, leitstand/ziele.js : leurs modules tirent supabase) lui
@@ -290,10 +291,12 @@ export function lesenWasWaere(quellen = {}, { profil = null, heute = null } = {}
   }
   eintraege.push(...hebelEintraege(typeof q.hebelFuer === "string" ? q.hebelFuer : profil, ng, !!obj(q.messung)));
   for (const g of GRAU) eintraege.push(grauEintrag(g));
-  const darf = (e) => typeof profil === "string" && e.stellt.includes(profil);
+  // RECHTE-1223 (clé planspiel:rechte_1223 dans quellen.schalter) : Fristen et Vertretung = trois profils ; tout le reste = Administrator
+  const an1223 = rechteInKarte(q.schalter), stellt = (e) => (!an1223 || !e.stellt.length ? e.stellt : e.art === "fristen" || e.art === "vertretung" ? EINSTELLEN_PROFILE : ["master"]);
+  const darf = (e) => typeof profil === "string" && stellt(e).includes(profil);
   return {
     stand: { heute: heute == null ? null : String(heute), satz: PROBE, profil: profil || null },
-    eintraege: eintraege.map((e) => ({ ...e, darfEinstellen: !e.grau && darf(e) })),
+    eintraege: eintraege.map((e) => ({ ...e, ...(an1223 ? { stellt: stellt(e) } : {}), darfEinstellen: !e.grau && darf(e) })),
     nichtGemessen: ng,
   };
 }

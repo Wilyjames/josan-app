@@ -185,7 +185,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   if (Array.isArray(brett)) {
     const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
     zeilen.push({ id: FIX.brett, seite: "ma", art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
-      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
+      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : nichtAllesGeladen("state:anschlaege") ? "gerade nicht lesbar" : "Keine Aushänge", mein: false, u: 0, urg: false });
   }
   // HOTFIX 13.11 (propriétaire : « le Sakra-Kanal doit aller également sur Team ») : le canal LN-Management ↔ Sakras, une ligne
   //  épinglée du côté Mitarbeiter, seulement quand KommTeam la passe (rôles du domaine « sakra », jamais en viewAs).
@@ -326,7 +326,7 @@ export function faelligAus(due, jetzt = Date.now()) {
   return plus(0);
 }
 import { bsNachStunden } from "./kommNachStunden.js";   // AUTO-KOMM (14.12) : concept §5/§6, listes par heures en jeu
-import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
 /** 09.11 · Vollbild ⑥ (capture de prod de Proprietaire : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier

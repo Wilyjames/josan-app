@@ -12,11 +12,11 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import LnIkon from "./LnIkon.jsx";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
+import LnIkon from "./LnIkon.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
 import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { lnSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L2 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query"; import ZeitbefundZumLn from "./ZeitbefundZumLn.jsx";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)
-import { tt, activeLocale } from "../../../i18n.js"; import { LnSec } from "./LnSec.jsx"; import { eintragKarte } from "./EintragKarte.jsx"; import { boxKarte } from "./BoxKarte.jsx"; import { boxAbgelehnt, boxDateien, boxDateiZuerstAn } from "../boxDateien.js";   /* M9 (03.12) LN-STRUKTUR A : les deux cartes dans leurs fichiers, telles quelles */
+import { tt, activeLocale } from "../../../i18n.js"; import { LnSec } from "./LnSec.jsx"; import { eintragKarte } from "./EintragKarte.jsx"; import { boxKarte } from "./BoxKarte.jsx"; import { boxAbgelehnt, boxBleibtAbgelehnt, boxDateien, boxDateiZuerstAn } from "../boxDateien.js";   /* M9 (03.12) LN-STRUKTUR A : les deux cartes dans leurs fichiers, telles quelles */
 import { lnStrukturAn, segAn, LN_ZONE_START, LN_SEGS_NEU, zoneVonSeg, LN_ZONEN, kopfZahlen, zuPruefenFile, tankbelegeTeilen, dossierInWoche } from "../lnStruktur.js"; import { eingangOffen, kwsVonDossier } from "../eingangNavigation.js"; import { kwVonIso } from "../postfach.js"; import { kwSchluessel as strukturKw } from "../../gemeinsam/modulNavigation.js"; import { berlinTag as strukturBerlinTag } from "../../../lib/dates.js"; import LnStrukturKopf, { LnStrukturReiter } from "./LnStrukturKopf.jsx"; import LnStrukturSicht, { KontaktZu } from "./LnStrukturSicht.jsx"; import { ErledigtHuelle } from "./LnErledigt.jsx";   /* M9 (03.12) LN-STRUKTUR C : la nouvelle structure, sous ln:struktur_1203 (AUS : rien de ceci ne se rend) */
 // 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
 // un Nachweis SANS rien demander (audit SZENARIEN-100, ligne 97).
@@ -62,7 +62,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
@@ -380,7 +380,7 @@ export default function LnManagementView(props) {
     if (da) { geoeffnet.current.add(datei.fileId); unlesbar.current.delete(datei.fileId); } else unlesbar.current.add(datei.fileId);
     bump((x) => x + 1);
   };
-  const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current); const dateiZuerst = !boxDateiZuerstAn() ? null : (box) => { const offen = boxDateien(box, lnState, geoeffnet.current), lesen = (fileId, fname) => oeffnen(null, { fileId, fname }), d = offen.find((x) => !unlesbar.current.has(x.fileId)) || offen[0]; return { offen, zu: boxAbgelehnt(box, lnState), alle: boxDateien(box, lnState).length, lesen, weiter: () => lesen(d.fileId, d.fname), kaputt: offen.length > 0 && offen.every((x) => unlesbar.current.has(x.fileId)) }; };   // A2 23.12, lot 27
+  const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current); const dateiZuerst = !boxDateiZuerstAn() ? null : (box) => { const offen = boxDateien(box, lnState, geoeffnet.current), lesen = (fileId, fname) => oeffnen(null, { fileId, fname }), d = offen.find((x) => !unlesbar.current.has(x.fileId)) || offen[0]; return { offen, zu: boxAbgelehnt(box, lnState), bleibt: boxBleibtAbgelehnt(box, lnState), alle: boxDateien(box, lnState).length, lesen, weiter: () => lesen(d.fileId, d.fname), kaputt: offen.length > 0 && offen.every((x) => unlesbar.current.has(x.fileId)) }; };   // A2 23.12, lot 27
   const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current); const nichtLesbar = (e) => { const u = ungelesen(e); return u.length > 0 && u.every((d) => unlesbar.current.has(d.fileId)); };
 
   // ============================================================
