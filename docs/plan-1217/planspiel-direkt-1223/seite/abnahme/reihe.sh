@@ -13,7 +13,8 @@ cat > "$W/eine.sh" <<'X'
 W=$1 n=$2 g=$3 o=$1/log/$2-$3.log; cd "$W/bau/seite"; export PS_NUR=$g PS_BILDER=$W/bilder
 if [ $n = direkt ]; then timeout 600 node pruefen-direkt.mjs ../oeffentlich/planspiel-fassung ../muster > "$o" 2>&1; r=$?
 else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?
-  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE' "$o"; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi
+  # was die direkte Seite braucht, läuft an der direkten Seite: Die Probe sagt es selbst, oder sie prüft dort mehr (direktDa)
+  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE|direkten Seite' "$o" || grep -q 'process.env.PS_DIREKT ||' abnahme/$n.mjs; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi
 z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt)' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
 X
 chmod +x "$W/eine.sh"; cd "$W/bau/seite"; python3 direkt-bauen.py "$W/bau/oeffentlich/planspiel-fassung" >> "$W/bau.txt"
