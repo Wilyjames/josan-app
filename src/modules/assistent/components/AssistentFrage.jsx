@@ -49,7 +49,7 @@ import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
-import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";
+import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor, namenDerWelt } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";
 import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
@@ -67,7 +67,7 @@ import {
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
-import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { mitTelefon } from "../telefonLink.jsx"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
+import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { mitTelefon } from "../telefonLink.jsx"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
@@ -459,8 +459,8 @@ export default function AssistentFrage({
   const zuletztF = () => { const x = faden[faden.length - 1]; return (x && x.f) || null; }; const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbarWahl() === true;
 
-  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0, paket = null, statt = null, bleib = false, zeigt = null, sofort = false } = {}) => { vorlesenVorbereiten(sprache); if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
-    const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0, paket = null, statt = null, bleib = false, zeigt = null, sofort = false, gleich = null } = {}) => { vorlesenVorbereiten(sprache); if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
+    const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext, gleich }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
     const qB = befehlStatt || wortlaut ? null : alsBefehl(q), qs = qB || q; if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt(); if (!ersetzt && !befehlStatt) { const fo = zeigt || kiSatz || vorbereitung || entwurfId || wortlaut || dauerId || tiefe || warumSache(q, kontext, zuletztF()) ? null : folge(q, w0); if (fo) return folgeTun(fo, q, gesprochen); } if (nam && nam.e) { zaehler.current += 1; const xN = { id: `a${zaehler.current}`, text: q, e: nam.e, f: formulieren(nam.e, sprache), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (viel ? [...l, xN] : [xN])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); return; } if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs) && (faden.some((y) => y.lauf && y.lauf.ok && y.stand === "lauf") || !bueroBefehl(qs, { welt: w0, kontext, jetzt: jetzt || new Date() }))) { zuletztZurueck(q); return; } const istOrdre = (s) => !!((kontext && kontext.drole && katalogOrdre(s)) || bueroBefehl(s, { welt: w0, kontext, jetzt: jetzt || new Date() }) || (kontext && kontext.drole && !reineFrage(s) && empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w0), { erkannt: false, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() }), satzDeutsch(s, w0), { welt: w0, jetzt: jetzt || new Date() }))); const teile = tiefe || ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId || dauerId || wortlaut || !kontoHandelnAn() ? null : teileOrdre(q, istOrdre, w0); if (teile) { const p = laufIdNeu(), g = teileOrdnen(teile); g.l.forEach((s) => stellen(s, { gesprochen, tiefe: 1, paket: p, bleib: g.bleib })); return; }
     if ((!ersetzt && !befehlStatt) || kiSatz) { if (!ersetzt) { if (zeigt) worte.current.set(q, zeigt); else worte.current.delete(q); } fragen.beginnt(q, kiSatz ? kiSatz.frage : null); }   // DIE UNTERHALTUNG (MA-2, 24.12, faden1224.js) : « und am Dienstag? », « warum? », « schick ihm das » se lisent avec la question d'avant · SMART-JA09 : « meine nächste Schicht », « was kommt », dans le plan de l'hôte
@@ -469,7 +469,7 @@ export default function AssistentFrage({
       zaehler.current += 1;
       const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
       const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
-      setErgebnis(null); setFaden([eintragM]); setText(""); merken(q, fM, eintragM.zeit);
+      setErgebnis(null); setFaden((l) => (viel ? [...l, eintragM] : [eintragM])); setText(""); setReiter("gespraech"); merken(q, fM, eintragM.zeit);
       return;
     }
     // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
@@ -509,7 +509,7 @@ export default function AssistentFrage({
       if (!ersetzt) { setText(""); setReiter("gespraech"); }
       // SMART JA5 : le brouillon, ses contrôles et sa ligne « wartet auf Ja » (AUS : aucun appel, le befehl reste tel quel).
       const nachLesen = (b2) => {
-        if (!b2 || b2 === befehl) return; if (b2.antwort) { fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
+        b2 = gewacht([q, kiSatz && kiSatz.frage, zeigt && !/^(?:nein|nee|nö|nicht|sondern|doch|lieber|besser|ja)\b/iu.test(zeigt) ? zeigt : null], b2 || befehl, { welt: w0, jetzt: jetzt || new Date() }); if (b2 === befehl) return; if (b2.antwort) { fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
         const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !((b2.gruppe || b2.buero) && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
         fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid }); if (sofort && !b2.blockiert) befehlJa({ ...eintragB, befehl: b2, entwurfId: eid });   // MA-1 : « Soll ich das Büro fragen? Ja » ist schon das Ja
         if (gross) setAuftraege(auftraegeLesen(sp));
@@ -517,8 +517,8 @@ export default function AssistentFrage({
       if (befehl.buero) { bueroLesen(befehl, { welt: w0, kontext, jetzt: jetzt || new Date() }).then(nachLesen, () => {}); return; }   // JOSAN HANDELN 6 : ce qui manque et chez qui, lu avant le oui
       if (befehl.gruppe) { empfaengerLesen(befehl, { welt: w0, kontext, tueren, jetzt: jetzt || new Date() }).then(nachLesen, () => {}); return; }   // JOSAN HANDELN 4 : les personnes et le texte, lus avant le oui
       if (handelnAn()) {
-        handelnBefehl(befehl, { tueren }).then(nachLesen, () => {});
-      }
+        handelnBefehl(befehl, { tueren }).then(nachLesen, () => nachLesen(befehl));
+      } else nachLesen(befehl);
       return;
     }
     const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId); if (vorbereitung) vorbereitungGelesen(vorbereitung, !!e.erkannt);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
@@ -658,10 +658,10 @@ export default function AssistentFrage({
     setStimmCode(null);
     setHoert(true);
     diktat.current = diktierenWahl({   // 24.12. : unter josan:stimme_geraet_1224 der Motor auf dem Gerät ; AUS = diktieren, wie vorher
-      sprache, speicher: sp,
+      sprache, speicher: sp, namen: () => (kontext && kontext.drole ? namenDerWelt(weltJetzt(), kontext.drole) : null),   // josan:stimme_haus_1224 : nur Namen, die dieser Schirm schon zeigt
       onZustand: (z, mehr) => { setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : z === "denkt" ? 0 : null); if (z === "laedt" && mehr && mehr.mb) setLadeMb(mehr.mb);
         if (z === "genauer") { setHoert(false); setGenauer(true); if (mehr && mehr.text) setText(mehr.text); } else if (z === "zweit_fehlt") setZweitFehlt((x) => x || { mb: (mehr && mehr.mb) || 280, anteil: null }); },
-      onText: (t2, endgueltig) => { setText(t2); if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn() }); } },
+      onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
       onEnde: (grund) => {
         setHoert(false); setLaedt(null); setGenauer(false); diktat.current = null;
         const motiv = diktatGrund(grund, plattformVon());

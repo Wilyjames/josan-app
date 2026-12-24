@@ -920,6 +920,16 @@
      "Neuf, lu en entier le 24.12 : le nombre de la pastille « Vorbereitete LN der Projekte », par la même coupe et la même règle que l'onglet ; pas lu = null, jamais 0 ; aucune écriture."
     ]
    ]
+  },
+  "src/modules/ln/rueckweg1224.js": {
+   "lignes": 151,
+   "tranches": [
+    [
+     1,
+     151,
+     "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2382,6 +2392,34 @@
     "src/modules/ln/anfrageGlocke.js:58"
    ],
    "raison": "Retrait en tâche de fond des cloches « bitte hochladen » d'une demande close (anfrageRepository.js:135) ou après le dépôt du destinataire (hooks.js:119)"
+  },
+  {
+   "id": "ln.tech.rueckweg1224",
+   "appels": [
+    "src/modules/ln/rueckweg1224.js:27",
+    "src/modules/ln/rueckweg1224.js:36",
+    "src/modules/ln/rueckweg1224.js:37",
+    "src/modules/ln/rueckweg1224.js:46",
+    "src/modules/ln/rueckweg1224.js:47",
+    "src/modules/ln/rueckweg1224.js:61",
+    "src/modules/ln/rueckweg1224.js:62",
+    "src/modules/ln/rueckweg1224.js:71",
+    "src/modules/ln/rueckweg1224.js:72",
+    "src/modules/ln/rueckweg1224.js:89",
+    "src/modules/ln/rueckweg1224.js:90",
+    "src/modules/ln/rueckweg1224.js:100",
+    "src/modules/ln/rueckweg1224.js:101",
+    "src/modules/ln/rueckweg1224.js:102",
+    "src/modules/ln/rueckweg1224.js:116",
+    "src/modules/ln/rueckweg1224.js:117",
+    "src/modules/ln/rueckweg1224.js:118",
+    "src/modules/ln/rueckweg1224.js:129",
+    "src/modules/ln/rueckweg1224.js:130",
+    "src/modules/ln/rueckweg1224.js:131",
+    "src/modules/ln/rueckweg1224.js:144",
+    "src/modules/ln/rueckweg1224.js:145"
+   ],
+   "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs."
   }
  ],
  "lectures": [
