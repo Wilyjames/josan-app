@@ -220,6 +220,13 @@ function wocheDesTags(satz, welt, jetzt) {
   const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
   return (((welt && welt.data && welt.data.weeks) || []).find((w) => w && Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d))).includes(iso))) || null;
 }
+/** Le Planungsassistent lit des jours (« Montag bis Mittwoch »), pas des dates : les dates de la semaine qui s'ouvre deviennent leur jour ; une date d'une autre semaine reste telle quelle. */
+const WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+export function planSatzFuer(satz, w) {
+  if (!w || !w.monday) return satz; const tage = Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d)));
+  return satz.replace(new RegExp(`(?:\\b(?:${WOCHENTAGE.join("|")}),?\\s+(?:den|dem)\\s+)?(\\d{1,2})\\.(\\d{1,2})\\.(?:\\d{4}|\\d{2}(?!\\d))?`, "giu"), (m, t, mo) => { const d = tage.findIndex((x) => x.slice(5) === `${mo.padStart(2, "0")}-${t.padStart(2, "0")}`); return d < 0 ? m : WOCHENTAGE[d]; })
+    .replace(new RegExp(`\\bvom\\s+(${WOCHENTAGE.join("|")})\\b`, "gu"), "$1");
+}
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
@@ -232,7 +239,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
     const t = "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
     return { titel: "Im Plan vorbereiten", fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
-      auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz, weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
+      auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
   const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
