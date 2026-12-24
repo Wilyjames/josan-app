@@ -1,4 +1,4 @@
-# LA FILE COMPLÈTE, 24.12.2026, 11:15. Remplace reihe.txt. La chaîne saute les lignes qui commencent par « # ».
+# LA FILE COMPLÈTE, 24.12.2026, 11:09. Remplace reihe.txt. La chaîne saute les lignes qui commencent par « # ».
 # Une ligne = un lot : sha|nom|phrase. Le texte après « # -> » dit ce qui libère un lot retenu, ou le geste à faire en plus.
 # Déjà en ligne en test : h168 (la production l’a refusé, Cloudflare 971).
 5d337c8940a5891b09a314dcfe7a6320b70b6e42|h168-1224|Fuhrpark: « Vorschlag übernehmen » steht wieder unter der Liste, wie am 22.12.
