@@ -103,9 +103,10 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
   if (du) return `du ${du} ${dein(m[2])}`;
   const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
 }
+const BESATZUNG = /^(?:bitte\s+)?\S+\s+(?:an\s+)?(?:die|der|den)\s+(?:besatzung|mitfahrern?|fahrgemeinschaft)(?![\p{L}])/iu;   // « Informiere die Besatzung von X » : die Karte nennt jedem seine Fahrt, da fehlt kein Text
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q)) return null;
+  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q) || BESATZUNG.test(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);

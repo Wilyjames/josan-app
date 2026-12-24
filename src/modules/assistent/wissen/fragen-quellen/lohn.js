@@ -60,6 +60,6 @@ export const QUELLEN = {
     const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
     const { mk } = lohnGeldMonate(f), { lohnKetteLesen } = await import("../../../lohn/kette1223/lesen.js"), D = await lohnKetteLesen({ monat: mk, profil: drole });
     if (!D || D.darf === false || D.planFehlt || D.planFrueher || !Array.isArray(D.azk)) return null; const n = (v) => Math.round((+v || 0) * 100) / 100;
-    return { mk, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
+    const st = D.azkStand; return { mk, stand: st ? { eingetragen: st.eingetragen, ohneGeschichte: st.ohneGeschichte, je: [...st.je].map(([maId, z]) => ({ maId, name: z.name, eingetragen: n(z.eingetragen), gerechnet: n(z.gerechnet) })) } : null, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
   },
 };

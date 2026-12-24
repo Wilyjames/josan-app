@@ -295,6 +295,6 @@ it("uk_vertrag_ende : den Mietvertrag beenden, mit Grund und Zurück ; die Frist
 });
 it("die Aufträge von Unterkunft und Fahrgemeinschaft bleiben, wie sie gesagt sind : siebenOrdre schreibt sie nicht um", async () => {
   const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js"); const U = { drole: "unterkunft", person: { name: "Uta" } }, F = { drole: "fahrgemeinschaft", person: { name: "Fa" } };
-  for (const s of ["Setz Max Muster morgen in das Auto von Erika Beispiel", "Mach Erika Beispiel morgen zum Fahrer", "Nimm Erika Beispiel morgen aus der Fahrgemeinschaft", "Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr", "Lös die Fahrgemeinschaft von Max Muster morgen auf"]) expect(siebenOrdre(s, { welt: WELT, kontext: F }), s).toBeNull();
+  for (const s of ["Pass die Fahrten dem Plan an", "Setz Max Muster morgen in das Auto von Erika Beispiel", "Mach Erika Beispiel morgen zum Fahrer", "Nimm Erika Beispiel morgen aus der Fahrgemeinschaft", "Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr", "Lös die Fahrgemeinschaft von Max Muster morgen auf"]) expect(siebenOrdre(s, { welt: WELT, kontext: F }), s).toBeNull();
   for (const s of ["Verlängere die Unterkunft von Max Muster bis Ende Januar", "Leg Max Muster ab Montag in Bett 2", "Schick Max Muster die Adresse seiner Unterkunft", "Storniere die Unterkunft von Max Muster", "Verlängere den Vertrag von Pension Linde bis Ende März"]) expect(siebenOrdre(s, { welt: WELT, kontext: U }), s).toBeNull();
 });

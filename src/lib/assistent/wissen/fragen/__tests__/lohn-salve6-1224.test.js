@@ -8,6 +8,7 @@ describe("Lohn, sechste Salve", () => {
     ["Wie viele Überstunden hat Max Muster?", "lohn-f14", "Max Muster"],
     ["Wie steht das Arbeitszeitkonto von Max Muster?", "lohn-f8", "Auf dem Arbeitszeitkonto von Max Muster stehen 2 Std., vorher 12 Std."], ["Wie viele Minusstunden hat Max Muster im November?", "lohn-f8", "Max Muster"],
     ["Was fehlt noch bei Beispiel Ben im November?", "lohn-f16", "noch nicht freigegeben"],
+    ["Zeig die AZK-Abweichungen", "lohn-f8", "Bei 1 Person weicht das Arbeitszeitkonto mehr als 20 Stunden ab"],
     ["Wer hat Minusstunden?", "lohn-f8", "1 Person liegt unter dem Soll"], ["Wer liegt unter dem Soll?", "lohn-f8", "1 Person liegt unter dem Soll"], ["Zeig mir die Arbeitszeitkonten", "lohn-f8", "2 Personen haben Stunden auf dem Arbeitszeitkonto"],
   ]);
   it("ein Profil ohne den Lohn-Monat bekommt das Konto nicht", () => { for (const d of ["einsatzleiter", "unterkunft", "qm"]) { const r = frag(d, "Wie steht das Arbeitszeitkonto von Max Muster?"); expect(r && r.refus ? "" : (r && text(r)) || "", d).not.toMatch(/Arbeitszeitkonto von Max Muster stehen/); } });

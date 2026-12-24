@@ -90,8 +90,9 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   if (medizin.medizinVerdeckt()) { await Promise.race([medizin.medizinAbwarten(), new Promise((r) => setTimeout(r, MEDIZIN_WARTEN_MS))]); D.sperren = urteil(); }
   D.ungeprueft = new Set([...D.sperren].filter(([, x]) => sperren.nurUngeprueft(x)).map(([id]) => id));
   await atem();
+  D.azkStand = (await import("../azkStandVergleich1224.js")).azkStandVergleich({ monat: m, sd, einsaetze, kategorienJeMaFuer, ist: q.ist, befund, azkEinstellungen: azkEinstellungen || [], azkKorrekturen: azkKorrekturen || [], merk: merk || {} });   // A5 24.12 : der eingetragene AZK-Stand gegen den gerechneten
   if (D.vorschuesseOffen && D.kraftstoffOffen) {
-    D.zeilen = pruef.lohnZeilenAus({ res: roh, vorschuesse: D.vorschuesseOffen, kraftstoff: D.kraftstoffOffen, statusMap, sd });
+    D.zeilen = pruef.lohnZeilenAus({ res: roh, vorschuesse: D.vorschuesseOffen, kraftstoff: D.kraftstoffOffen, statusMap, sd, azkStand: D.azkStand });
     D.anomalien = pruef.lohnAnomalien(D.zeilen, null, heute); D.blocker = pruef.lohnBlocker(roh, D.anomalien);
   }
   await atem();

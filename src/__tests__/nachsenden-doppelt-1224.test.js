@@ -51,6 +51,11 @@ describe("Zusage", () => {
     const r = zusagenFusion(B, w({ a: z("bestaetigt", "1"), b: z("bestaetigt", "2", "B") }), w({ a: z("bestaetigt", "1"), b: z("abgelehnt", "3", "B") }));
     expect(r.wert.w_m1.schichten.b.st).toBe("abgelehnt"); expect(r.konflikte).toHaveLength(1);
   });
+  it("dieselbe Antwort, aber hier später ein Grund dazu: der Grund bleibt, mit Spur", () => {
+    const mit = { ...z("abgelehnt", "4", "B"), grund: "Beispielgrund" }, S = w({ b: z("abgelehnt", "3", "B") }), r = zusagenFusion({}, w({ b: mit }), S);
+    expect(Object.values(r.wert)[0].schichten.b).toEqual(mit); expect(r.konflikte).toHaveLength(1);
+    expect(Object.values(zusagenFusion({}, S, w({ b: mit })).wert)[0].schichten.b).toEqual(mit);
+  });
   it("Zweifel bleibt Zweifel: Büro hat geantwortet, Platz verschoben, Eintrag fehlt", () => {
     const M = w({ a: z("bestaetigt", "1"), b: z("bestaetigt", "2", "B") });
     expect(zusagenFusion(B, M, w({ a: z("bestaetigt", "1"), b: z("abgelehnt", "3", "B", "manuell") }))).toBe(null);
@@ -65,6 +70,9 @@ describe("Zusage", () => {
   });
 });
 
+it("Platz 1 ist nicht Platz 12: die Glocke des Kollegen geht raus", () => {
+  const l = [{ id: "ist-abweichung:w_0_1_1" }, { id: "ist-abweichung:w_0_1_12" }]; expect(JSON.parse(glockenOhne(JSON.stringify(l), ["w_0_1_1"]))).toEqual([l[1]]);
+});
 it("die Glocken der doppelten Meldung gehen nicht raus, die anderen bleiben", () => {
   const l = [{ id: "antrag:hier-1:gf" }, { id: "antrag:dort-11:gf" }];
   expect(JSON.parse(glockenOhne(JSON.stringify(l), ["hier-1"]))).toEqual([l[1]]); expect(glockenOhne(JSON.stringify(l), ["anders-1"])).toBe(null); expect(glockenOhne("kaputt", ["hier-1"])).toBe(null);
