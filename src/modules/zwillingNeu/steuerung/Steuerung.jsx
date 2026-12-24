@@ -192,6 +192,7 @@ function Heute({ h, darf, laeuft, kannZurueck, onAuftragZurueck }) {
             {x.status === "ausgefuehrt" && kannZurueck(x.auftrag) === false ? <small>{tt("Lässt sich nicht zurücknehmen.")}</small> : x.status === "ausgefuehrt" && darf && x.bereich === BEREICH_NAME.komm ? <small>{tt("Was schon gelesen ist, bleibt gelesen.")}</small> : null}</div>
             {x.status === "ausgefuehrt" && darf && kannZurueck(x.auftrag) ? <Knopf disabled={laeuft} data-geste="zst-auftrag-zurueck" onClick={() => onAuftragZurueck(x.auftrag)}>{tt("Rückgängig")}</Knopf> : null}</li>))}</ul>)}
       {h && h.liste.length > l.length ? <Knopf art="text" onClick={() => setAlle(true)}>{tt("Alle von heute")} ({h.liste.length})</Knopf> : null}
+      {h && h.getan + h.zurueck + h.fehler > h.liste.length ? <p className="zst-leise">{`${h.liste.length} ${tt("von")} ${h.getan + h.zurueck + h.fehler} ${tt("sind hier aufgelistet, der Rest ist gerade nicht gelesen.")}`}</p> : null}
     </section>
   );
 }
@@ -227,7 +228,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
   const teil = ruheAn() ? aufteilen(liste) : { oben: liste, themen: [] }, zeile = (b, i) => <Bereich key={b.id} b={b} d={sicht} jetzt={jetzt} reihe={i} eng={!!mein} darf={darf} darfStopp={darfStopp} laeuft={laeuft} onUebernehmen={onUebernehmen} />;
   const lage = { liste: liste.filter((b) => b.stoppbar || !d.stopp.gelesen), h, stopp: d.stopp, netzMotor: d.netzMotor, netzHaelt: d.netzHaelt, darf: darfStopp, darfStart: darf };
   // le bloc fermé dit déjà ce qu'il contient ; un trou ne se cache pas derrière un titre, un zéro lu reste un zéro
-  const fehlt = (h ? 0 : 1) + (v ? 0 : 1), unten = [h ? `${tt("Heute passiert")} (${h.liste.length})` : tt("Heute passiert"), v ? `${tt("Zuletzt umgestellt")} (${v.length})` : tt("Zuletzt umgestellt"), fehlt ? `${fehlt} ${tt("nicht gelesen")}` : ""].filter(Boolean).join(" · ");
+  const fehlt = (h ? 0 : 1) + (v ? 0 : 1), unten = [h ? `${tt("Heute passiert")} (${Math.max(h.liste.length, h.getan + h.zurueck + h.fehler)})` : tt("Heute passiert"), v ? `${tt("Zuletzt umgestellt")} (${v.length})` : tt("Zuletzt umgestellt"), fehlt ? `${fehlt} ${tt("nicht gelesen")}` : ""].filter(Boolean).join(" · ");
   return (
     <Zn className="zn zst" data-anker="zwilling-steuerung">
       <Lage {...lage} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} stau={stau} />
