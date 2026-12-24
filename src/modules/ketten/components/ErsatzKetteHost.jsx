@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
-import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js"; import { ersatzAntwort, ersatzPlanSendenAn, ersatzSendeLage } from "../ersatzPlanSenden1223.js"; import ErsatzPlanSenden from "./ErsatzPlanSenden1223.jsx";
+import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js"; import { ersatzAntwort, ersatzPlanSendenAn, ersatzSendeLage } from "../ersatzPlanSenden1223.js"; import ErsatzPlanSenden from "./ErsatzPlanSenden1223.jsx"; import NaechsterSchritt from "./NaechsterSchritt1224.jsx"; import { KUNDE, naechsterAn, naechsterSchritt } from "../naechster1224.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js"; import { gleichesDossier } from "../../../lib/ketten/erneuerung.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
@@ -234,15 +234,26 @@ export default function ErsatzKetteHost({
     kettenRepository.dossierStand({ ketteId: id }).then((d) => { if (lebt && d && !d.refus) setDossier(d); }, (e) => console.warn("[kette] Antwort nicht gelesen", e));
     return () => { lebt = false; };
   }, [antwort, id]);
+  // A1 (24.12, ketten:naechster_schritt_1224, AUS) : le prochain pas et son bouton, en premier dans la fenêtre. Un toucher = une étape ; son oui s'inscrit d'abord, s'il manque.
+  const alle = vorschau && Array.isArray(vorschau.schritte) ? vorschau.schritte : [], kern = alle.find((s) => s && s.kern), kernStand = kern && kette ? (kette.schritte || []).find((s) => s && s.code === kern.code) : null;
+  const ns = !ende && naechsterAn(), vorn = ns && id ? naechsterSchritt({ ersatz: (kette.kontext || {}).ersatz, kette, schritte: alle, kernJa: !!(kernStand && (kernStand.freigabe || kernStand.stand === "erledigt")), dossier }) : null;
+  const einSchritt = async (code, { wiederholen = false, kundeNein = false } = {}) => {
+    if (wiederholen) return nachGeste(await wiederholenGeste({ kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }));
+    const st = (kette.schritte || []).find((s) => s && s.code === code);
+    if (!(st && st.freigabe)) { const f = await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }); if (!(await nachGeste(f))) return false; }
+    return nachGeste(await kettenRepository.schrittAusfuehren({ ketteId: id, schritt: code, von, drole, woche, darfEingeplant, ...(code === KUNDE ? { kundenregelGeprueft: true, kundeNein } : {}) }));
+  };
+  const sendeKarte = sendeLage ? <ErsatzPlanSenden lage={sendeLage} senden={{ ...senden, week: woche, toast }} laeuft={laeuft} onGesendet={() => setGesendetAn(kette.id)} /> : null;
   return (
-    <div className="kf-host" data-anker="kette.host">
+    <div className={ns ? "kf-host kf-host-ns" : "kf-host"} data-anker="kette.host">
       <div className="kf-item-h">
         <b className="kf-item-t">{tt(titel || "Ersatz vorbereiten")}</b>
         {typeof onSchliessen === "function" && (
           <button type="button" className="btn-ghost sm" data-anker="kette.host-schliessen"
             aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onSchliessen}>✕</button>)}
       </div>
-      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}<LehrenNebenan ort="kette" baustelle={(kontext && kontext.baustelle) || ""} kunde={(kontext && kontext.kunde) || ""} funktion={(kontext && kontext.funktion) || ""} wochen={woche} />
+      {vorn ? <NaechsterSchritt naechster={vorn} ersatz={kette.kontext.ersatz} total={alle.length} laeuft={laeuft} onSchritt={mitVerrou(einSchritt)} sendeKarte={sendeKarte} fehler={fehler} onSchliessen={onSchliessen} /> : null}
+      {!!fehler && !vorn && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}<LehrenNebenan ort="kette" baustelle={(kontext && kontext.baustelle) || ""} kunde={(kontext && kontext.kunde) || ""} funktion={(kontext && kontext.funktion) || ""} wochen={woche} />
       {/* La fin de chantier s ouvre par un geste nommé : poser le dossier ne
           fait encore rien, chaque étape attend SON oui. */}
       {ende && !kette && (
@@ -256,12 +267,11 @@ export default function ErsatzKetteHost({
         onAbbrechen={id ? mitVerrou(async (grund) => nachGeste(await abbrechenGeste({
           kette, grund, bestaetigt: true, von, drole }))) : null} />
       <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
-        onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
-          kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
+        onWiederholen={id && !vorn ? mitVerrou((code) => einSchritt(code, { wiederholen: code !== KUNDE })) : null} />
       {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
         && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
         && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}{!ende && id ? <ErsatzAbgelehnt kette={kette} dossier={dossier} kandidaten={kandidaten} laeuft={laeuft} onWeiter={mitVerrou(async (n) => nachGeste(await ersatzAbgelehntWeiter({ ketteId: id, naechster: n.name, naechsterMaId: n.maId || await ersatzKennung(n.name, maIdVon), woche, von, drole })))} /> : null}
-      <ErsatzVorbereiten titel={titel} laeuft={laeuft} weiter={sendeLage ? <ErsatzPlanSenden lage={sendeLage} senden={{ ...senden, week: woche, toast }} laeuft={laeuft} onGesendet={() => setGesendetAn(kette.id)} /> : null}
+      <ErsatzVorbereiten titel={titel} laeuft={laeuft} ns={ns} weiter={vorn ? <></> : sendeKarte}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
         onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
@@ -270,6 +280,7 @@ export default function ErsatzKetteHost({
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
+        onKunde={id && !ende && !beendet ? mitVerrou((ja) => einSchritt(KUNDE, { kundeNein: !ja })) : null}
         onSchrittZurueckziehen={id ? mitVerrou(async (code, grund) => nachGeste(await kettenRepository.schrittZurueckziehen({
           ketteId: id, schritt: code, grund: String(grund == null ? "" : grund).trim(), von, drole, woche }))) : null}
       />
