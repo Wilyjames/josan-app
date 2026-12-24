@@ -82,6 +82,7 @@ teile/c4-fenster.js
 menues.js
 bald.js
 teile/c5-tour.js
+loesen.js
 teile/c7-zahlen.js
 teile/c8-lesung.js
 ablauf-spiel.js

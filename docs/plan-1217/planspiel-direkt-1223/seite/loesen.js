@@ -1,0 +1,85 @@
+/* ---------- Jetzt lösen (JUMEAU-1, 24.12.2026 ; Chef, 23:08) ----------
+   „Auf einen Knopf drücken, und alle, die ihren Tankbeleg noch nicht geschickt haben, bekommen eine Erinnerung.“
+   Die Seite schreibt nichts. Sie nennt der App die Ursache und genau die Dinge, die gerade zu sehen sind ; die App kennt die Knöpfe, die Rechte und die Türen (src/lib/zwilling/loesen/vertrag.js, josan-app).
+     LOESEN.zone(ursache, [Dinge], Fall?)   der volle Knopf und die anderen Wege ; nach dem Druck am selben Platz, was getan ist, mit „Rückgängig“
+     LOESEN.zeile(ursache, Ding, html, Liste)   dieselbe Zeile wie immer, rechts ihr eigener Knopf
+   Ohne die App (Marke fehlt, Schalter aus, ältere Daten) und in der Simulation bleibt alles, wie es war: beide geben nichts dazu.
+   data-do: loesung:<Zone>:<Lösung> · loesungZ:<Zone>:<Ding>:<Lösung> · loesungZurueck:<Nr> · loesungOeffnen:<Nr> · loesungJa · loesungNein */
+const LOESEN = (() => {
+  const KANAL = 'josan-planspiel', MARKE = 'josan-planspiel-loesen-an', GEDULD = 60000, L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const Z = new Map(), RUF = new Map(); let NR = 0, SCHRITT = null;   /* Z: Zone → { u, l, dinge, knoepfe, zeilen, schon, fertig, laeuft } · SCHRITT: ein Wert oder eine Rückfrage, bevor es losgeht */
+  const klar = (t, n) => String(t == null ? '' : t).replace(/&#(\d+);/g, (q, c) => String.fromCharCode(c)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').slice(0, n);   /* Die Seite trägt fertiges HTML ; die App vergleicht mit dem Namen im Plan */
+  const quelle = () => (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.loesen) || null;
+  const da = () => { try { return !!quelle() && S.modus === 0 && !S.live && window.parent !== window && window.parent.location.origin === location.origin && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  /** Ein Ding der Seite → die Dinge der App dahinter (eine Zeile kann mehrere zusammenfassen) */
+  function dinge(d) { const q = quelle(), o = OBJ[d], i = q && q.i[d]; if (!o || i == null) return []; const leute = L(q.p[d]), namen = STAU.namen(d); return (Array.isArray(i) ? i : [i]).map(id => ({ id, name: klar(o.n, 200), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen: namen.map(x => klar(x, 200)) } : {}), ...(q.a && q.a[id] ? { auch: q.a[id] } : {}), ...(q.t && q.t[d] ? { tag: q.t[d] } : {}), ...(o.v ? { dran: klar(o.v, 300) } : {}), ...(o.g ? { grund: klar(o.g, 200) } : {}) })); }
+  const senden = (art, m, ziel) => { const nr = 'l' + Date.now().toString(36) + (++NR); RUF.set(nr, ziel); parent.postMessage({ kanal: KANAL, v: 1, art, nr, ...m }, location.origin); return nr; };
+  const schluessel = (u, l) => { let h = 7; for (const x of l) h = (h * 31 + x) >>> 0; return `${u}-${l.length}-${h.toString(36)}`; };
+  function zoneVon(u, l, fall) {
+    const k = schluessel(u, l) + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
+    const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
+    z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && Date.now() - alt.fertig.um < 120000 ? alt.fertig : null,   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
+      laeuft: alt ? alt.laeuft : '' }; Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
+    senden('loesung-lesen', { ursache: u, dinge: D }, { z, art: 'lesen' }); return z;
+  }
+  /* ---------- Was man sieht ---------- */
+  const heute = am => { const t = x => x.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' }), d = new Date(am); return !isNaN(d) && t(d) === t(new Date()); };
+  const tat = q => (/^erledigt/.test(q.wort) ? 'erledigt' : 'erinnert');
+  const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`).join(''); };
+  const namenT = l => (l.length > 1 ? `<small>${l.slice(0, 12).map(rein).join(', ')}${l.length > 12 ? ` und ${l.length - 12} weitere` : ''}</small>` : '');
+  function feld(e) {
+    const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label for="${id}">${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}">${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
+    const vor = e.vor === 'heute' ? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) : e.vor || ''; return `<label for="${id}">${rein(e.wort)}<input ${a} type="${{ tag: 'date', uhrzeit: 'time', zahl: 'number' }[e.art] || 'text'}"${e.art === 'zahl' ? ' step="any" inputmode="decimal"' : ''} value="${rein(vor)}" autocomplete="off"></label>`;
+  }
+  const schrittT = q => `${q.b.eingabe ? `<div class="loes-e">${q.b.eingabe.map(feld).join('')}</div>` : ''}<p class="loes-w">${rein(q.b.bestaetigen || q.b.wirkung)}</p><div class="loes-haupt"><button class="loes-ja" data-do="loesungJa">${rein(q.b.knopf)}</button><button class="loes-weg" data-do="loesungNein">Abbrechen</button></div>`;
+  const knoepfeT = z => z.knoepfe.map(q => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`).join('');
+  function innen(z) {
+    if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
+    const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
+    if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
+    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? nichtT(f.nicht) : ''}${hin}`;
+    if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
+    if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
+    if (!z.knoepfe) return ''; const n = Object.values(z.schon).filter(q => heute(q.am)).length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
+    return `<div class="loes-haupt">${knoepfeT(z)}</div>${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(neu) : `${n} von ${z.dinge.length} heute schon ${tat(neu)}`}, zuletzt von ${rein(neu.von)}.</p>` : b ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text) + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
+  }
+  function innenZ(z, d) {
+    const l = z.von.get(d) || [], s = l.map(x => z.schon[x]).filter(Boolean)[0], b = l.length ? L(z.zeilen[l[0]])[0] : null; if (s && heute(s.am)) return `<span class="loes-s" title="${rein(s.von)}">${rein(s.wort)}</span>`; if (!b) return '';
+    return `<button class="loes-z" data-do="loesungZ:${z.k}:${d}:${b.id}" title="${rein(b.knopf)}"${z.laeuft === d + ':' + b.id ? ' aria-busy="true"' : ''}>${rein(b.kurz)}</button>`;
+  }
+  function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { e.innerHTML = innenZ(z, +e.dataset.loesz.split(':')[1]); }); }
+  function zone(u, l, fall) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall), h = z ? innen(z) : ''; return z ? `<div class="loes" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
+  function zeile(u, d, html, l) { if (!da() || !u || !(d >= 0) || !dinge(d).length) return html; const z = zoneVon(u, l); return z ? `<div class="loes-r">${html}<span class="loes-p" data-loesz="${z.k}:${d}">${innenZ(z, d)}</span></div>` : html; }
+  /* ---------- Der Druck ---------- */
+  function los(z, b, D, eingabe, an) {
+    if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', einzeln: an !== b.id });
+    const warten = () => { const r = RUF.get(nr); if (r && Date.now() - (r.lebt || 0) < GEDULD) return setTimeout(warten, GEDULD); if (r) { z.laeuft = ''; z.fertig = { ok: false, nicht: [], text: 'Die App hat noch nicht geantwortet. Ob es geschrieben ist, siehst du nach dem Neuladen hier.', namen: [] }; malen(z); } }; setTimeout(warten, GEDULD);
+  }
+  function drueck(z, b, D, an) {
+    if (!b || z.laeuft) return; if (!b.eingabe && !b.bestaetigen) return los(z, b, D, null, an); SCHRITT = { z, b, D, an }; malen(z); const e = document.querySelector(`[data-loes="${z.k}"]`); if (e) { e.scrollIntoView({ block: 'nearest' }); const q = e.querySelector('input,select,button'); if (q) q.focus(); }
+    L(b.eingabe).forEach(f => { if (f.art === 'wahl' && !f.wahl) senden('loesung-wahl', { ursache: z.u, loesung: b.id, feld: f.id, dinge: D }, { z, art: 'wahl', f }); });
+  }
+  const nurDie = (z, ids) => { const s = new Set(ids); return z.dinge.filter(x => s.has(x.id)); };
+  ACT.loesung = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), b = z && L(z.knoepfe).find(q => q.id === t[2]); if (b) drueck(z, b, nurDie(z, b.dinge), b.id); };
+  ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
+  ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
+  ACT.loesungJa = () => {
+    const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = document.querySelector(`[data-loes="${q.z.k}"]`), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
+    SCHRITT = null; los(q.z, q.b, q.D, w, q.an);
+  };
+  ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
+  ACT.loesungZurueck = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z || z.laeuft) return; z.laeuft = 'zurueck'; malen(z); senden('loesung-zurueck', { von: nr }, { z, art: 'zurueck' }); };
+  window.addEventListener('message', e => {
+    const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art) || !RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
+    if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; if (!SCHRITT || SCHRITT.z !== z) malen(z); return; }   /* kommt zweimal, wenn die App erst rechnet: Was gerade getippt wird, bleibt */
+    if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
+    if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
+    RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); if (SCHRITT && SCHRITT.z === z) malen(z); return; }
+    if (d.art !== 'loesung-stand') return; z.laeuft = ''; const getan = L(d.getan), f = { nr: d.nr, ok: !!d.ok, getan, nicht: L(d.nicht), text: String(d.text || ''), namen: L(d.namen).map(String), hinweis: String(d.hinweis || ''), um: Date.now(), einzeln: !!r.einzeln, zurueck: !!d.zurueck, zurueckgenommen: !!d.zurueckgenommen, oeffnen: d.oeffnen && d.oeffnen.pfad ? d.oeffnen : null };
+    if (f.zurueckgenommen) { getan.forEach(x => { delete z.schon[x]; }); z.fertig = { ...f, ok: false, nicht: [] }; } else if (r.art === 'zurueck') { z.fertig = { ...f, ok: false }; } else { z.fertig = f; const um = new Date(), wort = `${/erinnert/.test(f.text) ? 'erinnert' : 'erledigt'}, ${um.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' })}`; getan.forEach(x => { z.schon[x] = { wort, am: um.toISOString(), von: 'dir' }; }); }
+    const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
+    malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
+  });
+  return { da, zone, zeile, dinge, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+})();
+window.LOESEN = LOESEN;
