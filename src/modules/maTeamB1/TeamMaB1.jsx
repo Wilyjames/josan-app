@@ -69,6 +69,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
   const glocke = useNotifications(me && me.id ? { art: "ma", id: me.id } : { art: "ma", id: null });
+  useLeseFehler("state:antraege");   // hier oben : unter den frühen return bricht React (zu wenige Hooks)
   const mitteilungen = me && me.id ? zaehleUngelesen(glocke.list) : 0;
   const [dispoThema, setDispoThema] = useState("allgemein");
   // 09.11 APRÈS-A (parité 2) : Tank / Material → onTeam(arg) → le fil de l'Abteilung s'ouvre au montage (même id que zurAbteilung)
@@ -233,7 +234,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   // MA-1 24.12 : eine Lesung, die fehlt, ist keine leere Liste — « Gesendet · 0 », « Offen · 0 », « Keine Mitteilungen » nur nach echter Lesung.
-  useLeseFehler("state:antraege"); const gesendetFehlt = !pz && !!((fd.daten && (fd.daten.laedt || fd.daten.fehler)) || (Array.isArray(hostAntraege) && leseFehlerOhneKopie("state:antraege"))), offenZahl = !fd.daten || fd.daten.laedt || (fd.daten.fehler && !fd.daten.n) ? null : fd.daten.n;
+  const gesendetFehlt = !pz && !!((fd.daten && (fd.daten.laedt || fd.daten.fehler)) || (Array.isArray(hostAntraege) && leseFehlerOhneKopie("state:antraege"))), offenZahl = !fd.daten || fd.daten.laedt || (fd.daten.fehler && !fd.daten.n) ? null : fd.daten.n;
   const glockeFehlt = pz || !(me && me.id) || glocke.bereit !== false ? null : { laedt: !glocke.fehler, neu: glocke.refresh };
   const kopf = { vb, zahlen: { ...zahlen, fuerDich: fuerDichPastille({ daten: fd.daten, seed: pz ? pz.zahlen.fuerDich : null, offen: offen.n }),   /* t-mateam V-07 ; mod-mateam 2 : pas « 0 » tant que rien n'est lu */ mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
