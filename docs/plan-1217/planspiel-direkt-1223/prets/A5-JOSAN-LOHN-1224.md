@@ -121,3 +121,36 @@ Deux fois 20 à 25 phrases neuves dans l'app montée, profil Lohn. Salve 5 : 12 
 - « Ja » menés dans l'app : Vorschuss genehmigen, Vorschuss abziehen, Abzug zurück, Lohn freigeben, Freigabe zurück.
 - Dit franchement : « Zahl … die Überstunden aus » n'est pas encore un ordre. Josan dit où cela se décide (Lohn-Monat, Monatsentscheid du Arbeitszeitkonto). Le geste existe à l'écran ; l'ordre est le prochain lot. « Minusstunden / Arbeitszeitkonto » : pas encore de réponse chiffrée.
 - DATEV et Monatsabschluss : la carte s'arrête sur les données du monde d'essai (pas de DATEV-Personalnummer, Stundensätze manquants). Pas menés jusqu'au « Ja ».
+
+## Le Arbeitszeitkonto (24.12., 19:40)
+Avant : « Minusstunden » et « Stundenkonto von … » recevaient « zeige ich hier nicht », et « Zahl … die Überstunden aus » n'était pas un ordre.
+
+Réponses (les heures du Monatsentscheid du Lohn-Monat ; jamais un montant ; seulement pour qui a le Lohn-Monat) :
+- « Wie steht das Arbeitszeitkonto von … ? », « Was steht auf dem Stundenkonto von … ? » : le compte après le mois, le compte avant, Soll et heures faites, ce qui manque au Soll.
+- « Wer hat Minusstunden? », « Wer liegt unter dem Soll? » : la liste, la plus grande différence d'abord.
+- « Zeig mir die Arbeitszeitkonten » : qui a des heures sur son compte.
+
+Ordres neufs (carte, « Ja », retour ; la même porte que l'écran « AZK-Monatsentscheid ») :
+| Ordre | Phrase | Ce que Josan fait |
+|---|---|---|
+| Überstunden auszahlen | Zahl … die Überstunden aus / Zahl … 4 Überstunden aus | décide « auszahlen » pour le Aufbau retenu (tout, ou la partie dite) ; plus d'heures qu'il n'y en a : rien n'est écrit |
+| Überstunden vortragen | Trag die Überstunden von … vor / Zahl die Überstunden von … nicht aus | décide « vortragen » : les heures restent sur le compte |
+| Minus aus dem Konto ausgleichen | Gleiche das Minus von … aus dem Konto aus | décide « ausgleichen » quand la personne est sous le Soll et que le compte a des heures |
+
+La carte dit le mois, le compte avant, les heures concernées ; le montant est recalculé par le Lohn-Monat après le « Ja » (Josan ne l'écrit pas). Mois fermé : la carte dit de le rouvrir. Décision déjà prise ou déjà proposée par la règle : la carte le dit, rien n'est écrit.
+
+Dit franchement : dans le monde d'essai personne n'a d'heures sur son compte, donc les trois ordres s'arrêtent là sur une phrase juste (« keine Überstunden, über die zu entscheiden ist »). Le « Ja » et le retour sont prouvés par le banc `voll-azk-a5.test.js`, avec la vraie porte, pas dans l'app montée.
+
+## La conversation du profil Lohn (24.12., 20:00)
+Mesure : 10 phrases qui s'appuient sur la réponse d'avant, dans l'app montée. Avant : 5 mal prises. Après : toutes justes.
+- « Was bekommt … im November? » puis « Gib seinen Lohn frei », puis « Und … auch » : une seule carte, deux personnes. « Gib den Lohn von … und … frei » marche aussi d'un coup.
+- « Wie viele Stunden hat er gearbeitet? » : le même mois que la question d'avant.
+- « Wer hat einen Vorschuss beantragt? » puis « Genehmige ihn » / « Lehne ihn ab » : le Vorschuss de cette personne.
+- « Was fehlt bei …? » : l'état de sa Freigabe.
+- « Schreib ihr, dass ihre Stunden fehlen » : une nouvelle à cette personne.
+- « Wie hoch war ihr Lohn im Oktober? » : la personne d'avant.
+
+Trouvé par la série, réglé : mon fichier neuf `geldAzkA5.js` portait un « lookbehind » (le banc `kein-lookbehind-1224` l'interdit : Safari avant iOS 16.4 refuse le fichier entier). Enlevé.
+
+## AZK : saisi à la main contre calculé (24.12., 20:30)
+« Zeig die AZK-Abweichungen » nomme les personnes dont le solde saisi à la main s'écarte de plus de 20 h du solde calculé ; sinon Wily dit pourquoi rien ne se compare. La même règle apparaît dans le Prüfassistent. Essais : 21 h signalé, 20 h non, sans saisie rien.

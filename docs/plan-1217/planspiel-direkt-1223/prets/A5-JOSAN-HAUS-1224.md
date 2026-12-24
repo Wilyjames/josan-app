@@ -76,3 +76,26 @@ Défauts trouvés et réparés :
 - Mes règles prenaient mal quatre phrases du banc de MA-2 (`ma2-sprache-1224`), rouge sur la tête 19b8aae3e8 : corrigé. Sept attentes de ce banc sont élargies là où le geste précis répond mieux (Mitfahrer eintragen, Abfahrt mitteilen, Mietvertrag beenden, fin du séjour d'une personne). MA-2 : à relire si tu veux.
 
 Reste, dit franchement : « Buche … dort ein Bett ab Montag » demande encore la fin du séjour (c'est voulu : pas de nuit devinée).
+
+## Quatrième rangée (24.12., 19:45) : encore la conversation
+Mesure : 15 phrases neuves par profil dans l'app montée. Unterkunft 10 justes, Fahrgemeinschaft 11 justes. Corrigé :
+- « Wer kommt nächste Woche neu? » (profil Unterkunft) : les Einzüge.
+- « Wie lange bleibt … noch? » puis « Verlängere ihn bis zum 15.01. » : le séjour de cette personne ; mené jusqu'au « Ja », la question d'après lit la nouvelle fin.
+- « Schick … die Adresse » sans autre mot : l'adresse de sa Unterkunft (avant : une nouvelle au texte « Die Adresse. »).
+- « Wann fährt … morgen los? » puis « Verschieb ihn auf 6:30 Uhr », « Ändere den Treffpunkt auf … » : cette auto, ce jour.
+- « Wer sitzt bei … im Auto? » puis « Nimm … da raus » : cette personne sort de cette auto, le jour que la réponse a nommé.
+- « Nimm … aus dem Auto von … » : le chauffeur nommé désigne l'auto ; avant, la carte voulait le sortir aussi.
+
+Pas réglé, dit franchement : « Was kostet uns das? » juste après une carte de réservation (le prix d'un séjour pas encore écrit n'est pas calculé) ; « Wer muss am weitesten fahren? » (répond par la liste des Fahrten, sans les kilomètres).
+
+Ne pas poser seul : le commit ac54b0224f ne se compile pas (un commentaire coupait une ligne), il est réparé par le suivant, df36c717f4.
+
+## Wily au quotidien, comme un téléphone (24.12., 21:00)
+Mesure dans l'app montée (Geschäftsführung et téléphone du Mitarbeiter, environ 150 phrases) : « Wie spät ist es? », « Welche Kalenderwoche haben wir? », « Ist morgen ein Feiertag? », « Wie viel ist 17 mal 23? » finissaient par « Diese Frage kenne ich nicht » ; « Lies mir das vor » et « Erklär mir das » ouvraient le Wochenplan. Écrit et essayé :
+- Heure, date, jour, KW, jours jusqu'à, jours fériés (la liste de la maison), calculs, heures de … à … avec pause.
+- « Stell einen Wecker auf 5 Uhr », « Timer auf 10 Minuten », « Merk dir, dass … » : la carte de rappel qui existe déjà.
+- « Navigiere nach … », « Navigiere zu meiner Baustelle », « Ruf … an » : un bouton (route, téléphone). Le numéro seulement pour qui voit les Stammdaten.
+- Téléphone : « Mir geht es nicht gut » propose la Krankmeldung ; « Ich habe den Zug verpasst », « Ruf die Dispo an », « Mein Handy ist kaputt » préparent le message à la Disposition ; « Kann ich heute früher gehen? » prépare la question au bureau.
+- « Diese Frage kenne ich nicht » n'est plus montré : une phrase simple, deux idées, et « Im Internet suchen » (jamais quand un nom de la maison est dans la phrase ; rien ne part sans appuyer).
+- « Wie spät ist es? » au milieu d'une conversation ne la coupe plus : « Und am Samstag? » suit la question d'avant.
+- « Informiere die Besatzung von … » donne la bonne carte aussi à la Geschäftsführung.
