@@ -10,6 +10,7 @@
 // ============================================================
 import { tagVon, istIsoTag } from "../../kern/zeit.js";
 import { planPosten } from "../lage/planPosten1219.js";
+import { offenePosten } from "../../../../lib/planung/wochenVorschlag.js"; import { wocheMitTag } from "../../../../lib/smart/startTag.js";
 
 /** Les profils du bureau qui voient la phrase : Geschäftsführung, Administrator, Disposition (Einsatzleitung). */
 export const HEUTE_BUERO_PROFILE = Object.freeze(["chefin", "master", "einsatzleiter"]);
@@ -26,6 +27,18 @@ export function offeneSchichtenHeute(lage, heute) {
   if (je.some((x) => x == null)) return null;   // un plan illisible : on ne compte pas
   return je.filter((x) => x.offen > 0).length;
 }
+
+/** A1 24.12 : la règle du Planungsassistent (`offenePosten`), pas une deuxième. Une Schicht est ouverte quand il lui manque une personne au plan, aussi sans Funktion écrite ;
+ *  une Schicht finie n'attend plus personne. Avant : une personne inscrite mais douteuse comptait comme « offen », et une Schicht vide sans Funktion ne comptait pas. */
+export function offeneSchichtenPlan(weeks, heute, jetztMin = null) {
+  const w = istIsoTag(heute) ? wocheMitTag(weeks, heute) : null; if (!w) return null;
+  const min = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || "")); return m ? +m[1] * 60 + +m[2] : null; };
+  const vorbei = (p) => { const v = min(p.von), b = min(p.bis); return jetztMin != null && v != null && b != null && b > v && b <= jetztMin; };
+  return new Set(offenePosten(w, { ohneFunktion: true }).filter((p) => p.datum === heute && !vorbei(p)).map((p) => p.bi)).size;
+}
+
+/** Le nombre d'Anträge de la ligne « Anträge entscheiden » de la même page ; pas là : undefined, on compte ici. */
+export const antraegeDerSeite = (zeilen) => { const z = (Array.isArray(zeilen) ? zeilen : []).find((x) => x && x.id === "antr"); return z && Number.isInteger(z.zahl) ? z.zahl : undefined; };
 
 /** Le nombre d'Anträge qui attendent une décision (« eingereicht ») ; null sans droit ou sans source lue. */
 export function wartendeAntraege(stand, leser) {

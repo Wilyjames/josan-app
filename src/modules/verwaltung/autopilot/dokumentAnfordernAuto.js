@@ -52,17 +52,13 @@ export function anfordernKandidaten(vorschau, maDokumente) {
 const gemacht = new Set();   // par session du navigateur : une tentative par (personne, type)
 export function _gemachtLeeren() { gemacht.clear(); }
 
-/** Fait les demandes dues ; rend le nombre de gestes tentés. */
-export async function anfordernAusfuehren(kandidaten, anfordern) {
-  let n = 0;
-  for (const k of kandidaten) {
-    const id = `${k.mitarbeiterId}|${k.typId}`;
-    if (gemacht.has(id)) continue;
-    gemacht.add(id);
-    n += 1;
-    try { await anfordern({ ...k, akteur: AUTO_AKTEUR, notiz: "" }); } catch { /* le bouton reste ; rien à l'écran */ }
-  }
-  return n;
+/** Fait les demandes dues ; rend le nombre de pièces demandées. `sammeln` (24.12.) : une seule cloche par personne, avec la liste ; absent : une par pièce, comme avant. */
+export async function anfordernAusfuehren(kandidaten, anfordern, sammeln = null) {
+  const neu = kandidaten.filter((k) => { const id = `${k.mitarbeiterId}|${k.typId}`; if (gemacht.has(id)) return false; gemacht.add(id); return true; });
+  const je = new Map(); for (const k of neu) je.set(k.mitarbeiterId, [...(je.get(k.mitarbeiterId) || []), k]);
+  const rufe = sammeln ? [...je].map(([mitarbeiterId, l]) => () => sammeln({ mitarbeiterId, stuecke: l.map(({ typId, dokumentId }) => ({ typId, dokumentId })), akteur: AUTO_AKTEUR, notiz: "" })) : neu.map((k) => () => anfordern({ ...k, akteur: AUTO_AKTEUR, notiz: "" }));
+  for (const f of rufe) { try { await f(); } catch { /* le bouton reste ; rien à l'écran */ } }
+  return neu.length;
 }
 
 /** Crochet de VerwaltungBereich : `wache` = la garde d'écriture du bouton (null = ouverte). AUS : rien n'est bâti. */
@@ -71,6 +67,6 @@ export function useDokumentAnfordernAuto(vorschau, vw, wache) {
   const liste = an ? anfordernKandidaten(vorschau, vw.maDokumente) : null;
   const sig = liste && liste.length ? JSON.stringify(liste) : "";
   useEffect(() => {
-    if (sig) anfordernAusfuehren(JSON.parse(sig), (a) => vw.dokumentAnfordern(a));
+    if (sig) anfordernAusfuehren(JSON.parse(sig), (a) => vw.dokumentAnfordern(a), typeof vw.dokumenteAnfordern === "function" ? (a) => vw.dokumenteAnfordern(a) : null);
   }, [sig]);   // eslint-disable-line react-hooks/exhaustive-deps
 }

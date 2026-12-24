@@ -276,7 +276,7 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
     });
   }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
-  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]); const paketAusMappe = async () => { if (paketLauf || !mappe) return; setPaketLauf(true); setPaketStand(null); try { setPaketStand(await mappePaketHerunterladen({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen), weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null })); } finally { setPaketLauf(false); } };   // P80/G21 (Audit 24 #2) : la Mappe remet Umfang et Lücken a la MEME porte que le Datencenter et l'Akte (mappePaket.js) ; lecture et telechargement seuls
+  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]); const paketAusMappe = async () => { if (paketLauf || !mappe) return; setPaketLauf(true); setPaketStand(null); try { setPaketStand(await mappePaketHerunterladen({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen), weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null })); qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK }).catch(() => {}); } finally { setPaketLauf(false); } };   // P80/G21 (Audit 24 #2) : la Mappe remet Umfang et Lücken a la MEME porte que le Datencenter et l'Akte (mappePaket.js) ; lecture et telechargement seuls
 
   const tun = async (fn) => {
     setBusy(true);

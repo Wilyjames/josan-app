@@ -9,7 +9,7 @@
 import { createRoot } from "react-dom/client";
 import { zustandAbonnieren } from "../../../../zwillingZustand/zustand.js";
 import { designSetzen } from "../design/index.js";
-import { standSammeln } from "../register.js";
+import { standSammeln } from "../sammeln.js";
 import { PROFILE } from "./daten.js";
 import { MODULE, moduleFuerAnsicht } from "./module.js";
 import StadtBlock from "./StadtBlock.jsx";

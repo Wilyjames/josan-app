@@ -27,6 +27,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { geregelteSammlungen } from "./anforderungSammeln.js";
 
 export const ANFORDERUNG_ERLEDIGT = "verwaltung:anforderung_erledigt_1121";
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
@@ -46,11 +47,17 @@ export function erledigteAnforderung(neu, alt = null) {
   return neuDatum ? anforderungGlockeId(neu.mitarbeiterId, neu.typId) : null;
 }
 
+/** Une demande de plusieurs pièces (anforderungSammeln.js) part avec la dernière, pas avant ; sa cloche porte l'id d'une de ses pièces. */
+export async function mitSammlungen(ids, neu, liste, repo) {
+  const l = typeof repo.meldungenVomTyp === "function" ? (await repo.meldungenVomTyp(["dokument_angefordert"]).catch(() => [])) || [] : [], s = geregelteSammlungen(l, neu, liste);
+  return [...new Set([...ids.filter((x) => !s.bleibt.includes(x)), ...s.weg])];
+}
+
 /** Retire la réclamation que `neu` règle. `repo` : la porte des cloches. Ne lève jamais. */
-export async function anforderungErledigen(neu, alt, repo) {
+export async function anforderungErledigen(neu, alt, repo, liste = []) {
   const id = erledigteAnforderung(neu, alt);
   if (!id || !repo) return { entfernt: 0 };
-  try { return (await repo.zurueckziehenAlle([id])) || { entfernt: 0 }; }
+  try { return (await repo.zurueckziehenAlle(await mitSammlungen([id], neu, liste, repo))) || { entfernt: 0 }; }
   catch (e) { console.warn("[verwaltung] Glocke der Anforderung", e); return { entfernt: 0 }; }
 }
 
