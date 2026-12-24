@@ -10,3 +10,6 @@ Mot pour mot : « Tu dois faire un audit du serveur. Je ne sais pas si ça a dé
 
 ## 24.12., 14:43 : regarder la production, corriger les erreurs
 « Corrige ca.. également accès au compte test à la production. Tu dois savoir de temps en temps comment la production se comporte. Tu ne peux pas laisser les erreurs comme ça filer. C'est pas normal. Corrige toutes les erreurs. » (avec une capture de l'écran de démarrage ; « C'est pas bloqué. C'est le texte là que je veux que tu lises. »)
+
+## 24.12., vers 14:40 : la bande du haut se cache quand la ville est ouverte (dit directement à JUMEAU-1)
+Mot pour mot : « Quand le zwilling est ouvert l entete doiz automatiquement se ausblenden..qur ca soit en vollbild ou pas » (avec une capture du téléphone où la rangée « Mein Überblick · Digitaler Zwilling · Zwilling-Steuerung » est entourée). Recopié par JUMEAU-1 ; l'heure est celle que COORD a notée. Fait dans c4/jumeau1-1224 @ b5f9723e191 (une règle dans `gemeinsam/zentraleBand.css`).
