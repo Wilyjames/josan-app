@@ -1,17 +1,20 @@
 // MIT DER STADT SPRECHEN (T1, zwilling:stadt_sprechen_1224) : « Zeig mir, was morgen gefährlich ist. » Monde INVENTÉ (aucun vrai nom, aucun montant).
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterAll } from 'vitest'
 const AN = { sprechen: true, eins: true, fassung: true }
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'zwilling:stadt_sprechen_1224' ? AN.sprechen : k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { sprechenLesen, lesenMit } from '../frage.js'
-import { gefahrAntwort, ketteVon, tagWort } from '../antwort.js'
+import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
 import { antwortAus } from '../../josan/antwort.js'
 import { gefahrVon, gefahrZahl, summe, sonntagVon } from '../../josan/gefahr.js'
 import { zwillingFragt } from '../../josan/kopf.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
+import { unterwegs } from '../../../assistent/unterwegs.js'
+import { stadt } from '../../josan/__tests__/_stadt.js'
+import { werkNeu } from '../../josan/__tests__/_werk.js'
 
 const HEUTE = '2026-12-23', MORGEN = '2026-12-24'
 const O = (n, tag, z, von, bis, p, h, g = '') => ({ a: 'schicht', n, z, g, f: tag, q: [`${von}–${bis} Uhr, zwei Leute, verlangt: ${p} Personen, ${h} Std. je Person`] })
@@ -101,6 +104,27 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     expect(text(ja)).toMatch(/Bester Weg: 1 Person springt ein \(7,5 Std\. gerettet\)\./)
     const nein = await frag('Was ist morgen gefährlich?', b, async () => ({ gelesen: false, grund: 'Probe' })); expect(text(nein)).toMatch(/Der Weg ist gerade nicht gerechnet: Probe\./)
   })
+  it('« Mach das » : le meilleur Weg devient une phrase d’ordre que Josan sait exécuter, et la première proposition commence par « Ja »', async () => {
+    const b = welt(); b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const weg = (wahl) => async (q) => (q.id === 'posten-b' ? { gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl }] } : { gelesen: false, grund: 'Probe' })
+    const m = { art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, nur = (f) => ({ ...b, D2: { f: [FAELLE[1]] }, ...f })
+    const r = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 1, fn: '150 SA' }] }]), { heute: HEUTE })
+    expect(r.kurz).toBe(true); expect(r.vorschlaege[0]).toEqual({ text: 'Ja, Marco Muster einplanen', frage: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }); expect(text(r)).toContain('Soll ich Marco Muster am 24.12.2026 in Musterbau einplanen? Sag „Mach das“.')
+    // deux personnes, ou une place qui n'est pas libre : le Planungsassistent cherche, avec sa Vorschau
+    const zwei = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 0, fn: '150 SA' }, { p: 1, fn: '100 SI' }] }]), { heute: HEUTE }); expect(zwei.vorschlaege[0]).toEqual({ text: 'Ja, Ersatz suchen', frage: 'Such einen Ersatz am 24.12.2026 in Musterbau' })
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'abwesend-x' }, { o: { wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
+    // un véhicule seul, aucun Weg, nom non lu : rien n'est proposé, et la réponse n'attend pas de « Ja »
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'fahrzeug-c' }, { o: { wahl: [{ bes: [], fz: { f: 3 } }] } }, b.D1)).toBe(null); expect(tunVon({ tag: MORGEN, bn: 'M' }, { id: 'posten-b' }, { text: '', grund: 'x' }, b.D1)).toBe(null)
+    const ohne = await frag('Was ist morgen gefährlich?'); expect('kurz' in ohne).toBe(false); expect(ohne.vorschlaege[0].text).toBe('Wer kann einspringen?')
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'posten-b' }, { o: { wahl: [{ bes: [{ p: 7, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
+  })
+  it('« Mach das », « Ja », « ok » après la réponse : le vrai lecteur de l’assistant (unterwegs.js) rend la phrase d’ordre ; sans proposition, rien', async () => {
+    const b = welt(); b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const f = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, { ...b, D2: { f: [FAELLE[1]] } }, async () => ({ gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] }] }), { heute: HEUTE })
+    const o = { kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f }] }
+    for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
+    const ohne = await frag('Was ist morgen gefährlich?'); expect((unterwegs('Mach das', { ...o, faden: [{ id: 'a1', f: ohne }] }) || {}).satz).toBe(undefined)
+  })
   it('la chaîne et ce qui manque, seuls', () => {
     expect(ketteVon(FAELLE[1]).map((q) => [q.wer, q.std, q.z, q.haus])).toEqual([['Einsatzleitung', 7.5, 'x', 'wochenplan'], ['LN-Management', 7.5, 'w', 'berichte'], ['Kraftstoff', null, 'w', 'kraftstoff']])
     expect(ketteVon(null)).toEqual([])
@@ -122,6 +146,16 @@ describe('UN SEUL CALCUL : jour par jour, la même liste et la même somme que �
     const woche = await gefahrAntwort({ art: 'gefahr', tag: null }, b, null, { heute }); expect(std(woche.saetze[0].text)).toBe(g.zahl)
     expect((await antwortAus(frageLesen('Wie viele Stunden sind in Gefahr?'), b, null, { heute })).saetze[0].text).toContain(`${g.zahl.toLocaleString('de-DE')} Std. Arbeit`)
   })
+})
+
+describe('« Was wäre, wenn … fehlt? » dans la ville : elle joue la panne elle-même', () => {
+  const B = stadt(), W = werkNeu(), rechne = (q) => W.frage(B, q); afterAll(() => W.halt())
+  it('allumée : la réponse porte le but de la panne ; éteinte : le bouton d’hier seulement', async () => {
+    let p = null; for (const i of B.kern.p) { if (i < 0) continue; const n = B.D1.ma[i].n; if (B.D1.ma.filter((m) => m.n === n).length === 1) { p = n; break } }
+    const b = { ...B, gelesen: B.gelesen, quelle: 'direkt', nichtGelesen: [] }, frage = { text: `Was wäre, wenn ${p} fehlt?` }
+    const an = await stadtAntwort(frage, b, rechne); expect(an.knoepfe[0].ziel).toEqual({ ausfall: { wie: 'person', name: p } }); expect(an.zeig).toEqual({ ausfall: { wie: 'person', name: p } })
+    AN.sprechen = false; const aus = await stadtAntwort(frage, b, rechne); expect(aus.titel).toBe(an.titel); expect('zeig' in aus).toBe(false); AN.sprechen = true
+  }, 120000)
 })
 
 describe('branché : l’assistant et la ville lisent la même phrase', () => {
