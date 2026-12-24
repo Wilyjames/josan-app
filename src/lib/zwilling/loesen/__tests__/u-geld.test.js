@@ -3,8 +3,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import * as F from "../../../../data/backendFlag.js";
 import { emptyBlock } from "../../../woche.js";
 import { lnKey } from "../../../../modules/ln/logic.js";
-import { darfSchreiben, DISPO_ALLOW } from "../../../roles.js";
-import { GELD_LOESUNGEN, GELD_TUER, dingTeile, geldKnoepfe } from "../u-geld.js";
+import { DISPO_ALLOW } from "../../../roles.js";
+import { LOESUNGEN, GELD_TUER, dingTeile } from "../u-geld.js";
+import { knoepfeFuer } from "../register.js";
 import { geldTueren } from "../u-geld-tueren.js";
 
 afterEach(() => F._readFromFuerBank({}));
@@ -26,9 +27,9 @@ const LN = { drole: "lnb", name: "Test Lea" }, ST = { drole: "statistiker", name
 
 describe("Der Zwilling löst · Geld", () => {
   it("jede Lösung hat ihre Tür, ein Hauptknopf je Ursache, und jeder Knopf sagt seine Zahl", () => {
-    const T = geldTueren(haus()); for (const l of GELD_LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function");
-    for (const u of ["rechnung", "zahlung", "zuordnung"]) expect(GELD_LOESUNGEN.filter((l) => l.ursache === u && l.haupt)).toHaveLength(1);
-    expect(GELD_LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(12)).toBe("Alle 12 Vorschläge annehmen");
+    const T = geldTueren(haus()); for (const l of LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function");
+    for (const u of ["rechnung", "zahlung", "zuordnung"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt)).toHaveLength(1);
+    expect(LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(12)).toBe("Alle 12 Vorschläge annehmen");
     expect(dingTeile("kosten-gruppe:alle")).toEqual({ art: "kosten-gruppe", schluessel: "alle" }); expect(Object.values(GELD_TUER).every((t) => T[t])).toBe(true);
   });
   it("Rechnungsnummer : bei zwei offenen Wochen nur die Woche ihres Zeitraums, und zurück", async () => {
@@ -59,12 +60,19 @@ describe("Der Zwilling löst · Geld", () => {
     const o = await T.geldKostenBaustelle({ dinge: ["kosten:k2"], baustelle: ORT }, ST); expect(o.getan).toEqual(["kosten:k2"]); expect(H.tat.at(-1)[1]).toMatchObject({ kostenId: "k2", baustelle: ORT, status: "manuell" });
     expect((await T.geldKostenBaustelle({ dinge: ["kosten:k2"], baustelle: "Nirgendwo" }, ST)).getan).toEqual([]);
   });
-  it("15 Profile, vier Ursachen : immer genau ein Hauptknopf und mindestens ein zweiter Weg, wo es einen gibt", () => {
-    const P = Object.keys(DISPO_ALLOW); expect(P).toHaveLength(15);
-    for (const d of P) for (const u of ["rechnung", "zahlung", "zuordnung", "defizit"]) { const k = geldKnoepfe(u, (b) => darfSchreiben(b, d)); expect(k.filter((x) => x.haupt), `${d} ${u}`).toHaveLength(1); for (const x of k) { expect(x.knopf(1).length).toBeLessThan(40); expect(x.wirkung(1)).toBeTruthy(); } }
-    expect(geldKnoepfe("zuordnung", () => false).map((x) => x.id)).toEqual(["zuordnung-aufgabe"]);
+  it("15 Profile, vier Ursachen : genau ein Hauptknopf, immer ein zweiter Weg, die Zeile hat ihren eigenen ; kein Knopf ohne Tür", () => {
+    const P = Object.keys(DISPO_ALLOW), D = { rechnung: "ergebnis:b-1", zahlung: "rechnung:RE-1", zuordnung: "kosten:k1", defizit: "projekt:p-1" }; expect(P).toHaveLength(15);
+    for (const drole of P) for (const [u, id] of Object.entries(D)) { const { knoepfe: k, zeilen } = knoepfeFuer(u, [{ id }, { id: `${id}x` }], { drole }); expect(k.filter((x) => x.haupt), `${drole} ${u}`).toHaveLength(1); expect(zeilen[id].length, `${drole} ${u}`).toBeGreaterThan(0); expect(k.length + zeilen[id].length).toBeGreaterThan(1); }
+    expect(knoepfeFuer("rechnung", [{ id: D.rechnung }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "aufgabe-rechnung"]);
+    expect(knoepfeFuer("zuordnung", [{ id: D.zuordnung }], { drole: "qm" }).knoepfe.map((x) => x.knopf)).toEqual(["Hinweis an die Statistik"]);
   });
-  it("Defizit : die Statistik prüft, die Projektleitung den Nachtrag", async () => { const H = haus(), T = geldTueren(H); for (const l of GELD_LOESUNGEN.filter((x) => x.ursache === "defizit")) expect((await T[l.porte](l.args(["projekt:p-1", "ergebnis:b-1"]), { drole: "chefin" })).getan, l.id).toHaveLength(2); expect(H.tat.map((x) => [x[1].besitzerRolle, x[1].titel.endsWith(`: ${ORT}`)])).toEqual([["statistiker", true], ["projektmanager", true], ["lnb", true]]); });
+  it("ein Druck : was passt, steht im Plan ; der Rest wird eine Aufgabe ; und alles geht zurück", async () => {
+    const H = haus({ baustellen: async () => [{ id: "b-1", name: ORT }, { id: "b-2", name: "Test Süd" }], rechnungen: async () => ({ ...(await haus().rechnungen()), weeks: [...weeks(), woche("16.11-22.11.26", new Date(2026, 10, 16), "Test Süd")], lnState: { ...lnState, [lnKey("16.11-22.11.26", 0, 0)]: { st: "geprueft" }, [lnKey("16.11-22.11.26", 0, 1)]: { st: "geprueft" } } }) }), T = geldTueren(H);
+    const r = await T.geldRechnungLoesen({ dinge: ["ergebnis:b-1", "ergebnis:b-2"] }, { drole: "chefin", name: "Test" }); expect(r.getan).toEqual(["ergebnis:b-1", "ergebnis:b-2"]); expect(r.nicht).toEqual([]);
+    expect(H.tat.map((x) => x[0])).toEqual(["zuordnen", "zuordnen", "todo"]); expect(H.tat[2][1].titel).toBe("Rechnung schreiben oder Nummer eintragen: Test Süd"); expect(r.text).toMatch(/^2 Rechnungen bei 2 Wochen eingetragen\. Aufgabe an LN-Management, /u);
+    const z = await T[r.zurueck.porte](r.zurueck.args, { drole: "chefin" }); expect(z.getan).toHaveLength(2); expect(H.tat.slice(3).map((x) => x[0])).toEqual(["aufheben", "aufheben", "weg"]);
+  });
+  it("Defizit : die Statistik prüft, die Projektleitung den Nachtrag", async () => { const H = haus(), T = geldTueren(H); for (const l of LOESUNGEN.filter((x) => x.ursache === "defizit")) expect((await T[l.porte](l.args(["projekt:p-1", "ergebnis:b-1"]), { drole: "chefin" })).getan, l.id).toHaveLength(2); expect(H.tat.map((x) => [x[1].besitzerRolle, x[1].titel.endsWith(`: ${ORT}`)])).toEqual([["statistiker", true], ["projektmanager", true], ["lnb", true]]); });
   it("ohne Recht oder ohne Lesung wird nichts geschrieben", async () => {
     const H = haus({ rechnungen: async () => null, kosten: async () => null }), T = geldTueren(H); for (const [t, a] of [["geldRechnungPassend", {}], ["geldKostenEntscheiden", { status: "bestaetigt" }], ["geldRechnungBezahlt", { datum: "2026-12-23" }]]) expect((await T[t]({ dinge: ["kosten:k1"], ...a }, { drole: "mitarbeiter" })).getan, t).toEqual([]);
     expect((await T.geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN)).text).toContain("nichts geändert"); expect(H.tat).toEqual([]);

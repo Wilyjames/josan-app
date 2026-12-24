@@ -4,14 +4,14 @@
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js";
-import { GELD_TUER, dingTeile } from "./u-geld.js";
+import { GELD_TUER, dingTeile } from "./u-geld.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase();
-const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`, uhr = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
-const nichts = (dinge, grund) => ({ getan: [], nicht: L(dinge).map((id) => [id, grund]), text: grund, zurueck: null });
+const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const darf = (bereich, wer) => { try { return darfSchreiben(bereich, wer && wer.drole, (wer && wer.schreibRechte) || undefined); } catch { return false; } };
 const KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.";
 const nrVon = (id) => { const { art, schluessel } = dingTeile(id); return art === "kompass" ? schluessel.replace(/^[a-z_]+:/u, "") : schluessel; };
+const KEINE_MEHR = "Hier fehlt keine Rechnung mehr.", NUR_ZAHLUNG = "Diese Rechnung ist geschrieben, es fehlt die Zahlung.", FERTIG = new Set([KEINE_MEHR, NUR_ZAHLUNG]);
 const RUECK = "Im Zwilling zurückgenommen";
 /** Jedes Ding einzeln : ein Fehler hält die anderen nicht auf. */
 async function einzeln(dinge, tun) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
@@ -34,6 +34,7 @@ export const GELD_HAUS = Object.freeze({
   async kosten() { const { statistikDatenLaden } = await import("../../../modules/statistik/hooks.js"), st = await statistikDatenLaden(); return st && Array.isArray(st.alleKosten) && !Object.keys(st.ungelesen || {}).length ? st : null; },
   async statistik() { return (await import("../../../modules/statistik/repository.js")).statistikRepository; },
   async wochen() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), w = await wochenLesen(L(await planungRepository.listWeeks()), { basis: false }); return w ? w.filter(Boolean) : null; },
+  async hinweis(a, wer) { return (await import("./u-aufgabe-tueren.js")).TUEREN.hinweisGeben(a, { ...wer, jetzt: wer.jetzt || new Date() }); },
   async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 
@@ -56,7 +57,7 @@ async function orteVon(dinge, H) {
   const [B, P, F] = await Promise.all([art("ergebnis", "bau", "baustelle") ? H.baustellen() : [], art("projekt", "rechnungfehlt") ? H.projekte() : [], fakt.length ? H.fakten(fakt) : []]);
   for (const [id, { art: a, schluessel: k }] of l) {
     if (a === "projekt" || a === "rechnungfehlt") { const p = L(P).find((x) => txt(x.id) === k); aus.set(id, p ? { orte: L(p.baustellen).map((b) => klein(typeof b === "object" ? b.name || b.baustelle : b)) } : { grund: "Dieses Projekt gibt es nicht mehr." }); continue; }
-    if (a === "kompass") { const f = L(F).find((x) => x.id === id), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: "Diese Rechnung ist geschrieben, es fehlt die Zahlung." } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
+    if (a === "kompass") { const f = L(F).find((x) => x.id === id), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
     const b = L(B).find((x) => txt(x.id) === k); aus.set(id, { orte: [klein(b ? b.name : k)] });
   }
   return aus;
@@ -66,24 +67,24 @@ const zurueckRechnung = (posten) => (posten.length ? { porte: "geldRechnungZurue
 
 async function rechnungPassend({ dinge }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN);
-  const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), posten = []; let rest = 0;
+  const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), posten = [], halb = []; let rest = 0;
   // Eine Rechnung ohne Zeitraum passt zu jeder Woche ihrer Baustelle : sie gilt nur, wo eine einzige Woche in Frage kommt und sie noch nirgends steht.
   const { rechnungZeitraum } = await import("../../../modules/ln/rechnung.js"), nrVorschlag = (e) => (e.klasse === "vorschlag" && e.vorschlag && txt(e.vorschlag.nr)) || "", oft = new Map(), da = new Set(Object.values(R.zuordnung || {}).filter((z) => z && z.bestaetigt && !z.abgelehnt).map((z) => klein(z.nr)));
   for (const l of je.values()) for (const e of l) { const n = klein(nrVorschlag(e)); if (n) oft.set(n, (oft.get(n) || 0) + 1); }
   const mitZeit = (n) => { const x = L(R.rechnreg.rows).find((y) => klein(y.nr) === n); return !!x && rechnungZeitraum(x).hat; }, eindeutig = (e) => { const n = klein(nrVorschlag(e)); return !!n && (mitZeit(n) || (oft.get(n) === 1 && !da.has(n))); };
   const r = await einzeln(dinge, async (id) => {
-    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return "Hier fehlt keine Rechnung mehr."; const mit = l.filter(eindeutig); if (!mit.length) { const n = l.map(nrVorschlag).find(Boolean); return n ? `Zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang, sie passt zu mehreren Wochen.` : "Im Rechnungsausgang steht keine eindeutige Rechnung dafür."; }
+    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return KEINE_MEHR; const mit = l.filter(eindeutig); if (!mit.length) { const n = l.map(nrVorschlag).find(Boolean); return n ? `Zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang, sie passt zu mehreren Wochen.` : "Im Rechnungsausgang steht keine eindeutige Rechnung dafür."; }
     for (const e of mit) { await H.zuordnen({ e, nr: e.vorschlag.nr, betrag: e.vorschlag.betrag, akteur: wer.name, manuell: false }); posten.push(postenVon(id, e, e.vorschlag.nr)); }
-    rest += l.length - mit.length; return "";
+    if (mit.length < l.length) { rest += l.length - mit.length; halb.push(id); } return "";
   });
-  return { ...r, text: posten.length ? `${viele(new Set(posten.map((x) => klein(x.nr))).size, "Rechnung", "Rechnungen")} bei ${viele(posten.length, "Woche", "Wochen")} eingetragen, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
+  return { ...r, halb, text: posten.length ? `${viele(new Set(posten.map((x) => klein(x.nr))).size, "Rechnung", "Rechnungen")} bei ${viele(posten.length, "Woche", "Wochen")} eingetragen, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
 }
 
 async function rechnungNummer({ dinge, nr }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const n = txt(nr); if (!n) return nichts(dinge, "Bitte die Rechnungsnummer eintragen."); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN);
   const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), reg = L(R.rechnreg.rows).find((x) => klein(x.nr) === klein(n)), posten = [], { rechnungZeitraum } = await import("../../../modules/ln/rechnung.js");
   const r = await einzeln(dinge, async (id) => {
-    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return "Hier fehlt keine Rechnung mehr."; if (reg && /^storn/iu.test(txt(reg.status))) return `Rechnung ${n} ist storniert.`;
+    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return KEINE_MEHR; if (reg && /^storn/iu.test(txt(reg.status))) return `Rechnung ${n} ist storniert.`;
     const z = reg ? rechnungZeitraum(reg) : { hat: false }, inZeit = z.hat ? l.filter((e) => e.von <= isoDay(z.bis) && e.bis >= isoDay(z.von)) : [], mit = l.length === 1 ? l : inZeit;
     if (!mit.length) return z.hat ? `Rechnung ${n} gehört zu einer anderen Zeit als die ${l.length} offenen Wochen.` : `Es fehlen ${l.length} Wochen, und zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang. Bitte die Woche im Schirm Leistungsnachweise wählen.`;
     for (const e of mit) { await H.zuordnen({ e, nr: reg ? txt(reg.nr) : n, betrag: reg && reg.eingNetto != null ? reg.eingNetto : null, akteur: wer.name, manuell: true }); posten.push(postenVon(id, e, n)); }
@@ -113,7 +114,7 @@ async function offeneKosten(H) {
   const l = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, eins), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: orte }); return { je: new Map(l.map((x) => [String(x.id), x])), ziel: new Map(L(kostenOffenAuszug(l)).map((x) => [x.id, x.ziel])), orte: [...new Set(orte.map((o) => o.baustelle))].sort((a, b) => a.localeCompare(b, "de")) };
 }
 /** Die Baustellen zur Wahl (« Andere Baustelle »). */
-export async function geldBaustellen(H = GELD_HAUS) { const K = await offeneKosten(H); return K ? K.orte.map((o) => [o, o]) : []; }
+async function baustellenWahl(_, wer, H) { const K = await offeneKosten(H); return { wahl: K ? K.orte.map((o) => [o, o]) : [] }; }
 const kostenId = (id) => dingTeile(id).schluessel, felder = (l) => ({ daten: Object.fromEntries(l.map((x) => [String(x.id), x.datum || null])), kategorien: Object.fromEntries(l.map((x) => [String(x.id), x.kategorie || null])) });
 /** Welche der gezeigten Kosten noch offen sind ; die anderen mit ihrem Grund. */
 function teilen(dinge, K, braucht = null) { const gut = [], nicht = []; for (const id of L(dinge)) { if (dingTeile(id).art === "kosten-gruppe") { const l = [...K.je.values()].filter((x) => K.ziel.get(String(x.id)) === kostenId(id)); if (l.length) gut.push(...l.map((x) => [id, x])); else nicht.push([id, "Schon entschieden."]); continue; } const x = K.je.get(kostenId(id)); if (!x) nicht.push([id, "Diese Kosten gibt es nicht mehr."]); else if (x.status !== "vorschlag") nicht.push([id, "Schon entschieden."]); else { const g = braucht && braucht(x); if (g) nicht.push([id, g]); else gut.push([id, x]); } } return { gut, nicht }; }
@@ -153,14 +154,27 @@ async function aufgabe({ dinge: gezeigt, an, art }, wer, H) {
   } catch (e) { return nichts(gezeigt, wort(e)); }
   namen = [...new Set(namen)]; if (!namen.length && nicht.length) return { getan: [], nicht, text: nicht[0][1], zurueck: null }; if (!namen.length || !DIENST[an]) return nichts(dinge, "Dafür gibt es keine Aufgabe.");
   const liste = namen.slice(0, 20).join(", ") + (namen.length > 20 ? ` und ${namen.length - 20} weitere` : ""), titel = art === "zahlung" ? `Beim Kunden nach der Zahlung fragen: Rechnung ${liste}` : TITEL[art] ? `${TITEL[art]}: ${liste}` : `Kosten einer Baustelle zuordnen: ${viele(namen.length, "Posten", "Posten")}`;
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: dinge, nicht, text: `Aufgabe an ${DIENST[an]}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
+  if (wer.drole === "qm") { const h = await H.hinweis({ dinge, an, ursache: art === "nachtrag" ? "defizit" : art, namen }, wer); return { ...h, nicht }; }   // das Qualitätsmanagement schlägt vor, es weist nicht zu (GF-03)
+  const selbst = an === wer.drole;
+  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
+  return { getan: dinge, nicht, text: `${selbst ? "In deinen Aufgaben" : `Aufgabe an ${DIENST[an]}`}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
   const repo = await H.koordination(); try { const s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, UNGELESEN); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
 }
 
-const alle = { [GELD_TUER.PASSEND]: rechnungPassend, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck };
+/** Ein Druck für alles : was eindeutig passt, wird zugeordnet ; der Rest wird eine Aufgabe an das LN-Management. */
+async function rechnungLoesen({ dinge }, wer, H) {
+  if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const a = await rechnungPassend({ dinge }, wer, H), rest = a.nicht.filter(([, g]) => !FERTIG.has(g)).map(([id]) => id).concat(a.halb || []); if (!rest.length || a.text === UNGELESEN) return a;
+  const b = await aufgabe({ dinge: rest, an: "lnb", art: "rechnung" }, wer, H), getan = [...new Set([...a.getan, ...b.getan])], nicht = [...a.nicht.filter(([id]) => !rest.includes(id)), ...b.nicht].filter(([id]) => !getan.includes(id));
+  return { getan, nicht, text: a.getan.length ? `${a.text.replace(/, \d\d:\d\d.*$/u, "")}. ${b.text}` : b.text, zurueck: a.zurueck || b.zurueck ? { porte: "geldLoesenZurueck", args: { posten: a.zurueck ? a.zurueck.args.posten : [], aufgabe: b.zurueck ? b.zurueck.args : null, dinge: getan } } : null };
+}
+async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
+  const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));
+  return { getan: L(dinge).filter((id) => !zu.has(id)), nicht, text: zu.size ? nicht[0][1] : `Zurückgenommen, ${uhr()}`, zurueck: null };
+}
+const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
+export const TUEREN = geldTueren();
