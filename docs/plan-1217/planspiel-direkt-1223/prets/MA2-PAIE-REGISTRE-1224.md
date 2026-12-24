@@ -13,3 +13,19 @@ Test : `src/modules/lohn/__tests__/ma2-paie-register-1224.test.js` ; les huit es
 | Une retenue Kraftstoff d'un mois passé, jamais décidée, manquait dans la chaîne : « Abzüge » paraissait fini. | `kette1223/lesen.js` | Elle attend encore, comme dans l'écran Abzüge ; le calcul ne prend que les retenues du mois, comme avant. |
 
 Regardé, sans défaut : les autres fichiers du lot 08.
+
+## Deux personnes du même nom (suite, demande de COORD4)
+
+Branche `c4/namensgleiche-1224` (elle contient tout ce qui précède). Règle : la maId décide ; le nom seulement là où elle manque. Essais : `src/__tests__/serie-1224/namensgleiche-1224.test.js` (huit, vus rouges sans la correction).
+
+| Où | Ce qui se passait | Maintenant |
+|---|---|---|
+| Schichttausch et Check-in (`tauschSchichten.js`, `MaSonstigeAntraege.jsx`) | L'écran proposait aussi les Schichten de l'autre personne. | Seulement les siennes. Le Check-in n'a pas d'essai à lui. |
+| Reprendre une Schicht (`antraege/logic.js`, `planTuer.js`) | « Doppelt » parce que l'autre personne travaillait ce jour-là. | Refus seulement si c'est la même personne. |
+| Case du demandeur (`tauschPruefung1213.js`, `einreichenImpakt1213.js`) | La case de l'autre pouvait être prise. | Jamais une case qui porte une autre maId. |
+| Prüfassistent (`pruefassistent.js`, `PruefassistentPanel.jsx`) | Vorschuss et Kraftstoff comptés chez les deux ; une seule carte pour deux. | Chacun les siens. La carte séparée n'a pas d'essai à elle. |
+| « 7. Krankheitswoche » et Kürzung (`abwesenheitHinweise.js`) | Deux maladies courtes faisaient une longue ; les jours non payés comptaient chez les deux. | Par personne. |
+| Personal (`personalLage.js`) | Les Schichten de l'autre étaient « à remplacer ». | Seulement celles de la personne absente. |
+| Vertragsverlauf (`vertragVerlaufNachtrag.js`) | Le journal ne porte que le nom : risque d'écrire le contrat de l'autre. | Nom partagé : rien n'est proposé, le conflit est nommé. |
+
+Laissé, à décider par le Chef : heures et AZK par nom (clé `lohn:gruppe_maid_1122`, éteinte) et la limite d'un Abzug (`abzugVerfuegbar.js`), parce que des montants changent ; Klärung, Rückmeldung et confirmations ne portent que le nom dans leurs données.
