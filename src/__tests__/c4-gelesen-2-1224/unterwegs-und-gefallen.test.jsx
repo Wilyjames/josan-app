@@ -77,3 +77,11 @@ describe("Digitaler Zwilling, erste Karte", async () => {
     expect(D.ablaufLage({ modelle: [], laufend: [], netz: { warten: 2, probleme: 0, erledigt: 0, unklar: "nicht" } }).titel).toContain("2 Entscheidungen warten");
   });
 });
+
+it("Konten prüfen : ohne gelesene Personalakten wird kein Konto « ohne Akte » genannt", async () => {
+  const { leseFehlerMelden, leseFehlerFrei } = await import("../../lib/leseFehler.js"); const { kontenPruefung } = await import("../../modules/stammdaten/kontenHotfix1213.js");
+  const konten = [{ id: "k1", role: "mitarbeiter", email: "probe@bank.test", aktiv: true, confirmed: true }];
+  expect(kontenPruefung({ konten, mitarbeiter: [] }).verwaist).toHaveLength(1);
+  leseFehlerMelden("app:stammdaten", new Error("weg")); expect(kontenPruefung({ konten, mitarbeiter: [] })).toBeNull();
+  leseFehlerFrei("app:stammdaten"); expect(kontenPruefung({ konten, mitarbeiter: [] })).not.toBeNull();
+});
