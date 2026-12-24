@@ -37,9 +37,14 @@ describe("ouvrir un endroit de l'ancienne ville", () => {
     bisherOeffnen("josan", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(f.PL_SEITE.innen).toHaveBeenLastCalledWith("org.stimme"); expect(mal).toBe(3); expect(g.dispatchEvent).not.toHaveBeenCalled();
   });
   it("dans le bâtiment, le bouton de l'outil est pressé ; sans lui, le bâtiment reste ouvert", async () => {
-    const w = el({ textContent: "Und wenn? ausprobieren" }), { f } = welt({ orte: { "org.sim": el({}) }, knoepfe: [w] }); f.PL_SEITE = { innen: vi.fn(() => true) };
+    const w = el({ textContent: "Und wenn? ausprobieren", click: vi.fn(() => { w.getClientRects = () => []; }) }), { f } = welt({ orte: { "org.sim": el({}) }, knoepfe: [w] }); f.PL_SEITE = { innen: vi.fn(() => true) };
     bisherOeffnen("vergleich", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(w.click).toHaveBeenCalledTimes(1);
     const o = welt({ orte: { "org.sim": el({}) } }).f; o.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("vergleich", o, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe("");
+  });
+  it("le lieu se redessine et rend le bouton : il est pressé de nouveau, puis plus jamais ; un bouton qui ne part pas n'enferme personne", async () => {
+    let weg = 0; const w = el({ textContent: "Ergebnis und Nutzen ansehen", getClientRects: () => (weg > 0 && weg-- ? [] : w.click.mock.calls.length < 3 ? [1] : []), click: vi.fn(() => { weg = 2; }) }), { f } = welt({ orte: { "org.gedaechtnis": el({}) }, knoepfe: [w] });
+    f.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("ergebnis", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(w.click).toHaveBeenCalledTimes(3);
+    const fest = el({ textContent: "Ergebnis und Nutzen ansehen" }), o = welt({ orte: { "org.gedaechtnis": el({}) }, knoepfe: [fest] }).f; o.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("ergebnis", o, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe("");
   });
   it("une pièce restée ouverte se ferme d'abord : retour à la carte par son bouton", async () => {
     const orte = {}, g = el({}), z = el({ textContent: "← Zurück", click: vi.fn(() => { orte.g7 = g; z.getClientRects = () => []; }) }), { f } = welt({ orte, knoepfe: [z] });

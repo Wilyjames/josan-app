@@ -56,7 +56,8 @@ export function bisherOeffnen(ort, fenster = window, { an = bisherAn, warten = (
     // la porte de la ville elle-même : entrer dans le bâtiment. Tant que ses pièces ne sont pas chargées, elle dit non : redemander ; un lieu sans pièce montre sa fiche
     const drin = await bis(() => { const S = fenster.PL_SEITE; return S && typeof S.innen === "function" && S.innen(ziel.ort) !== false; }, 20000, warten);
     if (!drin) { e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return ""; }
-    if (ziel.dann) { const w = await bis(() => stelleVon({ knopf: ziel.dann }, tor()), 15000, warten); if (w) w.click(); }   // sans ce bouton (droit, clé), le lieu lui-même reste ouvert
+    // le lieu se redessine quand ses données arrivent et oublie alors le bouton pressé : le presser de nouveau tant qu'il revient. Sans ce bouton (droit, clé), le lieu lui-même reste ouvert
+    if (ziel.dann) { const w = () => stelleVon({ knopf: ziel.dann }, tor()); if (await bis(w, 15000, warten)) for (let ruhe = 0, i = 0; ruhe < 8 && i < 40; i += 1) { const x = w(); if (x) { x.click(); ruhe = 0; } else ruhe += 1; await warten(300); } }
     return "";
   })();
   return "";
