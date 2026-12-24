@@ -1,10 +1,10 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 43 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 46 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["bueroBefehl, bueroLesen, mitBueroTueren } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
-  Object.freeze(["schriftlich } from \"../../../lib/assistent/gesprochen.js\"; import { nurFrage } from \"../../../lib/assistent/wissen/planbar1224.js\"; import { alsBefehl } from \"../../../lib/assistent/hoeflich1224.js\"; import { ",
-    ""]),
+  Object.freeze(["schriftlich } from \"../../../lib/assistent/gesprochen.js\"; import { nurFrage } from \"../../../lib/assistent/wissen/planbar1224.js\"; import { alsBefehl } from \"../../../lib/assistent/hoeflich1224.js\"; import { platzhalterFrageId, beispielSatz",
+    "platzhalterFrageId"]),
   Object.freeze(["useFragen } from \"../wissen/useFragen.js\"; import { ",
     ""]),
   Object.freeze([", gefallenerSchritt, laufOffen } from \"../../../lib/assistent/auftragLauf.js\"; import { vorJaNeuLesen } from \"../handelnFrisch.js\"; import { pannenUrteil } from \"../../../lib/assistent/antwortFehlt.js\"; import { ausstehendeSchreibungen } from \"../../../lib/storage",
@@ -81,10 +81,16 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["v.frage || v.ersetzen || ",
     ""]),
+  Object.freeze(["beispielSatz(phId, weltBasis)",
+    "FRAGEN[phId].beispiel"]),
   Object.freeze(["person={kontext && kontext.person ? kontext.person.name : null} onKonto={(v) => stellen(v.satz, { vorbereitung: v })} ",
     ""]),
   Object.freeze(["gegen={gegenAuftrag(x)} onGegen={() => befehlGegen(x)} ",
     ""]),
+  Object.freeze(["beispielSatz(id, weltBasis)))}>\n                {tt(beispielSatz(id, weltBasis)",
+    "FRAGEN[id].beispiel))}>\n                {tt(FRAGEN[id].beispiel"]),
+  Object.freeze(["beispielSatz(id, weltBasis)",
+    "FRAGEN[id].beispiel"]),
   Object.freeze([" onFocus={() => zwillingWaermen(kontext)}",
     ""]),
 ]);
