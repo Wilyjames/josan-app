@@ -9,7 +9,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffec
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
-import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfallLageAn } from "../unfallLage.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { berlinTag } from "../../../lib/dates.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
+import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfallLageAn } from "../unfallLage.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { erster } from "../../gemeinsam/info/info.js"; import { berlinTag } from "../../../lib/dates.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
@@ -34,7 +34,7 @@ export default function Verbandbuch({ toast = null }) {
         </span>
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung und Lohn sehen diese Liste.")}</div>{lage && <GanzUnten anker="verbandbuch.lage-zuerst" titel="Arbeitsunfälle: was jetzt zählt" satz={lage.satz} zahl={lage.punkte.length} zuerst={lage.punkte[0] && lage.punkte[0].was}><p data-testid="unfall-lage-satz"><b>{tt(lage.satz)}</b></p>{lage.punkte.length > 0 && <InfoListe punkte={lage.punkte} oeffnen={hin} />}</GanzUnten>}
+        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung und Lohn sehen diese Liste.")}</div>{lage && <GanzUnten anker="verbandbuch.lage-zuerst" titel="Arbeitsunfälle: was jetzt zählt" satz={lage.satz} zahl={lage.punkte.length} zuerst={erster(lage.punkte)}><p data-testid="unfall-lage-satz"><b>{tt(lage.satz)}</b></p>{lage.punkte.length > 0 && <InfoListe punkte={lage.punkte} oeffnen={hin} />}</GanzUnten>}
         {fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>   // M9 (29.11) : `hint rot`, l'erreur de la maison (hier : `hint err`, sans règle nulle part : l'erreur s'affichait en note neutre)
           : liste === null ? <div className="hint">{tt("Wird geladen …")}</div>
             : !zeilen.length ? <div className="hint">{tt("Noch keine Arbeitsunfälle gemeldet.")}</div>
