@@ -532,7 +532,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!fahrten.length && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
             <span className="empty-ic" aria-hidden="true">🚗</span>
-            {tt(leerSatz("Keine Fahrt an diesem Tag.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}
+            {tt(q.isLoading ? "Wird geladen …" : leerSatz("Keine Fahrt an diesem Tag.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}
 
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.
