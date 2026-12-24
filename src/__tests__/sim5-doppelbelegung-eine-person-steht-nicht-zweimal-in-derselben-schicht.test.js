@@ -244,12 +244,12 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
     it("`schonEingeplantAmTag` reste la porte du JOUR, horaires ignorés", () => {
       const antraege = fs.readFileSync(path.resolve(process.cwd(), "src/modules/antraege/logic.js"), "utf8");
       expect(antraege).toContain("elle ne juge que le JOUR, jamais les horaires");
-      expect(antraege).toMatch(/export function schonEingeplantAmTag\(week, ref, name\)/);
+      expect(antraege).toMatch(/export function schonEingeplantAmTag\(week, ref, name, maId = ""\)/);
     });
     it("le Tausch et l'assistant la consultent toujours — ce geste n'y touche pas", () => {
       const antraege = fs.readFileSync(path.resolve(process.cwd(), "src/modules/antraege/logic.js"), "utf8");
       const tuer = fs.readFileSync(path.resolve(process.cwd(), "src/lib/assistent/planTuer.js"), "utf8");
-      expect(antraege).toContain("const schonWo = schonEingeplantAmTag(week, r, name);");
+      expect(antraege).toContain("const schonWo = schonEingeplantAmTag(week, r, name, wer && wer.maId);");
       expect(tuer).toContain("schonEingeplantAmTag(week,");
     });
     it("et la coque ne duplique pas cette règle-là", () => {

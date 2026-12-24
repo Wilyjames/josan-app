@@ -227,7 +227,7 @@
     [
      1,
      126,
-     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur."
+     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      127,
@@ -252,7 +252,7 @@
     [
      701,
      875,
-     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen)."
+     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen). · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      876,
@@ -377,12 +377,12 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
      357,
-     "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
@@ -457,7 +457,7 @@
     [
      1,
      124,
-     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -477,7 +477,7 @@
     [
      1,
      215,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -507,7 +507,7 @@
     [
      1,
      61,
-     "Pur : tauschWochen (semaines N, N+1, N+2 du jour de Berlin) et tauschSchichten (Schichten du MA, ayant lieu, pas une rangée ausKopie, aujourd'hui ou après) pour le <select> du formulaire Tausch. Aucune écriture."
+     "Pur : tauschWochen (semaines N, N+1, N+2 du jour de Berlin) et tauschSchichten (Schichten du MA, ayant lieu, pas une rangée ausKopie, aujourd'hui ou après) pour le <select> du formulaire Tausch. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

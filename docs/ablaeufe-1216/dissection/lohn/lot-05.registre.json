@@ -11,7 +11,7 @@
     [
      57,
      186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -401,16 +401,16 @@
    ]
   },
   "src/modules/lohn/vertragVerlaufNachtrag.js": {
-   "lignes": 78,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     54,
-     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein."
+     55,
+     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     55,
-     78,
+     56,
+     79,
      "vertragVerlaufAnwenden (rein) und vertragVerlaufNachtragen: ohne anwenden nur Plan; mit anwenden nur unter Schalter lohn:vertrag_verlauf_nachtrag (Z.64), Recht stammGruppeDarf('lohn'), Schreibung app:stammdaten über stammdatenSchreiben in sSeriell (Z.71), Verlauf vertragsverlauf_nachgetragen; manueller Einmal-Lauf, kein Ereignis-Auslöser."
     ]
    ]
