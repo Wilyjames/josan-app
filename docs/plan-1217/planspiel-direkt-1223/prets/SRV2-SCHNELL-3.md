@@ -402,4 +402,7 @@ Seul cas où le mot pourrait changer : une garde qui tomberait en erreur sur une
 | `netz_zwilling_verlauf` | 239 s | 120 | 1 994 ms |
 | `app_state_eigen_viele_lesen` | 208 s | 459 | 453 ms |
 | `GET planspiel_fassung` (la copie rangée) | 204 s | 131 | 1 557 ms |
-Les deux paquets et `GET planspiel_fassung` n'étaient pas dans le premier relevé : leur total court depuis leur naissance (23.12.). Au banc, toute la première ouverture coûte 1,5 s au serveur ; en production une seule demande en coûte autant. Les tables d'essai sont trop petites : `prets/SRV2-SCHNELL-sonde-ville.sql` mesure sur place, demande par demande et fonction par fonction, puis annule tout.
+Les deux paquets et `GET planspiel_fassung` n'étaient pas dans le premier relevé : leur total court depuis leur naissance (23.12.). Au banc, toute la première ouverture coûte 1,5 s au serveur ; en production une seule demande en coûte autant. Les tables d'essai sont trop petites, il faut mesurer sur place, demande par demande et fonction par fonction :
+- **Production :** `prets/SRV2-SCHNELL-sonde-lesen.sql`, en transaction « read only » : la base refuse toute écriture. Les demandes qui écrivent (`zwilling_fakten_lesen`, `zwilling_messung_lesen`) n'y sont pas.
+- **Staging seulement :** `prets/SRV2-SCHNELL-sonde-ville.sql`, l'ouverture entière.
+Ma première version voulait jouer l'ouverture entière en production et l'annuler à la fin : contraire à la règle « nos essais n'écrivent jamais dans la vraie base ». COORD4 l'a arrêtée, elle n'y a pas tourné.
