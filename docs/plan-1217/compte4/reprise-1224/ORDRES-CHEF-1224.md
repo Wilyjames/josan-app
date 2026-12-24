@@ -52,3 +52,13 @@ Donc : A4, A5, A6, MA-TELEFON restent sur Opus. S1, S2, Z0 passent sur Fable 5.2
 > « Relance tout ce qui a été interrompu. Que ça continue là où ça s'est arrêté. »
 > « Les 4 fenêtres ne peuvent pas encore commencer parce qu'il y a trop de fenêtres. La limite a été atteinte. »
 > « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire..que ca soit le jumeau ou le josan assistant »
+
+## 24.12., donné directement dans la fenêtre A5 (mot pour mot, recopié par A5)
+> « Tu dois programmer le josan assistant à fond. Il doit être capable de faire les aufträge. Il doit être capable de lire toutes les questions et de comprendre et de répondre à toutes les questions. Pour ça, je vais te mettre Fabrice 1.2. Tu dois programmer Josan à fond. Tu ne t'arrêtes que quand tu as terminé. Il doit pouvoir lire tout, répondre à tout et surtout faire les aufträge. Toutes les aufträge, Il doit être plus performant que Siri, par exemple. On doit pouvoir parler avec lui. Il doit avoir une voix. Il doit pouvoir répondre même vocalement. Tu dois t'arranger à tout ça. Tu dois programmer ça de telle sorte que ça soit comme un assistant le plus performant de la Terre. toutes les questions auxquelles il devrait répondre, il doit répondre. Il ne doit plus dire nicht gelesen, geht nicht. »
+(dictée : « Fabrice 1.2 » = Fable 5.2.) Puis : « Relance l'agent que j'ai interrompu. »
+
+## 24.12., 16:21 (mot pour mot)
+> « Et u ne doit plus appeler cela josan assistant u va l appeler.. Wily..mon prenom..donc il a interet a etre optimiswr et performant.. »
+> « Josan Assistant devient wily »
+> « Il doiz avoir la voix d un homme »
+Donc : l'assistant s'appelle **Wily** partout où quelqu'un le lit ou l'entend, et parle avec une voix d'homme. Détail : F/WILY-1224.md.

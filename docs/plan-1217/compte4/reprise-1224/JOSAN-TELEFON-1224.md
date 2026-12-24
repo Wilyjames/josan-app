@@ -39,6 +39,31 @@ Trente phrases chacun, posées dans l'app construite à 390, monde inventé, ét
 
 Bon : 12 sur 30, plus un refus voulu. Les autres sont chez S1 (questions) et S2 (ordres).
 
+## Teamleiter, rejoué après mes lots (24.12., après-midi)
+
+Trente phrases, à 390, monde inventé. Bon : 27 sur 30, et trois refus voulus (droits). Rien ne part avant le « Ja ».
+Les phrases qui ne sont pas dans ce tableau étaient déjà bonnes.
+
+| Phrase | Maintenant |
+|---|---|
+| Meld den Müller krank | Den Namen „Müller“ finde ich nicht. Wer ist krank? (un nom connu : absence, Ersatz, Verwaltung) |
+| Wir sind fertig um vier | Verstanden, ihr seid fertig. Feierabend meldet jeder selbst in seiner App. Welches Team soll ich an den Feierabend erinnern? |
+| Ich brauche noch zwei Leute morgen | Verstanden, morgen fehlen zwei Leute. Für welche Baustelle soll ich die Einsatzleitung fragen? |
+| Wann fangen wir morgen an? | Morgen beginnt die Arbeit je nach Baustelle. (heure et nombre par Baustelle) |
+| Wo müssen wir morgen hin? | Morgen beginnt die Arbeit je nach Baustelle. (heure et nombre par Baustelle) |
+| Wir stehen im Stau | Verstanden, ihr kommt später. Welcher Baustelle soll ich Bescheid geben? |
+| Sag allen Bescheid, dass wir morgen eine Stunde früher anfangen | Welches Team meinst du? Puis la nouvelle : „Wir fangen morgen eine Stunde früher an.“ |
+| Schick dem Team die Adresse | Welches Team meinst du? Was soll ich schreiben? |
+| Wer kann heute Nacht einspringen? | Heute sind 12 Personen ohne Schicht. (les noms) |
+| Die Schienenzange fehlt | Verstanden: Schienenzange fehlt. Soll ich der Materialwirtschaft Bescheid geben? |
+| Wir brauchen Diesel | Geld zum Tanken beantragt der Fahrer in seiner App. Soll ich der Kraftstoff-Abteilung Bescheid geben? |
+| Trag für alle acht Stunden ein | Die Stunden trägt jeder selbst in seiner App ein. Welches Team soll ich daran erinnern? |
+| Ich will nächste Woche Urlaub | Urlaub beantragen, attend le « Ja » |
+| Es hat einen Unfall gegeben | Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. Soll ich der Verwaltung Bescheid geben? |
+| Wer ist noch nicht eingecheckt? | refus voulu (droit), avec « Soll ich fragen? » (S1) |
+| Hat jemand keine gültige G25? | refus voulu (droit), avec « Soll ich fragen? » (S1) |
+| Wer ist der Chef auf der Baustelle? | 2 Personen sind als 150 SA eingeplant, noms et Baustellen (S1) |
+
 ## Sakra (app du Mitarbeiter)
 
 | Phrase | Avant | Avec mon lot |
