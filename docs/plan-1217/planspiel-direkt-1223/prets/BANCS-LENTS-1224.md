@@ -1,10 +1,11 @@
-# BANCS LENTS — Z5, 24.12.2026, 16:50
+# BANCS LENTS — Z5, 24.12.2026, 17:00
 
-Branche `c4/z5-rouges-1224`, tête `8e02e10c57d`, posée sur zug18b (7eedd166187). Aucun essai ni contrôle retiré.
+Branche `c4/z5-rouges-1224`, tête `5e48e405209`, posée sur zug18b (7eedd166187). Aucun essai ni contrôle retiré.
 
 ## À prendre d'abord
 Le train 25 porte 9964ef3dc16. Ce commit rend rouge `v2/ansicht/__tests__/ecrans-172-1217-chromium` (4 essais) : mon chargement rapide
 faisait partir trois `import()` relatifs sur le réseau du banc. L'app n'est pas touchée. **Réparé dans 8e02e10c57d.**
+Deuxième rouge de la même cause : `terrain-bancs-1219-chromium`, l'essai à connexion lente. **Réparé dans 5e48e405209**, prends donc cette tête.
 
 ## Gagné
 Temps relevés sur une machine chargée différemment d'une fois à l'autre : ordre de grandeur, pas chronométrage.
@@ -25,9 +26,10 @@ Temps relevés sur une machine chargée différemment d'une fois à l'autre : or
 Les chiffres de `_playwright-schnell.js` datent d'avant la réparation de 16:48 ; à remesurer.
 
 ## Reste rouge ou à voir
-- `serveur-ausschluss-1219` ① et ② : des bancs à serveur neufs ne sont pas dans la liste, dont mon `playwright-schnell-1224` (classe N)
-  et `scripts/c2-sicht-ma/__tests__/pruefen.test.js` (classe P). Le classement dure plus de 100 s. À trancher : exclure ou prouver.
-- `v2/ansicht/terrain/terrain-bancs-1219-chromium` : fichier « échoué » dans s07 sans essai rouge. Se rejoue à 16:50, cause pas connue.
+- `serveur-ausschluss-1219` ① et ② : cinq bancs ne sont pas dans la liste. À trancher pour chacun : exclure ou prouver.
+  hotfix-lexoffice-vorschau-1214/zuschneiden-im-blatt-1224 (A), gemeinsam/ein-block-1224 (B), schwellen-zahlen-1224-browser (B),
+  playwright-schnell-1224 (N, le mien), parcours-015-1111/garde-p015 (P). Garde-p015 doit rester en marche.
+  Il y en avait 176 : 924dde797f7 nommait une fonction « exec », la garde y voyait un lancement de programme ; renommée.
 
 ## Reste lent (mesuré aujourd'hui)
 - ma-optionen-1219 : 620 s (relit tous les commits d'App.jsx avec git).
