@@ -77,3 +77,17 @@ Kompass par sorte (pas « quatre groupes ») · tables au téléphone exactement
 | Z5 | 285419308ed, a2d9b03297a, b58d90bde5d | bâtir et essayer la chaîne de COORD2 (d9b351047a9) |
 
 91dc750c0a2, 5a2db27fc63, bbe13972203, f3540e01d61 : ne jamais poser.
+
+## Dernières réponses des fenêtres, 10:03 à 10:08 (plus neuves que le tableau)
+- **Offenbach** (LOTS-RESTES) : écrit, 6bb58787d4c, `c4/h110-ln-uhrzeit-plan-1224` ; essai large et app à rejouer une fois, puis poser. Premier pas de la reprise.
+- **Paie** (A6) : pas encore son « bon ». Krank et Schicht du même jour : ABNAHME-2 a vu que les deux sont payés **déjà aujourd'hui, sans les clés** ; le remède est `lohn:krank_tag_antwort_1224` (lot 2, Z4 362a3403956). Urlaub et Schicht du même jour : pas mesuré, à faire avant d'allumer les deux clés. L'ajout de Z5 (285419308ed) lui paraît juste, pas rejoué.
+- **Wochenplan** (A1) : fe28966acf6 **tient** avec le bon « avant », à 1440, 390 et 360. Si 55499819dd3 est posé : prendre 09ff4f9e3d7. Rapproché de 44058a2ead1 (réunion de COORD2).
+- **Finanzen et Bilanz** (Z2) : tiennent avec le bon « avant ». Cinq écarts de chiffres trouvés, rien de codé. Tranché : un même nom montre partout la même valeur, avec la même période écrite à côté ; « GEWINN » dit s'il compte les Schichten à venir ; une personne sans Stundensatz est nommée « Stundensatz fehlt », jamais comptée 0 sans le dire. Les Pauschalen qui semblent manquer dans la Statistik : trouver la cause d'abord.
+- **Lage** (S5) : le lot « informations en bas » n'est **pas commencé**. Avec lui : « Heute zuerst » visible, « Tagesplan öffnen » vers le Wochenplan. Ses longueurs « 22.12. » sont à recompter.
+- **Anträge** (Z1) : e312c99f89b, dans la file ; remplace e35d3479aac. Ville plus vite 0435e57e58a : à ne pas poser.
+- **Ville** (LOTS-VILLE) : app 08abcb18b83, page 74a5f1e45dc, essais à finir. Tranché : `seite/kommt.js` montre la prévision dès la première semaine, avec son nombre de valeurs. R35 est à Z1.
+- **Heute** (MA-1) : « Geändert seit deiner Bestätigung » **reste en haut**. af9da22b783 (J2) n'a pas d'effet : à ne pas poser.
+- **Projets** (P1) : eca8218e693, « Speichert … » dès la première seconde, suite d'essais à finir.
+- **K7** : b9e6c305d6d est un brouillon, à ne pas poser. 8 bâtiments sur 16 vus.
+- **S1** : son « rien ne manque » est à rejouer avec le bon « avant ».
+- Mon brouillon de page « Suite » : branche `c4/coord4-hot-sicherung-1224` @ 576d29c5e80, sauvegarde seulement, à ne pas poser.
