@@ -1824,7 +1824,7 @@
   },
   "D4.phasec.lnBuero": {
    "domaene": "terrain",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
