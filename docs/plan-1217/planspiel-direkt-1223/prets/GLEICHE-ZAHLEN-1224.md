@@ -133,6 +133,7 @@ App `c4/jumeau1-1224` sur zug39-stand-2258, monde inventé, clés `josan:wily_pl
 | Einsatzleitung (matin) | Beginn in 24 Stunden : 2 nicht bestätigt | Lage : « Bestätigungen nachfassen », 2 Leute | égal |
 | Fuhrpark | Führerscheine : 1 läuft ab | Führerscheine : « 1 läuft bald ab » | égal |
 | Fuhrpark | Fahrzeuge : 2 Schichten ohne passendes Fahrzeug | Auto ↔ Mitarbeiter : « Punkte warten 2 » | égal |
+| Fuhrpark (soir) | Übergabe-Protokolle : 6 fehlen | Übergabe-Protokolle : « Fahrer laut Fuhrpark ≠ letztes Protokoll (6) » | égal |
 | Lohn | Tankbelege : 2 fehlen | Kraftstoff : « 2 Tankbelege FEHLEN » ; ville : 2 | égal |
 | Lohn | Durchführung : 16 | Durchführung : 14 cette semaine, plus 2 de la semaine d'avant | égal ; la carte dit maintenant « 7 Tage » |
 
@@ -142,4 +143,6 @@ App `c4/jumeau1-1224` sur zug39-stand-2258, monde inventé, clés `josan:wily_pl
 3. « Heute » dit la phrase de la Lage, au lieu de « 41 Zeilen, 173 Fälle » ;
 4. au Lohn, rien n'est à lui : « Dir selbst ist nichts zugeteilt. Du siehst 7 Sachen mit » dans « Heute » et dans la Lage, comme sur « Start ».
 
-Pas comparés : la ville dit « Fälle », « Start » dit « Sachen ». Ce sont deux comptes (un Fall réunit plusieurs Sachen, et la ville n'y met pas tout) ; les mots sont différents, je n'y ai pas touché. Les épingles de « Start » (LN-Management 8 …) : somme jamais au-dessus de « Bei dir », pas recomptées une par une. La carte Übergabe-Protokolle (6) : pas ouverte.
+Pas comparés : la ville dit « Fälle », « Start » dit « Sachen ». Ce sont deux comptes (un Fall réunit plusieurs Sachen, et la ville n'y met pas tout) ; les mots sont différents, je n'y ai pas touché.
+
+Épingles de la scène : les 15 des quatre profils ouvertes une par une, chacune montre autant de lignes que son nombre.
