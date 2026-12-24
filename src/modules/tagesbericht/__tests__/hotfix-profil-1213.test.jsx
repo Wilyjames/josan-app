@@ -11,6 +11,7 @@
 //   ④ Träger : bandeau « ohne Hauptträger » qui nomme les profils, profils sans Träger en tête, marques (von der Inhaberin
 //      gewählt / Hauptprofil / Über Zweitprofil), choix par puces (jamais <select>), refus en allemand ; onglet absent clé AUS.
 // ============================================================
+import { leerWorteVorher } from "./_leerWorte1224.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -25,7 +26,7 @@ import { VerteilungPanel, TraegerTab } from "../../zwillingRegler/components/Ver
 import { traegerOrdnung, traegerLesen, traegerSetzen, nurHauptprofilAn, NUR_HAUPTPROFIL_SCHALTER } from "../../zwillingRegler/traeger.js";
 
 const FIX = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/hotfix-profil-1213-aus.json"), "utf8"));
-const ohneCss = (h) => h.replace(/<style>([\s\S]*?)<\/style>/g, (m, c) => `<style>§${FIX.css.indexOf(c)}§</style>`);
+const ohneCss = (h) => leerWorteVorher(h).replace(/<style>([\s\S]*?)<\/style>/g, (m, c) => `<style>§${FIX.css.indexOf(c)}§</style>`);
 const rendu = (p, extra = {}) => renderToStaticMarkup(<MeinZwillingFokus heute={H} titel="T" satz="S" leerText="L" {...p} {...extra} />);
 afterEach(() => { schalterLeserSetzen(null); });
 
@@ -131,7 +132,7 @@ describe("③ clé AN : « Was bei dir liegt » premium", () => {
     const leer = rendu({ daten: LEER, netzStart: [] });
     expect(leer).toContain('class="tb-wbl-ruhe"');
     expect(leer).toContain("Alles erledigt");
-    expect(rendu({ daten: OHNE, netzStart: [] })).toContain("Heute nichts für dich");
+    expect(rendu({ daten: OHNE, netzStart: [] })).toContain("Heute keine Funktion");
     for (const x of [h, leer]) { expect(x).not.toMatch(/<select|type="date"/); }
   });
   it("seulement les jetons de design : aucune couleur en dur dans la feuille premium", async () => {

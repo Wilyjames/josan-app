@@ -22,7 +22,7 @@ it("un matériel qui manque se commande, une personne se remplace", () => {
 it("les Schichten qui tournent encore comptent dans la journée ; un jour vide reste vide", () => {
   const e = (iso) => ({ iso, stunden: 7.5, baustelle: "A", geplant: true, e: {} }), s = { gesamt: { wert: 1 }, soll: { 3: { wert: 1 } }, heute: "2026-12-24" };
   const vorher = sollKaskade({ ...s, einsaetze: [e("2026-12-23")] }), jetzt = sollKaskade({ ...s, einsaetze: [e("2026-12-23")], tagGanz: [e("2026-12-24"), e("2026-12-24")] });
-  expect([vorher.schicht.schichten, jetzt.schicht.schichten, jetzt.tag.basis_h, jetzt.projekte[0].beauftragt_h]).toEqual([0, 2, 15, 7.5]);
+  expect([vorher.schicht.schichten, jetzt.schicht.schichten, jetzt.tag.basis_h, jetzt.projekte[0].beauftragt_h]).toEqual([0, 2, 15, 15]);   // 24.12., Punkt 10 : das Projekt zählt die GANZE Woche (tagGanz), nicht nur die fertigen Schichten
   expect(sollKaskade({ ...s, einsaetze: [], tagGanz: [] }).schicht.schichten).toBe(0);
   expect(wochenMessenVoll([], { ganzeWoche: true }).einsaetze).toEqual([]);
 });

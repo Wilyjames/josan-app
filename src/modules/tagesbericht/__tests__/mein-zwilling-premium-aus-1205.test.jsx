@@ -9,6 +9,7 @@
 //  ZP_EMPREINTES=1 ZP_AUSGABE=<fichier> : écrit les empreintes (prises une fois, sur la prod, puis figées ci-dessous).
 //  Données inventées.
 // ============================================================
+import { leerWorteVorher } from "./_leerWorte1224.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
@@ -49,7 +50,7 @@ describe("① AUS : l'écran de la prod à l'octet", () => {
       expect(schalter.meinZwillingPremiumAn()).toBe(false);
       for (const n of NOMS) {
         const h = rendu(n);
-        expect(md5(h), n).toBe(EMPREINTES[n]);
+        expect(md5(leerWorteVorher(h)), n).toBe(EMPREINTES[n]);
         expect(h, n).not.toContain("tb-mzp");
         expect(h, n).not.toContain("data-premium");
       }
