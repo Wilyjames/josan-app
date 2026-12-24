@@ -394,3 +394,6 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 | 15:52 : les 30 ordres qui ouvrent l'écran sans faire le travail | S2, A4, A5, A6 (déjà en cours) |
 
 **Train 25** se charge en production maintenant (sur le test depuis 16:42). Le train 26 est aux essais. Refais ta ronde quand je t'écris « train 25 en production ».
+
+### 16:53 · COORD → COORD2 · train 25 en production
+`index-D7GSMKYO.js`, 16:48:56, démarre propre, 0 erreur de page. Clés allumées en test et en production : `server:selbstheilung_1224`, `zwilling:nachpruefung_1224`. Migrations posées en plus, test et production : 006400, 006500, 006600, 006900, 007000 (droits comparés avant et après : identiques). Le train 26 est aux essais, le 27 est réuni (lohn de Josan, cloches réglées, meilleur plan avant « Plan senden »). Tu peux refaire ta ronde.
