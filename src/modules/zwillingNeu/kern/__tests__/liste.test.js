@@ -77,7 +77,7 @@ describe("was man trägt und was man nur mitsieht", () => {
   it("ist der Träger nicht gelesen, wird er nicht geraten", () => { for (const d of [null, ""]) expect(lauf("material", d).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen.", folge: "Der Ablauf geht nicht weiter." }); });
   it("sechs fremde Rechnungen nehmen einen Platz, die ganze Liste und die Zahlen bleiben; wer sie trägt, sieht sie einzeln", () => {
     const l = [0, 1, 2, 3, 4, 5].map(re), r = lauf("lohn", "einsatzleiter", l), eigen = lauf("lnb", "einsatzleiter", l);
-    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Stellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
+    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Baustellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
     expect(r.eintraege.map((e) => e.anzahl)).toEqual([1, 1, 1, 1, 1, 1]); expect(r.eintraege[0].ids.length).toBe(1); expect(r.zahlen.offen).toBe(6);
     expect(eigen.vorn.length).toBeGreaterThan(1); expect(eigen.vorn.every((e) => e.anzahl === 1 && e.meins)).toBe(true);
   });
@@ -200,7 +200,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const fakten = [x(1, "Zoe Muster", "Schein B"), x(2, "Alba Test", "Schein A"), x(3, "Alba Test", "Schein C"), x(4, "Alba Test", "Schein A", "Testdorf"), x(5, "Alba Test", "Schein A", "Musterstadt", "2030-01-10")];
     const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
     expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
-    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
+    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "3 Nachweise fehlen vor dem Einsatz", kurz: "3 Nachweise fehlen", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
     expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Fehlt: Schein A", "Fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
     // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
