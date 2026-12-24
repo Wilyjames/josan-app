@@ -165,6 +165,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg)}
  .shell .content [data-tel-filter]>.tel-filter-knopf[aria-expanded="true"]::after{transform:rotate(225deg)}
  .shell .content [data-tel-filter]>*{order:2}
+ body .kf-lt-akt.kf-lt-akt:has(>.btn-prim+.btn-ghost)>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
  .shell .content .wis-pilot.tbl-karten td>small.muted{white-space:normal;min-width:0;overflow-wrap:break-word}
  #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
  .shell .content .ko-aufgaben .sec-act.taa-kopf-akt{flex:1 1 100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:0}

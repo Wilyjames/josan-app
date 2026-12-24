@@ -45,13 +45,18 @@ async function besterWeg(f, b, rechne) {
  * « Mach das » : le meilleur Weg de la première Schicht qui en a un devient UNE phrase d'ordre que Josan sait déjà exécuter (lib/assistent/auftragKatalog.js), avec sa carte « Ja » et son Rückgängig.
  *  · une place libre et une seule personne qui entre : « Plane <Name> am <Datum> in <Baustelle> als <Funktion> » (porte du plan, la ligne libre) ;
  *  · sinon, une personne entre : « Such einen Ersatz am <Datum> in <Baustelle> » (le Planungsassistent, sa Vorschau et son Ja).
- * Un véhicule seul, aucun Weg, ou un nom non lu : null, rien n'est proposé. Rien n'est écrit ici.
+ *  · un véhicule seul et la personne qui le conduit, une Schicht : « Weise <Name> das Fahrzeug <Kennzeichen> am <Datum> zu ».
+ * Aucun Weg, plusieurs véhicules, ou un nom non lu : null, rien n'est proposé. Rien n'est écrit ici.
  * @returns null | { text: le bouton, frage: la phrase d'ordre, satz: ce que Josan demande }
  */
 export function tunVon(s, f, weg, D1) {
   const o = weg && weg.o; if (!s || !f || !o) return null
   const bes = L(o.wahl).flatMap((w) => L(w.bes)).filter((b) => b && b.p >= 0), wo = `am ${T(s.tag)} in ${s.bn}`
-  if (!bes.length) return null
+  if (!bes.length) {   // un véhicule seul, pour une personne qui conduit, dans une seule Schicht : l'ordre du Fuhrpark (handelnBuero.js « Fahrzeug zuweisen »), avec ses règles (Führerschein, TÜV, déjà vergeben) avant le Ja
+    const w = L(o.wahl), z = w.length === 1 && w[0].fz && w[0].fz.art !== 'bleibt' ? w[0].fz : null, wer = z && (L(D1 && D1.ma)[z.fahrer] || {}).n, fz = z && (L(D1 && D1.o)[z.f] || {}).n
+    if (!wer || !fz || L(D1.ma).filter((x) => x && x.n === wer).length !== 1) return null
+    return { text: `Ja, ${fz} zuweisen`, frage: `Weise ${wer} das Fahrzeug ${fz} am ${T(s.tag)} zu`, satz: `Soll ich ${wer} ${wo} das Fahrzeug ${fz} zuweisen?`, dort: `Soll ich ${wer} dort das Fahrzeug ${fz} zuweisen?` }
+  }
   const name = bes.length === 1 && L(o.wahl).length === 1 ? (L(D1 && D1.ma)[bes[0].p] || {}).n : null
   if (name && /^(niemand|posten)(-|$)/.test(String(f.id))) { const fn = String(bes[0].fn || '').trim(); return { text: `Ja, ${name} einplanen`, frage: `Plane ${name} ${wo}${fn ? ` als ${fn}` : ''}`, satz: `Soll ich ${name} ${wo} einplanen?`, dort: `Soll ich ${name} dort einplanen?` } }
   // la personne qui manque se nomme : le Planungsassistent demande sinon « Welche Person meinst du? » (vu au banc, app montée). Un nom en double ou inconnu : pas de nom, il demandera.
