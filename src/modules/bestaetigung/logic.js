@@ -22,6 +22,7 @@
 //  normalise avant de comparer — une virgule corrigée n'est pas un
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
+import { nichtAntretenPruefer, personenLage } from "../abwesenheit/trittAn1224.js";
 import { alsBerlin, dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { sKey, gehoertZu, alleSchichtenVonKern, leseLegacyConf, statusFuer, vergleicheSchnappschuss, wochenStatusKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu, leseLegacyConf, statusFuer, vergleicheSchnappschuss };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
@@ -346,9 +347,12 @@ export function wochenBilanz(week, statusMap, ausser = null) {   // A1 23.12 : `
   const proName = new Map();
   let minuten = 0;
   if (!week) return { gruen: 0, gesamt: 0, minuten: 0 };
+  // JUMEAU-1 24.12. : krank ou congé accordé = pas « bestätigt », lu dans les Anträge que le Büro tient déjà. Avant, le nombre attendait que l'écran du
+  //  Wochenplan écrive « Zuweisung erneut prüfen » dans les réponses (397:30 puis 375:00). La personne reste dans le total ; chez le Mitarbeiter rien n'est tenu : comme hier.
+  const lage = personenLage(), weg = Array.isArray(lage.antraege) && lage.antraege.length ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null;
   for (const e of weekEinsaetze(week)) {
     if ((!e.wirk.zaehlt && !e.unbestaetigt) || (ausser && ausser(e))) continue;
-    const st = (statusMap.get(e.id) || { st: "offen" }).st;
+    const st = weg && e.durchgefuehrt !== true && weg(e) === "abwesend" ? "abwesend" : (statusMap.get(e.id) || { st: "offen" }).st;
     // « wochenBilanz compte un homme deux fois — "1 von 2 bestätigt" quand
     // aucun salarié n'est vert » (02.09.2026, agents). Quinze lignes plus
     // haut, `zaehlende` et `legacyProjektion` demandent « est-ce le même

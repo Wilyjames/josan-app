@@ -16,7 +16,7 @@ describe("Kraftstoff", () => {
     const m = frag("kraftstoff", "Was hat Max Muster getankt?"); expect(m.antwort.kopf).toBe("Max Muster hat 1 genehmigte Tankanfrage."); expect(text(m)).not.toContain("€");
     const oft = frag("kraftstoff", "Wer hat am meisten getankt?", mit("kraftstoff", (k) => ({ ...k, anfragen: [...k.anfragen, { ...k.anfragen[1], id: "f9" }] }))); expect(oft.antwort.kopf).toContain("Am häufigsten: Beispiel Ben.");
   });
-  it("die genehmigten der Woche", () => expect(frag("kraftstoff", "Welche Anfragen habe ich diese Woche genehmigt?").antwort.kopf).toContain("2 genehmigte Tankanfragen von 2 Personen"));
+  it("die genehmigten der Woche", () => expect(frag("kraftstoff", "Welche Anfragen habe ich diese Woche genehmigt?").antwort.kopf).toContain("Insgesamt sind 2 genehmigt."));
   it("fuel-f7: die Belege, die auf die Prüfung warten", () => { const e = frag("kraftstoff", "Welche Belege muss ich prüfen?"); expect(text(e)).toContain("1 Tankbeleg wartet auf die Prüfung.\nAnna Musterfrau: Bahnhof Muster, 15.12.2026"); });
   it("die Baustelle, das Auffällige, und der Preis, den niemand kennt", () => {
     expect(frag("kraftstoff", "Welche Baustelle braucht am meisten Sprit?").antwort.kopf).toContain("Am meisten Kraftstoff kostet Bahnhof Muster"); expect(frag("kraftstoff", "Wer hat zu viel getankt?").frageStand.id).toBe("fuel-f5");
@@ -41,7 +41,7 @@ describe("Material", () => {
 describe("Fahrgemeinschaft", () => {
   it("fg-f5: die freien Plätze ; ohne Angabe nie „voll“", () => {
     expect(text(frag("fahrgemeinschaft", "Wo ist noch ein Platz frei?"))).toContain("2 Plätze sind noch frei, in 1 Auto.\nMax Muster nach Bahnhof Muster: 2 Plätze frei"); expect(frag("fahrgemeinschaft", "Welche Autos sind voll?").frageStand.id).toBe("fg-f5");
-    const e = frag("fahrgemeinschaft", "Wo ist noch ein Platz frei?", mit("fahrtListe", (f) => ({ ...f, gemeinschaften: f.gemeinschaften.map((g) => ({ ...g, plaetze: null })) }))); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen");
+    const e = frag("fahrgemeinschaft", "Wo ist noch ein Platz frei?", mit("fahrtListe", (f) => ({ ...f, gemeinschaften: f.gemeinschaften.map((g) => ({ ...g, plaetze: null })) }))); expect(e.antwort.leer).toBe(true); expect(e.antwort.kopf).toContain("Bei keiner Fahrt sind die Plätze eingetragen");
     expect(frag("unterkunft", "Ist noch ein Bett frei?").frageStand.id).toBe("unt-f2");
   });
   it("fg-f6: was noch nicht bestätigt ist", () => {

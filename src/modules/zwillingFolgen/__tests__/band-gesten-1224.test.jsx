@@ -9,6 +9,7 @@ import { aenderungen } from "../../../lib/planung/planWirkung.js";
 import { folgenRechnen, kopieRechnen, tauschRechnen, _workerFabrik } from "../rechnen.js";
 import { folgenSicht, kopieSicht, tauschSicht, tauschNein } from "../sicht.js";
 
+import { mitAusfall } from "../kette.js";
 import { tauschGeste } from "../FolgenKopie.jsx";
 import { besterPlanSicht, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 let zurueck; const J = Date.parse("2026-12-21T08:00:00Z");
@@ -126,5 +127,19 @@ describe("T2 · lot 16 · Schichttausch : jugé avant d'être genehmigt", () => 
     expect(tauschSicht(x(450), x(0), "a", { wer: "Person p5" }).satz).toBe("Mit Person p5 ist die Schicht besser besetzt: 7,5 Std. weniger offen.");
     expect(tauschNein({ grund: "abgerechnet", wer: "Person p4" }).satz).toBe("Die Schicht ist schon auf Person p4 abgerechnet. Dieser Tausch lässt sich nicht in den Plan eintragen.");
     expect(tauschNein(null).satz).toMatch(/^Die Schicht steht nicht mehr an ihrer Stelle im Plan\. /);
+  });
+});
+
+describe("T2 · lot 19 · wer seinen Platz verlässt, ohne gemeldete Abwesenheit", () => {
+  it("Präsenz „abwesend“ : la même réponse que l'absence de ce jour ; le motif n'entre pas", async () => {
+    const st = voll(), q = ereignisseAus("praesenz_fehlt", { datum: MI, name: "Person p3", grund: "geheim" });
+    expect(q.fall).toBe("Person p3 fehlt"); expect(JSON.stringify(q)).not.toMatch(/geheim/); expect(ereignisseAus("praesenz_fehlt", { name: "Person p3" })).toBe(null);
+    const e = await folgenRechnen(q.ereignisse, { standVon: () => st, jetzt: J }), s = await folgenRechnen([{ art: "ausfall", personId: "p3", von: MI, bis: MI }], { standVon: () => st, jetzt: J });
+    expect(folgenSicht(e.r).satz).toBe(folgenSicht(s.r).satz);
+  });
+  it("la feuille apprend qui laisse la place, le bon jour, et rien quand le nom ou la semaine manquent", async () => {
+    const st = voll(), e = await folgenRechnen([{ art: "ausfall", personId: "p3", von: MI, bis: MI }], { standVon: () => st, jetzt: J }), id = `${st.weeks[0].tag}|1|2`, g = { schichten: [{ id }] };
+    expect(mitAusfall(g, e.r, namenAus(st), st.weeks).faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]);
+    expect(mitAusfall(g, e.r, () => "", st.weeks)).toBe(g); expect(mitAusfall(g, e.r, namenAus(st), [])).toBe(g); expect(mitAusfall(g, null, namenAus(st), st.weeks)).toBe(g);
   });
 });

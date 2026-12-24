@@ -11,7 +11,7 @@ const FAELLE = [
   ["Ist der November geschlossen?", "lohn-f2", "Ja, November 2026 ist geschlossen, seit 05.12.2026."],
   ["Ist der Dezember schon abgeschlossen?", "lohn-f2", "Nein, Dezember 2026 ist noch offen. 4 Punkte halten den Abschluss auf."],
   ["Ist der letzte Monat zu?", "lohn-f2", "Ja, November 2026"],
-  ["Welchen Stundenlohn hat Max Muster?", "lohn-f17", "nenne ich nicht. Er steht im Modul Lohn."],
+  ["Welchen Stundenlohn hat Max Muster?", "lohn-f17", "Max Muster bekommt 16,50 € je Stunde."],
   ["Wer hat noch keine Lohnabrechnung für November?", "lohn-f20", "November 2026: Für 1 von 3 Personen"],
   ["Wann wurde die DATEV-Datei zuletzt erstellt?", "lohn-f10", "Die letzte DATEV-Datei ist vom 08.12.2026, 13:00 Uhr (Dezember 2026, Baustelle)."],
   ["Wer war im November krank und bekommt Lohnfortzahlung?", "lohn-f14", "keine bezahlte Abwesenheit"],
@@ -93,7 +93,10 @@ describe("Lohn, die Rechte", () => {
     const ANDERE = ["teamleiter", "einsatzleiter", "verwaltung", "qm", "statistiker", "projektmanager", "lnb", "fuhrpark", "kraftstoff", "material", "unterkunft", "fahrgemeinschaft"];
     for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
   });
-  it("den Stundensatz nennt Wily niemandem", () => { for (const d of ["lohn", "chefin", "master"]) expect(text(frag(d, "Welchen Stundenlohn hat Max Muster?"))).not.toMatch(/€/); });
+  it("den Stundensatz nennt Wily nur Lohn, Geschäftsführung und Administrator, so wie der Schirm (Chef, 24.12., 21:39)", () => {
+    for (const d of ["lohn", "chefin", "master"]) { const t = text(frag(d, "Welchen Stundenlohn hat Max Muster?")); expect(t).toContain("Gilt ab 01.10.2026"); expect(t).toContain("325 BÜP: 19,00 € je Stunde"); expect(t).not.toContain("100 SI"); }
+    const G = structuredClone(welt().fragen["lohnGeld|2026-11"].wert); G.saetze = null; expect(frag("lohn", "Welchen Stundenlohn hat Max Muster?", mit("lohnGeld", G)).antwort.gemessen).toBe(false);
+  });
   it("fehlt kein Stundensatz, steht auch kein « Was jetzt? » da", () => { expect(frag("lohn", "Welchen Stundenlohn hat Max Muster?").antwort.jetzt).toBeUndefined(); expect(frag("lohn", "Welchen Stundenlohn hat Beispiel Ben?").antwort.jetzt).toHaveLength(2); });
   it("im anderen Beruf behält das Wort seinen Sinn", () => { expect(id(frag("teamleiter", "Wer hat Überstunden im Dezember?"))).toBe("lohn-f8"); expect(id(frag("fuhrpark", "Wer hat noch keine Abrechnung?") || {})).not.toBe("lohn-f2"); });
 });
