@@ -147,11 +147,11 @@ import { createRoot } from "react-dom/client"; import { createElement as h } fro
 import { css } from "src/styles.js";
 import FrageHost from "src/components/FrageHost.jsx";
 import ListeEinlesen from "src/modules/stammdaten/listeEinlesen/ListeEinlesen.jsx";
-import { mappeAusDatei } from "src/modules/stammdaten/listeEinlesen/lesen.js";
+import { mappeAusDatei } from "src/modules/stammdaten/listeEinlesen/lesen.js"; import { setVerlaufAkteur } from "src/lib/verlauf.js";
 const q = new URLSearchParams(location.hash.slice(1)); document.documentElement.dataset.theme = q.get("theme") || "light";
 let F = { fahrzeuge: [{ id: "f1", kennzeichen: "DA-AB 1", name: "Bus", typ: "bus", tuevBis: null }, { id: "f2", kennzeichen: "DA-AB 2" }], versicherungen: [] };
-window.F = () => F; window.toasts = []; window.ziele = [];
-const portale = async () => ({ verwaltung: { uebersicht: async () => window.V }, standardLaden: async () => ({}), standardSpeichern: async () => {}, unterkunft: { lesen: async () => ({ kandidatAbKm: 1500, auswahlGruende: {} }) }, material: { uebersicht: async () => ({ inventar: [] }) }, statistik: { uebersicht: async () => ({ einstellungen: {} }) }, regler: { laden: async () => null }, baustellen: async () => window.B,
+window.F = () => F; window.wer = []; setVerlaufAkteur({ name: "Lea Leitung", drole: "chefin" }); window.toasts = []; window.ziele = [];
+const portale = async () => ({ verwaltung: { uebersicht: async () => window.V }, standardLaden: async () => ({}), standardSpeichern: async () => {}, unterkunft: { lesen: async () => ({ kandidatAbKm: 1500, auswahlGruende: {} }) }, material: { uebersicht: async () => ({ inventar: [] }) }, statistik: { uebersicht: async () => ({ einstellungen: {} }), kostenmodellSetzen: async (x) => { window.wer.push(x.akteur); } }, regler: { laden: async () => null }, baustellen: async () => window.B,
   fuhrpark: { uebersicht: async () => F, speichern: async (f) => { F = { ...F, fahrzeuge: F.fahrzeuge.map((x) => (x.id === f.id ? { ...x, tuevBis: f.tuevBis } : x)) }; },
     versicherungSpeichern: async (v) => { const n = { ...v, id: v.id || "v1" }; F = { ...F, versicherungen: [n] }; return n; }, versicherungLoeschen: async () => { F = { ...F, versicherungen: [] }; } } });
 window.zeigen = (sd, v, drole, b) => { window.V = v; window.B = b; createRoot(document.getElementById("wurzel")).render(h("div", { className: "app", style: { padding: 12 } }, h("style", null, css), h(FrageHost),
@@ -175,6 +175,8 @@ it("der Bildschirm: Datei, Das ändert sich, Ja je Blatt, Rückgängig ; kein En
   expect(await p.evaluate(() => [window.F().fahrzeuge[0].tuevBis, window.F().versicherungen.length])).toEqual([IN1, 1]); expect(await p.locator(`${FZ} [data-stand="ok"]`).count()).toBe(2);
   await p.click(`${FZ} [data-anker="stammdaten.liste.zurueck"]`); await p.waitForFunction(() => window.F().versicherungen.length === 0 && window.toasts.length === 2);
   expect(await p.evaluate(() => window.F().fahrzeuge[0].tuevBis)).toBe(null); expect(await p.locator(`${FZ} [data-anker="stammdaten.liste.ja"]`).count()).toBe(0); expect(await p.textContent(FZ)).toContain("Zurückgenommen.");
+  const PR = '[data-blatt="preise"]'; await p.click(`${PR} [data-anker="stammdaten.liste.ja"]`); await p.getByRole("button", { name: "Ja, übernehmen", exact: true }).click(); await p.waitForFunction(() => window.wer.length === 1);
+  expect(await p.evaluate(() => window.wer)).toEqual(["Lea Leitung"]);   // la porte reçoit le NOM : l'objet entier se rangeait « [object Object] » dans la Statistik
   await p.click('[data-blatt="mitarbeiter"] .linkbtn'); expect(await p.evaluate(() => window.ziele)).toEqual([{ view: "stamm", name: "Berta Probe", id: "m2" }]);
   expect(p.fehler).toEqual([]);
 }, 90000);

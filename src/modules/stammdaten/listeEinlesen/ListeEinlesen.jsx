@@ -33,7 +33,7 @@ export default function ListeEinlesen({ sd, drole = null, mutiereStammdaten, onZ
       setListe({ name: d.name, blaetter: listePruefen(blaetter, { sd, verwaltung, fuhrpark, standard, unterkunft, material, statistik, regler, baustellen, heute: heuteIso() }) });
     } catch (e) { setListe(null); setFehler(tt(fehlerKlartext(e)) || tt("Diese Datei ist nicht lesbar.")); } finally { setLaeuft(null); if (datei.current) datei.current.value = ""; }
   };
-  const ports = async () => { const p = await tueren.portale({ drole, heute: heuteIso() }); return { ...p, mutiereStammdaten, akteur: verlaufAkteur(), drole, schreibRechte: schreibRechteAktuell(), logEreignis: (x) => { Promise.resolve(logEreignis(x)).catch(() => {}); } }; };
+  const ports = async () => { const p = await tueren.portale({ drole, heute: heuteIso() }); return { ...p, mutiereStammdaten, akteur: (verlaufAkteur() || {}).name || null, drole, schreibRechte: schreibRechteAktuell(), logEreignis: (x) => { Promise.resolve(logEreignis(x)).catch(() => {}); } }; };
   const spurBlatt = (p, b, n, zurueck) => { const z = { domaene: "stammdaten", ref: b.id, nachher: `${b.name}: ${n}`, details: { blatt: b.name, anzahl: n } }; if (zurueck) p.logEreignis({ ...z, aktion: "liste_zurueckgenommen" }); else p.logEreignis({ ...z, aktion: "liste_eingelesen" }); };
   const uebernehmen = async (b, taten) => {
     if (!(await frage({ titel: `${tt(b.name)}: ${tt("jetzt übernehmen?")}`, text: taten.length === 1 ? tt("Ein Wert wird geändert.") : `${taten.length} ${tt("Werte werden geändert.")}`, details: tt("Du kannst es danach zurücknehmen."), gefahr: false, okLabel: tt("Ja, übernehmen") }))) return;
