@@ -7,7 +7,7 @@
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const L = (x) => (Array.isArray(x) ? x : []);
 
-export { ohneStille } from "./stilleSicht.js";   // à part : un calcul en arrière-plan le lit, et l'import du dépôt ci-dessous y tirait toute l'app (vite build : 13 Go)
+export { ohneStille } from "./stilleSicht.js";
 
 /** Les séjours muets de ces personnes qui touchent ces jours : [{ u, b }]. */
 export function stilleVon(unterkuenfte, { maIds, von, bis }) {

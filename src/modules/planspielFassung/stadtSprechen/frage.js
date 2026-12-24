@@ -59,8 +59,22 @@ export function sprechenLesen(text, heute) {
  * (« Welche Schichten sind in Gefahr? ») reste à lui : même réponse qu'hier. Avec un jour, ou avec « zeig mir », elle vient ici.
  * @param frageLesen josan/frage.js#frageLesen ; `an` : () => la clé ; `heute` : () => « JJJJ-MM-TT » (Berlin)
  */
+// T2 lot 4 : « Was passiert, wenn ich den Urlaub von Ali genehmige? » — le geste AVANT de le faire, sur les dates de son Antrag (genehmigen.js : la phrase de la carte).
+// « … wenn ich Ali krank melde? » n'a pas d'Antrag : c'est « wenn Ali ausfällt », que Wily lit déjà.
+const VOR_WENN = '(?:was (?:passiert|geschieht|ware|waere|wird|ist)(?: denn)?|was wurde passieren|was folgt|was hangt daran|und was) wenn ', TUT = '(?:genehmige|genehmigen|freigebe|freigeben|bestatige|bestatigen|annehme|annehmen)'
+const URLAUB = [new RegExp(`^${VOR_WENN}(?:ich|wir) (?:den |einen )?(?:urlaub|urlaubsantrag) (?:von|fur) (.+?) ${TUT}$`), new RegExp(`^${VOR_WENN}(.+?) (?:den |seinen |ihren )?urlaub (?:bekommt|kriegt)$`)]
+const KRANK = [new RegExp(`^${VOR_WENN}(?:ich|wir) die krankmeldung (?:von|fur) (.+?) ${TUT}$`)], MELDE = new RegExp(`^${VOR_WENN}(?:ich|wir) (.+?) krank ?(?:melde|melden|schreibe|schreiben)$`)
+/** null | { art: 'genehmigen', was, wer, von } | la question « wenn <Name> ausfällt » (josan/frage.js#frageLesen) */
+export function gesteLesen(text, frageLesen) {
+  const d = / vom (\d{1,2})\.(\d{1,2})\.(\d{4})(?= )/.exec(String(text || '')), n = flach(d ? text.replace(d[0], '') : text); if (!n) return null
+  const von = d ? `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}` : null
+  for (const [was, l] of [['urlaub', URLAUB], ['krank', KRANK]]) for (const rx of l) { const m = rx.exec(n); if (m && m[1]) return { art: 'genehmigen', was, wer: m[1], von, roh: String(text) } }
+  const m = MELDE.exec(n), q = m && frageLesen(`Was passiert, wenn ${m[1]} ausfällt?`); return q && q.art === 'wenn' ? q : null
+}
+
 export const lesenMit = (frageLesen, an, heute) => (text) => {
-  const alt = frageLesen(text); let neu = null
+  const alt0 = frageLesen(text); let g = null; try { g = !alt0 && an() ? gesteLesen(text, frageLesen) : null } catch { g = null }
+  const alt = alt0 || g; let neu = null
   try { neu = an() ? sprechenLesen(text, heute()) : null } catch { neu = null }
   return neu && (neu.weiter ? !alt || alt.art === 'liegt' : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Wily lisait déjà, sauf « Mach weiter » juste après une réponse « gefährlich » : c'est la Schicht suivante (sinon : ce qui attend, S1)
 }

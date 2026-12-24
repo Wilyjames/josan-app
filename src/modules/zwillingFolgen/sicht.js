@@ -28,10 +28,13 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
   // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
   if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
-    const frei = new Set(S.flatMap((s) => L(s.personen))).size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
-    const was = "fallen aus dem Auftrag", satz = [frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wen.length ? `Betroffen: ${wen.join(", ")}.` : ""].filter(Boolean).join(" ");
-    return { art: "folgen", zahl: std(minuten), was, loesung: { da: false, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
-      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+    const team = new Set(S.flatMap((s) => L(s.personen)).map(String)), frei = team.size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
+    // l'équipe libérée peut-elle tenir une Schicht ouverte ailleurs ? Seulement si l'option du moteur emploie vraiment l'une d'elles
+    const x = L(r.optionen)[0], hilft = x && x.minutenGerettet > 0 && L(x.schritte).some((q) => q && team.has(String(q.personId || ""))), offen = hilft ? x.lage.minutenOffen : 0;
+    const freiSatz = frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wohin = hilft ? `Beste Lösung für andere offene Schichten: ${ohnePunkt(titelVon(x))}. ${offen ? `Danach bleiben in der Woche ${std(offen)} offen.` : "Danach ist alles besetzt."}` : wen.length ? `Betroffen: ${wen.join(", ")}.` : "";
+    const was = "fallen aus dem Auftrag", satz = [freiSatz, wohin].filter(Boolean).join(" ");
+    return { art: "folgen", zahl: std(minuten), was, loesung: { da: !!hilft, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
+      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: hilft && geld ? kostenSatz(x, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
   }
   const o = L(r.optionen)[0] || null, vorher = r.lage.vorher.minutenOffen;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : null;

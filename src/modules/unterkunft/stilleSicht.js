@@ -1,4 +1,4 @@
-// UNTERKUNFT · ce que la personne peut lire (T4, 24.12.2026). PUR et sans aucun import : les écrans du Mitarbeiter et les calculs en arrière-plan le chargent.
+// UNTERKUNFT · was die Person von stillen Betten sieht. Rein, ohne Import : auch die Lohnrechnung (nurIch1219) liest es, und sie darf die Datenschicht nicht erreichen.
 const L = (x) => (Array.isArray(x) ? x : []);
 
 /** Les maisons sans les séjours pas encore annoncés : ce que la personne peut lire. Rien de muet → la même liste. */
