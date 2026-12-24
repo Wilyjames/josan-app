@@ -1,3 +1,34 @@
+# Reprise · MA-RECETTE (24.12.2026) · reprise par MA-1
+
+**État, 24.12., 13:25.** Joué sur `c4/zug5-stand-1233` @ 2c6dc1646e3, téléphone 360, clés de production, monde inventé. L'ancienne page est dessous.
+
+| Cas | Verdict | Ce qui a été vu |
+|---|---|---|
+| J1 | BON | « Dein Beleg ist noch auf deinem Telefon » ; en base une fois au retour |
+| J2 | BON | « wartet auf Netz, die Einsatzleitung weiß es noch nicht » ; en base et cloche au retour |
+| J3 | BON | réponse perdue : la ligne d'attente part seule, 3 s après la fin de la panne |
+| J4a, J4b | BON | « Monatsabschluss nicht gelesen », plus jamais « geschlossen » |
+| J5, Tankbeleg | BON **seulement si `tank:beleg_ausgang_1224` = an** | gardé, app fermée puis rouverte, une fois en base. Clé éteinte : toujours perdu |
+| J6 | BON | l'autre personne ne voit rien ; l'envoi part une fois quand la première revient |
+| J7 | BON | l'app s'ouvre seule 7 à 13 s après le retour |
+| J8 | BON | Vorschuss et Urlaub : « Noch auf deinem Telefon » |
+| J9 | BON | « Krank gemeldet · wartet auf Netz », « Gesendet um … » après l'arrivée |
+| Date dans Heute | BON | aucune date « 2026-12-27 » sur quatre personnes, toutes les pages |
+| D6 | BON | aucun mot technique, mêmes pages |
+| D7 | pas reproduit | deux personnes, 14 envois au même instant, 14 cloches, aucune fausse phrase |
+| D16 | BON | « Do., 24.12.2026 » se lit en entier à 360 et 320 |
+| Chat Disposition, clavier | BON | champ et « Senden » visibles à 320 et 390, hauteurs 780 à 380 |
+
+**Réparé** : 3bdb1d9966b (`c4/ma-ohne-netz-offen-1224`, dans « À poser »).
+1. App rouverte sans réseau, Tank disait « eingereicht, wird geprüft ». Cause : sans réseau la carte des clés n'est pas lue, donc toute clé vaut éteinte ; seules celles de `GEMERKTE_SCHALTER` (backendFlag.js) sont retenues.
+2. Au retour du serveur, parfois « Weitere Daten — keine Berechtigung. Nicht gespeichert ». Cause : `state:fileindex` refusé quand un fichier devient visible entre la lecture et l'écriture. Vu une fois sur sept passages.
+
+**Pas réparé, à décider** : Notfall-Tankung pendant une panne du serveur : refusée avec une phrase vraie, mais rien n'est gardé si l'app se ferme.
+
+**Pièges neufs** : au banc, Enno a deux comptes, donc deux cloches ; ce n'est pas un défaut. `start` avec `MR_BIS=20:00` l'après-midi.
+
+---
+
 # Reprise · MA-RECETTE (24.12.2026)
 
 **Mission** : rejouer dans l'app montée les corrections des autres pour l'app du Mitarbeiter (BON ou PAS BON, avec les gestes), tenir le total ; et remettre les écrans perdus du Sakra et du Teamleiter (méthode : `prets/ECRANS-REMETTRE-1224.md`). Monde inventé seulement.
