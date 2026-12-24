@@ -12,6 +12,8 @@ const W = { personen: ["Max Muster"], baustellen: ["Bahnhof Muster", "Gleis Beis
 const Q = {
   zwAuftraege: { mindestens: false, gruppen: [{ thema: "Nachweis anfordern", status: "wartet_ja", anzahl: 9, meins: true }, { thema: "Aufgabe anlegen", status: "wartet_ja", anzahl: 3, meins: true }, { thema: "Fremde Sache", status: "wartet_ja", anzahl: 4, meins: false }, { thema: "Erinnern", status: "einspruch_frist", anzahl: 2, meins: true, bis: "2026-12-16T15:00:00.000Z" }, { thema: "Idee", status: "vorschlag", anzahl: 1, meins: true }],
     getan: { zeilen: [{ um: "08:10", was: "Aufgabe angelegt", rueck: true }], andere: [{}], mehr: 2 } },
+  zwTag: { ganz: false, gekuerzt: false, heute: { zahl: 39, allein: 31, nachJa: 8, zurueck: 1, fehler: 0, sorten: [{ geste: "a", thema: "Unterlage anfordern", anzahl: 30, personen: 12, allein: 30 }, { geste: "b", thema: "Aufgabe angelegt", anzahl: 9, personen: 0, allein: 1 }] },
+    nacht: { zahl: 69, personen: 41, angehalten: 2, bis: "08:00", sorten: [{ geste: "vw.nachweisAblauf.dokumentAnfordern", thema: "Unterlage anfordern", anzahl: 69, personen: 41, ab: "2026-12-25T00:04", ids: ["x"] }] } },
   smartAuftraege: { liste: [{ id: "a", titel: "Audit-Probe", stufe: "vorbereiten", stand: "offen" }] },
   zwAblaeufe: { ganz: true, zahl: 3, haengt: 2, beiMir: 1, eintraege: [{ name: "Schicht besetzen", anlass: "Bahnhof Muster", zustand: "rot", beiMir: true, jetzt: "Person wählen", schritt: 2, von: 5, wer: "Einsatzleitung", haengt: ["Das Ja fehlt."], tag: "seit Mo 14.12." }, { name: "Lohn prüfen", anlass: "", zustand: "orange", beiMir: false, jetzt: "", schritt: 1, von: 3, wer: "Lohnbuchhaltung", haengt: [], tag: "" }, { name: "Bus tauschen", anlass: "", zustand: "gruen", beiMir: false, jetzt: "Bus holen", schritt: 1, von: 2, wer: "Fuhrpark", haengt: [], tag: "" }] },
   zwListe: [{ was: "Schicht ohne Besetzung", kurz: "", wo: "Bahnhof Muster", wann: "Fr 18.12.", geste: "Besetzung öffnen", folge: "Die Baustelle steht", warumDu: "Du planst", meins: true, ziel: { view: "plan" } }, { was: "Schicht ohne Besetzung", kurz: "", wo: "Gleis Beispiel", wann: "Sa 19.12.", geste: "Besetzung öffnen", meins: true, ziel: { view: "plan" } }],
@@ -22,7 +24,10 @@ const frag = (t, w = mitZw(), drole = "einsatzleiter") => fragenStellen(schriftl
 describe("Wily kennt den Zwilling", () => {
   for (const [t, ziel, ...teile] of [
     ["Was wartet auf mein Ja?", "zw-f1", "13 Sachen warten auf dein Ja.", "Nachweis anfordern: 9", "Dein Auftrag an Wily: Audit-Probe", "Dazu kommt 1 Vorschlag"],
-    ["Was hat der Zwilling heute getan?", "zw-f2", "1 Schritt für dich", "08:10 Uhr: Aufgabe angelegt", "Dazu kommen 3 Schritte für andere"],
+    ["Was hat der Zwilling heute getan?", "zw-f2", "39 Schritte für dich erledigt: 31 allein, 8 nach einem Ja", "Unterlage anfordern: 30 (12 Personen)", "Aufgabe angelegt: 9", "1 Schritt wurde zurückgenommen."],
+    ["Was hat der Zwilling heute allein gemacht?", "zw-f2", "39 Schritte"], ["Was hat der Zwilling heute von selbst erledigt?", "zw-f2", "39 Schritte"], ["Was hat der Zwilling allein gemacht heute?", "zw-f2", "39 Schritte"],
+    ["Was macht der Zwilling heute Nacht allein?", "zw-f7", "69 Schritte allein, bei 41 Personen", "Unterlage anfordern: 69 (41 Personen), ab 00:04 Uhr am 25.12.", "fragt er nicht doppelt", "bis 08:00 Uhr von selbst", "2 Schritte sind angehalten"],
+    ["Was tut der Zwilling heute Nacht?", "zw-f7", "69 Schritte"], ["Was läuft heute Nacht von allein?", "zw-f7", "69 Schritte"],
     ["Was tut der Zwilling gerade von allein?", "zw-f3", "2 Schritte laufen von selbst", "frühestens am 16.12. um 16:00 Uhr", "12 Sachen warten auf dein Ja"],
     ["Welche Abläufe hängen gerade?", "zw-f4", "2 von 3 Abläufen hängen.", "Schritt 2 von 5, Person wählen, bei Einsatzleitung (du). Das Ja fehlt, seit Mo 14.12.", "Lohn prüfen: bei Lohnbuchhaltung"],
     ["Bei wem liegt der nächste Schritt?", "zw-f5", "Bei dir liegt der nächste Schritt in 1 Ablauf von 3.", "Fuhrpark: 1 Ablauf"],
@@ -33,11 +38,11 @@ describe("Wily kennt den Zwilling", () => {
 
   it("nicht gelesen ist keine Null", () => {
     for (const [t, q] of [["Was wartet auf mein Ja?", "zwAuftraege"], ["Welche Abläufe hängen gerade?", "zwAblaeufe"], ["Was soll ich bei „Schicht“ tun?", "zwListe"]]) { const e = frag(t, mitZw({ [q]: null })); expect(e.antwort.gemessen, t).toBe(false); expect(text(e)).toContain("nicht gelesen"); }
-    expect(text(frag("Was hat der Zwilling heute getan?", mitZw({ zwAuftraege: { ...Q.zwAuftraege, getan: null } })))).toContain("nicht gelesen");
+    expect(text(frag("Was hat der Zwilling heute getan?", mitZw({ zwTag: null })))).toContain("nicht gelesen");
   });
   it("nichts offen : gesagt, ohne Technik", () => {
-    const w = mitZw({ zwAuftraege: { mindestens: false, gruppen: [], getan: { zeilen: [], andere: [], mehr: 0 } }, smartAuftraege: { liste: [] }, zwAblaeufe: { ganz: true, zahl: 0, haengt: 0, beiMir: 0, eintraege: [] } });
-    expect(["Was wartet auf mein Ja?", "Was hat der Zwilling heute getan?", "Was tut der Zwilling gerade von allein?", "Welche Abläufe hängen gerade?"].map((t) => frag(t, w).antwort.kopf)).toEqual(["Auf dein Ja wartet gerade nichts.", "Heute hat der Zwilling noch nichts getan.", "Gerade tut der Zwilling für dich nichts von selbst.", "Gerade läuft kein Ablauf."]);
+    const w = mitZw({ zwTag: { ganz: true, gekuerzt: false, heute: { zahl: 0, allein: 0, nachJa: 0, zurueck: 0, fehler: 0, sorten: [] }, nacht: { zahl: 0, personen: 0, angehalten: 0, bis: "08:00", sorten: [] } }, zwAuftraege: { mindestens: false, gruppen: [], getan: { zeilen: [], andere: [], mehr: 0 } }, smartAuftraege: { liste: [] }, zwAblaeufe: { ganz: true, zahl: 0, haengt: 0, beiMir: 0, eintraege: [] } });
+    expect(["Was wartet auf mein Ja?", "Was hat der Zwilling heute getan?", "Was tut der Zwilling gerade von allein?", "Welche Abläufe hängen gerade?"].map((t) => frag(t, w).antwort.kopf)).toEqual(["Auf dein Ja wartet gerade nichts.", "Heute hat der Zwilling noch nichts erledigt.", "Gerade tut der Zwilling für dich nichts von selbst.", "Gerade läuft kein Ablauf."]);
   });
   it("ohne den Schirm der Leitung : nur die eigenen Abläufe, und es wird gesagt", () => {
     const w = mitZw({ zwAblaeufe: { ganz: false, zahl: 1, haengt: 1, beiMir: 1, eintraege: Q.zwAblaeufe.eintraege.slice(0, 1) } });

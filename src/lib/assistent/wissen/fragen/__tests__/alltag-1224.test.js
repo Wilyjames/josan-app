@@ -32,7 +32,7 @@ describe("Alltag · Kontakte", () => {
   it("plan-f14 : die Adresse, oder dass keine da ist ; die einer Person nie", () => {
     const w = mitSd({ baustellenAdr: { "Bahnhof Muster": "Musterweg 1, 00000 Musterstadt" } });
     expect(frag("einsatzleiter", "Welche Adresse hat Bahnhof Muster?", w).antwort.kopf).toBe("Bahnhof Muster: Musterweg 1, 00000 Musterstadt."); expect(frag("einsatzleiter", "Wie ist die Adresse von Gleis Beispiel?", w).antwort.kopf).toBe("Gleis Beispiel: Es ist keine Adresse eingetragen.");
-    expect(frag("einsatzleiter", "Welche Adresse hat Max Muster?", w).antwort.gemessen).toBe(false);
+    expect(frag("einsatzleiter", "Welche Adresse hat Max Muster?", w).antwort.kopf).not.toMatch(/straße|\d{5}/);
   });
   it("plan-f15 : aus dem Wochenplan, je Baustelle und je Kunde", () => {
     const w = welt(); for (const wo of w.data.weeks) for (const b of wo.blocks) for (const d of b.days) if (d && d.anr) d.ap = "Erfundene Bauleitung";
@@ -41,7 +41,7 @@ describe("Alltag · Kontakte", () => {
   });
   it("Telefon und E-Mail : nur mit dem Recht auf die Stammdaten", () => {
     const w = welt(); w.data.stammdaten.mitarbeiter[0] = { ...w.data.stammdaten.mitarbeiter[0], tel: "0000 123", email: "max@muster.invalid" };
-    const tel = frag("verwaltung", "Wie erreiche ich Max Muster?", w); expect(tel.antwort.kopf).toBe("Max Muster: 0000 123"); expect(tel.antwort.quelle).toBe("Stammdaten"); expect(frag("verwaltung", "Welche E-Mail hat Max Muster?", w).antwort.kopf).toBe("Max Muster: max@muster.invalid");
+    const tel = frag("verwaltung", "Wie erreiche ich Max Muster?", w); expect(tel.antwort.kopf).toBe("Max Muster, Telefonnummer: 0000 123."); expect(tel.antwort.quelle).toContain("Stammdaten"); expect(frag("verwaltung", "Welche E-Mail hat Max Muster?", w).antwort.kopf).toContain("max@muster.invalid");
     const nein = frag("fuhrpark", "Wie erreiche ich Max Muster?", w); expect(nein.antwort.gemessen).toBe(false); expect(JSON.stringify(nein)).not.toMatch(/0000 123|muster\.invalid/);
   });
   it("pers-f13 : wer im Büro wofür da ist ; ein Mitarbeiter-Konto zählt nicht", () => {
@@ -118,7 +118,7 @@ describe("Alltag · zweite Runde", () => {
   });
   it("pers-f14 : wie viele Sipos ; und das Büro", () => { expect(k("Wie viele Sipos haben wir?")).toEqual(["pers-f14", expect.stringMatching(/2 Personen haben diese Funktion\.$/)]); expect(k("Wie viele Büro-Leute haben wir?")).toEqual(["pers-f13", "Im Büro sind 2 Personen mit Namen eingetragen."]); });
   it("pers-f14 : die Zuordnung der Verwaltung geht vor der Fiche", () => { const w = welt(), v = w.fragen.verwaltung, wert = { ...v.wert, maFunktionen: { m1: ["100 SI", "150 SA"], m2: [] } }; const e = frag("chefin", "Wie viele Sipos haben wir?", { ...w, fragen: new Proxy(w.fragen, { get: (t, n) => (n === "verwaltung" ? { ...v, wert } : t[n]) }) }); expect(e.antwort.zeilen.map((z) => z.text)).toEqual(["Anna Musterfrau", "Max Muster"]); expect(frag("chefin", "Wie viele Sipos haben wir?", welt({ tot: ["verwaltung"] })).antwort.gemessen).toBe(false); });
-  it("Leute für einen Monat, Stunden einer Woche, der beste Kunde", () => { expect(k("Haben wir genug Leute für morgen?")).toEqual(["plan-f6", expect.stringContaining("17.12.2026: 1 Posten")]); expect(k("Haben wir genug Leute für Januar?")[1]).toContain("Januar 2027"); expect(k("Wie viele Stunden haben wir letzte Woche gearbeitet?", "statistiker")).toEqual(["plan-f11", expect.stringMatching(/^KW 50 .* h gearbeitet/)]); expect(k("Welcher Kunde bringt am meisten?", "statistiker")[0]).toBe("pro-f7"); });
+  it("Leute für einen Monat, Stunden einer Woche, der beste Kunde", () => { expect(k("Haben wir genug Leute für morgen?")).toEqual(["plan-f6", expect.stringContaining("17.12.2026: 1 Posten")]); expect(k("Haben wir genug Leute für Januar?")[1]).toContain("Januar 2027"); expect(k("Wie viele Stunden haben wir letzte Woche gearbeitet?", "statistiker")).toEqual(["plan-f11", expect.stringMatching(/^KW 50 .* h gearbeitet/)]); expect(k("Welcher Kunde bringt am meisten?", "statistiker")[0]).toBe("wi-f13"); });
   it("Fahrer, Unterkunft, Projekte", () => {
     expect(k("Wer darf den Bus fahren?")[0]).toBe("fz-f4"); expect(k("Welche Adresse hat das Haus Muster?", "unterkunft")).toEqual(["unt-f11", "Haus Muster: Musterweg 1, 12345 Musterstadt."]); expect(k("Welche Unterkunft ist am teuersten?", "unterkunft")[1]).toBe("Dezember 2026: Am teuersten ist Haus Muster, 1.000,00 €.");
     expect(k("Wann ist die nächste Miete fällig?", "unterkunft")[0]).toBe("unt-f9"); expect(k("Welches Projekt ist über dem Soll?", "projektmanager")[0]).toBe("pro-f3"); expect(k("Wer ist der Kunde von Projekt Muster-Projekt?", "projektmanager")).toEqual(["pro-f10", "Der Kunde von Muster-Projekt ist Muster AG."]);

@@ -39,7 +39,7 @@ describe("S1-FRAGEN · Lohn", () => {
   it("lohn-f8: Überstunden eines Teams aus dem Plan, keine Person", () => {
     const w = welt(); for (const d of w.data.weeks[1].blocks[1].days) if (d.uhrzeit) d.uhrzeit = "20:00-06:00";
     expect(kopf("Wie viele Überstunden hat das Team Gleis Beispiel?", w)).toMatch(/Team Gleis Beispiel, Dezember 2026: \d+(,\d)? h über 8 Stunden/);
-    expect(kopf("Wie viele Überstunden hat Max Muster?")).toContain("zeige ich hier nicht");
+    expect(kopf("Wie viele Überstunden hat Max Muster?")).toContain("Arbeitszeitkonto von Max Muster");   // A5 24.12 : das Konto wird gelesen (Quelle lohnAzk), wenn das Profil den Lohn-Monat hat
   });
   it("lohn-f9: Büro und Baustelle", () => { expect(kopf("Was unterscheidet die Büro-Abrechnung von der Baustelle?")).toBe("Die Baustelle rechnet nach Schichten, das Büro nach dem Vertrag."); });
   it("kein Betrag und kein Satz in einer Lohn-Antwort", () => {

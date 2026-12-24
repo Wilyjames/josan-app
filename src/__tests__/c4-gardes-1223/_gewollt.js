@@ -1,3 +1,4 @@
+import { MA_KNOEPFE_PAARE } from "../../modules/ma-design/__tests__/_ma1-1223-zeilen.js";
 // C4-GARDES (23.12.2026, c4/app-gardes-1223) — LISTE FERMÉE des lignes changées EXPRÈS par les lots de « app entière », dans des fichiers que des
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
 // mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
@@ -47,6 +48,7 @@ export const GEWOLLT = Object.freeze({
   ],
   // MA-TELEFON (23.12, ordre du Chef 19:40) : ma:platz_1223, l'information descend
   "src/modules/ma-design/MaHeute.jsx": [
+    ...MA_KNOEPFE_PAARE.map(([neu, alt]) => [[neu], [alt]]),   // MA-TELEFON (24.12, ordre du Chef 23:08) : le bouton de chaque chose qui attend
     [["  const breit = useBreit(), platz = !breit && maPlatzAn(), [standUnten, setStandUnten] = useState(null), [nachOffen, setNachOffen] = useState(null);   // ma:platz_1223 : l'information en bas"],
       ["  const breit = useBreit();"]],
     [["  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess && fgAlleGelesen ? fgAlle || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} platz={platz} unten={standUnten} danach={nachOffen} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN"],

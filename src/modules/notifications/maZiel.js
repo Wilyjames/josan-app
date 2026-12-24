@@ -1,4 +1,4 @@
-import { postfachZielMerken } from "../dateien/postfachZiel.js";
+import { postfachZielMerken } from "../dateien/postfachZiel.js"; import { glockeSpringen } from "../maHeute/knoepfe1224.js";
 import { glockenFaden } from "../chat/privatFaeden.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
@@ -30,7 +30,7 @@ export function maZielTab(z) {
 /** A5 (23.12) — le clic d'une cloche de message RELIT le fil qu'il ouvre. La cloche peut être là avant le message (temps réel coupé :
  *  le relevé passe toutes les 20 s) : le fil s'ouvrait alors sans le message annoncé. Les deux portes existent déjà ; rien n'est écrit. */
 export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
-  postfachZielMerken(n && n.ziel);   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
+  postfachZielMerken(n && n.ziel); glockeSpringen(n);   /* 24.12 : le rappel du bureau ouvre le geste lui-même (zwilling:loest_alles_1224) */   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
   if (n && (n.typ === "mitteilung" || String(n.id || "").startsWith("ma-nachricht:"))) return void zustand(["state:msgs"]);
   if (n && n.typ === "schicht_morgen_abend" && n.ziel && n.ziel.weekTag) return void zustand([`plan:week:${n.ziel.weekTag}`, "state:wa"]);   // MA-1 24.12 : la cloche du soir dit le plan du serveur, la page ouverte le relit
   const f = glockenFaden(n);

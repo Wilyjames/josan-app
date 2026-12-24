@@ -42,27 +42,27 @@ const wohin = (dinge) => { const p = [...jeProfil(dinge).keys()]; return p.lengt
 const liste = (dinge) => [...jeProfil(dinge)].map(([p, l]) => `${PROFIL_NAME[p]}: ${namen(l)}`).join(". ");
 const basis = (ursache, wort, porte, rest) => ({ id: `${ursache}-${wort}`, ursache, haupt: false, einzeln: true, recht: null, porte, args: (dinge) => ({ ursache, zeilen: zeilen(dinge) }), ...rest });
 
-const bestaetigen = (ursache, haupt, eins = "Bestätigen", viele = "Alle # bestätigen") => basis(ursache, "bestaetigen", "meldungBestaetigen", { haupt, passt: mitGlocke, knopf: (n) => (n === 1 ? eins : viele.replace("#", n)),
+const bestaetigen = (ursache, haupt, eins = "Bestätigen", viele = "Alle # bestätigen") => basis(ursache, "bestaetigen", "meldungBestaetigen", { kurz: "Bestätigen", haupt, passt: mitGlocke, knopf: (n) => (n === 1 ? eins : viele.replace("#", n)),
   wirkung: (n) => `${n === 1 ? "Die Meldung ist" : `${n} Meldungen sind`} danach bestätigt und verlassen deine Liste. An der Sache selbst ändert sich nichts.` });
-const erinnern = (ursache) => basis(ursache, "erinnern", "meldungErinnern", { passt: beiAnderen, knopf: (n, dinge) => `${wohin(dinge)} jetzt erinnern`, wirkung: (n, dinge) => `${liste(dinge)}. Jede Abteilung bekommt eine Nachricht, die alles nennt.` });
+const erinnern = (ursache) => basis(ursache, "erinnern", "meldungErinnern", { kurz: "Erinnern", passt: beiAnderen, knopf: (n, dinge) => `${wohin(dinge)} jetzt erinnern`, wirkung: (n, dinge) => `${liste(dinge)}. Jede Abteilung bekommt eine Nachricht, die alles nennt.` });
 /** Mieux que la tâche du registre quand la ligne dit elle-même à qui elle est ; le QM ne donne pas d'Aufgabe (GF-03) : il garde l'Hinweis du registre. */
-const aufgabe = (ursache, haupt = false) => basis(ursache, "aufgabe-dran", "meldungAufgabe", { haupt, aufgabe: true, passt: (d, wer) => beiAnderen(d, wer) && !(wer && wer.drole === "qm"), knopf: (n, dinge) => `Aufgabe an ${wohin(dinge)}`, wirkung: (n, dinge) => `${liste(dinge)}. Frist: morgen.` });
+const aufgabe = (ursache, haupt = false) => basis(ursache, "aufgabe-dran", "meldungAufgabe", { kurz: "Aufgabe geben", haupt, aufgabe: true, passt: (d, wer) => beiAnderen(d, wer) && !(wer && wer.drole === "qm"), knopf: (n, dinge) => `Aufgabe an ${wohin(dinge)}`, wirkung: (n, dinge) => `${liste(dinge)}. Frist: morgen.` });
 
 export const LOESUNGEN = Object.freeze([
-  basis("ablauf", "erledigen", "schrittErledigen", { haupt: true, passt: meins, knopf: (n) => (n === 1 ? "Schritt erledigt, weitergeben" : `${n} Schritte erledigt, weitergeben`),
-    wirkung: (n) => `${n === 1 ? "Der Schritt ist" : `${n} Schritte sind`} danach erledigt, und die nächste Abteilung bekommt ihren Schritt. Das lässt sich nicht zurücknehmen.` }),
+  basis("ablauf", "erledigen", "schrittErledigen", { kurz: "Schritt erledigt", haupt: true, passt: meins, knopf: (n) => (n === 1 ? "Schritt erledigt, weitergeben" : `${n} Schritte erledigt, weitergeben`),
+    wirkung: (n) => `${n === 1 ? "Der Schritt ist" : `${n} Schritte sind`} danach erledigt, und die nächste Abteilung bekommt ihren Schritt, wenn noch einer folgt. Das lässt sich nicht zurücknehmen.` }),
   erinnern("ablauf"), aufgabe("ablauf"),
   bestaetigen("spaet", true, "Erledigt, bestätigen", "Alle # erledigt, bestätigen"), erinnern("spaet"), aufgabe("spaet"),
   bestaetigen("offen", true), erinnern("offen"), aufgabe("offen"),
   bestaetigen("alt", true), erinnern("alt"), aufgabe("alt"),
-  basis("nachricht", "lesen", "nachrichtLesen", { haupt: true, passt: AN_MICH, knopf: (n, dinge) => (n > 1 ? `Alle ${n} gelesen, erledigt` : istArt("erinnerung")(dinge[0]) ? "Erledigt" : "Gelesen"),
+  basis("nachricht", "lesen", "nachrichtLesen", { kurz: "Gelesen", haupt: true, passt: AN_MICH, knopf: (n, dinge) => (n > 1 ? `Alle ${n} gelesen, erledigt` : istArt("erinnerung")(dinge[0]) ? "Erledigt" : "Gelesen"),
     wirkung: () => "Die anderen sehen danach, dass du es gelesen hast. Eine Erinnerung gilt als erledigt. Das lässt sich nicht zurücknehmen." }),
   bestaetigen("nachricht", true),
-  basis("nachricht", "nochmal", "nachrichtNochmal", { haupt: true, passt: istArt("mein"), knopf: () => "Wer nicht gelesen hat, jetzt erinnern", wirkung: () => "Jede Abteilung, in der jemand deine Nachricht noch nicht gelesen hat, bekommt eine Erinnerung." }),
-  basis("nachricht", "antworten", "nachrichtAntworten", { passt: istArt("neu"), knopf: () => "Antwort senden", wirkung: () => "Die Antwort steht danach in der Gruppe der Disposition, und die Nachrichten gelten als gelesen.",
+  basis("nachricht", "nochmal", "nachrichtNochmal", { kurz: "Erinnern", haupt: true, passt: istArt("mein"), knopf: () => "Wer nicht gelesen hat, jetzt erinnern", wirkung: () => "Jede Abteilung, in der jemand deine Nachricht noch nicht gelesen hat, bekommt eine Erinnerung." }),
+  basis("nachricht", "antworten", "nachrichtAntworten", { kurz: "Antworten", passt: istArt("neu"), knopf: () => "Antwort senden", wirkung: () => "Die Antwort steht danach in der Gruppe der Disposition, und die Nachrichten gelten als gelesen.",
     eingabe: { art: "text", wort: "Antwort", vor: () => ANTWORT_TEXT }, args: (dinge, { eingabe } = {}) => ({ ursache: "nachricht", zeilen: zeilen(dinge), text: txt(eingabe) }) }),
   erinnern("nachricht"), aufgabe("nachricht"),
   aufgabe("anders", true), erinnern("anders"), bestaetigen("anders", false),
-  basis("kenntnis", "gelesen", "meldungGelesen", { haupt: true, passt: mitGlocke, knopf: (n) => (n === 1 ? "Zur Kenntnis genommen" : `Alle ${n} zur Kenntnis genommen`), wirkung: (n) => `${n === 1 ? "Der Hinweis gilt" : `${n} Hinweise gelten`} danach als gelesen.` }),
+  basis("kenntnis", "gelesen", "meldungGelesen", { kurz: "Gelesen", haupt: true, passt: mitGlocke, knopf: (n) => (n === 1 ? "Zur Kenntnis genommen" : `Alle ${n} zur Kenntnis genommen`), wirkung: (n) => `${n === 1 ? "Der Hinweis gilt" : `${n} Hinweise gelten`} danach als gelesen.` }),
   aufgabe("kenntnis"),
 ]);
