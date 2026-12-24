@@ -147,10 +147,6 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
-  // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
-  Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
-  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
-  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
   // MA-3, 24.12 : « Antworten » auf eine Rückfrage zu Vorschuss oder Tausch (antraege/components/RueckfrageAntworten.jsx), zuerst zurückgenommen
   Object.freeze(["onTeam={(z)=>{setAntrOeffne(null);if(z)setTeamZiel(z===\"dispo\"?{dispo:true}:teamAbteilungZiel(z));}} zurueckZuTeam", "onTeam={()=>setAntrOeffne(null)} zurueckZuTeam"]),
   Object.freeze([" ansicht={bereich} onAntworten={antworten}", " ansicht={bereich}"]),
@@ -500,6 +496,10 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
+  Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
+  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
+  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
   // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
   Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
   // 24.12 (ordre du Chef, LN préparés des projets) : « → Wochenplan » ouvre la semaine du LN ; « Kundenstammdaten öffnen » de la même carte marche aussi
