@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 55942 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 309 fichiers · 56094 lignes.
 
 ## Zählung
 
@@ -732,7 +732,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 55942 lignes.
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `lohn.sonderfallAufheben`<br><sub>Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA · src/modules/lohn/sonderfall.js:128</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:145</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:116</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
+| 1 | `lohn.sonderfallAufheben`<br><sub>Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA · src/modules/lohn/sonderfall.js:128</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:151</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:116</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
 
 ### `DL.lohn.sonderfallSetzen` — Sonderfall des 8-h-Mindestbodens für einen Tag setzen
 
@@ -744,7 +744,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 55942 lignes.
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `lohn.sonderfallSetzen`<br><sub>state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId) · src/modules/lohn/sonderfall.js:84</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:145</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:73</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Zwilling-Fakt.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste mit Pflichtgrund.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
+| 1 | `lohn.sonderfallSetzen`<br><sub>state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId) · src/modules/lohn/sonderfall.js:84</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/lohn/sonderfall.js:151</sub> | keiner / keine<br><sub>src/modules/lohn/sonderfall.js:73</sub><br>Schutz S-monat-zu | Regler ohne Wirkung: kein Zwilling-Fakt.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Ausführung nach Ja.<br><sub>—</sub> | Regler ohne Wirkung: Geldgeste mit Pflichtgrund.<br><sub>—</sub> | Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten.<br><sub>—</sub> |
 
 ### `DL.lohn.stundenAbrechnen` — Stunden eines Zeitbefunds abrechnen (Abrechnungseintrag)
 

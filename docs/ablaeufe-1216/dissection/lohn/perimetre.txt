@@ -304,3 +304,6 @@ src/modules/lohn/tagBezahlt1224.js
 src/modules/lohn/krankTagBoden1224.js
 src/modules/lohn/components/ZuVielAbgezogenTeil.jsx
 src/modules/lohn/klaerungPerson.js
+src/modules/lohn/abrechnungMonat.js
+src/modules/lohn/verlaufTor.js
+src/modules/lohn/zuschlagMonatSchutz.js

@@ -261,7 +261,7 @@
     [
      1926,
      2022,
-     "mindestAusGeld (8-h-Boden aus buildGeld-Minuten je Mann und Monat), konstatOffenImMonat (Schichten ohne Durchführungs-Konstat, für den Prüfassistenten), fremdeBestaetigungenJeWoche (Bestätigungen ohne Einsatz im Plan, A22-Schlüssel), bestaetigungsStandImMonat (unbestätigt, fremd, Abweichung zweier Richter). Zähler, die heute nur angezeigt werden — mögliche Ereignisquellen eines Monatsende-Ablaufs."
+     "mindestAusGeld (8-h-Boden aus buildGeld-Minuten je Mann und Monat), konstatOffenImMonat (Schichten ohne Durchführungs-Konstat, für den Prüfassistenten), fremdeBestaetigungenJeWoche (Bestätigungen ohne Einsatz im Plan, A22-Schlüssel), bestaetigungsStandImMonat (unbestätigt, fremd, Abweichung zweier Richter). Zähler, die heute nur angezeigt werden — mögliche Ereignisquellen eines Monatsende-Ablaufs. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2023,
@@ -546,7 +546,7 @@
     [
      254,
      353,
-     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c4/paie-lot2c-1224) ; le contenu du changement n'est pas relu ici."
     ],
     [
      354,
