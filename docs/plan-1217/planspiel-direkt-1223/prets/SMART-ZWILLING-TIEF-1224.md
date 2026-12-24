@@ -191,6 +191,12 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - Essais : 50 dans `src/modules/zwillingNacht` (7 neufs). Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-woche.png`, `*-woche-zu.png`.
 - Pas fait : la semaine n'est pas gardée en mémoire de l'appareil (recalculée à chaque ouverture de la Lage) ; la prévision gardée pour T6 ; la nuit sur le serveur.
 
+**T3 · la maison quittée, prêt le 24.12. à 18:49, pas en ligne** — même branche, sha 4129f486c48, sous la clé `zwilling:nacht_probe_1224` (pas de clé neuve).
+- Quand une Unterkunft est supprimée (écran des maisons, après la confirmation) : la carte « Ersatzplan für Unterkunft … » dit les heures qui s'ouvrent et, par Schicht et par personne, « Bett suchen ». L'état est lu AVANT l'écriture (après, le moteur ne connaît plus la maison), la carte vient après l'écriture réussie. Même appel que la nuit.
+- Fichier d'un autre touché : une ligne dans `unterkunft/components/UnterkunftHaeuser.jsx`. Clé éteinte : rien n'est lu.
+- Essais : 53 dans le module ; avec les 48 fichiers d'essais qui regardent cet écran : 555 verts. Images : `bilder-ZWILLING-SMART-3/{1440,390}-hell-haus.png` (la porte est appelée comme l'écran le fait ; la suppression elle-même n'a pas été jouée dans l'app montée).
+- Pas fait : la fin d'un contrat (Vertrag beenden) et la fin d'une Zuordnung ne déclenchent pas la carte ; images sombres.
+
 **Lot 5 · prêt le 24.12. à 18:29, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha 033529f5762, clé `zwilling:autopilot_bericht_1224` (éteinte), fiche `docs/schalter/zwilling-autopilot-bericht-1224.md`.
 - Lage, sous la ligne des Ersatzpläne : « Der Zwilling hat heute 3 Schritte allein erledigt. 1 weiterer nach einem Ja. 1 ist angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 1 ist nicht gelungen. » « Ansehen » : chaque pas avec son heure et son résultat relu, l'annoncé d'abord avec l'heure de fin de l'Einspruch ; « Zur Steuerung » ouvre la Zwilling-Steuerung, où Rückgängig existe déjà.
 - Un seul compte : les traces de la ville (`ville-autopilot/spuren.js spurenVon`) par ses portes (`MOTOR_LESER`). Un essai tient l'égalité des nombres. Moteur du Netz et ordres des domaines sont dans la même liste.
