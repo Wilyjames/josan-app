@@ -43,6 +43,8 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .sec-b[data-lb-mehr]::after{--lb-unten:-14px}
 }
 @media screen{
+ /* la seule liste du bureau qui garde sa boîte : le Kompass montre toutes ses lignes (39 au lieu de 4 groupes le 22.12.) au-dessus du Zahlen-Cockpit ; entière, elle poussait la Gesamtlage 4 300 px plus bas */
+ .shell .content .kp-liste${LANG}{${BOX}}
  /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste)${LANG}{${BOX}}
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
