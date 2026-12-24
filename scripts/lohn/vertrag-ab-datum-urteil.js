@@ -10,6 +10,7 @@
 //   · sinon, à part le Feiertag, seul le compte AZK bouge, dans l'autre sens et jamais plus que lui (les heures d'un Feiertag comptent au compte) ;
 //   · heures travaillées, Grundlohn, Zuschläge et VMA ne bougent jamais.
 //  Ce qu'il NE juge PAS : combien d'heures doit un mois à deux contrats (question ouverte au Chef dans la fiche), ni le mois suivant.
+//  À partir de janvier 2027, lohn:vertrag_anteilig_1223 partage le Soll entre deux contrats : les deux calculs la tiennent éteinte, le verdict ne parle que de cette clé-ci.
 //  Pour de vraies données : voir le mode d'emploi en bas du banc src/modules/lohn/__tests__/p7-vertrag-ab-datum-urteil-1223.test.js.
 // ============================================================
 import { lnAbgleichVergleich } from "../../src/modules/lohn/lnAbgleichVergleich.js";
@@ -17,6 +18,7 @@ import { _readFromFuerBank } from "../../src/data/backendFlag.js";
 import { feiertageFuerJahr } from "../../src/lib/lohn.js";
 
 export const KEY = "lohn:vertrag_ab_datum_1223";
+const ANTEILIG = "lohn:vertrag_anteilig_1223";
 const R2 = (x) => Math.round((+x || 0) * 100) / 100, plus1 = (iso) => new Date(Date.parse(iso + "T12:00:00Z") + 864e5).toISOString().slice(0, 10);
 const letzter = (monat) => new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0)).toISOString().slice(0, 10);
 /** Le contrat d'un jour, relu ici sans la fonction de l'app : la première période qui finit ce jour-là ou après, sinon le contrat d'aujourd'hui. */
@@ -29,7 +31,7 @@ const gering = (v) => v.startsWith("geringfuegig"), voll = (v) => v.startsWith("
 /** → { urteil: "JUST" | "FAUX" | "UNKLAR" | "KEIN FALL", monat, wechsel, bewegt, unveraendert, ohneZeile, gleicherName, falsch } : des nombres, jamais un nom ni un montant. */
 export function urteil({ keys = {}, karte = {}, monat, heute = null, feiertageVon = null } = {}) {
   const sd = { ...(keys["app:stammdaten"] || {}), ...(keys["state:lohnsaetze"] || {}) }, leute = (sd.mitarbeiter || []).filter(Boolean);
-  const tafel = (an) => { _readFromFuerBank({ ...karte, ...(an ? { [KEY]: "an" } : { [KEY]: "aus" }) });
+  const tafel = (an) => { _readFromFuerBank({ ...karte, [ANTEILIG]: "aus", [KEY]: an ? "an" : "aus" });
     return new Map(lnAbgleichVergleich({ keys, monate: [monat], heute, bezahltAlt: "aus" }).zeilen.map((z) => [`${z.bereich}|${z.name}`, z])); };
   let vor, nach, feiertage;
   try { vor = tafel(false); nach = tafel(true); feiertage = (feiertageVon || (() => feiertageFuerJahr((sd.zuschlaege || {}).feiertage || [], +monat.slice(0, 4), sd)))().map((f) => String((f && f.datum) || f || "").slice(0, 10)).filter((d) => d.startsWith(monat) && ![0, 6].includes(new Date(d + "T12:00:00Z").getUTCDay())); }
