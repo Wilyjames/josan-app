@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1899,
+ "anzahl": 1900,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -399,6 +399,7 @@
   "src/__tests__/fix-vitesse-1216/dokumente-work-mem-pglite.test.js",
   "src/__tests__/fp-audit-1208/b1-entscheid-status-pglite.test.js",
   "src/__tests__/g1-sicherung-1224/sicherung-kommt-zurueck-pglite.test.js",
+  "src/__tests__/g1-sicherung-1224/sicherung-scheibe-einmal-1224-pglite.test.js",
   "src/__tests__/g10-eventlog-kv-1122/g10-eventlog-kv-maske-pglite.test.js",
   "src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js",
   "src/__tests__/gf-projekte/gf03-pj02-server-pglite.test.js",
