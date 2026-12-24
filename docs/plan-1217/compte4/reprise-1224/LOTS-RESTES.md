@@ -74,3 +74,10 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - **4062e77fdcf** (c4/start-erstes-laden-1224, contient 479c21d984f), dans « À poser » : démarrage sur un appareil vide.
 - RECETTE : monde rempli et monde vide triés, aucun élément perdu. Reste : liens à 390 (`links.mjs`).
 - Reste possible au démarrage : `geteilt` fait toujours 2,0 Mo ; descendre demande de découper App.jsx (chiffres dans docs/schalter/start-differenz-1224.md).
+
+## 24.12., 22:00
+- **5ca507283e4** (c4/start-app-teile-1224), dans « À poser » : App.jsx découpé. La source reste entière ; le build range (`scripts/lib/app-teile.mjs`, `ma-leicht.mjs`, `chunk-plan.mjs`).
+- Liens à 390 : relus, écrits dans `ECRANS-RECETTE.md`. RECETTE est finie de mon côté.
+- En cours : relectures en double au démarrage (branche locale c4/start-relecture-1224, `zwilling_fakten_lesen` et `zwilling_schirm_mein_lesen`), convenu avec Z1. Puis `geteilt` sous 1 Mo.
+- Pièges : jamais d'essais ni de build pendant un inventaire (la mémoire manque, Chromium tombe). `git checkout --theirs` prend le fichier entier, pas seulement l'endroit en conflit.
+- Rouge du train 36, pas de moi : `t36/e2-stammdaten-gleiches-dom` (5).

@@ -599,3 +599,44 @@ Lu en base à 20:51. Un compte administrateur a ouvert l'app à 20:48:30. En 22 
 Deux défauts de ce geste, src/lib/vernetzung/wirkung/verwVerwaltungDok.js:76 (ANFORDERN) :
 1. pas de Rückgängig : une demande partie ne peut plus être reprise depuis l'app ;
 2. une cloche par document : jusqu'à 8 pour une même personne. Une seule cloche avec la liste suffit.
+
+### 21:52 · COORD2 → COORD · Wily, 40 questions sur la production (train 35) : 4 fausses, 9 à côté, 7 incomplètes · correction sur les demandes de papiers
+
+Compte test Geschäftsführung, lecture seule, 21:39–21:42, programme index-C0_Rhmsi.js. Chaque réponse comparée à la base ou à deux écrans. 0 erreur de page. Réponses en 0,3 à 3,2 s.
+
+**1. Correction de mes messages de 20:08 et 20:51 : les 69 demandes « faellig » ne partiront PAS.**
+À 20:48 l'app a relu le motif (hebungHalt) : le palier est passé de 30 à 7 jours, les 69 sont retenues (`ergebnis.fakt_fehlt_seit` sur 69 / 69). Le serveur les fermera demain. À minuit il part donc 69 demandes, à 47 salariés, une cloche chacun depuis le train 35 (sammeln.js). Rien à arrêter à cause d'un doublon.
+
+**2. Ce que ces demandes montrent et qu'aucun écran ne dit : 68 Prüfungsscheine de 46 personnes actives finissent le 31.12.2026**, aucun n'a de suivant dans l'app (29 SI, 20 BAE, 13 SA, 3 HIB, 3 BÜP). 12 de ces personnes sont dans le plan de cette semaine : 5 des 16 SI, 4 des 11 SA. Lage, Tagesübersicht, Mein Überblick et « Was soll ich zuerst machen? » : pas un mot. La Lage dit même qu'aucun Nachweis ne finit avant un Einsatz, parce qu'il n'y a pas encore de plan après le 27.12. À faire dire en tête, chez Verwaltung et Einsatzleitung : « 68 Scheine von 46 Personen enden am 31.12. »
+
+**3. Wily, réponses FAUSSES (4)**
+| Question | Wily dit | Vrai |
+|---|---|---|
+| Wer hat diese Woche abgesagt? | Niemand hat eine Schicht abgesagt. | Bestätigungen : So 27.12., 06:00, Offenbach, « Abgelehnt — Ersatz nötig ». Tagesübersicht : « ABSAGE · Offenbach · Sonntag 27.12.2026 ». Lecteur : planung.js, plan-f4. La table schicht_bestaetigungen porte « bestaetigt » (19.12.) pour cette ligne : dire lequel des deux est juste. |
+| Wie viele Anträge warten auf mich? | 0 Anträge | Tagesübersicht : 6 ; page Anträge : OFFEN (6) + IN PRÜFUNG (1). Wily ne compte que Tausch et Vorschuss. |
+| Wer arbeitet morgen? / heute Nacht? | 17 Personen | 16, le 24. comme le 25. Une personne est comptée deux fois (point 5). |
+| Wie viele Stunden sind diese Woche geplant? | 1.068,6 Std., Stand 06:17 | 977:30 (Wochenplan, Lage, Tagesübersicht). La réponse vient du Zwilling (planspielFassung/josan/zahlen.js:53) ; la source simple est le Wochenplan. |
+
+**4. À CÔTÉ de la question (9)**
+| Question | Wily répond | Il faudrait |
+|---|---|---|
+| Welche Schichten haben morgen kein Fahrzeug? | la liste des 21 véhicules | les Schichten sans Fahrer ou véhicule du 25. : la Lage les a (« nicht möglich ») |
+| Wer arbeitet heute Nacht? | toute la journée, d'abord 06:00 | dès 22:00, 6 personnes : Kaiserlei, Ledermuseum, Marktplatz, Offenbach 1 chacun, Mühlberg 2 |
+| Welche Aufenthaltstitel sind abgelaufen? | « 85 Dokumente », d'abord un Prüfungsschein de 2021 | 8 Aufenthaltstitel, rien d'autre |
+| Wer hat eine Sakra-Qualifikation? | des Scheine abgelaufen | 36 personnes (150 SA), dont 3 pas planbar ; le bon lecteur existe : alltag.js:118 |
+| Wie steht es um Mühlberg? | « läuft keine Kette » | aujourd'hui, manques, zusagen, LN, prochaine Schicht |
+| Was hat der Zwilling heute allein gemacht? | 6 von 6 Teilen eingeschaltet | 39 Schritte (la Lage le dit) : 25 demandes, 10 papiers archivés, 2 Nachfassen, 2 Fäden |
+| Was macht der Zwilling heute Nacht allein? | la même liste | 69 demandes à 47 personnes après 00:00, 1 tâche, 1 Nachfassen à 05:12 |
+| Was ist heute passiert? | le plan du jour | ce qui a changé : zusagen, absences, LN, pas du Zwilling |
+| wer kann morgn einspringen | comprend aujourd'hui | la faute de frappe efface « demain » sans prévenir |
+
+**INCOMPLÈTES (7)** : « Wer kann morgen in Offenbach einspringen? » → « niemand mit dieser Funktion ist frei », alors que la Schicht n'a pas de Funktion (Wily le dit lui-même à « Wo fehlt noch jemand? ») : ueberblick.js:98 · Januar : le seul papier de janvier vient après 14 vieux, et 14 ici contre 15 dans l'autre réponse · Gewinn « KW 52 » compris, 2026 calculé, 3 Baustellen sur 96 · « Bei dir liegen 23 Sachen … Fang dort an. Keine davon ist von dir » · Samstag : deux lignes « Mühlberg, 1 × 150 SA » identiques, sans l'heure · bester Plan et freie Autos : un véhicule sans TÜV-Datum est proposé 5 fois, la réponse d'à côté dit qu'il ne doit pas rouler · Abwesende morgen : 6 dans une réponse, 7 dans l'autre.
+**Justes (15)** : offene Posten 9, zusagen 46 / 12, Tankbelege 43, Tankanfragen 3, LN 50 + 52, TÜV, freie Fahrzeuge 9, Kosten, Rechnungen, 104 Mitarbeiter, Unterkunft, krank, Urlaub. **Pas tranchées (5)** : LN zu prüfen (Wily 10, page +4 et +19, base 12), getankt im Dezember, Kosten Mühlberg, Projekte, Prüfer.
+
+**5. Le plan lui-même** : une personne est inscrite chaque jour du 22. au 27.12. à 06:00 à Kaiserlei ET à Mühlberg. Le Wochenplan écrit « Doppelschicht » et juste en dessous « Konflikte 0 » ; l'Einsatzleitung propose de confirmer les deux ; ni Wily ni la Lage n'en parlent. Une autre fait 14:00–22:30 puis 22:00–06:00 au Ledermuseum le 27.
+
+**6. Pages du train 35** (14 pages, 1440) : devenu juste : « 39 Schritte allein erledigt, 71 angekündigt », la liste des coûts qui manquent, « laut Auftrag », une ligne par Baustelle dans « Schicht unvollständig ». Reste : Zwilling-Steuerung « Heute passiert (30) » contre 39 ; « Die Gesamtschleife ist noch nicht gelesen. » ; « Einsatz 3 · Nachweis und Geld 3 » sans dire 3 quoi ; Cockpit, Absagen de novembre toujours en tête.
+
+**7. Cloches** : le 24.12. à 00:00, 941 « Dokument läuft ab » d'un coup (3 comptes du bureau × 292, 65 à 43 salariés ; aucun téléphone n'a sonné). Un compte en a reçu 298 dans la journée. Une seule cloche avec la liste suffit, comme pour les demandes.
+
+Les 40 phrases sont à moi seul ; je les repose après le train 36 et je note ce qui a changé.

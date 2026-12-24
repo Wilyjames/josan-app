@@ -29,6 +29,9 @@ Maquette (artefact privé du Chef, une seule adresse) : https://claude.ai/artifa
 | `fein-heute-1440-hell.jpg`, `fein-auftraege-1440-hell.jpg`, `fein-dreiplaene-1440-hell.jpg`, `fein-modulwily-1440-hell.jpg` | Heute · Aufträge · Ein Ziel, drei Pläne · le tiroir sur le Wochenplan |
 | `smart-1440-hell.jpg` | l'onglet « Smart » |
 | `app-frag-wily-390-hell.jpg`, `-dunkel.jpg`, `app-frag-wily-360-hell.jpg`, `-dunkel.jpg` | la vraie app, monde inventé : Team › Chats · le chat ouvert · une réponse · un ordre qui attend le « Ja » · la dictée |
+| `app-frag-wily-tastatur-390-hell.jpg`, `-360-dunkel.jpg` | la même, clavier ouvert (accueil · réponse), puis refermé ; clavier simulé au banc, pas un vrai téléphone |
+| `app-frag-wily-sakra-390-hell.jpg`, `-360-dunkel.jpg` | la même chez un Sakra : Chats · accueil · réponse · « Ja » |
+| `app-frag-wily-1440.jpg` | la même sur un écran large : la liste et le chat côte à côte, clair et sombre |
 | `app-smart-1440-hell.jpg` | la vraie app : « Smart » sur les vrais calculs, monde inventé |
 
 ## 3. Les écrans, et les fichiers à changer
@@ -72,7 +75,7 @@ Champ : pilule, 56 px au téléphone, texte 17 px, micro rond or 44 px. Coins : 
 
 | Lot | État (24.12., 21:40) |
 |---|---|
-| 2 « Frag Wily » | **poussé, prêt : `eb96a6ec6b9` (`c4/frag-wily-1224`, base d6ff6c735d8)** ; fini dans la vraie app, 390 et 360, clair et sombre ; 336 essais verts ; encore à voir : Sakra, clavier ouvert, écran large |
+| 2 « Frag Wily » | **dans le train 36 : `eb96a6ec6b9` (`c4/frag-wily-1224`)** ; fini dans la vraie app, 390, 360 et 1440, clair et sombre, Mitarbeiter et Sakra, clavier ouvert ; 336 essais verts ; clé éteinte : Team identique à hier à l'octet (18 écrans) ; une petite suite arrive (retouches de `stil/`) |
 | 1 « Start » | dans la vraie app, vrais chiffres ; le nombre de « Bei dir » est celui de « Heute », de la Lage et de « Mein Überblick » (quatre profils) |
 | 1b page d'accueil | la connexion et chaque ouverture mènent à « Start » ; plus aucun saut à l'écran (mesuré 0,51 → 0,0008) ; reste : l'alléger au démarrage |
 | 3 « Smart » | vit sur les vrais calculs (bester Plan, Ersatzpläne, Entscheidungen, Bericht, Ein Ziel drei Pläne) |
