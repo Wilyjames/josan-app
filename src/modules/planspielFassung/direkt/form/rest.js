@@ -41,7 +41,7 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
 /** Die sieben Antworten (faelle/lage.js) für die Seite: jeder Text durch s(), eine Person in `ursache` als Platz statt Kennung, `wer` nach der Hand von heute. */
 function lageSeite(x, DRAN, maI) {
   const g = x.lage; if (!g) return null
-  const d = dranFuerFall(x, DRAN), wer = d && d.profil && d.profil !== (x.traegerRolle || x.zustaendig) && d.profil !== x.zustaendig && WER[d.profil] ? WER[d.profil] + (d.fuer && WER[d.fuer] ? ` (vertritt heute: ${WER[d.fuer]})` : '') : g.wer, text = Object.fromEntries(['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'geste', 'quelle', 'versucht', 'seitUm', 'bisUm', 'ziel'].map((k) => [k, g[k] == null ? null : /Um$|^ziel$/.test(k) ? String(g[k]) : s(g[k])]))
+  const d = dranFuerFall(x, DRAN), wer = d && d.profil && d.profil !== (x.traegerRolle || x.zustaendig) && d.profil !== x.zustaendig && WER[d.profil] ? (d.fuer && WER[d.fuer] ? `${WER[d.fuer]} (heute vertreten durch: ${WER[d.profil]})` : WER[d.profil]) : g.wer, text = Object.fromEntries(['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'geste', 'quelle', 'versucht', 'seitUm', 'bisUm', 'ziel'].map((k) => [k, g[k] == null ? null : /Um$|^ziel$/.test(k) ? String(g[k]) : s(g[k])]))
   return { ...text, wer: s(wer), dringend: g.dringend, vorort: g.vorort ? { treffpunkt: s(g.vorort.treffpunkt), kontakt: g.vorort.kontakt ? s(g.vorort.kontakt) : null } : null, ursache: String(g.ursache).replace(/^(person|nachweis):(.+)$/, (m, a, id) => (maI(null, id) >= 0 ? `${a}:${maI(null, id)}` : m)), zahl: g.zahl, fehlt: g.fehlt.map((q) => ({ frage: q.frage, was: s(q.was), geste: q.geste ? s(q.geste) : null, ziel: q.ziel })) }
 }
 /** Die Lage eines Motors (motoren/motorLage.js): dieselben Fragen, nur Text. */
