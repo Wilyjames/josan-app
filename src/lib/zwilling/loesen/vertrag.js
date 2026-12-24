@@ -16,19 +16,21 @@
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
+//    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (Tagesbericht-Stand) ; s'ajoute à `recht`
+//    wissen        facultatif : le nom d'une porte qui LIT seulement et calcule d'avance ; les boutons sont montrés tout de suite, puis refaits avec les noms (« … einsetzen »)
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }
-//  FELD = { id?, art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
-//    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id] })
+//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
+//    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id], namen: { [id]: nom montré } })
 //
 //  DING = { id, name?, leute?, namen?, tag?, auch?, dran?, grund? }
 //    id      l'identifiant du MOTEUR, jamais le numéro de la page : « anfrage:<id> » (Tankbeleg), « ln:<Montag>:<Kasten>-<Tag> », « ln-woche:<Montag>:<Kasten>:… » (une Baustelle, sa semaine), « schicht:<Montag>:<Kasten>-<Tag> » (sans Montag : la semaine en cours),
 //            « mitarbeiter:<id> », « kosten:<id> », « rechnung:<Nr> », « signal:… », « ablauf:… » : tel que l'objet le porte
 //    auch    les id que la page a réunis sur cette ligne (o.auch, « signal:… ») ; dran : le responsable qu'elle montre (o.verantwortlich)
-//    grund   la phrase de la chose (« Der TÜV endet in 5 Tagen ») : elle choisit les boutons qui conviennent (u-ressourcen.js)
+//    grund   la phrase que la ligne montre (« Der TÜV endet in 5 Tagen ») : elle choisit les boutons qui conviennent ; tag : le jour de la Schicht (ISO), seulement quand l'app le sait
 //    leute   les id de Mitarbeiter liés à la chose ; namen : leurs noms. Ils servent aux MOTS du bouton. Une porte relit toujours, et n'agit que sur les `id` reçus.
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page

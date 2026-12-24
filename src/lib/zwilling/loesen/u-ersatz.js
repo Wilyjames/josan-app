@@ -1,0 +1,30 @@
+// ============================================================
+//  DER ZWILLING LÖST · EINE PERSON FEHLT (ZWILLING-SMART-2, 24.12.2026 ; Chef 23:08) — `person`, `absage`, `doppelt`. PUR : die Knöpfe ; die Türen in u-ersatz-tueren.js.
+//  Der volle Knopf nennt die beste Lösung beim Namen (« Ida Fantasius einsetzen »), daneben zwei andere Personen. Die Namen kommen von der Tür `ersatzWissen` (sie liest und rechnet nur) :
+//  bis sie da ist, heißt der Knopf « Beste Lösung übernehmen » und tut schon dasselbe. `wissen` : der Name dieser Tür, für empfang.js (ausfuehren.js#wissenLesen).
+// ============================================================
+export const ERSATZ_TUER = Object.freeze({ WISSEN: "ersatzWissen", EINSETZEN: "ersatzEinsetzen", ZURUECK: "ersatzZurueck" });
+const WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`;
+/** Was die Tür gerechnet hat : { [ding.id]: { wege: [{ kennung, namen, folgen, rest, schichten, bleibt? }], grund? } } ; null : alles vergessen. */
+export function ersatzWissenSetzen(ursache, je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(k(ursache, id), w); }
+export const wegVon = (ursache, id, i = 0) => { const w = WISSEN.get(k(ursache, id)); return (w && w.wege && w.wege[i]) || null; };
+const grundVon = (ursache, id) => { const w = WISSEN.get(k(ursache, id)); return (w && w.grund) || ""; };
+
+const namen = (l) => (l.length < 2 ? l[0] || "" : l.length === 2 ? `${l[0]} und ${l[1]}` : `${l[0]} und ${l.length - 1} weitere`);
+const satz = (w) => [w.bleibt ? "" : `${w.namen.length > 2 ? w.namen.join(", ") : namen(w.namen)} ${w.namen.length === 1 ? "kommt" : "kommen"} in den Wochenplan und ${w.namen.length === 1 ? "bekommt" : "bekommen"} den Plan.`, w.folgen.map((f) => `${f.replace(/\.$/, "")}.`).join(" "), w.bleibt ? "Wer neu dazukommt, bekommt den Plan." : "", w.rest ? (w.rest === 1 ? "Eine Schicht bleibt noch offen." : `${w.rest} Schichten bleiben noch offen.`) : ""].filter(Boolean).join(" ");
+const RECHT = ["plan"], WORT = { doppelt: "Personen" };
+/** Eine Meldung oder eine Frist, hinter der eine leere Stelle im Plan steht : dieselben Knöpfe, jetzt schon, nicht erst zur Frist. */
+const MELDUNG = Object.freeze(["termin", "offen", "spaet"]), POSTEN = /Posten ohne Person|für die niemand eingeteilt|Absage gemeldet|ohne Ersatz/i;
+const gemeint = (ursache, d) => !MELDUNG.includes(ursache) || POSTEN.test(d.name || "");
+const args = (ursache, i = 0) => (dinge) => ({ ursache, dinge: dinge.map((d) => ({ id: d.id, ...(d.name ? { name: d.name } : {}), ...(d.tag ? { tag: d.tag } : {}), ...(wegVon(ursache, d.id, i) ? { kennung: wegVon(ursache, d.id, i).kennung } : {}) })) });
+
+const beste = (ursache) => ({ id: `${ursache}-beste-loesung`, ursache, haupt: true, einzeln: true, recht: RECHT, wissen: ERSATZ_TUER.WISSEN, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache),
+  // die Tür hat gerechnet und niemanden gefunden : kein Knopf, der nichts tun kann ; « Aufgabe an … » bleibt
+  passt: (d) => gemeint(ursache, d) && !grundVon(ursache, d.id),
+  knopf: (n, dinge) => { if (n > 1) return `Beste Lösung für alle ${n.toLocaleString("de-DE")} übernehmen`; const w = wegVon(ursache, dinge[0].id); return w ? `${namen(w.namen)} einsetzen` : "Beste Lösung übernehmen"; },
+  wirkung: (n, dinge) => { const da = dinge.map((d) => wegVon(ursache, d.id)).filter(Boolean); if (n === 1 && da.length) return satz(da[0]);
+    const wer = [...new Set(da.flatMap((w) => w.namen))]; return da.length === n && wer.length ? `${namen(wer.length > 3 ? wer : [wer.slice(0, -1).join(", "), wer.at(-1)].filter(Boolean))} ${wer.length === 1 ? "kommt" : "kommen"} in den Wochenplan und ${wer.length === 1 ? "bekommt" : "bekommen"} den Plan.` : n === 1 ? "Die beste freie Person kommt in den Wochenplan und bekommt den Plan." : `Für jede dieser ${n.toLocaleString("de-DE")} ${WORT[ursache] || "Schichten"} kommt die beste freie Person in den Wochenplan und bekommt den Plan.`; } });
+const andere = (ursache, i) => ({ id: `${ursache}-loesung-${i + 1}`, ursache, haupt: false, einzeln: false, nurEinzeln: true, recht: RECHT, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache, i),
+  passt: (d) => gemeint(ursache, d) && !!wegVon(ursache, d.id, i), knopf: (n, dinge) => `Lieber ${namen(wegVon(ursache, dinge[0].id, i).namen)}`, wirkung: (n, dinge) => satz(wegVon(ursache, dinge[0].id, i)) });
+
+export const LOESUNGEN = Object.freeze(["person", "absage", ...MELDUNG].flatMap((u) => [beste(u), andere(u, 1), andere(u, 2)]).concat([beste("doppelt")]).map(Object.freeze));

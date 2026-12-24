@@ -30,4 +30,11 @@ describe("Die Stadt löst · die Post", () => {
     const ab = loesenAnschliessen({ fenster: F, annehmen: async (d) => { rief.push(d.nr); } }); expect(M.get(AN_MARKE)).toBe("1"); const e = (x) => H[0]({ data: { kanal: KANAL, art: "loesung-tun", nr: 1 }, origin: "https://a", source: seite, ...x });
     e({ source: {} }); e({ origin: "https://b" }); expect(rief).toEqual([]); e({}); expect(rief).toEqual([1]); ab(); expect(H).toHaveLength(0); expect(M.has(AN_MARKE)).toBe(false);
   });
+  it("rechnet die App erst, kommen die Knöpfe zweimal, „schon erinnert“ immer zuletzt", async () => {
+    const E = empfangNeu({ wer: () => W, darf: () => true, wissen: async () => { await null; return true; }, erinnert: async (u, l) => ({ [l[0]]: { wort: "x" } }) }); expect((await ruf(E, { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D })).map((m) => m.art)).toEqual(["loesung-knoepfe", "loesung-knoepfe", "loesung-schon"]);
+  });
+  it("die Zeile der Stadt nennt ihre Meldungen und den Tag der Schicht ; eine Frist ist kein Tag", () => {
+    const f = loesenForm({ o: [{ z: "x" }, { z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:1", auch: ["signal:1", "signal:2"], links: ["schicht:2026-12-28:3-1"] } }], [{ o: { id: "signal:3", frist: "2026-12-30", links: ["schicht:2026-12-28:3-1", "schicht:2026-12-28:3-2"] } }], [{ o: { id: "schicht:2026-12-28:0-6" } }]]);
+    expect(f.a).toEqual({ 0: ["signal:1", "signal:2"] }); expect(f.t).toEqual({ 0: "2026-12-29", 2: "2027-01-03" });
+  });
 });
