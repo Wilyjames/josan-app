@@ -1,5 +1,8 @@
 // 24.12.2026 — wer im Vorjahr zu viel Urlaub nahm : genannt, abgezogen erst auf Klick, und zurück. Alles erfunden.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import UrlaubZuViel from "../components/UrlaubZuViel.jsx";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { jahresUebergang } from "../logic.js";
 import { zuVielGenommen, zuVielSatz } from "../urlaubZuViel1224.js";
@@ -21,6 +24,11 @@ describe("mehr Urlaub genommen als zustand", () => {
   });
   it("ein kranker Tag mit AU, danach gemeldet, macht aus zwei Tagen einen", () => {
     const k = gebucht(K(26, { gebuchteAntraege: { u: { tageListe: ["2026-12-14", "2026-12-15"] } } })); expect(rufe([M("a")], { a: k }, () => ({ standard: 24, belegtDurch: { "2026-12-14": "Krank" } }))[0]).toMatchObject({ tage: 1, ziel: -2 });
+  });
+  it("gezeichnet : wer ändern darf, sieht den Knopf ; wer nicht darf, liest nur ; vor dem Buchen kein Knopf", () => {
+    const z = (k, o = {}) => renderToStaticMarkup(h(UrlaubZuViel, { vw: { urlaubKonto: { a: k }, urlaubSpeichern: () => {} }, mitarbeiter: [M("a")], now, kontoOpts: opts, faktenDa: true, ...o })), k = gebucht(K(26));
+    expect(z(k)).toContain("Von 2027 abziehen"); expect(z({ ...k, uebertrag: -2 })).toContain("Rückgängig"); const lesen = z(k, { wacheFehler: "nur lesen" }); expect(lesen).toContain("2 Tage"); expect(lesen).not.toContain("<button");
+    expect(z(K(26))).toContain("Abziehen geht nach dem Jahreswechsel."); expect(z(K(26))).not.toContain("<button"); expect(z(k, { faktenDa: false })).toBe("");
   });
   it("der Satz", () => { expect(zuVielSatz(1, 2026)).toBe("1 Person hat 2026 mehr Urlaub genommen, als ihr zustand."); expect(zuVielSatz(3, 2026)).toBe("3 Personen haben 2026 mehr Urlaub genommen, als ihnen zustand."); });
 });
