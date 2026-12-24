@@ -46,6 +46,14 @@ describe("20261224016000 : das gemeinsame Erinnern", () => {
     await erinnern("chefin", Array.from({ length: 15 }, (_, i) => ({ ding: `v${i}`, an: `ma:${MA[1]}`, text: `Ding ${i}` })));
     const g = (await glocken())[1]; expect(g.titel).toBe("15 Tankbelege fehlen"); expect(g.text).toMatch(/• Ding 11\nund 3 weitere$/);
   });
+  it("ein Ding, zwei Verantwortliche in einem Appell : jeder bekommt seine Glocke, das Ding steht einmal in der Antwort, und zählt als ein Mal", async () => {
+    const m = { typ: "ln_angefordert", prioritaet: "wichtig", titel: "Leistungsnachweis fehlt", titel_mehr: "{n} Leistungsnachweise fehlen" }, zwei = MA.map((x) => ({ ding: "ln:2026-12-21:k1-2", an: `ma:${x}`, text: "K1, Dienstag" }));
+    const r = await erinnern("chefin", zwei, { m, u: "ln" }); expect(r).toMatchObject({ personen: 2, erinnert: ["ln:2026-12-21:k1-2"], nicht: [] });
+    expect((await glocken()).map((x) => [x.an, x.typ])).toEqual(MA.map((x) => [`ma:${x}`, "ln_angefordert"]));
+    const mal = async () => (await lesen("chefin", ["ln:2026-12-21:k1-2"], "ln")).map((x) => x.mal);
+    expect(await mal()).toEqual([1]); await altern(); await erinnern("chefin", zwei, { m, u: "ln" }); expect(await mal()).toEqual([2]);
+    const b = await erinnern("chefin", zwei, { m, u: "ln" }); expect([b.personen, b.erinnert, b.nicht.map((x) => x.slice(0, 2))]).toEqual([0, [], [["ln:2026-12-21:k1-2", "gerade_erinnert"]]]);
+  });
   it("Doppelklick : nichts geht zweimal raus, die Antwort nennt Stunde und Name ; derselbe Lauf gibt dieselbe Antwort ; nach einer Minute geht es wieder", async () => {
     const lauf = randomUUID(), a = await erinnern("chefin", FUENF, { lauf });
     const b = await erinnern("kraftstoff", FUENF); expect(b).toMatchObject({ personen: 0, erinnert: [] }); expect(b.nicht.map((x) => x.slice(0, 2))).toEqual(FUENF.map((x) => [x.ding, "gerade_erinnert"])); expect(b.nicht[0][3]).toBe(a.von);
