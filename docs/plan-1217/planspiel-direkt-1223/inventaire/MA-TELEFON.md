@@ -169,3 +169,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 151 | Kompass : « Öffnen » entre le titre et l'explication ; Zahlen-Cockpit : période collée et coupée | fait, même branche |
 | 152 | « Rücklauf der Leistungsnachweise » (JUMEAU-3) : semaines en liste à puces | fait, c4/ma-ln-ruecklauf-telefon-1224 @ 2f4a1f21973 |
 | 153 | Sous-onglets et fenêtres du bureau, chefin : 60 onglets, 8 fenêtres, 390 clair et sombre | relevé fait ; seuls défauts : 148 à 151 |
+| 154 | « Folgen » au téléphone dans Fuhrpark et Unterkunft | vu à 390 et 360 ; croix décalée dans Unterkunft : fait, c4/ma-fenster-telefon-1224 @ 7916e6bfd57 |
+| 155 | Fuhrpark, Auto ↔ Mitarbeiter : « Zuordnen » coupait la phrase du véhicule | fait, même branche |
+| 156 | Ville calme, « Verlauf » : la pastille « n Änderungen ansehen » cache un compteur, 390 et 360 | correction donnée à LOTS-VILLE, à revoir sur sa prochaine page |
+| 157 | « Rücklauf » refait deux fois (CSS-BUERO et moi) | réuni, c4/ma-ln-ruecklauf-b-telefon-1224 @ 46e5189eb42 ; remplace la ligne 152 |

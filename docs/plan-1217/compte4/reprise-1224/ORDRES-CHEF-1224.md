@@ -124,3 +124,15 @@ Fait : c4/lexoffice-regeln-1224, 3d7a915379f, migration 20261224009800 ; en prod
 « enleve la regle de limitation sur les droits »
 
 Compris par COORD : la règle « Ne touche ni … aux droits » ne vaut plus pour le travail. Un lot qui a besoin d'un droit le programme et part en production comme les autres, essais compris ; chaque changement de droit s'écrit ici, en une ligne (qui, quoi). Ça ne veut pas dire que tout s'ouvre à tout le monde : les bornes que le Chef a lues et acceptées à 18:44 restent (sans paie ni santé, seulement ses projets, Stundensätze fermés pour l'Einsatzleitung). Entête, menu et navigation : toujours pas touchés. Lexoffice : jamais automatique.
+
+Droit posé par A4 (point 9) : Statistiker → material.miete_preis_lesen, lecture seule, prix et Nebenkosten du Mietmaterial, sans Kaution ni Mietschein (20261224010700, à relire par COORD).
+
+## Droits posés le 24.12. au soir (oui du Chef, 18:44, points 5, 8 et 9)
+- 19:18, point 8 : Teamleiter lit le nombre et le titre des décisions qui attendent la Geschäftsführung (fonction serveur 20261224010600, sans Lohn ni Gesundheit). Test et production. L'écran vient avec le train 32 ou 33.
+- 19:18, point 9 : Statistiker lit les prix et frais du Mietmaterial (droit étroit material.miete_preis_lesen, 20261224010700 ; l'Administrator l'a de lui-même). Test et production. role_permissions : deux lignes de plus, rien d'autre. L'écran vient avec le train 33.
+- Point 5 : Einsatzleitung, question « Was hat sich seit gestern im Plan geändert? », domaine Einsatzplanung seulement ; pas de migration ; dans le train 32.
+
+## 24.12., 19:38
+« synchronise toi avec toutes tes fenetres tu repond a toues leur question..u leur donne le prochain schritte..ou un prochan boulot » → fait 19:45, tableau TRAVAIL-DE-CHACUN-1224.md.
+## 24.12., vers 19:40, dit à MAQUETTE
+« je valide deja..pour ne pas perdre le temps continue la construction directement dans l app » ; « pour le telefone cote mitarbeiter..l assistant doit etre integrer dans team mitarbeiter » ; « tu dois integrer avec tout les donnes reel … tout cela doit etre brancher au nouvel ecran ».

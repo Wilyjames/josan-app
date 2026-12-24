@@ -136,7 +136,7 @@ Droits : empreinte des droits, tables et politiques identique avant, après et a
 - **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
 - 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
-**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Détail : MA-3-SACHEN.md, lots 16 et 17.
+**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Stunden et Anwesenheit : `c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a. Leistungsnachweis sans réseau : encore perdu, correction en cours. Détail : MA-3-SACHEN.md, lots 16 à 18.
 
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
@@ -334,3 +334,18 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 **Z1 · V5, la carte des réglages (24.12.)** — `c4/z1-karte-einmal-1224` @ b37471608ed. Pas de migration.
 - La première lecture ne servait qu'à un seul demandeur. Depuis le 23.12., le paquet d'ouverture la prenait et le plan relisait la même chose. Le paquet l'attend maintenant sans la prendre.
 - Encore relus à l'ouverture, chez LOTS-RESTES : `zwilling_fakten_lesen` (108 Ko, trois fois) et `zwilling_schirm_mein_lesen` (113 Ko, deux à quatre fois).
+
+**Z1 · V5, les lectures lentes du Planspiel (24.12.)** — `c4/z1-planspiel-schnell-1224` @ b34793a2a9d. Migration 20261224009100, après 007800.
+- `planspiel_buendel_teile_1224_lesen` (production : 56 × 1,3 s). Le serveur construisait 1,2 Mo, puis constatait que l'appareil avait déjà tout. Il compare maintenant une empreinte des sources. Au banc : appareil à jour 105 → 18 ms, appareil vide 165 → 90 ms.
+- `zwilling_messung_q_notenpunkte` relisait toutes les transactions et tous les reçus pour chaque demande de carburant : 112 → 8 ms. `zwilling_stufe5_lesen` : 16,5 → 14 ms.
+- Preuve : ancien et nouveau corps côte à côte, 19 sortes de comptes, 60 changements et 150 mondes tirés au sort, même texte au caractère.
+
+**Z1 · V5, l'ouverture (24.12., 19:20)** — `c4/z1-oeffnung-wochen-1224` @ 3491aa2b7de. Migration 20261224010000.
+- Lecture n° 13 en production : l'ouverture entière prend 1,0 s ; la part « wochen » 0,6 s, dont le plan rangé seulement 0,09. Le reste est la copie ancienne des semaines.
+- Cause : `key = any (select …)` n'utilise pas la clé. La base lisait tout `app_state` et demandait le droit de lire pour chaque ligne. Avec `any (array(select …))` elle ne juge que les semaines voulues : 53 → 0,8 ms au banc.
+- Suite de la même lecture : `kv_zeilen_neu_lesen` 0,22 s et `kv_tabellen_lesen` 0,20 s de l'ouverture ; `netz_eskalation_lesen` 0,64 s et `netz_zwilling_verlauf` 0,44 s du Planspiel.
+
+**Z1 · V5, l'ouverture, suite (24.12., 20:00)** — `c4/z1-oeffnung-teil-1224` @ eb25333d526. Migration 20261224010100 et un mot dans l'app.
+- Neuf magasins partaient deux fois : entiers, puis comme « part propre ». L'app ne prend la part que si la ligne entière est refusée. Le serveur ne calcule plus que les parts utiles ; une app plus ancienne reçoit la même réponse au caractère.
+- Lecture n° 14 : les verdicts de protection gardés servent bien ; ils s'effacent à chaque clé changée ou migration posée, donc souvent aujourd'hui, rarement un jour normal. `netz_eskalation_lesen` (0,64 s) et `netz_zwilling_verlauf` (0,44 s) étaient des premières fois. Le lot 009900 prévu pour elles est abandonné : 8 ms gagnées avec les vraies données.
+- Correction sur 009100 : les 112 → 8 ms des points de note valent pour un gros volume. En production cette lecture ne prenait déjà que 13 ms ; le vrai gain de 009100 est le catalogue.

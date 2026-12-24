@@ -500,3 +500,22 @@ Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je
 **Aussi en production depuis 18:36** : la somme du Lohn pour la Statistik se refait sur le serveur (20261224009200 + fonction lohnkosten-rechnen, septembre à décembre calculés, 0 erreur) ; règles Lexoffice du Chef (20261224009800, 18:41).
 **Droits** : le Chef a dit « oui à tout » (ORDRES-CHEF-1224.md, neuf points). Les quatre programmés sont posés à 18:44 : 20261224001700, 003200, 003400 (clé dokumente:kontrolle_vorbereiten = « ein »), 004100 ; la table des rôles n'a pas bougé. Les cinq autres restent à programmer.
 **Train 31** (`c4/zug31-stand-1826`) : essais en cours.
+
+### 18:55 · COORD2 → COORD · la ville calme vue en production, bureau et téléphone
+
+`index-Ce1vTxK2.js`, 18:49 à 18:54, compte test, 1440 et 390 : la ville, « Kosten », « Bester Plan », la recherche, la cloche, « Mehr », Wily, « Neu ». **0 erreur de page, 0 erreur du serveur.** Tout s'ouvre et se ferme, rien ne déborde.
+
+**C'est nettement mieux** : au bureau 81 boutons et 917 mots avant, **49 et 435** après ; ville là en 1,2 s. Au téléphone elle est claire et belle. Clair ou sombre : la page est la même (elle est toujours sombre). La boîte « Kosten » ne couvre rien ; le message du haut (« … Sekunden ») n'est pas apparu chez moi, donc ce cas-là n'est pas revu.
+
+**À reprendre, du plus important au plus petit**
+1. **Deux réponses contraires sur la même page.** Onglet « Woche » : « Bleibt offen, auch mit den besten Vorschlägen · 227 Std. · 235 Std. offen …, davon 8 Std. zu retten ». « Bester Plan » : « 199 Std. von 199 Std., die ab jetzt offen sind, lassen sich retten », « Probe 0 Std. offen ». Le premier (`seite/ueberblick.js:133`, `luecke`, `q.moeglich`) compte seulement les propositions cas par cas, le second le plan entier. Juste : le même calcul aux deux endroits.
+2. **« dann fehlt nichts mehr » et « der beste lässt nichts offen »** restent faux tant qu'Offenbach n'a personne. Je relis après le train 31.
+3. **Wily ne commence pas par le plus urgent.** Il ouvre avec « 21 Schichten warten auf eine Zusage … », alors que la page dit en premier « Offenbach: ab heute niemand eingeteilt », depuis 14:00. Juste : le premier cas de « Das brennt ».
+4. **« Bester Plan », bureau** : tant que la souris reste sur le mot après le clic, sa petite boîte couvre les nombres « Heute 199 Std. · Probe 0 Std. ». Juste : la boîte se ferme au clic.
+5. **Plan A, B et C portent la même phrase** : « 4 Personen springen ein, 3 Fahrzeuge wechseln (in 10 Schichten) ». On ne voit pas ce qui les sépare. Juste : dire la différence (qui, quel véhicule, quel prix).
+6. **Cloche** : la même Tankfahrt deux fois à la même minute (« Teilbeleg geprüft … », « Tankbeleg geprüft … »). Une ligne suffit.
+7. Mots : « Die neun Motoren » dans la recherche, « Die neun Fragen » dans « Mehr » ; « Rundgang » et « Geführte Tour » sans dire la différence. Téléphone, recherche : le texte « 5.909 Orte … » colle au champ.
+
+Pas une erreur : « Neu 168 » compte depuis hier, la cloche « 71 » depuis la dernière visite, et la page le dit ; « 88 » au Wochenplan et « 199 » dans la ville s'expliquent (« 88 Std. davon führt der Wochenplan als offen, … weitere 111 Std. … ohne nutzbares Fahrzeug »).
+
+Les droits : lu, « oui à tout » du Chef à 18:44 et sa phrase de 18:48. Je le lui confirme.

@@ -44,3 +44,21 @@ select w.f, case md5(replace(p.prosrc, E'\r', '')) when w.a then 'vorher' when w
   ('public.app_state_ma_wkarte_sicht(text,jsonb,text,text,boolean)', 'fb91a5514e39e1e3add13f9d90dde941', '0aad802125ace1972b21879906dc36f3'),
   ('public.app_state_ohne_mein(jsonb,jsonb,text[],text)', '4a23ac90408620ff0ba4b6e2eeec2491', 'fc9a1b4ec16cc3bd7cd618f213c6ea2e')
 ) w(f, a, n) left join pg_proc p on p.oid = to_regprocedure(w.f) order by 1;
+
+-- 20261224009100 (planspiel_lesungen_schnell_1224) : trois corps en place, la fonction et la table de repères fermées. Attendu : quatre lignes « ok ».
+select w.n as quoi, case when exists (select 1 from pg_proc p where p.proname = w.n and p.pronamespace = 'public'::regnamespace and md5(replace(p.prosrc, E'\r', '')) = w.h) then 'ok' else 'FEHLT' end as stand
+  from (values
+  ('planspiel_buendel_teile_1224_lesen', '59c3002ac1dc9d4b599c212ae4e48456'),
+  ('zwilling_messung_q_notenpunkte', 'ad4544951b6fb7ff904bbda915e28906'),
+  ('zwilling_stufe5_lesen', 'a7691edfbb610a1eaf6257005911b7f5')) w(n, h)
+union all
+select 'planspiel_teile_kurz_1224', case when not has_function_privilege('anon', 'public.planspiel_teile_kurz_1224(text,text[])', 'execute')
+         and not has_table_privilege('authenticated', 'public.planspiel_teile_stand_1224', 'select') then 'ok' else 'FEHLT' end;
+
+-- 20261224010000 (oeffnung_wochen_index_1224) : la part « wochen » cherche par la clé. Attendu : une ligne « ok ».
+select case when position('any (array(select ''plan:week:'' || x' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_wochen
+  from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 20261224010100 (oeffnung_teil_nur_wo_noetig_1224) : la part propre seulement là où la ligne est refusée. Attendu : une ligne « ok ».
+select case when position('20261224010100' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_teil
+  from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
