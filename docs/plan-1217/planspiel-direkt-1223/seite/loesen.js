@@ -43,7 +43,7 @@ const LOESEN = (() => {
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
     if (!z.knoepfe) return ''; const n = Object.values(z.schon).filter(q => heute(q.am)).length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
-    return `<div class="loes-haupt">${knoepfeT(z)}</div>${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(neu) : `${n} von ${z.dinge.length} heute schon ${tat(neu)}`}, zuletzt von ${rein(neu.von)}.</p>` : b ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text) + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
+    return `<div class="loes-haupt">${knoepfeT(z)}</div>${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(neu) : `${n} von ${z.dinge.length} heute schon ${tat(neu)}`}, zuletzt von ${rein(neu.von)}.</p>` : b ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
   }
   function innenZ(z, d) {
     const l = z.von.get(d) || [], s = l.map(x => z.schon[x]).filter(Boolean)[0], b = l.length ? L(z.zeilen[l[0]])[0] : null; if (s && heute(s.am)) return `<span class="loes-s" title="${rein(s.von)}">${rein(s.wort)}</span>`; if (!b) return '';
