@@ -14,7 +14,7 @@ import { schalterAn } from "./schalterKarte.js";
 import { offeneBlaetter } from "./zurueckTelefon.js";
 
 export const ENTWURF_TELEFON_SCHALTER = "ma:entwurf_bleibt_1224";
-export const ENTWURF_TELEFON_KEY = "josan:entwurf-telefon";
+export const ENTWURF_TELEFON_KEY = "v2:entwurf-telefon";
 export const HALTBAR_MS = 3 * 86400000;
 export function entwurfTelefonAn() { try { return schalterAn(ENTWURF_TELEFON_SCHALTER) === true; } catch { return false; } }
 

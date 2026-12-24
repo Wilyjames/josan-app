@@ -71,7 +71,7 @@ describe("« Zurück » du téléphone", () => {
 });
 
 describe("le brouillon (ma:entwurf_bleibt_1224)", () => {
-  const magasin = () => p.evaluate(() => localStorage.getItem("josan:entwurf-telefon"));
+  const magasin = () => p.evaluate(() => localStorage.getItem("v2:entwurf-telefon"));
   it("l'app se ferme au milieu : le texte revient dans la même feuille, et une ligne le dit", async () => {
     await auf(); await warte(); await p.fill("#grund", "Zaun fehlt"); await start(); await auf(); await warte();
     expect([await p.inputValue("#grund"), await da('[data-anker="ma.entwurf.wieder"]')]).toEqual(["Zaun fehlt", 1]);
