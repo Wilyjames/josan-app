@@ -52,7 +52,7 @@ export const FELD_ARTEN = Object.freeze(["text", "tag", "uhrzeit", "zahl", "wahl
 export const URSACHEN = Object.freeze({
   lohn: "lohn", niemand: "chefin", person: "einsatzleiter", absage: "einsatzleiter", nachweis: "verwaltung", fahrzeug: "fuhrpark", uebernahme: "fuhrpark", ablauf: "chefin", antwort: "verwaltung", ja: "chefin", zusage: "einsatzleiter",
   abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
-  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
+  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", defizit: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
   unfall: "qm", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
