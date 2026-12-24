@@ -184,3 +184,5 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 166 | Quatre clés de K7 jugées au téléphone (deux photographiées ici, clé allumée) : quatre oui | fait, PREMIUM-PRUEFUNG-1224.md |
 | 167 | Bureau au téléphone : Anträge, Lohn-Monat, Bestätigungen, Leistungsnachweise, Lage (390 et 360), rien de coupé, boutons de 44 px | fait, c4/ma-buero-telefon-1224 @ 2c1f8c97e03, à poser |
 | 168 | « Frag Wily », Schichttausch, Statistik, corbeilles jugés | fait, PREMIUM-PRUEFUNG-1224.md |
+| 169 | Bureau au téléphone, suite : Material, Dokumente, Statistik, Unterkunft, Fuhrpark, Schulungen, Wily (390 et 360, clair et sombre). Les tableaux restent des tableaux | fait, c4/ma-buero-telefon-1224 @ d1b1b125a2e, à poser |
+| 170 | Question au Chef par COORD : au téléphone, tableaux larges ou cartes ? Lohn-Monat (71fd283b620) est en cartes | attend |

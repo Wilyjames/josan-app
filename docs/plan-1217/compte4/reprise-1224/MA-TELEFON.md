@@ -34,7 +34,7 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-1. « Frag Wily » : OUI donné sur eb96a6ec6b9 ; revoir sa petite suite de retouches.
+1. Bureau au téléphone : tout est refait sur c4/ma-buero-telefon-1224 @ d1b1b125a2e. Attend la réponse « tableaux ou cartes » ; « Start » de MAQUETTE dès ses images.
 2. SMART-3 : revoir le compte rendu de l'autopilote, la nuit partagée, l'Unterkunft. JUMEAU-3 : corbeilles Fahrgemeinschaft et Unterkunft. LOTS-VILLE : revoir « Verlauf » de la ville calme.
 3. « Folgen » dans Rückmeldung.
 
