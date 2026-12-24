@@ -48,9 +48,9 @@ const PLATZ = 300;   // le serveur coupe une phrase à 300 signes (zwilling_date
 export function registerZuerst(zeilen, rechnreg) {
   if (!Array.isArray(zeilen) || !zeilen.length || !leerGelesen(rechnreg)) return zeilen;
   const n = zeilen.reduce((m, x) => m + (x.zaehlt || 1), 0);
-  const orte = [...zeilen].sort((a, b) => s(b.tag).localeCompare(s(a.tag))).map((x) => `${s(x.baustelle) || "ohne Namen"}${x.woche ? ` (${x.woche})` : ""}`);   // les vrais cas restent nommés, le plus récent d'abord
+  const reihe = [...zeilen].sort((a, b) => s(b.tag).localeCompare(s(a.tag))), orte = reihe.map((x) => `${s(x.baustelle) || "ohne Namen"}${x.woche ? ` (${x.woche})` : ""}`);   // les vrais cas restent nommés, le plus récent d'abord
   const kopf = `Keine einzige Rechnung ist in der App. Zuerst die Rechnungsliste importieren. ${n === 1 ? "Ein Kasten" : `${n} Kästen`} mit angenommenem Leistungsnachweis ohne Rechnungsnummer: `;
-  const satz = (k) => `${kopf}${orte.slice(0, k).join("; ")}${k < orte.length ? `; und ${orte.length - k} weitere` : ""}.`;
+  const satz = (k) => `${kopf}${orte.slice(0, k).join("; ")}${k < orte.length ? `; und ${reihe.slice(k).reduce((m, x) => m + (x.zaehlt || 1), 0)} weitere` : ""}.`;
   let k = orte.length; while (k > 1 && satz(k).length > PLATZ) k -= 1;
   return [{ id: REGISTER_LEER, baustelle: "", tag: "", stand: REGISTER_STAND, alle: zeilen, satz: satz(k) }];
 }
