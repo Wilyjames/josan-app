@@ -172,7 +172,7 @@
   "befund": "Le Netz a DEUX échelles qui ne se parlent pas : la Steuerung 0–3 par élément (signal, Ablauf, pas, fonction ; 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch — src/modules/tagesbericht/netzSteuerung.js:23, plafonds paie 0 / protégé 1 / sinon 3 schrittSteuerung.js:181-191) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Le 3 du Netz est « automatique », le 3 de la référence est « nach Ja » (stand.js:98).",
   "belege": [
    "src/modules/tagesbericht/netzSteuerung.js:23",
-   "src/modules/tagesbericht/schrittSteuerung.js:56, 181-191",
+   "src/modules/tagesbericht/schrittSteuerung.js:55, 181-191",
    "src/modules/tagesbericht/stufe3Vorschlag.js:2-10, 107",
    "src/modules/zwillingRegler/etape7/stand.js:95-101"
   ]
@@ -253,7 +253,7 @@
    },
    {
     "lot": "ln2",
-    "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:306) : automatique, indépendant du curseur « leistung »."
+    "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:310) : automatique, indépendant du curseur « leistung »."
    },
    {
     "lot": "ln2",
@@ -328,7 +328,7 @@
    {
     "lot": "tagesbericht3",
     "text": "Le lot R (rejeuReglage.js:193-211) refait côté client l'échelle 0–3 et ses plafonds (paie 0 / schutz ≤ 1) de la Steuerung : une seconde copie de la règle de netzSteuerung.js:22/64 ; le serveur reste juge (22023).",
-    "beleg": "src/modules/tagesbericht/rejeuReglage.js:207",
+    "beleg": "src/modules/tagesbericht/rejeuReglage.js:206",
     "ref": "netz"
    },
    {

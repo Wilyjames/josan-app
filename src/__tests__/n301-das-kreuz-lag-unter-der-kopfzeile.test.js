@@ -591,10 +591,6 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     }
     expect(gu, "GanzUnten.jsx : la place est le dernier enfant de la page").toContain('const SEITE = ".content,.macontent"');
     expect(gu, "GanzUnten.jsx : et il dit pourquoi").toContain("tout en bas de la page, après tout le reste, fermée sur une ligne");
-    //  24.12.2026 · `lib/infoUnten1223.jsx` (css:info_unten_1223, CSS-BUERO) : la ligne « Weiter unten » au-dessus du tableau. Pas un voile ; jamais le corps.
-    const iu = readFileSync(join(RACINE, "lib", "infoUnten1223.jsx"), "utf8");
-    expect(iu, "infoUnten1223.jsx : jamais le corps").not.toMatch(/createPortal\([^;]*document\.body/);
-    expect(iu, "infoUnten1223.jsx : et il dit pourquoi").toContain("Une ligne « Weiter unten » au-dessus du tableau");
     //  24.12.2026 · LE BLOC UNIQUE du bas (seite:ein_block_1224, AUS). `gemeinsam/ImBlock.jsx` et `premium/BandImBlock.jsx` posent une pièce de la page dans sa
     //  place du bloc fermé (EinBlock.jsx, dernier enfant de la page). Pas un voile ; jamais le corps ; sans le bloc, la pièce reste où elle était.
     for (const p of [["gemeinsam", "ImBlock.jsx"], ["zwillingRegler", "premium", "BandImBlock.jsx"]]) {

@@ -16,7 +16,7 @@ import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
-import { mq2StilEinsetzen } from "../stil.js";
+import { mq2StilEinsetzen } from "../stil.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen, stundenUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
@@ -121,7 +121,7 @@ function StdRow({ r, onOpen }) {
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
       <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.lohnKorr ? ` · ${tt(r.lohnKorr.label)}` : ""}{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}</small></span>
-      <span className={"mx-mst " + c}>{tt(l)}</span>
+      <span className={"mx-mst " + c}>{r.src === "pruef" && !r.today ? <WartetAufNetz schluessel="state:ist" id={r.id} klasse="">{tt(l)}</WartetAufNetz> : tt(l)}</span>
       <b className="mx-hh" data-testid={r.boden ? "ma-stunden-tag-boden" : undefined}>{fmtH(r.net + (r.boden || 0))}</b>
     </button>
   );

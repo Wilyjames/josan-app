@@ -21,7 +21,7 @@
     [
      331,
      441,
-     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -61,21 +61,21 @@
    ]
   },
   "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
-   "lignes": 185,
+   "lignes": 184,
    "tranches": [
     [
      1,
-     69,
-     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     68,
+     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     70,
-     133,
+     69,
+     132,
      "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     134,
-     185,
+     133,
+     184,
      "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 05920ee298f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -636,7 +636,7 @@
     [
      1,
      70,
-     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein."
+     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

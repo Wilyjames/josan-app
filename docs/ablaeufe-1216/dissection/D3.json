@@ -2769,17 +2769,17 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
-    "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:490 → 1710/1717)",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
+    "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:498 → 1710/1717)",
     "knopf_de": "Tankbeleg hochladen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1493)",
+    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1501)",
     "kraftstoff.doppelbelegFreigeben — refus doublon au Leitstand (src/modules/kraftstoff/repository.js:3774)"
    ],
    "profil": "lnb",
-   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1714)",
+   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1722)",
    "peutAussi": [
     "master",
     "chefin",
@@ -2842,8 +2842,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
-    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1213)",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1221)",
     "knopf_de": "Tankbeleg entfernen"
    },
    "ausloeser": "klick",
@@ -4493,7 +4493,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:712)",
+    "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:713)",
     "material.verlustMaMelden — « Verlust melden » (src/modules/material/components/MaterialMaBereich.jsx:232)"
    ],
    "profil": "mitarbeiter",
@@ -4567,7 +4567,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:595)"
+    "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:596)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + supabase/migrations/20261111429300_m2_material_ma_bewegungen_eng.sql:145",
@@ -4643,7 +4643,7 @@
    "ausloeser": "klick",
    "folgende": [
     "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1581-1583)",
-    "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:712)",
+    "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:713)",
     "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
    ],
    "profil": "mitarbeiter",
@@ -4717,7 +4717,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx:595",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx:596",
     "komponente": "MaMaterialSheet (MaterialMaBereich)",
     "knopf_de": "Zur Prüfung senden"
    },
@@ -4891,7 +4891,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:156-157)"
+    "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:161-157)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + src/modules/material/repository.js:3636-3638 + supabase/migrations/20261112418530_material_ma_verlust_melden.sql:68",
@@ -5713,14 +5713,14 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:71",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:76",
     "komponente": "VerlustBlatt",
     "knopf_de": "Verlust buchen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:122)",
-    "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:146)"
+    "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:127)",
+    "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:151)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2656 + supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql:67-68 (ni MA, ni sans app_state_schreibbar)",
@@ -5744,7 +5744,7 @@
      "an": [
       "dispo:verwaltung"
      ],
-     "fundstelle": "src/modules/material/components/VerlustMelden.jsx:77 → src/modules/material/verlustVerschuldet.js:40,57"
+     "fundstelle": "src/modules/material/components/VerlustMelden.jsx:82 → src/modules/material/verlustVerschuldet.js:40,57"
     },
     {
      "art": "verlauf",
@@ -5791,7 +5791,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:90",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:95",
     "komponente": "VerlustBlatt (stornieren)",
     "knopf_de": "Stornieren"
    },
@@ -5839,7 +5839,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:141",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:146",
     "komponente": "VerlustMaBuero",
     "knopf_de": "Ablehnen"
    },
@@ -5884,7 +5884,7 @@
     "src/modules/material/repository.js:3232",
     "src/modules/material/repository.js:143"
    ],
-   "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:156) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:146), donc en cascade.",
+   "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:161) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:151), donc en cascade.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2963 (corps src/modules/material/repository.js:3672)",
    "quelle": "materialRepository.verlustMaEntscheiden"
@@ -8666,7 +8666,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:40",
+    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
     "komponente": "KautionSchluessel (dans UnterkunftVertraege.jsx:310)",
     "knopf_de": "Buchen"
    },
@@ -8718,7 +8718,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:42",
+    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
     "komponente": "KautionSchluessel",
     "knopf_de": "Ausgeben"
    },
@@ -8761,7 +8761,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:69",
+    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
     "komponente": "KautionSchluessel",
     "knopf_de": "↩ zurück"
    },
@@ -8798,7 +8798,7 @@
     {
      "art": "datei",
      "ziel": "Fotos du protocole (saveFile, id ukprot-…)",
-     "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:45"
+     "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:59"
     },
     {
      "art": "kv",
@@ -8807,7 +8807,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:46",
+    "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
     "komponente": "KautionSchluessel (protokollSenden)",
     "knopf_de": "Speichern"
    },
@@ -8823,7 +8823,7 @@
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/components/KautionSchluessel.jsx:45",
+    "src/modules/unterkunft/components/KautionSchluessel.jsx:59",
     "src/modules/unterkunft/kautionSchluessel.js:77",
     "src/modules/unterkunft/kautionSchluessel.js:165"
    ],
@@ -11714,7 +11714,7 @@
      "an": [
       "ma (Fahrer)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:44-47 (appel src/modules/fahrgemeinschaft/repository.js:149, clé fahrgemeinschaft:handfahrten_glocken_1121 AUS par défaut)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:45-47 (appel src/modules/fahrgemeinschaft/repository.js:149, clé fahrgemeinschaft:handfahrten_glocken_1121 AUS par défaut)"
     }
    ],
    "fundstellen": [
@@ -11767,7 +11767,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:49-58 (appel src/modules/fahrgemeinschaft/repository.js:226, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:50-58 (appel src/modules/fahrgemeinschaft/repository.js:226, clé AUS)"
     },
     {
      "art": "zurueckziehen",
@@ -11775,7 +11775,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:37-42"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:38-42"
     }
    ],
    "fundstellen": [
@@ -11834,7 +11834,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:60-64 (appel src/modules/fahrgemeinschaft/repository.js:275, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:61-64 (appel src/modules/fahrgemeinschaft/repository.js:275, clé AUS)"
     },
     {
      "art": "zurueckziehen",
@@ -11842,7 +11842,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:63"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:64"
     }
    ],
    "fundstellen": [
@@ -12002,7 +12002,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:66-70 (appel src/modules/fahrgemeinschaft/repository.js:379, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:67-70 (appel src/modules/fahrgemeinschaft/repository.js:379, clé AUS)"
     }
    ],
    "fundstellen": [
@@ -12096,7 +12096,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:72-78 (appel src/modules/fahrgemeinschaft/repository.js:477, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:73-78 (appel src/modules/fahrgemeinschaft/repository.js:477, clé AUS)"
     }
    ],
    "fundstellen": [
@@ -12147,7 +12147,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:80-83 (appel src/modules/fahrgemeinschaft/repository.js:510)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:81-83 (appel src/modules/fahrgemeinschaft/repository.js:510)"
     }
    ],
    "fundstellen": [
@@ -15719,8 +15719,8 @@
   },
   {
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:222",
-    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:232"
+    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:229",
+    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:239"
    ],
    "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture.",
    "teil": "unterkunft"
