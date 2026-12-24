@@ -54,7 +54,7 @@ import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js"; import Au
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
-const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serveur porte le NOM de son pictogramme : jamais « blitz » en clair */ function Fakt({ e, onGehZu }) {
+const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serveur porte le NOM de son pictogramme : jamais « blitz » en clair */ /* deux lignes que rien ne distingue disent « 1 von 2 », comme dans qmTafel.js#zeilenVon */ const wieFakt = (e) => [e.regel, e.text, e.baustelle, e.person, ...(e.zusammen || []).map((x) => x.text)].join("|"), nummeriert = (l) => { const n = new Map(), lauf = new Map(); for (const e of l) n.set(wieFakt(e), (n.get(wieFakt(e)) || 0) + 1); return l.map((e) => { const k = wieFakt(e), m = n.get(k); if (m < 2) return e; lauf.set(k, (lauf.get(k) || 0) + 1); return { ...e, nr: [lauf.get(k), m] }; }); }; function Fakt({ e, onGehZu }) {
   return (
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
       data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
@@ -64,8 +64,8 @@ const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serve
         ? <span className="qmu-z" data-anker="qm.fakt.anzahl">{e.anzahl}</span>
         : null}
       {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
-      {e.baustelle || e.person
-        ? <span className="qmu-f-n">{[e.baustelle, e.person].filter(Boolean).join(" · ")}</span>
+      {e.baustelle || e.person || e.nr
+        ? <span className="qmu-f-n">{[e.baustelle, e.person, e.nr && `${e.nr[0]} ${tt("von")} ${e.nr[1]}`].filter(Boolean).join(" · ")}</span>
         : null}
       {typeof onGehZu === "function"
         ? <button type="button" className="qmu-btn" data-anker="qm.fakt.oeffnen"
@@ -412,7 +412,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
               ? <section className="qmu-rest" data-anker="qm.ohne-phase">
                 <b className="qmu-rest-t">{tt("Fakten, deren Regel keine Phase nennt")}</b>
                 <ul className="qmu-liste">
-                  {lage.ohnePhase.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
+                  {nummeriert(lage.ohnePhase).map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
                 </ul>
               </section>
               : null}
@@ -447,7 +447,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                   </div>
                   {r.fakten.length
                     ? <ul className="qmu-liste">
-                      {r.fakten.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
+                      {nummeriert(r.fakten).map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
                     </ul>
                     /* UN ZÉRO ET UN INCONNU NE SE DISENT PAS AVEC LA MÊME
                        PHRASE. Si les sources de l'espace se sont tues, l'écran
@@ -486,7 +486,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
               ? <section className="qmu-rest" data-anker="qm.ausserhalb">
                 <b className="qmu-rest-t">{tt("Weitere offene Punkte")}</b>
                 <ul className="qmu-liste">
-                  {lage.ausserhalb.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
+                  {nummeriert(lage.ausserhalb).map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
                 </ul>
               </section>
               : null}
@@ -520,10 +520,10 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
-      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
       <NachfassUrlaub profil={profil} antraege={antraege} />
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       {qmInfoAn() ? <QmTafel welt={welt} profil={profil} /> : null}{/* ganz unten, zu (GanzUnten) */}
     </div>
   );

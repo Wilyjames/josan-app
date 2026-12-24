@@ -17,5 +17,5 @@ it("auch ein Abzug geändert, oder kein Nachtrag : bitte erklären", () => {
 it("der Schirm fragt für beide Zeilen", () => {
   const jsx = readFileSync(new URL("../components/MonatsAbschluss.jsx", import.meta.url), "utf8");
   expect(jsx).toContain('tt(nurNachtrag(ab) ? "Der Folgemonat gleicht den Unterschied aus."');
-  expect(jsx).toContain('tt(nachtragGleichtAus(ab, abweichung) ? "Der Folgemonat gleicht den Unterschied aus."');
+  expect(jsx).toContain('nachtragGleichtAus(ab, abweichung) ? tt("Der Folgemonat gleicht den Unterschied aus.")');
 });

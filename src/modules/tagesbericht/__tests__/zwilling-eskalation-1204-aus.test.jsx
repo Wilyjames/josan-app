@@ -11,8 +11,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { hier } from "./_abErstemFall1224.js";
 import { SZENEN, KARTE_LR } from "./_eskalation-aus-render.js";
+import { ohneErstenFall } from "./_erster-fall-1224.js";
 
 const CLE = "zwilling:eskalation_1204";
 const DATEI = path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-eskalation-1204-aus.json");
@@ -40,12 +40,12 @@ describe("zwilling:eskalation_1204 — AUS = la base 3ae450df14 à l'octet", () 
   it("clé absente / « aus » / « AN » / « true » / « » : chaque scène = la base (md5 et longueur)", () => {
     for (const w of AUS) {
       const h = alle(mitG2(w));
-      for (const [n, x] of Object.entries(h)) expect({ md5: md5(hier(x)), laenge: hier(x).length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
+      for (const [n, x] of Object.entries(h)) expect({ md5: md5(ohneErstenFall(x)), laenge: ohneErstenFall(x).length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
     }
   });
   it("« an » : le Cockpit, la carte R sans brouillon et le Büro restent la base ; la carte L et la chaîne du lot R changent (contre-épreuve)", () => {
     const h = alle(mitG2("an"));
-    for (const n of ["cockpit_buero", "lernKarte_buero", "regelOffen", "regelGlobal"]) expect(md5(hier(h[n])), n).toBe(BASIS.szenen[n].md5);
+    for (const n of ["cockpit_buero", "lernKarte_buero", "regelOffen", "regelGlobal"]) expect(md5(h[n]), n).toBe(BASIS.szenen[n].md5);
     for (const n of ["lernKarte_leitung", "regelKette"]) expect(md5(h[n]), n).not.toBe(BASIS.szenen[n].md5);
   });
 });

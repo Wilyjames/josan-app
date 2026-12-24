@@ -314,10 +314,12 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
   // Rentabilität » alors que la position Y ENTRAIT (simulation s.185). La
   // Baustelle du Vorschlag voyage désormais (`vorschlagBaustelle`) ; seul un
   // refus (pauschal) ou un Vorschlag sans chantier fait quitter la position.
-  auswirkungen: ({ baustelle, status, vorschlagBaustelle }) => {
+  auswirkungen: ({ baustelle, status, vorschlagBaustelle, gemeinkosten }) => {
     const ziel = baustelle || (status !== "abgelehnt" ? vorschlagBaustelle : null) || null;
     return [{ was: "rentabilitaet", baustelle: ziel,
       text: ziel ? `Die Rentabilität von ${ziel} ändert sich`
+        // 24.12. : ein Leerstand war auf keiner Baustelle ; angenommen oder abgelehnt, sein Betrag bleibt, wo er ist
+        : gemeinkosten ? "Der Betrag bleibt in den Gemeinkosten"
         : "Die Position verlässt die Rentabilität dieser Baustelle" }];
   },
   verlauf: OHNE("écrit par le repository, avec l'affectation avant/après"),
