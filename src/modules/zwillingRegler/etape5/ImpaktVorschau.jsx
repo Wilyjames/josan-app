@@ -9,7 +9,7 @@
 //  Rien n'est écrit : l'enregistrement reste le bouton du formulaire, avec sa question habituelle.
 //  Styles propres (préfixe ziv-, jetons de l'app), clair et sombre, 390 px à 1440 px.
 // ============================================================
-import { useMemo } from "react"; import { wochenplanImpakt1216An, fileGemerkt } from "../vorSpeichern/impaktSchnell1216.js";   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216 ; AUS : rien)
+import { useMemo, lazy, Suspense } from "react"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import { GESTEN_NAMEN } from "../../zwillingFolgen/ereignis.js"; import { wochenplanImpakt1216An, fileGemerkt } from "../vorSpeichern/impaktSchnell1216.js";   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216 ; AUS : rien)
 import { tt } from "../../../i18n.js";
 import { modulBandAn } from "./schalter.js";
 import { useZwillingStand } from "./zwillingStand.js";
@@ -62,7 +62,7 @@ const Ikon = () => (
     <circle cx="8" cy="12" r="5" /><circle cx="16" cy="12" r="5" />
   </svg>
 );
-const TON = Object.freeze({ rot: "rot", orange: "orange", info: "info" });
+const TON = Object.freeze({ rot: "rot", orange: "orange", info: "info" }); const FolgenVorGeste = lazy(() => import("../../zwillingFolgen/FolgenVorGeste.jsx"));   // T2 (24.12.2026), clé zwilling:folgen_vor_geste_1224 : chargé seulement quand la clé est allumée
 const zahl = (n, eins, viele) => `${n} ${tt(n === 1 ? eins : viele)}`;
 
 const ZIV_TON = Object.freeze({ gefahr: "rot", warn: "orange", ok: "ok", info: "info", ungemessen: "info" });
@@ -195,6 +195,6 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
   const q2 = !!i && (q2an === undefined ? q2ImpaktAn() : !!q2an);   // N3 Q2 6.P1 : AUS → aucune lecture, `i` d'hier
   const folgen = useImpaktFolgen({ geste, antrag, lage, einsaetze }, q2, folgenDaten);
   const iq = folgen ? { ...i, folgen } : i;
-  if (!iq) return null;
-  return <>{lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />}{geste === "urlaub" && iq.schichten > 0 && q2An() ? <AbwesenheitErsatz zellen={zellenImZeitraum(weeks, { name: antrag && antrag.name, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) })} /> : null}</>;   // Z1 Q2 ligne 93 : la couverture (AUS : la carte d'hier seule)
+  const t2 = folgenVorGesteAn() && GESTEN_NAMEN.includes(geste); if (!iq && !t2) return null;   // T2 (24.12.2026) : la ligne du Zwilling d'abord, l'aperçu d'hier dessous ou sous « Ansehen » ; clé éteinte : la suite, d'hier
+  const alt = !iq ? null : <>{lektionen !== undefined ? <Karte i={iq} lektionen={lektionen} /> : <MitErfahrung i={iq} />}{geste === "urlaub" && iq.schichten > 0 && q2An() ? <AbwesenheitErsatz zellen={zellenImZeitraum(weeks, { name: antrag && antrag.name, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) })} /> : null}</>; return t2 ? <Suspense fallback={alt}><FolgenVorGeste geste={geste} daten={{ antrag }} mehr={alt} /></Suspense> : alt;   // Z1 Q2 ligne 93 : la couverture (AUS : la carte d'hier seule)
 }
