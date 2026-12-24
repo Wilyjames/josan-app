@@ -165,6 +165,8 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;color:var(--tx-muted);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
  .shell .content [data-tel-filter]>.tel-filter-knopf[aria-expanded="true"]::after{transform:rotate(225deg)}
  .shell .content [data-tel-filter]>*{order:2}
+ .shell .content .wm .wm-ansicht.wm-ansicht{border-radius:.75rem}
+ .shell .content [data-anker="plan.vertrag-kontingent"][data-anker][data-anker][data-stufe="ohne_vertrag"]{display:block;border-radius:.625rem;padding:.375rem .5rem;font-size:var(--fs-xs);line-height:1.35;white-space:normal;letter-spacing:0;text-align:left;hyphens:auto;overflow-wrap:break-word;height:auto}
  body .kf-lt-akt.kf-lt-akt:has(>.btn-prim+.btn-ghost)>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
  .shell .content .wis-pilot.tbl-karten td>small.muted{white-space:normal;min-width:0;overflow-wrap:break-word}
  #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
@@ -175,6 +177,38 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-tel-filter][data-tel-filter]>:is(.wide,.conf-pill){order:0}
  .shell .content [data-tel-filter][data-tel-filter][data-zu]>:not(.wide,.conf-pill,.tel-filter-knopf){display:none}
  .shell .content .sec-b>.kf-lt-akt:has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+}
+/* ⑫ MA-TELEFON 24.12, téléphone, Wochenplan, les personnes d'une Schicht : une carte par personne au lieu d'un tableau replié en deux colonnes
+   (en-têtes sans leur colonne, cases vides, logement dit deux fois). Fonction et ×, nom et corbeille, « → » qui part à sa place, logement et auto. */
+@media (max-width:40rem){
+ .dispo-plan.dispo-plan .k2-teamwrap:has(>.k2-team:not(.k2-mat)){max-height:min(72dvh,40rem)}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead:not(:has(.wchip)){display:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead>tr{display:flex;gap:.75rem}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead>tr>th{border:0;padding:0 0 .375rem}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead>tr>th:not(:has(.wchip)){display:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;margin:0 0 .625rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche)}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:is(td,.c){display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .5rem;min-width:0;padding:0;border:0;background:none;text-align:left}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(1){order:1;flex-wrap:nowrap}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(6){order:2;justify-content:flex-end}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2){order:3;grid-column:1/-1;flex-wrap:nowrap}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){order:4;grid-column:1/-1}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(4){order:5}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(5){order:6;justify-content:flex-end}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(1)>.jw.jw{flex:1 1 auto;width:auto;padding:0;border:0;background:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2)>.nwahl{flex:1 1 0;min-width:0}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){align-items:flex-start}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3)::before{content:"→";color:var(--tx-muted);line-height:var(--tap,44px)}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.nwahl{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.nwahl>.nwahl-feld{flex:1 1 100%}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.nwahl>.kontingent-anker{flex:1 1 100%;max-width:100%}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3)>.nwahl{flex:1 1 calc(100% - 2rem);min-width:0;max-width:calc(100% - 1.75rem)}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td .wchip.wchip{margin:0}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.kontingent-anker{flex:1 1 100%;max-width:100%}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td .kontingent-anker>.kontingent-marke.kontingent-marke{max-width:100%;width:100%}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-in-uk.k2-in-uk{display:inline-flex;align-items:center;flex:1 1 0;min-width:0;width:auto;min-height:var(--tap,44px);padding-block:0}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-uk-vorhanden+.uk-chip.ok{display:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke{font-size:0;gap:0}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:not(input){display:none}
 }
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

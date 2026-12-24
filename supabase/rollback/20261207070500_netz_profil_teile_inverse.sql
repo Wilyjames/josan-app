@@ -7,6 +7,9 @@
 -- netz_profil_empfaenger, netz_profil_empfang : les constats (a) et (b) reviennent à la forme du lot 1), générés par
 -- scripts/profil-lot2-gen.mjs, puis retire les fonctions netz_teile_*. À jouer AVANT l'inverse du lot 1 (20261206120500).
 -- Aucune table, aucune donnée. 0 DELETE.
+-- ATTENTION (24.12.2026) : les corps rendus ici datent du 07.12 et portent encore les plafonds écrits en dur de netz_motor_ticken (500 gestes et
+-- 200 cloches par passage, 50 cloches par personne et par jour). 20261224003900 les a enlevés sur ordre du Chef : jouer cet inverse les REMET.
+-- Après lui, rejouer 20261224003900_netz_motor_ohne_obergrenze_1224.sql (rejouable).
 -- =============================================================================
 do $inv$
 begin

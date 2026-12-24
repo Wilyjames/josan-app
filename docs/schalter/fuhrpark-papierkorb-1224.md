@@ -1,7 +1,7 @@
 # fuhrpark:papierkorb_1224 — was im Fuhrpark gelöscht wird, liegt im Papierkorb und kommt zurück (JUMEAU-3, 24.12.2026)
 
 **Clé** : `read_from["fuhrpark:papierkorb_1224"] = "an"`.
-**Migration à poser AVANT d'allumer** : `20261224013000_fuhrpark_papierkorb_sicht_1224.sql` (inverse : `supabase/rollback/…_inverse.sql`).
+**Deux migrations à poser AVANT d'allumer** : `20261224013000_fuhrpark_papierkorb_sicht_1224.sql`, puis `20261224013100_fuhrpark_papierkorb_server_1224.sql` (inverses : `supabase/rollback/…_inverse.sql`). Sans la seconde, une suppression faite par qui ne voit pas la corbeille la remplacerait tout entière.
 Modules : `src/modules/fuhrpark/papierkorb1224.js` (la porte), `components/Papierkorb1224.jsx` (la liste), quatre lignes de `repository.js`, `hooks.js`, `FuhrparkBereich.jsx`, `wirkung/resReprise.js`.
 
 **Empfehlung: an.**
@@ -23,8 +23,8 @@ Quatre suppressions du Fuhrpark étaient sans retour : une voiture (avec ses Zuo
 ## Qui la voit
 
 La corbeille porte des coûts. La part « dispo » de `state:fuhrpark` retire des champs nommés : sans la migration, la corbeille serait lue par tout le bureau. Avec elle, seul `fuhrpark.voll_lesen` la lit ; la part du Mitarbeiter est une liste blanche, rien à y faire.
-Conséquence à savoir : un profil qui écrit au Fuhrpark SANS lire tout le Fuhrpark (Einsatzleiter à qui on a donné l'écriture) supprime comme hier ; sa suppression n'arrive pas dans la corbeille.
+Qui écrit au Fuhrpark sans le lire en entier (Einsatzleitung) supprime aussi vers la corbeille : le serveur y range la vraie ligne, coûts compris, et n'accepte de cet envoi ni de la vider, ni de la changer, ni d'y inventer une ligne. Cette personne ne voit pas la corbeille ; la restauration se fait par qui lit tout le Fuhrpark.
 
 ## Essais
 
-`src/modules/fuhrpark/__tests__/papierkorb-1224.test.js` (vrai module), `src/__tests__/jumeau3-papierkorb-1224/fuhrpark-papierkorb-sicht-pglite.test.js` (migration, inverse, qui voit), `src/__tests__/w4/r35-feld-waechter.test.js`.
+`src/modules/fuhrpark/__tests__/papierkorb-1224.test.js` (vrai module), `src/__tests__/jumeau3-papierkorb-1224/fuhrpark-papierkorb-sicht-pglite.test.js` (migration, inverse, qui voit), `fuhrpark-papierkorb-server-pglite.test.js` (le serveur remplit), `src/__tests__/w4/r35-feld-waechter.test.js`.

@@ -11,6 +11,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import KatalogSchirm from "../components/KatalogSchirm.jsx";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { katalogFuer, saetzeVonDomaene, MA_PROFIL } from "../../../lib/smart/katalog.js";
 
 const html = (props) => renderToStaticMarkup(createElement(KatalogSchirm, props));
@@ -59,5 +60,12 @@ describe("CHAÎNE · l'écran du catalogue", () => {
     const h = html({ profil: "hausmeister", onFrage: () => {} });
     expect(h).not.toContain("kat-klick");
     expect(h).toContain("Das kann:");
+  });
+
+  it("clé AN : plus une phrase « noch nicht lesbar », les ordres compris (S1 24.12) ; AUS : l'écran d'hier", () => {
+    const aus = html({ profil: "chefin" });
+    schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
+    try { const an = html({ profil: "chefin" }); expect(an).not.toContain("noch nicht lesbar"); expect(an).toContain("Kopiere eine Woche auf die folgende."); } finally { schalterLeserSetzen(null); }
+    expect(html({ profil: "chefin" })).toBe(aus);
   });
 });
