@@ -3,11 +3,9 @@
 import { useEffect, useRef } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { namensSchluessel } from "../../../lib/format.js";
+import { artAmTag } from "../logic.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 
-/** L'absence lue ce jour-là pour cette personne : son nom dans la grille du mois (« Abwesend » quand le profil ne lit pas le motif), sinon vide. */
-export const artAmTag = (zeilen, name, tag) => { const z = (zeilen || []).find((x) => namensSchluessel(x.name) === namensSchluessel(name)); return (z && z.zellen && z.zellen[tag]) || ""; };
 const std = (n) => `${Number(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tt("Std.")}`;
 
 export default function StundenTrotzAbwesenheit({ faelle, zeilen }) {

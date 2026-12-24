@@ -8,7 +8,8 @@ const { setDemo, setGlobalDemo } = await import("../../../lib/storage.js");
 const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
 const { leererZeitbefund } = await import("../../zeitbefund/logic.js");
 const { default: Zeiterfassung } = await import("../../zeitbefund/components/Zeiterfassung.jsx");
-const { default: StundenTrotzAbwesenheit, artAmTag } = await import("../../abwesenheit/components/StundenTrotzAbwesenheit.jsx");
+const { artAmTag } = await import("../../abwesenheit/logic.js");
+const { default: StundenTrotzAbwesenheit } = await import("../../abwesenheit/components/StundenTrotzAbwesenheit.jsx");
 const W = await import("../monatWunsch1223.js");
 const { lohnAnomalien, pruefGruppen } = await import("../pruefassistent.js");
 
