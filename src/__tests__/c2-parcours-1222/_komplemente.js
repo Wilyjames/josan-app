@@ -531,6 +531,10 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // lu le 24.12 (MA-3), train 37 : une cible exacte passe par la porte qui sait la poser (FONCTIONS-1) ; deux ancres du Kraftstoff
+  Object.freeze(["if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.auswertung\"", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.verlauf\"", ""]),
   // « Welche Kosten fehlen? » (8f798c3edf1, 24.12.2026) : le clic ouvre l'article sur son prix (material/artikelZiel1224.js)
   Object.freeze([" import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\";", ""]),
   Object.freeze(["  useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); const[invLager", "  const[invLager"]),
