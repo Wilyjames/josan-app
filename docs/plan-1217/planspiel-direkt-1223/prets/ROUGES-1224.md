@@ -23,3 +23,10 @@ Joués sur la production h139 (26e20f8439e), 24.12.2026 : 14 fichiers rouges, 14
 | src/modules/zwillingNeu/kern/__tests__/zeigen.test.js | ne démarre pas (19 essais sautés) | B |
 
 **À part**, vu avant sur ma branche : `ablaeufe-v2-1216.test.js` ; la ligne citée `zwillingRegler/leitstand/laden.js:297` est vide depuis 48739a28184. Et `integration-josan-reiter-1213-browser.test.jsx` : cause B.
+
+## Réglé, 10:25 : c4/rouges-app-1224 @ 1f0a59207b9, sur h172
+- Les quatorze fichiers du tableau sont verts, avec les quatre autres qui lisent les mêmes listes : 337 essais sur 337, à Berlin.
+- Repris de Z4 (534ebbaf9db) : les trois lignes de la liste d'App.jsx. En plus : la réunion 6691e343501 est nommée, relue, aucune ligne d'App.jsx qui ne soit chez l'un des deux parents.
+- `signale.test.js` : rouge parce qu'une migration Lohn de plus existe (20261224000600). Elle ne touche pas ce que l'essai regarde. Comptée, vert.
+
+**Reste rouge : `ablaeufe-v2-1216.test.js`** (trois essais). Les registres des Abläufe ne suivent plus le code : des lignes ont bougé, et le scan voit un geste nouveau. Les refaire touche aussi `katalog1217` et d'autres fichiers générés. C'est à faire une fois, sur la tête réunie, comme dans 26aece06856. L'app n'est pas touchée.
