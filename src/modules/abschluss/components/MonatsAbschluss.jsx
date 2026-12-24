@@ -462,7 +462,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     className={ausgezahlt === w ? "on" : ""} onClick={() => setZahltSatz({ monat, wert: w })}>{tt(t)}</button>)}</div>
                   {ausgezahlt && <div className="fns">{tt(ausgezahlt === "ja" ? "Was sich ändert, gleicht der Folgemonat aus." : "Ausgezahlt wird, was der neue Abschluss festhält.")}</div>}
                 </div>}
-                <button className="btn-ghost sm" disabled={busy || !grund.trim() || (zahltFrage && !ausgezahlt)} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
+                <button className="btn-ghost sm" disabled={busy || !grund.trim() || (zahltFrage && !ausgezahlt)} title={!grund.trim() ? tt("Bitte zuerst den Grund schreiben") : zahltFrage && !ausgezahlt ? tt("Bitte zuerst sagen, ob schon ausgezahlt wurde") : ""} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
                   {tt("Öffnen")}</button>
               </div>
             )}
