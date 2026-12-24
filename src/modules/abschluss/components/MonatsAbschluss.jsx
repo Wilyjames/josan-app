@@ -19,7 +19,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher, ausgezahltFrageNoetig } from "../../lohn/lohnAusgleich.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher, ausgezahltFrageNoetig, nurNachtrag } from "../../lohn/lohnAusgleich.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import AbschlussHindernisse from "../../zwillingRegler/q2/AbschlussHindernisse.jsx";   // Z1 Q2 6.L4 (zwilling:q2_konzept_1213 ; AUS : rien)
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
@@ -202,10 +202,11 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const notiz = schliessenNotiz(ja, erzwungen); if (notiz === false) return;
     setBusy(true);
     try {
+      const nachtragZaehlt = schalterAn("lohn:nachtrag_ausgleich_1224");   // D1b : ce mois sera compensé par le suivant s'il change après la clôture
       const r = await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
         schreibRechte, hintergrund: true,
-        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
+        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher, nachtragZaehlt }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
       }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err"); if (lohnkostenRechnen) lohnkostenBeimAbschluss(monat, lohnkostenRechnen).then((rs) => { const f = rs.find((x) => x.fehler); if (f) toast && toast(`${tt("Lohnkosten je Baustelle nicht hinterlegt")} (${f.key}): ${f.fehler}`, "warn"); if (rs.some((x) => x.geschrieben)) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); });   // TRANCHÉ 3 · T41 P33 (A4) : la photo du coût salarial se dépose à la clôture, sous abschluss:lohnkosten_beim_abschluss (AUS : rien)
       laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
@@ -417,7 +418,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
                 {" "}({abweichung.differenz > 0 ? "+" : ""}{euro(abweichung.differenz)}).
-                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+                {" "}{tt(nurNachtrag(ab) ? "Der Folgemonat gleicht den Unterschied aus." : "Bitte erklären oder Monat neu abschließen.")}
               </div>}
             {abweichung && abweichung.auszahlungDifferenz != null
               && Math.abs(abweichung.auszahlungDifferenz) >= 1 &&
