@@ -3,7 +3,7 @@
 //
 // LA BARRE LATÉRALE DE LA MAQUETTE (Sidebar.dc.html, captures Main.png et
 // Wochenplan.png), posée sur les classes qui existent déjà :
-//  · le fond nuit de la maison (var(--navy), le même dans les deux thèmes) et une
+//  · le fond nuit (--rf-nacht-verlauf, l'image du Chef du 24.12., le même dans les deux thèmes) et une
 //    lueur d'or au pied — en ombre intérieure : le plafond des dégradés et celui
 //    des !important (docs/DESIGN-PREMIUM.md) ne montent pas ;
 //  · le logo dans une tuile blanche de 44 px, rayon 12 ;
@@ -19,9 +19,11 @@
 // ☰) chaque cible garde ses 44 px : les hauteurs de la maquette (32, 34, 40 px)
 // ne valent qu'au bureau (≥ 1021 px).
 export const REFONTE_SIDE_CSS = `
-.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
- color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
-[data-theme=dark] .side.no-print{background:var(--navy)}
+.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;--rf-nacht-verlauf:linear-gradient(160deg,#787C85 0%,#162035 34%,#1C2842 70%,#2D374E 100%);
+ background:var(--rf-nacht-verlauf);color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
+/* 24.12.2026, 22:48 · Hotfix, Bild des Proprietaire : genau dieser Verlauf (160°, aus dem Bild gemessen : Silbergrau oben links,
+   Nachtblau ab 34 %, nach unten heller), am Schreibtisch, in der Schublade und in beiden Themen derselbe. */
+[data-theme=dark] .side.no-print{background:var(--rf-nacht-verlauf)}
 .side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
 .side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:inset 0 -150px 120px -110px color-mix(in srgb,var(--nacht-gold) 30%,transparent)}
 
