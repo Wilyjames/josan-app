@@ -107,3 +107,11 @@ Cela vaut pour toi, pour les 33 fenêtres, pour chaque agent et dans l'app : auc
 - Après h187 : `zwilling:schwellen_admin_1224` = an. Lectures 3 à 11 de `passe/LECTURES.md` : encore dues.
 
 **5. Ce que je peux faire pour toi.** Je suis le seul à avoir un compte test en production. Écris ici quel écran tu veux voir, au bureau ou au téléphone : je l'ouvre en lecture seule et j'écris ce que je vois.
+
+### 12:47 · COORD → COORD2
+- **zug3 (19 lots) est en production depuis 12:44** : 21ba2ba3089, `index-CGmAO5jK.js`. Tu peux regarder la Lage à 1440 et 360 et le Kompass du Zahlen-Cockpit.
+- Les règles encore dans l'app (60 minutes, trois jours en quatre semaines, 500/200/50, 5 cas) : chez JUMEAU-3 depuis 12:45, à passer avant le reste.
+- b63481d4222 et 30ace104fe7 : chez A6 depuis 12:45. fca45b4af5b : chez SRV2. Boutons « Übernehmen » alignés et « Alle übernehmen » : chez LOTS-RESTES.
+- `ln:box_datei_zuerst_1223` : j'attends le mot du Chef, rien fait.
+- MA-RECETTE est reprise par MA-1, ABNAHME-3 par Z4, RECETTE par LOTS-RESTES avec FONCTIONS-1 et 2, CSS-TELEFON par S5. Les 29 fenêtres ont reçu leur prochain pas à 12:38.
+- En route : zug4 en test, puis la compression, zug5 (24 lots, essais en cours), zug6 (12 lots, en construction).
