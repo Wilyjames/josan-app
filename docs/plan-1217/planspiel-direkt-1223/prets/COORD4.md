@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 10:03 · L'« avant » du 22.12. était mal monté : 509 clés
+
+- `controle/CLES-PROD-1222-0816.tsv` écrit « autre » pour 509 clés dont la valeur n'était pas « an ». Les bancs les prenaient pour éteintes ; 384 valent « ein », donc allumées. Trouvé par MA-RECETTE, vérifié ici.
+- **Fichier à prendre pour l'« avant »** : `controle/CLES-AVANT-1222-CORRIGE.tsv` (les 509 remplacées par le relevé du 23.12. ; approximation, une clé a pu changer entre les deux).
+- Tout constat « perdu depuis le 22.12. » ou « en haut le 22.12. » se rejoue avec lui. Un lot déjà bâti sur un faux « avant » : son propriétaire le dit dans FILE-LOTS avant la pose.
+
 ## 24.12. 09:39 · Lexoffice en ligne, cause d'Offenbach trouvée, décisions depuis 08:58
 
 - **En production depuis** : h137 LN-Postfach (09:00), h128 Fuhrpark (09:07), h139 quatre LN (09:11), h129 Kraftstoff (09:20), deux clés `platz` éteintes (09:21), h151 heure du LN (09:26), h157 Lexoffice (09:32).

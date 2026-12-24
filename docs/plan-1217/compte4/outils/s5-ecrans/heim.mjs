@@ -1,0 +1,4 @@
+import { bankStarten } from "/tmp/claude-0/s/376444473252/scratchpad/ganz/scripts/planspiel-abnahme-1222/bank.mjs"; const E=process.env,b=await bankStarten({karte:E.KARTE,dist:E.DIST});
+for(const d of E.R.split(",")){try{const s=await b.sitzung({drole:d,breite:1440,hoehe:900,planspiel:false}),p=s.page;const o=[];const wo=async()=>new URL(p.url()).pathname+" «"+(await p.evaluate(()=>(document.querySelector('.mainbar h1,.topbar h1,header h1,.nav-item.on,.navi.on,[aria-current=page]')||{}).innerText||"")).slice(0,30)+"»";
+ await s.geh("/");await p.waitForTimeout(4000);o.push("/ → "+await wo());for(const v of ["/lohnmonat","/stamm","/gibtsnicht"]){await s.geh(v);await p.waitForTimeout(3500);o.push(v+" → "+await wo());}console.log(d,o.join("  |  "));await p.context().close();}catch(e){console.log(d,"FEHLER",String(e).slice(0,150));}}
+await b.zu();process.exit(0);

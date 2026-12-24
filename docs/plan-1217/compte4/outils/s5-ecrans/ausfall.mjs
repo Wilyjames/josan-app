@@ -1,0 +1,9 @@
+import { bankStarten } from "/tmp/claude-0/s/376444473252/scratchpad/ganz/scripts/planspiel-abnahme-1222/bank.mjs";
+const E=process.env,b=await bankStarten({karte:E.KARTE,dist:E.DIST});const s=await b.sitzung({drole:E.DROLE||"chefin",breite:1440,hoehe:900,planspiel:false}),p=s.page;
+let aus=true;const n={};
+await p.context().route("https://bank.supabase.co/**",async(r)=>{const q=r.request(),t=q.url()+" "+(q.postData()||"");if(aus&&new RegExp(E.WAS||"conf2|bestaetigung","i").test(t)){const k=q.url().split("/rest/v1/")[1]?.slice(0,60)||q.url();n[k]=(n[k]||0)+1;if(E.ART==="abort")return r.abort();if(E.ART==="haengt"){return;}return r.fulfill({status:500,contentType:"application/json",body:'{"message":"aus"}'});}return r.fallback();});
+if(E.KALT)await p.evaluate(async()=>{for(const d of await indexedDB.databases())indexedDB.deleteDatabase(d.name);for(const k of Object.keys(localStorage))if(!/^sb-|auth/.test(k))localStorage.removeItem(k);sessionStorage.clear();});await p.goto(b.APP+"/lage",{waitUntil:"commit"}).catch(()=>{});await s.geh("/lage").catch((e)=>console.log("geh",String(e).slice(0,100)));
+for(const t of [5,15,30,60]){await p.waitForTimeout((t-(globalThis.T||0))*1000);globalThis.T=t;console.log("--- "+t+" s",(await p.evaluate(()=>(document.querySelector('.content')||document.body).innerText)).replace(/\n+/g," | ").slice(230,470));console.log("skel:",await p.evaluate(()=>[...document.querySelectorAll('.content [class*=skel],.content [class*=lade],.content [aria-busy=true],.content [data-skelett]')].map(e=>e.className+"/"+(e.closest('[data-anker]')?.dataset.anker||"")).slice(0,12).join(" , ")));}
+await p.screenshot({path:E.BILD||"/tmp/claude-0/s/376444473252/scratchpad/ausfall.png"});console.log(JSON.stringify(n));
+if(E.WIEDER){aus=false;await p.waitForTimeout(50000);console.log("WIEDER",(await p.evaluate(()=>document.querySelector('.content').innerText)).replace(/\n+/g," | ").slice(0,300));}
+await b.zu();process.exit(0);

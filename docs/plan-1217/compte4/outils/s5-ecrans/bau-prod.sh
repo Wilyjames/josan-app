@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/376444473252/scratchpad/prod; VITE_PERF_MA_LEICHT_1223=an VITE_PERF_CSS_DATEI_1223=an VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=x VITE_SUPABASE_URL_PRODUKTION=https://bank.supabase.co VITE_SUPABASE_KEY_PRODUKTION=x npx vite build --outDir $1 2>&1 | grep -iE "error|built"

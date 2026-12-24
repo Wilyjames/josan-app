@@ -1153,3 +1153,11 @@ Version h124, clés du jour, données inventées, 1440.
 | planspiel:vorlesen_1223 | pas jugée | la ville s'ouvre avec « gelesen », mais je n'ai pas comparé avec la clé éteinte |
 
 Onglets du Planungsassistent : posés en production à 09:38 par COORD2 (h152, ea76396e8d4). Pas revus par moi sur h152.
+
+## 24.12. — Rejeu du lot des documents de A5, c4/h98-dokumente-1224 @ ee42844390c (sur h152) : BON
+Mes sept gestes dans les deux modes, plus son banc : 51 essais sur 51. Données inventées, au banc, pas dans l'app montée.
+- A (réponse perdue, même document changé encore) : la deuxième saisie arrive seule, un envoi. Corrigé.
+- F, nouveau (réponse perdue, un autre change ensuite, puis moi) : la version de l'autre reste, la mienne est retenue et visible.
+- B (refusée par le serveur, puis autre décision) : elle reste en file ; au renvoi suivant elle va à la corbeille. Pas perdue.
+- C, D, E : bons, comme avant.
+À savoir : au renvoi, la décision refusée part à la corbeille SANS nouvelle demande au serveur (0 appel), même si le serveur l'accepterait maintenant. C'est pareil sur h152 : ce lot n'y change rien, mais la description « le serveur est redemandé » n'est pas exacte dans ce cas.

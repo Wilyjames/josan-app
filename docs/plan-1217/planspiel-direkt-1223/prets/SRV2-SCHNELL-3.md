@@ -485,3 +485,8 @@ Essais : 7 neufs. Voisins : 47 fichiers, 694 verts ; 7 rouges, dont 5 de ce lot,
 Protocole pour la base de test : `SRV2-SCHNELL-DATEIEN-TEST.md`.
 Réuni avec h139 et le J5 de MA-2 (530484b6e74), sans conflit : J5 agit quand la base est en panne, ce lot quand le stockage se tait. La règle commune : la base décide. `dateien-stumm-und-panne.test.js` essaie les deux ensemble, rouge avec l'ancien code.
 Base de test (COORD2, 09:13) : aucun écart de droit entre base et stockage. Pas essayés, faute de fichier : Tankbeleg, paie, Chat, Material.
+
+## 32. Trois rouges vus par A5 : les essais étaient trop vieux
+- **`rls-app-state`, `s1-rls-fermer` :** leur base est construite sans 20261223621000, et 20261223659100 s'arrête alors. Réparé dans `c4/lot-bancs-rouges-1224`. Aucune table lue trop largement trouvée.
+- **Ce que 659100 ouvre, regardé à part** (base inventée, 149 clés, 16 profils) : quatre clés de plus pour le Planspiel (`state:fuhrpark`, `state:material`, `state:unterkunft_probleme`, `state:fuelwk`), en lecture seule. Rien pour le Mitarbeiter, ni paie ni santé. Le serveur reconnaît le Planspiel à un en-tête de requête, que l'appelant pourrait poser lui-même ; il lui faut quand même le droit « planspiel.lesen ».
+- **`material-rueckgabe-einreichen` :** l'essai attendait la forme d'avant le 23.12. ; mis à jour, et l'attente du réseau y est essayée.
