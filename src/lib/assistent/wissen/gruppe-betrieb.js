@@ -477,7 +477,7 @@ const zeitbefund = {
     const ist = faelle.filter((f) => f.art === "ist").length;
     const ent = faelle.filter((f) => f.art === "ist_entscheidung").length;
     if (p.ueberblick) return antwort(`Ist-Zeiten: ${zahlWort(faelle.length, "Punkt", "Punkte")} offen im ${MONATE[+heute.slice(5, 7) - 1]}`, zeilen, { ziel });
-    if (!faelle.length) return antwort(`Ist-Zeiten im ${MONATE[+heute.slice(5, 7) - 1]}: nichts offen, soweit erfasst.`, [], { ziel });
+    if (!faelle.length) return antwort(`Ob im ${MONATE[+heute.slice(5, 7) - 1]} noch Ist-Zeiten offen sind, sehe ich hier nicht. Frag bitte: Welche Ist-Zeiten fehlen noch?`, [], { ziel });   // diese Quelle trägt nur Herkunft und Korrekturen : leer heißt nicht « alles da » (A5, 24.12)
     return antwort(`Ist-Zeiten im ${MONATE[+heute.slice(5, 7) - 1]}: ${ist} ohne Ist-Zeit auf dem Stundenzettel, ${ent} nicht entschieden, ${faelle.length - ist - ent} weitere offen.`, zeilen, { ziel });
   },
 };

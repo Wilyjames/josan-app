@@ -17,6 +17,7 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`was (?:muss|soll|kann) ich(?: heute| jetzt| noch| alles)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)* (?:machen|tun|erledigen)`, Z("lohn-f2"), LOHN),
     B(`was (?:ist|steht|bleibt|fehlt)(?: heute| jetzt| mir| noch)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)*(?: zu tun| zu machen| an| offen)?${M}`, Z("lohn-f2", "$1"), LOHN),
     // Stunden und Schichten
+    B(`(?:welche|wie viele|gibt es|sind|haben wir)${M}(?: noch| offene| alle| die)* (?:ist-?zeiten|stundenzettel)(?: sind| gibt es| habe ich| haben wir| muss ich| müssen wir| soll ich)?${M}${NOCH}(?: alle)? ?(?:offen|da|vollständig|prüfen|zu prüfen|entscheiden|zu entscheiden|freigeben|bestätigen|ungeprüft|nicht geprüft|nicht bestätigt)?${M}`, "Welche Ist-Zeiten fehlen noch$1$2$3"),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben|hatte|hatten|kommt auf)${M} zu wenig(?:e)? stunden(?: gearbeitet| gemacht)?${M}`, Z("lohn-f6", "unter plan $1$2"), LOHN),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben|hatte|hatten|macht|machte|bekommt)${M}(?: die meisten| viele)? (?:überstunden|plusstunden)(?: gemacht| bekommen| bezahlt)*${M}`, Z("lohn-f14", "ueberstunden $1$2"), LOHN),
     B(`(?:welche|wie viele|gibt es|bei wem sind) (?:schichten|einsätze) ?(?:zählen|laufen|stehen|sind|haben|die)?${M}(?: zählen)? (?:mit|auf|für|bei|zu|nur)? ?(?:null|0|0,00) ?(?:euro|€)?(?: zählen| stehen)?${M}`, Z("lohn-f17", "$1$2"), LOHN),
