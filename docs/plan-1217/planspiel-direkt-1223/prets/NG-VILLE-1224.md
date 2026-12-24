@@ -60,4 +60,27 @@ Preuve : banc, monde inventé, Geschäftsführung, 1440. Chaque ligne dit où vi
 
 **Champs lus et vides (dits « nicht eingetragen » / « noch kein … »)** : le prix de la fonction Helfer (200), absent du LV du monde inventé ; l'autopilote qui n'a encore fait aucun passage ; la précision des prévisions (aucune prévision n'est encore échue).
 **Seulement la phrase changée, à reprendre** : « Ort und Stunden sind nicht gelesen » (liste des Vorgänge, question 3) ; « Ob diese Stunden darin stehen » (heures d'une facture) ; pas encore touché : « Ob die Person es geöffnet hat, ist nicht gelesen » (téléphone d'une personne).
-Les trois nombres et la mesure complète « après » : plus bas, dès que la mesure a fini.
+(Ces trois phrases sont reprises depuis : voir « Mesure APRÈS ».)
+
+## Mesure APRÈS et les trois nombres (JUMEAU-1, 24.12., 19:10)
+Têtes mesurées : app `c4/jumeau1-1224` @ a973e0bd525 · page `c4/jumeau1-ruhe-1224` @ d1a9591e47a. Banc, monde inventé, Geschäftsführung, 1440, clés `zwilling:wege_messen_1224` et `ma:plan_geoeffnet_1224` allumées. Même parcours que la mesure AVANT (4 modes, 9 moteurs et leurs vues, 99 maisons et leurs pièces).
+
+| | AVANT | APRÈS |
+|---|---|---|
+| phrases différentes | 34 | 4 |
+| vues qui en portent une | 409 | 252 (une seule phrase passagère, voir plus bas) |
+| les 9 moteurs et leurs vues | 21 phrases | 0, sauf l'autopilote arrêté (voir plus bas) |
+
+**Les trois nombres, sur les 34 phrases d'avant :**
+- **données lues : 27.** Fahrzeit / Entfernung / Fahrten ohne Entfernung (8), Erlös et prix (3), Zahlungseingang (2), heures dans la facture (1), Fahrten du Fuhrpark (1), Bilanz / LV-Tracker (2), Einweisungen (1), Qualifikationen (1), Ort und Stunden (1), plan ouvert par la personne (1 : la donnée a été créée), Konten et Tagesberichte (4 : le banc ne servait pas la fonction, l'app la lit), et les 2 phrases qui n'étaient que la conséquence des autres (« n Angaben nicht gelesen », « nicht gelesen » seul).
+- **champs lus et vides : 4.** L'autopilote sans aucun passage (3 : « noch kein Durchgang », « nicht eingetragen ») et la précision des prévisions (aucune prévision échue : « nicht gemessen », avec la date du premier comparatif).
+- **seulement la phrase changée : 0.**
+- Hors compte, 3 phrases qui ne parlent pas d'une lecture tombée : une personne n'a pas lu un Anschlag ou un message (« Zeigt, wer einen Anschlag nicht gelesen hat … », « Noch nicht gelesen · Thema Allgemein ») et le texte d'un signal.
+
+**Ce qui reste dans la mesure APRÈS, dit tel quel :**
+1. « nicht gelesen: Weitere Angaben » (248 vues de maisons) : bandeau PASSAGER. Au repos, la ville relit chaque minute et rien ne tombe (4 relectures de suite vérifiées, `fehlt = {}`) ; sur une fenêtre neuve la même maison ne le montre pas. Il apparaît après environ 3 minutes de parcours continu des pièces sur le banc (une seule machine pour la base, l'app et le navigateur) et s'efface seul à la relecture suivante. La source n'a pas de nom à elle (`host/sagen.js` dit « Weitere Angaben » quand la clé tombée n'a pas de mot) : je n'ai pas pu la nommer. À revoir sur le vrai serveur de test, que je n'ai pas.
+2. « Unterbrochen: Nicht gelesen: Fälle, Stand der Seite, Rechenkern und 2 weitere. Der Autopilot führt nichts mehr aus … » (moteur 8) : l'autopilote du banc s'est arrêté lui-même à 17:49, quand mes essais chargeaient la machine, et reste arrêté jusqu'à ce qu'une personne autorisée le relance. C'est sa sécurité, pas une donnée manquante.
+3. « Zeigt, wer einen Anschlag nicht gelesen hat … » : autre sens (voir plus haut).
+4. Vue « Jetzt », panneau d'exercice : « Nicht gelesen: Meldungen zu prüfen. » (1 fois, mesure précédente) : pas repris.
+
+**Faits au geste, images** (`prets/bilder-J1-NG/`) : `ma-plan-390-hell.png` (la personne, 390 : « Das Büro sieht, wann du deinen Plan geöffnet hast. » ; ouvrir le plan écrit la ligne : première heure gardée, dernière heure = maintenant) · `handy-geoeffnet.png` (la ville : « Plan geöffnet: diese Woche zuerst am 21.12. um 06:10 Uhr, zuletzt am 24.12. um 07:12 Uhr. ») · `storno-zeitraum.png` (« Rechnung UE-2 rechnet die Leistung 21.12.2026 bis 27.12.2026 ab: Die ausgefallenen Schichten liegen in diesem Zeitraum. Die Rechnung korrigieren. »). Pas d'image en sombre : le banc n'a pas basculé le thème. Pas vu à l'écran : « zuletzt gesendet … » (aucune Schicht changée après envoi dans le monde du banc ; essai d'app vert).
