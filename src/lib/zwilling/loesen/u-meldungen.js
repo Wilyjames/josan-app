@@ -43,7 +43,7 @@ const liste = (dinge) => [...jeProfil(dinge)].map(([p, l]) => `${PROFIL_NAME[p]}
 const basis = (ursache, wort, porte, rest) => ({ id: `${ursache}-${wort}`, ursache, haupt: false, einzeln: true, recht: null, porte, args: (dinge) => ({ ursache, zeilen: zeilen(dinge) }), ...rest });
 
 const bestaetigen = (ursache, haupt, eins = "Bestätigen", viele = "Alle # bestätigen") => basis(ursache, "bestaetigen", "meldungBestaetigen", { kurz: "Bestätigen", haupt, passt: mitGlocke, knopf: (n) => (n === 1 ? eins : viele.replace("#", n)),
-  wirkung: (n) => `${n === 1 ? "Die Meldung ist" : `${n} Meldungen sind`} danach bestätigt und verlassen deine Liste. An der Sache selbst ändert sich nichts.` });
+  wirkung: (n) => `${n === 1 ? "Die Meldung ist" : `${n} Meldungen sind`} danach bestätigt und ${n === 1 ? "verlässt" : "verlassen"} deine Liste. An der Sache selbst ändert sich nichts.` });
 const erinnern = (ursache) => basis(ursache, "erinnern", "meldungErinnern", { kurz: "Erinnern", passt: beiAnderen, knopf: (n, dinge) => `${wohin(dinge)} jetzt erinnern`, wirkung: (n, dinge) => `${liste(dinge)}. Jede Abteilung bekommt eine Nachricht, die alles nennt.` });
 /** Mieux que la tâche du registre quand la ligne dit elle-même à qui elle est ; le QM ne donne pas d'Aufgabe (GF-03) : il garde l'Hinweis du registre. */
 const aufgabe = (ursache, haupt = false) => basis(ursache, "aufgabe-dran", "meldungAufgabe", { kurz: "Aufgabe geben", haupt, aufgabe: true, passt: (d, wer) => beiAnderen(d, wer) && !(wer && wer.drole === "qm"), knopf: (n, dinge) => `Aufgabe an ${wohin(dinge)}`, wirkung: (n, dinge) => `${liste(dinge)}. Frist: morgen.` });
