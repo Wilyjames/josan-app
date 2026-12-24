@@ -167,9 +167,9 @@ describe("Lexoffice-Schlüssel · le bloc tient et ne garde rien (Chromium)", ()
       expect(m.frage.gruppe, wo + " : la question et ses deux boutons forment leur groupe").toBe(true);
       // au pouce, .btn-danger prend la largeur (convention de l'app, styles.js) ; dès 768 les deux boutons sur une ligne
       if (k.breite >= 768) expect(m.frage.zeile, wo + " : Entfernen et Abbrechen sur la même ligne").toBe(true);
-      expect(m.z.leer.status).toBe("Kein Schlüssel – Testbetrieb (trocken)");
+      expect(m.z.leer.status).toBe("Hier ist kein Schlüssel eingetragen. Ein Schlüssel, der auf dem Server liegt, gilt weiter: Er wird zuerst benutzt.");
       expect(m.z.gesetzt.status).toBe("Schlüssel gesetzt (…0000), geändert am 02.12.2026, 14:05");
-      expect(m.z.entfernt.status).toBe("Kein Schlüssel – Testbetrieb (trocken)");
+      expect(m.z.entfernt.status).toBe("Hier ist kein Schlüssel eingetragen. Ein Schlüssel, der auf dem Server liegt, gilt weiter: Er wird zuerst benutzt.");
       expect(m.rufe).toEqual([["status"], ["setzen", WERT], ["loeschen"]]);
       for (const t of [...m.toasts, ...m.konsole]) expect(t).not.toContain(WERT);
     }, 60000);
