@@ -116,6 +116,12 @@ export const FRAGEN_NEU = Object.freeze([
   E("pro-f11", "projekte", "Wie laufen unsere Projekte?", "projekte"),
   E("pro-f12", "projekte", "Wer ist auf einem Projekt eingeplant?", "projekte"),
   E("pro-f13", "projekte", "Welche Betra steht im Plan?", "plan"),
+  // Rechnungen, LV, Aufträge und Nachträge, wie das Büro fragt (P1, 24.12.).
+  E("wi-f14", "wirtschaft", "Welche Rechnung ist am längsten offen?", "finanzen"),
+  E("wi-f15", "wirtschaft", "Was hat eine Baustelle im Monat gekostet?", "statkosten"),
+  E("pro-f14", "projekte", "Welches LV wird knapp?", "projekte"),
+  E("pro-f15", "projekte", "Welche Aufträge haben wir von einem Kunden?", "projekte"),
+  E("pro-f16", "projekte", "Welche Nachträge hat der Kunde genehmigt?", "projekte"),
   E("qm-f14", "qualitaet", "Welche Abweichungen sind neu?", "abweichungen"),
   E("qm-f12", "qualitaet", "Wer ist für welche Maßnahme verantwortlich?", "abweichungen"),
   E("qm-f13", "qualitaet", "Was hat ein Audit ergeben?", "abweichungen"),
