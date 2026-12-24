@@ -29,7 +29,7 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false } = {}) {
   const l0 = dingeRein(dinge); if (!l0.length) return [];
   const l = alleLoesungen().filter((l) => l.ursache === ursache && darf(l, wer) && (zeile ? l.einzeln || l.nurEinzeln : !l.nurEinzeln || l0.length === 1)).map((l) => ({ loesung: l, dinge: passend(l, l0, wer) })).filter((x) => x.dinge.length);
   const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
-  const h = alle.findIndex((x) => x.loesung.haupt), i = h >= 0 ? h : 0; return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => b.haupt - a.haupt);
+  const h = alle.findIndex((x) => x.loesung.haupt), i = h >= 0 ? h : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe)); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => b.haupt - a.haupt);
 }
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
 export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer)).find((x) => x.loesung.id === id) || null;
