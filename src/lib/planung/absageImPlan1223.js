@@ -21,8 +21,8 @@ const NIE = Object.assign(() => null, { gibt: false, zelle: () => null, statusMa
 const tagTexte = (dd) => { const t = dateLabel(dd), m = /^(\d{2}\.\d{2}\.)(\d{4}|\d{2})$/.exec(t); return m ? [m[1] + m[2].slice(-2), `${m[1]}${dd.getFullYear()}`] : t ? [t] : []; };
 
 /** `(person, bi, d, pi)` → le message d'Absage encore valable pour cette case, ou null. `maIdVon(name)` : pour une case sans identifiant. */
-export function absagePruefer({ msgs = null, week = null, statusMap = null, maIdVon = null } = {}) {
-  if (!absageImPlanAn() || !Array.isArray(msgs) || !week) return NIE;
+export function absagePruefer({ msgs = null, week = null, statusMap = null, maIdVon = null, immer = false } = {}) {   // `immer` : le bouton du Zwilling (24.12), qui montre déjà cette Absage, clé ou pas
+  if ((!immer && !absageImPlanAn()) || !Array.isArray(msgs) || !week) return NIE;
   const l = msgs.filter((m) => m && m.from === "ma" && (String(m.text || "").startsWith("✋ ABSAGE · ") || String(m.text || "").startsWith(DOCH_KOPF)));
   if (!l.length) return NIE;
   const pruefe = (person, bi, d, pi) => {

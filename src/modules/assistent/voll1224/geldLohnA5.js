@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (A5, 24.12.2026) — les ordres du Lohn : libérer un Lohn (ou tous), reprendre une Freigabe, rouvrir un mois, accorder un Vorschuss, retenir un Vorschuss,
 // dire à une personne que sa Lohnabrechnung est là, faire le fichier DATEV. Chaque porte est celle de l'écran : elle juge le droit, le mois clos et les verrous ; rien ne part sans le « Ja ».
-import { txt, klein, nein, stand, nachrichten, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
@@ -17,6 +17,7 @@ const antragRepo = async () => (await import("../../antraege/repository.js")).so
 const grundIm = (satz) => txt((/(?::\s+|\bwegen\s+|\bweil\s+|\bgrund:?\s+)(.+?)[.!]*$/iu.exec(satz) || [])[1]);
 /** La phrase sans son motif : un nom ou un mois dans le motif ne compte pas. */
 const ohneGrund = (satz) => txt(satz.replace(/(?::\s+|,?\s*\bwegen\s+|,?\s*\bweil\s+|,?\s*\bgrund:?\s+).+$/iu, ""));
+const NUR_EINE = "Bitte nur eine Person nennen.";
 /** Le mois est lu en entier : le même « non » que l'écran avant une Freigabe ou un fichier. */
 function ungelesen(D) {
   if (!D || D.darf === false) return "Das gehört nicht zu deinem Bereich.";
@@ -33,10 +34,12 @@ const stempelVon = (l) => JSON.stringify(l.map((x) => [x.id, cent(x.A.brutto), c
 /** « Lohn-Freigabe gesperrt (Schicht ohne Stundensatz): Max Muster — 21× ohne Satz » → « Schicht ohne Stundensatz (21×) » : der Name steht schon davor. */
 const grundKurz = ({ name, grund }) => { const m = /^Lohn-Freigabe gesperrt \((.+?)\):\s*(.*)$/u.exec(txt(grund)); if (!m) return txt(grund); const rest = txt(m[2].replace(txt(name), "")).replace(/^[\s—–:,-]+/u, "").replace(/\s+ohne Satz$/u, ""); return rest ? `${m[1]} (${rest})` : m[1]; };
 async function freiLesen(o) {
-  const p = eine(o.satz, o); if (p.halt) return p; const alle = /\b(?:alle\w*|löhne\w*|abrechnungen)\b/iu.test(o.satz);
-  if (!p.person && !alle) return { halt: "Für wen? Zum Beispiel: Gib den Lohn von Max Muster frei. Oder: Gib alle Löhne im November frei" };
+  let p = eine(o.satz, o), viele = null; if (p.halt === NUR_EINE) { viele = personenImSatz(o.satz, maVon(o.welt)).personen; p = { person: null }; }   // « Gib den Lohn von Max Muster und Erika Beispiel frei » : mehrere Personen, eine Karte
+  if (p.halt) return p; const alle = !viele && /\b(?:alle\w*|löhne\w*|abrechnungen)\b/iu.test(o.satz);
+  if (!p.person && !alle && !viele) return { halt: "Für wen? Zum Beispiel: Gib den Lohn von Max Muster frei. Oder: Gib alle Löhne im November frei" };
   const D = await lesen(o, monatDesSatzes(o.satz, o.jetzt)); const halt = ungelesen(D); const zeilen = D && D.monat ? [["Monat", monatText(D.monat)]] : []; if (halt) return { halt, zeilen };
-  const da = await zeilenVon(D); const l = p.person ? da.filter((x) => x.id === p.person.maId || (!x.id && klein(x.name) === klein(p.person.name))) : da;
+  const da = await zeilenVon(D); const passt = (x, q) => x.id === q.maId || (!x.id && klein(x.name) === klein(q.name)), l = viele ? da.filter((x) => viele.some((q) => passt(x, q))) : p.person ? da.filter((x) => passt(x, p.person)) : da;
+  if (viele) { const ohne = viele.filter((q) => !l.some((x) => passt(x, q))); if (ohne.length) return { zeilen, halt: `${kurz(ohne.map((q) => q.name))}: in diesem Monat keine Abrechnung bei den Baustellen.` }; }
   if (!l.length) return { zeilen, halt: p.person ? `${p.person.name} hat in diesem Monat keine Abrechnung bei den Baustellen.` : "In diesem Monat gibt es keine Abrechnung." };
   const r = await pruefen(D, l); if (r.monatZu) return { zeilen, halt: r.monatZu }; const frei = l.filter((x) => r.frei.some((f) => f.mitarbeiterId === x.id)); const draussen = r.draussen.map((x) => `${x.name}: ${grundKurz(x)}`);
   if (!frei.length) return { zeilen, halt: draussen.length ? `Nicht freigegeben. ${kurz(draussen, 3)}` : p.person ? `Der Lohn von ${p.person.name} ist schon freigegeben.` : "Alle Löhne sind schon freigegeben." };
