@@ -12,7 +12,7 @@
 //  nom de porteur n'est affiché. JosanWahl, jamais <select>. Texte brut, jamais HTML.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { ohneAlteAblaeufe } from "../../../lib/altWeg1217.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
@@ -72,7 +72,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur (son texte) : sortir de « werden geladen »
   const [netzZahlen, setNetzZahlen] = useState(null);   // HF4 : les chiffres du Netz-Cockpit pour la Lage premium (onLage seulement)
   const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
-  const [listeDa, setListeDa] = useState(() => !!start || !keinFalschesGruenAn());   // 24.12.2026 : la première réponse est-elle arrivée ? Avant elle, rien n’est affirmé
+  const [listeDa, setListeDa] = useState(() => !!(start && Array.isArray(start.laufend)) || !keinFalschesGruenAn());   // 24.12.2026 : la première réponse est-elle arrivée ? Avant elle, rien n’est affirmé
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
@@ -112,6 +112,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   useEffect(() => { if (typeof onLage === "function") onLage({ modelle, laufend: listeFehler || !listeDa ? null : laufend, netz: netzZahlen, demo: lesefehlerDemo, fehler: lesefehler && !lesefehlerDemo ? String(lesefehler) : null }); }, [onLage, modelle, laufend, listeDa, listeFehler, lesefehler, lesefehlerDemo, netzZahlen]);   // HF4 (13.12) : la Lage premium (absent : rien)
 
   const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
+  const wahl = useMemo(() => ohneAlteAblaeufe(modelle, (m) => m && m.id), [modelle]);   // JUMEAU-2 24.12 : les anciens Abläufe supprimés ne se proposent plus ; `modelle` reste entier (freieKennung)
   const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
 
   const nach = async (fn, ok) => {
@@ -189,9 +190,9 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
             <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden" onClick={erneut}>{tt("Erneut laden")}</button>
           </div>
         ) : null}
-        {modelle && !modelle.length ? <p className="tb-hinweis">{tt("Noch kein Ablauf.")}</p> : null}
+        {wahl && !wahl.length ? <p className="tb-hinweis">{tt("Noch kein Ablauf.")}</p> : null}
         <ul className="tb-ablauf-schritte">
-          {(modelle || []).map((m) => (
+          {(wahl || []).map((m) => (
             <li key={m.id} className={m.archiviert ? "tb-ablauf-schritt tb-ablauf-schritt--storniert" : "tb-ablauf-schritt"} data-ablauf={m.id}>
               <strong className="tb-ablauf-titel">{m.name}{m.archiviert ? ` · ${tt("archiviert")}` : ""}</strong>
               <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}${profilAn && s.profil ? ` (${DROLE_LABEL[s.profil] || s.profil})` : ""}${teileAn && Array.isArray(s.teile) && s.teile.length ? ` (${s.teile.map((t) => DROLE_LABEL[t.profil] || t.profil).join(" + ")})` : ""}`).join(" → ")}</span>

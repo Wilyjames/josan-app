@@ -13137,7 +13137,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "gleicher_zustand",
-      "quelle": "src/lib/dokument/objekt.js:961"
+      "quelle": "src/lib/dokument/objekt.js:972"
      },
      "gelesen": "une seule étape gesendet dans le verlauf de la fiche et une seule ligne ausgangsdokument_gesendet"
     },
@@ -14851,7 +14851,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Datei gehört zu keinem Leistungsnachweis.",
-      "quelle": "src/modules/ln/lnDrehen.js:81"
+      "quelle": "src/modules/ln/lnDrehen.js:36"
      },
      "gelesen": "une seule Fassung neuve, une seule entrée dans rec.fassungen, une seule ligne ln_gedreht : la file est sérialisée (l.115) ; le second appel, porté par la MÊME id d'avant, relit state:ln, où le rec pointe déjà sur la pièce neuve, et la porte refuse l'ancienne id (lnDrehZiel, l.58)"
     },
@@ -37103,7 +37103,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:723"
+    "quelle": "src/modules/unterkunft/repository.js:734"
    },
    "lesen": [
     {
@@ -37125,7 +37125,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:723"
+     "quelle": "src/modules/unterkunft/repository.js:734"
     }
    ],
    "deckt": [
@@ -37270,7 +37270,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:726"
+      "clefQuelle": "src/modules/unterkunft/repository.js:737"
      },
      {
       "was": "état final",
@@ -37307,7 +37307,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:726"
+      "clefQuelle": "src/modules/unterkunft/repository.js:737"
      },
      "endzustand": "la Zahlung est supprimée une seule fois ; la seconde, rejouée sur l'état frais, ne la trouve plus et rend false"
     }

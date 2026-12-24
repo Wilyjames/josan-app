@@ -10,10 +10,12 @@
 //  et ne se chargent qu'au premier oui (`zielPlanTuerenFaul`) : aucun écran V2 n'importe la paie par ce chemin.
 //  Ce que ce geste ne fait pas, et dit : « Plan senden » (les personnes ne sont prévenues que là), véhicule, trajet. Le lit : betten.js (`mitBetten`).
 // ============================================================
-import { materialGebrauchtAus } from "./gebraucht.js"; import { montagVon } from "./montag.js";
+import { materialGebrauchtAus } from "./gebraucht.js";
 import { adresseVon } from "./anfahrt.js";
 import { normFunktion } from "../../lib/funktionen.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
+import { montagVon } from "./montag.js";
+export { montagVon };
 
 export const ZP_TUER = Object.freeze({ NEHMEN: "zielPlanUebernehmen", ZURUECK: "zielPlanUebernehmenZurueck" });
 export const ZP_WIDERRUF = Object.freeze({ [ZP_TUER.NEHMEN]: { porte: ZP_TUER.ZURUECK, text: "Die neue Baustelle mit ihrem Team wieder aus dem Plan nehmen" } });
@@ -34,8 +36,6 @@ export function wocheBild(woche) {
 export const kastenBild = (b) => JSON.stringify([liste(b && b.titles).map(txt), liste(b && b.days).map((d) => ["uhrzeit", "kunde", "anr", "ap", "tp", "status", "ln", "bemerkung"].map((f) => txt(d && d[f]))), txt(b && b.addr),
   liste(b && b.pers).map((p) => liste(p && p.perDay).map((z) => [txt(z && z.funktion), txt(z && z.gemeldet), txt(z && z.abgerechnet), txt(z && z.maId)].join("|"))),
   liste(b && b.mat).map((m) => [m && m.tag, txt(m && m.artikelId), txt(m && m.name), txt(m && m.menge), txt(m && m.status), txt(m && m.empfaenger)].join("|"))]);
-
-export { montagVon };
 
 /** Le mot que le plan emploie pour une fonction (« 100 SI ») : le plus fréquent parmi ceux que la maison normalise vers ce code. Sinon le code. */
 export function funktionWort(weeks, code) {

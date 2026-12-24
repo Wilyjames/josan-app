@@ -25,6 +25,9 @@ const positionen = (fuelreq, zuordnung) =>
   kostenAusKraftstoff(fuelreq, { tankbelegZuordnung: zuordnung })
     .filter((p) => p.quelle === "kraftstoff_postfach");
 
+/** Auftrag des Chefs, 24.12.2026 : ohne freigegebene Baustelle ist der Beleg trotzdem bezahlt — EINE vorläufige Position, die auf keiner Baustelle liegt. */
+const wartet = (p) => { expect(p).toHaveLength(1); expect(p[0]).toMatchObject({ betrag: 61.4, baustelle: null, vorlaeufig: true, quelleId: "b-pf" }); };
+
 describe("Inhaber 27.10 (2) — Postfach-Tankbelege zählen, sobald freigegeben", () => {
   it("von Hand zugeordnet : eine Kostenposition auf der Baustelle, Betrag und Tag des Belegs", () => {
     const p = positionen({ belege: [POSTFACH] }, { "b-pf": { ...ZIEL } });
@@ -33,14 +36,15 @@ describe("Inhaber 27.10 (2) — Postfach-Tankbelege zählen, sobald freigegeben"
       datum: "2026-10-12", quelleId: "b-pf", vorlaeufig: false });
   });
 
-  it("Vorschlag der Maschine : zählt erst nach Freigabe", () => {
+  it("Vorschlag der Maschine : auf der Baustelle erst nach Freigabe, bis dahin ohne Baustelle", () => {
     const vorschlag = { ...ZIEL, automatisch: true, status: "vorschlag" };
-    expect(positionen({ belege: [POSTFACH] }, { "b-pf": vorschlag })).toHaveLength(0);
-    expect(positionen({ belege: [POSTFACH] }, { "b-pf": { ...vorschlag, status: "freigegeben" } })).toHaveLength(1);
+    wartet(positionen({ belege: [POSTFACH] }, { "b-pf": vorschlag }));
+    const frei = positionen({ belege: [POSTFACH] }, { "b-pf": { ...vorschlag, status: "freigegeben" } });
+    expect(frei).toHaveLength(1); expect(frei[0]).toMatchObject({ baustelle: "Speyer Dom", vorlaeufig: false });
   });
 
-  it("ohne Zuordnung, ohne Betrag oder im Papierkorb : zählt nicht", () => {
-    expect(positionen({ belege: [POSTFACH] }, {})).toHaveLength(0);
+  it("ohne Zuordnung : wartet ohne Baustelle ; ohne Betrag oder im Papierkorb : zählt nicht", () => {
+    wartet(positionen({ belege: [POSTFACH] }, {}));
     expect(positionen({ belege: [{ ...POSTFACH, belegBetrag: null }] }, { "b-pf": { ...ZIEL } })).toHaveLength(0);
     expect(positionen({ belege: [{ ...POSTFACH, geloescht: true }] }, { "b-pf": { ...ZIEL } })).toHaveLength(0);
   });

@@ -158,17 +158,20 @@ export function mittelZeilen(je, quellen, schichten) {
  */
 export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPlaeneSchritte(stand, o)) r = x; return r; }
 
+/** L'heure de Berlin, si `heute` est bien aujourd'hui ; un autre jour (essai, reprise) n'a pas d'heure. */
+const uhrVon = (heute) => { const t = Object.fromEntries(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); return `${t.year}-${t.month}-${t.day}` === heute ? `${t.hour}:${t.minute}` : null; };
+
 /**
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, lehren = null } = {}) {
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, lehren = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
   const wo = z.montag && istIsoTag(z.montag) ? { montag: isoWoche(z.montag).montag, jahr: Number(plusTage(isoWoche(z.montag).montag, 3).slice(0, 4)) }
     : Number.isFinite(Number(z.kw)) && Number(z.kw) >= 1 && Number(z.kw) <= 53 ? (z.jahr ? { montag: montagDerKw(z.kw, z.jahr), jahr: Number(z.jahr) } : kwAb(Number(z.kw), heute))
-      : { montag: isoWoche(heute).montag, jahr: Number(plusTage(isoWoche(heute).montag, 3).slice(0, 4)) };
+      : ((m) => ({ montag: m, jahr: Number(plusTage(m, 3).slice(0, 4)) }))(!liste(z.tage).length && heute > plusTage(isoWoche(heute).montag, 4) ? plusTage(isoWoche(heute).montag, 7) : isoWoche(heute).montag);   // le week-end, sans jour dit : la semaine qui vient
   const kw = isoWoche(wo.montag).woche, bis = plusTage(wo.montag, 7);
   const wocheText = `KW ${kw} (${datumText(wo.montag)} bis ${datumText(plusTage(wo.montag, 6))})`;
   if (!geladen(stand.weeks).has(wo.montag)) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false, fehlt: [wo.montag], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText } });
@@ -196,14 +199,18 @@ export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suc
   for (const x of L.gelernt) annahmen.push({ feld: x.feld + (x.gilt ? "_gelernt" : "_gesagt"), text: x.text, gelernt: true });
   if (!lern("zeit") && (!uhr.test(txt(z.von)) || !uhr.test(txt(z.bis)))) annahmen.push({ feld: "zeit", text: `Annahme: ${sVon}–${sBis} Uhr, ${eigene.length ? "wie die häufigste Schicht dieser Baustelle" : "wie die häufigste Schicht im Plan"}.` });
   const wt = liste(z.tage).map((d) => Math.trunc(d)).filter((d) => d >= 0 && d <= 6);
-  const tageIdx = wt.length ? [...new Set(wt)].sort((a, b) => a - b) : lern("tage") ? L.tage : [0, 1, 2, 3, 4];
+  const tageAlle = wt.length ? [...new Set(wt)].sort((a, b) => a - b) : lern("tage") ? L.tage : [0, 1, 2, 3, 4];
   if (!wt.length && !lern("tage")) annahmen.push({ feld: "tage", text: "Annahme: Montag bis Freitag." });
+  //  on ne planifie pas ce qui est passé : un jour d'hier, ou la Schicht d'aujourd'hui qui a déjà commencé
+  const vorbei = (d) => { const t = plusTage(wo.montag, d); return t < heute || (t === heute && !!uhrJetzt && sVon <= uhrJetzt); }, weg = tageAlle.filter(vorbei), tageIdx = tageAlle.filter((d) => !vorbei(d));
+  if (weg.length && tageIdx.length) annahmen.push({ feld: "vorbei", text: `Schon vorbei, nicht mehr geplant: ${weg.map((d) => WOCHENTAG[d]).join(", ")}.` });
   const gegeben = liste(z.posten).map((p) => ({ funktion: txt(p && p.funktion), anzahl: Math.trunc(Number(p && p.anzahl) || 0) })).filter((p) => p.funktion && p.anzahl > 0);
   const team = gegeben.length ? gegeben : teamVerteilen(z.anzahl != null ? z.anzahl : lern("team") ? L.personen : muster ? muster.posten.reduce((s, p) => s + p.anzahl, 0) : 0, muster ? muster.posten : []);
   if (!gegeben.length && team.length) annahmen.push({ feld: "team", text: `Annahme: ${team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}, verteilt wie das häufigste Team ${eigene.length ? "dieser Baustelle" : "im Plan"}.` });
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => liste(e.posten).map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
     schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: L.gelernt };
+  if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
   if (!team.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Kein Posten gewählt: sag, wie viele Personen gebraucht werden." });
 
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)

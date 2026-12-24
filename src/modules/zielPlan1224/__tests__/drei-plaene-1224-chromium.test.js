@@ -53,6 +53,7 @@ window.__zeigen = (karte, rolle, ziel) => {
 };
 `;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto}";
+const KARTE = fs.readFileSync(path.resolve("src/modules/zielPlan1224/dreiPlaene1224.css"), "utf8");   // la feuille que le build charge avec la carte
 const ZIEL = process.env.SV_CAPTURES ? path.resolve(process.env.SV_CAPTURES) : null;
 const AN = { "zwilling:ziel_drei_plaene_1224": "an" };
 const BUT = { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" };
@@ -66,7 +67,7 @@ async function seite({ breite, dunkel, karte = AN, rolle = "chefin", ziel = BUT,
   await ctx.route(/^(https?|wss?):\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 200)));
-  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style><style>${KARTE}</style></head><body><div id="wurzel"></div></body></html>`);
   await page.addScriptTag({ content: skript });
   await page.evaluate(([k, r, z]) => window.__zeigen(k, r, z), [karte, rolle, ziel]);
   return { page, ctx, anfragen, fehler };
@@ -104,9 +105,10 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       expect(m.titel).toBe("Baustelle X · KW 49 · 3 Personen je Schicht");
       expect(m.satz).toBe("Drei Pläne für Baustelle X, KW 49: 3 Personen je Schicht, 5 Schichten.");
       expect(m.knoepfeKlein, "cibles d'au moins 36 px").toBe(0);
+      if (breite < 600) expect(await page.evaluate(() => Math.min(...[...document.querySelectorAll("[data-plan-wahl]")].map((b) => b.getBoundingClientRect().height))), "au doigt : 44 px").toBeGreaterThanOrEqual(44);
       expect(m.voll, "aucun bouton plein avant le choix").toBe(0);
       expect(m.kosten, "chefin : la ligne Kosten sur chaque plan").toBe(3);
-      expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]* km in der Woche · weiteste \d+ km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
+      expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]*\u00a0km in der Woche · weiteste \d+\u00a0km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
       const anders = await page.evaluate(() => [...document.querySelectorAll("[data-unterschied]")].filter((e) => e.getClientRects().length).map((e) => e.textContent));
       expect(anders.length, "chaque plan dit SA différence").toBe(3); expect(new Set(anders).size).toBe(3);
       expect(anders.slice(1).every((x) => /^Anders als Plan [AB]: /.test(x)), anders.join(" / ")).toBe(true); expect(anders.join(" ")).not.toMatch(/€/);
@@ -161,9 +163,9 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     }, 240000);
   }
 
-  for (const breite of [1440, 390]) it(`avant le oui, lits et trajets se préparent, puis se lisent · ${breite}`, async (t) => {
+  for (const [breite, dunkel] of [[1440, false], [1440, true], [390, false], [390, true]]) it(`avant le oui, lits et trajets se préparent, puis se lisent · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
     if (!c.browser) return t.skip(c.grund);
-    const { page, ctx, fehler } = await seite({ breite, dunkel: false, karte: {}, dsf: ZIEL ? 2 : 1 });
+    const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 });
     await page.evaluate(() => { window.__betten = (a) => new Promise((f) => { window.__fertig = () => f({ ...a, zeilen: [...a.zeilen, ["Unterkunft", "Haus Eins (2 Personen, 30.11. bis 04.12.)"], ["Fahrten", "5 Vorschläge, noch nicht bestätigt"]], offen: ["Die Personen erfahren es erst mit „Plan senden“. Die Fahrten bestätigst du in der Fahrgemeinschaft."] }); }); });
     await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z), [AN, BUT]);
     await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
@@ -172,7 +174,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await page.evaluate(() => window.__fertig()); await page.waitForSelector("[data-ja]");
     expect(await page.textContent("[data-vor] dl")).toMatch(/UnterkunftHaus Eins \(2 Personen.*Fahrten5 Vorschläge, noch nicht bestätigt/);
     expect(await page.evaluate(() => [window.__lager.schreibungen, document.documentElement.scrollWidth - document.documentElement.clientWidth])).toEqual([0, 0]); expect(fehler).toEqual([]);
-    await bild(page, `ja-${breite}-hell-1-mit-betten-und-fahrten`); await ctx.close();
+    await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-1-mit-betten-und-fahrten`); await ctx.close();
   }, 120000);
 
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
@@ -186,6 +188,19 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await page.waitForSelector("[data-fehler]");
     expect(await page.textContent("[data-fehler]")).toBe("Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Rechne die Pläne bitte neu.");
     expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(0);
+    await ctx.close();
+  }, 180000);
+
+  for (const breite of [1440, 390]) it(`le volet « Ziel ändern » reste ouvert pendant le calcul, le champ suivant garde la main, deux clics rapides comptent deux fois · ${breite}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel: false });
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); await page.click("[data-ziel-aendern] summary");
+    await page.fill("[data-ziel-baustelle]", "Baustelle Y"); await page.press("[data-ziel-baustelle]", "Tab");
+    expect(await page.evaluate(() => [document.querySelector("[data-ziel-aendern]").open, document.activeElement !== document.body && !!document.activeElement.closest("[data-ziel-aendern]")]), "ouvert, la main reste dedans").toEqual([true, true]);
+    await page.waitForFunction(() => /Baustelle Y/.test((document.querySelector("[data-ziel-satz]") || {}).textContent) && document.querySelector(".v2e-karte[aria-busy=false]"), null, { timeout: 60000 });
+    expect(await page.evaluate(() => { const g = document.querySelector("[data-ziel-funktion]"), n = () => Number(g.querySelector("b").textContent), mehr = [...g.querySelectorAll("button")].at(-1), a = n(); mehr.click(); mehr.click(); return new Promise((f) => setTimeout(() => f(n() - a), 50)); })).toBe(2);
+    await page.waitForFunction(() => /5 Personen je Schicht/.test((document.querySelector("[data-ziel-satz]") || {}).textContent) && document.querySelector(".v2e-karte[aria-busy=false]"), null, { timeout: 60000 });
+    expect(await page.evaluate(() => [document.querySelector("[data-ziel-aendern]").open, document.documentElement.scrollWidth - document.documentElement.clientWidth])).toEqual([true, 0]); expect(fehler).toEqual([]);
     await ctx.close();
   }, 180000);
 
@@ -222,12 +237,13 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await bild(page, "drei-plaene-390-hell-ziel");
     await page.click('[data-ziel-tag="4"]');
     await page.waitForFunction(() => { const s = document.querySelector("[data-ziel-satz]"); return s && /4 Schichten/.test(s.textContent) && document.querySelector(".v2e-karte[aria-busy=false]"); }, null, { timeout: 60000 });
-    await page.click("[data-ziel-aendern] summary");
     await page.click('[data-ziel-woche="+"]');
     //  la semaine du but n'est pas en mémoire : la page la demande elle-même, une seule fois, sans bouton
     await page.waitForSelector('[data-nicht-geladen][data-laden="fehlt"]', { timeout: 60000 });
     expect(await page.textContent("[data-nicht-geladen] p")).toBe("Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne.");
     expect(await page.evaluate(() => [window.__laden, document.querySelectorAll("[data-woche-laden]").length])).toEqual([["2026-12-07"], 0]);
+    //  une semaine sans plan n'enferme pas : le volet est là, une semaine plus tôt et les plans reviennent
+    await page.click('[data-ziel-woche="-"]'); await page.waitForSelector('[data-plan="C"]', { timeout: 60000 });
     await ctx.close();
   }, 180000);
 });
