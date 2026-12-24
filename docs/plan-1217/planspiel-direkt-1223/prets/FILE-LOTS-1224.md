@@ -43,7 +43,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 219cc10cf6a4904b6f3943598ef7840fd732addb | c4/z2-bureau-1224 (tête unique du bureau : contient f5afe7c26bf, 7cc33262f9d, 9f7b1d06919 et 534ebbaf9db ; à réunir avec h117 si ces lots sont déjà posés) | En plus de ces lots : Zwilling-Steuerung, « Gleiches Ziel, vier Blickwinkel » montre ses heures même quand on ouvre cette page la première | — | —
 - **ORDRE DU CHEF** : af59a75ea2383a3b88629202d7ae0d103fd724c1 | c4/z1-leitwerk-plan-1224 (sur 5377c162bdf ; contient 8ae74912f39, donc à sa place) | Leitwerk : Dienste der nächsten 24 Std., Ausfallpunkte et Optionen sont de nouveau là sans ouvrir le Wochenplan, avec ce qui manque (lit, véhicule, matériel) ; les échéances pareilles tiennent sur une ligne et ne poussent plus le reste | — | —
 - **ORDRE DU CHEF** : ea08a7d49f0d3da64b19a4317d5a66544d7771a0 | c4/z1-steuerung-seiten-1224 (sur 5377c162bdf ; fichiers de COORD2, même chose en Z1-STEUERUNG-SEITEN.patch) | Zwilling-Steuerung : Ziele, Glieder, Fristen, Szenarien et les autres onglets sont de nouveau sur la page, sans clic, sous la nouvelle | — | aucune clé neuve ; aucune éteinte
-- 3121e648d9695c3bfaaef2a4ba4c5f136180b45b | c4/z2-bancs-1224 (sur 219cc10cf6a) | essais seulement, rien de visible : deux bancs rouges remis au vert | — | —
+- 3121e648d9695c3bfaaef2a4ba4c5f136180b45b | c4/z2-bancs-1224 (sur 219cc10cf6a, contient ea08a7d49f0 de Z1) | les onglets de la Zwilling-Steuerung (Z1), et deux bancs rouges remis au vert | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
