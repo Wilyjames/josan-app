@@ -8,6 +8,7 @@
 //  ④ gardes : EchtAnsicht.jsx même nombre de lignes que la base ; fichiers épinglés intouchés ; aucun lookbehind ; pas de px ;
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
+import { vorModul1224 } from "../../../../../__tests__/zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05
 import fs from "node:fs";
 import { ohneBandPlan } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
@@ -192,10 +193,14 @@ describe("④ gardes", () => {
     // App.jsx (réunion c638ec8f1d7) : comparé EN ENTIER aussi. Des ajouts voulus tiennent dans une même ligne : retirés dans l'ordre de vorParcours, il reste le point de départ, à l'octet
     const APP = "src/legacy/App.jsx";
     expect(ohneReiterEmoji(vorParcours(APP, lies(APP)), APP) === ohneReiterEmoji(execFileSync("git", ["show", `${gemeinsam}:${APP}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }), APP)).toBe(true);
-    for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== APP)) {
+    // PlanspielTor.jsx (24.12, le module à trois onglets, liste fermée : des blocs de plusieurs lignes) : comparé EN ENTIER, sans le module ni les compléments de TOR_HEUTE
+    const TOR = "src/modules/planspiel1215/host/PlanspielTor.jsx", ohneTor = (t) => TOR_HEUTE.reduce((x, [neu, alt]) => x.split(neu).join(alt), t);
+    expect(dateien).toContain(TOR);
+    expect(ohneTor(vorModul1224(TOR, lies(TOR)))).toBe(ohneTor(execFileSync("git", ["show", `${gemeinsam}:${TOR}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 })));
+    for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== APP && x !== TOR)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(MA3_QUELLE[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, [...(MA3_QUELLE[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

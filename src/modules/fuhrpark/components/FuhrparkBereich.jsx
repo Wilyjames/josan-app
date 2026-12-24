@@ -76,7 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import { auditFix1208An } from "../auditFix1208.js"; import { stammFehlt, stammUngelesen } from "../../../lib/quellenGelesen1223.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -223,7 +223,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-z">
         <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -712,7 +712,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const offene = eintraege.find((z) => !z.bis);
   // n°218 : l'id nu ne se montre qu'accompagne de « nicht mehr vorhanden ».
   const maName = (ma && ma.name) || (offene && offene.mitarbeiterName)
-    || (f.mitarbeiterId ? f.mitarbeiterId + " · " + tt("nicht mehr vorhanden") : f.mitarbeiterId);
+    || (f.mitarbeiterId ? (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : f.mitarbeiterId);
 
   // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
@@ -920,14 +920,14 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
             <div key={z.id} className="fp-hist-z" data-anker="fuhrpark-periode-bearbeiten" data-id={z.id}>
               {editId === z.id
                 ? <>
-                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
                     <label className="lbl">{tt("Bis")} <DatumFeld className="inp" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
                     <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>{fzI("✓")}{tt("Speichern")}</button>
                     <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
                   </>
                 : <>
-                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
                     {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
                     {/* Wortlaut 24.07 : nom + date de CELUI qui a attribué. */}
@@ -955,7 +955,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
   const speichern = async () => {
     if (fsBusy) return; setFsBusy(true); try { if (!clean(edit && edit.nummer) && !clean(((fp.fuehrerscheine || {})[edit && edit.maId] || {}).nummer)) throw new Error("Führerschein-Nr. ist Pflicht"); await fp.fuehrerscheinSetzen({ geprueftVon: akteurPerson(verlaufAkteur()) || null, ...edit }); if (clean(edit && edit.nummer)) toast && toast(fz4Toast("✓", tt("Führerschein gespeichert"))); else toast && toast(fz4Toast("⚠", tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung.")), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) + 17 (P099-03/08) : sans numéro ni numéro d'avant → refus ; numéro effacé exprès → enregistré avec l'avertissement « fehlt » ; le contrôleur = la personne connectée
     catch (e) { toast && toast(tt(e.message), "err"); } finally { setFsBusy(false); }
-  };
+  }; if (stammFehlt(mitarbeiter)) return <section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span><span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")}</span></div><div className="sec-b"><LeseFehlerHinweis quelle="app:stammdaten" className="hint" /></div></section>;   // A4 23.12 : non lu ≠ « 0/0 »
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span>
@@ -1346,14 +1346,14 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
                   <LeseKnopf className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
                     if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>{fzI("🖨")}{tt("Fahrzeug-QR")}</LeseKnopf>{/* audit 10.11 (écrans M3) : imprimer n'écrit rien */}
-                </div><UebergabeKarteAkte f={f} fp={fp} maName={(id) => (maVon(id) || {}).name || null} onAkte={(x) => setAkte({ f: x })} />
+                </div><UebergabeKarteAkte f={f} fp={fp} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} onAkte={(x) => setAkte({ f: x })} />
               </div>
             );
           })}
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || null} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR

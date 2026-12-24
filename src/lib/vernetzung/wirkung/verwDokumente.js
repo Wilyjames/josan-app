@@ -18,12 +18,15 @@
 //                                  3 dateien.dokZurueckAnManager         → dok.zurueckAnManager ≤ 1 (zones du gabarit)
 // ============================================================
 import { dokumentAblage } from "../../dokument/ablage.js";
+import { koepfeFuerPlanFolger } from "../../dokument/koepfe.js";
+import { koepfeAktiv } from "../../dokument/listenLeser.js";
 import { Z_ABGELEHNT, Z_ARCHIVIERT, Z_ZURUECK, Z_UNTERSCHRIEBEN } from "../../dokument/objekt.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 function einmal(cache, k, f) { if (!cache.has(k)) cache.set(k, f().catch(() => null)); return cache.get(k); }
 function pruefen(r) { if (!r || r.refus) throw new Error((r && r.refus && (r.refus.code || r.refus)) || "refus"); return r; }
-const alleDok = (cache) => einmal(cache, "dokumente", async () => { const l = await dokumentAblage.liste(); return Array.isArray(l) ? l : null; });
+// 24.12 : les têtes (état, version, prédécesseur, retour) suffisent à ces trois règles ; la liste ENTIÈRE bloquait chaque écran du bureau vers 13 s (8,3 Mo au banc : 265 à 510 ms, téléphone lent).
+const alleDok = (cache) => einmal(cache, "dokumente", async () => { const l = await (koepfeAktiv() ? koepfeFuerPlanFolger() : dokumentAblage.liste()); return Array.isArray(l) ? l : null; });
 const A = { aus: "D4.dateien.dokumentAusgeben", korr: "D4.dateien.dokumentKorrektur", archiv: "D4.dateien.dokumentArchiv", ln: "D4.dateien.lnDigitalManager", sakra: "D4.dateien.dokumentSakra" };
 const nur = (id, ablauf, schritt, text, grund) => ({ id, ablauf, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });
 const GABARIT = "Braucht die Vorlage des Dokuments, die nur das offene Dokument lädt";

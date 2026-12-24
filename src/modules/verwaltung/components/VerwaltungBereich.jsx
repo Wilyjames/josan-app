@@ -379,7 +379,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
                     <StatusChip status={d.status} tage={d.tage} sperrt={sperrt(d)} />
                   </div>{d.status === "abgelaufen" && sperrt(d) === false && <div className="kf-item-g">{tt(ERINNERUNG_TEXT)}</div>}
-                  <div className="kf-item-z"><span>👤 {d.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
+                  <div className="kf-item-z"><span>👤 {d.maFehlt && namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
                   {/* n°483 : le renouvellement se demande à l'homme depuis la
                       ligne de l'échéance. Un Mitarbeiter qui n'existe plus ne
                       reçoit rien : le bouton ne se monte pas (`maFehlt`). */}
@@ -1669,7 +1669,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                 <tr key={s.id} data-such-key={"schulung:" + s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
-                  <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
+                  <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maFehlt && namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
                   <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}{s.ort ? <span className="kf-item-g"> · 📍 {s.ort}</span> : ""}<SchulungGueltig s={s} tag={tag} /></td>{/* 23.10 (lot C ④) : le lieu se lit DANS la cellule de la date — « la date, le lieu et l'intitule » voyagent ensemble dans l'avis, ils se lisent ensemble ici. Pas de huitieme colonne : la maison l'a deja tranche a la ligne du dessous. */}
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   {/* S23 — l'imputation se lit DANS la cellule d'argent : une
@@ -2361,7 +2361,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                       langues, plutôt que de naître en allemand seul. */}
                   <option value="">{`— ${tt("kein Mitarbeiter genannt")} —`}</option>
                   {form.mitarbeiterId && !mitarbeiter.some((m) => m.id === form.mitarbeiterId)
-                    && <option value={form.mitarbeiterId}>{form.mitarbeiterId} · {tt("nicht mehr vorhanden")}</option>}
+                    && <option value={form.mitarbeiterId}>{namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : <>{form.mitarbeiterId} · {tt("nicht mehr vorhanden")}</>}</option>}
                   {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </JosanWahl></label>{/* FEHLER 29 — LE JUSTIFICATIF EST UN CHAMP, PAS UNE ACTION : il porte donc son etiquette comme les huit autres, et il reste HORS de la rangee d'actions, dont la loi (banc de formatage, clause « .kf-lt-akt ») veut que le bouton PRIMAIRE vienne en tete. L'etiquette elle-meme dit « optional », pas seulement l'infobulle. Attache, le nom du fichier remplace le libelle ; la croix le detache sans toucher au reste de la saisie. */}<label className="lbl">{tt("Beleg (optional)")}<span><button type="button" className="btn-ghost sm" disabled={belegLaeuft} onClick={belegWaehlen} data-anker="verwaltung.kosten-beleg-anhaengen" title={tt("Datei anhängen")}>📎 {form.fname ? form.fname : tt("Beleg (optional)")}</button>{form.fname && <button type="button" className="btn-ghost sm" disabled={belegLaeuft} data-anker="verwaltung.kosten-beleg-entfernen" title={tt("Beleg entfernen")} onClick={() => setForm((f0) => (f0 ? { ...f0, dateiId: null, fname: null } : f0))}>✕</button>}</span></label>
             </div>
@@ -2393,7 +2393,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                       la colonne du montant garde son gras. */}
                   <td data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
-                  <td className="kos-zuord" data-such-key={"kosten:" + p.id} data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)&&!istBaustelleArchiviert(einstellungen, p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt(istBaustelleArchiviert(einstellungen, p.baustelle)?"archiviert":"nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
+                  <td className="kos-zuord" data-such-key={"kosten:" + p.id} data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)&&!istBaustelleArchiviert(einstellungen, p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt(istBaustelleArchiviert(einstellungen, p.baustelle)?"archiviert":"nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || (namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : p.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))) : tt("global")}</td>
                   <td className="fns" data-lbl={tt("Verteilung")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
@@ -2625,7 +2625,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 <div key={d.id} className={"kf-item"} data-dokument={d.id} data-anker="master-personalakte-trennen" data-id={d.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
-                    <span className="kf-chip grau">👤 {d.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span>
+                    <span className="kf-chip grau">👤 {d.maFehlt && namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span>
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tt("bis")} {tag(d.ablaufAm)}</span>}{d.ablaufAm && d.status !== "gueltig" && <StatusChip status={d.status} tage={tageBis(d.ablaufAm)} />}
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
@@ -2672,7 +2672,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
                     <td data-lbl={tt("Zeitpunkt")}>{berlinZeit(z.ts)}</td>{/* R29A-13 : l'heure de la maison (Berlin), pas celle de l'appareil */}
-                    <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (namenUngelesen() ? tt("Name nicht gelesen") : (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden")))}</td>
+                    <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden")))}</td>
                     <td data-lbl={tt("Zugriff durch")}>{werWort(z.akteur)}</td>
                   </tr>
                 ))}

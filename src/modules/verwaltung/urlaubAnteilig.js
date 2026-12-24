@@ -53,13 +53,9 @@ export const AD4_SCHALTER = "verwaltung:ad4_urlaub_anteilig";
 
 const ISO = /^(\d{4})-(\d{2})-(\d{2})/;
 
-/** 24.12.2026 : en production la clé vaut « an », le code n'écoutait que « ein ». Cette clé (AUS sans « an ») fait comprendre
- *  les deux mots. À part, parce qu'elle change des comptes de congé. Fiche : docs/schalter/verwaltung-ad4-zwei-woerter-1223.md. */
-export const AD4_ZWEI_WOERTER_SCHALTER = "verwaltung:ad4_zwei_woerter_1223";
-
 /** L'interrupteur. Une carte illisible = AUS. */
 export function ad4UrlaubAnteiligAn() {
-  try { const k = readFromKarte(), w = k[AD4_SCHALTER]; return w === "ein" || (w === "an" && k[AD4_ZWEI_WOERTER_SCHALTER] === "an"); } catch { return false; }
+  try { return readFromKarte()[AD4_SCHALTER] === "ein"; } catch { return false; }
 }
 
 /** "AAAA-MM-JJ…" → { j, m, t } ou null (date illisible). */

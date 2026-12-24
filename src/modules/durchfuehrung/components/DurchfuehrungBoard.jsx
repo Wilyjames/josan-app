@@ -320,7 +320,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   return (
-    <div className="kf-lt rf-komm rf-komm-df">{suchKopf}{nichtGelesen && <LeseFehlerHinweis quelle={DURCH_KEY} fehler className="hint" text={tt("Die Feststellungen konnten nicht gelesen werden. Solange das so ist, zeigt und bestätigt diese Seite keine Schicht.")} />}
+    <div className="kf-lt rf-komm rf-komm-df" aria-busy={df.laedt || undefined}>{suchKopf}{nichtGelesen && <LeseFehlerHinweis quelle={DURCH_KEY} fehler className="hint" text={tt("Die Feststellungen konnten nicht gelesen werden. Solange das so ist, zeigt und bestätigt diese Seite keine Schicht.")} />}
       {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
           de buter dessus : sur un mois clos, un constat n'est plus un
           constat, c'est une correction — profil autorisé, motif obligatoire,

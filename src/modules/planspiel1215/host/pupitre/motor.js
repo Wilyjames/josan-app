@@ -8,7 +8,7 @@
 //     garde-fou, höchste Stufe 3, Testmodus aus. Le cycle et ses refus sont ceux du geste « netz » (Probe → Übernehmen).
 //  PUR : ni React, ni réseau, ni horloge.
 // ============================================================
-import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js";
+import { KETTEN } from "../../../../lib/vernetzung/ketten.gen.js"; import { grundSatz } from "../../../../lib/grundFrei.js";
 import { ketteKopf, ketteStufe } from "../../../zwillingRegler/vernetzung/ketteHilfe.js";
 import { steuerungElemente, leererEntwurf, entwurfAuswerten } from "../../../tagesbericht/netzSteuerung.js";
 import { grundOk, PROJEKTE_DOMAENE } from "./regeln.js";
@@ -66,7 +66,7 @@ export function kettenProjekteOffen(zeilen = []) {
 
 /** Exécuter : une chaîne à la fois, arrêt au premier refus. → { gemacht: [{ id, titel, vorher, nach }], fehler } */
 export async function kettenAnwenden(plan, grund, porten, schritt = null, gesperrt = null) {
-  const g = String(grund == null ? "" : grund).trim();
+  const g = grundSatz(grund);
   const gemacht = [];
   // fix:planspiel_ketten_einzeln_1220 : un plan qui contient une Kette de la liste fermée n'envoie RIEN (ni cette Kette, ni les autres)
   if (gesperrt && plan.ketten.some((k) => gesperrt.has(k.id))) return { gemacht, fehler: { code: "einzeln", id: String(plan.ketten.find((k) => gesperrt.has(k.id)).id) } };

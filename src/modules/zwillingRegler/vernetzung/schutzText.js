@@ -9,7 +9,7 @@ export const PLAFOND_NAME = Object.freeze({
 });
 export const SCHUTZ_FEHLER = Object.freeze({
   "42501": "Nur die Geschäftsführung stellt einen Schutz ein.",
-  "22023": "Bitte einen Grund angeben (3 bis 300 Zeichen).",
+  "22023": "Der Grund ist zu lang (höchstens 300 Zeichen).",
   "0A000": "Diese Grenze wird nur angezeigt.",
   "55000": "Schutz-Regler ist aus.",
 });

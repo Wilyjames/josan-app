@@ -63,7 +63,7 @@ const rollenIn = (s, liste = DROLEN) => [...new Set([...String(s).matchAll(new R
 
 /** Die JS-Dateien des Inventars : git ls-files src/ ohne Bänke und Demo-Daten. */
 export function jsDateien(root = process.cwd()) {
-  const alle = execFileSync("git", ["ls-files", "src/*.js", "src/*.jsx"], { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+  const alle = execFileSync("git", ["ls-files", "src/*.js", "src/*.jsx"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n").filter(Boolean);
   return alle.filter((f) => !/__tests__|\.test\.|\.demodata\.|\/demo\//.test(f)).sort();
 }
 

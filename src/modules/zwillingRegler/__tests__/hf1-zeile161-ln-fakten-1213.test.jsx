@@ -24,7 +24,7 @@ afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank(null); });
 const alsServer = (name, konstate) => (konstate || []).map((k) => ({ ...k, id: `${name}:${k.id}`, herkunft: name }));
 // Postfach-Radar : les prestations confirmées de B en KW 50 (Kasten « KW50-erfunden|1 ») sans LN
 const RADAR = () => alsServer("ln_postfach_radar", postfachRadarKonstate({ gemessen: true, erwartungen: [0, 1, 2, 3, 4].map((d) => ({
-  bestaetigt: true, stand: "offen", baustelleKey: `${W.W50}|1`, baustelle: W.BAUSTELLEN.B, datum: `2026-12-0${7 + d}` })) }));
+  bestaetigt: true, stand: "ln_fehlt", baustelleKey: `${W.W50}|1`, baustelle: W.BAUSTELLEN.B, datum: `2026-12-0${7 + d}` })) }));
 // LN-Prüfscore : le LN du chantier C, lundi de la KW 50, relu avec deux Abweichungen
 const PRUEF = () => alsServer("ln_pruefscore", lnPruefscoreKonstate([{ e: { key: `${W.W50}|2|0`, title: W.BAUSTELLEN.C }, s: { unterschiede: [{}, {}], stufe: "kritisch" } }]));
 const daten = (fakten) => ({ weeks: W.wochen(), lnState: W.lnState(), ...W.erfasst(), stand: W.JETZT, ...(fakten !== undefined ? { fakten } : {}) });
@@ -46,7 +46,7 @@ describe("ligne 161 · les faits LN au maillon 5, en heures", () => {
   });
   it("une Schicht nommée par les deux ne compte qu'une fois (le Prüfscore d'abord)", () => {
     schalter(true);
-    const doppelt = alsServer("ln_postfach_radar", postfachRadarKonstate({ gemessen: true, erwartungen: [{ bestaetigt: true, stand: "offen", baustelleKey: `${W.W50}|2`, baustelle: W.BAUSTELLEN.C, datum: "2026-12-07" }] }));
+    const doppelt = alsServer("ln_postfach_radar", postfachRadarKonstate({ gemessen: true, erwartungen: [{ bestaetigt: true, stand: "ln_fehlt", baustelleKey: `${W.W50}|2`, baustelle: W.BAUSTELLEN.C, datum: "2026-12-07" }] }));
     const f = ketteBerechnen(daten([...PRUEF(), ...doppelt]), [], W.HEUTE).kette.glieder[4].lnFakten;
     const pruefen = f.arten.find((a) => a.key === "pruefen"), fehlt = f.arten.find((a) => a.key === "fehlt");
     expect(pruefen.stunden).toBe(24);

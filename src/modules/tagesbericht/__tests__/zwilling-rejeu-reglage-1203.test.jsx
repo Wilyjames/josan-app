@@ -198,7 +198,7 @@ describe("② la carte", () => {
       ergebnis: { verlauf_stand: V.stand, verlauf_tage: 28, art: "stufe" } });
     expect(p.steuerungRepo.anwenden.mock.calls[0][0]).toMatchObject({ grund: "Test Stufe", version: 4, simulation: "sim-1" });
   });
-  it("Zurücksetzen : un clic, 1 appel ; Übernehmen sans motif : gris", async () => {
+  it("Zurücksetzen : un clic, 1 appel ; un motif trop long : gris, sans motif : ouvert", async () => {
     const p = repos();
     const m = await montiert(p);
     geste(m.r, "oeffnen").props.onClick();
@@ -209,8 +209,10 @@ describe("② la carte", () => {
     expect(schreibRufe(p)).toBe(1);
     attr(r, "data-regel-zahl", "frist")[0].props.onChange({ target: { value: "5" } }); r = zeichnen(m.el);
     await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
-    attr(r, "data-regel-grund")[0].props.onChange({ target: { value: "x" } }); r = zeichnen(m.el);
+    attr(r, "data-regel-grund")[0].props.onChange({ target: { value: "x".repeat(301) } }); r = zeichnen(m.el);
     expect(geste(r, "uebernehmen").props.disabled).toBe(true);
+    attr(r, "data-regel-grund")[0].props.onChange({ target: { value: "" } }); r = zeichnen(m.el);
+    expect(geste(r, "uebernehmen").props.disabled).toBe(false);
   });
   it("verlauf illisible : « nicht gelesen », pas d'éditeur, aucun résultat ; versions illisibles : dit", async () => {
     const p = repos({ verlauf: { fehler: "x", code: "55000" }, versionen: { fehler: "y", code: null } });

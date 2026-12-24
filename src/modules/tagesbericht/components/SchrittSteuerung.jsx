@@ -10,13 +10,13 @@
 //  trois variantes de bouton (tb-knopf-prim, tb-knopf, tb-knopf--leise), case à cocher sur la ligne de son libellé.
 //  M10-A16c (04.12, décision M10 107) : préfixe « sst-schritt* » (hier « tb-schritt* ») — hors « tb- », la garde styles.test ① ne lit que la feuille du module ; styles nés avec la carte, donc seulement sous la clé AN.
 // ============================================================
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
-  SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
+  SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
 
 /** Le jumeau hors du fil principal (Worker du lot R, rejeuRechner.js). Lu par import.meta.glob « eager » : pour Vite (app, vitest)
  *  c'est un import statique — même découpage, même nombre d'assets qu'un import direct (MAX_ASSETS 140) ; pour un empaquetage
@@ -102,7 +102,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
   const entwurf = { ...e, ablaufId, ...(e.art === "einstufung" && e.elementArt === "ablauf" ? { nr: null } : {}) };
   const a = ablaufId ? schrittAenderung(entwurf, { verlauf, modelle }) : null;
   const schluessel = a && !a.fehler ? JSON.stringify([a.server || a.steuerung]) : "";
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   const simAktuell = !!(sim && sim.schluessel === schluessel && (sim.a.server ? !!sim.p : !!sim.id));
   const setzen = (o) => { setE((x) => ({ ...x, ...o })); };
   const warten = laeuft ? tt("Bitte warten …") : "";
@@ -153,10 +153,10 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
     let r;
     try {
       r = sim.a.server
-        ? await repo.anwenden({ entwurf: sim.a.server, grund: grund.trim(), stand: sim.p.stand, ergebnis: sim.r.ergebnis })
+        ? await repo.anwenden({ entwurf: sim.a.server, grund: grundSatz(grund), stand: sim.p.stand, ergebnis: sim.r.ergebnis })
         : sim.a.ende
-          ? await repo.ende({ ende: sim.a.ende, grund: grund.trim(), version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id })
-          : await steuerungRepo.anwenden({ werte: sim.a.steuerung.p_werte, stufen: sim.a.steuerung.p_stufen, grund: grund.trim(),
+          ? await repo.ende({ ende: sim.a.ende, grund: grundSatz(grund), version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id })
+          : await steuerungRepo.anwenden({ werte: sim.a.steuerung.p_werte, stufen: sim.a.steuerung.p_stufen, grund: grundSatz(grund),
             version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id });
     } catch { r = { fehler: SCHRITT_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
@@ -170,7 +170,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
     if (!grundOk) return;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await repo.zurueck({ version: v, grund: grund.trim() }); } catch { r = { fehler: SCHRITT_TEXT.nicht_gespeichert, code: null }; }
+    try { r = await repo.zurueck({ version: v, grund: grundSatz(grund) }); } catch { r = { fehler: SCHRITT_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(r)) { await fehler(r); return; }
     setSim(null); setGrund("");
@@ -248,7 +248,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
               {a && !a.fehler ? <p className="tb-hinweis" data-schritt-aenderung="">{aenderungText(a, { modelle })}</p> : null}
               {a && a.fehler && !a.gleich && (a.abgelehnt || (a.bestaetigen && e.kategorie !== "frei")) ? <p className="tb-fehler" data-schritt-abgelehnt="">{tt(a.fehler)}</p> : null}
               <label className="tb-feld sst-schritt-grund">
-                <span>{tt("Grund der Änderung (Pflicht)")}</span>
+                <span>{tt("Grund der Änderung (freiwillig)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-schritt-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />
               </label>
               <div className="tb-ablauf-aktion sst-schritt-gesten">

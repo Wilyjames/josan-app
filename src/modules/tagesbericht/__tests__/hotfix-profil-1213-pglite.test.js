@@ -118,7 +118,7 @@ beforeAll(async () => {
   // (hotfix-profil-1213-ueberall-pglite.test.js, arbre entier)
   // N1 (13.12, ordre Z1 « plus aucun rouge ») : + la suite posée depuis qui dépend aussi de 121300 et refuse sans elle (42883) —
   // la Messung de Z1 (630000…630950 : zwilling_verteil_profile) et 696300 (suite de 670100) ; même raison que 610000 / 670000 / 670100 ; AUTO-GELD 14.12 : + le Geld-Autopilot 160000 (geld_autopilot_empfaenger lit zwilling_hp_konten, rouge C de la POSE 3) et ses suites 160100 / 160200
-  W = await weltAufbauen({ ohne: [MIGRATION, "20261216400200_jumeau_meine_ablaeufe.sql", "20261217200200_fix_traeger_profil.sql", "20261219540000_zwilling_fakt_fuer_mich.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213670000_zwilling_nur_hauptprofil_glocke.sql", "20261213670100_zwilling_nur_hauptprofil_kanaele.sql",
+  W = await weltAufbauen({ ohne: [MIGRATION, "20261222130100_vier_daten_basis_1220.sql", "20261216400200_jumeau_meine_ablaeufe.sql", "20261217200200_fix_traeger_profil.sql", "20261219540000_zwilling_fakt_fuer_mich.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213670000_zwilling_nur_hauptprofil_glocke.sql", "20261213670100_zwilling_nur_hauptprofil_kanaele.sql",
     ...fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.startsWith("20261213630") || f.startsWith("20261213696300_") || /^2026121416(00|01|02)00_geld_/.test(f))] });
   // les comptes de banc à un seul profil sortent du bureau actif ; les comptes de prod entrent
   await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);

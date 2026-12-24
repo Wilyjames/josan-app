@@ -331,7 +331,7 @@ describe("⑤ garde statique", () => {
     L(ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'); L(ZS, 62, '<div className="sec-b">');
     L(ZRZ, 78, '<div className="fns zr-uez" data-testid="uez-falsch">');
     L(APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}');
-    L(APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(t)}</span>');
+    L(APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(titelOhneNull(t))}</span>');
     L(APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}');
     L(APP, 16018, "return(<div>"); L(APP, 16019, '<Sec n="%" t="ZUSCHLAG-REGELN'); L(APP, 16021, '<div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">');
     L(APP, 16032, '<td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat"'); L(APP, 16032, "<UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole}");
