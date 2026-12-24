@@ -4,7 +4,7 @@
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
-const TANK = ["kraftstoff"];
+const FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
@@ -94,6 +94,18 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B(`(?:wie viele|welche) (?:tank)?belege? (?:kamen|sind|kommen|haben wir|wurden)${ZEIT}(?: rein| gekommen| eingegangen| bekommen| eingereicht| abgegeben)*${ZEIT}`, Z("fuel-f10", "$1$2"), TANK),
   B(`(?:ist|sind|wurde|wurden|welche|gibt es)(?: eine| meine| welche| die)? (?:tank)?anfragen?${ZEIT} (?:wurde |wurden |ist |sind )?abgelehnt(?: worden)?`, Z("fuel-f9", "$1"), TANK),
   B(`(?:wie viel|was|wie oft) hat (.+?)${ZEIT} (?:vertankt|getankt|verfahren)`, Z("fuel-f6", "〔$1〕$2")),
+  // Fahrgemeinschaft
+  B("wer wohnt (?:in der nähe|nah|nahe|neben|bei) (?:von |bei |an )?.+", Z("koo-f7", "naehe"), ["fahrgemeinschaft"]),
+  B(`(?:wann|um wie viel uhr) (?:geht es|geht's|gehts|fahren wir|fahren alle|fahren die leute|ist abfahrt|ist die abfahrt)${ZEIT}(?: los| ab)?`, Z("fg-f1", "$1"), FAHRT),
+  B(`(?:(?:wo|wann|welcher) ist${ZEIT}(?: der| unser)? (?:treffpunkt|abfahrtsort)|(?:wo|wann) treffen (?:wir uns|sich alle|die leute sich))${ZEIT}`, Z("fg-f1", "$1$2"), FAHRT),
+  P(`(?:in welchem (?:auto|wagen|bus) (?:sitzt|fährt|ist)|(?:bei|mit) wem (?:sitzt|fährt)|wie kommt|wer holt|wer nimmt) (.+?)${ZEIT}(?: mit| ab| zur baustelle| zur arbeit)?`, Z("fg-f1", "〔$1〕$2"), 1),
+  B(`(?:wie viele|welche|wo sind|gibt es)(?: noch)?(?: freie)? plätze (?:sind|gibt es|haben wir|im auto|in den autos)?${ZEIT}(?: noch)?(?: frei| offen| übrig)?${ZEIT}`, Z("fg-f5", "$1$2"), FAHRT),
+  B(`wer (?:kann|könnte)${ZEIT}(?: noch)? (?:jemand(?:en)?|einen|leute|wen|noch wen)(?: noch)? mitnehmen${ZEIT}`, Z("fg-f5", "$1$2")),
+  B(`wer fährt${ZEIT} allein(?:e)?${ZEIT}`, Z("fg-f1", "allein$1$2")),
+  B(`(?:welche|fällt (?:eine|die)|fallen) (?:fahrt|fahrten)${ZEIT}(?: fällt| fallen| ist| sind)?${ZEIT}(?: aus| ausgefallen| abgesagt| abgelehnt)?`, Z("fg-f7", "$1$2"), FAHRT),
+  B(`wer fährt${ZEIT} (?:am|die) (?:meisten|wenigsten|häufigsten|öftesten)(?: fahrten| touren)?${ZEIT}`, Z("fg-f8", "$1$2")),
+  B(`(?:passen|kommen|gehen) (?:alle|wir alle|die leute)(?: (?:nach|auf|in|zu) (.+?))?${ZEIT} in ein(?:en|em)? (?:auto|wagen|bus)${ZEIT}`, Z("fg-f9", "〔$1〕$2$3")),
+  B(`(?:wer|hat jemand)(?: hat)?(?: für)?${ZEIT}(?: schon)? (?:abgesagt|abgelehnt)`, Z("plan-f4", "$1 abgesagt")),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
