@@ -33,8 +33,8 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 
 | Pas | Ce qu'il faut | État |
 |---|---|---|
-| a) Compter | `prets/SRV2-SCHNELL-magasin-2.sql`, lecture seule | chez COORD2, cette nuit |
-| b) Lire dans le stockage | clé `dateien_file` = `storage`, test puis production ; étapes dans `docs/EXT-28-STORAGE.md`, 6.5 ; retour : `dual` | code déjà en production ; attend a) |
+| a) Compter | `prets/SRV2-SCHNELL-magasin-2.sql`, lecture seule | FAIT par COORD2 : 272 fichiers et 14 photos, tous dans le stockage, même taille, 0 écart |
+| b) Lire dans le stockage | clé `dateien_file` = `storage`, test puis production ; étapes dans `docs/EXT-28-STORAGE.md`, 6.5 ; retour : `dual` | code déjà en production ; possible maintenant. Il manque l'accord du Chef et l'essai en staging |
 | c) Ne garder qu'un renvoi dans la base | branche `c4/srv2-dateien-zeiger-1223`, migration `20261223637000`, clé `dateien:zeiger_1223` (éteinte), script `scripts/w2-kv/dateien-zeiger.mjs` | écrit, banc `dateien-zeiger` 6/6 |
 
 **Pas c), comment il protège les fichiers :**
@@ -137,6 +137,7 @@ Chaque rouge est comparé à la même base sans la migration (636000, 638000 et 
 | 636000, 638000 | `c4/srv2-leitwerk-1223` 7dad68dac2c | 208 fichiers | aucun rouge neuf. `netz-wortliste` comparait avant et après une ancienne accélération ; avec 636000, « avant » est déjà rapide (240 → 42 ms). Le banc garde « pas plus lent », avec une marge |
 | 663000 | `c4/srv2-verlauf-brut-1223` 03d51778c2a | 69 fichiers | aucun rouge neuf |
 | 639000 | `c4/srv2-planbar-medizin-1223` b8b40f36574 | les 36 fichiers | aucun rouge venu de 639000. Essai ④ : il attend un signal, plus quelques millisecondes |
+| 637000, 664000 (règles d'accès) | `c4/srv2-dateien-zeiger-1223` 4db4ce33b8c | 144 fichiers, 1 887 verts | aucun rouge neuf : 22 fichiers rouges, les mêmes 22 sur 5160b8b537e |
 | 637000 | `c4/srv2-dateien-zeiger-1223` 1aa157b28d1 | 282 fichiers | 1 rouge neuf, un vrai oubli : corrigé (la sonde des gardes) et rejoué vert |
 
 Rouge ailleurs, pas de moi : la liste de `vertretung-pglite` n'a pas `20261222180710_planspiel_buendel_lesen_1223` (K7) ; `t40-regel-graph-rein` refuse `urlaubAnteilig.js`, qui charge `backendFlag.js`.
@@ -153,9 +154,47 @@ Mesuré sur PostgreSQL 17 avec un Mitarbeiter inventé et beaucoup de données (
 | `state:unterkunft` | environ 28 ms |
 | les deux en une demande | environ 75 ms |
 
-Le calcul est donc court. Si ces lectures sont lentes en vrai, elles attendent probablement derrière d'autres demandes, comme au Leitwerk ; ce n'est pas mesuré. Pour le savoir, COORD2 lance `prets/SRV2-SCHNELL-ma-lectures.sql` (lecture seule) : une moyenne sous 100 ms confirme l'attente. Rien n'est changé.
+**Nombres de COORD2 (24.12.) :** la lecture groupée dure 160 ms et 122 ms en moyenne (94 000 appels), au pire 8,0 s. Ce compteur additionne des mois. 640000 et 641000 (C2) ont accéléré ces lectures le 23.12. ; la moyenne ne le montre pas encore.
 
-## 8. Pas fait
+| 53 clés d'un coup, tailles de production, données inventées | Durée |
+|---|---|
+| Sans 640000 et 641000 | 331 ms |
+| Avec (production depuis le 23.12.) | 226 ms |
+| Einsatzleitung, Geschäftsführung | 57 et 39 ms |
+
+Je n'ajoute rien avant une mesure d'une heure : `prets/SRV2-SCHNELL-lectures-2.sql`, point 3, à lancer deux fois un matin de travail. Encore au-dessus de 100 ms : je reprends la découpe des semaines et `state:msgs`.
+
+## 8. L'ouverture côté serveur (demande de COORD4, 24.12.)
+
+Ouverture du Leitwerk par la Geschäftsführung rejouée au banc : 264 demandes, environ 4 s de calcul en tout, réparties sur plusieurs lignes à la fois. **Les 14 s viennent donc surtout de l'enchaînement dans l'app, pas d'une requête lente.** C'est une déduction du banc ; la page « Mein digitaler Zwilling », où Z1 a vu les 14 s, n'a pas été relevée.
+
+| Demande lente | Durée au banc | Suite |
+|---|---|---|
+| `planspiel_fassung_platz` (dans `planspiel_fassung_ablegen` et chaque lecture gardée) | 345 ms | **20261223665000 : 3 ms**, voir plus bas |
+| `netz_zwilling_verlauf` | 890 ms la première fois, puis environ 400 | 636000, en production |
+| `zwilling_mein_zwilling_profil_lesen` | 175 ms | rien à écrire : avec `zwilling:nach_planspiel_1223` allumée, 30 ms |
+| `netz_dossier_profil_lesen` | 235 ms | 628000 et 638000, en production |
+| `zwilling_autonomie_lesen` | 100 ms | laissé : une seule demande par ouverture |
+
+**Index :** aucun ne manque. Seules de petites tables sont lues en entier, 1 Mo au plus.
+
+**Lectures trop grosses, côté app :** `state:dokumente` (2,6 Mo en production) part dans `app_state` et ses têtes partent une deuxième fois dans `dokumente_koepfe_stand_seit`. À Z1 et K7 de voir si une seule suffit à l'ouverture.
+
+### À poser : 20261223665000, branche `c4/srv2-platz-1224` @ 8eb1a6b21ce (partie de `c4/h98-suite-1224`)
+
+- **Cause :** 629000 avait corrigé cette fonction (production : 1 208 → 6 ms). 149000 (les 13 autres profils) l'a réécrite à partir de l'ancien texte : les rôles sont relus à chaque ligne des droits.
+- **Effet :** même place, mêmes lignes visibles, garde « compte actif du bureau » conservée. Aucun droit changé, pas de clé, avec inverse.
+- **Avant de poser :** `prets/SRV2-SCHNELL-lectures-2.sql`, point 1. « lente » : poser. « rapide » : rien à faire, la migration ne change rien.
+- **Banc** `fassung-platz-einmal` 2/2, tous les profils. La garde retirée exprès rend le banc rouge. Voisins : 36 fichiers, aucun rouge neuf (7 fichiers rouges, les mêmes sur `ff9c5fb8196`). Deux de ces rouges étaient mes propres bancs : réparés, verts.
+- **624000 :** le fichier reconnaît maintenant aussi le texte laissé par 520300. Rien à reposer en production. Sans cela, une base neuve perdait une fonction sur sept, et le retour de 624000 s'arrêtait en erreur.
+
+### À vérifier par COORD2 et COORD4
+
+- Point 2 du même fichier : il montre si une autre accélération posée a été effacée de la même façon.
+- `vertretung-pglite` : quatre migrations manquent dans sa liste, pas de moi : 20261223500000, 550001, 658000, 659000.
+- **640000, 641000, 647000 et 648000 sont en production mais manquent dans `c4/h98-suite-1224`.** Une base remontée depuis le dépôt ne les aurait pas. Elles sont dans `c2/ma-lectures-index-1223` (bfee68eef29) et `c2/heure-pleine-1223` (0667f376c68).
+
+## 9. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).
