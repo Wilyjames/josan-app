@@ -80,8 +80,8 @@ const GRUND_TEXT = {
   DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
   SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
   NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
-  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen – laut App nicht gesperrt, bitte bestätigen`,
-  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst – laut App nicht gesperrt, bitte bestätigen`,
+  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen, nicht gesperrt`,
+  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst, nicht gesperrt`,
   GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
   NICHT_VERFUEGBAR: () => "hat für diesen Tag „nein“ erklärt",
   VERFUEGBARKEIT_OFFEN: () => "Verfügbarkeit nicht erklärt",
@@ -95,6 +95,10 @@ const GRUND_TEXT = {
 export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
 
 /** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
+// 24.12. (ordre du Chef du 23.12., 14:00 : ohne Sperre blockiert kein Nachweis) : un titre absent, échu ou pas encore vérifié
+// que l'app ne bloque pas reste DIT (`vorbehalt`) mais ne demande plus de confirmation : la personne est `sicher`.
+// `belegt` (titre valable, rien en suspens) sert seulement à préférer, à choix égal, la personne dont le titre est valable.
+const NUR_HINWEIS = new Set([GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN]);
 const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
 
 const istArr = Array.isArray;
@@ -201,7 +205,7 @@ export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
     if (k && !nein.includes(k)) nein.push(k);
   }
   if (e.fiktiv) vorbehalt.push(GRUND.VERSTAERKUNG_FIKTIV);
-  return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
+  return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.every((g) => NUR_HINWEIS.has(g)), belegt: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
 }
 
 /**
@@ -223,7 +227,7 @@ function urteilGedaechtnis(ruhe) {
     let paar = m.get(k);
     if (!paar) { paar = [null, null]; m.set(k, paar); }
     const u = paar[raus] || (paar[raus] = kandidatPruefen(person, slot, beschaeftigt, ruhe));
-    return { ok: u.ok, sicher: u.sicher, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
+    return { ok: u.ok, sicher: u.sicher, belegt: u.belegt, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
   };
 }
 
@@ -349,8 +353,8 @@ export function personalPruefen({
     const m = new Map();
     for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
     urteil.set(s.key, m);
-    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher }));
-    ok.sort((a, b) => (a.sicher === b.sicher ? vergleiche(a.rid, b.rid) : a.sicher ? -1 : 1));
+    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher, belegt: m.get(p.id).belegt }));
+    ok.sort((a, b) => (a.sicher !== b.sicher ? (a.sicher ? -1 : 1) : a.belegt !== b.belegt ? (a.belegt ? -1 : 1) : vergleiche(a.rid, b.rid)));
     kandidaten.set(s.key, ok);
   }
 
@@ -465,7 +469,7 @@ export function personalPruefen({
         vorbehalt = true;
         const wer = unsichereSlots.map((s) => {
           const u = urteil.get(s.key).get(belegung.get(s.key).rid);
-          return `${name(n.personen.get(belegung.get(s.key).rid))} (${s.funktion}: ${u.vorbehalt.map((g) => grundText(g, s.funktion, ruhe)).join(", ")})`;
+          return `${name(n.personen.get(belegung.get(s.key).rid))} (${s.funktion}: ${u.vorbehalt.filter((g) => !NUR_HINWEIS.has(g)).map((g) => grundText(g, s.funktion, ruhe)).join(", ")})`;
         }).join("; ");
         gruende.push({ code: "BESTAETIGUNG_OFFEN", text: `Team besetzbar, aber noch zu bestätigen: ${wer}.`, quelle: "Personal" });
       }
@@ -491,7 +495,7 @@ export function personalPruefen({
     }
     for (const k of n.konflikte.filter((x) => x.engagementIds.includes(b.engagementId))) gruende.push({ code: k.code, text: k.text, quelle: "Wochenplan", ressourceId: k.ressourceId });
     for (const h of hinweise.filter((x) => x.engagementId === b.engagementId)) gruende.push({ code: h.code, text: h.text, quelle: h.quelle });
-    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für dieses Engagement ist keine Funktion angegeben.", quelle: "Bedarf" }); }
+    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für diesen Einsatz ist keine Funktion angegeben.", quelle: "Bedarf" }); }
     if (fehlendeQuellen.length) {
       vorbehalt = true;
       gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));

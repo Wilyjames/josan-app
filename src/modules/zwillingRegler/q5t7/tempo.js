@@ -106,9 +106,10 @@ export function sollKaskade({ gesamt = null, monat = null, soll = {}, einsaetze 
     beauftragt_h: monat ? monat.beauftragt_h : null, soll_h: monat ? R1(monat.beauftragt_h * g.wert) : null,
     ist_h: monat ? monat.erreicht_h : null, bis, bisLabel: bis == null ? null : gliedLabel(bis) };
 
+  // `tagGanz` : la semaine ENTIÈRE (24.12., point 10 : ici « 160 Std. », Schichten finies, à côté des heures de toute la semaine).
   // Projet (semaine) : chaque projet doit amener la même part de SES heures beauftragées
   const jeProjekt = new Map();
-  for (const x of liste) { const k = x.baustelle || "—"; jeProjekt.set(k, (jeProjekt.get(k) || 0) + num(x.stunden)); }
+  for (const x of Array.isArray(tagGanz) ? tagGanz.filter((y) => y && num(y.stunden) > 0) : liste) { const k = x.baustelle || "—"; jeProjekt.set(k, (jeProjekt.get(k) || 0) + num(x.stunden)); }
   const projekte = [...jeProjekt.entries()].map(([baustelle, h]) => ({ baustelle, beauftragt_h: R1(h), soll_h: R1(h * g.wert) }))
     .sort((a, b) => b.beauftragt_h - a.beauftragt_h || (a.baustelle < b.baustelle ? -1 : 1));
 
