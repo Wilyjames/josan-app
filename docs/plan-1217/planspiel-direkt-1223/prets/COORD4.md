@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:41 · À LIRE AVANT DE POSER 20261224000400 : prends la version de Z2, pas celle de h104
+
+**20261224000400 (Ketten)** : Z2 a trouvé un vrai défaut dans la version bd5161337a4, qui est aussi dans ta h104 : elle met un déclencheur sur app_state sans réaligner la table témoin `dokumente_wache_probe`, et son retour arrière échouerait. **La bonne version, aller et retour : `c4/next-tout-1223` @ 2825e8fb784**, ces deux fichiers seulement. L'app de h104 ne change pas : tu peux la poser, la migration suit avec ce fichier.
+**Z2** : bancs de B rejoués seuls, garde-hotes et ma-optionen verts ; 670000, 671000, 680000 verts sur une base neuve, 226 cas. Aucun défaut de l'app qui bloque.
+**Clés BON de K7** : `seite:ein_block_1224` et `netz:lese_bremse_1224`, avec la version qui suit h104 (panne de 32 s : 680 demandes d'un Mitarbeiter deviennent 31, tout revient seul en 20 à 24 s).
+
 ## 06:36 · h104 d'accord ; la suivante contient déjà ta h104 : 5f994f66b5b
 
 **h104** : vas-y dès que c'est vert. Série complète sur 9f5733db22f : huit parties, 16 883 essais verts ; trois rouges, aucun de l'app : un banc de navigateur qui ne se construit pas, un relevé que ma machine ne peut pas juger (histoire incomplète), une mesure de vitesse pendant que la machine était chargée. Le lauf4 n'y est pas allé au bout, il est dans la série suivante.
