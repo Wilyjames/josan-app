@@ -337,5 +337,12 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .uke-filter.uke-filter>.chip-pick{flex:1 1 auto;justify-content:center;margin:0}
  .shell .content .uke-neu.uke-neu>summary{display:flex;width:auto;justify-content:center}
 }
+/* ㉓ MA-TELEFON 24.12, téléphone, Fuhrpark : pas de ligne « Vorschlag » vide ; Postfach sur toute la largeur */
+@media (max-width:40rem){
+ .shell .content [data-anker="fzbedarf-zeile"]>td:empty{display:none!important}
+ .shell .content .fp-postfach-liste.fp-postfach-liste{width:100%!important;max-width:none;margin-inline:0!important;padding-right:0;box-sizing:border-box}
+ .shell .content .fp-postfach-liste .fp-postfach-kopf.fp-postfach-kopf{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ .shell .content .fp-postfach-liste .fp-postfach-kopf .kf-chip{justify-self:start}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
