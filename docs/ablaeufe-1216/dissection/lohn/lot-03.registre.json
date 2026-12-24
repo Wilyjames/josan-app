@@ -411,16 +411,16 @@
    ]
   },
   "src/modules/lohn/components/VertragsWochenstunden.jsx": {
-   "lignes": 115,
+   "lignes": 114,
    "tranches": [
     [
      1,
-     52,
-     "Vertragliche Wochenstunden: setzen() ignoriert bei gesperrt (lohnSperre aus LohnSaetze, Z.39), wochenstundenSetzen → setStammdaten (Z.42, kein Rücklesen), Journal vertragsvolumen_geaendert (Z.43). Schreibgeste lohn.wochenstundenSetzen, Profil lohn (lohnsaetzeSetzen-Wache), App-Eingabe, gültig ab je Eintrag. · Relu en entier le 24.12 : au téléphone cinq lignes d'abord, un geste montre toutes (Z.29, 36, 99) ; le Journal seulement après une écriture acceptée (Z.44). · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     51,
+     "Vertragliche Wochenstunden: setzen() ignoriert bei gesperrt (lohnSperre aus LohnSaetze, Z.39), wochenstundenSetzen → setStammdaten (Z.42, kein Rücklesen), Journal vertragsvolumen_geaendert (Z.43). Schreibgeste lohn.wochenstundenSetzen, Profil lohn (lohnsaetzeSetzen-Wache), App-Eingabe, gültig ab je Eintrag. · Relu en entier le 24.12 : au téléphone cinq lignes d'abord, un geste montre toutes (Z.29, 36, 99) ; le Journal seulement après une écriture acceptée (Z.44). · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. 24.12 (gelesen): alle Zeilen auch am Telefon; nur eine gezielt geöffnete Person steht zuerst allein."
     ],
     [
-     53,
-     115,
+     52,
+     114,
      "Tabelle mit Quelle (eingetragen / aus Vertragsart × 12 ÷ 52 / fehlt), Entfernen per × (setzen mit leer), Zeileneingabe unter Schalter lohn:vws_zeile_eingabe_1121 (vwsZeileAn Z.111), Block DatevPnrUebernahme. Fehlende Vertragsstunden nur als Chip angezeigt, kein Signal, kein Regler. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]

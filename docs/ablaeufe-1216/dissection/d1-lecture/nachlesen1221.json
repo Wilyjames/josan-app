@@ -742,21 +742,21 @@
    ]
   },
   "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
-   "lignes": 76,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     34,
-     "Clé lohn:krank_tag_antwort_1224 (AUS : null partout). krankFolgetag : Krank qui commence le lendemain d'une Nachtschicht finie plus tôt que prévu. krankTagFrage : l'état de la question pour une ligne du constat, avec le jugement de la paie pour le jour entier (krankTagUrteil, krankTagRest, krankTagBoden) ; lecture seule."
+     36,
+     "Clé lohn:krank_tag_antwort_1224 (AUS : null partout). krankFolgetag : Krank qui commence le lendemain d'une Nachtschicht finie plus tôt que prévu. krankTagFrage : l'état de la question pour une ligne du constat, avec le jugement de la paie pour le jour entier (krankTagUrteil, krankTagRest, krankTagBoden) ; lecture seule. 24.12 (relu) : krankFrageOffen, sans réponse ou sans Ist-Zeit freigegeben le mois ne se clôt pas."
     ],
     [
-     35,
-     47,
-     "ANTWORT, stunden, krankTagFolge : la phrase qui dit ce que la réponse fait dans la paie (heures faites, reste en Krank, Ist-Zeit freigegeben manquante, décompte à 0)."
+     37,
+     50,
+     "ANTWORT, stunden, krankTagFolge : la phrase qui dit ce que la réponse fait dans la paie (heures faites, reste en Krank, Ist-Zeit freigegeben manquante, décompte à 0). Sans réponse, la Schicht seule est payée (75953e7038e)."
     ],
     [
-     48,
-     76,
+     51,
+     79,
      "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus."
     ]
    ]
