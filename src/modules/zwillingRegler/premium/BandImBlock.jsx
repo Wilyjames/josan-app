@@ -5,7 +5,7 @@ import { tt } from "../../../i18n.js";
 import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 import { simAbsichtSetzen } from "../q6/simAbsicht.js";
 import { istGedeckt, useBlockTeil, useBlockTeile, useJosanGesten } from "../../gemeinsam/einBlock.js";
-import { BandFaelle } from "./BandPremium.jsx";
+import { BandFaelle } from "./BandFaelle.jsx";
 import { ZpGehandelt } from "./bandPremiumReste.jsx";
 import { Zp, ZpAktion } from "./Teile.jsx";
 
