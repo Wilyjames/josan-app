@@ -11,7 +11,10 @@ import { periodenFenster } from "../../statistik/logic.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { zuordnungBefund, kostenBefund, wirtschaftBefund, defizitBefund, postenAusHerkunft, postenAusVerwaltung, mitSummeOhneTag, PROGNOSE_TAGE } from "./geldZwilling.js";
 import { jahreslohnAn } from "./jahreslohn1223.js";   // fix:controlling_jahreslohn_1223 (AUS : les chiffres d'hier)
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { geldTeile } from "./geldTeile1224.js"; import { zahlOeffnetAn } from "../../statistik/zahlTeile1224.js"; import { kostenPositionLabel } from "../../statistik/logic.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
+
+/** Die Position hinter einem Betrag, nur wenn die Zahl sich öffnet : sonst bleiben die Posten wie gestern. */
+const mitPosition = (f) => (zahlOeffnetAn() ? (x) => { const kp = f(x); return { kp, label: kostenPositionLabel(kp) || x.label || "" }; } : null);
 
 const STATISTIK = Object.freeze({
   statzuord: { rechne: zuordnungBefund, ueber: "Zwilling · Kosten-Zuordnung", anker: "zwilling.geld-zuordnung" },
@@ -33,7 +36,7 @@ export default function GeldZwillingPanel({ view, an = undefined, ...rest }) {
   return <StatistikInnen view={view} {...rest} />;
 }
 
-function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr", anker = null, heute = undefined }) {
+function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr", anker = null, heute = undefined, drole = null, goto = null, weeks = null, alleKosten = null }) {
   const v = STATISTIK[view];
   const daten = useMemo(() => {
     const h = heute || heuteIso();
@@ -44,24 +47,26 @@ function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr
     const f = periodenFenster(periode, anker || new Date()) || { von: tagMinus(h, 365), bis: h };
     const einsaetze = ausGeld(rentab.geld && rentab.geld.all);
     if (view === "rentab") return { zeilen: jahreslohnAn() ? res.zeilen.map(mitSummeOhneTag) : res.zeilen, einsaetze, heute: h, von: f.von, bis: f.bis, ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) };
-    return { posten: postenAusHerkunft(res.zeilen), einsaetze, heute: h, von: f.von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" };
-  }, [view, rentab, zuordnung, periode, anker, heute]);
-  return <ZwillingBefund an rechne={v.rechne} daten={daten} ueber={v.ueber} anker={v.anker} bereit={!!daten} />;
+    const nach = new Map((alleKosten || []).map((k) => [String(k && k.id), k])); return { posten: postenAusHerkunft(res.zeilen, mitPosition((h) => nach.get(String(h.id)) || { id: h.id, bezeichnung: h.label, quelle: h.quelle === "eigene" ? null : h.quelle, eigen: h.quelle === "eigene" })), einsaetze, heute: h, von: f.von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" };
+  }, [view, rentab, zuordnung, periode, anker, heute, alleKosten]);
+  const teile = useMemo(() => (daten && zahlOeffnetAn() ? { drole, goto, rechne: geldTeile(view, daten, { res: rentab && rentab.res, geld: rentab && rentab.geld, weeks, alleKosten: alleKosten || [], periode, anker: anker || new Date(), lohnUnbekannt: !!(rentab && rentab.lohnDatenFehlen && !rentab.ausAgregat), jePerson: siehtLohnJePerson(drole), agregatTs: rentab && rentab.ausAgregat ? rentab.agregatTs || null : null }) } : null), [view, daten, rentab, weeks, alleKosten, periode, anker, drole, goto]);
+  return <ZwillingBefund an rechne={v.rechne} daten={daten} ueber={v.ueber} anker={v.anker} bereit={!!daten} teile={teile} />;
 }
 
 /** Personalakte · Kosten : les positions de la Verwaltung qui nomment une Baustelle, contre le plan (`weeks`). */
-export function VerwaltungKostenZwilling({ vw, weeks = null, an = undefined, heute = undefined }) {
+export function VerwaltungKostenZwilling({ vw, weeks = null, an = undefined, heute = undefined, drole = null, goto = null }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   if (!ein) return null;
-  return <VerwaltungInnen vw={vw} weeks={weeks} heute={heute} />;
+  return <VerwaltungInnen vw={vw} weeks={weeks} heute={heute} drole={drole} goto={goto} />;
 }
 
-function VerwaltungInnen({ vw, weeks, heute }) {
+function VerwaltungInnen({ vw, weeks, heute, drole, goto }) {
   const daten = useMemo(() => {
     if (!vw || !Array.isArray(vw.kostenPositionen) || !Array.isArray(weeks)) return null;
     const h = heute || heuteIso();
-    return { posten: postenAusVerwaltung(vw.kostenPositionen), einsaetze: ausPlan(weeks), heute: h, von: tagMinus(h, 90), quelle: "Kostenpositionen der Personalakte mit Baustelle, letzte 90 Tage" };
+    return { posten: postenAusVerwaltung(vw.kostenPositionen, mitPosition((k) => k)), einsaetze: ausPlan(weeks), heute: h, von: tagMinus(h, 90), quelle: "Kostenpositionen der Personalakte mit Baustelle, letzte 90 Tage" };
   }, [vw, weeks, heute]);
-  return <ZwillingBefund an rechne={kostenBefund} daten={daten} ueber="Zwilling · Kosten je Baustelle" anker="zwilling.geld-verwaltung-kosten" bereit={!!daten} />;
+  const teile = useMemo(() => (daten && zahlOeffnetAn() ? { drole, goto, rechne: geldTeile("kosten", daten) } : null), [daten, drole, goto]);
+  return <ZwillingBefund an rechne={kostenBefund} daten={daten} ueber="Zwilling · Kosten je Baustelle" anker="zwilling.geld-verwaltung-kosten" bereit={!!daten} teile={teile} />;
 }
 export { PROGNOSE_TAGE };

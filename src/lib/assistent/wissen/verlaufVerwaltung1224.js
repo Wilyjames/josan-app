@@ -19,8 +19,8 @@ export function imBereichVerwaltung(e) {
 }
 /** Was davon zur Antwort geht : wann, wo, was, wer es war, wen es betrifft, und bei einem Urlaub die Tage. Kein Grund, keine Einzelheit, keine Nummer. */
 export function eintragFuerVerwaltung(e) {
-  const r = obj(e.ref), text = typeof e.ref === "string" ? e.ref : "";
+  const r = obj(e.ref), d = obj(e.details), text = typeof e.ref === "string" ? e.ref : "";   // Dokument, Schulung : die Person steht nur in den Einzelheiten (A6)
   const urlaub = /urlaub/i.test(`${txt(r.typ)} ${txt(e.aktion)}`);
   return { ts: e.ts || "", domaene: txt(e.domaene), aktion: txt(e.aktion), ref: text, akteur: typeof e.akteur === "string" ? e.akteur : txt(obj(e.akteur).name), geprueft: true,
-    maId: txt(r.mitarbeiterId || r.maId), maName: txt(r.maName || r.name), art: urlaub ? "Urlaub" : "", von: urlaub ? txt(r.von).slice(0, 10) : "", bis: urlaub ? txt(r.bis).slice(0, 10) : "" };
+    maId: txt(r.mitarbeiterId || r.maId || d.mitarbeiterId), maName: txt(r.maName || r.name), art: urlaub ? "Urlaub" : "", von: urlaub ? txt(r.von).slice(0, 10) : "", bis: urlaub ? txt(r.bis).slice(0, 10) : "" };
 }

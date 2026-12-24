@@ -1,5 +1,8 @@
 // FONCTIONS-1, 24.12.2026 — welche Zahl offen ist (ZahlAuf.jsx) : eine je Tabelle. `zahlZeigen` : ein anderer Block derselben Seite, oder Wily, öffnet eine Zahl der Rentabilität.
-import { useEffect, useRef, useState } from "react"; import { zahlOeffnetAn } from "./zahlTeile1224.js"; import { zahlPost, zahlPostHoeren, zahlMerken } from "../../lib/navigation/zielImFeld1224.js";
+import { useEffect, useRef, useState } from "react"; import { zahlOeffnetAn } from "./zahlTeile1224.js"; import { zahlPost, zahlPostHoeren, zahlMerken } from "../../lib/navigation/zielImFeld1224.js"; import { feldZiel } from "../../lib/navigation/feldZiel1224.js"; import { zielSetzen } from "../suche/ziel.js";
+
+/** Zum Eintrag : Schirm, Zeile, Haus. `z` : das `ziel` eines Teils (positionZiel, rechnungZiel …). */
+export function zumEintrag(goto, z) { if (z.haus) zielSetzen("unterkunft", "haus:fokus", { hausId: z.haus, seg: "haeuser" }); goto(z.view, z.opt); if (z.feld) feldZiel({ feld: z.feld, oeffner: z.oeffner || null }); }
 
 export const zahlZeigen = (k, s) => zahlPost({ k, s });
 
