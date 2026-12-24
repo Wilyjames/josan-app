@@ -29,7 +29,7 @@ describe("Was die Zeile sagt", () => {
     expect(kopfZeile([{ ...KARTE, id: "projekte.lage" }, b]).zahl).toBe(2); expect(kopfZeile([b]).zahl).toBe(3);
   });
   it("nichts, noch nicht gelesen, nicht gelesen : drei verschiedene Sätze, nie eine falsche Null", () => {
-    expect(kopfZeile([{ art: "faelle", faelle: [] }]).titel).toBe("Hier wartet nichts");
+    expect(kopfZeile([{ art: "faelle", faelle: [] }]).titel).toBe("Keine weiteren Punkte");
     expect(kopfZeile([{ art: "faelle", faelle: [], laedt: "laedt" }])).toMatchObject({ zahl: null, text: "Wird noch gelesen …" });
     expect(kopfZeile([{ art: "faelle", faelle: [], laedt: "fehler" }]).text).toBe("Nicht alles ist gelesen.");
   });

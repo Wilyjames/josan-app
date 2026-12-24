@@ -14,6 +14,7 @@
   3. « Stand » : ce qui informe sans rien demander ;
   4. combien de points attendent sur d'autres pages, avec « Lage öffnen » ;
   5. « Was wäre wenn? », puis « Im Digitalen Zwilling zeigen ».
+- Rien à ajouter : « Keine weiteren Punkte » (la page a sa propre liste au-dessus ; jamais « rien n'attend »).
 - Les phrases de concept des modules ne se lisent plus. Comment un nombre est compté est sous « Woher kommt das? ». Ce qui n'a pas pu être lu reste écrit.
 - « Später » et « Dossier öffnen » de Josan sont sur la ligne du cas.
 - Un lien vers un endroit rangé dans le bloc l'ouvre d'abord.

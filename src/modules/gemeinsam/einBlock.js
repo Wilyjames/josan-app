@@ -44,7 +44,7 @@ export function istGedeckt(liste, f) {
   });
 }
 /** Ces lignes du Zwilling comptent, à leur façon, les mêmes cas que la carte de la page : elles restent, fermées, sous elle. */
-const DIESELBEN = { "projekte.lage": ["zwilling.projekte"], "ln.lage-zuerst": ["zwilling.ln", "zwilling.ln-postfach"], "df.lage-zuerst": ["zwilling.durchfuehrung-abgleich"] };
+const DIESELBEN = { "projekte.lage": ["zwilling.projekte"], "ln.lage-zuerst": ["zwilling.ln", "zwilling.ln-postfach"], "df.lage-zuerst": ["zwilling.durchfuehrung-abgleich"], "personal.lage": ["zwilling.nachweise", "zwilling.unterweisungen", "zwilling.vorsorge", "zwilling.urlaub"] };
 export const unterDerKarte = (id, liste) => liste.some((t) => t.art === "karte" && t.zahl > 0 && (DIESELBEN[t.id] || []).includes(id));
 
 /** Pur : ce que dit la ligne fermée. `josan` : les phrases de Josan qu'aucune autre pièce ne dit déjà. */
@@ -56,8 +56,9 @@ export function kopfZeile(liste, josan = []) {
   const text = erste ? erste.zuerst || erste.text || erste.satz : "";
   if (zahl) return { zahl, titel: `${zahl} ${zahl === 1 ? "Punkt wartet" : "Punkte warten"} hier`, text: `Zuerst: ${text}` };
   if (band && band.laedt) return { zahl: null, titel: "Was hier wartet", text: band.laedt === "fehler" ? "Nicht alles ist gelesen." : "Wird noch gelesen …" };
+  // La page a sa propre liste au-dessus : on ne dit pas « rien n'attend ici », seulement que rien ne s'y ajoute.
   const stand = liste.find((t) => t.art === "karte" && t.satz) || liste.find((t) => t.art === "befund" && t.satz) || liste.find((t) => t.satz);
-  return { zahl: 0, titel: "Hier wartet nichts", text: stand ? stand.satz : "" };
+  return { zahl: 0, titel: "Keine weiteren Punkte", text: stand ? stand.satz : "" };
 }
 
 /** D'une phrase d'explication, seulement ce qui manque aujourd'hui (« Nicht gelesen: … ») ; le reste dit comment on compte et va sous « Woher kommt das? ». */

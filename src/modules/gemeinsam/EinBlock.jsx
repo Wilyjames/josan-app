@@ -55,8 +55,8 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
     const nach = (f) => teile.filter(f), unter = (t) => t.art === "befund" && unterDerKarte(t.id, teile);
     return {
       wartet: [...nach((t) => t.art === "faelle" && t.sichtbar), ...nach((t) => t.art === "karte" && t.zahl > 0), ...nach((t) => t.art === "befund" && t.zahl > 0 && !unter(t)), ...nach(unter)],
-      gut: nach((t) => t.art === "gut" || (t.art === "karte" && t.zahl === 0) || (t.art === "befund" && t.zahl === 0 && !unter(t))),
-      stand: [...nach((t) => t.art === "stand"), ...nach((t) => t.art === "ausblick")], wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
+      gut: nach((t) => t.art === "gut" || (t.art === "befund" && t.zahl === 0 && !unter(t))),
+      stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
     };
   }, [teile]);
   // Un geste qui va à un endroit rangé ici ouvre d'abord le bloc.
