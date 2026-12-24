@@ -49,8 +49,10 @@ function seiteSchnell(page, eigen) {
     const durch = (r) => r.continue(); offen.set(weg, content); eigen.add(adresse);
     try {
       await page.route(adresse, durch);
-      const griff = await page.evaluateHandle((u) => new Promise((ja) => { const s = document.createElement("script"); s.crossOrigin = "anonymous"; s.async = false;
-        s.onload = () => ja(s); s.onerror = () => { s.remove(); ja(null); }; s.src = u; document.head.appendChild(s); }), adresse);
+      // Le texte est LU à l'adresse locale, puis posé EN LIGNE, comme le fait Playwright : un script chargé par « src » résoudrait ses import()
+      // relatifs contre cette adresse (ecrans-172-1217 : trois requêtes que l'écran ne fait pas).
+      const griff = await page.evaluateHandle((u) => new Promise((ja) => { const x = new XMLHttpRequest(); x.open("GET", u); x.onerror = () => ja(null);
+        x.onload = () => { if (x.status !== 200) { ja(null); return; } const s = document.createElement("script"); s.type = "text/javascript"; s.text = x.responseText; document.head.appendChild(s); ja(s); }; x.send(); }), adresse);
       return griff.asElement() || await alt(o);
     } finally { offen.delete(weg); await page.unroute(adresse, durch).catch(() => {}); }
   };
