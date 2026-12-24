@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen } from "./gesprochenMehr.js";
+import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -250,6 +250,7 @@ const ALLTAG_MA = [
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
 const MEHR = mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION });
+const FREMDE = fremdeFragen({ B, Z });
 const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [
   // Lohn
@@ -345,6 +346,7 @@ const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 export function schriftlich(text, woerter = null, drole = null) {
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
+  if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re]) => re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
   if (!(DEUTSCH.test(f) || KURZ.test(f)) || FREMD.test(f)) return roh;
   const orte = (woerter && woerter.baustellen) || [], leute = (woerter && woerter.personen) || [];
   let vor = "";
