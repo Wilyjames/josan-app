@@ -13,7 +13,7 @@
 //  La Meldung de chaque Behinderung (décision ③) part APRÈS l'accord du serveur, d'après ce que le
 //  serveur dit NOUVEAU (`neue_behinderungen`), avec un id fixe : un rejeu ne sonne pas deux fois.
 // ============================================================
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js"; import { aufLeseWiederDa } from "../../data/leseBremse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, eintragFehler, behinderungMeldung } from "./logic.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 
@@ -27,12 +27,13 @@ async function rpc(name, args) {
   catch (e) { if (istNetzAusfall(e)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true }); throw e; }
   const { data, error } = res || {};
   if (error) {
-    if (istNetzAusfall(error)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
+    if (istNetzAusfall(error) || rpcPanne(res)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
   return data;
 }
 
+let laufend = null;
 // ---- le brouillon de l'appareil ----
 export const AUSSTEHEND_LAGER = "bautagebuch:ausstehend";
 export const ABGELEHNT_LAGER = "bautagebuch:abgelehnt";
@@ -83,11 +84,12 @@ export const bautagebuchRepository = Object.freeze({
     } catch (e) {
       if (!e || !e.ohneNetz) throw e;
       schreibenLager(AUSSTEHEND_LAGER, [...alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortK)), x]);
-      return { gespeichert: false, wartet: true };
+      wacheStarten(); spaeterNochmal(); return { gespeichert: false, wartet: true };
     }
   },
   /** Le rejeu : chaque brouillon part ; sans réseau on s'arrête ; un refus passe « abgelehnt ». */
-  async ausstehendeSenden() {
+  ausstehendeSenden() { return (laufend ||= bautagebuchRepository.ausstehendeEinmal().finally(() => { laufend = null; })); },   // un seul rejeu à la fois
+  async ausstehendeEinmal() {
     let gesendet = 0, abgelehntN = 0;
     for (const x of ausstehend()) {
       try {
@@ -112,14 +114,24 @@ export const bautagebuchRepository = Object.freeze({
   freigeben: (id, schluessel, frei) => rpc("bautagebuch_freigeben", { p_id: id, p_schluessel: schluessel, p_frei: !!frei }),
 });
 
+/** MA-3 24.12 : tant qu'une entrée attend, on repasse toutes les 30 s (panne du serveur : le téléphone reste « en ligne »). */
+export const NOCHMAL_MS = 30000;
+let uhr = null;
+function spaeterNochmal() {
+  if (uhr || !ausstehend().length) return;
+  uhr = setTimeout(() => { uhr = null; if (ausstehend().length) bautagebuchRepository.ausstehendeSenden().catch(() => {}).then(spaeterNochmal); }, NOCHMAL_MS);
+  if (uhr && typeof uhr.unref === "function") uhr.unref();
+}
+
 let wacheAn = false;
 /** Une fois par appareil : la reconnexion renvoie les brouillons. */
 export function wacheStarten() {
   if (wacheAn || typeof window === "undefined" || !window.addEventListener) return;
   wacheAn = true;
+  aufLeseWiederDa(() => { if (ausstehend().length) bautagebuchRepository.ausstehendeSenden().catch(() => {}); });   // MA-3 24.12 : serveur en panne, « online » ne viendra pas
   window.addEventListener("online", () => { bautagebuchRepository.ausstehendeSenden().catch((e) => console.warn("[bautagebuch] rejeu", e)); });
   if (ausstehend().length && !(typeof navigator !== "undefined" && navigator.onLine === false))
-    bautagebuchRepository.ausstehendeSenden().catch((e) => console.warn("[bautagebuch] rejeu", e));
+    bautagebuchRepository.ausstehendeSenden().catch((e) => console.warn("[bautagebuch] rejeu", e)).then(spaeterNochmal);
 }
 export function _wacheZuruecksetzen() { wacheAn = false; }
 

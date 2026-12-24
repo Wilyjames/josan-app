@@ -6,10 +6,10 @@
 //  Cloche et Verlauf sont best-effort : la déclaration posée ne tombe jamais
 //  parce qu'une cloche n'est pas partie.
 // ============================================================
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js"; import { aufLeseWiederDa } from "../../data/leseBremse.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { OHNE_NETZ_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
+import { OHNE_NETZ_TEXT, PANNE_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
 import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
 
@@ -24,6 +24,7 @@ async function rpc(name, args) {
   catch (e) { if (istNetzAusfall(e)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true }); throw e; }
   const { data, error } = res || {};
   if (error) {
+    if (rpcPanne(res)) throw Object.assign(new Error(PANNE_TEXT), { ohneNetz: true, serverPanne: true, code: error.code || null });   // MA-3 24.12 : rien n'est jugé, la déclaration attend sur l'appareil (avant : texte brut du serveur, rien de gardé)
     if (istNetzAusfall(error)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
@@ -64,11 +65,11 @@ export const arbeitsunfallRepository = Object.freeze({
       if (!(e && e.ohneNetz)) throw e;
       const uid = await sitzungUid();
       if (!einreihen(uid, f)) throw e;
-      return { wartet: true, id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true };
+      spaeterNochmal(); return { wartet: true, ...(e.serverPanne ? { serverPanne: true } : {}), id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true };
     }
   },
   /** La file du compte connecté : rejouer (au retour du réseau), lire (date + Baustelle à l'écran), retirer. */
-  async nachholen() { const uid = await sitzungUid(); return uid ? nachholen(uid, (f) => arbeitsunfallRepository.melden(f)) : []; },
+  nachholen() { return (lauf ||= (async () => { const uid = await sitzungUid(); return uid ? nachholen(uid, (f) => arbeitsunfallRepository.melden(f)) : []; })().finally(() => { lauf = null; spaeterNochmal(); })); },
   async wartende() { const uid = await sitzungUid(); return wartende(uid).map((e) => ({ id: e.id, am: e.am, baustelle: e.baustelle, fehler: e.fehler || null })); },
   async verwerfen(id) { const uid = await sitzungUid(); return entfernen(uid, id); },
   /** MA : SES déclarations. */
@@ -81,8 +82,18 @@ export const arbeitsunfallRepository = Object.freeze({
   bearbeiten: (id, bg = null, bgAm = null) => rpc("verbandbuch_bearbeiten", { p_id: id, p_bg: bg, p_bg_am: bgAm }),
 });
 
+// MA-3 24.12 : serveur en panne, « online » ne viendra pas. Tant qu'une déclaration non refusée attend, on repasse toutes les 30 s.
+export const NOCHMAL_MS = 30000;
+let uhr = null, lauf = null;
+function spaeterNochmal() {
+  if (uhr) return;
+  uhr = setTimeout(async () => { uhr = null; const uid = await sitzungUid(); if (wartende(uid).some((e) => !e.fehler)) arbeitsunfallRepository.nachholen().catch(() => {}); }, NOCHMAL_MS);
+  if (uhr && typeof uhr.unref === "function") uhr.unref();
+}
+
 // Le retour du réseau rejoue la file du compte connecté (le module est chargé avec l'app MA : MaC2EinreichenBlatt, MaC2Antrag).
 if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !(import.meta.env && import.meta.env.MODE === "test")) {
   window.addEventListener("online", () => { arbeitsunfallRepository.nachholen().catch((e) => console.warn("[arbeitsunfall] nachholen", e)); });
+  aufLeseWiederDa(() => { arbeitsunfallRepository.nachholen().catch(() => {}); });
   setTimeout(() => { if (typeof navigator === "undefined" || navigator.onLine !== false) arbeitsunfallRepository.nachholen().catch(() => {}); }, 5000);
 }
