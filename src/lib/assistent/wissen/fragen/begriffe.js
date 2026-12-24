@@ -303,6 +303,11 @@ export const BEGRIFFE = Object.freeze({
   neubei: "neu_bei neu_im_betrieb neu_im_team neue_mitarbeiter neu_eingestellt",
   eingegangen: "eingegangen =eingang reingekommen hereingekommen angekommen",
   geprueft: "=gepruft =geprufte",
+  allesbereit: "alles_bereit alles_vorbereitet alles_startklar tout_est_pret tout_pret everything_ready is_all_ready hersey_hazir her_sey_hazir wszystko_gotowe wszystko_jest_gotowe totul_este_gata totul_gata totul_e_gata",
+  zuviel: "zu_viel zu_viele_stunden =trop trop_d'heures too_much too_many_hours cok_fazla =fazla za_duzo prea_mult prea_multe",
+  genugleute: "genug_leute genug_personal genug_mitarbeiter assez_de_monde assez_de_personnes assez_de_personnel assez_de_gens enough_people enough_staff yeterli_personel yeterli_eleman yeterli_kisi yeterince_personel dosc_ludzi wystarczajaco_ludzi wystarczy_ludzi destui_oameni destul_personal suficienti_oameni",
+  probleme: "problem sorun =sorunlu klopot =schlecht schwierigkeit =arger difficult",
+  meiste: "=meisten =meiste am_meisten le_plus =plus =most =worst en_cok en_fazla najwiecej cele_mai =schlecht =schlechtesten",
 });
 
 /** Une ligne par façon de poser la question. `!idée` interdit la ligne. */
@@ -313,6 +318,10 @@ export const MUSTER = Object.freeze({
   "plan-f3": ["wer alsfunktion", "wer alsfunktion baustelle", "wer alsfunktion arbeitet", "wer alsfunktion frei", "wer kann funktion !gegenfahrt", "wer kann baustelle !findet"],
   "plan-f4": ["wer schicht nicht reagiert", "wer nicht reagiert !chat", "wieviel nicht bestaetigt !ln !baustelle", "wer nicht nochzusagen", "wer nochzusagen fehlt", "schicht nicht bestaetigt !hinaus !ln !istzeit !kunde", "wer nicht bestaetigt", "wer schicht nicht bestaetigt", "wer nochzusagen", "bestaetigt fehlt", "bestaetigt offen", "bestaetigt morgen", "bestaetigt woche", "bestaetigt heute"],
   "plan-f5": ["ruhe verletzt", "wer zwischen wenig", "wer zwischen wenig ruhe", "wenig zwischen schicht", "ruhe wenig", "wer ruhe !urlaub !rest", "wer ruhe wenig", "ruhe schicht wenig"],
+  "plan-f28": ["allesbereit"],
+  "plan-f29": ["genugleute"],
+  "plan-f30": ["wer arbeitet zuviel", "person arbeitet zuviel"],
+  "plan-f31": ["kunde probleme meiste", "baustelle probleme meiste"],
   "plan-f6": ["schicht unbesetzt", "schicht unbesetzt woche", "posten unbesetzt", "posten unbesetzt woche", "schicht nicht unbesetzt", "schicht nicht unbesetzt woche", "posten nicht unbesetzt offen", "luecken", "luecken soll", "luecken geaendert", "luecken baustelle", "luecken schicht", "luecken soll woche", "luecken unvollst", "luecken unvollst soll", "plaetze fuellen", "plaetze fuellen rest", "schicht leer", "schicht leer nicht", "schicht leer woche", "schicht leer unvollst", "fehlt jemand baustelle !abwesend !auftrag !ln !beleg", "fehlt jemand baustelle morgen !ln !beleg", "posten offen", "posten offen woche", "wo offen woche !beleg", "offen woche !beleg !antrag !ln !istzeit !tank !aufgabe !nachtrag !abweichung !schicht !kette !ereignis", "posten fehlt !auftrag", "posten fehlt woche", "posten fehlt wo", "wieviel posten woche", "posten woche braucht"],
   "plan-f7": ["schicht unvollst !material !istzeit", "plan unvollst", "schicht nicht unvollst", "schicht fehlt unvollst", "schicht nicht treffpunkt", "schicht fehlt treffpunkt"],
   "plan-f8": ["wer freigenommen frei", "wer freigenommen frei hatgeraet", "wer freigenommen frei morgen", "wer krank", "wer krank heute", "wer krank woche", "wer imurlaub urlaub", "wer imurlaub urlaub monat", "wer imurlaub urlaub heute", "wer imurlaub urlaub morgen", "wieviel person abwesend !posten !ln !beleg !dokument !material", "wer abwesend", "wer kommt nicht woche", "wer abwesend woche", "wer urlaub woche"],
@@ -460,6 +469,7 @@ export const MUSTER = Object.freeze({
   "sys-f5": ["doppelt system", "doppelt system wasda", "doppelt person", "doppelt daten", "doppelt"],
   // Mitarbeiter
   "ma-f1": ["morgen arbeitet !wer !wieviel", "heute arbeitet !wer !wieviel", "nacht meine !wer", "nacht schicht !wer", "losgehen wann", "losgehen morgen", "losgehen wann morgen", "schicht meine heute", "schicht !bestaetigt !fehlt !nacht", "meine heute arbeitet", "meine arbeitet", "meine morgen arbeitet", "wann meine arbeitet", "wann meine anfang", "wo meine morgen !haus !wohnt !bett", "wo meine heute !haus !wohnt !bett", "wo arbeitet", "heute morgen meine !braucht"],
+  "ma-f24": ["meine offen !lohn !vorschuss !beleg !bestaetigt"],
   "ma-f2": ["treffpunkt", "treffpunkt meine morgen", "treffpunkt wo meine morgen"],
   "ma-f3": ["mitnehmen", "mitnehmen meine", "mitnehmen wasist", "mitnehmen wasist meine", "mitnehmen morgen", "mitnehmen meine morgen", "fehlt morgen !unterschreiben !beleg !tank", "fehlt meine !unterschreiben !beleg !tank", "fehlt schicht", "braucht morgen", "komplett morgen", "meine morgen fehlt"],
   "ma-f11": ["bestaetigt meine !wiemache", "nicht bestaetigt !wiemache", "schicht bestaetigt !wiemache", "bestaetigt offen !wiemache", "bestaetigt braucht !wiemache"],

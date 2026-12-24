@@ -4,7 +4,7 @@
 //
 //  UNE fonction pour les questions, les ordres et la voix : elle passe sur la phrase AVANT tous les lecteurs et y remet le nom exact de la maison.
 //    « wann arbeitet Miller » → « wann arbeitet Max Müller » · « Schwarz mann » → « Karl Schwarzmann » · « Bus fünf » → « Bus 5 »
-//  namenRichten(text, woerter) → { text, ersetzt: [{ feld, von, wert }], mehrere: null | { von, namen, exakt, saetze } }
+//  namenRichten(text, woerter) → { text, ersetzt: [{ feld, von, wert }], mehrere: null | { von, namen, felder, exakt, saetze } }
 //   · un seul candidat sûr : pris, et la phrase montrée porte le nom entier ;
 //   · plusieurs, ou un seul trop loin de ce qui est dit : rien n'est choisi, les noms sont à toucher (`mehrere`) ;
 //   · un jour, un mois, un nombre, un mot de tous les jours ou du métier n'est jamais corrigé en nom.
@@ -92,6 +92,22 @@ function naehe(a, b) {
   return f <= 1 ? 2 : f === 2 && n >= 10 ? 3 : null;
 }
 const wortVon = (roh) => ({ s: schrift(roh), k: klang(roh) });
+/** Un nom polonais, roumain ou turc, tel qu'une dictée allemande l'écrit : « Çelik » → « Tschelik », « Szymański » → « Schimanski », « Ciobanu » → « Tschobanu ». */
+const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"], [/ą/g, "on"], [/ń/g, "n"], [/ź/g, "s"], [/y/g, "i"], [/z(?=i)/g, "sch"], [/(?<!s|t)c(?=i)/g, "tsch"], [/(?<!s|t)c(?!h)/g, "z"]],
+  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou])i/g, "tsch"], [/(?<!s)c(?=[ei])/g, "tsch"], [/g(?=[ei])/g, "dsch"], [/j/g, "sch"], [/ă/g, "e"], [/[âî]/g, "i"]],
+  TR = [[/c/g, "dsch"], [/ç/g, "tsch"], [/ş/g, "sch"], [/ğ/g, ""], [/ı/g, "i"], [/y/g, "j"], [/v/g, "w"]], TR2 = [[/ğ/g, "g"], ...TR];
+/** « Hanau Hbf » se dit « Hanau Hauptbahnhof ». */
+const KURZ = { hbf: "hauptbahnhof", bf: "bahnhof", bhf: "bahnhof", gbf: "guterbahnhof", rbf: "rangierbahnhof", pbf: "personenbahnhof", str: "strasse", st: "sankt" };
+const gehoert = (roh, person) => { if (!person) return []; const w = String(roh).toLowerCase(), aus = new Map([[wortVon(roh).s, null]]); for (const regeln of [PL, RO, TR, TR2]) { const x = wortVon(regeln.reduce((t, [a, b]) => t.replace(a, b), w)); if (!aus.has(x.s)) aus.set(x.s, x); } return [...aus.values()].filter(Boolean); };
+/** La plus petite distance à un nom, écrit ou entendu ; entendu ne vaut jamais « le même mot ». */
+const naehesteZu = (g, w) => { let c = naehe(g, w) ?? 9; for (const h of w.h || []) { const n = naehe(g, h); if (n !== null) c = Math.min(c, Math.max(1, n)); } return c; };
+const BUCHSTABE = { be: "b", ce: "c", zee: "c", de: "d", ef: "f", ge: "g", ha: "h", jot: "j", ka: "k", el: "l", em: "m", en: "n", pe: "p", er: "r", es: "s", te: "t", vau: "v", fau: "v", we: "w", ix: "x", ypsilon: "y", zet: "z", zett: "z", ku: "q" };
+/** Un numéro dit : chiffres l'un après l'autre, par paires, ou en un nombre (« fünf hundert zwölf »), lettres dites ou épelées. → les écritures possibles. */
+function nummern(l) {
+  const aus = new Set(), kopf = l.findIndex((t) => t.z !== null || /^(hundert|tausend)$/.test(t.f)); if (kopf < 1) return aus;
+  const vorn = l.slice(0, kopf), hinten = l.slice(kopf), ganz = zahlWort(hinten.map((t) => t.roh).join("")), z = [hinten.map((t) => t.z ?? t.s).join(""), ...(ganz === null ? [] : [String(ganz)])];
+  for (const v of vorn.slice(0, 6).reduce((l2, t) => l2.flatMap((a) => (BUCHSTABE[t.f] ? [a + t.s, a + BUCHSTABE[t.f]] : [a + t.s])), [""])) for (const n of z) aus.add(v + n); return aus;
+}
 
 // ------------------------------------------------------------ les noms de la maison, préparés une fois par liste
 const FELDER = Object.freeze([["person", "personen"], ["baustelle", "baustellen"], ["kunde", "kunden"], ["fahrzeug", "fahrzeuge"], ["haus", "haeuser"]]);
@@ -101,7 +117,13 @@ function vorbereiten(feld, liste) {
   if (!Array.isArray(liste) || !liste.length) return []; if (merk.has(liste)) return merk.get(liste);
   const kern = (x) => x.replace(/\([^)]*\)/g, " ").trim(), roh = [...new Set(liste.map((x) => String((x && (x.name || x.titel)) || (typeof x === "string" ? x : "")).trim()).filter(Boolean))], je = new Map();
   for (const x of roh) je.set(schrift(kern(x)), (je.get(schrift(kern(x))) || 0) + 1);
-  const aus = roh.map((wert) => { const w = worteVon(je.get(schrift(kern(wert))) === 1 && kern(wert) ? kern(wert) : wert); return { feld, wert, w: w.map(wortVon), ganz: wortVon(w.join("")), um: w.length > 1 && feld === "person" ? wortVon([w.at(-1), ...w.slice(0, -1)].join("")) : null, ziffer: /\d/.test(wert) }; }).filter((x) => x.w.length);
+  const person = feld === "person", eins = (x) => ({ ...wortVon(x), h: gehoert(x, person) });
+  const aus = roh.map((wert) => {
+    const w = worteVon((je.get(schrift(kern(wert))) === 1 && kern(wert) ? kern(wert) : wert).replace(/&/g, " und ")), kurz = w.map((x) => KURZ[x.toLowerCase()] || x), andere = [];
+    if (person && w.length > 1) andere.push([w.at(-1), ...w.slice(0, -1)]); if (!person && kurz.join() !== w.join()) andere.push(kurz); if (/&/.test(wert)) andere.push(w.filter((x) => x !== "und"));
+    const zahl = !person && w.findIndex((x) => /^\d+$/.test(x));
+    return { feld, wert, w: w.map(eins), paar: w.length > 2 ? w.slice(1).map((x, k) => eins(w[k] + x)) : [], ganz: [w, ...andere].map((x) => eins(x.join(""))), ziffer: /\d/.test(wert), nr: zahl > 0 && zahl === w.length - 1 ? { vor: wortVon(w.slice(0, -1).join("")), zahl: w.at(-1) } : null };
+  }).filter((x) => x.w.length);
   merk.set(liste, aus); return aus;
 }
 
@@ -111,52 +133,58 @@ export function namenRichten(text, woerter = {}) {
   const alle = FELDER.flatMap(([feld, k]) => vorbereiten(feld, (woerter || {})[k])); if (!alle.length) return nichts;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length;   // après « : », ou entre guillemets : le texte d'un message ou d'une tâche, jamais corrigé
   const T = [...roh.slice(0, grenze).matchAll(/[\p{L}\p{N}]+/gu)].map((m) => { const z = zahlWort(m[0]); return { roh: m[0], i: m.index, e: m.index + m[0].length, f: flach(m[0]), z: z === null ? null : String(z), gross: /^\p{Lu}/u.test(m[0]), ...wortVon(m[0]) }; });
-  const befehl = istAuftrag(roh), zu = T.map(() => false), schutz = T.map((t) => geschuetzt(t.f)), dicht = (i, n) => { for (let j = i + 1; j < i + n; j++) if (/[^\s,\-./]/.test(roh.slice(T[j - 1].e, T[j].i))) return false; return true; }, frei = (i, n) => { for (let j = i; j < i + n; j++) if (zu[j]) return false; return true; };
+  const befehl = istAuftrag(roh), zu = T.map(() => false), schutz = T.map((t) => geschuetzt(t.f)), dicht = (i, n) => { for (let j = i + 1; j < i + n; j++) if (/[^\s,\-./&]/.test(roh.slice(T[j - 1].e, T[j].i))) return false; return true; }, frei = (i, n) => { for (let j = i; j < i + n; j++) if (zu[j]) return false; return true; };
   const fund = (i, n, genitiv = false) => { const l = T.slice(i, i + n), s = l.map((t) => t.roh).join(""); return wortVon(genitiv ? s.replace(/['’]?s$/i, "") : s); };
   const treffer = [];   // { i, n, feld, wert, tausch }
   const nehmen = (i, n, x, s = "") => { for (let j = i; j < i + n; j++) zu[j] = true; treffer.push({ i, n, x, s }); };
 
   // 1 · Le nom entier, juste (à une faute de casse, d'accent ou de nombre en mots près) : du plus long au plus court.
-  for (let n = Math.min(8, T.length); n >= 1; n--) for (let i = 0; i + n <= T.length; i++) {
+  for (let n = Math.min(10, T.length); n >= 1; n--) for (let i = 0; i + n <= T.length; i++) {
     if (!frei(i, n) || !dicht(i, n)) continue;
-    const s = fund(i, n).s, z = T.slice(i, i + n).some((t) => t.z !== null) ? schrift(T.slice(i, i + n).map((t) => t.z ?? t.roh).join("")) : null;
-    const x = alle.find((y) => (y.ganz.s === s && (n > 1 || T[i].gross || !schutz[i])) || (y.um && y.um.s === s) || (z && y.ziffer && /[a-z]/.test(z) && y.ganz.s === z)); if (x) { nehmen(i, n, x); continue; }
-    if (n > 1 && /[^s]s$/i.test(T[i + n - 1].roh)) { const g = fund(i, n, true).s, y = alle.find((o) => o.ganz.s === g); if (y) nehmen(i, n, y, "s"); }   // « Max Müllers Stunden »
+    const s = fund(i, n).s, z = nummern(T.slice(i, i + n));
+    const x = alle.find((y) => (y.ganz.some((g) => g.s === s) && (n > 1 || T[i].gross || !schutz[i])) || (y.ziffer && y.ganz.some((g) => z.has(g.s)))); if (x) { nehmen(i, n, x); continue; }
+    if (n > 1 && /[^s]s$/i.test(T[i + n - 1].roh)) { const g = fund(i, n, true).s, y = alle.find((o) => o.ganz[0].s === g); if (y) nehmen(i, n, y, "s"); }   // « Max Müllers Stunden »
   }
   // 2 · Le nom entier, mal écrit ou mal entendu, coupé en deux ou collé. Un jour ou un mot de tous les jours n'y entre pas.
   const wahl = (kand) => { const min = Math.min(...kand.map((k) => k.c)), l = kand.filter((k) => k.c === min); return { c: min, l: l.filter((k, a) => l.findIndex((o) => o.x.wert === k.x.wert) === a) }; };
-  let offen = null; const fragen = (i, n, l, exakt) => { if (!offen) offen = { i, n, namen: l.map((k) => k.x.wert).sort((a, b) => a.localeCompare(b)).slice(0, 8), exakt }; for (let j = i; j < i + n; j++) zu[j] = true; };
+  let offen = null; const fragen = (i, n, l, exakt) => { if (!offen) offen = { i, n, namen: l.map((k) => k.x.wert).sort((a, b) => a.localeCompare(b)).slice(0, 8), felder: [...new Set(l.map((k) => k.x.feld))], exakt }; for (let j = i; j < i + n; j++) zu[j] = true; };
   for (let n = Math.min(5, T.length); n >= 2; n--) for (let i = 0; i + n <= T.length; i++) {
-    if (!frei(i, n) || !dicht(i, n)) continue; if (T.slice(i, i + n).some((t, j) => schutz[i + j] && !alle.some((x) => x.w.some((w) => w.s === t.s)))) continue;
-    const g = fund(i, n), kand = alle.filter((x) => x.w.length > 1 && !x.ziffer).map((x) => ({ x, c: Math.min(...[x.ganz, x.um].filter(Boolean).map((y) => naehe(g, y) ?? 9)) })).filter((k) => k.c < 9); if (!kand.length) continue;
+    if (!frei(i, n) || !dicht(i, n)) continue; const teile = T.slice(i, i + n), g = fund(i, n);
+    // Un mot de tous les jours n'entre dans un nom que s'il en est vraiment un mot (« am » dans « Wörth am Rhein »).
+    const darf = (x) => teile.every((t, j) => !schutz[i + j] || x.w.some((w) => w.s === t.s || (n > 2 && t.s.length > 3 && naehe(t, w) !== null)));
+    const nummer = (x) => { const k = teile.findIndex((t) => t.z !== null); if (!x.nr || k < 1 || teile.slice(k).some((t) => t.z === null)) return 9; const z = [teile.slice(k).map((t) => t.z).join(""), String(zahlWort(teile.slice(k).map((t) => t.roh).join("")))]; return z.includes(x.nr.zahl) ? naehe(fund(i, k), x.nr.vor) ?? 9 : 9; };   // « VW Krafter drei »
+    const kand = alle.map((x) => ({ x, c: x.ziffer ? nummer(x) : x.w.length > 1 && darf(x) ? Math.min(...x.ganz.map((y) => naehesteZu(g, y))) : 9 })).filter((k) => k.c < 9); if (!kand.length) continue;
     const { l } = wahl(kand); if (l.length === 1) nehmen(i, n, l[0].x); else fragen(i, n, l, false);
   }
   // 3 · Une partie du nom : le prénom seul, le nom de famille seul, le mot porteur d'un lieu ; aussi coupée en deux (« Schwarz mann »).
+  const paar = (i) => { const g = fund(i, 2).s; return alle.some((x) => x.paar.some((w) => w.s === g)); };   // « Karl Heinz » pour « Karl-Heinz Groß »
   const bekannt = (s) => alle.some((x) => x.w.some((w) => w.s === s));
   for (const n of [2, 1]) for (let i = 0; i + n <= T.length; i++) {
-    if (!frei(i, n) || !dicht(i, n)) continue; const vor = i ? T[i - 1].f : "", nah = PERSON_VOR.has(vor) || ORT_VOR.has(vor) || HAUS_VOR.has(vor);
-    if (n === 2 ? T.slice(i, i + 2).some((t, j) => bekannt(t.s) || (schutz[i + j] && t.s.length < 3) || TAGE.test(t.f) || monatVon(t.f)) || (schutz[i] && schutz[i + 1]) : ALLGEMEIN.has(T[i].f) || (schutz[i] && !(T[i].gross && PERSON_VOR.has(vor) && !fachWort(T[i].f) && !TAGE.test(T[i].f) && !monatVon(T[i].f)))) continue;
+    if (!frei(i, n) || !dicht(i, n) || (n === 2 && /,/.test(roh.slice(T[i].e, T[i + 1].i)))) continue; const vor = i ? T[i - 1].f : "", nah = PERSON_VOR.has(vor) || ORT_VOR.has(vor) || HAUS_VOR.has(vor);
+    if (n === 2 ? T.slice(i, i + 2).some((t) => (bekannt(t.s) && !paar(i)) || (t.s.length < 3 && (ALLTAG.has(t.f) || TEXTE.has(t.f) || /\d/.test(t.s))) || TAGE.test(t.f) || monatVon(t.f)) : ALLGEMEIN.has(T[i].f) || (schutz[i] && !(T[i].gross && PERSON_VOR.has(vor) && !fachWort(T[i].f) && !TAGE.test(T[i].f) && !monatVon(T[i].f)))) continue;
     let kand = [], s = "";   // « Müllers Stunden » : sans le s du génitif quand c'est plus proche
     for (const gen of [false, true]) {
       if (gen && !/s$/i.test(T[i + n - 1].roh)) break; const g = fund(i, n, gen); if (g.s.length < 3) break;
-      const k2 = alle.filter((x) => !(x.w.length === 1 && x.ziffer)).map((x) => ({ x, c: Math.min(...x.w.filter((w) => w.s.length >= 3 && !/\d/.test(w.s) && !ALLGEMEIN.has(w.s)).map((w) => { const c = naehe(g, w); return n === 2 && c > 1 ? 9 : c ?? 9; }), 9) })).filter((k) => k.c < 9 && (k.x.feld === "person" || g.s.length >= 5)); if (k2.length && (!kand.length || Math.min(...k2.map((k) => k.c)) < Math.min(...kand.map((k) => k.c)))) { kand = k2; s = gen ? "s" : ""; }
+      const k2 = alle.filter((x) => !(x.ziffer && (x.w.length === 1 || x.feld === "fahrzeug"))).map((x) => ({ x, c: Math.min(...[...x.w, ...x.paar].filter((w) => w.s.length >= 3 && !/\d/.test(w.s) && !ALLGEMEIN.has(w.s)).map((w) => { const c = naehesteZu(g, w); return n === 2 && (c > 1 || (c > 0 && schutz[i] && schutz[i + 1]) || (schutz[i] && schutz[i + 1] && g.s.length < 7)) ? 9 : c; }), 9) })).filter((k) => k.c < 9 && (k.x.feld === "person" || g.s.length >= 5)); if (k2.length && (!kand.length || Math.min(...k2.map((k) => k.c)) < Math.min(...kand.map((k) => k.c)))) { kand = k2; s = gen ? "s" : ""; }
     }
     if (!kand.length) continue;
     let { c, l } = wahl(kand); if (n === 1 && schutz[i] && (c || !l.every((k) => k.x.feld === "person"))) continue;   // « Hat Koch Urlaub? » : ce mot de tous les jours est ici un nom, écrit juste
     if (l.length > 1) { const ort = l.filter((k) => k.x.feld === "baustelle" || k.x.feld === "haus"), leute = l.filter((k) => k.x.feld === "person"); if (ORT_VOR.has(vor) && ort.length) l = ort; else if (HAUS_VOR.has(vor) && l.some((k) => k.x.feld === "haus")) l = l.filter((k) => k.x.feld === "haus"); else if (leute.length && !ort.length) l = leute; }
     // Un mot écrit juste, qui n'est qu'un morceau d'un lieu, d'un client ou d'une voiture : les lecteurs d'après le connaissent déjà.
-    if (c === 0 && l.every((k) => k.x.feld !== "person")) { zu[i] = true; continue; }
-    if (c === 0 && l.some((k) => k.x.feld !== "person")) { zu[i] = true; continue; }
+    if (c === 0 && n === 1 && l.some((k) => k.x.feld !== "person") && !l.some((k) => k.x.paar.some((w) => w.s === T[i].s))) { zu[i] = true; continue; }
     if (c >= 1 && n === 1 && !T[i].gross && !nah) { if (c > 1 || T[i].s.length < 5) continue; }   // « mal » n'est pas quelqu'un : en minuscules, il faut la place d'un nom
     if (c === 2 && T[i].s.length < 6 && !nah) continue;
     // « Jonas Weber », quand la maison n'a que « Paul Weber » : un autre nom juste à côté, c'est une autre personne. Rien n'est changé.
     if (l.some((k) => k.x.feld === "person") && [i - 1, i + n].some((j) => T[j] && zu[j] !== true && !schutz[j] && !(j === 0 && befehl) && /^[\s-]+$/.test(j < i ? roh.slice(T[j].e, T[i].i) : roh.slice(T[i + n - 1].e, T[j].i)) && namensForm(T[j].roh))) { for (let j = i; j < i + n; j++) zu[j] = "fremd"; continue; }
-    if (l.length === 1 && (c <= 1 || nah || T[i].s.length >= 6 || n === 2)) nehmen(i, n, l[0].x, s); else fragen(i, n, l, c === 0);
+    if (l.length === 1 && (c <= 1 || nah || T[i].s.length >= 6 || n === 2)) {
+      // « Bad Kreuz nach », « Bahnhof Hanau » : les autres mots du même nom, dits juste à côté, en font partie.
+      const x = l[0].x, dazu = (j, a, b) => T[j] && !zu[j] && /^[\s-]+$/.test(roh.slice(T[a].e, T[b].i)) && x.w.some((w) => w.s === T[j].s); let von = i, bis = i + n; while (!s && dazu(von - 1, von - 1, von)) von--; while (!s && dazu(bis, bis - 1, bis)) bis++; nehmen(von, bis - von, x, s);
+    } else fragen(i, n, l, c === 0);
   }
   if (!treffer.length && !offen) return nichts;
   treffer.sort((a, b) => a.i - b.i); let aus = "", bis = 0; const ersetzt = [];
   const bauen = (liste, merke) => { aus = ""; bis = 0; for (const t of liste) { const von = roh.slice(T[t.i].i, T[t.i + t.n - 1].e), neu = t.x.wert + t.s; aus += roh.slice(bis, T[t.i].i) + neu; bis = T[t.i + t.n - 1].e; if (merke && von !== neu) ersetzt.push({ feld: t.x.feld, von, wert: t.x.wert }); } return aus + roh.slice(bis); };
   const neu = bauen(treffer, true); if (!offen) return ersetzt.length ? { text: neu, ersetzt, mehrere: null } : nichts;
   const mit = (name) => bauen([...treffer, { i: offen.i, n: offen.n, x: { wert: name }, s: "" }].sort((a, b) => a.i - b.i), false);
-  return { text: neu, ersetzt, mehrere: { von: roh.slice(T[offen.i].i, T[offen.i + offen.n - 1].e), namen: offen.namen, exakt: offen.exakt, saetze: offen.namen.map((name) => ({ text: name, ersetzen: mit(name) })) } };
+  return { text: neu, ersetzt, mehrere: { von: roh.slice(T[offen.i].i, T[offen.i + offen.n - 1].e), namen: offen.namen, felder: offen.felder, exakt: offen.exakt, saetze: offen.namen.map((name) => ({ text: name, ersetzen: mit(name) })) } };
 }

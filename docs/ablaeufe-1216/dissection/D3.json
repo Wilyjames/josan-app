@@ -50,8 +50,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
-    "komponente": "KraftstoffAnfrage (appel src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:639 via src/modules/kraftstoff/hooks.js:73)",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141",
+    "komponente": "KraftstoffAnfrage (appel src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:644 via src/modules/kraftstoff/hooks.js:73)",
     "knopf_de": "Anfrage senden"
    },
    "ausloeser": "klick",
@@ -118,22 +118,22 @@
     {
      "art": "geste",
      "ziel": "kraftstoff.einreichen (Anfrage Besonderheit + bloc nachtraeglich)",
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:105"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:88"
     },
     {
      "art": "datei",
      "ziel": "file:<id> (tickets, saveFile avant l'envoi)",
-     "fundstelle": "src/modules/maB3/TankNachtraeglich.jsx:52"
+     "fundstelle": "src/modules/maB3/TankNachtraeglich.jsx:54"
     }
    ],
    "ecran": {
-    "datei": "src/modules/maB3/TankNachtraeglich.jsx:94",
-    "komponente": "TankBlattNotfall (appel src/modules/maB3/TankNachtraeglich.jsx:53)",
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx:101",
+    "komponente": "TankBlattNotfall (appel src/modules/maB3/TankNachtraeglich.jsx:55)",
     "knopf_de": "Senden"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.einreichen — appel direct (src/modules/kraftstoff/maNachtraeglich.js:105)",
+    "kraftstoff.einreichen — appel direct (src/modules/kraftstoff/maNachtraeglich.js:88)",
     "kraftstoff.annehmen — cloche « Nachträgliche Tankung — zu prüfen » (src/modules/kraftstoff/repository.js:645) ; sous la clé notfall_beleg_uebernehmen l'acceptation dépose le ticket comme Beleg (src/modules/kraftstoff/repository.js:4261)"
    ],
    "profil": "mitarbeiter",
@@ -225,7 +225,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141",
     "komponente": "KraftstoffAnfrage en mode correction (korrekturSenden src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:307, ouvert par maB3/TankMa.jsx:365 « Anfrage korrigieren »)",
     "knopf_de": "Korrektur senden"
    },
@@ -282,22 +282,22 @@
   {
    "id": "kraftstoff.maNachtraeglich.anfrageKorrigieren",
    "titel_de": "Korrigieren",
-   "definition": "src/modules/kraftstoff/maNachtraeglich.js:110",
+   "definition": "src/modules/kraftstoff/maNachtraeglich.js:112",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fuelreq · anfragen[] (betragVorschlag, grund, nachtraeglich)",
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:130"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:132"
     }
    ],
    "ecran": {
-    "datei": "src/modules/maB3/TankNachtraeglich.jsx:137",
-    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:115)",
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx:144",
+    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:122)",
     "knopf_de": "Korrigieren"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.annehmen / kraftstoff.ablehnen — demande toujours eingereicht (src/modules/kraftstoff/maNachtraeglich.js:114)"
+    "kraftstoff.annehmen / kraftstoff.ablehnen — demande toujours eingereicht (src/modules/kraftstoff/maNachtraeglich.js:116)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur src/modules/kraftstoff/maNachtraeglich.js:84",
@@ -313,19 +313,19 @@
      "an": [
       "kraftstoff"
      ],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:134"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:136"
     },
     {
      "art": "verlauf",
      "typ": "anfrage_ma_korrigiert",
      "an": [],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:131"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:133"
     }
    ],
    "fundstellen": [
     "src/modules/kraftstoff/maNachtraeglich.js:75",
-    "src/modules/kraftstoff/maNachtraeglich.js:130",
-    "src/modules/kraftstoff/maNachtraeglich.js:131"
+    "src/modules/kraftstoff/maNachtraeglich.js:132",
+    "src/modules/kraftstoff/maNachtraeglich.js:133"
    ],
    "modul": "kraftstoff",
    "quelle": "maNachtraeglichRepository.anfrageKorrigieren"
@@ -333,17 +333,17 @@
   {
    "id": "kraftstoff.anfrageZurueckziehen",
    "titel_de": "Zurückziehen",
-   "definition": "src/modules/kraftstoff/maNachtraeglich.js:141",
+   "definition": "src/modules/kraftstoff/maNachtraeglich.js:143",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fuelreq · anfragen[] (status abgelehnt + zurueckgezogen)",
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:147"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:149"
     }
    ],
    "ecran": {
-    "datei": "src/modules/maB3/TankNachtraeglich.jsx:138",
-    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:122)",
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx:145",
+    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:129)",
     "knopf_de": "Zurückziehen"
    },
    "ausloeser": "klick",
@@ -362,19 +362,19 @@
      "an": [
       "kraftstoff"
      ],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:150"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:152"
     },
     {
      "art": "verlauf",
      "typ": "anfrage_ma_zurueckgezogen",
      "an": [],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:148"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:150"
     }
    ],
    "fundstellen": [
     "src/modules/kraftstoff/maNachtraeglich.js:75",
-    "src/modules/kraftstoff/maNachtraeglich.js:147",
-    "src/modules/kraftstoff/maNachtraeglich.js:148"
+    "src/modules/kraftstoff/maNachtraeglich.js:149",
+    "src/modules/kraftstoff/maNachtraeglich.js:150"
    ],
    "modul": "kraftstoff",
    "quelle": "maNachtraeglichRepository.anfrageZurueckziehen"
@@ -382,22 +382,22 @@
   {
    "id": "kraftstoff.belegVerlustMelden",
    "titel_de": "Beleg verloren",
-   "definition": "src/modules/kraftstoff/maNachtraeglich.js:157",
+   "definition": "src/modules/kraftstoff/maNachtraeglich.js:159",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fuelreq · anfragen[].belegVerlustGemeldet",
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:166"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:168"
     }
    ],
    "ecran": {
-    "datei": "src/modules/maB3/TankNachtraeglich.jsx:139",
-    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:128 ; avertissement optionnel « Beleg als verloren melden » l.171)",
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx:146",
+    "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:135 ; avertissement optionnel « Beleg als verloren melden » l.171)",
     "knopf_de": "Beleg verloren"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.belegverlustErfassen — « Der Tank-Manager décide » (src/modules/kraftstoff/maNachtraeglich.js:26, cloche src/modules/kraftstoff/maNachtraeglich.js:169)"
+    "kraftstoff.belegverlustErfassen — « Der Tank-Manager décide » (src/modules/kraftstoff/maNachtraeglich.js:26, cloche src/modules/kraftstoff/maNachtraeglich.js:171)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur src/modules/kraftstoff/maNachtraeglich.js:84",
@@ -413,19 +413,19 @@
      "an": [
       "kraftstoff"
      ],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:169"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:171"
     },
     {
      "art": "verlauf",
      "typ": "belegverlust_gemeldet",
      "an": [],
-     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:167"
+     "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:169"
     }
    ],
    "fundstellen": [
     "src/modules/kraftstoff/maNachtraeglich.js:75",
-    "src/modules/kraftstoff/maNachtraeglich.js:166",
-    "src/modules/kraftstoff/maNachtraeglich.js:167"
+    "src/modules/kraftstoff/maNachtraeglich.js:168",
+    "src/modules/kraftstoff/maNachtraeglich.js:169"
    ],
    "modul": "kraftstoff",
    "quelle": "maNachtraeglichRepository.belegVerlustMelden"

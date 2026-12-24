@@ -4,6 +4,7 @@
 //  « Heute frei » (HeuteFreiQuellen : le compte des Fristen du jour), plus
 //  la lecture des cartes Für dich. Hooks seuls (pas de composant).
 // ============================================================
+import { offenMerken } from "./offenMerken1224.js";
 import { praesenzUngelesen } from "./praesenzUngelesen.js"; import { berlinWand } from "../../lib/zeitBerlinMa1218.js";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -178,6 +179,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer, ist, abwesend]);
   // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se compte UNE fois, pour Heute et pour « Mein digitaler Zwilling ». AUS : ein = null.
   const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil ? (anker) => insProfil(onProfil, anker) : null, schicht: onSchicht || null } });
+  if (!nurLesen) offenMerken((me && me.id) || "", ein ? ein.zeilen : liste, ein ? gelesen && ein.bereit : gelesen);   // S1 24.12 : Josan lit cette liste-ci, pas une deuxième
   if (ein) return { liste: ein.zeilen.map((z) => ({ ...z, id: `${z.id}-ein` })), erledigt, gelesen: gelesen && ein.bereit };   // « -ein » : la carte du même sujet reste à côté, la ligne aussi, sinon les deux nombres divergent
   return { liste, erledigt, gelesen };
 }

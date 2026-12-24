@@ -39,3 +39,5 @@ export async function stadtVorbereiten({ profil, gelesen = null, alt = 300000, p
   Promise.resolve(A.wecken()).catch(nichts); try { M.horcher({ tabellen: await A.tabellen(), wecken: (s) => A.wecken(s), zustand: nichts }) } catch (e) { console.warn('[planspiel-fassung] ohne Horcher', e) } finally { A.stop() }
   return true
 }
+/** SRV2 24.12 : wartet, bis der Durchgang fertig ist (host/halten.js#mitlesen) ; true: fertig, false: länger als `maxMs`, oder kein Motor. */
+export async function stadtAbwarten({ profil, maxMs, porten = PORTEN }) { return !!(await porten.mitlesen({ schluessel: `${porten.wer()}|${profil}`, maxMs })) }

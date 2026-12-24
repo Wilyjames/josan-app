@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { faelleZeilen, faelleLesen, stoppPlan } from "../faelle.js";
-import { SELBST_GELD_SCHALTER, GELD_HINWEIS } from "../geldZeile1219.js";
+import { SELBST_GELD_SCHALTER, GELD_HINWEIS, GELD_NICHT_ALLEIN } from "../geldZeile1219.js";
 import { serverBauen } from "../../../../../__tests__/zwei-tabs-c1/_zwei-tabs.js";
 
 const B = ["planung", "terrain", "leistung", "projekte", "geld", "ressourcen", "konformitaet", "kommunikation", "ablaeufe", "zentral"];
@@ -64,7 +64,15 @@ describe("③ le serveur : le Stopp Geld passe (GF) et coupe le domaine", () => 
 });
 
 describe("④ aucune clé allumée par le code", () => {
-  it("geldZeile1219.js et faelle.js ne citent ni n'écrivent autopilot:geld_1214", () => {
-    for (const f of ["geldZeile1219.js", "faelle.js"]) expect(fs.readFileSync(`src/modules/v2/ansicht/selbst/${f}`, "utf8")).not.toMatch(/autopilot:geld_1214"|read_from/);
+  it("geldZeile1219.js et faelle.js lisent autopilot:geld_1214 au plus, sans jamais rien régler", () => {
+    for (const f of ["geldZeile1219.js", "faelle.js"]) expect(fs.readFileSync(`src/modules/v2/ansicht/selbst/${f}`, "utf8")).not.toMatch(/read_from|schalterSetzen|\.rpc\(|localStorage/);
+  });
+  it("Stufe 4 mit ausgeschaltetem Geld-Autopilot: die Zeile sagt nicht mehr « allein »; mit beiden Schlüsseln wie die anderen Bereiche; Stufe 3 unverändert", () => {
+    const text = (karte, stufe = 4) => { schalterLeserSetzen(() => ({ [SELBST_GELD_SCHALTER]: "an", ...karte })); return faelleZeilen({ ...SEITE, bereiche: SEITE.bereiche.map((b) => (b.bereich === "geld" ? { ...b, wirksam: stufe } : b)) }, faelleLesen(FAELLE)).zeilen; };
+    const geld = (l) => l.find((z) => z.bereich === "geld").modusText, plan = (l) => l.find((z) => z.bereich === "planung").modusText;
+    expect(geld(text({}))).toBe(GELD_NICHT_ALLEIN); expect(plan(text({}))).toBe("allein, du kannst widersprechen");
+    expect(geld(text({ "autopilot:geld_1214": "an" }))).toBe(GELD_NICHT_ALLEIN);
+    expect(geld(text({ "autopilot:geld_1214": "an", "zwilling:autopilot_1214": "an" }))).toBe("allein, du kannst widersprechen");
+    expect(geld(text({}, 3))).toBe("nach deinem Ja");
   });
 });

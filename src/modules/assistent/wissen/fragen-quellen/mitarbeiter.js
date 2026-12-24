@@ -30,6 +30,10 @@ export async function stundenModule() {
 }
 
 export const QUELLEN = {
+  /** « Noch offen » de son écran Heute, déjà calculé là (offenMerken1224.js) ; pas encore lu : null. */
+  async maOffen(ctx) { const { offenLesen } = await import("../../../maHeute/offenMerken1224.js"); for (let i = 0; i < 20; i++) { const l = offenLesen(wer(ctx).id); if (l) return l; await new Promise((r) => setTimeout(r, 150)); } return null; },
+  /** L'état des LN, case par case (semaine|bloc|jour) : seulement l'état. Le lecteur ne regarde que les Schichten de la personne. */
+  async maLn() { const l = await kv("state:ln", {}); if (!l || typeof l !== "object" || Array.isArray(l)) return null; const { lnRecMitInhalt } = await import("../../../ln/logic.js"); return Object.fromEntries(Object.entries(l).map(([k, r]) => [k, lnRecMitInhalt(r)]).filter(([, r]) => r).map(([k, r]) => [k, { st: txt(r.st) }])); },
   async maZeiten() {
     const [{ befundKarte }, { ZEITBEFUND_KEY }] = await Promise.all([import("../../../zeitbefund/leser.js"), import("../../../zeitbefund/logic.js")]);
     const [M, sd, ...z] = await Promise.all([stundenModule(), kv("app:stammdaten", {}), ...["state:anwesen", "state:ist", "state:durchfuehrung", "state:antraege", "state:conf2", ZEITBEFUND_KEY].map((k) => kv(k, k === "state:antraege" ? [] : {}))]);

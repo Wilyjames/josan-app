@@ -12,7 +12,7 @@
 //                  z : "w" à confirmer · "f" manque · "x" impossible (NEHMEN.bedingungen de la page) ; sans z : un travail à la main du moteur (Bett : "f")
 //                  Dit avant le Ja, point par point. "f" et le travail à la main deviennent UNE Aufgabe par profil ; "f" et "x" d'un lit, d'un véhicule
 //                  ou d'un trajet sont dits à côté de « Plan senden » (`ids` : les Schichten ; absent : toutes). Rien n'est retenu (24.12).
-//    app → page : { kanal, v: 1, art: "stand", ruf, stand: "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"zurueck"|"abgelehnt", satz }
+//    app → page : { kanal, v: 1, art: "stand", ruf, stand: "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"zurueck"|"entschieden"|"abgelehnt", satz }   („entschieden“: jemand anderes war schneller, alles ist getan; die Seite geht auf „Jetzt“)
 //  AN_MARKE = "1" dans sessionStorage : l'app écoute ; sans elle la page ne montre pas le bouton (clé AUS : la page d'hier).
 //  Le vrai résultat (qui est inscrit où) arrive dans la ville par le direct, jamais par ce message.
 //  Une page pleine (pas dans l'app) pose { am: ms, geste: le même objet } sous ABLAGE dans sessionStorage, puis ouvre ZIEL ; l'app le prend une fois.
