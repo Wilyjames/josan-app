@@ -75,13 +75,13 @@ describe("K7 (24.12) · une seule Aufgabe par jour, qui nomme les sortes et leur
   const auf = async () => ((await sGet(KOORD_KEY, null)) || { todos: [] }).todos.filter((t) => t.refTabelle === "koordination_wiederkehr");
   beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); }); afterEach(() => vi.useRealTimers());
 
-  it("22 sortes au troisième jour : UNE Aufgabe, pas 22 ; les noms et le nombre y sont", async () => {
-    await sagen(T(1), f(REGELN)); await sagen(T(2), f(REGELN)); expect(await auf()).toHaveLength(0);
+  it("22 sortes au deuxième jour (24.12 ; hier au troisième) : UNE Aufgabe, pas 22 ; les noms et le nombre y sont", async () => {
+    await sagen(T(2), f(REGELN)); await sagen(T(2), f(REGELN)); expect(await auf()).toHaveLength(0);
     expect((await sagen(T(3), f(REGELN, 4))).neueAufgaben).toHaveLength(1);
     const [t] = await auf(); expect(await auf()).toHaveLength(1);
     expect(t).toMatchObject({ besitzerRolle: "teamleiter", quelle: "auto_vorschlag", prioritaet: "wichtig", refId: `sammel:${T(3)}`, status: "offen", titel: "22 organisatorische Probleme klären: Art art_01, Art art_02, Art art_03 und 19 weitere" });
     for (const r of REGELN) expect(t.beschreibung).toContain(`· Art ${r}: 4`);
-    expect(t.beschreibung).toContain("an mindestens 3 Tagen in 4 Wochen. Stand 03.12.2026"); expect(t.titel + t.beschreibung).not.toMatch(/[—–]/);
+    expect(t.beschreibung).toContain("an mindestens 2 Tagen in 4 Wochen. Stand 03.12.2026"); expect(t.titel + t.beschreibung).not.toMatch(/[—–]/);
   });
   it("une sorte neuve entre dans la même Aufgabe ; une sorte réglée en sort ; plus aucune : elle se ferme, signée « Automatisch »", async () => {
     for (const n of [1, 2, 3]) await sagen(T(n), f(["a"]));
@@ -97,11 +97,11 @@ describe("K7 (24.12) · une seule Aufgabe par jour, qui nomme les sortes et leur
     await sagen(T(3), f(["b"]), ["regel:a"]); expect((await auf())[0].titel).toBe("2 organisatorische Probleme klären: Art a, Art b");
     await sagen(T(3), [], ["regel:a"]); expect((await auf())[0]).toMatchObject({ status: "offen", titel: "Organisatorisches Problem klären: Art a" });
   });
-  it("fermée à la main : pas de seconde le même jour ; une sorte arrivée à trois jours attend le lendemain, sans perdre ses jours", async () => {
-    await sagen(T(2), f(["b"])); for (const n of [3, 4]) await sagen(T(n), f(["a", "b"].slice(0, n === 3 ? 1 : 2)));
+  it("fermée à la main : pas de seconde le même jour ; une sorte arrivée à deux jours attend le lendemain, sans perdre ses jours", async () => {
+    await sagen(T(2), f(["b"])); await sagen(T(4), f(["a"]));
     await sagen(T(5), f(["a"])); const [t] = await auf(); await koordinationRepository.todoStatus({ id: t.id, status: "erledigt" });
     await sagen(T(5), f(["a", "b"])); expect(await auf()).toHaveLength(1);
-    await sagen(T(6), f(["a", "b"])); const l = await auf(); expect(l).toHaveLength(2); expect(l[1].titel).toBe("Organisatorisches Problem klären: Art b");
+    await sagen(T(6), f(["b"])); const l = await auf(); expect(l).toHaveLength(2); expect(l[1].titel).toBe("Organisatorisches Problem klären: Art b");
   });
   it("deux passages du même état : aucune écriture de plus ; un titre inchangé reste", async () => {
     for (const n of [1, 2, 3]) await sagen(T(n), f(["a"])); const vor = JSON.stringify(await sGet(KOORD_KEY, null)); await sagen(T(3), f(["a"])); await sagen(T(3), f(["a"]));

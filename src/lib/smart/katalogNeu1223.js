@@ -123,6 +123,11 @@ export const FRAGEN_NEU = Object.freeze([
   E("wi-f13", "wirtschaft", "Welcher Kunde bringt am meisten Umsatz?", "rentab"),
   E("plan-f26", "planung", "Wie viel Prozent der Posten sind besetzt?", "plan"),
   E("plan-f27", "planung", "Wie viele Ausfälle hatten wir?", "plan"),
+  // Fragen über das Ganze (24.12., « Fragen ohne Grenze ») : leser/ueberblick.js.
+  E("plan-f28", "planung", "Ist diese Woche alles bereit?", "plan"),
+  E("plan-f29", "planung", "Haben wir nächste Woche genug Leute?", "plan"),
+  E("plan-f30", "planung", "Wer arbeitet diese Woche zu viel?", "plan"),
+  E("plan-f31", "planung", "Welcher Kunde macht die meisten Probleme?", "plan"),
   E("pers-f22", "personen", "Bei wem fehlt die Bescheinigung vom Arzt?", "abwesenheiten"),
   E("sys-f6", "system", "Wie viele Konten haben wir?", "diagnose"),
   E("sys-f7", "system", "Wer darf den Lohn sehen?", "diagnose"),

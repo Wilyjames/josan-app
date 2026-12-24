@@ -3,7 +3,9 @@
 //  Seulement ce que les réponses demandent : D1 (maisons), D2 (cas, semaine, profils), Z_kern (le monde du moteur), et LA mémoire du jumeau (Z_ged, ENTSCHIEDEN). Même session, mêmes droits, même filtre
 //  des montants que la page (ohneBetraege.js). Rien n'est écrit, ni en base ni sur l'appareil.
 //  Une lecture dure : la dernière de CETTE session part tout de suite, avec SON heure ; la neuve la remplace. Un autre compte n'en voit rien.
+//  Clé josan:stadt_bereit_1224 (SRV2, 24.12.2026) : le moteur de la ville est déjà là pour ce compte (préparée, ou quittée il y a peu) → sa lecture, sans une demande de plus.
 // ============================================================
+import { stadtBereitAn } from './bereit.js'
 export const FRISCH_MS = 60000
 /** Une lecture plus vieille que ça ne reviendra sans doute plus : « Noch einmal » en commence une neuve au lieu d'attendre la même. */
 export const HAENGT_MS = 15000
@@ -33,7 +35,15 @@ const PORTEN = {
     const auf = async (t) => (typeof t === 'string' ? JSON.parse(/^\s*\{/.test(t) ? t : await H.entpacken(t)) : t), [D1, D2, d3] = await Promise.all([auf(l.d1), auf(l.d2), auf(l.d3)])
     return bloeckeAus(new Map([['D1', D1], ['D2', D2], ['Z_kern', d3.kern], ['Z_profil', d3.profil], ['Z_ged', d3.ged], ['ENTSCHIEDEN', d3.entschieden]]), { gelesen: Date.parse(l.gelesen) || +l.gelesen || null, ich: I.ichVon(profil), filter: O.fuerProfil })
   },
+  /** La lecture du moteur de la ville, s'il est là pour ce compte ; null : Josan lit lui-même. Mêmes blocs, même filtre que la lecture gardée. */
+  async mitgelesen(profil) {
+    try {
+      const [P, I, O] = await Promise.all([import('../host/porten.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js')]), wer = P.PORTEN.wer(), s = wer ? await P.PORTEN.mitlesen({ schluessel: `${wer}|${profil}` }) : null
+      const b = s && bloeckeAus(s.werte, { gelesen: s.gelesen, nichtGelesen: s.nichtGelesen || [], ich: I.ichVon(profil), filter: O.fuerProfil }); return b && b.D1 && b.D2 && b.kern ? b : null
+    } catch (e) { console.warn('[josan] Stand der Stadt nicht übernommen', e); return null }
+  },
   async lesen(profil) {
+    const da = stadtBereitAn() ? await PORTEN.mitgelesen(profil) : null; if (da) return da
     const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
     const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
     return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })

@@ -19,7 +19,7 @@ import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M
 
 /** la carte d'un Baustellen-Tag (EintragCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function eintragKarte(e, ctx) {
-  const { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel } = ctx;
+  const { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel } = ctx;
     const meta = LN_STATUS_META[e.lnStatus] || LN_STATUS_META.angefordert;
     const chip = CHIP[e.lnStatus] || "amber";
     const ziele = zuordZiel === e.key ? reZuordnungZiele(week, e, lnState, data.stammdaten) : [];
@@ -81,23 +81,20 @@ export function eintragKarte(e, ctx) {
             {dateienVon(e).map((d, di) =>
               <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
                 {geoeffnet.current.has(d.fileId) ? "✓ " : <LnIkon name="anhang" />}{d.fname || tt("Nachweis ansehen")}</button>)}
-            {mussOeffnen(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>
-              · {nichtLesbar(e) ? tt("Datei lässt sich nicht öffnen: noch einmal versuchen, ablehnen oder neu anfordern. Annehmen geht erst, wenn sie gelesen ist.") : dateienVon(e).length > 1
-                ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
-                : tt("zuerst öffnen")}</span>}
+            {nichtLesbar(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>· {tt("Datei lässt sich nicht öffnen: noch einmal versuchen oder neu anfordern.")}</span>}
           </div>}
 
         {/* Actions */}
         <div className="ln-card-actions no-print">
           {e.lnStatus === "eingereicht" && <>
             {/* S38 (11.09.2026) — accepter ou refuser un LN est une DÉCISION.
-                SOURCE UNIQUE : l'infobulle reprend la phrase déjà visible
-                à côté du nom du fichier (« zuerst öffnen »). */}
-            {zeigLn && <button className="btn-mini green" disabled={mussOeffnen(e) || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key}
-              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
+                24.12.2026 (ordre du Chef) : accepter et refuser marchent sans
+                avoir ouvert le fichier ; il reste à un clic, au-dessus. */}
+            {zeigLn && <button className="btn-mini green" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key}
+              data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
               onClick={() => akzeptieren(e)}>✓ {tt(entschLaeuft === e.key ? "Wird gesendet …" : "Akzeptieren")}</button>}
-            {zeigLn && <button className="btn-mini red" disabled={(mussOeffnen(e) && !nichtLesbar(e)) || entschLaeuft === e.key}
-              title={mussOeffnen(e) && !nichtLesbar(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
+            {zeigLn && <button className="btn-mini red" disabled={entschLaeuft === e.key}
+              data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>}
             {zeigLn && <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>}
             {zeigDateien && <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>}

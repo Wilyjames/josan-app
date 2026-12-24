@@ -21,3 +21,4 @@ Tout le serveur en panne, téléphone « en ligne » : l'app ne peut pas lire si
 - Plus de place sur le téléphone : la feuille reste ouverte avec la saisie, comme avant.
 
 - 24.12.2026 : la dernière valeur lue au serveur est gardée sur le téléphone (`v2:schalter_gemerkt`). App rouverte sans réseau, la clé répond donc comme avant la coupure ; éteinte au serveur, elle s'efface à la première lecture.
+- 24.12.2026 (MA-1) : la demande de carburant suit la même règle (Notfall-Tankung, Schicht, Materialabholung …). Serveur en panne : elle reste sur le téléphone, avec ses photos, « wartet auf Netz », et part seule une seule fois. Une correction d'une demande déjà envoyée ne passe pas par là.

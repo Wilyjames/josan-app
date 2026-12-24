@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel, monthLabel } from "../../../lib/dates.js";
@@ -21,12 +21,12 @@ import { frage } from "../../../lib/frage.js";
 import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
-  durchfuehrungNicht, wer = "", schreibRechte = null }) {
+  durchfuehrungNicht, nichtGelesen = false, wer = "", schreibRechte = null }) {
   // BUGS-947 S147-8 : la porte du depot refuse bien une seconde Rueckzahlung
   // ouverte pour la meme Anfrage, mais sa lecture et son ecriture ne sont pas
   // atomiques : deux clics VRAIMENT simultanes passent tous les deux. L ecran
   // ferme le seul chemin qu il controle — le sien.
-  const [busy, setBusy] = useState(null);   const durchUngelesen = keinFalschesGruenAn() && ((st) => !!st && !(st.status === "success" && !leseFehlerFuer(DURCH_KEY)) && (st.status === "error" || st.status === "success"))(queryClient.getQueryState(DURCH_QK));   // fix:kein_falsches_gruen_1219 : la lecture du Leitstand (même cache, aucun hook) ; AUS : rien n'est lu, rien ne change
+  const [busy, setBusy] = useState(null);   const durchUngelesen = keinFalschesGruenAn() && ((st) => !!st && !(st.status === "success" && !leseFehlerFuer(DURCH_KEY)) && (st.status === "error" || st.status === "success"))(queryClient.getQueryState(DURCH_QK)) || nichtGelesen;   // fix:kein_falsches_gruen_1219 : la lecture du Leitstand (même cache, aucun hook) ; AUS : rien n'est lu, rien ne change
   // ------------------------------------------------------------
   //  BUGS-947 S147-8, SECOND TOUR (16.10.2026) — LA LECON DU LOT L02 APPLIQUEE
   //  A MON PROPRE VERROU.
@@ -107,7 +107,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
         // courant, comme le fait `LeitstandBelege`.
         akteur: wer || r.wer || "Kraftstoff", rolle: drole, schreibRechte });
       await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
-      toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
+      toast && toast(kfWort("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(r.id); }
   };
@@ -128,7 +128,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     try {
       await lt.rueckzahlungAnfordern({ anfrageId: f.anfrage.id, maId: f.anfrage.maId,
         maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel), ...(f.teil ? { fahrten: f.teil.fahrten } : {}) });
-      toast && toast("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt"));
+      toast && toast(kfWort("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(f.anfrage.id); }
   };
@@ -136,7 +136,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     if (busy) return; let stattdessen = false;
     nimm(r.id);
     try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
-      toast && toast("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht")));
+      toast && toast(kfWort("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht"))));
     } catch (e) { toast && toast(tt(e.message), "err"); if (e.code === "LOHN_FREIGEGEBEN" && darfFehlendesGeldBuchen(drole, schreibRechte)) stattdessen = true; }
     finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)
   };
