@@ -50,7 +50,7 @@ const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--lini
 
 /** LA PLACE (FONCTIONS-1). Au téléphone le Wochenplan range ses dépliants sous la grille (styles/wochenplan.js ⑥, order:1) : la carte les suit,
  *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
-const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort{order:1;margin-top:var(--sp-3,12px);min-width:0}`;
+const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort:has(+.dispo-falte){order:1;margin-top:var(--sp-3,12px);min-width:0}`;
 
 /** Le lundi (JJJJ-MM-TT) du jour de Berlin. */
 export function montagHeute(jetzt = Date.now()) {
