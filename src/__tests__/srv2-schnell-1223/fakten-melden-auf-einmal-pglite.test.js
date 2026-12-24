@@ -41,10 +41,11 @@ const szenario = async () => {
     ["chefin", "kompass", H, [F(11, { titel: "t".repeat(400), objekt_ref: "r".repeat(300), daten: "text", inhaber: "chefin" }), F(12, { daten: [1, 2], inhaber: [1, null, { a: 1 }, "chefin"], regel: "" })]],
     ["chefin", "kompass", [...H, "viele"], Array.from({ length: 2000 }, (_, i) => F(i, { id: `viele:${i}`, herkunft: "viele" }))], ["chefin", "kompass", H, R(2001)], ["mitarbeiter", "kompass", H, R(2)],
   ];
-  const out = [];
+  const out = []; let nr = {};   // nachweis_nr (672000) : tirée au hasard par ligne, donc hors de l'empreinte ; mais une ligne garde la sienne
   for (const [i, [k, quelle, her, fakten]] of S.entries()) {
     const ant = await als(k, "select public.zwilling_fakten_melden($1, $2::text[], $3::jsonb) r", [quelle, her, JSON.stringify(fakten)]);
-    const bild = (await q("select md5(string_agg((to_jsonb(z) - 'letzte_am' - 'erste_am' - 'geschlossen_am')::text || (z.geschlossen_am is null)::text || (z.letzte_am = now())::text, '|' order by z.id)) m, count(*)::int n, count(*) filter (where offen)::int offen from public.zwilling_fakten z"))[0];
+    const bild = (await q("select md5(string_agg((to_jsonb(z) - 'letzte_am' - 'erste_am' - 'geschlossen_am' - 'nachweis_nr')::text || (z.geschlossen_am is null)::text || (z.letzte_am = now())::text, '|' order by z.id)) m, count(*)::int n, count(*) filter (where offen)::int offen from public.zwilling_fakten z"))[0];
+    const nu = Object.fromEntries((await q("select z.id, to_jsonb(z) ->> 'nachweis_nr' n from public.zwilling_fakten z")).map((z) => [z.id, z.n])); for (const id of Object.keys(nr)) expect(nu[id], `Schritt ${i} ${id}`).toBe(nr[id]); nr = nu;
     out.push([i, k, ant, bild, (await q("select count(*)::int n from realtime.srv2_rufe"))[0].n]);
   }
   out.push((await q("select jsonb_agg(to_jsonb(p) - 'zuletzt' order by quelle, herkunft) r from public.zwilling_melde_puls p"))[0].r);
