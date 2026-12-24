@@ -5767,7 +5767,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           </div>
           {dfVolet==="board"&&<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
             ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
-            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
+            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} onMonat={(m)=>go(allow.includes("lohnauto")?"lohnauto":"monat",{tab:"monat",monat:m})}/>}
           {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung" heute={isoDay(new Date())}
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}

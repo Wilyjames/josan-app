@@ -200,6 +200,7 @@ export const PERSONEN_APP = Object.freeze([
   ["props.qualis,medizinStand(),personenLage()],", "props.qualis,medizinStand()],"],
   ["data.stammdaten,data.weeks,personenLage()],", "data.stammdaten,data.weeks],"],
   ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
+  [" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}", ""],   // Krank und Schicht im geschlossenen Monat : der Weg zum Monatsabschluss
 ].map((p) => Object.freeze(p)));
 const ohnePersonen = (t, pfad) => {
   const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
