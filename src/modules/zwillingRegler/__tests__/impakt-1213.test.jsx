@@ -49,7 +49,7 @@ describe("① AUS = hier", () => {
     expect(lies("src/modules/abwesenheit/components/AbwesenheitenView.jsx")).not.toMatch(/ImpaktVorschau|zwillingRegler/);
     const a = lies("src/modules/bestaetigung/components/UnbestaetigtBoard.jsx");
     expect(a).toMatch(/<\/div><ImpaktVorschau geste="bestaetigung" einsaetze=\{alleVon\(z\.name, z\.maId\)\.filter\(/);
-    expect(a).toMatch(/onClick=\{\(\) => erfasse\(z\.name, "woche", "bestaetigt"\)\}/);
+    expect(a).toMatch(/onClick=\{\(\) => erfasse\(z\.name, "woche", "bestaetigt", null, z\.maId\)\}/);
     const t = lies("src/modules/antraege/components/SonstigeAntraegeBereich.jsx");
     expect(t).toMatch(/\{a\.typ === "tausch" && \["beantragt", "pruefung", "rueckfrage"\]\.includes\(a\.status\) && kannBearbeiten\(drole, a\.typ\) && <ImpaktVorschau geste="tausch" antrag=\{a\} \/>\}/);
     // aucune ligne ajoutée aux formulaires : les bancs qui citent une ligne par son numéro restent justes
