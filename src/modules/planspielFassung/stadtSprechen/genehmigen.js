@@ -34,5 +34,7 @@ export async function genehmigenAntwort(q, porten = PORTEN) {
   if (l.length > 1) return antwort(`Da sind ${l.length} offene ${q.was === 'krank' ? 'Krankmeldungen' : 'Urlaubsanträge'}. Welchen meinst du?`.replace('Krankmeldungen. Welchen', 'Krankmeldungen. Welche'), [], { art: 'praezisierung', vorschlaege: l.slice(0, 8).map((a) => ({ text: `${txt(a.name)}, ${zeit(a)}`, frage: frage(q.was, txt(a.name), a) })) })
   const a = l[0], s = await porten.folgen(q.was, a).catch(() => null)
   if (!s) return antwort(`Die Folgen für ${txt(a.name)}, ${zeit(a)}, sind gerade nicht gerechnet.`, [], nochmal)
-  return antwort(s.satz, [{ text: `Gerechnet für: ${art} von ${txt(a.name)}, ${zeit(a)}.` }, ...L(s.teile).map((t) => ({ text: `${t.label}: ${t.text}` })), ...L(s.nichtGelesen).length ? [{ text: `Nicht gelesen: ${s.nichtGelesen.join(', ')}. Es kann mehr sein.`, grenze: true }] : [], { text: NUR_GERECHNET, grenze: true }])
+  // la phrase de la carte en deux morceaux, mêmes mots : le nombre en tête (l'écran en fait une tuile), la meilleure solution en phrase entière, jamais coupée en tuiles
+  const zwei = s.zahl && s.was && s.loesung && s.satz === `${s.zahl} ${s.was}. ${s.loesung.satz}`
+  return antwort(zwei ? `${s.zahl} ${s.was}.` : s.satz, [...(zwei ? [{ text: s.loesung.satz }] : []), { text: `Gerechnet für: ${art} von ${txt(a.name)}, ${zeit(a)}.` }, ...L(s.teile).map((t) => ({ text: `${t.label}: ${t.text}` })), ...L(s.nichtGelesen).length ? [{ text: `Nicht gelesen: ${s.nichtGelesen.join(', ')}. Es kann mehr sein.`, grenze: true }] : [], { text: NUR_GERECHNET, grenze: true }])
 }

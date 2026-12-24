@@ -49,7 +49,7 @@ describe('la réponse', () => {
       const name = namen[p] || p, a = A(name, DI, SO, { maId: p }), o = { standVon: () => st, jetzt: berlinMinuten(DI, '06:00') * 60000 }, e0 = ereignisseAus('urlaub', { antrag: a })
       const carte = async () => { const e = await folgenRechnen(e0.ereignisse, o); return e ? folgenSicht(e.r, { titelVon: e.titelVon, wer: e0.wer }) : null }, s = await carte(); if (!s) continue
       const f = lies(`Was passiert, wenn ich den Urlaub von ${name} genehmige?`); expect([name, f && f.art]).toEqual([name, 'genehmigen'])
-      const r = await genehmigenAntwort(f, { stand: async () => ({ ...st, antraege: [a] }), folgen: async () => carte() }); expect(r.saetze[0].text).toBe(s.satz); if (/Std\./.test(s.satz)) mit++
+      const r = await genehmigenAntwort(f, { stand: async () => ({ ...st, antraege: [a] }), folgen: async () => carte() }); expect(r.saetze[1].text.startsWith('Gerechnet für') ? r.saetze[0].text : `${r.saetze[0].text} ${r.saetze[1].text}`).toBe(s.satz); if (/Std\./.test(s.satz)) mit++
     }
     expect(mit).toBeGreaterThan(0)
   }, 120000)
