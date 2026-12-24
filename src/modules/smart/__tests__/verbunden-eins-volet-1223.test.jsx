@@ -1,5 +1,6 @@
 // S4-VERBUNDEN · 23.12.2026 — le volet à l'écran, sa porte, ses droits ; clé AUS = le volet d'hier.
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import VerbundenKnopf from "../components/VerbundenKnopf.jsx";
@@ -27,6 +28,13 @@ describe("la clé", () => {
     const aus = knopf(); expect(aus).toContain("vb-stand");
     _readFromFuerBank({ "smart.verbunden_alle": "ein", "josan:zwilling_eins_1223": "ein" }); expect(knopf()).toBe(aus);   // seul « an » allume
     _readFromFuerBank({ "smart.verbunden_alle": "ein", "josan:zwilling_eins_1223": "an" }); const an = knopf(); expect(an).toContain("class=\"vbe\""); expect(an).not.toContain("vb-stand");
+  });
+});
+
+describe("l'Akte d'une Baustelle", () => {
+  it("« Verbunden » se lit sans clic, comme avant le 23.12.", () => {   // ordre du Chef, 24.12. : ce qui était visible le redevient
+    const akte = readFileSync(new URL("../../projekte/components/AkteAnsicht.jsx", import.meta.url), "utf8");
+    expect(akte).toMatch(/<VerbundenKnopf an offenAnfang objekt=\{\{ art: "baustelle"/);
   });
 });
 
