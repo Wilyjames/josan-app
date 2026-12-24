@@ -260,3 +260,11 @@ Aucune clé, aucune migration, rien posé.
 - **À savoir** : l'entête du bureau lit la même règle, il dit donc aussi « Schöne Nacht » avant 5 h.
 - **Tests** : 336 fichiers liés, 3156 essais. Deux rouges : l'accueil, qui fixait l'ancien mot, mis à jour et vert ; `c3-tausch-verlauf-1220`, déjà rouge sur e95490ce4d8.
 - **Pas prouvé** : un vrai téléphone, Safari ; le contrat (G4) par un test seulement.
+
+## Un téléphone réglé ailleurs qu'à Berlin · c4/h98-ma-zone-1224
+- **Où** : `c4/h98-ma-zone-1224` @ bb675646ca2, posé sur c4/h98-ma-reste-1224 @ f44706a2f92. Ni clé, ni migration, ni App.jsx.
+- **Avant** (Londres, New York) : « 20. – 26. Dez. · 1 Einsatz », 5 Schichten « geändert ». **Après** : « 21. – 27. Dez. · 5 Einsätze », aucune « geändert ».
+- **Cause** : le lundi est rangé « minuit à Berlin » ; `dayDate`, `weekTagFor` et `weekLabel` (src/lib/dates.js) le lisaient dimanche soir. La confirmation et « Vor Ort » se calculaient sur ce jour faux.
+- **Sur un téléphone à Berlin** : rien ne change.
+- **Tests** : 776 fichiers, 5912 essais, un rouge, qui fixait le texte de la ligne changée ; mis à jour, vert.
+- **Reste** : ligne 125 (fin de Schicht à l'heure du téléphone). Pas prouvé : un vrai téléphone, Safari.

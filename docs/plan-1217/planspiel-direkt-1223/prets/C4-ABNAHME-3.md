@@ -1053,3 +1053,10 @@ Petit : la cloche d'origine passe de « 1 offen » à « 5 offen », la copie ga
 - Bon, sur l'ancienne carte : double clic, deux personnes en même temps, serveur coupé après le Ja : une seule exécution. Type utilisé entre-temps : refusé, rien d'effacé, mais la raison n'est pas dite.
 - Bon, sur la page neuve : la réponse finale se perd, l'app dit « Der Schritt ist gemacht, aber der Server hat das Ergebnis nicht bestätigt ».
 - Banc : `scripts/planspiel-direkt-wege-1223/server-allein/`.
+
+## 24.12.2026 · Lohn-Monat, corrections de Z4 @ 534ebbaf9db : BON, un texte faux reste
+Clés de production du 24.12., 1440, données inventées. La migration 20261224000600 est dans le banc (onze étapes).
+- D3 BON : serveur coupé après la 1re Schicht de 30 ; la progression et « 1 Schicht abgerechnet. 29 Schichten nicht » se voient. Heures relues 20 s après le retour ; le reste de la feuille pas encore à 30 s. Second envoi : 29, rien de doublé.
+- D4 BON : ouvre la Zeiterfassung de novembre. D5 BON : novembre clos reste, avec l'étape DATEV. « Abrechnung offen » et le nombre de Schichten : BON.
+- **À corriger** : pendant la panne, la raison dit « dieses Profil darf eine abgeschlossene Schicht nicht ändern ». Faux, le profil a le droit.
+- Ouverts : D1, D1b (décision du Chef), D2 (A5). Non fait : 360.

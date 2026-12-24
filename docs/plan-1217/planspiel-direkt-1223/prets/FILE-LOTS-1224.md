@@ -6,6 +6,8 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
+- **URGENT, ordre tapé du Chef (07:15), DEVANT TOUT** : e23292700f30786b6321e49453ef2a91a41b3588 | c4/planungsassistent-oben-1224 | Wochenplan : le Planungsassistent est de nouveau ouvert, en haut du planning, comme avant le 23.12. | — | éteindre `seite:ein_block_1224` avec ce lot (elle range des panneaux de travail dans une ligne fermée)
+- 3fe829516322757f7ff0b1e2c5ff2afbc48a4db7 | c4/lexoffice-zuschneiden-1224 | Tankbeleg : rogner jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
 - f808ac27e33 | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 
 ## En cours de pose
