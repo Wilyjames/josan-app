@@ -4171,7 +4171,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/maNachtraeglich.js:159"
+    "quelle": "src/modules/kraftstoff/maNachtraeglich.js:161"
    },
    "lesen": [
     {
@@ -4193,7 +4193,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/maNachtraeglich.js:159"
+     "quelle": "src/modules/kraftstoff/maNachtraeglich.js:161"
     }
    ],
    "deckt": [
@@ -10554,7 +10554,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10698,7 +10698,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10780,7 +10780,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10883,7 +10883,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -15468,7 +15468,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -25101,7 +25101,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:781 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:792 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"

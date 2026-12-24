@@ -98,9 +98,10 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
         <div className="modal-b glv-b">
           <p className="hint glv-satz">{tt("So geht dieser Tankbeleg an Lexoffice. Alles lässt sich hier noch ändern — gesendet wird genau, was hier steht.")}</p>
           <div className="glv-gitter">
-            {feld("lieferant", "Lieferant (Tankstelle) in Lexoffice",
-              <input className="inp" maxLength={80} value={f.lieferant} disabled={busy}
-                onChange={(e) => setze("lieferant", e.target.value.replace(/[\r\n]/g, " "))} />, o.lieferant)}
+            {feld("lieferant", "Name der Person in Lexoffice",
+              <><input className="inp" maxLength={80} value={f.lieferant} disabled={busy}
+                onChange={(e) => setze("lieferant", e.target.value.replace(/[\r\n]/g, " "))} />
+                <span className="glv-klein">{tt("So ordnet Lexoffice die Überweisung an diese Person automatisch zu.")}</span></>, o.lieferant)}
             {feld("bemerkung", "Bezeichnung / Verwendungszweck",
               <input className="inp" maxLength={250} value={f.bemerkung} disabled={busy}
                 onChange={(e) => setze("bemerkung", e.target.value.replace(/[\r\n\t]/g, " "))} />, o.bemerkung)}

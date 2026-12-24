@@ -6,7 +6,7 @@
 //  suites que Josan ne refait pas) : Josan rassemble les faits, les montre, et ouvre l'écran. Il ne dit jamais « genehmigt ».
 // ============================================================
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { STUFE } from "../../lib/assistent/auftraege.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu } from "./handelnRessourcen.js";
+import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } from "./voll1224/rsLesen.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu, tankEntscheidenLesen, nichtErhalten } from "./handelnRessourcen.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -34,7 +34,7 @@ async function dokumentLesen(o) {
   const { laeuftAbListe } = await import("../verwaltung/logic.js"); const p = person(o); if (p.halt) return p;
   const ab = laeuftAbListe(v.maDokumente, v.dokumentTypen, maVon(o.welt), o.jetzt).filter((d) => !d.maFehlt && d.kategorie !== "medizinisch" && (!p.person || txt(d.mitarbeiterId) === p.person.maId));
   const lage = (d) => `${d.typName}, ${d.status === "abgelaufen" ? "abgelaufen seit" : "läuft ab am"} ${anzeigeTag(d.ablaufAm)}`; const typ = typIm(o.satz, v.dokumentTypen);
-  if (!p.person || (!typ && ab.length !== 1)) return { halt: "Josan braucht eine Person und ein Dokument. Zum Beispiel: Fordere den Personalausweis von Max Muster an", zeilen: ab.length ? [["Abgelaufen oder bald fällig", kurz(ab.map((d) => `${txt(d.maName)}: ${lage(d)}`))]] : [] };
+  if (!p.person || (!typ && ab.length !== 1)) return { halt: "Wily braucht eine Person und ein Dokument. Zum Beispiel: Fordere den Personalausweis von Max Muster an", zeilen: ab.length ? [["Abgelaufen oder bald fällig", kurz(ab.map((d) => `${txt(d.maName)}: ${lage(d)}`))]] : [] };
   const t = typ || v.dokumentTypen.find((x) => x.id === ab[0].typId); const hat = v.maDokumente.filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === p.person.maId && d.typId === t.id); const eins = ab.find((d) => d.typId === t.id);
   const zeilen = [["An", p.person.name], ["Dokument", t.name], ["Stand", eins ? lage(eins).slice(t.name.length + 2) : hat.length ? "liegt vor und ist gültig" : "fehlt"]];
   if (hat.length && !eins) return { halt: "Dieses Dokument liegt vor und ist gültig. Es wird nichts angefordert.", zeilen };
@@ -67,7 +67,7 @@ function fahrzeugIm(o, fahrzeuge) { const l = fahrzeugeImSatz(o.satz.replace(/:\
 async function terminLesen(o) {
   const q = wissen(o, "r_fuhrpark"); if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
   const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const f = fahrzeugIm(o, q.fahrzeuge); const wann = periodeLesen(kopf, o.jetzt); const u = UHR.exec(kopf);
-  if (!f || !wann || wann.von !== wann.bis) return { halt: `Josan braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
+  if (!f || !wann || wann.von !== wann.bis) return { halt: `Wily braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
   const was = [i > 0 ? txt(o.satz.slice(i + 1)) : /\btüv\b/iu.test(kopf) ? "TÜV-Termin" : "Werkstatt-Termin", u ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : ""].filter(Boolean).join(", ");
   const { ereignisFehler } = await import("../fuhrpark/logic.js"); const zeilen = [["Fahrzeug", f.kennzeichen], ["Tag", anzeigeTag(wann.von)], ["Was", was]]; const e = { fahrzeugId: f.id, typ: "wartung", datum: wann.von, beschreibung: was };
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
@@ -88,7 +88,7 @@ async function protokollLesen(o) {
 // ---- 5. un écart sur un chantier -----------------------------------------------------
 async function abweichungLesen(o) {
   const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteIm(o.welt).filter((x) => klein(kopf).includes(klein(x))); const ort = orte[0] || null;
-  if (!ort || !text) return { halt: "Josan braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
+  if (!ort || !text) return { halt: "Wily braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
   const titel = text.length > 90 ? `${text.slice(0, 87).replace(/\s+\S*$/u, "")} …` : text;
   return { zeilen: [["Baustelle", ort], ["Abweichung", text]], offen: ["Einmal erfasst, bleibt sie im Register und wird dort geschlossen: das lässt sich nicht zurücknehmen."],
     schritt: { porte: MEHR_TUER.ABWEICHUNG, args: { ort, titel, text, profil: o.kontext.drole }, text: "Die Abweichung ins Register der Qualität eintragen" } };
@@ -105,7 +105,7 @@ async function tankLesen(o) {
   const q = wissen(o, "r_kraftstoff"); if (!q || !Array.isArray(q.anfragen)) return { halt: "Die Tankanfragen sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
   const name = (a) => txt(a.name || a.maName) || txt((maVon(o.welt).find((m) => txt(m.id) === txt(a.maId)) || {}).name); const l = q.anfragen.filter((a) => a && a.status === "eingereicht" && (!p.person || txt(a.maId) === p.person.maId || klein(name(a)) === klein(p.person.name))).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
   if (!p.person && werIstNeu(o.satz)) return { halt: werIstNeu(o.satz) }; if (!l.length) return { halt: p.person ? `Von ${p.person.name} wartet keine Tankanfrage auf eine Entscheidung.` : "Keine Tankanfrage wartet auf eine Entscheidung." }; const grund = txt((/,\s*(?!bitte\b)(?:weil\s+|wegen\s+)?([^,]{3,120})$/iu.exec(o.satz.replace(/[.!]+$/u, "")) || [])[1]); const a = l[0]; const s = a.schichtInfo || {}; const { euro } = await import("../../lib/format.js");
-  return { zeilen: [["Offen", String(l.length)], ["Älteste von", name(a) || "ohne Namen"], ["Eingereicht am", a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : "nicht gelesen"], ...(s.baustelle ? [["Fahrt zu", [txt(s.baustelle), s.datum ? anzeigeTag(txt(s.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")]] : []), ["Vorschlag", a.betragVorschlag == null ? "ohne Betrag" : euro(a.betragVorschlag)], ...(grund ? [["Dein Grund", grund]] : [])],
+  return { zeilen: [["Offen", String(l.length)], ["Älteste von", name(a) || "ohne Namen"], ["Eingereicht am", a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : "nicht eingetragen"], ...(s.baustelle ? [["Fahrt zu", [txt(s.baustelle), s.datum ? anzeigeTag(txt(s.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")]] : []), ["Vorschlag", a.betragVorschlag == null ? "ohne Betrag" : euro(a.betragVorschlag)], ...(grund ? [["Dein Grund", grund]] : [])],
     schritt: oeffnen("fuel", "Die Tankanfragen öffnen; entscheiden tust du dort") };
 }
 async function urlaubLesen(o) {
@@ -119,30 +119,24 @@ async function urlaubLesen(o) {
 }
 async function krankLesen(o) {
   const p = person(o); if (p.halt) return p; const v = periodeLesen(o.satz, o.jetzt); const zeilen = [...(p.person ? [["Person", p.person.name]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
-  if (!p.person || !v) return { halt: "Josan braucht die Person und den Zeitraum. Zum Beispiel: Trag eine Krankmeldung für Max Muster ein, von heute bis Freitag", zeilen };
+  if (!p.person || !v) return { halt: "Wily braucht die Person und den Zeitraum. Zum Beispiel: Trag eine Krankmeldung für Max Muster ein, von heute bis Freitag", zeilen };
   return { zeilen: [...zeilen, schichtZeile(schichten(o, p.person.name, v.von, v.bis))], schritt: oeffnen("abwesenheiten", "Die Abwesenheiten öffnen; eintragen tust du dort") };
-}
-async function materialLesen(o) {
-  const q = wissen(o, "r_material"); if (!q || !Array.isArray(q.nichtErhalten)) return { halt: "Die Meldungen zum Material sind nicht gelesen." };
-  const { meldungLesen, meldungStand, NICHT_ERHALTEN_STAND } = await import("../material/nichterhalten.js"); const l = q.nichtErhalten.map(meldungLesen).filter((m) => m && meldungStand(m, q.bewegungen, { inventar: q.inventar, now: o.jetzt }) === NICHT_ERHALTEN_STAND.OFFEN).sort((a, b) => txt(a.gemeldetAm).localeCompare(txt(b.gemeldetAm)));
-  if (!l.length) return { halt: "Keine Meldung über nicht erhaltenes Material ist offen." }; const m = l[0];
-  return { zeilen: [["Offen", String(l.length)], ["Älteste", [m.menge ? `${m.menge} ×` : "", txt(m.artikel)].filter(Boolean).join(" ")], ["Für", [txt(m.person), txt(m.baustelle), m.datum ? anzeigeTag(txt(m.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")], ...(m.gemeldetAm ? [["Gemeldet am", anzeigeTag(berlinTag(new Date(m.gemeldetAm)))]] : [])], schritt: oeffnen("material", "Das Material öffnen und die Meldung dort bearbeiten") };
 }
 
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
   ...GESTEN_RESSOURCEN,
-  { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", stufe: STUFE.ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankLesen },
+  { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankEntscheidenLesen },
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
   { id: "dokument", titel: "Dokument anfordern", auftrag: "erinnern", ansichten: ["dokumente"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b/iu,
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && typIm(s, v.dokumentTypen))); }, lesen: dokumentLesen },
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
-  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: tankLesen },
+  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: mitQuelle("r_kraftstoff", tankLesen) },
   { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], re: /^(?:bitte\s+)?bereite\b.*\burlaub/iu, lesen: urlaubLesen },
   { id: "krank", titel: "Krankmeldung vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], re: /^(?:bitte\s+)?(?:trag|erfass)\S*\b.*\bkrankmeldung/iu, lesen: krankLesen },
-  { id: "nichterhalten", titel: "Meldung zum Material vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: materialLesen },
+  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
 export const LESEN_MEHR = Object.freeze({
   fuhrpark: async () => { const { fuhrparkRepository } = await import("../fuhrpark/repository.js"); return fuhrparkRepository.uebersicht(); },

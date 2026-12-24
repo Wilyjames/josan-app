@@ -89,7 +89,7 @@ it("Maßnahme : sur un écart ouvert, avec personne et délai ; le retour la ret
 
 it("Schulung : personne, thème, jours ; les Schichten de ces jours et les coûts sont dits ; une seule ; le retour l'efface", async () => {
   const satz = `Lege eine Schulung für Max Muster an: Erste Hilfe, von ${de(mo)} bis ${de(DI)}, Ort: Kassel`; const b = await karte(satz); expect(b.blockiert, grund(b)).toBe(false);
-  expect(b.entwurf.zeilen.slice(0, 4)).toEqual([["Person", "Max Muster"], ["Thema", "Erste Hilfe"], ["Zeitraum", `${de(mo)} bis ${de(DI)}`], ["Ort", "Kassel"]]); expect(b.entwurf.zeilen[4][1]).toContain("1: "); expect(wort(b)).toContain("Kosten trägt Josan nicht ein");
+  expect(b.entwurf.zeilen.slice(0, 4)).toEqual([["Person", "Max Muster"], ["Thema", "Erste Hilfe"], ["Zeitraum", `${de(mo)} bis ${de(DI)}`], ["Ort", "Kassel"]]); expect(b.entwurf.zeilen[4][1]).toContain("1: "); expect(wort(b)).toContain("Kosten trägt Wily nicht ein");
   const l = async () => (await verwaltungRepository.uebersicht()).schulungen; const lauf = await ja(b); await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(await l()).toHaveLength(1); expect((await l())[0]).toMatchObject({ mitarbeiterId: "m1", thema: "Erste Hilfe", von: mo, bis: DI, ort: "Kassel" });
   expect(grund(await karte(satz, { welt: mit({ r_verwaltung: { schulungen: await l() } }) }))).toContain("steht schon"); expect((await zurueck(lauf)).ok).toBe(true); expect(await l()).toHaveLength(0); expect((await zurueck(lauf)).ok).toBe(false);
   expect(grund(await karte(`Lege eine Schulung für Bernd Falsch an: Erste Hilfe, am ${de(DI)}`))).toContain("„Bernd“");

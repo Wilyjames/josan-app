@@ -31,7 +31,7 @@ export default function KriseFinanzende({ baustellen = [], rolle = null, laden =
   return (
     <div className="pkk" data-krise-finanzende-1222="" style={{ marginTop: 0 }}>
       <h3>9 · Bis zum Ergebnis: Rechnung, Storno, Zahlung</h3>
-      <p>Die Krise endet erst mit dem Geld: Rechnung zuordnen, verfolgen, Storno, Zahlungseingang. Josan macht jeden Schritt so weit selbst, wie die App es erlaubt; den Rest macht ein Mensch. Gelesen wird der Rechnungsausgang; nichts wird gebucht, nichts gesendet.</p>
+      <p>Die Krise endet erst mit dem Geld: Rechnung zuordnen, verfolgen, Storno, Zahlungseingang. Wily macht jeden Schritt so weit selbst, wie die App es erlaubt; den Rest macht ein Mensch. Gelesen wird der Rechnungsausgang; nichts wird gebucht, nichts gesendet.</p>
       <div className="pkk-knoepfe">
         <button type="button" data-geste="krise-finanzende" onClick={abspielen} disabled={laeuft}>{laeuft ? "spielt …" : r ? "Noch einmal abspielen" : "Von allein abspielen"}</button>
       </div>

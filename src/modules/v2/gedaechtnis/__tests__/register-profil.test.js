@@ -133,7 +133,7 @@ describe("§15.2 · la fiche d'une leçon", () => {
   });
 });
 
-describe("§15.3 · Josan-Assistent, logique seulement", () => {
+describe("§15.3 · Wily, logique seulement", () => {
   it("trois intentions distinctes", () => {
     expect(absichtErkennen("Warum sinken die Bestätigungen?")).toBe("frage");
     expect(absichtErkennen("Was wäre wenn der Fahrer fehlt?")).toBe("uebung");
@@ -178,7 +178,7 @@ describe("§15.3 · Josan-Assistent, logique seulement", () => {
   });
 });
 
-describe("§18.6 · mesurer l'intérêt pour Josan", () => {
+describe("§18.6 · mesurer l'intérêt pour Wily", () => {
   it("dix indicateurs ; ce qui n'est pas mesurable reste « nicht gemessen » avec la donnée manquante ; sans référence, pas de comparaison", () => {
     expect(INDIKATOREN).toHaveLength(10);
     const n = nutzenMessen({});

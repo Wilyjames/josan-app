@@ -60,7 +60,7 @@ describe("Kommunikation und Smart", () => {
     const b = B.chatAufgabenBefund([m("a"), m("b", { mein: false }), m("c", { aufgabe: { id: "t", status: "erledigt" } })], { meine: (x) => x.mein, heute: HEUTE });
     expect(b.zeilen.map((z) => [z.key, z.ton])).toEqual([["a", "rot"]]); expect(JSON.stringify(b)).not.toContain("geheim");
   });
-  it("Josan : ce qui attend le Ja ; pas lu = null", () => { expect(B.assistentBefund([{ dauerauftragId: "d", satz: "Woche prüfen", faelligAm: HEUTE }], [{}, {}])).toMatchObject({ ruhig: false }); expect(B.assistentBefund(null)).toBeNull(); });
+  it("Wily : ce qui attend le Ja ; pas lu = null", () => { expect(B.assistentBefund([{ dauerauftragId: "d", satz: "Woche prüfen", faelligAm: HEUTE }], [{}, {}])).toMatchObject({ ruhig: false }); expect(B.assistentBefund(null)).toBeNull(); });
   it("Erfahrung : une leçon qui vaut est rappelée, rien n'est arrêté", () => {
     const b = B.erfahrungBefund([{ bereich: "ln", id: "1", text: "Blatt doppelt prüfen", baustelle: "Probeheim", stand: "treffen", fehlt: [] }, { bereich: "ln", id: "2", text: "y", stand: "unklar", fehlt: ["kunde"] }], 9);
     expect(b.zeilen.map((z) => z.ton)).toEqual(["ok", "info"]); expect(b.zahlen[0].n).toBe(9);

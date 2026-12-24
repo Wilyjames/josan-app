@@ -18,7 +18,7 @@
   const dl = (z) => `<dl class="pl-dl">${z.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
   const knopf = (ort, haupt, unter) => `<button type="button" class="pl-z pl-bau-z" data-pl-lern-ort="${esc(ort)}"><span class="pl-bau-n"><b>${esc(haupt)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span></button>`;
   const ORTE = { gedaechtnis: "org.gedaechtnis", assistent: "org.stimme" };
-  const knoepfe = () => `<div class="pl-liste">${knopf(ORTE.gedaechtnis, "Gedächtnis öffnen", "Bilanz des Abends, Beweisstufen, Lektionen")}${knopf(ORTE.assistent, "Josan-Assistent fragen", "Frage, Übung oder Anwendung: dieselben Rechte wie in der App")}</div>`;
+  const knoepfe = () => `<div class="pl-liste">${knopf(ORTE.gedaechtnis, "Gedächtnis öffnen", "Bilanz des Abends, Beweisstufen, Lektionen")}${knopf(ORTE.assistent, "Wily fragen", "Frage, Übung oder Anwendung: dieselben Rechte wie in der App")}</div>`;
 
   function stil() {
     const w = window.PL_WURZEL; if (!w || !w.querySelector || w.querySelector("style[data-pl-lern]")) return;
@@ -32,7 +32,7 @@
     if (!a) return `<p class="pl-satz">Antwort: ${NG}.</p>`;
     return `<p class="pl-satz"><b>${esc(a.frage)}</b></p><ul class="pl-lern-liste">${a.saetze.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`
       + dl([["Stand", a.datum], ["Umfang", a.umfang], ["Quelle", a.quelle], ["Rechnung", a.rechnung], ["Es fehlt", a.fehlend.join(" · ")], ["Nächster Schritt", a.aktion ? a.aktion.wort : "keiner"]])
-      + (a.aktion ? knopf(a.aktion.ort, a.aktion.wort, a.aktion.ort === ORTE.assistent ? "Die Frage geht an den Josan-Assistent der App" : "Der Ort „Gedächtnis“ der Stadt") : "");
+      + (a.aktion ? knopf(a.aktion.ort, a.aktion.wort, a.aktion.ort === ORTE.assistent ? "Die Frage geht an Wily der App" : "Der Ort „Gedächtnis“ der Stadt") : "");
   }
   function wochenListe(g) {
     if (!g || !g.wochen.length) return `<p class="pl-satz">Verlauf: ${NG}.</p>`;
@@ -42,7 +42,7 @@
   function gliedBlock(m, n) {
     if (!m) return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Lernen · Warum?</h4><p class="pl-satz">${NG}.</p></div>`;
     const g = m.glieder ? m.glieder[n] : null, z = g && g.zusammenhang;
-    return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Josan-Assistent</h4>${antwort(m.bahnhof ? m.bahnhof[n] : null)}`
+    return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Wily</h4>${antwort(m.bahnhof ? m.bahnhof[n] : null)}`
       + (g ? `<h4 class="pl-h4">Gedächtnis · ausgerichtete Wochen</h4>${wochenListe(g)}<p class="pl-satz">${esc(z ? z.text : NG)}</p>`
         + `${z && z.ausgeschlossen && z.ausgeschlossen.length ? `<p class="pl-hinweis">${esc(`Ausgeschlossen: ${z.ausgeschlossen.join(" · ")}`)}</p>` : ""}`
         + `${g.zuPruefen.length ? `<ul class="pl-lern-liste">${g.zuPruefen.map((p) => `<li>${esc(p.text)}</li>`).join("")}</ul>` : ""}` : "")
@@ -55,13 +55,13 @@
       + `<p class="pl-hinweis">${esc(l.regel)}</p></details>`;
   }
   function bauBlock(m, name) {
-    if (!m) return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Josan-Assistent</h4><p class="pl-satz">${NG}.</p></div>`;
-    if (m.einsatzzusagen === "aus") return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Josan-Assistent</h4><p class="pl-satz">Die Einsatzzusagen sind ausgeschaltet (planspiel:konzept_engagement_1221).</p></div>`;
+    if (!m) return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Wily</h4><p class="pl-satz">${NG}.</p></div>`;
+    if (m.einsatzzusagen === "aus") return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Wily</h4><p class="pl-satz">Die Einsatzzusagen sind ausgeschaltet (planspiel:konzept_engagement_1221).</p></div>`;
     const A = window.PL_APP; let E = null; try { E = A && A.engagement; } catch (e) { E = null; }
     const L = (E && E.engagements ? E.engagements : []).filter((e) => e.baustelle === name && e.team && e.team.art !== "bereit");
     const knoten = new Set(L.flatMap((e) => (e.warum || []).filter((k) => k.zustand === "offen").map((k) => k.knoten)));
     const lek = (m.lektionen || []).filter((l) => knoten.has(l.knoten));
-    return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Josan-Assistent · ${L.length}</h4>`
+    return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Warum? · Wily · ${L.length}</h4>`
       + (L.length ? L.map((e) => `<details><summary><span class="pl-bau-n"><b>${esc(`${e.datum} · ${e.plage}`)}</b><small>${esc(e.team.wort)}</small></span></summary>${antwort(m.einsatz[e.id])}</details>`).join("") : `<p class="pl-satz">Jede Einsatzzusage dieser Baustelle ist bereit.</p>`)
       + (lek.length ? `<h4 class="pl-h4">Lektionen</h4>${lek.map(lektion).join("")}` : "") + `</div>`;
   }
@@ -69,7 +69,7 @@
     if (!m) return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Lernen und Gedächtnis</h4><p class="pl-satz">${NG}.</p></div>`;
     const B = m.beweis || { stufen: [] }, P = Object.values(m.glieder || {}).flatMap((g) => g.zuPruefen || []);
     return `<div class="pl-echt pl-lern"><h4 class="pl-h4">Lernen und Gedächtnis</h4><p class="pl-satz">${esc(m.historie.satz)}</p>`
-      + `<h4 class="pl-h4">Was Josan weiß: sechs Beweisstufen</h4><ol class="pl-lern-liste">${B.stufen.map((s) => `<li><b>${esc(s.wort)}</b><small>${esc(`${s.weiss} Formulierung: ${s.satz}`)}</small></li>`).join("")}</ol>`
+      + `<h4 class="pl-h4">Was Wily weiß: sechs Beweisstufen</h4><ol class="pl-lern-liste">${B.stufen.map((s) => `<li><b>${esc(s.wort)}</b><small>${esc(`${s.weiss} Formulierung: ${s.satz}`)}</small></li>`).join("")}</ol>`
       + `<p class="pl-hinweis">${esc(B.regel)}</p><p class="pl-hinweis">${esc(B.beispiel)}</p>`
       + `<h4 class="pl-h4">Lektionen · ${(m.lektionen || []).length}</h4>${(m.lektionen || []).length ? m.lektionen.map(lektion).join("") : `<p class="pl-satz">${m.einsatzzusagen === "aus" ? "Die Einsatzzusagen sind ausgeschaltet (planspiel:konzept_engagement_1221)." : "Keine offene Bedingung in dieser Woche."}</p>`}`
       + `<h4 class="pl-h4">Vorschläge neu prüfen · ${P.length}</h4>${P.length ? `<ul class="pl-lern-liste">${P.map((p) => `<li>${esc(p.text)}</li>`).join("")}</ul>` : `<p class="pl-satz">${m.historie.gelesen ? "Alte und ausgerichtete Methode widersprechen sich nirgends." : `Verlauf: ${NG}.`}</p>`}`

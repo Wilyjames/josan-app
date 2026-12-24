@@ -34,7 +34,7 @@ describe("MJ-T2 · tabbarHoehe", () => {
     expect(jsx).toContain('className="chat-input big ma-chat-eingabe" ref={eingabeRef}');
     expect(jsx).toContain("fadenEndeZeigen(endRef.current, eingabeEl.current)");
   });
-  it("MJ-T3 · le bouton Josan au-dessus de la barre, à droite, compte s'il chevauche la saisie en x", () => {
+  it("MJ-T3 · le bouton Wily au-dessus de la barre, à droite, compte s'il chevauche la saisie en x", () => {
     const R = { '[data-anker="ma-tabbar"]': { top: 602, bottom: 667, left: 0, right: 375, width: 375, height: 65 },
       '[data-anker="josan-knopf"]': { top: 542, bottom: 590, left: 315, right: 363, width: 48, height: 48 } };
     const d = { querySelector: (q) => (R[q] ? { getBoundingClientRect: () => R[q] } : null) };

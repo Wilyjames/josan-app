@@ -46,7 +46,7 @@ function lage(x) {
   const pr = abschlussPruefung({ einsaetze, statusMap, monat: mk, lnState: P.lnState, offeneIstZeiten: istOffen.length, offeneKlaerungen: klaerungen.length, nachweisTage, nurBestaetigt: konfig.nurBestaetigt, wochen: P.lnNachBox ? weeks : null,
     offeneKonstate: P.konstatPflicht ? konstatOffenImMonat({ einsaetze, konfig, ist: P.ist, befund, monat: mk, statusMap }) : 0, konstatPflicht: P.konstatPflicht });
   const unbestaetigt = statusMap ? im.filter((e) => e.wirk && (e.wirk.zaehlt || e.unbestaetigt) && e.zusagePflicht !== false && (statusMap.get(e.id) || {}).st !== "bestaetigt") : [];
-  return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm) };
+  return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm), von: ((v) => (typeof v === "string" ? txt(v) : txt(v && v.name)))((P.abschluss[mk] || {}).geschlossenVon) };
 }
 const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung: LOHNZ, konstat: AUTO };
 const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
@@ -77,11 +77,11 @@ export const LOHN = {
     titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
     leser(x) {
       const L = lage(x);
-      const gefragt = /^geschlossen\b/.test(x.f.text);   // « Ist der November geschlossen? » : d'abord oui ou non
-      if (L.zu) return satz(`${gefragt ? "Ja, " : ""}${L.wort} ist ${gefragt ? "" : "schon "}geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
+      const offenGefragt = /^geschlossen (?:wer|wann)\b/.test(x.f.text), gefragt = /^geschlossen\b/.test(x.f.text) && !offenGefragt;   // « Wer hat … geschlossen? », « Wann wurde … geschlossen? » : pas de « Ja » devant   // « Ist der November geschlossen? » : d'abord oui ou non
+      if (L.zu) return satz(`${gefragt ? "Ja, " : ""}${L.wort} ist ${gefragt || offenGefragt ? "" : "schon "}geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}${L.von ? `, von ${L.von}` : ""}.`, [], { ziel: MONAT, ...(/^geschlossen wer\b/.test(x.f.text) && !L.von ? { grenze: "Wer ihn geschlossen hat, ist nicht eingetragen." } : {}) });
       if (!L.im.length) return leer(L);
       const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
-      return satz(`${gefragt ? `Nein, ${L.wort} ist noch offen. ` : `${L.wort}: `}${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : `${gefragt ? "" : "Der Monat ist noch offen. "}Kein geprüfter Punkt hält den Abschluss auf.`}`,
+      return satz(`${gefragt ? `Nein, ${L.wort} ist noch offen. ` : offenGefragt ? `${L.wort} ist noch nicht geschlossen. ` : `${L.wort}: `}${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : `${gefragt ? "" : "Der Monat ist noch offen. "}Kein geprüfter Punkt hält den Abschluss auf.`}`,
         [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
@@ -149,7 +149,8 @@ export const LOHN = {
   "lohn-f8": {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
-      if (/minus/i.test(x.f.text)) return { gemessen: false, kopf: "Minusstunden je Person lese ich hier nicht.", zeilen: [], grenze: "Das ist keine Null. Das Stundenkonto jeder Person steht im Lohn-Monat.", ziel: MONAT };
+      if (/azk abweichung/i.test(x.f.text)) return { quelle: "Lohn-Monat (Nachweis, Stundenkonto)", ...satz("Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. Einen Abstand von mehr als 20 Stunden prüft die App heute nicht, weil kein erwarteter Stand eingetragen ist.", [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };   // Z0 24.12 : nie eine falsche Null
+      if (/minus/i.test(x.f.text)) return satz("Minusstunden stehen auf dem Stundenkonto jeder Person, im Lohn-Monat. Ich rechne sie hier nicht zusammen.", [], { ziel: MONAT });
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;

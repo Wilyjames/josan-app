@@ -40,7 +40,7 @@ describe("was nicht gelesen ist, heißt nicht « nichts »", () => {
   const leer = file("einsatzleiter", []), zeigen = (l) => html(<LageNeu liste={{ ...l, gelesen: true }} jetzt={jetzt} oeffnen={() => {}} offen />);
   const ketten = () => html(<LageKetten ketten={{ gelesen: true, laeuft: 0, wartetAufDich: [], wartetAufAndere: 0 }} />);
   it("gelesen: der Satz bleibt ; gefallen: weder « nichts » noch 0", () => {
-    expect(zeigen(leer)).toContain("Bei dir liegt gerade nichts."); expect(ketten()).toContain("0 läuft");
+    expect(zeigen(leer)).toContain("Bei dir liegt gerade nichts."); expect(ketten()).toContain("0 laufen");
     leseFehlerMelden("state:antraege", new Error("weg"));
     const h = zeigen(leer); expect(h).not.toMatch(/liegt gerade nichts|>0 offen|<b>0<\/b>|nichts offen/); expect(h).toContain("nicht alles geladen");
     expect(ketten()).not.toMatch(/0 läuft|Keine Kette/);

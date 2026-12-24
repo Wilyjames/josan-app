@@ -20,8 +20,19 @@
 const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
 
 const ident = (s) => {
+  const j = /^([A-Za-z_][A-Za-z0-9_]*)->>([A-Za-z_][A-Za-z0-9_]*)$/.exec(s); if (j) return '"' + j[1] + '"->>\'' + j[2] + "'";   // « daten->>zurueck_grund », comme PostgREST
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
+};
+/** Eine Spalte im Filter oder in der Reihenfolge, auch mit JSON-Pfad wie bei PostgREST : „daten->>grund“, „daten->a->>b“. */
+const spalte = (s) => {
+  const [kopf, ...weg] = s.split(/(->>|->)/);
+  let aus = ident(kopf);
+  for (let i = 0; i < weg.length; i += 2) {
+    if (!/^[A-Za-z0-9_]+$/.test(weg[i + 1])) throw new Error("JSON-Pfad: " + s);
+    aus += /^[0-9]+$/.test(weg[i + 1]) ? weg[i] + weg[i + 1] : `${weg[i]}'${weg[i + 1]}'`;
+  }
+  return weg.length ? `(${aus})` : aus;
 };
 const json = (v) => JSON.stringify(v, (_k, x) => (typeof x === "bigint" ? Number(x) : x));
 
@@ -44,15 +55,23 @@ function inListe(s) {
   return aus;
 }
 
+/** Eine Bedingung in einem « or=(…) » : or(…), and(…) oder spalte.op.wert. */
+function bedingungSql(x, werte, praefix) {
+  const g = /^(or|and)\((.*)\)$/s.exec(x); if (g) return filterSql([[g[1], `(${g[2]})`]], werte, praefix).slice(7);
+  const p = x.indexOf("."), wert = x.slice(p + 1), ohne = wert.replace(/^([a-z]+)\."(.*)"$/s, (_, o, w) => `${o}.${w.replace(/\\(.)/g, "$1")}`);
+  return x.slice(0, p) === "updated_at" ? (werte.push(ohne.slice(ohne.indexOf(".") + 1)), `${praefix}updated_at ${ohne.startsWith("neq.") ? "<>" : "="} $${werte.length}::text::timestamptz`) : filterSql([[x.slice(0, p), ohne]], werte, praefix).slice(7);
+}
+
 function filterSql(params, werte, praefix = "") {
   const where = [];
   for (const [k, roh] of params) {
     if (["select", "order", "limit", "offset", "on_conflict", "columns"].includes(k)) continue;
+    if (k === "or" || k === "and") { where.push(`(${spaltenTeilen(roh.replace(/^\(|\)$/g, "")).map((x) => bedingungSql(x, werte, praefix)).join(` ${k} `)})`); continue; }
     let v = roh; let nicht = false;
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
     const op = v.slice(0, p); const rest = v.slice(p + 1);
-    const col = praefix + ident(k);
+    const col = praefix && /->/.test(k) ? spalte(k).replace("(", "(" + praefix) : praefix + spalte(k);
     let s;
     if (op === "in") { werte.push(inListe(rest)); s = `${col}::text = any($${werte.length}::text[])`; }
     else if (op === "is") { s = `${col} is ${rest === "null" ? "null" : rest === "true" ? "true" : rest === "false" ? "false" : "null"}`; }
@@ -71,8 +90,8 @@ function filterSql(params, werte, praefix = "") {
 
 /** Teilt an den Kommas außerhalb von Klammern : „a,kind(b,c)“ → ["a", "kind(b,c)"]. */
 export function spaltenTeilen(sel) {
-  const aus = []; let tief = 0, wort = "";
-  for (const z of String(sel || "")) { if (z === "(") tief++; if (z === ")") tief--; if (z === "," && !tief) { aus.push(wort); wort = ""; } else wort += z; }
+  const aus = []; let tief = 0, wort = "", zitat = false;
+  for (const z of String(sel || "")) { if (z === '"' && !wort.endsWith("\\")) zitat = !zitat; if (z === "(" && !zitat) tief++; if (z === ")" && !zitat) tief--; if (z === "," && !tief && !zitat) { aus.push(wort); wort = ""; } else wort += z; }
   return wort ? [...aus, wort] : aus;
 }
 /** `kinder` : Map Kindtabelle → { spalte, eltern } (Fremdschlüssel auf die gelesene Tabelle) ; „kind(a,b)“ wird eine Liste, wie bei PostgREST. */
@@ -93,7 +112,7 @@ function orderSql(o) {
   if (!o) return "";
   return " order by " + o.split(",").map((t) => {
     const [c, ...mods] = t.split(".");
-    return ident(c) + (mods.includes("desc") ? " desc" : " asc") + (mods.includes("nullslast") ? " nulls last" : mods.includes("nullsfirst") ? " nulls first" : "");
+    return spalte(c) + (mods.includes("desc") ? " desc" : " asc") + (mods.includes("nullslast") ? " nulls last" : mods.includes("nullsfirst") ? " nulls first" : "");
   }).join(", ");
 }
 

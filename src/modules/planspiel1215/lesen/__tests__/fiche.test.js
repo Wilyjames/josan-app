@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
 import MODELLE from "../../../tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json";
-import MAQ from "./fixtures/maquette-v23-fiche.json";
+import MAQ from "./fixtures/maquette-v23-fiche.json";   // 24.12.2026 : le canal « Josan » s'y appelle « Wily » (28 lignes, le nom seulement)
 import VERBOTEN from "./fixtures/verboten-1215.json";
 import RELEVE from "../fiche.gen.json";
 import { hatMenge, istUebung, istMessung, satzSaeubern, faktSaeubern, nameSaeubern, NICHT_GELESEN as NG, LOHN_SATZ_EINSTELLEN } from "../hilfe/ficheSaeubern.js";

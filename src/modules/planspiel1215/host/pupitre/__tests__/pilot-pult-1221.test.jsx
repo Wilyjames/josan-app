@@ -34,6 +34,8 @@ const WURZEL = path.resolve(HIER, "../../../../../..");
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const AN = { "concept:vernetzung_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
 const P = pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
+// WILY-1224 (ordre du Chef, 24.12.) : les empreintes de la prod se comparent avec les noms d'avant (la liste est triée par nom) ; le reste au même octet.
+const P_VORHER = pupitreLesen({ gen: JSON.parse(JSON.stringify(GEN).replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replaceAll("Wily", "Josan")), karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
 // relevées sur la prod 173df27d63, AVANT le lot (même scène, mêmes props) ; « true » renouvelées le 24.12 (K7) : motif facultatif, seule différence
 const PROD = {
   "chefin|plan|false": "dea47fd5edab9d6bcb85eb7c084bca81659407c40735ddc4962526c8618e4f60",
@@ -73,9 +75,9 @@ describe("② AUS = le Steuerpult de la prod, à l'octet", () => {
   it("sans la clé, et clé AUS explicite : mêmes empreintes que la prod 173df27d63", () => {
     for (const k of Object.keys(PROD)) {
       const [profil, bereich, alle] = k.split("|");
-      expect(sha(pupitre(profil, bereich, alle === "true")), k).toBe(PROD[k]);
-      expect(sha(pupitre(profil, bereich, alle === "true", { pilotPultGate: () => false })), k).toBe(PROD[k]);
-      expect(sha(pupitre(profil, bereich, alle === "true", { pilotPultGate: () => { throw new Error("x"); } })), k).toBe(PROD[k]);
+      expect(sha(pupitre(profil, bereich, alle === "true", { start: P_VORHER })), k).toBe(PROD[k]);
+      expect(sha(pupitre(profil, bereich, alle === "true", { start: P_VORHER, pilotPultGate: () => false })), k).toBe(PROD[k]);
+      expect(sha(pupitre(profil, bereich, alle === "true", { start: P_VORHER, pilotPultGate: () => { throw new Error("x"); } })), k).toBe(PROD[k]);
     }
   });
   it("Pupitre n'importe pas l'écran du pilote : seulement la place, qui le charge par import() clé AN", () => {
@@ -162,7 +164,7 @@ describe("⑥ écrans V2 (autorisation du Chef 21.12, LISTE-BLOQUE-HOTES-1221)",
     for (const x of vor) expect(x).toContain('<div data-pilot-teil="phasen"><p class="pp-hinweis" data-pilot-nicht-verfuegbar="">nicht verfügbar</p></div>');
     await ecransV2Laden();
     expect(["chefin", "master"].map((p) => r(h(PilotPult, { profil: p, start: "phasen" })))).toEqual(vor);
-    for (const k of Object.keys(PROD)) { const [profil, bereich, alle] = k.split("|"); expect(sha(pupitre(profil, bereich, alle === "true")), k).toBe(PROD[k]); }
+    for (const k of Object.keys(PROD)) { const [profil, bereich, alle] = k.split("|"); expect(sha(pupitre(profil, bereich, alle === "true", { start: P_VORHER })), k).toBe(PROD[k]); }
   });
   it("AN : « Phasen und Ablauf » = l'écran Pilot de la Zwilling-Steuerung, monté tel quel ; §17.1 entier", async () => {
     await ecransV2Laden();

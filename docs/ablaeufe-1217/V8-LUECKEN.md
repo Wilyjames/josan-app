@@ -169,7 +169,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 |---|---|---|---|
 | D4.todo.aufgabeWiederoeffnen | 1 | E1 Endsignal als Ereignis | Aucun détecteur de rechute |
 | D4.todo.aufgabeZuweisen | 1 | E1 Endsignal als Ereignis | Les niveaux 1 et 2 font la même chose, 4 ne fait rien de plus que 3 — brancher l'exécution seule |
-| D4.todo.aufgabeZuweisen | 2 | E1 Endsignal als Ereignis | Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel |
+| D4.todo.aufgabeZuweisen | 2 | E1 Endsignal als Ereignis | Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel |
 | D4.todo.berichtAnDieLeitung | 1 | E1 Endsignal als Ereignis | Aucun rappel de Bericht manquant |
 | D4.todo.berichtAnDieLeitung | 2 | E1 Endsignal als Ereignis | Le brouillon Zwilling est sous clé, sans niveau |
 | D4.todo.fristErinnerung | 1 | E1 Endsignal als Ereignis | Les chemins 2/3/4 existent mais sont choisis par une clé on/off, pas par autopilotDarf('komm') — brancher |
@@ -213,7 +213,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D2.ln.tankbeleg | 1 | E3 Glocke/Signal fehlt | Aucun weiter : la Freigabe n'enchaîne pas vers les coûts du chantier autrement que par la cloche au Kraftstoff. |
 | D2.ln.unterschrift | 1 | E3 Glocke/Signal fehlt | Le retour signé n'ouvre pas d'Ablauf de contrôle côté lnb par un signal : la règle ln_ruecklauf_zu_pruefen n'existe que dans la file ; brancher une cloche lnb au dépôt de la signature (rueckmeldung, postfach.js:556). |
 | D2.ln.zahlungseingang | 1 | E1 Endsignal als Ereignis | Saisie manuelle d'une information déjà présente dans le registre importé. |
-| D2.ln.zeitraum | 1 | E1 Endsignal als Ereignis | Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft. |
+| D2.ln.zeitraum | 1 | E1 Endsignal als Ereignis | Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft. |
 | D5.ln.kwFehlt | 1 | E1 Endsignal als Ereignis | ln_anforderung — Bei Stufe >= 3 LN-Entwurf vorbereiten und auf Ja warten (heute gibt es keinen Stufenregler) |
 | D5.ln.lnMailVersand | 1 | E3 Glocke/Signal fehlt | LN-Postfach Übernahme des Rücklaufs — Neuer ln_mail_eingang mit eindeutiger Zuordnung (via dateiname/betreff) als Signal für einen Vorschlag « Unterschrift übernehmen » mit Stufe aus dem Regler |
 | D5.ln.ruecklaufSignal | 1 | E3 Glocke/Signal fehlt | ln_anforderung Schritt 3 / einsatz_zur_rechnung — Fakt ln_ruecklauf_bestaetigt direkt als Startsignal verdrahten (heute nur Vorschlag laut Kommentar in drahtLnOffenbach1208.js, im Code dieses Loses nicht belegt) |
@@ -266,7 +266,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D2.tagesbericht.zielgespraechPerson | 1 | E2 Server-Takt | Frist de 14 jours sans rappel ni signal de fin : brancher une règle komm « zielgespraech_erinnern » (J+7, J+12) et une cloche GF à J+15 « nicht bestätigt » (supabase/migrations/20261125300000_tagesbericht_zielgespraech.s |
 | D2.tagesbericht.zielStandMelden | 1 | E3 Glocke/Signal fehlt | Aucune cloche à la Leitung quand un Stand change (ou n'est jamais mis à jour). |
 | D4.assistent.auftragMitJa | 1 | E1 Endsignal als Ereignis | Niveau 4 sans effet : vollHandeln.js:152 garde wartetAufJa à tout niveau ≥ 3 — brancher : à stufe ≥ 4 appeler auftragAusfuehren sans carte, avec délai d'opposition et Rückgängig |
-| D4.assistent.auftragMitJa | 2 | E1 Endsignal als Ereignis | Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne |
+| D4.assistent.auftragMitJa | 2 | E1 Endsignal als Ereignis | Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne |
 | D4.assistent.auftragMitJa | 3 | E1 Endsignal als Ereignis | Aucun départ sans phrase humaine (voir erkennung) |
 | D4.assistent.auftragsliste | 1 | E3 Glocke/Signal fehlt | La relance n'émet aucune cloche : brancher une notification à l'auteur |
 | D4.assistent.dauerauftragGeraet | 1 | E1 Endsignal als Ereignis | Sur l'appareil, rien ne détecte l'échéance hors de l'onglet Heute |

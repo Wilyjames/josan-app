@@ -35,7 +35,7 @@
   }
   function vier(d) {
     if (!d) return `<p class="pl-satz">${NG}.</p>`;
-    return dl([["Wirkung (Dienst)", d.wirkung], ["Gemeldet", d.meldung], ["Bei Josan eingegangen", d.eingang], ["Zuletzt geprüft", d.pruefung]])
+    return dl([["Wirkung (Dienst)", d.wirkung], ["Gemeldet", d.meldung], ["Bei Wily eingegangen", d.eingang], ["Zuletzt geprüft", d.pruefung]])
       + (d.nacht ? `<p class="pl-hinweis">${esc(d.nacht)}</p>` : "") + (d.umstellung ? `<p class="pl-hinweis">${esc(d.umstellung)}</p>` : "");
   }
   function bauBlock(m, name) {

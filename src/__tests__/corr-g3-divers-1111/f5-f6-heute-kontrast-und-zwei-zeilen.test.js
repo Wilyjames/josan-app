@@ -19,7 +19,7 @@ const seite = (thema, sub = SUB) => page.setContent(`<!doctype html><html lang="
 <span class="mx-tx"><b>3 Leistungsnachweise offen</b><small id="sub">${sub}</small></span></button>
 <button type="button" class="mx-task" data-anker="start.ma.tun" data-id="k"><span class="mx-tic"></span>
 <span class="mx-tx"><b>Kurz</b><small id="kurz">BS-014</small></span></button></div></section>
-<div class="mx-josan" data-anker="heute.josan-denkt-mit"><span><b>Josan denkt mit:</b> Dein Ausweis läuft bald ab. <button type="button" class="mx-lnk" id="lnk">Im Profil ansehen</button></span></div>
+<div class="mx-josan" data-anker="heute.josan-denkt-mit"><span><b>Wily denkt mit:</b> Dein Ausweis läuft bald ab. <button type="button" class="mx-lnk" id="lnk">Im Profil ansehen</button></span></div>
 </div></div></body></html>`);
 
 const kontrast = () => page.evaluate(() => {
@@ -40,7 +40,7 @@ const mass = (id) => page.evaluate((i) => {
 }, id);
 
 describe("Heute (Mitarbeiter) bei 360 px", () => {
-  it("5 · « Im Profil ansehen » : kleiner Text, hell ≥ 4,5:1 auf dem Grund von « Josan denkt mit »", async () => {
+  it("5 · « Im Profil ansehen » : kleiner Text, hell ≥ 4,5:1 auf dem Grund von « Wily denkt mit »", async () => {
     await seite("hell");
     const { k, px } = await kontrast();
     expect(px).toBeLessThan(18);

@@ -64,7 +64,7 @@ const ok = (r) => expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
 
 beforeAll(async () => {
   db = await baseAufbauen({ ohne: ROT ? [B1] : [] });
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" },
     { id: "carl-c", name: "Carl Cohn", email: "carl@test", tel: "3" }] });
   await setzen(db, "plan:week:KW45", WOCHE);

@@ -12,11 +12,11 @@ import { bekannterName, istAuskunft } from "./signalName.js";
 import { isoDay, montagVonWeekTag, berlinTag } from "../../lib/dates.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim()), woerter = (s) => Object.freeze(s.trim().split(/\s+/));
-/** Ce qui prépare UNE Schicht : le lendemain, plus rien à faire. La même liste est dans 20261223147400 (un banc compare). Ni accident, ni Problem, ni Krankmeldung. */
+/** Ce qui prépare UNE Schicht : le lendemain, plus rien à faire. La même liste est sur le serveur, signal_schicht_vorbei_typen (un banc compare). Ni accident, ni Problem, ni Krankmeldung. */
 export const SCHICHT_VORBEI = woerter(`bestaetigung_erinnerung bestaetigung_offen bestaetigung_zurueckgenommen schicht_zuweisung schicht_kritisch schicht_abgelehnt_ohne_ersatz
   schicht_ohne_ersatz schicht_ohne_ersatz_eskalation team_posten_ohne_loesung planungsfall_offen verfuegbarkeit_anfrage verfuegbarkeit_beantwortet tausch_umsetzen fahrt_nach_planaenderung
   fahrgemeinschaft_abgelehnt fahrgemeinschaft_adresse_pruefen fahrgemeinschaft_bestaetigung_aufgehoben fahrgemeinschaft_fahrer_ausgefallen fahrgemeinschaft_fahrer_fehlt
-  fahrgemeinschaft_fahrzeug_problem fahrgemeinschaft_passagier_offen fahrgemeinschaft_vorschlag material_geplant material_nicht_bereit unterkunft_bedarf_offen unterkunft_suche_offen v2_freigabe_neu_pruefen`);
+  fahrgemeinschaft_fahrzeug_problem fahrgemeinschaft_passagier_offen fahrgemeinschaft_vorschlag material_geplant material_nicht_bereit unterkunft_bedarf_offen unterkunft_suche_offen v2_freigabe_neu_pruefen schicht_entfernt schicht_aenderung baustelle_storniert zuweisung_status`);
 /** Rien dans l'app ne ferme ces sortes (relevé A5-CLOCHES-FERMETURE du 23.12.) : lire est le seul geste. Une sorte qui gagne une règle sort d'ici. */
 export const OHNE_SCHLUSS = woerter(`adresse_pruefen assistent_wache_eingetreten aufgabe_organisation bericht_gemeldet buero_pruefung kraftstoff_fehlendes_geld kraftstoff_rueckzahlung
   krank_aus_durchfuehrung krank_im_urlaub ln_abgelehnt ln_abgelehnt_eskalation ln_akzeptanz_zurueck ln_akzeptiert ln_entkoppelt ln_eskalation ln_kw_geoeffnet ln_unterwegs_reexamen

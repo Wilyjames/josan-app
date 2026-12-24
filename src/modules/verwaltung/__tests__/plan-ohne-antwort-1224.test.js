@@ -26,7 +26,7 @@ test("ohne Antwort: kein Konflikt in Planungsqualität und « Zu tun », ein Sat
   medizinProfilSetzen("material"); const k = kontext(); wochenBefund(k, WOCHE); await medizinAbwarten();
   expect(dok(wochenBefund(k, WOCHE))).toEqual([]);
   const l = zuTun({ week: WOCHE, stammdaten: SD, tuerKontext: k }); expect(tuerP(l)).toEqual([]); expect(l.ungeprueft).toBe(2);
-  expect(nachweiseOffenText()).toBe("Pflichtnachweise: für dein Profil nicht lesbar");
+  expect(nachweiseOffenText()).toBe("Pflichtnachweise: nur für Einsatzleitung und Verwaltung");
   const u = darfEingeplantWerden(SD.mitarbeiter[0], { datum: MO, funktion: "425 SiPo" }, k); expect(u.erlaubt).toBe(false); expect(u.gruende[0]).toMatchObject({ code: "dokument", nichtMoeglich: true });
   expect(befund(k, { datum: MO, tag: 0, posten: [{ ma: SD.mitarbeiter[0], funktion: "425 SiPo" }] })).toMatchObject({ a: [], erlaubt: false, ungeprueft: 1 });
 });
@@ -40,12 +40,12 @@ test("mit Antwort « fehlt » ist es ein Konflikt, wie bisher", async () => {
   medizinProfilSetzen("einsatzleiter"); const k = kontext(); wochenBefund(k, WOCHE); expect(nachweiseOffenText()).toBe("Pflichtnachweise: werden geprüft"); await medizinAbwarten();
   expect(dok(wochenBefund(k, WOCHE)).map((z) => z.text)).toEqual(["Pflichtnachweis"]); const l = zuTun({ week: WOCHE, stammdaten: SD, tuerKontext: k }); expect(tuerP(l)).toHaveLength(2); expect(l.ungeprueft).toBeUndefined();
 });
-test("die anderen Leser: Radar, « gesperrt für », Frage an Josan", async () => {
+test("die anderen Leser: Radar, « gesperrt für », Frage an Wily", async () => {
   medizinProfilSetzen("material"); const lies = (d) => nichtPlanbar(SD.mitarbeiter, d, [med, schein], { a: ["425"], b: ["425"] }, new Date(), SD); lies([]); await medizinAbwarten();
   expect(nurGeurteilt(lies([]))).toEqual({ liste: [], offen: 2 }); const g = nurGeurteilt(lies([ALT])); expect(g.liste.map((x) => [x.name, x.alleFunktionen, x.gesperrteFunktionen])).toEqual([["Bert Probe", false, ["425"]]]);
   expect(angefragteSperren([], [med], new Date(), null, ["425"], "a").funktionen).toEqual([]);
   const x = (person) => ({ q: { verwaltung: { maDokumente: [], dokumentTypen: [med], maFunktionen: { a: ["425"], b: ["425"] } } }, sd: SD, leute: SD.mitarbeiter, jetzt: new Date(), f: { person } });
-  expect(JSON.stringify(PERSONEN["pers-f2"].leser(x()))).toMatch(/kann ich nicht sagen.*für dein Profil nicht lesbar/); expect(JSON.stringify(PERSONEN["pers-f3"].leser(x("Anna Muster")))).not.toMatch(/ist planbar|fehlt noch/);
+  expect(JSON.stringify(PERSONEN["pers-f2"].leser(x()))).toMatch(/kann ich nicht sagen.*nur für Einsatzleitung und Verwaltung/); expect(JSON.stringify(PERSONEN["pers-f3"].leser(x("Anna Muster")))).not.toMatch(/ist planbar|fehlt noch/);
 });
 test("Plansperre je Funktion: der verdeckte Name ändert die Zahl nicht", () => {
   const typen = [med, { ...med, id: "t3", name: "Psychologische Untersuchung" }, { ...med, id: "t4", name: "G25-Untersuchung" }], zahl = (l, c) => l.map((t) => stufeVon(t, c)), sicht = medizinSicht({ dokumentTypen: typen, maDokumente: [] }, "qm").dokumentTypen;

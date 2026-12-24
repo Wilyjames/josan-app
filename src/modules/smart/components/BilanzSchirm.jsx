@@ -39,14 +39,14 @@ export default function BilanzSchirm({ bilanz = null }) {
   if (!bilanz || bilanz.stand === BILANZ_STAND.NICHT_GELESEN) {
     return (
       <section className="bz card" data-anker="bilanz">
-        <h3 className="bz-t">{tt("Was hat Josan verhindert?")}</h3>
+        <h3 className="bz-t">{tt("Was hat Wily verhindert?")}</h3>
         <p className="bz-leer" data-anker="bilanz-ungelesen">{tt("nicht gemessen")}</p>
       </section>
     );
   }
   return (
     <section className="bz card" data-anker="bilanz">
-      <h3 className="bz-t">{tt("Was hat Josan verhindert?")}</h3>
+      <h3 className="bz-t">{tt("Was hat Wily verhindert?")}</h3>
       {bilanz.zeitraum ? <p className="bz-zeitraum">{datum(bilanz.zeitraum.von)} – {datum(bilanz.zeitraum.bis)}</p> : null}
       {!bilanz.vollstaendig ? <p className="bz-leer">{tt("Nicht jede Quelle wurde gelesen: die betroffene Liste sagt es.")}</p> : null}
       <div className="bz-listen">

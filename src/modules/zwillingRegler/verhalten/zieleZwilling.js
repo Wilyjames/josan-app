@@ -92,7 +92,7 @@ export function zieleIstBefund({ ziele = [], todos = [], gelesen = true, jetzt =
     const titel = txt(z.titel).length > 70 ? `${txt(z.titel).slice(0, 69)}…` : txt(z.titel) || "Ziel";
     if (!ist.gemessen) {
       nicht++;
-      zeilen.push({ key: `n|${z.id}`, tag: "—", klein: "nicht gemessen", wer: titel, was: `${abt} · ${zeitraum}`, grund: ist.grund, warum: [`Erfasst: ${erfasst}. Ohne Kennzahl bleibt das Ziel ungemessen — der Haken ersetzt keine Messung.`], ton: "info" });
+      zeilen.push({ key: `n|${z.id}`, tag: "—", klein: "keine Kennzahl", wer: titel, was: `${abt} · ${zeitraum}`, grund: ist.grund, warum: [`Erfasst: ${erfasst}. Ohne Kennzahl bleibt das Ziel ungemessen — der Haken ersetzt keine Messung.`], ton: "info" });
       continue;
     }
     gemessen++;
@@ -109,15 +109,15 @@ export function zieleIstBefund({ ziele = [], todos = [], gelesen = true, jetzt =
       warum: [`${ist.inFrist} in der Frist erledigt, ${ist.spaet} verspätet, ${ist.ueber} überfällig, ${ist.laeuft} noch offen — von ${ist.alle} Aufgaben der Abteilung mit Frist in diesem Zeitraum.`, "Gemessen aus den Aufgaben (Frist und Erledigt-Zeitpunkt), nie aus dem Haken des Ziels."], ton });
   }
   const rang = { rot: 0, orange: 1, info: 2, ok: 3 };
-  zeilen.sort((a, b) => (rang[a.ton] - rang[b.ton]) || (a.klein === "nicht gemessen") - (b.klein === "nicht gemessen"));
+  zeilen.sort((a, b) => (rang[a.ton] - rang[b.ton]) || (a.klein === "keine Kennzahl") - (b.klein === "keine Kennzahl"));
   return {
     titel: widerspruch ? `${widerspruch} ${widerspruch === 1 ? "Ziel" : "Ziele"} „erreicht“ erfasst, aber nicht so gemessen` : `${gemessen} von ${sicht.length} Zielen mit gemessenem Ist`,
-    sub: "Das Ist jedes Ziels kommt aus den Aufgaben seiner Abteilung im Zeitraum (in der Frist erledigt / alle) — gemessen, nie erfasst. Ohne Kennzahl steht „nicht gemessen“.",
+    sub: "Das Ist jedes Ziels kommt aus den Aufgaben seiner Abteilung im Zeitraum (in der Frist erledigt / alle) — gemessen, nie erfasst. Ohne Aufgaben mit Frist gibt es keine Kennzahl; der Grund steht am Ziel.",
     ruhig: false,
     zahlen: [
       { n: gemessen, text: "Ist gemessen", ton: gemessen ? "info" : "ok" },
       { n: widerspruch, text: "Widerspruch", ton: widerspruch ? "rot" : "ok" },
-      { n: nicht, text: "nicht gemessen", ton: nicht ? "orange" : "ok" },
+      { n: nicht, text: "ohne Kennzahl", ton: nicht ? "orange" : "ok" },
     ],
     zeilen,
     listeLabel: "Ziele mit ihrem Ist",

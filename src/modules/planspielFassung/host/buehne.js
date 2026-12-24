@@ -6,6 +6,7 @@
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
 //  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
+import { harmlos } from "./harmlos.js";
 import { nameVon, OHNE_FRAGE } from '../direkt/nachfrage.js'
 import { nachricht, vonSeite, startFehlt, oeffnetOhnePlan, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { stueckeFuellen } from './stuecke.js'
@@ -14,9 +15,11 @@ import { aufAltePlaetze } from './plaetze.js'
 import { entpacken } from './letzte.js'
 import { textVon } from './texte.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
-import { ichVonSeite } from '../direkt/ich.js'
+import { ichVonSeite, profileVonSeite } from '../direkt/ich.js'
+import { wegeMessenAnstossen } from '../direkt/wegeMessen1224.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
+import { ruheAn } from '../direkt/ruheSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
 /** « Verbindung unterbrochen » ne se dit que si plus rien ne répond (COORD2, 23.12. : vu en production pendant que l'app lisait, sur un appareil lent).
@@ -37,14 +40,16 @@ export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(we
 export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, rechte = null, lebt: serverLebt = null, netzDa = () => typeof navigator === 'undefined' || navigator.onLine !== false, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
-  const mitR = (d3) => (rechte ? { ...d3, planspielRechte: rechte() } : d3)
+  // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
+  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true }; if (!ruheAn()) delete d3.ruhe; return d3 }
+  const mitR = (d3) => mitRuhe(rechte ? { ...d3, planspielRechte: rechte() } : d3)
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
   let lebt = true, kannNicht = false, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
   let recht = werIch()
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
-  const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(nachricht(art, rest), ursprung); return true }
+  const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')
@@ -93,6 +98,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
+      if (!p.erst && !ohnePlan) wegeMessenAnstossen({ profile: profileVonSeite(ich.k), weiter: () => lebt })   // N8, 24.12. : les distances qui manquent se mesurent après la lecture (clé éteinte : rien)
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt); if (ablage && !p.erst && !p.halb && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },

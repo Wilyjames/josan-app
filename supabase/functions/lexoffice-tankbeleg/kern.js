@@ -31,7 +31,7 @@ export const MWST_SATZ = 19;
 /** Doc « files » : 5 MB pour les fichiers de vouchers. */
 export const DATEI_MAX_BYTES = 5 * 1024 * 1024;
 export const DATEI_TYPEN = Object.freeze(["application/pdf", "image/jpeg", "image/png"]);
-export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-24.1";   // M9 (02.12) lexoffice-schluessel-app : la clé saisie dans l'app (hier : 2026-12-02.4, env seule)
+export const FUNKTION_VERSION = "lexoffice-tankbeleg 2026-12-24.2";   // M9 (02.12) lexoffice-schluessel-app : la clé saisie dans l'app (hier : 2026-12-02.4, env seule)
 /** Doc #api-rate-limits : « up to 2 requests per second » → au moins 500 ms entre deux appels. */
 export const PAUSE_MS = 600;
 // N7 / R3 (revues M3) : chaque appel — réponse ET lecture du corps — est coupé après ZEITLIMIT_MS (AbortController +
@@ -328,6 +328,7 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     let d = null;
     try { d = await laden(id); } catch { d = null; }
     if (!d) return aus({ ergebnis: "fehler", klasse: "voruebergehend", fehler: "datei:nicht_lesbar" });
+    if (d.ohneZuschnitt) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:nicht_zugeschnitten" });
     const roh = dataUrlBytes(d.data);
     const typ = roh && dateiTyp(d, roh.mime);
     if (!roh || !typ) return aus({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:typ" });
@@ -410,8 +411,8 @@ export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, 
 // ============================================================
 //  M3 (08.12.2026) HOTFIX — clé kraftstoff:beleg_zuschneiden_1208 (read_from, lue par index.ts une fois par passage).
 //  AN : pour chaque pièce, le PDF ROGNÉ déposé par le Leitstand sous `file:<id>-zuschnitt` part à la place de l'original
-//  (l'original reste au magasin, datei_ids et `hochgeladen` gardent l'id d'origine). Pas de Zuschnitt : l'original, comme
-//  hier. Une lecture du Zuschnitt qui LÈVE lève (« datei:nicht_lesbar », reprise) : jamais l'original à sa place par erreur
+//  (l'original reste au magasin, datei_ids et `hochgeladen` gardent l'id d'origine). Pas de Zuschnitt : RIEN ne part (24.12,
+//  réponse du Chef : « au préalable le ticket doit être rogné ») ; la ligne dit pourquoi et se renvoie après le rognage. Une lecture du Zuschnitt qui LÈVE lève (« datei:nicht_lesbar », reprise) : jamais l'original à sa place par erreur
 //  de réseau. AUS : `laden` tel quel. Miroir client : src/modules/kraftstoff/belegZuschnitt.js (ZUSCHNITT_SUFFIX).
 // ============================================================
 export const ZUSCHNITT_SCHALTER = "kraftstoff:beleg_zuschneiden_1208";
@@ -422,12 +423,12 @@ export function zuschnittAn(readFrom) {
   if (typeof k === "string") { try { k = JSON.parse(k); } catch { k = null; } }
   return !!k && typeof k === "object" && k[ZUSCHNITT_SCHALTER] === "an";
 }
-/** `laden(id)` → la pièce rognée si la clé est AN et qu'elle existe, sinon l'original. */
+/** `laden(id)` → la pièce rognée si la clé est AN ; pas rognée : le drapeau, jamais l'original. */
 export function mitZuschnitt(laden, an) {
   if (!an) return laden;
   return async (id) => {
     const z = await laden(String(id) + ZUSCHNITT_SUFFIX);
-    return z && typeof z.data === "string" ? z : laden(id);
+    return z && typeof z.data === "string" ? z : { ohneZuschnitt: true };
   };
 }
 
@@ -792,4 +793,17 @@ export async function kategorienLauf({ env, fetch: f, alter, melden }) {
     await melden(liste);
     return { kategorien: liste.length };
   } catch { return { kategorien: "fehler" }; }
+}
+
+// ============================================================
+//  A4 (24.12.2026) — RÉPONSE DU CHEF : « au préalable le ticket doit être rogné et il doit y avoir une vérification que le
+//  Beleg n'est pas déjà dans Lexoffice ; s'il n'y est pas, l'envoi doit se faire ».
+//  En mode réel, le passage d'envoi ne prend une ligne que si les deux contrôles sont en marche : rognage et recherche.
+//  Une clé éteinte, ou une carte illisible : rien n'est réclamé, rien ne part, la ligne attend. Hier, elle partait sans contrôle.
+//  En TROCKEN rien ne va chez Lexware : le passage reste celui d'hier.
+// ============================================================
+export function versandBereit(readFrom, env) {
+  if (modus(env) !== "echt") return { bereit: true, fehlt: [] };
+  const fehlt = [zuschnittAn(readFrom) ? "" : "zuschnitt", schonDaAn(readFrom) ? "" : "schon_da"].filter(Boolean);
+  return { bereit: !fehlt.length, fehlt };
 }

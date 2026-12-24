@@ -11,7 +11,7 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useNetzStumm } from "../lib/netzStumm1223.js"; import NetzStummLeiste from "./NetzStummLeiste.jsx"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useNetzStumm } from "../lib/netzStumm1223.js"; import NetzStummLeiste from "./NetzStummLeiste.jsx"; import { GESENDET_TEXT, useGesendet } from "../lib/gesendet1224.js"; import "../lib/nachsendenAnbinden1224.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
 import { tt } from "../i18n.js"; import { abonnierenMitStand } from "../lib/abonnementMitStand.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
@@ -214,7 +214,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       clearInterval(autoTimer); clearTimeout(resteTimer);
     };
   }, []);
-  const stumm = useNetzStumm();
+  const stumm = useNetzStumm(), gesendet = useGesendet();
   // Une ligne, sauf si la personne l'ouvre ou si son geste vient de recevoir une réponse.
   const weit = auf || !!meldung || nichtGesendet, offKlasse = weit ? offBasis : `${offBasis} off-eine`;
   const mehrKnopf = <button type="button" className="off-btn off-mehr" aria-expanded={weit} onClick={() => { setAuf(!weit); setMeldung(""); setNichtGesendet(false); }}>{weit ? tt("Weniger") : tt("Mehr")}</button>;
@@ -245,6 +245,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && <span className="off-wartend" role="status">{meldung}</span>}{mehrKnopf}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}{mehrKnopf}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = beiseiteHinweis || teilHinweis || planRejeuHinweis || fehltHinweis || geraetHinweis || null;   // 23.12.2026 : UNE barre à la fois, la plus grave d'abord — une saisie perdue si rien n'est fait, une saisie qui attend, une semaine non prise, une lecture tombée, le réseau. La suivante paraît quand celle-ci est réglée.
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && stumm) return <NetzStummLeiste mehr={mehrKnopf} klasse={offKlasse} stil={leisteStil(C.slate)} />;   // MA-TELEFON 23.12 (clé éteinte) : gardé, et on le dit
+  if (online && gesendet) return <div className={offBasis} role="status" data-anker="netz-gesendet" style={leisteStil(C.green)}><span className="off-punkt" /><b>{tt(GESENDET_TEXT)}</b></div>;   // MA-3 24.12 (F2) : le mot de la fin, 6 s
   if (online && !offen && !fremd.length) return null;
   // ============================================================
   //  16.10 puis 22.10.2026 · ORDRE DE PROPRIETAIRE — « je ne veux plus voir ces
@@ -366,7 +367,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
-        {wartetText(autoOffen, nurSpeicher)}
+        {online && autoOffen <= wartend ? null : wartetText(Math.max(0, autoOffen - wartend), nurSpeicher)}
       </span>{ohneAuto > 0 && <span className="off-alt" data-testid="offline-nicht-auto">{ohneAuto} {ohneAuto === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}. {tt("Automatisch wird es nicht mehr versucht.")}</span>}
       {/* ============================================================
           05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
@@ -433,5 +434,5 @@ export function wartetText(n, nurImSpeicher) {
   const kopf = `${n} ${n === 1 ? tt("Änderung wartet") : tt("Änderungen warten")}`;
   return nurImSpeicher
     ? `${kopf} — ${tt("nur in diesem Fenster gespeichert: bitte nicht neu laden, bis das Netz zurück ist.")}`
-    : `${kopf} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`;
+    : `${kopf} — ${n === 1 ? tt("nichts geht verloren, sie wird automatisch gesendet.") : tt("nichts geht verloren, sie werden automatisch gesendet.")}`;
 }

@@ -149,6 +149,17 @@ function vierAugenHalt(g, ctx) {
   if (!g || !g.vierAugen || (ctx && ctx.mensch === true && ich())) return null;
   return ctx && ctx.person ? { lief: false, grund: "andere_person", text: PERSON_TEXT.andere } : { lief: false, grund: "ohne_person", text: PERSON_TEXT.ohne };
 }
+/** VITESSE (24.12., ordre du Chef ; mesuré : un appel perdu par ordre, 30 pour 30 ordres) : un serveur qui n'a pas la fonction de réservation ne la reçoit
+ *  pas entre deux ordres. Sa réponse « fonction absente » est gardée une minute pour ces portes ; la suite est exactement celle d'hier (Stopp relu ici). */
+export const RESERVIEREN_FEHLT_MS = 60000;
+const reservierenFehlt = new WeakMap();
+async function reservierenEinmalFragen(porten, p_id) {
+  const f = porten.reservieren, m = reservierenFehlt.get(f);   // gardé pour CETTE fonction : d'autres portes ne s'en souviennent pas
+  if (m && Date.now() - m.am < RESERVIEREN_FEHLT_MS) return { fehler: true, code: m.code };
+  const r = await f.call(porten, { p_id });
+  if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) reservierenFehlt.set(f, { am: Date.now(), code: r.code }); else reservierenFehlt.delete(f);
+  return r;
+}
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" }; const halt1223 = await hebungHalt(auftrag, { porten }); if (halt1223) return halt1223;   // C2-PLAFONDS : fait relu, droit de la session ; seulement les sept pas relevés
@@ -158,7 +169,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   ctx = mitPerson(auftrag, ctx); const halt4 = vierAugenHalt(g, ctx); if (halt4 && halt4.grund === "andere_person") return halt4;   // Vier Augen : AVANT de réserver, l'ordre attend sa session
   const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
   const halt = haltAn();
-  const res = (pflicht || halt || einmalAn()) && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
+  const res = (pflicht || halt || einmalAn()) && typeof porten.reservieren === "function" ? await reservierenEinmalFragen(porten, auftrag.id) : null;
   if (res && res.fehler && !OHNE_MIGRATION.includes(res.code)) return { lief: false, grund: "server", code: res.code, ...(halt ? { text: HALT_TEXT.ungelesen } : {}) };
   if (res && !res.fehler && !res.reserviert) return { lief: false, grund: res.grund, ...(halt && res.grund === "stopp" ? { text: HALT_TEXT.stopp } : {}) };
   const marke = res && !res.fehler ? res.marke : null;

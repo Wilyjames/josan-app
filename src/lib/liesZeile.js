@@ -72,29 +72,41 @@ const abgebrochen = (sig) => !!(sig && sig.aborted);
 /** Umhüllt `get` und `getViele` eines Speichers (supabase.js : SUPABASE_SPEICHER).
  *  `rpc(name, args)` = supabase.rpc ; `eigen(key)` = der Schlüssel wird « en part »
  *  gelesen (Mitarbeiter) → nie die Zeilen ; `nachLesen(key, r)` = was der Speicher
- *  nach einer vollen Lesung merkt (Basis des CAS je Eintrag). Rend { messung }. */
-export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachLesen = null } = {}) {
+ *  nach einer vollen Lesung merkt (Basis des CAS je Eintrag) ; `konto()` = wer angemeldet ist. Rend { messung }.
+ *
+ *  Z1 · 24.12.2026 — NUR, WAS NEU IST. Dieser Weg lief an der bedingten Lesung (supabase.js, lesePuffer) vorbei : Dokumente (2,7 MB),
+ *  Meldungen (1,6 MB), Kraftstoff kamen bei jedem Bildschirm ganz zurück. Der Tab merkt sich je Schlüssel den letzten Wert mit seinem
+ *  « stand » ; `kv_zeilen_neu_lesen` (20261224006600) antwortet « unveraendert » ohne Wert, solange er gilt. Das Recht prüft der Server
+ *  bei jeder Frage. Anderes Konto : leer. Fehlt die Tür : `kv_zeilen_lesen` wie zuvor, für diese Sitzung. */
+const STAND_MIN = 256;   // darunter ist die Antwort ohne Wert kaum kleiner
+export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachLesen = null, konto = () => null } = {}) {
   const get0 = speicher.get, viele0 = speicher.getViele;
   const messung = { tuer: 0, zeilen: 0, blob: 0, fehler: 0, gruende: {} };
-  let tuerFehlt = false;
+  let tuerFehlt = false, neuFehlt = false, gemerktFuer;
+  const gemerkt = new Map();   // Schlüssel → { stand, wert } ; Z1 24.12
+  const bekannt = () => { const k = konto(); if (k !== gemerktFuer) { gemerkt.clear(); gemerktFuer = k; } return gemerkt; };
   const ruht = new Map();   // AUD-D20-G5-002 : domaine → instant du refus de domaine
   const ruhtNoch = (d) => { const ab = ruht.get(d); if (ab == null) return false; if (Date.now() - ab <= LIES_ZEILE_RUHE_MS) return true; ruht.delete(d); return false; };
   const kandidat = (k) => { if (tuerFehlt || typeof k !== "string" || eigen(k)) return false; const d = liesZeileFuer(k); return !!d && !ruhtNoch(d); };
   async function lesen(keys, sig) {
     messung.tuer += 1;
-    let q = rpc("kv_zeilen_lesen", { p_keys: keys });
+    const neu = !neuFehlt, vor = neu ? keys.map((k) => bekannt().get(k) || null) : [];
+    let q = neu ? rpc("kv_zeilen_neu_lesen", { p_keys: keys, p_staende: vor.map((e) => (e ? e.stand : null)) }) : rpc("kv_zeilen_lesen", { p_keys: keys });
     if (sig && q && typeof q.abortSignal === "function") q = q.abortSignal(sig);
     let antwort;
-    try { antwort = await q; } catch (e) { if (abgebrochen(sig)) throw e; messung.fehler += 1; if (TUER_FEHLT(e)) tuerFehlt = true; return null; }
+    try { antwort = await q; if (neu && antwort && antwort.error && (TUER_FEHLT(antwort.error) || antwort.status === 404)) { neuFehlt = true; messung.tuer -= 1; return lesen(keys, sig); } } catch (e) { if (abgebrochen(sig)) throw e; messung.fehler += 1; if (TUER_FEHLT(e)) tuerFehlt = true; return null; }
     const { data, error } = antwort || {};
     if (error) { if (abgebrochen(sig)) throw error; messung.fehler += 1; if (TUER_FEHLT(error)) tuerFehlt = true; return null; }
     const aus = new Map(); aus.fehlt = new Set();   // HOTFIX 15.11 : « fehlt » (clé lisible, absente ou vide au KV) = réponse SÛRE de la porte : plus de 2e aller au blob
     for (const z of Array.isArray(data) ? data : []) {
       if (!z || typeof z.key !== "string") continue;
+      if (z.quelle === "unveraendert") { const e = vor[keys.indexOf(z.key)]; if (e) { aus.set(z.key, { value: e.wert, version: z.version == null ? null : Number(z.version), am: z.am || null, da: true, quelle: "zeilen" }); messung.zeilen += 1; } continue; }
+      if (neu) bekannt().delete(z.key);
       if (z.quelle === "zeilen" && z.da && typeof z.value === "string") {
         let text;
         try { text = JSON.stringify(JSON.parse(z.value)); } catch { continue; }   // die Schreibweise des Browsers (wie JSON.stringify den Blob schreibt)
         aus.set(z.key, { value: text, version: z.version == null ? null : Number(z.version), am: z.am || null, da: true, quelle: "zeilen" });
+        if (neu && z.stand && text.length >= STAND_MIN && konto() === gemerktFuer) gemerkt.set(z.key, { stand: z.stand, wert: text });
         messung.zeilen += 1;
       } else if (z.quelle === "fehler" && zeileFehltAn()) { aus.set(z.key, { fehler: zeileFehlt(z.key, z.grund) }); messung.fehler += 1;   /* n°682/681 : Blob aus et une ligne manque — visible, jamais le blob gelé */ } else {
         messung.blob += 1;
@@ -128,6 +140,9 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
       return aus;
     };
   }
-  speicher._liesZeileFuerBank = () => { tuerFehlt = false; return messung; };
+  // Z1 24.12 : was dieser Tab aus den Zeilen kennt ([Schlüssel, { stand, wert }]), für den Rechner im Hintergrund ; und dort hinein
+  speicher.zeilenGelesen = () => [...bekannt()];
+  speicher.zeilenNehmen = (l) => { const p = bekannt(); for (const [k, e] of l || []) if (!p.has(k)) p.set(k, e); };
+  speicher._liesZeileFuerBank = () => { tuerFehlt = false; neuFehlt = false; gemerkt.clear(); return messung; };
   return { messung };
 }

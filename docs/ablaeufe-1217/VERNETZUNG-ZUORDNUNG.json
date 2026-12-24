@@ -30345,7 +30345,7 @@
   {
    "quelle": "D2",
    "id": "D2.tagesbericht3.114",
-   "was": "Filtre de paie de Josan : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
+   "was": "Filtre de paie de Wily : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
    "beleg": "src/modules/tagesbericht/josan.js:90",
    "art": "stufe",
    "standard": 0,
@@ -31055,7 +31055,7 @@
   {
    "quelle": "D4",
    "id": "D4.assistent.48",
-   "was": "zwilling_autonomie_grenze borne la ligne lue par Josan — lohn 1, ancres paie 2, geld 3, sinon 4",
+   "was": "zwilling_autonomie_grenze borne la ligne lue par Wily — lohn 1, ancres paie 2, geld 3, sinon 4",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
    "art": "stufe",
    "standard": 0,
@@ -35518,7 +35518,7 @@
   {
    "ablauf": "D4.assistent.auftragMitJa",
    "nr": 2,
-   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "netz",
@@ -37138,7 +37138,7 @@
   {
    "ablauf": "D4.todo.aufgabeZuweisen",
    "nr": 2,
-   "text": "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel",
+   "text": "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "komm",
@@ -41335,6 +41335,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ],
    "lot": "V10"

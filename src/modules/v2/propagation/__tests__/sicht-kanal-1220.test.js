@@ -82,7 +82,7 @@ describe("② AN : un test négatif par canal (rien du chantier caché ne sort)"
     pruefe(inhalt, "Ergebnis");
     expect(inhalt.beweis.dossiers).toBe(1);
   });
-  it("ASSISTANT (Josan V2) : la réponse ne nomme ni Süd, ni sa personne, ni son horaire", () => {
+  it("ASSISTANT (Wily V2) : la réponse ne nomme ni Süd, ni sa personne, ni son horaire", () => {
     const L = leser();
     const a = v2Antworten({ text: "Wie sieht die Woche aus?" }, welt(L));
     pruefe(a, "Assistent");

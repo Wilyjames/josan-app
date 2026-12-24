@@ -40,14 +40,14 @@ async function aufnahmeLesen(o) {
   if (f.geburtstag) { const s = geburtstagSchritt(tagVoll(f.geburtstag) || "", heute); if (!s.schreiben) fehler.push("Der Geburtstag ist kein gültiger Tag. Schreib ihn so: 12.03.1990."); else neu.geburtstag = s.schreiben; }
   if (f.eintritt) { const t = tagVoll(f.eintritt) || (/\d{1,2}\.\d{1,2}\.\d{4}/u.test(f.eintritt) ? null : tagLesen(f.eintritt.replace(/\s+an$/u, ""), o.jetzt)); const x = t ? eintrittFehler(t, heute) : "Der Eintritt ist kein gültiger Tag. Schreib ihn so: 01.02.2027."; if (x) fehler.push(x); else neu.eintritt = t; }
   if (f.start) neu.start = f.start;
-  if (f.funktionen) { const l = f.funktionen.split(/\s*(?:,|\bund\b|\/)\s*/iu).filter(Boolean); const c = l.map((x) => funktionsCode(x)); if (c.some((x) => !x)) fehler.push(`Diese Funktion kennt Josan nicht: ${l.filter((_, i) => !c[i]).join(", ")}.`); else neu.funktionen = [...new Set(c)].map((x) => funktionsLabel(x)); }
+  if (f.funktionen) { const l = f.funktionen.split(/\s*(?:,|\bund\b|\/)\s*/iu).filter(Boolean); const c = l.map((x) => funktionsCode(x)); if (c.some((x) => !x)) fehler.push(`Diese Funktion kennt Wily nicht: ${l.filter((_, i) => !c[i]).join(", ")}.`); else neu.funktionen = [...new Set(c)].map((x) => funktionsLabel(x)); }
   const zeilen = [["Name", name || "fehlt"], ...(neu.tel ? [["Telefon", neu.tel]] : []), ...(neu.email ? [["E-Mail", neu.email]] : []), ...(neu.geburtstag ? [["Geburtstag", tagWort(neu.geburtstag)]] : []), ...(neu.eintritt ? [["Eintritt", tagWort(neu.eintritt)]] : []), ...(neu.start ? [["Startpunkt", neu.start]] : []), ["Funktion", (neu.funktionen || [standardFunktion()]).join(", ")]];
-  if (!f.name) return { halt: `Josan braucht den Vor- und Nachnamen. ${BSP}`, zeilen };
+  if (!f.name) return { halt: `Wily braucht den Vor- und Nachnamen. ${BSP}`, zeilen };
   if (nameUrteil(name)) return { halt: nameUrteil(name), zeilen }; if (!name.includes(" ")) return { halt: `Bitte Vor- und Nachnamen nennen. ${BSP}`, zeilen };
-  if (fehler.length) return { halt: fehler.join(" "), zeilen }; if (rest.length) return { halt: `Das versteht Josan nicht: ${rest.join(", ")}. ${BSP}`, zeilen };
+  if (fehler.length) return { halt: fehler.join(" "), zeilen }; if (rest.length) return { halt: `Das versteht Wily nicht: ${rest.join(", ")}. ${BSP}`, zeilen };
   if (maVon(o.welt).some((m) => klein(m && m.name) === klein(name))) return { halt: `${name} steht schon bei den Personen. Es wird nichts angelegt.`, zeilen };
   const frueher = Object.values(sdVon(o.welt).austritte || {}).some((a) => a && klein(a.name) === klein(name)); const fehlt = [["tel", "Telefon"], ["email", "E-Mail"], ["geburtstag", "Geburtstag"], ["eintritt", "Eintritt"], ["start", "Startpunkt"]].filter(([k]) => !neu[k]).map(([, w]) => w);
-  return { zeilen, offen: [...(frueher ? ["Eine Person mit diesem Namen war schon einmal hier. Josan legt trotzdem eine neue an."] : []), ...(fehlt.length ? [`Noch nicht genannt: ${kurz(fehlt)}. Das trägst du später in der Zeile ein.`] : []), "Josan verschickt keine Einladung, trägt keinen Stundensatz ein und plant die Person nicht ein."],
+  return { zeilen, offen: [...(frueher ? ["Eine Person mit diesem Namen war schon einmal hier. Wily legt trotzdem eine neue an."] : []), ...(fehlt.length ? [`Noch nicht genannt: ${kurz(fehlt)}. Das trägst du später in der Zeile ein.`] : []), "Wily verschickt keine Einladung, trägt keinen Stundensatz ein und plant die Person nicht ein."],
     schritt: { porte: PERSON_TUER.AUFNAHME, args: { id: uid(), felder: neu, ...wer(o) }, text: `${name} bei den Personen anlegen` } };
 }
 

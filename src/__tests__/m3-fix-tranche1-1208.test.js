@@ -10,6 +10,7 @@
 //  premières doit être identique à l'octet (md5) : AUS = l'app d'avant.
 //  Données inventées.
 // ============================================================
+import { geplanteSchicht } from "../lib/woche.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -160,11 +161,12 @@ function abwSzene(quelle) {
   const ausdruck = zwischen(SRC, "abwesenheitOffen:", "\n    ...lnMenue,").slice("abwesenheitOffen:".length).trim().replace(/,$/, "");
   const deps = {
     week: { monday: new Date(2026, 0, 5).toISOString() },
-    weekEinsaetze: () => [{ name: "Max Muster", maId: "m-1", tag: 0, status: "" }],
+    weekEinsaetze: () => [{ name: "Max Muster", maId: "m-1", tag: 0, status: "", wirk: { zaehlt: true } }], geplanteSchicht,   // Z4 24.12 : storniert und Ausfall zählen nicht
     clean, dayDate: (mon, t) => { const d = new Date(mon); d.setDate(d.getDate() + t); return d; },
     isoDay: (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
     abwesenheitUnentschieden: (s) => s === "eingereicht",
     antraege: [{ typ: "urlaub", status: "eingereicht", name: "Max Muster", maId: "m-2", von: "2026-01-05", bis: "2026-01-05" }],
+    geplanteSchicht: (e) => clean(e.status) !== "Storniert",   // Z4 24.12 : storniert ou Ausfall ne compte plus
     ...(quelle === "alt" ? {} : { tranche1Fix: fix }),
   };
   return new Function(...Object.keys(deps), `"use strict"; return (${ausdruck});`)(...Object.values(deps));

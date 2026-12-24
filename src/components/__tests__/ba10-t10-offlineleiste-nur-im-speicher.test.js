@@ -11,7 +11,7 @@ import * as OL from "../OfflineLeiste.jsx";
 describe("ba-10 · T-10 · OfflineLeiste et la file en mémoire seule", () => {
   it("la porte existe", () => { expect(typeof OL.wartetText).toBe("function"); });
   it("file sur le disque : la promesse d'avant, mot pour mot", () => {
-    expect(OL.wartetText(1, false)).toBe("1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.");
+    expect(OL.wartetText(1, false)).toBe("1 Änderung wartet — nichts geht verloren, sie wird automatisch gesendet.");
     expect(OL.wartetText(3, false)).toBe("3 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet.");
   });
   it("file en mémoire seule : pas de « nichts geht verloren », « nicht neu laden »", () => {

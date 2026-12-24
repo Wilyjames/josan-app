@@ -18,8 +18,8 @@ export const quellen = () => ({
   lohnBezahlt: { da: true, liste: [{ monat: "2026-11", person: "m1", bezahltAm: "2026-12-10", zurueck: false }] },
   lohnGeld: { mk: "2026-11", vor: "2026-10",
     jetzt: { nichtGelesen: [], jeOrt: [{ ort: "Bahnhof Muster", eur: 2000, n: 20, ohneSatz: 0 }, { ort: "Gleis Beispiel", eur: 1100, n: 10, ohneSatz: 0 }], summe: { count: 30, netMin: 13500, grund: 3000, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 3100, abzuege: 150, auszahlung: 2950, rundung: 0, ohneSatz: 0 }, zeilen: [
-      { name: "Max Muster", maId: "m1", count: 18, netMin: 8100, grund: 1800, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1900, abzuege: 150, auszahlung: 1750, rundung: 0, ohneSatz: 0, frei: true },
-      { name: "Beispiel Ben", maId: "m2", count: 12, netMin: 5400, grund: 1200, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1200, abzuege: 0, auszahlung: 1200, rundung: 0, ohneSatz: 2, frei: false } ] },
+      { name: "Max Muster", maId: "m1", count: 18, netMin: 8100, grund: 1800, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1900, abzuege: 150, auszahlung: 1750, rundung: 0, ohneSatz: 0, frei: true, zuschlaege: [{ name: "Nachtzuschlag 25 %", h: 16, eur: 60 }, { name: "Feiertag", h: 8, eur: 40 }] },
+      { name: "Beispiel Ben", maId: "m2", count: 12, netMin: 5400, grund: 1200, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1200, abzuege: 0, auszahlung: 1200, rundung: 0, ohneSatz: 2, frei: false, zuschlaege: [] } ] },
     davor: { nichtGelesen: [], summe: { count: 20, netMin: 9000, grund: 2000, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 2000, abzuege: 0, auszahlung: 2000, rundung: 0, ohneSatz: 0 }, zeilen: [
       { name: "Max Muster", maId: "m1", count: 20, netMin: 9000, grund: 2000, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 2000, abzuege: 0, auszahlung: 2000, rundung: 0, ohneSatz: 0, frei: true } ] } },
 });

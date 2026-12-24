@@ -18,19 +18,19 @@ export const teil = {
     // la porte des Zusagen, partagée par le passage : sans elle le montant changeait selon que `quellen` était passé avant ou après ; non lue → erreur.
     // Une app qui n'a encore aucun plan n'a pas de Zusagen : ce n'est pas une panne
     try { await torLaden(K) } catch (e) { const P = await import('../../../../data/repositories/planung.js'); if ((await P.planungRepository.listWeeks()) != null || P.kvPanneFuer('plan:index')) throw e }
-    const [{ schluesselLesen, oder }, E, UR, UE, TG, ES, ER, BA, FR, KL, PL, WG, WL] = await Promise.all([
+    const [{ schluesselLesen, oder }, E, UR, UE, TG, ES, ER, BA, FR, KL, PL, WG, WL, SG] = await Promise.all([
       import('../../../statistik/baustellenKosten1222.js'), import('../../../unterkunft/entscheidung.js'), import('../../../unterkunft/repository.js'), import('../../../unterkunft/erfahrung.js'), import('../../../unterkunft/tankgeld.js'),
       import('../../../einsatzsteuerung/logic.js'), import('../../../einsatzsteuerung/repository.js'), import('../../../../lib/baustellen-adresse.js'), import('../../../kraftstoff/fuelreqRein.js'), import('../../../kraftstoff/logic.js'),
-      import('../../../projekte/logic.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../planspiel1215/host/wirtschaftLesen1222.js')])
+      import('../../../projekte/logic.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../planspiel1215/host/wirtschaftLesen1222.js'), import('../../../projekte/sollLvGruppen1212.js')])
     const sicht = WG.betraegeSicht(K.profil).darf === true, kv = (k, leer) => oder(() => schluesselLesen(k, leer))
-    const [regeln, sd, fp, tank, uk, matrix, projekte, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
-      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
+    const [regeln, sd, fp, tank, uk, matrix, projekte, kataloge, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
+      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), kv(PL.KATALOG_KEY, {}), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
     const S = sd || {}, einst = (fp && fp.einstellungen) || {}, adressen = S.baustellenAdr || {}, eintraege = (matrix && matrix.eintraege) || null
     const satz = await oder(async () => (await import('../../../standardwerte/repository.js')).standardLaden())
     const gelesen = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null, R = satz ? (await import('../../../standardwerte/katalog.js')).fahrtMitStandard(gelesen, satz) : gelesen
     const anfragen = tank ? FR.leitstandAus(FR.norm(tank)).anfragen : null, entscheidungen = uk ? liste(uk.entscheidungen) : null
     const orte = [...new Set([...Object.keys(adressen), ...liste(projekte).flatMap((p) => liste(p && p.baustellen))].map((x) => String(x).trim()).filter(Boolean))]
-    const km = W.kmAusAnfragen(anfragen), tarif = W.tarifAus(R, { toleranzGelesen: !!tank }), vertrag = W.vertraegeAus(projekte, wirt && wirt.bild)
+    const km = W.kmAusAnfragen(anfragen), tarif = W.tarifAus(R, { toleranzGelesen: !!tank }), vertrag = W.vertraegeAus(projekte, wirt && wirt.bild, { kataloge, lvVon: (p) => { try { return SG.sollLvGruppen(p) } catch { return null } } })
     // les lieux que l'app a déjà placés sur la carte (geo:, route:) : une route mesurée compte comme la matrice ; une simple estimation n'entre pas dans le calcul
     const gemessen = kmMatrixVon(S, orte, km, eintraege, W, ES, BA), auf = await oder(async () => { const G = await import('../../../planspiel1215/host/innenWege1223.js'), karte = await G.karteLesen(), ziele = G.zieleAus(((K.Q || {}).leitstand || {}).weeks, adressen, orte); return karte ? G.wegeAufKarte({ personen: S.mitarbeiter, orte: [...ziele.keys()], ziele, karte }) : null })
     const da = new Set([...km, ...gemessen].map(([p, b]) => JSON.stringify([p, b.toLowerCase()]))), kmMatrix = [...gemessen, ...liste(auf).filter((x) => x.art === 'karte' && !da.has(JSON.stringify([x.id, x.ort.toLowerCase()]))).map((x) => [x.id, x.ort, x.km])]

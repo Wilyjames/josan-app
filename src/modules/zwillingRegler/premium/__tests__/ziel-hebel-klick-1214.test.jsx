@@ -17,6 +17,8 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 // LAGE KLAR 23.12 : dans la capture, le mot de l'état « nicht gemessen » est devenu « noch ohne Zahl » ; rien d'autre
+// A1 (24.12.2026) : quatre mots changent partout (« nach 2 Werktagen », « hängen daran ») ; la capture d'hier les reçoit, le reste reste à l'octet.
+const neueWorte = (x) => x.replace(/(Frist: nach (?!1 )\d+ (?:Werktage|Tage))(?!n)/g, "$1n").replaceAll("nach freigegebenen Stunden", "nach Stunden, die daran hängen").replaceAll("werden frei", "hängen daran").replaceAll("Std. frei", "Std. hängen daran").replaceAll("Fehler im Diagnose", "Fehler in der Diagnose");
 const GOLD = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/hebel-aus-46145857ee.json"), "utf8"));
 const PROFILE = Object.keys(GOLD);
 const BASIS = { "zwilling:leitstand_voll_1213": "an", "zwilling:premium_ueberall_1213": "an", "zwilling:q1_konzept_1213": "an" };
@@ -39,7 +41,7 @@ describe("concept:ziel_hebel_klick_1214 — les leviers deviennent des gestes", 
   it("① AUS : les 15 profils, le rendu de 46145857ee à l'octet", async () => {
     const { html } = await lade(BASIS);
     expect(PROFILE).toHaveLength(15);
-    for (const p of PROFILE) expect(html(p)).toBe(GOLD[p]);
+    for (const p of PROFILE) expect(html(p)).toBe(neueWorte(GOLD[p]));
   });
 
   it("② AN : un bouton par levier, son écran nommé ; le reste de la carte inchangé", async () => {
@@ -51,7 +53,7 @@ describe("concept:ziel_hebel_klick_1214 — les leviers deviennent des gestes", 
       for (const k of knoepfe) expect(k).toMatch(/data-view="[a-z]+"/);
       expect(an).not.toContain('class="zp-chip" data-katalog=');   // plus aucune puce muette
       const vorHebel = (x) => x.slice(0, x.indexOf('data-anker="zwilling.regelkreis.hebel"'));
-      expect(vorHebel(an)).toBe(vorHebel(GOLD[p]));                  // tout ce qui précède les leviers : identique
+      expect(vorHebel(an)).toBe(vorHebel(neueWorte(GOLD[p])));                  // tout ce qui précède les leviers : identique
     }
   });
 

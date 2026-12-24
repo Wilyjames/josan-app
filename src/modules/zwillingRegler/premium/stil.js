@@ -93,7 +93,7 @@ export const ZP_CSS = `
 .zp-ursachen li:last-child::before{background:var(--tx-muted)}
 .zp-rang{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--grund);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800;font-variant-numeric:tabular-nums}
 .zp-zeile[data-erst] .zp-rang{background:var(--tinte);color:var(--flaeche)}
-@container zp (max-width:560px){.zp-zeile{grid-template-columns:auto minmax(0,1fr);padding:12px 14px}.zp-zeile-rechts{grid-column:1/3;justify-content:flex-start}.zp-zeile-mehr{grid-column:1/3}.zp-zeile[data-ohne-vorne]{grid-template-columns:minmax(0,1fr)}.zp-zeile[data-ohne-vorne] .zp-zeile-rechts,.zp-zeile[data-ohne-vorne] .zp-zeile-mehr{grid-column:1/2}}
+@container zp (max-width:560px){.zp-zeile{grid-template-columns:auto minmax(0,1fr);padding:12px 14px}.zp-zeile-rechts{grid-column:1/3;justify-content:flex-start;order:1}.zp-zeile-mehr{grid-column:1/3}.zp-zeile[data-ohne-vorne]{grid-template-columns:minmax(0,1fr)}.zp-zeile[data-ohne-vorne] .zp-zeile-rechts,.zp-zeile[data-ohne-vorne] .zp-zeile-mehr{grid-column:1/2}}
 .zp-aktion{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:9px 18px;border:1px solid var(--tinte);border-radius:12px;background:var(--tinte);color:var(--flaeche);font:inherit;font-size:var(--fs-md);font-weight:750;line-height:1.25;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 .zp-aktion:hover:not(:disabled){filter:brightness(1.12)}
 .zp-aktion[data-art=sek]{background:var(--flaeche);color:var(--tinte);border-color:var(--linie)}

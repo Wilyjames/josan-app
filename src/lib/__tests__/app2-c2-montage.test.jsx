@@ -9,6 +9,8 @@
 //     la montre (Entscheidungsfeld), le compteur du menu ne bouge pas (pastille: false)
 //  Le texte exécuté est CELUI d'App.jsx (lu sur le disque), pas une copie : un mutant de la ligne rougit ici.
 // ============================================================
+import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";
+const HINWEISE = PLANEN_KOMPLEMENTE_APP.find(([neu]) => neu.startsWith("if(view===\"plan\")wochenHinweiseMelden("))[0];   // l.4577 : complément d'un autre lot, retiré avant de lire
 import { ohneStart } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -21,7 +23,7 @@ import { C2_SCHALTER, entscheidungenFuer, zaehlerFuerMenue } from "../entscheidu
 import { weltFuerKoordination } from "../../modules/koordination/sichten.js";
 
 const ROOT = process.cwd();
-const APP = ohneStart(fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8"), "src/legacy/App.jsx");
+const APP = ohneStart(fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8"), "src/legacy/App.jsx").replace(HINWEISE, "");
 const Z = APP.split("\n");
 const DOC = fs.readFileSync(path.join(ROOT, "docs", "tagesbericht", "C2-APP-PATCH.md"), "utf8");
 const BL = [...DOC.matchAll(/^## Ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/gm)]

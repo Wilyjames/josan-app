@@ -32,8 +32,8 @@ const NETZ_AUTO = { zwillingEineSkala: { zeilen: [{ id: ZEILE, netz: 2, stufe: 4
 const erinnern = () => ({ titel: "erinnern", fehlt: [], auftrag: { id: "erinnern", titel: "Erinnern", stufe: "ausfuehren",
   schritte: [{ porte: "sende", args: { an: "Max Muster" }, text: "Die Erinnerung senden" }], vorschau: ["Die Erinnerung senden"] } });
 
-describe("Tableau C l. 350 · le « Ja » de Josan sur l'échelle unique", () => {
-  it("① clé AUS : le Netz dit « Auto » (4), Josan lit 2 et prépare seulement — le défaut", () => {
+describe("Tableau C l. 350 · le « Ja » de Wily sur l'échelle unique", () => {
+  it("① clé AUS : le Netz dit « Auto » (4), Wily lit 2 et prépare seulement — le défaut", () => {
     const b = autonomieAnwenden(erinnern(), { welt: welt(NETZ_AUTO) });
     expect(b.auftrag.id).toBe("erinnern:vorbereitet");
     expect(b.autonomie).toMatchObject({ stufe: 2, erlaubt: false });
@@ -46,9 +46,9 @@ describe("Tableau C l. 350 · le « Ja » de Josan sur l'échelle unique", () =>
     expect(b.autonomie).toMatchObject({ stufe: 4, erlaubt: true, gelesen: true, quelle: "netz", netz: 2, grenze: 4 });
     expect(b.entwurf.zeilen).toContainEqual(["Selbstständigkeit", "Stufe 4 · Selbst in Grenzen (aus dem Netz · Netz 2 (Auto mit Einspruch))"]);
     expect(b.wartetAufJa).toBe(true);   // jamais sans « Ja »
-    expect(b.pruefungen.find((p) => p.art === "autonomie").text).toBe("Selbstständigkeit: Stufe 4 · Selbst in Grenzen (aus dem Netz · Netz 2 (Auto mit Einspruch)) — genug für diesen Auftrag (er braucht Stufe 3); Josan führt ihn nach deinem Ja aus.");
+    expect(b.pruefungen.find((p) => p.art === "autonomie").text).toBe("Selbstständigkeit: Stufe 4 · Selbst in Grenzen (aus dem Netz · Netz 2 (Auto mit Einspruch)) — genug für diesen Auftrag (er braucht Stufe 3); Wily führt ihn nach deinem Ja aus.");
   });
-  it("③ clé AN, la Leitung a fixé 2 : Josan prépare seulement, et le dit", () => {
+  it("③ clé AN, la Leitung a fixé 2 : Wily prépare seulement, et le dit", () => {
     setzen({ ...MIT });
     const w = welt({ zwillingEineSkala: { zeilen: [{ id: ZEILE, netz: 3, stufe: 2, quelle: "leitung" }] } });
     const b = autonomieAnwenden(erinnern(), { welt: w });

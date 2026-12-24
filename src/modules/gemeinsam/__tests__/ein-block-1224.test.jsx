@@ -38,8 +38,8 @@ describe("Was die Zeile sagt", () => {
     expect(kopfZeile([band]).text).toBe("Zuerst: Schicht ohne Besetzung");
     expect(wartetFolge([{ ...KARTE, deckt: undefined }, band]).map((x) => x.art)).toEqual(["faelle", "karte"]);
     band.faelle.pop(); expect(wartetFolge([band, KARTE]).map((x) => x.art)).toEqual(["karte", "faelle"]);
-    const rot = [{ id: "j:1", schwere: "info", text: "ruhig" }, { id: "j:2", schwere: "rot", text: "Josan rot" }];
-    expect(kopfZeile([band, KARTE], rot).text).toBe("Zuerst: Josan rot");
+    const rot = [{ id: "j:1", schwere: "info", text: "ruhig" }, { id: "j:2", schwere: "rot", text: "Wily rot" }];
+    expect(kopfZeile([band, KARTE], rot).text).toBe("Zuerst: Wily rot");
   });
   it("derselbe Artikel, dasselbe Projekt zählt einmal ; ein anderer bleibt (K7, 24.12.)", () => {
     const m = { art: "befund", id: "zwilling.material", zahl: 4, satz: "3 Artikel", deckt: { bestand_niedrig: { ids: ["PA-m3", "pa-m4"] } } };
@@ -102,7 +102,7 @@ describe("Auf der Seite (Chromium)", () => {
     expect(r.block.text).toContain("3 Punkte warten auf anderen Seiten");
     await p.evaluate(() => window.oeffnen("ziel")); expect((await lesen(p)).block.offen).toBe(true); await p.close();
   }, 240000);
-  it("ein Satz von Josan, den niemand sonst sagt, steht im Block, zählt, und lässt sich auf später legen", async () => {
+  it("ein Satz von Wily, den niemand sonst sagt, steht im Block, zählt, und lässt sich auf später legen", async () => {
     const p = await seite("an=1&josan=1"); expect((await lesen(p)).block.kopf).toBe("Hier wartet: 3 Zeilen · 3 FälleZuerst: Etwas fehlt");
     await p.click('[data-anker="seite.ein-block"] summary'); await p.click('[data-anker="josan-spaeter"]'); expect(await p.evaluate(() => window.spaeter)).toBe(1); await p.close();
   }, 240000);

@@ -29,8 +29,11 @@ const tut = (satz, drole, ort) => {
 };
 const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", wo: "Hanau", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-A 12", ...mehr });
 
+/** Lire un rapport, contrôler un document, décider un échange, une facture, l'accident du travail : ces gestes sont sur l'écran ouvert par le lien. */
+const OHNE = ["aufgabe_blockiert", "aufgabe_ueberfaellig", "bericht_kritisch", "bestand_niedrig", "bg_anzeige_frist", "kette_schritt_wartet", "kontrolle_offen", "ln_ruecklauf_zu_pruefen", "lohn_abrechnung_ungesehen",
+  "rechnung_fehlt", "rechnung_ueberfaellig", "tausch_offen", "traeger_ohne_recht"];
 describe("les phrases", () => {
-  it("chaque règle, chaque profil qui voit le bouton : Josan comprend, et le droit est là", () => {
+  it("chaque règle, chaque profil qui voit le bouton : Wily comprend, et le droit est là", () => {
     let n = 0;
     for (const p of PROFILE) for (const regel of Object.keys(JE_REGEL)) for (const e of [sache(regel), sache(regel, { person: null, anzahl: 3 }), sache(regel, { person: null, wo: null, tag: null, dokument: null })]) {
       const a = auftragFuer(p, e, { jetzt: JETZT }); if (!a) continue; n += 1; tut(a.satz, p, `${p} ${regel} « ${a.satz} »`);
@@ -47,7 +50,12 @@ describe("les phrases", () => {
     for (const [p, wort] of Object.entries(FRAG)) expect(abteilungIm(wort), wort).toBe(p);
     const a = auftragFuer("chefin", sache("dokument_auffaelligkeit", { meins: false }), { jetzt: JETZT });
     expect(a.wort).toBe("Nachfragen"); expect(a.satz).not.toContain("Personalausweis"); tut(a.satz, "chefin", a.satz);
-    expect(auftragFuer("chefin", sache("dokument_auffaelligkeit", { meins: true }), { jetzt: JETZT })).toBeNull();
+    expect(auftragFuer("chefin", sache("dokument_auffaelligkeit", { meins: true }), { jetzt: JETZT }).wort).toBe("Verwaltung fragen");   // S5 24.12 : dans la file du Chef, la question part à qui sait
+  });
+  it("S5 24.12 : les choses qui n'avaient qu'un lien ont une touche chez leur porteur ; restent sans : celles que lui seul peut lire ou décider", async () => {
+    const { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN } = await import("../../../../lib/entscheidungen.js");
+    const ohne = [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN, ...C2_REGELN, ...N3_REGELN, ...Q2_REGELN].filter((r) => !auftragFuer(r.besitzer, sache(r.regel, { meins: true }), { jetzt: JETZT })).map((r) => r.regel).sort();
+    expect(ohne).toEqual(OHNE);
   });
 });
 describe("les silences", () => {
@@ -59,8 +67,8 @@ describe("les silences", () => {
   });
 });
 
-describe("une seule touche de Josan par chose (JosanTat.jsx, S5)", () => {
-  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Josan", async () => {
+describe("une seule touche de Wily par chose (JosanTat.jsx, S5)", () => {
+  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Wily", async () => {
     const { mitGeste } = await import("../../../assistent/components/HeuteListe.jsx"), auf = () => {};
     const fremd = { id: "a", regel: "fahrzeug_tuev_laeuft_ab", was: "TÜV", bei: "fuhrpark", meins: false }, eigen = { id: "b", regel: "schicht_unbestaetigt", was: "Nicht bestätigt", bei: "einsatzleiter", meins: true };
     expect(mitGeste(fremd, "einsatzleiter", auf)).toBe(fremd); expect(mitGeste(eigen, "einsatzleiter", auf).tun).toBeTypeOf("function");

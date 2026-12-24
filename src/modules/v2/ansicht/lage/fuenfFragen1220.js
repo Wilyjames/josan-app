@@ -34,7 +34,7 @@ export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hinde
     const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).filter((g) => g.gemessen !== false).map((g) => `${g.eintraege.length} ${txt(g.text)}`);
     if (teile.length) a.zusammen = { text: teile.join(" · "), quelle: LAGE };
     a.hindernis = hindernis
-      ? { text: [`Baustelle ${txt(hindernis.ort)}`, txt(hindernis.zeit), `Offene Rolle: ${txt(hindernis.rolle)}`, txt(hindernis.frist)].filter(Boolean).join(" · "), quelle: LAGE }
+      ? { text: [`Baustelle ${txt(hindernis.ort)}`, txt(hindernis.zeit), hindernis.rolleTitel ? `${hindernis.rolleTitel}: ${txt(hindernis.rolle)}` : `Offene Rolle: ${txt(hindernis.rolle)}`, txt(hindernis.frist)].filter(Boolean).join(" · "), quelle: LAGE }
       : { text: "Kein Hindernis in diesem Umfang", quelle: LAGE };
   }
   if (kopf && kopf.gemessen) a.ergebnis = { text: [txt(kopf.satz), txt(kopf.zahl), txt(kopf.folge)].filter(Boolean).join(" · "), quelle: LAGE };

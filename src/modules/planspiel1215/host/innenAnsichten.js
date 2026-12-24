@@ -40,7 +40,7 @@ export async function mitHuelle(A, domaene) {
   if (!GEBAEUDE.has(A)) { try { const m = await import("./Modell1222Ansicht.jsx"); if (!GEBAEUDE.has(A)) GEBAEUDE.set(A, m.gebaeudeHuelle(A, WERKZEUG[domaene] || null)); } catch { return A; } }
   return GEBAEUDE.get(A);
 }
-export const WERKZEUG = Object.freeze({ wennr3: "Und wenn? ausprobieren", zeitort: "Zeit genau ansehen", assistent_stimme: "Josan-Assistent fragen", gedaechtnis_ort: "Ergebnis und Nutzen ansehen" });
+export const WERKZEUG = Object.freeze({ wennr3: "Und wenn? ausprobieren", zeitort: "Zeit genau ansehen", assistent_stimme: "Wily fragen", gedaechtnis_ort: "Ergebnis und Nutzen ansehen" });
 const EIGENE_VUE = new Set(["zentrale", "quartiere", "ablauf"]), GEBAEUDE = new WeakMap();
 async function ansichtGestern(domaene, { ansichten = ANSICHTEN, allgemein = ALLGEMEIN, univers = UNIVERS } = {}) {
   const laden = (Object.prototype.hasOwnProperty.call(ansichten, domaene) && ansichten[domaene]) || (ansichten === ANSICHTEN && Object.prototype.hasOwnProperty.call(ZUSATZ_ANSICHTEN, domaene) && ZUSATZ_ANSICHTEN[domaene]) || allgemein;   // L5 1221 : ZUSATZ_ANSICHTEN après la table d'hier

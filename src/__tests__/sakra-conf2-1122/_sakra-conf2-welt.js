@@ -36,7 +36,7 @@ export const WOCHE_ROH = { tag: TAG, monday: MONTAG, blocks: [
     d: [null, tag("06:00-14:00"), null, null, null, null, null],
     p: [z("200 ARB", CARL)] }] };
 
-export const STAMMDATEN = { firma: "Josan", schreibrechte: {}, mitarbeiter: [ANNA, BERND, DORA, EMIL, CARL].map((p, i) => ({ id: p.maId, name: p.name, email: `${p.maId}@n81.test`, tel: String(i + 1) })) };
+export const STAMMDATEN = { firma: "Wily", schreibrechte: {}, mitarbeiter: [ANNA, BERND, DORA, EMIL, CARL].map((p, i) => ({ id: p.maId, name: p.name, email: `${p.maId}@n81.test`, tel: String(i + 1) })) };
 
 /** La Schicht telle que le client la voit (unpackWeek → weekEinsaetze), pour l'empreinte de la confirmation. */
 function einsatz(p, block, d) {

@@ -22,7 +22,7 @@ export const U = {
   dispo: "00000000-0000-4000-8000-0000000a4a03",
 };
 export const STAMMDATEN = {
-  firma: "Josan",
+  firma: "Wily",
   schreibrechte: {},
   mitarbeiter: [
     { id: "anna-a", name: "Anna  Arndt", email: "anna@test", tel: "1" },

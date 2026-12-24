@@ -19,7 +19,7 @@ const LEER_ECHT = [/Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen
 
 export const FAELLE = [
   {
-    id: "§1.1", titel: "Ce que Josan doit pouvoir décider (premier écran : assurer, tenir ensemble, premier obstacle)",
+    id: "§1.1", titel: "Ce que Wily doit pouvoir décider (premier écran : assurer, tenir ensemble, premier obstacle)",
     echt: [{ stand: weltA, schirme: ["lageVoll", "vergleich"], muss: [
       /Umfang: alle Baustellen alle Baustellen Baustelle Nord Baustelle Ost Baustelle Süd Baustelle West/,   // 1 · que devons-nous assurer
       // 27865921481 (V2 R2 R-6, FAUX-VERTS F2, sous concept:v2_echte_daten_1217) : le maillon 2 compte les postes du PLAN (posten[].fest),

@@ -68,3 +68,21 @@ describe("Regler : les index rendent ce que rendait la recherche", () => {
     expect(performance.now() - ab).toBeLessThan(500);
   });
 });
+
+import { uebernehmen } from "../tun.js";
+import { planFuer } from "../modell.js";
+describe("Regler : un geste fait un aller-retour de moins", () => {
+  const D = () => daten(), ziel = (d) => { const g = d.pult.domaenen.find((x) => x.id === "plan"); return planFuer(d, { bereich: "plan" }, g.autopilot === 4 ? 2 : 4); };
+  const porten = (spur) => ({ bereich: async () => { spur.push("schreiben"); return { stufe: 4 }; }, ablauf: async () => ({}), fertig: async () => { spur.push("fertig-ab"); await new Promise((r) => setTimeout(r, 20)); spur.push("fertig-ende"); } });
+  test("sans liste : la relecture des niveaux partagés est attendue ici, comme avant", async () => {
+    const spur = [], d = D(), r = await uebernehmen(ziel(d), { porten: porten(spur), frisch: async () => d });
+    expect(r.ok).toBe(true); expect(spur).toEqual(["schreiben", "fertig-ab", "fertig-ende"]);
+  });
+  test("avec la liste de l'hôte : elle part après l'écriture et l'hôte l'attend avec sa relecture ; une panne de cette relecture ne casse rien", async () => {
+    const spur = [], d = D(), spaeter = [], r = await uebernehmen(ziel(d), { porten: porten(spur), frisch: async () => d, spaeter });
+    expect(r.ok).toBe(true); expect(spaeter).toHaveLength(1); expect(spur).not.toContain("fertig-ende"); expect(spur[0]).toBe("schreiben");
+    await Promise.all(spaeter); expect(spur).toEqual(["schreiben", "fertig-ab", "fertig-ende"]);
+    const kaputt = [], P = { ...porten([]), fertig: async () => { throw new Error("x"); } };
+    expect((await uebernehmen(ziel(d), { porten: P, frisch: async () => d, spaeter: kaputt })).ok).toBe(true); await expect(Promise.all(kaputt)).resolves.toBeDefined();
+  });
+});

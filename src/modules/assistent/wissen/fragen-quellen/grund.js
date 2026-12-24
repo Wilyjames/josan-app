@@ -13,6 +13,15 @@ export async function kv(k, leer) { const { schluesselLesen } = await import("..
 
 export const QUELLEN = {
   async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && !leseFehlerFuer("state:verwaltung") && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
+  /** Die frei eingetragenen Nachweise der Mitarbeiter (Meine Nachweise) : dieselbe Liste, die der Wochenplan prüft. */
+  async qualis() { const [{ qualisAusLesung }, { frischGelesen }] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../../lib/storage.js")]), v = await kv("state:qualis", null); return qualisAusLesung(v, frischGelesen("state:qualis")); },
+  /** Bei welchen Personen ein Profilfoto liegt : nur ihre Nummern, nie das Bild. Derselbe Ort wie im Profil (`foto:<id>`), in einem Zug gelesen. */
+  async maFotos() {
+    const sd = O(await kv("app:stammdaten", null)); if (!sd || !Array.isArray(sd.mitarbeiter)) return null;
+    const { sGetViele } = await import("../../../../lib/storage.js"), ids = sd.mitarbeiter.filter((m) => m && m.id && m.aktiv !== false).map((m) => String(m.id)), keys = ids.map((id) => `foto:${id}`);
+    const w = keys.length ? await sGetViele(keys, null) : {}; if (keys.length && leseFehlerFuer(keys)) return null;
+    return { da: ids.filter((id) => !!w[`foto:${id}`]) };
+  },
   /** Le Verzeichnis que « Büro-Personal » lit déjà (Stammdaten) ; seulement nom, compte et profil. */
   async bueroProfile() { return O(await kv("state:dispoprofiles", {})); },
   async antraege() { return L(await kv("state:antraege", [])); },

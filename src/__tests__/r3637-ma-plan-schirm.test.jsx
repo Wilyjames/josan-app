@@ -43,19 +43,19 @@ describe("① MA landet auf Plan", () => {
   });
 });
 
-describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Josan-Zeile", () => {
+describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Wily-Zeile", () => {
   it("auf dem Plan-Reiter steht keine große Bande und keine große Warnung VOR dem Plan", () => {
     expect(MA).not.toMatch(/\{tab==="plan"&&<MaGrosseWarnung/);
     // r363.8 · Wortlaut 556 (Inhaber 01.11.) : die Bande steht auf KEINEM Reiter oben, auch nicht auf Heute & Co. (vorher maBand(false) oben)
     expect(MA).not.toContain("maBand(false)");
     expect(MA).toContain("const maBand=(kompakt)=><JosanBand kompakt={kompakt} ");
   });
-  it("MaPlan bekommt die kompakte LN-Zeile ; die Josan-Zeile steht seit r363.8 am Seitenende, nicht mehr unter der Schichtkarte", () => {
+  it("MaPlan bekommt die kompakte LN-Zeile ; die Wily-Zeile steht seit r363.8 am Seitenende, nicht mehr unter der Schichtkarte", () => {
     expect(MA).toMatch(/<MaPlan lnZeile=\{<MaGrosseWarnung[^>]*kompakt/);
     expect(MA).not.toContain("josanZeile={");
     expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
   });
-  it("in MaPlan : Wochenwahl < Schichtkarte < LN-Zeile < Josan-Zeile < Tage", () => {
+  it("in MaPlan : Wochenwahl < Schichtkarte < LN-Zeile < Wily-Zeile < Tage", () => {
     const i = (s) => MAPLAN.indexOf(s);
     for (const s of ['className="ma-week"', 'className={"next-card', "{lnZeile}", "{josanZeile}", 'className="mdays"']) expect(i(s), s).toBeGreaterThan(0);
     expect(i('className="ma-week"')).toBeLessThan(i('className={"next-card'));
@@ -74,7 +74,7 @@ describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Josan-Ze
     expect(html).not.toContain("warn-gross");
     expect(renderToStaticMarkup(createElement(MaLnZeile, { lnFehlt: [], belege: [] }))).toBe("");
   });
-  it("die Josan-Zeile ist eingeklappt eine Zeile, die Bande bleibt dahinter (nichts entfernt)", async () => {
+  it("die Wily-Zeile ist eingeklappt eine Zeile, die Bande bleibt dahinter (nichts entfernt)", async () => {
     const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
     const beifahrer = { gelesen: true, grund: "hier", weitere: 0, saetze: [{ id: "s1", dimension: "antraege", text: "Ein Antrag von dir wartet noch auf eine Antwort.", namen: ["urlaub"], aktion: { view: "antr" } }] };
     const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer, kompakt: true, onGehZu: () => {} }));
@@ -142,7 +142,7 @@ describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts
 // ============================================================
 const satz = (text, namen) => ({ id: "s1", dimension: "antraege", text, namen, aktion: { view: "antr" } });
 
-describe("⑥ Auflage 1 : Josan kompakt — auch « nicht gelesen » EINE Zeile ; aufgeklappt wieder einklappbar", () => {
+describe("⑥ Auflage 1 : Wily kompakt — auch « nicht gelesen » EINE Zeile ; aufgeklappt wieder einklappbar", () => {
   it("nicht gelesen + kompakt : eine Zeile, kein voller Block", async () => {
     const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
     const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer: { gelesen: false, saetze: [] }, kompakt: true }));
@@ -177,7 +177,7 @@ describe("⑦ Auflage 3 : der J-Knopf verdeckt beim Scrollen nichts", () => {
   });
 });
 
-describe("⑧ Auflage 4 : Josan-Zeile sauber gekürzt, die Art als Etikett", () => {
+describe("⑧ Auflage 4 : Wily-Zeile sauber gekürzt, die Art als Etikett", () => {
   it("kein Schlusspunkt vor der Ellipse, der Name als kleines Etikett, kein « · name » im Satz", async () => {
     const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
     const beifahrer = { gelesen: true, grund: "hier", weitere: 0, saetze: [satz("Ein Antrag von dir wartet noch auf eine Antwort.", ["tausch"])] };
@@ -311,8 +311,8 @@ describe("⑬ Auflage 3 : die neuen Wortlaute stehen im Register (App nur Deutsc
   });
 });
 
-describe("⑭ Auflage 4 : bei 360 px bleibt der Josan-Satz lesbar (zwei Zeilen, kompaktes Etikett)", () => {
-  it("der Satz der Josan-Zeile darf zwei Zeilen haben ; das Etikett ist schmaler", () => {
+describe("⑭ Auflage 4 : bei 360 px bleibt der Wily-Satz lesbar (zwei Zeilen, kompaktes Etikett)", () => {
+  it("der Satz der Wily-Zeile darf zwei Zeilen haben ; das Etikett ist schmaler", () => {
     expect(regel(".maapp .jd-zeile-knopf .jd-zeile-text")).toMatch(/-webkit-line-clamp:2;[^}]*white-space:normal/);
     expect(regel(".maapp .jd-zeile-knopf .jd-zeile-art")).toMatch(/padding:0 var\(--sp-1\)/);
   });

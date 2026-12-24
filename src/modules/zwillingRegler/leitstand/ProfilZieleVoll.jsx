@@ -42,7 +42,7 @@ const schwelleText = (s) => {
   if (s.art === "vor_woche") return `${s.wert} ${einh(s)} ${tt("vor Wochenbeginn")}`;
   if (s.art === "wochenende") return tt("bis Wochenende");
   if (s.art === "nach_woche") return `${s.wert} ${einh(s)} ${tt("nach der Woche")}`;
-  return `${tt("nach")} ${s.wert} ${einh(s)}`;
+  return `${tt("nach")} ${s.wert} ${Number(s.wert) !== 1 && s.einheit !== "stunden" ? tt(s.einheit === "tage" ? "Tagen" : s.einheit === "werktage" ? "Werktagen" : s.einheit) : einh(s)}`;
 };
 
 const CSS = `
@@ -99,7 +99,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
   const geh = (a, i) => (onGehZu && a.aktion && a.aktion.view && a.aktion.view !== "lage" && lageSichtErlaubt(drole, a.aktion.view) ? () => {
     const anker = REGEL_ANKER[a.regel];
     if (P && anker && a.id != null && i === 0 && !lesbarAn()) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
-    onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });
+    onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...(a.fall ? { fall: a.fall } : {}) });
   } : undefined);
   const gesten = (x) => (x.gesten && x.gesten.length ? <MessungGesten gesten={x.gesten} onNeu={onMessungNeu} onGehZu={onGehZu} /> : null);   // MESURE : seulement sous la clé (x.gesten n'existe pas AUS)
   if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} gesten={gesten} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : "", Array.isArray(x.hebel) ? (x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
