@@ -1,0 +1,263 @@
+diff --git a/scripts/r33/boot-bank/pgrest.mjs b/scripts/r33/boot-bank/pgrest.mjs
+index 45e15e9afd7..66641e3e873 100644
+--- a/scripts/r33/boot-bank/pgrest.mjs
++++ b/scripts/r33/boot-bank/pgrest.mjs
+@@ -68,10 +68,11 @@ function filterSql(params, werte, praefix = "") {
+ 
+ function selectSql(sel) {
+   if (!sel || sel === "*") return "*";
+-  return sel.split(",").map((c) => {
++  /* TIEF */ const teile = []; let tief = 0, cur = ""; for (const z of sel) { if (z === "(") tief++; if (z === ")") tief--; if (z === "," && !tief) { teile.push(cur); cur = ""; } else cur += z; } teile.push(cur);
++  return teile.map((c) => {
+     c = c.trim();
+     if (c === "*") return "*";
+-    if (/\(/.test(c)) throw new Error("Einbettung nicht unterstützt: " + c);
++    if (/\(/.test(c)) { const n = c.split("(")[0].split(":").pop().split("!")[0]; if (n === "notification_gelesen") return `coalesce((select json_agg(g) from public.notification_gelesen g where g.notification_id = "notifications"."id"), '[]'::json) as "notification_gelesen"`; throw new Error("Einbettung nicht unterstützt: " + c); }
+     const [name, alias] = c.includes(":") ? c.split(":").reverse() : [c, null];
+     return alias ? `${ident(name)} as ${ident(alias)}` : ident(name);
+   }).join(", ");
+diff --git a/src/modules/planspiel1215/host/plan1222/optimum/kombination.js b/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
+index ffc5d573f14..77fdd776c27 100644
+--- a/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
++++ b/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
+@@ -159,11 +159,14 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
+     if (!f && !v && !s) continue;
+     for (const id of liste(g.engagementIds)) { gruppeWeg.set(id, g); ursache(id, f ? "FAHRER_WEG" : v ? "FAHRZEUG_WEG" : "FAHRER_OHNE_SCHEIN"); }
+   }
++  // la règle de la maison, à la minute : une Schicht déjà commencée finit normalement. Son véhicule ne la rouvre donc pas (l'équipe est sur place) ;
++  // un véhicule qui ne sert plus compte pour les Schichten qui n'ont pas commencé.
++  const rollt = (e) => jetzt != null && e.segment.von < jetzt;
+   for (const e of alle) {
+     const id = e.engagementId, vor = ids(planVor, id);
+     if (vor.some((x) => faelltAus(S.personen, x, e.segment))) ursache(id, "AUSFALL");
+     if (ohneFahrer.has(id)) ursache(id, "FAHRER_OHNE_SCHEIN");
+-    if (S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
++    if (!rollt(e) && S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
+     if (S.haeuser.size && e.bett && liste(e.bett.naechte).length && liste(welt.betten && welt.betten.unterkuenfte).some((u) => u && S.haeuser.has(txt(u.id))
+       && ((txt(u.baustelle) && gleich(u.baustelle, e.baustelle)) || liste(u.belegungen).some((b) => b && b.maId && vor.includes(b.maId))))) ursache(id, "BETT_WEG");
+   }
+@@ -172,7 +175,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
+     const pruefen = opt.umfang === "alle" ? alle : gewuenscht.map((id) => eVon.get(id));
+     for (const [id, l] of personalUrteil(nach, pruefen.filter((e) => !ursachen.has(e.engagementId)))) if (l.some((x) => !x.personId)) ursache(id, "SCHON_OFFEN");
+     // le véhicule attribué ne sert plus (TÜV, atelier) ou personne de l'équipe ne peut conduire : la Schicht ne tient pas non plus
+-    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
++    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !rollt(e) && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
+   }
+   const umfang = [...ursachen.keys()].map((id) => eVon.get(id)).sort((a, b) => a.segment.von - b.segment.von || cmp(a.engagementId, b.engagementId));
+   const vorbei = (e) => jetzt != null && e.segment.bis <= jetzt;
+@@ -594,7 +597,11 @@ function optionBauen(l, rang, K) {
+           unterkunft: { art: bArt, hausId: bArt === "frei" || bArt === "belegt" ? haus : null, naechte, text: bArt === "frei" && K.geraeumt.has(haus) ? BETT_GERAEUMT : BETT_TEXT_O[bArt] }, _c: c };
+       }),
+     ].sort((a, b) => cmp(a.platz, b.platz));
+-    const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(0, ...neu.map(({ c }) => c.uhrSpaet || 0));
++    // l'horloge vaut pour toute la Schicht qui ne tourne pas : rien de ce que l'on décide maintenant ne commence avant maintenant
++    // (un véhicule seul, un coéquipier déjà sur place). Sans cela, une Schicht presque finie comptait comme sauvée en entier.
++    const stockt = u.e.teilbar === true ? neu.length > 0 : K.ungetan(u) > 0;
++    const jetztSpaet = jetzt == null || u.muss || !stockt ? 0 : Math.max(0, jetzt - u.segment.von);
++    const spaet = Math.max(jetztSpaet ? verlustBei(u.segment, jetztSpaet) : 0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(jetztSpaet, ...neu.map(({ c }) => c.uhrSpaet || 0));
+     const proPlatz = u.e.teilbar === true ? netto(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
+     wahl.push({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, zustand: "bereit", geschuetzt: u.gesch, umgeplant: u.muss,
+       beginn: u.segment.von + uhrSpaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
+diff --git a/src/modules/planspiel1215/host/plan1222/optimum/schwach.js b/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
+index a9c7c6eff25..8331f811a2d 100644
+--- a/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
++++ b/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
+@@ -29,9 +29,15 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
+   const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), anzahl: 1 }) : null;
+   const schonOffen = new Set(heute ? heute.betroffen.map((b) => b.engagementId) : []);
+   const team = new Set(zut.map((z) => z.ressourceId));
++  // la règle de la maison, à la minute : une Schicht qui tourne déjà finit normalement (les heures faites ne se perdent pas) ;
++  // la panne supposée maintenant vaut pour les Schichten qui n'ont pas commencé
++  const segVon = new Map(E.map((e) => [e.engagementId, e.segment]));
++  const abP = (id) => Math.min(bis - 1, Math.max(jetzt, ...zut.filter((z) => z.ressourceId === id && segVon.get(z.engagementId).von < jetzt).map((z) => segVon.get(z.engagementId).bis)));
++  const halterVon = (id) => new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.ressourceId === id && z.personId && istSegment(z.segment) && z.segment.von <= jetzt && z.segment.bis > jetzt).map((z) => z.personId));
++  const abF = (id) => { const h = halterVon(id); return Math.min(bis - 1, Math.max(jetzt, ...E.filter((e) => e.fahrzeug && e.segment.von < jetzt && zut.some((z) => z.engagementId === e.engagementId && h.has(z.ressourceId))).map((e) => e.segment.bis))); };
+   const proben = [
+-    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, ...f }] } })),
+-    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, ...f }] } })),
++    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, von: abP(id), bis }] } })),
++    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, von: abF(id), bis }] } })),
+     ...liste(welt.betten && welt.betten.unterkuenfte).filter((u) => u && liste(u.belegungen).some((b) => b && team.has(txt(b.maId)))).map((u) => u.id).sort(cmp).map((id) => ({ art: "haus", id, stoerung: { ohneHaeuser: [id] } })),
+   ];
+   const punkte = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
+diff --git a/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js b/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
+index fd9a7fbe1c6..80fba6d9d69 100644
+--- a/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
++++ b/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
+@@ -121,7 +121,7 @@ function neuerKasten(weeks, e) {
+  * @param alt     le monde d'avant (pour dire ce qui existait)
+  * → { welt, stoerung, weg: Set(engagementId), geaendert: Set, neu: Set, haengt: [{ ereignis, engagementIds, glied, bedingung }], auchOffene: bool, saetze: [{…}], abgelehnt }
+  */
+-export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null }) {
++export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null, jetzt = null }) {
+   let w = welt;
+   const stoerung = { ohnePersonen: [], ohneFahrzeuge: [], ohneHaeuser: [] };
+   const weg = new Set(), geaendert = new Set(), neu = new Set(), haengt = [], saetze = [], abgelehnt = [], fahrerPruefen = [];
+@@ -140,10 +140,12 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
+       case EREIGNIS.krank: case EREIGNIS.unfall: case EREIGNIS.ausfall: {
+         const bis = e.bis || sonntag;
+         // la règle de la maison : le jour où la Schicht COMMENCE décide (une nuit commencée la veille est finie normalement)
+-        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis) || x.engagementId === e.schichtId));
++        // et à la minute, quand l'horloge est donnée : une Schicht déjà commencée finit normalement, elle aussi (les heures faites ne se perdent pas)
++        const laeuft = (x) => jetzt != null && x.segment.von < jetzt;
++        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis && !laeuft(x)) || x.engagementId === e.schichtId));
+         for (const x of mein) stoerung.ohnePersonen.push({ id: pid, von: x.segment.von, bis: x.segment.bis });
+         // hors de ses Schichten aussi : elle n'est candidate pour rien
+-        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && tagVon(x.segment.von) < e.von).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
++        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
+         if (frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
+         sag(e, e.art === EREIGNIS.unfall ? `Eine Person fällt nach einem Arbeitsunfall aus, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`
+           : `${e.art === EREIGNIS.krank ? "Eine Person ist krank" : "Eine Person ist nicht einsetzbar"}, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`, e.art === EREIGNIS.unfall || mein.length > 0, mein.length ? null : "Sie ist in dieser Zeit nicht eingeteilt.");
+@@ -168,7 +170,12 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
+         if (!w.fahrzeug.fahrzeuge.some((f) => String(f.id) === id)) { nein(e, "Dieses Fahrzeug steht nicht im Fuhrpark."); break; }
+         const f = w.fahrzeug.fahrzeuge.find((x) => String(x.id) === id);
+         if (e.art === EREIGNIS.tuevAb) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.ab).von, bis: 9e12 });
+-        else if (e.von) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.von).von, bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
++        else if (e.von) {
++          // la même règle pour le véhicule : la Schicht qui roule déjà avec lui finit normalement, la panne vaut pour les suivantes
++          const ab = tagSegment(e.von).von, halter = jetzt == null || ab >= jetzt ? [] : liste(w.fahrzeug.belegt).filter((z) => z && String(z.ressourceId) === id && z.personId != null && (!z.segment || (z.segment.von <= jetzt && z.segment.bis > jetzt))).map((z) => String(z.personId));
++          const rollt = halter.flatMap((p) => [...schichten(p)].map((x) => e0.get(x)).filter((x) => x && x.fahrzeug && x.segment.von < jetzt && x.segment.bis > jetzt).map((x) => x.segment.bis));
++          stoerung.ohneFahrzeuge.push({ id: f.id, von: Math.max(ab, ...rollt), bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
++        }
+         else stoerung.ohneFahrzeuge.push(f.id);
+         const kz = txt(f.eigenschaften && f.eigenschaften.kennzeichen) || "Ein Fahrzeug";
+         sag(e, e.art === EREIGNIS.tuevAb ? `${kz}: der TÜV ist ab ${datum(e.ab)} abgelaufen, das Fahrzeug bleibt stehen.` : `${kz} fällt aus${e.von ? `, ${e.bis ? spanne(e.von, e.bis) : `ab ${datum(e.von)}`}` : ""}.`);
+diff --git a/src/modules/planspiel1215/host/plan1222/simkern/index.js b/src/modules/planspiel1215/host/plan1222/simkern/index.js
+index b5a0082af7b..3a42628acdd 100644
+--- a/src/modules/planspiel1215/host/plan1222/simkern/index.js
++++ b/src/modules/planspiel1215/host/plan1222/simkern/index.js
+@@ -46,7 +46,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   // ---- ① poser ---------------------------------------------------------------------------------------------
+   const stand1 = fakten(stand0, gut, { sonntag });
+   const gelesen1 = stand1 === stand0 ? alt : weltLesen(stand1, montage);
+-  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand });
++  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand, jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null });
+   abgelehnt.push(...A.abgelehnt);
+ 
+   // ---- ② juger, avant et après, sans chercher ----------------------------------------------------------------
+@@ -67,7 +67,11 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   // quelqu'un d'autre, avec permis, la prenne ; lui-même reste disponible ailleurs.
+   const fahrerTausch = A.fahrerPruefen.filter((x) => { const s = S1.get(x.engagementId); return s && !vorbei(s) && s.zustand === "offen" && s.gruende.every((g) => g.code === "FAHRZEUG_FEHLT"); });
+   let stoerungK = fahrerTausch.length ? { ...A.stoerung, ohnePersonen: [...A.stoerung.ohnePersonen, ...fahrerTausch.map((x) => ({ id: x.personId, ...S1.get(x.engagementId).segment }))] } : A.stoerung;
+-  if (opt.umfang === "alle") {   // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste
++  // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste. De même quand l'événement rouvre tout le tableau
++  // (Baustelle finie, Schicht annulée, nouvelle personne) : c'est alors la même recherche que pour la semaine entière, véhicules compris,
++  // sinon deux écrans donnent deux plans pour la même semaine (l'un avec les véhicules qui ne servent plus, l'autre sans).
++  const ganz = opt.umfang === "alle" || A.auchOffene;
++  if (ganz) {
+     const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
+     if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
+   }
+@@ -77,7 +81,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
+   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
+   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
+-  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
++  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? "alle" : neuOffen, beweglich: opt.beweglich || [],
+     wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
+   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
+   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
+diff --git a/src/modules/v2/ressourcen/fahrzeug.js b/src/modules/v2/ressourcen/fahrzeug.js
+index d437a8fe35d..c92d9f13d43 100644
+--- a/src/modules/v2/ressourcen/fahrzeug.js
++++ b/src/modules/v2/ressourcen/fahrzeug.js
+@@ -81,6 +81,42 @@ export function fahrerStand(fahrer) {
+   return { stand: "fehlt" };
+ }
+ 
++/**
++ * Un groupe se tient par CHAÎNE (jour, soir, nuit, jour …) : une semaine tenue jour et nuit n'en forme qu'un seul, et le couplage n'y donne
++ * chaque véhicule qu'une fois. Or un véhicule sert un engagement PAR INSTANT, pas un seul de toute la semaine. Qui est resté sans véhicule en
++ * prend donc un qui est libre à SON heure ; sinon ceux qui le tiennent à cette heure changent de véhicule, tous ou aucun. Un besoin protégé
++ * passe, en dernier recours, devant un besoin qui ne l'est pas. Qui est déjà servi garde un véhicule : rien d'autre ne bouge.
++ */
++export function nachruecken(ordnung, zug, eignung) {
++  const passend = (b) => { const l = eignung.get(b).filter((x) => x.e.ok); return [...l.filter((x) => x.e.sicher), ...l.filter((x) => !x.e.sicher)]; };
++  const halten = (f, b) => ordnung.filter((y) => y !== b && zug.has(y) && zug.get(y).f === f && ueberlappt(y.segment, b.segment));
++  const nimm = (b, x) => { zug.set(b, { f: x.f, sicher: x.e.sicher }); return true; };
++  // déjà essayé = CE besoin avec CE véhicule : le même véhicule peut servir quelqu'un d'autre à une autre heure
++  const versuch = (b, besucht) => {
++    const nr = ordnung.indexOf(b), neu = (x) => !besucht.has(`${nr}|${x.f.id}`), l = passend(b).filter(neu), frei = l.find((x) => !halten(x.f, b).length);
++    if (frei) return nimm(b, frei);
++    for (const x of l) {
++      if (!neu(x)) continue;
++      besucht.add(`${nr}|${x.f.id}`);
++      const im = halten(x.f, b), vorher = new Map(zug);
++      for (const y of im) zug.delete(y);
++      zug.set(b, { f: x.f, sicher: x.e.sicher });
++      if (im.every((y) => versuch(y, besucht))) return true;
++      zug.clear(); for (const [k, v] of vorher) zug.set(k, v);
++    }
++    return false;
++  };
++  const warten = ordnung.filter((b) => !zug.has(b));
++  while (warten.length) {
++    const b = warten.shift();
++    if (versuch(b, new Set()) || b.geschuetzt !== true) continue;
++    const x = passend(b).map((y) => ({ ...y, im: halten(y.f, b) })).filter((y) => y.im.every((z) => z.geschuetzt !== true)).sort((a, c) => a.im.length - c.im.length)[0];
++    if (!x) continue;
++    for (const y of x.im) zug.delete(y);
++    nimm(b, x); warten.push(...x.im);
++  }
++}
++
+ /**
+  * Le couplage commun véhicules × besoins.
+  * @param {object} a
+@@ -109,6 +145,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [],
+     const s2 = zuteilen(rest, stufe(false));
+     for (const [fid, l] of s2) for (const b of l) zug.set(b, { f: fz.find((x) => x.id === fid), sicher: false });
+   }
++  nachruecken(ordnung, zug, eignung);
+   const verdikte = [], zuteilungen = [];
+   for (const b of liste) {
+     const gruende = [], fehlend = [];
+diff --git a/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js b/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js
+new file mode 100644
+index 00000000000..1042bb51af1
+--- /dev/null
++++ b/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js
+@@ -0,0 +1,43 @@
++// Un véhicule sert un engagement PAR INSTANT, pas un seul de toute la semaine (23.12.2026).
++// Dès qu'une Schicht de nuit relie les jours, la semaine n'était qu'un seul groupe : 33 Schichten sur 51 « sans véhicule » avec 5 au plus à la fois.
++import { describe, it, expect } from "vitest";
++import { fahrzeugePruefen } from "../fahrzeug.js";
++
++const H = 60, T = 24 * H;
++const fz = (id, e = {}) => ({ id, typ: "fahrzeug", verfuegbar: [{ von: 0, bis: 30 * T }], eigenschaften: { status: "verfuegbar", sitze: 4, ...e } });
++const b = (id, von, bis, x = {}) => ({ engagementId: id, baustelle: x.baustelle || "A", segment: { von, bis }, personen: 1, fahrer: [{ personId: `p-${id}`, fuehrerschein: "gueltig" }], personIds: [`p-${id}`], geschuetzt: false, ...x });
++const ohne = (r) => r.verdikte.filter((v) => v.zustand === "nicht_moeglich").map((v) => v.engagementId);
++const doppelt = (bedarfe, r) => { const z = new Map(bedarfe.map((x) => [x.engagementId, x.segment])), l = r.zuteilungen; let n = 0; for (let i = 0; i < l.length; i += 1) for (let j = i + 1; j < l.length; j += 1) if (l[i].ressourceId === l[j].ressourceId && z.get(l[i].engagementId).von < z.get(l[j].engagementId).bis && z.get(l[j].engagementId).von < z.get(l[i].engagementId).bis) n += 1; return n; };
++
++describe("une semaine tenue jour et nuit", () => {
++  const woche = Array.from({ length: 7 }, (_, d) => [b(`f${d}`, d * T + 6 * H, d * T + 14.5 * H), b(`s${d}`, d * T + 14 * H, d * T + 22.5 * H), b(`n${d}`, d * T + 22 * H, d * T + 30.25 * H)]).flat();
++  it("trois véhicules suffisent à 21 Schichten qui se suivent : personne ne reste sans véhicule", () => {
++    const r = fahrzeugePruefen({ bedarfe: woche, fahrzeuge: [fz("v1"), fz("v2"), fz("v3")] });
++    expect(ohne(r)).toEqual([]); expect(r.zuteilungen).toHaveLength(21); expect(doppelt(woche, r)).toBe(0);
++  });
++  it("jamais un véhicule pour deux Schichten du même instant : avec un seul véhicule, ce qui se chevauche reste ouvert", () => {
++    const r = fahrzeugePruefen({ bedarfe: woche, fahrzeuge: [fz("v1")] });
++    expect(doppelt(woche, r)).toBe(0); expect(ohne(r).length).toBeGreaterThan(0); expect(r.zuteilungen.length).toBeGreaterThanOrEqual(7);
++  });
++  it("un véhicule déjà tenu par un autre engagement reste interdit à cette heure, et sert le lendemain", () => {
++    const bedarfe = [b("mo", 6 * H, 14 * H), b("moNacht", 13 * H, 30 * H), b("di", 29 * H, 38 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2")], belegt: [{ ressourceId: "v1", engagementId: "fremd", segment: { von: 0, bis: 12 * H } }] });
++    expect(ohne(r)).toEqual([]); expect(r.zuteilungen.find((z) => z.engagementId === "mo").ressourceId).toBe("v2"); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("celui qui tient le véhicule en change si un autre lui convient", () => {
++    // le grand véhicule ne convient qu'à « gross » ; « klein » l'a pris d'abord
++    const bedarfe = [b("a", 0, 10 * H), b("klein", 9 * H, 20 * H), b("gross", 19 * H, 30 * H, { personen: 7, personIds: [] }), b("klein2", 20.5 * H, 28 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("bus", { sitze: 8 }), fz("pkw")] });
++    expect(r.zuteilungen.find((z) => z.engagementId === "gross").ressourceId).toBe("bus"); expect(ohne(r)).toEqual([]); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("un besoin protégé passe devant un besoin qui ne l'est pas", () => {
++    const bedarfe = [b("x", 0, 8 * H), b("y", 7 * H, 20 * H), b("z", 7.5 * H, 19 * H, { geschuetzt: true })];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2", { zulaessigFuer: ["B"] })] });
++    expect(r.zuteilungen.some((z) => z.engagementId === "z")).toBe(true); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("sans chaîne, rien ne change : trois Schichten du même moment, deux véhicules, une reste ouverte", () => {
++    const bedarfe = [b("1", 0, 8 * H), b("2", 0, 8 * H), b("3", 0, 8 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2")] });
++    expect(ohne(r)).toEqual(["3"]); expect(r.verdikte[2].gruende[0].code).toBe("FZ_ALLE_VERGEBEN");
++  });
++});

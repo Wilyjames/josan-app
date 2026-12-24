@@ -1,0 +1,380 @@
+     JOSAN                                                                            DEUXIÈME REVUE   /   23.12.2026
+
+
+
+
+Planspiel V2
+Bilan de la version anonymisée
+
+
+
+
+Exercice du lundi à 05 h 40 / L’alerte arrive à la direction des opérations.
+
+
+
+AVIS POUR LA DIRECTION
+
+
+Prête pour un essai interne encadré
+Le Planspiel recalcule les remplacements après un refus. Le plan choisi, son descriptif et les
+ressources affichées concordent dans les cas rejoués. La visite guidée fonctionne aussi sur
+téléphone.
+
+
+
+La priorité avant toute décision autonome
+Un salarié peut accepter une mission alors que six nuitées restent à réserver. Dans un autre scénario, la
+ville rétablit 16 heures de couverture sans expliquer comment le remplaçant arrive à temps. Les deux
+tests appellent la même correction.
+
+
+Afficher séparément l’accord de la personne, la faisabilité du départ et les heures
+effectivement réalisées.
+
+Périmètre / Maquette autonome du 22 décembre 2026 à 23 h. Le serveur JOSAN reste à évaluer.
+
+
+
+JOSAN     /     USAGE INTERNE                          23 DÉCEMBRE 2026                                    01   /   07
+     JOSAN              PLANSPIEL        /      REVUE V2                             COMPARAISON       /      AUDIT DU 22 DÉCEMBRE
+
+
+
+
+Ce qui a changé depuis le premier audit
+Les essais ont été rejoués sur la copie fournie. Les volumes d’heures initiaux varient entre les versions.
+Ce qui compte ici est la réaction de la simulation à une même décision.
+
+
+  ESSAI                         PREMIER AUDIT                               VERSION ANONYMISÉE
+
+  Refus du renfort              La personne refusée figurait encore         Elle disparaît des six étapes et des trois variantes
+                                dans six étapes du meilleur plan.           recalculées. Le plan conserve 87,9 h potentielles
+                                                                            avec les autres ressources.
+
+
+  Choix du plan B               Le texte annonçait une personne et          Le texte et le journal indiquent B. Deux
+                                le journal en annonçait deux.               personnes apparaissent sur la carte et deux
+                                                                            demandes attendent une réponse.
+
+
+  Objectif de 1 h               Les deux personnes et les deux              Le calcul retient une étape, aucun renfort et un
+                                véhicules du plan complet restaient         véhicule. L’écran justifie les 7,5 h proposées. Voir
+                                affichés.                                   page 3.
+
+
+  Visite guidée                 Le compteur avançait pendant que            Le document suit le temps de la visite. La pause,
+                                le document restait immobile.               la reprise et la sortie du premier bâtiment
+                                                                            fonctionnent aussi sur mobile.
+
+
+  Changement tardif             Le retrait d’une ressource entre            Le retrait d’une personne ou d’un véhicule
+                                calcul et accord restait à tester.          bloque la proposition obsolète. Le journal en
+                                                                            garde la trace dans les deux essais.
+
+
+  Coût du trajet                Le traitement des coûts inconnus            En retirant le prix du carburant, le montant du
+                                restait à vérifier pour chaque choix.       trajet disparaît. Le coût devient explicitement
+                                                                            incomplet.
+
+
+  Relecture                     Le bouton « Live » pouvait laisser          Le bouton « Wiedergabe » indique une
+                                croire à une connexion en direct.           relecture. Le bandeau précise « Nicht verbunden
+                                                                            » et date la copie du planning.
+
+
+
+
+   Pourquoi un total inchangé peut être juste
+   Dans le test du refus, le gain hebdomadaire reste à 87,9 h. La vérification décisive consiste à contrôler
+   les personnes retenues dans chaque étape. Le nouveau plan remplace bien la personne indisponible.
+
+
+
+Repères / Premier rapport, pages 4 à 8. Version anonymisée, lignes 1328 à 1378, 1418 à 1450 et 3290 à 3350.
+
+
+
+JOSAN     /      USAGE INTERNE                           23 DÉCEMBRE 2026                                             02   /    07
+     JOSAN               PLANSPIEL        /      REVUE V2                                           CALCUL À REBOURS        /       COÛTS
+
+
+
+
+Que faut-il pour récupérer une heure ?
+Dans « Simulation », ouvrir « Vom Ziel her ». Sur le premier objectif, déplacer le curseur de 157 h à 1 h.
+Les ressources indiquées changent désormais avec les étapes sélectionnées.
+
+
+01       OBJECTIF DE 157 H                                             02        OBJECTIF DE 1 H
+
+
+
+
+Captures du calcul inversé. Dans les deux cas, le compteur « Davon sicher » reste à 0 h.
+
+
+Le détail correspond au résultat affiché
+Pour viser 157 h, le moteur propose 157,4 h réparties sur 19 étapes, avec deux renforts et deux véhicules.
+À 1 h, il ne retient qu’une étape, sans renfort et avec un seul changement de véhicule.
+
+
+Le gain potentiel atteint 7,5 h parce que la vacation doit être couverte en entier. La nouvelle version
+explique ce dépassement. Aucune des heures proposées n’est encore confirmée.
+
+
+
+
+Quand le prix du carburant manque
+Dans « Was kostet es ? », activer « Der Kraftstoffpreis fehlt ». La maquette retire le montant du trajet et
+signale que le coût est incomplet. Ce test évite de confondre un prix absent avec un coût de zéro euro.
+
+
+
+
+                                                           Prochaine vérification
+                                                           À couverture égale, comparer deux plans dont un exige un
+                                                           logement. Si le tarif de la nuit est inconnu, garder le total
+                                                           provisoire et préciser ce qui manque.
+
+
+
+Repères / Lignes 1450, 1823 à 1848, 2052 à 2078 et 2162 à 2182. Captures originales, libellés de la maquette.
+
+
+
+JOSAN      /     USAGE INTERNE                            23 DÉCEMBRE 2026                                             03       /     07
+      JOSAN             PLANSPIEL        /      REVUE V2                                           PRIORITÉ 1   /   HÉBERGEMENT
+
+
+
+
+Le départ reste possible sans lit réservé
+Dans le premier cas du profil de direction, le plan A permet de simuler le départ dès que le
+remplaçant accepte. L’alerte sur le logement reste pourtant ouverte.
+
+
+01      /       FIXER LE TRAJET ALLER À 500 KM
+
+Dans « Was kostet es ? », saisir 500 km pour le trajet du remplaçant. Revenir au plan A et cliquer sur «
+Übernehmen ». Le contrôle annonce six nuits nécessaires et aucun lit attribué.
+
+
+
+
+02      /       SIMULER UNE RÉPONSE POSITIVE
+
+Cliquer sur « Ja », puis sur « Zusage (Probe) ». Les 2 427 minutes acceptées représentent 40 h 27. Le
+compteur affiche 40,5 h après arrondi. Ce chiffre reflète la réponse du remplaçant.
+
+
+
+
+03      /       POURSUIVRE SANS CONFIRMER LE LOGEMENT
+
+L’action « Wie geplant (Probe) » reste accessible. En la sélectionnant, j’ai pu simuler un départ à l’heure
+alors que les six nuits restaient à organiser.
+
+
+
+
+Les trois états à afficher ensemble
+ACCORD DE LA PERSONNE                         HÉBERGEMENT                                   DÉPART ATTENDU
+
+Reçu                                          6 nuits en attente                            Bloqué
+
+
+     Critère de validation
+     Conserver l’accord. Tant que le logement est obligatoire et non réservé, bloquer le départ ou exiger
+     une hypothèse explicite de résolution. Recontrôler les autres prérequis avant de poursuivre.
+
+
+
+Repères / Lignes 2052 à 2072, 3272 à 3286 et 3328 à 3357. Le départ a été simulé hors connexion.
+
+
+
+JOSAN       /    USAGE INTERNE                           23 DÉCEMBRE 2026                                           04   /   07
+     JOSAN              PLANSPIEL        /      REVUE V2                                       PRIORITÉ 2       /   VISITE GUIDÉE
+
+
+
+
+Comment le renfort arrive-t-il à 05 h 52 ?
+Le parcours « Bezugsminute » met en scène une absence le lundi matin. La visite explique mieux la
+recherche du remplaçant. Son arrivée à l’heure reste une hypothèse à justifier.
+
+
+                                                 05 H 40        /      ABSENCE SIMULÉE
+
+
+
+
+                                                 La couverture de la semaine passe à 1 053 h. La vacation menacée
+                                                 représente 16 h.
+
+
+                                                 05 H 52        /      ARRIVÉE ANNONCÉE
+
+
+
+
+                                                 Les 16 h reviennent dans le total couvert, qui atteint 1 069 h. Le
+                                                 compteur de risque tombe à zéro.
+
+
+
+
+Pause sur téléphone, 390 × 844.                  Extrait des conditions à 05 h 52. Le transport reste bloqué.
+
+
+L’animation a progressé
+La caméra suit le trajet et le document se déplace avec le compteur. Le parcours prévoit six haltes de 5,5 s
+sur environ 88 s. La pause et la reprise ont fonctionné sur téléphone. Dans cet exercice, la personne se
+déplace à pied. Aucun véhicule n’est affecté et le temps de trajet reste inconnu.
+
+
+
+
+   Deux issues à tester
+   Sans trajet confirmé, garder les 16 h à risque et montrer le retard ou une autre solution. Si un trajet à
+   pied ou en véhicule permet l’arrivée à temps, afficher sa durée et son origine. Mettre à jour ensemble
+   la carte, les conditions et le compteur.
+
+
+Repères / Lignes 3560 à 3599, 3680 à 3738, 3765 à 3767, 3863 à 3870 et 3887 à 3893. Durée issue du scénario.
+
+
+
+JOSAN     /      USAGE INTERNE                           23 DÉCEMBRE 2026                                            05   /   07
+       JOSAN            PLANSPIEL        /     REVUE V2                                            BILAN     /    NEUF MOTEURS
+
+
+
+
+Où en sont les neuf moteurs ?
+Les neuf fonctions sont accessibles dans la maquette. Les appréciations s’appuient sur les parcours
+testés et la lecture du fichier. Elles ne certifient pas le fonctionnement du serveur.
+
+
+  MOTEUR ET AVIS                                  RÉSULTAT ET PROCHAINE VÉRIFICATION
+
+                                                  Le curseur recalcule les étapes et les ressources utiles. Tester ensuite
+  01    Simulation inversée
+                                                  des objectifs impossibles ou soumis à un plafond de coût.
+           Très avancée
+
+
+                                                  Un changement tardif de personne ou de véhicule bloque le plan
+  02    Faisabilité globale
+                                                  obsolète. Il faut étendre cette vérification au logement et aux autres
+           À consolider                           conditions du départ.
+
+
+                                                  Le parcours va de l’incident au justificatif et à la facture. Vérifier qu’un
+  03    Conséquences en cascade
+                                                  retard se répercute sur les heures réalisées, la preuve et le montant
+           Bien avancées                          facturable.
+
+
+                                                  Le plan global exclut le renfort qui refuse. Tester deux chantiers qui
+  04    Optimisation
+                                                  demandent la même personne qualifiée au même moment.
+           Bien avancée
+
+
+                                                  Les retraits de ressources sont simulables. Enchaîner une absence, une
+  05    Résistance aux crises
+                                                  panne et un logement indisponible pour vérifier le dernier plan viable.
+           Bien avancée
+
+
+                                                  À sept jours, seules trois étapes disposent chacune d’une
+  06    Prévisions
+                                                  comparaison. Aucun résultat de comparaison à 30 ou 90 jours ne
+           Historique limité                      figure dans cette copie.
+
+
+                                                  La maquette chiffre des trajets et nuitées par variante et signale les
+  07    Intelligence financière
+                                                  coûts manquants. Comparer les estimations aux dépenses réalisées.
+           Bien avancée
+
+
+                                                  L’historique des réponses peut départager des options équivalentes.
+  08    Mémoire et apprentissage
+                                                  Vérifier dans la durée qu’il améliore les décisions et que le motif reste
+           À éprouver                             accessible.
+
+
+                                                  Avec des données âgées de 72 min, le système s’est suspendu. À 87
+  09    Autopilote
+                                                  min, la tentative de reprise a échoué. Dans ce fichier, une relecture
+           Essai concluant                        réinitialise l’âge de la même copie.
+
+
+
+
+Repères / Lignes 1418 à 1450, 1741 à 1906, 1936 à 1947, 2374, 2443 à 2477 et 2768 à 2787.
+
+
+
+JOSAN     /     USAGE INTERNE                            23 DÉCEMBRE 2026                                          06    /       07
+      JOSAN           PLANSPIEL     /     REVUE V2                                   DÉCISION    /    PROCHAIN ESSAI
+
+
+
+
+Conditions pour aller plus loin
+Je recommande une démonstration interne suivie d’un essai encadré par les responsables du
+planning. Garder la validation humaine des départs et des engagements de ressources.
+
+
+
+Quatre contrôles avant d’élargir l’usage
+ 1      Vérifier le logement avec et sans réservation
+        Répéter le scénario de 500 km. Sans les six nuitées, l’accord du remplaçant reste visible et le départ
+        attend. Une fois les réservations et les autres conditions validées, le départ devient possible.
+
+
+
+ 2      Prouver l’arrivée à l’heure ou montrer le retard
+        Créer deux variantes du lundi, avec et sans trajet réalisable. Contrôler à 05 h 52 les indicateurs de
+        transport, le risque sur les 16 h et le total hebdomadaire. Justifier chaque changement par un
+        événement visible.
+
+ 3      Tester la reprise sur une copie réellement mise à jour
+        Sur un environnement de test connecté, provoquer une interruption du flux. Vérifier que
+        l’autopilote reste suspendu jusqu’à réception de données récentes et autorisation de reprendre.
+        Contrôler la trace de cette décision.
+
+ 4      Mesurer les résultats à 7, 30 et 90 jours
+        Conserver les prévisions datées et leurs hypothèses. À chaque échéance, comparer les heures et les
+        coûts annoncés aux résultats réalisés. Publier le nombre de comparaisons et les écarts observés.
+
+
+
+
+     Confidentialité avant tout partage élargi
+     Aucun des 106 noms complets de collaborateurs ni des 96 intitulés de chantier d’origine n’a été
+     retrouvé tel quel. Les heures et le nombre de vacations restent identiques. Pour 48 chantiers, cette
+     combinaison est unique. Une personne qui connaît le planning pourrait les reconnaître. Pour une
+     démonstration publique, créer aussi des horaires et des volumes fictifs.
+
+
+
+
+SOURCES ET PÉRIMÈTRE
+
+Maquette examinée / JOSAN-Planspiel-anonym.html, version du 22 décembre 2026 à 23 h.
+Comparaison / JOSAN-Planspiel-echt.html et JOSAN-Planspiel-Audit-V2-2026-12-22.pdf.
+
+Essais hors connexion sur ordinateur et en vue mobile de 390 × 844 pixels. Les numéros de ligne renvoient à la version
+anonymisée. Aucun message n’a été envoyé et aucun planning réel n’a été modifié.
+
+
+
+
+JOSAN     /    USAGE INTERNE                      23 DÉCEMBRE 2026                                       07    /    07
+

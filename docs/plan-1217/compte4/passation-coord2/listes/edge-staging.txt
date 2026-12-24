@@ -1,0 +1,12 @@
+konfig v17 ACTIVE 2026-12-23T12:35 jwt true
+admin-accounts v24 ACTIVE 2026-12-23T15:01 jwt false
+backfill v19 ACTIVE 2026-11-11T23:07 jwt true
+netz-vorschlaege v15 ACTIVE 2026-12-14T20:15 jwt false
+ln-mail v7 ACTIVE 2026-12-23T19:38 jwt false
+push-dispatch v14 ACTIVE 2026-12-23T12:35 jwt false
+lexoffice-tankbeleg v9 ACTIVE 2026-12-14T17:20 jwt false
+tagesbericht-anhang-loeschen v4 ACTIVE 2026-11-28T14:56 jwt true
+adressen v3 ACTIVE 2026-12-24T03:03 jwt true
+kartenlink v7 ACTIVE 2026-12-24T03:00 jwt true
+assistent-ki v8 ACTIVE 2026-11-11T17:00 jwt true
+notify v17 ACTIVE 2026-12-23T12:35 jwt true
