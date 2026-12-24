@@ -84,6 +84,7 @@ export function einmalNeu({ fall, stand = "", weg = "", wegRoh = "", wer = () =>
       const nr = meins, S = (erg && erg.schritte) || [], zahl = (w) => S.filter((s) => s.stand === w).length, davor = bisher && S.length < bisher.alle ? bisher : null; meins = 0;
       let st = erg && ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise";
       if (davor && st === "nichts") st = "teilweise";   // der Rest ging nicht: was davor geschah, bleibt geschehen
+      if (S.some((s) => s.stand === "zurueckgenommen" && !/aufgabe/.test(s.art || ""))) st = "zurueck";   // auch nur zum Teil zurück: der Fall ist wieder offen, alle sehen den wahren Stand
       const alle = davor ? davor.alle : S.length, fertig = st === "ganz" ? alle : Math.min(alle, (davor ? davor.fertig : 0) + zahl("erledigt")), wartet = zahl("wartet");
       bisher = st === "teilweise" ? { alle, fertig } : null;
       const zeile = () => spur(`uef-${k}-${nr}`, "uebernahme_fertig", { akteur: wer().name || null, nachher: st, details: { marke, fertig, alle, ...(wartet ? { wartet } : null), ...(weg ? { weg: weg.slice(0, 160) } : null) } });

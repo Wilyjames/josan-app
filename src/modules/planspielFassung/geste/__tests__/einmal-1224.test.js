@@ -50,6 +50,11 @@ describe("ein Fall, eine Entscheidung", () => {
   it("nichts geschehen, oder zurückgenommen: der Fall ist wieder offen", async () => {
     for (const st of ["nichts", "zurueck"]) { const S = server(), a = S.person("Anna"), b = S.person("Ben"); await a.nehmen(); await a.fertig(erg(st, 0, 2)); expect(await b.lage()).toBe(null); expect(await b.nehmen()).toBe(""); }
   });
+  it("zum Teil zurückgenommen: wieder offen ; nur die Aufgabe zurück: die Entscheidung bleibt", async () => {
+    const teil = (art) => ({ stand: "teilweise", schritte: [{ art: "plan.senden", stand: "erledigt" }, { art, stand: "zurueckgenommen" }] });
+    const S = server(), a = S.person("Anna"), b = S.person("Ben"); await a.nehmen(); await a.fertig(teil("plan.besetzen")); expect(await b.nehmen()).toBe("");
+    const Z = server(), c = Z.person("Cem"), d = Z.person("Ben"); await c.nehmen(); await c.fertig(teil("aufgabe.zuweisen")); expect((await d.lage()).art).toBe("teilweise");
+  });
   it("Panne in der Mitte: der andere liest wie viel fertig ist ; die erste Person macht weiter, der andere erst nach « Rest prüfen »", async () => {
     const S = server(), a = S.person("Anna"), b = S.person("Ben"); await a.nehmen(); await a.fertig(erg("teilweise", 1, 3));
     const s = await b.lage(); expect(s.art).toBe("teilweise"); expect(s.satz).toContain("1 von 3 Schritten ist erledigt.");
