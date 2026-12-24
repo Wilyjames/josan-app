@@ -188,3 +188,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224011800 | lectures lentes de la production sans lot, premier paquet | Z1, donné par COORD |
 | 20261224012000 | lohnpfaendung_schreibmatrix_1224 (une ligne : `state:lohnpfaendung` dans la matrice d'écriture, domaine lohn) | Z4, c4/lohn-pfaendung-1224, donné par COORD |
 | 20261224011900 | planspiel_teile_schnell_1224 (quatre parts lentes des paquets du Planspiel, mêmes réponses ; un index partiel sur notifications) | Z1, c4/z1-planspiel-lesen-1224 |
+| 20261224014800 | fakt_katalogzeile_1224 (`zwilling_katalog` +4 lignes, 4 ancres, déclencheur sur `zwilling_fakten`, faits ouverts rattrapés) | JUMEAU-2, c4/jumeau2-suite-1224 |
