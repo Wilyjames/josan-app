@@ -52,8 +52,8 @@ export const INNEN = [
 const JOSAN_ENDE = A("josan-band-ende");
 
 /** Lage (lage.schirm) : Gruß et Leitstand (ordre du Chef) en tête ; origine ; ajouts ; Josan / Lage V2 / Zähler / Stamm ;
- *  « Mehr » en dernier. */
-const L = '[data-anker="lage.schirm"]'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
+ *  « Mehr » en dernier. lage.rest : le bas de la même page sous josan:zwilling_eins_1223, avec le même ordre. */
+const L = ':is([data-anker="lage.schirm"],[data-anker="lage.rest"])'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
 const LAGE_ORIGIN = A("lage.kopf", "entlasten.gruss", "zwilling.leitstand", "start.aufgaben", "start.mehr");
 
 export function neuUntenCss() {
@@ -71,6 +71,7 @@ export function neuUntenCss() {
   z.push(`${L}>:not(style,${LAGE_ORIGIN},.sx-raster){order:1}`);
   z.push(`${L}>:is(${A("lage.heute.buero", "v2.lage.voll", "v2.lage.tafel", "v2.stammqualitaet")}){order:2}`);
   z.push(`${L}>${A("start.mehr")}{order:3}`);
+  z.push(`${A("lage.rest").repeat(2)}>.sx-raster{order:-2}`);   // le bas de la Lage (24.12) : la Kette est déjà au-dessus, le travail du jour vient d'abord
   return z.join("\n");
 }
 
