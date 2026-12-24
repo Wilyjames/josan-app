@@ -624,13 +624,13 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         )}
         {!m.ausfall && (
           <div className="mx-nums">
-            {nummern(m, binSakra).map(([l, v]) => (
+            {nummern(m).map(([l, v]) => (
               <div key={l} className="mx-num"><small>{tt(l)}</small><b title={v || undefined}>{v || tt("fehlt noch")}</b>
                 {v ? <button className="mx-cpy" aria-label={`${tt(l)} ${tt("kopieren")}`} onClick={() => kopieren(v, toast)}>{KOPIE}</button> : null}</div>
             ))}
           </div>
         )}
-        {!m.ausfall && nummernSatz(nummern(m, binSakra)) ? <p className="mx-hint2" data-anker="ma-plan.nummern-satz">{tt(nummernSatz(nummern(m, binSakra)))}</p> : null}
+        {!m.ausfall && binSakra && nummernSatz(nummern(m)) ? <p className="mx-hint2" data-anker="ma-plan.nummern-satz">{tt(nummernSatz(nummern(m)))}</p> : null}
         <div className="mx-sd-rows">
           {t.text && (
             <div className="mx-sd-r">{PIN}<span><small>{tt("Treffpunkt")}</small><b>{treffpunktOhneWort(t.text)}</b></span>
