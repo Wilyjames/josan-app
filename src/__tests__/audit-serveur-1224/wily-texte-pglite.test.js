@@ -1,5 +1,5 @@
 // ============================================================
-//  SRV2 (24.12.2026) · 20261224008500_assistent_heisst_wily_1224 (PGlite, arbre entier, monde de banc) : l'assistant s'appelle Wily dans les textes du serveur.
+//  SRV2 (24.12.2026) · 20261224008500_assistent_heisst_wily_1224 après 20261224007200 (PGlite, arbre entier, monde de banc) : l'assistant s'appelle Wily dans les textes du serveur.
 //   ① plus un seul « Josan » pour l'assistant, sauf la liste de l'entreprise ; ② les trois cloches ; ③ un Ablauf déjà rangé : nom, pas et classe de
 //      protection suivent, un texte réécrit à la main reste ; ④ droits, niveaux inchangés ; rejeu ; inverse à l'octet.
 //  DONNÉES INVENTÉES.
@@ -11,8 +11,9 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
-const MIG = lies("supabase/migrations/20261224008500_assistent_heisst_wily_1224.sql");
-const INV = lies("supabase/rollback/20261224008500_assistent_heisst_wily_1224_inverse.sql");
+// 007200 (S5) : cloches et catalogues ; 008500 (SRV2) : le reste. Ensemble, plus un seul texte du serveur ne dit « Josan » pour l'assistant.
+const MIG = `${lies("supabase/migrations/20261224007200_wily_name_1224.sql")}\n${lies("supabase/migrations/20261224008500_assistent_heisst_wily_1224.sql")}`;
+const INV = `${lies("supabase/rollback/20261224008500_assistent_heisst_wily_1224_inverse.sql")}\n${lies("supabase/rollback/20261224007200_wily_name_1224_inverse.sql")}`;
 /** Ce « Josan »-là est l'entreprise, pas l'assistant : il reste. */
 const FIRMA = [/^Eigentum der Maßnahme setzen \(Josan \/ Fremdfirma/, /^Josan-Formular Übergabe\/Rückgabe unterschreiben$/, /chantier est de Josan ou d'une entreprise tierce/];
 const SPALTEN = [["rechte_katalog", "label"], ["rechte_katalog", "erklaerung"], ["zwilling_katalog", "bildschirm"], ["zwilling_katalog", "eintrag"], ["zwilling_katalog", "ausloeser"], ["zwilling_katalog", "erklaerung"], ["zwilling_katalog", "heute"],
