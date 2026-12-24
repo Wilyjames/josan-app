@@ -445,7 +445,7 @@ export default function AssistentFrage({
     if (gross && faden.length && fragen.an()) { fragen.zeigen(); return ende.current ? mitwachsen(ende.current) : undefined; } /* un seul saut, après le dessin : deux sauts bloquaient l'écran (S1-FRAGEN) */ else if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
       ende.current.scrollIntoView({ block: "nearest", behavior: "instant" });
     } return undefined;
-  }, [faden.length, gross, fragen]);
+  }, [faden.length, gross, fragen]); const neuerBefehl = !gross && faden.length && faden[faden.length - 1].befehl ? faden[faden.length - 1].id : null; useEffect(() => { if (neuerBefehl && fragen.an()) fragen.zeigen(); }, [neuerBefehl, fragen]);   // MA-3 24.12 : am Telefon des Mitarbeiters stand nur « Ja, ausführen » da, der Auftrag selbst lag über dem Schirm
 
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
