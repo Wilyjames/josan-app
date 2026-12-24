@@ -18,7 +18,7 @@
 // ============================================================
 // ① vit dans einreichenZiel.js (fichier PUR, sans appel serveur, importé aussi par l'écran
 // T2-a — MJ-D1, décision B) : UNE seule table, ré-exportée ici sans changer une valeur.
-import { kommWelt } from "../../lib/demo/kommWelt.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { rpcFehler } from "../../lib/netzAusfall.js";
 export { TEAM_DISPOSITION, EINREICHEN_ZIEL, einreichenAbteilung, einreichenAbteilungLabel } from "./einreichenZiel.js";
 
 // T2-f — le libellé d'un Eingang. « abwesend » : ce que le serveur rend à un profil Dispo
@@ -40,9 +40,9 @@ export const BAULEITUNG_DROLES = Object.freeze(["chefin", "einsatzleiter", "mast
 // ------------------------------------------------------------
 const rpc = async (name, args) => {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Team nicht erreichbar");
-  return data;
+  const r = await supabase.rpc(name, args);
+  if (r.error) throw rpcFehler(r, "Team nicht erreichbar");
+  return r.data;
 };
 const still = async (name, args) => {
   try { return await rpc(name, args); } catch (e) { console.warn("[team]", name, e); return null; }

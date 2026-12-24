@@ -31,6 +31,10 @@ export function rpcPanne(res) {
   const code = String(res.error.code || "");
   return !code || /^PGRST00[0-3]$/.test(code) || /^(08|53|57|58)[0-9A-Z]{3}$/.test(code) || /^\d{3}$/.test(code);
 }
+/** L'erreur levée après un appel : porte-t-elle une panne du serveur ? (`serverPanne` posé par `rpcFehler`, ou un statut 5xx sans code de règle.) */
+export const istPanne = (f) => !!f && (f.serverPanne === true || rpcPanne({ error: f, status: f.status }));
+/** Le refus d'un appel `supabase.rpc`, avec sa phrase et son code ; `serverPanne` si le serveur n'a rien jugé. */
+export const rpcFehler = (res, text) => Object.assign(new Error((res && res.error && res.error.message) || text), { ...(res && res.error && res.error.code != null ? { code: res.error.code } : {}), ...(rpcPanne(res) ? { serverPanne: true } : {}) });
 
 /** Vrai si l'erreur dit « aucune réponse du serveur ». */
 export function istNetzAusfall(fehler) {
