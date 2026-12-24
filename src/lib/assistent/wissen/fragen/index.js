@@ -14,11 +14,11 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen, naechste, nameFinden, teile } from "./erkennen.js";
+import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
 import { txt, liste, zeitpunkt, sehenKann } from "./werkzeug.js";
 import { wasJetzt } from "./folgen.js";
-import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT } from "./personFrage.js";
+import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
@@ -85,15 +85,24 @@ const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !
 
 const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|kommt|war|braucht|von|mit) (?:er|sie|ihm|ihr)(?=\s|[?!.,]|$)|\b[Mm]ein(?:e|en|em)? [Kk]olleg/;   // « Sie » avec majuscule n'est personne d'ici
 /** Pas de lecture, pas de chiffre : seulement la phrase qui dit de qui Josan ne parle pas. */
-const personAntwort = (kopf) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen: [] } });
+const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
+const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
+/** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
+const KANN_ZEIT = { zuletzt: new Set(["fuel-f6", "plan-f11", "pers-f15", "unt-f6", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
+const KANN_WENIG = new Set(["wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
+/** Les noms possibles, à toucher : la même question avec le nom entier. */
+const vorschlagNamen = (name, personen, roh) => (name ? aehnliche(name, personen).map((p) => ({ text: p, ersetzen: mitName(roh, teile(name), p) })) : []);
+const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
-export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
+export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
-  const woerter = woerterVon(welt), f = erkennen(text, { woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
+  const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
+  const f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   const statt = ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null));
-  if (statt) return personAntwort(statt);
-  if (!ma && f && !f.person && !f.offen && !f.unbekannt && FUERWORT.test(text)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
-    const alt = vorher || welt.fragenVorher; if (alt && alt.person) f.person = alt.person; else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
+  if (statt) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null), woerter.personen, roh));
+  if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste/.test(r); f.roh = roh; f.personen = woerter.personen; }
+  if (!ma && f && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+    const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
   if (!f || !LESER[f.id]) return null;
   if (f.id === "ma-f15" && krankAuftrag(text)) return null;
@@ -125,7 +134,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
     verstanden: f.verstanden, frageStand: standVon(f) };
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
-  if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
+  if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
     const w = quelleLesen(n, f, welt, ms);
@@ -135,12 +144,14 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   }
   if (fehlt.length) return { ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: fehlt.map((name) => ({ name, schluessel: quellenSchluessel(name, f) })), frageGelesen: f };
   if (tot.length) return huelle({ gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Die Daten dazu konnten gerade nicht gelesen werden. Das heißt nicht, dass es nichts gibt.", ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) });
-  if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: [] });   // jamais la réponse de tout le monde à la place d'une personne
+  if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: MIT_PERSON.has(f.id) && namensForm(f.unbekannt) ? ((f.personen || []).length ? nichtGefunden(f.unbekannt) : LISTE_FEHLT(f.unbekannt)) : `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: MIT_PERSON.has(f.id) ? vorschlagNamen(f.unbekannt, f.personen, f.roh || f.text) : [] });   // jamais la réponse de tout le monde à la place d'une personne
   const sd = (welt.data && welt.data.stammdaten) || {};
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
   let a, nachPerson = false; const wer = x.drole && f.person;
   if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
-  try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id)); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
+    if (f.wenig && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
+    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }

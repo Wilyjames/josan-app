@@ -25,7 +25,7 @@ describe("Alltag · Planung", () => {
   });
   it("welche Baustellen diese Woche : nur die der Woche", () => { const e = frag("chefin", "Welche Baustellen haben wir nächste Woche?"); expect(id(e)).toBe("plan-f11"); expect(e.antwort.kopf).toContain("KW 52"); expect(text(e)).not.toContain("Gleis Beispiel"); });
   it("niemand abwesend, nur ein Antrag : « Niemand », nie « 0 Personen »", () => { const w = { ...welt(), antraege: [{ id: "u8", typ: "urlaub", name: "Anna Musterfrau", maId: "m3", von: "2026-12-31", bis: "2027-01-02", status: "beantragt", createdAt: "2026-12-14T08:00:00Z" }] }; expect(frag("chefin", "Wer ist über Silvester weg?", w).antwort.kopf).toBe("Donnerstag, 31.12.2026: Niemand ist im ganzen Betrieb abwesend, 1 Antrag wartet noch auf Entscheidung."); });
-  it("ein Name, den es nicht gibt : nie die Zahl von allen", () => { for (const t of ["Wie viele Schichten hat Karl Unbekannt im Dezember?", "Wann hat Karl Unbekannt Urlaub?", "Hat Karl Unbekannt alle Nachweise?", "Welches Material ist auf Nirgendwo Nord?"]) { const e = frag("chefin", t); expect(e.antwort.kopf, t).toMatch(/^„(Karl Unbekannt|Nirgendwo Nord)“ finde ich nicht\./); expect(e.antwort.zeilen, t).toEqual([]); } });
+  it("ein Name, den es nicht gibt : nie die Zahl von allen", () => { for (const t of ["Wie viele Schichten hat Karl Unbekannt im Dezember?", "Wann hat Karl Unbekannt Urlaub?", "Hat Karl Unbekannt alle Nachweise?", "Welches Material ist auf Nirgendwo Nord?"]) { const e = frag("chefin", t); expect(e.antwort.kopf, t).toMatch(/^„(Karl Unbekannt|Nirgendwo Nord)“(: Diese Person)? finde ich nicht\./); expect(e.antwort.zeilen, t).toEqual([]); } });
 });
 
 describe("Alltag · Kontakte", () => {

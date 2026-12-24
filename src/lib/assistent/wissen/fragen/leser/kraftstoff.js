@@ -62,7 +62,7 @@ export const KRAFTSTOFF = {
         const b = weeks.find((w) => w.tag === k.weekTag).blocks[k.bi], anrs = einmal(liste(b.days).map((d) => d.anr)), r = kraftstoffProBaustelle(S, { namen: [k.title, k.addr], anrs, weekTag: k.weekTag, bi: k.bi, tankbelegZuordnung: K.zuordnung || {} });
         const m = je.get(k.title) || new Map(); for (const a of r.anfragen) m.set(a.id, a); je.set(k.title, m);
       }
-      const summe = (m) => [...m.values()].reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100, l = [...je].map(([name, m]) => ({ name, n: m.size, geld: summe(m) })).sort((a, b) => b.geld - a.geld), mit = l.filter((e) => e.n);
+      const summe = (m) => [...m.values()].reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100, l = [...je].map(([name, m]) => ({ name, n: m.size, geld: summe(m) })).sort((a, b) => (x.f.wenig ? a.geld - b.geld : b.geld - a.geld)), mit = l.filter((e) => e.n);
       const grenze = `Gezählt sind genehmigte Tankanfragen von Schichten im geladenen Plan${K.zuordnung ? "" : ". Die Zuordnung einzelner Tankbelege konnte ich nicht lesen"}.`;
       if (x.f.baustelle) {
         const e = l.find((y) => y.name.toLowerCase() === x.f.baustelle.toLowerCase());
@@ -75,7 +75,7 @@ export const KRAFTSTOFF = {
         const alle = new Map(); for (const m of je.values()) for (const [id, a] of m) alle.set(id, a);
         return satz(`${z.wort}: Kraftstoff für ${euro(summe(alle))} ist genehmigt, ${zahlWort(alle.size, "Anfrage", "Anfragen")} an ${zahlWort(mit.length, "Baustelle", "Baustellen")}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
       }
-      return satz(`${z.wort}: Am meisten Kraftstoff kostet ${mit[0].name} mit ${euro(mit[0].geld)}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
+      return satz(`${z.wort}: Am ${x.f.wenig ? "wenigsten" : "meisten"} Kraftstoff kostet ${mit[0].name} mit ${euro(mit[0].geld)}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
     },
   },
   "fuel-f5": {
@@ -97,8 +97,9 @@ export const KRAFTSTOFF = {
       const mal = (n) => zahlWort(n, "genehmigte Tankanfrage", "genehmigte Tankanfragen");
       if (x.f.person) return satz(da.length ? `${wo}${x.f.person} hat ${mal(da.length)}.` : `${wo}${x.f.person} hat keine genehmigte Tankanfrage.`, da.sort((a, b) => tag(b).localeCompare(tag(a))).map((a) => ({ text: wofuer(a), ziel: FUEL })), { ziel: FUEL, grenze });
       if (!da.length) return satz(`${wo}Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL, grenze });
-      const je = zaehlen(da, (a) => wer(x, a)), oben = je.filter(([, n]) => n === je[0][1]).map(([n]) => n);
-      return satz(`${wo}${mal(da.length)} von ${zahlWort(je.length, "Person", "Personen")}. ${oben.length === 1 ? `Am häufigsten: ${oben[0]}.` : je.length === oben.length ? "Alle gleich oft." : `Am häufigsten: ${oben.slice(0, 3).join(", ")}${oben.length > 3 ? ` und ${oben.length - 3} weitere` : ""}.`}`,
+      if (x.f.zuletzt || x.f.zuerst) { const l1 = [...da].filter((a) => tag(a)).sort((a, b) => tag(a).localeCompare(tag(b))); if (x.f.zuletzt) l1.reverse(); if (l1.length) { const am = tag(l1[0]), n = einmal(l1.filter((a) => tag(a) === am).map((a) => wer(x, a))); return satz(`${wo}${x.f.zuletzt ? "Zuletzt" : "Zuerst"} getankt: ${n.join(", ")}, am ${datum(am)}.`, l1.slice(0, 8).map((a) => ({ text: `${datum(tag(a))}: ${wer(x, a)}`, ziel: FUEL })), { ziel: FUEL, grenze }); } }
+      const je = x.f.wenig ? zaehlen(da, (a) => wer(x, a)).reverse() : zaehlen(da, (a) => wer(x, a)), oft = x.f.wenig ? "seltensten" : "häufigsten", oben = je.filter(([, n]) => n === je[0][1]).map(([n]) => n);
+      return satz(`${wo}${mal(da.length)} von ${zahlWort(je.length, "Person", "Personen")}. ${oben.length === 1 ? `Am ${oft}: ${oben[0]}.` : je.length === oben.length ? "Alle gleich oft." : `Am ${oft}: ${oben.slice(0, 3).join(", ")}${oben.length > 3 ? ` und ${oben.length - 3} weitere` : ""}.`}`,
         je.map(([n, z]) => ({ text: `${n}: ${zahlWort(z, "Anfrage", "Anfragen")}`, ziel: FUEL })), { ziel: FUEL, grenze });
     },
   },

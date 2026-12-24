@@ -87,11 +87,11 @@ export const FUHRPARK = {
     leser(x) {
       const q = x.q.fuhrpark, ziel = { view: "fzkosten" }, mk = x.f.zeit.monat, alle = wagen(x);
       const D = effizienzDatenJeFahrzeug({ fahrzeuge: alle, ereignisse: q.ereignisse, kfzKosten: q.kfzKosten, zuordnungen: q.zuordnungen, monat: mk, heute: x.heute });
-      const l = alle.map((v) => ({ v, n: D[v.id].kostenMonat })).sort((a, b) => b.n - a.n), mit = l.filter((e) => e.n > 0), wort = monatWort(mk);
+      const l = alle.map((v) => ({ v, n: D[v.id].kostenMonat })).sort((a, b) => (x.f.wenig ? a.n - b.n : b.n - a.n)), mit = l.filter((e) => e.n > 0), wort = monatWort(mk);
       const grenze = `Nur gebuchte Kosten aus dem Fuhrpark, ohne Kraftstoff${q.versicherungen.some((s) => alle.some((v) => v.id === s.fahrzeugId)) ? " und ohne die laufenden Versicherungs-Verträge" : ""}.${mk === x.heute.slice(0, 7) ? " Der Monat läuft noch." : ""}`;
       if (x.f.fahrzeug && l.length === 1) return satz(l[0].n > 0 ? `${fzName(l[0].v)} kostet im ${wort} ${euro(l[0].n)}.` : `${fzName(l[0].v)}: Im ${wort} sind keine Kosten gebucht.`, [], { ziel, grenze });
       if (!mit.length) return satz(`Im ${wort} sind für kein Fahrzeug Kosten gebucht.`, [], { ziel, grenze });
-      return satz(`Im ${wort} ${mit.length === 1 ? "hat 1 Fahrzeug" : `haben ${mit.length} Fahrzeuge`} Kosten, am meisten ${fzName(mit[0].v)} mit ${euro(mit[0].n)}.`, mit.map((e) => ({ text: `${fzName(e.v)}: ${euro(e.n)}`, ziel })), { ziel, grenze });
+      return satz(`Im ${wort} ${mit.length === 1 ? "hat 1 Fahrzeug" : `haben ${mit.length} Fahrzeuge`} Kosten, am ${x.f.wenig ? "wenigsten" : "meisten"} ${fzName(mit[0].v)} mit ${euro(mit[0].n)}.`, mit.map((e) => ({ text: `${fzName(e.v)}: ${euro(e.n)}`, ziel })), { ziel, grenze });
     },
   },
   "fz-f6": {

@@ -158,6 +158,11 @@ export const PLANUNG = {
   "plan-f11": {
     titel: "Die Woche in Zahlen", quelle: "Wochenplan (geplante Schichten)", ansicht: "plan", braucht: ["plan"],
     leser(x) {
+      if (/^endet\b/.test(x.f.text)) {   // le dernier jour planifié de chaque Baustelle, dans le plan chargé ; ce n'est pas la fin du contrat, et la réponse le dit
+        const ende = new Map(); for (const e of schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 365) })) { const k = txt(e.baustelle); if (k && (!ende.has(k) || ende.get(k) < e.iso)) ende.set(k, e.iso); }
+        const r = [...ende].sort((a, b) => (x.f.zuletzt ? b[1].localeCompare(a[1]) : a[1].localeCompare(b[1])) || a[0].localeCompare(b[0])); if (!r.length) return satz("Ab heute steht keine Baustelle im geladenen Plan.", [], { ziel: PLAN });
+        const n = r.filter((e) => e[1] === r[0][1]).map((e) => e[0]); return satz(`Im geladenen Plan endet ${x.f.zuletzt ? "zuletzt" : "zuerst"}: ${n.join(", ")}, letzte Schicht am ${tagWort(r[0][1])}.`, r.slice(n.length).map(([k, d]) => ({ text: `${k}: ${tagWort(d)}`, ziel: PLAN })), { ziel: PLAN, grenze: "Das ist die letzte geplante Schicht. Spätere Wochen sind vielleicht noch nicht geplant." });
+      }
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), wort = `${z.wort}${ortWort(x)}`;
       const je = new Map(); for (const e of l) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, { net: 0, wer: [] }); const g = je.get(k); g.net += e.net || 0; g.wer.push(e.name); }

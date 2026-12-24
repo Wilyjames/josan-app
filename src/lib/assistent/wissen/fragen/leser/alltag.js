@@ -78,9 +78,9 @@ export const ALLTAG = {
     leser(x) {
       const roh = zeitraum(x.f, "monat"), vorbei = /gearbeitet|geleistet/i.test(x.f.text) && roh.bis >= x.heute, z = vorbei ? { ...roh, bis: plusTage(x.heute, -1), wort: `${roh.wort} bis gestern` } : roh;
       const je = new Map(); for (const e of z.bis >= z.von ? schichtenIn(x, z).filter((k) => istOrt(x, k.baustelle)) : []) { if (!je.has(e.name)) je.set(e.name, { n: 0, m: 0 }); const g = je.get(e.name); g.n += 1; g.m += e.net || 0; }
-      const l = [...je].sort((a, b) => b[1].m - a[1].m || a[0].localeCompare(b[0])); if (!l.length) return satz(`${z.wort}: Es ist keine Schicht im Plan.`, [], { ziel: PLAN });
+      const l = [...je].sort((a, b) => (x.f.wenig ? a[1].m - b[1].m : b[1].m - a[1].m) || a[0].localeCompare(b[0])); if (!l.length) return satz(`${z.wort}: Es ist keine Schicht im Plan.`, [], { ziel: PLAN });
       const vorn = l.filter((e) => e[1].m === l[0][1].m).map((e) => e[0]);
-      return satz(`${z.wort}: ${vorn.length > 3 ? `${vorn.length} Personen haben gleich viel` : vorn.join(" und ")}${vorn.length > 3 ? "" : vorn.length === 1 ? " hat am meisten" : " haben am meisten"}, ${stunden(l[0][1].m)}.`, l.map(([n, g]) => ({ text: `${n}: ${stunden(g.m)} in ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 15, grenze: "Gezählt sind die Stunden im Wochenplan, ohne Pause. Die Ist-Zeiten stehen in der Zeiterfassung." });
+      return satz(`${z.wort}: ${vorn.length > 3 ? `${vorn.length} Personen haben gleich viel` : vorn.join(" und ")}${vorn.length > 3 ? "" : vorn.length === 1 ? ` hat am ${x.f.wenig ? "wenigsten" : "meisten"}` : ` haben am ${x.f.wenig ? "wenigsten" : "meisten"}`}, ${stunden(l[0][1].m)}.`, l.map(([n, g]) => ({ text: `${n}: ${stunden(g.m)} in ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 15, grenze: `${x.f.wenig ? "Wer gar keine Schicht hat, steht hier nicht. " : ""}Gezählt sind die Stunden im Wochenplan, ohne Pause. Die Ist-Zeiten stehen in der Zeiterfassung.` });
     },
   },
   "plan-f19": {
@@ -103,6 +103,11 @@ export const ALLTAG = {
   "pers-f15": {
     titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"],
     leser(x) {
+      if (!x.f.person && (x.f.zuletzt || x.f.zuerst) && /eintritt/.test(x.f.text)) {
+        const da = aktive(x), l = da.map((m) => ({ n: txt(m.name), d: txt(m.eintritt).slice(0, 10) })).filter((e) => datum(e.d) && e.d <= x.heute).sort((a, b) => (x.f.zuletzt ? b.d.localeCompare(a.d) : a.d.localeCompare(b.d)) || a.n.localeCompare(b.n)), ohne = da.length - l.length, grenze = ohne ? `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Eintritt bis heute eingetragen.` : "";
+        if (!l.length) return satz("Es ist kein Eintritt eingetragen.", [], { ziel: STAMM });
+        const n = l.filter((e) => e.d === l[0].d).map((e) => e.n); return satz(`${x.f.zuletzt ? "Zuletzt" : "Zuerst"} eingetreten: ${n.join(", ")}, am ${datum(l[0].d)}.`, l.slice(n.length, n.length + 5).map((e) => ({ text: `${e.n}: ${datum(e.d)}`, ziel: STAMM })), { ziel: STAMM, ...(grenze ? { grenze } : {}) });
+      }
       if (!x.f.person) return rueckfrage("Von welcher Person?");
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel: STAMM });
       if (/geburtstag/i.test(x.f.text)) { const g = datum(m.geburtstag); return satz(g ? `${txt(m.name)} hat am ${g.slice(0, 6)} Geburtstag.` : `${txt(m.name)}: Es ist kein Geburtstag eingetragen.`, [], { ziel: STAMM }); }
@@ -205,7 +210,8 @@ export const ALLTAG = {
       const U = x.q.unterkunft; if (!Array.isArray(U.vertraege)) return { gemessen: false, kopf: "Kosten der Unterkünfte: nicht gelesen.", zeilen: [], grenze: "Die Verträge konnten gerade nicht gelesen werden. Der Betrag auf der Karte allein kann veraltet sein.", ziel: UK };
       const mk = x.f.zeit.genannt ? x.f.zeit.monat : x.heute.slice(0, 7);
       const l = liste(U.liste).filter((u) => lebt(u) && !u.archiviert && istOrt(x, u.baustelle) && unterkunftStatus(u, U.zuordnungen || [], x.heute) !== "Beendet").map((u) => ({ n: txt(u.name), b: aufteilungJeBaustelle({ unterkunft: u, zuordnungen: U.zuordnungen || [], monat: mk, vertraege: U.vertraege }).betragMonat })).sort((a, b) => b.b - a.b), mit = l.filter((h) => h.b > 0), ohne = l.length - mit.length;
-      if (/teuerst/i.test(x.f.text) && mit.length) return satz(`${monatWort(mk)}: Am teuersten ist ${mit[0].n}, ${euro(mit[0].b)}${mit.length > 1 && mit[1].b === mit[0].b ? ", gleich viel wie " + mit.filter((h, i) => i && h.b === mit[0].b).map((h) => h.n).join(", ") : ""}.`, mit.map((h) => ({ text: `${h.n}: ${euro(h.b)}`, ziel: UK })), { ziel: UK, grenze: "Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat." });
+      if (x.f.wenig) mit.reverse();
+      if ((x.f.wenig || /teuerst/i.test(x.f.text)) && mit.length) return satz(`${monatWort(mk)}: Am ${x.f.wenig ? "günstigsten" : "teuersten"} ist ${mit[0].n}, ${euro(mit[0].b)}${mit.length > 1 && mit[1].b === mit[0].b ? ", gleich viel wie " + mit.filter((h, i) => i && h.b === mit[0].b).map((h) => h.n).join(", ") : ""}.`, mit.map((h) => ({ text: `${h.n}: ${euro(h.b)}`, ziel: UK })), { ziel: UK, grenze: "Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat." });
       return satz(mit.length ? `${monatWort(mk)}: ${euro(mit.reduce((s, h) => s + h.b, 0))} für ${zahlWort(mit.length, "Unterkunft", "Unterkünfte")}.` : `${monatWort(mk)}: Es sind keine Kosten eingetragen.`, mit.map((h) => ({ text: `${h.n}: ${euro(h.b)}`, ziel: UK })), { ziel: UK, grenze: `Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat.${ohne ? ` Bei ${zahlWort(ohne, "Unterkunft", "Unterkünften")} ist kein Betrag eingetragen.` : ""}` });
     },
   },
