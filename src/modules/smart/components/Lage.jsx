@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -58,7 +58,7 @@ import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; imp
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
 import Vorausblick from "../../zwillingRegler/etape6/components/Vorausblick.jsx";   // Z1 étape 6 (13.12) : même clé
 import AblaufKontrolle from "../../zwillingRegler/etape6/components/AblaufKontrolle.jsx";   // Z1 étape 6 (13.12) : clé zwilling:ablauf_kontrolle_1213 (AUS : rien rendu)
-import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
+import LageKetten from "./LageKetten.jsx"; import { Gezaehlt } from "../../zwillingNeu/kern/zahlFertig.js"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js"; import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)
 import { auditProbeAn } from "../auditProbeMenue.js"; import { useRadarLage, radarLageLesen, radarRecht } from "../radarRepository.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import RadarKurzKarte from "../../zwillingRegler/r36/RadarKurzKarte.jsx";   /* Z1 raccordement 6 (13.12) : le Radar en carte courte, clé zwilling:raccord_36_1213 (AUS : la carte d'hier) */ import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
@@ -427,7 +427,7 @@ export default function Lage({
           {heute && heute.plan && heute.schichten ? (
             <p className="sx-satz" data-anker="start.satz">
               {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? "Baustelle" : "Baustellen")}.
-              {" "}{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen))) ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}
+              {" "}<Gezaehlt>{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen))) ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}</Gezaehlt>
             </p>
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
         </div>
@@ -446,7 +446,7 @@ export default function Lage({
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
           <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt("Deine Aufgaben")}</h3>
-          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span> : null}
+          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}{spaeterFaelle(k && k.vertagt)}</Gezaehlt></span> : null}
         </div>
         {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : "Die Warteschlange wurde nicht gelesen.")}</p>
           : gruppen.length ? (
@@ -488,7 +488,7 @@ export default function Lage({
           onToggle={(e) => setAlleAuf(!!(e && e.currentTarget && e.currentTarget.open))}>
           <summary className="start-alle-knopf sx-alle-knopf" data-anker="start.alle.oeffnen">
             <span>{tt(alleAuf ? "Aufgaben einklappen" : "Alle Aufgaben")}</span>
-            {offen !== null ? <span className="sm-chip">{zahlOderStrich(offen)}</span> : null}
+            {offen !== null ? <Gezaehlt kurz><span className="sm-chip">{zahlOderStrich(offen)}</span></Gezaehlt> : null}
           </summary>
           <div data-anker="lage.kompass">
             <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : null}
