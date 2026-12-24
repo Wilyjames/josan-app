@@ -76,3 +76,22 @@ Au clic : version 53 → 54, une seule écriture, l'acceptation est au serveur d
 Banc : `src/__tests__/k4/a5-annahme-geht-allein-1224-pglite.test.js` (rouge avant, vert après). Correction : `src/lib/storage.js`.
 
 **Pas joué au clic** : « Freigabe des LN » (envoi pour signature), aucun document de ce type dans le monde d'essai.
+
+## Une décision qui attend n'est plus remplacée par la suivante (24.12, c4/h98-paie-alles-1224 @ 8e4372f40db)
+
+Perte trouvée au banc, plus ancienne que ce lot : un document décidé pendant la panne attendait ; le serveur revenait, ou quelqu'un changeait un
+autre document, et la personne décidait un deuxième document avant que la file ne reparte. La première décision disparaissait sans un mot.
+
+| Cas | Résultat |
+|---|---|
+| Deux LN acceptés dans la même panne, un autre document changé entre les deux (vrais clics) | les deux acceptations arrivent seules ; le document de l'autre reste |
+| Deuxième décision au retour du serveur, avant la file (banc) | les deux arrivent |
+| Document créé pendant la panne puis changé (banc) | une fois au serveur, dernier état |
+| Suppression pendant la panne (banc) | l'erreur est dite, rien n'est mis en attente (comme avant) ; un document supprimé ne revient pas |
+| Deux pannes, une partie arrivée entre les deux ; app fermée puis rouverte ; réponse du serveur perdue (banc) | chaque décision une fois, rien deux fois |
+| Quelqu'un change LE MÊME document (banc) | sa version reste, la décision reste visible, les autres partent |
+
+Règle : `src/lib/storage.js`, fin du fichier, seulement pour `state:dokumente`. Reste comme avant : si le serveur refuse une décision (droits),
+une autre décision en attente va avec elle au Papierkorb ; elle y est visible et peut être reprise.
+
+Captures : `zwei-ln-panne.jpg`, `zwei-ln-danach.jpg`.
