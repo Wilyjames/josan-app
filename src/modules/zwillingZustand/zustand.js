@@ -181,7 +181,7 @@ export function zustandFehltNoch(ids, stand = STAND) {
 }
 /** Z4 23.12 — la même question pour toute la dernière mesure d'ici : false = la file du serveur la connaît (ou rien de mesuré). */ export const eigenesFehltNoch = () => (GEMESSEN ? zustandFehltNoch(GEMESSEN.fakten.map((f) => f.id)) : false);
 // Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
-import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { katalogLernen, katalogSagt } from "../zwillingNeu/kern/katalogMerk.js"; import { eigeneSicht, fremdGemessen, mitEigenen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
+import { kurzHash } from "./kurzHash.js"; import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { katalogLernen, katalogSagt } from "../zwillingNeu/kern/katalogMerk.js"; import { eigeneSicht, fremdGemessen, mitEigenen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
 export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
 let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
 /** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
@@ -261,7 +261,17 @@ export const abgleichStand = () => ABGLEICH;
  *  Il n'y est pas (droit, autre source) → elle reste. */
 export function ohneDoppelteWarnung(liste) {
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
-  return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
+  return ohneZweitenArtikel(liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase()))));
+}
+/** Z0, 24.12.2026 (JUMEAU-2 : « Artikel fast aufgebraucht » trois fois sans nom, et « Lager fast leer: 6 » pour trois articles). Le Nachbestell-Radar (assistenten.js,
+ *  materialKonstate) et la règle `bestand_niedrig` disent le même article : la règle le nomme, le radar ne porte que son empreinte. La règle est dans la file → la ligne du
+ *  radar s'efface. Elle n'y est pas (clé éteinte, droit) → elle reste, avec le nom que son titre porte (« Nachbestellen · X »). */
+const RADAR_ARTIKEL = /^assistent:material_nachbestell_radar:artikel:([0-9a-f]{16})$/i, REGEL_ARTIKEL = /^bestand_niedrig:(.+)$/i;
+export function ohneZweitenArtikel(liste) {
+  if (!liste.some((e) => RADAR_ARTIKEL.test(String(e.id)))) return liste;
+  const genau = new Set(liste.map((e) => REGEL_ARTIKEL.exec(String(e.id))).filter(Boolean).flatMap((m) => [kurzHash(m[1]), kurzHash(m[1].toLowerCase())]));
+  return liste.filter((e) => { const m = RADAR_ARTIKEL.exec(String(e.id)); return !m || !genau.has(m[1].toLowerCase()); })
+    .map((e) => { const n = RADAR_ARTIKEL.test(String(e.id)) && !(e.objekte || []).length ? /^Nachbestellen · (.+)$/.exec(String(e.text || "")) : null; return n ? { ...e, objekte: [n[1]] } : e; });
 }
 
 /** Z2 (24.12.2026) — le serveur répond de nouveau (laden.js) : la mesure dont l'envoi était tombé repart, une seule fois, sans attendre la minute.
