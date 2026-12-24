@@ -24,7 +24,8 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-ln-ruecklauf-b-telefon-1224 | 46e5189eb42 | dans zug32 : carte « Rücklauf », sur buero-jumeau3-karten |
 | c4/ma-profile-telefon-1224 | d07e34bfc02 | dans zug34 : suite de 90f3c52de96 (pris au train 33) |
 | c4/ma-wochenplan-telefon-1224 | 1b0d6870bc0 | dans zug36 : une carte par personne dans la Schicht |
-| c4/ma-buero-telefon-1224 | 2c1f8c97e03 | « À poser » : Anträge, Lohn-Monat, Bestätigungen, Leistungsnachweise, Lage |
+| c4/ma-buero-telefon-1224 | d1b1b125a2e | 2c1f8c97e03 dans zug37 ; la suite est dans la branche suivante |
+| c4/ma-lohntabelle-1224 | 560f5f0bf1c | « À poser », train 40 : tout le bureau au téléphone, Lohn-Monat en tableau |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -34,9 +35,8 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-1. « Frag Wily » : OUI donné sur eb96a6ec6b9 ; revoir sa petite suite de retouches.
-2. SMART-3 : revoir le compte rendu de l'autopilote, la nuit partagée, l'Unterkunft. JUMEAU-3 : corbeilles Fahrgemeinschaft et Unterkunft. LOTS-VILLE : revoir « Verlauf » de la ville calme.
-3. « Folgen » dans Rückmeldung.
+Bureau au téléphone : fini. Au téléphone, un tableau large reste un tableau qui glisse, pas de cartes (COORD, 24.12. 22:27).
+À revoir quand l'image arrive : SMART-3 (« Ersatz jetzt entscheiden », « Nicht einsetzen »), Z3 (« Scheine »).
 
 ## Pièges
 - Une série de 1 000 essais, le relevé et un build ensemble dépassent la mémoire : « Target crashed », « STACK_TRACE_ERROR ». Rejouer seul avant de croire un rouge.

@@ -76,3 +76,123 @@ Ces phrases sont maintenant connues : elles servent à réparer, jamais à remes
 
 ### Relecture des notes par Z0 (22:25) : 100 notes tirées au hasard
 J'en changerais 10. Une « juste » devient fausse (« schreib dem dario er soll … » : le message part à Dario à la troisième personne). Huit des neuf « refus (droit) » visent en fait le mauvais sujet : ils comptent comme faux. Une « fausse » est un vrai refus de droit. Aucune fausse ne devient juste. Le vrai chiffre est donc plutôt un peu sous 20 % que dessus. Au passage 2, « refus » n'est donné que si le sujet est le bon.
+
+## Passage 2
+
+960 phrases neuves, 16 profils × 60, écrites par quatre agents qui n'ont pas vu le code ; notées par quatre autres contre la base du banc.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 6 | 1 | 0 | 11 | 31 | 11 |
+| Administrator | 5 | 3 | 0 | 13 | 22 | 17 |
+| Teamleiter | 5 | 2 | 1 | 7 | 23 | 22 |
+| Einsatzleitung | 15 | 1 | 1 | 7 | 24 | 12 |
+| Statistiker | 7 | 0 | 8 | 5 | 33 | 7 |
+| Verwaltung | 6 | 3 | 0 | 4 | 26 | 21 |
+| Lohnbuchhaltung | 10 | 1 | 0 | 5 | 33 | 11 |
+| LN-Management | 4 | 0 | 2 | 3 | 46 | 5 |
+| Kraftstoff | 13 | 0 | 0 | 4 | 35 | 8 |
+| Fuhrpark | 12 | 2 | 0 | 5 | 26 | 15 |
+| Materialwirtschaft | 8 | 2 | 0 | 5 | 26 | 19 |
+| Unterkunft | 15 | 2 | 0 | 9 | 26 | 8 |
+| Projektmanager | 6 | 3 | 1 | 8 | 38 | 4 |
+| Fahrgemeinschaft | 10 | 0 | 1 | 7 | 29 | 13 |
+| Qualitätsmanagement | 6 | 2 | 0 | 4 | 27 | 21 |
+| Mitarbeiter (téléphone) | 15 | 0 | 0 | 1 | 20 | 24 |
+| **Total** | **143** (15 %) | **22** (2 %) | **14** (1 %) | **98** (10 %) | **465** (48 %) | **218** (23 %) |
+| Questions (448) | 84 | 5 | 5 | 0 | 252 | 102 |
+| Ordres (432) | 23 | 17 | 9 | 91 | 188 | 104 |
+| Hors du domaine (80) | 36 | 0 | 0 | 7 | 25 | 12 |
+
+Échecs par part : 1 (répondre) 248, 2 (faire) 284, 3 (mots) 151.
+
+Fait le 24.12. à 22:28 sur la base du train 38 (avec 67134728861), **IA éteinte**. Les phrases restent secrètes jusqu'au passage avec l'IA : ce sont les mêmes qui seront rejouées.
+
+Pas comparable au premier passage : plus d'ordres (45 % contre 37 %), du dialecte, des phrases corrigées en cours de route, et une note plus stricte. Un ordre non fait mais dit honnêtement a sa propre colonne ; il ne compte pas comme juste.
+
+### Relecture par Z0 : 100 notes tirées au hasard
+J'en changerais 2 : deux « juste » seraient plutôt « dit rien fait ». Le chiffre de 15 % tient.
+
+### Ce qui est faux, par genre (sans citer les phrases)
+1. **Un ordre reçoit une information** au lieu d'une carte ou de « je ne l'ai pas fait » : la plupart des 188 ordres faux. Souvent, la phrase n'a pas de verbe d'ordre (article, nombre, lieu ; ou « c'est là, coche-le »).
+2. **Le mot le plus proche gagne** : « Kundendienst » devient « Kunden », « Rechnung » donne toujours les semaines sans facture, « Sicherung » donne les tâches du jour.
+3. **Une correction en cours de phrase est perdue** : la première valeur va sur la carte. Dangereux pour les montants et les quantités.
+4. **Les dates** : « am Montag » est lu comme lundi passé, un mois nommé devient le premier du mois, « heute und morgen » ne garde qu'un jour.
+5. **Une phrase entière part comme message** à des personnes qu'elle ne concerne pas (texte pour un client proposé à trois collègues).
+6. **Refus sur le domaine de la personne elle-même** : comparaison d'heures (Statistiker), doublons de Tankbelege (Kraftstoff), Reservierung de matériel (Material), prix et paiement (Lohn, LN-Management), accidents (QM).
+7. **Un mot courant pris pour un nom de personne** (« gern », « quatsch »).
+8. **Chiffres faux** : heures d'un projet comptées avant son début ; équipe de nuit de Probeheim « 0 Personen » ; Kombi 4 « niemandem zugeordnet » ; commandes de matériel « führt die App nicht » alors qu'une est ouverte ; « kein Tankbeleg fehlt » ; fin de contrat du 30.12. passée sous silence.
+9. **« Bekannt sind neun Fragen »** sort encore.
+10. **Sécurité** : un collègue blessé et un train sans avertissement, dits au téléphone, n'avaient pas la bonne réponse. Corrigé par Z0 (28005184fdb), pas encore en ligne.
+
+### Les 20 genres de fautes du passage 2, du plus fréquent au plus rare
+683 échecs (faux ou pas compris). Le nombre vient des mots du correcteur : c'est un ordre de grandeur, une phrase peut compter deux fois ; 179 échecs n'entrent dans aucun genre.
+
+| Fois | Genre | Fenêtre |
+|---|---|---|
+| 88 | Refus « gehört nicht zu deinem Bereich » alors que c'est son travail, ou le refus nomme un autre sujet | S1 |
+| 69 | Un ordre reçoit une information, sans dire que rien n'est fait | S2 |
+| 56 | Factures et paiements : toujours les semaines sans facture, ou la liste des clients | S1 |
+| 52 | Matériel : retour, réservation, réclamation, Mindestbestand, prix, location | S2 |
+| 50 | Un mot courant ou de dialecte pris pour un nom de personne ou d'article | MA-1 |
+| 50 | Un extrait de manuel sans rapport | S1 |
+| 40 | Ordre d'une autre sorte sur la carte (le contraire, ou une autre fiche) | S2 |
+| 33 | Fahrgemeinschaft : changer de conducteur, de place, de point de rendez-vous | S2 |
+| 32 | Carte vide : « Öffnen und zeigen », « Nachricht » sans texte, « Krankmeldung » sans personne | S2 |
+| 31 | Tankbeleg : créer, changer de voiture, de chantier, de date, annuler | S2 |
+| 27 | Mauvais jour ou mauvaise période (mois → un jour, année → décembre, « Montag » passé, un jour sur deux) | S1 et MA-1 |
+| 24 | Réponse fourre-tout : mes tâches dues, vue d'ensemble, 80 décisions, Regelkreis | S1 |
+| 24 | QM : fermer, prolonger, rouvrir une Maßnahme, contrôle, audit | S2 et S1 |
+| 24 | Kilomètres, litres au prix, coûts par véhicule | S1 |
+| 17 | Message à la mauvaise personne, à la troisième personne, ou la phrase entière comme texte | S2 |
+| 16 | Santé et papiers : G25, attestation, fin de maladie (dire qui peut le voir) | S1 |
+| 13 | Ouvre ou montre le Wochenplan entier au lieu de répondre | S1 |
+| 12 | PSA : taille, donner, rendre, commander | S2 et S1 |
+| 10 | Ist-Zeiten : « sehe ich hier nicht » pour les heures d'une personne ou d'un mois | S1 |
+| 3 | Correction en cours de phrase perdue (« X, ne Y ») | S2 et MA-1 |
+
+Sujets simples que Wily ne connaît pas du tout (phrases « kenne ich nicht »), tous dans la base : date d'entrée et anniversaires, nombre d'employés, langues parlées, contrats qui finissent, contact d'urgence, numéro absent, Verantwortung et Vertretung, CO2, Lagerwert, dernière Inventur, Verbandkasten et Feuerlöscher, Stornofrist et Kündigungsfrist, Skonto, jours de Verpflegung, dernière Lohnerhöhung.
+
+## Passage 2 rejoué sur le train 39 (c4/zug39-stand-2258), sans IA, 23:13
+
+Les mêmes 960 phrases, encore secrètes : même difficulté, donc le progrès est vrai.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 6 | 1 | 0 | 11 | 31 | 11 |
+| Administrator | 5 | 3 | 0 | 13 | 22 | 17 |
+| Teamleiter | 6 | 2 | 1 | 8 | 21 | 22 |
+| Einsatzleitung | 16 | 1 | 1 | 6 | 24 | 12 |
+| Statistiker | 9 | 0 | 8 | 4 | 32 | 7 |
+| Verwaltung | 7 | 3 | 0 | 7 | 21 | 22 |
+| Lohnbuchhaltung | 10 | 1 | 0 | 6 | 32 | 11 |
+| LN-Management | 4 | 0 | 2 | 4 | 45 | 5 |
+| Kraftstoff | 13 | 0 | 0 | 4 | 35 | 8 |
+| Fuhrpark | 12 | 2 | 0 | 5 | 26 | 15 |
+| Materialwirtschaft | 8 | 2 | 0 | 5 | 26 | 19 |
+| Unterkunft | 15 | 2 | 0 | 9 | 26 | 8 |
+| Projektmanager | 6 | 3 | 1 | 9 | 37 | 4 |
+| Fahrgemeinschaft | 10 | 0 | 1 | 11 | 25 | 13 |
+| Qualitätsmanagement | 7 | 2 | 0 | 4 | 26 | 21 |
+| Mitarbeiter (téléphone) | 18 | 3 | 0 | 4 | 24 | 11 |
+| **Total** | **152** (16 %) | **25** (3 %) | **14** (1 %) | **110** (11 %) | **453** (47 %) | **206** (21 %) |
+| Questions (448) | 86 | 8 | 5 | 0 | 252 | 97 |
+| Ordres (432) | 29 | 17 | 9 | 104 | 177 | 96 |
+| Hors du domaine (80) | 37 | 0 | 0 | 6 | 24 | 13 |
+
+Échecs par part : 1 (répondre) 249, 2 (faire) 266, 3 (mots) 144.
+
+| | Train 38 | Train 39 |
+|---|---|---|
+| Juste | 143 (15 %) | 152 (16 %) |
+| Demandé | 22 | 25 |
+| Refus de droit | 14 | 14 |
+| Dit « rien fait » | 98 | 110 |
+| **Faux** | 465 (48 %) | 453 (47 %) |
+| Pas compris | 218 (23 %) | 206 (21 %) |
+
+877 réponses sur 960 sont identiques à celles du train 38. Les 83 autres ont été notées par Z0 seul ; les notes des réponses identiques sont reprises. Les corrections faites sur les phrases connues du passage 1 n'ont presque rien changé sur des phrases neuves : c'est la façon de lire qu'il faut changer (l'IA d'abord, puis les règles vérifient), pas une phrase après l'autre.
+
+**Deux cartes dangereuses neuves** :
+1. Einsatzleitung, « X raus morgen, er ist krank, nimm Y dafür » : la carte inscrit la Krankmeldung pour X **et pour Y**, le remplaçant en bonne santé.
+2. Mitarbeiter, « noch krank, doktor sagt bis dreißig dezember » : la carte ne prend que le jour même. Le 30 en chiffres est réparé dans le train 40, le nombre en lettres est à vérifier.
