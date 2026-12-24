@@ -5,14 +5,14 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : la situation en une phrase et une ligne par cause (INFO-STANDARD), chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zahlenVon } from "../../zwillingNeu/kern/bestand.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { auftragFuer } from "../profil/auftrag.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
-import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js";
+import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import "../lage-neu.css";
 
@@ -62,7 +62,9 @@ function Dringend({ g, erste, oeffnen, jetzt }) {
 
 // une chose que ce profil ne peut pas ouvrir ailleurs : la liste dit « Zur Lage » ; ici on y est déjà, le bouton ouvre le dossier
 const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur Lage" ? { ...x, geste: "Ansehen" } : x);
-const inDerLage = (l) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map(hierGeste)])) });
+/** Ce que Josan sait faire de cette chose : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
+const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Josan: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
+const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
 /** Une chose en une ligne : toute la ligne est le bouton. */
 function Reihe({ e, oeffnen }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
@@ -150,14 +152,17 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, offen = false }) {
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
-  const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
+  const zuJosan = useRef(onAssistent), mitA = !!onAssistent; useEffect(() => { zuJosan.current = onAssistent; });
+  // la porte est appelée au toucher, jamais pendant le dessin : la coque en refait une à chaque rendu, la liste ne se refait pas pour elle
+  // eslint-disable-next-line react-hooks/refs
+  const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste, mitA ? () => zuJosan.current() : null) : null), [liste, mitA]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
-  const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = !l || l.bestand === undefined ? (da ? zahlenVon(l, (e) => tonVon(e) === "rot") : { offen: 0, rot: 0 }) : l.bestand, dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
+  const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = bestandVon(l), dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // les causes, rangées par urgence, et la phrase du jour : calculées seulement quand « Mehr zur Lage » est ouvert
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
-  const stand = nochNicht || (da && !bestand) ? tt("wird gelesen …") : da ? [bestand.offen ? (bestand.faelle ? zeilenFaelle(bestand.offen, bestand.faelle, zeilen ? 0 : dringend) + spaeterFaelle(bestand.spaeter) : `${bestand.offen} ${tt("offen")}`) : null, bestand.weitere ? `${bestand.weitere} ${tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}` : null, zeilen || (dringend && !bestand.faelle ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
+  const stand = standSatz(l, { zeilen });
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },

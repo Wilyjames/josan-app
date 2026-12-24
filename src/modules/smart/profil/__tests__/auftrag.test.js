@@ -1,0 +1,60 @@
+// Z0 · 24.12.2026 — chaque bouton « Josan … » pose une phrase que Josan exécute vraiment, avec le droit de ce profil. Noms inventés.
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+const KARTE = { "josan:zwilling_eins_1223": "an", "josan:auftraege_katalog_1219": "an", "josan:buero_auftraege_1121": "an" };
+vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+schalterLeserSetzen(() => KARTE);
+const { auftragFuer, auftragFuerZeile, JE_REGEL, JE_ZEILE, FRAG } = await import("../auftrag.js");
+const { PROFIL_FICHE } = await import("../fiche.js");
+const { bueroBefehl, abteilungIm } = await import("../../../assistent/handelnBuero.js");
+const { empfaengerBefehl } = await import("../../../assistent/handelnEmpfaenger.js");
+const { auftragAusSatz } = await import("../../../../lib/assistent/auftragAusSatz.js");
+const { STUFE } = await import("../../../../lib/assistent/auftraege.js");
+beforeEach(() => schalterLeserSetzen(() => KARTE));
+
+const JETZT = new Date("2026-12-24T08:00:00Z"), PROFILE = Object.keys(PROFIL_FICHE).filter((p) => p !== "mitarbeiter");
+const MA = [{ id: "m1", name: "Max Muster" }];
+const WELT = { wissen: { r_verwaltung: { dokumentTypen: [{ id: "t1", name: "Personalausweis" }] } }, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [{ tag: "KW52", monday: "2026-12-21", blocks: [{ titles: ["", "", "", "Hanau", "", "", ""], days: Array(7).fill({}), pers: [] }] }] } };
+const tueren = { gehZu: () => {}, sende: () => {}, empfaengerFuer: () => "ma:m1" };
+/** Le chemin de l'assistant : le geste du bureau, sinon l'ordre aux personnes. */
+const lies = (satz, drole) => {
+  const kontext = { drole, person: { name: "Eva Probe" } };
+  return bueroBefehl(satz, { welt: WELT, kontext, jetzt: JETZT }) || empfaengerBefehl(auftragAusSatz(satz, { erkannt: false, tueren, woerter: { personen: MA.map((m) => m.name), baustellen: ["Hanau"] }, jetzt: JETZT.toISOString(), zusatz: ["buero"] }), satz, { welt: WELT, jetzt: JETZT });
+};
+const tut = (satz, drole, ort) => {
+  const b = lies(satz, drole); expect(b, ort).toBeTruthy(); expect(b.auftrag, ort).toBeTruthy();
+  if (b.buero) { expect(b.buero.fremd, `${ort} : pas le droit`).toBe(false); expect(b.buero.unklar, ort).toBeNull(); return; }
+  if (b.gruppe) { expect(b.gruppe.text || b.gruppe.art !== "personen", `${ort} : sans texte`).toBeTruthy(); return; }
+  expect(b.titel, `${ort} : seulement un écran`).toBe("Im Plan vorbereiten"); expect(b.auftrag.stufe).toBe(STUFE.ZEIGEN);
+};
+const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", wo: "Hanau", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-A 12", ...mehr });
+
+describe("les phrases", () => {
+  it("chaque règle, chaque profil qui voit le bouton : Josan comprend, et le droit est là", () => {
+    let n = 0;
+    for (const p of PROFILE) for (const regel of Object.keys(JE_REGEL)) for (const e of [sache(regel), sache(regel, { person: null, anzahl: 3 }), sache(regel, { person: null, wo: null, tag: null, dokument: null })]) {
+      const a = auftragFuer(p, e, { jetzt: JETZT }); if (!a) continue; n += 1; tut(a.satz, p, `${p} ${regel} « ${a.satz} »`);
+    }
+    expect(n).toBeGreaterThan(80);
+  });
+  it("les lignes de « Dein Tag » aussi", () => {
+    const mit = {};
+    for (const p of PROFILE) for (const z of [...PROFIL_FICHE[p].morgen, ...PROFIL_FICHE[p].abend]) { const a = auftragFuerZeile(p, { ...z, art: "offen" }, { jetzt: JETZT }); if (a) { tut(a.satz, p, `${p} ${z.id} « ${a.satz} »`); (mit[p] ||= new Set()).add(z.id); } }
+    if (process.env.ZEIGEN) console.log(Object.fromEntries(PROFILE.map((p) => [p, [...(mit[p] || [])].join(" ")])));
+    for (const id of Object.keys(JE_ZEILE)) expect(PROFILE.some((p) => mit[p] && mit[p].has(id)), id).toBe(true);
+  });
+  it("la chose d'un autre métier : la question part à lui, sans nom de document", () => {
+    for (const [p, wort] of Object.entries(FRAG)) expect(abteilungIm(wort), wort).toBe(p);
+    const a = auftragFuer("chefin", sache("dokument_auffaelligkeit", { meins: false }), { jetzt: JETZT });
+    expect(a.wort).toBe("Nachfragen"); expect(a.satz).not.toContain("Personalausweis"); tut(a.satz, "chefin", a.satz);
+    expect(auftragFuer("chefin", sache("dokument_auffaelligkeit", { meins: true }), { jetzt: JETZT })).toBeNull();
+  });
+});
+describe("les silences", () => {
+  it("sans droit, passé, ou Mitarbeiter : pas de bouton", () => {
+    expect(auftragFuer("fuhrpark", sache("ln_fehlt"), { jetzt: JETZT })).toBeNull();
+    expect(auftragFuer("mitarbeiter", sache("ln_fehlt"), { jetzt: JETZT })).toBeNull();
+    expect(auftragFuer("einsatzleiter", sache("ausfall", { tag: "2026-12-20" }), { jetzt: JETZT })).toBeNull();
+    expect(auftragFuerZeile("einsatzleiter", { id: "posten", art: "gut" })).toBeNull();
+  });
+});

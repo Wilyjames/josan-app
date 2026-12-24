@@ -5,6 +5,7 @@
 //
 //  Trois parties, chacune avec son état « nicht gemessen » :
 //   ① le matin du poste (`morgenLage`), lecture par lecture ;
+//     clé josan:zwilling_eins_1223 (Z0, 24.12) : la liste commune à sa place (HeuteListe.jsx), avec les gestes de Josan ;
 //   ② le soir (`abendBericht`) : fait aujourd'hui, reste ouvert, attend demain ;
 //   ③ les ordres permanents : ce qui est dû (« Jetzt vorbereiten » pose la
 //     phrase dans la conversation, où l'ordre attend son oui), la liste
@@ -18,7 +19,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import DauerKonto from "./DauerKonto.jsx"; import { dauerKontoAn } from "../handelnKonto.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import DauerKonto from "./DauerKonto.jsx"; import HeuteListe from "./HeuteListe.jsx"; import { lageNeuAn } from "../../smart/lageListe.js"; import { dauerKontoAn } from "../handelnKonto.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));
@@ -38,7 +39,7 @@ function Rhythmus({ r }) {
  * @param {Function} p.onNeu       ({ satz, rhythmus }) => refus | null
  * @param {Function} p.onStand     (id, stand) => void
  */
-export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false, person = null, onKonto = null }) {
+export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false, person = null, onKonto = null, liste = null }) {
   const [satz, setSatz] = useState("");
   const [tag, setTag] = useState("4");
   const [uhrzeit, setUhrzeit] = useState("15:00");
@@ -62,7 +63,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
     <div className="jah" data-anker="assistent.heute">
       <section className="jah-teil" data-anker="assistent.heute.morgen">
         <h4 className="jah-h">{tt("Das Wichtigste für heute")}</h4>
-        {!morgen
+        {liste && lageNeuAn() ? <HeuteListe {...liste} /> : !morgen
           ? <p className="ja-stumm">{tt("nicht gemessen")}</p>
           : <ul className="jah-liste">
             {morgen.lesungen.map((x) => (
