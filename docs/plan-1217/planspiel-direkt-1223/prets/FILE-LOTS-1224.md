@@ -36,6 +36,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - bd00539945061e634d2b8f4ab764043531106d1c | c4/akte-verbunden-offen-1224 | Akte d'une Baustelle : ce qui y est relié (Schichten, LN, Aufgaben, Fahrten, Marge) se lit de nouveau sans clic, comme avant le 23.12. | — | —
 - d67aba7cb778019e2a408364af96bc4bcdfdefda | c4/lot-verlauf-sparsam-1224 (sur 5377c162bdf) | Verlauf : ouvert, il demande toutes les 30 s seulement les nouvelles lignes ; après une panne il redemande à 30, 60 puis 120 s, et tout de suite au toucher ; un Verlauf de plus de 5000 lignes n'est plus relu en entier | — | —
 - 08acdc77901c048095039ccd1890d1c43f7f06b5 | c4/lot-buero-leer-1224 (contient d67aba7cb77, donc après lui ou à sa place) | Bureau : quand le serveur refuse une lecture, Fuhrpark, Unterkunft, Projekte, Finanzen, Lohn, QM, Anträge, Kraftstoff, Material et Bestätigungen disent « nicht gelesen » avec « Erneut laden », au lieu de « 0 » ou « alles in Ordnung » | — | —
+- 168c4e86904076ac9a0714c80b56ac17f3c2f64e | c4/josan-band-zurueck-1224 | « Josan denkt mit … Lage öffnen » est de nouveau visible au bas de chaque page (il avait disparu avec le bloc unique, et son bouton était caché derrière un clic) | — | aucune clé neuve ; `seite:ein_block_1224` allumée ou éteinte, la bande est là
+- 0f450ec64e5c69f508a1ecd21b8437f5a835ad16 | c4/josan-kannst-du-1224 | Josan : « Kannst du (Person) morgen einplanen? », « Könntest du … », « Bitte … » préparent de nouveau l'ordre au lieu de répondre « nicht sicher verstanden » | — | aucune clé neuve (`josan:zwilling_eins_1223`, déjà allumée)
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
