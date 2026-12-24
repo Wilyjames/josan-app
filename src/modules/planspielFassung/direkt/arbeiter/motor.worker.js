@@ -13,7 +13,9 @@ const los = async (d) => {
   if (d.huelle) self.Capacitor = { isNativePlatform: () => true, getPlatform: () => d.huelle }
   sitzungSetzen(d.sitzung); fragenSetzen(() => fragen('sitzung'))
   // `nur: 'liste'` : seulement « Was jetzt bei dir liegt » (zwillingNeu) ; le même Worker, le même client en lecture seule
-  const { motorStarten } = await (d.nur === 'liste' ? import('../../../zwillingNeu/kern/rechner.js') : import('./motor.js')); return motorStarten({ profil: d.profil, karte: d.karte, akteur: d.akteur, geliehen: d.geliehen, rechte: d.rechte, vorrat: d.vorrat || null, fragen, senden: (x) => self.postMessage(x) })
+  // vorab.js : les lectures partent pendant que le code du moteur arrive ; lui demande s'il les trouve en route
+  const vorab = d.nur === 'liste' ? null : import('./vorab.js').then((m) => m.vorabStarten(d)).catch((e) => { console.warn('[planspiel-fassung] Worker: Vorab-Lesen', e); return false })
+  const { motorStarten } = await (d.nur === 'liste' ? import('../../../zwillingNeu/kern/rechner.js') : import('./motor.js')); return motorStarten({ profil: d.profil, karte: d.karte, akteur: d.akteur, geliehen: d.geliehen, rechte: d.rechte, vorrat: d.vorrat || null, vorabDa: vorab ? await vorab : false, fragen, senden: (x) => self.postMessage(x) })
 }
 self.onmessage = (e) => {
   const d = e.data || {}

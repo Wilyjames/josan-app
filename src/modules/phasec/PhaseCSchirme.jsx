@@ -997,7 +997,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const kontrollUnterschrift = unterschriftFuer(kontrollDokument);
     inhalt = (
       <KontrolleVorbereiten
-        week={week} bi={kasten.bi} startTag={ziel.tag}
+        week={week} bi={kasten.bi} startTag={ziel.tag} gleichApp={ziel.jetzt === true}
         sd={(data && data.stammdaten) || null}
         /* Le numéro d'AKTE, quand le registre en connaît un — et `null`
            quand il n'en connaît pas. Jamais un numéro fabriqué : le

@@ -19,13 +19,14 @@ const fabrik = () => new Worker(new URL('../direkt/arbeiter/motor.worker.js', im
  * @param w.profil     le profil connecté
  * @param w.sitzung    () => Promise<session | null>, par le client de l'app (qui la renouvelle au besoin)
  * @param w.leihe      () => ce que le moteur reprend de l'app sans le relire, ou null si rien n'a changé (host/leihe.js)
+ * @param w.netz       () => { url, key } du client de l'app : les lectures d'avance partent sans attendre le code du moteur (direkt/arbeiter/vorab.js)
  * @param w.rechte     () => les droits des profils déjà lus par l'app, ou null (host/leihe.js)
  * @param w.aufSitzung (f) => arrêt : f(session) à chaque changement
  * @param w.karte      () => la carte des clés
  * @param w.akteur     () => la personne de la session, comme l'app la pose (lib/verlauf.js) : les droits de lecture en dépendent
  * @param w.hier       () => antriebNeu(…) : le repli, sur le fil de l'écran
  */
-export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, rechte = () => null, huelle = null, hier, neu = fabrik, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, rechte = () => null, netz = () => null, huelle = null, hier, neu = fabrik, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   let lebt = true, W = null, E = null, frist = null, bereit = false, ab = null, karteText = '', stand = null, tab = null
   const werte = new Werte(), wach = []   // wach : les réveils d'avant « bereit », rejoués si le moteur doit tourner ici
   const schick = (x) => { if (W) W.postMessage(x) }, karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k }
@@ -55,7 +56,7 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
     frist = planen(() => zurueck('keine Antwort'), ANLAUF_MS)
     let s = null; try { s = await sitzung() } catch { /* er fragt selbst noch einmal */ }
     if (!lebt || !W) return
-    schick({ art: 'start', profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: geliehen(), rechte: rechte(), huelle })
+    schick({ art: 'start', profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: geliehen(), rechte: rechte(), netz: netz(), huelle })
     ab = aufSitzung((n) => schick({ art: 'sitzung', sitzung: ohneErneuern(n) }))
   }
   // le Worker (plusieurs Mo de code) ne part qu'au premier réveil : la ville gardée passe devant, seule
