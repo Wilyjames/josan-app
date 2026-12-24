@@ -1,0 +1,42 @@
+/* « FRAG WILY » · IL ÉCOUTE — la bande de JosanHoert devient l'écran du chat : la nuit, la sphère, ses mots en grand, l'onde d'or, « Fertig ».
+   Le mot du haut est celui du composant (« Ich höre zu … » seulement quand le micro écoute vraiment, « Einen Moment … » avant) : rien n'est affirmé ici. */
+#wily-faden .ja-eingabe:has(>.ja-hoert),#wily-faden[data-wtm="start"]>.ja:has(.ja-hoert){position:static}
+#wily-faden .ja-eingabe>.ja-hoert{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;max-height:none;margin:0;padding:5.5rem 1.75rem 6rem;border:0;border-radius:0;background:linear-gradient(180deg,#071120eb 0%,#07112094 18%,#0711207a 46%,#071120c7 74%,#071120f5 100%),var(--wtm-stadt) 50% 30%/cover no-repeat var(--wtm-nacht);text-align:center;color:var(--wtm-nacht-text)}
+#wily-faden .ja-hoert>i{position:relative;order:0;flex:none;width:9.375rem;height:9.375rem;margin:0 0 3.25rem;border-radius:50%;outline:1px solid #ecd3911c;outline-offset:4.375rem;background:url("../../wilyPlattform1224/bilder/kugel.webp") center/contain no-repeat;animation:none}
+#wily-faden .ja-hoert>i::before,#wily-faden .ja-hoert>i::after{content:"";position:absolute;inset:-1.125rem;border:1px solid #ecd391;border-radius:50%;opacity:.42}
+#wily-faden .ja-hoert>i::after{inset:-2.625rem;opacity:.22}
+#wily-faden .ja-hoert>b{order:1;font-size:var(--wtm-14);font-weight:600;line-height:1.4;color:var(--wtm-nacht-gold)}
+#wily-faden .ja-hoert>span{order:2;display:flex;flex-direction:column-reverse;max-width:min(20rem,100%);max-height:10rem;margin:.75rem 0 0;overflow:hidden;font-size:var(--wtm-25);font-weight:600;line-height:1.28;letter-spacing:-.036em;color:#fbf8ef;overflow-wrap:break-word;text-wrap:balance}
+#wily-faden .ja-hoert>span[data-weit]{font-size:var(--wtm-20)}
+#wily-faden .ja-hoert>span[data-weit="2"]{font-size:var(--wtm-18)}
+#wily-faden .ja-hoert>span>em{flex:none;font:inherit;color:inherit}   /* une longue dictée : ses derniers mots restent en vue, le début passe au-dessus */
+#wily-faden .ja-hoert>span>em::after{content:"";display:inline-block;width:.125rem;height:.86em;margin-left:.3125rem;border-radius:.125rem;background:#f0d78f;vertical-align:-.08em}
+#wily-faden .ja-hoert::after{content:"";order:3;flex:none;width:12.5rem;height:3.375rem;margin-top:1.6rem;background:url("../bilder/welle.svg") center/contain no-repeat}
+/* le premier appui : la reconnaissance arrive sur l'appareil ; pas d'onde, rien n'écoute encore */
+#wily-faden .ja-hoert[data-laedt]::after{content:none}
+#wily-faden .ja-hoert[data-laedt]>span{font-size:var(--wtm-14);font-weight:400;line-height:1.5;letter-spacing:0;color:var(--wtm-nacht-leise)}
+#wily-faden .ja-hoert[data-laedt]>:is(small,progress){order:1;margin-top:.5rem;color:var(--wtm-nacht-leise)}
+#wily-faden .ja-hoert[data-laedt]>progress{width:min(100%,15rem);accent-color:#d9b867}
+
+/* le même bouton que le micro : il devient « Fertig », en bas à droite */
+#wily-faden .ja-hoert~.ja-ic-gross.ja-ic-gross{position:absolute;z-index:6;left:calc(var(--wtm-luft) + (100% - 2*var(--wtm-luft) - .625rem)*.3846 + .625rem);right:var(--wtm-luft);bottom:.875rem;width:auto;height:3.25rem;border-radius:1rem;animation:none}
+#wily-faden .ja-hoert[data-laedt]~.ja-ic-gross.ja-ic-gross{display:none}
+#wily-faden .ja-hoert~.ja-ic-gross.ja-ic-gross>span{display:none}
+#wily-faden .ja-hoert~.ja-ic-gross.ja-ic-gross::before{content:"Fertig";font-size:var(--wtm-16);font-weight:650;letter-spacing:-.012em}
+#wily-faden .ja-hoert~.ja-btn-stark{display:none}
+/* « Abbrechen » : ce qui est entendu est jeté, rien ne part */
+#wily-faden>.wtm-abbruch{display:none}
+#wily-faden:has(.ja-hoert)>.wtm-abbruch{position:absolute;z-index:7;left:var(--wtm-luft);bottom:.875rem;display:flex;align-items:center;justify-content:center;width:calc((100% - 2*var(--wtm-luft) - .625rem)*.3846);height:3.25rem;margin:0;padding:0 .5rem;border:1px solid #ffffff2b;border-radius:1rem;background:#ffffff14;font:inherit;font-size:var(--wtm-16);font-weight:600;letter-spacing:-.012em;text-align:center;color:#f4f1e8;cursor:pointer}
+#wily-faden:has(.ja-hoert[data-laedt])>.wtm-abbruch{width:calc(100% - 2*var(--wtm-luft))}
+/* l'en-tête se tait : le nom au milieu, la sphère est déjà au centre de l'écran */
+#wily-faden:has(.ja-hoert) .wtm-kopf{background:none}
+#wily-faden:has(.ja-hoert) .wtm-kopf::after{content:none}
+#wily-faden:has(.ja-hoert) .wtm-kopf-kugel{display:none}
+#wily-faden:has(.ja-hoert) .wtm-kopf-t{align-items:center;text-align:center}
+#wily-faden:has(.ja-hoert) .wtm-kopf-t small{justify-content:center}
+@media (max-height:46rem){#wily-faden .ja-hoert>i{width:7rem;height:7rem;margin-bottom:2.75rem;outline:0}}
+@media (prefers-reduced-motion:no-preference){
+#wily-faden .ja-hoert>i::before{animation:wtm-ringe 3.4s ease-out infinite}
+#wily-faden .ja-hoert>i::after{animation:wtm-ringe 3.4s ease-out .35s infinite}
+}
+@keyframes wtm-ringe{50%{transform:scale(1.07)}}
