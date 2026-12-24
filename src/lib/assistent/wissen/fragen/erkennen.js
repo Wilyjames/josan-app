@@ -140,7 +140,7 @@ const FEST = [
 const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
 const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
-const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt)\b/;
+export const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */

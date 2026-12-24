@@ -4,6 +4,7 @@
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
+const TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
@@ -81,9 +82,22 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B(`(?:was|wie viel) (?:zahlen wir|kostet(?: uns)?(?: das| die| ein)?|kosten)(?: bett| unterkunft| ${HAUS})? (?:pro|je|die|eine) nacht(?: in der unterkunft| im schnitt)?${ZEIT}`, Z("unt-f17", "$1")),
   B(`welche[srn]? (?:${HAUS}|unterkünfte|wohnungen|häuser) (?:steht|stehen|ist|sind)${ZEIT}(?: gerade)? (?:leer|unbewohnt|ungenutzt)`, "Welches Haus steht leer$1"),
   B("(?:wann|bis wann) (?:muss|müssen|soll) (?:ich|wir)(?: die)?(?: nächste)? miete(?: spätestens)? (?:zahlen|bezahlen|überweisen)", Z("unt-f9", "nächste")),
+  // Kraftstoff
+  B(`(?:was|wie viel) (?:hat|haben wir|geben wir|zahlen wir)${ZEIT}(?: für)?(?: das| der| den)? ?(?:tanken|sprit|diesel|benzin|kraftstoff)${ZEIT}(?: insgesamt)? ?(?:gekostet|bezahlt|ausgegeben|gezahlt)?`, "Wie viel hat der Kraftstoff$1$2 gekostet"),
+  B("(?:welche|was für) (?:tank)?anfragen? (?:muss|soll|kann) ich(?: noch| heute)* (?:entscheiden|prüfen|freigeben|bearbeiten)|welche (?:tank)?anfrage ist (?:die|am) (?:älteste|ältesten|längsten offen)|(?:wer|welche anfrage) wartet am längsten", Z("fuel-f1"), TANK),
+  B(`(?:wie viele?|was) (?:liter|l)(?: (?:sprit|diesel|benzin|kraftstoff))? (?:haben wir|haben die leute|wurden|sind)${ZEIT}(?: insgesamt)? (?:getankt|verbraucht|verfahren)(?: worden)?`, Z("fuel-f8", "$1")),
+  B(`(?:wie viele?) liter (?:hat|tankt) (.+?)${ZEIT}(?: getankt| verbraucht)?`, Z("fuel-f8", "〔$1〕$2")),
+  B(`(?:wie (?:teuer|hoch) (?:war|ist)|was (?:kostet|kostete)|wie viel (?:kostet|kostete))(?: der| ein| der preis je| der preis pro)? ?(?:liter|literpreis)(?: (?:diesel|sprit|benzin))?${ZEIT}`, Z("fuel-f8", "preis$1")),
+  B(`(?:wer|hat jemand|wer von den leuten)(?: hat)?${ZEIT} ohne (?:anfrage|genehmigung|antrag|erlaubnis|freigabe) getankt${ZEIT}`, Z("koo-f7", "ohneanfrage")),
+  B("(?=.*(?:tankkarte|tankkarten)).+", Z("koo-f7", "tankkarte")),
+  B("welche (?:tank)?belege? (?:ist|sind|waren|kann man|konnte man)(?: nicht| schlecht| schwer| kaum)+ (?:lesbar|zu lesen|lesen|gelesen)", Z("fuel-f10", "lesbar"), TANK),
+  B(`(?:wie viele|welche) (?:tank)?belege? (?:kamen|sind|kommen|haben wir|wurden)${ZEIT}(?: rein| gekommen| eingegangen| bekommen| eingereicht| abgegeben)*${ZEIT}`, Z("fuel-f10", "$1$2"), TANK),
+  B(`(?:ist|sind|wurde|wurden|welche|gibt es)(?: eine| meine| welche| die)? (?:tank)?anfragen?${ZEIT} (?:wurde |wurden |ist |sind )?abgelehnt(?: worden)?`, Z("fuel-f9", "$1"), TANK),
+  B(`(?:wie viel|was|wie oft) hat (.+?)${ZEIT} (?:vertankt|getankt|verfahren)`, Z("fuel-f6", "〔$1〕$2")),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
   B("combien d['’ ]?heures(?: avons-nous| au total)?(.*)", Z("plan-f11", "$1 stunden")),
+  B("qui a fait le plein (?:hier)", Z("fuel-f6", "gestern")), B("qui a fait le plein(?: aujourd['’]hui)?", Z("fuel-f6", "heute")),
   B("co (?:trzeba|mam|musimy) (?:przygotować|spakować|wydać)(?: na)?(.*)", Z("mat-f1", "$1"), LAGER),
 ];
