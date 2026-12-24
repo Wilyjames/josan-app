@@ -27364,7 +27364,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2622"
+      "clefQuelle": "src/modules/material/repository.js:2621"
      },
      {
       "was": "état final",
@@ -27401,7 +27401,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2622"
+      "clefQuelle": "src/modules/material/repository.js:2621"
      },
      "endzustand": "le Verlust et le Schaden sont tous deux au registre ; la seconde écriture, rejouée sur l'état frais, relit l'inventaire et les mouvements du premier appel et y ajoute le sien"
     }
@@ -58124,7 +58124,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2277"
+      "clefQuelle": "src/modules/material/repository.js:2276"
      },
      {
       "was": "état final",
@@ -58161,7 +58161,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2277"
+      "clefQuelle": "src/modules/material/repository.js:2276"
      },
      "endzustand": "la Menge finale est 5, mengeVorher garde la première valeur (3), deux lignes bewegung_menge_korrigiert (3 vers 4, 4 vers 5) ; la seconde écriture, rejouée sur l'état frais, relit la Menge du premier onglet"
     }
@@ -59470,7 +59470,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2723"
+      "clefQuelle": "src/modules/material/repository.js:2722"
      },
      {
       "was": "état final",
@@ -59507,7 +59507,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2723"
+      "clefQuelle": "src/modules/material/repository.js:2722"
      },
      "endzustand": "la perte est stornée une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la marque storniert et la rend sans rien écrire"
     }
