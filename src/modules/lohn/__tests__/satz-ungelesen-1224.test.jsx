@@ -47,6 +47,7 @@ describe("Lohn-Monat", () => {
   const zeige = (s) => { queryClient.setQueryData(LOHN_KONFIG_Q.queryKey, { nurBestaetigt: false }); return mit(h(LohnBereich, { data: { stammdaten: s, weeks: [w] }, ist: {}, conf: {}, drole: "lohn", toast: () => {}, goto: () => {}, onZiel: () => {} })); };
   it("taux lu et absent : « ohne Satz » ; personnel non lu : « nicht gelesen », jamais « ohne Satz »", () => {
     const da = zeige(sd); expect(da).toContain("lm-row"); expect(da).toContain("ohne Satz");
+    const erste = da.slice(da.indexOf("lm-row"), da.indexOf("</tr>", da.indexOf("lm-row"))); expect(erste).toContain("kein Satz"); expect(erste).not.toMatch(/>0,00/);
     faellt("app:stammdaten"); const weg = zeige(sd), zeile = weg.slice(weg.indexOf("lm-row"), weg.indexOf("</table>", weg.indexOf("lm-row")));
     expect(zeile).toContain("nicht gelesen"); expect(zeile).not.toContain("ohne Satz"); expect(zeile).not.toMatch(/>(<b>)?0,00/);
     expect(da).toContain("Kein Stundensatz hinterlegt"); expect(weg).toContain("lohn-pruef-satz-ungelesen"); expect(weg).not.toContain("Kein Stundensatz hinterlegt"); expect(weg).not.toContain("Keine Auffälligkeiten");
