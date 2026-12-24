@@ -1,6 +1,6 @@
 // ============================================================
 //  RÜCKWEG IM TEAM-CHAT (JUMEAU-2, 24.12.2026, COORD : « écris le Rückgängig dans la porte de chaque geste »).
-//  Migration 20261224014900 : `komm_mit_rueckweg` fait le geste par LA fonction de toujours et rend un numéro ; `komm_zurueck` le reprend,
+//  Migration 20261224016100 : `komm_mit_rueckweg` fait le geste par LA fonction de toujours et rend un numéro ; `komm_zurueck` le reprend,
 //  une fois, par la même personne, et seulement si rien n'a bougé entre-temps. Pas de numéro (déjà fait, serveur sans la migration, monde
 //  de démo) : le geste est fait par l'ancienne porte et l'app ne propose pas Rückgängig, plutôt que de le promettre.
 // ============================================================

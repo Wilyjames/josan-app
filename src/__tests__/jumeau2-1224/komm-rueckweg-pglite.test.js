@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
-const N = "20261224014900_komm_rueckweg_1224", CHEF = { sub: "00000000-0000-4000-8000-000022490001", email: "gina.gf@j2.test" };
+const N = "20261224016100_komm_rueckweg_1224", CHEF = { sub: "00000000-0000-4000-8000-000022490001", email: "gina.gf@j2.test" };
 let db; const id = (n) => KONTEN[n].sub;
 const alsX = async (wer, fn) => { if (wer !== "chef") return als(db, wer, fn);
   await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: CHEF.sub, role: "authenticated" })]); await db.exec("set role authenticated");
