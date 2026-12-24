@@ -35,7 +35,7 @@ import { VORSCHAU_SATZ, regimeVorschau, registerFortschritt, vorschauSatz } from
 import VerbundenTiroir from "./VerbundenTiroir.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { activeLocale, tt } from "../../i18n.js";
-import { adminAntwortFehler } from "../../lib/kontenFehler.js";
+import { adminAntwortFehler } from "../../lib/kontenFehler.js"; import { LeseFehlerHinweis } from "../../components/LeseFehler.jsx"; import { UNGELESENE_LISTE } from "../verwaltung/leseFehlerUrteil.js";
 import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand, einladungAnAlteAdresse, kontoDerAdresse, mailAndererTraeger, mailGleich } from "../verwaltung/einladung.js";
 import { akteurPerson, logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean, formatTel, normTel, uid } from "../../lib/format.js";
@@ -1222,9 +1222,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           été lue, puisqu'alors on ne sait pas. Le compteur EST la liste. */}
       {(isAdmin||darfEinladen)&&<div className="wax-bar no-print" style={{marginTop:10}}>
         <button className="btn-dark" disabled={!einladbare.length||!!sammelLauf}
-          title={!einladbare.length?tt("Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):undefined}
+          title={!einladbare.length&&konten===null?(kontenFehler?tt("Konten nicht gelesen"):tt("Wird geladen …")):!einladbare.length?tt("Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):undefined}
           onClick={alleEinladen}>
-          ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
+          ✉ <span>{tt("Alle einladbaren einladen (")}{!einladbare.length&&(konten===null||kontenFehler)?"–":einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
         {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {tt("Konten nicht gelesen")}: {kontenFehler} <button type="button" className="btn-ghost sm" data-testid="stamm-konten-neu" disabled={!!busyK} onClick={async()=>{setBusyK("konten-neu");try{await loadKonten();}finally{setBusyK("");}}}>{tt("Erneut laden")}</button></span>:!einladbare.length&&konten!==null&&
           <span className="fns">{(sd.mitarbeiter||[]).some(m=>einladeStand(m).st==="unbekannt")?tt("Stand der Konten nicht gelesen — bitte die Seite neu laden."):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>["ohne_mail","doppelt"].includes(einladeStand(m).st)).length;return n?`${tt("Niemand einladbar")} · ${n} ${tt("ohne eigene E-Mail")}`:tt("Alle eingeladen — niemand offen.");})()}</span>}
@@ -1281,7 +1281,8 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER" sprung="nachweise"
       sub="Übersicht: Sehtest, Tauglichkeit, ärztliche Atteste, Schulungen … Erfassen und prüfen unter Personal → Dokumente & Befähigungen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
-      <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
+      {/* 24.12.2026 : die Liste je Person kommt auch aus den Dokumenten ; sind sie nicht gelesen, steht kein « Noch keine Nachweise » */}
+      {vwFn.maDokumente===UNGELESENE_LISTE?(vwFn.laedt?<div className="hint" role="status" data-testid="stamm-nachweise-laedt">{tt("Wird geladen …")}</div>:<LeseFehlerHinweis fehler onErneut={vwFn.refresh}/>):<ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/>}</Sec>
     {/* ============================================================
         05.09.2026 · S08 (KONF2) — UN CHAMP D'ARGENT OFFERT A QUI NE PEUT
         PAS LE SAUVEGARDER.

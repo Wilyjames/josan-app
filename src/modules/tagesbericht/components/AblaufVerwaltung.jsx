@@ -12,7 +12,7 @@
 //  nom de porteur n'est affiché. JosanWahl, jamais <select>. Texte brut, jamais HTML.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
@@ -72,6 +72,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur (son texte) : sortir de « werden geladen »
   const [netzZahlen, setNetzZahlen] = useState(null);   // HF4 : les chiffres du Netz-Cockpit pour la Lage premium (onLage seulement)
   const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
+  const [listeDa, setListeDa] = useState(() => !!start || !keinFalschesGruenAn());   // 24.12.2026 : la première réponse est-elle arrivée ? Avant elle, rien n’est affirmé
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
@@ -80,12 +81,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
     setZuordnungen(!istFehler(s) && s && Array.isArray(s.zuordnungen) ? s.zuordnungen : null);
     const lOk = !!l && !istFehler(l) && Array.isArray(l.ketten);
-    setListeFehler(!lOk);
+    setListeFehler(!lOk); setListeDa(true);
     if (lOk) setLaufend(l.ketten);
   };
   // un dépôt qui LÈVE (Promise.all rejetée) : rien n'est su — ni modèles ni dossiers ; on le dit, jamais avalé
   const verworfen = () => {
-    setLesefehler(GELESEN_NICHT); setListeFehler(true);
+    setLesefehler(GELESEN_NICHT); setListeFehler(true); setListeDa(true);
     setMeldung({ fehler: true, text: tt(GELESEN_NICHT) });
   };
   useEffect(() => {
@@ -296,7 +297,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
             {listeSchonGesagt ? null : <p className="tb-fehler" role="alert">{tt(GELESEN_NICHT)}</p>}
             <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden-liste" onClick={erneut}>{tt("Erneut laden")}</button>
           </div>
-        ) : !laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
+        ) : !laufend.length ? <p className="tb-hinweis" role={listeDa ? undefined : "status"}>{tt(listeDa ? "Kein Ablauf läuft." : "Wird geladen …")}</p> : null}
         <ul className="tb-ablauf-schritte">
           {laufend.map(({ kette, lage }) => {
             const modell = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
