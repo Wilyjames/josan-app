@@ -49,6 +49,14 @@ describe("Fuhrpark", () => {
     expect(r.zeilen[0].grund).toMatch(/TÜV nur bis 30\.12\. — 1 von 4 Fahrtagen danach/);
     expect(r.titel).toMatch(/\(1 Fahrtag\)/);
   });
+  it("Führerschein, der mitten in der Woche endet: die Zeile sagt dieselbe Zahl wie der Titel", () => {
+    const fp = { fahrzeuge: [{ id: "f1", kennzeichen: "XX 1", status: "verfuegbar", tuevBis: "2028-01-01", mitarbeiterId: "m1" }], fuehrerscheine: { m1: { ...FS.m1, gueltigBis: "2026-12-28" } }, zuordnungen: [] };
+    const lage = fuhrparkLage({ data: { weeks: [woche("2026-12-28", ["Mo", "Di", "Mi", "Do"])] }, mitarbeiter: MA, fp, heute: HEUTE });
+    const r = fuhrparkBefund({ lage, view: "fzfuehrerschein" });
+    expect(r.zeilen[0].grund).toMatch(/Führerschein .* — an 3 von 4 Fahrtagen/);
+    expect(r.titel).toMatch(/\(3 Fahrtage\)/);
+    expect(fuhrparkBefund({ lage: [b({ motive: ["fuehrerschein"] })] }).zeilen[0].grund).not.toMatch(/Fahrtagen/);
+  });
   it("ohne gemessene Kosten keine « 0 € vorhergesagt »; zwei Papiere « fehlen »", () => {
     const plan = [{ auto: true, fzId: "f1", datum: "2026-12-28" }], fahrzeuge = [{ id: "f1", kennzeichen: "XX 1" }];
     const r = fzKostenBefund({ fahrzeuge, plan, heute: HEUTE });
