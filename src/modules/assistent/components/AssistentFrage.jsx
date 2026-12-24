@@ -534,6 +534,7 @@ export default function AssistentFrage({
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
     const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null;
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
+    if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)
     if (u.relais) { const v = relaisFuer(u.relais); if (!v || !(v.an || []).length || u.relais.relaisGesendet) return false; setText(""); relaisSenden(u.relais, v); return true; }
     if (u.satz) { if (u.statt) befehlNein(u.statt); stellen(u.satz, { dauerId, gesprochen, tiefe: tiefe + 1, ...(u.sofort ? { sofort: true } : {}), ...(u.zeigt ? { zeigt: u.zeigt } : {}), ...(u.statt ? { statt: u.statt.id, paket: u.statt.paket || null } : {}) }); return true; }
     zaehler.current += 1; const zeit = (jetzt || new Date()).toISOString(), id = `a${zaehler.current}`, x = { id, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: u.f || WARTET, zeit };

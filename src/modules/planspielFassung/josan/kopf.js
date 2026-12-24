@@ -87,7 +87,7 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   }
   try {
     M = await teile(); const b = await (lesung || M.lesung).holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr && !f.ohneFaelle) zeig(f) }, () => {}) })
-    nr++; const f = v.q && v.q.art === 'gefahr' ? await mitFaellen(b, { hole: () => (lesung || M.lesung).holen(kontext.drole), bau, zeig }, { ...(pauseMs == null ? {} : { pauseMs }) }) : await bau(b)
+    nr++; const f = v.q && v.q.art === 'gefahr' ? await mitFaellen(b, { hole: () => (lesung || M.lesung).holen(kontext.drole), bau, zeig }, { ...(pauseMs == null ? {} : { pauseMs }) }) : await bau(b)   // la ville sans ses cas : Wily relit tout seul (stadtSprechen, T1)
     // S1 24.12 (N1) : die Stadt hat ihre Fälle nicht gelesen ; « Was brennt? » hat trotzdem eine wahre Antwort, die Liste der Lage dieses Profils (dieselbe wie « Was liegt bei mir? »)
     if (f && f.ohneFaelle && !v.fall) { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return f } }
     hinZeigen(v.q, f, oeffne); return f   // « zeig mir » (stadtSprechen, T1 ; clé éteinte : jamais de q.zeig)
