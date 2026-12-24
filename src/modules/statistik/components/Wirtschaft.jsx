@@ -287,7 +287,7 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [szAuf, setSzAuf] = useState(true);
-  const [vglAuf, setVglAuf] = useState(true), [bfAuf, setBfAuf] = useState(true);   // 24.12. (ordre du Chef : remettre les écrans) : la référence et le formulaire du Befund, ouverts comme avant
+  const [vglAuf, setVglAuf] = useState(szAuf), [bfAuf, setBfAuf] = useState(szAuf);   // 24.12. : trois sections qui se ferment d'un toucher ; ouvertes d'elles-mêmes (Chef : « tu me les remets »)
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
     stunden: "", satzAlt: "", satzNeu: "", reBetrag: "" });
   const [szErgebnis, setSzErgebnis] = useState(null);
@@ -577,7 +577,7 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ⑦ LE SIMULATEUR ---------- */}
       <section className="sec"><div className="sec-b">
-        {/* 24.12. (ordre du Chef : remettre les écrans) : ouvert partout, comme avant ; un toucher sur le titre le ferme */}
+        {/* 24.12. : ouvert d'emblée, il se ferme d'un toucher */}
         <details className="wis-falte" open={szAuf} onToggle={(e) => setSzAuf(e.currentTarget.open)}>
         <summary><h3 className="wis-h3" data-anker="wirtschaft.simulator">{tt("Szenario")}</h3></summary>
         <p className="wis-hinweis" data-anker="wirtschaft.simulator.hinweis">
