@@ -83,6 +83,12 @@ describe("③ jemand anderes schreibt während der Panne", () => {
     srv.art("ok"); await S.ausstandSenden(); await vi.waitFor(() => expect(srv.wert(NT).some((x) => x.nrVorlaeufig)).toBe(false));
     const k = srv.wert(NT).filter((x) => x.betreff === "Kabel"); expect(k).toHaveLength(1); expect(k[0].status).toBe("pruefung"); expect(k[0].verlauf).toHaveLength(1);
   });
+  it("Glocke und Verlaufszeile der Geste kommen auch an, je einmal", async () => {
+    await S.sGet(ML, []); srv.art("503"); const m = await GESTEN["Mehrleistung melden"][1](); await vi.waitFor(() => expect(wartet("state:notifv2")).toBe(true));
+    srv.art("ok"); await S.ausstandSenden(); await S.ausstandSenden();
+    expect(srv.wert("state:notifv2").filter((n) => n.typ === "mehrleistung_gemeldet")).toHaveLength(1);
+    expect(srv.wert("state:eventlog").filter((e) => e.aktion === "mehrleistung_gemeldet" && J(e).includes(m.id))).toHaveLength(1);
+  });
   it("niemand sonst hat geschrieben: die Nummer bleibt, nur die Marke geht", async () => {
     await S.sGet(NT, []); srv.art("netz"); const n = await R.nachtragErfassen({ projektId: "p-1", betreff: "Kabel", betrag: 100 }, AKT);
     srv.art("ok"); await S.ausstandSenden();
