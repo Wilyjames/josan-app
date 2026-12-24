@@ -117,3 +117,6 @@ select case when quelle_id is null then 'ohne' when quelle_id ~ '^[0-9a-f]{8}-[0
 -- Z1 · 20261224011900 : attendu « 4, true »
 select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_traeger_tage_1223', 'planspiel_kom_lesen', 'v2_erinnerungen_zurueckgezogen', 'planspiel_tagesberichte_kurz_1223') and position('20261224011900' in p.prosrc) > 0) as fonctions,
        to_regclass('public.notifications_zurueck_1224_idx') is not null as index;
+
+-- Z1 · 20261224015700 : attendu « true »
+select exists (select 1 from public.signal_namen_1223() where typ = 'krank_tag_gearbeitet') as name_da;
