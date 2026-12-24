@@ -4,6 +4,7 @@
 //  Les heures « offen » sont celles que CE geste ouvre (summe) ; « danach » est la part de ce geste qui reste après la meilleure option
 //  (le moteur rend le reste de toute la fenêtre : celui d'avant le geste en est ôté, avec les mots de Wily, josan/antwort.js#wenn).
 // ============================================================
+import { gleicherName } from "../../lib/format.js";
 import { optionKosten, euro } from "../planspiel1215/host/plan1222/simkern/kosten.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => (x == null ? "" : String(x)).trim();
@@ -129,12 +130,15 @@ export function tauschSicht(vor, nach, id, mit = {}) {
   if (!vor || !nach || vor.gelesen !== true || nach.gelesen !== true) return null;
   const s = L(nach.woche).find((x) => x.schichtId === id); if (!s) return null;
   const offen = nachherOffen(vor, nach), a = L(vor.woche).find((x) => x.schichtId === id), wer = txt(mit.wer) || "der Kollege";
+  if (!offen.length && mit.gesperrt) return { art: "ruhig", ton: "nein", satz: `${wer} kann diese Schicht nicht übernehmen: der Tausch ist gesperrt.` };
   if (!offen.length) return { art: "ruhig", satz: a && a.minutenOffen > s.minutenOffen ? `Mit ${wer} ist die Schicht besser besetzt: ${std(a.minutenOffen - s.minutenOffen)} weniger offen.` : `Mit ${wer} bleibt der Plan so besetzt wie jetzt.` };
-  return nachherZeile(offen, `mit ${wer} offen in ${mz(offen.length, "Schicht", "Schichten")}`, nach, mit);
+  return nachherZeile(offen, mit.gesperrt ? `offen, wenn die Schicht abgegeben wird: für ${wer} ist der Tausch gesperrt` : `mit ${wer} offen in ${mz(offen.length, "Schicht", "Schichten")}`, nach, mit);
 }
 /** L'app refuserait d'inscrire cet échange au plan : le motif de sa règle, avant la décision. */
-export function tauschNein(v, texte = {}) {
+export function tauschNein(v, texte = {}, mit = null) {
   const g = v && v.grund, wer = txt(v && v.wer), wo = txt(v && v.wo);
+  // T2 lot 20 : la place porte déjà quelqu'un d'autre : l'échange est fait, ou l'Ersatz est trouvé (« Übernehmen » d'avant, ou à la main). La demande, elle, attend encore.
+  if ((g === "anderer" || (g === "abgerechnet" && mit)) && wer && !(mit && mit.von && gleicherName(wer, mit.von))) { const m = mit || {}; return m.ziel && gleicherName(wer, m.ziel) ? { art: "ruhig", satz: `${wer} steht schon für ${txt(m.von) || "die Person"} im Plan.` } : { art: "ruhig", ersatz: wer, satz: `Ersatz ist gefunden: ${wer} steht schon für ${txt(m.von) || "die Person"} im Plan. Dieser Tausch ist nicht mehr nötig.` }; }
   const t = g === "doppelt" && wer ? `${wer} ist an diesem Tag schon eingeplant${wo ? ` (${wo})` : ""}` : g === "abgerechnet" && wer ? `Die Schicht ist schon auf ${wer} abgerechnet` : ohnePunkt((texte || {})[g]) || "Die Schicht steht nicht mehr an ihrer Stelle im Plan";
   return { art: "ruhig", ton: "nein", satz: `${t}. Dieser Tausch lässt sich nicht in den Plan eintragen.` };
 }

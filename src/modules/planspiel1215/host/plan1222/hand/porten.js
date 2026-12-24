@@ -23,6 +23,7 @@ export function echtePorten() {
     verlauf: logEreignis,
     neuLesen: async (qk) => { const { queryClient } = await import("../../../../../data/queryClient.js"); await Promise.all(qk.map((queryKey) => queryClient.invalidateQueries({ queryKey }))); },
     woche: async (tag) => (await import("../../../../../data/repositories/planung.js")).planungRepository.readWeek(tag, { basis: false }),
+    antwortenFrisch: async (tag) => { await (await import("../../../../bestaetigung/repository.js")).bestaetigungRepository.list(tag); },   // T2 (24.12) : liest die Bestätigungen neu, die Türe in lib/woche.js folgt. Nur Lesen
     tippt: async (tag) => (await import("../../../../pwa/neue-version.js")).eingabeLaeuftFuer("plan:schreiben:" + tag),   // VILLE-FRISTEN 22.12, sans clé depuis le 23.12 : cette semaine attend encore son enregistrement
     plan: async () => { const [m, k, c, x] = await Promise.all([import("../../../../../lib/ketten/planErsatz.js"), import("../../../../../lib/ketten/repository.js"), import("../../../../../lib/schichtKern.js"), import("../../../../../lib/ketten/kontext.js")]);
       return { lage: m.planLage, einsetzen: m.ersatzEinsetzen, zurueck: m.ersatzZurueck, zelle: (w, o) => { const z = m.zelleVon(w, o) || {}; return String((z.abgerechnet ? z.abMaId : z.maId) || ""); }, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
