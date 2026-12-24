@@ -99,7 +99,7 @@ export function regelnFuer(p) {
     `${W} .seg2>button{border-radius:62.5rem}`,
     // téléphone : un seul défilement vertical (au bureau, les listes longues gardent leur borne : décision du 25.10,
     // styles.js « ANKER-D2-LANGE-LISTEN », une page de 62 écrans sinon) — 24.12., ordre du Chef : au téléphone aussi, plus de quatre lignes défilent dans leur boîte ; seule une liste courte reste ouverte
-    `@media (max-width:40rem){${W} :is(.uke-liste:not(${LANG}),.sec-b:not(${LANG},.lange-liste),.lange-liste:not(${LANG},.sec-b),.table-scroll:not(${LANG_TABELLE})){max-height:none;overflow-y:visible}}`,
+    `@media (max-width:40rem){${W} .uke-liste:not(${LANG}),${W} .sec-b:not(${LANG},.lange-liste),${W} .lange-liste:not(${LANG},.sec-b),${W} .table-scroll:not(${LANG_TABELLE}){max-height:none;overflow-y:visible}}`,
     ...(p.zusatz ? p.zusatz(W) : []),
   ];
 }
