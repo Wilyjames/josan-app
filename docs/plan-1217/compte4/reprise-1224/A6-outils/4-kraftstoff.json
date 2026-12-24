@@ -1,0 +1,175 @@
+{
+ "fichiers": [
+  {
+   "p": "src/modules/kraftstoff/belegAblehnen.js",
+   "lignes": 144,
+   "lu": "1-144",
+   "note": "Refus d'un Tankbeleg déposé : droit, motif, garde de paie, contre-écriture de la différence."
+  },
+  {
+   "p": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+   "lignes": 295,
+   "lu": "1-295",
+   "note": "Écran Rückzahlungen : cas détectés, demander, solder, retenir sur la paie, fehlendes Geld, rouvrir."
+  },
+  {
+   "p": "src/modules/kraftstoff/logic.js",
+   "lignes": 2352,
+   "lu": "1-2352",
+   "note": "Règles pures : montants, soldes, détection des remboursements, OCR, rapports, demandes sur plusieurs jours."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js",
+   "lignes": 4272,
+   "lu": "1-4272",
+   "note": "Toutes les écritures de state:fuelreq : demandes, Belege, compte, Lohnabzug, Rückzahlung, Teilbelege."
+  },
+  {
+   "p": "src/modules/kraftstoff/rueckzahlungAusnahme.js",
+   "lignes": 220,
+   "lu": "1-220",
+   "note": "Exception du Tankmanager : ligne d'exception, témoins, retour à « offen »."
+  }
+ ],
+ "defauts": [
+  {
+   "p": "src/modules/kraftstoff/repository.js:3012",
+   "titre": "« Fehlendes Geld » pour une Schicht d'un mois clos : la dette est écrite, la Rückzahlung reste ouverte ; l'argent peut être pris deux fois",
+   "cas": "50 € versés, Schicht du 20.11 stornée, novembre clos. En décembre : Rückzahlung demandée, puis clic « Nicht zurückgezahlt → fehlendes Geld » (LeitstandRueckzahlungen.jsx:99 puis :109). vorschussFehlend passe (compte −50, mois d'aujourd'hui) ; rueckzahlungErledigen(« fehlendes Geld gebucht ») refuse (mois de la demande clos). La Rückzahlung reste « offen » ; un second clic échoue pareil ; bewegungStornieren (repository.js:2381) refuse aussi. L'homme paie 50 € en espèces, clic « Zurückgezahlt » accepté : le compte reste à −50 et repart en Lohnabzug de 50 €. Pris : 100 € pour 50 €.",
+   "attendu": "Les deux écritures passent ou aucune ; une Rückzahlung payée n'est pas encore due au compte.",
+   "effet": "argent",
+   "combien": "Chaque « fehlendes Geld » dont la Schicht est dans un mois clos (cas courant : le remboursement se constate après la clôture). La double retenue exige en plus le paiement, puis la proposition de Lohnabzug.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas D (sortie probe2.txt) : « REFUS … Monat 2026-11 ist abgeschlossen », « Konto -50 Rückzahlung offen », « bar 50 + Lohn 50 2026-12 ». Porte serveur non jouée.",
+   "sur": "certain",
+   "correction": "repository.js:3012 : ne pas appeler monatsTor quand vorschussAlsSchuld(S, alt.anfrageId) est vrai (la dette est déjà datée du mois courant) ; repository.js:3011 : refuser « zurückgezahlt » tant que vorschussAlsSchuld est vrai (ou contre-passer la dette dans la même écriture) ; repository.js:2381 : juger le mois de l'écriture (bw.createdAt). Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:2455",
+   "titre": "« Rückzahlung wieder öffnen » après « fehlendes Geld » : créance et dette vivent ensemble",
+   "cas": "50 € versés, fehlendes Geld gebucht (compte −50, Rückzahlung « erledigt »). « Rückzahlung wieder öffnen » est accepté, puis « Zurückgezahlt » : l'homme a payé 50 € et le compte reste à −50, proposable à la paie.",
+   "attendu": "Refus tant que la dette n'est pas contre-passée.",
+   "effet": "argent",
+   "combien": "Rare : il faut rouvrir une Rückzahlung soldée par « fehlendes Geld » (bouton offert sur chaque ligne soldée).",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas E : « bar 50 gezahlt, Konto -50 »",
+   "sur": "certain",
+   "correction": "repository.js, rueckzahlungWiederOeffnen : if (vorschussAlsSchuld(S, alt.anfrageId)) throw « zuerst die Buchung stornieren » (même garde que mitLohn, l.3016). Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:1733",
+   "titre": "Freigabe corrigée à la baisse alors que l'avance est déjà réclamée : la baisse est retenue en plus",
+   "cas": "50 € versés, Rückzahlung 50 € offene. Freigabe corrigée 50 → 30 (bouton présent, statut « angenommen ») : 20 € de dette s'ajoutent au compte, la Rückzahlung reste à 50 €. Retenue de décembre : 50 + 20 = 70 € pour 50 € reçus. Avec « fehlendes Geld » déjà écrit : compte −70 €. Dans l'ordre inverse le total est juste (30 + 20).",
+   "attendu": "50 € au total, quel que soit l'ordre.",
+   "effet": "argent",
+   "combien": "Toute correction faite après la réclamation, tant que le Beleg manque. Peu fréquent, mais aucun garde ni avertissement.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe1.mjs, cas A : « Summe im Lohn: Test Person, 70 » ; /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe3.mjs, cas K : « Konto -70 »",
+   "sur": "certain",
+   "correction": "repository.js:1789 : si vorschussAbgeschlossen(S, tx), refuser la correction (« Der Vorschuss ist bereits zurückgefordert ») — la fonction existe déjà (l.3501). Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/logic.js:1859",
+   "titre": "« Zeile löschen » dans le plan : toutes les personnes placées dessous sont signalées « nicht erschienen », montant entier",
+   "cas": "Un Kasten avec A, B, C (60 € chacun). On efface la ligne de A (App.jsx:9471, pers.splice). B et C roulent toujours, mais leur schichtId garde l'ancien rang : l'écran « GELD MUSS ZURÜCK » réclame 60 € à B et 60 € à C. ist, anwesen, psaq, conf2 et durchfuehrung sont renumérotés après ce geste, pas state:fuelreq. Une personne renommée donne le même faux cas (comparaison par nom, logic.js:1863).",
+   "attendu": "Seul A est signalé.",
+   "effet": "argent",
+   "combien": "Toutes les personnes sous une ligne effacée qui ont une demande genehmigt de cette semaine. Un clic humain (« Rückzahlung anfordern ») sépare le faux cas de la réclamation. Même lecture dans gegenstandsloseAnfragen (logic.js:1816-1821).",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe4.mjs : avant [], après effacement A, B et C à 60 ; renommage : /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas J",
+   "sur": "certain",
+   "correction": "logic.js, rueckzahlungsFaelle et gegenstandsloseAnfragen : si la case [bi][pi][d] ne porte pas la personne, la chercher dans les autres lignes du même bloc et du même jour, par maId d'abord (la cellule la porte), par nom sinon ; la trouver = pas de cas. Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/logic.js:1846",
+   "titre": "Demande sur plusieurs jours : seul le premier jour décide du remboursement, et du montant entier",
+   "cas": "Une demande lundi-mercredi, 3 trajets, 60 €. Lundi storniert, mardi et mercredi roulés : 60 € réclamés (20 € dus). Mardi et mercredi stornierts, lundi roulé : rien n'est réclamé (40 € dus).",
+   "attendu": "20 € et 40 €.",
+   "effet": "argent",
+   "combien": "Chaque demande de plusieurs jours dont un jour, pas tous, tombe.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas J : « Mo storniert, Di+Mi gefahren -> 60 », « Di+Mi storniert, Mo gefahren -> [] »",
+   "sur": "certain",
+   "correction": "logic.js, rueckzahlungsFaelle : juger chaque jour de fahrtenFreigegebenDer(a), montant = rueckforderungBetrag × trajets tombés / trajets accordés. Le montant proposé change ; la règle du partage (au prorata des trajets) est à confirmer par le propriétaire."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:2154",
+   "titre": "Un Lohnabzug repris change une paie déjà « freigegeben », et la Freigabe reste valable",
+   "cas": "Dépôt inférieur de 10 €, Lohnabzug confirmé en décembre, paie de décembre libérée (Brutto 2 000 €, versement 1 990 €). « Entscheidung zurücknehmen » est accepté : versement 2 000 €, Freigabe toujours valable, car freigabeVeraltet ne compare que le Brutto. rueckzahlungWiederOeffnen (repository.js:2468) ne contrôle lui aussi que le mois clos (lu).",
+   "attendu": "Refus tant que la paie de cette personne est libérée (décision du 10.11 : une paie « freigegeben » ne change jamais).",
+   "effet": "argent",
+   "combien": "Chaque retenue carburant reprise entre la Freigabe et la clôture.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas G : « vor abzuege 10, auszahlung 1990 », « nach abzuege 0, auszahlung 2000, Freigabe noch gültig true »",
+   "sur": "certain",
+   "correction": "repository.js:2163 et :2468 : si lohnabzugZielMonat(alt.monat, alt.maId) !== alt.monat, refuser (« Lohn … ist freigegeben — zuerst die Freigabe zurücknehmen »). Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:3658",
+   "titre": "« Mit Lohn aufgerechnet » cliqué par le Kraftstoff-Manager tombe dans un mois déjà libéré",
+   "cas": "Rückzahlung de 50 €, paie de décembre libérée. Si le poste lit state:lohnfreigabe, la ligne va en 2027-01. Le rôle kraftstoff n'a pas lohn.select, exigé pour lire cette clé : la lecture ne rend rien, le mois passe pour non libéré et les 50 € tombent en 2026-12, sans alerte au Lohn.",
+   "attendu": "Report au premier mois non libéré.",
+   "effet": "argent",
+   "combien": "Chaque aufrechnung faite par le Kraftstoff-Manager après la Freigabe de la personne. Direction et administrateur lisent la clé : non touchés.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe2.mjs, cas H (clé absente = lecture vide) : « lesbar false -> 2026-12 », « lesbar true -> 2027-01 ». Droit : lu, pas joué (migration 20261113433000 : lesen_mit lohn.select ; aucune migration trouvée ne le donne à kraftstoff).",
+   "sur": "probable",
+   "correction": "Une petite lecture serveur « ce mois est-il libéré pour cette maId ? » (oui/non, sans montant), appelée par lohnabzugZielMonat. Le mois de la retenue nouvelle change, pas son montant."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:1862",
+   "titre": "Beleg corrigé après la retenue : le trop-retenu reste au compte carburant, rien ne le rend",
+   "cas": "100 € versés, ticket de 84,10 € contrôlé à 8,41 €. Lohnabzug confirmé : 91,59 €. Prüfung rouverte, contrôlée à 84,10 € : compte +75,69 €, Lohnabzug toujours 91,59 € au lieu de 15,90 €. L'homme lit « Konto um 75,69 € angepasst ». Aucun code trouvé ne paie un solde positif : il ne sert qu'à absorber une dette future. Tant que le mois est ouvert, le Lohn peut encore reprendre la retenue, mais personne n'est averti.",
+   "attendu": "75,69 € rendus sur la paie, ou au moins une alerte au Lohn.",
+   "effet": "argent",
+   "combien": "Rare : une Prüfung corrigée après une retenue confirmée.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe1.mjs, cas B : « Konto am Ende 75.69 Lohnabzug bleibt 91.59 bestaetigt »",
+   "sur": "certain",
+   "correction": "Au plus petit : dans pruefungWiederOeffnen (repository.js:2220), si lohnSperre(S, b, maId) rend un motif, prévenir le Lohn (cloche dispo:lohn) ou refuser comme le fait « Beleg ablehnen ». Rendre l'argent est une décision du propriétaire."
+  },
+  {
+   "p": "src/modules/kraftstoff/rueckzahlungAusnahme.js:167",
+   "titre": "Exception accordée puis reprise : la créance revient au montant entier, la différence du Beleg est comptée deux fois",
+   "cas": "50 € versés, Beleg de 40 € (compte −10). L'écran réclame 40 €. L'exception accordée depuis le cas détecté s'écrit à 50 € (repository.js:3965) ; « Ausnahme zurücknehmen » la rend « offen » à 50 €. Retenues : 50 + 10 = 60 € pour 50 € reçus. L'avis à l'homme et le registre disent 50 € au lieu de 40 €.",
+   "attendu": "40 €.",
+   "effet": "argent",
+   "combien": "Rare : exception sur un cas non encore réclamé, avec un Beleg inférieur, puis reprise. Le montant faux dans l'avis touche chaque exception de ce genre.",
+   "cle": "kraftstoff:rueckzahlung_ausnahme = ein",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe3.mjs, cas F2 : « Schirm: 40 », « Lohnabzüge: [ 50, 10 ] »",
+   "sur": "certain",
+   "correction": "repository.js:3965 : betrag = rueckforderungBetrag(aAG, Beleg de sa transaction), comme rueckzahlungsFaelle. Les exceptions déjà écrites gardent leur montant."
+  },
+  {
+   "p": "src/modules/kraftstoff/belegAblehnen.js:84",
+   "titre": "Beleg refusé pendant une Rückzahlung : la différence est effacée, jamais réclamée",
+   "cas": "50 € versés, Beleg de 40 € (compte −10), Rückzahlung de 40 €. « Beleg ablehnen » : contre-écriture +10, compte 0, Rückzahlung toujours 40 €. Un nouveau Beleg de 40 € n'écrit rien (avance déjà réclamée). Réclamé : 40 € au lieu de 50 €. Même calcul après « fehlendes Geld » (lu).",
+   "attendu": "50 € au total.",
+   "effet": "argent",
+   "combien": "Rare. Perte de l'entreprise, égale à la différence du Beleg.",
+   "cle": "kraftstoff:beleg_ablehnen = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe1.mjs, cas C (calcul pur ablehnungAnwenden, sans l'appel serveur) : « Konto 0 Rückzahlung 40 offen »",
+   "sur": "certain",
+   "correction": "repository.js, belegAblehnen : refuser si vorschussAbgeschlossen(S, tx) (« zuerst die Rückzahlung klären »). Aucun montant stocké ne change."
+  },
+  {
+   "p": "src/modules/kraftstoff/repository.js:2052",
+   "titre": "Textes faux après une retenue : « Konto auf 0 » et « Im Lohn dieses Monats »",
+   "cas": "① Retenue proposée 10 €, la dette monte à 35 €, le Lohn confirme : 10 € retenus, compte −25 €. L'homme lit « Dein Kraftstoff-Konto ist wieder ausgeglichen », le Manager « Konto auf 0 » (l.2063). ② « Mit Lohn aufgerechnet » reporté à 2027-01 : l'écran dit « Im Lohn dieses Monats abgezogen » (LeitstandRueckzahlungen.jsx:139).",
+   "attendu": "Le solde restant et le vrai mois.",
+   "effet": "texte",
+   "combien": "① chaque Beleg inférieur déposé entre proposition et confirmation ; ② chaque report.",
+   "cle": "-",
+   "preuve": "① joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-4-kraftstoff/probe3.mjs, cas I2 : « Konto -25 » et les deux textes. ② report joué (probe2.mjs, cas H) ; texte lu, pas joué",
+   "sur": "certain",
+   "correction": "repository.js:2052 et :2063 : écrire le solde calculé (saldoAus) ; LeitstandRueckzahlungen.jsx:139 : nommer le mois de la ligne créée (rueckzahlungErledigen doit le rendre). Aucun montant ne change."
+  }
+ ],
+ "doutes": [
+  "lohnabzugAblehnen (repository.js:2105) refuse si le mois proposé est clos : le Lohn ne peut plus que confirmer (sur le mois suivant), pas refuser, sans rouvrir le mois. Lu, pas joué.",
+  "rueckzahlungWiederOeffnen (repository.js:2468) juge encore le mois de la demande, alors que réclamer juge le mois courant : une quittance fausse sur une demande d'un mois clos ne se rouvre pas. Lu, pas joué ; peut être voulu.",
+  "stellvertretendAnwenden « entfernen » remet le Beleg à « fehlt » sans toucher verbuchtDifferenz ni le compte ; un nouveau dépôt écrirait la différence une seconde fois. Aucun écran trouvé n'appelle « entfernen » (seulement hochladen et ersetzen).",
+  "lohnSperre (belegAblehnen.js:71) bloque le refus d'un Beleg dès qu'un Lohnabzug de la personne existe depuis son dépôt, même s'il vient d'une Rückzahlung sans rapport. Trop strict, aucun montant faux.",
+  "Les cas joués l'ont été dans le monde démo en mémoire avec les clés de production ; les gardes serveur (triggers de state:fuelreq) n'ont pas été exécutées. Celles lues en partie (rueckzahlung_nur_genehmigt, lohnabzug_monat, beleg_ablehnen) ne montrent pas de refus de ces cas."
+ ]
+}

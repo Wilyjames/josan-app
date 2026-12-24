@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/206761601032/scratchpad; cd $S/$1; rm -rf $S/$2 
+NODE_ENV=production VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_ANON_KEY=bidon TZ=UTC npx vite build --outDir $S/$2 > $S/bau-$1.log 2>&1; echo "$1 $(git rev-parse --short HEAD) build rc $?" >> $S/bau-$1.log

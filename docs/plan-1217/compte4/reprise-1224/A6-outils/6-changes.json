@@ -1,0 +1,493 @@
+{
+ "fichiers": [
+  {
+   "p": "src/lib/lohn.js",
+   "lignes": 1510,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/lib/lohnEntscheide1111.js",
+   "lignes": 56,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/lib/lohnsaetze.js",
+   "lignes": 1239,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/lib/woche.js",
+   "lignes": 1338,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+   "lignes": 573,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/abzugSperre.js",
+   "lignes": 67,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/abzugVerfuegbar.js",
+   "lignes": 72,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/azkAuszahlungMonat.js",
+   "lignes": 261,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/buero.js",
+   "lignes": 1543,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu, plus eintragenVieleRoh ; doute (c) sans effet."
+  },
+  {
+   "p": "src/modules/lohn/bueroDatiert.js",
+   "lignes": 71,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/bueroKalender.js",
+   "lignes": 396,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/bueroNachweisExcel.js",
+   "lignes": 166,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/bueroNachweisPdf.js",
+   "lignes": 112,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "lignes": 188,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/AzkModusJeMa.jsx",
+   "lignes": 62,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu ; doute (b) réglé."
+  },
+  {
+   "p": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "lignes": 118,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/BueroKalender.jsx",
+   "lignes": 436,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/BueroPersonal.jsx",
+   "lignes": 306,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/BueroTab.jsx",
+   "lignes": 1045,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "lignes": 108,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/FeiertageListe.jsx",
+   "lignes": 77,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/KlaerungTab.jsx",
+   "lignes": 599,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnBereich.jsx",
+   "lignes": 2848,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu ; en plus VerlaufTab et KonditionenTab : deux défauts (exports du Verlauf, règle dans un mois clos)."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnPostfach.jsx",
+   "lignes": 35,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnSperrenBaustelle.jsx",
+   "lignes": 47,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "lignes": 653,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/NachweisSammelPdf.jsx",
+   "lignes": 44,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/NachweisTab.jsx",
+   "lignes": 644,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu ; texte faux sur le bouton Excel Büro (VMA) ; doute (g) vérifié."
+  },
+  {
+   "p": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "lignes": 386,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/RechnungsausgangImport.jsx",
+   "lignes": 40,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/SammelFreigabeKnopf.jsx",
+   "lignes": 63,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx",
+   "lignes": 81,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/VertragsWochenstunden.jsx",
+   "lignes": 115,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/VmaAussendienstFeld.jsx",
+   "lignes": 35,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "lignes": 116,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/datevPnrUebernahme.js",
+   "lignes": 181,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/einheit.js",
+   "lignes": 212,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx",
+   "lignes": 161,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/istGilt.js",
+   "lignes": 106,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/klaerung.js",
+   "lignes": 820,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu ; doute (e) réglé."
+  },
+  {
+   "p": "src/modules/lohn/logic.js",
+   "lignes": 2100,
+   "lu": "1-2100",
+   "note": "Lu en entier, diff compris ; le plancher de 8 h de la Statistik (mindestAusGeld) perd la décision du Lohn-Manager."
+  },
+  {
+   "p": "src/modules/lohn/lohnMonatQuelle.js",
+   "lignes": 198,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/lohnPostfach.js",
+   "lignes": 91,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/lohnSperrenBaustelle.js",
+   "lignes": 46,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/meineAbrechnungen.js",
+   "lignes": 79,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/monatsende.js",
+   "lignes": 77,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/nachweis.js",
+   "lignes": 1373,
+   "lu": "1-1373",
+   "note": "Lu en entier, diff compris ; l'ÜZ du jour compte des Schichten non payées (l.278)."
+  },
+  {
+   "p": "src/modules/lohn/nachweisGrundzeile.js",
+   "lignes": 31,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/nachweisQuellen.js",
+   "lignes": 46,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/nachweisVorlage.js",
+   "lignes": 266,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/pruefassistent.js",
+   "lignes": 672,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/rechte.js",
+   "lignes": 92,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/repository.js",
+   "lignes": 1143,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/sammelfreigabe.js",
+   "lignes": 357,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Diff lu ; doute (a) réglé par la garde serveur."
+  },
+  {
+   "p": "src/modules/lohn/vertragsWochen.js",
+   "lignes": 2,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/lohn/zuschlagSaetze.js",
+   "lignes": 293,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/statistik/lohnPforte.js",
+   "lignes": 53,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  },
+  {
+   "p": "src/modules/statistik/lohnkosten.js",
+   "lignes": 584,
+   "lu": "diff depuis 41013da0d26",
+   "note": "Changement relu avec le code autour ; aucun défaut trouvé."
+  }
+ ],
+ "defauts": [
+  {
+   "p": "src/modules/lohn/nachweis.js:278",
+   "titre": "Le Nachweis imprime un Überstundenzuschlag que la paie ne verse pas quand une autre Schicht du même jour n'est pas payée",
+   "cas": "20 €/h, 07.12. : 06:00-11:00 non bestätigt (5 h) et 12:00-18:00 bestätigt (6 h). Lohn-Monat : Zuschlag 0 €, Brutto 160 €. Nachweis : ÜZ 3 h = 15 €, total 175 €. Autre cas : Doppelzeile du même Kasten, première ligne payée 07:00-15:30, deuxième (non payée) 06:00-14:30 : Lohn 0 € d'ÜZ, Nachweis 8 h = 40 €.",
+   "attendu": "Nachweis : ÜZ 0 €, comme la paie",
+   "effet": "argent",
+   "combien": "15 € et 40 € dans les deux cas joués ; seulement les jours à deux Einsätze dont un n'est pas payé, et dont l'impayé commence avant. Document faux ; la paie et le DATEV restent justes.",
+   "cle": "lohn:uez_je_tag = an ; lohn:doppelzeile_einmal_1117 = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/preuve1.mjs (bloc 1 : « Vormittag unbestaetigt | Lohn zu 0 brutto 160 mindest 40 | Nachweis uez 3 h 15 €, gesamt 175 ») et preuve2.mjs (bloc A : « Lohn zu 0 | Nachweis uez 8 h 40 € »)",
+   "sur": "certain",
+   "correction": "nachweis.js:278 : ajouter `&& !x.lohnZaehltNicht` au filtre donné à mitUezTagesVorlauf. Le montant imprimé change, pas la paie."
+  },
+  {
+   "p": "src/modules/lohn/logic.js:1942",
+   "titre": "La Statistik ajoute le plancher de 8 h un jour que le Lohn-Manager a déjà tranché",
+   "cas": "Le Lohn-Manager saisit 6 h, taux 19,50 €. Lohn-Monat : Aufstockung 0 € pour ce jour. mindestAusGeld (coûts de l'entreprise, Statistik) : +39,00 €.",
+   "attendu": "0 €, comme la paie (LOHN_MANAGER_IST_VOR_BODEN)",
+   "effet": "argent",
+   "combien": "Jusqu'à 8 h × taux moins les heures saisies, par jour tranché sous 8 h, depuis le 09.11.2026. Seulement les chiffres de la Statistik, aucun montant payé.",
+   "cle": "- (la règle date de MINDEST_V2_AB = 2026-11-09, sans clé)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/preuve3.mjs (vrai buildGeld, monde de démo ; Enno Sandmark : absent côté Lohn, 39 côté Stat). L'écran Statistik lui-même n'a pas été joué.",
+   "sur": "certain",
+   "correction": "lib/geld.js : garder par Einsatz si l'Ist porte une abrechnung ; logic.js mindestAusGeld : passer lmEntschieden dans la ligne. Seul le chiffre de la Statistik change."
+  },
+  {
+   "p": "src/modules/statistik/lohnPforte.js:20",
+   "titre": "La Statistik compte deux fois la Schicht d'une personne écrite sur deux lignes du même Kasten",
+   "cas": "Monde de démo, une personne le 12.12. en « 300 SAS » et « 100 SI », 14:00-22:00, même Kasten. Lohn-Monat (Grundlohn + Zuschläge) : 157,50 €. Statistik (lohnBy) : 288,75 €.",
+   "attendu": "Le montant de la paie (une seule ligne)",
+   "effet": "argent",
+   "combien": "Le salaire entier de la deuxième ligne, à chaque Doppelzeile. Coûts de la Statistik seulement, aucun montant payé. Limite déjà notée dans docs/schalter/lohn-doppelzeile-einmal-1117.md (« pas encore couvert »).",
+   "cle": "lohn:doppelzeile_einmal_1117 = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/preuve3.mjs (ligne DZ, vrais buildGeld et lohnPforte) ; l'écran n'a pas été joué",
+   "sur": "certain",
+   "correction": "lohnPforte reçoit les Doppelzeilen (doppelzeilenVon) et rend false pour la deuxième ligne. Seul le chiffre de la Statistik change."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnBereich.jsx:1621",
+   "titre": "Les exports du Mitarbeiter-Verlauf (CSV, Vorlage, Übersicht) partent sans le verrou du Lohn-Monat : le CSV perd les Abzüge si leur lecture tombe ou n'est pas finie",
+   "cas": "Brutto 160 €, retenue de 100 €. Lecture faite : Abzüge 100, Auszahlung 60. Lecture tombée ou en cours : CSV avec Abzüge 0,00 et Auszahlung 160,00, sans avertissement. Au Lohn-Monat, abzugGesperrt() refuse alors l'export.",
+   "attendu": "Même refus qu'au Lohn-Monat",
+   "effet": "argent",
+   "combien": "Le montant de la retenue du mois, dans le fichier remis au Steuerberater ; seulement quand vorschuss, Kraftstoff ou Fuhrpark n'est pas lu.",
+   "cle": "- (stamm:fix_gros1_1208 = an ne pose que le droit d'export et le filet)",
+   "preuve": "joué pour le calcul: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/preuve1.mjs (bloc 4, csvVerlauf avec et sans retenue) ; l'absence du contrôle (vq, kfz, fpAbzQ jamais testés en erreur dans csv/pdfUebersicht) est lue, pas jouée à l'écran",
+   "sur": "probable",
+   "correction": "LohnBereich.jsx, VerlaufTab : calculer lohnSperreVon/abzugSperreVon avec vq, kfz, fpAbzQ et refuser csv, pdf et pdfUebersicht. Aucun montant payé ne change."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnBereich.jsx:1993",
+   "titre": "Konditionen › ZUSCHLAG-SÄTZE : taux, « gültig ab », Aktiv changent un mois clos sans refus",
+   "cas": "Décembre clos, dimanche 06.12. 8 h à 20 €. « gültig ab » du Sonntagszuschlag mis au 31.12. : le Nachweis de décembre recalculé passe de 248 € à 168 €.",
+   "attendu": "Refus, comme l'écran voisin ZuschlagSaetze (abDatumFehler) et la règle VMA (lohn:vma_regel_geschlossen)",
+   "effet": "argent",
+   "combien": "80 € dans le cas joué ; tous les mois clos touchés par la règle, pour tous. La photo de clôture ne bouge pas ; les documents recalculés changent et le Lohn-Monat signale un écart.",
+   "cle": "- (lohn:vma_regel_geschlossen = an ne couvre que le VMA)",
+   "preuve": "joué pour le montant: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/preuve1.mjs (bloc 2 : 248 -> 168) ; l'absence de garde dans setRegel est lue. Aucune garde de mois clos sur state:lohnsaetze trouvée dans les migrations cherchées.",
+   "sur": "probable",
+   "correction": "LohnBereich.jsx setRegel : comparer les règles jour par jour sur les mois clos (comme vmaRegelSetzen) et refuser. Aucun montant ne change par la correction."
+  },
+  {
+   "p": "src/modules/lohn/urlaubKuerzungRepository.js:61",
+   "titre": "Kürzung de l'Urlaub retirée : la personne n'est pas prévenue",
+   "cas": "entscheiden envoie « 2026: um 2 Tag(e) gekürzt » ; zuruecknehmen écrit seulement le Verlauf.",
+   "attendu": "Une cloche au retrait aussi",
+   "effet": "texte",
+   "combien": "Chaque retrait ; la personne garde une information fausse sur son Urlaub.",
+   "cle": "lohn:urlaub_kuerzung_entscheidung = an",
+   "preuve": "lu, pas joué",
+   "sur": "certain",
+   "correction": "urlaubKuerzungRepository.js, zuruecknehmen : même sende() qu'à entscheiden. Aucun montant."
+  },
+  {
+   "p": "src/modules/lohn/sonderfall.js:116",
+   "titre": "Sonderfall levé : la personne n'est pas prévenue",
+   "cas": "setzen envoie « Tag ohne 8-Stunden-Aufstockung » ; aufheben (bouton de legacy/App.jsx:16895) change la paie du jour sans cloche.",
+   "attendu": "Une cloche au retrait aussi",
+   "effet": "texte",
+   "combien": "Chaque Sonderfall levé.",
+   "cle": "-",
+   "preuve": "lu, pas joué",
+   "sur": "certain",
+   "correction": "sonderfall.js, aufheben : même sende() qu'à setzen si maId. Aucun montant."
+  },
+  {
+   "p": "src/modules/lohn/components/NachweisTab.jsx:280",
+   "titre": "Bouton « Nachweis Büro (Excel) » : le texte dit « ohne VMA », le fichier en porte",
+   "cas": "Jour Büro avec VMA Außendienst : l'Excel remplit la colonne O et son total ; l'infobulle (et la ligne « Abrechnung Büro … ohne Zuschläge und VMA ») dit le contraire.",
+   "attendu": "Un texte qui nomme le VMA Außendienst",
+   "effet": "texte",
+   "combien": "-",
+   "cle": "-",
+   "preuve": "lu, pas joué (bueroNachweisExcel.js:87 et 94)",
+   "sur": "certain",
+   "correction": "NachweisTab.jsx : corriger les deux textes. Aucun montant."
+  }
+ ],
+ "doutes": [
+  "lohnkostenJeBaustelle (logic.js:1871) ignore l'ÜZ du jour et les Doppelzeilen, mais aucun appelant n'a été trouvé en production : sans effet aujourd'hui.",
+  "verlaufSumme (logic.js) omet mindest et ausgleich ; le CSV, l'Übersicht et l'écran les recalculent depuis les lignes : aucun total faux trouvé.",
+  "Le nouveau calcul des minutes a été comparé à l'ancien (41013da0d26) sur 400 mois inventés, clés de production : 0 écart, 381 avec Zuschlag (/tmp/claude-0/s/596263428233/scratchpad/lecture/essais-6-changes/fuzz.mjs). Sans Ist, Feiertage ni changement de contrat."
+ ],
+ "doutes_anciens": {
+  "a": {
+   "etat": "réglé",
+   "detail": "Le client ne revérifie toujours pas après l'écriture, mais la garde serveur refuse la Freigabe d'un mois clos. lohn:freigabe_monat_garde = an. Lu, pas joué."
+  },
+  "b": {
+   "etat": "réglé",
+   "detail": "Le Verlauf s'écrit après la relecture, et seulement si elle n'a pas trouvé l'écriture perdue. Lu, pas joué."
+  },
+  "c": {
+   "etat": "sans effet",
+   "detail": "eintragenVieleRoh n'a toujours pas le contrôle « début = fin » (buero:monat_uebernehmen_sammel = an, lohn:entscheide_1111_beginn_ende = an), mais son seul appelant, BueroKalender, n'écrit que des jours neufs avec von et bis vides (bueroKalender.js, eintraegeAus)."
+  },
+  "d": {
+   "etat": "défaut",
+   "detail": "setRegel n'a aucun contrôle de mois clos ; voir le défaut LohnBereich.jsx:1993. Pour le VMA c'est réglé : lohn:vma_regel_geschlossen = an."
+  },
+  "e": {
+   "etat": "réglé",
+   "detail": "Une lecture non sûre lève une erreur au lieu de rendre [], aussi en Sammelfreigabe. lohn:sperre_failclosed = an. Lu, pas joué."
+  },
+  "f": {
+   "etat": "sans effet",
+   "detail": "azkAuszahlung reste dans app:stammdaten. Le serveur l'accepte du groupe lohn (migration 20261111429600) et, comme avant, du groupe stamm, donc aussi de plan et verwaltung. Le seul écran qui l'écrit (AzkAuszahlungFelder, dans KondGarde) est fermé sans le droit lohn (stamm:fix_gros1_1208 = an). Le droit serveur est donc plus large que l'écran, sans chemin trouvé dans l'app."
+  },
+  "g": {
+   "etat": "sans effet",
+   "detail": "L'écran ne contrôle pas le droit : le champ reste ouvert à un lecteur. Selon les migrations lues, state:nachweis relève du domaine lohn ; sur un refus du serveur sSet lève l'erreur, l'écran la dit et le Verlauf n'est pas écrit. Mois clos : refusé au client (lohn:azk_vormonat_monat_zu = an) et au serveur (lohn.monat_geschlossen_serveur = ein). Refus de droit non joué."
+  },
+  "h": {
+   "etat": "sans effet",
+   "detail": "Affichage en rouge avec « Die Abzüge übersteigen den Lohn dieses Monats » : choix documenté dans le code. Rien ne bloque Freigabe ni export ; à confirmer par le propriétaire s'il veut un blocage."
+  },
+  "i": {
+   "etat": "défaut",
+   "detail": "Les deux retraits n'envoient pas de cloche, alors que les deux poses en envoient une ; voir les deux défauts. lohn:urlaub_kuerzung_entscheidung = an."
+  }
+ }
+}

@@ -1,0 +1,4 @@
+- **Un inventaire ?** Oui, c'est ce fichier. Avant le 24 décembre il était en morceaux.
+- **Un audit de tout le code ?** Oui : les 478 fichiers ont été relus.
+- **Tout corrigé ?** Écrit, oui, sauf quatre points chez A5. En production, non. 132 défauts connus : 128 corrigés dans le code, 59 en production. Les 46 nouveaux et 4 textes sont réunis en trois lots ; les essais des lots réunis tournent encore, donc rien n'est annoncé vert ici.
+- Aucun ne touche tout le monde : ce sont des cas précis (une absence sur un jour décompté, une ligne effacée, une retenue reprise, deux personnes du même nom).
