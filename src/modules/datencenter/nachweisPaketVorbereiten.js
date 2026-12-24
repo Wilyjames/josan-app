@@ -35,7 +35,7 @@ import { dokumentkatalogRepository } from "./katalogRepository.js";
 import { sichtbareKategorien } from "./logic.js";
 import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { schichtDeckung } from "../../lib/dokument/schichtDeckung.js";
-import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
+import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js"; import { medizinVerdeckt } from "../verwaltung/medizinUrteil.js";
 import { nachweisPaketErstellen } from "../../lib/dokument/nachweisPaket.js";
 import { lnPostfachRepository } from "../ln/postfachRepository.js";
 import { postfachRechnen } from "../ln/postfachLage.js";
@@ -121,7 +121,9 @@ export async function nachweisPaketVorbereiten({ ziel = null, ziele = null, zeit
   const katalog = katalogAusHaus({ dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null,
     einstellungen: einstellungen && typeof einstellungen === "object" ? einstellungen : null });
   let katalogBeobachtet;
-  try { katalogBeobachtet = await dokumentkatalogRepository.katalogBeobachten(katalog, { von, jetzt }); }
+  // 23.12.2026 (P1, 20261223674000) : un poste qui ne lit pas le médical peut recevoir ces types sous un nom neutre ; il noterait un « changement » que personne n'a fait.
+  if (medizinVerdeckt()) katalogBeobachtet = { geaendert: false, grund: "nicht_notiert", text: "Medizinische Nachweise sind für dieses Profil nicht lesbar" };
+  else try { katalogBeobachtet = await dokumentkatalogRepository.katalogBeobachten(katalog, { von, jetzt }); }
   catch (e) { katalogBeobachtet = { geaendert: false, grund: "nicht_notiert", text: String((e && e.message) || e) }; }
   const regeln = regelStand(katalog, deckung.ergebnisse || []);
 

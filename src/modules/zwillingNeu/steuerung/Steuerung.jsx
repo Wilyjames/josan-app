@@ -119,7 +119,7 @@ function Bereich({ b, d, jetzt, reihe, eng, ...rest }) {
         <LinienIcon name={BEREICH_BILD[b.id] || "punkt"} size={18} strich={1.5} />
         <span className="zst-text"><b>{tt(b.name)}</b><small>{kurzVon(b, eng)}</small></span>
         <Strecke n={haltVon(b, eng)} steht={steht} fest={!b.einstellbar && !steht} reihe={reihe} />
-        <span className="zst-tun">{tt(auf ? "Schließen" : tief ? "Einstellen" : "Ansehen")}</span>
+        <span className="zst-tun">{tt(auf ? "Schließen" : rest.darf && tief ? "Einstellen" : tief ? "Öffnen" : "Ansehen")}</span>
       </button>
       {auf ? (
         <div className="zst-auf">

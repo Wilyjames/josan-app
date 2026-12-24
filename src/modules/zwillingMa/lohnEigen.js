@@ -47,8 +47,9 @@ export function lohnFaeden(d, { heute }) {
     if (!z) { if (m === jetzt) neu({ id: "lohn:stunden-ungelesen", titel: "Deine Stunden", zustand: "nicht gelesen", ton: "grau", geste: zuStunden }); continue; }
     if (hier || !z.alle) continue;   // l'Abrechnung dit tout ; sans Schicht passée, rien à attendre
     const s = stand[m] || "unbekannt", f = { id: `lohn:monat:${m}`, titel: `Stunden ${monat}`, detail: satz(z), geste: zuStunden }, deins = z.fehlt + z.abgelehnt;
-    if (s === "zu") neu({ ...f, titel: `Lohnabrechnung ${monat}`, zustand: "Monat abgeschlossen, Abrechnung noch nicht da", am: "buero", wer: "Lohnbuchhaltung", grund: ab ? KOMMT : null });
-    else if (deins) neu({ ...f, zustand: deins === 1 ? "eine Ist-Zeit fehlt" : `${deins} Ist-Zeiten fehlen`, ton: "orange", am: "ma", wer: "Du", grund: "Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen." });
+    if (s === "zu") neu(ab ? { ...f, titel: `Lohnabrechnung ${monat}`, zustand: "Monat abgeschlossen, Abrechnung noch nicht da", am: "buero", wer: "Lohnbuchhaltung", grund: KOMMT }
+      : { ...f, zustand: "Monat abgeschlossen" });   // Abrechnungen pas lues : elle est peut-être là, on n'en dit rien ici
+    else if (deins) neu({ ...f, zustand: !z.fehlt ? (deins === 1 ? "eine Ist-Zeit abgelehnt" : `${deins} Ist-Zeiten abgelehnt`) : deins === 1 ? "eine Ist-Zeit fehlt" : `${deins} Ist-Zeiten fehlen`, ton: "orange", am: "ma", wer: "Du", grund: "Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen." });
     else if (z.pruef) neu({ ...f, zustand: "wird geprüft", am: "buero", wer: "Büro", grund: "Bis zur Prüfung zählt der Plan." });
     else if (m === jetzt) neu({ ...f, zustand: "vollständig bis gestern", ton: "gruen" });
     else if (s === "offen") neu({ ...f, zustand: "Monat noch nicht abgeschlossen", am: "buero", wer: "Lohnbuchhaltung", grund: `Danach kommt deine Abrechnung. ${KOMMT}` });

@@ -9,7 +9,7 @@
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
+import { tt } from "../../../i18n.js"; import { nachfassKnopfZeigen, nachfassWer } from "../nachfassRecht1223.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
 // virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
@@ -281,7 +281,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     setNachfassLaeuft(z.belegungId);
     try {
       await unterkunftRepository.nachfassBestaetigen(hausId, z.belegungId,
-        { akteur, rolle: drole });
+        nachfassWer(akteur, drole, schreibRechte));   // unterkunft:nachfassen_nach_recht_1223
       toast && toast("✓ " + tt("Belegung nachgefasst — weiterhin aktuell"));
     } catch (e) {
       toast && toast(e.message, "err");
@@ -802,10 +802,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${datumDe(z.faelligAm)}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt(z.tageBisFaellig === 1 ? "Tag" : "Tagen")}`}</span>
-                    <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
+                    {nachfassKnopfZeigen(drole, schreibRechte) && <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
-                      ⏰ {tt("Noch aktuell")}</button>
+                      ⏰ {tt("Noch aktuell")}</button>}
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">

@@ -10,7 +10,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const KVD = {
   PROJ: "20261108100000_kv_droits_projektionen.sql",
@@ -37,7 +37,7 @@ export async function weltAufbauen() {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const ohne = ROT ? Object.values(KVD) : [];
-  for (const f of migrationsListe()) if (!ohne.includes(f)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f)) await (ohne.length ? spielenOhne : spielen)(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
