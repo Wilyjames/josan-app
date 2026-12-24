@@ -19,9 +19,9 @@ const PORTEN = async () => {
     maGlocke: (x) => g.maLohnGlockeSenden(n.notificationsRepository, x), maText: g.abrechnungGruppeGlocke, ist: async () => { const i = await st.sGet("state:ist", null); return lf.leseFehlerFuer("state:ist") ? null : i; } };
 };
 
-/** @param o { faelle (choisis par la personne), kategorie, text, grund (mois clos), fortschritt(n), lebt() }
+/** @param o { faelle (choisis par la personne), kategorie, text, grund (mois clos), fortschritt(n), geschrieben(fall, eintrag) }
  *  @returns { fertig: [id], nicht: [{ id, text }], fehler?: phrase si rien n'a pu commencer } */
-export async function gruppeAbrechnen({ faelle, kategorie, text, grund = "", fortschritt = null }, porten = null) {
+export async function gruppeAbrechnen({ faelle, kategorie, text, grund = "", fortschritt = null, geschrieben = null }, porten = null) {
   const P = porten || await PORTEN(), i = ich(), fertig = [], nicht = [];
   if (!i) return { fertig, nicht, fehler: SETZEN_TEXT.keiner };
   const ist = await P.ist(); if (!ist) return { fertig, nicht, fehler: SETZEN_TEXT.ungelesen };
@@ -31,8 +31,8 @@ export async function gruppeAbrechnen({ faelle, kategorie, text, grund = "", for
       const r = ist[f.istKey];
       if (!r || s(r.st) !== "ok" || s(r.von) !== f.ist.von || s(r.bis) !== f.ist.bis || s(r.pause) !== s(f.ist.pause)) throw new Error(SETZEN_TEXT.geaendert);
       const x = { sid: f.sid, tag: f.tag, person: f.person, ort: f.ort, minuten: f.minuten, kategorie, text, vorschlagMinuten: f.vorschlag, satzCentProStunde: f.satzCent, funktion: f.funktion, andereMinuten: f.andere, akteur: i.name, rolle: i.drole, clientRequestId: `${lauf}:${f.id}`, glocken: false };
-      if (f.zu) await P.nachtragen({ ...x, grund }); else await P.setzen({ ...x, erwartetAbrechnung: null });
-      fertig.push(f.id);
+      const e = f.zu ? await P.nachtragen({ ...x, grund }) : await P.setzen({ ...x, erwartetAbrechnung: null });
+      fertig.push(f.id); if (geschrieben) geschrieben(f, e);   // die Zeile, die das Rückgängig braucht
       // la cloche part à la première Schicht réglée, pas à la fin : la page peut se fermer en route
       const m = `${lauf}:${f.monat}`;
       if (!gerufen.has(m)) { gerufen.add(m); for (const an of P.ziele) { try { await P.glocke({ an, typ: f.zu ? "zeitbefund_nachtrag" : "zeitbefund_abgerechnet", prioritaet: "wichtig", id: `zeitbefund-gruppe:${m}:${an}`, titel: f.zu ? "Nachtrag nach Monatsabschluss — bitte ansehen" : "Lohn-Manager hat Stunden abgerechnet — bitte ansehen", text: `Mehrere Schichten im ${monatWort(f.monat)}` }); } catch (e) { console.warn("[lohn-stunden] cloche", e); } } }
