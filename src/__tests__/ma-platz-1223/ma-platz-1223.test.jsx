@@ -67,6 +67,14 @@ describe("Stunden · « Geplant »", () => {
   });
 });
 
+it("Tank et Material (ordre du Chef, 24.12.) : le titre reste en haut, l'explication est en bas et se lit sans toucher", async () => {
+  const { default: PlatzZu } = await import("../../modules/ma-design/PlatzZu.jsx"); const zu = (o) => renderToStaticMarkup(<PlatzZu titel="So geht es" text="Scanne" {...o} />);
+  expect(zu({ offen: true })).toMatch(/^<details[^>]* open/); expect(zu({})).not.toMatch(/^<details[^>]* open/);
+  const lies = (n) => fs.readFileSync(`src/modules/maB3/${n}.jsx`, "utf8");
+  for (const n of ["TankMa", "MaterialMa"]) expect(lies(n)).toMatch(/<PlatzZu titel="So geht es[^"]*" offen /);
+  expect(lies("TankMa")).not.toMatch(/platz \? null : <><h2>/); expect(lies("MaterialMa")).not.toMatch(/platz \? null : <>\{"Alles im Blick/);
+});
+
 it("la fiche existe ; l'étiquette longue passe à la ligne sur tout téléphone", () => {
   expect(fs.readFileSync("docs/schalter/ma-platz-1223.md", "utf8")).toContain(MA_PLATZ_SCHALTER);
   const css = fs.readFileSync("src/modules/ma-design/ma-shell.css", "utf8"), vor = css.slice(0, css.indexOf(".mx-sc .mx-pc { white-space: normal; }"));

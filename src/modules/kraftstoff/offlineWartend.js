@@ -53,4 +53,12 @@ export function wartendeMarkieren(anfragen, schlange) {
   return (anfragen || []).map((a) => (a && !a.offlineWartend && a.clientRequestId && s.has(String(a.clientRequestId)) ? { ...a, offlineWartend: true } : a));
 }
 
+/** MA-3 24.12.2026 (J1) — le Beleg encore sur le téléphone : la copie locale dit déjà « Beleg erhalten », le serveur n'a rien. `schlange` = les
+ *  clientRequestId des Belege neufs encore dans la file. L'Anfrage porte alors `belegWartet` ; ni son statut ni son Beleg ne changent. */
+export function wartendeBelegeMarkieren(anfragen, schlange) {
+  if (!schlange || !offlineWartendAn()) return anfragen;
+  const s = new Set(String(schlange).split("|"));
+  return (anfragen || []).map((a) => (a && a.beleg && a.beleg.clientRequestId && s.has(String(a.beleg.clientRequestId)) ? { ...a, belegWartet: true } : a));
+}
+
 export function _wartendLeeren() { WARTEND.clear(); version = 0; }

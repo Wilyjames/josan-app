@@ -233,7 +233,7 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
   ? tt(GERAET_DES_SAKRA) + String(g).slice(GERAET_DES_SAKRA.length) : String(g || ""));
 
 export default function DokumentAnsicht({
-  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "", bueroProjekt = null, onPflichtQuittieren = null, freigabeFrage = null,
+  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "", bueroProjekt = null, onPflichtQuittieren = null, freigabeFrage = null, planAbgleich = null,
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
   // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
   // circulation sans rien effacer :
@@ -1446,16 +1446,16 @@ export default function DokumentAnsicht({
         <h4>{tt("Noch zu ergänzen")}{offen.length ? " · " + offen.length : ""}</h4>
         {!offen.length &&
           <p className="dka-leer">{tt("Nichts offen — alle Angaben dieser Vorlage sind belegt.")}</p>}
-        {!!offen.length &&
+        {(planAbgleich || ((fehlt) => fehlt(() => true)))((noch) => !!offen.length &&
           <ul className="dka-liste" data-testid="dka-offen">
-            {offen.map((o) => (
+            {offen.filter(noch).map((o) => (
               <li key={o.feld + "|" + o.label} className={o.pflicht ? "dka-pflicht" : ""}>
                 <span className="dka-e-label">{tt(o.label)}</span>
                 {o.pflicht && <span className="wchip red">{tt("Pflicht")}</span>}
                 {o.grund && <span className="dka-e-grund">{tt(o.grund)}</span>}{o.pflicht && !o.quittung && bueroLn && onPflichtQuittieren && darfSchreiben && !d.unterschriften.length && <button type="button" className="btn-ghost sm" data-testid="dka-quittieren" disabled={laeuft} onClick={() => quittieren(o)}>{tt(TROU_KNOPF)}</button>}
               </li>
             ))}
-          </ul>}
+          </ul>)}
         {!!pflicht.length &&
           <p className="dka-warn">{tt("Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus.")}</p>}
       </section>

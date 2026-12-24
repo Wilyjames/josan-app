@@ -248,9 +248,8 @@ export const A1_APP = Object.freeze([
   Object.freeze(["const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt),wst=wochenStunden(week,EV,planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}));   /* A1 23.12 : « geplant » compte comme la Tagesübersicht et la Wochenbilanz (absents et refus à part) ; le montant ne change pas */", "const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);"]),
   Object.freeze(["import { schichtZahlen, wochenStunden } from", "import { schichtZahlen } from"]),
   // A1 24.12 (seite:ein_block_1224, AUS : la ligne de Josan d'hier) : tout le bas de page dans un bloc.
-  Object.freeze([" import EinBlock from \"../modules/gemeinsam/EinBlock.jsx\"; import { einBlockFuer } from \"../modules/gemeinsam/einBlock.js\";", ""]),
-  Object.freeze(["{einBlockFuer(view)?null:<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8", "<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8"]),
-  Object.freeze(["</DispoFalte></div>}<EinBlock view={view} josan={bandUnten?null:josanBeifahrer} onGesehen={bandZahl.onGesehen} onGehZu={(a,s)=>bandOeffnen(a,s)} onSpaeter={(s)=>bandSpaeter(s)} onLage={()=>{go(\"lage\");}} onDossier={(s)=>{setSmartDossier(s&&s.id?s.id:null);}}/>", "</DispoFalte></div>"]),
+  Object.freeze([" import EinBlock from \"../modules/gemeinsam/EinBlock.jsx\";", ""]),
+  Object.freeze(["</DispoFalte></div><EinBlock view={view}/>", "</DispoFalte></div>"]),
   Object.freeze(["{konflikteDerWoche(planKonflikte,week.tag).length>0&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={konflikteDerWoche(planKonflikte,week.tag)} woche={week}", "{planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}"]),
   Object.freeze(["aufFehler:(e,k,w)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);const zurueck=planAbgelehnt(e)?abgelehntZurueck({tag:k,abgelehnt:w,gespeichert:planBasis(k),datei:saveT.current,setData}):\"\";if(zurueck)setTimeout(()=>toast(zurueck,\"warn\"),0);", "aufFehler:(e,k)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);"]),
   Object.freeze(["setCc([]);erstNachAntwort(lauf,toast,tt(\"Private Nachricht gesendet\"),\"state:dispomsgs\").then(ok=>{if(!ok)setTxt(x=>x||t);});", "setCc([]);toast&&toast(tt(\"Private Nachricht gesendet\"));"]),
@@ -782,6 +781,9 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 24.12 (fix:urlaub_nachholen_1224) : le décompte refait au retour du serveur
+    Object.freeze([" import { useUrlaubNachholen } from \"../modules/abwesenheit/urlaubNachholen1224.js\";", ""]),
+    Object.freeze(["useUrlaubNachholen(data,props.toast);", ""]),
     // Z5 24.12 (fix:monat_ungelesen_1224) : la phrase d'un Monatsabschluss pas lu, et la relecture
     Object.freeze(["monatWort } from \"../lib/monatUngelesen1224.js\"; import { monatUngelesenToast, useMonatRunde } from \"../lib/monatRunde1224.js\"; import { ", ""]),
     Object.freeze(["msg=monatUngelesenToast(msg,type);", ""]),
@@ -839,9 +841,9 @@ export const MA3_QUELLE = Object.freeze({
 // CSS-BUERO (24.12, huit écrans au téléphone, sans clé) : quatre sections d App.jsx se ferment sur leur titre (gemeinsam/SecFalte.jsx) ; des lignes existantes, aucune ajoutée.
 export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["SecZu } from \"../modules/gemeinsam/SecFalte.jsx\"; import { ", ""]),
-  Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
+  Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte={false}", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
-  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
+  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
   Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
