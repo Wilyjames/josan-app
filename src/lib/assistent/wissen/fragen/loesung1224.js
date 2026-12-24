@@ -11,6 +11,7 @@
 // ============================================================
 import { ansichtenVon, darfSchreiben } from "../../../roles.js";
 import { LOESUNG_SCHALTER, loesungAn } from "./loesungSchalter1224.js";
+import { loesenFuer } from "./loesen1224.js";
 import { SCHIRM_NAME } from "../../katalogOrdre1224.js";
 import { FOLGEN, FOLGEN_STADT, wasJetzt } from "./folgen.js";
 
@@ -111,7 +112,7 @@ function darfDirekt(d, k) {
  * @param o.titel le nom de la question (« TÜV fällig ») ; o.morgen « TT.MM.JJJJ » : la tâche d'un autre service demande un jour (koordination/logic.js#fristPflichtFuerAuftrag), la carte le montre et il se change ; o.tag : le jour demandé (sinon aujourd'hui)
  * @returns null | { wer: "", frage, text, satz, sofort?, ziel?, worte? } : la forme de `nachfrage` (formulierung.js), que « Ja » et « Mach das » lisent déjà
  */
-export function loesungFuer(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
+function eigene(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
   const e = FOLGEN[id] || FOLGEN_STADT[id], k = kontext || {}; if (!e || !k.drole || !loesungAn() || !wasJetzt(id, antwort, k.drole).length || (antwort.zeilen || []).some((z) => z && z.tun)) return null;
   const d = DIREKT[id], direkt = d && darfDirekt(d, k) ? d.tun(antwort, { tag, drole: k.drole }) : null; if (direkt) return { wer: "", ...(RAPPEL.has(id) ? alsRappel(id, direkt, antwort) : direkt) };
   const an = e.dran && e.dran !== k.drole ? AN[e.dran] : null; if (!an) return oeffnen(id, antwort, k);
@@ -119,4 +120,8 @@ export function loesungFuer(id, antwort, { kontext = null, titel = "", morgen = 
   // qui ne donne pas de tâche (QM), ou quand la Geschäftsführung décide : on demande, on n'ordonne pas
   if (e.dran === "chefin" || k.drole === "qm" || !menue.includes("todos") || !morgen) { const bitte = bitteText(id, e, titel); return { wer: "", frage: `Soll ich ${an[1]} fragen: „${bitte}“?`, text: `Ja, ${an[1]} fragen`, satz: `Frag ${an[1]}: ${bitte}`, sofort: true }; }
   return { wer: "", frage: `Soll ich ${an[0]} die Aufgabe geben: „${was}“, bis ${morgen}?`, text: `Ja, Aufgabe an ${an[1]}`, satz: `Weise ${an[0]} eine Aufgabe zu: ${was}, bis ${morgen}`, sofort: true };
+}
+/** La même, avec `loesen` quand le registre commun a ses boutons pour ces lignes (loesen1224.js) : l'écran montre alors ceux-là, les mêmes que dans la ville et sur la Lage ; `text` et `satz` restent le secours. */
+export function loesungFuer(id, antwort, o = {}) {
+  const r = eigene(id, antwort, o); if (!r) return null; const loesen = loesenFuer(id, antwort, o.kontext); return loesen ? { ...r, loesen } : r;
 }
