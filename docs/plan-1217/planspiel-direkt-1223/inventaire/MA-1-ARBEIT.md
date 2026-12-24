@@ -172,4 +172,17 @@ Joué au banc à 360, monde inventé, appareil sans copie, lectures en panne (50
 | Cloche | déjà juste : attente, puis « konnten nicht geladen werden » | inchangé |
 | Nachweise et Schulungen (Profil) | déjà juste | inchangé |
 
-MANQUE : une ancienne copie du dossier sur l'appareil dit encore « Alles erledigt » sans dire qu'elle est ancienne. Pas essayé : vrai téléphone, vraie base.
+FAIT le 24.12. : une ancienne copie du dossier dit maintenant de quand elle est (23580ae1ba2). Pas essayé : vrai téléphone, vraie base.
+
+### Bureau, le 24.12.
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Personal, lecture refusée | « 0 von 0 Dokumenten vorhanden », « Heute gesperrt: 0 Personen » | « Personal konnte nicht geladen werden » et le bouton |
+| Stammdaten refusées | « Keine Mitarbeiter », « keine Aufnahme offen » | « Konnte nicht geladen werden » et le bouton |
+| Urlaub, Anträge ou Bürotage pas lus | « Genommen: 0 » | « — » |
+| Verbandbuch, PSA-Ausgabe en panne | la phrase, sans bouton | la phrase et « Erneut laden » |
+| Verlauf en panne | « 0 Einträge », « Keine Einträge » | « Der Verlauf ist gerade nicht geladen » et le bouton |
+| Verlauf, deux appareils ouverts | la ligne de l'autre manquait | elle arrive en 30 s au plus |
+
+MANQUE : Fuhrpark, Unterkunft, Projekte, Lohn, QM (en cours) ; les petits Verlauf dans Lohn, Dokumente et Fahrzeug, pas regardés.
