@@ -8,6 +8,8 @@ export const DATEI_BLEIBT = [
   /^src\/lib\/dispo\/wocheErsetzenPlan\.js$/, /^src\/lib\/export\//, /^src\/lib\/smart\/quellenWorte\.js$/, /^src\/modules\/dokumentation\/logic\.js$/,
   /BaustelleEigentum\.jsx$/, /^src\/modules\/einsatzsteuerung\/zusatz\.js$/, /TeamPushHinweis\.jsx$/, /MaPlan\.jsx$/, /teamPush\.js$/,
   /^src\/modules\/notifications\/ereignisse\.js$/, /kommRubriken\.js$/, /StatistikBereich\.jsx$/, /josanFormular\.js$/,
+  // le texte légal Art. 13 DSGVO (Textfassung 5, validée et confirmée par les gens) : un mot changé demande une nouvelle Textfassung, au Chef de le dire
+  /^src\/modules\/tagesbericht\/konstanten\.js$/,
 ];
 /** L'entreprise ou l'app, reconnue à ses mots voisins. `#` = la place de « Josan ». */
 const FIRMA = [
