@@ -119,3 +119,8 @@ Essais : les rouges restants sont ceux de la base b0fc4a154d08 (replis-statique,
 
 **Migration, APRÈS cette version de l'app** : 20261223684000 (c4/fakten-wieder-offen-1224 @ fd042ff52de, avec inverse et banc). Elle rouvre les faits fermés à tort que plus aucune app n'a mesurés depuis ; le premier navigateur confirme ou referme.
 **Avant, en lecture seule** : A4-ZU-UNRECHT-GESCHLOSSEN.sql (combien) et A4-WOCHENBILD.sql (photos de la semaine pas entières). Si « ohne_durchgang_danach » est à 0 partout, la migration ne sert à rien.
+
+## Lot 21 — c4/h98-listen-ressourcen-1224 @ a77c7a978a2 (24.12.)
+
+Sur c4/h98-naechste-1224 @ 9e23fe3b6a8. Pages longues : toutes les pages A4 sous 8 écrans, onglets compris. Aucune clé, aucune migration. Répare aussi la feuille critique illisible de la tête commune (marques de conflit) et deux gardes rouges du téléphone.
+Vérifié : 1 512 bancs voisins verts ; reste rouge, déjà avant : ZentraleBand.jsx (nombre de lignes contre h86). Attente changée sur ordre : `ressourcen-css-1222-chromium` (une longue liste défile dans sa boîte au téléphone).
