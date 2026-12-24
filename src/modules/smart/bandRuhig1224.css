@@ -2,12 +2,12 @@
    vers la Lage. Plus de barre dorée à gauche, plus de pastille autour du lieu, plus de bouton collé à la ligne du dessus. */
 @media screen and (min-width: 641px) {
   .shell .content .jd-band.jd-band-zeile { padding: 4px 16px; gap: 0; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
-  .shell .content .jd-band-zeile > .jd-kopf { padding: 12px 0 0; gap: 8px; font-size: .78125rem; line-height: 1.125rem; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
-  .shell .content .jd-band-zeile > .jd-zeile-knopf { width: 100%; min-height: 48px; padding: 6px 0; gap: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: .875rem; line-height: 1.3125rem; text-align: start; }
+  .shell .content .jd-band-zeile > .jd-kopf { padding: 12px 0 0; gap: 8px; font-size: var(--fs-sm); line-height: 1.125rem; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .jd-band-zeile > .jd-zeile-knopf { width: 100%; min-height: 48px; padding: 6px 0; gap: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: var(--fs-md); line-height: 1.3125rem; text-align: start; }
   .shell .content .jd-band-zeile > .jd-zeile-knopf::before { content: none; }
-  .shell .content .jd-band-zeile .jd-zeile-art { flex: 0 1 auto; min-width: 0; max-width: 50%; margin-inline-start: auto; white-space: normal; overflow-wrap: anywhere; text-align: end; padding: 0; border: 0; border-radius: 0; background: none; font-size: .78125rem; font-weight: 450; line-height: 1.125rem; color: var(--tx-muted); }
-  .shell .content .jd-band-zeile > .jd-anderswo { flex-wrap: nowrap; gap: 12px; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: .875rem; line-height: 1.3125rem; }
-  .shell .content .jd-band-zeile > .jd-anderswo > .jd-g { flex: none; min-height: 36px; margin: 0 0 0 auto; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: .875rem; font-weight: 600; box-shadow: none; }
+  .shell .content .jd-band-zeile .jd-zeile-art { flex: 0 1 auto; min-width: 0; max-width: 50%; margin-inline-start: auto; white-space: normal; overflow-wrap: anywhere; text-align: end; padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--fs-sm); font-weight: 450; line-height: 1.125rem; color: var(--tx-muted); }
+  .shell .content .jd-band-zeile > .jd-anderswo { flex-wrap: nowrap; gap: 12px; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: var(--fs-md); line-height: 1.3125rem; }
+  .shell .content .jd-band-zeile > .jd-anderswo > .jd-g { flex: none; min-height: 36px; margin: 0 0 0 auto; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-md); font-weight: 600; box-shadow: none; }
   .shell .content .jd-band-zeile > .jd-anderswo > .jd-g:hover { background: var(--flaeche-tief); }
   .shell .content .jd-band-zeile .sm-chip { flex: none; }
 }
