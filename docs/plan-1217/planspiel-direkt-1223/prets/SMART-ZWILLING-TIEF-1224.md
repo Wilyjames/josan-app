@@ -43,6 +43,70 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 
 ## Parts (chaque fenêtre remplit la sienne)
 ### T1 · ZWILLING-SMART-1
+État des lieux (24.12., lu dans `c4/zug18b-stand-1550` pour l'app et `c4/jumeau1-ruhe-1224` pour la page ; rien lancé encore). Branche `c4/zwilling-smart-1-1224`, clé `zwilling:stadt_sprechen_1224`.
+
+**Ce qui existe et marche déjà (clés allumées en production)**
+| Quoi | Où | Clé |
+|---|---|---|
+| Josan lit la ville avec les blocs de la page et répond : « Was brennt heute? », « Wer kann einspringen? », « Was passiert, wenn … ausfällt? », questions à un chiffre | `planspielFassung/josan/` (`frage.js`, `antwort.js`, `kopf.js`, `lesung.js`) | `josan:zwilling_eins_1223` |
+| « Was wäre, wenn Ali fehlt? » se joue DÉJÀ dans le vrai moteur de la ville (le même fichier `kern-…js`, dans un Worker), d'aujourd'hui à dimanche, sans rien écrire | `josan/rechenwerk.js`, `antwort.js#wenn` | la même |
+| Un bouton « Im Digitalen Zwilling öffnen » ouvre un cas, une maison, ou une panne en Simulation | message `josan-ziel`, `josan/post.js#zielRein`, page `seite/josan.js#ziel` | la même |
+| La ville envoie une phrase à Josan, le cas ouvert voyage avec ; Josan en parle une fois, puis le garde 10 minutes | `josan-frage`, `josan/post.js` | `planspiel:karte_josan_frage_1222` |
+| Josan répond dans la ville même, avec la lecture à l'écran | `josanStadt/`, page `seite/josan-antwort.js` | `planspiel:josan_antwort_1223` |
+| Dictée et réponse parlée dans l'assistant ; une phrase dite entre par le même chemin qu'une phrase écrite | `modules/assistent/stimme.js`, `AssistentFrage.jsx` (`stellen(…, { gesprochen })`) | — |
+| Carte « Ja », exécution, Rückgängig des Aufträge | `lib/assistent/auftragLauf.js`, `AuftragKarte.jsx` ; un ordre préparé se pose par `stellen(satz, { befehlStatt })` | — |
+
+**Ce qui dort (écrit, pas montré)**
+- Le moteur rend la chaîne (7 étapes), les 8 conditions et les profils touchés (`simkern` : `kette`, `bedingungen`, `profile`) : la réponse de Josan n'en dit rien, elle ne donne que des heures et des Wege.
+- Dans la page : `act('folgen')` éclaire tous les chemins d'un cas vers ce qu'il touche ; `act('licht:…')` éclaire tout autour d'une Schicht ; `act('faelltAus:ma:…')` ouvre le « Was wäre wenn? » riche (sim 6). Josan n'appelle aucun des trois : son bouton ouvre le cas nu, et la panne dans l'ancienne vue (sim 4), qui ne montre qu'un message quand aucune Schicht ne s'ouvre.
+- `body[data-ruhe=fokus]` existe comme attribut, aucun style ne s'en sert : la ville ne s'assombrit pas autour d'un cas.
+- Au téléphone, « Zeig mir den Fuhrpark » n'est compris qu'à la voix (`ruhe-telefon.js#fertig`) ; écrit, c'est un simple filtre.
+
+**Ce qui manque pour T1**
+1. « Zeig mir, was morgen gefährlich ist » : aucune phrase ne lit « gefährlich », « morgen », « zeig mir ». Josan ne sait dire que « heute ».
+2. La ville n'agit pas seule : il faut toucher un bouton. Une ville déjà ouverte ne reçoit rien (le but n'est envoyé qu'à l'ouverture).
+3. Aucun but pour une chaîne, un jour ou une Schicht : seulement cas, maison, panne.
+4. « Mach das » après une réponse de la ville ne fait rien : la réponse ne porte aucun geste exécutable. Un Weg calculé (« Marco springt ein ») ne devient pas un Auftrag avec « Ja ».
+5. Après un Auftrag exécuté depuis Josan, la ville ne montre pas le résultat.
+6. « Mach weiter » : rien ne le lit.
+
+**Mes lots, dans l'ordre**
+| Lot | Ce que la personne vit | Fichiers |
+|---|---|---|
+| 1 | « Zeig mir, was morgen gefährlich ist » (aussi heute, un jour, « was droht ») : Josan nomme le lieu, la chaîne de ce qui est touché (Schicht, personne, véhicule, lit, Nachweis, heures de l'équipe), le meilleur geste, et un doigt mène à la ville. Même nombre que la tuile « In Gefahr ». | neufs dans `planspielFassung/stadtSprechen/` ; une ligne d'appel dans `josan/kopf.js` et `josanStadt/antworten.js` |
+| 2 | La ville agit seule : elle va au lieu, s'assombrit autour, éclaire la chaîne ; ouverte ou non. « Was wäre, wenn … » ouvre la vue riche. | page : un fichier neuf + `josan.js#ziel` (avec JUMEAU-1) ; app : `post.js#zielRein` |
+| 3 | « Mach das » : le Weg proposé devient un Auftrag, carte « Ja », exécution par le chemin existant, Rückgängig ; la ville montre ensuite le résultat. | neufs + `befehlStatt` |
+| 4 | Voix : la même chose dite, dans l'assistant et dans la barre de la ville (branché sur FONCTIONS-2 et sur `fragtZurueck` de A5). « Mach weiter ». | selon FONCTIONS-2 |
 ### T2 · ZWILLING-SMART-2
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
+
+## Les moteurs, comment les appeler, ce qui dort (JUMEAU-3, 24.12., pour ZWILLING-SMART-3 et -4)
+Lu dans le code de `c2/zug21-stand-1534`. « Dort » = aucun fichier de l'app ne l'importe (compté par grep, hors essais).
+
+**Deux familles de moteurs. Ne pas les mélanger : elles ne donnent pas le même nombre.**
+| Famille | Entrée | Appel | Où on le voit |
+|---|---|---|---|
+| Ville (SIMKERN, OPTIMUM) : `planspiel1215/host/plan1222/` | `EIN = eingangAusApp({ stand: mitTuevLuecke(appStand(), jetzt), katalog, jetzt })` (`simkern/eingang.js`) | `OZ.vorschlagen(EIN, { merk })` le meilleur plan · `OZ.heuteLesen` ce qui est rouge · `OZ.zieleVon` les buts · `OZ.umkehrenFuer(EIN, ziel)` ce qu'il faudrait pour un but · `OZ.schwachLauf` les points faibles (`optimum/zwillingModell.js`) ; `SK.rechnen(EIN, ereignisse, { umfang })` joue une panne | page de la ville, `planspielFassung/direkt/teile/eingang.js` et `wochenpruefung.js` |
+| V2 (15 sources) : `v2/` | `a = anschlussLesen(appStand-Felder, { von, bis, richter: RICHTER_OHNE_LOHN, werkzeuge: v2Werkzeuge() })` (`anschluss/lesen.js`) | `gesamtRechnen(a, stand, opt)` → `g.jeEngagement[].domaene.{personal,fahrzeug,bett,material}` (`anschluss/gesamtEcht.js`) ; `variante(welt, { plusRessourcen, ohneRessourcen, plusFahrzeuge, … })` puis `gesamtPruefen` pour un « et si » (`szenario/gesamt.js`) | Zwilling › Lage, Wochenplan, Vergleich |
+
+La ville lit **la semaine d'aujourd'hui** (`montagDes(heute)`), jamais celle affichée. `merk` n'est qu'une mémoire de calcul. Une source non lue rend `gelesen: false` avec `grund` : pas de chiffre.
+
+**Un but → des variantes (T4).** `v2/ziel/` : `realZustand({ wochen, stammdaten, verf, von, bis, echt, mittelQuellen })` fabrique `{ mandat, zustand }` depuis le plan ; `zielSuche(mandat, zustand)` (`varianten.js`) rend `referenz`, `sparsam`, `robust`, chacune avec `abgedeckt`, `zuteilungen`, `volumen`, `kosten`, `zustand`. Raccourcis déjà faits : `zielEcht(stand, { heute })` et `strategieReal(stand, { heute, horizontTage, optionen })` (`v2/ansicht/inverse/reelWelt.js`). Véhicule, lit, matériel d'une variante : `mittelMitTeam(m, variante)` ; une location : `langzeitmieteRechnen(m, { ab, anzahl })` (`alleQuellen1224.js`, clés `zwilling:ziel_alle_quellen_1224` et `zwilling:ziel_mittel_suche_1224`). Message « Übernehmen » : `zwillingNeu/entscheidung/modell.js nachricht(e, w, …)` ; `w` vient de `wegAus`, non exportée.
+
+**Le plan B de la nuit (T3).** Rien ne le fait encore. Les briques : `angespanntesteNacht(zustand, { von, tage })` (`v2/ziel/angespannt.js`) donne la nuit la plus tendue et une panne à jouer ; `SK.rechnen(EIN, [{ art: "ausfall", personId, von, bis }])` rend les options ; `OZ.schonAusgefallen` pose les absences déjà lues. Côté serveur : `netz_motor_ticken()` fait avancer les Abläufe ; aucun calcul de plan n'y tourne (les moteurs sont dans le navigateur).
+
+**L'autopilote (T5).** Niveaux par Bereich et par Ablauf : `zwillingNeu/steuerung/` (`modell.js bereiche`, `planFuer`, `tun.js uebernehmen`) ; ce que chaque Ablauf fait seul : `beginn.js selbstVon`. Sur la page de la ville : `planspielFassung/direkt/autopilotWache.js` (s'arrête quand la lecture a plus de 60 minutes : gardé, ordre confirmé). `autopilot:geld_1214` ne s'allume jamais ; rien vers Lexoffice.
+
+**Ce qui dort**
+| Moteur | Ce qu'il sait faire | État |
+|---|---|---|
+| `v2/ziel/termin.js terminSuche({ starts, engagementFuer, ressourcen })` | nouveau chantier à date négociable : chaque départ possible est essayé avec l'équipe ENTIÈRE (c'est le cœur de T4) | aucun appelant |
+| `v2/ziel/schnittstelle.js` : `fahrzeuge`, `betten`, `artikel` d'un engagement ; ressources `fahrzeug`, `bett`, `artikel` | la recherche sait placer véhicules, lits et articles | `realZustand` ne les remplit jamais : la recherche ne place que des personnes |
+| `v2/ziel/weltBruecke.js zustandAusWelt`, `weltAusZustand` | traduit le monde V2 en état de la recherche et retour, sans perte : la passerelle pour le point d'au-dessus | aucun appelant |
+| `v2/ziel/gewinn.js gewinnRechnen({ mandat, zustand, aktionen })` | heures gagnées par une action, seule et combinée | appelé seulement par `rahmen.js` |
+| `v2/gedaechtnis/lektion.js` (`lektionAnlegen`, `schwelleAdoption`) et `lektionSchalter.js` | la fiche d'une leçon ; un seuil rejoué sur l'historique avant d'être adopté (T6) | `lektionSchalter.js` : aucun appelant |
+| `v2/gedaechtnis/lernenLn1220.js` | relie chaque LN à sa semaine de prestation et mesure le délai (T6) | aucun appelant ; clé `concept:v2_lernen_ln_1220` |
+| `v2/szenario/arbeit11Tor.js` | droits comparés, comptes absents, première échéance à risque | aucun appelant |
+
+Je prends le premier : `terminSuche` sur le plan réel (JUMEAU-3).

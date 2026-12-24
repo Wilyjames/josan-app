@@ -219,3 +219,76 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 **Z0 · les alertes déjà réglées se ferment au serveur (24.12, 16:00)** — branche `c4/z0-nachpruefung-1224` @ 5c67ceac13e. Migration 20261224006100 et son inverse, clé `zwilling:nachpruefung_1224` éteinte. 13 essais verts. À jouer avant la pose : `scripts/z0-nachpruefung/zaehlen.sql`.
 - « Träger ohne Recht » : le serveur trouve la même liste que l'écran, cas par cas. Si la fonction de l'écran change un jour, il ne ferme plus rien pour cette règle.
 - « Abwesenheit ungeklärt » se ferme quand plus aucune demande n'attend. L'écran ne compte que la semaine ouverte ; le serveur ne sait pas laquelle, il attend donc plus longtemps.
+
+**Z1 · V5, `kv_zeilen_lesen` : ne plus renvoyer ce que l'app a déjà (24.12.)** — `c4/z1-zeilen-neu-1224` @ 456642c3b0b. Migration 20261224006600.
+- `app_state` et `kv_tabellen_lesen` avaient leur garde (« seulement si la version a changé »). La lecture par lignes passait à côté : chaque écran reprenait les listes entières. Le banc commun coupe les clés de lignes (`bank.mjs`, `kartelesen`), donc cela ne se voyait pas.
+
+| Même parcours, 13 écrans, clés de lignes allumées | Avant | Après |
+|---|---|---|
+| Direction, reçu par lignes | 4,6 Mo | 2,0 Mo |
+| Einsatzleiter, reçu par lignes | 2,2 Mo | 1,4 Mo |
+| Direction, valeurs déjà connues renvoyées | 75 sur 113 | 24 sur 62 |
+
+- Ce qui reste : le Planspiel calcule dans un fil à part, avec sa propre mémoire ; il lit une fois pour lui.
+- `planspiel_lese_sicht_1223` : au banc 40 ms ; les 107 ms du journal ont disparu avec les migrations 001100 et 001200 de SRV2.
+- **Suite, le paquet d'ouverture** : `oeffnung_buendel_lesen` livre les données par l'ancienne porte, l'app les redemande par les lignes. Il sert donc en grande partie pour rien. Je le corrige.
+
+
+**Z3 · F1 et F2 (24.12, 16:14)** — app montée (zug20-stand-1508), base PGlite, monde inventé, clés de la production.
+
+F1, les demandes refusées :
+- 14 profils ouvrent les 68 écrans, le Mitarbeiter 13 adresses : **0 refus réel**. Les seules erreurs sont des demandes que le banc ne sait pas imiter. Les questions sans droit relevées le 23.12. ne sont plus vues.
+- Le compteur de l'app a 1 764 erreurs le 22.12. et 381 le 23.12. ; le serveur annule environ 23 000 transactions par jour en moyenne depuis le 22.10. L'app n'explique donc qu'une petite part.
+- Piste, pas prouvée : une migration d'octobre (20261021225500) note que PostgREST rejouait le code 40001 sans fin ; ces annulations seraient restées dans le compte. Aujourd'hui une seule fonction porte encore ce code (kv_blob_aus_trg).
+- **Attendu de COORD** : trois lectures en production (message de Z3), dont « qui envoie les ROLLBACK ». Sans elles, F1 n'est pas fini.
+
+F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session expirée, deux appareils :
+| Geste | Résultat |
+|---|---|
+| Tagesbericht, texte du jour | Réponse perdue : le texte tapé ensuite quittait le champ. **Corrigé**, 12b8fb543c6 |
+| Tagesbericht, « Notiz an die GF » | Deuxième appui après une réponse perdue : deux notes. **Corrigé**, e32fc7ac7ab ; aussi « Braucht GF », les réponses et l'offre d'une tâche (même porte, pas rejoués à l'écran) |
+| Lohn-Monat, « abgerechnet » | Rien de perdu ; repart 72 s après le retour au plus tard. Rien ne le disait au bureau. **Corrigé**, 98746be6bda |
+| Wochenplan, nouvelle Schicht | Bon : le dit, garde, envoie seul |
+| LN, « Akzeptieren » | Bon : une seule fois, le dit |
+| Dokument, nouveau Nachweis | Bon : panne franche « es wurde nichts geändert », le formulaire garde tout ; réponse perdue, une seule écriture |
+| Deux bureaux, choses différentes | Bon : les deux restent (Lohn, Wochenplan) |
+| Deux bureaux, le même Kasten | Bon : le premier reste, l'autre lit « Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen » |
+| Onglet caché, session expirée, retour | Bon : à jour en 3 s, sans recharger |
+- Portes qui créent quelque chose : 14 relues dans le texte ; toutes reconnaissent une marque déjà vue, sauf l'inscription d'une pièce jointe du Tagesbericht (une ligne sans fichier, que l'écran ne compte plus après 30 minutes).
+- Pas joué : un vrai téléphone, la production, les réglages du Zwilling pendant une panne.
+
+**K7 · S3 (24.12)** — `c4/k7-s3-1224` @ 52ba0bb6afb, base `c2/zug20-stand-1508`. Aucune migration. Aucun droit changé.
+- `npm audit`, code livré : jsPDF 4.2.1, DOMPurify 3.5.2, react-router 7.18.5, @capacitor/ios 8.5.1 (e771637080a). Le reste ne sert qu'à bâtir, ou à exceljs côté Node (le corriger ferait redescendre exceljs). Fonctions Edge : rien à monter.
+- Paquet du navigateur : aucune clé secrète, adresse interne, nom réel ni carte des sources. Garde à chaque construction (15f58318da9 puis 52ba0bb6afb) : « ✓ Garde du paquet ». Les noms se contrôlent avec une table hors dépôt (`NAMEN_TABELLE`). `*.localhost` est permis (preuves d'essais dans les registres).
+- Texte d'une personne montré à une autre : ville = 4 écrans le prenaient pour du code → **corrigé** (cfece6fb159). Ensuite 80 lieux ouverts sur un monde piégé, 0 balise. Écrans de l'app, impressions, mails : rien trouvé.
+- Liens et fichiers : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules (208f7017447, 52ba0bb6afb). Le reste était déjà tenu.
+- Essais : ciblés verts (6 fichiers, 53 essais) et construction verte. La série complète tourne encore ; `agenten-app-kraftstoff`, `design.schrift-einheitlich` et `k436-gemeldet` sont rouges aussi sur la base.
+- **Reste, à décider (COORD → Chef)** : l'app du téléphone (APK, iOS) n'a pas de politique CSP, le web en a une. L'ajouter demande un essai sur un vrai téléphone.
+
+**K7 · S4 (24.12)** — `c4/k7-s4-1224` @ a476756b1b6. Migration **20261224007000** + inverse. Pas posée.
+- `search_path` fixé sur 19 des 38 fonctions : celles que PostgreSQL appelle vraiment. Aucun corps, droit ni volatilité changé ; réponses identiques ; rejouable ; l'inverse rend l'état d'avant.
+- Les 19 autres sont intégrées dans la requête : un `set` le leur interdit (historique 0,95 → 3,2 s au banc, `grundschluessel` 45 → 479 ms). Laissées exprès ; aucune n'est SECURITY DEFINER. Le contrôle officiel les signalera encore.
+- 3 vues (`ma_dokumente_meta`, `mitarbeiter_bewertung`, `stats_rentabilitaet_baustelle`) : **gardées**. Lecture seule pour `authenticated`, filtrées par `authorize`, et `stats_…` ne lui est même pas accordée. `security_invoker` changerait les réponses (Einsatzleiter et Teamleiter perdraient leurs documents ; la note deviendrait un refus pour tous).
+
+**Les deux réglages du compte Supabase (geste du Chef, production puis test)**
+1. Durée du code : Dashboard → Authentication → Sign In / Providers → Email → « Email OTP Expiration » = **3600** → Save.
+   Attention : le même réglage vaut pour les **liens d'invitation et de mot de passe**. Avec 3600, une personne invitée a une heure pour ouvrir son mail ; après, il faut renvoyer l'invitation. L'app n'envoie pas de code de connexion, seulement ces liens : garder la durée actuelle est un choix défendable. Au Chef.
+2. Mots de passe volés : même écran (Email) → « Prevent use of leaked passwords » = activé → Save. Demande le plan Pro. Les mots de passe actuels continuent de marcher ; le contrôle joue quand quelqu'un en choisit un.
+
+**Z1 · V5, le paquet d'ouverture (24.12.)** — `c4/z1-oeffnung-zeilen-1224` @ abceb7776f9. Migration 20261224006900.
+- L'app lit 55 clés d'ouverture par leurs lignes. Le paquet ne les apportait que par l'ancienne porte, et la fenêtre d'ouverture ne connaissait pas celle des lignes. Le paquet arrivait à 0,5 s, puis l'app redemandait près de 1 Mo entre 1 et 1,6 s.
+- Maintenant le paquet livre ces lignes, sans envoyer deux fois la même clé, et le fil de calcul de la page en profite aussi.
+
+| Ouverture au banc, 12 premières secondes | Avant | Après |
+|---|---|---|
+| Direction, tout reçu | 5,3 Mo | 4,3 à 4,5 Mo |
+| Direction, lignes redemandées | 24 demandes, 951 Ko | 16 demandes, 37 Ko |
+| Einsatzleiter, tout reçu | 4,7 Mo | 4,1 Mo |
+| Einsatzleiter, lignes redemandées | 14 demandes, 770 Ko | 6 demandes, 26 Ko |
+
+- Suite : `app_state` par lot redonne aussi des clés inchangées (`state:durchfuehrung`, `state:anwesen`) ; la lecture d'une seule clé a sa garde, pas la lecture par lot.
+
+**K7 · S3, suite (24.12)** — `c4/k7-csp-1224` @ e0eff7a9b7c, base `c2/zug20-stand-1508`.
+- App du téléphone : la CSP du web est posée dans `index.html` au moment de `npx cap sync` / `copy` (crochet `capacitor:copy:before`). Le web ne change pas. Au banc (Chromium) : l'app démarre, l'écran de connexion est là, un code glissé dans la page est refusé.
+- **Avant de publier l'app** : essai sur un vrai iPhone et un Android (connexion, photo, export PDF, notifications). Sur un très vieil Android (WebView), Capacitor glisse son pont en script dans la page : la CSP le bloquerait.
+- Série complète de S3 finie : les échecs restants sont tous aussi rouges sur la base : `agenten-app-kraftstoff`, `design.schrift-einheitlich`, `k436-gemeldet`, `t36/e1-stammdaten`, `app2-c2-montage`, `c2-quellen`, `ma-optionen-1219`, `dokumente-telefon-1224`, `hint-rot-latent-chromium`. Pour les fenêtres qui les tiennent (COORD).

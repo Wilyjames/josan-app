@@ -1,4 +1,15 @@
-# « nicht gelesen » disparaît, et Josan fait tous les Aufträge (ordre du Chef, 24.12., 15:40, URGENT)
+# Josan et le Zwilling LISENT la donnée, et Josan fait tous les Aufträge (ordres du Chef, 24.12., 15:40 et 16:19, URGENT)
+
+## LE SENS DE L'ORDRE (le Chef, 16:19, mot pour mot ; passe avant tout ce qui suit)
+> « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire..que ca soit le jumeau ou le josan assistant »
+
+Changer la phrase n'est PAS le travail. Le travail : la donnée existe quelque part, le Zwilling ou Josan va la chercher, la lit et s'en sert. Pour CHAQUE endroit :
+1. Où vit la donnée ? (table, `app_state` / `kv_zeilen`, fonction du serveur, fichier). La nommer.
+2. Pourquoi l'app ne la lit pas ? Jamais demandée ; demandée seulement par un autre écran ; mauvais endroit ou ancien format ; fonction du serveur absente ; droit refusé à un profil qui l'a déjà ailleurs ; trop lente, abandonnée.
+3. Brancher la vraie lecture, par la porte commune (S1 pour Josan, le lecteur de la ville pour le Zwilling), pour les deux à la fois : ce que l'un sait lire, l'autre le sait aussi.
+4. La preuve : la VRAIE valeur à l'écran ou dans la réponse, égale à celle de la base du banc.
+« nicht eingetragen » seulement si la source a été lue et que le champ est vide. Les droits des profils ne changent pas.
+**Le compte à rendre, trois nombres :** données vraiment lues maintenant · champs lus et vides · seulement la phrase changée (ce dernier est un travail à refaire). Une phrase changée sans lecture branchée ne compte pas comme réparée.
 
 ## Le constat
 « nicht gelesen » / « nicht gemessen » / « konnte gerade nicht gelesen werden » est écrit environ 4 900 fois dans le code, pour quatre choses différentes. Exemple faux : « Jubiläen: nicht gelesen. Bei niemandem ist der Eintritt eingetragen. » : la liste EST lue, il manque une saisie.
@@ -30,7 +41,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 | N10 · Smart : chaque ligne du V5 (`docs/KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md`) FAIT avec preuve à l'écran, ou programmée | Z0 (après la fermeture des faits), S1 |
 | P · Le meilleur plan proposé avant « Plan senden » (ci-dessous) | FONCTIONS-1 |
 
-## N1 · La pièce commune (S1, livrée 24.12., branche `c4/josan-fragen-1224`, 0a910d012b5)
+## N1 · La pièce commune (S1, livrée 24.12., branche `c4/josan-fragen-1224`, f56714e3e24)
 `src/lib/assistent/selbstLesen1224.js`
 | Fonction | Usage |
 |---|---|
@@ -42,7 +53,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 
 Les questions du catalogue l'ont déjà toutes : un lecteur qui rend `gemessen: false` est relu une fois sans rien faire de plus. À faire dans chaque lecteur : un refus porte `recht: true` (sinon il est relu pour rien) ; un champ vide passe par `leerImFeld(...)` ou `ohnePlan(...)` de `wissen/fragen/werkzeug.js`, jamais par `nichtGelesen`.
 
-Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après : pas encore mesuré.
+Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après (f56714e3e24) : 2, toutes deux hors de Josan, voir la ligne suivante. Chaque lecture en panne une fois par question (`PANNE=1`, 109 questions, 3 profils) : 14 avant, 9 après ; il reste des semaines du plan que la relecture n'a pas rendues (la réponse le dit et porte « Nochmal lesen ») et une réponse de la ville qui n'arrive pas en 12 s. Dans ce cas une réponse sur quatre met plus de 3 s.
 Vu en passant, pas à moi : « Entfernung nicht gelesen » dans les propositions de remplacement (S2), « Wer dran ist: nicht gelesen » dans la Lage (N9).
 
 ## P · Le meilleur plan avant « Plan senden »
@@ -59,3 +70,10 @@ Dans le Planungsassistent, juste au-dessus de la ligne « Plan senden » (`einsa
 
 ## Écrans premium seulement (ordre du Chef, 24.12., 15:45)
 Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 et 390, clair et sombre, données avec la ligne du lot. CSS-BUERO (bureau) et MA-TELEFON (téléphone) les jugent avant que la clé s'allume.
+
+## Josan explique et règle chaque alerte (P1, 24.12., 16:25, pas fini : S1 et S2 prennent la suite)
+1. **Fait** : `c4/josan-alertes-1224` @ 78a8b219026 (base zug24-stand-1600, poussé). « Warum steht das hier? », « Warum steht die Rechnung hier? », « Wie bekomme ich das weg? » : la raison du fait, depuis quand, ce qui arrive sinon, « Weg, wenn … ». Clé existante `josan:zwilling_eins_1223`, aucune migration.
+2. **Compte, 83 sortes** : raison pour 78 (si le fait n'en porte pas : celle de la règle, sinon « nicht eingetragen »), 5 sujets protégés (paie, absence) disent seulement « geschützter Bereich ». Geste : 40 phrases prêtes pour « Ja » (certaines préparent un écran ou écrivent à la personne), 14 où il manque une date ou un texte, 4 qui interrogent un autre métier, 25 qui ouvrent seulement l'écran (une personne y décide).
+3. **Vérifié** : 224 essais verts dans planspielFassung/josan et smart/profil ; chaque phrase y est comprise avec le droit du profil. **Pas vérifié** : la grande série (1012 fichiers, lancée, aucun résultat), l'écran à 1440 et 390, une exécution « Ja » jusqu'à Rückgängig. Donc pas encore dans la file « À poser ».
+4. **Reste** : voir l'écran ; « Warum? » juste après la liste ; un vrai geste pour les 25 sortes de `OEFFNET` (S2 écrit « unterschrift », à brancher sur `ln_unterschrift_fehlt`) ; Schichttausch : le fait ne porte pas le nom.
+5. **Fichiers** : neufs `planspielFassung/josan/warum1224.js`, `warumFrage1224.js`, `__tests__/warum1224.test.js` ; changés `smart/profil/auftrag.js` (sorte → phrase, le seul endroit à compléter), `josan/kopf.js`, `josan/liegt.js`, `assistent/components/AssistentFrage.jsx`, `lib/assistent/lesart.js`.

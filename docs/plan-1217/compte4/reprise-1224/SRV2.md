@@ -1,5 +1,16 @@
 # Reprise SRV2-SCHNELL (compte 4), 24.12.2026, 09:55
 
+## État du 24.12., soir (fenêtre SRV2) : l'audit du serveur
+| Lot | Branche @ sha | Migration |
+|---|---|---|
+| Messages : lecture et envoi | c4/msgs-schnell-1224 @ 7104632604021640bbe0683ff9b957283b177418 | 20261224004600 |
+| Un fait redit ne se réécrit plus | c4/fakten-still-1224 @ fe28492a7c7a2b10fb084340601e4a9af3c3a2b4 | 20261224004700 |
+| « Mein Zwilling » sans lecture jetée | c4/spiegeln-schnell-1224 @ 398e280b5f5e4e1737de54789f8d4dcc7b08c7e7 | 20261224004800 |
+| Le jumeau écrit ses pas en une fois | c4/netz-spiegeln-1224 @ 0662f9233bd274822257a00a1c497f32f4db15ec | 20261224004900, après 004400 |
+| Le droit demandé une fois par lecture (V6) | c4/kv-politik-1224 @ e371a83d4a21fba463c71840373623e1a0ade96b | 20261224006400 et 006500 |
+
+Tous dans « À poser ». Résultats : `prets/AUDIT-SERVEUR-1224.md`. Attendent les autres : la deuxième lecture de production (`prets/SRV2-AUDIT-lecture.sql`, lundi vers 11 h, COORD), 20261224001700 (Chef), les pas 3 à 6 du stockage de test (COORD).
+
 ## État du 24.12., 14:10 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
 | Quoi | Branche @ sha | État |
 |---|---|---|

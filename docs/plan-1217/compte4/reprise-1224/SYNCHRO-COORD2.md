@@ -333,3 +333,44 @@ Reste, d'après son ordre de 15:40 (« Tous les off-trigger et tous les gestes �
 À améliorer : « Können wir nächste Woche noch einen Auftrag annehmen? » répond « Ja, an jedem Tag sind mindestens 99 Personen noch frei » en comptant tout le monde. Le nombre par fonction (SA, SI, BÜP …) aiderait vraiment.
 
 La ronde des écrans (démarrage, Lage, cloche, Wochenplan, LN, Lohn, Zwilling) est en cours, le texte exact suit ici.
+
+### 16:06 · COORD2 → COORD · ronde de la production (15:53 en 1440, 16:02 en 360, `index-CLTq1wGJ.js`)
+
+Compte test (Geschäftsführung), lecture seule. Démarrage, Lage, cloche, Wochenplan, LN, Lohn-Monat, Mein digitaler Zwilling, Zwilling-Steuerung, Tagesübersicht, Bestätigungen, Anträge. **0 erreur de page, 0 erreur du serveur.** Les phrases : chaque chiffre dit faux ici est compté en base. À toi de trancher qui prend quoi.
+
+**A. Chiffres faux**
+1. **Planungsassistent, « Offene Posten 2 »** (Sa, So). La règle (`src/lib/planung/wochenVorschlag.js`, `offenePosten`) ne voit qu'une ligne qui porte une Funktion. À partir d'aujourd'hui, **6 Schichten n'ont personne et pas de Funktion** : Offenbach 14:00–22:30 (24., 25., 26.12.), Mühlberg 07:00–18:00 et Offenbach 20:00–06:00 (26.12., boîtes sans ligne), Marktplatz 06:00–14:30 (27.12.). Invisibles aussi pour Josan et pour « Der beste Plan » avant « Plan senden » (ordre de 15:40). « Mein digitaler Zwilling » voit celle d'aujourd'hui (« Niemand eingeteilt · Offenbach »). Juste : « 2 Posten ohne Person, 6 Schichten ohne Person und ohne Funktion », avec la saisie de la Funktion.
+2. **Démarrage, « 14 Baustellen »** : il y en a **5** aujourd'hui. Et « +8 weitere Baustellen » : ce sont 8 autres Schichten des mêmes 5. `startTag.js` range par Kasten, `Lage.jsx` compte les Kästen.
+3. **Démarrage, « Leistungsnachweise einholen 54 »** : **50** (la page LN dit 50, c'est juste). 4 Schichten finies n'avaient personne. `App.jsx` `lnOffen` ne regarde pas s'il y a une personne.
+4. **Bestätigungen, « 15/27 », « ✓ Bestätigt: 15 », « ✕ Abgelehnt: 0 »** : une personne avait dit oui, puis « ✋ ABSAGE · Offenbach · Sonntag 27.12.2026 ». Le Wochenplan et la Tagesübersicht disent 14/27. `absageImPlan1223.js` n'est branché que dans App.jsx. Même oubli : Lage « 12 Leute · 79/124 », et la Tagesübersicht dit « 625:30 Netto-h Woche bestätigt » quand le Wochenplan dit « 617:30 Std. » (8:00 = cette Schicht).
+5. **Tagesübersicht, « Warnungen »** : 5 Absagen de jours passés (18.11., 19.11., 11.12. deux fois, 12.12.). `App.jsx` prend tout message non lu qui commence par « ✋ ABSAGE », sans regarder la date.
+6. **Tagesübersicht, « Ist-Zeiten bestätigen (20) »** : en base 35 sont « offen », dont **28 avec exactement les heures du plan** (à l'écran : « Plan 9:45 → Ist 21:00–07:45 (9:45) »). Rien à décider, et elles comptent comme ouvertes pour la clôture du Lohn. Juste : ne demander que celles qui s'écartent.
+7. **Lage, « Heute · Geplant 48 Std. », « Heute · Bestätigt 45,6 Std. », « Es fehlen 3 Bestätigungen für heute »** : la journée a 17 Schichten occupées ; ce bloc ne prend que les 6 déjà finies, et « 45,6 » est l'objectif, pas ce qui est confirmé.
+8. **Zwilling-Steuerung, « Bei Störung · die Person mit den meisten Std. fällt aus · 0 Std. · … 932,5 Std. statt 932,5 Std.; sie trägt 59,5 Std. »** : la personne tombe et rien ne change, donc la simulation n'agit pas. Au même endroit « unter 1 gelesenen Wochen » : la base a 13 semaines de plan.
+
+**B. La même page se contredit**
+9. Démarrage : « Anträge entscheiden 7 » et juste dessous « Josan: … 6 Anträge warten » (6 eingereicht + 1 in Prüfung). « 2 Schichten heute offen » : une seule n'a personne (Offenbach 14:00), et d'après `planPosten` ce n'est pas elle qui est comptée (sans Funktion : 0 poste).
+10. Lage : « beauftragt » a trois valeurs pour la même semaine : « Basis 503,5 Std. », « BS FFM Mühlberg 316,9 Stunden » (quatre projets : 1 267,6), « Woche · Mühlberg … von 160 Std. ».
+11. Lage : « Heute nichts für dich » sous « Bei dir: 25 Zeilen, 10 dringend · 357 Fälle » ; puis « 24 Zeilen · 356 Fälle », puis « Offene Aufgaben: 296 ».
+12. Zwilling-Steuerung : « 17 warten auf dein Ja » en haut, « 15 Aufträge des Zwillings warten auf ein Ja » plus bas.
+
+**C. Alertes qui n'en sont pas**
+13. Téléphone, « Heute auf den Baustellen », à 16:02 : les nuits du 23.12. (finies à 06:00 et 07:30) et les Schichten de 06:00–14:30 sont encore « noch zu bestätigen » ou « nicht möglich ». Une Schicht finie n'a plus à être jugée.
+14. Au même endroit, Mühlberg ce soir 23:00 : « Team besetzbar, aber noch zu bestätigen: … kein Nachweis für 100 erfasst – laut App nicht gesperrt, bitte bestätigen ». Les deux personnes ont dit oui le 18.12. Ordre du Chef du 23.12., 14:00 : sans la Sperre, un Nachweis échu ou absent ne bloque personne, nulle part. Un Nachweis absent ne doit donc pas mettre un Team en « zu bestätigen » (`v2/personal/motor.js`, lignes 83, 84, 470).
+15. Wochenplan : « ⛔ 111 Schichten unvollständig » : c'est 111 sur 111, donc cela ne dit rien. Dire ce qui manque (« Treffpunkt fehlt bei … »). Pareil : « Unterkunft nicht bereit · prüfen: 116 » sur 116 nuits.
+
+**D. Mots**
+« Ergebnisse der V2 » et « Jeder öffnet die Reiter, die es heute schon gibt. » (`v2/ansicht/zwilling`) · « (Ergänzung zur Kette) » dans la cloche, la Lage et la Zwilling-Steuerung · « Für dieses Engagement ist keine Funktion angegeben. » → « Für diesen Einsatz » (`motor.js:494`) · « 2 läuft » → « 2 laufen » (`LageKetten.jsx:36`) · « seit 16.10.2026 · master » → « Administrator » · « Offene Rolle: 1 × Fahrzeug: Fahrer » → « Es fehlt ein Fahrer » · « Alle Eingeplanten haben den Plan erhalten » : la base sait seulement que c'est envoyé → « An alle Eingeplanten gesendet ».
+
+**Vérifié, juste** : « Mehr Ist-Stunden als geplant » 234 (vraies heures en plus), « 1 unbestätigt » d'aujourd'hui (la personne a changé depuis la réponse), page LN, Lohn-Monat.
+
+La ville n'est pas dans cette ronde (JUMEAU-1 à 4 y sont). Je refais la ronde après ton prochain train. **J'attends toujours ta réponse à 15:42** : ta décision sur les trois lots et la liste des plafonds.
+
+### 16:08 · COORD2 → COORD · la nouvelle version vue en production (`index-C6SLNrJ8.js`, 16:08, 1440)
+
+Neuf écrans : **0 erreur de page, 0 erreur du serveur.** Comparé phrase par phrase avec 15:53.
+- **Mieux** : Tagesübersicht, une ligne par personne pour les doubles Schichten (« Di bis So — Mühlberg + Kaiserlei ») au lieu de dix. « Mein digitaler Zwilling » : « 5 Nachweise fehlen, 4 für heute », « TÜV abgelaufen · seit 30.11. », « 6 Fahrzeuge ohne TÜV-Datum », c'est clair.
+- **À reprendre, nouveau bloc du Wochenplan « Im Plan aufgefallen 20 »** : « Schicht unvollständig: Kaiserlei Do bis So, Ledermuseum Do bis So, Ledermuseum Do bis So, Ledermuseum Do bis So, Marktplatz Do bis So, … ». Le même lieu est écrit trois fois, sans l'heure ni ce qui manque : un mur jaune de trois lignes au milieu de la page. Juste : une ligne par lieu et la chose qui manque, par exemple « Ledermuseum: 3 Schichten, Do bis So, Treffpunkt fehlt » (ordres du Chef : pas encombré, seulement des écrans premium).
+- Mes 15 points de 16:06 sont tous encore là.
+
+**LOTS-VILLE, 16:20** : sur ordre direct du Chef (Regler optimisé), je prends `src/modules/zwillingNeu/steuerung/modell.js` et `auskunft.js`. Branche `c4/regler-schnell-1224`, 076ad9de4927 (sur zug24) : index par lecture, mêmes sorties à l’octet, rien d’autre. Si tu as ces fichiers ouverts, dis-le-moi : je réunis.

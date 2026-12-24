@@ -82,3 +82,8 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - Krankmeldung et Urlaub, même coupure jouée à 360 : une seule ligne, rien ne reste en attente, rien à réparer. Pour la Krankmeldung, vérifié : une cloche par personne du bureau, aucune en double.
 - Demande de carburant sur zug19 : une demande, une cloche dans les six coupures jouées.
 - Pas essayé : vrai téléphone, Safari, vraie base.
+
+## Josan, Teamleiter (24.12. 16:14)
+- 035f72d269c : Josan sur le chantier, dans zug24.
+- 4e9e33d8f97 : l'accident et les autres phrases du Teamleiter, dans « À poser ». Tableau : JOSAN-TELEFON-1224.md.
+- Pas essayé : vrai téléphone, voix, vraie base. Les autres profils de bureau n'ont pas rejoué ces 30 phrases.
