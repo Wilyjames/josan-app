@@ -40,7 +40,7 @@ export function LnRuecklaufBild({ b }) {
           {b.wochen.length ? (
             <details data-ln-wochen="">
               <summary>{`${tt("Je Leistungswoche")} (${b.wochen.length})`}</summary>
-              <ul className="lnr-wochen">{b.wochen.map((w) => <li key={w.montag} data-ln-woche={w.montag}><b>{w.kw}</b><span>{tt(w.satz)}</span></li>)}</ul>
+              <ul className="lnr-wochen">{b.wochen.map((w) => <li key={w.montag} data-ln-woche={w.montag}><b>{w.kw}</b><span>{tt(w.eingang)}</span><em>{tt(w.medianText)}</em></li>)}</ul>
             </details>
           ) : null}
           {b.korrigiertText ? <p className="lnr-fuss">{tt(b.korrigiertText)}</p> : null}
