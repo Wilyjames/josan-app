@@ -1,0 +1,2 @@
+import basis from "/tmp/claude-0/s/706526713377/scratchpad/gem/vite.config.js";
+export default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ""; return { ...c, cacheDir: "/tmp/claude-0/s/706526713377/scratchpad/dg3.cache", ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\/src\/main\.jsx$/.test(id) ? { code: code + "\n" + zusatz, map: null } : null) }] } : {}) }; };
