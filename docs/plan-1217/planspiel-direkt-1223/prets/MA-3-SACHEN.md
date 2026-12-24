@@ -237,3 +237,5 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 - Après un ordre, on ne voyait que « Ja, ausführen ». Le titre et le jour sont maintenant à l'écran. Une fois sur quatorze, l'ancien défilement est revenu ; cause pas trouvée, plus jamais revu ensuite.
 
 **Ordres de S2 retapés dans l'app** (dc9e8ff4b, 360 et 390) : les six ratés marchent, avec un vrai « Ja », et la base inventée a bien reçu Krank, Urlaub, Vorschuss, message, Abweichung et Anliegen ; le Tausch complet dit « durchgeführt ». Restent chez lui : la phrase « Die Spur im Verlauf konnte nicht geschrieben werden » après chaque ordre, et « Kommt an : Teamleitung » pour les Handschuhe alors que ce sont Geschäftsführung et Administrator qui reçoivent la cloche. Pas vus : le Tankbeleg avec photo et « Ja, rückgängig machen ».
+
+**Questions de S1 retapées dans l'app** (52cde28ba05) : 22 justes sur 22 à 360 (les vingt et les deux ajoutées) ; les sept corrigées sont justes aussi pour un passager et un compte tout neuf à 390. Restent de petites choses, envoyées à S1 : « 3 davon dringend » avant « 6 offen », « dringend » deux fois.

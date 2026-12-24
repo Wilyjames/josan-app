@@ -12,7 +12,7 @@
 - 23a5e8f2fd3f65b1e208415b5dcdb3952308947b, c4/ma3-josan-telefon-1224 : Josan au téléphone, le bon jour dans le formulaire. Sans clé.
 
 ## Prochain pas exact
-Retaper à 360 et 390 les ordres de S2 (c4/josan-auftraege-voll-1224), puis les questions de S1 quand il donne son sha. Phrases et résultats : prets/MA-3-SACHEN.md, lot 15. Ce qui a été vu et ce qui ne l'a pas été : prets/MA-3-SACHEN.md, lot 14.
+Jouer le prochain sha de S2 (c4/josan-auftraege-voll-1224) : Tankbeleg avec photo après « Ja », « Ja, rückgängig machen », « nein, am Freitag ». Les questions de S1 sont vues et justes. Phrases et résultats : prets/MA-3-SACHEN.md, lot 15.
 
 ## Pièges
 - La photo en attente dans `josan-dateien` (lib/files.js) porte maintenant son compte (5a88c66025b).
