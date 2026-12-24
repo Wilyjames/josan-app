@@ -262,7 +262,7 @@ export function darfPersonSzenario(kontext) {
  *  La réponse « une personne nommée fait défaut » : ses heures du plan sur 4 semaines et les Schichten à couvrir.
  *  Un nombre et des cases du plan (jour, Baustelle, Funktion) ; aucun motif, aucune donnée de santé.
  */
-export function personSzenario(person, welt, kontext = null) {
+export function personSzenario(person, welt, kontext = null, text = "") {
   const v = vierWochen(welt);
   const titel = `Ausfall ${person}`;
   if (!v) {
@@ -274,7 +274,7 @@ export function personSzenario(person, welt, kontext = null) {
   const maId = ma ? txt(ma.id) : "";
   const seine = v.einsaetze.filter((x) => x.geplant && ((maId && txt(x.e && x.e.maId) === maId) || gleich(x.e && x.e.name, person)))
     .sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
-  if (zwillingEinsAn()) return personBisSonntag({ seine, v, welt, kontext, titel });
+  if (zwillingEinsAn()) return personBisSonntag({ seine, v, welt, kontext, titel, naechste: /\bn(?:ä|ae|a)chste[nr]?\s+woche\b|\bkommende[nr]?\s+woche\b/iu.test(String(text || "")) });
   const stunden = seine.reduce((s, x) => s + x.stunden, 0);
   const baustellenZahl = new Set(seine.map((x) => txt(x.baustelle))).size;
   const zeilen = seine.slice(0, 4).map((x) => ({ text: `${tagText(x.iso)} · ${txt(x.baustelle)}${txt(x.e && x.e.funktion) ? ` · ${txt(x.e.funktion)}` : ""} · ${std(x.stunden)} zu besetzen`, ziel: { view: "plan" } }));
@@ -303,10 +303,12 @@ export function personSzenario(person, welt, kontext = null) {
 /** S2 (23.12, MA-2) : la même question donnait 15 Std. à la direction et 82,5 Std. aux autres. Clé AN : la même durée pour tous (de maintenant à dimanche, une Schicht finie ne
  *  s'annule plus), la suite des quatre semaines dite à part. Les noms viennent du Planungsassistent, lu par qui a la ville : ici on dit qui les voit, jamais « 0 Vorschlag ». */
 const planer = (p) => { try { return darfSchreiben("plan", p, schreibRechteAktuell()); } catch { return false; } };
-function personBisSonntag({ seine, v, welt, kontext, titel }) {
+function personBisSonntag({ seine, v, welt, kontext, titel, naechste = false }) {
   const jetzt = welt.jetzt ? new Date(welt.jetzt).getTime() : Date.now(), d = new Date(`${v.heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7)); const sonntag = d.toISOString().slice(0, 10);
-  const da = seine.filter((x) => x.iso >= v.heute && schichtVorbei(x.iso, txt(x.e && x.e.von), txt(x.e && x.e.bis), jetzt) !== true), l = da.filter((x) => x.iso <= sonntag), danach = da.filter((x) => x.iso > sonntag);
-  const summe = (a) => std(a.reduce((s, x) => s + x.stunden, 0)), datum = (iso) => iso.split("-").reverse().join("."), bis = sonntag === v.heute ? `heute, ${datum(sonntag)}` : `von heute bis Sonntag, ${datum(sonntag)}`;
+  // Z0 24.12 : « … nächste Woche krank » rechnete « von heute bis Sonntag ». Genannt : die nächste Woche, Montag bis Sonntag ; was davor noch kommt, bleibt draußen.
+  const plus = (iso, t) => { const x = new Date(`${iso}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + t); return x.toISOString().slice(0, 10); }, ab = naechste ? plus(sonntag, 1) : v.heute, ende = naechste ? plus(sonntag, 7) : sonntag;
+  const da = seine.filter((x) => x.iso >= ab && schichtVorbei(x.iso, txt(x.e && x.e.von), txt(x.e && x.e.bis), jetzt) !== true), l = da.filter((x) => x.iso <= ende), danach = da.filter((x) => x.iso > ende);
+  const summe = (a) => std(a.reduce((s, x) => s + x.stunden, 0)), datum = (iso) => iso.split("-").reverse().join("."), bis = naechste ? `nächste Woche, ${datum(ab)} bis ${datum(ende)}` : sonntag === v.heute ? `heute, ${datum(sonntag)}` : `von heute bis Sonntag, ${datum(sonntag)}`;
   const zeilen = l.map((x) => ({ text: `${tagText(x.iso)} · ${txt(x.baustelle)}${txt(x.e && x.e.funktion) ? ` · ${txt(x.e.funktion)}` : ""} · ${std(x.stunden)} ohne Person`, ziel: { view: "plan" } }));
   if (danach.length) zeilen.push({ text: `Danach bis ${ddmm(v.bis)}: ${eins(danach.length, "weitere Schicht", "weitere Schichten")}, ${summe(danach)}`, ziel: { view: "plan" } });
   const ersatz = da.length && darfAuftrag("ersatz-suchen", kontext, "plan") ? [{ auftrag: "ersatz-suchen", label: "Ersatz suchen", lesart: { verb: "such", objekt: "kette", roh: "Ersatz suchen" }, ansicht: "plan" }] : null;
@@ -328,7 +330,7 @@ export function szenarioStellen(text, kontext = null, welt = null) {
   const kopf = { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, verstanden: [], frage: `wissen:${SZENARIO_DOMAIN}`, parameter: { art: s.art } };
   if (s.art !== "person" && !darfSzenario(kontext)) return { ...kopf, refus: { code: "kein_recht", text: "Szenarien des Zwillings gehören nicht zu deinem Bereich." } };
   let antwort;
-  try { antwort = s.art === "profil" ? profilSzenario(s.profil, welt || {}) : s.art === "person" ? personSzenario(s.person, welt || {}, kontext) : baustelleSzenario(s.baustelle, welt || {}); } catch {
+  try { antwort = s.art === "profil" ? profilSzenario(s.profil, welt || {}) : s.art === "person" ? personSzenario(s.person, welt || {}, kontext, text) : baustelleSzenario(s.baustelle, welt || {}); } catch {
     antwort = { art: "wissen", domain: SZENARIO_DOMAIN, titel: SZENARIO_TITEL, gemessen: false, kopf: `${SZENARIO_TITEL}: konnte nicht gerechnet werden.`, zeilen: [] };
   }
   return { ...kopf, antwort };
