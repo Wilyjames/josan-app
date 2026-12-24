@@ -102,3 +102,8 @@
 - Rouges déjà là sans mon lot : `n301` ④ (GanzUnten, PlanLink pas dans la liste des portails), `q9-textes-garde` (`ganzUnten.css:6`, .875rem), `band-handeln-1213` ⑥ (81 migrations de paie, 80 attendues).
 - Pas joué : la suite entière du dépôt, la vraie base.
 - **Pour next-tout (tête B)** : conflits déjà réglés dans `c4/ressourcen-ungelesen-next-1223` @ dd463df8d75 (sur 683ad3103c1), 3 472 tests voisins verts.
+
+## Lot 18, 24.12. : PRÊT, `c4/h98-buero-gelesen-1224` @ b3d3fa799d9
+
+- Posé sur h98-essai 9ed1a0987f6, contient le lot 17. Pas de clé, pas de migration ; `App.jsx` : 4 endroits, nommés.
+- Tests voisins : 349 fichiers, 2 rouges déjà là sur la base (`k436` ②, `ma-optionen-1219`). Rejoué au banc avec chefin. Pas joué : la vraie base ; la part 5/6 tourne.
