@@ -23,7 +23,7 @@ import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
 import FolgenTor, { FolgenImBand } from "../FolgenTor.jsx";
-import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, _ketteHalt } from "../kette.js";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -400,5 +400,51 @@ describe("T2 · lot 9 · Schicht ändern : dans le bandeau « Wirkung dieser Än
     expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([zeit]) }))).toBe("");
     folgenVorGesteSetzen(true);
     expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([{ pfad: ["blocks", "1", "kunde"], alt: "a", neu: "b" }]) }))).toBe("");
+  });
+});
+
+describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'écrit pas au plan", () => {
+  const r = () => spiel("p3", MI, MI), teile = () => { const x = r(), sicht = folgenSicht(x), plan = besterPlanSicht(x, { name: namenAus(voll()), fahrzeug: fahrzeugeAus(voll()) }); return { sicht, plan }; };
+  it("la solution du moteur devient une Aufgabe pour la Einsatzleitung : son titre, la phrase de la ligne, un pas par ligne", () => {
+    const { sicht, plan } = teile(), a = aufgabeAus({ sicht, plan, fall: "Fahrzeug in die Werkstatt", wer: { name: "Test Fuhrpark", drole: "fuhrpark" }, schluessel: "k" });
+    expect(a).toMatchObject({ besitzerRolle: "einsatzleiter", titel: `Ersatz: ${plan.titel}`, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: "Test Fuhrpark", gesetztVon: "fuhrpark" });
+    const zeilen = a.beschreibung.split("\n");
+    expect(zeilen[0]).toBe("Aus dem Digitalen Zwilling.");
+    expect(zeilen[1]).toBe(`Fahrzeug in die Werkstatt: ${sicht.satz}`);
+    expect(zeilen.slice(2)).toHaveLength(plan.zeilen.length);
+    expect(zeilen.slice(2).every((z) => z.startsWith("- "))).toBe(true);
+    expect(aufgabeAus({ sicht, plan, schluessel: "k" }).clientRequestId).toBe(a.clientRequestId);   // le même geste redonné : la même demande, pas deux Aufgaben
+    expect(aufgabeAus({ sicht, plan, schluessel: "autre" }).clientRequestId).not.toBe(a.clientRequestId);
+  });
+  it("sans solution : rien à donner ; l'app refuse (ses règles) : le motif revient, mot pour mot", async () => {
+    const { sicht, plan } = teile();
+    expect(aufgabeAus({ sicht: { ...sicht, loesung: { da: false, satz: "" } }, plan })).toBeNull();
+    expect(await anEinsatzleitung(null)).toEqual({ ok: false, grund: "Hier gibt es keinen Vorschlag zum Weitergeben." });
+    const a = aufgabeAus({ sicht, plan, schluessel: "k" });
+    expect(await anEinsatzleitung(a, { todoSpeichern: async (t) => ({ id: "t1", ...t }) })).toEqual({ ok: true, id: "t1" });
+    expect(await anEinsatzleitung(a, { todoSpeichern: async () => { throw new Error("Dein Profil stellt hier keine Aufgabe."); } })).toEqual({ ok: false, grund: "Dein Profil stellt hier keine Aufgabe." });
+  });
+  it("à l'écran : le bouton seulement sans « Übernehmen » ; donné, il le dit et ne se redonne pas", () => {
+    const { sicht } = teile(), z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, ...p }));
+    expect(z({ onWeiter: () => {} })).toContain(">An die Einsatzleitung geben</button>");
+    expect(z({ onWeiter: () => {}, onNehmen: () => {} })).not.toContain("folgen-weitergeben");
+    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="">Bei der Einsatzleitung/);
+    expect(z({})).not.toContain("folgen-weitergeben");
+  });
+  it("la Frist : demandée seulement quand la règle des Aufgaben l'exige, saisie par la personne, jamais déduite", async () => {
+    const { sicht, plan } = teile(), a = aufgabeAus({ sicht, plan, schluessel: "k" });
+    expect(a.deadline).toBe(null);
+    expect(await fristNoetig(a, () => true)).toBe(true);
+    expect(await fristNoetig(a, () => false)).toBe(false);
+    expect(await fristNoetig(null, () => true)).toBe(false);
+    const b = aufgabeAus({ sicht, plan, schluessel: "k", frist: "2026-12-28" });
+    expect(b.deadline).toBe("2026-12-28");
+    expect(b.clientRequestId).toBe(a.clientRequestId);
+    expect(await fristNoetig(b, () => true)).toBe(false);
+    expect(aufgabeAus({ sicht, plan, schluessel: "k", frist: "morgen" }).deadline).toBe(null);
+    const z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, onWeiter: () => {}, frist: { wert: "", onWert: () => {} }, ...p }));
+    expect(z({})).not.toContain("zwilling.folgen.frist");
+    expect(z({ weiter: "frist" })).toContain("Bis wann?");
+    expect(z({ weiter: "frist" })).toMatch(/data-geste="folgen-weitergeben">Geben<\/button>/);
   });
 });

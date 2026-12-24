@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -20,7 +21,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
-import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt } from "./kette.js";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -34,6 +35,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-was b{font-weight:650;color:var(--tinte)}
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
+.zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
 .zfg-auf ul{margin:0;padding:0;list-style:none}
@@ -46,7 +48,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-auf p.zfg-leise{color:var(--tx-muted)}
 .zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
 .zfg-mehr{margin-top:8px}
-@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-frist{flex:1 1 100%;min-height:44px}.zfg-auf li{flex-direction:column;gap:0}}
 .zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
 .zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
 .zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
@@ -74,7 +76,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", onZurueck = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", onZurueck = null, onWeiter = null, weiter = "", frist = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -91,6 +93,8 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
+    {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
+    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "Geben" : "An die Einsatzleitung geben")}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
@@ -135,11 +139,11 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
  * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
  * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
  */
-export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, onZurueck = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, onZurueck = null, weitergeben = null, fristPflicht = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
-  const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), lauf = useRef(0);
+  const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), [weiter, setWeiter] = useState(""), [fristWert, setFristWert] = useState(""), lauf = useRef(0);
   useEffect(() => {
     if (!schluessel) return undefined;
     const nr = ++lauf.current; let lebt = true;
@@ -183,13 +187,23 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
       if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
+  // le profil n'écrit pas au plan : la solution part comme Aufgabe à la Einsatzleitung (les règles des Aufgaben jugent ; aucun droit n'est changé)
+  const geben = async () => {
+    const aufgabe = aufgabeAus({ sicht, plan, fall: q.fall || "", wer: verlaufAkteur() || {}, schluessel, frist: fristWert });
+    // une Aufgabe confiée à un autre service demande une Frist (règle des Aufgaben) : elle est SAISIE ici, jamais déduite
+    if (weiter !== "frist" && await fristNoetig(aufgabe, fristPflicht)) { setWeiter("frist"); return; }
+    if (weiter === "frist" && !fristWert) { toast(tt("Bitte zuerst sagen, bis wann."), "err"); return; }
+    setWeiter("laeuft");
+    const r = await (weitergeben || anEinsatzleitung)(aufgabe);
+    if (r.ok) { setWeiter("gegeben"); toast(tt("Die Einsatzleitung hat den Vorschlag als Aufgabe.")); } else { setWeiter(fristWert ? "frist" : ""); toast(r.grund, "err"); }
+  };
   const stadt = async () => {
     try {
       const f = oeffnen || (await import("../planspielFassung/josan/oeffnen.js")).stadtOeffnen;
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 
