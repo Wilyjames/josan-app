@@ -127,7 +127,12 @@ describe("perf:zwilling_autonomie_lesen_1222", () => {
     // l'aiguillage : le corps d'hier + UNE ligne
     const ein = (await prosrc("zwilling_autonomie_lesen")).split("\n");
     expect(ein.filter((z) => /perf_zwilling_autonomie_lesen_1222_an/.test(z)).length).toBe(1);
-    expect(ein.filter((z) => !/perf_zwilling_autonomie_lesen_1222_an/.test(z)).join("\n")).toBe(lesenAlt);
+    // 20261223661000 (droits du Planspiel) change ces seules questions de droit, nommées ici mot pour mot ; son propre banc les juge
+    const RECHTE_661000 = [
+      ["'darf_autonomie', coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)", "'darf_autonomie', not public.planspiel_tief_zu(ich)"],
+    ];
+    let heute = lesenAlt; for (const [davor, danach] of RECHTE_661000) { expect(heute.split(davor).length - 1, davor).toBe(1); heute = heute.replace(davor, () => danach); }
+    expect(ein.filter((z) => !/perf_zwilling_autonomie_lesen_1222_an/.test(z)).join("\n")).toBe(heute);
     for (let i = 0; i < 2; i++) await W.exec(lies(MIG));
     await karte({ [NEU]: "an" }); expect((await lesen()).r).not.toMatch(/^fehler/);
     for (let i = 0; i < 2; i++) await W.exec(lies(INV));
