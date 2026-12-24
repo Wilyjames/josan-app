@@ -5,6 +5,7 @@ const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
 const rpcs = []; let antwort = () => null;
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, args) => { rpcs.push([name, args]); return { data: antwort(name, args), error: null }; }, auth: { getSession: async () => ({ data: { session: null } }) } } }));
+const pdfs = []; vi.mock("../../modules/lohn/nachweisSammelPdf.js", () => ({ nachweisSammelPdfErzeugen: async (ns, { monat }) => { pdfs.push([monat, ns]); return `Nachweise_${monat}.pdf`; } }));   // le fichier lui-même a son banc (lohn/__tests__)
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo } = await import("../../lib/storage.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
@@ -191,4 +192,19 @@ it("sys-a3 : la photo gardée revient après le Ja, seulement avec le mot de l'�
 });
 it("kom-a3 : Josan ne fait pas semblant de traduire ; il dit la langue et la phrase qui marche", async () => {
   const b = await ist("Übersetz das für eine Person.", "uebersetzen"); expect(b.blockiert).toBe(true); expect(grund(b)).toContain("übersetzt keine Nachrichten"); const welt = { ...WELT, data: { ...WELT.data, stammdaten: { mitarbeiter: [{ ...MA[0], sprache: "pl" }, MA[1]] } } }; expect((await karte("Übersetze das für Max Muster", { welt })).entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Sprache in der App", "Polnisch"]]);
+});
+
+// ---- lohn-a4 ----
+it("lohn-a4 : le PDF des personnes libérées après le Ja, une seule fois, et leur cloche ; changé entre-temps : rien", async () => {
+  const jetzt = new Date(); const d0 = new Date(Date.UTC(jetzt.getUTCFullYear(), jetzt.getUTCMonth() - 1, 8)); while (d0.getUTCDay() !== 1) d0.setUTCDate(d0.getUTCDate() + 1); const montag = d0.toISOString().slice(0, 10); const m = montag.slice(0, 7); const { monatText } = await import("../../modules/assistent/voll1224/geldHilfe.js");
+  const w = JSON.parse(JSON.stringify(WOCHE)); w.tag = "KWv"; w.monday = montag; planHin(w); MEM["state:lohnsaetze"] = { loehne: { m1: { std: 15 }, m2: { std: 15 } } }; MEM["state:lohnkonfig"] = { nurBestaetigt: false }; pdfs.length = 0; const { setBestaetigungsTor } = await import("../../lib/woche.js"); setBestaetigungsTor(null);   // les confirmations ont leur propre banc
+  const leer = await ist("Bereite die Nachweise des Monats vor.", "nachweise-monat"); expect(leer.blockiert).toBe(true); expect(grund(leer)).toContain("noch kein Lohn freigegeben"); MEM["state:lohnfreigabe"] = { [`${m}|m1`]: { status: "freigegeben" } };
+  const b = await ist(`Bereite die Nachweise für ${monatText(m)} vor`, "nachweise-monat"); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen).toEqual([["Monat", monatText(m)], ["Nachweise", "1: Max Muster"]]); expect(wort(b)).toContain("nicht zurücknehmen"); expect(pdfs).toEqual([]);
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); await ja(b); expect(pdfs).toHaveLength(1); expect(pdfs[0][1][0].bereich).toBe("baustelle"); expect(JSON.stringify(MEM["state:notifv2"])).toContain("Stundenzettel bereit"); expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts");
+  const c = await karte("Erstell die Stundenzettel für den letzten Monat"); expect(c.blockiert, grund(c)).toBe(false); MEM["state:lohnfreigabe"] = { ...MEM["state:lohnfreigabe"], [`${m}|m2`]: { status: "freigegeben" } }; expect((await ja(c)).ok).toBe(false); expect(pdfs).toHaveLength(1);
+  expect(grund(await karte("Bereite die Nachweise des Monats vor.", { lesen: { nachweise: async () => null } }))).toContain("nicht ganz gelesen"); expect(grund(await karte("Bereite die Nachweise des Monats vor.", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich"); ruhig(["Wo sind die Nachweise des Monats?"]);
+});
+it("les douze phrases du catalogue ont leur carte ; clé AUS : rien du tout", async () => {
+  const { SMART_KATALOG } = await import("../../lib/smart/katalog.js"); const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz; const alle = { "lohn-a4": "nachweise-monat", "lohn-a5": "stundensatz", "lohn-a6": "monat-abschluss", "fuel-a2": "tankbeleg-zuordnen", "fuel-a3": "einbehaltung", "wi-a2": "kosten-zuordnen", "sys-a2": "recht-setzen", "sys-a3": "sicherung", "sys-a4": "import-namen", "pers-a2": "aufnahme", "kom-a2": "plan-senden", "kom-a3": "uebersetzen" };
+  for (const [id, g] of Object.entries(alle)) expect((bueroBefehl(satz(id), { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero?.id, id).toBe(g); delete KARTE["josan:zwilling_eins_1223"]; for (const id of Object.keys(alle)) expect(bueroBefehl(satz(id), { welt: WELT, kontext: M, jetzt: JETZT }), id).toBeNull();
 });

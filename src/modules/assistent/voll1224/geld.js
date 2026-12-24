@@ -9,9 +9,10 @@ import { MONAT_GESTEN, monatTueren } from "./geldMonat.js";
 import { RECHTE_GESTEN, rechteTueren } from "./geldRechte.js";
 import { NAMEN_GESTEN, namenTueren } from "./geldNamen.js";
 import { SYSTEM_GESTEN, systemTueren } from "./geldSystem.js";
+import { NACHWEIS_GESTEN, nachweisTueren } from "./geldNachweis.js";
 
-export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN]);
+export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
 /** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
 export const GELD_LESEN = Object.freeze({});
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren() });
+export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren() });
