@@ -66,7 +66,7 @@ export function projektTeilen(lesung, { weeks = null, bueroProjekte = null } = {
 // ------------------------------------------------------------
 export const PROJEKT_ZUSTAND = Object.freeze({
   vorbereitet: { label: "Vorbereitet · zu ergänzen", ton: "grau" },
-  entwurf: { label: "Ausgefüllt · zur Unterschrift", ton: "blau" },
+  entwurf: { label: "Vorbereitet · zur Unterschrift", ton: "blau" },   // 24.12.2026 (Chef : « die LN vorbereitet … wo sind sie? ») : le mot reste, même quand rien ne manque
   buero: { label: "Büro unterschrieben · zu versenden", ton: "blau" },
   freigegeben: { label: "Freigegeben · zur Unterschrift", ton: "blau" },
   versendet: { label: "Versendet · wartet auf Unterschrift", ton: "amber" },
@@ -77,6 +77,8 @@ export const PROJEKT_ZUSTAND = Object.freeze({
   archiviert: { label: "Archiviert", ton: "grau" },
 });
 export const PROJEKT_ZUSTAND_REIHE = Object.freeze(Object.keys(PROJEKT_ZUSTAND));
+/** Préparé, pas encore parti : ce que l'onglet « Vorbereitete LN der Projekte » montre d'abord et compte. */
+export const istVorbereitetLn = (d) => ["vorbereitet", "entwurf", "buero"].includes(projektZustand(d));
 
 export function projektZustand(d) {
   if (!d || typeof d !== "object") return "vorbereitet";

@@ -20,7 +20,7 @@ import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
 import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen, lexofficeVorabPlanen, strengGesperrt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
-import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
+import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -211,6 +211,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
           <input className="inp" inputMode="decimal" value={w.betrag} disabled={busy}
             onChange={(e) => setFelder({ ...w, betrag: e.target.value })} /></label></>}
         {weicht && <span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{tt("weicht vom geprüften Betrag ab")}</span>}
+        {freigabe && belegZuschnittAn() && (Array.isArray(z.datei_ids) ? z.datei_ids : []).map((id, k) => <ZuschnittKnopf key={id} dateiId={id} nummer={k + 1} toast={toast} />)}
         <button className="bst-ok" style={FORM_KNOPF} data-anker="kraftstoff.lexoffice-freigeben" data-wert="bestaetigen" disabled={busy} onClick={() => tun(z)}>
           ✓ {tt(doch ? "Doch senden bestätigen" : erneut ? "Erneute Freigabe bestätigen" : freigabe ? "Freigabe bestätigen" : "Korrektur speichern")}</button>
         <button className="btn-ghost sm" style={FORM_KNOPF} disabled={busy} onClick={() => { setFrage(-1); setFelder(null); }}>✕ {tt("Abbrechen")}</button>
@@ -219,7 +220,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   });
   const dialog = zuschnitt ? <BelegZuschnittDialog key={zuschnitt.ids[0]} dateiId={zuschnitt.ids[0]} toast={toast}
     schritt={zuschnitt.n > 1 ? `${zuschnitt.n - zuschnitt.ids.length + 1} / ${zuschnitt.n}` : ""}
-    onFertig={zuschnittWeiter} onAbbrechen={() => setZuschnitt(null)} /> : blatt && zeilen[blatt.i] ? <LexofficeVorschauBlatt key={blatt.i} zeile={zeilen[blatt.i]} name={name} person={name} busy={busy} onAbbrechen={() => setBlatt(null)} onSenden={(f, o) => { const a = vorschauAuftrag(f, o, name); tun(zeilen[blatt.i], { felder: { bezeichnung: f.lieferant, betrag: f.brutto }, aend: a.aend, werte: a.werte }); }} /> : null;   // M3 08.12 HOTFIX (AUS : jamais monté)
+    onFertig={zuschnittWeiter} onAbbrechen={() => setZuschnitt(null)} /> : blatt && zeilen[blatt.i] ? <LexofficeVorschauBlatt key={blatt.i} toast={toast} zeile={zeilen[blatt.i]} name={name} person={name} busy={busy} onAbbrechen={() => setBlatt(null)} onSenden={(f, o) => { const a = vorschauAuftrag(f, o, name); tun(zeilen[blatt.i], { felder: { bezeichnung: f.lieferant, betrag: f.brutto }, aend: a.aend, werte: a.werte }); }} /> : null;   // M3 08.12 HOTFIX (AUS : jamais monté)
   if (!huelle) return dialog ? <>{teile}{dialog}</> : teile;
   if (!teile.some(Boolean)) return null;
   return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}{dialog}</div>;
