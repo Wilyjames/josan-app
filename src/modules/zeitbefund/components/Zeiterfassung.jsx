@@ -38,7 +38,7 @@ import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
@@ -290,9 +290,9 @@ export default function Zeiterfassung({
     zusatzQ.data, monat]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
-  const alleZeilen = useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
+  const alleZeilen = useAndereMinutenBezahlt(useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
     sicht, heute: heuteIso, eigenesTeam, saetzeCent }),
-  [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]);
+  [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]), { an: darfAbrechnen, weeks: wochenListe, magazine: { anwesen: anwesenL, ist: istL, durchfuehrung: durchfuehrungL, antraege, conf, zusatz: zusatzQ.data || null } });   // A6 1224 : le motif sous 8 h se juge sur le jour PAYÉ
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
   const zeilen = useMemo(() => { const l = filtern(alleZeilen, { marken, ...wahl }); return nur && l ? l.filter((z) => nur.includes(z.id)) : l; },

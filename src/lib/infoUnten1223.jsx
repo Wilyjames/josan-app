@@ -1,56 +1,36 @@
 // ============================================================
 //  css:info_unten_1223 (CSS-BUERO, 23.12.2026) — Chef, 19:40, mot pour mot : « Tout ça ne doit pas encombrer la page. Les trucs
 //  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
-//  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
-//  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
-//  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
-//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat et Stammdaten d'abord, le réglage ou le
-//  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Stundenlöhne garde son ordre (ses textes disent « oben »,
-//  « unten ») : seulement le lien. Speicher ne change pas : sa carte avertit
-//  avant « Dateien freigeben », qui efface pour de bon. Aucun calcul touché.
+//  24.12.2026, Chef : « tu me les remets dans tous les modules ». Tout ce qui sert à travailler est revenu à sa place d'avant : la question à
+//  Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage et Regeln de Rentabilität ; « Lohnkosten für
+//  die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp.
+//  Lohn (automatisch) : le Prüfassistent défile dans 24rem ; sans cela, le Lohn-Monat est à 2 170 au lieu de 1 051, sa place d'avant.
+//  Restent en bas les cartes qui informent seulement : les bandeaux sans bouton du Wochenplan (Kosten) et la carte du Zwilling de Wirtschaft,
+//  Kosten & Erlöse et Baustellen-Postfach (dès 768 : elle arrivait en retard et poussait l'écran). Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
-//  Reste en haut : le Planungsassistent (c'est du travail ; ordre du Chef), en une ligne fermée, « Öffnen » le montre à sa place et
-//  chaque geste qui y mène l'ouvre seul (son tiroir, celui du téléphone) ; ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
+//  Reste en haut : le Planungsassistent, OUVERT comme avant le 23.12, au-dessus du tableau (Chef, 24.12 : « remets le planning assistant
+//  comme c'était dans l'ancienne version et en haut du planning ») : cette feuille n'y touche plus ; ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
 //  Posée par le fil d'Ariane avec css:neu_unten_1221. AUS (clé absente ou ≠ « an ») : null, l'arbre d'hier.
 //  Fiche : docs/schalter/css-info-unten-1223.md
 // ============================================================
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
-import { schalterAn } from "./schalterKarte.js"; import { stammWieVorherAn } from "../modules/stammdaten/stammWieVorher1224.js";   // 24.12 : « Arbeitszeitregelung an / aus » est un réglage, pas une information : de nouveau en haut
+import { schalterAn } from "./schalterKarte.js";
 
 export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
-const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk", N = `:is(${S}+${S},${S}+.iu-ort+${S})`;
-const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach,.rf-komm-wa';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
-const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
-
-const NOTIZ = '.hint:not([role="alert"],.err,:has(button))';   // une note, pas un avertissement : « … nicht in der Datei » reste sous les boutons DATEV
+const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]';
+const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
+const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has(button,input,.jw))';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}:has(>.skel-lade):not(:has(>.pa2))>.plan-toolbar{margin-bottom:7.375rem}
-${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf{margin:0;justify-content:flex-start}
-${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf>.pa2-titel{margin-right:auto}
-${P}>.pa2>.pa2-kopf>.pa2-griff{display:inline-flex;align-items:center;gap:var(--sp-2);flex:none;width:auto}
-${P}>.pa2>.pa2-koerper:not(.pa2-auf),${P}>.pa2:has(>.pa2-auf)>.pa2-kopf>.pa2-griff,${P}>.pa2 .pa2-tiroir-kopf>b{display:none}
-${P}>.pa2>.pa2-auf>.pa2-tiroir-kopf{display:flex;justify-content:flex-end}
-${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
+${P}>:is(${BANNER},.v2e){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
-.content:has(>${N}){display:flex;flex-direction:column}
-.content>${S}:has(+${S},+.iu-ort+${S}){order:1}
-.content:has(>${N})>${Z}{order:2}
-.content:has(>${N})>[data-anker="josan-band-ende"]{order:3}
-.content>${N}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
-.content>${N}>.sec>.sec-b:has(>.st-period)>:is(${NOTIZ},details,.st-pausch,.st-fuelchips){order:1;flex:none}}
-@media screen and (min-width:1024px){
 .content .fg-bereich{display:flex;flex-direction:column}
 .content .fg-bereich>.v2e{order:1}
-.content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
-.content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
-.content:has(>.stamm-schirm){display:flex;flex-direction:column}
-${stammWieVorherAn() ? "" : '.content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}'}
 .rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
 @media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:var(--fs-2xl)}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
@@ -63,11 +43,7 @@ ${stammWieVorherAn() ? "" : '.content:has(>.stamm-schirm)>[data-anker="stammdate
 
 /** Les écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
-  [".content>.dispo-plan>.fsearch", [
-    ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
-    ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
-  [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
-    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~${NOTIZ}`]]],
+  [".content>.dispo-plan>.fsearch", [["Kosten", ".dispo-plan>.geld-banner:not(.reihe,:has(button,input,.jw))"]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
     ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];

@@ -48,7 +48,9 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
   }), []);
   const mehr = josan && josan.gelesen ? Math.max(0, josan.anderswo || 0) + (band ? 0 : josan.weitere || 0) : 0, nichts = !teile.length && !neu.length && !mehr;
   if (nichts) return null;
-  return (
+  const zeigen = (t) => { flushSync(() => setOffen(true)); t.el.scrollIntoView({ block: "center" }); const k = t.el.querySelector("button,a[href],[tabindex]"); if (k) k.focus({ preventScroll: true }); };
+  return (<>
+    {teile.filter((t) => t.warnt).map((t) => <button key={t.id} type="button" className="eb-warnt" data-anker="seite.ein-block.warnt" data-ton={t.warnt.rot ? "gefahr" : "warn"} onClick={() => zeigen(t)}>{t.warnt.text}</button>)}
     <details ref={haus} className="gu eb" data-anker="seite.ein-block" open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
       <summary className="gu-kopf"><b data-anker="seite.ein-block.zahl">{tt(kopf.titel)}</b>{kopf.text ? <span>{tt(kopf.text)}</span> : null}</summary>
       <div className="gu-innen eb-innen">
@@ -59,7 +61,7 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
         {reihen.mehr.length ? <Teil titel="Mehr zu dieser Seite" art="mehr"><Reihe teile={reihen.mehr} /></Teil> : null}
         <Reihe teile={reihen.wenn} /><Reihe teile={reihen.zeigen} />
       </div>
-    </details>
+    </details></>
   );
 }
 

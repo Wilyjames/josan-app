@@ -245,6 +245,8 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // 24.12 : les avertissements de la Planungsqualität comptent dans le bloc unique (seite:ein_block_1224)
+  Object.freeze([' punkte={zeilen}', ""]),
   // A1 (23.12) : « 435:00 h geplant » et « 397:30 h geplant » pour la même semaine — un seul compte, ce qui tombe à part
   Object.freeze(["🕒 {fmtH(wst.geplant)} {tt(\"h geplant\")}{wst.ausfall>0?<span data-anker=\"wochenplan.stunden-ausfall\" title={tt(\"Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.\")}> · {fmtH(wst.ausfall)} {tt(\"h fallen aus\")}</span>:null} {tt(\"· Lohn ≈\")} <b>", "🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt(\"h geplant · Lohn ≈\")} <b>"]),
   Object.freeze(["const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt),wst=wochenStunden(week,EV,planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}));   /* A1 23.12 : « geplant » compte comme la Tagesübersicht et la Wochenbilanz (absents et refus à part) ; le montant ne change pas */", "const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);"]),
@@ -782,6 +784,16 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 24.12 (fix:monat_ungelesen_1224) : la phrase d'un Monatsabschluss pas lu, et la relecture
+    Object.freeze(["monatWort } from \"../lib/monatUngelesen1224.js\"; import { monatUngelesenToast, useMonatRunde } from \"../lib/monatRunde1224.js\"; import { ", ""]),
+    Object.freeze(["msg=monatUngelesenToast(msg,type);", ""]),
+    Object.freeze([" monatRundeN=useMonatRunde();const", ""]),
+    Object.freeze(["week.tag,monatRundeN]);", "week.tag]);"]),
+    Object.freeze(["monatWort(monatVonTag(d),tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
+    Object.freeze(["monatWort(m,tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
+    Object.freeze(["const runde=useMonatRunde();", ""]),
+    Object.freeze(["hluessel,runde]);", "hluessel]);"]),
+    Object.freeze(["monatWort(mk,tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
     Object.freeze([" import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\";", ""]),
     Object.freeze(["<BootWache/><StartLetzterPlan konto={account}/>", "<BootWache/>"]),
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
@@ -826,6 +838,18 @@ export const MA3_QUELLE = Object.freeze({
     Object.freeze(["Vom Büro ", ""]),
   ]),
 });
+// CSS-BUERO (24.12, huit écrans au téléphone, sans clé) : quatre sections d App.jsx se ferment sur leur titre (gemeinsam/SecFalte.jsx) ; des lignes existantes, aucune ajoutée.
+export const CSS_BUERO_APP = Object.freeze([
+  Object.freeze(["SecZu } from \"../modules/gemeinsam/SecFalte.jsx\"; import { ", ""]),
+  Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
+  Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
+  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
+  Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
+  Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
+  Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
+  Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
+  Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
@@ -857,7 +881,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

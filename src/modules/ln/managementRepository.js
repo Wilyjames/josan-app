@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { tagNachweisbar } from "../../lib/tagMarken.js"; import { lnRecZaehltNicht, lnDigitalOhneDokumentAn, istDigitalOhneDokument } from "./digitalOhneDokument.js";   // M3 08.12 (revue) : Neu zuordnen
+import { tagNachweisbar } from "../../lib/tagMarken.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js"; import { lnRecZaehltNicht, lnDigitalOhneDokumentAn, istDigitalOhneDokument } from "./digitalOhneDokument.js";   // M3 08.12 (revue) : Neu zuordnen
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
 import { torWache } from "../../lib/torwache.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT ba-13 : interrupteurs ln.als_erhalten_p062, ln.box_manuell_nur_ln
 import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
@@ -24,7 +24,7 @@ import { queryClient } from "../../data/queryClient.js";
 // le miroir du sidecar v2kv. Ce module les ignorait toutes les deux.
 import { LN_KEY, lnIdFinden, spiegleLnRec } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
-import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
+import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js"; import { abgelehnteTage, ohneAbgelehnte, notierteTage, gleicheTage } from "./abgelehnteTage.js";   // 24.12 : un jour refusé ne s'accepte pas avec la carte
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { clean as sauber } from "../../lib/format.js"; import { freigabeZielFehler, zuordnungMitStatus } from "../kraftstoff/logic.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { lnGlockenAus, lnGlockenNachAkzeptanz, lnGlockenNachAblehnung } from "./glockenNachEntscheidung.js"; import { lnAbgelehntEintragSchliessen } from "./abgelehntSchliesst.js";   // M8 nuit 21.11 · n°180 (clé ln:abgelehnt_schliesst_1121, AUS)
@@ -96,6 +96,15 @@ async function schonSo(key, felder) {
   }
   return { ln, rec };
 } /** REV-LN 1111 · P062-1 — deux onglets : la décision stockée (accepté/refusé) que l'écran n'a PAS vue (autre état ou autre Prüfung) arrête le geste, rien n'est écrit. */ const LN_ENTSCHIEDEN_ST = ["geprueft", "whatsapp", "excel", "abgelehnt"]; async function inzwischenEntschieden(key, rec) { const g = ((await sGet(LN_KEY, {})) || {})[key] || null; if (!g || !LN_ENTSCHIEDEN_ST.includes(g.st)) return; if (String(g.st) === String((rec && rec.st) || "") && String(g.pruefTs || "") === String((rec && rec.pruefTs) || "")) return; throw new Error(ttFor("de", "Inzwischen entschieden — bitte die Ansicht neu laden")); }
+
+/** 24.12.2026 — les jours qu'une confirmation de box peut couvrir : l'état FRAIS décide (le refus d'une autre personne compte). Tout refusé : rien ne s'écrit. */
+async function boxTageFrei(b) {
+  const r = ohneAbgelehnte(await sGet(LN_KEY, {}), b);
+  if (r.ab.length && !r.tage.length) throw new Error(ttFor("de", ALLE_ABGELEHNT));
+  return r;
+}
+const ALLE_ABGELEHNT = "Alle abgelehnt, neuer Leistungsnachweis fehlt";
+const anzahlVon = (tage, frei) => (frei.ab.length ? frei.tage : tage || []).length, notiz = (ab) => (ab.length ? { abgelehnteTage: ab } : {});
 
 async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
@@ -203,7 +212,7 @@ const lnMonatVerriegelt = async (monat) => {
   const m = String(monat || "").trim();
   if (!m) return null;
   let zu; try { zu = await abschlussRepository.istGeschlossen(m); } catch { zu = "unlesbar"; } if (!zu && !monatSicherGelesen()) zu = "unlesbar";   // H3 · tour 3 : un registre illisible n'est pas un mois ouvert (décision b) ; le doute sur la CLÉ, lui, ne refuse toujours pas
-  return zu === "unlesbar" ? `${MONAT_UNLESBAR} (${m}). Bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` : zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+  return zu === "unlesbar" ? monatSatz(`${MONAT_UNLESBAR} (${m}). Bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.`) : zu ? monatSatz(`${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}`) : null;
 };
 
 // ------------------------------------------------------------
@@ -672,9 +681,9 @@ const _lnManagementRepositoryRoh = {
    *  (inerte pour les lecteurs v1) + Verlauf. En 'tables' : RPC best-effort. */
   /** @rueckweg akzeptanzZuruecknehmen — une acceptation se reprend. */
   async boxAkzeptieren({ tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId, monat = null }) {
-    const schonBox = await schonSo(boxKey(tag, bi),
+    const frei = await boxTageFrei({ tag, bi, tage, vonD, bisD }), schonBox = await schonSo(boxKey(tag, bi),
       { typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null });
-    if (schonBox) return { ln: schonBox.ln, rec: schonBox.rec };
+    if (schonBox && gleicheTage(notierteTage(schonBox.rec), frei.ab)) return { ln: schonBox.ln, rec: schonBox.rec };
     // BUGS-947 S159-1 : la confirmation couvre TOUTE la période — chacun de
     // ses mois est demandé, pas seulement celui du premier jour.
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un mois clos se note,
@@ -684,12 +693,12 @@ const _lnManagementRepositoryRoh = {
       await rpcZeitraumBestaetigen({ lnId }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
       typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null,
-      vonD, bisD, tage: tage || [], akteur: akteur || "LN-Management",
+      vonD, bisD, tage: frei.tage, ...notiz(frei.ab), akteur: akteur || "LN-Management",
       ts: new Date().toISOString(), baustelle: baustelle || "",
     };
     const ln = await setRec(boxKey(tag, bi), rec);
     await logEreignis({ aktion: "ln_zeitraum_akzeptiert", akteur, ref: boxKey(tag, bi),
-      details: { baustelle, von, bis, anzahl: (tage || []).length, ...lohnVermerk(lz) } });
+      details: { baustelle, von, bis, anzahl: anzahlVon(tage, frei), ...notiz(frei.ab), ...lohnVermerk(lz) } });
     return { ln, rec, lohnMonatZu: lz || null };
   },
 
@@ -698,9 +707,9 @@ const _lnManagementRepositoryRoh = {
    *  Les jours retenus sont cochés, les autres décochés (par le hook). */
   /** @rueckweg boxZuordnungAufheben — une affectation manuelle se défait. */
   async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId, monat = null }) {
-    if (schalterAn("ln.box_manuell_nur_ln")) { const nein = torWache("ln")("boxManuellZuordnen"); if (nein) throw new Error(nein); }   /* AUDIT ba-13 ln-08 : confirmer la période vaut acceptation — sous AN, seul un profil « ln » */ const schonManuell = await schonSo(boxKey(tag, bi),
+    if (schalterAn("ln.box_manuell_nur_ln")) { const nein = torWache("ln")("boxManuellZuordnen"); if (nein) throw new Error(nein); }   /* AUDIT ba-13 ln-08 : confirmer la période vaut acceptation — sous AN, seul un profil « ln » */ const frei = await boxTageFrei({ tag, bi, tage, vonD, bisD }), schonManuell = await schonSo(boxKey(tag, bi),
       { typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null });
-    if (schonManuell) return { ln: schonManuell.ln, rec: schonManuell.rec };
+    if (schonManuell && gleicheTage(notierteTage(schonManuell.rec), frei.ab)) return { ln: schonManuell.ln, rec: schonManuell.rec };
     // BUGS-947 S159-1 / R3.5.1 L-B1 : même règle que `boxAkzeptieren`, même geste
     // — chaque mois de la période est demandé ; un mois clos se note, il ne
     // refuse plus (Inhaber-Entscheid 28.10 11:40Z).
@@ -709,12 +718,12 @@ const _lnManagementRepositoryRoh = {
       await rpcZeitraumManuell({ lnId, baustelleId, von, bis }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
       typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null,
-      vonD, bisD, tage: tage || [], akteur: akteur || "LN-Management",
+      vonD, bisD, tage: frei.tage, ...notiz(frei.ab), akteur: akteur || "LN-Management",
       ts: new Date().toISOString(), baustelle: baustelle || "",
     };
     const ln = await setRec(boxKey(tag, bi), rec);
     await logEreignis({ aktion: "ln_zeitraum_manuell", akteur, ref: boxKey(tag, bi),
-      details: { baustelle, von, bis, anzahl: (tage || []).length, ...lohnVermerk(lz) } });
+      details: { baustelle, von, bis, anzahl: anzahlVon(tage, frei), ...notiz(frei.ab), ...lohnVermerk(lz) } });
     return { ln, rec, lohnMonatZu: lz || null };
   },
 
@@ -725,21 +734,25 @@ const _lnManagementRepositoryRoh = {
    *  entièrement couvertes (confirmation manuelle) + le Verlauf. Miroir KV du
    *  RPC ln_zeitraum_zuordnen. */
   /** @rueckweg boxZuordnungAufheben — ce qu'une période a rattaché en bloc se défait pièce par pièce. */
-  async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null }) {
+  async zeitraumAlleZuordnen({ tag, von, bis, boxRecs: alleRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null, tageJeBox = [] }) {
     // BUGS-947 S159-1 : cette porte rattache une période à TOUS les chantiers
     // qu'elle couvre, d'un seul geste. Chacun de ses mois est demandé ;
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un mois clos se note.
     const lz = await lnLohnMonatFuer(null, null, von, bis);
     const ln = await sGet(LN_KEY, {});
+    // 24.12.2026 — les jours refusés restent refusés, dans chaque Kasten (`tageJeBox` : [{ bi, tage }], aussi les Kasten couverts en partie).
+    const abJe = Object.fromEntries((tageJeBox || []).map((x) => [x.bi, abgelehnteTage(ln, { tag, ...x })])), abAnzahl = Object.values(abJe).reduce((n, x) => n + x.length, 0);
+    if (abAnzahl && tageJeBox.every((x) => abJe[x.bi].length === x.tage.length)) throw new Error(ttFor("de", ALLE_ABGELEHNT));
+    const boxRecs = alleRecs.map(({ key, rec }) => { const bi = Number(String(key).split("|").at(-2)), f = ohneAbgelehnte(ln, { tag, bi, tage: rec.tage, vonD: rec.vonD, bisD: rec.bisD }); return { key, rec: f.ab.length ? { ...rec, tage: f.tage, ...notiz(f.ab) } : rec, leer: f.ab.length > 0 && !f.tage.length }; }).filter((x) => !x.leer);
     // 17.09.2026 (Gate Sweep ⑦) — le même bloc, deux fois, n'est pas deux
     // rattachements : si chaque box porte déjà son rec, rien n'est réécrit et
     // le Verlauf ne reçoit pas une seconde ligne pour le même geste.
     const alleSchon = boxRecs.length > 0 && boxRecs.every(({ key, rec }) => {
       const a = (ln && ln[key]) || null;
       return a && a.typ === rec.typ && String(a.von || "") === String(rec.von || "")
-        && String(a.bis || "") === String(rec.bis || "") && !!a.bestaetigt === !!rec.bestaetigt;
+        && String(a.bis || "") === String(rec.bis || "") && !!a.bestaetigt === !!rec.bestaetigt && gleicheTage(notierteTage(a), notierteTage(rec));
     });
-    if (alleSchon) return { ln };
+    if (alleSchon) return { ln, abgelehnt: abJe };
     const neu = { ...ln };
     for (const { key, rec } of boxRecs) neu[key] = rec;
     await sSet(LN_KEY, neu);
@@ -747,8 +760,8 @@ const _lnManagementRepositoryRoh = {
     await logEreignis({ aktion: perAnr ? "ln_anr_zugeordnet" : "ln_zeitraum_alle", akteur,
       ref: perAnr ? `${tag}|anr|${anr}` : `${tag}|zeitraum`,
       details: { von: von || null, bis: bis || null, ...(perAnr ? { anr } : {}),
-        anzahlBaustellen: baustellen.length, baustellen, anzahlTage, ...lohnVermerk(lz) } });
-    return { ln: neu, lohnMonatZu: lz || null };
+        anzahlBaustellen: baustellen.length, baustellen, anzahlTage: anzahlTage - abAnzahl, ...(abAnzahl ? { abgelehnteTage: abAnzahl } : {}), ...lohnVermerk(lz) } });
+    return { ln: neu, abgelehnt: abJe, lohnMonatZu: lz || null };
   },
 
   // ============================================================
@@ -830,10 +843,11 @@ const _lnManagementRepositoryRoh = {
     if (!rec || !rec.bestaetigt)
       throw new Error(ttFor("de", "Für diese Baustelle ist kein Leistungszeitraum bestätigt"));
     const ln = await sGet(LN_KEY, {});
-    const neu = { ...ln };
+    const neu = { ...ln }, zielTeile = String(zielBoxKey).split("|"), ab = abgelehnteTage(ln, { tag: zielTeile.slice(0, -2).join("|"), bi: Number(zielTeile.at(-2)), tage: [0, 1, 2, 3, 4, 5, 6] });   // 24.12 : au Kasten cible, un jour refusé reste refusé
+    const recOhneNotiz = { ...rec }; delete recOhneNotiz.abgelehnteTage;   // la note du Kasten d'origine ne suit pas
     const moved = {
-      ...(rec || {}), typ: "manuell", bestaetigt: true,
-      tage: Array.isArray(rec.tage) ? rec.tage : [],
+      ...recOhneNotiz, typ: "manuell", bestaetigt: true,
+      tage: (Array.isArray(rec.tage) ? rec.tage : []).filter((d) => !ab.includes(d)), ...notiz(ab),
       umgehaengtVon: vonBoxKey, umgehaengtVonBaustelle: vonBaustelle || "",
       umgehaengtAm: new Date().toISOString(), akteur: akteur || "LN-Management",
     };
