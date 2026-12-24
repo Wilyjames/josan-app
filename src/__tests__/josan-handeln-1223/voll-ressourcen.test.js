@@ -96,3 +96,10 @@ it("rien n'est chargé : chaque ordre lit lui-même, et la carte porte la valeur
   MEM["state:fuelreq"].anfragen[0] = { ...tank(), status: "angenommen", schichtInfo: { datum: T(-20) } }; MEM["state:fuelreq"].transaktionen = [{ id: "t1", anfrageId: "a1", betrag: 25, gesendetAm: TS(-20) }]; MEM["state:fuelreq"].belege = [{ id: "k1", transaktionId: "t1", status: "fehlt", createdAt: TS(-20) }]; expect(zeile(await karte("Fordere die fehlenden Tankbelege an"), "Personen mit fehlendem Tankbeleg")).toBe("1");
   mat().bewegungen[0].ts = TS(-60); mat().bewegungen[0].baustelle = "Altbau Fertig"; const r = await karte("Mahne die Rückgabe von Erika Beispiel an"); expect(JSON.stringify(r)).toContain("4 × Warnleuchte (Altbau Fertig)");
 });
+
+it("la phrase déjà complète reste mot pour mot, « Nochmal lesen » la repose entière, et la raison d'une phrase courte ne se perd pas", async () => {
+  KARTE["josan:zwilling_eins_1223"] = "an"; const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js");
+  const welt = { ...WELT, wissen: { r_material: { inventar: [{ id: "a1", name: "Warnleuchte" }] } } };
+  for (const [drole, s] of [["kraftstoff", "Lehn die Tankanfrage von Max Muster ab, weil die Fahrt ausfällt"], ["kraftstoff", "Gib die Tankanfrage von Max Muster frei, weil der Umweg nötig war"], ["material", "Eine Warnleuchte ist weg"]]) expect([s, unterwegs(s, { welt, kontext: K(drole), faden: [], jetzt: JETZT })]).toEqual([s, null]);
+  const kurz = (s, drole) => siebenOrdre(s, { welt, kontext: K(drole) }); expect(kurz("max freigeben weil der umweg nötig war", "kraftstoff")).toBe("Gib die Tankanfrage von Max Muster frei, weil der umweg nötig war"); expect(kurz("max ablehnen zu teuer", "kraftstoff")).toBe("Lehn die Tankanfrage von Max Muster ab, zu teuer"); expect(kurz("eine warnleuchte kaputt", "material")).toBe("Eine Warnleuchte ist kaputt");
+});
