@@ -11249,7 +11249,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2582"
+    "quelle": "src/modules/unterkunft/repository.js:2594"
    },
    "lesen": [
     {
@@ -11271,7 +11271,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2582",
+     "quelle": "src/modules/unterkunft/repository.js:2594",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -11902,7 +11902,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:873"
+      "clefQuelle": "src/modules/unterkunft/repository.js:884"
      },
      {
       "was": "état final",
@@ -11939,7 +11939,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:873"
+      "clefQuelle": "src/modules/unterkunft/repository.js:884"
      },
      "endzustand": "les deux Belegungen portent nachgefasstAm : la seconde, rejouée sur l'état frais, relit la maison avec la première date de regard et y ajoute la sienne"
     }

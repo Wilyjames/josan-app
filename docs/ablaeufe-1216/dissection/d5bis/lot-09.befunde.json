@@ -252,17 +252,17 @@
     {
       "id": "D5.kraftstoff.schaetzWaechter",
       "titel_de": "Kraftstoff über der Wochenschätzung → Glocke vom Server",
-      "ereignis": { "art": "frist_cron", "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:104" },
+      "ereignis": { "art": "frist_cron", "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:137" },
       "erkennung": { "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69", "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen." },
       "signal": { "name": "ks_schaetz_glocken_fuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94" },
       "schritte": [
         {
           "nr": 1, "geste": "kraftstoff.schaetzGlockeFuehren", "titel_de": "Glocken je Woche einmal schreiben",
-          "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:106", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "auch": ["kraftstoff"],
+          "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:139", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "auch": ["kraftstoff"],
           "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:69", "schirm": null,
           "stufen": { "1": "Glocke an Kraftstoff, wenn Schalter kraftstoff:alarm_server an.", "2": "Regler ohne Wirkung: keine Stufe gelesen.", "3": "Regler ohne Wirkung: keine Stufe gelesen.", "4": "Regler ohne Wirkung: keine Stufe gelesen.", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": "supabase/functions/ks-schaetz-waechter/kern.js:106", "2": null, "3": null, "4": null, "5": null },
-          "regler": { "wo": "keiner", "ebene": "global", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96" },
+          "ausfuehrung": { "1": "supabase/functions/ks-schaetz-waechter/kern.js:139", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "global", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:129" },
           "schutz": null
         }
       ],
@@ -301,7 +301,7 @@
     { "id": "row.lot09.bandStufe4", "art": "gelesen_ohne_wirkung", "regler": "Stufe 4 'Selbst in Grenzen' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46", "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen." },
     { "id": "row.lot09.bandStufe5", "art": "nie_gelesen", "regler": "Stufe 5 'Lernt selbst' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten." },
     { "id": "row.lot09.modulVerhalten", "art": "nie_gelesen", "regler": "Stufe für die Modul-Verhalten (zwilling:modul_verhalten_1213: LN, Material, Unterkunft, Personal, QM, Projekte, Kraftstoff)", "beleg": "src/modules/zwillingRegler/verhalten/schalter.js:126", "anschluss_de": "Nur An/Aus; Vorschläge wie 'Buchung beenden?', 'Aufgabe anlegen?', 'Nachtrag vorbereiten', 'LN anmahnen' an eine Stufe binden." },
-    { "id": "row.lot09.ksWaechter", "art": "server_ignoriert", "regler": "Stufe für die Kraftstoff-Glocke des Servers", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96", "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen." }
+    { "id": "row.lot09.ksWaechter", "art": "server_ignoriert", "regler": "Stufe für die Kraftstoff-Glocke des Servers", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:129", "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen." }
   ],
   "schutz": [
     { "id": "geschuetzte_regeln_lohn", "art": "lohn_0", "deckel": 0, "beleg": "src/modules/zwillingZustand/zustand.js:19", "text_de": "Regeln lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung gehen nur an ihre Inhaber und tragen keine katalog_id (laden.js:46).", "als_regler_de": "Als Regler 'geschützte Regeln' mit Deckel 0 (Standard = heute), nur Leitung kann einsehen, nie erhöhen." },

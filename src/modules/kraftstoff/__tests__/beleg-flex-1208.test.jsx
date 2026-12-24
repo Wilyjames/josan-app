@@ -152,22 +152,28 @@ describe("③ le statut Lexoffice se relit", () => {
     expect(g.farbe).toBe("gruen");
     const f = L.lexofficeVersandAnzeige({ status: "fehler", letzter_fehler: "voucher:401:unauthorized", naechster_versuch: "2026-12-08T11:33:00Z" }, jetzt);
     expect(f.text).toMatch(/^Fehler, wird wiederholt — nächster Versuch ca\. (08\.12\.2026 )?12:35$/);
-    expect(f.grund).toBe("Lexoffice lehnt den Zugang ab — API-Schlüssel prüfen (voucher:401:unauthorized)");
+    expect(f.grund).toBe("Lexoffice nimmt den API-Schlüssel nicht an. Ein Administrator hinterlegt ihn im Reiter Lexoffice unter Werkzeuge");
     const a = L.lexofficeVersandAnzeige({ status: "aufgegeben", letzter_fehler: "datei:zu_gross" }, jetzt);
     expect(a.text).toBe("Fehler — bitte prüfen"); expect(a.farbe).toBe("rot");
-    expect(a.grund).toBe("Datei zu groß für Lexoffice (höchstens 5 MB) (datei:zu_gross)");
+    expect(a.grund).toBe("Datei zu groß für Lexoffice (höchstens 5 MB)");
     // ce qui ne bouge pas : Testlauf, vorgefunden, wartet_freigabe — le libellé d'hier
     for (const z of [{ status: "wartet", trocken_am: "2026-12-08T10:00:00Z" }, { status: "wartet_freigabe" }, { status: "gesendet", adoptiert_am: "x", betrag_lexoffice: 1, betrag_gesendet: 1 }])
       expect(L.lexofficeVersandAnzeige(z, jetzt)).toEqual(L.lexofficeAnzeige(z));
   });
-  it("motifs : chaque famille en clair, le code gardé ; inconnu : le code ; vide : rien", () => {
-    expect(L.fehlerKlartext("datei:nicht_lesbar")).toBe("Beleg-Datei gerade nicht lesbar (datei:nicht_lesbar)");
-    expect(L.fehlerKlartext("voucher:zeit")).toBe("Zeitüberschreitung bei Lexoffice (voucher:zeit)");
-    expect(L.fehlerKlartext("voucher:503:x")).toBe("Lexoffice gerade nicht erreichbar (voucher:503:x)");
-    expect(L.fehlerKlartext("voucher:422:{\"message\":\"x\"}")).toMatch(/^Lexoffice lehnt den Beleg ab/);
-    expect(L.fehlerKlartext("etwas:neues")).toBe("etwas:neues");
+  it("motifs : chaque code que le serveur peut écrire a sa phrase du bureau, sans le code (24.12) ; vide : rien", () => {
+    const codes = ["datei:fehlt", "datei:nicht_lesbar", "datei:nicht_zugeschnitten", "datei:typ", "datei:zu_gross", "datei:netz:", "datei:zeit", "datei:503:", "datei:406:x", "datei:401:",
+      "daten:name_fehlt", "daten:betrag_ungueltig", "daten:datum_ungueltig", "daten:nummer_ungueltig", "daten:steuer_ungueltig", "daten:vorschau_ungueltig",
+      "suche:zeit", "suche:netz:", "suche:500:", "suche:429:", "suche:401:", "suche:400:x", "suche:umfang", "suche:antwort", "suche:mehrdeutig",
+      "voucher:zeit", "voucher:netz:", "voucher:500:", "voucher:429:", "voucher:403:", "voucher:400:invalid_value", "voucher:404:", "voucher:406:x", "voucher:409:", "voucher:422:{\"message\":\"x\"}",
+      "lauf:abgebrochen", "ergebnis:unvollstaendig"];
+    const unbekannt = L.fehlerKlartext("etwas:neues");
+    expect(unbekannt).toBe("Unbekannter Fehler. Bitte in Lexoffice prüfen, ob der Beleg dort liegt");
+    for (const c of codes) { const t = L.fehlerKlartext(c); expect(t, c).not.toBe(unbekannt); expect(t, c).not.toMatch(/[a-z]+:[a-z0-9_]+|voucher|HTTP|_/i); }
+    // la pièce manque : le Beleg, lui, est arrivé ; la réponse perdue : le prochain essai cherche d'abord
+    expect(L.fehlerKlartext("datei:netz:")).toBe("Der Beleg ist in Lexoffice angelegt, der Anhang fehlt noch");
+    expect(L.fehlerKlartext("voucher:503:x")).toMatch(/^Lexoffice hat nicht geantwortet\. Vor dem nächsten Versuch wird geprüft/);
+    expect(L.fehlerKlartext("suche:500:")).toMatch(/nichts wurde gesendet$/);
     expect(L.fehlerKlartext(null)).toBe(null);
-    expect(L.fehlerKlartext("x".repeat(300)).length).toBe(120);
   });
   it("en route : wartet (hors Testlauf), fehler, bail ; pas gesendet / aufgegeben / wartet_freigabe", () => {
     expect(L.lexofficeVersandOffen([{ status: "wartet" }])).toBe(true);
@@ -219,6 +225,6 @@ describe("③ le statut Lexoffice se relit", () => {
     expect(g).toMatch(/an Lexoffice gesendet ✓ \((08\.12\.2026 )?12:30\)/);
     const f = renderToStaticMarkup(<LexofficeStatus belegId="b-f" />);
     expect(f).toContain('data-anker="kraftstoff.lexoffice-fehler"');
-    expect(f).toContain("Grund: Dateityp wird von Lexoffice nicht angenommen (datei:typ)");
+    expect(f).toContain("Grund: Dateityp wird von Lexoffice nicht angenommen");
   });
 });

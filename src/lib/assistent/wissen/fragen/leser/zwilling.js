@@ -24,6 +24,17 @@ export function sacheAus(satzText, l) {
   return m.filter(([, w]) => w === best).map(([e]) => e);
 }
 
+/** Die eine Zeile unter der eigenen Liste eines Profils. Nicht gelesen : gesagt, nie « nichts ». */
+export function zwillingZeile(id, q) {
+  if (id === "zw-f1") {
+    const A = q && q.zwAuftraege; if (!A) return "Was beim Zwilling auf dein Ja wartet, ist gerade nicht gelesen.";
+    const n = summe(meine(A, "wartet_ja")); return n ? `Beim Zwilling ${n === 1 ? "wartet" : "warten"} ${ab(A).toLowerCase()}${zahlWort(n, "Sache", "Sachen")} auf dein Ja.` : "Beim Zwilling wartet nichts auf dein Ja.";
+  }
+  const A = q && q.zwAblaeufe; if (!A) return "Die laufenden Abläufe sind gerade nicht gelesen.";
+  return A.haengt ? `Von den laufenden Abläufen ${A.haengt === 1 ? "hängt" : "hängen"} ${A.haengt}${A.ganz ? "" : " bei dir"}.` : `Von den laufenden Abläufen hängt ${A.ganz ? "keiner" : "bei dir keiner"}.`;
+}
+export const ZWILLING_QUELLE = Object.freeze({ "zw-f1": "zwAuftraege", "zw-f4": "zwAblaeufe" });
+
 export const ZWILLING = {
   "zw-f1": {
     titel: "Was auf dein Ja wartet", quelle: "Aufträge des Zwillings und Auftragsbuch von Wily", ansicht: "assistent", braucht: ["zwAuftraege"], gern: ["smartAuftraege"],

@@ -216,9 +216,9 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
               <button type="button" className="ja-chip ja-vst-chip"
                 data-anker={`assistent.verstanden-${x.feld}`}
                 title={tt("Falsch verstanden? Hier ändern.")}
-                onClick={() => { setOffen(i); setWert(String(x.text || "")); }}>
+                onClick={() => { setOffen(i); setWert(String(x.anzeige || x.text || "")); }}>
                 <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
-                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.text || "")}
+                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.anzeige || x.text || "")}
               </button>
             )}
           </span>
