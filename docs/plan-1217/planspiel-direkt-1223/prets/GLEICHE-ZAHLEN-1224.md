@@ -101,7 +101,7 @@ Monde inventé, 390 px. Quatre personnes : équipe de jour, équipe de nuit, sem
 Les Zuschläge ne sont pas affichés au Mitarbeiter ni au Teamleiter ; seul le Lohn les voit. Rien à comparer là.
 
 ## Écarts
-1. **Lage, « Schichten bestätigt »** : 53/58 avant qu'un planificateur ouvre le Wochenplan, 50/58 après. Corrigé par moi : la Lage lit l'absence dans les Anträge (app b5fdc6343af). Vu sur une base neuve : 50/58 tout de suite (Einsatzleitung, Teamleiter, Geschäftsführung).
-2. **Même cause au Wochenplan** (397:30 puis 375:00) → A1.
+1. **Lage, « Schichten bestätigt »** : 53/58 avant qu'un planificateur ouvre le Wochenplan, 50/58 après. Corrigé par moi : la Lage lit l'absence dans les Anträge (app 8a9b71fa904). Vu sur une base neuve : 50/58 tout de suite (Einsatzleitung, Teamleiter, Geschäftsführung).
+2. **Même cause au Wochenplan** (397:30 puis 375:00) : corrigé par moi (app 8a9b71fa904), 375:00 dès l'ouverture, à 390 et à 1440. Il reste un éclair « 0/15 · 0:00 Std. » au tout premier chargement, avant que les réponses soient lues : la pastille est dans App.jsx → A1.
 3. **Même cause aux heures et au Lohn** : tant que personne n'a ouvert le Wochenplan, le jour de maladie de jeudi compte comme travaillé (Stunden 8:00, Lohn 15 jours au lieu de 14, en plus des 3 jours « Krank »). La marque « Abwesenheit, Zuweisung prüfen » est écrite par l'écran du Wochenplan. Sur le banc, l'absence est posée directement en base ; je n'ai pas éprouvé si l'accord d'une demande dans l'app écrit déjà cette marque. → fenêtre du Lohn, avec A1.
 4. **Heute du Mitarbeiter malade** : la carte du haut dit « Nächste Schicht: Fr., 07:00 », alors que la personne est malade jusqu'à dimanche ; le jumeau, juste dessous, dit bien lundi 28.12. « Diese Woche » compte aussi 5 Schichten. Image `bilder-J1-NG/J1-64-dario-heute.png` → fenêtre du téléphone (`src/modules/ma-design/MaHeute.jsx`).
