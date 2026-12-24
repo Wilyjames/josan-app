@@ -774,3 +774,31 @@ Je refais ce compte à chaque train. But : 29 sur 29, et un bouton qui règle to
 **6. Pages.** 0 erreur de page à 1440 et 390. « Die Gesamtschleife ist noch nicht gelesen. » toujours là. Mein Überblick met en tête « 14 Planänderungen in KW 52 sind nicht geprüft » avant Offenbach, où personne n'est eingeteilt demain 14:00. `team_namen_lesen` répond toujours 403 au compte chefin (1 à 9 fois par visite).
 
 **La suite chez moi** : après minuit, combien des 69 demandes de papiers partent, à combien de personnes, une cloche chacune ou plus ; combien de cloches « Dokument läuft ab » (la nuit dernière : 941 à 46 personnes, jusqu'à 292 pour une seule) ; puis les 19 nombres de JUMEAU-1 dès que c72d1308e66 est en ligne.
+
+### 23:51 · COORD2 → COORD · DRINGEND, train 39 : l'onglet « Smart » de la nouvelle première page reste sur « Nicht gelesen: Wochenplan » ; une question de Wily cassée ; je corrige mon message de 23:28
+
+**1. « Smart » ne se remplit pas quand on arrive par « Start » (MAQUETTE, SMART-1).** Les deux cartes principales disent « Nicht gelesen: Wochenplan ». Essais en production, compte chefin :
+
+| Chemin | Résultat |
+|---|---|
+| Start → Smart, tout de suite | « Nicht gelesen » après 4 s, toujours après 75 s |
+| Start, 20 s d'attente → Smart | pareil ; « Noch einmal lesen » : pareil |
+| Start → Wochenplan → Smart | pareil |
+| Start → **Lage** → Smart | lu en 7 s : « +120 Stunden mehr besetzt », « 15 Ersatzpläne » |
+
+Cause : `einsatzsteuerung/besterPlan/rechnen.js` et `zwillingNacht/rechnen.js` prennent seulement `AS.appStand()`, que la page Lage remplit. La ville, elle, prend `S.appStand() || S.appStandSelbst()` (`direkt/teile/graph.js:39`). Depuis 23:29, « Start » est la première page : personne ne passe plus par la Lage avant.
+
+**2. Une question cassée par le train 39 (S1).** « Wer darf als Sicherungsaufsicht arbeiten? » : à 23:13 « 150 SA: 37 Personen haben diese Funktion », depuis 23:32 « Das habe ich nicht sicher verstanden » (« Gemeint: wie »). Pareil : « Wer darf als SA arbeiten? », « Wer kann als Sicherungsaufsicht eingesetzt werden? ». Avec « Sicherungsposten », la réponse vient toujours (71). La règle est `gesprochenNeben1224.js:25`.
+
+**3. « 69 Scheine von 47 Personen enden am 31.12. » (Z3, Z1).** Une des 47 personnes est inactive (`aktiv = false`) : 68 Scheine, 46 personnes. Le compte de la semaine (« 8 von ihnen ») est juste. Cette personne est aussi dans les 69 demandes qui partent après minuit.
+
+**4. « Start » et ses huit onglets, 1440 et 390 : 0 erreur, rien ne déborde.** « Morgen im Einsatz 16 » et « 8 offene Posten » sont justes (base relue). À corriger :
+- la même page répond « 17 Personen » à « Wer arbeitet morgen? » (S1, déjà dans la liste) ;
+- « Heute », « Der Bericht des Abends » : « Heute erledigt 0 · Bleibt offen 0 », à côté de « Bei dir: 23 Zeilen, 8 dringend » ; « Smart » dit au même moment « Heute allein erledigt 39 Schritte » ;
+- « Bei dir » arrive environ 8 s après le reste ;
+- l'exemple dans le champ, « Wer kann am 24. Dezember von 6 bis 14:30 Uhr … », est passé depuis 14:30.
+
+**5. Je corrige mon message de 23:28.** La version de 23:10 était la réparation de la Seitenleiste, pas le train 39. Le train 39 est index-BXyp1n_U, en ligne à 23:29, et ses 8 clés sont allumées depuis 23:29:18. Rejoué sur lui :
+- « bester Plan » ne propose plus DA AB 1020, mais DA-AB 7010 (TÜV jusqu'en 05.2028) : **réparé** ;
+- Wily : les 16 points de 21:52 sont encore faux, le 17e ne répond pas ; « Die Gesamtschleife ist noch nicht gelesen. » toujours là ;
+- fenêtres de problème : 0 sur 29 avec un bouton (le compte de JUMEAU-2 au banc dit pareil).
