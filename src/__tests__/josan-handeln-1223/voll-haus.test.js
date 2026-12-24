@@ -106,3 +106,48 @@ it("fg-a4 : quelqu'un a touché la Fahrt entre la carte et le oui, ou après : r
   FG1(); const lauf = await ja(await karte(satzVon("fg-a4"), { welt })); expect(lauf.ok, bericht(lauf)).toBe(true); MEM["state:fahrgemeinschaften"].fahrgemeinschaften[0].mitfahrer = [{ maId: "m3", name: "Stefan Muster" }]; expect((await zurueck(lauf)).ok).toBe(false); expect((await crew())[2]).toEqual(["Stefan Muster"]);
   FG1(); expect(grund(await karte(satzVon("fg-a4"), { welt, lesen: { fahrtWelt: async () => null } }))).toContain("nicht gelesen"); expect(bueroBefehl("Welche Fahrten passen nach dem Ersatz nicht mehr?", { welt: WELT, kontext: M, jetzt: JETZT })).toBeNull();
 });
+
+// ---- Plan ---------------------------------------------------------------------------------
+const { letzteVergessen } = await import("../../modules/assistent/voll1224/haus-plan.js"); const { planungRepository } = await import("../../data/repositories/planung.js"); const { isoWeek } = await import("../../lib/dates.js"); const { unpackWeek } = await import("../../lib/woche.js");
+const { willZurueck } = await import("../../modules/assistent/handelnKonto.js"); const { planZuruecknehmenTuer } = await import("../../lib/assistent/planZurueck.js");
+const KW = isoWeek(new Date(`${mo}T12:00:00Z`)); const kaesten = () => unpackWeek(structuredClone(MEM["plan:week:KWx"])).blocks; const NACHT = `Lege für Hanau in KW ${KW} eine Nachtschicht auf dieselbe Zeile, 22 bis 6 Uhr`;
+
+it("plan-a3 : la Nachtschicht sur la même ligne, sans personne ; un double oui n'en crée pas deux ; le retour remet la semaine", async () => {
+  planSetzen(); const leer = await karte(satzVon("plan-a3")); expect(leer.buero.id).toBe("pl_schicht"); expect(grund(leer)).toContain("Für welche Baustelle"); expect(zeile(leer, "Baustellen")).toBe("Hanau");
+  const b = await karte(NACHT); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Uhrzeit")).toBe("22:00-06:00"); expect(zeile(b, "Dort steht schon")).toBe("Frühschicht (06:00-14:00)"); expect(zeile(b, "Neu")).toBe("Nachtschicht"); expect(kaesten()).toHaveLength(1);
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); const [alt, neu] = kaesten(); expect(kaesten()).toHaveLength(2); expect(neu.spur).toBe("N"); expect(alt.spur).toBe("F"); expect(neu.zeile).toBe(alt.zeile); expect(neu.titles[0]).toBe("Hanau"); expect(neu.days[0].uhrzeit).toBe("22:00-06:00"); expect(alt.pers[0].perDay[1].gemeldet).toBe("Max Muster");
+  const noch = await ja(b); expect(noch.ok).toBe(true); expect(kaesten()).toHaveLength(2); expect((await zurueck(noch)).ok).toBe(false); expect(kaesten()).toHaveLength(2);
+  const r = await zurueck(lauf); expect(r.ok, bericht(r)).toBe(true); expect(kaesten()).toHaveLength(1); expect(kaesten()[0].zeile || "").toBe(""); expect(kaesten()[0].spur || "").toBe(""); expect(kaesten()[0].pers[0].perDay[1].gemeldet).toBe("Max Muster");
+});
+it.each([`Leg bitte in Hanau eine Nachtschicht zur Frühschicht an`, `Füge für Hanau in KW ${KW} eine Spätschicht hinzu`, `Stell für Hanau noch eine Nachtschicht in dieselbe Zeile`, `Mach in Hanau eine Nachtschicht auf der gleichen Zeile`])("plan-a3, comme on parle : %s", async (s) => {
+  planSetzen(); const b = await karte(s); expect(b && b.blockiert, b && grund(b)).toBe(false); expect(zeile(b, "Uhrzeit")).toContain("leer"); expect((await ja(b)).ok).toBe(true); expect(kaesten()).toHaveLength(2); });
+it("plan-a3 : plan changé, mois clos, Schicht déjà remplie, lecture tombée, jour dit, chantier inconnu, sans droit", async () => {
+  planSetzen(); const b = await karte(NACHT); const anders = structuredClone(WELT); anders.data.weeks[0].blocks[0].days[2].uhrzeit = "07:00-15:00"; planSetzen(anders); const zu = await ja(b); expect(zu.ok).toBe(false); expect(bericht(zu)).toContain("inzwischen etwas geändert"); expect(kaesten()).toHaveLength(1);
+  planSetzen(); MEM["state:monatsabschluss"] = { [mo.slice(0, 7)]: { status: "geschlossen" } }; const clos = await ja(b); expect(clos.ok).toBe(false); expect(bericht(clos)).toContain("Monat abgeschlossen"); expect(kaesten()).toHaveLength(1); delete MEM["state:monatsabschluss"];
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); const w = await planungRepository.readWeek("KWx"); w.blocks[1].pers = [{ perDay: sieben((d) => (d === 1 ? zelle("Stefan Probe", "m4") : {})) }]; await planungRepository.writeWeek("KWx", w); const r = await zurueck(lauf); expect(r.ok).toBe(false); expect(bericht(r)).toContain("schon etwas eingetragen"); expect(kaesten()).toHaveLength(2);
+  delete MEM["plan:week:KWx"]; expect((await ja(b)).ok).toBe(false); expect(grund(await karte(`Lege für Hanau am ${de(DI)} eine Nachtschicht auf dieselbe Zeile`))).toContain("Woche statt des Tages"); expect(grund(await karte("Lege für Atlantis eine Nachtschicht auf dieselbe Zeile"))).toContain("Atlantis"); expect(grund(await karte(NACHT, { kontext: L }))).toContain("nicht zu deinem Bereich");
+  for (const s of ["Trage Max Muster in die Nachtschicht ein", "Wer hat eine Nachtschicht in Hanau?", "Gibt es in Hanau eine Nachtschicht auf derselben Zeile?"]) expect(((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero || {}).id, s).not.toBe("pl_schicht");
+});
+
+// Le monde de l'hôte : une semaine en mémoire, sa porte d'écriture, et la VRAIE porte de retour.
+function hoest() {
+  const weeks = structuredClone(WELT.data.weeks); const cell = () => weeks[0].blocks[0].pers[0].perDay[2]; weeks[0].blocks[0].pers[0].perDay[2] = { gemeldet: "", maId: "", funktion: "SI" };
+  const h = { weeks: () => weeks, updateWeek: (i, f) => f(weeks[i]), logEreignis: async () => ({}), istGeschlossen: async () => false, sende: async () => ({}) };
+  const tueren = () => mitBueroTueren({ planSchreiben: async () => { Object.assign(cell(), { gemeldet: "Stefan Probe", maId: "m4" }); return { ok: true, geschrieben: { woche: "KWx", block: 0, zeile: 0, tag: 2 }, patch: { gemeldet: "Stefan Probe", maId: "m4" }, vorherFelder: { gemeldet: "", maId: "" }, person: "Stefan Probe", maId: "m4", baustelle: "Hanau" }; }, planZuruecknehmen: planZuruecknehmenTuer(h) });
+  const lauf = (b, k = M) => auftragAusfuehren(b.auftrag || b, { akteur: { name: k.person.name, rolle: k.drole }, tueren: tueren(), speicher: null, frage: "x" });
+  return { cell, tueren, lauf, welt: { ...WELT, data: { ...WELT.data, weeks } }, plan: { id: "plan-schreiben", titel: "Einplanen", stufe: "ausfuehren", schritte: [{ porte: "planSchreiben", args: { person: "Stefan Probe" }, text: "Einplanen" }] } };
+}
+const LETZTER = "Nimm den letzten Vorschlag im Plan zurück";
+it("plan-a11 : la dernière chose posée par Josan pour cette personne revient par la porte existante, une seule fois", async () => {
+  letzteVergessen(); const h = hoest(); expect(grund(await karte(LETZTER, { welt: h.welt }))).toContain("Planungsassistenten"); expect((await h.lauf(h.plan)).ok).toBe(true); expect(h.cell().gemeldet).toBe("Stefan Probe");
+  expect((await karte(LETZTER, { welt: h.welt, kontext: { drole: "master", person: { name: "Nora Neu" } } })).blockiert).toBe(true); const b = await karte(LETZTER, { welt: h.welt }); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Person")).toBe("Stefan Probe"); expect(wort(b)).toContain("nicht mit „Rückgängig“"); expect(h.cell().gemeldet).toBe("Stefan Probe");
+  const lauf = await h.lauf(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(h.cell().gemeldet).toBe(""); const noch = await h.lauf(b); expect(noch.ok).toBe(false); expect(bericht(noch)).toContain("schon zurückgenommen");
+});
+it("plan-a11 : une ligne changée depuis ne bouge pas ; un retour déjà fait ne se propose plus ; la Schicht de plan-a3 revient aussi", async () => {
+  letzteVergessen(); const h = hoest(); await h.lauf(h.plan); const b = await karte(LETZTER, { welt: h.welt }); h.cell().gemeldet = "Erika Beispiel"; expect(grund(await karte(LETZTER, { welt: h.welt }))).toContain("seitdem geändert"); const r = await h.lauf(b); expect(r.ok).toBe(false); expect(h.cell().gemeldet).toBe("Erika Beispiel");
+  letzteVergessen(); const g = hoest(); const lauf = await g.lauf(g.plan); expect((await rueckgaengigAusfuehren(lauf, { tueren: g.tueren(), akteur: { name: "Mia Master" } })).ok).toBe(true); expect((await karte(LETZTER, { welt: g.welt })).blockiert).toBe(true);
+  planSetzen(); await ja(await karte(NACHT)); expect(kaesten()).toHaveLength(2); const c = await karte("Mach die letzte Änderung im Plan rückgängig"); expect(zeile(c, "Was")).toBe("Nachtschicht angelegt"); expect((await ja(c)).ok).toBe(true); expect(kaesten()).toHaveLength(1);
+});
+it("plan-a11 : la phrase du catalogue ; dans une conversation, le Rückgängig de l'écran la prend d'abord", async () => {
+  letzteVergessen(); expect(willZurueck(satzVon("plan-a11"))).toBe(true); expect((await karte(satzVon("plan-a11"))).buero.id).toBe("pl_letztes"); expect(await karte("Was war der letzte Vorschlag im Plan?")).toBeNull();
+});

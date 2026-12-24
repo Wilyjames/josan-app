@@ -4,4 +4,5 @@ export const HAUS_WIDERRUF = Object.freeze({
   unterkunftAuszug: { porte: "unterkunftAuszugZurueck", text: "Den Auszug zurücknehmen" },
   fahrtenPlanen: { porte: "fahrtenPlanenZurueck", text: "Die neuen Fahrten und Vorschläge zurücknehmen" },
   fahrtenAnpassen: { porte: "fahrtenAnpassenZurueck", text: "Die Fahrten wieder so eintragen wie vorher" },
+  planSchichtAnlegen: { porte: "planSchichtAnlegenZurueck", text: "Die neue Schicht wieder entfernen" },
 });
