@@ -99,3 +99,10 @@ button.abn-kasten{cursor:pointer}
 .abn-frist .abn-feld{width:3.5rem;text-align:center}
 .abn-vorschlag{display:flex;flex-direction:column;align-items:flex-start;gap:.625rem;padding-top:.75rem;border-top:1px solid var(--zn-linie)}
 @container zn (max-width:30rem){.abn-vorschlag>button{width:100%}}
+/* CSS-BUERO, 24.12.2026 : ab 641 px ist der Knopf so breit wie sein Wort, der Ort steht grau daneben ; « In Verzug » ohne Kapsel */
+.abn-tat{display:flex;align-items:center;gap:.75rem;min-width:0}
+.abn-tat>.zn-knopf{flex:1 1 auto}
+.abn-tat>.abn-klein{display:none}
+@media (min-width:641px){.abn .abn-tat>.zn-knopf{flex:none;min-height:2.5rem;border-radius:.5rem}.abn .abn-tat>.zn-knopf small{display:none}.abn-tat>.abn-klein{display:inline}.abn-tat>.abn-klein small{font-size:inherit}
+.zn.abn .abn-vorschlag>.zn-knopf{min-height:2.25rem;padding-block:.25rem;border-radius:.5rem}
+.abn [data-anker="abn.jetzt"] .zn-stand{padding:0;border:0;border-radius:0;background:none}}

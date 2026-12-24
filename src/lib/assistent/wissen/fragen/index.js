@@ -14,11 +14,11 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
-import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
+import { erkennen, istAuftrag, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
+import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
-import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
-import { nurOffene } from "./leser/zahl1224.js"; import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
+import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -56,6 +56,7 @@ function woerterVon(welt) {
   return {
     baustellen: [...orte], kunden: [...kunden.values()], personen: liste(sd.mitarbeiter).map((m) => txt(m.name)),
     fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v.kennzeichen), txt(v.name), txt([v.marke, v.modell].filter(Boolean).join(" "))]).filter(Boolean),
+    projekte: liste((fr("projekteListe") || {}).projekte).map((p) => txt(p.titel)).filter(Boolean),
     artikel: liste(mat && mat.inventar).map((a) => txt(a.name || a.bezeichnung)), haeuser: liste(uk && uk.liste).map((u) => txt(u.name)),
   };
 }
@@ -70,6 +71,7 @@ export function darfFrage(id, kontext) {
   if ([].concat(L.ansichtFrei || []).includes(kontext && kontext.drole)) return true;   // `ansichtFrei` : das Profil hat die Ansicht nicht, die Frage ist ihm trotzdem gegeben ; der Leser und der Server halten die Grenze
   return [].concat(ansicht || []).some((a) => menu.includes(a)) && ([].concat(L.auch || []).every((a) => menu.includes(a)) || [].concat(L.auchFrei || []).includes(kontext && kontext.drole));
 }
+rechtSetzen((id, drole) => (drole ? darfFrage(id, { drole }) : true));
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
 export const frageAnsicht = (id) => [].concat((LESER[id] || {}).auch || [])[0] || [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
 
@@ -103,23 +105,28 @@ const HAUSWORT = /^(haus|pension|hotel|wohnung|ferienwohnung|apartment|apparteme
 const hausAntwort = (name, haeuser, roh) => ({ kopf: `„${name}“: Diese Unterkunft finde ich nicht.${haeuser.length ? " Meinst du eine davon?" : ""}`, zeilen: haeuser.slice(0, 8).map((h) => ({ text: h, ersetzen: mitName(roh, teile(name), h) })) });
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
-export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text } = {}) {
+export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text, anders = false } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
   let f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   const alt = vorher || welt.fragenVorher; if (f && !ma && alt && f.id === alt.id && !/^\s*(?:und|oder|auch)\b/iu.test(text) && !erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE }) && bueroZiel(text, woerter, kontext.drole)) f = null;   // « nummer von joris » nach einer Urlaubsfrage : eine neue Frage, nicht die Fortsetzung
   if (!f && !ma && !freiFinden(text, namen)) { const z = bueroZiel(text, woerter, kontext.drole); if (z) { text = z; f = erkennen(z, { namen, woerter, jetzt, ma, saetze: SAETZE }); } }   // MA-1 24.12 : niemand kennt den Satz ; dann nach Ideen (woerterbuch1224.js#BUERO_WORTE)
-  const statt = ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
-  const hausName = !ma && statt ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
-  if (statt) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
+  const Lx = f && LESER[f.id]; if (Lx && Lx.ohnePerson) { f.person = null; f.unbekannt = null; if (f.offen && f.offen.feld === "person") f.offen = null; } if (Lx && Lx.mehrere && f.offen && f.offen.feld === "person") { f.mehrere = f.offen.namen; f.offen = null; }   // S1 24.12 : diese Leser filtern mehrere Personen selbst, oder gar keine
+  const statt = Lx && Lx.ohnePerson ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
+  const hausName = !ma && statt && !(Lx && Lx.nenntSelbst) ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
+  if (statt && !(Lx && Lx.eigenePerson)) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
   if (!ma && !f && woerter.kunden.length && /^(?:wie|welche[rsnm]?|wer|was|wann|wo|gibt|haben|hat|ist|sind|zeig|zeige)\b/i.test(txt(text))) { const firma = (FIRMA.exec(text) || [])[1]; if (firma && !woerter.kunden.some((k) => flach(k).includes(flach(firma)))) return personAntwort(`„${firma}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`); }   // S1 24.12 : eine Firma, die niemand kennt
   if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste/.test(r); f.roh = roh; f.personen = woerter.personen; }
-  if (!ma && f && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+  if (!ma && f && f.id !== "koo-f7" && !(Lx && Lx.ohnePerson) && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
     const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
   if (!f || !LESER[f.id]) return null;
   if (f.id === "pro-f1" && f.zeit.genannt && !["auftrag", "baustelle", "kunde", "projekt", "unbekannt"].some((k) => f[k]) && darfFrage("plan-f29", kontext)) f.id = "plan-f29";   // « noch einen Auftrag annehmen » ohne Namen : sind Leute frei ? « Welchen Auftrag meinst du? » half niemandem
-  if (!ma && geldUmleiten(f) && darfFrage("wi-f18", kontext)) f.id = "wi-f18";   // Z2 24.12 : die Woche, der Monat oder der Vergleich, den der Satz nennt, statt der Zahl über Jahre
+  if (!ma && geldUmleiten(f) && darfFrage("wi-f34", kontext)) f.id = "wi-f34";   // Z2 24.12 : die Woche, der Monat oder der Vergleich, den der Satz nennt, statt der Zahl über Jahre
+  if (!ma && !darfFrage(f.id, kontext) && !/^(?:lohn-|pers-(?!f7\b))/.test(f.id)) {   // S1 24.12 : vor dem Nein ein erlaubtes Thema, das dieselbe Frage beantwortet
+    const t = anders ? null : themaWaehlen(roh, { woerter, drole: kontext.drole }), neu = ausweg(f, flach(roh), (id) => darfFrage(id, kontext)) || (t && t.darf && t.id !== f.id && t.alle[0].id !== f.id && (sicher(t) || lose(t)) && !f.person ? t.id : null);
+    if (neu && !anders) return fragenStellen(`⇢${neu} ${t && t.id === neu && t.text ? `${t.text} ` : ""}${roh}`, kontext, welt0, { vorher, tages, roh, anders: true });
+  }
   if (f.id === "ma-f15" && krankAuftrag(text)) return null;
   const L = LESER[f.id];
   if (L.familie && !L.nurWenn(f)) {   // un jour : la famille « tageslage » du Faktenraum répond, avec le jour compris (aujourd'hui si aucun n'est dit)
@@ -136,7 +143,7 @@ const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
 /** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
-export const MIT_PERSON = new Set("unt-f19 fg-f10 nb-f3 nb-f5 pers-f2 sm-f10 frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 pers-f23 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
+export const MIT_PERSON = new Set("pers-f30 pers-f31 pers-f32 pers-f33 pers-f34 pers-f35 pers-f36 pers-f37 plan-f40 plan-f43 sys-f20 dok-f20 koo-f20 nb-f3 nb-f5 pers-f2 sm-f10 frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 pers-f23 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6 unt-f19 fg-f10".split(" "));
 /** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
 function zurPerson(a, wer, nachPerson) {
   const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");
@@ -176,9 +183,9 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
   let a, nachPerson = false; const wer = x.drole && f.person;
   if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
-  try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
-    if (f.wenig && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
-    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !/\bvorsorge\b/.test(f.text || "") && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_ZEIT[w].has(f.id) && !(w === "zuerst" && a && /^Als Nächstes /u.test(a.kopf || "")) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  try { a = L.leser(x); if (wer && f.id !== "koo-f7" && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
+    if (f.wenig && !L.mehrere && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
+    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !/\bvorsorge\b/.test(f.text || "") && !L.mehrere && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_ZEIT[w].has(f.id) && !(w === "zuerst" && a && /^Als Nächstes /u.test(a.kopf || "")) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   if (a && a.recht && Array.isArray(a.nur) && a.nur.length) return { ...kopf, refus: { code: "kein_recht", nur: a.nur, text: `${txt(a.kopf)} ${sehenKann(a.nur, x.drole, f.id)}` } };   // Z0 24.12 (Prüfung) : der Leser weiß erst hier, dass Beträge verborgen sind ; auch dann sagt Wily, wer es weiß, und bietet das Weitergeben an
   if (NG && a && a.gemessen === false && !a.recht && !a.rueckfrage) { const marke = `leser:${f.id}`; if (!NG.has(marke)) return nochEinmal([...new Set([...liste(L.braucht), ...liste(L.gern), ...(ABW_LESER.test(f.id) ? ["abweichungen"] : [])])], marke); a = panne(a, f.roh || f.text); }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
@@ -192,14 +199,18 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
 
 /** Keine Frage des Katalogs, keine von gestern : der Satz selbst wird gelesen (leser/frei.js). null : ein Wort bleibt unbekannt, dann rät hier niemand. */
 export function freiStellen(text, kontext = null, welt = null, { roh = text } = {}) {
-  if (!(kontext && kontext.drole)) return null;
+  const ma = !(kontext && kontext.drole), loser = () => { const w = woerterVon(welt || {}), t = istAuftrag(roh) ? null : themaWaehlen(roh, { woerter: w, ma, drole: ma ? null : kontext.drole }); return lose(t) ? fragenStellen(`⇢${t.id} ${t.text ? `${t.text} ` : ""}${roh}`, kontext, welt, { roh }) : null; };   // S1 24.12 : une idée claire, un mot de trop
+  if (ma) return loser();
   const satzText = txt(text).replace(/^⇢\S+\s*/, ""), f = erkennen(`⇢frei-f1 ${satzText}`, { woerter: woerterVon(welt || {}), jetzt: welt && welt.jetzt ? new Date(welt.jetzt) : new Date(), saetze: SAETZE });
   const id = f && freiFinden(satzText, f.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text)));
-  return id ? fragenStellen(`⇢${id} ${satzText}`, kontext, welt, { roh }) : null;
+  return id ? fragenStellen(`⇢${id} ${satzText}`, kontext, welt, { roh }) : loser();
 }
 
 /** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */
-export function fragenVorschlaege(text, kontext) {
+export function fragenVorschlaege(text, kontext, welt = null) {
+  const drole = (kontext && kontext.drole) || null, w = welt ? woerterVon(welt) : null, nah = istAuftrag(text) || auftragAmEnde(text) ? [] : themenNah(text, { woerter: w, ma: !drole, drole }), ganz = (d, l) => { const k = teile(d); return liste(l).find((n) => k.every((x) => teile(n).some((y) => y === x || y === x.replace(/s$/, "")))) || null; };
+  const vor = [...new Set(nah.map((n) => { const N = { ...n.namen }; if (w) for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser]]) if (N[k]) N[k] = ganz(N[k], l) || N[k]; if (N.F) N.F = N.F.replace(/^./, (c) => c.toUpperCase()); if (N.J) N.J = N.J.replace(/(^|\s)(\p{L})/gu, (a, b, c) => b + c.toUpperCase()); return themaSatz(n.schluessel, N) || (KATALOG.get(n.id) || {}).satz || null; }).filter(Boolean))].slice(0, 2);
+  if (vor.length === 2) return vor.map((t) => ({ art: "frage", text: t, ersetzen: t }));
   const ids = naechste(text, { ma: !(kontext && kontext.drole), max: 6 }).filter((id) => darfFrage(id, kontext)).slice(0, 3);
-  return ids.length ? ids.map((id) => ({ art: "frage", text: KATALOG.get(id).satz, ersetzen: KATALOG.get(id).satz })) : null;
+  const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? alle.map((t) => ({ art: "frage", text: t, ersetzen: t })) : null;
 }

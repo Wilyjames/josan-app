@@ -7,7 +7,7 @@
 // ============================================================
 import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
-export const NACHWEIS_TUER = Object.freeze({ LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert" });
+export const NACHWEIS_TUER = Object.freeze({ LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -28,14 +28,17 @@ const LN = { ursache: "ln", recht: ["ln", "ln_anforderung"], passt: art("tag", "
 const wegen = (re) => (d) => { const x = dingLesen(d), g = txt(d && d.grund); return !!x && x.art === "projekt" && (!g || re.test(g)); };
 const ENDE = /Projektende|außerhalb des Zeitraums/u, WERT = /Vertragswert|Preis/u, STUNDEN = /Stunden im Vertrag/u, MEHR = /mehr als im Vertrag|Nachtrag|% des Vertrag/u, ANGABE = /Zuordnung|Nummer|Zeitraum|Kunde/u;
 const wert = (feld) => ({ porte: NACHWEIS_TUER.WERT, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), feld, wert: txt(eingabe) }) });
+/** Da liegt schon einer : dann hilft keine Erinnerung, sondern ein Urteil. */
+const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen/iu, liegtDa = (d) => LIEGT.test(txt(d && d.grund)), lnFehlt = (d) => LN.passt(d) && !liegtDa(d);
 const alles = (dinge) => ({ dinge: ids(dinge) });
 
 export const LOESUNGEN = Object.freeze([
   // --- Leistungsnachweis fehlt
-  { ...LN, id: "ln-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `Alle ${z} jetzt anmahnen`),
+  { ...LN, id: "ln-erinnern", passt: lnFehlt, haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `Alle ${z} jetzt anmahnen`),
     wirkung: () => "Die Verantwortlichen vor Ort bekommen eine Nachricht aufs Telefon. Wer mehrere schuldet, bekommt eine einzige, in der alle stehen." },
-  { ...LN, id: "ln-plan", recht: ["dateien"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ausfüllen", () => "Alle aus dem Plan ausfüllen"),
+  { ...LN, id: "ln-plan", passt: lnFehlt, recht: ["dateien"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ausfüllen", () => "Alle aus dem Plan ausfüllen"),
     wirkung: () => "Der Leistungsnachweis wird mit den Zeiten und Personen aus dem Plan vorbereitet. Es fehlt dann nur noch die Unterschrift." },
+  { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, knopf: () => "Geprüft, annehmen", wirkung: () => "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts." },
   // --- Tagesbericht fehlt
   { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag." },
   // --- Durchführung nicht eingetragen
