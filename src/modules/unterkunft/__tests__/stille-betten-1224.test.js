@@ -7,7 +7,7 @@ import { _resetDemo, notificationsRepository } from "../../notifications/reposit
 import { unterkunftRepository } from "../repository.js";
 import { aufenthaltRepository } from "../aufenthaltEntfernen.js";
 import { _ukGlockenRuhe } from "../glockenReihe.js";
-import { ohneStille, stilleVon, stilleMitteilen } from "../stilleBetten.js";
+import { ohneStille, stilleVon } from "../stilleBetten.js"; import { stilleMitteilen } from "../stilleBettenSenden.js"; import fs from "node:fs";
 import { eigeneUnterkuenfte } from "../../maHeute/nurIch1219.js";
 import { ukTueren } from "../../assistent/voll1224/haus-unterkunft.js";
 import { planAnAlleSenden } from "../../einsatzsteuerung/planSenden.js";
@@ -75,5 +75,12 @@ describe("la porte de l'assistant et le vrai « Plan senden »", () => {
   it("lit pas dit ou lecture tombée : l'écran le dit, le plan reste envoyé", async () => {
     const t = []; expect(await senden({ bett: async () => ["Test Eins"], toast: (x) => t.push(x) })).toBe(true); expect(t.join(" ")).toMatch(/Unterkunft ist noch nicht mitgeteilt: Test Eins/);
     const f = []; expect(await senden({ bett: async () => { throw new Error("weg"); }, toast: (x) => f.push(x) })).toBe(true); expect(f.join(" ")).toMatch(/konnte nicht gelesen werden/);
+  });
+});
+
+describe("Le filtre reste du calcul", () => {
+  it("stilleBetten.js n'importe rien : il entre dans les Workers", () => {
+    const q = fs.readFileSync(new URL("../stilleBetten.js", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "");
+    expect(q).not.toMatch(/\bimport\b/);
   });
 });
