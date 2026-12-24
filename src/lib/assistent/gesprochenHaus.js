@@ -16,6 +16,9 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   P(`(?:wie (?:ist|lautet)|was ist|welche ist|gib mir|sag mir|zeig mir)(?: bitte)?(?: die)? adresse (?:der|von der|von) unterkunft (?:von|für) (.+)`, Z("unt-f3", "adresse 〔$1〕"), 1),
   P(`(?:wo genau|in welcher straße|unter welcher adresse) (?:wohnt|schläft|ist) (.+?)${ZEIT}`, Z("unt-f3", "adresse 〔$1〕$2"), 1),
   B(`kündige?(?: bitte)?(?: die| das| alle| eine)*(?: leere[ns]?| freie[ns]?| ungenutzte[ns]?| unbenutzte[ns]?)* ${HAUSWORT}`, Z("unt-f15")),
+  B(`(?:welche|wie viele|was für) (?:unterkünfte|häuser|wohnungen|pensionen)(?: haben wir| gibt es| sind eingetragen| führen wir| mieten wir)(?: gerade| aktuell| insgesamt| alles)*`, Z("unt-f16")),
+  B(`(?:zeig|zeige|nenn|nenne|liste)(?: mir)?(?: bitte)?(?: alle| die| unsere)+ (?:unterkünfte|häuser)(?: auf)?`, Z("unt-f16")),
+  B(`(?:wie (?:ist|lautet)|was ist|welche ist|sag mir|gib mir)(?: bitte)?(?: die)? adresse (?:von|vom|der|des)(?: der| dem)? ((?:gasthof|gasthaus|monteurzimmer|ferienwohnung|unterkunft|pension|hotel|haus|wohnung) .+)`, Z("unt-f11", "〔$1〕")),
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
   B(`wer sitzt${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
