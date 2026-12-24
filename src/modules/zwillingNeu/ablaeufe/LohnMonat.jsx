@@ -23,14 +23,16 @@ const ORT = { abzuege: "abzuege", vorschuss: "abzuege", pruefung: "klaerung", fr
 const TON = { fertig: "gut", rest: "gelb", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
 const wer = (p) => tt(DROLE_LABEL[p] || p);
 const uhr = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
-const kopfVon = (k) => (k.aktuell ? `${tt(k.aktuell.name)}: ${k.aktuell.grund.map((g) => tt(g)).join(", ")}` : k.fertig ? tt("alles erledigt") : k.nichtGelesen.length ? `${tt("nicht gelesen")}: ${k.nichtGelesen.map((n) => tt(n)).join(", ")}` : k.laeuft ? tt("bisher in Ordnung") : tt("wartet"));
+/** Fait avant une réouverture du mois : fertig, mais à revoir après la clôture (kette.js). */
+const pruefen = (k) => !!(k.neuPruefen && k.neuPruefen.length);
+const kopfVon = (k) => (k.aktuell ? `${tt(k.aktuell.name)}: ${k.aktuell.grund.map((g) => tt(g)).join(", ")}` : k.fertig ? (pruefen(k) ? `${tt("neu prüfen")}: ${k.neuPruefen.map((n) => tt(n)).join(", ")}` : tt("alles erledigt")) : k.nichtGelesen.length ? `${tt("nicht gelesen")}: ${k.nichtGelesen.map((n) => tt(n)).join(", ")}` : k.laeuft ? tt("bisher in Ordnung") : tt("wartet"));
 
 /** La ligne de la liste. Pas encore lu : elle le dit ; lecture tombée : elle le dit et propose de recommencer. */
 export function LohnZeile({ z, onOeffnen }) {
   const k = z.kette;
   if (!k) return z.laedt ? <li className="abn-zeile" data-ton="ruhig" data-karte="lohn"><span className="abn-satz" role="status">{tt("Lohn-Monat")}: {tt("wird geladen …")}</span></li>
     : z.fehler ? <li className="abn-zeile" data-ton="gelb" data-karte="lohn"><span className="abn-satz" role="alert">{tt("Lohn-Monat")}: {tt("nicht gelesen")}</span><ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf></li> : null;
-  const ton = k.aktuell ? TON[k.aktuell.stand] : k.nichtGelesen.length ? "gelb" : "gut";
+  const ton = k.aktuell ? TON[k.aktuell.stand] : k.nichtGelesen.length || pruefen(k) ? "gelb" : "gut";
   return <li className="abn-zeile" data-ton={ton} data-karte="lohn"><button type="button" className="abn-auf" data-ablauf="lohn" onClick={onOeffnen}><span>{k.name} · {kopfVon(k)}</span></button><span className="abn-pfeil" aria-hidden="true" /></li>;
 }
 
@@ -74,7 +76,7 @@ export function LohnKarte({ z, onOeffnen }) {
   const was = k ? kopfVon(k) : tt(z.fehler ? "nicht gelesen" : "wird geladen …");
   return <div className="zn-abschnitt zn-tafel" data-anker="zn.lohn">
     <header className="zn-tafel-kopf"><h2 className="zn-titel">{k ? k.name : tt("Lohn-Monat")}</h2>{k ? <p className="zn-tafel-zahl"><span><b>{k.schritte.filter((s) => s.stand === "fertig").length}</b> {tt("von")} {k.schritte.length} {tt("Schritten fertig")}</span></p> : null}</header>
-    <div className="zn-rolle"><ul className="zn-liste"><li className="zn-zeile" data-ton={!k ? undefined : a ? (a.stand === "haengt" ? "rot" : "gelb") : k.nichtGelesen.length ? "gelb" : undefined}>
+    <div className="zn-rolle"><ul className="zn-liste"><li className="zn-zeile" data-ton={!k ? undefined : a ? (a.stand === "haengt" ? "rot" : "gelb") : k.nichtGelesen.length || pruefen(k) ? "gelb" : undefined}>
       <i className="zn-symbol" aria-hidden="true"><LinienIcon name="liste" size={18} /></i>
       <button type="button" className="zn-zeile-text" disabled={!k} title={k ? "" : tt(z.fehler ? "Der Lohn-Monat ist nicht gelesen." : "Der Lohn-Monat wird geladen.")} onClick={onOeffnen}><strong role={k ? undefined : z.fehler ? "alert" : "status"}>{was}</strong>{k ? <small><span>{[a ? `${tt("Schritt")} ${nr}` : "", k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`].filter(Boolean).join(" · ")}</span></small> : null}</button>
       {k ? <ZnKnopf data-geste="lohnkette-oeffnen" onClick={onOeffnen}>{tt("Öffnen")}</ZnKnopf> : z.fehler ? <ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf> : null}
@@ -109,7 +111,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
       {schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
         <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : i + 1}</span>
         <div className="abn-lohn-schritt">
-          <div className="abn-oben"><b>{tt(s.name)}</b><ZnStand ton={TON[s.stand]}>{tt(s.wort)}</ZnStand></div>
+          <div className="abn-oben"><b>{tt(s.name)}</b><ZnStand ton={s.neuPruefen && s.stand === "fertig" ? "gelb" : TON[s.stand]}>{tt(s.wort)}</ZnStand></div>
           {s.grund.map((g) => <p key={g} className="abn-satz">{tt(g)}</p>)}
           {s.blockiert.length ? <p className="abn-satz">{k.laeuft ? tt(s.blockiert[0]) : <><b>{tt("Wartet auf")}:</b> {s.blockiert.map((b) => tt(b)).join(", ")}</>}</p> : null}
           {s.stand === "offen" || s.stand === "haengt" ? <p className="abn-klein">{tt("Dran")}: {s.beiMir ? tt("du") : wer(s.dran)}</p> : null}

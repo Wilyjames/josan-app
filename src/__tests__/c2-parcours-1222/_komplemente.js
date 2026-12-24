@@ -547,6 +547,16 @@ export const A6_APP = Object.freeze([
   // paie-textes (24.12) : le dépôt d'une Abrechnung propose le mois passé tant qu'il en manque (modules/lohn/abrechnungMonat.js)
   Object.freeze([" import { abrechnungMonat } from \"../modules/lohn/abrechnungMonat.js\";", ""]),
   Object.freeze(["useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));", "useState(ft3Monat(ft3()));"]),
+  // paie-textes (24.12) : une règle de Zuschlag ne change pas un mois clos (modules/lohn/zuschlagMonatSchutz.js)
+  Object.freeze([" import { useZuschlagMonatSchutz, regelSpurWartet } from \"../modules/lohn/zuschlagMonatSchutz.js\";", ""]),
+  Object.freeze(["const regelSchutz=useZuschlagMonatSchutz({sd,setStammdaten,toast});", ""]),
+  Object.freeze(["if(regelSpurWartet(aktion,()=>journal(aktion,ref,vorher,nachher)))return;", ""]),
+  Object.freeze(["    regelSchutz.schreiben({...sd,zuschlaege:{...Z,regeln}});};", "    setStammdaten({...sd,zuschlaege:{...Z,regeln}});};"]),
+  Object.freeze(["    regelSchutz.schreiben(mitLnMarkeNachLoeschen({", "    setStammdaten(mitLnMarkeNachLoeschen({"]),
+  Object.freeze(["<tbody key={regelSchutz.runde}>", "<tbody>"]),
+  // paie-ecrans (24.12) : le bandeau des montants sait quel écran il précède (modules/lohn/components/LohnBetragHinweis.jsx)
+  Object.freeze(["<LohnBetragHinweis drole={drole} schirm=\"lohnauto\"/>", "<LohnBetragHinweis drole={drole}/>"]),
+  Object.freeze(["<LohnBetragHinweis drole={drole} schirm=\"abrechnungen\"/>", "<LohnBetragHinweis drole={drole}/>"]),
   // abwesenheit:nach_maid_1224 (24.12, AUS) : l'absence se lit au numéro de la personne
   Object.freeze([" import { absenzenFuer, maIdAusName } from \"../modules/bestaetigung/abwesendNachMaId1224.js\";", ""]),
   Object.freeze(["const maId=(name)=>maIdAusName(data.stammdaten,name),alleAbs=abs;\n    const istAbwesend=", "const maId=(name)=>maByName(data.stammdaten,name)?.id;\n    const istAbwesend="]),
