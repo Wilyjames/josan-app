@@ -234,7 +234,7 @@ function feuille(P, T, messe, minBreite, d, monatsName) {
   ops.push({ art: "text", x: RAND, y: Math.round(70 * d), px: 44 * d, w: 300, farbe: "weiss", zeilen: [`${T("Hallo")} ${vorname},`] });
   ops.push({ art: "text", x: RAND, y: Math.round(132 * d), px: 22 * d, w: 500, farbe: "weissLeise",
     zeilen: [`${T("Einsatzplan")} · ${T("KW")} ${P.kw} · ${P.woche}`] });
-  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} h netto`];
+  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} Std. netto`];
   if (P.ausfaelle) chips.push(`${P.ausfaelle}× ${T("Ausfall")}`);
   const r0 = Math.round(48 * d);
   let cx = breite - RAND - 2 * r0 - Math.round(28 * d);

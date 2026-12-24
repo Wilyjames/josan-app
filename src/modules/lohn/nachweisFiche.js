@@ -12,7 +12,7 @@
 // ============================================================
 import { maByName } from "../../lib/lohn.js";
 import { clean, gleicherName } from "../../lib/format.js";
-import { lohnGruppeMaIdAn, fichenMitNamen } from "./lohnGruppeMaId.js";
+import { lohnGruppeMaIdAn, fichenMitNamen, trenntVonAusgetretenen } from "./lohnGruppeMaId.js";
 
 const geteilt = (sd, name) => fichenMitNamen(sd || {}, name).length > 1;
 
@@ -38,6 +38,7 @@ export function nachweisFicheVon(sd, wert) {
  *  tels quels. AN et nom partagé → les Stammdaten vues par cette seule fiche, et les Einsätze de ce nom réduits à ceux
  *  dont le maId est cette fiche (les autres noms restent : le moteur filtre par nom). */
 export function nachweisFicheSicht(sd, einsaetze, ma) {
+  const trennt = trenntVonAusgetretenen(sd, ma); if (trennt && !((sd.austritte || {})[ma.id])) return { sd, einsaetze: (einsaetze || []).filter((e) => !e || !gleicherName(e.name, ma.name) || trennt(e)) };   // MA-2 24.12
   if (!lohnGruppeMaIdAn() || !ma || !ma.id || !geteilt(sd, ma.name)) return { sd, einsaetze };
   const id = clean(ma.id);
   return {

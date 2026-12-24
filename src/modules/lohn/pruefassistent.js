@@ -75,12 +75,12 @@ export const lohnPruefRegelnMitStandard = (r) => ({ ...LOHN_PRUEF_REGELN_STANDAR
 export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   statusMap = null, sd = null } = {}) {
   const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
-  const zeilen = (res.rows || []).map((r) => {
+  const zeilenIds = new Set((res.rows || []).map((r) => r && r.maId).filter(Boolean)), beiAnderer = (id, r) => !!id && id !== r.maId && zeilenIds.has(id);   /* deux du même nom : ce qui porte la maId d'une autre ligne est à elle */ const zeilen = (res.rows || []).map((r) => {
     // n°321 : le nom d'une avance ou d'un ticket carburant est SAISI ; celui
     // de la ligne de paie vient de la cellule du plan. La branche par `maId`
     // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
     // précisément la porte qui doit VOIR avant qu'on clôture le mois.
-    const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId)).filter((v) => vorschussImLohnMonat(v, res.monat));   // M9 L4 (30.11) : sous lohn:pruef_vorschuss_faellig, seulement le Vorschuss que la porte laisse couper CE mois (hier : aussi celui qui n'est dû qu'au mois suivant — la règle ⑦ bloquait la clôture d'un mois où l'Abzug est refusé)
+    const vor = vorschuesse.filter((v) => (gleicherName(v.name, r.name) && !beiAnderer(v.mitarbeiterId, r)) || (r.maId && v.mitarbeiterId === r.maId)).filter((v) => vorschussImLohnMonat(v, res.monat));   // M9 L4 (30.11) : sous lohn:pruef_vorschuss_faellig, seulement le Vorschuss que la porte laisse couper CE mois (hier : aussi celui qui n'est dû qu'au mois suivant — la règle ⑦ bloquait la clôture d'un mois où l'Abzug est refusé)
     // « La retenue carburant en attente est INVISIBLE au Prüfassistent »
     // (02.09.2026, agents). Les objets qui arrivent ici sont les Lohnabzüge du
     // module Kraftstoff (LohnBereich.jsx → useLohnabzuege().offen), fabriqués
@@ -93,7 +93,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     // Verbunden n'a pas l'écran du Lohn) : la retenue reste inconnue
     // (`undefined`), jamais « 0 € », et la règle ⑧ ne se prononce pas.
     const kr = Array.isArray(kraftstoff)
-      ? kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
+      ? kraftstoff.filter((k) => (gleicherName(k.maName || k.name, r.name) && !beiAnderer(k.maId || k.mitarbeiterId, r))
         || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)))
       : null;
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};

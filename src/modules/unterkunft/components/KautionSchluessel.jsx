@@ -11,7 +11,7 @@ import { euro, zahlAusDe } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
-import { kautionSaldo, kautionBuchen, schluesselAusgegeben, schluesselAusgeben, schluesselZurueck, protokollAnlegen, KAUTION_ARTEN } from "../kautionSchluessel.js";
+import { kautionSaldo, kautionBuchen, schluesselAusgegeben, schluesselAusgeben, schluesselZurueck, protokollAnlegen, KAUTION_ARTEN } from "../kautionSchluessel.js"; import { useKautionAntworten, kautionAntwortWort } from "../kautionAntwort1224.js";
 
 const ART_WORT = { gezahlt: "Eingezahlt", zurueck: "Zurückerhalten", einbehalten: "Einbehalten" };
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -21,7 +21,7 @@ const leerK = () => ({ art: "gezahlt", betrag: "", datum: heuteIso(), grund: "",
 const leerS = () => ({ bezeichnung: "", inhaber: "", seit: heuteIso() });
 const leerP = () => ({ art: "einzug", datum: heuteIso(), zustand: "", maengel: "", zaehler: "" });
 
-export default function KautionSchluessel({ vertrag: vP = null, akteur = "", drole = "verwaltung", schreibRechte = null, toast, onGeaendert }) {
+export default function KautionSchluessel({ vertrag: vP = null, akteur = "", drole = "verwaltung", schreibRechte = null, toast, onGeaendert, mitarbeiter = [] }) {
   const v = vP && typeof vP === "object" ? vP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);
   const rechte = { drole, schreibRechte };
@@ -35,7 +35,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
   const draussen = schluesselAusgegeben(v);
   const alleSchluessel = Array.isArray(v.schluessel) ? v.schluessel : [];
   const protokolle = Array.isArray(v.protokolle) ? v.protokolle : [];
-  const buchungen = Array.isArray(v.kautionBuchungen) ? v.kautionBuchungen : [];
+  const buchungen = Array.isArray(v.kautionBuchungen) ? v.kautionBuchungen : []; const antworten = useKautionAntworten(buchungen, drole);
 
   // A6 24.12 : un geste à la fois. Un double clic enregistrait deux fois la Kaution. Après l'enregistrement, les champs sont vides :
   // le formulaire rouvert portait encore le montant et le motif d'avant.
@@ -48,9 +48,10 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
     finally { laeuft.current = false; }
   };
   const kautionSenden = () => tun(async () => {
-    if (k.art === "einbehalten" && k.lohn && !k.ma.trim()) throw new Error("Mitarbeiter für den Lohnabzug fehlt.");
+    const person = mitarbeiter.find((m) => m && String(m.id) === k.ma);   // A6 24.12 : une personne de la liste, plus un texte libre
+    if (k.art === "einbehalten" && k.lohn && !person) throw new Error("Mitarbeiter für den Lohnabzug fehlt.");
     await kautionBuchen(v.id, { art: k.art, betrag: zahlAusDe(k.betrag), datum: k.datum, grund: k.grund,
-    lohnabzug: k.art === "einbehalten" && k.lohn && k.ma ? { maId: k.ma, name: k.ma } : null }, akteur, rechte);
+    lohnabzug: k.art === "einbehalten" && k.lohn ? { maId: person.id, name: person.name } : null }, akteur, rechte);
   }, "Kaution gebucht ✓", () => setK(leerK()));
   const schluesselSenden = () => tun(() => schluesselAusgeben(v.id, s, akteur, rechte), "Schlüssel ausgegeben ✓", () => setS(leerS()));
   const protokollSenden = () => tun(async () => {
@@ -75,7 +76,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
       {buchungen.map((b) => (
         <div key={b.id} className="drow dim" data-anker="unterkunft.kaution-buchung" data-art={b.art}>
           <span className="grow">{tt(ART_WORT[b.art] || b.art)} · {euro(b.betrag)} · {tagDe(b.datum)}{b.grund ? ` · ${b.grund}` : ""}
-            {b.lohnabzugVorschlag && <span className="fns drow-sub">↳ {tt("Lohnabzug vorgeschlagen")} ({b.lohnabzugVorschlag.name || b.lohnabzugVorschlag.maId}) — {tt("Entscheidung beim Lohn")}</span>}</span>
+            {b.lohnabzugVorschlag && <span className="fns drow-sub">↳ {tt("Lohnabzug vorgeschlagen")} ({b.lohnabzugVorschlag.name || b.lohnabzugVorschlag.maId}) — {kautionAntwortWort(antworten, b.id)}</span>}</span>
         </div>))}
       {draussen.map((x) => (
         <div key={x.id} className="drow" data-anker="unterkunft.schluessel-draussen" data-id={x.id}>
@@ -103,7 +104,9 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
         {k.art === "einbehalten" && <>
           <input className="inp" placeholder={tt("Grund (Pflicht)")} value={k.grund} onChange={(e) => setK({ ...k, grund: e.target.value })} />
           <label><input type="checkbox" checked={k.lohn} onChange={(e) => setK({ ...k, lohn: e.target.checked })} /> {tt("Lohnabzug vorschlagen")}</label>
-          {k.lohn && <input className="inp" placeholder={tt("Mitarbeiter")} value={k.ma} onChange={(e) => setK({ ...k, ma: e.target.value })} />}
+          {k.lohn && <JosanWahl className="inp" value={k.ma} aria-label={tt("Mitarbeiter")} data-anker="unterkunft.kaution-lohn-person" onChange={(e) => setK({ ...k, ma: e.target.value })}>
+            <option value="">{tt("— Mitarbeiter wählen —")}</option>
+            {mitarbeiter.filter((m) => m && m.id).map((m) => <option key={m.id} value={String(m.id)}>{m.name}</option>)}</JosanWahl>}
         </>}
         <button className="btn-prim" onClick={kautionSenden}>{tt("Buchen")}</button>
       </div>}

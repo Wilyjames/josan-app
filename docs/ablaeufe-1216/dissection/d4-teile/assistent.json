@@ -87,17 +87,17 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
-     455,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4d6db71ea1a) ; le contenu du changement n'est pas relu ici."
+     456,
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4d6db71ea1a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     456,
+     457,
      734,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      735,
@@ -222,7 +222,7 @@
     [
      1,
      152,
-     "Sous josan.handeln (handelnAn l.63) : handelnBefehl l.95 transforme un ordre (plan-schreiben, erinnern, nachricht-senden, urlaub/krank/material) en brouillon « wartet auf Ja » avec contrôles : ArbZG via porte arbzgVorschau (l.109-116), planVorab (l.117), Zwilling (l.118-122), destinataire via empfaengerFuer (l.130-133), étape ketteStarten ajoutée si la phrase parle d'absence (l.134-139) ; un contrôle « verweigert » bloque le oui (l.150). Aucune écriture de la maison. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.handeln (handelnAn l.63) : handelnBefehl l.95 transforme un ordre (plan-schreiben, erinnern, nachricht-senden, urlaub/krank/material) en brouillon « wartet auf Ja » avec contrôles : ArbZG via porte arbzgVorschau (l.109-116), planVorab (l.117), Zwilling (l.118-122), destinataire via empfaengerFuer (l.130-133), étape ketteStarten ajoutée si la phrase parle d'absence (l.134-139) ; un contrôle « verweigert » bloque le oui (l.150). Aucune écriture de la maison. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,
@@ -272,17 +272,17 @@
    ]
   },
   "src/modules/assistent/kiFluss.js": {
-   "lignes": 188,
+   "lignes": 198,
    "tranches": [
     [
      1,
-     120,
-     "Fil IA : kiVerstanden (l.28) ajoute « Verstanden als » ; handbuchAntwort (l.34) cite au plus 3 sections des manuels avec filtre de mots porteurs (l.42-45) ; handbuchNebenBefehl seulement à côté de l'ordre « oeffnen » (l.82) ; kiNachdenken (l.102) pose « Josan denkt nach … » puis relance stellen avec la phrase reformulée (l.115) ou la citation (l.116). Aucune écriture."
+     130,
+     "Fil IA : kiVerstanden (l.28) ajoute « Verstanden als » ; handbuchAntwort (l.34) cite au plus 3 sections des manuels avec filtre de mots porteurs (l.42-45) ; handbuchNebenBefehl seulement à côté de l'ordre « oeffnen » (l.82) ; kiNachdenken (l.102) pose « Josan denkt nach … » puis relance stellen avec la phrase reformulée (l.115) ou la citation (l.116). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     121,
-     188,
-     "Sous josan.deutsch_zuerst (l.149) : handbuchAntwortDeutsch (l.168) classe d'abord l'Unterweisung du profil puis mitarbeiter-de (l.175), signale « Nur auf Französisch verfügbar » (l.183-186) ; lecture de l'index seulement, aucune écriture."
+     131,
+     198,
+     "Sous josan.deutsch_zuerst (l.149) : handbuchAntwortDeutsch (l.168) classe d'abord l'Unterweisung du profil puis mitarbeiter-de (l.175), signale « Nur auf Französisch verfügbar » (l.183-186) ; lecture de l'index seulement, aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

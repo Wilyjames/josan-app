@@ -29,5 +29,5 @@ Avant le prochain Lohn-Monat. Un mois ouvert change dès l'allumage pour les per
 ## Banc
 `src/modules/zeitbefund/__tests__/abrechnung-folgt-schicht-1224.test.js`.
 
-## Revenir
+## Revenir (retour)
 Retirer la clé.

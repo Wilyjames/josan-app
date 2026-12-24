@@ -101,7 +101,8 @@ describe("T36 · E2 — MaPlan : même DOM pour les mêmes données (rendu par M
   for (const [name, fall] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
       // MA-1 (23.12, INFO-STANDARD) : la carte dit quand commence la première Schicht sans réponse, et ce qui se passe sinon — cette seule phrase, ramenée à celle d'hier
-      const html = (await rendern(fall)).replace(/<small>(?:Die erste|Beginn): [A-Z][a-z]\. \d\d\.\d\d\., \d\d:\d\d\. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst\.<\/small>/, "<small>Die Einsatzleitung sieht deine Antwort sofort.</small>");
+      const html = (await rendern(fall)).replace(/<small>(?:Die erste|Beginn): [A-Z][a-z]\. \d\d\.\d\d\., \d\d:\d\d\. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst\.<\/small>/, "<small>Die Einsatzleitung sieht deine Antwort sofort.</small>")
+        .replace(/(\d) Std\.<\/small>/g, "$1 h</small>");   // 24.12 (Chef) : « Std. » dans l'en-tête de la semaine, seul écart de mot
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-maplan-e2-${name}.html`), html);   // l'écart se lit à côté

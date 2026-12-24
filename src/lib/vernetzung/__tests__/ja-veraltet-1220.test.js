@@ -186,7 +186,9 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
   it("inverse : le Ja d'hier au caractère près ; RPC et colonne retirées", () => {
     expect(ja(INV)).toBe(ja(ALT));
     for (const s of ["drop function if exists public.zwilling_auftrag_ja_version(uuid, jsonb);", "drop function if exists public.zwilling_auftrag_ja_entwerten(uuid, jsonb);", "drop column if exists ja_ungueltig_am"]) expect(INV).toContain(s);
-    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).some((f) => /ja_veraltet/.test(f))).toBe(false);
+    // en production depuis, rangé dans supabase/ le 24.12.2026 : le fichier rangé porte le texte écrit, sans un mot changé ; aucun autre fichier du lot
+    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /ja_veraltet/.test(f))).toEqual(["20261220700600_v2_ja_veraltet_1220.sql"]);
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261220700600_v2_ja_veraltet_1220.sql"), "utf8")).toContain(ALLER);
   });
 });
 

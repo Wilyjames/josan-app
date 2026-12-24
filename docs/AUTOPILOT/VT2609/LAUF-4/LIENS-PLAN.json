@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T10:57:45.096Z",
+ "erzeugtAm": "2026-12-24T12:20:35.118Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,12 +28,12 @@
   ]
  },
  "summe": {
-  "liens": 10213,
+  "liens": 10215,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
   "gestesPorteurs": 6103,
-  "liensOuverts": 10213,
+  "liensOuverts": 10215,
   "liensFermes": 1008,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -27009,6 +27009,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -39801,6 +39803,8 @@
     "rueckRepository.erfassen>kv:state:eventlog",
     "rueckRepository.erfassen>kv:state:eventlog_stand",
     "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+    "rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
     "rueckRepository.erfassen>tabelle:app_config",
     "rueckRepository.erfassen>tabelle:app_state",
     "rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -62465,6 +62469,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -62703,6 +62709,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -63815,6 +63823,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -64365,6 +64375,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -66777,6 +66789,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -68095,6 +68109,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -72042,6 +72058,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -73400,6 +73418,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -74266,6 +74286,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -79267,6 +79289,8 @@
     "rueckRepository.erfassen>kv:state:eventlog",
     "rueckRepository.erfassen>kv:state:eventlog_stand",
     "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+    "rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
     "rueckRepository.erfassen>tabelle:app_config",
     "rueckRepository.erfassen>tabelle:app_state",
     "rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -114584,6 +114608,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -129115,6 +129141,8 @@
     "rueckRepository.erfassen>kv:state:eventlog",
     "rueckRepository.erfassen>kv:state:eventlog_stand",
     "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+    "rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
     "rueckRepository.erfassen>tabelle:app_config",
     "rueckRepository.erfassen>tabelle:app_state",
     "rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -132560,6 +132588,8 @@
       "lien:rueckRepository.erfassen>kv:state:eventlog",
       "lien:rueckRepository.erfassen>kv:state:eventlog_stand",
       "lien:rueckRepository.erfassen>kv:state:warueck",
+      "lien:rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+      "lien:rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
       "lien:rueckRepository.erfassen>tabelle:app_config",
       "lien:rueckRepository.erfassen>tabelle:app_state",
       "lien:rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -148093,6 +148123,8 @@
     "rueckRepository.erfassen>kv:state:eventlog",
     "rueckRepository.erfassen>kv:state:eventlog_stand",
     "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erfassen>lokal:v2:boot_auto_neu_laden",
+    "rueckRepository.erfassen>lokal:v2:schalter_gemerkt",
     "rueckRepository.erfassen>tabelle:app_config",
     "rueckRepository.erfassen>tabelle:app_state",
     "rueckRepository.erfassen>tabelle:app_state_eigen_spec",
@@ -201393,7 +201425,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2078"
+    "src/modules/lohn/components/LohnBereich.jsx:2080"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -201426,7 +201458,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2008"
+    "src/modules/lohn/components/LohnBereich.jsx:2010"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -201445,7 +201477,7 @@
     "schreiber": "LohnBereich.setLohnSatz"
    },
    "definiEn": [
-    "src/modules/planspiel1215/host/plan1222/hand/index.js:46"
+    "src/modules/planspiel1215/host/plan1222/hand/index.js:56"
    ],
    "parCeQuElleAppelle": [
     "h.satz",
@@ -201464,7 +201496,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1993"
+    "src/modules/lohn/components/LohnBereich.jsx:1995"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",

@@ -15,7 +15,7 @@
 //  lecture est tombée). Les écrivains de fond de la Fahrgemeinschaft gardent
 //  leur option `{ hintergrund }` (fahrgemeinschaft/repository.js:54).
 // ============================================================
-import { frischGelesen } from "../../lib/storage.js"; import { monatUngelesenAn, UNGELESEN_SATZ } from "../../lib/monatUngelesen1224.js";
+import { frischGelesen } from "../../lib/storage.js"; import { monatUngelesenAn, standFehlt, UNGELESEN_SATZ } from "../../lib/monatUngelesen1224.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { berlinTag } from "../../lib/dates.js";
 
@@ -42,7 +42,11 @@ export function laufenderMonatOffline(monat, { gelesen = true, heute = berlinTag
 
 /** Le résultat de `korrekturPruefen` d'un mois traité comme clos parce
  *  qu'illisible : mêmes exigences, mais chaque refus dit pourquoi. */
-export function alsGeschlossenUnlesbar(unlesbar, kontext) {
+const PROFIL_NEIN = /^dieses Profil darf /;   // durchfuehrung/abschluss.js#korrekturPruefen
+export function alsGeschlossenUnlesbar(unlesbar, kontext, monat = "") {
+  // 24.12 : mois pas lu, donc peut-être ouvert, où ce profil a le droit d'écrire. Le refus dit la panne, pas « dieses Profil darf … nicht ».
+  if (kontext && (unlesbar || standFehlt(monat)) && !monatUngelesenAn() && (kontext.fehler || []).some((f) => PROFIL_NEIN.test(f)))
+    return { ...kontext, monatUnlesbar: true, fehler: [`${MONAT_UNLESBAR} — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.`] };
   if (!unlesbar || !kontext) return kontext; if (monatUngelesenAn()) return { ...kontext, monatUnlesbar: true, fehler: (kontext.fehler || []).length ? [UNGELESEN_SATZ] : [], ...(kontext.hinweis ? { hinweis: UNGELESEN_SATZ } : {}) };   // 24.12 : pas de « Grund ist Pflicht » sur un mois pas lu
   return { ...kontext, monatUnlesbar: true,
     fehler: (kontext.fehler || []).map((f) => `${MONAT_UNLESBAR}: ${f} — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.`),   // P012-3 (11.11) : le refus dit aussi quoi faire (hors ligne, la ligne n'a pas de champ Grund)

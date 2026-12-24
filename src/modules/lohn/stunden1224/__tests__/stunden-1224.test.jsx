@@ -70,6 +70,11 @@ describe("les cas", () => {
 });
 
 describe("le geste", () => {
+  it("une pause changée depuis l'écran : la Schicht n'est pas touchée et le dit ; les autres passent", async () => {
+    const okt = (await bild()).faelle.filter((f) => f.monat === "2026-10"), k = okt[0].istKey;
+    await sSet("state:ist", { ...IST, [k]: { ...IST[k], pause: 120 } });   // mêmes heures, autre pause : la paie compte moins
+    expect(await tun(okt)).toEqual({ fertig: okt.slice(1).map((f) => f.id), nicht: [{ id: okt[0].id, text: SETZEN_TEXT.geaendert }] });
+  });
   it("ferme les cas choisis et eux seuls ; pas un centime ne bouge ; une trace par Schicht", async () => {
     const vor = [await lohn("2026-10"), await lohn("2026-11")], okt = (await bild()).faelle.filter((f) => f.monat === "2026-10");
     expect(vor[0].some((z) => z[2] > 0)).toBe(true);

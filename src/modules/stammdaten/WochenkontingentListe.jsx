@@ -47,7 +47,7 @@ export default function WochenkontingentListe({ sd, drole, mutiere, toast = null
                 <td data-lbl={tt("Wochenkontingent")}>
                   {/* MOBIL-B (30.11.2026) · P2-7 : texte à clavier décimal (la virgule d'un iPhone) ; la porte et la valeur posée (zahlWert) ne changent pas */}
                   <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="text" inputMode="decimal" autoComplete="off"
-                    value={m.planKontingentH ?? ""} placeholder={tt("h/Woche")}
+                    value={m.planKontingentH ?? ""} placeholder={tt("Std./Woche")}
                     title={tt(KONTINGENT_TEXT.ohneVertrag) + " — " + tt("nur Planung, nie Lohn.")}
                     pruefen={(v) => zahlUrteil(v, { min: 0, max: KONTINGENT_MAX_H })} onCommit={(v) => setzen(m, v)} />
                 </td>

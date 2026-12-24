@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 579, via une aide : 1245, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 579, via une aide : 1248, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -746,6 +746,7 @@ src/__tests__/c2-sperre-1223/reihenfolge-pglite.test.js
 src/__tests__/c2-sql-eing-1221/1-eingestellt-real-pglite.test.js
 src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js
 src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js
+src/__tests__/c2-stufe4-1223/abwesenheit-nach-maid-1224-pglite.test.js
 src/__tests__/c2-stufe4-1223/lauf-pglite.test.js
 src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js
 src/__tests__/c2-vitesse-1221/netz-wort-memo-1221-pglite.test.js
@@ -1279,8 +1280,10 @@ src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js
 src/__tests__/srv2-schnell2-1223/autonomie-nur-gemessene.test.js
+src/__tests__/srv2-schnell2-1223/basis-wie-produktion.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
+src/__tests__/srv2-schnell2-1223/fuenf-tabellen-klasse-1224.test.js
 src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/lese-sicht-eine-zeile.test.js
