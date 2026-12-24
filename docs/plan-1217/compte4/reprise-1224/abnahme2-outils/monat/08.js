@@ -1,0 +1,5 @@
+// Vorschuss Joris im November gewährt, fällig ; danach Abzüge
+const x=await G("state:sonstige_antraege"); const v=x.antraege.find(a=>a.typ==="vorschuss"); Object.assign(v,{status:"genehmigt",createdAt:"2026-11-04T08:00:00.000Z",updatedAt:"2026-11-05T08:00:00.000Z",bearbeitetVon:"P-Rolle-Lohn"}); await W("state:sonstige_antraege",x);
+await Z.L.zu(); Z.L=await Z.auf("lohn"); const s=Z.L,p=s.page; await s.geh("/lohnauto"); await p.waitForTimeout(6000); await Z.k(s,"main button",/^Abzüge$/); await p.waitForTimeout(4000); const t=(await Z.t(s)).replace(/\n+/g," | "); log(t.slice(t.indexOf("MITARBEITER"),t.indexOf("KRAFTSTOFF-ABZÜGE"))); log(await p.evaluate(()=>[...document.querySelectorAll("main button")].filter(b=>b.offsetParent&&/abgezogen|abziehen/i.test(b.innerText)).map(b=>b.innerText+"|"+b.disabled+"|"+b.title)));
+
+log(await Z.k(s,"main button",/am 15\. abgezogen/));await p.waitForTimeout(2500);if(await Z.dlg(s))await p.locator("[role=dialog]:visible button:visible").last().click();await p.waitForTimeout(6000);const tt=await Z.monat();log("[9 Vorschuss]\n"+Z.diff(Z.letzte,tt));Z.letzte=tt;

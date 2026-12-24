@@ -1,0 +1,62 @@
+# ABNAHME-2 (compte 4) : reprise, 24.12.2026, 09 h 10 UTC
+
+## Mission
+Testeur indépendant, créé par COORD4. Je regarde l'app montée et je dis BON ou non. Je ne corrige pas le moteur, je ne déploie pas, je n'allume aucune clé réelle.
+
+## Branche
+- `c4/h99-stamm-wie-vorher-1224` @ `89c0741092a`, poussée, finie : Stammdaten comme le 22.12. au bureau, par sections au téléphone (clé `stammdaten:wie_vorher_1224`, éteinte).
+- Aucun autre code. Les scripts du banc : `abnahme2-outils/` à côté de cette page.
+
+## Verdict sur la paie
+**`c4/paie-decompte-1224` @ d7450a53be7 et `c4/paie-decompte-grenzfaelle-1224` @ 285419308ed : NON JOUÉS. Aucun verdict.**
+
+**`c4/paie-lot1-1224` @ b748e4a8d51 (lot 1 d'A6), comparé à la production h136 adf43bbb2b4 (même parcours, 15 personnes inventées, 1440 px) :**
+
+*Clés neuves éteintes : BON sur les montants.* De la Schicht à la 2e clôture, chaque montant de novembre et de décembre est celui de h136. Un seul écart, d'affichage : Dario en décembre, « 3 Schichten warten auf Konstat » au lieu de 2. Non expliqué (l'heure du jour ou le lot).
+
+*Les six clés allumées ensemble : BON jusqu'à la suppression du Kasten, le reste NON FAIT.*
+
+| Geste (Linus, décompté 6 h au lieu de 9 h) | h136 et lot 1 éteint | Lot 1 allumé | Clé |
+|---|---|---|---|
+| Krank posé puis repris le 16.11 | 2.980,75 → 3.045,63 € (faux) | reste 2.980,75 € | `zeitbefund:abrechnung_trotz_abwesenheit_1224` |
+| Kasten placé avant dupliqué (KW 47) | revient à 3.045,63 € (faux) | ne bouge pas | `zeitbefund:abrechnung_folgt_schicht_1224` |
+| Copie supprimée par l'Administrator | décomptes de la semaine effacés | 7 lignes gardées | la même |
+| Vorschuss 300 € | 2.520 → 2.220 €, juste | non fait | aucune |
+| Nachtrag de −3 h après clôture | décembre ne compense rien | non fait | `lohn:nachtrag_ausgleich_1224` |
+| Rouvrir, refermer | décembre −56,88 €, juste | non fait | `lohn:schon_ausgezahlt_frage_1224` |
+
+Les deux premiers défauts sont donc **en production** : vus sur h136 avec les clés du matin. Sur h157, non rejoué, mais aucune ligne de `zeitbefund` ni de `lohn` n'y a changé.
+
+**Mois complet, sur h120 + 534ebbaf9db + 01479186572 (fusion d'essai) : BON.** Clôture 35.299 / Auszahlung 35.451 € ; DATEV, CSV, PDF : mêmes sommes. Auszahlung confirmée, reprise avec motif, dates fausses refusées. 16 profils : l'étape 11 est lue par Lohn, Geschäftsführung et Administrator, confirmée par l'Administrator seul ; le Mitarbeiter ne lit que sa propre Abrechnung. 360 px : rien ne déborde (Lohn, Administrator).
+
+## Chemins à corriger (aucun montant)
+1 à 3 confiés à MA-TELEFON, qui a le détail ; 4 et 5 envoyés à A6.
+1. « Einzelne in der Zeiterfassung entscheiden » ouvre en haut ; les cas ouverts sont ~5.000 px plus bas.
+2. Minutes : le bouton reste gris tant qu'on ne quitte pas le champ ; la proposition n'est pas préremplie.
+3. « Abwesend und trotzdem Stunden » n'ouvre ni le bon mois ni la bonne personne.
+4. Teamleiter sur /lohnauto (lecture voulue) : le bandeau dit que les montants ne sont pas montrés, or ils le sont.
+5. Mois payé puis rouvert : « Export für DATEV » et « Auszahlung » restent « Fertig ».
+
+## Non fait
+- Lot 1, clés allumées, étapes 08 à 13.
+- Homonymes (`zeitbefund:abrechnung_homonym_1224`), `abwesenheit:nach_maid_1224`, Kraftstoffabzug : jamais joués.
+- Z3 `c457ba53f02` (c4/h98-lohn-entscheidungen-1223) : trois corrections à rejouer. 1. panne après la 1re personne, puis « Offenen Rest prüfen » chez la 2e ; 2. « Offene Schritte neu prüfen » ; 3. « Rückgängig ». Nouveau : sans réseau, « wartet auf Netz ».
+- Z4 `784f51a06ff` (c4/h98-krank-gearbeitet-1224, clé `lohn:krank_tag_antwort_1224`) : cinq cas à l'écran, 360 et bureau.
+- Lots posés ce matin (h109, h110, h111, h120, la Lage) : rien d'autre cassé ? Verdict lot par lot, à COORD2 et COORD4.
+
+## Prochain pas exact
+1. Arbre au sha à jouer, `node_modules` présent ; construire avec `appBauen({dist})` de `scripts/planspiel-abnahme-1222/bank.mjs`.
+2. Carte de production (tsv, clé puis valeur) plus les six clés neuves à `an`.
+3. Dans `lauf.sh` et `m.sh`, remplacer `S` et le chemin d'`offener-stand.mjs`, puis `lauf.sh <dossier> <arbre> <dist> <carte>`. Il joue `monat/01` à `13` et écrit `out-N.txt` et `tab-*.txt`.
+4. Comparer 08 à 13 au tableau plus haut. Attendu : 2.915,88 € pour Linus avant le Nachtrag (deux jours à 6 h).
+
+## Pièges
+- `12.js` répond « Ja » à « Wurde dieser Monat schon ausgezahlt? » ; jamais vu fonctionner, la clé était éteinte.
+- Avec les clés, le 17.11 est déjà à 6 h : le Nachtrag de `11.js` (encore 360) ne changera rien. Mettre 420.
+- Nachtrag : profil chefin, bouton `ze-abr-nachtrag`, pas « Stunden abrechnen ».
+- L'Einsatzleiter ne peut pas supprimer un Kasten portant des LN : refus voulu. Supprimer en Administrator.
+- Dans la grille, `wochenplan.zeile` n'est que le titre ; les boutons sont à côté.
+- Éteintes en production sur ordre du Chef, ne pas rallumer : `css:info_unten_1223`, `seite:ein_block_1224`, `planung:kasten_fluss_1121`.
+
+## J'attends
+Rien de personne. A6 attend le résultat du lot 1 clés allumées ; Z3 et Z4 attendent leur recette ; COORD2 attend le verdict sur la paie d7450a53be7 / 285419308ed, qui n'existe pas encore.

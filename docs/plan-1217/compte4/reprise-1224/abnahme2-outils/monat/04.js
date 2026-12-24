@@ -1,0 +1,8 @@
+const s=Z.L,p=s.page; Z.box=async(txt)=>{const d=p.locator("[role=dialog]:visible").last();const f=d.locator("textarea,input").first();if(await f.count())await f.fill(txt);await p.waitForTimeout(400);const b=d.locator("button:visible").last();const w=await b.innerText();await b.click();await p.waitForTimeout(5000);return w;};
+log(await Z.k(s,'[data-anker="ze-abwesenheit"]')); await p.waitForTimeout(1200); log((await Z.dlg(s)).slice(0,300)); log(await Z.box("Linus Tannreich; Krank; 2026-11-16; 2026-11-16")); log(await Z.dlg(s), await p.locator('[data-anker="ze-meldung"]').allInnerTexts());
+log((await G("state:antraege")).filter(x=>/Linus/.test(x.name))); let t=await Z.monat(); log("[4a Krank gesetzt]\n"+Z.diff(Z.letzte,t));
+log(await p.locator('[data-anker="ze-ruecknahme"]').innerText()); log(await Z.k(s,'[data-anker="ze-ruecknahme"]')); await p.waitForTimeout(1200); log((await Z.dlg(s)).slice(0,400)); if(await Z.dlg(s))log(await Z.box("Übung: falsche Person")); log(await Z.dlg(s), await p.locator('[data-anker="ze-meldung"]').allInnerTexts()); log((await G("state:antraege")).filter(x=>/Linus/.test(x.name)).map(x=>x.status));
+t=await Z.monat(); log("[4b zurückgenommen]\n"+Z.diff(Z.letzte,t)); (await import("node:fs")).default.writeFileSync(R+"/tab-4.txt",t);
+log("Schirm:",await p.evaluate(()=>[...document.querySelectorAll('[data-anker="ze-zeile"]')].filter(e=>/Linus/.test(e.innerText)).slice(0,1).map(e=>e.innerText.replace(/\s+/g," ").slice(0,500)))); await p.screenshot({path:R+"/s4.png"});
+
+Z.letzte=t;
