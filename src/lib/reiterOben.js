@@ -9,3 +9,36 @@ export function useReiterOben(tab) {
     try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { /* sans fenêtre */ }
   }, [tab]);
 }
+
+// A1 24.12.2026 — pareil au bureau, à toutes les largeurs : « Anträge entscheiden » depuis la Lage ouvrait la page 3 000 px plus bas (mesuré : 977 → 3157 à 360, 280 → 3479 à 1440).
+// « Zurück » rend la hauteur où l'on avait quitté la page. Un saut voulu (ancre, Kasten, Schicht) passe après et garde le dernier mot.
+let zurueckAm = -Infinity, hoehe = 0;   // `hoehe` : la dernière hauteur AVANT que la page change (après, le navigateur l'a déjà déplacée)
+const hoehen = new Map();
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("popstate", () => { zurueckAm = Date.now(); }, true);
+  window.addEventListener("click", () => { zurueckAm = -Infinity; }, true);   // un clic juste après « Zurück » ouvre une page : en haut
+  window.addEventListener("scroll", () => { hoehe = window.scrollY || 0; }, { passive: true });
+}
+const springen = (top) => { try { window.scrollTo({ top, behavior: "instant" }); } catch { /* sans fenêtre */ } };
+/** La page se remplit en plusieurs temps, et le navigateur rend lui aussi SA hauteur, en glissant (mesuré à 360 : 688, puis 0) :
+ *  on tient la nôtre 0,8 s une fois atteinte, au plus 2 s, et jamais contre la main de la personne. */
+function zurueckZu(top) {
+  const bis = Date.now() + 2000; let hand = false, da = 0;
+  const h = () => { hand = true; }, arten = ["wheel", "touchstart", "keydown", "pointerdown"], weg = () => { for (const a of arten) window.removeEventListener(a, h); };
+  for (const a of arten) window.addEventListener(a, h, { once: true, passive: true });
+  const los = () => {
+    if (hand || Date.now() > bis || (da && Date.now() - da > 800)) { weg(); return; }
+    if (Math.abs((window.scrollY || 0) - top) > 1) springen(top);
+    if (!da && Math.abs((window.scrollY || 0) - top) <= 1) da = Date.now();
+    setTimeout(los, 16);
+  };
+  los();
+}
+export function seiteWechseln(von, nach, jetzt = Date.now()) {
+  hoehen.set(von, hoehe);
+  if (jetzt - zurueckAm > 1000) { hoehe = 0; springen(0); } else if (hoehen.has(nach)) zurueckZu(hoehen.get(nach));
+}
+export function useSeiteOben(view) {
+  const vorher = useRef(view);
+  useLayoutEffect(() => { if (vorher.current === view) return; const von = vorher.current; vorher.current = view; seiteWechseln(von, view); }, [view]);
+}

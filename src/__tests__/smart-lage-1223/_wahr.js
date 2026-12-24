@@ -5,7 +5,7 @@ export const LAGE_APP_WAHR = Object.freeze([
   Object.freeze([",c,ic,onOpen,zu}){", ",c,ic,onOpen}){"]),
   Object.freeze(["{tt(l)}{zu?` · ${zu}`:\"\"}</div></", "{tt(l)}</div></"]),
   Object.freeze(["includes(ziel.view),lnZiel1=lnZielVon(ziel,e,data&&data.weeks);if(da&&lnZiel1){oeffneZiel(lnZiel1);return;}if(da&&ziel", "includes(ziel.view);if(da&&ziel"]),
-  Object.freeze([">:null;const absage=lageNeu?absageLeser({msgs:props.msgs,drole,erlaubt:allow,statusMap:ub.statusMap}):null;const lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined);const lagePlan=()=>({absage,weeks:data&&data", ">:null;const lagePlan=()=>({weeks:data&&data"]),
+  Object.freeze([">:null;const absage=lageNeu?absageLeser({antraege:props.antraege,msgs:props.msgs,drole,erlaubt:allow,statusMap:ub.statusMap}):null;const lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined);const lagePlan=()=>({absage,weeks:data&&data", ">:null;const lagePlan=()=>({weeks:data&&data"]),
   Object.freeze([",antraege:props.antraege,absage}):null} ", ",antraege:props.antraege}):null} "]),
   Object.freeze(["   onGehZu={lageGeh}", "   onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined)}"]),
   Object.freeze([")} onGehZu={lageGeh}/>} messung", ")} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} messung"]),
