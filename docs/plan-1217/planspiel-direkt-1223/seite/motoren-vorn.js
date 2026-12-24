@@ -67,7 +67,7 @@ const MOTV = (() => {
   /* ---- das Band ---- */
   const E = document.createElement('div'); E.id = 'motoren'; E.setAttribute('role', 'navigation'); E.setAttribute('aria-label', 'Die neun Motoren'); $('flaeche').before(E);
   const stand = MOTOR.map(() => RECH()), alt = [];
-  const schild = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${typeof RUHE !== 'undefined' && RUHE.an ? RUHE.worte[i] : kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
+  const schild = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${RUHE.wort(i) || kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
   E.innerHTML = MOTOR.map((m, i) => `<button type="button" data-do="motor:${i}" data-motor="${i}"></button>`).join('');
   const K = [...E.children];
   const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', FARBE[stand[i].s]); };

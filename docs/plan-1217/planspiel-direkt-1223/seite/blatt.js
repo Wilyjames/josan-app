@@ -6,9 +6,11 @@ const BLATT = (() => {
   s.insertAdjacentHTML('afterbegin', '<button id="griff" type="button"><span></span></button>'); const g = $('griff');
   const an = () => Q.matches, da = () => !S.voll || VOLL.offen(), platzN = () => ($('flaeche').clientHeight || innerHeight) - (S.voll ? NAV() + $('rahmen').querySelector('header').offsetHeight + ($('motoren') || { offsetHeight: 0 }).offsetHeight : 0);
   /* Der Platz hängt nur am Fenster, an der Leiste und am Kopf, nicht am Inhalt der Tafel. Gemerkt, bis sich davon etwas in der Größe ändert: Sonst setzt der Browser bei jedem Griff die ganze Seite einmal mehr */
-  let P = {}; const platz = () => { const k = S.voll ? 1 : 0; return P[k] || (P[k] = platzN()); }, vergiss = () => { P = {}; };
-  const waechter = new ResizeObserver(() => { const k = S.voll ? 1 : 0, war = P[k]; P = {}; if (war && war !== platz()) setze(); }); [$('flaeche'), $('modi'), $('rahmen').querySelector('header'), $('motoren')].forEach(e => e && waechter.observe(e));
-  const mass = st => { const p = platz(); return st === 'zeile' ? 52 + (s.querySelector('.tun>.haupt') ? 68 : 0) : st === 'gross' ? p - 8 : Math.round(Math.min(p - 200, Math.max(280, p * .46))); };
+  let P = {}; const platz = () => { const k = S.voll ? 1 : 0; return P[k] || (P[k] = platzN()); }, vergiss = () => { P = {}; RM = null; };
+  const waechter = new ResizeObserver(() => { const k = S.voll ? 1 : 0, war = P[k]; P = {}; RM = null; if (war && war !== platz()) setze(); }); [$('flaeche'), $('modi'), $('rahmen').querySelector('header'), $('motoren')].forEach(e => e && waechter.observe(e));
+  /* RUHE (ruhe-telefon.js): Satz · Fall · Alles. Der Stadt gehören mindestens 45 % des Bildschirms ; „Satz“ endet unter dem ersten Satz der Tafel, „Fall“ nach dem vollen Knopf, wenn er früher kommt. Gemessen wird nur bei neuem Inhalt oder neuem Fenster */
+  let RM = null; const ruhig = () => { if (RM) return RM; const p = platz(), t = $('tafelR'), b0 = s.getBoundingClientRect().top - s.scrollTop, unter = e => (e && e.offsetHeight ? Math.round(e.getBoundingClientRect().bottom - b0) : 0), h = unter(t.querySelector('h2')), u = t.querySelector('.uebers .uebeins'), hoch = Math.round(p - innerHeight * .45); return (RM = { zeile: Math.min(hoch, Math.max(96, Math.min(h ? h + 14 : 148, 176))), halb: Math.max(200, u ? Math.min(hoch, unter(u) + 76) : hoch), gross: p - 8 }); };
+  const mass = st => { if (RUHET.an()) return ruhig()[st]; const p = platz(); return st === 'zeile' ? 52 + (s.querySelector('.tun>.haupt') ? 68 : 0) : st === 'gross' ? p - 8 : Math.round(Math.min(p - 200, Math.max(280, p * .46))); };
   let zuletzt = '';
   function setze(st, neu = true) {
     if (st) S.bl = st; if (!HOCH.includes(S.bl)) S.bl = 'halb'; const war = r.dataset.blatt || '';
@@ -36,7 +38,7 @@ const BLATT = (() => {
     const zieh = q => { const t = q.touches[0], dy = t.clientY - y0; if (s.scrollTop > 0) return los(); if (dy > 64 && dy > 1.5 * Math.abs(t.clientX - x0)) { los(); setze('halb'); } };
     z.addEventListener('touchmove', zieh, { passive: true }); ['touchend', 'touchcancel'].forEach(n => z.addEventListener(n, los)); }, { passive: true });
   /* ---------- Die Tafel hat neuen Inhalt ---------- */
-  let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
+  let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); RM = null; if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
     const neu = [S.haus, S.einst, S.auto, S.folgen, S.live ? 1 : 0, S.tour ? 1 : 0].join('|'), war = ort; ort = neu; if (!Z) setze(war && war !== neu ? 'halb' : ''); return o; };   /* ein anderer Ort: halb, damit man die Stadt oder das Haus sieht */
   const um = () => { platzieren(); vergiss(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => { vergiss(); setze(); }); BEW.push(um);
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
