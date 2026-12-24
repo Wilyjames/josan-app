@@ -19,4 +19,4 @@ export const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
   fuehrerschein: { laeuft_ab: "Führerschein läuft ab" },   // M40-P8 (06.12) netz-libelles-alt ④ : S103 (le nom du signal dans signalRegler.js REGLER_NAME ; sous sa clé, la proposition garde « Führerschein gültig bis … »)   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
 }).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** Le nom technique d'un fait connu devient son nom en mots, un jour ISO devient 24.12.2026 ; tout le reste sort tel quel. */
-export const aufgabeLesbar = (text) => isoTageLesbar(text).replace(/(?<![\w:])(?:ereignis:)?([a-z]+:[a-z_]+)(?![\w:])/g, (m, typ) => EREIGNIS_TEXT[typ] || m);
+export const aufgabeLesbar = (text) => isoTageLesbar(text).replace(/(^|[^\w:])(?:ereignis:)?([a-z]+:[a-z_]+)(?![\w:])/g, (m, vor, typ) => (EREIGNIS_TEXT[typ] ? vor + EREIGNIS_TEXT[typ] : m));   // le signe d'avant se rend tel quel : l'autre écriture ferme l'app sur un iPhone d'avant iOS 16.4

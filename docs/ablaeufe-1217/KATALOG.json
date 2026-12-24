@@ -13112,13 +13112,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "photo de chantier prise",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:517"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:525"
    },
    "schritte": [
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13209,25 +13209,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:340"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:348"
    },
    "schritte": [
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:435)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:435"
+    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:443)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:443"
    },
    "weiter": [],
    "suite_hors": [
@@ -13239,7 +13239,7 @@
     "Rechnung zuordnen n'est pas proposée quand le LN est complet : brancher sur postfachLn.komplett"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
+    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:380 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
     "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu"
    },
    "paie": false,
@@ -13254,7 +13254,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur de dépôt constatée dans le dossier",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1394"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1402"
    },
    "schritte": [
     {
@@ -13272,7 +13272,7 @@
    ],
    "endSignal": {
     "was": "écriture du dernier geste : dateien.rechnungZuordnungEntfernen (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -13283,7 +13283,7 @@
     "Le retrait de Rechnung n'a pas de corbeille : brancher une sauvegarde de la Zuordnung avant aufheben"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -13339,13 +13339,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "ticket de carburant déposé",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:449"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:457"
    },
    "schritte": [
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13356,8 +13356,8 @@
     }
    ],
    "endSignal": {
-    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:495"
+    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:503)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:503"
    },
    "weiter": [],
    "suite_hors": [
@@ -13367,7 +13367,7 @@
     "Le domaine geld a un lecteur (geldAutopilot1214) mais le Postfach ne le consulte pas"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1714 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1722 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -16105,7 +16105,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:595)",
+     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
      "beleg": "src/lib/befehle.metier.js:331",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.entscheidung"
@@ -16129,7 +16129,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:432"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
    },
    "schritte": [
     {
@@ -16341,7 +16341,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:205"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
    },
    "schritte": [
     {
@@ -18943,13 +18943,13 @@
     {
      "geste": "bestaetigung.erinnerungsPlan",
      "profil": "jedes",
-     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
-     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35"
+     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
+     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+    "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20134,7 +20134,7 @@
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
     }
    ],
@@ -24989,8 +24989,8 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42"
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
     },
     {
      "geste": "lohn.datevPnrUebernehmen",
@@ -28144,7 +28144,7 @@
    "titel_de": "Tankbeleg im Baustellen-Postfach (LN-Management)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:660",
+    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:668",
     "beleg": "src/modules/kraftstoff/repository.js:2927",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28294,7 +28294,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ausgabe-Prozess öffnen | Rückgabe-Prozess öffnen | Ablehnen & korrigieren » — src/modules/material/components/MaterialVorschlaege.jsx:111",
-    "beleg": "src/modules/material/repository.js:2940",
+    "beleg": "src/modules/material/repository.js:2939",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28302,13 +28302,13 @@
      "geste": "material.vorschlagEntscheiden",
      "profil": "material",
      "ecran": "MaterialVorschlaege",
-     "beleg": "src/modules/material/repository.js:2940"
+     "beleg": "src/modules/material/repository.js:2939"
     },
     {
      "geste": "material.bewegungBuchen",
      "profil": "material",
      "ecran": "MaterialAktionSheet | MaterialBaustellen",
-     "beleg": "src/modules/material/repository.js:2904"
+     "beleg": "src/modules/material/repository.js:2903"
     }
    ],
    "endSignal": {
@@ -28336,7 +28336,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:verwaltung.mitarbeiterEntfernt — src/modules/verwaltung/repository.js:1227",
-    "beleg": "src/modules/material/repository.js:2970",
+    "beleg": "src/modules/material/repository.js:2969",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28344,12 +28344,12 @@
      "geste": "material.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "cascade verwaltung",
-     "beleg": "src/modules/material/repository.js:2970"
+     "beleg": "src/modules/material/repository.js:2969"
     }
    ],
    "endSignal": {
     "was": "glocke material_offen_nach_austritt",
-    "beleg": "src/modules/material/repository.js:2867",
+    "beleg": "src/modules/material/repository.js:2866",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28447,7 +28447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/legacy/App.jsx:15548",
-    "beleg": "src/modules/material/repository.js:2901",
+    "beleg": "src/modules/material/repository.js:2900",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28455,19 +28455,19 @@
      "geste": "material.inventarSpeichern",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2901"
+     "beleg": "src/modules/material/repository.js:2900"
     },
     {
      "geste": "material.verbrauchsartSetzen",
      "profil": "material",
      "ecran": "MaterialVerbrauchsart",
-     "beleg": "src/modules/material/repository.js:2922"
+     "beleg": "src/modules/material/repository.js:2921"
     },
     {
      "geste": "material.inventarLoeschen",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2903"
+     "beleg": "src/modules/material/repository.js:2902"
     }
    ],
    "endSignal": {
@@ -28496,7 +28496,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:596",
-    "beleg": "src/modules/material/repository.js:2942",
+    "beleg": "src/modules/material/repository.js:2941",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28504,12 +28504,12 @@
      "geste": "material.rueckgabeEinreichen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2942"
+     "beleg": "src/modules/material/repository.js:2941"
     }
    ],
    "endSignal": {
     "was": "glocke material_rueckgabe_pruefung",
-    "beleg": "src/modules/material/repository.js:1923",
+    "beleg": "src/modules/material/repository.js:1922",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28536,7 +28536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:584",
-    "beleg": "src/modules/material/repository.js:2904",
+    "beleg": "src/modules/material/repository.js:2903",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28544,7 +28544,7 @@
      "geste": "material.mitnehmen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2904"
+     "beleg": "src/modules/material/repository.js:2903"
     }
    ],
    "endSignal": {
@@ -28572,7 +28572,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:348",
-    "beleg": "src/modules/material/repository.js:2926",
+    "beleg": "src/modules/material/repository.js:2925",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28580,7 +28580,7 @@
      "geste": "material.uebergabeBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaterialMaBereich",
-     "beleg": "src/modules/material/repository.js:2926"
+     "beleg": "src/modules/material/repository.js:2925"
     }
    ],
    "endSignal": {
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3370",
+    "beleg": "src/modules/material/repository.js:3369",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3370"
+     "beleg": "src/modules/material/repository.js:3369"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3432"
+     "beleg": "src/modules/material/repository.js:3431"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3499"
+     "beleg": "src/modules/material/repository.js:3498"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3519"
+     "beleg": "src/modules/material/repository.js:3518"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3531",
+    "beleg": "src/modules/material/repository.js:3530",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28697,7 +28697,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:663",
-    "beleg": "src/modules/material/repository.js:2972",
+    "beleg": "src/modules/material/repository.js:2971",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28705,24 +28705,24 @@
      "geste": "material.rueckgabeEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2972"
+     "beleg": "src/modules/material/repository.js:2971"
     },
     {
      "geste": "material.rueckgabeNeuEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2951"
+     "beleg": "src/modules/material/repository.js:2950"
     },
     {
      "geste": "material.defektErledigen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:3162"
+     "beleg": "src/modules/material/repository.js:3161"
     }
    ],
    "endSignal": {
     "was": "verlauf material_defekt_erledigt",
-    "beleg": "src/modules/material/repository.js:3204",
+    "beleg": "src/modules/material/repository.js:3203",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28747,7 +28747,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/legacy/App.jsx:1472",
-    "beleg": "src/modules/material/repository.js:3003",
+    "beleg": "src/modules/material/repository.js:3002",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28755,7 +28755,7 @@
      "geste": "material.demoSaeen",
      "profil": "system",
      "ecran": "App (démo)",
-     "beleg": "src/modules/material/repository.js:3003"
+     "beleg": "src/modules/material/repository.js:3002"
     },
     {
      "geste": "material.bsQrErgaenzen",
@@ -28794,7 +28794,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:757",
-    "beleg": "src/modules/material/repository.js:2961",
+    "beleg": "src/modules/material/repository.js:2960",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28802,12 +28802,12 @@
      "geste": "material.annahmeKorrigieren",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2961"
+     "beleg": "src/modules/material/repository.js:2960"
     }
    ],
    "endSignal": {
     "was": "glocke material_uebergabe_*",
-    "beleg": "src/modules/material/repository.js:2457",
+    "beleg": "src/modules/material/repository.js:2456",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28832,7 +28832,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:565",
-    "beleg": "src/modules/material/repository.js:2924",
+    "beleg": "src/modules/material/repository.js:2923",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28840,7 +28840,7 @@
      "geste": "material.bewegungenLeeren",
      "profil": "chefin",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2924"
+     "beleg": "src/modules/material/repository.js:2923"
     }
    ],
    "endSignal": {
@@ -28868,7 +28868,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15810",
-    "beleg": "src/modules/material/repository.js:2910",
+    "beleg": "src/modules/material/repository.js:2909",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28876,19 +28876,19 @@
      "geste": "material.verbrauchBuchen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2910"
+     "beleg": "src/modules/material/repository.js:2909"
     },
     {
      "geste": "material.verbrauchZuruecknehmen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2911"
+     "beleg": "src/modules/material/repository.js:2910"
     },
     {
      "geste": "material.nichtErhaltenZuruecknehmen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:2918"
+     "beleg": "src/modules/material/repository.js:2917"
     }
    ],
    "endSignal": {
@@ -28914,7 +28914,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:146",
-    "beleg": "src/modules/material/repository.js:2964",
+    "beleg": "src/modules/material/repository.js:2963",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28922,24 +28922,24 @@
      "geste": "material.verlustMaEntscheiden",
      "profil": "material",
      "ecran": "VerlustMaBuero",
-     "beleg": "src/modules/material/repository.js:2964"
+     "beleg": "src/modules/material/repository.js:2963"
     },
     {
      "geste": "material.verlustFeststellen",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2966"
+     "beleg": "src/modules/material/repository.js:2965"
     },
     {
      "geste": "material.verlustNachtraeglichStornieren",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2967"
+     "beleg": "src/modules/material/repository.js:2966"
     }
    ],
    "endSignal": {
     "was": "verlauf material_verlust_storniert",
-    "beleg": "src/modules/material/repository.js:2729",
+    "beleg": "src/modules/material/repository.js:2728",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28964,7 +28964,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "grappe de Baustelle sans Akte",
-    "beleg": "src/lib/dokument/planFolger.js:581"
+    "beleg": "src/lib/dokument/planFolger.js:585"
    },
    "schritte": [
     {
@@ -31262,7 +31262,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
-    "src/modules/tagesbericht/netzVorschlaege.js",
+    "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
@@ -33225,7 +33225,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
-    "src/modules/tagesbericht/netzVorschlaege.js",
+    "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",

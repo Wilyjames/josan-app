@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54077
+  "lignes": 54079
  },
  "gestes": [
   {
@@ -1628,7 +1628,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1636,7 +1636,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:42"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
    ]
   },
   {
@@ -7466,13 +7466,13 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7483,7 +7483,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
       "4": null,
       "5": null
      },

@@ -459,7 +459,7 @@
   /* ---- 9c · TEXTES LONGS, TOUS LES ÉCRANS (ordre du Chef, 23.12. : « corriger tous les défauts de CSS ») ----
      Une pastille n'est pas un bouton : elle garde la hauteur de son texte, et un rayon qui va aussi à deux lignes.
      Rien ici n'atteint l'entête, les onglets, le menu ni la barre du bas (ordre du Chef, 23.12., 23:05) : tout vit dans la page ou dans une fenêtre.
-     Une exception, comme en production (b0fc4a154d08) : la marge intérieure du bouton de langue, au pied du menu (.side). */
+     Une exception, comme en production (b0fc4a154d08) : la marge intérieure des listes de choix du menu (langue, .side) et de l’en-tête (semaine, .mainbar). */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip:not(button, a, [role="button"], label) { min-height: 1.625rem; padding: var(--tp-s1) var(--tp-s3); border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) :is(.kf-chip, .abw-chip) { border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip.kf-chip { align-items: center; }
@@ -474,7 +474,7 @@
   /* listes de choix : un seul cadre, et de l'air autour d'un texte de deux lignes */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp > .jw-knopf { margin-bottom: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal, .side) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal, .side, .mainbar) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
   /* une note et son bouton : l'un sous l'autre, jamais le texte dans un tiers de la largeur */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .hint:has(> .btn-ghost) { flex-wrap: wrap; }
   /* chiffres en bande : un filet, pas une barre */

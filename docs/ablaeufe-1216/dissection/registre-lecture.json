@@ -928,6 +928,11 @@
      1,
      31,
      "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture."
+    ],
+    [
+     1,
+     31,
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
     ]
    ]
   },
@@ -1383,6 +1388,11 @@
      1,
      14,
      "Neuf, lu en entier le 24.12 : dit « gesendet » seulement quand l'écriture reçue en argument a répondu ; refusée ou tombée : rend false ; n'écrit rien elle-même."
+    ],
+    [
+     1,
+     14,
+     "Lu en entier le 23.12 : erstNachAntwort attend rueckmeldung(lauf, clé) avant de parler. Écrit → le texte donné ; hors ligne → « Noch nicht gesendet » ; tombé → erreur dite et false ; refusé → false sans second message. L'appelant remet le texte tapé sur false. Aucune écriture ici."
     ]
    ]
   },
@@ -1673,6 +1683,11 @@
      1,
      68,
      "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture."
+    ],
+    [
+     1,
+     68,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
     ]
    ]
   },
@@ -1702,7 +1717,7 @@
     [
      1,
      70,
-     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:306) et à la main par LnwTab.jsx:341."
+     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:310) et à la main par LnwTab.jsx:341."
     ]
    ]
   },
@@ -1793,6 +1808,11 @@
      1,
      15,
      "Neuf, lu en entier le 24.12 : les jours sans LN d'une semaine comptés en fehlt, kommt, pruefen ; pur."
+    ],
+    [
+     1,
+     15,
+     "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
     ]
    ]
   },
@@ -2238,6 +2258,11 @@
      1,
      42,
      "Neuf, lu en entier le 23.12 : « Rechnung fehlt » nommé par semaine ; les semaines d'avant la dernière réunies en une ligne par Baustelle, le compte reste celui des semaines (zaehlt) ; pur, aucune lecture, aucune écriture."
+    ],
+    [
+     1,
+     42,
+     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
     ]
    ]
   },
@@ -8142,16 +8167,16 @@
    ]
   },
   "src/modules/tagesbericht/netzVorschlaege.js": {
-   "lignes": 579,
+   "lignes": 565,
    "tranches": [
     [
      1,
-     290,
-     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
+     276,
+     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     291,
-     579,
+     277,
+     565,
      "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]

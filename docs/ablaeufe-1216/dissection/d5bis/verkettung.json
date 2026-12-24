@@ -13,7 +13,7 @@
       "nach": "D5.tagesbericht.naturAlleBestaetigen",
       "art": "code",
       "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
-      "liest": "src/modules/tagesbericht/netzVorschlaege.js:60",
+      "liest": "src/modules/tagesbericht/netzVorschlaege.js:61",
       "signal": "tagesbericht_netz_vorschlaege → RPC tagesbericht_netz_vorschlaege_lesen → Karten im Netz-Cockpit (Bündelung nach Natur)"
     },
     {
@@ -28,7 +28,7 @@
       "von": "D5.zustand.aufnahme",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:76",
+      "schreibt": "src/modules/zwillingZustand/laden.js:80",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -44,7 +44,7 @@
       "von": "D5.zustand.baustellenende",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:76",
+      "schreibt": "src/modules/zwillingZustand/laden.js:80",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -60,7 +60,7 @@
       "von": "D5.zustand.neuerAuftrag",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:76",
+      "schreibt": "src/modules/zwillingZustand/laden.js:80",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -76,7 +76,7 @@
       "von": "D5.zustand.nachweisAblauf",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:76",
+      "schreibt": "src/modules/zwillingZustand/laden.js:80",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -92,7 +92,7 @@
       "von": "D5.zustand.lnAbgelehnt",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:76",
+      "schreibt": "src/modules/zwillingZustand/laden.js:80",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -108,7 +108,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:87",
+      "schreibt": "src/modules/zwillingZustand/laden.js:91",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -124,7 +124,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.q2.abwesenheitErsatz",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:87",
+      "schreibt": "src/modules/zwillingZustand/laden.js:91",
       "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
       "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     },

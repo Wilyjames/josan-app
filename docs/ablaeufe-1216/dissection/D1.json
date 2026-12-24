@@ -587,7 +587,7 @@
    "declencheur": "evenement:plan geschrieben (planGeschriebenAbonnieren l.1368) ou chargement",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
+   "droit": "src/lib/dokument/planFolger.js:427 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
    "peutAussi": [
     "master",
     "chefin",
@@ -8549,7 +8549,7 @@
      "cible": "entscheidungRepository.statusSetzen"
     }
    ],
-   "ecran": "Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:595)",
+   "ecran": "Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
    "bouton": "Ablehnen",
    "declencheur": "clic",
    "profil": "teamleiter",
@@ -16540,7 +16540,7 @@
    "titre_de": "Passwort ändern",
    "appels": [
     "src/modules/ma-profil/ProfilMaquette.jsx:350",
-    "src/modules/ma-profil/ProfilOhneAkte.jsx:12"
+    "src/modules/ma-profil/ProfilOhneAkte.jsx:11"
    ],
    "ecrit": [
     {

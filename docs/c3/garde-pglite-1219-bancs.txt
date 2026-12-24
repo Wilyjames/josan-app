@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1226, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1230, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1271,6 +1271,7 @@ src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js
+src/__tests__/srv2-schnell2-1223/autonomie-nur-gemessene.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
 src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
@@ -1280,6 +1281,7 @@ src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
 src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js
 src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
+src/__tests__/srv2-schnell2-1223/vertretungsplan-ein-gang.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
 src/__tests__/start-lesen-1223/start-lesen-1223-pglite.test.js
@@ -1456,6 +1458,7 @@ src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js
 src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-nachholen-pglite.test.js
 src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js
+src/lib/__tests__/adressen-server-1224-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
 src/lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-glocken-pglite.test.js
@@ -1588,6 +1591,7 @@ src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pgli
 src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/seit-aenderung-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/buendel-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/buendel-teile-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/ged-zahlen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/kom-pglite.test.js
