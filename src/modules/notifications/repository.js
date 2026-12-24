@@ -2743,7 +2743,7 @@ async function nachDerKarteSenden(supabase, liste) {
 let gestenZeit = null;
 function gesteZeit() { return gestenZeit || new Date().toISOString(); }
 /** 24.12.2026 (K7) : wird eine wartende Geste nachgespielt, hält das die Zeit des Tippens fest, auch wenn vor dem Schreiben noch
- *  gelesen wird (lib/zwilling/signalEinmal.js). `lauf` : eine Geste mit dieser Zeit ; `sah` : stand die Meldung beim Tippen schon da. Sonst null. */
+ *  gelesen wird (netz:signal_einmal_1204). `lauf` : eine Geste mit dieser Zeit ; `sah` : stand die Meldung beim Tippen schon da. Sonst null. */
 function gesteHalten() {
   const z = gestenZeit; if (!z) return null;
   return {
