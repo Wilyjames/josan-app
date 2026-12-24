@@ -671,7 +671,7 @@
    ]
   },
   "src/modules/lohn/azkAuszahlungMonat.js": {
-   "lignes": 261,
+   "lignes": 264,
    "tranches": [
     [
      1,
@@ -690,8 +690,8 @@
     ],
     [
      210,
-     261,
-     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     264,
+     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen (ec896fa09c8, 9545d719f35, 4a87b89d9c6): azkEntscheidUebersicht bietet vom Vormonat nur an, was noch im Konto liegt; wer am Vormonatsende ausgeschieden ist und nichts mehr hat, steht nicht mehr in der Liste; abbauWartet sagt, bis wann die App mit dem Abbau wartet. Schreibt nichts."
     ]
    ]
   },
@@ -741,7 +741,7 @@
    ]
   },
   "src/modules/lohn/azkEinstellungenRegel.js": {
-   "lignes": 207,
+   "lignes": 208,
    "tranches": [
     [
      1,
@@ -750,12 +750,12 @@
     ],
     [
      71,
-     130,
-     "AZK_FELDER (lohnArt, monatslohn, arbeitstage, wochenstunden, startSaldo nur MA, ober-/untergrenze, uebertragMonat/Jahr nur voll, ueberstunden nur abbau), WAHL_TEXT, feldPruefen, aktivBis, azkEinstellungenFuer (Büro leer), tagesreferenzAm über ÜZ-Regel; reine Regeln."
+     131,
+     "AZK_FELDER (lohnArt, monatslohn, arbeitstage, wochenstunden, startSaldo nur MA, ober-/untergrenze, uebertragMonat/Jahr nur voll, ueberstunden nur abbau), WAHL_TEXT, feldPruefen, aktivBis, azkEinstellungenFuer (Büro leer), tagesreferenzAm über ÜZ-Regel; reine Regeln. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     131,
-     207,
+     132,
+     208,
      "sollPaarDerEbene, azkEinstellungAm (geltende Werte je Feld mit Quelle, Soll MA/Vertrag/Standard, Tagesreferenz, sollMonat), sollMonatAus (Woche × 52 ÷ 12), azkStandardReferenz, azkStartpunkte, azkMerkmale (Grenzen nur Merkmal, keine Kappung = Einstellung ohne Wirkung auf den Saldo); reine Funktionen."
     ]
    ]

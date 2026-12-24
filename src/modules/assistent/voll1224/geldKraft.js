@@ -55,9 +55,10 @@ async function abzugLesen(o) {
     schritt: { porte: KRAFT_TUER.ABZUG, args: { maId: s.maId, name: p.person.name, betrag: s.betrag, grund, ...wer(o) }, text: `${euro(s.betrag)} für ${p.person.name} der Lohnbuchhaltung zur Einbehaltung vorschlagen` } };
 }
 
+/** « Setz den Beleg auf die Baustelle … » : avant les gestes du plan (handelnRessourcen.js), sinon « Setz Sverre auf … » le prendrait. */
+export const BELEG_SETZEN = Object.freeze({ id: "tankbeleg-setzen", titel: "Tankbeleg zuordnen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["tankbeleg_zuordnung"], re: /(?:^|\s)(?:tank)?(?:beleg|bon|quittung)(?!\p{L}).*\s(?:auf|zu|zur|nach|für)\s/iu, passt: (s, welt) => !/\?\s*$/u.test(s) && /^(?:bitte\s+)?(?:setz|leg|buch|pack|häng|verschieb|änder|korrigier)\p{L}*(?!\p{L})|(?:setzen|buchen|zuordnen|verschieben|umhängen|umbuchen)[.!]*$|\sgehört\s/iu.test(s) && orteImSatz(s, welt).length === 1, lesen: belegLesen });
 export const KRAFT_GESTEN = Object.freeze([
   { id: "tankbeleg-zuordnen", titel: "Tankbeleg zuordnen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["tankbeleg_zuordnung"], re: /^(?:bitte\s+)?(?:ordne?|weis|weise)\b.*\b(?:tank)?belege?\b.*\bzu\b/iu, lesen: belegLesen },
-  { id: "tankbeleg-setzen", titel: "Tankbeleg zuordnen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["tankbeleg_zuordnung"], re: /(?:^|\s)(?:tank)?(?:beleg|bon|quittung)(?!\p{L}).*\s(?:auf|zu|zur|nach|für)\s/iu, passt: (s, welt) => !/\?\s*$/u.test(s) && /^(?:bitte\s+)?(?:setz|leg|buch|pack|häng|verschieb|änder|korrigier)\p{L}*(?!\p{L})|(?:setzen|buchen|zuordnen|verschieben|umhängen|umbuchen)[.!]*$|\sgehört\s/iu.test(s) && orteImSatz(s, welt).length === 1, lesen: belegLesen },
   { id: "einbehaltung", titel: "Einbehaltung vorschlagen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?(?:schlag|schlage|bereite)\b.*(?:\beinbehalt|\blohnabzug|\babzug\b).*\bvor\b/iu, lesen: abzugLesen },
 ]);
 
