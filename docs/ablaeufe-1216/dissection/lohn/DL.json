@@ -302,7 +302,9 @@
   "src/modules/lohn/stunden1224/setzen.js",
   "src/modules/lohn/vertragAbDatum.js",
   "src/modules/lohn/vertragAbFrage.js",
-  "src/modules/lohn/zeilenLauf1223.js"
+  "src/modules/lohn/zeilenLauf1223.js",
+  "src/modules/lohn/auszahlung1224.js",
+  "src/modules/lohn/tagBezahlt1224.js"
  ],
  "stufen": [
   {
@@ -337,8 +339,8 @@
    7,
    8
   ],
-  "fichiers": 301,
-  "lignes": 55584
+  "fichiers": 303,
+  "lignes": 55703
  },
  "gestes": [
   {
@@ -2520,7 +2522,7 @@
    "notiz": "D5bis, DL.lohn.ausgleichFolgemonat",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/lohnAusgleich.js:116"
+    "src/modules/lohn/lohnAusgleich.js:128"
    ]
   },
   {
@@ -3084,7 +3086,7 @@
    "id": "abschluss.monatOeffnen",
    "titel": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
    "schreibt": "app_state state:monatsabschluss (status, wiedergeoeffnetGrund, verlauf)",
-   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:254",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154 (kein eigenes Recht im Code: Profil des Aufrufers)",
@@ -4144,12 +4146,12 @@
     "beleg": "src/modules/lohn/lohnAusgleich.js:51"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
+    "heute": "src/modules/lohn/lohnAusgleich.js:76 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
     "fehlt_de": "Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird."
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:207"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "endSignal": {
     "name": "keines",
@@ -4162,7 +4164,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt",
-     "beleg": "src/modules/lohn/lohnAusgleich.js:116",
+     "beleg": "src/modules/lohn/lohnAusgleich.js:128",
      "schreibt": "nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:354",
@@ -8857,13 +8859,13 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
      "signal": "après la fermeture : lohnkostenBeimAbschluss"
     },
     {
-     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
      "signal": "après la fermeture : lohnAusgleich du mois"
     }
    ],
@@ -8928,7 +8930,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:254",
      "nr": 1,
      "titel_de": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154",
@@ -10622,10 +10624,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Monat wieder oeffnen (menschlich, ausserhalb des Loses)",
-     "beleg": "src/modules/abschluss/repository.js:364",
+     "beleg": "src/modules/abschluss/repository.js:365",
      "schreibt": "state:monatsabschluss / monatsabschluesse (ausserhalb des Loses)",
      "auch": [],
-     "rechtZeile": "src/modules/abschluss/repository.js:364",
+     "rechtZeile": "src/modules/abschluss/repository.js:365",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis aus der Garde",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -11593,7 +11595,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:476",
@@ -11601,17 +11603,17 @@
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "endSignal": {
     "name": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
      "nr": 1,
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
      "beleg": "src/modules/statistik/lohnkosten.js:485",
@@ -11657,7 +11659,7 @@
    ],
    "verkettung_stufe": {
     "art": "geerbt",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"
@@ -12250,12 +12252,12 @@
    "text_de": "Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'.",
    "beleg": "src/modules/lohn/lohnAusgleich.js:51",
    "erkennung": {
-    "heute": "src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
+    "heute": "src/modules/lohn/lohnAusgleich.js:76 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
     "fehlt_de": "Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird."
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:207"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    }
   },
   {
@@ -13018,14 +13020,14 @@
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
    "art": "signal",
    "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-   "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:476",
     "fehlt_de": null
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    }
   },
   {
@@ -14414,7 +14416,7 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207)",
    "ablauf": "DL.lohn.ausgleichFolgemonat",
-   "beleg": "src/modules/lohn/lohnAusgleich.js:116",
+   "beleg": "src/modules/lohn/lohnAusgleich.js:128",
    "lot": 4
   },
   {

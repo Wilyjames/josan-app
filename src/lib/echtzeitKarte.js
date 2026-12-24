@@ -130,6 +130,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:pruef_vorschuss_faellig": [["lohn"]],
   "lohn:pruefassistent_mineurs": [["abschluss"],["antraege"],["erloeszuordnung"],["ln"],["lohn"],["nachweis"]],
   "lohn:rentabilitaet_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["team-gruppen-meine"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
+  "lohn:schon_ausgezahlt_frage_1224": [["abschluss"]],
   "lohn:sperre_failclosed": [["abschluss"],["lohn"]],
   "lohn:stunden-ungelesen": [["zwilling-ma"]],
   "lohn:teamleiter_lesen": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notifications"],["planungsfaelle"],["postfach"],["projekte"],["projektierung"],["qm-freigaben"],["smart"],["sonstige_antraege"],["tagesbericht"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["vertretung"],["verwaltung"],["zeitbefund"]],

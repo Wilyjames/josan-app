@@ -245,7 +245,7 @@
    },
    {
     "lot": "ln1",
-    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:826), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:831), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
    },
    {
     "lot": "ln2",
@@ -265,7 +265,7 @@
    },
    {
     "lot": "ln2",
-    "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1143) — domaine geld, pas leistung."
+    "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1157) — domaine geld, pas leistung."
    },
    {
     "lot": "ln2",
@@ -273,7 +273,7 @@
    },
    {
     "lot": "ln2",
-    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1358) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
+    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1363) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
    },
    {
     "lot": "ln3",
