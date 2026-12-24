@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1237, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1244, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -697,6 +697,7 @@ src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
 src/__tests__/c2-dok-kaesten-1223/dok-kaesten-index-pglite.test.js
+src/__tests__/c2-dokumente-1223/koepfe-nur-geaenderte-pglite.test.js
 src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js
 src/__tests__/c2-einstellen-1223/einstellung-wirkt-server.test.js
@@ -710,6 +711,7 @@ src/__tests__/c2-einstellen-1223/ziele-standard-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
 src/__tests__/c2-heure-pleine-1223/heure-pleine-pglite.test.js
+src/__tests__/c2-index-doppelt-1223/index-doppelt-pglite.test.js
 src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
@@ -1280,11 +1282,16 @@ src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
 src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
+src/__tests__/srv2-schnell2-1223/lese-sicht-eine-zeile.test.js
+src/__tests__/srv2-schnell2-1223/ln-mail-aus-koepfen.test.js
 src/__tests__/srv2-schnell2-1223/ma-wer-bin-ich.test.js
 src/__tests__/srv2-schnell2-1223/ma-woche-eine-sicht.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
 src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
+src/__tests__/srv2-schnell2-1223/planspiel-zeit-tank-1224.test.js
 src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js
+src/__tests__/srv2-schnell2-1223/stufe5-verankert-1224.test.js
+src/__tests__/srv2-schnell2-1223/tagesbericht-team-recht-1224.test.js
 src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv2-schnell2-1223/vertretungsplan-ein-gang.test.js
