@@ -88,6 +88,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const a = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, roh: 'Was ist morgen gefährlich?' }, { D1: null, D2: null, kern: null }, null, { heute: HEUTE })
     expect(a.saetze[0].text).toMatch(/nicht gelesen/); expect(a.vorschlaege).toEqual([{ text: 'Noch einmal lesen', frage: 'Was ist morgen gefährlich?' }])
     const r = await frag('Was ist morgen gefährlich?', welt({ D2: null })); expect(r.saetze[0].text).toBe('Morgen, Donnerstag, 24.12.2026: 15 Std. Arbeit mindestens in Gefahr, 1 Schicht. Zuerst: Musterbau, 07:00 Uhr.'); expect(text(r)).toMatch(/Die Fälle sind gerade nicht gelesen\. Es kann mehr sein\./)
+    const r2 = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, roh: 'Was ist morgen gefährlich?' }, welt({ D2: null }), null, { heute: HEUTE }); expect(r2.vorschlaege[0]).toEqual({ text: 'Noch einmal lesen', frage: 'Was ist morgen gefährlich?' })
   })
   it('un cas que ce profil ne voit pas : la Schicht se dit, ni la chaîne ni le cas', async () => {
     const r = await frag('Was ist morgen gefährlich?', welt({ k: 'uk' })), t = text(r)

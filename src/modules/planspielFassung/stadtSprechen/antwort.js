@@ -85,6 +85,6 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
     grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.'), grenze(NUR_GERECHNET),
   ], gesten, zeig: q.zeig ? gesten[0].ziel : null,
-    vorschlaege: [{ text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }] }
+    vorschlaege: [...(ohneFaelle && q.roh ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }] }
 }
 
