@@ -10,12 +10,14 @@
 //     interrupteur de domaine que l'app, `karte` en main), puis `lauf` (= schaetzLauf.js, la colle de l'écran) et
 //     `fuehren` (= rpc public.ks_schaetz_glocken_fuehren, migration 20261112402140, qui relit l'interrupteur).
 //     Une source qui manque → AUCUNE écriture (comme l'écran : `bereit: false`).
-//  ÉTAT 13.11 : les 8 sources sont branchées (serverQuellen.js, OUI M4 …zv0x) ; planung=tables ne l'est pas (la source lève).
+//  ÉTAT 24.12 : les 8 sources sont branchées (serverQuellen.js), planung=tables comprise (lecture seule).
+//  ④ LE COMPTE RENDU (`melden`) : « gelaufen » seulement si la base a pris le lot. C'est ce qui fait taire l'écran
+//     (ks_schaetz_server_laeuft, 20261224008400) ; un passage sans source ou refusé ne le fait pas.
 //  Sans `quellenBauen`, sous AN, le gardien rend { aus: false, bereit: false } et n'écrit RIEN.
-//  Pas d'horloge, pas de HMAC ici : étape 6 (pg_cron + HMAC, migration réservée 20261113431430), pas commencée.
+//  L'horloge et la porte HMAC (étape 6) : migration 20261224008400, index.ts. Pas d'horloge ici.
 // ============================================================
 export const SCHALTER = "kraftstoff:alarm_server";
-export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-12-24.1 (8 sources ; planung=tables non branché)";
+export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-12-24.2 (8 sources, planung=tables ; horloge HMAC)";
 
 /** La carte telle que l'app la voit : un objet, sinon {} (illisible = AUS). */
 export function karteNorm(k) {
@@ -28,7 +30,7 @@ export function alarmServerAn(karte) {
 }
 
 /** Un passage. `karteLesen` : () => carte (lecture de app_config.read_from). Le reste n'est appelé que sous AN. */
-export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "", leserSetzen = null } = {}) {
+export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "", leserSetzen = null, melden = null } = {}) {
   let karte;
   try { karte = karteNorm(await karteLesen()); } catch { return { aus: true, grund: "read_from nicht lesbar" }; }
   if (!alarmServerAn(karte)) return { aus: true };
@@ -40,8 +42,17 @@ export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = nul
   //    À CETTE exécution qui est posée (sinon tout serait AUS côté serveur et le calcul différerait de l'écran).
   if (typeof leserSetzen === "function") leserSetzen(() => karte);
   const r = await lauf({ quellen: quellenBauen({ karte, heuteIsoTag }), heuteIsoTag });
-  if (!r || !r.bereit) return { aus: false, bereit: false, fehlt: (r && r.fehlt) || null };
-  return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis: await fuehren({ lot: r.lot, jeWoche: r.jeWoche }) };
+  if (!r || !r.bereit) { await sagen(melden, false, "quelle_fehlt"); return { aus: false, bereit: false, fehlt: (r && r.fehlt) || null }; }
+  const ergebnis = await fuehren({ lot: r.lot, jeWoche: r.jeWoche });
+  const ok = !!ergebnis && !ergebnis.aus && !ergebnis.fehler;
+  await sagen(melden, ok, ok ? "gelaufen" : "abgelehnt");
+  return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis };
+}
+
+/** Le compte rendu est « au mieux » : tombé, l'écran garde la cloche, rien d'autre ne change. */
+async function sagen(melden, ok, grund) {
+  if (typeof melden !== "function") return;
+  try { await melden(ok, grund); } catch { /* sans compte rendu, l'écran reste le porteur */ }
 }
 
 /** Le jour de Berlin (AAAA-MM-JJ) d'un instant : la semaine du jour est celle de l'écran à Berlin. */

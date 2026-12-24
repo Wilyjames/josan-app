@@ -503,7 +503,7 @@ export const ausTxt = (txt) => {
 // dépendances de vite lit l'app en NATIF, hors wache ; un serveur http est exclu aussi, par prudence). Seule exception : un banc dont la
 // config EFFECTIVE fixe optimizeDeps { noDiscovery: true, entries: [], include: [] }, prouvé banc par banc (liste fermée ci-dessous,
 // chaque entrée vérifiée par ausnahmeBeweis : le littéral du réglage ET le cas de banc qui mesure la config effective).
-export const AUSNAHMEN = Object.freeze([]);   // C2-GARDES-RETRAIT-2 : serveur-bouchon-1219 (garde de paie) supprimé   // écrit joint : sinon prozessZiele (outil pglite) lit ce littéral comme un fils de ce fichier
+export const AUSNAHMEN = Object.freeze([["src/__tests__/parcours-015-1111/garde-p015", "test.js"].join(".")]);   // C2-GARDES-RETRAIT-2 : serveur-bouchon-1219 supprimé ; garde-p015 : preuve FALLE ci-dessous (24.12)
 export const AUSNAHME_BEWEIS = Object.freeze([
   'const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post", config: { order: "post", handler(c) { c.optimizeDeps = { ...(c.optimizeDeps || {}), noDiscovery: true, include: [], entries: [] }; } } };',
   'it("⑩ RÈGLE NATIF (ii) : aucun pré-assemblage natif dans ces serveurs',
@@ -513,10 +513,34 @@ export const AUSNAHME_BEWEIS = Object.freeze([
 export const AUSNAHME_ZAHL = Object.freeze([["plugins: [...plugins, OHNE_DEPS_OPT]", 2], ['it("⑩', 1], ["⑩", 1]]);
 /** Interdits dans le CODE (hors commentaires) : un cas sauté, conditionnel, « à faire » ou isolé ne prouve rien. */
 export const AUSNAHME_VERBOT = /\b(?:it|test|describe|suite|bench)\s*\.\s*(?:skip|skipIf|runIf|todo|only|fails|sequential\.skip)\b|\b(?:xit|xtest|xdescribe|fit|fdescribe)\s*\(|\bctx\.skip\b|\.skip\s*\(/;
+// SECONDE PREUVE (24.12.2026) — garde-p015 : AUCUN serveur de l'app. Son « cas réel » lance le vrai lanceur-sur.sh, qui ne démarre
+// que le proxy-piège (node:http, refuse tout, ni vite ni fichier de l'app). Le lanceur passe par « bash » (relais : indécidable → P) ;
+// cette garde doit pourtant TOURNER dans la suite. La preuve est fermée : ces lignes exactes, ces seuls imports, ce seul lancement.
+// Le lanceur et le piège eux-mêmes sont contrôlés par le banc serveur-ausschluss-1219 (② bis).
+const EFS = ["exec", "File", "Sync"].join(""), LF = ["la", "uf"].join("");   // écrits joints : sinon l'analyse lit ces littéraux comme des lancements de CE fichier
+export const FALLE_ZEILEN = Object.freeze([
+  `import { ${EFS} } from "node:child_process";`,
+  'const garde = path.resolve("src/__tests__/parcours-015-1111/_garde-p015.mjs");',
+  'const kind = [process.execPath, "--input-type=module", "-e", `import { pruefen } from ${JSON.stringify("file://" + garde)}; console.log("P015 " + JSON.stringify(pruefen()));`];',
+  `const ${LF} = (cmd, args) => JSON.parse(String(${EFS}(cmd, args, {`,
+  `expect(${LF}("bash", [path.resolve("scripts/profils-1111/lanceur-sur.sh"), ...kind])).toEqual([]);`,
+  `expect(${LF}(kind[0], kind.slice(1)).length).toBeGreaterThan(0);`,
+]);
+export const FALLE_IMPORTS = Object.freeze(["vitest", "node:fs", "node:path", "node:process", "node:os", "node:child_process", "./_garde-p015.mjs"]);
+function falleBeweis(c) {
+  const code = nurCode(c, true);   // chaînes et regex vidées : seuls les appels réels comptent
+  const n = (re) => (code.match(re) || []).length;
+  return FALLE_ZEILEN.every((z) => c.split(z).length - 1 === 1)
+    && [...c.matchAll(/^import\b[^\n]*?["']([^"']+)["'];/gm)].every((m) => FALLE_IMPORTS.includes(m[1]))
+    && n(/\bexecFileSync\b/g) === 2 && n(/\blauf\b/g) === 3
+    && n(/\b(?:exec|execSync|execFile|spawn|spawnSync|fork|createServer|promisify|Worker|require)\b/g) === 0
+    && n(/\bimport\s*\(/g) === 0 && !AUSNAHME_VERBOT.test(c);
+}
 /** L'exception est-elle prouvée dans ce texte de banc ? Comptée sur le CODE SANS COMMENTAIRES (ohneKommentare) :
  *  chaque morceau de AUSNAHME_BEWEIS EXACTEMENT 1 fois, AUSNAHME_ZAHL au compte exact, 0 AUSNAHME_VERBOT. */
 export const ausnahmeBeweis = (text) => {
   const c = ohneKommentare(String(text)); const zahl = (b) => c.split(b).length - 1;
+  if (falleBeweis(c)) return true;
   return AUSNAHME_BEWEIS.every((b) => zahl(b) === 1) && AUSNAHME_ZAHL.every(([b, n]) => zahl(b) === n) && !AUSNAHME_VERBOT.test(c) && zehnFrei(c);
 };
 /** L2 (K-REVUE-4 00:13Z) : « it("⑩ » commence SA ligne (espaces seulement devant), au niveau du describe (profondeur : 1 parenthèse,

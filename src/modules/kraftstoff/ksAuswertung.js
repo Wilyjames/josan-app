@@ -8,7 +8,8 @@
 //  (useKsAuswertung) : il se rerend quand l'état change. Sous AUS rien n'est posé (`null`) : le Leitstand
 //  d'aujourd'hui, octet pour octet. Aucune donnée, aucune écriture.
 // ============================================================
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { aktivZeigen } from "../gemeinsam/ModulBereiche.jsx";
 import { KF_BEREICHE_AUSWERTUNG } from "./kfBereiche.js";
 
 let ziel = null;
@@ -18,8 +19,16 @@ export function ksAuswertungSetzen(z) { const neu = z || null; if (neu === ziel)
 export function ksAuswertung() { return ziel; }
 const abo = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
 const lies = () => ziel;
-/** Lu par le Leitstand (abonné). */
-export function useKsAuswertung() { return useSyncExternalStore(abo, lies, lies); }
+/** Lu par le Leitstand (abonné). MA-TELEFON 24.12 : et, au téléphone, l'onglet qui vient de s'ouvrir est ramené dans le cadre de sa rangée. */
+export function useKsAuswertung() {
+  const letzter = useRef(null);
+  useEffect(() => {
+    const leiste = document.querySelector(".kf-reiter"), offen = leiste && leiste.querySelector("[role=tab].on");
+    if (offen === letzter.current) return;
+    letzter.current = offen; if (offen) aktivZeigen(leiste, "[role=tab].on");
+  });
+  return useSyncExternalStore(abo, lies, lies);
+}
 /** Posé par KraftstoffFuelView : sous `aktiv` seulement, dans un effet, remis à `null` au démontage. */
 export function useKsAuswertungPosen(aktiv, start, setStart, setSeg) {
   useLayoutEffect(() => {

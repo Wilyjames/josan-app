@@ -9,7 +9,7 @@
 //     est retiré dès la lecture).
 //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
 // ============================================================
-import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
+import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { ketteLnSchirmAn, wochenMitLnSchirm } from "../../ln/ketteLnSchirm1223.js"; import { lesungFertig } from "../../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
@@ -24,9 +24,13 @@ async function echtesRpc(name, args) {
   if (error) throw error;
   return data;
 }
+const NOCHMAL_MS = 900;
+/** Der Server antwortet nicht (kein Fehlercode der Datenbank, also kein Nein) : noch einmal fragen lohnt. N6 24.12 : nur Lesungen, nie ein Schreiben. */
+const netzPanne = (e) => !String((e && e.code) || "");
 export async function tor(name, args, rpc = echtesRpc) {
   try { const d = await rpc(name, args); return d == null ? { fehler: true, code: "" } : d; }
-  catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+  catch (e0) { let e = e0; if (/_lesen$/.test(name) && netzPanne(e0)) { await new Promise((r) => setTimeout(r, NOCHMAL_MS)); try { const d = await rpc(name, args); return d == null ? { fehler: true, code: "" } : d; } catch (e1) { e = e1; } }
+    return { fehler: true, code: String((e && e.code) || "") }; }
 }
 
 export const REFUS = Object.freeze({
@@ -124,7 +128,7 @@ export function nurIstErfasst(ist) {
  */
 export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
   const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
-  const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
+  const eins = async (k) => { try { let r = await lies(k, null); if (r && r.gefallen) { await new Promise((w) => setTimeout(w, NOCHMAL_MS)); r = await lies(k, null); } return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const [durch, ist, anwesen, abschluss] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen"),
     mitIst ? eins("state:monatsabschluss") : Promise.resolve(null)]);   // ligne 31 : la clôture du mois, statut seul (comme la Kette der Stunde)
   return { durch, ist: nurIstErfasst(ist), anwesen, abschluss: nurAbschlussStatus(abschluss) };
@@ -201,7 +205,7 @@ const abwesendVorab = (sGet) => import("../../abwesenheit/ketteAbwesend1224.js")
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
 export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null, zuerst = null, kette = null, bild = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
-  const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet } = M ? M.storage : await import("../../../lib/storage.js");
+  const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet: sGetRoh } = M ? M.storage : await import("../../../lib/storage.js"); const sGet = async (k, d) => { const v = await sGetRoh(k, d); const f = v === d ? leseFehlerFuer(k) : null; if (!f || f.abgelehnt === true) return v; await new Promise((w) => setTimeout(w, NOCHMAL_MS)); return sGetRoh(k, d); };   // N6 24.12 : eine gefallene Quelle einmal nachholen
   const sicher = (p) => p.catch(() => null); const merke = zuerst || ((_, p) => p);   // S5-LAGE 23.12 : ce qui est lu se montre d'abord (zuerst1223.js ; AUS : rien)
   const leitung = profil == null || profil === "chefin" || profil === "master";
   if (q6An() && porten.vorwarnungMelden) vorwarnungNachMeldung(porten.vorwarnungMelden); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
@@ -270,7 +274,8 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     ...(lnVersand !== undefined ? { lnVersand } : {}),         // Q1 #56 : clé AN seulement
     quellen: {
       ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
-      befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
+      // JUMEAU-2 (24.12.2026) : le magasin des Befunde naît au premier Befund ; absent et lu sans erreur = aucun Befund (lu et vide), plus « Die Quelle ist gerade nicht gelesen. »
+      befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : profil === "statistiker" && bef == null && !leseFehlerFuer("state:statistik_befunde") ? [] : undefined,
       vorschuss: antr && Array.isArray(antr.antraege) ? ohneBetrag(antr.antraege) : undefined,
       lv_erschoepft: lvMeldungen || undefined,
       ...f2b,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, uk_anpassung, uk_leer, wirtschaft, miete, fahrt_person

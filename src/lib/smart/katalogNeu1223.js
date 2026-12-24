@@ -118,6 +118,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("pro-f13", "projekte", "Welche Betra steht im Plan?", "plan"),
   // Rechnungen, LV, Aufträge und Nachträge, wie das Büro fragt (P1, 24.12.).
   E("wi-f14", "wirtschaft", "Welche Rechnung ist am längsten offen?", "finanzen"),
+  E("wi-f16", "wirtschaft", "Welche Kosten fehlen noch?", "statkosten"),
   E("wi-f15", "wirtschaft", "Was hat eine Baustelle im Monat gekostet?", "statkosten"),
   E("pro-f14", "projekte", "Welches LV wird knapp?", "projekte"),
   E("pro-f15", "projekte", "Welche Aufträge haben wir von einem Kunden?", "projekte"),
@@ -137,6 +138,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("plan-f30", "planung", "Wer arbeitet diese Woche zu viel?", "plan"),
   E("plan-f31", "planung", "Welcher Kunde macht die meisten Probleme?", "plan"),
   E("pers-f22", "personen", "Bei wem fehlt die Bescheinigung vom Arzt?", "abwesenheiten"),
+  E("pers-f23", "personen", "Wer hat kein Profilfoto?", "stamm"),
   E("sys-f6", "system", "Wie viele Konten haben wir?", "diagnose"),
   E("sys-f7", "system", "Wer darf den Lohn sehen?", "diagnose"),
   E("sys-f8", "system", "Wer hat die Rechte geändert?", "verlauf"),

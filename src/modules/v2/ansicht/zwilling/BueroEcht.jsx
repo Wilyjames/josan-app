@@ -70,7 +70,7 @@ export function BueroEcht({ porten = null }) {
       </div>
       {weg.length ? <>
         <p data-buero-text=""><b>{tt(b.text)}</b></p>
-        {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b>{tt(fristText(b.ersteFrist))}</b></p> : null}
+        {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b>{tt(fristText(b.ersteFrist))}</b></p> : null}{b.risiko && b.risiko.liste === "kapazitaet" ? <p className="v2e-leise" data-risiko-frist="">{tt("Erste Frist in Gefahr")}: <b>{tt(fristText(b.risiko.frist))}</b> · {tt("die Vertretung ist da, ihre Kapazität ist nicht gemessen")}</p> : null}
         <div className="v2z-vier">
           <BueroListe titel="Fällig" zeilen={b.faellig} anker="faellig" />
           <BueroListe titel="Übernommen" zeilen={b.uebernommen} anker="uebernommen" mitDurch />

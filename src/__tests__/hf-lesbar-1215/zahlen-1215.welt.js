@@ -11,13 +11,13 @@
 //     Beauftragt = 4 × 8 = 32 Std. ; Geplant 32 ; Bestätigt 3 × 8 = 24 (− 8 : n° 4) ; Durchgeführt : pas de constat → non
 //     mesuré ; Nachgewiesen : l'état des LN est lu et vide → 0 Std. (mesuré) ; Freigegeben : non lu ; Bilanz : aucun projet.
 //     Dernier maillon mesuré = 5 « Nachgewiesen ». Ce qui arrive au bout : 0 von 32 Std → 0 %.
-//     → « Zeitraum 14.12.2026 · Basis 32 Std. beauftragt · gemessen bis „Nachgewiesen“ (Schritt 5 von 7) »
+//     → « Zeitraum 14.12.2026 · Basis 32 Std. aus beendeten Schichten · gemessen bis „Nachgewiesen“ (Schritt 5 von 7) »
 //  ② Ziele / Kette / Mein Zwilling (mesure commune ketteBerechnen : du lundi de la semaine passée à aujourd'hui inclus) :
 //     fenêtre 07.12.–15.12.2026 (KW 50–51). Beauftragt = KW 50 : 5 jours × 4 × 8 = 160 ; KW 51 lundi + mardi : 2 × 4 × 8 = 64
 //     → 224 Std. Geplant 224 ; Bestätigt 224 − 2 × 8 (n° 4, lundi et mardi) = 208. Aucune source de constat ni de LN lue :
 //     les maillons 4 à 7 ne sont pas mesurés → dernier maillon mesuré = 3 « Bestätigt ». Ohne Verlust 208 / 224 = 92,857 %
 //     → « 92,9 % » ; Lücke 16 Std.
-//     → « Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7) »
+//     → « Zeitraum 07.12.–15.12.2026 · Basis 224 Std. aus beendeten Schichten · gemessen bis „Bestätigt“ (Schritt 3 von 7) »
 //  ③ Kraftstoff (R54), Vorausblick KW 52, prix connu : (a) sept Fahrten sans montant, 7 × 10 km, 7 × 1 l → aujourd'hui
 //     « 0,00 € » ; sous la clé « unbekannt » ; (b) les mêmes sept + une Fahrt à 0 km = 0,00 € calculés (un vrai zéro) + une
 //     Fahrt de 100 km, 8 l, 21,50 € → total inconnu ; sous-total connu 21,50 € (2 Fahrten, dont 1 à 0,00 €) ; 7 manquent ;

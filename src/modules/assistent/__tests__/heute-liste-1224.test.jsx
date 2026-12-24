@@ -31,7 +31,8 @@ describe("Heute de Wily", () => {
   it("le geste donne la phrase entière, « öffnen » reste dans la feuille ; rien à faire pour Wily : la chose telle quelle", () => {
     const auf = [], a = mitGeste(L1[0], "lnb", (x) => auf.push(x.satz), { jetzt: JETZT }); a.tun(); expect(auf).toEqual(["Mahne die fehlenden Leistungsnachweise der KW 52 an."]);
     expect(a.auch[0]).toMatchObject({ geste: "Leistungsnachweis öffnen", ziel: { view: "ln" } }); expect(a.auch[0].tun).toBeUndefined();
-    const still = { ...L1[1], regel: "ln_ruecklauf_zu_pruefen" }; expect(mitGeste(still, "lnb", () => {}, { jetzt: JETZT })).toBe(still);   // S5 24.12 : « LN abgelehnt » a maintenant sa question
+    const still = { ...L1[1], regel: "aufgabe_blockiert" }; expect(mitGeste(still, "lnb", () => {}, { jetzt: JETZT })).toBe(still);   // S5 24.12 : « LN abgelehnt » a sa question ; S2 24.12 : le Rücklauf aussi, reste sans geste la tâche bloquée dont le fait ne porte pas le titre
+    expect(mitGeste({ ...L1[1], regel: "ln_ruecklauf_zu_pruefen" }, "lnb", () => {}, { jetzt: JETZT }).auch).toHaveLength(1);
   });
   it("pas lu : jamais « nichts »", () => { const h = text(male(<HeuteListeAnsicht liste={null} profil="lnb" oeffnen={() => {}} />)); expect(h).toContain("wird gelesen"); expect(h).not.toContain("nichts"); });
   it("clé éteinte : l'onglet d'hier", () => {

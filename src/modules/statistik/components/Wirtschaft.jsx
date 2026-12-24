@@ -42,6 +42,7 @@ import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import InfoLage from "./InfoLage.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { baustelleLage } from "../baustelleLage.js"; import { periodenKey, periodenTitel } from "../logic.js"; import { heuteIso } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import { ohneText } from "../quellenGelesen1224.js"; import { gegenSicht, ergebnisFuerUrteil, lohnAblageHinweis, lohnLuecke } from "../wirtschaftGleich1224.js"; import { berlinZeit } from "../../../lib/dates.js";
 import { befundRepository } from "../befunde.js";
 import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -188,11 +189,12 @@ function WirtschaftInhalt({ ctx }) {
   const unbestaetigt = useMemo(() => (zeile ? einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker }).unbestaetigt[clean(zeile.baustelle).toLowerCase()] || 0 : 0),
     [zeile, geld, ctx.periode, ctx.anker]);
   const voll = useMemo(
-    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }) : [] }),
-    [zeile, stufen, vergleich, unbestaetigt]);
+    () => vollstaendigkeit({ luecken: zeile ? [...lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }), ...lohnLuecke(zeile, rentab)] : [] }),   // D2 : ohne Lohn ist das Bild nicht 100 %
+    [zeile, stufen, vergleich, unbestaetigt, rentab]);
   const urteil = useMemo(
-    () => defizitUrteil({ ergebnis: zeile ? zeile.gewinn : null, vollstaendig: voll }),
-    [zeile, voll]);
+    () => defizitUrteil({ ergebnis: ergebnisFuerUrteil(zeile, rentab), vollstaendig: voll }),
+    [zeile, voll, rentab]);
+  const gegen = gegenSicht(zeile, rentab);   // 24.12.2026, Gegenprobe D2 : dieselben Wörter wie die Rentabilität
 
   /* ---------- ④ QUI PÈSE, SANS DOUBLE COMPTAGE ---------- */
   const doppelt = useMemo(() => {
@@ -438,12 +440,14 @@ function WirtschaftInhalt({ ctx }) {
             <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" />}
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
-          <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>
+          <span>{tt("Kosten")}</span><b data-anker="wirtschaft.kosten.wert">{gegen.kosten}{ohneText(zeile, tt) ? <small className="muted" data-anker="wirtschaft.kosten.ohne" style={{ fontWeight: 400, marginLeft: "var(--sp-2)", whiteSpace: "nowrap" }}>{ohneText(zeile, tt)}</small> : null}</b>
           <span>{tt("Ergebnis mit Plan")}</span>
-          <b className={zeile.gewinn < 0 ? "wis-rot-t" : "wis-gruen-t"}>{euro(zeile.gewinn)}</b>
+          <b data-anker="wirtschaft.ergebnis.wert" data-ton={gegen.ton} className={gegen.ton === "rot" ? "wis-rot-t" : gegen.ton === "gruen" ? "wis-gruen-t" : undefined}>{tt(gegen.ergebnis)}</b>
           <span>{tt("Marge")}</span>
-          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
+          <b data-anker="wirtschaft.marge.wert">{tt(gegen.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
         </div>
+        {gegen.hinweis && <p className="wis-hinweis" role="note" data-anker="wirtschaft.ohne-lohn" style={{ marginTop: "var(--sp-3)" }}>⚠ {tt(gegen.hinweis)}</p>}
+        {lohnAblageHinweis(rentab, berlinZeit) && <p className="wis-hinweis" role="note" data-anker="wirtschaft.lohn-ablage" style={{ marginTop: "var(--sp-3)" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</p>}
       </div></section>
 
       {/* ---------- ④ QUI PÈSE ---------- */}

@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { lueckenJeWort, lueckenSatz } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, erledigteMarken, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js"; import { wochenVorleser } from "../lib/wochenNachlesen1223.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
@@ -77,7 +77,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/f5bAppHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
-import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import VerbundenEins from "../modules/smart/components/VerbundenEins.jsx"; import { verbundenHostSetzen } from "../modules/smart/verbundenHost.js"; import VerbundenKnopf from "../modules/smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import WarumZahl from "../modules/smart/components/WarumZahl.jsx"; import { herkunftUnterkunftFaelle } from "../lib/smart/herkunftZahlen.js"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from "../modules/smart/auditProbeMenue.js"; const AuditProbeSchirm=faul(()=>import("../modules/smart/components/AuditProbeSchirm.jsx")); import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx"; import { useVorausNachholen } from "../modules/zwillingRegler/q2/vorausNachholen1223.js"; import { prognoseArt } from "../modules/zwillingRegler/q2/bandPrognose.js";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import VerbundenEins from "../modules/smart/components/VerbundenEins.jsx"; import { verbundenHostSetzen } from "../modules/smart/verbundenHost.js"; import WennZahl from "../modules/smart/components/WennZahl.jsx"; import VerbundenKnopf from "../modules/smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import WarumZahl from "../modules/smart/components/WarumZahl.jsx"; import { herkunftUnterkunftFaelle } from "../lib/smart/herkunftZahlen.js"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from "../modules/smart/auditProbeMenue.js"; const AuditProbeSchirm=faul(()=>import("../modules/smart/components/AuditProbeSchirm.jsx")); import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx"; import { useVorausNachholen } from "../modules/zwillingRegler/q2/vorausNachholen1223.js"; import { prognoseArt } from "../modules/zwillingRegler/q2/bandPrognose.js";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
@@ -263,7 +263,7 @@ import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/h
 // (Wortlaut 456 ④).
 import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
 import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";
-import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
+import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import FolgenTor from "../modules/zwillingFolgen/FolgenTor.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
 import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js"; import { ganzOderLetzte, knopfGanz, useZaehlen } from "../modules/zwillingNeu/kern/zahlFertig.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js"; import { planSchreibGemeldet, planBestaetigungTuer, tauschPlanWeiter } from "../modules/assistent/planBestaetigt.js";   /* n°1021 */
@@ -428,7 +428,7 @@ import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnM
 import { reTageDesBlocks, boxKey, lnManagementListe } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
-import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { usePersonenLageMelden } from "../modules/abwesenheit/usePersonenLage1224.js"; import { personenLage } from "../modules/abwesenheit/trittAn1224.js"; import { medizinStand, nurSicher } from "../modules/verwaltung/medizinUrteil.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
+import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { usePersonenLageMelden } from "../modules/abwesenheit/usePersonenLage1224.js"; import { personenLage } from "../modules/abwesenheit/trittAn1224.js"; import { geltendeAntworten } from "../lib/planung/absageImPlan1223.js"; import { medizinStand, nurSicher } from "../modules/verwaltung/medizinUrteil.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from "../modules/statistik/finanzSumme1224.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { LohnJeEinsatz, LohnAusAblage, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from "../modules/statistik/finanzSumme1224.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
 import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../module
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
-import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { budgetStandard } from "../modules/standardwerte/katalog.js"; import { useStandardwerte } from "../modules/standardwerte/repository.js"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js"; import { Kurz, Spalten } from "../modules/gemeinsam/Platz1223.jsx"; import { blockZeile, wochenTitel } from "../modules/material/wocheZeile1223.js";   /* ressourcen:platz_1223 */
+import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from "../modules/material/artikelZiel1224.js"; import { budgetStandard } from "../modules/standardwerte/katalog.js"; import { useStandardwerte } from "../modules/standardwerte/repository.js"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js"; import { Kurz, Spalten } from "../modules/gemeinsam/Platz1223.jsx"; import { blockZeile, wochenTitel } from "../modules/material/wocheZeile1223.js";   /* ressourcen:platz_1223 */
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -4348,7 +4348,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand==="fehlt").length:0,[week,props.lnState,minuteTick]);
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
   // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
-  usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter});const ub=useUnbestaetigt(week,{waState:props.waState});
+  usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter,msgs});const ub=useUnbestaetigt(week,{waState:props.waState});
   const ubBadge=allow.includes("unbest")?ub.badge:0;useEffect(()=>{if(!allow.includes("fuel"))return undefined;return imLeerlauf(()=>kraftstoffLeitstandVorladen(),4000);},[allow.includes("fuel")]);   // R3.5.5 EXT-27 H7 : le Leitstand Kraftstoff (chunk) au repos, après le premier rendu, pour qui a `fuel`
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
@@ -6264,7 +6264,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   //  On demande désormais à la MÊME source que l'écran qui fait autorité.
   // ============================================================
   const bestC=useBestaetigung(week);
-  const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),bilC=useMemo(()=>wochenBilanz(week,absagePruefer({msgs,week,statusMap:bestC.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}).statusMap||bestC.statusMap,abwC),[week,bestC.statusMap,abwC,msgs,data.stammdaten]),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
+  const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),bilC=useMemo(()=>wochenBilanz(week,absagePruefer({msgs,week,statusMap:bestC.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}).statusMap||bestC.statusMap,abwC),[week,bestC.statusMap,abwC,msgs,data.stammdaten]),giltC=useMemo(()=>geltendeAntworten({week,statusMap:bestC.statusMap,msgs,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter}),[week,bestC.statusMap,msgs,data.stammdaten]),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt"),(e)=>!!((giltC&&giltC.get(e.id))||{}).absageGemeldet),[week,abwC,bestC.statusMap,giltC]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   /* « unread » (Neue Mitteilungen) retiré de l'accueil — ordre de Proprietaire 08.11 23:52Z ; le non-lu est compté sur l'entrée Team (altZaehler.showroom) */
@@ -6317,7 +6317,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   problemSchichten(week).forEach(b=>
     warns.push({t:`🚧 ${tt("Schicht auf Problem-Status")}: ${b.name} — ${tt(DAYS[b.tag])}${b.uhrzeit?` · ${b.uhrzeit}`:""} — ${tt("Ursache klären")}`,tag:b.tag,c:C.red,ziel:{view:"plan"}}));
   msgs.filter(m=>m.from==="ma"&&!m.rd&&m.text&&m.text.startsWith("✋ ABSAGE")).forEach(m=>
-    warns.push({t:`${m.text.slice(0,110)} — ${m.name}`,c:C.amber,ziel:{view:"msgs"}}));
+    warns.push({t:`${m.text.split(": ")[0].slice(0,110)} — ${m.name}`,c:C.amber,ziel:{view:"msgs"}}));
   if(week)E.forEach(e=>{const m=maByName(data.stammdaten,e.name);const dd=dayDate(week.monday,e.tag);
     if(m&&dd&&((verf||{})[m.id]||{})[isoDay(dd)]==="nein")
       warns.push({t:`Verfügbarkeits-Konflikt: ${e.name} hat ${tt(DAYS[e.tag])} als „kann nicht“ gemeldet — ist aber eingeplant (${e.baustelle})`,tag:e.tag,nach:" als „kann nicht“",c:C.red,ziel:{view:"plan"}});});
@@ -6358,7 +6358,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
       <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green} q={QUELLE.warnungen}/>
-    </div>
+    </div><WennZahl view="cockpit" zahl="Schichten Woche" woche="diese"/>
     <div className="cock-cols" data-anker="einsatzleiter-cockpit-accueil">
       <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>{tt("Woche öffnen →")}</button>}>
         {heute.length?heute.map((e,i)=>(<div key={i} className="drow heute-zeile">
@@ -6427,7 +6427,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           {/* Wortlaut 497 ③ (08.10.2026, décision tranchée) : l'Ist-Zeit mesurée se lit avec sa SOURCE, et
               « nicht gemessen » quand elle manque — un inconnu ne se montre pas comme un fait. */}
           <span className="mono">{tt("Plan")} {e?fmtH(e.net):tt("nicht gemessen")} {tt("→ Ist")} {r.von&&r.bis?`${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis,e?dayDate(e.monday,e.tag):undefined))})`:tt("nicht gemessen")}</span>
-          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||tt("nicht gemessen")}{r.ts?` · ${berlinZeit(r.ts)}`:""}</span>
+          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||(r.name?`${r.name} (${tt("selbst gemeldet")})`:tt("vom Mitarbeiter gemeldet"))}{r.ts?` · ${berlinZeit(r.ts)}`:""}</span>
           <span className="grow"/>
           {/* 04.09.2026, règle (1) + décision de la session (§F) — A1-16. Ces
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
@@ -6648,7 +6648,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
   }).filter(Boolean);
   const zeilen=linien.flatMap(L=>L.spuren);
   const totalMatch=zeilen.reduce((s,z)=>s+z.treffer,0);
-  const unvollstaendig=(week.blocks||[]).reduce((n,b)=>{if(!b)return n;for(const d of span(b))if(schichtLuecken(b,d).length)n++;return n;},0);
+  const unvollstaendig=(week.blocks||[]).reduce((n,b)=>{if(!b)return n;for(const d of span(b))if(schichtLuecken(b,d).length)n++;return n;},0),wasFehlt=unvollstaendig?lueckenJeWort(week,span):[];
   const springe=()=>{try{const alle=[...document.querySelectorAll(".wm-zeilen .wm-unvollstaendig")];
     if(!alle.length)return;const i=sprung%alle.length;
     alle[i].scrollIntoView({block:"center",inline:"center",behavior:"instant"});alle[i].focus({preventScroll:true});
@@ -6749,8 +6749,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
       </span><span className="wm-ansicht no-print" role="group" aria-label={tt("Ansicht am Telefon")} data-anker="wochenplan.ansicht">{[["tag","Tag"],["woche","Woche"]].map(([k,l])=>(<button key={k} type="button" className={"pa2-chip"+(ansicht===k?" pa2-chip-an":"")} aria-pressed={ansicht===k} onClick={()=>setAnsicht(k)}>{tt(l)}</button>))}</span>
       {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
         <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
-          title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
-          onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
+          title={(nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen"))+" — "+lueckenSatz(wasFehlt,tt)}
+          onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}: {lueckenSatz(wasFehlt,tt,2)}</button>
         <button type="button" className="wm-luecken-sprung" title={tt("Zur nächsten unvollständigen Schicht")} onClick={springe}>{tt("Nächste")} ↓</button>
       </span>}
       {/* Wortlaut 402 : « vite remonter ou descendre bis unten sans trop
@@ -6956,7 +6956,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Wortlaut 374 : la feuille de duplication d'un jour et son annulation.
   // Posés en tête : un hook ne vit jamais derrière le retour anticipé
   // « Noch keine Woche vorhanden ».
-  const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
+  const weeksJetzt=useRef(null);weeksJetzt.current=data.weeks;   /* 24.12 : l'ordre venu de Josan relit si la semaine copiée est là */ const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
   const [dupZurueck,setDupZurueck]=useState(null); // {bi,vorher,nachher,bis}
   // 14.10.2026 · Übertragen : la feuille, et ce que le planificateur a touché
   // dans CE Kasten pendant la session (`${weekTag}|${bi}|${tag}` → postes).
@@ -8298,7 +8298,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         if(nachher2)naechsteText=`${tt(DAYS_S[0])} (${tt("nächste Woche")})${refus2?" · "+refus2:""}`;}}
     const zielListe=[...ziele.map(d=>tt(DAYS_S[d])),...(naechsteText?[naechsteText]:[])].join(", ");
     if(zielListe)toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${zielListe}${refus?" · "+refus:""}`,refus||naechsteText.includes("⛔")?"warn":"ok");
-    if(eintraege.length)setDupZurueck({eintraege,bis:Date.now()+10000});};
+    if(eintraege.length)setDupZurueck({eintraege,bis:Date.now()+10000});return eintraege.length>0;};   /* 24.12 : `true` quand quelque chose est écrit (lu par l'ordre venu de Josan) */
   const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;if(rueckgaengigGesperrt(u.eintraege,wi,monatSperrt)){setDupZurueck(null);return;}   /* FAUTE-A2-modules-03 (13.11) : la garde du mois clos REDITE, comme delSchichtAusfuehren (S99) — la clôture a pu tomber pendant les 8 s */
     // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
     // collègue, une autre saisie), l'annulation se refuse et le dit.
@@ -11066,7 +11066,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 boutons se désactivent déjà ; ce sélecteur restait seul à
                 paraître actionnable. */}
             <JosanWahl className="k2-in st-sel" disabled={nurLesen} value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
-              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</JosanWahl>
+              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</JosanWahl>{!nurLesen&&D.status!=="Storniert"&&<FolgenTor geste="schicht_absagen" frage="Was löst eine Absage aus?" sonst="Diese Schicht liest der Zwilling gerade nicht." daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||""}}/>}
             {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}
             <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
             <span className="k2-flags">
@@ -11336,7 +11336,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
            panneau garde alors la phrase. */
         if((werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onDuplizieren={nurLesen?null:(bi,von,ziele)=>{const b=week.blocks[bi];if(!b)return;setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>copyWeek(wi,tuerFuerName)} onKastenOeffnen={(bi)=>openKasten(bi)}
+      onDuplizieren={nurLesen?null:(bi,von,ziele,opt)=>{const b=week.blocks[bi];if(!b)return;const bogen={bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))}; /* 24.12 (« un seul Ja suffit dans Josan ») : le Ja déjà donné et aucune décision ouverte (aucun jour cible occupé) : la même `dupAusfuehren` que le bouton « Duplizieren », avec toutes ses gardes. Un jour cible occupé : la feuille s'ouvre et demande, comme toujours. */ if(opt&&opt.ja&&ziele.length&&ziele.every(d=>bogen.modi[d])){let nein=null;return frischDann(week,()=>dupAusfuehren(bogen),(t)=>{nein=tt(t);toast(nein,"warn");}).then((ok)=>ok===true?true:(nein||tt("Der Plan hat Nein gesagt: Der Grund steht dort.")));} setDupBogen(bogen);}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>{const m=revDate(week&&week.monday);if(!m)return tt("Diese Woche hat kein Datum.");const n=new Date(m);n.setDate(m.getDate()+7);const zt=weekTagFor(n); if(data.weeks.some(x=>x.tag===zt)){toast(tt("Zielwoche existiert bereits"),"warn");return tt("Zielwoche existiert bereits");} copyWeek(wi,tuerFuerName);return new Promise(res=>setTimeout(()=>res((weeksJetzt.current||[]).some(x=>x.tag===zt)?true:tt("Der Plan hat die Woche nicht kopiert. Der Grund steht dort.")),700));}} onKastenOeffnen={(bi)=>openKasten(bi)}
       /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
          Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
          la porte du choix de l'ordre, les réparations de la semaine (calculées
@@ -15536,7 +15536,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     }
     return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
-  const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
+  useEffect(()=>{if(artikelZielOffen())setSeg("bestand");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??"",preis:a.preis||"",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
   // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
@@ -15849,7 +15849,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <ZahlFeld className="inp" min="0" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
           <label className="lbl">{tt("Mindestbestand")}
             <ZahlFeld className="inp" min="0" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
-          <label className="lbl">{tt("Wert € / Einheit")}
+          <label className="lbl" data-artikel-preis="">{tt("Wert € / Einheit")}
             <ZahlFeld className="inp" geld min="0" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>{/* 04.11.2026 · AUD-D09-301 : « 7,50 » était lu 750 (type=number en de-DE) */}
           <label className="lbl">{tt("Standort im Lager")}
             <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
@@ -17024,7 +17024,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyFuel(true);const acc={...fuelwk};   // 03.11.2026 : la porte de state:fuelwk (20261103160000)
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);} catch(e){if(!FIX4())throw e;console.warn("[kraftstoff] computeFuel",e);if(Object.keys(acc).length>Object.keys(fuelwk||{}).length)setFuelwk(acc);toast&&toast(tt("Kraftstoff-Berechnung abgebrochen — die bereits berechneten Wochen sind gespeichert, die übrigen nicht."),"err");}   /* app:fix_tranche4_1208 (n°14) ; AUS = le rejet d'hier */
-    finally{setBusyFuel(false);}};
+    finally{setBusyFuel(false);}};const fuelSelbst=useRef("");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join("|");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */
   // ------------------------------------------------------------
   //  19.08 · DEFAUT n°273 — LA TROISIEME PORTE N'AVAIT PAS DE JOURNAL.
   //
@@ -17524,7 +17524,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             </tr>);})}
         {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td></tr>}
         </tbody></table></div>
-      {SE&&SE.lohn-sum.lohn>0.005&&<div className="hint" data-anker="finanzen.lohn-ohne-einsatz">{tt("Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
+      <LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage"/>{SE&&SE.lohn-sum.lohn>0.005&&!(erg&&erg[0]&&erg[0].ausAgregat)&&<div className="hint" data-anker="finanzen.lohn-ohne-einsatz">{tt("Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
     <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}).`:`Vorjahresdaten erscheinen automatisch, wenn das Register ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}-Rechnungen enthält.`}>
@@ -17535,7 +17535,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td>
             <td className="r">{euro(o.lohn)}</td><td className="r">{o.fuel?euro(o.fuel):"–"}</td>
             </tr>))}
-        </tbody></table></div><LohnJeEinsatz anker="finanzen.lohn-je-monat" rest={mode==="monat"&&SE?SE.lohn-sum.lohn:0} label={label}/>
+        </tbody></table></div><LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage-zeit"/><LohnJeEinsatz anker="finanzen.lohn-je-monat" rest={mode==="monat"&&SE&&!(erg&&erg[0]&&erg[0].ausAgregat)?SE.lohn-sum.lohn:0} label={label}/>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
     <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
@@ -18124,7 +18124,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.")}</div>
     </Sec>}{kontenLesen&&<Sec n="🔐" t="TEAM & ROLLEN" sub="Zugänge der Disposition — nur lesend."><SichtAnker onSicht={kontenAnfordern}/><div className="hint orange" role="status" data-testid="konto-zugaenge-nur-lesen">🔒 {tt("Nur lesen: Zugänge einladen, ändern, zurücksetzen oder löschen dürfen Administrator und Geschäftsführung.")}</div>{konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:<div className="table-scroll" style={{marginTop:12}}><table className="tbl"><thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th></tr></thead><tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}><td>{p.email}</td><td><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}</div></td><td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.statusUnbekannt?tt("Stand nicht gelesen"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td></tr>)):<tr><td colSpan={3} className="hint">{kontenFehler||tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}</Sec>}   {/* r33 E3 : QM liest die Zugänge (ansicht.diagnose) — eigene Sektion, ohne einen Schreibknopf */}
 
-    {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
+    {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}{/* 24.12.2026 (COORD, voix de Wily) : la page des licences des programmes servis avec l'app (public/lizenzen.html), tout en bas. AUS : rien. */(()=>{try{return schalterAn("josan:wily_stimme_1224");}catch{return false;}})()&&<div className="fns" data-anker="konto.lizenzen" style={{marginTop:18,textAlign:"center"}}><a href="/lizenzen" target="_blank" rel="noopener" style={{color:"inherit",textDecoration:"underline",textUnderlineOffset:3,display:"inline-block",padding:"10px 14px"}}>{tt("Lizenzen")}</a></div>}
   </div>);
 }
 // ================================================================

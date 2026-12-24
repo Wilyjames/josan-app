@@ -10,7 +10,7 @@ const UK_NICHT = "Die Unterkünfte sind nicht gelesen. Es wird nichts geändert.
 const lebend = (l) => l.filter((u) => u && txt(u.name) && !u.deletedAt && !u.archiviert); const tagVon = (x) => txt(x && x.datum).slice(0, 10);
 const gleich = (a, b) => !!a && !!b && (txt(a.maId) && txt(b.maId) ? txt(a.maId) === txt(b.maId) : gleicherName(a.name, b.name));
 const wer1 = (p) => txt(p && p.maId) || klein(p && p.name); const bildFg = (f) => [f.status, wer1(f.fahrer), (f.mitfahrer || []).map(wer1).sort().join("+")].join("|");
-const KEINE_FRAGE = (s) => !/\?\s*$/u.test(s) && !/^(?:wer|wann|wo|was|welche\S*|wie|warum)\b/iu.test(s);
+const KEINE_FRAGE = (s) => !/\?\s*$/u.test(s) && !/^(?:wer|wann|wo|was|welche\S*|wie|warum|lohnt|ob)\b/iu.test(s);
 
 // ---- les mots du temps ---------------------------------------------------------------
 const MONAT = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"]; const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10 };

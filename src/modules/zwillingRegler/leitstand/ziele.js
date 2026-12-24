@@ -304,7 +304,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       const qz = quelleZeile(mdef, m);
       basis.grund = qz; basis.quelle = mdef.quelle; basis.gesten = [];
       if (!m) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${qz} · gerade nicht gelesen` }; }
-      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }
+      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", leerGelesen: true, grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }   // leerGelesen (JUMEAU-2, 24.12.) : la source est LUE et vide ; le titre ne dit pas « nicht gemessen »
       else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
     }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
@@ -364,7 +364,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => (nurSehenRang(x.a) - nurSehenRang(y.a)) || (x.dr - y.dr))
     .slice(0, 3)
     .map(({ a, hh, dr }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null, ...(a.nurSehen ? { nurSehen: true } : null),   // A2 n° 63
-      ...(ordnungAn ? { ordnung: ordnungVon(a, dr), wo: aktionWo(a) } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
+      ...(ordnungAn ? { ordnung: ordnungVon(a, dr), wo: aktionWo(a), fall: a } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
     regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: q1KonzeptAn() ? hebelMitGeste(HEBEL[profil]) : (HEBEL[profil] || []), gewicht: ctx.gewicht || null, alleWahr,

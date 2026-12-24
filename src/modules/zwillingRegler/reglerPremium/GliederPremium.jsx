@@ -51,7 +51,7 @@ export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false
           <ul className="zpl-zahlen zrv-drei">
             <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{leer ? "—" : anteil(g.ist)}</b><small>{g.woche ? (leer ? `${tt("nicht gemessen")} · ${g.woche}` : `${g.woche} (${tt("letzte abgeschlossene Woche")}), ${tt("Anteil der beauftragten Stunden")}`) : tt(leer ? "keine Messung in den letzten Wochen" : "letzte Woche, Anteil der beauftragten Stunden")}</small></li>
             <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{g.soll == null ? "—" : anteil(g.soll)}</b><small>{g.quelle ? tt(QK[g.quelle] || g.quelle) : tt("noch kein Soll")}</small></li>
-            <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{g.erreichbar == null ? "—" : anteil(g.erreichbar)}</b><small>{tt(g.erreichbar == null ? "erst nach 4 Wochen Verlauf" : "Median der 4 besten Wochen")}</small></li>
+            <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{g.erreichbar == null ? "—" : anteil(g.erreichbar)}</b><small>{tt(g.erreichbar == null ? "erst nach 2 Wochen Verlauf" : g.erreichbarAus < 4 ? `aus ${g.erreichbarAus} Wochen` : "Median der 4 besten Wochen")}</small></li>
           </ul>
           {g.nieErreicht || g.enger ? (
             <div className="zpl-reihe">{g.nieErreicht ? <Marke ton="warn">{tt(g.nieWochen ? nieErreichtText(g.nieWochen) : "Soll seit 8 Wochen nie erreicht")}</Marke> : null}
@@ -109,7 +109,7 @@ function GesamtKarte({ z, darf, porten, neu }) {
       <ul className="zpl-zahlen zrv-drei">
         <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{anteil(z.ist)}</b><small>{tt("letzte Woche")}</small></li>
         <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{z.soll == null ? "—" : anteil(z.soll)}</b><small>{tt(z.soll == null ? "nicht gesetzt" : "von der Leitung")}</small></li>
-        <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{z.erreichbar == null ? "—" : anteil(z.erreichbar)}</b><small>{tt(z.erreichbar == null ? "erst nach 4 Wochen" : "Median der 4 besten Wochen")}</small></li>
+        <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{z.erreichbar == null ? "—" : anteil(z.erreichbar)}</b><small>{tt(z.erreichbar == null ? "erst nach 2 Wochen" : z.erreichbarAus < 4 ? `aus ${z.erreichbarAus} Wochen` : "Median der 4 besten Wochen")}</small></li>
       </ul>
       {darf ? (
         <div className="zrv-wert">
@@ -174,8 +174,8 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>
-      {fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
+      <LnRuecklaufKarte />{fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </ReglerHuelle>
   );
 }
-import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur
+import LnRuecklaufKarte from "../lnRuecklauf1224/LnRuecklaufKarte.jsx"; /* JUMEAU-3 24.12 : zwilling:ln_ruecklauf_karte_1224 */ import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

@@ -64,7 +64,8 @@ export function personenImSatz(satz, mitarbeiter) {
     }
   }
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
-    const wer = liste.filter((m) => worte(m.name).includes(w));
+    let wer = liste.filter((m) => worte(m.name).includes(w));
+    if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
@@ -190,7 +191,12 @@ export async function empfaengerLesen(befehl, opt = {}) {
 async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
   const g = befehl && befehl.gruppe;
   if (!g) return befehl;
-  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  if (g.art === GRUPPE.TAUSCH) {
+    // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
+    const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
+    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
   const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();

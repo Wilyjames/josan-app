@@ -835,7 +835,7 @@ const kv = {
   },
 
   /** Édition rapide d'un seul champ (Bestand/Mindest/Preis) depuis la table. */
-  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
+  async inventarFeld(id, feld, wert, { rolle, schreibRechte, ohneEinfrieren = false } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
     if (!["bestand", "mindest", "preis"].includes(feld)) throw new Error("Unbekanntes Feld");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
@@ -850,7 +850,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum, ...materialFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
-    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
+    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" && !ohneEinfrieren ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
     // C'est ici que se règle le Mindestbestand : la relever est justement le
@@ -3292,6 +3292,7 @@ async function qrNeuErzeugen(alt, artikel, S, rolle) {
 //  Un ancien prix nul ou absent ne se fige pas : le premier prix saisi d'un
 //  article qui n'en avait pas COMPLÈTE l'historique, il ne le corrige pas
 //  (hypothèse la plus sûre, notée au RENDU). Rend les listes à réécrire, ou {}.
+//  `ohneEinfrieren` (A4 24.12) : reprendre un prix à peine posé ne fige pas le mauvais prix sur les anciennes sorties.
 // ============================================================
 function preisEinfrieren(S, alt, neuPreis) {
   const p = Number(alt && alt.preis);
@@ -3300,6 +3301,7 @@ function preisEinfrieren(S, alt, neuPreis) {
   return {
     bewegungen: (S.bewegungen || []).map((b) => (b && (b.typ === "ausgabe" || b.typ === "rueckgabe") ? stempeln(b) : b)),
     rueckgaben: (S.rueckgaben || []).map(stempeln),
+    ...((S.verlusteNachtraeglich || []).length ? { verlusteNachtraeglich: S.verlusteNachtraeglich.map(stempeln) } : {}),   // A4 24.12 : der später festgestellte Verlust kostet, was der Artikel damals kostete
   };
 }
 

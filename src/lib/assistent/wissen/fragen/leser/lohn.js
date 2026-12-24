@@ -96,12 +96,14 @@ export const LOHN = {
       const im = mein(L.im), kl = mein(L.klaerungen, (e) => e.name, () => ""), un = mein(L.unbestaetigt), ist = mein(L.istOffen);
       // Une pièce médicale manquante se dit « ein weiterer Nachweis », jamais laquelle.
       const typen = v ? liste(v.dokumentTypen).map((t) => (istMedizinisch(t.kategorie) ? { ...t, name: "ein weiterer Nachweis" } : t)) : [];
-      const sperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
+      const alleSperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
+      // Z0 24.12 : « wird geprüft » heißt, die Antwort des Servers steht noch aus ; das ist kein fehlender Nachweis (die Basis sagte : nichts fehlt). Es steht als Grenze da, nicht als « Es fehlt ».
+      const wartet = alleSperren.some((g) => /wird geprüft/i.test(g)), sperren = alleSperren.filter((g) => !/wird geprüft/i.test(g));
       if (!im.length && !kl.length) return satz(`${x.f.person} hat im ${L.wort} keine Schicht im geladenen Plan.`, [], { ziel: LOHNZ });
       const ohne = satzPunkt(x, L, (z) => istPerson(x, z.name, z.maId));
       const zeilen = [...(ohne ? [{ text: satzText(ohne), ziel: MONAT }] : []), ...kl.map((f) => ({ text: `Lohn-Klärung${f.nummer ? ` ${f.nummer}` : ""} ist offen`, ziel: LOHNZ })), ...un.map((e) => ({ text: `Schicht nicht bestätigt: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: MONAT })),
         ...ist.map((e) => ({ text: `Ist-Zeit nicht entschieden: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: AUTO })), ...sperren.map((g) => ({ text: `Es fehlt: ${g}`, ziel: { view: "dokumente" } }))];
-      return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
+      return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}${wartet ? "Ein Pflichtnachweis wird noch vom Server geprüft; als fehlend zähle ich ihn nicht. " : ""}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
     },
   },
   "lohn-f4": {
@@ -149,6 +151,7 @@ export const LOHN = {
   "lohn-f8": {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
+      if (/azk abweichung/i.test(x.f.text)) return { quelle: "Lohn-Monat (Nachweis, Stundenkonto)", ...satz("Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. Einen Abstand von mehr als 20 Stunden prüft die App heute nicht, weil kein erwarteter Stand eingetragen ist.", [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };   // Z0 24.12 : nie eine falsche Null
       if (/minus/i.test(x.f.text)) return satz("Minusstunden stehen auf dem Stundenkonto jeder Person, im Lohn-Monat. Ich rechne sie hier nicht zusammen.", [], { ziel: MONAT });
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });

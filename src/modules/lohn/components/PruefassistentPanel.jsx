@@ -20,7 +20,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";
 import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte, PruefOffen } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate, abschlussOffen } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
-import { SATZ_UNGELESEN } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
+import { satzOhneRecht, satzSatz } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import "../pruefRuhig1224.css"; import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
@@ -35,6 +35,17 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
  */
 /** Le nom d'un responsable : le libellé du profil, ou « Mitarbeiter ». */
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
+
+/** « Kommt wieder » : dieselbe Ursache in denselben Monaten wird eine Gruppe. PUR. */
+const wiederholtNachUrsache = (liste) => {
+  const m = new Map();
+  for (const w of liste) {
+    const k = `${w.satz}|${w.monate.join("|")}`;
+    if (!m.has(k)) m.set(k, { satz: w.satz, monate: w.monate, wer: [] });
+    m.get(k).wer.push(w);
+  }
+  return [...m.values()];
+};
 
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, drole = null, vormonate = null,
@@ -139,7 +150,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat) || monat}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : nichtVoll ? "grau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
-          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : nichtVoll ? tt("nicht gelesen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? satzOhneRecht() ? tt("nur Lohnbüro") : "⚠ " + tt("nicht geladen") : nichtVoll ? tt("nicht gelesen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -237,7 +248,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             })}
           </div>}
 
-        {satzWeg && blocker.ohneSatz > 0 && <div className="hint" data-testid="lohn-pruef-satz-ungelesen">{tt(SATZ_UNGELESEN)}</div>}{(luecke || (satzWeg && blocker.ohneSatz > 0)) && !punkte.length ? null : !anomalien.length && !nullEuro.length
+        {satzWeg && blocker.ohneSatz > 0 && <div className="hint" data-testid="lohn-pruef-satz-ungelesen">{tt(satzSatz())}</div>}{(luecke || (satzWeg && blocker.ohneSatz > 0)) && !punkte.length ? null : !anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>{nichtVoll ? "" : "✓"}
             <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden.", QUELLE.lohn))}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -336,15 +347,24 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <div className="pa-gedaechtnis" data-anker="lohn-pruef-gedaechtnis" style={{ marginTop: 12 }}>
           <div className="lbl">{tt("Kommt wieder")} <span className="pa-erfahrung">· {tt("Erfahrung")}</span></div>
           {!gedaechtnis.gemessen
-            ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt("nicht gemessen")}</div>
+            ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt(satzOhneRecht() ? "nur Lohnbüro" : Array.isArray(vormonate) ? "nicht gelesen" : "wird gelesen")}</div>
             : gedaechtnis.wiederholt.length
               ? <div className="kf-liste">
-                {gedaechtnis.wiederholt.map((w) => (
-                  <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
-                    <div className="kf-item-h"><b className="kf-item-t">{w.name}</b><span className="grow" />
-                      <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
-                  </div>))}
+                {/* 24.12 (Chef) : dieselbe Ursache bei mehreren Personen ist eine Zeile ; die Namen stehen einen Klick darunter. */}
+                {wiederholtNachUrsache(gedaechtnis.wiederholt).map(({ satz, monate, wer }) => {
+                  const wann = monate.map(monthLabel).join(", ");
+                  return wer.length > 2
+                    ? <details key={satz + wann} className="kf-item pa-gruppe" data-anker="lohn-pruef-wiederholt">
+                      <summary><b className="kf-item-t">{wer.length} {tt("Personen")}: {tt(satz)}</b> <span className="fns">{wann}</span></summary>
+                      <ul>{wer.map((w) => <li key={w.name + (w.maId || "")}>{w.name}</li>)}</ul>
+                    </details>
+                    : wer.map((w) => (
+                      <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
+                        <div className="kf-item-h"><b className="kf-item-t">{w.name}</b><span className="grow" />
+                          <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
+                        <div className="fns">{tt(w.satz)} · {wann}</div>
+                      </div>));
+                })}
               </div>
               : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", QUELLE.lohn))}</div>}
           {smart && welt ? <PruefOrte orte={welt.orte} /> : null}

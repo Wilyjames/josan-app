@@ -102,8 +102,8 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
 
   return (
     <div className="dist-korr no-print">
-      <button className="linkbtn dist-korr-auf" data-anker="distanz.korrektur-auf" onClick={() => setOffen((o) => !o)}>
-        {offen ? "▾" : "▸"} ✎ {tt("Entfernung korrigieren")}
+      <button className="linkbtn dist-korr-auf" data-anker="distanz.korrektur-auf" aria-expanded={offen} onClick={() => setOffen((o) => !o)}>
+        {tt("Entfernung korrigieren")}
       </button>
       {offen && (
         <div className="dist-korr-b">

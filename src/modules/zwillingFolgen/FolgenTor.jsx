@@ -2,12 +2,39 @@
 //  24.12.2026 · T2 — DIE FOLGEN VOR JEDER GESTE · LA PORTE POUR UN ÉCRAN : une ligne d'import et un élément à côté du bouton du geste.
 //  Clé zwilling:folgen_vor_geste_1224 éteinte : null, rien n'est chargé (ni la pièce, ni le moteur). Allumée : la pièce, chargée à la demande.
 //    <FolgenTor geste="fahrzeug_aus" daten={{ fahrzeugId, kennzeichen }} />
+//  `frage` : le geste part dès le choix (une liste, pas de bouton « Speichern ») : la ligne attend derrière une question discrète,
+//  rien n'est calculé avant le clic.
 // ============================================================
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
+import "./reihen1224.css";
+import { tt } from "../../i18n.js";
 import { folgenVorGesteAn } from "./schalter.js";
+import { ausPlanAenderung } from "./ereignis.js";
 
 const FolgenVorGeste = lazy(() => import("./FolgenVorGeste.jsx"));
 export default function FolgenTor(props) {
   if (!folgenVorGesteAn()) return null;
+  return props.frage ? <Gefragt {...props} /> : <Offen {...props} />;
+}
+function Gefragt({ frage, ...rest }) {
+  const [auf, setAuf] = useState(false);
+  if (!auf) return <button type="button" className="btn-ghost no-print" data-geste="folgen-fragen" data-anker="zwilling.folgen.frage" onClick={() => setAuf(true)}>{tt(frage)}</button>;
+  return <Offen {...rest} />;
+}
+function Offen(props) {
   return <Suspense fallback={props.mehr || null}><FolgenVorGeste {...props} /></Suspense>;
+}
+
+/**
+ * Dans le bandeau « Wirkung dieser Änderung » du Wochenplan (einsatzsteuerung/planWirkung) : le geste vient d'être fait, le bandeau porte déjà
+ * « Rückgängig ». Si le changement a une suite pour le moteur (une Schicht s'ouvre, un lit, un trajet, un remplaçant), sa phrase s'y ajoute,
+ * dans la même boîte. Pas de suite, geste que le moteur ne rejoue pas, clé éteinte : rien, le bandeau d'hier.
+ */
+export function FolgenImBand({ stand }) {
+  if (!folgenVorGesteAn()) return null;
+  return <ImBand stand={stand} />;
+}
+function ImBand({ stand }) {
+  const g = useMemo(() => ausPlanAenderung(stand), [stand]);
+  return g ? <Offen still geste={g.geste} daten={g.daten} /> : null;
 }

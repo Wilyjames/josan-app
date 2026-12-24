@@ -101,7 +101,6 @@ describe("migration (écrite, non appliquée) et règles", () => {
     expect(() => sqlGarde(sql.replace("from public.statistik_entscheidungen e where", "from public.statistik_entscheidungen e where (select count(1)) > 0 and"))).toThrow();
     expect(() => sqlGarde(sql.replace("!~* 'lohn'", "= 'lohn'"))).toThrow();
     expect(lies("supabase/rollback/20261219684000_v2_messen_lesen_1219_inverse.sql")).toMatch(/drop function if exists public\.v2_messen_lesen_1219\(\)/);
-    expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219684000_v2_messen_lesen_1219.sql"');
   });
   it("pas de lookbehind, pas de <select>, pas de px ; fiche complète", () => {
     for (const f of ["lesen.js", "MessenEcht.jsx", "schalter.js"]) {

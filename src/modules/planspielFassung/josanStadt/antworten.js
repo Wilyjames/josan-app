@@ -44,5 +44,7 @@ export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = D
   if (z && dazu.length) z.titel = /^In Gefahr/.test(z.titel) ? z.titel.replace(/^In Gefahr/, "Mindestens in Gefahr") : "Gelesen ist nur ein Teil. " + z.titel;
   // MIT DER STADT SPRECHEN (T1) : « zeig mir » → la page va elle-même au cas ou à la maison ; la forme est celle d'un bouton ({ fall } | { haus })
   if (z && f.zeig && (typeof f.zeig.fall === "string" || typeof f.zeig.haus === "string")) z.zeig = f.zeig.fall ? { fall: f.zeig.fall } : { haus: f.zeig.haus };
+  // « Was wäre, wenn … fehlt? » EST la demande de jouer : la ville pose la panne elle-même dans « Was wäre wenn? » (une simulation, rien n'est écrit). Clé éteinte : le bouton d'hier, rien de plus.
+  const aus = q.art === "wenn" && stadtSprechenAn() ? L(z && z.knoepfe).map((k) => k.ziel && k.ziel.ausfall).find(Boolean) : null; if (aus) z.zeig = { ausfall: { wie: aus.wie, name: aus.name } };
   return z;
 }

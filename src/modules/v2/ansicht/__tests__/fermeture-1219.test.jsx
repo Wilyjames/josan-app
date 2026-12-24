@@ -122,7 +122,7 @@ describe("fix:v2_fermeture_1219 · ① clé AUS = fichiers d'avant, à l'octet",
 describe("fix:v2_fermeture_1219 · ② A49 quatre groupes", () => {
   it("blockiert · zu prüfen · fragil · bereit, chacun avec ses Einsätze", () => {
     const l = einsatzListe(V, { jetzt: 0, fermeture: true });
-    expect(l.gruppen.map((g) => g.text)).toEqual(["blockiert", "zu prüfen", "fragil", "bereit"]);
+    expect(l.gruppen.map((g) => g.text)).toEqual(["nicht möglich", "zu prüfen", "fragil", "bereit"]);
     expect(l.zaehler).toEqual({ blockiert: 1, zu_pruefen: 1, fragil: 1, bereit: 1 });
     expect(l.gruppen.every((g) => g.gemessen === true)).toBe(true);
     expect(l.gesamt).toBe(4);

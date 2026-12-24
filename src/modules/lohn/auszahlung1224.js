@@ -6,6 +6,7 @@ import { verlaufAkteur } from "../../lib/akteurKarte.js";
 
 const s = (x) => String(x ?? "").trim(), FEHLT = new Set(["PGRST202", "42883"]);
 export const darfAuszahlung = (profil) => profil === "master";   // comme dans l'Ablauf « Monatsabschluss Stunden und Lohn », étape 6
+export const darfAuszahlungLesen = (profil) => ["lohn", "chefin", "master"].includes(profil);   // wie lohn_auszahlung_garde am Server : wer nicht darf, fragt nicht
 const echt = async (name, args) => { const { supabase } = await import("../../supabase.js"); if (!supabase) return { error: { code: "PGRST202" } }; return supabase.rpc(name, args); };
 
 /** @returns [{ monat, person, bezahltAm, von, ts (l'heure de la confirmation), zurueck: null | { von, grund } }] ; null = nicht gelesen ; undefined = le serveur n'a pas (encore) cette porte, l'étape n'existe pas */

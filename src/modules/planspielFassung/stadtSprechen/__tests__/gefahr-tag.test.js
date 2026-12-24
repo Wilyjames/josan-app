@@ -1,17 +1,22 @@
 // MIT DER STADT SPRECHEN (T1, zwilling:stadt_sprechen_1224) : « Zeig mir, was morgen gefährlich ist. » Monde INVENTÉ (aucun vrai nom, aucun montant).
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterAll } from 'vitest'
 const AN = { sprechen: true, eins: true, fassung: true }
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'zwilling:stadt_sprechen_1224' ? AN.sprechen : k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
-import { sprechenLesen, lesenMit } from '../frage.js'
-import { gefahrAntwort, ketteVon, tagWort } from '../antwort.js'
+import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL } from '../frage.js'
+import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
 import { antwortAus } from '../../josan/antwort.js'
 import { gefahrVon, gefahrZahl, summe, sonntagVon } from '../../josan/gefahr.js'
-import { zwillingFragt } from '../../josan/kopf.js'
+import { zwillingFragt, zwillingAntwort } from '../../josan/kopf.js'
+import { zielRein, FALL_FRIST_MS } from '../../josan/post.js'
+import { folgeLesen } from '../../../../lib/assistent/wissen/fragen/faden1224.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
+import { unterwegs, kurzGesagt } from '../../../assistent/unterwegs.js'
+import { stadt } from '../../josan/__tests__/_stadt.js'
+import { werkNeu } from '../../josan/__tests__/_werk.js'
 
 const HEUTE = '2026-12-23', MORGEN = '2026-12-24'
 const O = (n, tag, z, von, bis, p, h, g = '') => ({ a: 'schicht', n, z, g, f: tag, q: [`${von}–${bis} Uhr, zwei Leute, verlangt: ${p} Personen, ${h} Std. je Person`] })
@@ -69,12 +74,12 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const r = await frag('Zeig mir, was morgen gefährlich ist.'), t = text(r)
     expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
-    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
-    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.\nBester Weg: 1 Person springt ein (7,5 Std.).' })
+    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nKein freies Fahrzeug gefunden.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.' })
+    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nBester Weg: 1 Person springt ein (7,5 Std.).\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.' })
     for (const c of k) expect(c.zeile.split('\n').length).toBeLessThanOrEqual(5)   // calme : cinq lignes courtes au plus
     expect(t).toMatch(/Gerechnet, nicht ausgeführt/); expect(t).not.toMatch(/Beispielheim|23\.12\./)
     expect(r.gesten.map((g) => g.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(r.gesten[0].text).toBe('Im Digitalen Zwilling öffnen: Nordhalle: kein nutzbares Fahrzeug im Team')
-    expect(r.zeig).toEqual({ fall: 'fahrzeug-c' }); expect(r.vorschlaege).toEqual([{ text: 'Wer kann einspringen?', frage: 'Wer kann am 24.12.2026 auf Nordhalle einspringen?' }])
+    expect(r.zeig).toEqual({ fall: 'fahrzeug-c' }); expect(r.vorschlaege).toEqual([{ text: 'Wer kann einspringen?', frage: 'Wer kann am 24.12.2026 auf Nordhalle einspringen?' }, { text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }])
   })
   it('sans « zeig mir » : la même réponse, la ville ne bouge pas seule', async () => { expect((await frag('Was ist morgen gefährlich?')).zeig).toBe(null) })
   it('heute : ce qui est déjà fini ne compte plus ; la nuit qui commence aujourd’hui compte', async () => {
@@ -101,6 +106,31 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     expect(text(ja)).toMatch(/Bester Weg: 1 Person springt ein \(7,5 Std\. gerettet\)\./)
     const nein = await frag('Was ist morgen gefährlich?', b, async () => ({ gelesen: false, grund: 'Probe' })); expect(text(nein)).toMatch(/Der Weg ist gerade nicht gerechnet: Probe\./)
   })
+  it('« Mach das » : le meilleur Weg devient une phrase d’ordre que Josan sait exécuter, et la première proposition commence par « Ja »', async () => {
+    const b = welt(); b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const weg = (wahl) => async (q) => (q.id === 'posten-b' ? { gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl }] } : { gelesen: false, grund: 'Probe' })
+    const m = { art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, nur = (f) => ({ ...b, D2: { f: [FAELLE[1]] }, ...f })
+    const r = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 1, fn: '150 SA' }] }]), { heute: HEUTE })
+    expect(r.kurz).toBe(true); expect(r.vorschlaege[0]).toEqual({ text: 'Ja, Marco Muster einplanen', frage: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }); expect(text(r)).toContain('Soll ich Marco Muster dort einplanen?')
+    // à voix haute : l'essentiel puis la question, rien après elle (le micro se rouvre sur une phrase qui finit par « ? »)
+    const wort = kurzGesagt({ f: r }); expect(wort).toMatch(/in Gefahr.*Zuerst: Musterbau.*Soll ich Marco Muster dort einplanen\?$/); expect(wort.length).toBeLessThanOrEqual(240)
+    // deux personnes, ou une place qui n'est pas libre : le Planungsassistent cherche, avec sa Vorschau
+    const zwei = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 0, fn: '150 SA' }, { p: 1, fn: '100 SI' }] }]), { heute: HEUTE }); expect(zwei.vorschlaege[0]).toEqual({ text: 'Ja, Ersatz suchen', frage: 'Such einen Ersatz am 24.12.2026 in Musterbau' })
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'abwesend-x' }, { o: { wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
+    // un véhicule seul, aucun Weg, nom non lu : rien n'est proposé, et la réponse n'attend pas de « Ja »
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau', grund: `${b.D1.ma[1].n} ist abwesend` }, { id: 'abwesend-x' }, { o: { wahl: [{ bes: [{ p: 0, fn: '150 SA' }] }] } }, b.D1)).toMatchObject({ text: `Ja, Ersatz für ${b.D1.ma[1].n} suchen`, frage: `Such einen Ersatz für ${b.D1.ma[1].n} am 24.12.2026 in Musterbau`, dort: `Soll ich dort einen Ersatz für ${b.D1.ma[1].n} suchen?` })
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau', grund: 'Gibt Es Nicht ist abwesend' }, { id: 'abwesend-x' }, { o: { wahl: [{ bes: [{ p: 0, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'fahrzeug-c' }, { o: { wahl: [{ bes: [], fz: { f: 3 } }] } }, b.D1)).toBe(null); expect(tunVon({ tag: MORGEN, bn: 'M' }, { id: 'posten-b' }, { text: '', grund: 'x' }, b.D1)).toBe(null)
+    const ohne = await frag('Was ist morgen gefährlich?'); expect('kurz' in ohne).toBe(false); expect(ohne.vorschlaege[0].text).toBe('Wer kann einspringen?')
+    expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'posten-b' }, { o: { wahl: [{ bes: [{ p: 7, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
+  })
+  it('« Mach das », « Ja », « ok » après la réponse : le vrai lecteur de l’assistant (unterwegs.js) rend la phrase d’ordre ; sans proposition, rien', async () => {
+    const b = welt(); b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const f = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, { ...b, D2: { f: [FAELLE[1]] } }, async () => ({ gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] }] }), { heute: HEUTE })
+    const o = { kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f }] }
+    for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das', 'Ja, mach das.', 'Ja bitte', 'mach', 'ok mach das', 'Ok, mach es bitte!']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
+    const ohne = await frag('Was ist morgen gefährlich?'); expect((unterwegs('Mach das', { ...o, faden: [{ id: 'a1', f: ohne }] }) || {}).satz).toBe(undefined)
+  })
   it('la chaîne et ce qui manque, seuls', () => {
     expect(ketteVon(FAELLE[1]).map((q) => [q.wer, q.std, q.z, q.haus])).toEqual([['Einsatzleitung', 7.5, 'x', 'wochenplan'], ['LN-Management', 7.5, 'w', 'berichte'], ['Kraftstoff', null, 'w', 'kraftstoff']])
     expect(ketteVon(null)).toEqual([])
@@ -121,6 +151,78 @@ describe('UN SEUL CALCUL : jour par jour, la même liste et la même somme que �
     expect(n).toBe(alle.length); expect(Math.round(h * 10) / 10).toBe(g.zahl)   // la somme des jours = le nombre de « Wie viele Stunden sind in Gefahr? »
     const woche = await gefahrAntwort({ art: 'gefahr', tag: null }, b, null, { heute }); expect(std(woche.saetze[0].text)).toBe(g.zahl)
     expect((await antwortAus(frageLesen('Wie viele Stunden sind in Gefahr?'), b, null, { heute })).saetze[0].text).toContain(`${g.zahl.toLocaleString('de-DE')} Std. Arbeit`)
+  })
+})
+
+describe('« Was wäre, wenn … fehlt? » dans la ville : elle joue la panne elle-même', () => {
+  const B = stadt(), W = werkNeu(), rechne = (q) => W.frage(B, q); afterAll(() => W.halt())
+  it('allumée : la réponse porte le but de la panne ; éteinte : le bouton d’hier seulement', async () => {
+    let p = null; for (const i of B.kern.p) { if (i < 0) continue; const n = B.D1.ma[i].n; if (B.D1.ma.filter((m) => m.n === n).length === 1) { p = n; break } }
+    const b = { ...B, gelesen: B.gelesen, quelle: 'direkt', nichtGelesen: [] }, frage = { text: `Was wäre, wenn ${p} fehlt?` }
+    const an = await stadtAntwort(frage, b, rechne); expect(an.knoepfe[0].ziel).toEqual({ ausfall: { wie: 'person', name: p } }); expect(an.zeig).toEqual({ ausfall: { wie: 'person', name: p } })
+    AN.sprechen = false; const aus = await stadtAntwort(frage, b, rechne); expect(aus.titel).toBe(an.titel); expect('zeig' in aus).toBe(false); AN.sprechen = true
+  }, 120000)
+})
+
+describe('« Mach weiter » : la Schicht en danger suivante, sans rien répéter', () => {
+  const b = () => ({ ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }), rechne = async () => null, lies = lesenMit(frageLesen, () => true, () => HEUTE)
+  it('sans réponse « gefährlich » avant : personne ne lit « Mach weiter » ; l’assistant d’hier non plus', () => {
+    gefahrMerken(null); for (const t of ['Mach weiter', 'Weiter', 'Und dann?', 'Die nächste Schicht']) expect([t, lies(t)]).toEqual([t, t === 'Mach weiter' ? { art: 'liegt' } : null])   // S1 (b766fbf51b9) : sans danger dit avant, « Mach weiter » ouvre ce qui attend
+    expect(unterwegs('Mach weiter', { kontext: { drole: 'chefin' }, welt: null, faden: [] })).toBe(null)
+  })
+  it('après la réponse : une carte par « weiter », la suivante, puis « Das waren alle … » ; dix minutes plus tard, oublié', async () => {
+    gefahrMerken(null); const r0 = await gefahrAntwort({ art: 'gefahr', tag: null, zeig: true }, b(), rechne, { heute: HEUTE }), karten = (r) => r.saetze.filter((x) => x.karte)
+    const n = +/, (\d+) Schicht/.exec(r0.saetze[0].text)[1]; expect(n).toBeGreaterThan(1); expect(r0.vorschlaege.at(-1)).toEqual({ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' })
+    const namen = [karten(r0)[0].karte.name]
+    for (let i = 1; i < n; i++) {
+      const q = lies(i % 2 ? 'Mach weiter.' : 'weiter bitte'); expect(q).toMatchObject({ art: 'gefahr', tag: null, zeig: true, ab: i, weiter: true })
+      const r = await gefahrAntwort(q, b(), rechne, { heute: HEUTE }); expect(karten(r)).toHaveLength(1); expect(r.saetze[0].text).toMatch(/^Die nächste Schicht in Gefahr: /); expect(text(r)).toContain(`Das ist Schicht ${i + 1} von ${n}.`)
+      expect(r.zeig).toEqual(r.gesten[0].ziel); namen.push(karten(r)[0].karte.name + '|' + r.saetze[0].text); expect(r.vorschlaege.some((v) => v.frage === 'Mach weiter')).toBe(i + 1 < n)
+    }
+    expect(new Set(namen).size).toBe(n)
+    const ende = await gefahrAntwort(lies('Und dann?'), b(), rechne, { heute: HEUTE }); expect(ende.saetze[0].text).toMatch(new RegExp(`^Das waren alle ${n} Schichten in Gefahr`)); expect(karten(ende)).toHaveLength(0); expect(ende.zeig).toBe(null)
+    expect((await gefahrAntwort(lies('weiter'), b(), rechne, { heute: HEUTE })).saetze[0].text).toMatch(/^Das waren alle/)
+    expect(weiterLesen('Mach weiter', Date.now() + FALL_FRIST_MS + 1)).toBe(null); expect(lies('Mach weiter')).toEqual({ art: 'liegt' })
+  })
+  it('une phrase que Josan lisait déjà reste à lui, même après une réponse « gefährlich »', async () => {
+    await gefahrAntwort({ art: 'gefahr', tag: null, zeig: false }, b(), rechne, { heute: HEUTE }); expect(lies('Was brennt heute?')).toEqual({ art: 'brennt' }); expect(lies('Zeig mir, was morgen gefährlich ist.')).toMatchObject({ art: 'gefahr', zeig: true }); expect(lies('Zeig mir, was morgen gefährlich ist.').ab).toBeUndefined(); gefahrMerken(null)
+  })
+})
+
+describe('la ville arrive sans ses cas : Wily relit tout seul et complète, sans bouton', () => {
+  const OFFEN = { drole: 'chefin' }, alt = () => ({ saetze: [{ text: 'wie gestern' }] }), ganz = () => ({ ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }), ohne = () => ({ ...ganz(), D2: null, nichtGelesen: ['faelle'] })
+  it('la deuxième lecture a les cas : d’abord « Ich lese die Fälle noch. » sans bouton, puis la réponse entière, et la ville ne s’ouvre qu’alors', async () => {
+    let mal = 0; const bilder = [], auf = vi.fn(() => true), lesung = { holen: async () => (mal++ ? ganz() : ohne()) }
+    const f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: true, roh: 'Zeig mir, was diese Woche gefährlich ist.' }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: auf, pauseMs: 1, zeig: (x) => bilder.push(x) })
+    expect(mal).toBe(2); expect(bilder).toHaveLength(1); const t0 = bilder[0].saetze.map((x) => x.text).join(' '); expect(t0).toContain('Ich lese die Fälle noch.'); expect(t0).toContain('mindestens'); expect(bilder[0].vorschlaege.some((v) => v.text === 'Noch einmal lesen')).toBe(false)
+    const t = f.saetze.map((x) => x.text).join(' '); expect(t).not.toMatch(/mindestens|nicht gelesen|lese die Fälle/); expect(f.gesten[0].ziel.fall).toBeTruthy(); expect(auf).toHaveBeenCalledTimes(1); expect(auf).toHaveBeenCalledWith({ fall: f.gesten[0].ziel.fall, zeig: true })
+  })
+  it('les cas ne viennent jamais : trois relectures, puis la vérité et « Noch einmal lesen »', async () => {
+    let mal = 0; const bilder = [], f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: false, roh: 'Was ist diese Woche gefährlich?' }, fall: null }, OFFEN, { alt, lesung: { holen: async () => { mal++; return ohne() } }, werk: { frage: async () => null }, pauseMs: 1, zeig: (x) => bilder.push(x) })
+    expect(mal).toBe(1 + NOCHMAL); expect(bilder).toHaveLength(NOCHMAL); expect(f.saetze.map((x) => x.text).join(' ')).toContain('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.'); expect(f.vorschlaege.some((v) => v.text === 'Noch einmal lesen')).toBe(true)
+  })
+})
+
+describe('« Mach das » n’est plus pris pour « ouvre-le » par la conversation (faden1224.js)', () => {
+  it('« Mach das » : la conversation le laisse au oui ; « Mach das auf », « Zeig mir das » ouvrent toujours', () => {
+    const G = { geste: { id: 'x', art: 'navigation' }, kopf: 'k', satz: 's' }
+    for (const t of ['Mach das', 'mach das bitte', 'Mach es', 'Ja, mach das.']) expect([t, folgeLesen(t, G, {})]).toEqual([t, null])
+    for (const t of ['Mach das auf', 'Zeig mir das', 'Öffne das', 'mach es bitte auf']) expect([t, folgeLesen(t, G, {})]).toEqual([t, { geste: G.geste }])
+  })
+})
+
+describe('« zeig mir » dit dans l’assistant : la ville s’ouvre d’elle-même, une fois, quand la réponse est là', () => {
+  const OFFEN = { drole: 'chefin' }, alt = () => ({ saetze: [{ text: 'wie gestern' }] })
+  it('avec « zeig mir » : le cas et sa chaîne ; sans : rien ne s’ouvre, le bouton reste', async () => {
+    const b = { ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }, lesung = { holen: async () => b }
+    const auf = vi.fn(() => true), f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: true }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: auf })
+    expect(f.gesten[0].ziel.fall).toBeTruthy(); expect(auf).toHaveBeenCalledTimes(1); expect(auf).toHaveBeenCalledWith({ fall: f.gesten[0].ziel.fall, zeig: true })
+    const zu = vi.fn(() => true); await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: false }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: zu }); expect(zu).not.toHaveBeenCalled()
+    const andere = vi.fn(() => true); await zwillingAntwort({ q: { art: 'brennt' }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: andere, sofort: async () => alt() }); expect(andere).not.toHaveBeenCalled()
+  })
+  it('la poste ne laisse passer que { fall, zeig: true } ; hinZeigen ne casse jamais la réponse', () => {
+    expect(zielRein({ fall: 'niemand-1', zeig: true })).toEqual({ fall: 'niemand-1', zeig: true }); expect(zielRein({ fall: 'niemand-1', zeig: 'ja' })).toEqual({ fall: 'niemand-1' }); expect(zielRein({ fall: 'niemand-1' })).toEqual({ fall: 'niemand-1' })
+    expect(hinZeigen({ art: 'gefahr', zeig: true }, { zeig: { fall: 'x' } }, () => { throw new Error('zu') })).toBe(false); expect(hinZeigen({ art: 'gefahr', zeig: true }, { zeig: { haus: 'g2', raum: 'Hier hakt es' } }, (z) => z.haus === 'g2')).toBe(true); expect(hinZeigen({ art: 'wenn' }, { zeig: { fall: 'x' } }, () => true)).toBe(false)
   })
 })
 

@@ -18,7 +18,7 @@ for (const q of quels) if (!MONDES[q]) throw new Error(`monde inconnu : ${q}`);
 // commits que la fenetre KW44 avait deja poses en production.
 const MARQUEURS = [
   //  les trains precedents
-  "Alle Eingeplanten haben den Plan erhalten",
+  "An alle Eingeplanten gesendet",
   "Die Kaskade hat die Tabellen erreicht: ",
   "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach",
   "Faits et décision",

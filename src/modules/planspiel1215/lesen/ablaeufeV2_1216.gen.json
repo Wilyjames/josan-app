@@ -52503,7 +52503,7 @@
      "profil": "teamleiter",
      "gesteId": "scan.src/lib/erfahrung/repository.js:182",
      "geste": "src/lib/erfahrung/repository.js:182",
-     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497",
+     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501",
      "bereich": "erfahrung",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1740",
@@ -52524,7 +52524,7 @@
      "profil": "teamleiter",
      "gesteId": "scan.src/lib/erfahrung/repository.js:212",
      "geste": "src/lib/erfahrung/repository.js:212",
-     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503",
+     "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507",
      "bereich": "erfahrung",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1740",
@@ -52808,8 +52808,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/files.js:439",
-     "geste": "src/lib/files.js:439",
+     "gesteId": "scan.src/lib/files.js:442",
+     "geste": "src/lib/files.js:442",
      "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -53041,6 +53041,35 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "tagesbericht_dialogrepository",
+   "name": "Dialog",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm NurLesen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Dialog: Punkte Offen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Dialog: Punkte Offen"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/dialogRepository.js:101",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:101",
+     "schirm": "src/modules/tagesbericht/components/NurLesen.jsx:19",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "klick"
      },

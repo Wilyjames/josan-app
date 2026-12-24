@@ -2,6 +2,8 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 const S = vi.hoisted(() => ({ bst: [], sende: [], log: [], nk: [], zurueck: [], beleg: [] }));
 vi.mock("../../modules/bestaetigung/befehle.js", () => ({ schichtBestaetigen: async (a) => { S.bst.push([a.einsatz.id, a.status, a.grund]); return { auswirkungen: [] }; }, antwortProjektion: (_, e) => [true, e.name] }));
+vi.mock("../../modules/bestaetigung/repository.js", () => ({ bestaetigungRepository: { list: async () => ({ conf: {}, conf2: {} }) } }));   // MA-1 24.12 : la porte relit la réponse avant « Ausgeführt »
+vi.mock("../../modules/bestaetigung/logic.js", async (o) => ({ ...(await o()), wochenStatus: () => new Map(S.bst.map(([id, st]) => [id, { st }])) }));
 vi.mock("../../modules/notifications/repository.js", () => ({ notificationsRepository: { sende: async (m) => S.sende.push(m) } }));
 vi.mock("../../lib/verlauf.js", async (o) => ({ ...(await o()), logEreignis: async (x) => S.log.push(x) }));
 vi.mock("../../lib/audit/nichtkonformitaeten.js", async (o) => ({ ...(await o()), nichtkonformitaetenRepository: { erfassen: async (a) => { S.nk.push(a); return { art: "erfasst", nichtkonformitaet: { id: "NK-1" } }; } } }));
@@ -71,5 +73,5 @@ describe("les ordres du Mitarbeiter", () => {
     const f = [["Je suis malade aujourd'hui", "Melde mich krank heute"], ["Je demande un congé du 11.01.2027 au 15.01.2027", null], ["Demande des congés du 11.01.2027 au 15.01.2027", "Beantrage Urlaub von 11.01.2027 bis 15.01.2027"], ["Confirme ma semaine", "Bestätige meine Woche"], ["Confirm my shift tomorrow", "Bestätige meine Schicht morgen"], ["Report my working hours today: 7:00 to 15:30", "Melde meine Ist-Zeiten heute: 7:00 bis 15:30"], ["Upload my fuel receipt: 62,40 €", "Lade meinen Tankbeleg hoch: 62,40 €"], ["Yarınki vardiyamı onayla", "Bestätige meine Schicht"], ["Bugün hastayım", "Melde mich krank heute"], ["Jestem chory", "Melde mich krank"], ["Potwierdź moją zmianę jutro", "Bestätige meine Schicht morgen"], ["Sunt bolnav astăzi", "Melde mich krank heute"], ["Confirmă tura mea mâine", "Bestätige meine Schicht morgen"]].filter(([, d]) => d);
     expect(f.map(([s]) => [s, maSatzAufDeutsch(s)])).toEqual(f); for (const s of ["Bestätige meine Schicht", "Melde mich krank", "Wann ist meine nächste Schicht?", "Qui est malade ?"]) expect(maSatzAufDeutsch(s)).toBe(null);
   });
-  it("les lecteurs vrais existent tous", () => { expect(Object.keys(MA_LESEN).sort()).toEqual(["maAbwesenheit", "maBestaetigung", "maIstRegel", "maMonatZu", "maTankoffen", "maTauschSchichten"]); expect(typeof weekEinsaetze).toBe("function"); });
+  it("les lecteurs vrais existent tous", () => { expect(Object.keys(MA_LESEN).sort()).toEqual(["maAbend", "maAbwesenheit", "maBestaetigung", "maIstRegel", "maMonatZu", "maTankoffen", "maTauschSchichten"]); expect(typeof weekEinsaetze).toBe("function"); });
 });

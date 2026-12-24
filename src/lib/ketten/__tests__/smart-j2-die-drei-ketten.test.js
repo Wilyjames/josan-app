@@ -29,7 +29,7 @@ const FAELLE = [
     refus: "ohne_auftrag", id: "neuer_auftrag:auf-1",
     traeger: { baustelle_anlegen: "einsatzleiter", machbarkeit_entscheiden: "projektmanager",
       posten_eroeffnen: "einsatzleiter", material_planen: "material", unterkunft_pruefen: "unterkunft",
-      einweisung_vorbereiten: "einsatzleiter" } },
+      einweisung_vorbereiten: "einsatzleiter", fahrzeug_bereitstellen: "fuhrpark" } },
   { def: AUFNAHME_KETTE, code: KETTE_AUFNAHME, kontext: { maId: "ma-adel", name: "Adel Muster" },
     refus: "ohne_person", id: "aufnahme:ma-adel",
     traeger: { stammdaten_anlegen: "verwaltung", pflichtdokumente_einholen: "verwaltung",

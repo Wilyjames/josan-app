@@ -71,6 +71,7 @@ export function woerter(text) {
   return normalisieren(String(text || "").replace(/ß/g, "ss")).split(/[^a-z0-9]+/).filter(Boolean);
 }
 
+const WOCHENTAG = /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\p{L}*$/u;
 /** Le score d'un domaine pour une phrase : la racine la plus longue trouvée. */
 export function domainScore(domain, worte) {
   let best = 0;
@@ -80,7 +81,7 @@ export function domainScore(domain, worte) {
       if (!r) continue;
       if (r.includes(" ")) {
         if (worte.join(" ").includes(r) && r.length > best) best = r.length;
-      } else if (worte.some((w) => w === r || (r.length >= 4 && w.startsWith(r))) && r.length > best) best = r.length;
+      } else if (worte.some((w) => w === r || (r.length >= 4 && w.startsWith(r) && !WOCHENTAG.test(w))) && r.length > best) best = r.length;   // Z0 24.12 : « Freitag » ist kein « frei »
     }
   }
   return best;

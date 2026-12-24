@@ -5,6 +5,7 @@
 //        La dernière question et sa réponse restent en mémoire, pour « und am Samstag? », « warum? », « schick ihm das » (faden1224.js). UNE mémoire par compte et
 //        profil pour toute l'app : l'écran de l'Assistent, le téléphone, le champ du Wochenplan et la question venue du Zwilling. Aucun stockage, aucune écriture.
 // ============================================================
+import { dasAusAntwort } from "../../../lib/assistent/dasBezug1224.js";
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
@@ -51,6 +52,8 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
     beginnt(q, statt = null) { if (rueck.satz() !== q) rueck.ab(); if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
     vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
+    /** Après un ordre exécuté par Josan : la question suivante lit l'état d'après, pas la lecture d'il y a une minute. */
+    nachAuftrag() { if (vorrat.nachAuftrag) vorrat.nachAuftrag(); },
     antwort(q, f, woerter) { if (!an() || !fragenTuer() || !f || f.folge || (G() && G().satz && G().satz !== q)) return;   // une réponse en retard ne remplace pas la question qui a suivi
       if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
@@ -62,7 +65,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       const alt = G(); if (!satz || !alt || !alt.satz || alt.satz === satz) { stand = e.frageStand || null; if (stand) { const neu = { ...(alt || {}), stand }; if (alt && alt === wartet) wartet = neu; setzen(neu); } else if (alt && alt !== wartet) setzen(null); }
       const laedt = e.laedt && e.laedt.length ? e.laedt : altOffen(e, vorrat.nachgelesen) ? ALT_NAMEN.map((l) => ({ ...l, marke: `alt:${e.frage}` })) : null;
-      if (!laedt) { runden.delete(id); if (e.antwort && e.antwort.panne && vorrat.vergessen) { vorrat.vergessen(); rueck.warten(id, satz, () => startTransition(nochmal)); } zeigen(); return null; }
+      if (!laedt) { runden.delete(id); if (e.antwort) dasAusAntwort(e.antwort); if (e.antwort && e.antwort.panne && vorrat.vergessen) { vorrat.vergessen(); rueck.warten(id, satz, () => startTransition(nochmal)); } zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
       return vorrat.holen(laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre

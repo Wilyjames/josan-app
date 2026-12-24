@@ -20,17 +20,27 @@ const ohnePunkt = (t) => txt(t).replace(/[.\s]+$/, "");
  *   | { art: "ruhig", satz }                              le geste ne touche aucune Schicht
  *   | { art: "folgen", zahl, was, loesung: { da, satz }, satz, teile: [{ key, label, text }], dazu: [texte], wer: [texte], kosten: satz|"", nichtGelesen: [texte] }
  */
-export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel } = {}) {
+export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel, wer: person = "" } = {}) {
   if (!r || r.gelesen !== true || !r.lage || !r.summe) return null;
   if (!L(r.ereignisse).length) return null;
-  const minuten = r.summe.minuten, S = L(r.schichten);
+  // le moteur nomme toute Schicht qui CHANGE, même quand seule son heure bouge : une suite, c'est une heure ouverte, une personne perdue ou un état qui bascule
+  const minuten = r.summe.minuten, S = L(r.schichten).filter((x) => x && (x.minutenOffen > 0 || L(x.verloren).length > 0 || x.vorher !== x.danach));
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
+  // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
+  if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
+    const frei = new Set(S.flatMap((s) => L(s.personen))).size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
+    const was = "fallen aus dem Auftrag", satz = [frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wen.length ? `Betroffen: ${wen.join(", ")}.` : ""].filter(Boolean).join(" ");
+    return { art: "folgen", zahl: std(minuten), was, loesung: { da: false, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
+      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+  }
   const o = L(r.optionen)[0] || null, vorher = r.lage.vorher.minutenOffen;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : null;
   // le moteur compte l'heure par Schicht : une Schicht déjà ouverte avant le geste n'ouvre aucune heure de plus, mais elle perd une personne. Dit ainsi, jamais « 0 Std. »
   const schon = !(minuten > 0), n = S.length;
   const zahl = schon ? mz(n, "Schicht", "Schichten") : std(minuten);
-  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : `offen in ${mz(n, "Schicht", "Schichten")}`;
+  // le moteur compte l'heure de toute l'équipe de la Schicht. Quand UNE personne manque (wer), sa part est dite à côté : chaque nombre porte son mot.
+  const eigen = txt(person) && !schon ? eigeneMinuten(S) : 0, team = eigen > 0 && eigen < minuten;
+  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : team ? `im Team offen in ${mz(n, "Schicht", "Schichten")}, davon ${std(eigen)} von ${txt(person)}` : `offen in ${mz(n, "Schicht", "Schichten")}`;
   const danach = schon ? (o && o.lage.minutenOffen < vorher ? (o.lage.minutenOffen ? `Danach bleiben in der Woche ${std(o.lage.minutenOffen)} offen.` : "Danach ist alles besetzt.") : "") : rest ? `Davon bleiben ${std(rest)} offen.` : "Davon bleibt nichts offen.";
   const loesung = o && o.minutenGerettet > 0
     ? { da: true, satz: `Beste Lösung: ${ohnePunkt(titelVon(o))}.${danach ? ` ${danach}` : ""}` }
@@ -44,10 +54,40 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   return { art: "folgen", zahl, was, loesung, satz: `${zahl} ${was}. ${loesung.satz}`, teile, dazu, wer,
     kosten: geld && o ? kostenSatz(o, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
 }
+/** La part des personnes que le geste retire : la Schicht compte « minuten » pour toute son équipe (celles qui restent + celles perdues), à parts égales.
+ *  Une part qui ne tombe pas juste à la minute n'est pas dite (0). */
+export function eigeneMinuten(S) {
+  let m = 0;
+  for (const s of L(S)) {
+    const v = new Set(L(s && s.verloren).map(String)), alle = new Set([...L(s && s.personen).map(String), ...v]);
+    if (!v.size) continue;
+    const je = s.minuten / alle.size; if (!Number.isInteger(je)) return 0;
+    m += je * v.size;
+  }
+  return m;
+}
 /** Le coût de l'option, pour qui voit les montants : les nuits à chercher (comptées par le moteur) au prix de la maison. Sans prix lu : les nuits seules, aucun montant, jamais 0. */
 export function kostenSatz(o, bettJeNacht = null) {
   const k = optionKosten(o, { bettJeNacht }), p = L(k.posten)[0];
   if (!p) return "";
   const n = `${mz(p.menge, "Nacht", "Nächte")} Unterkunft`;
   return k.vollstaendig && k.summeCt > 0 ? `Mehrkosten: ${euro(k.summeCt)} (${n} zu ${euro(Math.round(bettJeNacht * 100))}).` : `${n} zu suchen.`;
+}
+
+/**
+ * « Plan senden » : ce que l'envoi déclenche, pour la carte du meilleur plan (einsatzsteuerung/besterPlan). PUR.
+ * @param V   le résultat du moteur pour la semaine telle qu'elle est (vorschlagen), ou null : les heures ne sont pas dites
+ * @param i   l'aperçu d'hier (zwillingRegler/etape5/impakt.js#planSendenImpakt), ou null : personne n'attend son plan, rien à dire
+ * @returns null | { kopf, offen, satz, wer: [texte], nichtGelesen: [texte] }
+ */
+export function sendenSicht(V, i) {
+  const o = i && L(i.optionen)[0], p = o ? L(o.punkte) : [], personen = p[0] && Number.isInteger(p[0].zahl) ? p[0].zahl : 0, schichten = i && Number.isInteger(i.schichten) ? i.schichten : 0;
+  if (!(personen > 0)) return null;
+  const kopf = `${mz(personen, "Person bekommt", "Personen bekommen")} den Plan.${schichten ? ` ${mz(schichten, "Schicht wartet", "Schichten warten")} danach auf Bestätigung.` : ""}`;
+  const d = V && V.gelesen === true && V.lage ? V.lage.danach : null;
+  const offen = !d ? "" : d.minutenOffen > 0 ? `${std(d.minutenOffen)} ${d.schichtenOffen ? `bleiben offen in ${mz(d.schichtenOffen, "Schicht", "Schichten")}` : "bleiben offen"}.` : "Alles ist besetzt.";
+  const problem = p.find((x) => x && x.art === "rot");
+  return { kopf, offen, satz: [kopf, offen].filter(Boolean).join(" "),
+    wer: [...(problem ? [`${mz(problem.zahl, "Schicht geht", "Schichten gehen")} mit Problem-Status hinaus.`] : []), ...L(o.betroffen).map((b) => (b && txt(b.label) && txt(b.was) ? `${txt(b.label)}: ${txt(b.was)}.` : "")).filter(Boolean)],
+    nichtGelesen: L(V && V.nichtGelesen).map(txt).filter(Boolean) };
 }

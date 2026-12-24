@@ -14,7 +14,7 @@
 //     proposition de nouveau Soll général, avec sa raison : resserrer un Soll tenu, ou ramener à l'atteignable un Soll
 //     jamais tenu en nommant le maillon qui perd le plus. Rien n'est appliqué seul : la propriétaire décide (niveau 2).
 // ============================================================
-import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js"; import { GLIEDER, historienSoll } from "../stundenKette.js";
+import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js"; import { GLIEDER, historienSoll, historienWochen } from "../stundenKette.js";
 
 export const Q5_T7_SCHALTER = "zwilling:q5_t7_1213";
 
@@ -106,9 +106,10 @@ export function sollKaskade({ gesamt = null, monat = null, soll = {}, einsaetze 
     beauftragt_h: monat ? monat.beauftragt_h : null, soll_h: monat ? R1(monat.beauftragt_h * g.wert) : null,
     ist_h: monat ? monat.erreicht_h : null, bis, bisLabel: bis == null ? null : gliedLabel(bis) };
 
+  // `tagGanz` : la semaine ENTIÈRE (24.12., point 10 : ici « 160 Std. », Schichten finies, à côté des heures de toute la semaine).
   // Projet (semaine) : chaque projet doit amener la même part de SES heures beauftragées
   const jeProjekt = new Map();
-  for (const x of liste) { const k = x.baustelle || "—"; jeProjekt.set(k, (jeProjekt.get(k) || 0) + num(x.stunden)); }
+  for (const x of Array.isArray(tagGanz) ? tagGanz.filter((y) => y && num(y.stunden) > 0) : liste) { const k = x.baustelle || "—"; jeProjekt.set(k, (jeProjekt.get(k) || 0) + num(x.stunden)); }
   const projekte = [...jeProjekt.entries()].map(([baustelle, h]) => ({ baustelle, beauftragt_h: R1(h), soll_h: R1(h * g.wert) }))
     .sort((a, b) => b.beauftragt_h - a.beauftragt_h || (a.baustelle < b.baustelle ? -1 : 1));
 
@@ -165,12 +166,12 @@ export function monatsLernen(zeilen = [], { gesamt = null, heute = "" } = {}) {
   if (bis == null) return null;
   const monate = tempo.map((m) => {
     const vorher = wochen.filter((w) => monatDerWoche(w.montag) < m.monat).map((w) => wochenAnteil(w, bis)).filter((x) => x != null);
-    const prognose = historienSoll(vorher);   // ce que la boucle pouvait annoncer au début du mois (null : moins de 4 semaines)
+    const prognose = historienSoll(vorher);   // ce que la boucle pouvait annoncer au début du mois (null : moins de 2 semaines)
     const ist = m.anteil;
     return { monat: m.monat, name: m.name, prognose, ist, abweichung_pkt: prognose == null ? null : R1(R1(ist * 100) - R1(prognose * 100)),   // l'écart des deux chiffres AFFICHÉS
       getroffen: prognose == null ? null : Math.abs(ist - prognose) <= 0.02 };
   });
-  const schwelle = historienSoll(wochen.map((w) => wochenAnteil(w, bis)).filter((x) => x != null));   // le seuil corrigé (atteignable)
+  const anteileBis = wochen.map((w) => wochenAnteil(w, bis)).filter((x) => x != null), schwelle = historienSoll(anteileBis);   // le seuil corrigé (atteignable)
   const letzter = tempo[tempo.length - 1];
   const verl = monatsVerluste(wochen.filter((w) => monatDerWoche(w.montag) === letzter.monat), bis);
   const engNr = Object.keys(verl).map(Number).sort((a, b) => verl[b] - verl[a] || a - b).find((nr) => verl[nr] > 0) || null;
@@ -184,5 +185,5 @@ export function monatsLernen(zeilen = [], { gesamt = null, heute = "" } = {}) {
     else if (zuletzt.length >= 2 && zuletzt.every((a) => a < s) && schwelle < s) vorschlag = { wert: schwelle, art: "zuruecknehmen",
       grund: `Zwei Monate nicht erreicht${engpass ? ` — am meisten verliert „${engpass.label}“ (${String(engpass.verlust_h).replace(".", ",")} Std.)` : ""}: auf das Erreichbare zurücknehmen oder die Ursache beheben.` };
   }
-  return { bis, bisLabel: gliedLabel(bis), monate, schwelle, vorschlag, engpass, soll: s };
+  return { bis, bisLabel: gliedLabel(bis), monate, schwelle, schwelleAus: historienWochen(anteileBis), vorschlag, engpass, soll: s };
 }

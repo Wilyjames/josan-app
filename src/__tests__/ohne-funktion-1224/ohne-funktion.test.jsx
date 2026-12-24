@@ -11,6 +11,11 @@ import { zuTunGruppieren } from "../../lib/planung/zuTunGruppen.js";
 import { ohneFunktionSicht } from "../../modules/einsatzsteuerung/besterPlan/sicht.js";
 import { BesterPlanZeile } from "../../modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { besterPlanAntwortAus } from "../../modules/einsatzsteuerung/besterPlan/josan.js";
+import { wochePruefen } from "../../modules/einsatzsteuerung/wochePruefen.js";
+import { WochePruefenErgebnis } from "../../modules/einsatzsteuerung/components/WochePruefen.jsx";
+import { machbarkeitJeKw } from "../../modules/zwillingRegler/q3/vorausO2.js";
+import { abdeckungsLage } from "../../modules/zwillingRegler/q3/abdeckung.js";
+import { engagementQuellen } from "../../modules/planspiel1215/host/engagement1221.js";
 
 const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const zelle = (funktion = "", name = "") => ({ funktion, gemeldet: name, abgerechnet: name });
@@ -45,7 +50,7 @@ describe("Schicht ohne Person und ohne Funktion · die Quelle", () => {
   });
 });
 
-describe("Schicht ohne Person und ohne Funktion · die Karte und Wily", () => {
+describe("Schicht ohne Person und ohne Funktion · die Karte und Josan", () => {
   const ohne = ohneFunktionSicht(schichtenOhneFunktion(week), { heute: "2026-12-24" });
   it("④ die Worte: ab heute, mit Tag, Uhrzeit und Ort; Vergangenes zählt nicht", () => {
     expect(ohne).toEqual({ zahl: 2, satz: "2 Schichten haben ab heute niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.", zeilen: ["Fr 25.12. · 14:00-22:30 · Ort Zwei", "Sa 26.12. · 20:00-06:00 · Ort Drei"] });
@@ -60,12 +65,37 @@ describe("Schicht ohne Person und ohne Funktion · die Karte und Wily", () => {
     const besser = renderToStaticMarkup(h(BesterPlanZeile, { sicht: { art: "besser", zahl: "+8 Std.", titel: "1 Person springt ein", zeilen: [], klaeren: [] }, ohne }));
     expect(besser).toContain("Nicht mitgerechnet: 2 Schichten ohne Person und ohne Funktion.");
   });
-  it("④ Wily: dieselben Worte, und der Weg zum Wochenplan", () => {
+  it("④ Josan: dieselben Worte, und der Weg zum Wochenplan", () => {
     const stand = { weeks: [week], sd: { mitarbeiter: [] }, fuhrpark: { fahrzeuge: [] } }, jetzt = Date.parse("2026-12-24T10:00:00Z");
     const f = besterPlanAntwortAus({ V: { gelesen: true, lage: { danach: { minutenOffen: 480 } }, optionen: [] }, stand }, { jetzt });
     expect(f.saetze[0].text).toBe("Funktion fehlt: 2 Schichten ohne Person und ohne Funktion.");
     expect(f.saetze.filter((x) => x.block === "bester_plan_funktion").map((x) => x.text)).toEqual([ohne.satz, ...ohne.zeilen]);
     expect(JSON.stringify(f.saetze)).not.toMatch(/schon der beste/);
     expect(f.gesten.map((g) => g.text)).toEqual(["Funktion im Wochenplan eintragen"]);
+  });
+});
+
+
+describe("Schicht ohne Person und ohne Funktion · die Motoren", () => {
+  const sd = { mitarbeiter: [] };
+  it("⑤ « Diese Woche prüfen »: die Schichten stehen neben dem Urteil, nie « kein Posten offen »", () => {
+    const r = wochePruefen({ week, weeks: [week], sd });
+    expect(r.gelesen).toBe(true);
+    expect(r.ohneFunktion).toEqual([{ block: 1, baustelle: "Ort Zwei", iso: "2026-12-25", tag: 4, uhrzeit: "14:00-22:30" }, { block: 2, baustelle: "Ort Drei", iso: "2026-12-26", tag: 5, uhrzeit: "20:00-06:00" }]);
+    const leer = renderToStaticMarkup(h(WochePruefenErgebnis, { ergebnis: { gelesen: true, zeilen: [], posten: 0, luecken: 0, ohneFunktion: r.ohneFunktion } }));
+    expect(leer).toContain("zwilling.woche.ohne-funktion"); expect(leer).toContain("Schichten ohne Person und ohne Funktion"); expect(leer).not.toContain("kein Posten offen");
+    expect(renderToStaticMarkup(h(WochePruefenErgebnis, { ergebnis: { gelesen: true, zeilen: [], posten: 0, luecken: 0, ohneFunktion: [] } }))).toContain("kein Posten offen");
+  });
+  it("⑥ die Vorschau je KW ist nicht grün, wenn solche Schichten da sind", () => {
+    const pruefen = () => ({ gelesen: true, posten: 0, luecken: 0, zeilen: [], ohneFunktion: [{}, {}] });
+    const m = machbarkeitJeKw({ wochen: [week], q: {}, pruefen });
+    expect(m.wochen[0].ton).toBe("warn"); expect(m.wochen[0].ohneFunktion).toBe(2);
+    expect(machbarkeitJeKw({ wochen: [week], q: {}, pruefen: () => ({ gelesen: true, posten: 0, luecken: 0, zeilen: [] }) }).wochen[0].ton).toBe("ok");
+  });
+  it("⑦ Abdeckung und Planspiel zählen sie als offene Posten", () => {
+    expect(abdeckungsLage(null, { week }).offen).toBe(3);
+    const q = engagementQuellen({ weeks: [week] }, "2026-12-24", { kette: () => ({ einsaetze: [], kette: null, kw: null, fenster: { montag: "2026-12-21", vorschau: true } }), einsaetze: () => [], echt: () => false });
+    const offen = q.schichten.filter((s) => !s.besetzt).map((s) => [s.baustelle, s.funktion, s.stunden]);
+    expect(offen).toContainEqual(["Ort Zwei", "", 8.5]); expect(offen).toContainEqual(["Ort Drei", "", 10]);
   });
 });

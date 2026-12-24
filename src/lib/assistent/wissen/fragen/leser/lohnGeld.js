@@ -164,6 +164,7 @@ export const LOHN_GELD = {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), Z = x.f.person ? zeileVon(x, jetzt) : jetzt.zeilen, offen = Z.filter((z) => !z.frei).map((z) => z.name).sort((a, b) => a.localeCompare(b));
       if (!Z.length) return satz(`${wort}: ${x.f.person || "Niemand"} hat ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
       if (x.f.person) return satz(`${wort}: Der Lohn von ${x.f.person} ist ${offen.length ? "noch nicht" : "schon"} freigegeben.`, [], { ziel: MONAT });
+      if (/^frei\b/.test(x.f.text)) { const frei = Z.filter((z) => z.frei).map((z) => z.name).sort((a, b) => a.localeCompare(b)); return satz(frei.length ? `${wort}: Bei ${frei.length} von ${zahlWort(Z.length, "Person", "Personen")} ist der Lohn freigegeben.` : `${wort}: Noch kein Lohn ist freigegeben.`, frei.map((n) => ({ text: n, ziel: MONAT })), { ziel: MONAT, max: 30, grenze: `Hat sich der Betrag nach der Freigabe geändert, zählt sie nicht mehr. ${BUERO}` }); }   // « Wer ist freigegeben? » : die Freigegebenen zuerst
       return satz(offen.length ? `${wort}: Bei ${offen.length} von ${zahlWort(Z.length, "Person", "Personen")} ist der Lohn noch nicht freigegeben.` : `${wort}: Der Lohn ist bei allen ${Z.length} Personen freigegeben.`, offen.map((n) => ({ text: n, ziel: MONAT })), { ziel: MONAT, grenze: `Hat sich der Betrag nach der Freigabe geändert, zählt sie nicht mehr. ${BUERO}` });
     },
   },

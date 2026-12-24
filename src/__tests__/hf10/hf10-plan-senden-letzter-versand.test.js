@@ -52,7 +52,7 @@ describe("HF10 · la ligne « Plan senden » dit quand le dernier envoi est part
     expect(KNOPF).toContain('{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}');
     expect(KNOPF).toMatch(/const letzter = letzterVersand\(week, waState\);/);
     expect(KNOPF).toMatch(/\{n > 0 && <button className="linkbtn"(?: \{\.\.\.\(sendenHinweisAn\(\) \? \{ title: tt\("[^"]*"\) \} : \{\}\)\})? onClick=\{\(\) => \{/);   // 20.11 · OUI M3 wl1a : seul l attribut title de P39 (908662f371, clé AUS) est admis
-    expect(KNOPF).toContain(': tt("Alle Eingeplanten haben den Plan erhalten")}</span>');
+    expect(KNOPF).toContain(': tt("An alle Eingeplanten gesendet")}</span>');
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

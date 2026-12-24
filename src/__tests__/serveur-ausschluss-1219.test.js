@@ -1,7 +1,7 @@
 // K-SERVEUR-BOUCHON (ordre n°52 de COORD2) — GARDE : la liste des bancs qui créent un serveur est RECALCULÉE à chaque passage
 // (scripts/serveur-ausschluss-1219.mjs, graphe d'imports + arêtes « processus »), jamais figée.
 //  ① pas de dérive : docs/c3/serveur-bouchon-1219-bancs.txt = classement recalculé ; scripts/serveur-ausschluss-1219.json = TOUS les
-//     bancs à serveur (A, B, C, D, N) moins les exceptions PROUVÉES (AUSNAHMEN : optimizeDeps coupé en littéral, mesuré par le banc) — COORD3 23:10Z.
+//     bancs à serveur (A, B, C, D, N) moins les exceptions PROUVÉES (AUSNAHMEN : optimizeDeps coupé en littéral, mesuré par le banc ; ou FALLE : garde-p015, seul un proxy-piège) — COORD3 23:10Z.
 //  ⑤ chaque nom de la section UNION de la liste du bus (copie docs/c3/BANCS-SERVEUR-VITE-1219.txt) présent dans l'arbre est dans le json
 //     ou une exception prouvée, sinon ROUGE avec le nom ; contre-épreuve : le json sans la classe A → ROUGE.
 //     Un banc-serveur NOUVEAU qui n'est pas (A) apparaît dans le recalcul sans être nommé → ROUGE (NON PROUVÉ, à nommer).
@@ -92,6 +92,27 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     expect(neu.C, "D1 : le banc oeil (execPath importé + emballage → oeil.mjs → vite preview)").toContain("src/__tests__/v10.oeil-sol-propre-port-libre.test.js");
     expect(neu.alle).not.toContain("src/__tests__/serveur-ausschluss-1219.test.js");
   }, 240000);
+
+  it("② bis garde-p015, exception FALLE : le lanceur ne démarre que le piège, le piège ne sert rien de l'app ; 5 mutants du banc → ROUGES", () => {
+    const lire = (f) => fs.readFileSync(path.join(WURZEL, f), "utf8");
+    const sh = lire("scripts/profils-1111/lanceur-sur.sh").split("\n").filter((l) => !/^\s*#/.test(l)).join("\n");
+    expect([...new Set(sh.match(/[\w-]+\.(?:m?js|cjs|sh)\b/g))]).toEqual(["proxy-piege.mjs"]);
+    expect(sh).not.toMatch(/\bvite\b/);
+    const piege = lire("scripts/profils-1111/proxy-piege.mjs");
+    expect([...piege.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["node:http", "node:fs"]);
+    expect(piege).not.toMatch(/readFile|createReadStream|sendFile/);
+    expect(lire("src/__tests__/parcours-015-1111/_garde-p015.mjs")).not.toMatch(/child_process|createServer|from ["']vite["']/);
+    const banc = lire(AUSNAHMEN.find((f) => f.includes("garde-p015")));   // nom lu dans la liste : écrit ici en clair, il serait pris pour un fils de ce banc
+    expect(ausnahmeBeweis(banc)).toBe(true);   // témoin
+    const imp = 'import os from "node:os";';
+    for (const mutant of [
+      banc.replace(imp, `${imp}\nimport { build } from "vite";`),
+      banc.replace("lanceur-sur.sh\"), ...kind]", "autre.sh\"), ...kind]"),
+      `${banc}\nexecFileSync("bash", ["x.sh"]);\n`,
+      `${banc}\nlauf("npm", ["run", "dev"]);\n`,
+      banc.replace('  it("LE CAS RÉEL', '  it.skip("LE CAS RÉEL'),
+    ]) { expect(mutant).not.toBe(banc); expect(ausnahmeBeweis(mutant)).toBe(false); }
+  });
 
   it("⑤ liste du bus (UNION, COORD3 23:10Z) : chaque nom présent dans l'arbre est exclu ou exception prouvée ; les 3 (A) que l'outil natif ne voit pas sont exclus ; contre-épreuve : sans la classe A → ROUGE", () => {
     const bus = fs.readFileSync(path.join(WURZEL, "docs/c3/BANCS-SERVEUR-VITE-1219.txt"), "utf8").split("\n");

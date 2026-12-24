@@ -69,7 +69,7 @@ describe("① Dokumentation : la pièce archivée à son objet", () => {
     expect(b.zeilen[0].ton).toBe("orange"); expect(b.zeilen[0].was).toMatch(/Baustelle West/);
     expect(b.zeilen.find((z) => z.wer === "B-JS 101").klein).toBe("2 Stücke");
     expect(b.zahlen.map((z) => z.n)).toEqual([3, 1, 2]);
-    expect(b.sub).toMatch(/Leitfäden: nicht gemessen/);
+    expect(b.sub).toMatch(/Leitfäden gehören in der App zu keinem Objekt/);
     expect(b.aktion.text).toMatch(/DOK-2026-FP-0009 öffnen/);
     expect(dokumentationBefund({ archiv: [] }).ruhig).toBe(true);
     expect(dokumentationBefund({ archiv: ALARM_ARCHIV, mitarbeiter: MA, fahrzeuge: null }).zeilen.filter((z) => z.ton === "orange").length).toBe(3);

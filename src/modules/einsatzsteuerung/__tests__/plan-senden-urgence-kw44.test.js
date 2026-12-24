@@ -152,13 +152,13 @@ describe("② la ligne dit les eingeplante SANS fiche — et ne promet « alle �
   });
   it("tous les hommes À FICHE ont reçu, mais il reste un sans-fiche : la phrase absolue ne se dit PAS", () => {
     const html = zeile(AVEC_FICHE, { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" });
-    expect(html).not.toMatch(/Alle Eingeplanten haben den Plan erhalten/);
+    expect(html).not.toMatch(/An alle Eingeplanten gesendet/);
     expect(html).toMatch(/eingeplant ohne Mitarbeiter-Akte/);
   });
   it("personne sans fiche et tout le monde a reçu : alors seulement « Alle Eingeplanten … »", () => {
     const html = zeile(TOUS, { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z",
       [wKey(KW44.tag, "Kein Bestellung")]: "2026-10-24T10:41:00.000Z" });
-    expect(html).toMatch(/Alle Eingeplanten haben den Plan erhalten/);
+    expect(html).toMatch(/An alle Eingeplanten gesendet/);
     expect(html).not.toMatch(/eingeplant ohne Mitarbeiter-Akte/);
   });
   it("AUCUN eingeplanter n'a de fiche : la ligne ne disparaît plus, elle le DIT (et n'envoie rien)", () => {

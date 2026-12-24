@@ -23,7 +23,7 @@ const S = (stufen, baustelle = "A", iso = "2026-12-14") => ({ sid: "s", iso, stu
 
 describe("sous-lot 1 · classement prêt / fragile / bloqué, raison en clair", () => {
   it("blockiert : la Funktion qui manque", () => {
-    expect(klasse(V({ zustand: "nicht_moeglich", fehlend: ["1 × SA"] }))).toEqual({ key: "blockiert", text: "blockiert", grund: "Team nicht vollständig: 1 × SA fehlt" });
+    expect(klasse(V({ zustand: "nicht_moeglich", fehlend: ["1 × SA"] }))).toEqual({ key: "blockiert", text: "nicht möglich", grund: "Team nicht vollständig: 1 × SA fehlt" });
     expect(klasse(V({ zustand: "nicht_moeglich", gruende: ["Nur Personal geprüft: x", "Kein Fahrzeug frei"] })).grund).toBe("Kein Fahrzeug frei");
     expect(klasse(V({ zustand: "nicht_moeglich" })).grund).toBe("Nicht möglich · Grund nicht gelesen");
   });
