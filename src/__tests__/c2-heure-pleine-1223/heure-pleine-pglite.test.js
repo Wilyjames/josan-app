@@ -46,7 +46,7 @@ describe('20261223653000 : je Person gemerkt', () => {
   it('die Migration sitzt, ist wiederholbar ; die Inverse gibt die Körper zurück ; von aussen zu', async () => {
     const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await q('select public.dokumente_ablauf_pruefen()'); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regprocedure('public.waechter_ablauf_stand_je_ma_1223()') f, (select count(*)::int from public.waechter_gemerkt_1223 where aufgabe = 'ablauf-je-person') n"))[0]).toEqual({ f: null, n: 0 })
     await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); await W.exec(Z1); expect(await md()).toBe(neu); expect(await q("select has_function_privilege(r, 'public.waechter_ablauf_stand_je_ma_1223()', 'execute') f from unnest(array['anon', 'authenticated']) r")).toEqual([{ f: false }, { f: false }])
-    await W.exec(M)   // la suite compare 20261223653000 à son inverse, sans les fragments venus après
+    await W.exec(I); await W.exec(M)   // la suite compare 20261223653000 à son inverse, sans les fragments venus après
   })
   it('dieselbe Folge : derselbe Zustand nach jedem Durchgang ; eine Änderung an einer Person beurteilt nur diese', async () => {
     let gesperrt = 0; const arten = new Set()
