@@ -50,7 +50,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
-import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT, ablehnenSperrText } from "./geldSperren1224.js"; import { lohnzeileZurueckSperre, lohnzeileNeuSperre } from "./lohnFreigabeStand1224.js"; import { zuVielGlocke } from "./abzugZuViel1224.js"; import { teilAn, teilAnfordern, teilFelder, teilForderung, teilOffenerBetrag } from "./teilRueckforderung1224.js";
+import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT, ablehnenSperrText } from "./geldSperren1224.js"; import { lohnzeileZurueckSperre, lohnzeileNeuSperre } from "./lohnFreigabeStand1224.js"; import { zuVielGlocke, zuVielListe, abzugErstattenRoh } from "./abzugZuViel1224.js"; import { erstattetSumme, erstattungenIm } from "./erstattung1224.js"; import { teilAn, teilAnfordern, teilFelder, teilForderung, teilOffenerBetrag } from "./teilRueckforderung1224.js";
 import { verbuchtVon, belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -2160,7 +2160,7 @@ const kv = {
     if (!alt) throw new Error("Lohnabzug nicht gefunden"); if (alt.rueckzahlungId) throw new Error("Dieser Lohnabzug ist eine mit dem Lohn aufgerechnete Rückzahlung — er wird über die Rückzahlung wieder geöffnet (Kraftstoff › Rückzahlungen)");   // 27.10.2026 (Inhaber 1) : un seul chemin de retour
     if (alt.status !== "bestaetigt")
       throw new Error("Nur ein bestätigter Lohnabzug wird storniert (Status " + alt.status + ")");
-    await monatsTor(String(alt.monat || "").slice(0, 7)); const zuLs = await lohnzeileZurueckSperre(alt.monat, alt.maId); if (zuLs) throw new Error(zuLs);   // 24.12.2026 : ein freigegebener Lohn ändert sich nie
+    await monatsTor(String(alt.monat || "").slice(0, 7)); if (erstattetSumme(alt) > 0) throw new Error("Zu diesem Abzug ist schon Geld zurückgegeben. Er bleibt so. Eine neue Differenz läuft wieder über das Kraftstoff-Konto."); const zuLs = await lohnzeileZurueckSperre(alt.monat, alt.maId); if (zuLs) throw new Error(zuLs);   // 24.12.2026 : ein freigegebener Lohn ändert sich nie
     const jetzt = new Date().toISOString();
     const betrag = rund2(alt.betrag);
     const gegen = { id: uid(), maId: alt.maId, betrag: -betrag, grund: "lohnabzug_storno",
@@ -2495,7 +2495,7 @@ const kv = {
   async lohnabzuege(monat = null) {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     return (S.lohnabzuege || [])
-      .filter((l) => !monat || l.monat === monat)
+      .filter((l) => !monat || l.monat === monat || erstattungenIm(l, monat).length > 0)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   },
 
@@ -3976,7 +3976,7 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
     grund: neu.ausnahmeGrund, details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag), anfrage: neu.anfrageId || null, forderung: neu.grund, wer: neu.ausnahmeWer } });
   return neu;
 }
-export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh, rueckzahlungAusnahmeZuruecknehmen: (args) => ausnahmeZuruecknehmenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, monatsTor, monatDerAnfrage, entscheidungsRechtFehler, melde, logEreignis }) }, { versuche: 2, wache: torWache("kraftstoff") });   // M9 02.12 : le retour de l'exception (ausnahmeZuruecknehmen.js)
+export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh, rueckzahlungAusnahmeZuruecknehmen: (args) => ausnahmeZuruecknehmenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, monatsTor, monatDerAnfrage, entscheidungsRechtFehler, melde, logEreignis }) }, { versuche: 2, wache: torWache("kraftstoff") }); /** 24.12.2026 : « Zu viel abgezogen: zurückzahlen » (abzugZuViel1224.js, lohn:abzug_erstattung_1224, AUS) */ export const kraftstoffErstattung = seriellesRepository(FUELREQ_KEY, { async zuViel() { return zuVielListe(await fuelreqSicht()); }, abzugErstatten: (args) => abzugErstattenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, uid, monatsTor, melde, logEreignis, rechtFehler: lohnRevisionRechtFehler, freigabeSperre: lohnzeileNeuSperre, ersterOffenerMonat: ersterOffenerLohnMonat, glockeWeg: glockeZurueckziehen, monatHeute: () => String(berlinTag(new Date().toISOString())).slice(0, 7) }) }, { versuche: 2, nurLesen: ["zuViel"], wache: torWache("lohn_abzuege", { ohneWache: ["zuViel"] }) });   // M9 02.12 : le retour de l'exception (ausnahmeZuruecknehmen.js)
 // ============================================================
 //  M9 (01.12.2026) — HOTFIX « kraftstoff-mehrere-belege » : LES TEILBELEGE (clé read_from["kraftstoff:mehrere_belege_1201"],
 //  AUS = aucun Teil NEUF ; le serveur refuse aussi, migrations 20261201005000 / 005010). En fin de fichier (avant la porte

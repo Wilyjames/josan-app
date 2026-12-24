@@ -64,6 +64,7 @@ export const ECHTZEIT_KARTE = {
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"],["team-gruppen-meine"]],
   "lohn:abrechnung_fenster_nur_ok_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["team-gruppen-meine"],["unterkunft"],["verwaltung"]],
   "lohn:abrechnung_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
+  "lohn:abzug_erstattung_1224": [["kraftstoff"]],
   "lohn:abzug_verfuegbar_alles_1117": [["lohn"]],
   "lohn:abzug_verfuegbar_altformat": [["lohn"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
