@@ -37,6 +37,11 @@ const VORLAGEN = {
   "mx-sheet, Knopf am Ende": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
     <div class="mx-sh-h"><span><b>Tag nachmelden</b></span></div>
     <div class="mx-sh-b">${FELDER}<button type="button" class="mx-btn pri full" data-senden>Zur Prüfung senden</button></div></div></div>`,
+  // « Neue Anfrage » (Tank) : « Weiter » est à la fin du corps, le pied ne porte que « Abbrechen »
+  "mx-sheet, Knopf im Tank": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
+    <div class="mx-sh-h"><span><b>Neue Kraftstoff-Anfrage</b></span></div>
+    <div class="mx-sh-b mxb3-nk"><div class="kfs"><div class="kfs-body">${FELDER}</div><div class="kfs-nav" style="display:flex;min-height:46px"><button type="button" class="btn-prim kfs-weiter" data-senden>Weiter</button></div></div></div>
+    <div class="mx-sh-f"><button type="button" class="mx-btn line">Abbrechen</button></div></div></div>`,
   // « Verlust melden » : le bouton colle déjà, le champ touché ne reste pas dessous
   "modal, klebender Knopf": `<div class="modal-bg" role="dialog"><div class="modal" data-blatt><div class="modal-h"><b>Verlust melden</b></div>
     <div class="modal-b">${FELDER}<button type="button" class="btn" style="position:sticky;bottom:0;z-index:2;width:100%;min-height:48px" data-senden>Verlust melden</button></div></div></div>`,
