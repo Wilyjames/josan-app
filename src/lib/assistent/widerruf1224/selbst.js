@@ -2,5 +2,6 @@
 export const SELBST_WIDERRUF = Object.freeze({
   selbstFrageMerken: { porte: "selbstFrageVergessen", text: "Die Frage wieder aus den Favoriten nehmen" },
   selbstDauerBeenden: { porte: "selbstDauerWieder", text: "Den Dauerauftrag wieder laufen lassen" },
+  lageSpaeter: { porte: "lageSpaeterZurueck", text: "Die Sache wieder in die Lage holen" },
   selbstKiSchalten: { porte: "selbstKiZurueck", text: "Die KI wieder so schalten wie vorher" },
 });
