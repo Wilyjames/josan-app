@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 47 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 48 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["bueroBefehl, bueroLesen, mitBueroTueren } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -10,6 +10,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze([", gefallenerSchritt, laufOffen } from \"../../../lib/assistent/auftragLauf.js\"; import { vorJaNeuLesen } from \"../handelnFrisch.js\"; import { pannenUrteil } from \"../../../lib/assistent/antwortFehlt.js\"; import { ausstehendeSchreibungen } from \"../../../lib/storage",
     " } from \"../../../lib/assistent/auftragLauf"]),
   Object.freeze([" import { namenDavor } from \"../namenDavor.js\";",
+    ""]),
+  Object.freeze([" import JosanHoert from \"./JosanHoert.jsx\";",
     ""]),
   Object.freeze(["fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\"; import { mitwachsen, unterwegs, kurzGesagt, ergebnisGesagt, fertigGelesen } from \"../unterwegs.js\"; import { weltMitPlan, zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from \"../../planspielFassung/josan/kopf.js\"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */",
     "gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\";"]),
@@ -93,6 +95,6 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "FRAGEN[id].beispiel))}>\n                {tt(FRAGEN[id].beispiel"]),
   Object.freeze(["beispielSatz(id, weltBasis)",
     "FRAGEN[id].beispiel"]),
-  Object.freeze([" onFocus={() => zwillingWaermen(kontext)}",
-    ""]),
+  Object.freeze(["<JosanHoert an={hoert} text={text} frage={gross || !letzte ? null : letzte.id} />\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\" onFocus={() => zwillingWaermen(kontext)}",
+    "\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\""]),
 ]);
