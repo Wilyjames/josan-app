@@ -2,12 +2,8 @@
 drop trigger if exists fehlalarm_kette_woche_1224 on public.zwilling_kette_woche;
 drop trigger if exists fehlalarm_sicherheit_1224 on public.zwilling_fakten;
 drop function if exists public.fehlalarm_glocke_weg_1224();
-CREATE OR REPLACE FUNCTION public.v2_befund_l2_ticken(p_jetzt timestamp with time zone DEFAULT now())
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.v2_befund_l2_ticken(p_jetzt timestamptz default now())
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   r record;
   v_heute date;
@@ -29,15 +25,17 @@ begin
            'Fahrer fällt aus — Mitfahrer und Rückfahrt prüfen' titel, array['fahrgemeinschaft', 'fuhrpark', 'einsatzleiter'] inhaber
       from public.notifications n
      where n.typ = 'fahrgemeinschaft_fahrer_fehlt' and n.zurueckgezogen_am is null and n.quelle_id like 'fahrt-fahrer-fehlt:%'
+       and coalesce(case when split_part(n.quelle_id, ':', 3) ~ '^\d{4}-\d{2}-\d{2}$' then public.v2_datum_oder_null(split_part(n.quelle_id, ':', 3)) end, v_heute) >= v_heute   -- 24.12.2026 : la Fahrt d'hier est passée
      group by n.quelle_id
     union all
     -- ② Unterkunft fehlt : la DERNIÈRE version de la cloche du séjour dit « Aufenthalt entfernt », non retirée
     select 'unterkunft_weg', 'unterkunft', x.aid, null::date, 'Unterkunft fehlt — Nächte und Ersatz prüfen', array['unterkunft', 'einsatzleiter', 'fahrgemeinschaft']
-      from (select distinct on (n.quelle_id) n.quelle_id, split_part(n.quelle_id, ':', 3) aid, n.titel, n.zurueckgezogen_am
+      from (select distinct on (n.quelle_id) n.quelle_id, split_part(n.quelle_id, ':', 3) aid, n.titel, n.text, n.zurueckgezogen_am
               from public.notifications n
              where n.quelle_id like 'uk-belegt:%'
              order by n.quelle_id, n.created_at desc) x
      where x.titel = 'Aufenthalt entfernt' and x.zurueckgezogen_am is null and x.aid ~ '^[A-Za-z0-9_.-]{1,80}$'
+       and coalesce(to_char(v_heute, 'YYYY-MM-DD') <= regexp_replace(substring(x.text from '→ (\d{2}\.\d{2}\.\d{4}) entfällt'), '^(..)\.(..)\.(....)$', '\3-\2-\1'), true)   -- 24.12.2026 : le séjour retiré serait déjà fini
     union all
     -- ③ LV-Menge knapp : une cloche serveur ouverte par position (projet + Los)
     select 'lv_knapp', 'lv_position', split_part(n.quelle_id, ':', 2) || ':' || split_part(n.quelle_id, ':', 3), null::date,
@@ -77,7 +75,7 @@ begin
 
   return jsonb_build_object('aus', false, 'gemeldet', v_auf, 'geschlossen', v_zu);
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.zwilling_vorwarnung_melden()
  RETURNS jsonb
@@ -125,12 +123,8 @@ begin
 end;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_tag_vorbei_schliessen(p_jetzt timestamp with time zone DEFAULT now())
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_tag_vorbei_schliessen(p_jetzt timestamptz default now())
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_heute text := to_char(p_jetzt at time zone 'Europe/Berlin', 'YYYY-MM-DD');
   v_je jsonb;
@@ -141,14 +135,14 @@ begin
        set offen = false, geschlossen_am = p_jetzt, ende = 'nicht_mehr_gemeldet',
            daten = coalesce(z.daten, '{}'::jsonb) || jsonb_build_object('abschluss', 'Der Tag ist vorbei')
      where z.offen and not z.geschuetzt and z.quelle in ('kompass', 'ereignis')
-       and z.regel in ('pflicht_vor_einsatz', 'material_nicht_bereit', 'fahrzeug_bedarf', 'planaenderung')
+       and z.regel in ('pflicht_vor_einsatz', 'material_nicht_bereit', 'fahrzeug_bedarf', 'planaenderung', 'unterkunft_fehlt', 'fahrt_nach_planaenderung')
        and public.zwilling_fakt_letzter_tag(z.regel, z.id, z.daten, z.frist) < v_heute
        and not (z.regel = 'pflicht_vor_einsatz' and public.zwilling_pflicht_noch_im_plan(z.id, (p_jetzt at time zone 'Europe/Berlin')::date))
     returning z.regel)
   select coalesce(jsonb_object_agg(x.regel, x.n), '{}'::jsonb) into v_je from (select zu.regel, count(*)::int n from zu group by zu.regel) x;
   return jsonb_build_object('geschlossen', v_je, 'heute', v_heute);
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.zwilling_mz_auftraege_spiegeln()
  RETURNS integer

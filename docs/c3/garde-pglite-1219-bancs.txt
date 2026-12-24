@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 580, via une aide : 1253, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 580, via une aide : 1255, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -661,6 +661,7 @@ src/__tests__/audit-selbst-1219/selbst-eigene-d4-pglite.test.js
 src/__tests__/audit-selbst-1219/selbst-recht-d1-pglite.test.js
 src/__tests__/audit-selbst-1219/selbst-stopp-deckel-d2-pglite.test.js
 src/__tests__/audit-serveur-0911/glocke-meldungen-index-pglite.test.js
+src/__tests__/audit-serveur-1224/msgs-schnell-pglite.test.js
 src/__tests__/audit2-serveur/edge2-notify-teilnehmer-pglite.test.js
 src/__tests__/audit2-serveur/sql1-g9-fait-nouveau-sonne-pglite.test.js
 src/__tests__/audit2-serveur/sql2-nachricht-info-ohne-ausgetretene-pglite.test.js
@@ -818,6 +819,7 @@ src/__tests__/ext32/eventlog-stand-pglite.test.js
 src/__tests__/ext33-messung-nur-lesend.test.js
 src/__tests__/ext33/d01-fk-index-pglite.test.js
 src/__tests__/ext38/chat-ungelesen-tabellen-pglite.test.js
+src/__tests__/fehlalarme-1224/fehlalarme-ablaeufe-pglite.test.js
 src/__tests__/fehler-zaehler-1130/fehler-zaehler-pglite.test.js
 src/__tests__/fix-chiffres-1216/automatik-alle-1216-pglite.test.js
 src/__tests__/fix-chiffres-1216/frist-eine-1216-pglite.test.js

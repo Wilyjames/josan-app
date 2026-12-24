@@ -1,9 +1,9 @@
 -- =============================================================================
 -- 20261224005800_fehlalarme_ablaeufe_1224 · Z2 (24.12.2026, ordre du Chef de 14:43 : « Corrige toutes les erreurs. »). Les fausses alertes des Abläufe, des Aufgaben et du Zwilling.
--- Chaque fonction est le corps vivant, avec une seule phrase de plus :
+-- Se pose APRÈS 20261224005500 (P1) : v2_befund_l2_ticken et zwilling_tag_vorbei_schliessen partent de ses corps. Chaque fonction est le corps vivant, avec une seule phrase de plus :
 --  ① Funktion ungedeckt : demandait un titulaire inscrit ; le moteur, lui, prend la personne du profil. Elle sonnait pour une fonction portée.
 --     Elle sonnait aussi pour une fonction que rien n'emploie. Son nom est maintenant dans la phrase.
---  ② Fahrer fällt aus : restait ouvert après le jour de la course. Unterkunft fehlt : restait ouvert quand le séjour était fini ou remplacé.
+--  ② Unterkunft fehlt : restait ouvert quand la personne avait déjà un autre séjour dans la même période.
 --  ③ Frist heute / Frist morgen : restait quand la Frist avait bougé ; disait « morgen » le jour même ; annonçait des faits déjà arrivés.
 --  ④ Auftrag : restait « offen » quand l'Aufgabe était prise, finie ou storniert depuis la liste des Aufgaben.
 --  ⑤ Warum geht es nicht weiter : le même fait comptait deux fois.
@@ -11,12 +11,24 @@
 -- Aucun droit, aucune table, aucun effacement. INVERSE : supabase/rollback/20261224005800_fehlalarme_ablaeufe_1224_inverse.sql
 -- BANC : src/__tests__/fehlalarme-1224/fehlalarme-ablaeufe-pglite.test.js
 -- =============================================================================
-CREATE OR REPLACE FUNCTION public.v2_befund_l2_ticken(p_jetzt timestamp with time zone DEFAULT now())
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+-- Ein anderer Körper als erwartet : nichts wird geändert. Schon gestellt : noch einmal ist erlaubt.
+do $schutz$
+declare r record; v text;
+begin
+  for r in select * from (values ('v2_befund_l2_ticken', '03405d9b76d4103273cf904279febbeb', 'badc931082707baf2ea3238d2a4b05f8'),
+    ('zwilling_vorwarnung_melden', '9eaa62d69b0fcf35ff77ba1c3c7bfd25', 'f5aaf31623eacb796b1984ba4253bf0d'),
+    ('zwilling_tag_vorbei_schliessen', '8f02234be2834bc01d14a1eaa0e460bf', '50420241ee6e21def33bed2547eb9fea'),
+    ('zwilling_mz_auftraege_spiegeln', '2ff667dfcae4b152b30e7e481f35ce10', 'da927fa767b8e3e863ce000a5bbd3c17'),
+    ('zwilling_stau_rechnen', '34299b6dd879a8bff57dec47b3544c4c', '0d66f2cb340dd65d9bc9c8ae4a3b7c35'),
+    ('verw_sicherheitsrisiko_melden', 'd53c2b072d7bc46633b8bbe62ecb55dd', 'f2850be157adf9034a17f0488fb9b4f7')) x(name, alt, neu) loop
+    select md5(replace(p.prosrc, E'\r', '')) into v from pg_catalog.pg_proc p where p.proname = r.name and p.pronamespace = 'public'::regnamespace;
+    if v is null or v not in (r.alt, r.neu) then raise exception '% : anderer Körper als erwartet (%), nichts geändert', r.name, coalesce(v, 'fehlt'); end if;
+  end loop;
+end
+$schutz$;
+
+create or replace function public.v2_befund_l2_ticken(p_jetzt timestamptz default now())
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   r record;
   v_heute date;
@@ -40,24 +52,24 @@ begin
            'Fahrer fällt aus — Mitfahrer und Rückfahrt prüfen' titel, array['fahrgemeinschaft', 'fuhrpark', 'einsatzleiter'] inhaber
       from public.notifications n
      where n.typ = 'fahrgemeinschaft_fahrer_fehlt' and n.zurueckgezogen_am is null and n.quelle_id like 'fahrt-fahrer-fehlt:%'
-       and coalesce(case when split_part(n.quelle_id, ':', 3) ~ '^\d{4}-\d{2}-\d{2}$' then public.v2_datum_oder_null(split_part(n.quelle_id, ':', 3)) end, v_heute) >= v_heute   -- 24.12. : une course passée n'est plus à couvrir
+       and coalesce(case when split_part(n.quelle_id, ':', 3) ~ '^\d{4}-\d{2}-\d{2}$' then public.v2_datum_oder_null(split_part(n.quelle_id, ':', 3)) end, v_heute) >= v_heute   -- 24.12.2026 : la Fahrt d'hier est passée
      group by n.quelle_id
     union all
     -- ② Unterkunft fehlt : la DERNIÈRE version de la cloche du séjour dit « Aufenthalt entfernt », non retirée
     select 'unterkunft_weg', 'unterkunft', x.aid, null::date, 'Unterkunft fehlt — Nächte und Ersatz prüfen', array['unterkunft', 'einsatzleiter', 'fahrgemeinschaft']
-      from (select distinct on (n.quelle_id) n.quelle_id, split_part(n.quelle_id, ':', 3) aid, split_part(n.quelle_id, ':', 2) ma, n.titel, n.zurueckgezogen_am,
+      from (select distinct on (n.quelle_id) n.quelle_id, split_part(n.quelle_id, ':', 3) aid, split_part(n.quelle_id, ':', 2) ma, n.titel, n.text, n.zurueckgezogen_am,
                      regexp_match(n.text, '(\d{2})\.(\d{2})\.(\d{4}) → (?:(\d{2})\.(\d{2})\.(\d{4})|offen) entfällt') z
               from public.notifications n
              where n.quelle_id like 'uk-belegt:%'
              order by n.quelle_id, n.created_at desc) x
      where x.titel = 'Aufenthalt entfernt' and x.zurueckgezogen_am is null and x.aid ~ '^[A-Za-z0-9_.-]{1,80}$'
-       -- 24.12. : le séjour retiré est fini, ou la personne a un autre séjour dans la même période : rien ne manque
-       and not (x.z is not null and x.z[4] is not null and coalesce(public.v2_datum_oder_null(x.z[6] || '-' || x.z[5] || '-' || x.z[4]) < v_heute, false))
+       -- 24.12. : la personne a un autre séjour dans la même période : rien ne manque
        and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(v_uk -> 'unterkuenfte') = 'array' then v_uk -> 'unterkuenfte' else '[]'::jsonb end) u(h),
                               jsonb_array_elements(case when jsonb_typeof(u.h -> 'belegungen') = 'array' then u.h -> 'belegungen' else '[]'::jsonb end) b(e)
                         where x.ma <> '' and b.e ->> 'maId' = x.ma and coalesce(b.e ->> 'id', '') <> x.aid and coalesce(b.e ->> 'von', '') <> ''
                           and (coalesce(b.e ->> 'bis', '') = '' or b.e ->> 'bis' >= greatest(to_char(v_heute, 'YYYY-MM-DD'), coalesce(x.z[3] || '-' || x.z[2] || '-' || x.z[1], '')))
                           and (x.z is null or x.z[4] is null or b.e ->> 'von' <= x.z[6] || '-' || x.z[5] || '-' || x.z[4]))
+       and coalesce(to_char(v_heute, 'YYYY-MM-DD') <= regexp_replace(substring(x.text from '→ (\d{2}\.\d{2}\.\d{4}) entfällt'), '^(..)\.(..)\.(....)$', '\3-\2-\1'), true)   -- 24.12.2026 : le séjour retiré serait déjà fini
     union all
     -- ③ LV-Menge knapp : une cloche serveur ouverte par position (projet + Los)
     select 'lv_knapp', 'lv_position', split_part(n.quelle_id, ':', 2) || ':' || split_part(n.quelle_id, ':', 3), null::date,
@@ -101,7 +113,7 @@ begin
 
   return jsonb_build_object('aus', false, 'gemeldet', v_auf, 'geschlossen', v_zu);
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.zwilling_vorwarnung_melden()
  RETURNS jsonb
@@ -152,12 +164,8 @@ begin
 end;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_tag_vorbei_schliessen(p_jetzt timestamp with time zone DEFAULT now())
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_tag_vorbei_schliessen(p_jetzt timestamptz default now())
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_heute text := to_char(p_jetzt at time zone 'Europe/Berlin', 'YYYY-MM-DD');
   v_je jsonb;
@@ -174,14 +182,14 @@ begin
        set offen = false, geschlossen_am = p_jetzt, ende = 'nicht_mehr_gemeldet',
            daten = coalesce(z.daten, '{}'::jsonb) || jsonb_build_object('abschluss', 'Der Tag ist vorbei')
      where z.offen and not z.geschuetzt and z.quelle in ('kompass', 'ereignis')
-       and z.regel in ('pflicht_vor_einsatz', 'material_nicht_bereit', 'fahrzeug_bedarf', 'planaenderung')
+       and z.regel in ('pflicht_vor_einsatz', 'material_nicht_bereit', 'fahrzeug_bedarf', 'planaenderung', 'unterkunft_fehlt', 'fahrt_nach_planaenderung')
        and public.zwilling_fakt_letzter_tag(z.regel, z.id, z.daten, z.frist) < v_heute
        and not (z.regel = 'pflicht_vor_einsatz' and public.zwilling_pflicht_noch_im_plan(z.id, (p_jetzt at time zone 'Europe/Berlin')::date))
     returning z.regel)
   select coalesce(jsonb_object_agg(x.regel, x.n), '{}'::jsonb) into v_je from (select zu.regel, count(*)::int n from zu group by zu.regel) x;
   return jsonb_build_object('geschlossen', v_je, 'heute', v_heute);
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.zwilling_mz_auftraege_spiegeln()
  RETURNS integer
