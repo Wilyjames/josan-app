@@ -45,6 +45,25 @@ export async function probeHolen({ jetzt = Date.now(), tag = null } = {}) {
   for (;;) { const s = lauf.next(); if (s.done) return { probe: s.value, stand: e.stand, ms: Date.now() - t0, wo: "seite" }; await new Promise((ok) => setTimeout(ok, 0)); }
 }
 
+/** Le plan pour `plan` (une panne), joué sur une entrée DÉJÀ lue (`e` de eingangHolen) : pour ce qui doit être calculé sur l'état d'avant une écriture. */
+export async function planPruefenIn(e, plan) {
+  if (!e || !plan) return null;
+  const h = await imHintergrund({ EIN: e.EIN, plan });
+  if (h) return { ...h.wert, stand: e.stand };
+  await new Promise((ok) => setTimeout(ok, 0));
+  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan), stand: e.stand };
+}
+
+/** Lot 3 · les six jours après demain, en UN passage → { woche, stand, ms, wo } | null. */
+export async function wocheHolen({ jetzt = Date.now() } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const h = await imHintergrund({ EIN: e.EIN, woche: true });
+  if (h) return { woche: h.wert, stand: e.stand, ms: h.ms, wo: "worker" };
+  const W = await import("./woche.js"), t0 = Date.now(), lauf = W.wocheLauf(e.EIN);
+  for (;;) { const s = lauf.next(); if (s.done) return { woche: s.value, stand: e.stand, ms: Date.now() - t0, wo: "seite" }; await new Promise((ok) => setTimeout(ok, 0)); }
+}
+
 /** AU MOMENT de la panne : le plan gardé, rejoué avec l'état de cette minute → { gelesen, plan, gleich, satz, ergebnis, stand } | null. */
 export async function planNeuPruefen(plan, { jetzt = Date.now() } = {}) {
   const e = await eingangHolen({ jetzt });
