@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
-import { berlinDatum } from "../../../lib/dates.js"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
+import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
 import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
@@ -50,7 +50,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
-  const [tab, setTab] = useState("bedarf");
+  const [tab, setTab] = useState("bedarf"); const kann = useUrteilMoeglich(data && data.weeks, mitarbeiter);
   const [aufgeloest, setAufgeloest] = useState(() => orteVorab || {});
   const orte = useMemo(() => [...new Map(bedarf.flatMap((b) => b.orte || []).map((o) => [ortSchluessel(o), o])).entries()], [bedarf]);
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err");
     } finally { setBusy(""); }
-  };
+  }; if (!kann.plan || !kann.stamm) return <div className="kf-lt rf-fuhrpark rf-fuhrpark-bedarf" data-anker="fzbedarf"><section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span><span className="sec-t">{tt("Fahrzeugbedarf aus dem Wochenplan")}</span></div><div className="sec-b">{kann.plan ? <LeseFehlerHinweis quelle="app:stammdaten" className="hint" /> : <PlanNichtGelesen weeks={(data && data.weeks) || []} className="hint" />}</div></section></div>;   // A4 23.12 : non lu ≠ « 0/0 gedeckt »
 
   return (
     <div className="kf-lt rf-fuhrpark rf-fuhrpark-bedarf" data-anker="fzbedarf">
