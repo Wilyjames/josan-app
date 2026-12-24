@@ -19,7 +19,7 @@ const INAPP = (() => {
     const WER = { Unterkunft: 'unterkunft', Weg: 'fahrgemeinschaft', Qualifikation: 'verwaltung', Material: 'material' }, ZT = { w: 'noch zu bestätigen', f: 'fehlt', x: 'geht so nicht' };
     const titelVon = (c, z) => { const wer = c.wer ? ' (' + c.wer + ')' : '';
       if (c.name === 'Unterkunft') return (z === 'f' ? 'Bett fehlt: ' + (c.kurz || zahl(c.naechte || 0, 'Nacht', 'Nächte')) : c.naechte ? 'Bett noch zu vergeben: ' + zahl(c.naechte, 'Nacht', 'Nächte') : 'Bett: Bedarf nicht geprüft') + wer;
-      if (c.name === 'Weg') return (z === 'x' ? 'Schicht nicht zu erreichen' : c.sig === 'fehlt' ? 'Fahrzeit nicht gelesen' : 'Fahrzeit nur geschätzt') + wer;
+      if (c.name === 'Weg') return (z === 'x' ? 'Schicht nicht zu erreichen' : c.sig === 'fehlt' ? KOSTEN.fzWort() : 'Fahrzeit nur geschätzt') + wer;
       return c.name + ' ' + ZT[z] + (c.kurz ? ': ' + c.kurz : '') + wer; };
     const offen = B.map(c => { const z = c.probe ? c.roh : c.z; return { profil: c.name === 'Fahrzeug und Plätze' ? (String(c.key).startsWith('fz') ? 'fuhrpark' : 'fahrgemeinschaft') : WER[c.name] || 'einsatzleiter', name: c.name, z, titel: klar(titelVon(c, z)), text: klar(c.text), ids: c.ids }; });
     /* der wahre Beginn: Der Wochenplan behält seine Uhrzeit, das soll vor dem Ja dastehen */
