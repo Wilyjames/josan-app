@@ -53049,38 +53049,6 @@
    ]
   },
   {
-   "id": "material_repository",
-   "name": "Material",
-   "profil": "material",
-   "ausloeser": "Ein Geste im Schirm App.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Material: Lesen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Material: Lesen"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "einsatzleiter"
-     ],
-     "gesteId": "scan.src/modules/material/repository.js:3763",
-     "geste": "src/modules/material/repository.js:3763",
-     "schirm": "src/legacy/App.jsx:4434",
-     "bereich": "material",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1097",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
