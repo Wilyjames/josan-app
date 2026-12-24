@@ -17,7 +17,7 @@ beforeEach(() => { an.wert = true; gefragt.length = 0; zahlMerken(null); });
 
 describe("die Sätze", () => {
   it("jede Art zu fragen landet bei ihrer Frage ; aus : wie gestern", () => {
-    for (const [s, soll] of [["Woraus besteht die Zahl?", "wi-f18"], ["Woraus bestehen die Kosten von Bahnhof Muster?", "wi-f18"], ["Woher kommt diese Zahl?", "wi-f18"], ["Was steckt hinter der Zahl?", "wi-f18"], ["Woraus besteht der Lohn von Bahnhof Muster im Dezember?", "wi-f18"],
+    for (const [s, soll] of [["Woraus besteht die Zahl?", "wi-f21"], ["Woraus bestehen die Kosten von Bahnhof Muster?", "wi-f21"], ["Woher kommt diese Zahl?", "wi-f21"], ["Was steckt hinter der Zahl?", "wi-f21"], ["Woraus besteht der Lohn von Bahnhof Muster im Dezember?", "wi-f21"],
       ["Zeig mir die Rechnungen dahinter", "wi-f19"], ["Zeig mir die Rechnungen von Bahnhof Muster", "wi-f19"], ["Warum ist Bahnhof Muster im Minus?", "wi-f20"], ["Warum macht Gleis Beispiel Verlust?", "wi-f20"], ["Welche Baustellen sind im Minus?", "wi-f20"]]) expect([s, id(F(s))]).toEqual([s, soll]);
     an.wert = false; expect(id(F("Warum ist Bahnhof Muster im Minus?"))).not.toBe("wi-f20");
   });
@@ -26,7 +26,7 @@ describe("die Antworten", () => {
   it("im Minus : der Grund, die Posten, je Posten ein Knopf, der weiterfragt ; der Weg öffnet dieselbe Zahl", () => {
     const e = F("Warum ist Bahnhof Muster im Minus?"); expect(text(e)).toContain("Bahnhof Muster ist im Dezember 2026 500,00 € im Minus. Der Erlös ist 1.000,00 €, die Kosten sind 1.500,00 €. Am meisten kostet der Lohn.");
     expect(e.antwort.zeilen.map((z) => z.text)).toEqual(["Erlös: 1.000,00 €", "Lohn: 1.200,00 €, 80 % der Kosten", "Material: 300,00 €, 20 % der Kosten"]); expect(e.antwort.ziel).toEqual({ view: "rentab", zahl: { k: "Bahnhof Muster", s: "gewinn", periode: "monat", anker: "2026-12-16" } });
-    for (const z of e.antwort.zeilen) expect(["wi-f18", "wi-f19"]).toContain(id(F(z.tun.frage)));
+    for (const z of e.antwort.zeilen) expect(["wi-f21", "wi-f19"]).toContain(id(F(z.tun.frage)));
     expect(gliedern(formulieren(e, "de")).bloecke.at(-1).saetze.some((s) => s.tun)).toBe(true);
   });
   it("noch keine Rechnung : gesagt, nie als Verlust ; ohne Ort : die Liste", () => {
