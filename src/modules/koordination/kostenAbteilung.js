@@ -61,6 +61,7 @@ import { kostenNachKategorie } from "../verwaltung/logic.js";
 import { mieteKostenInTagen } from "../material/materialWoche.js";
 import { istArchiviert } from "../material/miete.js";
 import { NICHT_GEMESSEN } from "./gfKontrolle.js";
+import { kostenVollAn, fuhrparkVoll, materialVerbrauchVoll } from "./kostenAbteilungVoll1224.js";
 
 export const UEBERWACHUNG_KOSTEN_SCHALTER = "ueberwachung:kosten_abteilung_1122";
 export const ueberwachungKostenAn = () => {
@@ -177,15 +178,15 @@ export const KOSTEN_ABTEILUNGEN = Object.freeze([
     quelle: "Unterkunft, Soll (Verträge)" },
   { rolle: "schulung", titel: "Schulung", ic: "🎓", view: "kosten", rechne: (q, p) => schulungKosten(q.kostenPositionen, p),
     quelle: "Verwaltung, Kosten der Kategorie Ausbildung" },
-  { rolle: "fuhrpark", titel: "Fuhrpark", ic: "🚐", view: "fzkosten", rechne: (q, p) => fuhrparkKosten(q.kfzKosten, p),
-    quelle: "Fuhrpark, Kfz-Kosten" },
+  { rolle: "fuhrpark", titel: "Fuhrpark", ic: "🚐", view: "fzkosten", rechne: (q, p) => (kostenVollAn() && q.voll ? fuhrparkVoll(q.voll, p) : fuhrparkKosten(q.kfzKosten, p)),
+    quelle: "Fuhrpark, Kfz-Kosten", quelleVoll: "Fuhrpark: Kfz-Kosten, Versicherungen, Pannen und Ereignisse" },
 ]);
 /** n°1065 — la cinquième ligne, sous `ueberwachung:kosten_material_1123`.
  *  `geld: true` : elle ne porte un montant que si le profil lit les montants
  *  du Mietmaterial (`geldSichtbar`). */
 export const KOSTEN_MATERIAL = Object.freeze({ rolle: "material", titel: "Material", ic: "🧰", view: "material", geld: true,
-  rechne: (q, p) => materialKosten(q.miete, p, q.heute),
-  quelle: "Material, Mietmaterial (ohne Kaution)" });
+  rechne: (q, p) => rund(materialKosten(q.miete, p, q.heute) + (kostenVollAn() && q.voll ? materialVerbrauchVoll(q.voll, p) : 0)),
+  quelle: "Material, Mietmaterial (ohne Kaution)", quelleVoll: "Material: verbraucht, verloren, defekt und gemietet (ohne Kaution)" });
 
 /**
  * Le tableau de la fenêtre. `lesbar(view)` : le droit de lecture existant du
@@ -200,7 +201,7 @@ export const KOSTEN_MATERIAL = Object.freeze({ rolle: "material", titel: "Materi
 export function kostenJeAbteilung({ periode, lesbar = () => false, quellen = {}, material = false, geldSichtbar = false } = {}) {
   const liste = material === true ? [...KOSTEN_ABTEILUNGEN, KOSTEN_MATERIAL] : KOSTEN_ABTEILUNGEN;
   const zeilen = liste.map((a) => {
-    const basis = { rolle: a.rolle, titel: a.titel, ic: a.ic, view: a.view, quelle: a.quelle };
+    const basis = { rolle: a.rolle, titel: a.titel, ic: a.ic, view: a.view, quelle: kostenVollAn() && a.quelleVoll ? a.quelleVoll : a.quelle };
     if (!lesbar(a.view)) return { ...basis, gemessen: false, grund: "kein_recht", betrag: null };
     if (a.geld && geldSichtbar !== true) return { ...basis, gemessen: false, grund: "geld_verborgen", betrag: null };
     const q = quellen[a.rolle];
