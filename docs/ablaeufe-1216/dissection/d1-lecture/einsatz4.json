@@ -202,12 +202,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/strecke-holen.js": {
-   "lignes": 90,
+   "lignes": 97,
    "tranches": [
     [
      1,
-     90,
-     "holenMitQuelle : distance avec sa source (clause 341) — hors ligne => {fehler:\"netz\"} (S128-6, rien ne s'écrit), geocode Nominatim des deux adresses, APPEL RÉSEAU externe OSRM router.project-osrm.org (l.76, lecture) => quelle ROUTE, sinon repli vol d'oiseau ×1,3 marqué LUFTLINIE. N'écrit rien (la porte du dépôt écrit) ; aucun droit. Défaut routé connu : geocode rend null pour un 429 comme pour une adresse introuvable (verdict définitif possible en ligne)."
+     97,
+     "holenMitQuelle : distance avec sa source (clause 341) — hors ligne => {fehler:\"netz\"} (S128-6, rien ne s'écrit), geocode Nominatim des deux adresses, APPEL RÉSEAU externe OSRM router.project-osrm.org (l.76, lecture) => quelle ROUTE, sinon repli vol d'oiseau ×1,3 marqué LUFTLINIE. N'écrit rien (la porte du dépôt écrit) ; aucun droit. Défaut routé connu : geocode rend null pour un 429 comme pour une adresse introuvable (verdict définitif possible en ligne). · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -20,6 +20,7 @@ import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js"; import { automatikHeute } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";
+import { gitStapel } from "./_gitStapel.mjs";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
@@ -108,7 +109,7 @@ describe("concept 10.5 · ④ gardes", () => {
   it("aucune écriture ni envoi : ni supabase, ni fetch, ni storage, ni repository", () => {
     for (const w of ["supabase", "fetch(", "localStorage", "repository", "insert", "upsert", "rpc("]) expect(src, w).not.toContain(w);
   });
-  it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx sans trace du lot", () => {
+  it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx sans trace du lot", async () => {
     const p = "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
     // C2-CODIERT-GETESTET (I77) : la pose n a modifié l'hôte et les deux écrans d'avant par d'autres lots (MaEcht, quellen, pose n) — la
     // base figée 21031e1076 ne vaut plus. Preuve : nos deux compléments, une fois chacun ; l'hôte SANS eux n'a aucune trace du lot,
@@ -172,6 +173,16 @@ describe("concept 10.5 · ④ gardes", () => {
     // 22.12 (réunion de h94, C4-PLAN-SOFORT) : App.jsx SANS les compléments des listes fermées, mot pour mot — ceux des onglets, de « Übernehmen »
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
+    // 24.12 : les questions à git partent en lots (_gitStapel.mjs) ; mêmes commits, mêmes comparaisons, mêmes refus. Un texte déjà vu ne se recalcule pas.
+    const S = gitStapel(WURZEL), APP = "src/legacy/App.jsx", HEUTE = "src/modules/ma-design/MaHeute.jsx", LOT_CODE = [LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`];
+    const elternVon = S.eltern(fenster), paare = fenster.flatMap((c) => elternVon.get(c).map((x) => [x, c]));
+    const alle = [...new Set([...fenster, ...paare.map(([x]) => x)])];
+    const objekt = S.objekte([...alle.flatMap((x) => [`${x}:${APP}`, `${x}:${HEUTE}`]), ...paare.map(([x]) => `${x}:${LOT_DIR}/MaOptionen.jsx`)]);
+    const text = S.texte([APP, HEUTE].flatMap((d) => alle.map((x) => objekt.get(`${x}:${d}`)).filter(Boolean)));
+    const inhalt = (rev, d) => { const o = objekt.get(`${rev}:${d}`); if (!o) throw new Error(`NON PROUVÉ : ${d} absent de ${rev}`); return text.get(o); };
+    const diffEpingles = S.unterschiede(paare, EPINGLES), diffLot = S.unterschiede(paare, LOT_CODE);
+    const zwei = fenster.map((c) => elternVon.get(c)).filter((e) => e.length === 2), fusion = await S.fusionen(zwei);
+    const diffAuto = S.unterschiede(fenster.filter((c) => elternVon.get(c).length === 2).map((c) => [fusion.get(elternVon.get(c).join(" ")).baum, c]), EPINGLES);
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
     // 23.12 (réunion « app entière ») : LISTE FERMÉE des écritures PROVISOIRES d'App.jsx, faites par un commit et défaites par le suivant du même
     // lot, mot pour mot [provisoire, avant]. Une révision en porte une fois ou aucune ; la tête n'en porte aucune (vérifié). Un mot de plus reste un écart.
@@ -191,8 +202,8 @@ describe("concept 10.5 · ④ gardes", () => {
     const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
     // Une révision d'avant ne porte pas toutes les listes de PARCOURS_KOMPLEMENTE : celles de la Lage (440648f453c en a la première écriture), de la
     // Zwilling-Steuerung et de S6-PLANEN (23.12, clés éteintes) ne sont exigées que si elle les porte. Exactes, elles aussi.
-    const einmal = (f) => { const m = new Map(); return (rev) => { if (!m.has(rev)) m.set(rev, f(rev)); return m.get(rev); }; };   // 24.12 : une révision est l'enfant d'une ligne et le parent d'une autre, elle ne se relit pas
-    const ohneBekannt = einmal((rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+    const einmal = (d, f) => { const m = new Map(); return (rev) => { const o = objekt.get(`${rev}:${d}`); if (!m.has(o)) { let r; try { r = { wert: f(inhalt(rev, d)) }; } catch (e) { r = { e }; } m.set(o, r); } const r = m.get(o); if (r.e) throw r.e; return r.wert; }; };   // 24.12 : le même texte ne se recalcule pas, son refus non plus
+    const ohneBekannt = einmal(APP, (roh) => { const A = APP, t = ohneP7Vorhandene(A, ohneZwischen(roh)).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
       const p = PARCOURS_KOMPLEMENTE[A]; if (!t.includes(p[0][0])) return ohneReiterEmoji(t, A);
       const platz = [LAGE_APP_WAHR, LAGE_APP_PLATZ].flatMap((l) => (l.every(([neu]) => t.includes(neu)) ? l : []));
       const lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
@@ -202,7 +213,7 @@ describe("concept 10.5 · ④ gardes", () => {
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
-    const maOhne = einmal((rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
+    const maOhne = einmal(HEUTE, (roh) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, roh));
     // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
     // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
     const HIN_UND_ZURUECK = [
@@ -212,42 +223,40 @@ describe("concept 10.5 · ④ gardes", () => {
     ];
     for (const [hin, zurueck] of HIN_UND_ZURUECK) expect(git("diff", "--name-only", `${hin}^`, zurueck, "--", ...EPINGLES).trim(), `aller-retour ${hin} … ${zurueck}`).toBe("");
     for (const c of fenster) {
-      const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
+      const eltern = elternVon.get(c);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
       // latéral d'une fusion, est inattribuable (autre lot ? lot ? ligne sans nom ?) → NON PROUVÉ. Voulu : une fusion honnête qui apporte
       // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
-        && (git("rev-parse", `${c}:${A}`) === git("rev-parse", `${x[0]}:${A}`) /* MA-1 24.12 : App.jsx identique à l'octet, rien à attribuer (2a87aac4644) */ || ohneBekannt(c) === ohneBekannt(x[0])); } catch { return false; } };
-      if (eltern.length === 1 && nurReiter(eltern)) continue;
+        && (objekt.get(`${c}:${A}`) === objekt.get(`${x[0]}:${A}`) /* MA-1 24.12 : App.jsx identique à l'octet, rien à attribuer (2a87aac4644) */ || ohneBekannt(c) === ohneBekannt(x[0])); } catch { return false; } };
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle
       if (eltern.length === 1 && COMMITS_APP_1223.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // réunion du 23.12 : même règle
       if (eltern.length === 1 && HIN_UND_ZURUECK.some((x) => x.includes(c))) continue;
+      if (eltern.length === 1 && nurReiter(eltern)) continue;   // en dernier : le calcul le plus long
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {
-        const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
+        const dateien = diffEpingles(par, c).join("\n");
         if (dateien === "") continue;
         // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien
-        try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
+        if (!objekt.get(`${par}:${LOT_DIR}/MaOptionen.jsx`)) continue;
         // 22.12 (h93, fusion 7a7af36d749) : le CODE du lot. Ce banc-ci (son dossier __tests__) a été complété par C2-CSS-RESSOURCEN P6b pour
         // connaître les compléments d'App.jsx : un banc n'écrit aucune ligne dans App.jsx ; tout fichier livré du lot reste jugé.
-        expect(git("diff", "--name-only", par, c, "--", LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+        expect(diffLot(par, c).join("\n"), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
       }
       // D4 (K-REVUE-4) : une fusion qui touche ces fichiers doit être la fusion AUTOMATIQUE de ses deux parents, sans une ligne écrite
       // dedans : git merge-tree --write-tree p1 p2 ; un conflit sur ces fichiers (résolution à la main) ou un écart → NON PROUVÉ.
       if (eltern.length === 2) {
-        let ausgabe = "", konflikt = false;
-        try { ausgabe = git("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1]); } catch (e) { if (e.status !== 1 || !e.stdout) throw new Error(`NON PROUVÉ : merge-tree de la fusion ${c} n'a pas répondu (${e.status})`); ausgabe = e.stdout.toString("utf8"); konflikt = true; }
-        const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
-        const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
+        const { baum, konflikt, dateien: strittig } = fusion.get(eltern.join(" "));
+        const konfl = strittig.filter((z) => EPINGLES.includes(z));
         // un conflit résolu à la main n'est attribuable que si App.jsx, sans les compléments connus, est le MÊME texte que chez les DEUX parents
         const nurBekannte = () => { try { return konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => ohneBekannt(e) === ohneBekannt(c)); } catch { return false; } };
-        if (konfl.length && nurBekannte()) continue;
         if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
+        if (konfl.length && nurBekannte()) continue;
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
         // 23.12 (réunion de h98, fusion 3697a800bd0) : les deux parents avaient ajouté la même déclaration de SZ, la fusion automatique la posait
@@ -259,7 +268,7 @@ describe("concept 10.5 · ④ gardes", () => {
           expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES.filter((x) => x !== A)).trim(), "3697a800bd0 : MaHeute.jsx").toBe("");
           continue;
         }
-        expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
+        expect(diffAuto(baum, c).join("\n"), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }
   }, 600000);   // 24.12 : l'historique du 23 et du 24.12 a triplé la fenêtre · 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure

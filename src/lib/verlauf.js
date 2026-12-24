@@ -1281,7 +1281,7 @@ function verlaufBeobachten(id, lauf) {
  *  `logEreignis` elle-même — même valeur, même rejet, même attente pour qui
  *  en a besoin. Le dépôt ne fait jamais doublon : l'écriture qui aboutit
  *  retire sa ligne de la file. */
-function verlaufGemerkt(e, lauf) {
+/** 24.12 · A5 — serveur en panne (5xx, 408, 429) : comme sans réseau, la ligne attend dans la file du journal et le geste ne tombe pas. Mesuré : la Rückgabe et la Rechnung étaient en file, l'écran montrait une erreur, et la suite du geste (RE au plan, cloche) ne se faisait jamais. */ const serverPanne = (err) => { const s = Number(err && (err.status || (err.cause && err.cause.status))); return s >= 500 || s === 408 || s === 429; }; function verlaufGemerkt(e, lauf) {
   // L'id est frappé HORS du try : le registre suit l'écriture même quand le
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
@@ -1291,7 +1291,7 @@ function verlaufGemerkt(e, lauf) {
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
-  return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
+  return p.catch((err) => { if (gemerkt && (netzFehler((err && err.cause) || err) || serverPanne(err))) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
 
 /** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend

@@ -11,10 +11,10 @@ describe("S1-FRAGEN · Personen", () => {
     expect(text(frag("Welche Nachweise laufen in 7 Tagen ab?"))).toContain("Max Muster: Sipo-Schein, bis 20.12.2026 (noch 4 Tage)");
     expect(frag("Welche Nachweise laufen in 2 Tagen ab?").antwort.kopf).toContain("1 Nachweis ist schon abgelaufen. Kein Nachweis läuft in den nächsten 2 Tagen ab.");
   });
-  it("pers-f2: nicht planbar und warum, ohne Gesundheit", () => {
-    const e = frag("Wer ist nicht planbar, und warum?");
-    expect(text(e)).toContain("Beispiel Ben: Sipo-Schein (abgelaufen 01.12.2026), ein weiterer Nachweis");
-    expect(text(e)).not.toContain("GEHEIME");
+  it("pers-f2: nicht planbar und warum ; der Name eines Gesundheits-Nachweises nur mit dem Recht (C4-ABNAHME-3, 24.12.)", () => {
+    const wie = (drole) => text(fragenStellen("Wer ist nicht planbar, und warum?", { drole, person: { name: "Muster Büro" } }, welt()));
+    for (const d of ["chefin", "verwaltung"]) expect(wie(d), d).toContain("Beispiel Ben: Sipo-Schein (abgelaufen 01.12.2026), GEHEIME-UNTERSUCHUNG (abgelaufen 02.12.2026)");
+    expect(wie("qm")).toContain("Beispiel Ben: Sipo-Schein (abgelaufen 01.12.2026), Pflichtnachweis (abgelaufen)"); expect(wie("qm")).not.toMatch(/GEHEIME|02\.12\./);
   });
   it("pers-f3: was einer Person fehlt", () => {
     expect(frag("Was fehlt Beispiel Ben, um planbar zu sein?").antwort.kopf).toContain("Beispiel Ben fehlt noch: Sipo-Schein");
