@@ -4,6 +4,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+const GERAET = { json: [], pdf: [] };
+vi.mock("../../lib/dokument/geraet.js", async (o) => ({ ...(await o()), nachweisPaketHerunterladen: async (m) => { GERAET.json.push(m); return true; }, nachweisPaketPdfHerunterladen: async (m) => { GERAET.pdf.push(m); return "x.pdf"; } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo } = await import("../../lib/storage.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
@@ -94,4 +96,81 @@ it("Leistungsnachweise einer Woche : seulement ceux de ce Kunde, une fois ; un L
   expect((await zurueck(lauf)).ok).toBe(true); expect((await dokumentAblage.liste())[0].zustand).toBe("archiviert");
   expect(grund(await karte("Bereite die Leistungsnachweise für Muster Bau vor"))).toContain("die Woche"); expect(grund(await karte(satz, { lesen: { pjAbwesend: async () => null } }))).toContain("Nicht gelesen: Abwesenheiten");
   expect(wort(await karte(satz.replace("Muster Bau", "Probe Gleis"), { kontext: { drole: "lnb", person: { name: "Eva Probe" } } }))).toContain("nur die Geschäftsführung");
+});
+
+// ---- Nachweise, Scans, Dokumentation, Qualität, Berichte, Variante (24.12.2026) --------------------------------------
+const { planungRepository } = await import("../../data/repositories/planung.js"); const { logEreignis } = await import("../../lib/verlauf.js"); const { lehrenRepository } = await import("../../lib/erfahrung/repository.js"); const { nichtkonformitaetenRepository } = await import("../../lib/audit/nichtkonformitaeten.js");
+const todos = async () => (await koordinationRepository.uebersicht({ drole: "master" })).todos; const zeilenVon = (b) => Object.fromEntries(b.entwurf.zeilen); const planSchreiben = () => planungRepository.writeWeek("KWx", WELT.data.weeks[0]);
+
+it("les phrases du catalogue du second groupe ont leur geste ; rien ne se fait sans ce qui manque ; une question n'est pas un ordre", async () => {
+  const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz;
+  for (const [id, g] of [["ln-a2", "scanzu"], ["dok-a1", "scanzu"], ["ln-a6", "nachweispaket"], ["qm-a4", "nachweispaket"], ["dok-a2", "dokumonat"], ["qm-a3", "auditprobe"], ["qm-a5", "lektion"], ["qm-a6", "meldungag"], ["wi-a5", "variante"]]) { const b = await karte(satz(id)); expect(b && b.buero && b.buero.id, id).toBe(g); expect(b.blockiert, id).toBe(true); }
+  const wi = await karte(satz("wi-a4")); expect(wi.buero.id).toBe("monatsbericht"); gut(wi);
+  for (const s of ["Welche Scans sind ohne Baustelle?", "Was steht im Nachweis-Paket?", "Wer schreibt die Dokumentation?", "Wie lief die Audit-Probe?", "Welche Lektionen gibt es für Hanau?", "Wann ging die Meldung an den Auftraggeber raus?", "Wo ist der Monatsbericht?", "Welche Variante ist die beste?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  expect(bueroBefehl("Erstell den Wochenbericht für KW 52", { welt: WELT, kontext: M }).buero.id).toBe("bericht");
+});
+
+it("droits du second groupe : jamais plus large que l'écran", async () => {
+  MEM["state:projekte"] = [P()]; const ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter", "projektmanager", "statistiker", "lnb", "qm", "lohn", "material", "fuhrpark"];
+  const wer = async (s) => { const l = []; for (const d of ROLLEN) { const b = await karte(s, { kontext: { drole: d, person: { name: "Eva Probe" } } }); if (!wort(b).includes("nicht zu deinem Bereich")) l.push(d); } return l; };
+  expect(await wer("Schreib eine Lektion zum Material für Hanau: Helme früher bestellen")).toEqual(["master", "chefin", "teamleiter"]); expect(await wer("Starte die Audit-Probe für Hanau")).toEqual(["master", "chefin", "teamleiter", "projektmanager", "lnb", "qm"]);
+  expect(await wer("Speichere die Variante für Hanau: 1 SA, weil Test")).toEqual(["master", "chefin", "projektmanager", "statistiker"]); const ALLE = await wer("Erstelle das Nachweis-Paket für Hanau"); expect(ALLE).toEqual(ROLLEN); expect(await wer("Ordne den Scan Hanau zu")).toEqual(["master", "chefin", "teamleiter", "einsatzleiter", "lnb", "lohn", "fuhrpark"]);
+  expect(await wer("Bereite die Meldung an den Auftraggeber für Hanau vor: x")).toEqual(["master", "chefin", "teamleiter", "projektmanager", "statistiker", "lnb", "qm"]); expect(await wer("Bereite den Monatsbericht vor")).toEqual(ROLLEN);
+  expect(grund(await karte("Erstell die Dokumentation Lohnbuchhaltung für November 2026", { kontext: { drole: "fuhrpark", person: { name: "Eva Probe" } } }))).toContain("Nur die eigene Abteilung");
+});
+
+it("Nachweis-Paket : la carte dit ce qui manque, les deux fichiers descendent après le oui, et la carte dit qu'il n'y a rien à reprendre", async () => {
+  await planSchreiben(); GERAET.json.length = 0; GERAET.pdf.length = 0; const b = await karte(`Erstelle das Nachweis-Paket für Hanau, KW ${KW}`); gut(b); expect(zeilenVon(b)["Baustelle"]).toBe("Hanau"); expect(zeilenVon(b)["Zeitraum"]).toContain(de(mo)); expect(wort(b)).toContain("An den Kunden geht nichts"); expect(wort(b)).toContain("Zurückzunehmen gibt es danach nichts"); expect(GERAET.json).toHaveLength(0);
+  const lauf = await ja(b); lief(lauf); expect(GERAET.json).toHaveLength(1); expect(GERAET.pdf).toHaveLength(1); expect(GERAET.json[0]).toMatchObject({ zeitraum: { von: mo }, erstelltVon: "Mia Master" }); expect(GERAET.json[0].ziele[0]).toMatchObject({ art: "kasten", id: "KWx|0" }); expect(lauf.bericht[0].ergebnis.hinweis).toContain("im Paket");
+  delete MEM["plan:week:KWx"]; expect(refus(await ja(b))).toContain("Wochenplan"); expect(GERAET.json).toHaveLength(1); expect(grund(await karte("Erstelle das Nachweis-Paket für Hanau, KW 99"))).toContain("Zeitraum");
+});
+
+it("Scan : on choisit parmi les reçus sans Baustelle ; rangé après le oui ; le retour le détache ; changé entre-temps : rien", async () => {
+  expect(grund(await karte("Ordne einen Scan seiner Baustelle zu."))).toContain("kein Scan ohne Baustelle"); const scan = (name) => dokumentAblage.papierLnAnlegen({ datei: { name, type: "application/pdf", data: `data:application/pdf;base64,${btoa(name)}` }, von: "Eva Probe" });
+  const a = (await scan("blatt-eins.pdf")).dokument; const offen = await karte("Leg einen Scan zu seiner Baustelle ab."); expect(grund(offen)).toContain("Baustelle"); await scan("blatt-zwei.pdf"); const zwei = await karte("Ordne einen Scan der Baustelle Hanau zu"); expect(grund(zwei)).toContain("Welcher Scan"); expect(zwei.entwurf.zeilen[0][1]).toContain("blatt-zwei.pdf");
+  const b = await karte("Ordne den Scan blatt-eins.pdf der Baustelle Hanau zu"); gut(b); expect(wort(b)).toContain("Geprüft und angenommen ist er damit nicht"); const lauf = await ja(b); lief(lauf); const da = async () => (await dokumentAblage.liste()).find((d) => d.id === a.id); expect(await da()).toMatchObject({ baustelle: "KWx|0", kunde: "Muster Bau GmbH" }); expect(refus(await ja(b))).toContain("inzwischen geändert");
+  expect((await zurueck(lauf)).ok).toBe(true); expect((await da()).baustelle).toBeNull(); expect((await zurueck(lauf)).ok).toBe(false);
+  const c = await karte("Ordne den Scan blatt-zwei der Baustelle Kassel zu"); gut(c); const l2 = await ja(c); lief(l2); const id2 = l2.bericht[0].ergebnis.id; await new Promise((r) => { setTimeout(r, 5); }); await dokumentAblage.zuordnen(id2, { baustelle: "KWx|0", von: "Eva Probe" }); expect((await zurueck(l2)).ok).toBe(false); expect((await dokumentAblage.liste()).find((d) => d.id === id2).baustelle).toBe("KWx|0");
+});
+
+it("Dokumentation : Abteilung et mois, une pièce numérotée ; deux fois la même : une seule ; pas de retour, et c'est dit avant", async () => {
+  const b = await karte("Erstell die Dokumentation Fuhrpark für November 2026"); gut(b); expect(b.entwurf.zeilen).toEqual([["Abteilung", "Fuhrpark"], ["Monat", "November 2026"]]); expect(wort(b)).toContain("Zurücknehmen geht danach nicht"); expect(MEM["state:dokumentationen"]).toBeUndefined();
+  const lauf = await ja(b); lief(lauf); expect(lauf.bericht[0].ergebnis.nummer).toMatch(/^DOK-/u); expect(lauf.bericht[0].ergebnis.hinweis).toContain("Fassung 1"); const zwei = await ja(b); lief(zwei); expect(zwei.bericht[0].ergebnis.hinweis).toContain("keine zweite"); expect((await zurueck(lauf)).bericht[0].stand).toBe("nicht_versucht");
+  expect(grund(await karte("Erstell die Dokumentation Fuhrpark"))).toContain("den Monat"); expect(grund(await karte("Erstell die Dokumentation Fuhrpark für 11/2099"))).toContain("noch nicht begonnen");
+});
+
+it("Audit-Probe : les six points sur la carte, une source non lue est « nicht geprüft », le résultat va chez soi et se reprend", async () => {
+  const b = await karte("Starte die Audit-Probe für Hanau"); gut(b); expect(b.entwurf.zeilen.length).toBeGreaterThanOrEqual(9); expect(zeilenVon(b)["LN-Deckung"]).toContain("offen"); const s = b.auftrag.schritte[0].args; expect(s.punkte).toHaveLength(6); expect(await todos()).toHaveLength(0); expect(JSON.stringify((await karte("Starte die Audit-Probe für Hanau")).auftrag.schritte[0].args.beschreibung)).toBe(JSON.stringify(s.beschreibung));
+  const lauf = await ja(b); lief(lauf); lief(await ja(b)); expect(await todos()).toHaveLength(1); expect((await todos())[0]).toMatchObject({ besitzerRolle: "master" }); expect((await todos())[0].titel).toContain("Audit-Probe Hanau"); expect((await zurueck(lauf)).ok).toBe(true); expect(await todos()).toHaveLength(0);
+  const blind = await karte("Starte die Audit-Probe für Hanau", { lesen: { pjProbe: async () => ({ durch: null, qualis: null, nk: null, verlauf: null }) } }); expect(zeilenVon(blind)["Verlauf"]).toContain("nicht geprüft"); expect(grund(await karte("Starte die Audit-Probe für Hanau", { lesen: { pjAkten: async () => null } }))).toContain("nicht gelesen");
+});
+
+it("Lektion : un Vorfall la porte, jamais une personne ; fermée au retour ; sans Vorfall, elle n'existe pas", async () => {
+  const satz = "Schreib eine Lektion zum Material für Hanau: Helme zwei Tage vorher bestellen"; expect(grund(await karte(satz))).toContain("braucht einen Vorfall"); await logEreignis({ domaene: "material", aktion: "material_nicht_erhalten_gemeldet", akteur: "Eva Probe", grund: "Helme kamen zu spät", details: { baustelle: "Hanau", artikel: "Helm" } });
+  const b = await karte(satz); gut(b); expect(zeilenVon(b)["Stützt sich auf"]).toContain("Helme kamen zu spät"); expect(wort(b)).toContain("geschlossen, nicht gelöscht"); expect(await lehrenRepository.liste()).toHaveLength(0); const lauf = await ja(b); lief(lauf); expect((await lehrenRepository.liste())[0]).toMatchObject({ bereich: "material", geltung: { kunde: "Muster Bau GmbH" }, autor: "Mia Master" });
+  const zwei = await ja(b); lief(zwei); expect(await lehrenRepository.liste()).toHaveLength(1); expect((await zurueck(zwei)).ok).toBe(false); expect(grund(await karte(satz))).toContain("gibt es schon"); expect((await zurueck(lauf)).ok).toBe(true); expect((await lehrenRepository.liste())[0].stand).toBe("geschlossen");
+  expect(grund(await karte("Schreib eine Lektion zum Material für Hanau: Max Muster kommt zu spät"))).toContain("nie von einer Person");
+});
+
+it("Meldung an den Auftraggeber : un brouillon chez soi, avec les Abweichungen ouvertes ; rien ne part", async () => {
+  expect(grund(await karte("Bereite die Meldung an den Auftraggeber für Hanau vor"))).toContain("Was soll in der Meldung stehen"); await nichtkonformitaetenRepository.erfassen({ herkunft: "meldung", ziel: { art: "baustelle", id: "Hanau" }, titel: "Gerüst fehlte", von: "Eva Probe", drole: "qm" });
+  const qm = { drole: "qm", person: { name: "Eva Probe" } }; const b = await karte("Bereite die Meldung an den Auftraggeber für Hanau vor: Die Schicht stand 3 Stunden", { kontext: qm }); gut(b); expect(zeilenVon(b)["Offene Abweichungen"]).toContain("Gerüst fehlte"); expect(wort(b)).toContain("Es geht nichts an den Auftraggeber");
+  const lauf = await ja(b, qm); lief(lauf); const t = await todos(); expect(t).toHaveLength(1); expect(t[0]).toMatchObject({ besitzerRolle: "qm", titel: "Meldung an Muster Bau GmbH: Hanau" }); expect(t[0].beschreibung).toContain("Die Schicht stand 3 Stunden"); await koordinationRepository.todoSpeichern({ ...t[0], titel: "anders" }); expect((await zurueck(lauf)).ok).toBe(false); expect(await todos()).toHaveLength(1);
+});
+
+it("Monatsbericht : il monte comme rapport, sous son nom ; une seule fois ; le retour l'efface, sauf s'il a changé", async () => {
+  const berichte = async () => (await koordinationRepository.uebersicht({ drole: "master" })).berichte; const b = await karte("Bereite den Monatsbericht für November 2026 vor: Alles lief nach Plan"); gut(b); expect(wort(b)).toContain("bei den Wochenberichten"); const lauf = await ja(b); lief(lauf); lief(await ja(b)); expect(await berichte()).toHaveLength(1); expect((await berichte())[0]).toMatchObject({ titel: "Monatsbericht November 2026", datum: "2026-11-30", text: "Alles lief nach Plan", autor: "Mia Master" });
+  expect((await zurueck(lauf)).ok).toBe(true); expect(await berichte()).toHaveLength(0); const c = await ja(await karte("Bereite den Monatsbericht für die Geschäftsführung vor.")); lief(c); const x = (await berichte())[0]; await koordinationRepository.berichtSpeichern({ id: x.id, abteilung: x.abteilung, titel: x.titel, text: "neu" }); expect((await zurueck(c)).ok).toBe(false); expect(await berichte()).toHaveLength(1);
+});
+
+it("Variante : la simulation du projet, rangée au projet ; le plan ne bouge pas ; le retour la verwirft, sauf acceptée", async () => {
+  MEM["state:projekte"] = [P()]; expect(grund(await karte("Speichere diese Variante."))).toContain("nicht, was du gerade im Bildschirm rechnest"); const satz = `Speichere die Variante für Hanau: 2 SA vom ${de(T(40))} bis ${de(T(42))}, 22:00-06:00, weil der Kunde angefragt hat`; const b = await karte(satz); gut(b); expect(zeilenVon(b)["Gebraucht"]).toMatch(/^2 /u); expect(wort(b)).toContain("Wochenplan ändert sich nicht"); expect(JSON.stringify((await karte(satz)).auftrag.schritte)).toBe(JSON.stringify(b.auftrag.schritte));
+  const lauf = await ja(b); lief(lauf); const v = async () => (await projekte())[0].varianten; expect(await v()).toHaveLength(1); expect((await v())[0]).toMatchObject({ option: "plan", grund: "der Kunde angefragt hat", status: "erfasst", anfrage: { uhrzeit: "22:00-06:00" } }); expect((await v())[0].schnappschuss.gelesenAm).toBeTruthy(); lief(await ja(b)); expect(await v()).toHaveLength(1);
+  expect((await zurueck(lauf)).ok).toBe(true); expect((await v())[0].status).toBe("verworfen"); expect((await zurueck(lauf)).ok).toBe(false); const zwei = await ja(b); lief(zwei); await projekteRepository.varianteAnnehmen("p1", zwei.bericht[0].ergebnis.id, { bedingungen: ["x"], grund: "y" }, "x", { drole: "master" }); expect((await zurueck(zwei)).ok).toBe(false); expect(grund(await karte("Speichere die Variante für Hanau"))).toContain("die Leute, den Zeitraum und den Grund");
+});
+
+it("Variante A : les candidats d'une autre Baustelle, sinon elle se refuse ; et mes gestes ne prennent aucune autre phrase du catalogue", async () => {
+  MEM["state:projekte"] = [P()]; const satz = (w) => `Speichere die ${w} für Hanau: 5 SA vom ${de(T(40))} bis ${de(T(41))}, 22:00-06:00, weil der Kunde angefragt hat`; for (const w of ["Variante A", "Variante B", "Variante C"]) { const b = await karte(satz(w)); gut(b); lief(await ja(b)); } expect((await projekte())[0].varianten.map((v) => v.option)).toEqual(["A", "B", "C"]); expect((await projekte())[0].varianten[0].schnappschuss.option_A.length).toBeGreaterThan(0);
+  const MEINE = { scanzu: ["ln-a2", "dok-a1"], nachweispaket: ["ln-a6", "qm-a4"], dokumonat: ["dok-a2"], auditprobe: ["qm-a3"], lektion: ["qm-a5"], meldungag: ["qm-a6"], monatsbericht: ["wi-a4"], variante: ["wi-a5"], projektneu: ["pro-a2"], projektab: ["pro-a3"], kundentermin: ["pro-a4"], nachtrag: ["pro-a5"], lnbereit: ["ln-a1"] };
+  for (const e of SMART_KATALOG) { const b = bueroBefehl(e.satz, { welt: WELT, kontext: M }); const id = b && b.buero && b.buero.id; if (MEINE[id]) expect(MEINE[id], e.satz).toContain(e.id); }
 });
