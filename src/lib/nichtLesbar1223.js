@@ -5,7 +5,7 @@
 //  `grund` : abdeckung4Wochen().grund, machbarkeitJeKw().grund ← medizinLage() (verwaltung/medizinUrteil.js).
 // ============================================================
 export const NICHT_LESBAR = Object.freeze({
-  gesperrt: Object.freeze({ kurz: "nicht lesbar für dein Profil", satz: "Die Deckung braucht Nachweise, die dein Profil nicht lesen darf." }),
+  gesperrt: Object.freeze({ kurz: "nur für Einsatzleitung und Verwaltung", satz: "Die Deckung braucht Pflichtnachweise. Die sieht dein Profil nicht; Einsatzleitung und Verwaltung wissen es." }),
   laedt: Object.freeze({ kurz: "wird geladen …", satz: "Die Nachweise werden gerade geprüft." }),
   fehler: Object.freeze({ kurz: "nicht gemessen", satz: "Die Nachweise konnten nicht geprüft werden." }),
 });
