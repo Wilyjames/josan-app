@@ -17,7 +17,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { erkenneDateien } from "../ocr.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx";
-import DateiLink from "./DateiLink.jsx";
+import DateiLink from "./DateiLink.jsx"; import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn, pruefStandLesen, pruefStandMerken } from "../belegZuschnitt.js";   // A4 24.12 : ✂ aussi sur chaque Tankbeleg d'un Beleg à Teile
 import { tankFehlerMeldung } from "../tankFehlerText.js";
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9–G11)
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js"; import { frage } from "../../../lib/frage.js";   // AUDIT 08.12 (C7, clé fuhrpark:audit_fix_1208)
@@ -44,7 +44,8 @@ export function OffenZeile({ beleg }) {
  *  l'avertissement « übersteigt … », le refus et les gestes du manager prennent chacun leur ligne entière. */
 const NW = { whiteSpace: "nowrap" };
 const GANZ = { flex: "1 1 100%", minWidth: 0 };
-function TeilZeile({ t, i, children = null, oeffnen = null }) {
+/** `onGesehen` (le manager) : ouvrir la pièce ici compte pour la décision, et ✂ est à côté (kraftstoff:beleg_zuschneiden_1208). */
+function TeilZeile({ t, i, children = null, oeffnen = null, onGesehen = null, darf = false, toast = null }) {
   const gesten = Children.toArray(children);
   return (
     <div className="kf-belegok" data-anker="kraftstoff.teilbeleg" data-status={t.status} style={{ marginTop: 4, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px" }}>
@@ -53,7 +54,8 @@ function TeilZeile({ t, i, children = null, oeffnen = null }) {
       {t.status === "geprueft" && t.betragGeprueft != null && <span style={NW}>· {tt("geprüfter Betrag")} {euro(t.betragGeprueft)}</span>}
       {(t.dateien || []).map((id, k) => (oeffnen
         ? <button key={id} className="linkbtn" style={{ marginLeft: 6, ...NW }} onClick={() => oeffnen(id, tt("Beleg") + " " + (i + 1) + "." + (k + 1))}>📎 {k + 1}</button>
-        : <span key={id} style={{ marginLeft: 6 }}><DateiLink dateiId={id} name={`${tt("Beleg")} ${i + 1}.${k + 1}`} /></span>))}
+        : <span key={id} style={{ marginLeft: 6 }}><DateiLink dateiId={id} name={`${tt("Beleg")} ${i + 1}.${k + 1}`} onOpened={onGesehen ? () => onGesehen(id) : undefined} />
+          {onGesehen && belegZuschnittAn() && <ZuschnittKnopf dateiId={id} nummer={`${i + 1}.${k + 1}`} darf={darf} toast={toast} onGesehen={onGesehen} />}</span>))}
       {t.ocrBetrag != null && <span style={NW}>· <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(t.ocrBetrag)}</span></span>}
       <span className="fns" style={NW}>· {tsLabel(t.createdAt)}</span>
       {t.ueberzogen && <span className="kf-ocr warn" data-anker="kraftstoff.teilbeleg-ueberzogen" style={{ ...GANZ, display: "block" }}>⚠️ {tt(UEBERZOGEN_TEXT)}</span>}
@@ -192,12 +194,11 @@ function TeilAblehnenForm({ onBestaetigen, onClose }) {
 }
 
 /** Les boutons d'UN Teil chez le manager (un Teil déjà décidé se corrige tant que le Beleg est eingereicht) : Prüfen (Eingabe / OCR / Korrektur) et Ablehnen. */
-function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toast, recht }) {
+function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toast, recht, geoeffnet, onGesehen }) {
   const [busy, setBusy] = useState(false);
   const [korrOffen, setKorrOffen] = useState(false);
   const [korr, setKorr] = useState("");
   const [ablOffen, setAblOffen] = useState(false);
-  const [geoeffnet, setGeoeffnet] = useState(() => new Set());
   const offenAlle = (t.dateien || []).every((id) => geoeffnet.has(id));
   const gesperrt = busy || !darf || !offenAlle;
   const titel = !darf ? tt("Keine Berechtigung") : !offenAlle ? tt("Vor der Entscheidung den Beleg öffnen") : "";
@@ -214,7 +215,7 @@ function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toa
     catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); throw e; }
   };
   return (<>
-    <div className="kf-item-z">{(t.dateien || []).map((id, k) => <DateiLink key={id} dateiId={id} name={`${tt("Öffnen")} ${k + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />)}</div>
+    <div className="kf-item-z">{(t.dateien || []).map((id, k) => <DateiLink key={id} dateiId={id} name={`${tt("Öffnen")} ${k + 1}`} onOpened={() => onGesehen(id)} />)}</div>
     <div className="kf-lt-akt no-print">
       {titel && <span className="hint" style={{ margin: 0 }} data-anker="kraftstoff.teilbeleg-grund">{titel}</span>}{/* A4 (23.12) : le motif des boutons gris, comme sur le Beleg unique */}
       <button className="bst-ok" data-anker="kraftstoff.teilbeleg-pruefen" disabled={gesperrt} title={titel} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>✓ {tt("Prüfen")} ({euro(t.betrag)})</button>
@@ -235,6 +236,11 @@ export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehn
   const b = a && a.beleg;
   const [busy, setBusy] = useState(false);
   const [aendern, setAendern] = useState(() => new Set());
+  // A4 24.12 : ce qui est déjà ouvert vaut pour les deux liens de la pièce et reste acquis quand la carte est remontée (comme sur le Beleg unique)
+  const merkId = b && b.id ? `teile:${b.id}` : "";
+  const [geoeffnet, setGeoeffnet] = useState(() => new Set(pruefStandLesen(merkId).gesehen));
+  useEffect(() => { pruefStandMerken(merkId, { gesehen: [...geoeffnet] }); }, [merkId, geoeffnet]);
+  const gesehen = (id) => setGeoeffnet((g) => (g.has(id) ? g : new Set([...g, id])));
   if (!hatTeile(b)) return null;
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte || null);
   const recht = { rolle: drole, schreibRechte: schreibRechte || null };
@@ -256,11 +262,11 @@ export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehn
         <OffenZeile beleg={b} />
       </div>
       {b.teile.map((t, i) => (
-        <TeilZeile key={t.id} t={t} i={i}>
+        <TeilZeile key={t.id} t={t} i={i} onGesehen={gesehen} darf={darf} toast={toast}>
           {t.status !== "eingereicht" && darf && typeof belegTeilPruefen === "function" && !aendern.has(t.id) &&
             <button className="btn-ghost sm" data-anker="kraftstoff.teilbeleg-aendern" onClick={() => setAendern((m) => new Set([...m, t.id]))}>✎ {tt("Entscheidung ändern")}</button>}
           {(t.status === "eingereicht" || aendern.has(t.id)) && typeof belegTeilPruefen === "function" &&
-            <TeilEntscheidung b={b} t={t} darf={darf} belegTeilPruefen={belegTeilPruefen} belegTeilAblehnen={belegTeilAblehnen} toast={toast} recht={recht} />}
+            <TeilEntscheidung b={b} t={t} darf={darf} belegTeilPruefen={belegTeilPruefen} belegTeilAblehnen={belegTeilAblehnen} toast={toast} recht={recht} geoeffnet={geoeffnet} onGesehen={gesehen} />}
         </TeilZeile>))}
       <div className="kf-lt-akt no-print">
         <button className="bst-ok" data-anker="kraftstoff.beleg-abschliessen" disabled={busy || !kannAbschliessen}
