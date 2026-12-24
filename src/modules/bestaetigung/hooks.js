@@ -197,10 +197,11 @@ export function useUnbestaetigt(week, { waState } = {}) {
   });
   const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen(); const lage = usePersonenLage();   // 24.12 : Anträge und Personal, die der Host schon hält
 
+  const antritt = useMemo(() => (week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null), [week, lage]);
   const zeilen = useMemo(
-    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null }),
+    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: antritt }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [week, best.statusMap, q.data, waState, best.minute, lage]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
+    [week, best.statusMap, q.data, waState, best.minute, antritt]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
   );
 
   return useMemo(() => {
@@ -214,6 +215,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     return {
       laedt: q.isLoading || best.laedt || ungelesen, ungelesen,   // 23.12. : Antworten nicht gelesen → niemand « hat nicht bestätigt », niemand wird erinnert
       zeilen,                       // MA en attente (offen/pendeln/geändert)
+      abwesend: antritt ? (e) => antritt(e) === "abwesend" : null,   // JUMEAU-1 24.12. : krank ou congé accordé, lu dans les Anträge — pas dans une réponse qu'un autre écran écrira plus tard
       rueck: daten.rueck, offeneRueck,
       faelle: daten.faelle, offeneFaelle,
       statusMap: best.statusMap,
@@ -224,5 +226,5 @@ export function useUnbestaetigt(week, { waState } = {}) {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap, ungelesen]);
+  }, [tag, zeilen, antritt, q.data, q.isLoading, best.laedt, best.statusMap, ungelesen]);
 }
