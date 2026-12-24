@@ -3,7 +3,15 @@
 ## Mission
 Tous les écrans au téléphone (360, 390, 414), clair et sombre : regarder les images, corriger à la source. Ordre du Chef : « tu me les remets dans tous les modules » (écrans raccourcis ou cachés). Une liste de cinq lignes ou plus défile dans sa boîte (ordre du Chef). On ne touche pas à l'en-tête, au menu ni à la barre du bas. Aucune clé, migration ni mise en ligne par nous. Dernière demande de COORD4 : les feuilles et dialogues dont le bouton final est hors de l'écran (bureau ; l'app /ma/ est à MA-TELEFON).
 
-## Fini, dans FILE-LOTS-1224.md
+## Décisions de COORD4 arrivées à l'arrêt : À FAIRE D'ABORD
+1. **488ada20abf ne se pose pas tel quel.** Retirer l'ouverture de toutes les sections des Stammdaten au téléphone (src/modules/stammdaten/StammFalten.jsx et son banc) : le Chef les veut par sections, huit écrans au plus ; S2 tient l'écran (7b76cda502d). Dokumente est tenu par Z5 (a2d9b03297a) : retirer ma part si elle fait double. Sha neuf à COORD2 et Z5.
+2. **Unterkünfte, Woche et Bedarf restent ouvertes**, comme le 22.12. (src/styles/refonte/logistik.js, .uk-boxliste et .lange-liste), sauf si l'une était déjà dans une boîte ce jour-là : le vérifier et le dire à COORD4.
+3. **Refaire l'« avant » du 22.12.** à 360 et 390 avec docs/plan-1217/controle/CLES-AVANT-1222-CORRIGE.tsv : 509 clés étaient mal lues dans l'ancienne carte. Dire ce qui tient et ce qui ne tient plus dans 488ada20abf. Tout le relevé de prets/ECRANS-CSS-TELEFON.md repose sur l'ancienne carte.
+4. e35d3479aac (Anträge) : envoyer le sha à Z1, une seule correction. Pas encore envoyé.
+5. Le backtick de listenBox1224.js (banc B-04) : le retirer dans mon lot.
+6. Les feuilles : d'abord celles avec argent, signature ou envoi.
+
+## Dans FILE-LOTS-1224.md (les deux premiers retenus, voir ci-dessus)
 | Sha | Branche | Ce qui change |
 |---|---|---|
 | 488ada20abf | c4/zurueck-telefon-h108-1224 | écrans remis au téléphone ; 2 606 épreuves vertes, 1 rouge déjà en production |
@@ -43,5 +51,5 @@ baualt.sh et dg3.vite.mjs construisent un arbre ; inv.mjs relève titres et bout
 - La ligne de S2 (7b76cda502d, Stammdaten au téléphone) passe après 488ada20abf.
 
 ## J'attends
-- COORD2 : la pose des trois lots.
-- COORD4 ou le Chef : Unterkünfte, Woche et Bedarf. Une maison fait environ 2 000 px, donc dès cinq maisons la boîte en montre moins d'une. Laisser ces trois listes ouvertes ?
+- COORD2 : la pose de 55499819dd3.
+- Rien d'autre : la question Unterkünfte, Woche et Bedarf est tranchée (point 2).
