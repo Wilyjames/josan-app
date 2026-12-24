@@ -84,9 +84,9 @@ describe("③ Ketten", () => {
     expect(kettenMaximumPlan(z).ketten.map((k) => k.id)).toEqual(["kette:a", "kette:c"]);
     expect(KETTE_MAX).toBe(4);
   });
-  it("exécution : Grund obligatoire, arrêt au premier refus ; Rückgängig vers la valeur commune seulement", async () => {
+  it("exécution : Grund trop long refusé, arrêt au premier refus ; Rückgängig vers la valeur commune seulement", async () => {
     const porten = { kette: vi.fn(async (a) => (a.kette === "kette:c" ? { fehler: true, code: "42501" } : { gesetzt: 2 })) };
-    expect((await kettenAnwenden(kettenMaximumPlan(z), "ab", porten)).fehler.code).toBe("22023");
+    expect((await kettenAnwenden(kettenMaximumPlan(z), "x".repeat(301), porten)).fehler.code).toBe("22023");
     expect(porten.kette).not.toHaveBeenCalled();
     const res = await kettenAnwenden(kettenMaximumPlan(z), "Chefin: Maximum", porten);
     expect(porten.kette.mock.calls.map((c) => c[0])).toEqual([{ kette: "kette:a", stufe: 4, grund: "Chefin: Maximum" }, { kette: "kette:c", stufe: 4, grund: "Chefin: Maximum" }]);

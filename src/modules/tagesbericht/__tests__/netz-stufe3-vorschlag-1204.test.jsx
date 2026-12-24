@@ -107,7 +107,7 @@ describe("② vue pure", () => {
     expect(vorschlagEntwurf(P)).toEqual({ werte: {}, stufen: { "ablauf|problem_baustelle|alle": 3, "schritt|abwesenheit_ersatz#2|alle": 3 } });
     expect(gleicheListe(P.stufen, [...P.stufen].reverse())).toBe(true);
     expect(gleicheListe(P.stufen, P.stufen.slice(1))).toBe(false);
-    expect(grundGueltig("  ab ")).toBe(false);
+    expect(grundGueltig("")).toBe(true);
     expect(grundGueltig("abc")).toBe(true);
     expect(grundGueltig("x".repeat(281))).toBe(false);
   });
@@ -132,7 +132,7 @@ describe("③ la carte", () => {
     expect(rufe).toEqual([["lesen"]]);
     expect(r.allesText()).toContain("2 Zeilen können auf Stufe 3 steigen.");
     expect(r.finde((k) => k.props["data-stufe3-zeile"] === "bleibt").map((k) => k.props["data-grund"])).toEqual(["lohn", "aus", "kennung"]);
-    expect(knopf(r, "simulieren").props.disabled).toBe(true);   // motif obligatoire
+    expect(knopf(r, "simulieren").props.disabled).toBe(false);   // motif facultatif (24.12)
     expect(knopf(r, "uebernehmen").props.disabled).toBe(true);  // simulation obligatoire
     r.finde((k) => k.tag === "input" && k.props["data-stufe3"] === "grund")[0].props.onChange({ target: { value: "Entscheidung 04.12" } }); r = zeichnen(el);
     expect(knopf(r, "simulieren").props.disabled).toBe(false);

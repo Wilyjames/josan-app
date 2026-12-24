@@ -22,7 +22,6 @@ import { lesbarerName } from "./netzCockpit.js";      import { nurAnsehen } from
 export const STUFE3_VORSCHLAG_SCHALTER = "netz:stufe3_vorschlag_1204";
 export const PAIE_SCHRITT_SCHALTER = "netz:paie_schritt_1204";
 export const GRUND_PRAEFIX = "Stufe-3-Vorschlag: ";
-export const VORSCHLAG_GRUND_MIN = 3;
 export const VORSCHLAG_GRUND_MAX = 280;
 export const VORSCHLAG_LISTE = 12;   // lignes montrées par liste ; le reste : « und n weitere »
 
@@ -45,8 +44,8 @@ export const STUFE3_TEXT = Object.freeze({
   gelesen_nicht: "Der Vorschlag konnte nicht gelesen werden — nichts wurde geändert.",
   demo: "Der Vorschlag ist in der Demo nicht verfügbar.",
   nichts: "Schon so eingestellt: außer Lohn und Geld steht keine Zeile unter Stufe 3.",
-  grund: "Grund (Pflicht, 3–280 Zeichen)",
-  grund_fehlt: "Bitte einen Grund angeben (mindestens 3 Zeichen).",
+  grund: "Grund (freiwillig, höchstens 280 Zeichen)",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 280 Zeichen).",
   simulieren: "Simulieren",
   abbrechen: "Abbrechen",
   rechnet: "Die letzten vier Wochen werden nachgespielt …",
@@ -200,4 +199,4 @@ export function vorschlagSicht(a, { modelle = [], max = VORSCHLAG_LISTE } = {}) 
   };
 }
 export const weitere = (n) => (n > 0 ? `und ${n} weitere` : "");
-export const grundGueltig = (g) => { const t = String(g || "").trim(); return t.length >= VORSCHLAG_GRUND_MIN && t.length <= VORSCHLAG_GRUND_MAX; };
+export const grundGueltig = (g) => { const t = String(g || "").trim(); return t.length <= VORSCHLAG_GRUND_MAX; };

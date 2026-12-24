@@ -1,9 +1,8 @@
-//  PLANSPIEL 1222 · K7 — AU-6.9 après les testeurs : aucune seconde proposition sans mesure nouvelle ;
+//  PLANSPIEL 1222 · K7 — AU-6.9 après les testeurs : un changement récent ne bloque rien ;
 //  « Rückgängig » rend « wie der Bereich » ; un refus n'est pas une correction. AU-4.2l : une seule liste de ce qui attend.
 import { describe, it, expect, vi } from "vitest";
 import { autopilotModell } from "../modell.js";
-import { aufstiegModell, seitAenderung, stufenVerlauf } from "../aufstieg.js";
-import { treppeModell } from "../treppe.js";
+import { aufstiegModell, stufenVerlauf } from "../aufstieg.js";
 import { zahlenAus } from "../zahlen.js";
 import { stufeSetzen, autopilotLesen } from "../lesen.js";
 import { autopilotOrt } from "../schalter.js";
@@ -11,28 +10,17 @@ import { laufModell, offeneNetz } from "../../motor/lauf.js";
 import { probe, JETZT, vor } from "./_probe.js";
 
 const NETZ = autopilotOrt("ap.netz"), ALLE = autopilotOrt("org.haende"), M = (q, ort = NETZ) => autopilotModell(q, { jetzt: JETZT, ort, gelesenAm: JETZT });
-const seit = (o) => ({ zeilen: [{ id: "k_runter", am: vor(60), eigen: null, vorher: 4, ausgefuehrt: 0, korrigiert: 0, fehler: 0, ...o }] });
-const mit = (o, stufe = 3) => { const q = probe(); q.seit = seit(o); q.autonomie.zeilen.find((z) => z.id === "k_runter").stufe = stufe; return q; };
-const art = (q) => { const A = aufstiegModell(q.autonomie, { seit: seitAenderung(q, { jetzt: JETZT }) }); return A.zeilen.find((x) => x.id === "k_runter") || null; };
 
-describe("AU-6.9 · la même mesure ne porte pas deux décisions", () => {
-  it("juste après « Stufe 3 » : plus aucune proposition ; dit pourquoi", () => {
-    const q = mit(); expect(art(q)).toBe(null); expect(M(q).haus.hinweise.join(" ")).toMatch(/1 Aktion wurde neu eingestellt: Ein anderer Vorschlag kommt erst nach neuen Messungen/);
-    expect(treppeModell(q.autonomie, { q, jetzt: JETZT }).stufen.flatMap((s) => s.aktionen).find((x) => x.id === "k_runter")).toMatchObject({ urteil: "Am 22.12.2026 neu eingestellt", verlauf: "12 ausgeführt, 1 korrigiert, 2 Fehler in 28 Tagen" });
+describe("24.12 · un changement récent ne bloque aucune proposition", () => {
+  it("les 28 jours du serveur décident ; le journal dit seulement quand", () => {
+    const q = probe(), art = (id) => aufstiegModell(q.autonomie).zeilen.find((x) => x.id === id), vorher = JSON.stringify(aufstiegModell(q.autonomie));
+    expect(art("k_hoch4")).toMatchObject({ art: "hoch", ziel: 4 }); q.regler.verlauf = [{ art: "autonomie", ziel: "k_hoch4", am: vor(1), vorher: { stufe: 2 }, nachher: { stufe: 3 } }];
+    expect(M(q).haus.objekte.some((o) => o.id === "stufe:k_hoch4")).toBe(true); expect(JSON.stringify(M(q))).not.toMatch(/neu eingestellt|neuen Messungen/); expect(JSON.stringify(aufstiegModell(q.autonomie))).toBe(vorher);
   });
-  it("des erreurs NOUVELLES proposent de nouveau, avec leur propre compte", () => { expect(art(mit({ ausgefuehrt: 8, fehler: 2 }))).toMatchObject({ art: "runter", ziel: 2, verlauf: { ausgefuehrt: 8, fehler: 2 } }); });
-  it("monter demande l'historique d'après le changement, pas celui d'avant", () => {
-    const q = probe(); q.seit.zeilen[0].ausgefuehrt = 5; const A = () => aufstiegModell(q.autonomie, { seit: seitAenderung(q, { jetzt: JETZT }) }).zeilen.find((x) => x.id === "k_hoch4").art;
-    expect(A()).toBe("unterwegs"); q.seit.zeilen[0].ausgefuehrt = 41; expect(A()).toBe("hoch");
-  });
-  it("sans la lecture du serveur : le journal dit quand, donc rien n'est proposé ; plus vieux que 28 jours : comme avant", () => {
-    const q = probe(); q.seit = { fehlt: true }; expect(seitAenderung(q, { jetzt: JETZT }).get("k_hoch4").mess).toBe(null); expect(aufstiegModell(q.autonomie, { seit: seitAenderung(q, { jetzt: JETZT }) }).zeilen.some((x) => x.id === "k_hoch4")).toBe(false);
-    q.regler.verlauf[0].am = "2026-11-01T08:00:00Z"; expect(seitAenderung(q, { jetzt: JETZT }).size).toBe(0);
-  });
+  it("l'ancienne lecture « seit » n'est plus appelée", async () => { const l = { faelle: async () => null, regler: async () => null, seite: async () => null }; expect(await autopilotLesen({ leitung: true, leser: l })).toEqual({ faelle: null, regler: null, seite: null }); });
 });
-it("la lecture absente du serveur n'est pas une panne", async () => { const l = { faelle: async () => null, regler: async () => null, seite: async () => null, seit: async () => ({ fehlt: true }) }; expect((await autopilotLesen({ leitung: true, leser: l })).seit).toEqual({ fehlt: true }); });
-it("24.12 : rien ne suspend une action de lui-même ; même une vieille réponse du serveur n'en fait pas une carte", () => {
-  const w = M(mit({ ausgesetzt: true }, 2)).wache; expect(w.karten.map((k) => k.art)).not.toContain("ausgesetzt"); expect(JSON.stringify(w)).not.toMatch(/ausgesetzt/i);
+it("24.12 : rien ne suspend une action de lui-même ", () => {
+  const w = M(probe()).wache; expect(w.karten.map((k) => k.art)).not.toContain("ausgesetzt"); expect(JSON.stringify(w)).not.toMatch(/ausgesetzt/i);
 });
 it("« Rückgängig » vers « wie der Bereich » : droit d'abord ; un serveur qui ne sait pas le dit", async () => {
   const folgtBereich = vi.fn(async () => ({ vorher: 3, stufe: 4, wie_bereich: true })), e = { id: "k", stufe: null, grund: "Rückgängig" };
