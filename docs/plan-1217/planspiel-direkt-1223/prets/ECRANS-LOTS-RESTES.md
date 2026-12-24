@@ -42,3 +42,7 @@ Lots suivants : 66ae8682fd8 (l'heure de « Bearbeiten » ferme le manque), 90d9d
 | « Annehmen » | caché derrière « … » (déjà le 22.12.) : visible maintenant ; avant d'accepter, l'app nomme ce qui manque (Blockschrift sur papier), « Trotzdem annehmen » |
 | « Archivieren » | gris tant que la semaine n'est pas close, avec le motif : inchangé |
 Rouges aussi sur la production seule : aud-d11-kraftstoff-leitstand, audit-knopf-ohne-grund, band-handeln-1213.
+
+## De « Akzeptiert » à « RE gesetzt » (24.12., 12:10, 1440 et 390)
+- Un LN accepté par document sort de « Fehlend », entre dans « Abrechnung › RE setzen », et « RE setzen ✓ » le range sous « Erledigt ». Mon doute de 12:00 (le 15.12. annoncé manquant) venait de mon LN inventé, qui portait de faux numéros de Schicht : pas un défaut de l'app.
+- Vrai défaut trouvé en le vérifiant : « Zeile aufnehmen » ne rangeait pas la Schicht de la ligne. Réparé, b553a9053b0 ; « Rückgängig » la retire. 2963 essais verts.
