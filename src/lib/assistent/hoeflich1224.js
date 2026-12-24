@@ -20,7 +20,7 @@ const DE = Object.freeze(Object.fromEntries(`
 planen:Plane einplanen:Plane+ein einteilen:Plane+ein einsetzen:Plane+ein eintragen:Trag+ein nachtragen:Trag+nach
 anfordern:Fordere+an fordern:Fordere mahnen:Mahne anmahnen:Mahne+an erinnern:Erinnere
 schicken:Schick verschicken:Schick senden:Sende schreiben:Schreib informieren:Informiere benachrichtigen:Benachrichtige sagen:Sag geben:Gib
-verschieben:Verschieb ablehnen:Lehn+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
+verschieben:Verschieb ablehnen:Lehn+ab freigeben:Gib+frei genehmigen:Genehmige abziehen:Zieh+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
 vorbereiten:Bereite+vor bearbeiten:Bearbeite bestätigen:Bestätige setzen:Setz festlegen:Setz
 zuweisen:Weise+zu zuteilen:Teile+zu zuordnen:Ordne+zu kopieren:Kopiere duplizieren:Dupliziere übernehmen:Übernimm
 füllen:Fülle auffüllen:Fülle besetzen:Besetze suchen:Such finden:Finde fragen:Frag nachfragen:Frag anfragen:Frag tauschen:Tausche zurücknehmen:Nimm+zurück
