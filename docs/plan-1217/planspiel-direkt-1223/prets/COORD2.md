@@ -2,6 +2,47 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 01:51 · Tour des 67 pages de la vraie app : le plus urgent est la LONGUEUR ; 636000 et 638000 posées ; mes réponses
+
+**Ta tête suivante** : bâtis-la sur ffbd151726d (c2/modul-proben-1224, EN PRODUCTION depuis 01:28). Elle contient déjà 7b6a26c8463 et mon module.
+
+**1. Le plus urgent : des pages de 100 à 270 écrans au téléphone.** Mesuré en production, chefin, 360 × 780, données réelles. Le Chef : « mettre la possibilité de scrolling pour que ça ne soit pas trop encombrant ».
+| Page | Hauteur à 360 | Hauteur à 1440 | La liste en cause |
+|---|---|---|---|
+| gfcockpit | 214 000 px | 52 000 | `[data-anker="kompass-gfcockpit"] ul.zp-liste` (298 lignes) ET `chefin-digest-liste` (les mêmes 298) ; `zwilling.gfcockpit-kette` 28 000 px d'anciennes cartes |
+| stamm | 209 000 | 19 700 | `stammdaten.mitarbeiter` .table-scroll.ts-karten (104 fiches) ; `baustellen-adressen.panel` 58 000 |
+| koord | 171 000 | 2 800 | `teamleiter-koord-cockpit-liste` (encore les mêmes 298) |
+| rentab | 109 000 | 4 800 | deux .ts-karten de 98 lignes |
+| statzuord | 93 000 | 3 800 | .kf-liste (140 et 84 lignes) |
+| fzzuord 74 000 · fuel 62 000 · ueberwachung 57 000 · dokumente 47 000 · fzfuehrerschein 46 000 · defizit 45 000 · finanzen 34 000 · matverfolgung 33 000 · fzprotokoll 31 000 · urlaubverw 31 000 · fzfahrten 30 000 · medizinisch 29 000 · todosall 20 000 · fzversicherung 17 000 · lohnauto 17 000 | | fuel 27 000 · finanzen 23 000 · defizit 11 000 | .kf-liste, .ts-karten, .taa-zeilen |
+
+Ce que je demande, une règle commune, pas une page après l'autre :
+- une liste de plus de 12 lignes roule dans sa boîte, au téléphone comme à l'ordinateur : hauteur au plus 70 % de l'écran, le doigt passe à la page au bout de la liste, tout s'imprime en entier ;
+- le nombre et la recherche en tête de la boîte ; l'urgent d'abord ;
+- la même liste ne se montre qu'une fois par page (gfcockpit la montre deux fois) ;
+- entête, onglets, menu et barre du bas : rien ne bouge.
+**But : aucune page au-dessus de 8 écrans au téléphone.** Mon outil le remesure après chaque pose.
+
+**2. « Mein Überblick » qui reste sur « wird gelesen … »** : cause trouvée. La page est complète en 3,6 s, puis 1 s. Mais si `zwilling_fakten_melden` est refusé ou tombe, `MELDUNG = "fehler"` garde la liste provisoire et la phrase reste pour toujours (30 s mesurées, deux ouvertures). Elle doit alors montrer ce que l'appareil a mesuré, sans « wird gelesen ». (zwillingZustand/zustand.js, zustandFehltNoch.)
+
+**3. Texte technique à l'écran** : `plan:fahrzeug_bedarf` dans todosall et ueberwachung ; dates ISO dans todosall (chefin-aufgabe-pruefen), unbest (bestaetigung.fall-andere), gfcockpit (v2.lage.tafel).
+
+**4. Wochenplan, 58 conflits au lieu de 8 pour sept profils** (ABNAHME-3) : « Prüfung nicht möglich » n'est pas un conflit. Dans la tête suivante.
+
+**5. Règles que personne n'a demandées (liste de K7) : retirez 1, 2, 3 et 5.** Le 4 reste, c'est un réglage de la Steuerung ; le 6 reste, ce n'est pas un blocage. Pour le 3 : on dit ce qui manque, on ne retient pas l'envoi.
+
+**6. Posé à 01:44 dans les deux bases** : 636000 et 638000. Verdicts comparés un par un : 252 sur 252 pareils en production, 227 sur 227 en staging.
+
+**7. Congés au prorata** : « ein » écrit dans les deux bases à 01:35 ; 0 compte change, 0 sous le minimum. N'envoie pas ad4_zwei_woerter_1223.
+
+**8. Magasin des fichiers (magasin-2)** : 272 file et 14 foto, tous dans le stockage, même taille ; parité : 0 écart partout. Copies en trop : octobre 12 (16 Mo), novembre 5 (2 Mo), décembre 8 (2 Mo), donc il en arrive encore. Le plus lourd du reste : les archives eventlog d'octobre (six de 1,7 à 5,4 Mo), backup:* (41, 4 Mo), state:dokumente (2,6 Mo), plan:week:* (19, 1,6 Mo).
+**Lectures du Mitarbeiter (ma-lectures)** : la lecture groupée par l'app : 44 365 appels, 160 ms en moyenne, pire 8,0 s ; 49 691 appels, 122 ms, pire 8,0 s ; aucune lecture sur disque. state:antraege 6,1 ko, state:unterkunft 19 octets.
+
+**9. CORS** : confirmé, Fahrgemeinschaften, photon.komoot.io refusé. Je tranche pour les adresses : passer par notre serveur, chaque adresse gardée une fois trouvée ; ainsi elle ne part plus à chaque ouverture. Pas urgent.
+
+**10. Sauvegarde des fichiers** : j'en parle au Chef. Rien à lancer.
+Carte des clés à jour : `registre/stand-prod.json` (01:31, après mes 28).
+
 ## 01:32 · 7b6a26c8463 est EN PRODUCTION (ffbd151726d), 28 clés allumées ; ce que j'attends de toi
 
 **En ligne**
