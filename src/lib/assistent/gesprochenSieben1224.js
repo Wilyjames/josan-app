@@ -173,6 +173,7 @@ const REGELN = Object.freeze({
 /** Un ordre n'est pas une question : siebenOrdre1224.js le lit. */
 const ORDRE = /^(?:bitte )?(?:gib|gebt|nimm|hol|mach|macht|leg|lege|trag|bring|schick|schreib|sag|stell|setz|pack|bestell|kauf|fordere?|erinnere?|mahne?|zieh|lehn|zahl|behalt|ordne|buch|buche|such|suche|besorg|reservier\w*|kundige?|beende|plane?|informiere?|starte?|erstell|erfasse?|melde|bestatige?|bereite|offne|pruf|prufe|weise?|ub|zeig|zeige)\b/;
 
+export { ORDRE as FRAGE_AUFTRAG };
 const namenVon = (w) => [...((w && w.baustellen) || []), ...((w && w.personen) || []), ...((w && w.kunden) || [])];
 export const siebenWorte = (text, w) => (String(text == null ? "" : text).startsWith("⇢") ? text : ganzeNamen(woerterKlar(text, namenVon(w)), w || {}));
 /** « ⇢fz-f3 … », ou la phrase aux mots clairs, ou la phrase telle quelle (autre profil, autre sujet). */

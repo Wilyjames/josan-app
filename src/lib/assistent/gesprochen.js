@@ -5,6 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
 
@@ -353,6 +354,7 @@ const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben
 const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 export function schriftlich(text, woerter = null, drole = null) {
+  if (drole) { const hf = hausFahrtFrage(text, woerter, drole); if (hf.startsWith("⇢")) return hf; if (hf) text = hf; }   // A5 24.12 : Unterkunft und Fahrgemeinschaft, nach dem Thema des Satzes
   { const n = nebenFrage(text, woerter, drole); if (n) return n.startsWith("⇢") || n === text ? n : schriftlich(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;

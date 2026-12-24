@@ -76,12 +76,13 @@ export const UNTERKUNFT = {
       }
       return satz(frei.length ? `${z.wort}: ${zahlWort(summe, "Bett ist", "Betten sind")} frei, in ${zahlWort(frei.length, "Haus", "Häusern")}.` : `${z.wort}: Kein Haus hat ein freies Bett.`,
         [...frei.map((h) => ({ text: `${h.u.name}${txt(h.u.baustelle) ? ` (${txt(h.u.baustelle)})` : ""}: ${h.frei} von ${h.kap} frei`, ziel: UK })), ...l.filter((h) => h.zu).map((h) => ({ text: `${h.u.name}: ${h.zu}`, ziel: UK }))],
-        { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
+        { ziel: UK, ...(/#einzel/.test(x.f.text) ? { grenze: "Ob ein Bett in einem Einzelzimmer steht, ist nicht eingetragen. Die App zählt Betten." } : ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
     },
   },
   "unt-f3": {
     titel: "Wohnort", quelle: "Unterkünfte (Belegungen)", braucht: ["unterkunft", "stammdaten"],
-    leser(x) {
+    leser(x0) {
+      const ich = /#ich\b/.test(x0.f.text) && x0.person && txt(x0.person.name), x = ich ? { ...x0, f: { ...x0.f, person: ich, zeit: x0.f.zeit.genannt === "woche" && x0.f.zeit.woche.montag > x0.heute ? { ...x0.f.zeit, genannt: "tag", tag: x0.f.zeit.woche.montag } : x0.f.zeit } } : x0;
       const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, alle = haeuser(x);
       if (!x.f.person && x.f.baustelle && x.weeks.length) {   // « Wo schlafen die Leute in Probeheim? » : wer dort an dem Tag eingeplant ist, und sein Haus
         const wer = einmal(schichtenIn(x, { von: tag, bis: tag }).filter((e) => istOrt(x, e.baustelle)).map((e) => e.name));

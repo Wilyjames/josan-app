@@ -1224,6 +1224,8 @@ export const ansichtFuerFrage = (id) => {
  *  absente donne une liste VIDE, et la grammaire nommera le manque au lieu
  *  d'inventer un lieu sur un mot en capitale.
  */
+/** Die Namen der Häuser, sobald sie gelesen sind : « die Pension » meint das eine Haus dieser Art (A5, 24.12.2026). */
+function hausNamen(welt) { const e = welt && welt.fragen && welt.fragen.unterkunft, l = (e && e.wert && e.wert.liste) || (welt && welt.wissen && welt.wissen.r_unterkuenfte); return Array.isArray(l) ? l.filter((u) => u && !u.deletedAt && !u.archiviert).map((u) => txt(u.name)).filter(Boolean) : []; }
 export function woerterDerWelt(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
@@ -1239,6 +1241,7 @@ export function woerterDerWelt(welt) {
     personen: sd && Array.isArray(sd.mitarbeiter)
       ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
+    haeuser: hausNamen(welt),
   };
 }
 
