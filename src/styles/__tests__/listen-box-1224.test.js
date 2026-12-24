@@ -15,9 +15,9 @@ describe("listes longues", () => {
     const z = LISTEN_BOX_1224_CSS.split("\n").filter((l) => l.includes("kraftstoff.belege-phase"));
     expect(z.length).toBe(1); expect(z[0]).toContain("@media screen and (max-width:620px)"); expect(z[0]).toContain(`.kf-liste.ganz${LANG}{max-height:`);
   });
-  it("Chef, 24.12. : au bureau, aucune de ces listes n'est enfermée, sauf le Kompass (au-dessus de la Gesamtlage) et les Fristketten de la Lage ; la boîte ne vaut qu'au téléphone", () => {
+  it("Chef, 24.12. : au bureau, aucune de ces listes n'est enfermée, sauf le Kompass (au-dessus de la Gesamtlage) ; la boîte ne vaut qu'au téléphone", () => {
     const vor = LISTEN_BOX_1224_CSS.slice(0, LISTEN_BOX_1224_CSS.indexOf("/* au téléphone seulement (24.12."));
-    for (const z of vor.split("\n").filter((l) => /max-height:62vh/.test(l))) expect(z).toMatch(/^ (\.maapp |\.shell \.content :is\(\[data-anker="kompass-gfcockpit"\] \.zp-liste,\[data-anker="lage\.fristketten\.liste"\]\):)/);
+    for (const z of vor.split("\n").filter((l) => /max-height:62vh/.test(l))) expect(z).toMatch(/^ (\.maapp |\.shell \.content \[data-anker="kompass-gfcockpit"\] \.zp-liste:)/);
   });
   it("24.12., ordre du Chef : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont entiers ; leur boîte ne vaut qu'au téléphone", () => {
     // l'ombre « il y a encore des lignes » peut la nommer partout ; la hauteur, seulement au téléphone
