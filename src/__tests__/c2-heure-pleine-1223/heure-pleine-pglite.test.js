@@ -4,6 +4,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import fs from 'node:fs'
 import { weltAufbauen } from '../m2-s-droits/_welt.js'
 const NR = '20261223653000', DAT = `${NR}_heure_pleine_1223`, M = fs.readFileSync(`supabase/migrations/${DAT}.sql`, 'utf8'), I = fs.readFileSync(`supabase/rollback/${DAT}_inverse.sql`, 'utf8')
+const Z1 = ['20261224005600_falsche_alarme_personen_1224.sql', '20261224013700_dok_ablauf_eine_glocke_1224.sql'].map((f) => fs.readFileSync('supabase/migrations/' + f, 'utf8')).join('\n')   // le même corps, repris depuis par fragments : ils se reposent après M
 let W; const q = async (sql, p) => (await W.query(sql, p)).rows, J = JSON.stringify, FN = [['100 SI'], ['150 SA', '100 SI'], ['300 SAS'], []]
 const md = async () => J(await q("select proname, md5(prosrc) m, proacl::text a, prosecdef, provolatile, proconfig::text c from pg_proc where proname in ('dokumente_ablauf_pruefen', 'waechter_rechnung_stand_1223') order by 1"))
 // die zwei Folgen laufen nacheinander : die Schreibzeit einer Zeile wird nicht verglichen
@@ -44,7 +45,8 @@ afterAll(async () => { if (W) await W.close() })
 describe('20261223653000 : je Person gemerkt', () => {
   it('die Migration sitzt, ist wiederholbar ; die Inverse gibt die Körper zurück ; von aussen zu', async () => {
     const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await q('select public.dokumente_ablauf_pruefen()'); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regprocedure('public.waechter_ablauf_stand_je_ma_1223()') f, (select count(*)::int from public.waechter_gemerkt_1223 where aufgabe = 'ablauf-je-person') n"))[0]).toEqual({ f: null, n: 0 })
-    await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); expect(await md()).toBe(neu); expect(await q("select has_function_privilege(r, 'public.waechter_ablauf_stand_je_ma_1223()', 'execute') f from unnest(array['anon', 'authenticated']) r")).toEqual([{ f: false }, { f: false }])
+    await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); await W.exec(Z1); expect(await md()).toBe(neu); expect(await q("select has_function_privilege(r, 'public.waechter_ablauf_stand_je_ma_1223()', 'execute') f from unnest(array['anon', 'authenticated']) r")).toEqual([{ f: false }, { f: false }])
+    await W.exec(I); await W.exec(M)   // la suite compare 20261223653000 à son inverse, sans les fragments venus après
   })
   it('dieselbe Folge : derselbe Zustand nach jedem Durchgang ; eine Änderung an einer Person beurteilt nur diese', async () => {
     let gesperrt = 0; const arten = new Set()

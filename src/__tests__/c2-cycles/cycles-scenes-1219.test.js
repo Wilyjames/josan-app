@@ -58,6 +58,8 @@ const ZYKLEN_BEKANNT = {
   // 24.12 (Z2) : deux anneaux déjà en production (h102, 8e8b22d0e34), vus seulement maintenant depuis les scènes ; aucun appel au chargement (« laden » vide, mesuré).
   "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js|src/modules/planspiel1215/lesen/innen/signale.js": "compte 1 (planspiel1215/lesen)",
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": "compte 4 (planspielFassung/direkt)",
+  // 24.12 (train 38) : la liste des Unbestätigte demande qui ne vient plus, et « qui ne vient plus » demande la fin de la Schicht ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré par A1).
+  "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": "compte 4 (abwesenheit ↔ bestaetigung)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
 const TAGESBERICHT = "src/modules/tagesbericht/";
@@ -128,5 +130,6 @@ const PORTES = {
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
   "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js|src/modules/planspiel1215/lesen/innen/signale.js": 1,   // 24.12 : comme en production
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": 2,   // 24.12 : comme en production
+  "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": 2,
   "src/modules/zwillingZustand/*": 3,
 };

@@ -908,6 +908,44 @@ describe("lexoffice · (5c) Bezeichnung et Betrag modifiables (payload Lexoffice
   });
 });
 
+describe("lexoffice · (5g) 20261224013600 : abandonné pendant le contrôle → bereit, jamais un envoi", () => {
+  const bereit = (k, id) => als(k, "select public.kraftstoff_lexoffice_wieder_bereit($1) r", [id]);
+  const stand = (id, x) => q(`update public.kraftstoff_lexoffice_belege set status = $2, letzter_fehler = $3, lexoffice_voucher_id = $4, post_versucht = true, versuche = 8,
+    lease_bis = $5, freigegeben_von = $6, freigegeben_am = now() where beleg_id = $1`, [id, x.s || "aufgegeben", x.f || null, x.v || null, x.l || null, KONTEN.chefin.sub]);
+  const holbar = async (id) => { await db.exec("begin"); try { return (await q("select public.kraftstoff_lexoffice_holen(50) r"))[0].r.some((a) => a.beleg_id === id); } finally { await db.exec("rollback"); } };
+  beforeAll(async () => { await schalter({ [CLE]: "an" }); await belegAnlegen("wb"); await pruefen("wb"); });
+  it("umfang, antwort, 4xx : la ligne attend de nouveau la Freigabe, la mémoire d'un envoi tenté reste, holen ne la prend pas", async () => {
+    for (const f of ["suche:umfang", "suche:antwort", "suche:400:x", "suche:404:"]) {
+      await stand("wb", { f });
+      expect(await bereit("chefin", "wb"), f).toMatchObject({ status: "wartet_freigabe", schon: false });
+      const z = await zeile("wb");
+      expect(z, f).toMatchObject({ status: "wartet_freigabe", versuche: 0, letzter_fehler: null, post_versucht: true, freigegeben_von: null, freigegeben_am: null, lexoffice_voucher_id: null });
+      expect(z.aenderungen.at(-1)).toMatchObject({ feld: "wieder_bereit", vorher: "aufgegeben", nachher: "wartet_freigabe", grund: f, von: KONTEN.chefin.sub });
+      expect(await holbar("wb"), f).toBe(false);
+    }
+    expect(await bereit("chefin", "wb")).toMatchObject({ status: "wartet_freigabe", schon: true });   // second clic : rien
+    expect(await freigeben("chefin", "wb")).toMatchObject({ status: "wartet" });
+    expect(await holbar("wb")).toBe(true);   // seulement après la Freigabe d'une personne (et la recherche par numéro d'abord)
+  });
+  it("refusé : cause déjà reprise ailleurs, plusieurs trouvés, voucher connu, envoyé, tenu par le serveur", async () => {
+    const V = "00000000-0000-4000-8000-0000000000aa";
+    for (const x of [{ f: "suche:500:" }, { f: "suche:401:" }, { f: "suche:mehrdeutig" }, { f: "voucher:409:" }, { f: null }, { f: "suche:umfang", v: V }, { s: "gesendet", v: V }, { s: "wartet" }, { f: "suche:umfang", l: "2099-01-01T00:00:00Z" }]) {
+      await stand("wb", x); const vor = await zeile("wb");
+      expect(await bereit("chefin", "wb"), JSON.stringify(x)).toMatch(/^55000/);
+      expect(await zeile("wb")).toEqual(vor);
+    }
+  });
+  it("sans le droit de libérer : refus ; l'inverse retire la porte, la ligne reste", async () => {
+    await stand("wb", { f: "suche:umfang" });
+    for (const k of ["ma", "verwaltung", "lohn", "einsatzleiter", "teamleiter", "ohne", "anon", "service"]) expect(await bereit(k, "wb"), k).toMatch(/^42501/);
+    await db.exec("begin"); await db.exec(lies("rollback", "20261224013600_lexoffice_wieder_bereit_1224_inverse.sql"));
+    expect((await eins("select to_regprocedure('public.kraftstoff_lexoffice_wieder_bereit(text,text)') r")).r).toBe(null);
+    await db.exec("rollback");
+    await db.exec(lies("migrations", "20261224013600_lexoffice_wieder_bereit_1224.sql"));   // rejouable
+    await stand("wb", { s: "gesendet", v: "00000000-0000-4000-8000-0000000000ab" });
+  });
+});
+
 describe("lexoffice · (6) droits", () => {
   it("lecture : Kraftstoff-Manager, GF, Admin, Lohnbuchhaltung ; pas MA, Büro, Einsatzleitung, Teamleiter, anon", async () => {
     const n = await anzahl();
@@ -935,11 +973,11 @@ describe("lexoffice · (6) droits", () => {
     //    serveur par kraftstoff_lexoffice_tor ou le droit Kraftstoff/Leitung) ;
     //  20261208033000 (kraftstoff:lexoffice_streng_1208) : streng_an (personne), vorab_holen (service_role),
     //    streng_auftrag (l'écran, jugé par kraftstoff_lexoffice_tor) ; 20261214161000 (hotfix:lexoffice_vorschau_1214) : vorschau_an (personne), vorschau_senden (l'écran, jugé par tor), kategorien_melden, kategorien_alter, vorschau_werte (service_role).
-    const NEU_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_abgleichbar(kraftstoff_lexoffice_belege)",
+    const NEU_1208 = ["kraftstoff_lexoffice_wieder_bereit(text,text)", /* 20261224013600 */ "kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_abgleichbar(kraftstoff_lexoffice_belege)",
       "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
       "kraftstoff_lexoffice_schon_da_an()", "kraftstoff_lexoffice_schon_da_flags(bigint[])", "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)",
       "kraftstoff_lexoffice_streng_an()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorab_holen(integer)", "kraftstoff_lexoffice_vorschau_an()", "kraftstoff_lexoffice_vorschau_senden(text,text,text,numeric,jsonb)", "kraftstoff_lexoffice_vorschau_werte(bigint[])", "kraftstoff_lexoffice_kategorien_melden(jsonb)", "kraftstoff_lexoffice_kategorien_alter()"];
-    const AUTH_1208 = ["kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
+    const AUTH_1208 = ["kraftstoff_lexoffice_wieder_bereit(text,text)", "kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
       "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorschau_senden(text,text,text,numeric,jsonb)"];
     const SRV_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_schon_da_flags(bigint[])",
       "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)", "kraftstoff_lexoffice_vorab_holen(integer)", "kraftstoff_lexoffice_vorschau_werte(bigint[])", "kraftstoff_lexoffice_kategorien_melden(jsonb)", "kraftstoff_lexoffice_kategorien_alter()"];

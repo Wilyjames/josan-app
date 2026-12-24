@@ -17,7 +17,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
-import { auftragAus, ZP_TUER } from "./uebernehmen.js";
+import { auftragAus, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -83,9 +83,9 @@ function ZielWahl({ k, hand = {}, setZiel, heute, adresse = null }) {
 }
 
 function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon, bettenVon }) {
-  const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
+  const lehren = useLehrenVorschlag(), [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
-  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [erg, setErg] = useState({ marke: null, r: null, k: null });   // k : le dernier but lu, il tient le volet « Ziel ändern » pendant le calcul suivant
   const [gew, setGew] = useState({ marke: null, b: null });
   const r = erg.marke === marke ? erg.r : null, wahl = gew.marke === marke ? gew.b : null;
@@ -137,11 +137,11 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   useEffect(() => {
     if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
     let lebt = true, uhr = null;
-    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null });
+    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren });
     const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; setErg((e) => ({ marke, r: x.value, k: x.value.ziel || e.k })); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
     uhr = setTimeout(schritt, 0);
     return () => { lebt = false; if (uhr) clearTimeout(uhr); };
-  }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon]);
+  }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon, lehren]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const unterschiede = unterschiedZeilen(plaene, namen);

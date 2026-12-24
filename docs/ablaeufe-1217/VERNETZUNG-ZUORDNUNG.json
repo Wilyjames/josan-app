@@ -21848,7 +21848,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "AZK Ober-/Untergrenze",
    "brancher": "Nur Merkmal am Saldo (azkMerkmale), keine Kappung und keine Glocke; anschließen als Signal azk_grenze_ueberschritten an die Lohnbuchhaltung.",
-   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:204",
+   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:205",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -21918,7 +21918,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "keiner (Regel fest verdrahtet)",
    "brancher": "Ohne Entscheid zahlt die Regel automatisch (faktisch Stufe 4). Als Regler: Stufe 3 = Vorschlag nur nach Ja des Lohnmanagers, Stufe 4 = heute; Standard = heute.",
-   "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:145",
+   "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:154",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -29296,7 +29296,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.9",
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:980",
+   "beleg": "src/modules/dokumentation/repository.js:981",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -36138,7 +36138,7 @@
   {
    "ablauf": "D4.datencenter.registerNachfuehrung",
    "nr": 2,
-   "text": "weeksLesen: () => [] et von: null (src/main.jsx:190) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
+   "text": "weeksLesen: () => [] et von: null (src/main.jsx:193) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "verw",

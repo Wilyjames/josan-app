@@ -118,6 +118,9 @@ describe("⓪ la pose de 20261130030000", () => {
     // C2-VITESSE-SERVEUR (23.12) : 20261223135000 suit de même pour dokumente_ablauf_pruefen (search_path vide, recalcul sauté sans changement)
     const V3 = path.join(process.cwd(), "supabase", "migrations", "20261223135000_waechter_ablauf_gemerkt_1223.sql");
     if (fs.existsSync(V3)) await W.db.exec(fs.readFileSync(V3, "utf8"));
+    // Z1 (24.12) : 20261224013700 suit aussi (une cloche-liste) ; ses fragments se reposent sur le corps rendu
+    const Z1 = path.join(process.cwd(), "supabase", "migrations", "20261224013700_dok_ablauf_eine_glocke_1224.sql");
+    if (fs.existsSync(Z1)) await W.db.exec(fs.readFileSync(Z1, "utf8"));
     for (const [k, [, n, a]] of Object.entries(ALT)) expect((await md5von(n + a)).m, `${k} re-posé`).toBe(vor[k]);
   }, 120000);
 });
@@ -162,7 +165,8 @@ describe("① dokumente_ablauf_pruefen — planbar une fois par Mitarbeiter", ()
     dok: await q("select source_key, status::text from public.ma_dokumente where source_key like 'm3p-dok-%' order by 1"),
     er: sortiert(await q("select typ, ref_tabelle, ref_id::text, naechste_am::text, stufe, eskalation_rolle, aktiv from public.erinnerungen")),
     glocken: sortiert(await q(`select empfaenger_id::text, an, typ, prioritaet::text, titel, text, ziel::text, ref_tabelle, ref_id::text,
-      case when quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}$' then '<uuid du jour>' else quelle_id end quelle_id from public.notifications`)),
+      case when quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}$' then '<uuid du jour>' else quelle_id end quelle_id from public.notifications
+      where typ not in ('dokument_ablauf', 'dokument_ablauf_liste')`)),   // Z1 20261224013700 : les cloches de papier partent en une liste ; jugées par serveur-1224/dok-ablauf-eine-glocke
     // le journal dans son ORDRE (id croissant) ; la charge utile des événements métier, pas celle de l'audit (horodatée) ;
     // la quelle_id tirée au hasard par benachrichtige_rolle (uuid) ne se compare pas d'une transaction à l'autre
     journal: (await q(`select typ, tabelle, ref_id::text, idempotenz_key,
@@ -191,7 +195,7 @@ describe("① dokumente_ablauf_pruefen — planbar une fois par Mitarbeiter", ()
     expect(neu.nach).toEqual(alt.nach);
     expect(alt.r.alerts, "des paliers J-30 / J-7 / J-14 tombent").toBeGreaterThan(5);
     expect(alt.nach.journal.filter((j) => j.typ.startsWith("mitarbeiter.planbar")).length, "des planbar basculent").toBeGreaterThanOrEqual(3);
-    expect(alt.nach.glocken.length).toBeGreaterThan(5);
+    expect(alt.nach.glocken.length).toBeGreaterThanOrEqual(5);
     // deuxième passage sur l'état laissé par le premier : toujours égaux
     const zweimal = async (f) => probe(async () => { await q(`select public.${f}()`); return (await eins(`select public.${f}() r`)).r; }, lesen);
     const a2 = await zweimal("dokumente_ablauf_pruefen_alt"); const n2 = await zweimal("dokumente_ablauf_pruefen");

@@ -7,7 +7,12 @@ const FEST = "(?: (?:über|an|zu|um))? ((?:weihnachten|silvester|neujahr|heiliga
 const URLAUB = "(?:urlaub|urlaubstage|resturlaub|tage urlaub)", JAHR = "(?: (?:dieses jahr|in diesem jahr|heuer|bisher|schon|bis jetzt|bereits|insgesamt))*";
 const VOM_VORJAHR = "(?:(?:vom|aus dem) (?:letzten jahr|vorjahr)|von letztem jahr|aus dem alten jahr)", VERTRAG = "(?:arbeits-?)?vertrag", VERTRAEGE = "(?:arbeits-?)?verträge";
 const KRANKTAGE = "(?:krankheitstage|kranktage|krankentage|fehltage)";
+const AB_WANN = "(?: noch| gerade| denn)*((?: ab| ab dem| nach| nach dem| seit| im| am| ab dem ersten| vom)? (?:\\S+ ?){1,3}?)?";
 export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
+  // Z3 24.12 : wessen Schein endet
+  B(`(?:wer|wen|welche ${LEUTE}) (?:darf|dürfen|kann|können|dürfte)(?: ich| wir)?${AB_WANN} nicht mehr (?:arbeiten|raus|auf die baustelle|ins gleis|eingesetzt werden|einsetzen|einplanen|eingeplant werden)(?:,? weil .*)?`, Z("pers-f2", "$1")),
+  B(`(?:wer|welche ${LEUTE}) (?:braucht|brauchen|muss|müssen)(?: bald| wieder| noch)*(?: einen| die)? (?:neuen?|nächsten?) (?:schein|scheine|prüfungsschein|prüfungsscheine)(?: machen| holen)?`, Z("pers-f1", "Scheine")),
+  B(`(?:wie viele|welche|wessen|gibt es) (?:prüfungs)?scheine?,? (?:enden|endet|laufen|läuft|gehen|sind)(?: denn)?(.*?)(?: ab| aus| zu ende)?`, Z("pers-f1", "Scheine $1")).map((v, i) => (i ? v : new RegExp(`(?=.*(?:enden|endet|läuft|laufen|gehen))${v.source}`, "i"))),
   // Urlaubskonto
   P(`wie viele?(?: tage)? ${URLAUB} (?:hat|hatte) (.+?)${JAHR} (?:genommen|verbraucht|gehabt|weg)`, Z("pers-f5", "genommen 〔$1〕"), 1),
   P(`(?:wie viele?(?: tage)? ${URLAUB} (?:stehen|steht|bekommt|kriegt) (.+?)${JAHR}(?: zu| im jahr)?|(?:wie hoch ist der|welchen) urlaubsanspruch (?:von|hat) (.+?))${JAHR}`, Z("pers-f5", "anspruch 〔$1$2〕"), 1),

@@ -657,7 +657,7 @@
     [
      1,
      229,
-     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      230,
@@ -672,7 +672,7 @@
     [
      700,
      939,
-     "dokumentTypLoeschen : Verlauf dokumenttyp_geloescht l.703 ; dokumentTypWiederherstellen (rôle rueckweg + motif, sSet l.730, Verlauf, cloche dispo:verwaltung l.738) ; dokumentTypEndgueltigLoeschen (refuse si pièces, sSet l.763) ; dokumentSpeichern (h3, clientRequestId idempotent, Akte via h3AkteFuerGeste, S205-2 le contrôle tombe si fichier/échéance changent, sSet personalakte l.848 puis verwaltung l.854, Verlauf l.870, retrait des cloches d'Anforderung l.874) ; dokumentLoeschen (motif, archive deletedAt + papierkorbSpur l.920, Verlauf, cloche ma: dokument-geloescht l.932)."
+     "dokumentTypLoeschen : Verlauf dokumenttyp_geloescht l.703 ; dokumentTypWiederherstellen (rôle rueckweg + motif, sSet l.730, Verlauf, cloche dispo:verwaltung l.738) ; dokumentTypEndgueltigLoeschen (refuse si pièces, sSet l.763) ; dokumentSpeichern (h3, clientRequestId idempotent, Akte via h3AkteFuerGeste, S205-2 le contrôle tombe si fichier/échéance changent, sSet personalakte l.848 puis verwaltung l.854, Verlauf l.870, retrait des cloches d'Anforderung l.874) ; dokumentLoeschen (motif, archive deletedAt + papierkorbSpur l.920, Verlauf, cloche ma: dokument-geloescht l.932). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      940,
@@ -687,7 +687,7 @@
     [
      1320,
      1519,
-     "dokumentAnfordern : type connu exigé, cloche ma: dokument-angefordert:<ma>:<typ> (médical non nommé), idempotente si identique, melde l.1373 + Verlauf l.1374 — c'est la porte que dokumentAnfordernAuto appelle au niveau ≥ 4. standardTypenSicherstellen (montage, h3) : sigles et Scheine maison l.1405, sSet l.1408 + Verlauf Systemmigration ; garde de version ; semis neuf ou migration v1→v2 (Aufenthaltstitel+Arbeitserlaubnis fusionnés)."
+     "dokumentAnfordern : type connu exigé, cloche ma: dokument-angefordert:<ma>:<typ> (médical non nommé), idempotente si identique, melde l.1373 + Verlauf l.1374 — c'est la porte que dokumentAnfordernAuto appelle au niveau ≥ 4. standardTypenSicherstellen (montage, h3) : sigles et Scheine maison l.1405, sSet l.1408 + Verlauf Systemmigration ; garde de version ; semis neuf ou migration v1→v2 (Aufenthaltstitel+Arbeitserlaubnis fusionnés). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1520,
@@ -697,7 +697,7 @@
     [
      1789,
      2008,
-     "schulungSpeichern : schulungFehler, mois clos (von, bis, mois traversés AV-17), clientRequestId idempotent, sSet l.1877, Verlauf schulung_angelegt/_bezahlt/_geaendert l.1892, avis au MA (schulungAngekuendigtMitOrt, éclaté par langue, melde) + ménage des sœurs + lecture des conflits du plan l.1911. schulungLoeschen (motif, mois clos, corbeille l.1945, Verlauf, avis « abgesagt » et retrait de l'annonce l.1958). schulungWiederherstellen (rôle+motif, sSet l.1980, cloche dispo:verwaltung l.1989, avis « wieder angesetzt » l.1996). Début de urlaubSpeichern."
+     "schulungSpeichern : schulungFehler, mois clos (von, bis, mois traversés AV-17), clientRequestId idempotent, sSet l.1877, Verlauf schulung_angelegt/_bezahlt/_geaendert l.1892, avis au MA (schulungAngekuendigtMitOrt, éclaté par langue, melde) + ménage des sœurs + lecture des conflits du plan l.1911. schulungLoeschen (motif, mois clos, corbeille l.1945, Verlauf, avis « abgesagt » et retrait de l'annonce l.1958). schulungWiederherstellen (rôle+motif, sSet l.1980, cloche dispo:verwaltung l.1989, avis « wieder angesetzt » l.1996). Début de urlaubSpeichern. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2009,
@@ -727,7 +727,7 @@
     [
      3402,
      3667,
-     "Miroirs Supabase tUpsert l.3414 / tAktivSetzen l.3421 / tEndgueltigLoeschen l.3428 ; façade _verwaltungRepositoryRoh : dual-write dokument_typen (3442/3457/3462/3467/3474), schulungen (3520), kosten_positionen (3555/3576) ; seriellesRepository + torWache par verbe ; export DOKUMENTREGEL_ROLLEN l.3659 ; pavé sur la cloche nicht planbar jamais reprise."
+     "Miroirs Supabase tUpsert l.3414 / tAktivSetzen l.3421 / tEndgueltigLoeschen l.3428 ; façade _verwaltungRepositoryRoh : dual-write dokument_typen (3442/3457/3462/3467/3474), schulungen (3520), kosten_positionen (3555/3576) ; seriellesRepository + torWache par verbe ; export DOKUMENTREGEL_ROLLEN l.3659 ; pavé sur la cloche nicht planbar jamais reprise. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3668,
@@ -1639,7 +1639,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
     "src/modules/verwaltung/repository.js:1373"
    ],
    "ecrit": [
@@ -1650,7 +1650,7 @@
    ],
    "ecran": "VerwaltungBereich › Radars / Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:181)",
    "bouton": "Anforderung senden",
-   "declencheur": "clic | planifié:useDokumentAnfordernAuto (autopilot verw ≥ 4, src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:69)",
+   "declencheur": "clic | planifié:useDokumentAnfordernAuto (autopilot verw ≥ 4, src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:65)",
    "suivants": [
     "verwaltung.dokumentSpeichern"
    ],
@@ -3481,7 +3481,7 @@
       "1": "src/modules/verwaltung/repository.js:2708 (cloche d'échéance dispo:verwaltung, hors niveau)",
       "2": "Regler ohne Wirkung",
       "3": "Regler ohne Wirkung",
-      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 et src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 et src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
       "5": "Regler ohne Wirkung"
      }
     },
