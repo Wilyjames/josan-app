@@ -35,3 +35,22 @@ describe("Verbandbuch und Bande", () => {
   });
   it("nichts gelesen, nichts gemeldet : wie gestern", () => { expect(unfallBefund(null, "2026-12-24")).toBe(null); expect(bande([])).toContain("ruhig"); });
 });
+
+describe("Zahlen-Cockpit : ein nicht gelesener Plan ist kein Umsatz von 0 €", async () => {
+  const { gfPlanFehlt, periodeGrenzen } = await import("../../modules/koordination/gfPeriode.js");
+  const { wocheUngelesenMelden, wocheGelesen, planLeerMelden } = await import("../../lib/planUngelesen.js");
+  const tag = (d) => d.toISOString().slice(0, 10), W = "14.12-20.12.26", am = new Date("2026-12-24T10:00:00Z");
+  afterEach(() => { wocheGelesen(W); planLeerMelden(false); });
+  it("die Grenzen der Periode", () => {
+    const g = (p, a = am) => { const { von, bis } = periodeGrenzen(p, a); return `${tag(von)} ${tag(bis)}`; };
+    expect([g("jahr"), g("quartal"), g("monat"), g("monat", new Date("2026-02-10T10:00:00Z"))]).toEqual(["2026-01-01 2026-12-31", "2026-10-01 2026-12-31", "2026-12-01 2026-12-31", "2026-02-01 2026-02-28"]);
+  });
+  it("eine Woche fehlt : nur ihre Periode ist nicht gemessen ; gelesen : wie gestern", () => {
+    const andere = [{ tag: "07.12-13.12.26" }];
+    expect(gfPlanFehlt(andere, "jahr", am)).toBe(false);
+    wocheUngelesenMelden(W);
+    expect(gfPlanFehlt(andere, "jahr", am)).toBe(true); expect(gfPlanFehlt(andere, "monat", am)).toBe(true);
+    expect(gfPlanFehlt(andere, "monat", new Date("2026-10-10T10:00:00Z"))).toBe(false);
+    expect(gfPlanFehlt([...andere, { tag: W }], "jahr", am)).toBe(false);
+  });
+});
