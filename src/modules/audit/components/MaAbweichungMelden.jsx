@@ -219,8 +219,7 @@ export default function MaAbweichungMelden({
               ? (
                 <label className="mam-feld" data-anker="ma.abweichung.foto">
                   <span className="mam-feld-l">{tt("Foto (freiwillig)")}</span>
-                  <button type="button" className={palette ? "mx-btn line" : "mam-btn"} onClick={(e) => e.currentTarget.nextElementSibling.click()}>📷 {tt(foto ? "Anderes Foto wählen" : "Foto hinzufügen")}</button>{/* 24.12 : le champ natif parlait la langue du navigateur */}
-                  <input hidden type="file" accept="image/*"
+                  <button type="button" className={palette ? "mx-btn line" : "mam-btn"} onClick={(e) => e.currentTarget.nextElementSibling.click()}>📷 {tt(foto ? "Anderes Foto wählen" : "Foto hinzufügen")}</button>{/* 24.12 : le champ natif parlait la langue du navigateur */}<input hidden type="file" accept="image/*"
                     onChange={(e) => setFoto((e.target.files && e.target.files[0]) || null)} />
                   {foto ? <em className="mam-hint">{txt(foto.name)}</em> : null}
                 </label>
