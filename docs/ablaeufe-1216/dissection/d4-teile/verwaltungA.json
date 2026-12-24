@@ -1009,9 +1009,9 @@
    "titre_de": "Kundenstammdaten (LNW-Typ, Rollencodes, Periodizität) anlegen/ändern",
    "appels": [
     "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:128",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:133",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:140"
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:129",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:134",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:141"
    ],
    "ecrit": [
     {
@@ -1182,7 +1182,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:129",
+    "src/modules/verwaltung/hooks.js:126",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:140"
    ],
@@ -1220,7 +1220,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:114",
+    "src/modules/verwaltung/hooks.js:111",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403"
@@ -1326,7 +1326,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:121"
+    "src/modules/verwaltung/hooks.js:118"
    ],
    "ecrit": [
     {
@@ -1354,7 +1354,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:122"
+    "src/modules/verwaltung/hooks.js:119"
    ],
    "ecrit": [
     {
@@ -1380,7 +1380,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:124"
+    "src/modules/verwaltung/hooks.js:121"
    ],
    "ecrit": [
     {
@@ -1406,7 +1406,7 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:79",
+    "src/modules/verwaltung/hooks.js:76",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:96",
+    "src/modules/verwaltung/hooks.js:93",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894"
    ],
    "ecrit": [
@@ -1470,7 +1470,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:80",
+    "src/modules/verwaltung/hooks.js:77",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900"
    ],
    "ecrit": [
@@ -1500,7 +1500,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:81"
+    "src/modules/verwaltung/hooks.js:78"
    ],
    "ecrit": [
     {
@@ -1526,7 +1526,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:82"
+    "src/modules/verwaltung/hooks.js:79"
    ],
    "ecrit": [
     {
@@ -1552,7 +1552,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:147",
+    "src/modules/verwaltung/hooks.js:144",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237"
    ],
    "ecrit": [
@@ -1586,7 +1586,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:97",
+    "src/modules/verwaltung/hooks.js:94",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349"
    ],
    "ecrit": [
@@ -1622,7 +1622,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:111",
+    "src/modules/verwaltung/hooks.js:108",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399"
@@ -1658,7 +1658,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:103",
+    "src/modules/verwaltung/hooks.js:100",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376"
    ],
    "ecrit": [
@@ -1688,7 +1688,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:110"
+    "src/modules/verwaltung/hooks.js:107"
    ],
    "ecrit": [
     {
@@ -1714,7 +1714,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:105"
+    "src/modules/verwaltung/hooks.js:102"
    ],
    "ecrit": [
     {
@@ -1740,7 +1740,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:130",
+    "src/modules/verwaltung/hooks.js:127",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635"
    ],
    "ecrit": [
@@ -1802,7 +1802,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:131",
+    "src/modules/verwaltung/hooks.js:128",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685"
    ],
    "ecrit": [
@@ -1831,7 +1831,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:132"
+    "src/modules/verwaltung/hooks.js:129"
    ],
    "ecrit": [
     {
@@ -1858,7 +1858,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:115",
+    "src/modules/verwaltung/hooks.js:112",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934"
    ],
    "ecrit": [
@@ -1891,7 +1891,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:118"
+    "src/modules/verwaltung/hooks.js:115"
    ],
    "ecrit": [
     {
@@ -1917,7 +1917,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:143",
+    "src/modules/verwaltung/hooks.js:140",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011"
    ],
@@ -1949,7 +1949,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:135",
+    "src/modules/verwaltung/hooks.js:132",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101"
    ],
    "ecrit": [
@@ -1977,7 +1977,7 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:119",
+    "src/modules/verwaltung/hooks.js:116",
     "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43"
    ],
    "ecrit": [
@@ -2007,7 +2007,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:120"
+    "src/modules/verwaltung/hooks.js:117"
    ],
    "ecrit": [
     {
@@ -2033,7 +2033,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/hooks.js:141",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369"
    ],
@@ -2093,7 +2093,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:142",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402"
    ],
    "ecrit": [
@@ -2122,7 +2122,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:146"
+    "src/modules/verwaltung/hooks.js:143"
    ],
    "ecrit": [
     {
@@ -2182,7 +2182,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:123",
+    "src/modules/verwaltung/hooks.js:120",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631"
    ],
    "ecrit": [
@@ -2244,7 +2244,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/hooks.js:145",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811"
    ],
    "ecrit": [
@@ -2274,7 +2274,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833"
    ],
    "ecrit": [
@@ -2303,7 +2303,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:150"
+    "src/modules/verwaltung/hooks.js:147"
    ],
    "ecrit": [
     {
@@ -2329,7 +2329,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:151",
+    "src/modules/verwaltung/hooks.js:148",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892"
    ],
    "ecrit": [
@@ -2359,7 +2359,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:152",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916"
    ],
    "ecrit": [
@@ -2388,7 +2388,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:155"
+    "src/modules/verwaltung/hooks.js:152"
    ],
    "ecrit": [
     {
@@ -2414,7 +2414,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:153",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935"
    ],
    "ecrit": [
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:154"
+    "src/modules/verwaltung/hooks.js:151"
    ],
    "ecrit": [
     {
@@ -4474,7 +4474,7 @@
     {
      "art": "glocke",
      "typ": "client sans LNW-Typ",
-     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:204",
+     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
      "soll": true
     }
    ],
@@ -4521,8 +4521,8 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/KundenStammdaten.jsx:204",
-      "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:228",
+      "1": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
+      "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:229",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"

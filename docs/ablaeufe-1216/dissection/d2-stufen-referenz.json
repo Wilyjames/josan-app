@@ -435,7 +435,7 @@
    },
    {
     "lot": "projekte2",
-    "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1778)."
+    "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1774)."
    },
    {
     "lot": "projekte2",
@@ -451,7 +451,7 @@
    },
    {
     "lot": "projektierung2",
-    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:701, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:711, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
    },
    {
     "lot": "projektierung2",

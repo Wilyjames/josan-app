@@ -806,8 +806,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:369",
-    "src/modules/statistik/components/Wirtschaft.jsx:697",
+    "src/modules/statistik/components/Wirtschaft.jsx:349",
+    "src/modules/statistik/components/Wirtschaft.jsx:669",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -817,7 +817,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:665)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:637)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -857,7 +857,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:742",
+    "src/modules/statistik/components/Wirtschaft.jsx:714",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -872,7 +872,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:740)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:712)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -905,7 +905,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:769",
+    "src/modules/statistik/components/Wirtschaft.jsx:741",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -915,7 +915,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:762)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:734)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -2069,10 +2069,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "ou": "src/modules/statistik/components/Wirtschaft.jsx:228"
+    "ou": "src/modules/statistik/components/Wirtschaft.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/Wirtschaft.jsx:228 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
+    "heute": "src/modules/statistik/components/Wirtschaft.jsx:208 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
     "brancher": "calculer beitragsRangliste côté serveur et signaler un Beitrag bestätigt non suivi d'un Befund"
    },
    "signal_aus": [
@@ -2145,7 +2145,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:344)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:324)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -2172,7 +2172,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:740)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:712)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"

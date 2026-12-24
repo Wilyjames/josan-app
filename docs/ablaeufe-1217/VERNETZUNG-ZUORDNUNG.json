@@ -10102,7 +10102,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10114,7 +10114,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10126,7 +10126,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10138,7 +10138,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:84 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maTeamHeute"
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -20826,7 +20826,7 @@
    "fall": "nie_gelesen",
    "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
    "brancher": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden.",
-   "beleg": "src/modules/planspiel1215/host/vues/filter.js:78",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:74",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -20840,7 +20840,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
    "brancher": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:17",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:15",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -21302,7 +21302,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
    "brancher": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21316,7 +21316,7 @@
    "fall": "nie_gelesen",
    "regler": "Stufe 5 'Lernt selbst' der Bande",
    "brancher": "Rückgängig-Quote und Verlauf als Lernsignal auswerten.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -29296,7 +29296,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.9",
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:987",
+   "beleg": "src/modules/dokumentation/repository.js:981",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29616,7 +29616,7 @@
    "quelle": "D2",
    "id": "D2.notation1.41",
    "was": "Le compte Mitarbeiter n'écrit ni note, ni Schuldfrage, ni barème (maSperre)",
-   "beleg": "src/modules/notation/repository.js:1120-1125",
+   "beleg": "src/modules/notation/repository.js:1121-1125",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -31549,7 +31549,7 @@
    "quelle": "D5",
    "id": "D5.S5.eskalation.geschuetzt",
    "was": "Auf geschuetzten Schritten (Lohn, Geld, Kunde, nicht frei) sind die Eskalationsstufen Vertretung und GF zu.",
-   "beleg": "src/modules/planspiel1215/lesen/regelkreis.js:293",
+   "beleg": "src/modules/planspiel1215/lesen/regelkreis.js:294",
    "art": "stufe",
    "standard": 3,
    "paie": false,
@@ -31593,7 +31593,7 @@
    "quelle": "D5",
    "id": "D5.D5.schutz.lohnBereichStufe1",
    "was": "Selbstständigkeit im Bereich Lohn: 'Lohn bleibt immer bei dir: immer Stufe 1' — Vorschau verweigert jede andere Stufe.",
-   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:170",
+   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:171",
    "art": "stufe",
    "standard": 1,
    "paie": true,
@@ -31637,7 +31637,7 @@
    "quelle": "D5",
    "id": "D5.D5.schutz.lohnSchrittNieSelbst",
    "was": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32990,7 +32990,7 @@
    "quelle": "DL",
    "id": "DL.S-lohnkosten-geste",
    "was": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modu…",
-   "beleg": "src/modules/statistik/lohnkosten.js:182",
+   "beleg": "src/modules/statistik/lohnkosten.js:185",
    "art": "stufe",
    "standard": 4,
    "paie": true,
@@ -39938,7 +39938,7 @@
   {
    "ablauf": "DL.lohn.monatAbschluss",
    "nr": 6,
-   "text": "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
+   "text": "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
    "art": "E2 Server-Takt",
    "ziel": null,
    "domaene": "lohn",

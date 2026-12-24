@@ -3717,7 +3717,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1778 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },

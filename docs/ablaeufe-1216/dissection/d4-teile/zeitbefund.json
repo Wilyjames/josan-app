@@ -1938,7 +1938,7 @@
      "regel": {
       "akteur": "autopilot",
       "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
-      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:439)",
+      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
      },

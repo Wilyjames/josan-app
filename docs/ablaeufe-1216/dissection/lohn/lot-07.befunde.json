@@ -274,7 +274,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:427"
+    "beleg": "src/modules/statistik/lohnkosten.js:421"
    },
    "erkennung": {
     "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
@@ -297,7 +297,7 @@
       "chefin"
      ],
      "rechtZeile": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:57",
-     "schirm": "src/modules/statistik/lohnkosten.js:427",
+     "schirm": "src/modules/statistik/lohnkosten.js:421",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag",

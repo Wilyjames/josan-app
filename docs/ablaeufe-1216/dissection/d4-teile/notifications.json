@@ -807,7 +807,7 @@
     "src/modules/notifications/repository.js:545",
     "src/modules/notifications/repository.js:1345",
     "src/modules/notifications/repository.js:1404",
-    "src/modules/notifications/components/NotificationBell.jsx:322"
+    "src/modules/notifications/components/NotificationBell.jsx:329"
    ],
    "ecrit": [
     {
@@ -1050,7 +1050,7 @@
     "src/modules/notifications/hooks.js:216",
     "src/modules/notifications/repository.js:644",
     "src/modules/notifications/repository.js:1483",
-    "src/modules/notifications/components/NotificationBell.jsx:241"
+    "src/modules/notifications/components/NotificationBell.jsx:248"
    ],
    "ecrit": [
     {
@@ -1095,7 +1095,7 @@
     "src/modules/notifications/hooks.js:219",
     "src/modules/notifications/repository.js:658",
     "src/modules/notifications/repository.js:1487",
-    "src/modules/notifications/components/NotificationBell.jsx:246"
+    "src/modules/notifications/components/NotificationBell.jsx:253"
    ],
    "ecrit": [
     {
@@ -1143,7 +1143,7 @@
     "src/modules/notifications/repository.js:597",
     "src/modules/notifications/repository.js:1515",
     "src/modules/notifications/repository.js:1519",
-    "src/modules/notifications/components/NotificationBell.jsx:258"
+    "src/modules/notifications/components/NotificationBell.jsx:265"
    ],
    "ecrit": [
     {
@@ -1185,7 +1185,7 @@
     "src/modules/notifications/repository.js:779",
     "src/modules/notifications/repository.js:780",
     "src/modules/notifications/repository.js:1537",
-    "src/modules/notifications/components/NotificationBell.jsx:245"
+    "src/modules/notifications/components/NotificationBell.jsx:252"
    ],
    "ecrit": [
     {
@@ -1227,9 +1227,9 @@
    "id": "notifications.relaisBeantworten",
    "titre_de": "Staffelstab-Frage aus der Glocke beantworten",
    "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:224",
-    "src/modules/notifications/components/NotificationBell.jsx:225",
-    "src/modules/notifications/components/NotificationBell.jsx:226"
+    "src/modules/notifications/components/NotificationBell.jsx:231",
+    "src/modules/notifications/components/NotificationBell.jsx:232",
+    "src/modules/notifications/components/NotificationBell.jsx:233"
    ],
    "ecrit": [
     {
@@ -1947,7 +1947,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "menu de correction de la cloche",
-    "ou": "src/modules/notifications/components/NotificationBell.jsx:241"
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:248"
    },
    "erkennung": {
     "heute": null,
@@ -2106,13 +2106,13 @@
     {
      "art": "glocke",
      "typ": "réponse relais",
-     "ou": "src/modules/notifications/components/NotificationBell.jsx:224",
+     "ou": "src/modules/notifications/components/NotificationBell.jsx:231",
      "soll": false
     }
    ],
    "endSignal": "avis retirés (glocke_zurueckziehen, src/modules/notifications/aufraeumen.js:255)",
    "weiter_extern": [
-    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:233)"
    ],
    "domaene": "komm",
    "regler": {
@@ -2256,7 +2256,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "src/modules/notifications/components/NotificationBell.jsx:221 (relaisAntworten)",
+      "daten": "src/modules/notifications/components/NotificationBell.jsx:228 (relaisAntworten)",
       "schwelle": "réponse type seulement si la question a une réponse connue dans les données",
       "sichtbar": "réponse dans la cloche de l'émetteur",
       "zurueck": "fehlt (la question est retirée l.225)"
@@ -2787,12 +2787,12 @@
    "id": "tech.glockeWarteschlange",
    "titre_de": "Warteschlange offline gesendeter Glocken",
    "appels": [
-    "src/modules/notifications/warteschlange.js:25",
     "src/modules/notifications/warteschlange.js:26",
-    "src/modules/notifications/warteschlange.js:48",
-    "src/modules/notifications/warteschlange.js:72",
-    "src/modules/notifications/warteschlange.js:87",
-    "src/modules/notifications/warteschlange.js:117"
+    "src/modules/notifications/warteschlange.js:27",
+    "src/modules/notifications/warteschlange.js:52",
+    "src/modules/notifications/warteschlange.js:96",
+    "src/modules/notifications/warteschlange.js:110",
+    "src/modules/notifications/warteschlange.js:140"
    ],
    "raison": "mécanisme partagé : file localStorage des envois glocke_senden échoués pour raison provisoire, rejouée au retour du réseau (24 h max) ; garantit la livraison des signaux de tous les gestes."
   },
@@ -2800,10 +2800,10 @@
    "id": "tech.rueckzugWarteschlange",
    "titre_de": "Warteschlange offline Rückzüge",
    "appels": [
-    "src/modules/notifications/warteschlange.js:165",
-    "src/modules/notifications/warteschlange.js:175",
-    "src/modules/notifications/warteschlange.js:184",
-    "src/modules/notifications/warteschlange.js:204"
+    "src/modules/notifications/warteschlange.js:188",
+    "src/modules/notifications/warteschlange.js:198",
+    "src/modules/notifications/warteschlange.js:207",
+    "src/modules/notifications/warteschlange.js:228"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués."
   },
@@ -2832,7 +2832,7 @@
     "src/modules/notifications/repository.js:858",
     "src/modules/notifications/repository.js:1043",
     "src/modules/notifications/repository.js:1619",
-    "src/modules/notifications/repository.js:2517",
+    "src/modules/notifications/repository.js:2509",
     "src/modules/notifications/repository.js:2526"
    ],
    "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte."
@@ -2884,7 +2884,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/warteschlange.js:139"
+    "src/modules/notifications/warteschlange.js:162"
    ],
    "raison": "Map.delete en mémoire (nachgespieltMerk), pas une écriture persistante."
   },
@@ -2917,7 +2917,7 @@
     "src/modules/notifications/repository.js:1849",
     "src/modules/notifications/repository.js:1865",
     "src/modules/notifications/repository.js:1884",
-    "src/modules/notifications/components/NotificationBell.jsx:175"
+    "src/modules/notifications/components/NotificationBell.jsx:255"
    ],
    "pourquoi": "Map/Set.delete de caches en mémoire (lectures en vol, envois récents, verrou anti double tap) ; rien n'est écrit."
   },
@@ -2931,7 +2931,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:248"
+    "src/modules/notifications/components/NotificationBell.jsx:175"
    ],
    "raison": "Set.delete du verrou « un geste à la fois » (laufende), mémoire."
   }

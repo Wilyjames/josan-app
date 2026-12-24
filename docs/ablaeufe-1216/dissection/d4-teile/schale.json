@@ -667,9 +667,9 @@
    "id": "abschluss.monatSchliessen",
    "titre_de": "Lohnmonat schließen (Schnappschuss)",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:337",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:339",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:203",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:334",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:336",
     "src/modules/abschluss/repository.js:197",
     "src/modules/abschluss/repository.js:237"
    ],
@@ -711,7 +711,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:210",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
      "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
      "devrait": false
     }
@@ -744,7 +744,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:563",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:560",
      "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
      "devrait": false
     }
@@ -755,9 +755,9 @@
    "id": "abschluss.monatOeffnen",
    "titre_de": "Lohnmonat wieder öffnen",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:245",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:444",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:456",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:242",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:453",
     "src/modules/abschluss/repository.js:302",
     "src/modules/abschluss/repository.js:333",
     "src/modules/abschluss/repository.js:361"
@@ -973,7 +973,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:298",
     "src/modules/phasec/PhaseCSchirme.jsx:302",
-    "src/modules/phasec/PhaseCSchirme.jsx:975"
+    "src/modules/phasec/PhaseCSchirme.jsx:978"
    ],
    "ecrit": [
     {
@@ -981,7 +981,7 @@
      "cible": "aktenRepository.konsolidieren (state:akten, compteur akte|<année>)"
     }
    ],
-   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:963)",
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:966)",
    "bouton": "Akte anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -1033,7 +1033,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:398",
     "src/modules/phasec/PhaseCSchirme.jsx:402",
-    "src/modules/phasec/PhaseCSchirme.jsx:977"
+    "src/modules/phasec/PhaseCSchirme.jsx:980"
    ],
    "ecrit": [
     {
@@ -1115,7 +1115,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:287",
     "src/modules/phasec/PhaseCSchirme.jsx:293",
-    "src/modules/phasec/PhaseCSchirme.jsx:976"
+    "src/modules/phasec/PhaseCSchirme.jsx:979"
    ],
    "ecrit": [
     {
@@ -1128,7 +1128,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:976",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:979",
    "peutAussi": [
     "chefin",
     "master"
@@ -1142,7 +1142,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:510",
     "src/modules/phasec/PhaseCSchirme.jsx:520",
-    "src/modules/phasec/PhaseCSchirme.jsx:974"
+    "src/modules/phasec/PhaseCSchirme.jsx:977"
    ],
    "ecrit": [
     {
@@ -1170,7 +1170,7 @@
    "titre_de": "QM-Freigabe des Kontrollbogens erteilen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:829",
-    "src/modules/phasec/PhaseCSchirme.jsx:1056"
+    "src/modules/phasec/PhaseCSchirme.jsx:1059"
    ],
    "ecrit": [
     {
@@ -1199,7 +1199,7 @@
    "titre_de": "QM-Freigabe zurückziehen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:832",
-    "src/modules/phasec/PhaseCSchirme.jsx:1057"
+    "src/modules/phasec/PhaseCSchirme.jsx:1060"
    ],
    "ecrit": [
     {
@@ -1227,7 +1227,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:559",
     "src/modules/phasec/PhaseCSchirme.jsx:571",
-    "src/modules/phasec/PhaseCSchirme.jsx:1029"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -1257,7 +1257,7 @@
    "id": "phasec.kontrolleErfassen",
    "titre_de": "Kontrolle in der App erfassen (Bewertungen, Mängel, Fotos)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:1029"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -1274,7 +1274,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1029",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1032",
    "peutAussi": [
     "chefin",
     "master",
@@ -1290,7 +1290,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:682",
     "src/modules/phasec/PhaseCSchirme.jsx:696",
     "src/modules/phasec/PhaseCSchirme.jsx:894",
-    "src/modules/phasec/PhaseCSchirme.jsx:1045"
+    "src/modules/phasec/PhaseCSchirme.jsx:1048"
    ],
    "ecrit": [
     {
@@ -1353,8 +1353,8 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:795",
     "src/modules/phasec/PhaseCSchirme.jsx:802",
-    "src/modules/phasec/PhaseCSchirme.jsx:906",
-    "src/modules/phasec/PhaseCSchirme.jsx:1052"
+    "src/modules/phasec/PhaseCSchirme.jsx:909",
+    "src/modules/phasec/PhaseCSchirme.jsx:1055"
    ],
    "ecrit": [
     {
@@ -1383,7 +1383,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:726",
     "src/modules/phasec/PhaseCSchirme.jsx:730",
-    "src/modules/phasec/PhaseCSchirme.jsx:903"
+    "src/modules/phasec/PhaseCSchirme.jsx:906"
    ],
    "ecrit": [
     {
@@ -1412,7 +1412,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:737",
     "src/modules/phasec/PhaseCSchirme.jsx:739",
-    "src/modules/phasec/PhaseCSchirme.jsx:909"
+    "src/modules/phasec/PhaseCSchirme.jsx:912"
    ],
    "ecrit": [
     {
@@ -1449,7 +1449,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:747",
     "src/modules/phasec/PhaseCSchirme.jsx:748",
-    "src/modules/phasec/PhaseCSchirme.jsx:910"
+    "src/modules/phasec/PhaseCSchirme.jsx:913"
    ],
    "ecrit": [
     {
@@ -1478,7 +1478,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:704",
     "src/modules/phasec/PhaseCSchirme.jsx:708",
-    "src/modules/phasec/PhaseCSchirme.jsx:900"
+    "src/modules/phasec/PhaseCSchirme.jsx:903"
    ],
    "ecrit": [
     {
@@ -1509,7 +1509,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:752",
     "src/modules/phasec/PhaseCSchirme.jsx:756",
     "src/modules/phasec/PhaseCSchirme.jsx:887",
-    "src/modules/phasec/PhaseCSchirme.jsx:1037"
+    "src/modules/phasec/PhaseCSchirme.jsx:1040"
    ],
    "ecrit": [
     {
@@ -1534,8 +1534,8 @@
    "id": "phasec.dokumentZustandSetzen",
    "titre_de": "Zustand eines Dokuments setzen (versendet, unterschrieben, abgelehnt)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:914",
-    "src/modules/phasec/PhaseCSchirme.jsx:1059"
+    "src/modules/phasec/PhaseCSchirme.jsx:917",
+    "src/modules/phasec/PhaseCSchirme.jsx:1062"
    ],
    "ecrit": [
     {
@@ -1562,8 +1562,8 @@
    "id": "phasec.dokumentRueckgabe",
    "titre_de": "Unterschriebene Rückgabe ablegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:915",
-    "src/modules/phasec/PhaseCSchirme.jsx:1060"
+    "src/modules/phasec/PhaseCSchirme.jsx:918",
+    "src/modules/phasec/PhaseCSchirme.jsx:1063"
    ],
    "ecrit": [
     {
@@ -1588,8 +1588,8 @@
    "id": "phasec.dokumentNeueVersion",
    "titre_de": "Neue Version eines Dokuments anlegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:916",
-    "src/modules/phasec/PhaseCSchirme.jsx:1061"
+    "src/modules/phasec/PhaseCSchirme.jsx:919",
+    "src/modules/phasec/PhaseCSchirme.jsx:1064"
    ],
    "ecrit": [
     {
@@ -1614,8 +1614,8 @@
    "id": "phasec.dokumentArchivieren",
    "titre_de": "Leistungsnachweis archivieren",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:917",
-    "src/modules/phasec/PhaseCSchirme.jsx:1062"
+    "src/modules/phasec/PhaseCSchirme.jsx:920",
+    "src/modules/phasec/PhaseCSchirme.jsx:1065"
    ],
    "ecrit": [
     {
@@ -1679,11 +1679,11 @@
    "ereignis": {
     "art": "frist",
     "quoi": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-    "ou": "src/modules/abschluss/logic.js:621"
+    "ou": "src/modules/abschluss/logic.js:623"
    },
    "erkennung": {
     "heute": null,
-    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:329)"
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
    },
    "signal_aus": [
     {
@@ -1723,13 +1723,13 @@
      "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
     },
     {
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:188",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:185",
      "plafond": "garde-fou 1",
      "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
     }
    ],
    "trous": [
-    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
+    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
     "Monatsbücher archivés sans réglage de niveau (src/modules/abschluss/repository.js:290) : Regler ohne Wirkung."
    ],
    "alt": [
@@ -1756,7 +1756,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:444"
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:441"
    },
    "erkennung": {
     "heute": null,
@@ -2066,7 +2066,7 @@
       "daten": "plan + chaîne de la Checkliste (src/modules/phasec/PhaseCSchirme.jsx:385)",
       "schwelle": "plan modifié depuis la dernière version (nachfuehrEntscheid)",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:916)"
+      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:919)"
      },
      "stufen": {
       "1": "signaler « plan changé »",
@@ -2271,7 +2271,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "case OK de la Checkliste",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:974"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:977"
    },
    "erkennung": {
     "heute": null,
@@ -2342,7 +2342,7 @@
       "daten": "kontrollKette (src/modules/phasec/PhaseCSchirme.jsx:529) + kontrollZeitraum (src/modules/phasec/PhaseCSchirme.jsx:545)",
       "schwelle": "chantier actif sans Kontrolle vivante (kontrollDokument null) ou plan changé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1061 (versions)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1064 (versions)"
      },
      "stufen": {
       "1": "signaler chantier sans Kontrolle",
@@ -2396,7 +2396,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Kontrolle vorbereiten » depuis l'Akte",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1029"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1032"
    },
    "erkennung": {
     "heute": null,
@@ -2579,7 +2579,7 @@
       "daten": "korrekturanfragen du document",
       "schwelle": "demande de correction reçue",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:916 (nouvelle version)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:919 (nouvelle version)"
      },
      "stufen": {
       "1": "signaler la demande",
@@ -2647,7 +2647,7 @@
       "daten": "rueckgabe du document",
       "schwelle": "retour signé déposé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:916"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:919"
      },
      "stufen": {
       "1": "signaler",
@@ -2741,7 +2741,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Archivieren",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:917"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:920"
    },
    "erkennung": {
     "heute": null,
@@ -2841,13 +2841,13 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/logic.js:544"
+    "src/modules/abschluss/logic.js:546"
    ],
    "raison": "commentaire citant fuerMonat, aucun appel"
   },
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    ],
    "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)"
   },
@@ -2905,7 +2905,7 @@
  ],
  "bugs": [
   {
-   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
    "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu)."
   },
   {
@@ -2915,7 +2915,7 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
    "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)"
   },
   {
@@ -2947,7 +2947,7 @@
    "raison": "dokumentAblage.versenden/geteilt/korrigieren/anManagerZurueck/freigeben/korrekturAnfordern/exportieren/unterschreiben/zustand/rueckgabe/versionAnlegen/archivieren (l.676-915, 1057-1060) non repérés"
   },
   {
-   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1029",
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1032",
    "raison": "kontrolleErfassungSpeichern et saveFile (photos) non repérés"
   },
   {

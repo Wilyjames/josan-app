@@ -1517,7 +1517,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/StammEditor.jsx:416 (inhaber d'une fonction à une date)",
-      "src/modules/tagesbericht/components/Signale.jsx:169 (Funktion unbesetzt)"
+      "src/modules/tagesbericht/components/Signale.jsx:165 (Funktion unbesetzt)"
      ],
      "schwelle": "fonction sans titulaire haupt à partir de demain et un Vertretung de rang 1 existe → préparer l'Übergabe (aperçu) ; jamais de création de fonction ni d'archivage seuls",
      "sichtbar": "aperçu « Was sich ändert » prêt + cloche Leitung",
@@ -3892,10 +3892,10 @@
   {
    "id": "tagesbericht.vorratAlsAufgabe",
    "titre_de": "Fakt aus dem Wochenvorrat als Aufgabe anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:122",
+   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:118",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/WochenVorrat.jsx:130",
+    "src/modules/tagesbericht/components/WochenVorrat.jsx:126",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:250"
    ],
@@ -3908,7 +3908,7 @@
      "cible": "koordinationRepository.todoSpeichern → Todo (refTabelle entscheidungen, refId = id du fait)"
     }
    ],
-   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:169",
+   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:165",
    "bouton": "« Als Aufgabe »",
    "declencheur": "clic",
    "suivants": [],
@@ -3918,7 +3918,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:132",
+     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:128",
      "quoi": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
      "devrait": false
     }

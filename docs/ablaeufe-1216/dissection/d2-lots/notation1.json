@@ -158,7 +158,7 @@
     "notation.ereignisEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/notation/repository.js:1177 ohneWache (cascade) ; serveur supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:195 trg_14n_notation_ma_vorschlag (le MA ne dépose qu'une proposition pour SON check-in, delta recalculé au barème serveur :109)",
+   "droit": "src/modules/notation/repository.js:1178 ohneWache (cascade) ; serveur supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:195 trg_14n_notation_ma_vorschlag (le MA ne dépose qu'une proposition pour SON check-in, delta recalculé au barème serveur :109)",
    "peutAussi": [
     "einsatzleiter",
     "master",
@@ -222,7 +222,7 @@
    "appels": [
     "src/modules/notation/hooks.js:60",
     "src/modules/notation/repository.js:600",
-    "src/modules/notation/repository.js:608"
+    "src/modules/notation/repository.js:609"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:727 (handler)",
@@ -245,7 +245,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif : src/modules/notation/logic.js:76 vorschlagEntscheidungFehler",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif : src/modules/notation/logic.js:76 vorschlagEntscheidungFehler",
    "peutAussi": [
     "master",
     "chefin"
@@ -271,7 +271,7 @@
     "erkannt": "src/modules/zwillingZustand/assistenten.js:306 (notationKonstate, sous zwilling:alle_sinne_1213) — seulement quand l'écran Notation est ouvert (src/modules/notation/components/StellungnahmeBereich.jsx:658)",
     "brancher": "un veilleur hors écran (sinnAbgleichen assistenten.js:418) sur state:notation.notenVorschlaege"
    },
-   "signal_aus": "Verlauf notenvorschlag_entschieden (src/modules/notation/repository.js:602) + retrait de la cloche (src/modules/notation/repository.js:608) ; aucune cloche au Mitarbeiter (Wortlaut 32)",
+   "signal_aus": "Verlauf notenvorschlag_entschieden (src/modules/notation/repository.js:602) + retrait de la cloche (src/modules/notation/repository.js:609) ; aucune cloche au Mitarbeiter (Wortlaut 32)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -336,7 +336,7 @@
     "notation.ereignisEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; bouton seulement si darf (NotationFakten.jsx:65)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; bouton seulement si darf (NotationFakten.jsx:65)",
    "peutAussi": [
     "master",
     "chefin"
@@ -431,7 +431,7 @@
     "notation.puenktlichkeitVorschlagen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1177 ohneWache",
+   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -492,10 +492,10 @@
   {
    "id": "notation.stellungnahmeErfassen",
    "titre_de": "Stellungnahme erfassen (anfordern) / ändern",
-   "fichier_ligne": "src/modules/notation/repository.js:614",
+   "fichier_ligne": "src/modules/notation/repository.js:615",
    "appels": [
     "src/modules/notation/hooks.js:61",
-    "src/modules/notation/repository.js:662",
+    "src/modules/notation/repository.js:663",
     "src/modules/notation/repository.js:122",
     "src/modules/notation/repository.js:142"
    ],
@@ -521,7 +521,7 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -535,7 +535,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:701",
+     "ou": "src/modules/notation/repository.js:702",
      "quoi": "stellungnahme_erstellt / stellungnahme_geaendert",
      "devrait": false
     }
@@ -547,7 +547,7 @@
     "erkannt": null,
     "brancher": "proposer une Stellungnahme depuis un constat négatif de la Durchführung (src/modules/durchfuehrung/repository.js:428) ou une Abweichung QM, au profil einsatzleiter"
    },
-   "signal_aus": "cloche stellungnahme_offen à ma:<id> (src/modules/notation/repository.js:122) + Verlauf (src/modules/notation/repository.js:701) + constat a4591e374e (src/modules/zwillingZustand/assistenten.js:307)",
+   "signal_aus": "cloche stellungnahme_offen à ma:<id> (src/modules/notation/repository.js:122) + Verlauf (src/modules/notation/repository.js:702) + constat a4591e374e (src/modules/zwillingZustand/assistenten.js:307)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -590,12 +590,12 @@
   {
    "id": "notation.stellungnahmeAntworten",
    "titre_de": "Stellungnahme beantworten (Mitarbeiter-App)",
-   "fichier_ligne": "src/modules/notation/repository.js:762",
+   "fichier_ligne": "src/modules/notation/repository.js:763",
    "appels": [
     "src/modules/notation/hooks.js:105",
-    "src/modules/notation/repository.js:786",
-    "src/modules/notation/repository.js:803",
-    "src/modules/notation/repository.js:808"
+    "src/modules/notation/repository.js:787",
+    "src/modules/notation/repository.js:804",
+    "src/modules/notation/repository.js:809"
    ],
    "autres_lieux": [
     "src/modules/notation/components/MaStellungnahme.jsx:95-101 (antworten)",
@@ -618,18 +618,18 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/notation/antwortIdentitaet.js:23 (ne répond que pour lui-même) via src/modules/notation/repository.js:1152 ; nommé dans l'affaire src/modules/notation/repository.js:767 ; torWache muette devant « mitarbeiter » (src/lib/torwache.js:77)",
+   "droit": "src/modules/notation/antwortIdentitaet.js:23 (ne répond que pour lui-même) via src/modules/notation/repository.js:1153 ; nommé dans l'affaire src/modules/notation/repository.js:768 ; torWache muette devant « mitarbeiter » (src/lib/torwache.js:77)",
    "peutAussi": [],
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:808",
+     "ou": "src/modules/notation/repository.js:809",
      "quoi": "« Stellungnahme beantwortet » à dispo:<erstelltVon> (info, ziel view notation)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:793",
+     "ou": "src/modules/notation/repository.js:794",
      "quoi": "stellungnahme_beantwortet (sans le texte)",
      "devrait": false
     }
@@ -641,13 +641,13 @@
     "erkannt": "src/modules/notation/repository.js:122",
     "brancher": ""
    },
-   "signal_aus": "cloche stellungnahme_beantwortet (src/modules/notation/repository.js:808) + Verlauf (src/modules/notation/repository.js:793) + retrait de la bitte (src/modules/notation/repository.js:803)",
+   "signal_aus": "cloche stellungnahme_beantwortet (src/modules/notation/repository.js:809) + Verlauf (src/modules/notation/repository.js:794) + retrait de la bitte (src/modules/notation/repository.js:804)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:849-873 (meineStellungnahmen)"
+      "src/modules/notation/repository.js:850-873 (meineStellungnahmen)"
      ],
      "schwelle": "réponse humaine obligatoire (déposition personnelle) — seul le RAPPEL s'automatise : bitte encore ouverte après 3 jours → nouvelle cloche de rappel",
      "sichtbar": "cloche de rappel au Mitarbeiter, compteur « offen » de la carte",
@@ -658,7 +658,7 @@
    "stufen": {
     "1": {
      "tut": "La carte réclame la réponse ; la réponse remonte par cloche",
-     "pfad": "src/modules/notation/repository.js:808"
+     "pfad": "src/modules/notation/repository.js:809"
     },
     "2": {
      "tut": "Rappel proposé",
@@ -683,14 +683,14 @@
   {
    "id": "notation.antwortErfassenFuerMa",
    "titre_de": "Antwort des Mitarbeiters erfassen (durch die Disposition)",
-   "fichier_ligne": "src/modules/notation/repository.js:762",
+   "fichier_ligne": "src/modules/notation/repository.js:763",
    "appels": [
     "src/modules/notation/hooks.js:63"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:708 (antworten)",
     "src/modules/notation/components/StellungnahmeBereich.jsx:418-427 (bouton)",
-    "src/modules/notation/repository.js:786"
+    "src/modules/notation/repository.js:787"
    ],
    "ecrit": [
     {
@@ -709,7 +709,7 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -717,13 +717,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:793",
+     "ou": "src/modules/notation/repository.js:794",
      "quoi": "stellungnahme_beantwortet (akteur = drole de l'écran)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:808",
+     "ou": "src/modules/notation/repository.js:809",
      "quoi": "die Disposition benachrichtigt sich selbst « beantwortet »",
      "devrait": false
     }
@@ -735,13 +735,13 @@
     "erkannt": null,
     "brancher": "rien à détecter : saisie de document"
    },
-   "signal_aus": "Verlauf stellungnahme_beantwortet (src/modules/notation/repository.js:793)",
+   "signal_aus": "Verlauf stellungnahme_beantwortet (src/modules/notation/repository.js:794)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:762-786"
+      "src/modules/notation/repository.js:763-786"
      ],
      "schwelle": "saisie humaine du texte reçu ; automatisable seulement si la réponse arrive par le formulaire Gespräch (rattacher l'Antrag à l'affaire)",
      "sichtbar": "réponse dans SchuldZeile",
@@ -752,7 +752,7 @@
    "stufen": {
     "1": {
      "tut": "Saisie à la main par la Disposition",
-     "pfad": "src/modules/notation/repository.js:786"
+     "pfad": "src/modules/notation/repository.js:787"
     },
     "2": {
      "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
@@ -777,13 +777,13 @@
   {
    "id": "notation.schuldEntscheiden",
    "titre_de": "Schuldfrage entscheiden / Entscheidung zurücknehmen",
-   "fichier_ligne": "src/modules/notation/repository.js:909",
+   "fichier_ligne": "src/modules/notation/repository.js:910",
    "appels": [
     "src/modules/notation/hooks.js:65",
-    "src/modules/notation/repository.js:949",
-    "src/modules/notation/repository.js:985",
-    "src/modules/notation/repository.js:989",
-    "src/modules/notation/repository.js:1007"
+    "src/modules/notation/repository.js:950",
+    "src/modules/notation/repository.js:986",
+    "src/modules/notation/repository.js:990",
+    "src/modules/notation/repository.js:1008"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:697 (entscheiden)",
@@ -808,7 +808,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/logic.js:385",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/logic.js:385",
    "peutAussi": [
     "master",
     "chefin"
@@ -816,13 +816,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:989",
+     "ou": "src/modules/notation/repository.js:990",
      "quoi": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:970",
+     "ou": "src/modules/notation/repository.js:971",
      "quoi": "schuldfrage_entschieden (vorher → nachher, grund, malus)",
      "devrait": false
     }
@@ -834,14 +834,14 @@
     "erkannt": "src/modules/zwillingZustand/assistenten.js:307 (écran ouvert seulement)",
     "brancher": "veilleur sur stellungnahmen dont unbeantwortetVon est vide et Schuldfrage offen"
    },
-   "signal_aus": "cloche stellungnahme_entschieden au Mitarbeiter (src/modules/notation/repository.js:989) + Verlauf (src/modules/notation/repository.js:970)",
+   "signal_aus": "cloche stellungnahme_entschieden au Mitarbeiter (src/modules/notation/repository.js:990) + Verlauf (src/modules/notation/repository.js:971)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
       "src/modules/notation/logic.js:409-425 (schuldStand)",
-      "src/modules/notation/repository.js:762-786 (réponse et sa date)",
+      "src/modules/notation/repository.js:763-786 (réponse et sa date)",
       "src/modules/notation/logic.js:349 (verursacherEreignis, delta du barème)"
      ],
      "schwelle": "proposer « kein Verschulden » quand la réponse du Mitarbeiter est arrivée et que l'affaire n'a aucun autre constat ; ne JAMAIS poser « verschuldet » seul (motif humain obligatoire) — au niveau 4, « kein Verschulden » après 14 jours sans décision",
@@ -878,10 +878,10 @@
   {
    "id": "notation.stellungnahmeErledigen",
    "titre_de": "Stellungnahme als erledigt schließen",
-   "fichier_ligne": "src/modules/notation/repository.js:874",
+   "fichier_ligne": "src/modules/notation/repository.js:875",
    "appels": [
     "src/modules/notation/hooks.js:64",
-    "src/modules/notation/repository.js:885"
+    "src/modules/notation/repository.js:886"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:693 (erledigen)",
@@ -902,7 +902,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -910,13 +910,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:895",
+     "ou": "src/modules/notation/repository.js:896",
      "quoi": "stellungnahme_status_geaendert",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:885",
+     "ou": "src/modules/notation/repository.js:886",
      "quoi": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
      "devrait": true
     }
@@ -928,7 +928,7 @@
     "erkannt": null,
     "brancher": "clore seul quand toutes les Schuldfragen de l'affaire sont tranchées"
    },
-   "signal_aus": "Verlauf stellungnahme_status_geaendert (src/modules/notation/repository.js:895)",
+   "signal_aus": "Verlauf stellungnahme_status_geaendert (src/modules/notation/repository.js:896)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -945,7 +945,7 @@
    "stufen": {
     "1": {
      "tut": "Clôture à la main",
-     "pfad": "src/modules/notation/repository.js:885"
+     "pfad": "src/modules/notation/repository.js:886"
     },
     "2": {
      "tut": "Proposer la clôture",
@@ -970,11 +970,11 @@
   {
    "id": "notation.stellungnahmeLoeschen",
    "titre_de": "Stellungnahme endgültig löschen (mit Grund)",
-   "fichier_ligne": "src/modules/notation/repository.js:1070",
+   "fichier_ligne": "src/modules/notation/repository.js:1071",
    "appels": [
     "src/modules/notation/hooks.js:69",
-    "src/modules/notation/repository.js:1091",
-    "src/modules/notation/repository.js:1099"
+    "src/modules/notation/repository.js:1092",
+    "src/modules/notation/repository.js:1100"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:529 (stellungnahmeLoeschenMitFrage)",
@@ -995,7 +995,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:1083 ; mois clos src/modules/notation/repository.js:1087",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:1084 ; mois clos src/modules/notation/repository.js:1088",
    "peutAussi": [
     "master",
     "chefin"
@@ -1003,7 +1003,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:1103",
+     "ou": "src/modules/notation/repository.js:1104",
      "quoi": "stellungnahme_geloescht (grund, malusEntfernt)",
      "devrait": false
     }
@@ -1015,13 +1015,13 @@
     "erkannt": null,
     "brancher": "aucun : suppression irréversible, reste humaine"
    },
-   "signal_aus": "Verlauf stellungnahme_geloescht (src/modules/notation/repository.js:1103)",
+   "signal_aus": "Verlauf stellungnahme_geloescht (src/modules/notation/repository.js:1104)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:1074-1089"
+      "src/modules/notation/repository.js:1075-1089"
      ],
      "schwelle": "jamais seul : au mieux proposer la suppression d'un doublon (même Baustelle + Betreff + nommés le même jour)",
      "sichtbar": "proposition dans Mein Zwilling",
@@ -1032,7 +1032,7 @@
    "stufen": {
     "1": {
      "tut": "Suppression à la main avec motif",
-     "pfad": "src/modules/notation/repository.js:1091"
+     "pfad": "src/modules/notation/repository.js:1092"
     },
     "2": {
      "tut": "Signaler un doublon probable",
@@ -1079,7 +1079,7 @@
     "notation.regelnZuruecksetzen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1167,7 +1167,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:248",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:248",
    "peutAussi": [
     "master",
     "chefin"
@@ -1253,7 +1253,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1315,10 +1315,10 @@
   {
    "id": "notation.bewertungLoeschen",
    "titre_de": "Notenpunkt zurücknehmen (mit Grund)",
-   "fichier_ligne": "src/modules/notation/repository.js:1040",
+   "fichier_ligne": "src/modules/notation/repository.js:1041",
    "appels": [
     "src/modules/notation/hooks.js:71",
-    "src/modules/notation/repository.js:1049"
+    "src/modules/notation/repository.js:1050"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:738 (punktZuruecknehmen)",
@@ -1335,7 +1335,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; rôle src/modules/notation/logic.js:549 darfNoteKorrigieren (sonder.note_korrigieren, supabase/migrations/20261028030000_w4_rechte_einheit.sql:212) ; mois clos src/modules/notation/repository.js:1046",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; rôle src/modules/notation/logic.js:549 darfNoteKorrigieren (sonder.note_korrigieren, supabase/migrations/20261028030000_w4_rechte_einheit.sql:212) ; mois clos src/modules/notation/repository.js:1047",
    "peutAussi": [
     "master",
     "chefin",
@@ -1344,19 +1344,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:1056",
+     "ou": "src/modules/notation/repository.js:1057",
      "quoi": "bewertung_geloescht (grund, Summe vorher/nachher)",
      "devrait": false
     }
    ],
-   "doutes": "sonder.note_korrigieren donne le Teamleiter, mais torWache(\"notation\") (src/modules/notation/repository.js:1176) le refuse depuis le 24.10 : le bouton s'affiche pour lui (NotenPosten ne lit que darfNoteKorrigieren) et la porte refuse.",
+   "doutes": "sonder.note_korrigieren donne le Teamleiter, mais torWache(\"notation\") (src/modules/notation/repository.js:1177) le refuse depuis le 24.10 : le bouton s'affiche pour lui (NotenPosten ne lit que darfNoteKorrigieren) et la porte refuse.",
    "ereignis": {
     "art": "eingabe",
     "was": "clic ↺ Zurücknehmen",
     "erkannt": null,
     "brancher": "aucun : correction humaine"
    },
-   "signal_aus": "Verlauf bewertung_geloescht (src/modules/notation/repository.js:1056)",
+   "signal_aus": "Verlauf bewertung_geloescht (src/modules/notation/repository.js:1057)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1373,7 +1373,7 @@
    "stufen": {
     "1": {
      "tut": "Reprise à la main",
-     "pfad": "src/modules/notation/repository.js:1049"
+     "pfad": "src/modules/notation/repository.js:1050"
     },
     "2": {
      "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
@@ -1419,7 +1419,7 @@
     "notation.bewertungZuruecknehmen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1106 (durchfuehrung : master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1177 ohneWache",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung : master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -1499,7 +1499,7 @@
    "declencheur": "geste:durchfuehrung.setzen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/modules/notation/repository.js:1177 ohneWache ; mois clos src/modules/notation/repository.js:346",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/modules/notation/repository.js:1178 ohneWache ; mois clos src/modules/notation/repository.js:346",
    "peutAussi": [
     "master",
     "chefin",
@@ -1563,7 +1563,7 @@
   {
    "id": "notation.tech.seedDemo",
    "appels": [
-    "src/modules/notation/repository.js:1234"
+    "src/modules/notation/repository.js:1235"
    ],
    "raison": "seedeDemoNotation : magasin de démonstration écrit en mode démo (appelé depuis src/legacy/App.jsx:587), sans valeur métier."
   }
@@ -1573,7 +1573,7 @@
    "appels": [
     "src/modules/notation/hooks.js:22"
    ],
-   "raison": "notationRepository.uebersicht() : lecture de state:notation (nurLesen src/modules/notation/repository.js:1171)."
+   "raison": "notationRepository.uebersicht() : lecture de state:notation (nurLesen src/modules/notation/repository.js:1172)."
   },
   {
    "appels": [
@@ -1590,7 +1590,7 @@
   {
    "appels": [
     "src/modules/notation/repository.js:79",
-    "src/modules/notation/repository.js:1046"
+    "src/modules/notation/repository.js:1047"
    ],
    "raison": "abschlussRepository.istGeschlossen(mois) : lecture du verrou de mois clos."
   }
@@ -1740,13 +1740,13 @@
    },
    "endSignal": {
     "was": "cloche stellungnahme_beantwortet à la Disposition, affaire erledigt si plus personne n'est attendu",
-    "beleg": "src/modules/notation/repository.js:808",
+    "beleg": "src/modules/notation/repository.js:809",
     "soll": ""
    },
    "weiter_ausloesung": [
     {
      "ablauf": "D2.notation.schuldfrage",
-     "wie": "automatisch src/modules/notation/repository.js:808 (cloche view notation)",
+     "wie": "automatisch src/modules/notation/repository.js:809 (cloche view notation)",
      "brancher": ""
     }
    ],
@@ -1792,12 +1792,12 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche stellungnahme_beantwortet / file « Schuldfrage(n) zu entscheiden »",
-    "erkannt": "src/modules/notation/repository.js:808 ; src/modules/zwillingZustand/assistenten.js:307 (constat a4591e374e, écran ouvert)",
+    "erkannt": "src/modules/notation/repository.js:809 ; src/modules/zwillingZustand/assistenten.js:307 (constat a4591e374e, écran ouvert)",
     "brancher": "veilleur hors écran"
    },
    "endSignal": {
     "was": "cloche stellungnahme_entschieden au Mitarbeiter (issue, jamais le chiffre)",
-    "beleg": "src/modules/notation/repository.js:989",
+    "beleg": "src/modules/notation/repository.js:990",
     "soll": ""
    },
    "weiter_ausloesung": [],
@@ -1948,9 +1948,9 @@
   "antwortIdentitaet.js lit STAMMDATEN_KEY importé de src/lib/lohnsaetze.js (fichier de paie, non ouvert) — dépendance de la notation envers la paie, Lohn — à disséquer après décision de la Chefin."
  ],
  "bugs": [
-  "src/modules/notation/repository.js:1105 — Verlauf stellungnahme_geloescht lit alt.titel, champ qui n'existe pas (l'affaire porte betreff) : vorher/titel toujours vides ou le statut.",
-  "src/modules/notation/components/StellungnahmeBereich.jsx:457 — NotenPosten rendu sur darfNoteKorrigieren seul (inclut teamleiter) alors que la porte torWache(\"notation\") (src/modules/notation/repository.js:1176) refuse le Teamleiter : bouton visible, geste refusé.",
-  "src/modules/notation/repository.js:809 — cloche « beantwortet » adressée à dispo:<drole de l'auteur> : saisie par la Disposition elle-même (antwortErfassenFuerMa), elle se notifie elle-même."
+  "src/modules/notation/repository.js:1106 — Verlauf stellungnahme_geloescht lit alt.titel, champ qui n'existe pas (l'affaire porte betreff) : vorher/titel toujours vides ou le statut.",
+  "src/modules/notation/components/StellungnahmeBereich.jsx:457 — NotenPosten rendu sur darfNoteKorrigieren seul (inclut teamleiter) alors que la porte torWache(\"notation\") (src/modules/notation/repository.js:1177) refuse le Teamleiter : bouton visible, geste refusé.",
+  "src/modules/notation/repository.js:810 — cloche « beantwortet » adressée à dispo:<drole de l'auteur> : saisie par la Disposition elle-même (antwortErfassenFuerMa), elle se notifie elle-même."
  ],
  "regler_ohne_wirkung": [
   {
@@ -1987,7 +1987,7 @@
  "schutz": [
   {
    "was": "Le compte Mitarbeiter n'écrit ni note, ni Schuldfrage, ni barème (maSperre)",
-   "beleg": "src/modules/notation/repository.js:1120-1125"
+   "beleg": "src/modules/notation/repository.js:1121-1125"
   },
   {
    "was": "Le Mitarbeiter ne répond que pour lui-même",

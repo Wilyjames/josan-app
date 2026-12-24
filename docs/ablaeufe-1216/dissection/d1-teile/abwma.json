@@ -103,9 +103,9 @@
     {
       "id": "abwesenheit.entscheidMaBenachrichtigen",
       "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
-      "appels": ["src/modules/abwesenheit/wirkung.js:269", "src/modules/abwesenheit/wirkung.js:333"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:269", "src/modules/abwesenheit/wirkung.js:325"],
       "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository.sende"}],
-      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:330)",
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:322)",
       "bouton": null,
       "declencheur": "geste:abwesenheit.entscheidTor",
       "suivants": ["abwesenheit.antragZurueckziehen", "abwesenheit.urlaubAenderungBeantragen"],
@@ -114,13 +114,13 @@
       "peutAussi": ["einsatzleiter", "teamleiter", "lohn", "chefin", "master"],
       "signaux": [
         {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:269", "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)", "devrait": false},
-        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:340", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:332", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
       ]
     },
     {
       "id": "abwesenheit.zeitMeldungFolgeErledigen",
       "titre_de": "Nachmeldung/Reklamation als erledigt markieren (Ist erfasst)",
-      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:328"],
+      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:320"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}],
       "ecran": "keine — Wächter zeitMeldung/components/FolgeWaechter.jsx (gemountet von AbwesenheitWaechter.jsx:79)",
       "bouton": null,
@@ -847,7 +847,7 @@
       "titre_de": "Mitfahrt zusagen (Ich komme)",
       "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:442"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen"}],
-      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:875",
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
       "bouton": "Ich komme",
       "declencheur": "clic",
       "suivants": ["ma-profil.fgZusageZurueckziehen"],
@@ -861,7 +861,7 @@
       "titre_de": "Zusage zurückziehen (doch nicht mitfahren)",
       "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:451"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangZurueckziehen"}],
-      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:876",
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
       "bouton": "Doch nicht mitfahren",
       "declencheur": "clic",
       "suivants": [],
@@ -877,7 +877,7 @@
       "titre_de": "Mitfahrt absagen (kann nicht mitfahren)",
       "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:460"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
-      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:877",
+      "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:874",
       "bouton": "Kann nicht mitfahren",
       "declencheur": "clic",
       "suivants": ["fahrgemeinschaft.neuOrganisieren"],
@@ -984,7 +984,7 @@
     {"appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:34", "src/modules/ma/MaPlan.jsx:294", "src/modules/ma/MaPlan.jsx:306", "src/modules/ma-profil/ProfilMaquette.jsx:443", "src/modules/ma-design/MaKopfSlot.jsx:13", "src/modules/ma-design/paletteSaat.js:65", "src/modules/ma-design/paletteSaat.js:70", "src/modules/abwesenheit/luSchalter.js:32"], "raison": "Set.delete / Map.delete auf lokalen Sperren, Hörern oder Bank-Schaltern"},
     {"appels": ["src/modules/abwesenheit/gespraechTermin.js:195", "src/modules/abwesenheit/gespraechTermin.js:290", "src/modules/abwesenheit/gespraechTermin.js:342", "src/modules/abwesenheit/urlaubFeiertageQuelle.js:67", "src/modules/ma-profil/meineDokumente.js:38"], "raison": "Lese-RPC (gespraech_termine_lesen, _lesen_2, gespraech_termin_ma_konten, urlaub_hausfeiertage_lesen, meine_dokumente)"},
     {"appels": ["src/modules/abwesenheit/useAbwesenheitsPruefer.js:17", "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:19", "src/modules/ma-design/neuInTeamDaten.js:21", "src/modules/ma-einreichen/MaC2Antrag.jsx:49"], "raison": "Lesender Repository-Aufruf (einsatzFreigaben, chatRepository.nachrichten, arbeitsunfallRepository.eigene)"},
-    {"appels": ["src/modules/abwesenheit/repository.js:371", "src/modules/abwesenheit/repository.js:380", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4", "src/modules/ma-profil/ProfilMaquette.jsx:898"], "raison": "Kommentar"}
+    {"appels": ["src/modules/abwesenheit/repository.js:371", "src/modules/abwesenheit/repository.js:380", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4", "src/modules/ma-profil/ProfilMaquette.jsx:895"], "raison": "Kommentar"}
   ],
   "ecrans": [
     {"ecran": "Meine Anträge (MA) — Zurückziehen, AU nachreichen, Änderung, Gesprächstermin", "ou": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:31", "profils_vue": ["mitarbeiter"]},

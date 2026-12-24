@@ -623,12 +623,12 @@
   }
  ],
  "bugs": [
-  "src/modules/maDesign2/plan/Plan.jsx:840 — « entfernen » du LN reste offert quand le mois est clôturé (lnZu affiché l.719) ; planGesten.js:128-133 supprime quand même la ligne et le fichier et ne fait que journaliser (ln_entfernt nachAbschluss) : pas de garde de Monatsabschluss côté MA.",
+  "src/modules/maDesign2/plan/Plan.jsx:759 — « entfernen » du LN reste offert quand le mois est clôturé (lnZu affiché l.719) ; planGesten.js:128-133 supprime quand même la ligne et le fichier et ne fait que journaliser (ln_entfernt nachAbschluss) : pas de garde de Monatsabschluss côté MA.",
   "src/modules/maDesign2/plan/planGesten.js:114 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux.",
   "src/modules/maB3/TankNachtraeglich.jsx:53 — D1 (maB3.tankNotfallEinreichen) cite l.169/170 et les gestes Korrigieren/Zurückziehen/Beleg verloren une l.217 inexistante (fichier de 174 lignes) : citations périmées, l'écriture réelle du Notfall (l.52/53) n'est citée nulle part.",
-  "src/modules/maDesign2/plan/Plan.jsx:725 — « Anrufen » du Sakra construit tel:+<tel> brut, sans normTel (contrairement à l.777) : numéro déjà préfixé « + » ou « 0… » → lien faux.",
+  "src/modules/maDesign2/plan/Plan.jsx:644 — « Anrufen » du Sakra construit tel:+<tel> brut, sans normTel (contrairement à l.777) : numéro déjà préfixé « + » ou « 0… » → lien faux.",
   "src/modules/maB3/meinNetto.js:14 — la pastille compte meinMaterial(inventar, bw, maName) sans maId alors que l'écran (MaterialMa.jsx:51) utilise meinMaterialOhneUnterwegs(…, maName, maId) : homonymes / renommage → pastille ≠ écran.",
-  "src/modules/maB3/TankMa.jsx:305 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28).",
+  "src/modules/maB3/TankMa.jsx:301 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28).",
   "src/modules/maB3/materialUebergabe.js:19 — message « über 0 und unter min(menge, draussen) » alors que teilOk accepte n = draussen quand draussen < menge.",
   "src/modules/maDesign2/seedPalette.stunden.js:116 — le monde palette sème des LN st 'digital' alors que le LN digital n'existe plus côté MA (lnDigitalAn.js:14)."
  ]
