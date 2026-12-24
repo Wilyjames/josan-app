@@ -174,11 +174,19 @@ async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, je
   return { vor, nach, r: ids.length ? await mit(neu, { umfang: ids }, ohne) : null, stand: { ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? neu : w)) }, titelVon: MO.optionsTitel };
 }
 /** L'état que l'app a lu, avec ses véhicules, lits et trajets. Pas lu : null. */
-async function standLesen(standVon) {
+export async function standLesen(standVon) {
   const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   return roh && Array.isArray(roh.weeks) ? roh : null;
+}
+/** « Der Zwilling löst » (ersatzLoesen.js) : la meilleure solution pour CES Schichten (`ids`), telles que le plan est, avec les absences connues (`ereignisse`). Un seul calcul : `r.woche` dit ce qui manque, `r.optionen` les chemins. */
+export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3 }, jetzt) {
+  const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl };
+  let r = await imHintergrund(EIN, ev, { opt }); if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev, opt); }
+  return { r, stand: roh, titelVon: MO.optionsTitel };
 }
 /** « Jour copié » : ce que la copie laisse ouvert, et ce qui le comblerait (sicht.js#kopieSicht).
  *  @param k { woche, alt, neu, zellen } : la semaine avant et après le geste, les cases copiées
