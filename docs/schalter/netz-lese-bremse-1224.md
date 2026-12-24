@@ -14,6 +14,8 @@ Le plan ou les chats ne répondent plus. L'app essaie plusieurs portes pour chaq
 
 Une source en panne est redemandée par **une seule** demande, après 2, 5, 15 puis 30 secondes. Pendant les deux premières secondes, l'écran attend ce résultat : une panne d'une seconde ne se voit pas. Ensuite il dit tout de suite que ce n'est pas chargé. Toucher « Erneut laden » lance un essai sans attendre. Quand la source répond, l'écran relit seul ce qui manquait.
 
+Quand le réseau revient (tunnel, ascenseur), la saisie gardée part d'abord. Les lectures font la queue pendant 15 secondes : deux toutes les 0,2 seconde, une seule tant qu'une saisie est en route, après un court repos au hasard. Ce que la personne ouvre du doigt passe devant.
+
 ## Ce que la clé ne change pas
 
 Les écritures ne sont jamais freinées. Un refus (pas le droit) n'est pas une panne. Une seule clé en panne ne ferme qu'elle-même. Sans réseau, rien ne change.

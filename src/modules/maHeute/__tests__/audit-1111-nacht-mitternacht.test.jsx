@@ -80,6 +80,6 @@ describe("H1 · une Schicht de nuit ne disparaît pas à minuit", () => {
     const L = heuteSchichten(D, "Erika Muster", "ma-1", J);
     const zeile = (heute) => lauf(heute, J).find((z) => z.id.startsWith("psa-"));
     expect(zeile(L)).toMatchObject({ g: 1, due: "offen" });                                   // avant : g 0 · « vor Beginn » à 01:30
-    expect(zeile([{ ...L[0], vortag: undefined }])).toMatchObject({ g: 0, due: "vor Beginn" });  // celle de CE soir : inchangé
+    expect(zeile([{ ...L[0], vortag: undefined }])).toMatchObject({ g: 0, due: "vor " + L[0].von });  // celle de CE soir : l'heure (INFO-STANDARD, 23.12)
   });
 });

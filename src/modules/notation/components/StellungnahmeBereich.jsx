@@ -902,7 +902,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {!noten.length &&
             <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
-              {tt(leerSatz("Noch keine Bewertungen."))}
+              {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))}
             </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
@@ -967,7 +967,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   déjà traduites. La phrase d'explication est proposée à la
                   session dans `i18n_manquant`. */}
               <div className="kf-item-h">
-                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen."))} {nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`}</b>
+                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))} {nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`}</b>
               </div>
               <div className="kf-lt-akt no-print st-akt">
                 <JosanWahl className="inp no-print w-text" value={ersterMa}

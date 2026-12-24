@@ -1,5 +1,7 @@
 # Interrupteur `ln:sakra_aendern` — part SERVEUR (train 42, P3 P94, migration 20261113433490)
 
+**État voulu : aus.** Le Chef a refusé ce droit le 23.12.2026 (20:26) : le Sakra ne corrige pas lui-même son Leistungsnachweis. La clé est éteinte dans les deux bases ; ne pas la rallumer sans son mot.
+
 La même clé allume le client (fiche du client : `docs/schalter/ln-sakra-aendern.md`, branche du lot C-LN) et le serveur.
 
 - Où : `app_config.read_from["ln:sakra_aendern"]`. `"an"` = allumé ; absente ou autre valeur : AUS.

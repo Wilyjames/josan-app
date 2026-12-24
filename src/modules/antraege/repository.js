@@ -5,7 +5,7 @@
 //  début de Schicht comme composante PÜNKTLICHKEIT (module notation) —
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -848,7 +848,7 @@ const kv = {
       let zu; await vorschussSperrstandPruefen(lohnMonat, abschlussRepository);   // M3 08.12 (n°27, clé + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », jamais « abgeschlossen »
       try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
-      if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+      if (zu) throw zuFehler(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
     // L'historique des coupes déjà faites — c'est lui qui interdit la seconde
     // DANS LE MÊME MOIS, et qui dit ce qu'il reste à prendre.
@@ -1188,7 +1188,7 @@ const kv = {
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
-      if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
     const jetztIso = jetzt();
     const rest = liste.filter((_, i) => i !== abzugIndex);
@@ -1690,7 +1690,7 @@ const kv = {
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }
       catch { zu = false; }
-      if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
     const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "unbekannt" };   // H1
     // Un no-op ne se journalise pas et ne sonne pas (doctrine `durchfuehrung`) :

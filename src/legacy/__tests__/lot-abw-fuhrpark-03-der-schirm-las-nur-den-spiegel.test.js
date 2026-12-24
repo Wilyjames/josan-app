@@ -63,9 +63,10 @@
 //  dossier mesuré ci-dessus. Ce qui est jugé est donc la ligne livrée,
 //  pas une copie d'elle.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { meinFahrzeug, meineFahrzeugProtokolle } from "../../modules/fuhrpark/logic.js";
+vi.setConfig({ testTimeout: 60000 });   // 23.12 : le premier import des écrans dure 15 à 19 s seul (mesuré) ; à côté de la suite, 20 s ne suffisaient plus. Le délai, pas la mesure
 
 const APP = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
 

@@ -114,8 +114,6 @@ export const PAARE_C_BOX = Object.freeze([
 ]);
 // C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
 const C4_NULL_1223 = [
-  ['import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";', 'import LnwTab from "./LnwTab.jsx";'],
-  ["{tt(keineWocheText())}", '{tt("Keine Woche vorhanden.")}'],
 ];
 /** La vue d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : la phrase nomme qui a envoyé le LN (pas toujours le Sakra) ; les mots d'avant, remis. */

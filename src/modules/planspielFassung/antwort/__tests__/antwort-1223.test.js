@@ -76,7 +76,7 @@ describe("Die Antwort", () => {
   });
   it("die Antwort ging verloren: der Server sagt, was gilt, und die nächsten laufen weiter ; blind heißt es „nicht gelesen“", async () => {
     const w = welt(DREI, { stumm: "2" }); expect(await antwortTun(w.P, DREI, "ja")).toEqual({ stand: "ganz", satz: "3 Aufträge ausgeführt.", fertig: ["1", "2", "3"] });
-    const u = await antwortTun(welt(DREI, { stumm: "2", blind: true }).P, DREI, "ja"); expect(u.stand).toBe("teilweise"); expect(u.satz).toBe("1 Auftrag ausgeführt. Ob der nächste gespeichert ist, ist nicht gelesen. 2 Aufträge sind noch offen.");
+    const u = await antwortTun(welt(DREI, { stumm: "2", blind: true }).P, DREI, "ja"); expect(u.stand).toBe("teilweise"); expect(u.satz).toBe("1 Auftrag ausgeführt. Ob der nächste gespeichert ist, ist nicht gelesen. 1 Auftrag ist nicht bestätigt. 1 Auftrag ist noch offen.");
   });
   it("ein Schritt misslingt: angehalten, gezählt, gesagt ; ein gestoppter Bereich hält nur sich selbst", async () => {
     const r = await antwortTun(welt(DREI, { kaputt: "2" }).P, DREI, "ja"); expect(r).toMatchObject({ stand: "teilweise", fertig: ["1"] }); expect(r.satz).toMatch(/^1 Auftrag ausgeführt\. Der Schritt ist nicht gelungen.*2 Aufträge sind noch offen\.$/);

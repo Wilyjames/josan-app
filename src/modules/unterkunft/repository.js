@@ -4,7 +4,7 @@
 //  Chaque opération passe par la trace universelle (cahier §1) : quoi,
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
-import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, aufSchreiben } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 57 : le pont (clé vernetzung:pont_1218, AUS : rien)
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -92,7 +92,7 @@ async function monatSperrePruefen(monat, was) {
   if (geschlossen) {
     // LOT 524 : le refus porte le mois qu'il nomme, pour qu'un appelant qui
     // parcourt plusieurs mois (planErzeugen) le distingue d'une autre panne.
-    const fehler = new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+    const fehler = zuFehler(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
     fehler.monatGeschlossen = m; const rat = arguments[2]; if (rat) fehler.message += " " + (await sperrRat(m, rat, (x) => abschlussRepository.istGeschlossen(x))); // TRAIN 5 : le refus DIT QUOI FAIRE (le conseil, cinq langues : monatsTore.js) — 3e argument lu par `arguments` : la signature l.56 est figée AU CARACTÈRE par befunde-01 (LAUF 4)
     throw fehler;
   }

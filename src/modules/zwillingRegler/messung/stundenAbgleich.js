@@ -9,7 +9,7 @@
 import { useEffect } from "react";
 import { messungAn } from "./schalter.js";
 import { stundenFuerFakt } from "../conceptReste/effekt.js";
-import { faktAlsEintrag } from "../../zwillingZustand/zustand.js";
+import { faktAlsEintrag } from "../../zwillingZustand/zustand.js"; import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 
 export const ABGLEICH_MS = 60 * 1000;
 export const ABGLEICH_MAX = 200;
@@ -34,7 +34,7 @@ export function stundenMessungen(fakten, schichten, { heute = "", schon = new Ma
 
 /** Un dépôt (au plus un par minute). → { gespeichert } | { fehler, code } | null (rien à faire). */
 export async function stundenAbgleichen(fakten, schichten, { heute = "", porten, jetzt = Date.now() } = {}) {
-  if (!messungAn() || LAEUFT || jetzt - ZULETZT < ABGLEICH_MS) return null;
+  if (!messungAn() || LAEUFT || jetzt - ZULETZT < ABGLEICH_MS || nichtAllesGeladen(QUELLE.plan)) return null;   // A4 24.12 : un plan lu à moitié donne de fausses heures ; elles partent au prochain calcul
   const mess = stundenMessungen(fakten, schichten, { heute, schon: GESENDET });
   if (!mess.length) return null;
   LAEUFT = true; ZULETZT = jetzt;

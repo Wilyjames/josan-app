@@ -3,6 +3,8 @@ import { dranBauen, dranFuerFall, hand, uebergaben, vertretungHeute } from '../d
 import { dranSeite } from '../dranSeite.js'
 import { teil } from '../teile/dran.js'
 import { teilFehler } from '../lauf.js'
+import { anlassNamen } from '../../../tagesbericht/anlassName.js'
+import { kurzHash } from '../../../zwillingZustand/kurzHash.js'
 const T = (id, rolle, status, mehr = {}) => ({ id, besitzerRolle: rolle, status, titel: 'Tun ' + id, createdAt: '2026-03-02T07:00:00Z', ...mehr })
 /** Ein erfundener Ablauf mit drei Schritten: Fuhrpark, Material, Verwaltung. */
 const ablauf = (st, mehr = {}) => { const P = ['fuhrpark', 'material', 'verwaltung'], schritte = P.map((p, i) => ({ nr: i + 1, titel: 'Schritt ' + (i + 1), profil: p }))
@@ -48,6 +50,11 @@ describe('planspielFassung · direkt · wer ist dran (K5)', () => {
     const vor = bau({ ketten: [ablauf(['offen'])] }), d = bau({ ketten: [ablauf(['erledigt', 'offen'])], gelesen: '2026-03-04T08:00:00.000Z' }), s = dranSeite({ faelle: [{ id: 'f1', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'f2', zustaendig: 'qm' }], dran: { ...d, hand: uebergaben(vor, d) } })
     expect(s.f).toEqual({ f1: { profil: 'material', fuer: null, gemessen: true }, f2: { profil: 'qm', fuer: null, gemessen: false } }); expect(s.h).toEqual([{ id: 'k1', art: 'weiter', von: 'fuhrpark', nach: 'material', titel: 'Schritt 2', fall: 'f1' }]); expect(s.um).toBe('2026-03-04T08:00:00.000Z')
     expect(dranSeite({ faelle: [], dran: bau({ regler: null }) })).toBe(null); expect(dranSeite({})).toBe(null)
+  })
+  it('ein Ablauf aus einem Ereignis zeigt nie die Kennung: den Namen, wenn das Projekt gelesen ist, sonst die Art', () => {
+    const k = ablauf(['offen']); k.kette.kontext.anlass = `zwilling:neuer_auftrag:${kurzHash('projekt:p-uebung')}`
+    const namen = anlassNamen([{ id: 'p-uebung', titel: 'Dach Musterhalle', kunde: 'Muster GmbH' }]), a = (o) => bau({ ketten: [k], ...o }).vorgaenge[0].anlass
+    expect(a({ namen })).toBe('Dach Musterhalle, Muster GmbH'); expect(a({})).toBe('Neuer Auftrag'); expect(bau({ ketten: [ablauf(['offen'])] }).vorgaenge[0].anlass).toBe('uebung')
   })
   it('hat die Form eines Teils', () => { expect(teilFehler(teil)).toEqual([]) })
 })

@@ -3059,6 +3059,7 @@ const SERVER = (() => {
     const walk = (d) => {
       const namen = readdirSync(d).sort(cmp);
       for (const n of namen) {
+        if (n.startsWith(".")) continue;   // fichier de passage d'un autre banc (il disparaît pendant la lecture) ; aucun fichier suivi de src ou scripts ne commence par un point
         const p = join(d, n);
         let st;
         try { st = statSync(p); } catch { continue; }
