@@ -39,7 +39,7 @@ export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","unterkunft","fa
 //  affectation, ni sanction (concept §7), et il ne règle aucune règle de la
 //  file de décision (Wortlaut 286, réponse 10).
 // ============================================================
-export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft",qm:"Qualitätsmanagement"};
+import { DROLE_LABEL } from "./profilWort.js"; export { DROLE_LABEL };
 // ------------------------------------------------------------
 //  L'ICÔNE D'UN PROFIL DIT SON MÉTIER (10.08.2026).
 //
