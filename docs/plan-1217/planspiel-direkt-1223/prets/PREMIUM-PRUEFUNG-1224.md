@@ -77,3 +77,16 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Neue Baustelle (`zwilling:neue_baustelle_termin_1224`) | train 31 | **oui** | vu dans l'app, 1440 et 390 | rien |
 | La phrase simple (`josan:zwilling_eins_1223`) | 36af3519d14, cbfc014b289 | **oui** | la phrase et la ligne dessous disent deux fois « 19 … 11 dringend » | demandé à Z0 : garder dessous seulement les Fälle |
 <!-- /Büro -->
+
+<!-- Büro, soir -->
+| Écran (bureau) | sha | avis | vu | fait |
+|---|---|---|---|---|
+| Tagesübersicht | c4/buero-tagesuebersicht-dringend-1224 @ 958d9c39bcd | non → réparé | nombres coupés, grand vide (ligne « Was wäre, wenn … ») | réparé, parti seul derrière le train 31 |
+| Wochenplan, le milieu | c4/buero-wochenplan-mitte-1224 @ d2988b40eb7 | **oui** | demi-boîtes vides, notes jaunes | refait, train 32 |
+| Une quarantaine d'écrans : constats du Zwilling, notes, cartes | c4/buero-zwilling-band-1224 @ 708af430855 | **oui** | tuiles beiges, barres de couleur, cadres pointillés | refait, train 33 |
+| `zwilling:autopilot_bericht_1224`, `nacht_woche_1224`, `schon_ausgefallen_1224` | SMART-3, 97bc6b94c11 | **oui** | « laeuft », « Tagestraeger » dans le texte | demandé à SMART-3 |
+| Wochenplan, une Schicht changée (09-schicht-aendern) | SMART-2 | **oui** | | rien |
+| « Was wäre, wenn … » dans Finanzen | S5, 7e17228612e | **oui** | lien qui répète le titre | demandé à S5 |
+| `zwilling:ziel_drei_plaene_1224` | SMART-4 | **oui** | | rien |
+| `zwilling:stadt_sprechen_1224` | SMART-1 | **oui** | | rien |
+<!-- /Büro, soir -->
