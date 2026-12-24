@@ -77,7 +77,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
   </>);
   const zeilen = sicht.zeilen || [], alleAus = zeilen.length > 0 && zeilen.every((z) => aus.has(z.id));
   const tun = <div className="bpvs-tun">
-    <button type="button" className="btn-prim" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
+    <button type="button" className="btn-prim" data-geste="bester-plan-uebernehmen" disabled={alleAus} title={alleAus ? tt("Alle Änderungen sind abgewählt.") : undefined} onClick={onNehmen}>{tt("Übernehmen")}</button>
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onSoSenden && <button type="button" className="btn-ghost" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
   </div>;
