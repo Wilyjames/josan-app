@@ -3,7 +3,8 @@
 //  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
 //  24.12.2026, Chef : « tu me les remets dans tous les modules ». Tout ce qui sert à travailler est revenu à sa place d'avant : la question à
 //  Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage et Regeln de Rentabilität ; « Lohnkosten für
-//  die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp ; le Prüfassistent n'est plus borné.
+//  die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp.
+//  Lohn (automatisch) : le Prüfassistent défile dans 24rem ; sans cela, le Lohn-Monat est à 2 170 au lieu de 1 051, sa place d'avant.
 //  Restent en bas les cartes qui informent seulement : les bandeaux sans bouton du Wochenplan (Kosten) et la carte du Zwilling de Wirtschaft,
 //  Kosten & Erlöse et Baustellen-Postfach (dès 768 : elle arrivait en retard et poussait l'écran). Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
@@ -29,7 +30,9 @@ export const infoUntenCss = () => `@media screen and (min-width:1024px){
 ${P}>:is(${BANNER},.v2e){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content .fg-bereich{display:flex;flex-direction:column}
-.content .fg-bereich>.v2e{order:1}}
+.content .fg-bereich>.v2e{order:1}
+.rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
+@media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:var(--fs-2xl)}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
 .content :is(${KARTE})>${Z}{order:1;margin-top:var(--sp-4)}}
 .iu-ort{display:none}
