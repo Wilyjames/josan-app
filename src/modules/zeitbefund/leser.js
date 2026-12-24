@@ -90,7 +90,7 @@ const schluesselVon = (e) => (e && e.id)
  *  ferait rendre le premier à la place du second, en silence. La journée ne
  *  varie pas pour une même case, mais elle entre aussi : une clé de cache qui
  *  ignore une partie de l'identité finit toujours par mentir. */
-const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}|${(e && e.maId) || ""}|${(e && e.name) || ""}`;   // L25 : la personne fait partie de la clé (deux occupants d'une case ne partagent pas un relevé)
+const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && (e.sid || e.zelleSid)) || ""}|${tagIsoVon(e)}|${(e && e.maId) || ""}|${(e && e.name) || ""}`;   // L25 : la personne fait partie de la clé (deux occupants d'une case ne partagent pas un relevé)
 
 /**
  *  LA CARTE.

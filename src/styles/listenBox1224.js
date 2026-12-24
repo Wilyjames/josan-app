@@ -13,11 +13,14 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".v2e-karte>ul"];
+/** Au téléphone seulement : les listes de la Lage et du Zahlen-Cockpit qui grandissent avec le nombre de Baustellen (production, 24.12. : 45 000 px à 360). Au bureau, telles qu'au 22.12. */
+export const LISTEN_TELEFON = [".v2t-karten", ".v2l-gruppe", ".v2l-offen", ".v2w", ".zls-aus", '[data-anker="mein-zwilling.signale"] ul'];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). Une ombre au bas de la boîte, la même partout ;
- *  lib/boxMehr.js pose `data-lb-mehr` tant qu'il reste des lignes, et l'enlève au bout. */
-export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN];
+ *  lib/boxMehr.js pose « data-lb-mehr » tant qu'il reste des lignes, et l'enlève au bout. */
+export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN, ...LISTEN_TELEFON];
 const SCHATTEN = 'content:"";display:block;position:sticky;bottom:var(--lb-unten,0px);left:0;z-index:3;flex:none;grid-column:1/-1;width:100%;height:0;margin:0;padding:0;border:0;pointer-events:none;box-shadow:0 0 14px 7px var(--lb-schatten),-20px 0 14px 7px var(--lb-schatten),20px 0 14px 7px var(--lb-schatten)';
+/* « Fahrten je Fahrzeug » : chaque véhicule garde sa propre boîte. Une boîte de plus autour ne montrait qu'un véhicule à la fois, et défilait dans une autre qui défile. */
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
@@ -58,5 +61,9 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
 /* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
+ .shell .content :is(${LISTEN_TELEFON.join(",")})${LANG}>*{flex-shrink:0}}
+/* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
+   Au téléphone seulement ; au bureau, la page du 22.12. */
+@media screen and (max-width:620px){.shell .content [data-anker="kraftstoff.belege-phase"] .kf-liste.ganz${LANG}{${BOX}}}
 `;

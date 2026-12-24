@@ -7,14 +7,12 @@
 //  Pur affichage : toutes les données, tous les gestes et tous les droits viennent de SakraLnBereich (son hook,
 //  hochladen, zuruecknehmen, oeffnen, le Zeitraum). Aucune écriture neuve. Monté sous ui:ma_ln_suivi_v2.
 // ============================================================
-import { useState } from "react"; import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { LN_STATUS_META, sakraZeitraum, sakraZielKey } from "../logic.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 import { lnListeSatz, gruendeZeile } from "../../ma/infoSatz.js"; import { isoDay } from "../../../lib/dates.js"; import { lnFotoPdfAn } from "../../../lib/lnPapier.js"; import { suiviTeile, suiviWann, suiviZeitraum, SUIVI_STIL } from "../sakraLnSuivi.js";
 
-/** MA-2 (23.12.2026) : 92 nachweise akzeptiert = une page de 58 845 de haut ; les plus récents d'abord, le reste au toucher. */
-const ERLEDIGT_ZUERST = 10;
 const lnSatz = (e) => lnListeSatz({ status: e.status, datum: e.dd ? isoDay(new Date(e.dd)) : "", uhrzeit: e.uhrzeit, motiv: e.motiv, foto: lnFotoPdfAn() });
 const worte = (e) => [e.funktion, e.kunde].filter(Boolean).join(" · ");
 /** La pastille d'état : les couleurs des écrans MA (mx-mst). */
@@ -39,7 +37,7 @@ const springe = (id) => {
 
 export default function SakraLnSuivi({ laedt = false, eintraege = [], nichtMoeglich = [], busy = "", nurLesen = false, zr = {}, setZr, zeitraumVon,
   hochladen, zuruecknehmen, oeffnen, onZurueck, regel = "", hinweis = "", leer = null, datei = null, vorschau = null }) {
-  const T = suiviTeile(eintraege, nichtMoeglich); const [alleErledigt, setAlleErledigt] = useState(false);
+  const T = suiviTeile(eintraege, nichtMoeglich);
   const sperre = nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined;
   const n = T.zahlen.zuTun;
   const titel = laedt ? tt("Wird geladen …")
@@ -109,13 +107,12 @@ export default function SakraLnSuivi({ laedt = false, eintraege = [], nichtMoegl
         {kopf("In Prüfung", T.zahlen.inPruefung, I.uhr)}<div className="ln-suivi-liste">{T.inPruefung.map(karte)}</div></section>}
       {T.erledigt.length > 0 && <section id="ln-suivi-erledigt" className="mx-card" data-anker="ln-suivi.erledigt">
         {kopf("Akzeptiert", T.zahlen.erledigt, I.ok)}
-        <div className="ln-suivi-zeilen">{(alleErledigt ? T.erledigt : T.erledigt.slice(0, ERLEDIGT_ZUERST)).map((e) => { const meta = LN_STATUS_META[e.status] || LN_STATUS_META.akzeptiert; return (
+        <div className="ln-suivi-zeilen mx-pfs-liste">{T.erledigt.map((e) => { const meta = LN_STATUS_META[e.status] || LN_STATUS_META.akzeptiert; return (
           <div key={e.key} className="ln-suivi-zeile" data-anker="ln-suivi.zeile" data-status={e.status}>
             <span className="ln-suivi-ri ton-g"><Icon d={I.ok} /></span>
             <span className="ln-suivi-tx"><b className="ln-suivi-kurz">{e.baustelle || tt("Schicht")}</b>
               <small>{suiviWann(e.dd, e.uhrzeit)}{e.status !== "akzeptiert" ? ` · ${tt(meta.label)}` : ""}</small></span>
-            {(e.dateien || []).map((d, i) => <button key={d.fileId || i} type="button" className="mx-mini" onClick={() => oeffnen(d)}><Icon d={I.doc} />{d.fname || `${tt("Nachweis")} ${i + 1}`}</button>)}</div>); })}</div>
-        {!alleErledigt && T.erledigt.length > ERLEDIGT_ZUERST && <button type="button" className="mx-btn line full no-print" data-anker="ln-suivi.erledigt-alle" onClick={() => setAlleErledigt(true)}>{tt("Alle zeigen")} ({T.erledigt.length})</button>}</section>}
+            {(e.dateien || []).map((d, i) => <button key={d.fileId || i} type="button" className="mx-mini" onClick={() => oeffnen(d)}><Icon d={I.doc} />{d.fname || `${tt("Nachweis")} ${i + 1}`}</button>)}</div>); })}</div></section>}
       {!laedt && T.nichtMoeglich.length > 0 && <p className="ln-suivi-leise" data-anker="ln-suivi.gruende">{tt("Nicht möglich")}: {tt(gruendeZeile(T.nichtMoeglich))}</p>}
       {!laedt && T.nichtMoeglich.length > 0 && <details id="ln-suivi-nicht" className="mx-card ln-suivi-mehr" data-anker="ln-sakra.nicht-moeglich">
         <summary className="mx-sec-h"><h3><Icon d={I.stop} />{tt("Nicht möglich")}</h3><small>{T.nichtMoeglich.length} {tt(T.nichtMoeglich.length === 1 ? "Schicht" : "Schichten")}</small><Icon d={I.chev} /></summary>

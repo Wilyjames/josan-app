@@ -94,7 +94,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"Mein Material"}
           </div>
           <h2>
-            {platz ? null : <>{"Alles im Blick."}<br /></>}
+            {"Alles im Blick."}<br />
             {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
           {platz ? null : <p className="mx-hp">
@@ -406,7 +406,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {ueb}
             {bei}
             {verl}
-            {platz ? <PlatzZu titel="So geht es" anker="ma-material-so-gehts" text="Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. Unter „Noch bei mir“ stehen die Positionen, die dir zugeordnet sind. Wähle eine Karte, wenn du Material ins Lager zurückbringst." /> : null}
+            {platz ? <PlatzZu titel="So geht es" offen anker="ma-material-so-gehts" text="Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. Unter „Noch bei mir“ stehen die Positionen, die dir zugeordnet sind. Wähle eine Karte, wenn du Material ins Lager zurückbringst." /> : null}
           </>
         )}
       </div>
