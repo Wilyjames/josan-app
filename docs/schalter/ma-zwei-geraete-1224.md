@@ -28,7 +28,7 @@ Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/
 
 - Leistungsnachweis : par Schicht, la pièce entière. Avant, celui envoyé sans réseau du premier téléphone remplaçait sans un mot celui du second, pourtant plus récent. Maintenant le plus récent vaut, l'autre est tracé, et la barre dit la même phrase. Accepté par le bureau entre-temps : il reste. Refusé par le bureau : le refus visait l'ancien, le nouveau part. Autre Baustelle sous le même numéro : une personne tranche.
 
-- PSA-Bestätigung : par Schicht, au nom. Avant, un collègue qui confirmait entre-temps bloquait la saisie pour toujours. Maintenant elle part, et le retrait aussi. Deux fois la même : une seule reste, sans phrase.
+- PSA-Bestätigung : par Schicht, au nom. Avant, la même personne qui confirmait sur deux téléphones gardait une saisie bloquée pour toujours sur le premier (mesuré au banc ; un collègue qui confirme ne gênait pas). Maintenant une seule reste, sans phrase, et le retrait part aussi.
 
 ## Toujours (sans la clé)
 
