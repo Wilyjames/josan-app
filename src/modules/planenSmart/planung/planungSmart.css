@@ -13,3 +13,8 @@
 /* La réponse à une phrase, et les exemples à toucher. */
 .ps-antwort { display: grid; gap: var(--sp-3); overflow-wrap: anywhere; }
 .ps-antwort .ps-luecke, .ps-antwort .pa2-wer { min-width: 0; }
+/* A1 24.12. : « Im Plan aufgefallen », en tête de « Zu tun ». */
+.ps-hinweise { display: grid; gap: var(--sp-2); padding-block-end: var(--sp-3); overflow-wrap: anywhere; }
+.ps-hinweis { display: grid; gap: var(--sp-1); min-width: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--st-warn-fl); }
+.ps-hinweis-rot { background: var(--st-gefahr-fl); }
+.ps-hinweis .ps-nicht { flex: 1 1 100%; }
