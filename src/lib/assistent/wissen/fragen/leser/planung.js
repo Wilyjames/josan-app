@@ -27,7 +27,12 @@ const erstKommend = (x, l) => [...l.filter((e) => e.iso >= x.heute), ...l.filter
 /** Une semaine en cours se regarde à partir d'aujourd'hui, sauf si elle a été nommée. */
 const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, von: x.heute, wort: `${z.wort}, ab heute` });
 
-const weit = (f) => f.zeit.genannt === "woche" || f.zeit.genannt === "monat";
+const weit = (f) => ["woche", "monat", "spanne"].includes(f.zeit.genannt);
+/** Eine Nacht : mehr als zwei Stunden zwischen 23 und 6 Uhr (ArbZG § 2). Dieselbe Regel für das Büro und den Mitarbeiter. */
+export const istNachtEinsatz = (e) => {
+  const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
+  const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0); return nachtMinutenImDienst((e.week && e.week.monday) || e.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
+};
 const montagDer = (iso) => plusTage(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 export const PLANUNG = {
   "plan-f1": {
@@ -141,11 +146,7 @@ export const PLANUNG = {
     titel: "Nächte", quelle: "Wochenplan (mehr als zwei Stunden zwischen 23 und 6 Uhr)", braucht: ["plan"],
     leser(x) {
       const z = zeitraum(x.f, "monat");
-      const naechteIn = (zeit) => schichtenIn(x, zeit).filter((e) => {
-        const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
-        const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0);
-        return nachtMinutenImDienst(e.week.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
-      }).filter((e) => istOrt(x, e.baustelle)).sort(nachTag), nacht = naechteIn(z);
+      const naechteIn = (zeit) => schichtenIn(x, zeit).filter(istNachtEinsatz).filter((e) => istOrt(x, e.baustelle)).sort(nachTag), nacht = naechteIn(z);
       if (x.f.person) {
         const l = nacht.filter((e) => istPerson(x, e.name, e.maId)), n = einmal(l.map((e) => e.iso)).length, d = zeitraumDavor(x, z), alt = d ? einmal(naechteIn(d).filter((e) => istPerson(x, e.name, e.maId)).map((e) => e.iso)).length : 0;
         return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan${bewegung(d, n, alt)}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
