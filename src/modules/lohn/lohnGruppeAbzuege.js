@@ -36,6 +36,7 @@ export function abzuegeJeFiche(res, jeMa, weiter) {
   }
   Object.defineProperty(map, "nachId", { value: nachId, enumerable: false });
   Object.defineProperty(map, "positionen", { value: positionen, enumerable: false });
+  Object.defineProperty(map, "pfaendungen", { value: jeMa.pfaendungen || null, enumerable: false });
   const r = weiter(res, map);
   return offen.length ? { ...r, abzuegeOffen: offen } : r;
 }

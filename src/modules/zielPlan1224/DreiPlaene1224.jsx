@@ -18,7 +18,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
-import { auftragAus, ZP_TUER } from "./uebernehmen.js";
+import { auftragAus, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -84,9 +84,9 @@ function ZielWahl({ k, hand = {}, setZiel, heute, adresse = null }) {
 }
 
 function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon, bettenVon }) {
-  const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
+  const lehren = useLehrenVorschlag(), [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
-  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [erg, setErg] = useState({ marke: null, r: null, k: null });   // k : le dernier but lu, il tient le volet « Ziel ändern » pendant le calcul suivant
   const [gew, setGew] = useState({ marke: null, b: null });
   const r = erg.marke === marke ? erg.r : null, wahl = gew.marke === marke ? gew.b : null;
@@ -137,7 +137,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   //  un plan par tour : le premier affichage n'attend pas la recherche, et un but changé arrête le calcul d'avant
   useEffect(() => {
     if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
-    let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null };
+    let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren };
     const zeigen = (x) => setErg((e) => ({ marke, r: x, k: x.ziel || e.k }));
     //  dans un Worker : l'écran reste vivant ; sans Worker, le même calcul ici, un plan par tour
     const aufDerSeite = () => {
@@ -147,7 +147,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
     };
     const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, () => { if (lebt) aufDerSeite(); });
     return () => { lebt = false; halt(); if (uhr) clearTimeout(uhr); };
-  }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon]);
+  }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon, lehren]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const unterschiede = unterschiedZeilen(plaene, namen);

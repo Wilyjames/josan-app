@@ -114,8 +114,8 @@ async function zielLesen(o, mit = null) {
   if (!stand) return { halt: "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
   const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
-  const heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
-  const frage = { heute, ziel: { baustelle: z.baustelle, anzahl: z.anzahl, ...(z.kw ? { kw: z.kw } : z.woche ? { montag: montagAb(heute, z.woche === "diese" ? 0 : 1) } : {}), ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined) };
+  const lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen(), heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
+  const frage = { heute, lehren, ziel: { baustelle: z.baustelle, anzahl: z.anzahl, ...(z.kw ? { kw: z.kw } : z.woche ? { montag: montagAb(heute, z.woche === "diese" ? 0 : 1) } : {}), ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined) };
   //  dans un Worker, pour que la fenêtre de Wily reste vivante ; un banc qui pose ses propres options calcule ici
   const r = mit && mit.opt ? dreiPlaene(stand, { ...frage, ...mit.opt }) : await (await import("./hintergrund.js")).dreiPlaeneHinten(stand, frage);
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };

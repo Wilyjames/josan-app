@@ -23,7 +23,7 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js";
+import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
 import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
@@ -162,7 +162,7 @@ export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPl
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf } = {}) {
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
@@ -185,8 +185,11 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const uhr = /^\d{2}:\d{2}$/;
   // T6 : ce que le chantier a vraiment demandé la dernière fois corrige les hypothèses (jamais ce que la personne a dit elle-même)
   const zeitGesagt = uhr.test(txt(z.von)) && uhr.test(txt(z.bis)), tageGesagt = liste(z.tage).length > 0, teamGesagt = liste(z.posten).length > 0;
-  const L = hypothesenLernen(lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
+  const gelesen0 = hypothesenLernen(lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
     plan: { personen: muster ? muster.posten.reduce((n, p) => n + p.anzahl, 0) : null, tage: [0, 1, 2, 3, 4], von: muster ? muster.von : null, bis: muster ? muster.bis : null } });
+  // A1 (erfahrung:lehre_wirkt_1224) : une leçon écrite pour ce Kunde passe avant ce qui a tourné, jamais avant ce que la personne vient de dire ; sans `lehren` : rien
+  const L = lehren && lehren.length ? hypothesenMitLehre(gelesen0, lehreAmOrt(lehren, [...stand.weeks].map(wocheEntpacken).filter(Boolean).sort((a, b) => txt(montagVon(b)).localeCompare(txt(montagVon(a)))), baustelle, { tage: tageGesagt ? liste(z.tage) : null }),
+    { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, zeit: zeitGesagt } }) : gelesen0;
   const lern = (feld) => L.gelernt.find((x) => x.feld === feld && x.gilt);
   const sVon = zeitGesagt ? txt(z.von) : lern("zeit") ? L.von : uhr.test(txt(z.von)) ? txt(z.von) : muster ? muster.von : null, sBis = zeitGesagt ? txt(z.bis) : lern("zeit") ? L.bis : uhr.test(txt(z.bis)) ? txt(z.bis) : muster ? muster.bis : null;
   if (!sVon || !sBis) return yield ende1({ gelesen: true, schreibt: false, kopie: true, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: "Keine Schichtzeit: im geladenen Plan steht keine Schicht, sag die Uhrzeit dazu." });

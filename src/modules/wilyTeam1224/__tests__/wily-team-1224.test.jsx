@@ -6,7 +6,7 @@
 //   ④ « Für dich » : AUS, pas encore lu, Nur-Ansicht = l'objet reçu ; AN = le groupe « Wartet auf dein Ja » en tête, compté, qui mène au chat ;
 //   ⑤ ce que l'habit lit (zeichen.js) est vraiment écrit par AuftragKarte ;
 //   ⑥ le chat : l'accueil et ses quatre questions, le champ d'AssistentFrage ; une question apportée part tout de suite ;
-//   ⑦ les portes vues de Team ; ⑧ le montage dans App.jsx et dans Team ; ⑨ le style reste sous #wily-faden.
+//   ⑦ les portes vues de Team ; ⑧ le montage dans App.jsx et dans Team ; ⑨ le style reste sous #wily-faden (et le tiroir .wpl-lade) ; ⑩ le menu de l'avatar, Team déjà ouvert.
 //  Monde inventé (s8-welt). Rendu par renderToStaticMarkup ; le doigt, le clavier et le défilement : le banc commun (vraie app), hors de ce fichier.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -20,15 +20,19 @@ import { AUFTRAEGE_KEY } from "../../../lib/assistent/auftraege.js";
 import { VERLAUF_KEY } from "../../../lib/assistent/gedaechtnis.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { hasTeuer } from "../../../../scripts/lib/css-has-eben.mjs";
+import { leichtText } from "../../../lib/assistent/leicht1224.js";
+import { VERLAUF } from "../../assistent/handelnBueroHilfe.js";
 import { welt as s8Welt, MALIK, woche } from "../../../lib/assistent/__tests__/s8-welt.js";
 import TeamChats from "../../maTeamB1/TeamChats.jsx";
 import TeamFuerDich from "../../maTeamB1/TeamFuerDich.jsx";
 import { chatsZeilen, chatsZahlen } from "../../maTeamB1/chatsZeilen.js";
 import { FUER_DICH_LEER } from "../../maTeamB1/useTeamFuerDich.js";
+import { zurueckGeste } from "../../maTeamB1/teamZurueckGeste.js";
+import { rueckTasteEinrichten } from "../../maB3/rueckTaste.js";
 import { WILY_FADEN_SCHALTER, wilyFadenAn, wilyFadenSetzen } from "../schalter.js";
-import { mitWilyZeile, mitWilyFuerDich, wilyZeile } from "../imTeam.js";
+import { mitWilyZeile, mitWilyFuerDich, nachDerFeuille, wilyZeile } from "../imTeam.js";
 import { letzteAntwort, wartetAufJa } from "../vorschau.js";
-import { standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
+import { schrittWort, spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
 import { tuerenImTeam } from "../tueren.js";
 import { WILY_BEISPIELE } from "../ersteFragen.js";
 import WilyFaden from "../WilyFaden.jsx";
@@ -105,13 +109,27 @@ describe("⑤ ce que l'habit lit dans une phrase", () => {
     for (const [t, z, breit] of [["Entwurf — wartet auf dein Ja", "wartet", false], ["Noch nicht gesendet. Drück auf „Ja“.", "wartet", true], ["Noch nicht gesendet. So geht es nicht.", "da", true], ["Schon erledigt, nichts mehr zu tun", "fertig", true], ["Dein Auftrag", "da", false], ["Es fehlt noch etwas", "da", false]]) { expect(zustandFuer(t), t).toBe(z); expect(standBreit(t), t).toBe(breit); }
     for (const anker of ["assistent.befehl.entwurf", "assistent.befehl.vorschau", "assistent.befehl.ja", "assistent.befehl.nein"]) expect(html).toContain(`data-anker="${anker}"`);
   });
+  it("l'étape de la trace se dit dans les mots que l'app a déjà pour elle ; toute autre étape reste telle quelle", () => {
+    expect(schrittWort(VERLAUF)).toBe(leichtText(VERLAUF)); expect(schrittWort(VERLAUF)).toBe("Das wird gespeichert"); expect(fs.readFileSync("src/lib/assistent/auftragKatalog.js", "utf8")).toContain(`"${VERLAUF}"`);
+    for (const t of ["Deine Frage an das Büro senden; die Antwort steht unter Anträge", "Das wird gespeichert", "", null]) expect(schrittWort(t), String(t)).toBeNull();
+    const befehl = { titel: "Frage an das Büro", wartetAufJa: true, pruefungen: [], auftrag: { id: "x", vorschau: ["Deine Frage senden", VERLAUF] }, entwurf: { art: "buero", zeilen: [] } }, html = r(h(AuftragKarte, { befehl, stand: "offen", onJa() {}, onNein() {} }));
+    expect([...html.match(/<ol class="jab-vorschau"[^>]*>(.*?)<\/ol>/)[1].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => schrittWort(m[1]))).toEqual([null, "Das wird gespeichert"]);
+  });
   it("l'icône d'un fait", () => {
-    const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Alles da.": "punkt" };
+    const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Heute bist du mit Alba Testmann da.": "person", "Fahrt: Mit Alba Testmann": "auto", "Sag es bitte mit anderen Worten.": "punkt", "Alles da.": "punkt" };
     for (const [satz, z] of Object.entries(F)) expect(zeichenFuer(satz), satz).toBe(z);
   });
   it("un mot plus large que la carte d'un téléphone se dit, la phrase se fait plus petite ; tout le reste garde sa taille", () => {
     const F = [["Morgen ist der Treffpunkt auf der Baustelle.", null], ["Einstieg in die Fahrgemeinschaft: 06:20 Uhr", null], ["Dein Unterweisungsnachweis fehlt.", null], ["Musterstadt-Obergeschossenhausen, 07:00–15:00", null], ["", null], ["Deine Krankenversicherungsnummer ist hinterlegt.", "1"], ["„Arbeitsunfähigkeitsbescheinigung“ fehlt", "2"]];
     for (const [satz, w] of F) expect(wortWeit(satz), satz).toBe(w);
+  });
+  it("« mot : valeur » en deux colonnes quand le mot est court et que la valeur y tient, mot par mot et en quatre lignes ; sinon la ligne reste comme avant", () => {
+    const F = [["Fahrt:", "Mit Alba Testmann", true], ["Unterkunft:", " Haus Übungsblick · bis So 27.12.", true], ["Danach:", "Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sicherungsposten", true],
+      ["Erwartetes Material:", "Absperrgitter", false], ["Alba Testmann-Probe:", "Sicherungsposten", false], ["Nachweis:", "Baustelleneinrichtung", false], ["", "Alles da.", false],
+      ["Hinweis:", "Der Schlüssel für den Lagerraum liegt beim Pförtner am Tor 2, bitte vor der Schicht dort abholen und danach zurückgeben.", false]];
+    for (const [wort, wert, ja] of F) { expect(spalteGeht(wort, wert), wort + wert).toBe(ja); expect(spalteGeht(wort, wert, 30), wort + wert).toBe(!!wort && wort.length <= 12); }   // 30 : un écran large
+    expect(spalteGeht("Fahrt:", "Mit Alba Testmann", 4)).toBe(false);   // petit téléphone, grande écriture
+    expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain('<span className="ja-satz-w">');   // le mot gris porte vraiment ce nom
   });
 });
 
@@ -156,11 +174,15 @@ describe("⑧ le montage", () => {
     expect(team).toContain("const wilyAn = !!wily && wilyFadenAn();"); expect(team).toContain("wilyAn ? mitWilyZeile(zeilen, { nurLesen }) : zeilen"); expect(team).toContain("const fd = wilyAn ? { ...fdHaus, daten: fdDaten } : fdHaus;");
     expect(team).toContain('const wilyEl = wilyAn && ansicht === "wily" ?'); expect(team).not.toContain("WilyFaden.jsx"); expect(fs.readFileSync("src/modules/wilyTeam1224/imTeam.js", "utf8")).toContain('faul(() => import("./WilyFaden.jsx"))');
   });
+  it("le téléphone ne tire pas la plateforme du bureau : aucun fichier d'ici ne l'importe (un seul import commun, et son morceau suit, même clé éteinte) ; la sphère est prise par son adresse", () => {
+    for (const f of fs.readdirSync("src/modules/wilyTeam1224").filter((x) => /\.jsx?$/.test(x))) expect(fs.readFileSync(`src/modules/wilyTeam1224/${f}`, "utf8"), f).not.toMatch(/(?:from|import)\s*\(?\s*["'][^"']*wilyPlattform1224/);
+    expect((chat().match(/<img src="[^"]*wilyPlattform1224\/bilder\/kugel\.webp"/g) || []).length).toBe(2); expect(fs.existsSync("src/modules/wilyPlattform1224/bilder/kugel.webp")).toBe(true);
+  });
 });
 
 describe("⑨ le style", () => {
   const D = "src/modules/wilyTeam1224/stil/", blatt = fs.readdirSync(D).filter((f) => f.endsWith(".css")).map((f) => [f, fs.readFileSync(D + f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")]);
-  const ORT = /^(?:html\[data-tastatur\] )?#wily-faden|^(?:\[data-theme="dark"\] )?\.maapp \.wtm$|^\.maapp \.macontent:has\(>#wily-faden\)$|^\.maapp:has\(#wily-faden\) \.jd-knopf$/;
+  const ORT = /^(?:html\[data-tastatur\] )?(?:#wily-faden|:is\(#wily-faden,\.wpl-lade\))|^(?:\[data-theme="dark"\] )?\.maapp \.wtm$|^\.maapp \.macontent:has\(>#wily-faden\)$|^\.maapp:has\(#wily-faden\) \.jd-knopf$/;
   const teile = (s) => { const l = [""]; let t = 0; for (const c of s) { if (c === "(" || c === "[") t += 1; if (c === ")" || c === "]") t -= 1; if (c === "," && !t) l.push(""); else l[l.length - 1] += c; } return l.map((x) => x.trim()); };
   it("chaque règle vit sous le chat : ni « Heute », ni le bureau, ni les autres fils ne changent ; aucun `:has()` cher, aucun !important", () => {
     for (const [f, t] of blatt) {
@@ -177,5 +199,22 @@ describe("⑨ le style", () => {
       expect(t, f).not.toMatch(/font-style:\s*(?:italic|oblique)/);
     }
     for (const f of fs.readdirSync("src/modules/wilyTeam1224").filter((x) => /\.jsx?$/.test(x))) expect(fs.readFileSync(`src/modules/wilyTeam1224/${f}`, "utf8"), f).not.toMatch(/newsreader|schrift\//i);
+  });
+});
+
+describe("⑩ « Frag Wily » du menu de l'avatar, Team déjà ouvert sur sa liste", () => {
+  // une fenêtre dont le retour arrive au tour suivant, comme dans un navigateur
+  const fenster = () => { const pile = [{ josanOrt: "/ma/chat" }], h = new Set(); return { pile, setTimeout, clearTimeout, location: { href: "https://bank.test/ma/chat" }, addEventListener: (_, f) => h.add(f), removeEventListener: (_, f) => h.delete(f),
+    history: { get state() { return pile[pile.length - 1]; }, pushState: (s) => { pile.push(s); }, replaceState: (s) => { pile[pile.length - 1] = s; }, back: () => { setTimeout(() => { pile.pop(); [...h].forEach((f) => f({})); }, 5); } } }; };
+  const lauf = async (oeffnen) => { const w = fenster(), zu = vi.fn(), menue = rueckTasteEinrichten(w, () => {}); expect(w.pile).toHaveLength(2); menue.ab(); oeffnen(() => zurueckGeste({ offen: true, fenster: w, schliessen: zu }), w); await new Promise((r) => { setTimeout(r, 60); }); return { w, zu }; };
+  it("le chat s'ouvre après le retour du menu et reste ouvert ; ensuite le Retour ramène à la liste, sans entrée morte", async () => {
+    const { w, zu } = await lauf((auf, f) => nachDerFeuille(auf, f)); expect(zu).not.toHaveBeenCalled(); expect(w.pile).toHaveLength(2); expect(w.pile[1].maTeamFaden).toMatch(/^team-/); expect(w.pile[1].maB3Vue).toBeUndefined();
+    w.history.back(); await new Promise((r) => { setTimeout(r, 20); }); expect(zu).toHaveBeenCalledTimes(1); expect(w.pile).toHaveLength(1);
+  });
+  it("témoin : ouvert tout de suite, le retour du menu le refermait", async () => { expect((await lauf((auf) => auf())).zu).toHaveBeenCalledTimes(1); });
+  it("aucune feuille au sommet, ou pas d'historique : tout de suite ; un retour qui ne vient pas : après un court délai, une seule fois", async () => {
+    const w = fenster(), auf = vi.fn(); nachDerFeuille(auf, w); expect(auf).toHaveBeenCalledTimes(1); nachDerFeuille(auf, null); expect(auf).toHaveBeenCalledTimes(2);
+    w.pile.push({ maB3Vue: true }); nachDerFeuille(auf, w, 10); expect(auf).toHaveBeenCalledTimes(2); await new Promise((r) => { setTimeout(r, 30); }); expect(auf).toHaveBeenCalledTimes(3); w.history.back(); await new Promise((r) => { setTimeout(r, 20); }); expect(auf).toHaveBeenCalledTimes(3);
+    expect(fs.readFileSync("src/modules/maTeamB1/TeamMaB1.jsx", "utf8")).toContain('nachDerFeuille(() => oeffne({ art: "wily" }))');
   });
 });

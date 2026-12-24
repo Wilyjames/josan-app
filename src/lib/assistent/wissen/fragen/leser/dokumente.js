@@ -48,7 +48,7 @@ const betroffen = (x, e) => { const id = txt(e.maId) || txt(e.ref), m = liste(x.
 const betrifft = (x, e, person) => { const n = betroffen(x, e); return n ? gleicherName(n, person) : txt(person).toLowerCase().split(/\s+/).filter((w) => w.length >= 3).every((w) => txt(e.ref).toLowerCase().includes(w)); };
 const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$/i;
 const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
-const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung/i, "Schulungen"], [/psa|schutzkleidung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"]];
+const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung|unterweisung/i, "Schulungen"], [/psa|schutzkleidung|schutzausrüstung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"], [/dokument|nachweis|unterlage|papier/i, "Dokumente"]];
 
 export const DOKUMENTE = {
   "dok-f1": {
@@ -103,7 +103,7 @@ export const DOKUMENTE = {
       if (vw) {
         const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;
         const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
-        if (!l.length) return satz(`${z.wort}: In deinem Bereich steht keine Änderung${zu} im Verlauf.`, [], { ziel, grenze });
+        if (!l.length) return satz(`${z.wort}: In deinem Bereich steht keine Änderung${x.f.person ? ` zu ${x.f.person}` : ""}${thema ? ` (${thema[1]})` : ""} im Verlauf.`, [], { ziel, grenze });
         return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} in deinem Bereich${zu}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
       }
       if (ueber) {   // Z0 24.12 : « Verlauf von … » : was diese Person betrifft oder was sie selbst getan hat
