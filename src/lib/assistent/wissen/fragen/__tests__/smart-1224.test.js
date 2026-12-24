@@ -150,3 +150,10 @@ it("die Audit-Proben : Stand, keine gezogen, nicht eingeschaltet, kein Recht", (
   const f = (P) => text(frag("qm", "Öffne die Audit-Probe", mitSmart({ smartProben: P })));
   expect(f({ liste: [] })).toContain("Es ist noch keine Audit-Probe gezogen."); expect(f({ aus: true })).toContain("nicht eingeschaltet"); expect(f({ recht: true })).toContain("gehört nicht zu deinem Bereich");
 });
+
+it("« Mietpreise », « Was kostet uns die Miete? » : das Haus, wo das Profil es sieht ; sonst das Mietmaterial (Recht 9)", () => {
+  for (const q of ["Was kostet uns die Miete?", "Welche Mietpreise haben wir?", "Wie hoch sind die Mietpreise?"]) {
+    for (const p of ["statistiker", "material", "lohn"]) expect(schriftlich(q, {}, p), `${p} ${q}`).toMatch(/^⇢wi-f17/);
+    for (const p of ["unterkunft", "verwaltung", "chefin", "einsatzleiter"]) expect(schriftlich(q, {}, p), `${p} ${q}`).toMatch(/^⇢unt-f10/);
+  }
+});

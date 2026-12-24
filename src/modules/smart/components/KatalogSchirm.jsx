@@ -124,7 +124,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
       <header className="kat-kopf">
         <h2 className="kat-titel">{tt("Was kann ich dich fragen?")}</h2>
         <p className="kat-sub">
-          {zahlErlaubt} {tt("Sätze für dein Profil")} · {zahlLesbar} {tt("davon schon lesbar")}
+          {zahlErlaubt} {tt("Sätze für dein Profil")}{zahlLesbar < zahlErlaubt ? <> · {zahlLesbar} {tt("davon schon lesbar")}</> : null}
         </p>
       </header>
 

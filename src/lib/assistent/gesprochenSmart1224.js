@@ -79,6 +79,9 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["verwaltung", "chefin", "master"]), istMensch],
   B(`wer braucht(?: bald| wieder| noch)? eine(?: neue)? (?:unterweisung|schulung|auffrischung)|bei wem (?:läuft|ist) (?:die|eine) (?:unterweisung|schulung) (?:ab|abgelaufen)`, Z("pers-f8"), ["verwaltung"]),
   B(`wie viel (?:haben wir|wurde)((?: \\S+){0,3}?) (?:ausgegeben|bezahlt)`, "Wie viel hat der Kraftstoff$1 gekostet", ["kraftstoff"]),
+  // « Miete » : das Haus, wo das Profil die Unterkünfte sieht ; sonst das gemietete Material (Recht 9 des Chefs : der Statistiker sieht diese Preise)
+  ...[[Z("unt-f10", ""), ["unterkunft", "verwaltung", "chefin", "master", "einsatzleiter", "teamleiter"]], [Z("wi-f17", ""), ["statistiker", "material", "lohn"]]].map(([ziel, wer]) =>
+    B(`(?:welche|was für|wie hoch sind|zeig mir|zeige mir|wie sind)(?: die| alle| unsere)? mietpreise(?: haben wir| gibt es| zahlen wir| für das material)?|was (?:kostet|kosten|zahlen wir für)(?: uns)?(?: die| unsere)? mieten?(?: insgesamt| gerade)?`, ziel, wer)),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),
