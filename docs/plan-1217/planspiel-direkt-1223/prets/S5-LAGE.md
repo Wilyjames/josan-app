@@ -1,5 +1,24 @@
 # S5-LAGE : lots prêts (branche `c4/smart-josan-lage-1223`, base c8df5beecde + e783488af57 de S7)
 
+## 24.12. · La Lage plus tôt, un seul compte sur /koord : `c4/h98-eine-zahl-1224` @ 29a8c25df9f410d63f63bdb60d090743afed8bf4
+Base : production e693a0bb127. Contient aussi c4/h98-zahl-fertig-1224 de Z0 (626af639c0c). Aucune migration, aucune clé nouvelle.
+
+- **Ouverture au bureau** (`josan:zwilling_eins_1223`, éteinte : l'écran d'hier) : pendant « wird geladen », les trois premières choses de « Bei dir », dès que le serveur les a dites ; sans nombre, il n'est pas encore sûr. Une seule image jusqu'à la Lage : l'écran « Lädt … » ne s'intercale plus. Aucune lecture de plus. Jamais dans le monde de démonstration.
+- La Kette se lit pendant que l'app se construit ; la bande du haut ne pousse plus la Lage hors de la vue.
+- **/koord** : seul le menu mesure pour le serveur ; Koordination et GF-Cockpit n'ajoutent que ce que le menu ne mesure pas. Le Radar suit la file du serveur, comme le bouton J.
+- « 38 Zeilen, 18 dringend · 178 Fälle », et « · 2 auf später » quand des cas sont reportés (Kompass, Koordination, GF-Cockpit, Lage, Mein Überblick).
+
+| 360, processeur ×4, 60 ms par requête, médiane de 7 | avant | après |
+|---|---|---|
+| premier contenu utile, chefin | 3,8 à 4,3 s | **1,6 à 1,7 s** |
+| premier contenu utile, einsatzleiter | pas mesuré | **1,3 s** |
+| la Kette avec ses chiffres | 5,2 à 6,0 s | 2,7 à 3,1 s |
+
+La Lage ENTIÈRE n'est donc pas sous 2 s. Reste : arrivée du code 1,2 s, attente des données 1,0 s, premier dessin de toute l'app 0,9 à 1,1 s. SRV2 a mesuré la production : les petites lectures de la Kette y prennent 16 ms ensemble, le serveur n'est pas la cause.
+
+Tests : 1 415 fichiers voisins avant la dernière réunion, 15 180 verts, 10 rouges ; les miens réparés. Sur la dernière tête, 2 416 verts et trois rouges pas à moi : la taille 14px (maSchrift1224.js), le registre v10, la fusion 6691e343501 pas nommée. g2-gruppe-zaehlt attend encore la ligne d'avant Z0. Tests de navigateur, grande série, vrai téléphone : pas joués.
+Mesures à rejouer : `scripts/smart-lage-1223/start-lage.mjs`, `sichtbar.mjs`, `koord-gleich.mjs`. Image (noms inventés) : `S5-LAGE-START-360.jpg`.
+
 ## 24.12. · Un seul nombre partout : `c4/h98-eine-zahl-1224` @ 9500f41b87eb403ade1f317d232616e7e2594234
 Base : `c4/rouges-ganz-1-1224` @ 2c18a66ad306bbfa5821c91dd4f1cd145b5b7a4b (contient `c4/h98-suite-1224` @ abad7f0c93c et koordination-gruppen @ 02e8cb0e072). Décision de COORD4 : `kompassZahl()`. Aucune clé, aucune migration. La bande du haut ne change pas de forme.
 
