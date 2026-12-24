@@ -71,3 +71,7 @@ select p.proname, case when position('20261224010800' in p.prosrc) > 0 then 'ok'
 select case when position('20261224010900' in pg_get_functiondef('public.oeffnung_buendel_lesen(jsonb)'::regprocedure)) > 0 then 'ok' else 'FEHLT' end as porte,
        case when to_regprocedure('public.oeffnung_wochen_kopie_1224(text[])') is not null and to_regclass('public.oeffnung_woche_gleich_1224') is not null then 'ok' else 'FEHLT' end as neu,
        (select count(*) from public.kv_lese_abweichungen where domaene = 'plan') as copies_differentes;
+
+-- 20261224011200 (oeffnung_kleine_teile_1224) : attendu deux lignes « ok ».
+select p.proname, case when position('20261224011200' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as stand
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('n3_traeger_ohne_recht', 'zwilling_vertreten_von') order by 1;
