@@ -5,7 +5,7 @@ const KARTE = {}; vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...
 const PLAN = vi.hoisted(() => ({ weeks: [] })); vi.mock("../../../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => PLAN.weeks.map((w) => w.tag) }, wochenLesen: async () => PLAN.weeks }));
 const POST = vi.hoisted(() => ({ da: [] })); vi.mock("../../../../modules/notifications/repository.js", async (o) => { const m = await o(); return { ...m, notificationsRepository: { ...m.notificationsRepository, sende: async (n) => { POST.da.push(n); return n; }, zurueckziehen: async (id) => { POST.da = POST.da.filter((n) => n.id !== id); } } }; });
 schalterLeserSetzen(() => KARTE);
-const { LOESUNGEN } = await import("../u-ressourcen.js"), { TUEREN } = await import("../u-ressourcen-tueren.js"), { loesungFehler, URSACHEN } = await import("../vertrag.js"), { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen, tuerenSetzen } = await import("../ausfuehren.js");
+const { LOESUNGEN, ressourcenWissenSetzen } = await import("../u-ressourcen.js"), { TUEREN } = await import("../u-ressourcen-tueren.js"), { loesungFehler, URSACHEN } = await import("../vertrag.js"), { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen, tuerenSetzen } = await import("../ausfuehren.js");
 const { MATERIAL_KEY } = await import("../../../../modules/material/repository.js"), { FUHRPARK_KEY } = await import("../../../../modules/fuhrpark/repository.js"), { artikelStand } = await import("../../../../modules/material/logic.js"), { VERWALTUNG_KEY } = await import("../../../../modules/verwaltung/repository.js"), { FUELREQ_KEY } = await import("../../../../modules/kraftstoff/repository.js");
 const JETZT = new Date("2026-12-24T09:00:00Z"), st = (k) => { const x = MEM[k]; return typeof x === "string" ? JSON.parse(x) : x; };
 const M = () => st(MATERIAL_KEY), F = () => st(FUHRPARK_KEY), K = () => st(FUELREQ_KEY), art = (id) => M().inventar.find((a) => a.id === id), stand = (id) => artikelStand(art(id), M().bewegungen, { verbrauch: M().verbrauch }), fz = (id) => F().fahrzeuge.find((f) => f.id === id);
@@ -13,7 +13,7 @@ const I = (id, name, bestand, r = {}) => ({ id, name, bestand, einheit: "Stück"
 const wer = (drole) => ({ drole, name: "Kim Büro", id: "k1", schreibRechte: null, jetzt: new Date() });
 const druck = async (ursache, loesung, dinge, drole, eingabe) => { const r = await ausfuehren({ ursache, loesung, dinge, eingabe, wer: wer(drole) }); return { ...r, weg: () => zuruecknehmen(r.zurueck, r.getan, wer(drole)) }; };
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"], now: JETZT }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); for (const k of Object.keys(KARTE)) delete KARTE[k]; POST.da = []; loesungenSetzen(LOESUNGEN); tuerenSetzen(TUEREN);
+  ressourcenWissenSetzen(null); vi.useFakeTimers({ toFake: ["Date"], now: JETZT }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); for (const k of Object.keys(KARTE)) delete KARTE[k]; POST.da = []; loesungenSetzen(LOESUNGEN); tuerenSetzen(TUEREN);
   const zelle = (gemeldet, maId, funktion) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d === 4 ? { gemeldet, maId, funktion } : {})) });
   const tag = { pers: [zelle("Alba Testmann", "m1", "100 SI"), zelle("Dario Beispiel", "m3", "150 SAKRA")], titles: Array(7).fill("Hanau Hbf"), days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: d === 3 || d === 4 ? "08:00-16:00" : "" })), rows: [], mat: [{ tag: 4, artikelId: "g", name: "Absperrgitter", menge: "8" }, { tag: 4, artikelId: "k", name: "Megafon", menge: "5" }] };
   PLAN.weeks = [{ tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [tag, { titles: Array(7).fill("Testdorf BÜ"), days: Array.from({ length: 7 }, () => ({})), rows: [], mat: [] }] }];
@@ -53,7 +53,8 @@ describe("Fuhrpark", () => {
   });
   it("ein anderes Fahrzeug : nur freie stehen zur Wahl, die Person wechselt, und zurück", async () => {
     expect(await TUEREN.rsFreieFahrzeuge({ dinge: ["fahrzeug:f1"] }, wer("fuhrpark"))).toEqual([["f3", "TT-C 3 · Kombi", "TÜV bis 01.09.2027"]]); const r = await druck("fahrzeug", "fahrzeug-tauschen", ["fahrzeug:f1"], "fuhrpark", "f3"); expect(r.text).toMatch(/^Fahrzeug getauscht/); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, "m1"]);
-    const z = await r.weg(); expect([z.ok, z.text]).toEqual([false, expect.stringMatching(/TÜV/)]); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, "m1"]);   // das alte Fahrzeug hat keinen TÜV mehr : es wird nicht wieder vergeben, und der Grund steht da
+    expect([r.zurueck, r.hinweis]).toEqual([null, "TT-A 1 darf gerade nicht fahren. Darum lässt sich der Tausch nicht zurücknehmen."]); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, "m1"]);   // das alte Fahrzeug hat keinen TÜV mehr : kein Rückweg, und das steht da
+    const f = F(); f.fahrzeuge.find((x) => x.id === "f1").tuevBis = "2027-12-01"; f.versicherungen[0].bis = "2027-12-01"; MEM[FUHRPARK_KEY] = f; const t = await druck("fahrzeug", "fahrzeug-tauschen", ["fahrzeug:f3"], "fuhrpark", "f1"); expect(t.hinweis || "").toBe(""); expect(await t.weg()).toMatchObject({ ok: true }); expect(fz("f3").mitarbeiterId).toBe("m1");
   });
   it("Übernahme und Führerschein : eine Nachricht an die Person, die fährt ; zurückgezogen", async () => {
     const r = await druck("uebernahme", "uebernahme-erinnern", ["fahrzeug:f1", "fahrzeug:f3"], "fuhrpark"); expect(r).toMatchObject({ getan: ["fahrzeug:f1"], nicht: [["fahrzeug:f3", "Dieses Fahrzeug hat gerade niemand."]], text: "1 Person erinnert, 10:00", namen: ["Alba Testmann"] }); expect(POST.da).toMatchObject([{ an: "ma:m1", text: expect.stringContaining("TT-A 1") }]); await r.weg(); expect(POST.da).toEqual([]);
@@ -86,6 +87,21 @@ describe("Material", () => {
     M().nichtErhalten.push({ id: "n1", artikelId: "h", artikel: "Handlampe", menge: 2, baustelle: "Hanau Hbf", person: "Alba Testmann", maId: "m1", datum: "2026-12-24", gemeldetAm: "2026-12-24T06:00:00Z" }); r = await druck("material", "material-geben", ["nichterhalten:n1"], "material"); expect(r.namen).toEqual(["2 × Handlampe an Alba Testmann"]);
     expect((await TUEREN.rsUmbuchenWahl({ dinge: [E.id], namen: { [E.id]: E.name } }, wer("material")))).toEqual([["Testdorf BÜ", "Testdorf BÜ", "4 dort"]]);
     const b = await druck("material", "material-bestellen", [E], "material"); expect(b.namen).toEqual(["3 × Megafon für Hanau Hbf, bis 25.12.2026"]); expect((await druck("material", "material-bestellen", [D], "material")).text).toContain("Es fehlt nur die Ausgabe");
+  });
+});
+
+describe("was gleich nein sagen würde, steht gar nicht erst da", () => {
+  const haupt = async (u, id, drole, r = {}) => { const { wissenLesen } = await import("../ausfuehren.js"); await wissenLesen({ ursache: u, dinge: [{ id, ...r }], wer: wer(drole) }); const { knoepfe } = knoepfeFuer(u, [{ id, ...r }], wer(drole)); return [knoepfe.find((k) => k.haupt).id, knoepfe.map((k) => k.id)]; };
+  it("Reparatur : erst zur Freigabe geben, dann bitten oder freigeben, dann fahrbereit", async () => {
+    KARTE["fuhrpark:gf11_reparatur_freigabe"] = "an"; const [h, alle] = await haupt("fahrzeug", "fahrzeug:f2", "fuhrpark"); expect(h).toBe("fahrzeug-tuev"); expect(alle).toContain("fahrzeug-reparatur-geben"); expect(alle).not.toContain("fahrzeug-bereit"); const W = { grund: "Das Fahrzeug steht in der Werkstatt." };
+    expect((await haupt("fahrzeug", "fahrzeug:f2", "fuhrpark", W))[0]).toBe("fahrzeug-reparatur-geben"); let r = await druck("fahrzeug", "fahrzeug-reparatur-geben", ["fahrzeug:f2"], "fuhrpark", "350"); expect(r.text).toMatch(/^An die Leitung gegeben/); expect(F().ereignisse[0]).toMatchObject({ panneStatus: "an_leitung", kosten: 350 });
+    expect((await haupt("fahrzeug", "fahrzeug:f2", "fuhrpark", W))[0]).toBe("fahrzeug-reparatur-bitten"); r = await druck("fahrzeug", "fahrzeug-reparatur-bitten", ["fahrzeug:f2"], "fuhrpark"); expect(r.text).toMatch(/^Aufgabe für 1 Fahrzeug/); await r.weg();
+    expect((await haupt("fahrzeug", "panne:p1", "chefin", W))[0]).toBe("fahrzeug-reparatur-freigeben"); r = await druck("fahrzeug", "fahrzeug-reparatur-freigeben", ["panne:p1"], "chefin"); expect(F().ereignisse[0].panneStatus).toBe("freigegeben"); expect(await r.weg()).toMatchObject({ ok: true }); expect(F().ereignisse[0].panneStatus).toBe("an_leitung"); await druck("fahrzeug", "fahrzeug-reparatur-freigeben", ["panne:p1"], "chefin");
+    expect((await haupt("fahrzeug", "fahrzeug:f2", "fuhrpark", W))[0]).toBe("fahrzeug-bereit"); r = await druck("fahrzeug", "fahrzeug-bereit", ["fahrzeug:f2"], "fuhrpark"); expect([fz("f2").status, r.zurueck, r.hinweis]).toEqual(["verfuegbar", null, expect.stringContaining("schon freigegeben")]);
+  });
+  it("Umbuchen nur, wenn eine andere Baustelle etwas hat ; Zurückfordern nur, wenn jemand mit Konto es hat", async () => {
+    const [, da] = await haupt("material", "bedarf:x|k", "material", { name: "Megafon für Hanau Hbf" }); expect(da).toContain("material-umbuchen"); const m = M(); m.bewegungen = m.bewegungen.filter((b) => b.artikelId !== "k"); MEM[MATERIAL_KEY] = m; expect((await haupt("material", "bedarf:x|k", "material", { name: "Megafon für Hanau Hbf" }))[1]).not.toContain("material-umbuchen");
+    expect((await haupt("rueckgabe", "draussen:l:testdorf bü", "material"))[0]).toBe("rueckgabe-erinnern"); const n = M(); for (const b of n.bewegungen) { b.empfaengerId = null; b.empfaenger = ""; } MEM[MATERIAL_KEY] = n; const [h, alle] = await haupt("rueckgabe", "draussen:l:testdorf bü", "material"); expect(h).toBe("rueckgabe-buchen"); expect(alle).not.toContain("rueckgabe-erinnern");
   });
 });
 
