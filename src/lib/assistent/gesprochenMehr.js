@@ -9,7 +9,7 @@ const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], T
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
-const VERW = ["verwaltung"];
+const VERW = ["verwaltung"]; const ZWILLING = "((?: vom| von dem| von der| von| des| beim| bei| im| in| der| für)(?: der| dem| den| die)?(?: digitalen)? .+?)?";
 const TAG = "(heute|morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
@@ -209,6 +209,12 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`was (?:kostet|kostete|hat)(?: uns)?(?: der| dieser)? ${MONATE}(?: gekostet)?`, Z("wi-f9", "im $1"), GELD),
   // Administration
   B("(?:welche funktion|was|welche seite|welcher bereich)(?: ist| geht| läuft| funktioniert)(?: gerade)?(?: kaputt| nicht| defekt| gestört)|was ist kaputt", Z("sys-f1"), ["master"]),
+  // Z0 24.12 (COORD) : eine Stufe des Zwillings ändert sich nie durch einen Satz ; Wily sagt, was gilt, und führt zur Zeile (leser/zwillingStufe1224.js)
+  B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )?(?:stufen?|stufenänderung|niveau|selbstständigkeit)${ZWILLING}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),
+  B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )(?:änderung|umstellung|einstellung)${ZWILLING.replace(/\?$/, "")}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),
+  B(`(?:stell|stelle|setz|setze|heb|hebe|senk|senke|mach|mache|erhöh|erhöhe|änder|ändere)(?: mir)?(?: bitte)? (?:die |das |den )?(?:stufe|selbstständigkeit)${ZWILLING}(?: .*)?`, Z("sys-f9", "$1")),
+  B("(?:stell|stelle|setz|setze|heb|hebe|senk|senke|bring|mach|mache)(?: bitte)? (?:den |die |das )?(?:digitalen )?(.+?)(?: bitte)? (?:auf|in) (?:die )?(?:stufe (?:\\d|eins|zwei|drei|vier|fünf)|allein|selbstständig)", Z("sys-f9", "$1")),
+  B("(?:welche stufen?|welches niveau|auf welcher stufe|wie selbstständig)(?: hat| haben| gilt| gelten| steht| ist| arbeitet| sind)(?: gerade| jetzt)?(?: der| die| das| den)? (?:digitalen? )?zwillings?(?: gerade| jetzt)?((?: in| im| bei| für)(?: der| die| das| den| dem)? .+)?", Z("sys-f9", "$1")),
   B("(?:wer hat welche rechte|welche rechte (?:gibt es|haben die (?:rollen|profile))|welche rollen gibt es)", Z("sys-f3")),
   B("(?=.*(?:sicherung|backup)\\b)(?:wann|gibt es|haben wir|wie alt|ist).*", Z("koo-f7", "sicherung"), ["master", "chefin"]),
   B("(?:wie viele|welche) (?:nutzer|benutzer|konten|accounts|user)(?: haben wir| gibt es| sind(?: aktiv| angelegt)?)?", Z("sys-f6"), ["master"]),

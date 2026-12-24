@@ -143,6 +143,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("sys-f6", "system", "Wie viele Konten haben wir?", "diagnose"),
   E("sys-f7", "system", "Wer darf den Lohn sehen?", "diagnose"),
   E("sys-f8", "system", "Wer hat die Rechte geändert?", "verlauf"),
+  E("sys-f9", "system", "Welche Stufe hat der Zwilling in der Planung?", "zwilling_regler"),
   E("ma-f21", "mitarbeiter", "Welches Material habe ich noch?", null),
   E("ma-f22", "mitarbeiter", "Welche Nummer kann ich anrufen?", null),
   E("ma-f23", "mitarbeiter", "Welche Schutzausrüstung habe ich bekommen?", null),
