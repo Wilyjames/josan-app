@@ -56,3 +56,10 @@ it("Schulungen : entfernen, zurückholen, bezahlt, gültig bis, Pflicht für ; j
   r = await tu("Die Schulung Erste Hilfe von Max Muster gilt bis 31.12.2028", "sch-gilt", V); expect((await da()).ablaufAm).toBe("2028-12-31"); expect((await zurueck(r.l, V)).ok).toBe(true); expect((await da()).ablaufAm).toBeFalsy();
   r = await tu("Die Schulung Erste Hilfe von Max Muster ist Pflicht für alle", "sch-pflicht", V); expect((await da()).pflichtFuer).toBe("alle"); await tu("Die Schulung Erste Hilfe von Max Muster ist keine Pflicht mehr", "sch-pflicht", V); expect((await da()).pflichtFuer).toBeFalsy(); expect((await zurueck(r.l, V)).ok).toBe(false);
 });
+it("wie man spricht : Mangel, behoben, wieder da ; dieselbe Karte", async () => {
+  const ids = [["Trag einen Mangel in Hanau ein: Zaun fehlt", "nk-mangel", Q], ["In Hanau fehlt der Zaun, schreib das auf", "nk-mangel", Q], ["Der Mangel in Hanau ist schwer und wesentlich", "nk-bewerten", Q], ["Die Ursache für den Mangel in Hanau ist, dass der Zaun zu spät kam", "nk-ursache", Q], ["Maßnahme in Hanau erledigt", "nk-erledigt", Q], ["Die Maßnahme in Hanau hat geholfen", "nk-ergebnis", Q],
+    ["Frag Max Muster, warum die Absperrung in Hanau gefehlt hat", "nk-fragen", Q], ["Wirksamkeit Hanau: wirksam, Zaun steht", "nk-wirksam", Q], ["Der Mangel in Hanau ist behoben", "nk-schliessen", C], ["Der Mangel in Hanau ist wieder da", "nk-oeffnen", C], ["Die Erste-Hilfe-Schulung von Max Muster ist bezahlt", "sch-bezahlt", V], ["Erste Hilfe ist Pflicht für alle", "sch-pflicht", V], ["Mach Erste Hilfe zur Pflicht für alle", "sch-pflicht", V]];
+  for (const [s, id, k] of ids) expect((bueroBefehl(s, { welt: WELT, kontext: k, jetzt: JETZT }) || { buero: {} }).buero.id, s).toBe(id);
+  await tu("Trag einen Mangel in Hanau ein: Zaun fehlt", "nk-mangel"); expect((await nk.liste())[0].titel).toBe("Zaun fehlt"); await tu("Der Mangel in Hanau ist schwer und wesentlich", "nk-bewerten");
+  expect(String(((bueroBefehl("Frag Max Muster, warum er gestern nicht da war", { welt: WELT, kontext: { drole: "einsatzleiter", person: { name: "E" } }, jetzt: JETZT }) || {}).buero || {}).id)).not.toBe("nk-fragen");
+});
