@@ -55,19 +55,19 @@ describe("l'état de la semaine : frei / toleranz / ueber / ohne_vertrag", () =>
   it("+10 % : toleranz, avec le message du propriétaire", () => {
     const u = kontingentUrteil(SD10, ma(), h(11), MONTAG);
     expect(u.stufe).toBe(STUFE.TOLERANZ);
-    expect(kontingentText(u)).toBe("11,0 Std. / 10,0 Std. Vertrag (+10 %), im Toleranzbereich 15 %");
+    expect(kontingentText(u)).toBe("11,0 h / 10,0 h Vertrag (+10 %), im Toleranzbereich 15 %");
   });
   it("pile +15 % : encore dans la tolérance", () => {
     const u = kontingentUrteil(SD10, ma(), h(11.5), MONTAG);
     expect(u.stufe).toBe(STUFE.TOLERANZ);
-    expect(kontingentText(u)).toBe("11,5 Std. / 10,0 Std. Vertrag (+15 %), im Toleranzbereich 15 %");
+    expect(kontingentText(u)).toBe("11,5 h / 10,0 h Vertrag (+15 %), im Toleranzbereich 15 %");
   });
   it("une minute au-delà de +15 % : ueber, avertissement", () => {
     const u = kontingentUrteil(SD10, ma(), h(11.5) + 1, MONTAG);
     expect(u.stufe).toBe(STUFE.UEBER);
     expect(kontingentText(u)).toContain("über dem Toleranzbereich 15 %");
   });
-  it("Minijob 9,2 h : 10,5 h → toleranz ; 10,6 Std. (+15,2 %) → ueber", () => {
+  it("Minijob 9,2 h : 10,5 h → toleranz ; 10,6 h (+15,2 %) → ueber", () => {
     const m = ma({ vertrag: "geringfuegig_40" });
     expect(kontingentUrteil({}, m, h(10.5), MONTAG).stufe).toBe(STUFE.TOLERANZ);
     expect(kontingentUrteil({}, m, h(10.6), MONTAG).stufe).toBe(STUFE.UEBER);
@@ -85,7 +85,7 @@ describe("l'état de la semaine : frei / toleranz / ueber / ohne_vertrag", () =>
   });
   it("le quota du plan se nomme « Wochenkontingent »", () => {
     expect(kontingentText(kontingentUrteil({}, ma({ planKontingentH: 10 }), h(11), MONTAG)))
-      .toBe("11,0 Std. / 10,0 Std. Wochenkontingent (+10 %), im Toleranzbereich 15 %");
+      .toBe("11,0 h / 10,0 h Wochenkontingent (+10 %), im Toleranzbereich 15 %");
   });
   it("le jugement ne touche ni la fiche ni les Stammdaten (lecture seule)", () => {
     const m = ma({ vertrag: "teilzeit_80" }); const sd = JSON.parse(JSON.stringify(SD10));

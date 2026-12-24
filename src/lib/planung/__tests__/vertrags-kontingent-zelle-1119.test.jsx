@@ -53,7 +53,7 @@ beforeEach(() => { karte = {}; schalterLeserSetzen(() => karte); _kontingentFrei
 afterEach(() => { schalterLeserSetzen(null); _kontingentFreigabenLeeren(); });
 
 describe("le monde du banc", () => {
-  it("lundi + mardi = 8 h ; 07:00–10:00 = 3 Std.", () => {
+  it("lundi + mardi = 8 h ; 07:00–10:00 = 3 h", () => {
     const w = WOCHE();
     expect(weekAuslastung(w)["kontingent testperson"]).toBe(480);
     expect(weekAuslastung(wocheMitZelle(w, 1, 0, MI, "gemeldet", NAME))["kontingent testperson"]).toBe(660);
@@ -86,7 +86,7 @@ describe("AN, blocage AUS : messages et avertissement, rien n'est refusé", () =
     const r = geste({ bi: 1, pi: 0 });
     expect(r.schreibungen).toBe(1);
     expect(r.stufe).toBe(STUFE.TOLERANZ);
-    expect(r.text).toBe("11,0 Std. / 10,0 Std. Vertrag (+10 %), im Toleranzbereich 15 %");
+    expect(r.text).toBe("11,0 h / 10,0 h Vertrag (+10 %), im Toleranzbereich 15 %");
     expect(r.art).toBe("info");
   });
   it("+20 % : passe (1 écriture), avertissement net", () => {
@@ -94,7 +94,7 @@ describe("AN, blocage AUS : messages et avertissement, rien n'est refusé", () =
     expect(r.schreibungen).toBe(1);
     expect(r.stufe).toBe(STUFE.UEBER);
     expect(r.art).toBe("warn");
-    expect(r.text).toBe("12,0 Std. / 10,0 Std. Vertrag (+20 %) — über dem Toleranzbereich 15 %");
+    expect(r.text).toBe("12,0 h / 10,0 h Vertrag (+20 %) — über dem Toleranzbereich 15 %");
   });
   it("sans contrat : passe, alerte « Kein Vertrag hinterlegt »", () => {
     const r = geste({ bi: 0, wert: OHNE });
@@ -156,7 +156,7 @@ describe("l'écran : la pastille", () => {
     const kurz = renderToStaticMarkup(h(KontingentMarke, { urteil: u }));
     expect(kurz).toContain('data-stufe="toleranz"');
     expect(kurz).toContain("11,0 / 10,0 h (+10 %)");
-    expect(renderToStaticMarkup(h(KontingentMarke, { urteil: u, voll: true }))).toContain("11,0 Std. / 10,0 Std. Vertrag (+10 %), im Toleranzbereich 15 %");
+    expect(renderToStaticMarkup(h(KontingentMarke, { urteil: u, voll: true }))).toContain("11,0 h / 10,0 h Vertrag (+10 %), im Toleranzbereich 15 %");
     const o = renderToStaticMarkup(h(KontingentMarke, { urteil: kontingentFuerName({ week: w, sd: SD, name: OHNE }), voll: true }));
     expect(o).toContain("Kein Vertrag hinterlegt — Wochenkontingent in den Stammdaten festlegen");
   });
