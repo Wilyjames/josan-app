@@ -25,7 +25,11 @@ export function belegAblehnenAn() { try { return schalterAn(BELEG_ABLEHNEN_SCHAL
 
 /** Les motifs — EXACTEMENT ceux de la propriétaire, et ceux de la porte serveur (kba_grund). */
 export const ABLEHNUNG_GRUENDE = Object.freeze(["unleserlich", "falsche Transaktion", "Betrag oder Datum passt nicht", "doppelt", "Sonstiges"]);
-export const KOMMENTAR_MIN = 10;
+/** A4 (24.12.2026) — le commentaire est facultatif : personne n'avait demandé « 10 signes ». Le serveur garde son contrôle (20261128180000, 20261128400200) :
+ *  sans commentaire il reçoit « Ohne Kommentar », un mot court part derrière « Kommentar: ». Jamais une raison inventée. Même forme que lib/grundFrei.js. */
+const SERVER_MIN = 10;
+export const OHNE_KOMMENTAR = "Ohne Kommentar";
+export const kommentarSatz = (k) => { const t = String(k ?? "").trim(); return !t ? OHNE_KOMMENTAR : t.length < SERVER_MIN ? `Kommentar: ${t}` : t; };
 
 /** QUI refuse : le droit d'écrire « Kraftstoff » (celui de la Prüfung) ET kraftstoff.bearbeiten — Kraftstoff-Manager,
  *  Geschäftsführung, Administrator, comme le dépôt stellvertretend et comme la porte serveur. L'Einsatzleitung prüft à
@@ -41,11 +45,9 @@ export function ablehnbar(b) {
 }
 
 /** Les fautes du dialogue (vide = on peut confirmer). Pure. */
-export function ablehnungFehler({ grund = "", kommentar = "" } = {}) {
+export function ablehnungFehler({ grund = "" } = {}) {
   const fehler = [];
   if (!ABLEHNUNG_GRUENDE.includes(grund)) fehler.push({ feld: "grund", text: "Grund ist Pflicht" });
-  if (String(kommentar == null ? "" : kommentar).trim().length < KOMMENTAR_MIN)
-    fehler.push({ feld: "kommentar", text: `Kommentar ist Pflicht (mindestens ${KOMMENTAR_MIN} Zeichen)` });
   return fehler;
 }
 
@@ -89,7 +91,7 @@ export function ablehnungAnwenden(S, { belegId, grund, kommentar, prot, bearbeit
   const verbucht = rund2(verbuchtVon(b));
   const delta = verbucht < 0 ? rund2(-verbucht) : 0;
   const eintrag = {
-    protokollId: prot.id, grund, kommentar: String(kommentar).trim(), am: prot.am || jetzt, von: bearbeiter || null, rolle: prot.rolle || null,
+    protokollId: prot.id, grund, kommentar: kommentarSatz(kommentar), am: prot.am || jetzt, von: bearbeiter || null, rolle: prot.rolle || null,
     eingereichtAm: b.createdAt || null, dateiId: b.dateiId || null, dateien: (b.dateien && b.dateien.length ? b.dateien : [b.dateiId]).filter(Boolean),
     dateienSha256: Array.isArray(b.dateienSha256) ? b.dateienSha256 : [], belegBetrag: b.belegBetrag == null ? null : b.belegBetrag,
     ocrBetrag: b.ocrBetrag == null ? null : b.ocrBetrag, ocrTickets: Array.isArray(b.ocrTickets) ? b.ocrTickets : [],
@@ -138,7 +140,7 @@ export function meldungText(grund) { return `Dein Tankbeleg wurde abgelehnt: ${g
 export async function ablehnungProtokollieren({ belegId, grund, kommentar }) {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc("kraftstoff_beleg_ablehnen_protokollieren",
-    { p_beleg_id: belegId, p_grund: grund, p_kommentar: String(kommentar || "").trim() });
+    { p_beleg_id: belegId, p_grund: grund, p_kommentar: kommentarSatz(kommentar) });
   if (error) throw new Error(error.message || "Ablehnung abgelehnt");
   return data;
 }

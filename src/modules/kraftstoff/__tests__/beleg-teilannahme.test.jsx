@@ -220,6 +220,6 @@ describe("Q1 AN — accepter une partie, le reste reste ouvert", () => {
     expect(renderToStaticMarkup(<BelegTeilannahmeKnopf a={{ ...a, beleg }} drole="einsatzleiter" belegTeilAnnehmen={async () => {}} />)).toBe("");
     const d = renderToStaticMarkup(<BelegTeilannahmeDialog a={a} beleg={beleg} start={{ gezeigt: true }} />);
     expect((d.match(/type="checkbox"/g) || []).length).toBe(2);
-    for (const f of ["angenommen", "betrag", "grund", "kommentar"]) expect(d).toContain(`data-fehler="${f}"`);
+    for (const f of ["angenommen", "betrag", "grund"]) expect(d).toContain(`data-fehler="${f}"`); expect(d).not.toContain(`data-fehler="kommentar"`);
   });
 });

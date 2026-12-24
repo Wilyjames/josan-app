@@ -72,7 +72,7 @@ describe("AUS (défaut) — l'app d'aujourd'hui", () => {
   });
 });
 
-describe("Le dialogue — motif et commentaire obligatoires", () => {
+describe("Le dialogue — motif obligatoire, commentaire facultatif", () => {
   it("exactement les cinq motifs de la propriétaire", () => {
     expect(B.ABLEHNUNG_GRUENDE).toEqual(["unleserlich", "falsche Transaktion", "Betrag oder Datum passt nicht", "doppelt", "Sonstiges"]);
     const html = renderToStaticMarkup(<BelegAblehnenDialog a={{ name: "Probe" }} beleg={{ id: "b", status: "eingereicht", belegBetrag: 30, dateien: ["d"] }} />);
@@ -81,16 +81,18 @@ describe("Le dialogue — motif et commentaire obligatoires", () => {
     expect(html).toContain('data-feld="kommentar"');
     expect(html).toContain("Der Beleg wird nicht gelöscht");
   });
-  it("motif hors liste, commentaire < 10 caractères après trim : refusés", () => {
-    expect(B.ablehnungFehler({}).map((x) => x.feld)).toEqual(["grund", "kommentar"]);
+  it("motif hors liste : refusé ; le commentaire est facultatif, et ce qui part au serveur le dit", () => {
+    expect(B.ablehnungFehler({}).map((x) => x.feld)).toEqual(["grund"]);
     expect(B.ablehnungFehler({ grund: "zu teuer", kommentar: KOMMENTAR }).map((x) => x.feld)).toEqual(["grund"]);
     expect(B.ablehnungFehler({ grund: "doppelt", kommentar: "   zehn Zeich   " }).map((x) => x.feld)).toEqual([]);
-    expect(B.ablehnungFehler({ grund: "doppelt", kommentar: "  kurz da   " }).map((x) => x.feld)).toEqual(["kommentar"]);
+    for (const kommentar of [undefined, "", "  kurz da   "]) expect(B.ablehnungFehler({ grund: "doppelt", kommentar })).toEqual([]);
+    expect([undefined, null, "  ", " ok ", "  zehn Zeich  "].map(B.kommentarSatz)).toEqual(["Ohne Kommentar", "Ohne Kommentar", "Ohne Kommentar", "Kommentar: ok", "zehn Zeich"]);
+    for (const k of ["", "x", "123456789"]) { const s = B.kommentarSatz(k); expect(s.length).toBeGreaterThanOrEqual(10); expect(B.kommentarSatz(s)).toBe(s); }   // le contrôle du serveur (10 signes) passe toujours
   });
   it("les fautes se lisent au dialogue quand on a tenté de confirmer", () => {
     const html = renderToStaticMarkup(<BelegAblehnenDialog beleg={{ id: "b", status: "eingereicht" }} start={{ grund: "", kommentar: "kurz", gezeigt: true }} />);
     expect(html).toContain('data-fehler="grund"');
-    expect(html).toContain('data-fehler="kommentar"');
+    expect(html).not.toContain('data-fehler="kommentar"'); expect(html).toContain("freiwillig");
   });
 });
 
@@ -156,15 +158,21 @@ describe("AN — le refus par le Kraftstoff-Manager", () => {
     expect(saldoAus(S().bewegungen.filter((x) => x.maId === MA.id))).toBe(0);
   });
 
-  it("sans droit (Lohnbuchhaltung, Einsatzleitung), motif hors liste, commentaire court : refusé AVANT la porte serveur", async () => {
+  it("sans droit (Lohnbuchhaltung, Einsatzleitung), motif hors liste : refusé AVANT la porte serveur", async () => {
     const { beleg } = await eingereicht();
     await expect(kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "unleserlich", kommentar: KOMMENTAR, bearbeiter: "L", rolle: "lohn" })).rejects.toThrow(/Keine Berechtigung/);
     await expect(kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "unleserlich", kommentar: KOMMENTAR, bearbeiter: "?" })).rejects.toThrow(/Keine Berechtigung/);
     await expect(kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "unleserlich", kommentar: KOMMENTAR, bearbeiter: "EL", rolle: "einsatzleiter" })).rejects.toThrow(/Keine Berechtigung/);
     await expect(kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "zu teuer", kommentar: KOMMENTAR, ...KM })).rejects.toThrow(/Grund ist Pflicht/);
-    await expect(kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "unleserlich", kommentar: "  kurz   ", ...KM })).rejects.toThrow(/mindestens 10/);
     expect(rpc).not.toHaveBeenCalled();
     expect(S().belege.find((x) => x.id === beleg.id).status).toBe("eingereicht");
+  });
+
+  it("sans commentaire : le refus passe, serveur et Beleg disent « Ohne Kommentar »", async () => {
+    const { beleg } = await eingereicht();
+    await kraftstoffRepository.belegAblehnen({ belegId: beleg.id, grund: "unleserlich", kommentar: " ", ...KM });
+    expect(rpc.mock.calls[0][1].p_kommentar).toBe("Ohne Kommentar");
+    const b = S().belege.find((x) => x.id === beleg.id); expect(b.status).toBe("fehlt"); expect(b.ablehnungen.at(-1).kommentar).toBe("Ohne Kommentar");
   });
 
   it("Beleg déjà geprüft ou déjà abgelehnt : refusé", async () => {
