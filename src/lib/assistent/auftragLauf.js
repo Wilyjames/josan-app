@@ -59,6 +59,9 @@ export const LAUF_REFUS = Object.freeze({
 const ADRESSE = /^(ma:\S+|konto:\S+|dispo(:[a-z0-9_-]+)?)$/;
 export const istGlockenAdresse = (an) => ADRESSE.test(txt(an));
 
+/** Les personnes qu'un ordre a touchées, par leur id seulement : « Zeig mir den Verlauf von … » les retrouve. */
+const betroffen = (getan) => [...new Set((getan || []).flatMap((s) => { const a = (s && s.args) || {}; return [a.maId, a.mitarbeiterId, ...(Array.isArray(a.faelle) ? a.faelle.map((f) => f && f.maId) : []), /^ma:/u.test(txt(a.an)) ? txt(a.an).slice(3) : ""]; }).map(txt).filter(Boolean))].slice(0, 12);
+
 // ============================================================
 //  08.10.2026 · Wortlaut 456 ⑤ — UNE PORTE QUI REFUSE SANS LEVER EST UN REFUS.
 //
@@ -267,7 +270,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
         akteur: name,
         rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null,
         ref: { auftrag: eintrag.id, aufgabe: opt.aufgabe || null, frage: opt.frage || null },
-        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht) } : {}) },
+        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht), ...(betroffen(getan).length ? { maId: betroffen(getan) } : {}) } : {}) },
       });
       spur = true;
     } catch { spur = false; }

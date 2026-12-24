@@ -166,6 +166,10 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`((?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*)`, Z("pro-f13", "sperr $1")),   // S1 24.12 : der Satz bleibt dabei, damit Baustelle und Zeit gelesen werden
   B("welche[s]? projekte? (?:hat|haben|sind|ist) (?:keinen?|ohne) (?:verantwortlichen?|projektleiter|leiter|chef|bauleiter)|wer (?:leitet|ist verantwortlich für|ist der leiter von)(?: das| dem)? (?:projekt.*)", Z("koo-f7", "projektleiter")),
   // Qualität
+  B(`(?:welche|wie viele|wo|auf welcher baustelle|auf welchen baustellen)(?: baustellen)? ?(?:fehlt|fehlen)?(?: noch)? ?(?:eine|die)? ?(?:baustellen-?)?kontrollen?(?: fehlen| fehlt| sind| ist)?${ZEIT}(?: noch)?(?: offen| fällig| nicht gemacht| fehlen)?${ZEIT}`, Z("qm-f15")).map((v, i) => (i ? v : new RegExp(`(?=.*(?:fehl|offen|fällig|nicht gemacht))${v.source}`, "i"))),
+  B(`(?:wo|welche baustellen?|was) (?:wurde|wurden|ist|sind|haben wir)${ZEIT}(?: noch| seit langem)* (?:nicht|nie) kontrolliert(?: worden)?`, Z("qm-f15")),
+  B("was (?:fehlt|fehlen|muss)(?: noch| denn)*(?:,? um| bis| damit| bevor| passieren,? damit)? (?:der|die|den|dem|ein|einen) (?:mangel|abweichung)(?: (.+?))? (?:zu |ge|ab)?(?:schließen|schließbar ist|geschlossen werden kann|zu ist|zugeht|abzuschließen|zuzumachen)", Z("qm-f16", "$1")),
+  B("(?:wer|von wem) (?:muss|schuldet|schulden|fehlt|hat)(?: mir| uns)?(?: noch)? (?:eine|die|seine) (?:erklärung|stellungnahme)(?: abgeben| schreiben| schicken| nicht abgegeben| offen)?", Z("qm-f16", "erklärung")),
   B("(?:welche|was ist die) (?:abweichung|abweichungen)(?: ist| sind)?(?: am| die)? (?:ältesten?|längsten offen|längsten)(?: offen)?|was ist die älteste abweichung", Z("qm-f14", "älteste")),
   B(`(?:gab es|gibt es|sind|welche|wie viele|haben wir)${ZEIT}(?: neue)? ?abweichungen(?: sind| gab es| haben wir| kamen)?${ZEIT}(?: neu| neu dazu| dazu| dazugekommen| erfasst| gemeldet)*`, Z("qm-f14", "neu$1$2"), QM),
   P("(?:für )?welche maßnahmen? (?:hat|ist|macht) (.+?)(?: verantwortlich| offen)?", Z("qm-f12", "〔$1〕"), 1),

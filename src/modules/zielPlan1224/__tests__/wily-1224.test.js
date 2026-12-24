@@ -1,6 +1,7 @@
 // ZWILLING-SMART-4 · 24.12 — T4 lot 4 : « Baustelle X, 12 Leute, KW 2 » dit à Wily ; « Nimm Plan B » ; un Ja, un Rückgängig par le chemin
 // des Aufträge (auftragLauf.js). DONNÉES INVENTÉES (welt4Wochen). Aucun réseau, aucune base.
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { gliedern } from "../../../lib/assistent/lesart.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 import { wocheEntpacken } from "../../v2/ziel/lesen/wocheEntpacken.js";
@@ -35,6 +36,16 @@ describe("lire le but", () => {
     expect(zielAusSatz("Schreib 12 Leuten in KW 2, dass Baustelle X ausfällt")).toBeNull();
     expect(zielAusSatz("Baustelle X")).toBeNull();
   });
+  it("« Mach mir einen Plan für 30 Mann in <Ort> » : un ordre, avec ou sans semaine", () => {
+    expect(zielAusSatz("Mach mir einen Plan für 30 Mann in Musterstadt")).toEqual({ baustelle: "Musterstadt", anzahl: 30, kw: null, fehlt: [] });
+    expect(zielAusSatz("Mach mir einen Plan für 30 Mann in Bad Musterstadt, KW 2.")).toMatchObject({ baustelle: "Bad Musterstadt", anzahl: 30, kw: 2 });
+    expect(zielAusSatz("Mach mir einen Plan für 12 Leute in KW 2 in Musterstadt")).toMatchObject({ baustelle: "Musterstadt", kw: 2 });
+    expect(zielAusSatz("Erstelle einen Plan für 8 Personen auf Baustelle Hafen nächste Woche")).toMatchObject({ anzahl: 8, woche: "naechste", kw: null, fehlt: [] });
+    expect(zielAusSatz("Mach mir einen Plan für 30 Mann in Musterstadt in der nächsten Woche")).toMatchObject({ baustelle: "Musterstadt", woche: "naechste" });
+    expect(zielAusSatz("Mach mir einen Plan für 30 Mann nächste Woche in Musterstadt von Montag bis Mittwoch")).toMatchObject({ baustelle: "Musterstadt", woche: "naechste", tage: [0, 1, 2] });
+    expect(zielAusSatz("Mach mir einen Plan für 30 Mann in KW 2").fehlt).toEqual(["Baustelle"]);
+    expect(zielAusSatz("Mach mir einen Plan für Hanau")).toBeNull(); expect(zielAusSatz("Mach mir einen Kaffee für 30 Mann in Musterstadt")).toBeNull();
+  });
   it("« Nimm Plan B »", () => {
     expect(planBuchstabe("Nimm Plan B")).toBe("B");
     expect(planBuchstabe("Übernimm c")).toBe("C");
@@ -63,9 +74,16 @@ describe("les deux gestes", () => {
     expect(r.antwort.saetze[0]).toEqual({ text: "Drei Pläne für X, KW 49: 3 Personen je Schicht, 5 Schichten.", kopf: true });
     expect(r.antwort.saetze.slice(1, 4).map((s) => s.text)).toEqual(seite.plaene.map((p) => `${planSatz(p)}.`));
     expect(r.antwort.saetze[1].text).toMatch(/^Plan A · Sparsam: 120 Std\. besetzt, 5 von 5 Schichten mit ganzem Team, \d+ eigene Personen/);
-    expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(r.antwort.vorschlaege.map((v) => v.frage)); expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"].map((t) => ({ text: t, frage: t })));   // l’écran lit { text, frage } : une chaîne nue donnait trois boutons vides
+    expect(r.antwort.vorschlaege).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"].map((t) => ({ text: t, frage: t })));   // du texte, une seule fois emballé : un objet dans `text` faisait tomber tout le bloc de Wily
     expect(r.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Schicht", "Team"]);
-    expect(JSON.stringify(r)).not.toMatch(/Testperson/);
+    expect(r.antwort.saetze.map((s) => s.text).join(" ")).not.toMatch(/Testperson/);
+  });
+  it("dans le fil : trois cartes calmes, chacune dit ce qui la distingue, comme la page ; sans semaine dite, la semaine prise est nommée ; montants selon le droit", async () => {
+    const r = await _zielLesenMit(O("Mach mir einen Plan für 3 Mann in X"), { stand: STAND }), g = gliedern(r.antwort), b = g.bloecke[0];
+    expect([b.titel, b.karten.length, b.karten.map((k) => k.name.slice(0, 6))]).toEqual(["", 3, ["Plan A", "Plan B", "Plan C"]]); expect(b.karten[0].pastille).toMatch(/^120 Std\. besetzt$/); expect(b.saetze.map((x) => x.text).join("")).toMatch(/^Bei allen gleich: 5 von 5 Schichten mit ganzem Team/);
+    expect(JSON.stringify(r)).toMatch(/Annahme: KW 48 \(23\.11\.2026 bis 29\.11\.2026\), du hast keine Woche gesagt/); expect(new Set(b.karten.map((k) => k.zeile.split("\n")[0])).size).toBe(3); expect(r.antwort.saetze.map((s) => s.text).join(" ")).not.toMatch(/Testperson/);
+    expect(ZIEL.re.test("Mach mir einen Plan für 3 Mann in X")).toBe(true);
+    const ohne = await _zielLesenMit({ ...O("Baustelle X, 3 Leute, KW 49"), kontext: { drole: "einsatzleiter", person: { name: "Testleitung" } } }, { stand: STAND }); expect(JSON.stringify(ohne.antwort)).not.toMatch(/Kosten:|€/);
   });
   it("mot manquant, semaine non chargée : un arrêt clair, aucun calcul gardé", async () => {
     expect((await ZIEL.lesen(O("Baustelle X, 3 Leute"))).halt).toMatch(/^Es fehlt noch: Kalenderwoche/);

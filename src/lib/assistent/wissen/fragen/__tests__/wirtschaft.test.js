@@ -14,7 +14,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   it("wi-f1: Marge einer Baustelle, einer A-Nummer, der ganzen Firma", () => {
     const e = frag("Wie ist die Marge von Gleis Beispiel?"); expect(e.antwort.kopf).toBe("Gleis Beispiel macht 1.000,00 € Minus, -12,5 % vom Erlös."); expect(text(e)).toContain("Kosten: 9.000,00 €");
     expect(text(frag("Wie ist die Marge von A-9001?"))).toContain("Bahnhof Muster macht 4.000,00 € Plus, 40 % vom Erlös.");
-    expect(frag("Wie ist die Marge eines Auftrags?").antwort.kopf).toBe("1 Baustelle macht Minus, bei 2 von 3 ist die Marge bekannt.");
+    expect(frag("Wie ist die Marge eines Auftrags?").antwort.kopf).toBe("1 Baustelle macht Minus: Gleis Beispiel mit 1.000,00 €. Bei 2 von 3 ist die Marge bekannt.");
   });
   it("wi-f1: ohne hinterlegte Summe der Arbeit keine Marge, und das wird gesagt", () => {
     const J = jahre(); J[0].zeilen[1].arbeitFehlt = true;
