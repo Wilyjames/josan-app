@@ -35,6 +35,9 @@ it("pas jugé : pas de oui, et on dit quoi manque", async () => {
   const b = await mit({ ungeprueft: true, seiten: [seite("Erika Beispiel", true), seite("Max Muster", true)] });
   expect(b.blockiert).toBe(true); expect(texte(b)).toBe(TAUSCH_UNGEPRUEFT);
   const c = await empfaengerLesen(eins(), { welt: { ...welt, ctxFuer: null }, jetzt }); expect(c.blockiert).toBe(true); expect(texte(c)).toBe(TAUSCH_NICHT_GELESEN);
+  // Un profil qui n'écrit pas dans le plan (QM) : le refus se dit avant le « Ja » ; la Einsatzleitung passe au contrôle comme avant.
+  const q = await empfaengerLesen(eins(), { welt, kontext: { drole: "qm" }, jetzt }); expect(q.blockiert).toBe(true); expect(texte(q)).toContain("schreibt nicht in den Plan");
+  const e = await empfaengerLesen(eins(), { welt: { ...welt, ctxFuer: null }, kontext: { drole: "einsatzleiter" }, jetzt }); expect(texte(e)).toBe(TAUSCH_NICHT_GELESEN);
   const d = await tauschLesen(eins(), { welt, richter: async () => { throw new Error("x"); } }); expect(d.blockiert).toBe(true);
 });
 it("un véhicule en Werkstatt : attribuable, avec la phrase exacte de l'écran ; sinon rien", async () => {
