@@ -784,6 +784,16 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 24.12 (fix:monat_ungelesen_1224) : la phrase d'un Monatsabschluss pas lu, et la relecture
+    Object.freeze(["monatWort } from \"../lib/monatUngelesen1224.js\"; import { monatUngelesenToast, useMonatRunde } from \"../lib/monatRunde1224.js\"; import { ", ""]),
+    Object.freeze(["msg=monatUngelesenToast(msg,type);", ""]),
+    Object.freeze([" monatRundeN=useMonatRunde();const", ""]),
+    Object.freeze(["week.tag,monatRundeN]);", "week.tag]);"]),
+    Object.freeze(["monatWort(monatVonTag(d),tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
+    Object.freeze(["monatWort(m,tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
+    Object.freeze(["const runde=useMonatRunde();", ""]),
+    Object.freeze(["hluessel,runde]);", "hluessel]);"]),
+    Object.freeze(["monatWort(mk,tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\")", "tt(\"Monat abgeschlossen: keine Änderung mehr möglich.\""]),
     Object.freeze([" import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\";", ""]),
     Object.freeze(["<BootWache/><StartLetzterPlan konto={account}/>", "<BootWache/>"]),
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
