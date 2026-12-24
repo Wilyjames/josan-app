@@ -39,3 +39,23 @@ Captures : `docs/plan-1217/compte4/captures/a5-b54-lohn-1224/`.
 
 Non rejoué : une vraie coupure du téléphone (le banc garde la page servie) ; la panne est jouée par des réponses 503.
 Captures : `zu-zweit-wird-gesendet.jpg`, `zu-zweit-nicht-angenommen.jpg`.
+
+## Le serveur tombe à l'instant du « Ja » : les autres décisions (24.12, vrais clics, données inventées, réponses 503)
+
+| Décision | Avant | Après |
+|---|---|---|
+| Urlaub genehmigen | « Antrag genehmigt », « 2 Urlaubstag(e) gezählt » ; rien au serveur | « Noch nicht beim Server: „Antrag genehmigt“. Es wird gesendet, sobald er wieder antwortet. » ; la carte porte « ⏳ noch nicht beim Server » |
+| Vorschuss | « ✓ Antrag bearbeitet » et la petite fenêtre « Vorschuss genehmigt » | même phrase, même marque ; la petite fenêtre vient après l'accord du serveur |
+| Rückgabe freigeben | une erreur à l'écran, carte inchangée, mais la décision partait quand même | même phrase, même marque ; la décision et sa ligne au Verlauf partent ensemble |
+| Verlust buchen | non rejoué avant | même phrase |
+| LN « Annehmen » | non rejoué avant | même phrase ; pas de marque sur la carte, elle quitte « Zu tun » |
+| Rechnung « Bestätigen & RE setzen » | une erreur, la Rechnung partait quand même, la RE au plan jamais, la direction recevait la cloche | « Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert », tout est repris, la cloche aussi |
+| Rechnung « bezahlt » | non rejoué avant | même phrase, même marque |
+| Plan « an alle senden » | « Plan gesendet, aber die Sendekopie wurde nicht gespeichert » | « Der Plan ist noch nicht gesendet, und die Sendekopie wurde nicht gespeichert » |
+
+- **Mois clos pendant l'attente** : l'écran dit « Der Monat ist abgeschlossen », plus « keine Berechtigung ». Un vrai refus de droit garde son mot.
+- **Verlauf** : sous « Lohn freigegeben » vient « Lohn-Freigabe vom Server nicht angenommen » avec la raison, une ligne par personne. Si elle passe plus tard : « Lohn-Freigabe jetzt beim Server ». Rien n'est effacé.
+- **Où** : une seule règle pour tous les messages verts de l'app (`src/lib/ehrlicherToast1224.js`), la marque (`src/components/WartetAufNetz.jsx`, déjà là pour le téléphone), et le journal qui attend aussi quand le serveur est en panne (`src/lib/verlauf.js`). Aucune bande en ligne : ordre du propriétaire.
+- **À savoir** : si beaucoup de documents s'écrivent en même temps au retour du serveur, l'acceptation d'un LN peut être retenue. La bande dit alors « jemand anderes hat diesen Eintrag geändert » et « Erneut versuchen » la fait passer.
+
+Captures : `ja-503-*.jpg`, `monat-zu-danach.jpg`.
