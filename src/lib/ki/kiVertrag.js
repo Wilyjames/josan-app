@@ -40,6 +40,17 @@ export const KI_BEISPIELE = Object.freeze([
   "Zeig mir die offenen Abweichungen.",
 ]);
 
+/** 24.12.2026 (kom-a3) — le second métier du serveur : un message allemand dans la langue d'une personne. Mêmes jetons, mêmes limites. */
+export const KI_MAX_TEXT = 600;
+export const KI_ZIELE = Object.freeze({ fr: "Französisch", en: "Englisch", tr: "Türkisch", pl: "Polnisch", ro: "Rumänisch" });
+export const uebersetzungAnfrage = (text, ziel) => ({ aufgabe: "uebersetzen", text: String(text == null ? "" : text).trim(), ziel });
+const zahlen = (t) => (t.replace(/⟦[A-Z]\d{1,3}⟧/g, " ").match(/\d+/g) || []).map(Number).filter((z) => z > 0).sort((a, b) => a - b).join(",");
+/** Chaque jeton et chaque nombre (une heure, une date) doit revenir, ni plus ni moins ; sinon `null` et rien ne part. */
+export function uebersetzungLesen(antwort, quelle = "") {
+  if (!antwort || antwort.art !== "uebersetzung") return null; const text = String(antwort.text == null ? "" : antwort.text).trim();
+  return text && text.length <= 2 * KI_MAX_TEXT && !/\[…\]/.test(text) && jetonsVon(text).sort().join() === jetonsVon(quelle).sort().join() && zahlen(text) === zahlen(quelle) ? text : null;
+}
+
 const ARTEN = new Set(["umschreibung", "unklar"]);
 
 /** La demande, prête à partir. */
