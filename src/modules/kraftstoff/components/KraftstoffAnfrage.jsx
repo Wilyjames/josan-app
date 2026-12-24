@@ -41,7 +41,7 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; import { karteHolen, karteRuht } from "../../../lib/kartenRuhe1224.js"; // V-12 / V-13
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
@@ -265,7 +265,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     sucheTimer.current = setTimeout(async () => {
       try {
         if (netzGesperrt()) return; // V-13 : aucun appel extérieur en démo ni au banc (comme geo.js)
-        const r = await fetch("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
+        if (karteRuht("photon")) return; const r = await karteHolen("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
         const j = await r.json(); if (zuerst && nr !== sucheNr.current) return;   // une réponse en retard n'efface pas la frappe d'après
         // n°140 (même famille que geo.js) : Photon ne connaît pas de frontière.
         // Sans ce filtre, taper « Bahnhofstr » proposait des rues suisses et

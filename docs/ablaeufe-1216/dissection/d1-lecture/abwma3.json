@@ -37,12 +37,12 @@
    ]
   },
   "src/modules/ma/MeineUnterschriften.jsx": {
-   "lignes": 37,
+   "lignes": 38,
    "tranches": [
     [
      1,
-     37,
-     "Section « MEINE UNTERSCHRIFTEN » du Profil mitarbeiter : liste pure (meineUnterschriften, interrupteur ma.psa_unterschrift_streng lu par schalterAn) des documents signés et confirmations PSA, bouton « Ansehen » → onOeffnen(id) (lecture), et monte PsaAusgabeUnterschreiben (l.21). Aucune écriture propre. Défaut : PsaAusgabeUnterschreiben est monté sans prop toast, donc la signature réussie ne produit aucun toast de confirmation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     38,
+     "Section « MEINE UNTERSCHRIFTEN » du Profil mitarbeiter : liste pure (meineUnterschriften, interrupteur ma.psa_unterschrift_streng lu par schalterAn) des documents signés et confirmations PSA, bouton « Ansehen » → onOeffnen(id) (lecture), et monte PsaAusgabeUnterschreiben (l.21). Aucune écriture propre. Défaut : PsaAusgabeUnterschreiben est monté sans prop toast, donc la signature réussie ne produit aucun toast de confirmation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -156,7 +156,7 @@
   "src/modules/ma/MaPlan.jsx:680 — le formulaire Ist se ferme et la saisie (istTipp) est jetée même quand saveIst refuse (retour false).",
   "src/modules/ma/MaPlan.jsx:698 — setPsaq({...psaq,…}) et l.243-244 setConf({...conf,…}) partent d'une copie de fermeture, sans mise à jour fonctionnelle ni rueckmeldung (perte possible d'une écriture concurrente, refus silencieux).",
   "src/modules/ma/MaPlan.jsx:357 — branche onAktion art==='geaendert' morte (naechsteAktion, maPlanLogik.js:85, rend 'bestaetigen' update:true) ; variable g inutile.",
-  "src/modules/ma/MeineUnterschriften.jsx:21 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible.",
+  "src/modules/ma/MeineUnterschriften.jsx:22 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible.",
   "src/modules/ma/lnZiel.js:15 — block null si la recherche par nom échoue alors que f.block est connu."
  ]
 }

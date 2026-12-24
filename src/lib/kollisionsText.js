@@ -98,7 +98,7 @@ const FESTE_SCHLUESSEL = {
   "state:psaq": "PSA-Quittungen",
   "state:verf": "Verfügbarkeit",
   "state:wa": "WhatsApp-Versand",
-  "state:lohnabschluss": "Lohn-Freigabe",
+  "state:lohnabschluss": "Lohn-Freigabe", "state:lohnfreigabe": "Lohn-Freigaben",
   "state:conf": "Wochen-Bestätigung",
   "state:fuelwk": "Kraftstoff-Woche",
   "state:brett": "Schwarzes Brett",

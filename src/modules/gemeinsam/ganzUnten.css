@@ -32,3 +32,7 @@
 .eb :is(.eb-mehr,.eb-flach) :is(.geld-banner,.card.ja,.v2e-karte,.lka){margin:0;padding:0;border:0;background:none;box-shadow:none}
 .eb :is(.eb-mehr,.eb-flach) .geld-banner.reihe>b:first-child,.eb-mehr .v2e-ueber{display:none}   /* le titre est déjà sur la ligne */
 :is(.content,.macontent):has(>.eb-platz) .iu-ort:empty{display:none}
+/* Ce qui avertit se lit sans ouvrir le bloc : « 5 TÜV · 3 Krank » ; un toucher y mène. */
+.eb-warnt{display:flex;flex-wrap:wrap;gap:0 .625rem;align-items:center;justify-self:start;max-width:100%;min-height:2.75rem;padding:.25rem .875rem;border:0;background:none;font:inherit;font-size:var(--fs-sm);font-weight:600;text-align:start;color:var(--st-gefahr);cursor:pointer;overflow-wrap:anywhere}
+.eb-warnt[data-ton="warn"]{color:var(--st-warn)}
+.eb-warnt:focus-visible{outline:2px solid var(--prim);outline-offset:-2px;border-radius:var(--r-card,.75rem)}

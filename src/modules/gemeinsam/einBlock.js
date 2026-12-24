@@ -83,5 +83,6 @@ export function zahlWartet(r) {
   return zeilen.length ? zeilen.filter((z) => !ruhigTon(z)).length : (r.zahlen || []).some((z) => z && z.n && !ruhigTon(z)) ? 1 : 0;
 }
 
-/** D'une phrase d'explication, seulement ce qui manque aujourd'hui (« Nicht gelesen: … ») ; le reste dit comment on compte et va sous « Woher kommt das? ». */
-export const luecken = (sub) => String(sub || "").split(/(?<=[.!?])\s+/).filter((s) => /^Nicht (gelesen|gemessen):|ist teilweise gemessen|konnte nicht gelesen|gerade nicht gelesen/.test(s)).join(" ");
+/** D'une phrase d'explication, seulement ce qui manque aujourd'hui (« Nicht gelesen: … ») ; le reste dit comment on compte et va sous « Woher kommt das? ».
+ *  Sans lookbehind : un Safari d'avant iOS 16.4 refuserait le fichier entier. */
+export const luecken = (sub) => String(sub || "").replace(/([.!?])\s+/g, "$1\u0000").split("\u0000").filter((s) => /^Nicht (gelesen|gemessen):|ist teilweise gemessen|konnte nicht gelesen|gerade nicht gelesen/.test(s)).join(" ");

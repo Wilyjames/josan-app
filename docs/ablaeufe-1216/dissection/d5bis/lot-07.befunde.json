@@ -897,7 +897,7 @@
   },
   {
    "id": "regler.fristSetzen",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:79",
    "schreibt": "RPC zwilling_frist_setzen + Verlauf",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"

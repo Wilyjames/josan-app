@@ -24,6 +24,11 @@ export const MA_TELEFON_APP = Object.freeze([
   ['import RueckTaste from "../modules/maB3/RueckTaste.jsx"; ', ""],
   ["<RueckTaste zu={onClose}/>", ""],
   ['folgtDa=folgtHier&&/\\/(person|kasten)-/.test(ortPfad)', 'folgtDa=folgtHier&&ortPfad.includes("/person-")'],
+  // A5 (24.12) : « fertig » se dit après le serveur, la demande tranchée porte « noch nicht beim Server » (lib/ehrlicherToast1224.js)
+  ['import { ehrlichZeigen } from "../lib/ehrlicherToast1224.js"; ', ""],
+  ["ehrlichZeigen(msg,type,(msg,type)=>{   /* 24.12 : « fertig » erst, wenn der Server es hat (lib/ehrlicherToast1224.js) */", ""],
+  ["TOAST_MS[type]||TOAST_MS.ok);});},[]);", "TOAST_MS[type]||TOAST_MS.ok);},[]);"],
+  [' <WartetAufNetz schluessel="state:antraege" id={a.id} klasse="wchip amber" wort="noch nicht beim Server"/>', ""],
 ].map((p) => Object.freeze(p)));
 /** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
 const ZWISCHEN = [

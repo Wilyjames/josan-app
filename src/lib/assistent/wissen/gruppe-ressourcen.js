@@ -31,7 +31,7 @@ import { freiePlaetze } from "../../../modules/fahrgemeinschaft/logic.js";
 import { artikelStand, traegerAnteile, normName } from "../../../modules/material/logic.js";
 import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../../../modules/notifications/ereignisse.js";
 import { laeuftAbListe, dokumenteVon, funktionenVon } from "../../../modules/verwaltung/logic.js";
-import { postfachBaustellen } from "../../../modules/dateien/logic.js";
+import { postfachBaustellen } from "../../../modules/dateien/logic.js"; import { planbarFrageAn, fragtPlanbar, planbarAntwort } from "./planbar1224.js";
 
 // ------------------------------------------------------------
 //  Petits outils communs.
@@ -541,7 +541,8 @@ function leseDokumente(p, welt) {
 function leseQualifikationen(p, welt) {
   const T = "Qualifikationen"; const ziel = { view: "dokumente" };
   const liste = ablaufListe(welt, true);
-  const nichtPlanbar = fileVon(welt, "maNichtPlanbar");
+  const nichtPlanbar = fileVon(welt, "maNichtPlanbar"), fragt = planbarFrageAn() && fragtPlanbar(p.text), voll = fragt && (quelleVon(welt, VW_Q) || {}).voll, leuteP = fragt && mitarbeiterVon(welt);   // C4-ABNAHME-3 24.12 : seulement ce qui bloque, la règle du radar (wissen/planbar1224.js ; clé AUS : rien)
+  if (fragt) return voll && leuteP ? planbarAntwort({ vw: voll, leute: leuteP, person: personImText(p, welt), profil: p.drole, jetzt: jetztVon(welt), einstellungen: (welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.einstellungen) || null, ziel }) : nichtGemessen(T, ziel);
   if (!liste) {
     if (typeof nichtPlanbar === "number") return antwort(`${zahlWort(nichtPlanbar, "Mitarbeiter ist", "Mitarbeiter sind")} wegen eines Nachweises nicht planbar.`, [], { ziel, grenze: "Die einzelnen Scheine sind auf diesem Gerät noch nicht gelesen." });
     return nichtGemessen(T, ziel);

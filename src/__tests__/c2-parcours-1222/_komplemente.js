@@ -661,6 +661,8 @@ export const K11_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    Object.freeze([" import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\";", ""]),
+    Object.freeze(["<BootWache/><StartLetzterPlan konto={account}/>", "<BootWache/>"]),
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
     Object.freeze(["u,q", "u"]),
     Object.freeze(["(v,q", "(v"]),
