@@ -240,3 +240,31 @@ it("uk_neu : mit Name, Adresse, Betten und Baustelle ; ohne Namen fragt die Kart
   const k = await karte("Lege die Unterkunft Haus Birke an", { kontext: U }); expect(k.blockiert, grund(k)).toBe(false); expect(wort(k)).toContain("Nicht genannt: Adresse, Betten, Baustelle");
   for (const s of ["Trag Max Muster in die Pension Linde ein, vom 12.01.2027 bis 15.01.2027", "Welche Unterkunft ist neu?"]) expect(((bueroBefehl(s, { welt: WELT, kontext: U, jetzt: JETZT }) || {}).buero || {}).id, s).not.toBe("uk_neu");
 });
+
+// ---- A5, zweite Reihe (haus-a5b.js) ----
+it("fg_angaben : Abfahrt und Treffpunkt ändern, jeder im Auto bekommt die neue Angabe ; das Zurück ; ohne Uhrzeit fragt die Karte", async () => {
+  FUHR(); FG1({ abfahrtZeit: "06:00" }); const b = await karte(`Verschiebe die Abfahrt von Max Muster am ${de(DI)} auf 5:30 Uhr`); expect(b.buero.id).toBe("fg_angaben"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Abfahrt neu")).toBe("05:30 Uhr");
+  expect(b.auftrag.schritte.slice(1).map((s) => s.args.an).sort()).toEqual(["ma:m1", "ma:m2"]); expect(JSON.stringify(b.auftrag.schritte.slice(1))).toContain("Abfahrt 05:30 Uhr");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect((await fgs())[0].abfahrtZeit).toBe("05:30"); expect((await zurueck(lauf)).ok).toBe(true); expect((await fgs())[0].abfahrtZeit).toBe("06:00");
+  const t = await karte(`Ändere den Treffpunkt von Max Muster am ${de(DI)} auf Bahnhof Hanau`); expect(t.buero.id).toBe("fg_angaben"); expect(t.blockiert, grund(t)).toBe(false); expect(zeile(t, "Treffpunkt neu")).toBe("Bahnhof Hanau"); expect((await ja(t)).ok).toBe(true); expect((await fgs())[0].treffpunkt).toBe("Bahnhof Hanau");
+  expect(grund(await karte(`Verschiebe die Abfahrt von Max Muster am ${de(DI)}`))).toContain("Auf wie viel Uhr?"); expect(grund(await karte(`Ändere den Treffpunkt von Max Muster am ${de(DI)} auf Bahnhof Hanau`))).toContain("steht schon so");
+  expect(grund(await karte(`Verschiebe die Abfahrt von Stefan Probe am ${de(DI)} auf 5:30 Uhr`))).toContain("in keiner bestätigten Fahrgemeinschaft");
+  const alt = await karte(`Verschiebe die Abfahrt von Max Muster am ${de(DI)} auf 4:45 Uhr`); (await fgs()); MEM["state:fahrgemeinschaften"].fahrgemeinschaften[0].abfahrtZeit = "07:00"; expect((await ja(alt)).ok).toBe(false); expect((await fgs())[0].abfahrtZeit).toBe("07:00");
+});
+it("fg_aufloesen : die Fahrgemeinschaft endet, alle im Auto bekommen Bescheid ; das Zurück", async () => {
+  FUHR(); FG1(); const b = await karte(`Lös die Fahrgemeinschaft von Max Muster am ${de(DI)} auf`); expect(b.buero.id).toBe("fg_aufloesen"); expect(b.blockiert, grund(b)).toBe(false); expect(b.auftrag.schritte.slice(1).map((s) => s.args.an).sort()).toEqual(["ma:m1", "ma:m2"]);
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect((await crew())[0]).toBe("Beendet"); expect((await zurueck(lauf)).ok).toBe(true); expect((await crew())[0]).toBe("Bestätigt");
+  expect(bueroBefehl(`Nimm Erika Beispiel am ${de(DI)} aus der Fahrgemeinschaft`, { welt: WELT, kontext: M, jetzt: JETZT }).buero.id).toBe("fg_weg");
+});
+it("uk_bett : das Bett wechseln ; ein belegtes Bett wird nicht eingetragen und die Karte nennt die freien ; ohne Bett fragt sie", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5), bett: "Bett 1" }]); const b = await karte("Leg Max Muster in Bett 2"); expect(b.buero.id).toBe("uk_bett"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Bett neu")).toBe("Bett 2");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(betten()[0].bett).toBe("Bett 2"); expect((await zurueck(lauf)).ok).toBe(true); expect(betten()[0].bett).toBe("Bett 1");
+  expect(grund(await karte("Zieh Max Muster in ein anderes Zimmer um"))).toContain("In welches Bett?"); expect(grund(await karte("Leg Max Muster in Bett 1"))).toContain("hat schon Bett 1");
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5), bett: "Bett 1" }, { id: "b2", maId: "m2", name: "Erika Beispiel", von: T(-2), bis: T(5), bett: "Bett 2" }]); const voll = await karte("Leg Max Muster in Bett 2"); expect(voll.blockiert).toBe(true); expect(grund(voll)).toContain("schon belegt, mit Erika Beispiel"); expect(grund(voll)).toContain("kein anderes Bett frei");
+});
+it("uk_storno : ein Aufenthalt, der noch nicht begonnen hat, wird entfernt (mit Zurück) ; ein begonnener endet heute", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(3), bis: T(9), bett: "Bett 1" }]); const b = await karte("Storniere die Unterkunft von Max Muster"); expect(b.buero.id).toBe("uk_storno"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neu")).toBe("Der Aufenthalt wird entfernt");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(betten()).toHaveLength(0); expect((await zurueck(lauf)).ok).toBe(true); expect(betten().map((x) => [x.name, x.von, x.bis])).toEqual([["Max Muster", T(3), T(9)]]);
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const lang = await karte("Storniere die Unterkunft von Max Muster"); expect(zeile(lang, "Neu")).toContain("Auszug heute"); expect(lang.auftrag.schritte[0].porte).toBe("unterkunftAuszug");
+  expect(grund(await karte("Storniere die Unterkunft von Erika Beispiel"))).toContain("in keiner Unterkunft eingetragen");
+});

@@ -32,6 +32,10 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wie viel|was)(?: an)? urlaubsgeld (?:bekommt|kriegt|hat|bekam|gibt es)(?: .+)?`, Z("koo-f7", "urlaubsgeld")),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben)(?: seine| ihre| die)? (?:lohn-?)?abrechnung(?: noch)?(?: nicht)? (?:gelesen|geöffnet|angesehen|gesehen)`, Z("koo-f7", "abrechnunggelesen")),
     B(`(?:was ist|wo liegt|worin liegt|erklär(?:e)? mir)(?: bitte)?(?: der| den)? unterschied (?:zwischen|von) brutto und (?:auszahlung|netto|dem netto)`, Z("koo-f7", "brutto")),
+    B(`wie (?:rechnet|zählt|behandelt|berechnet)(?: der| die)? (?:lohn|app|abrechnung|lohn-monat)(?: die| eine)? pausen?`, Z("koo-f7", "lohnpause")),
+    B(`(?:wird|werden|zählt|zählen)(?: die| eine)? pausen?(?: im lohn| beim lohn)? (?:bezahlt|abgezogen|mitgezählt|mit|zum lohn)`, Z("koo-f7", "lohnpause")),
+    B(`(?:welche|wessen) (?:stundensätze|stundenlöhne|lohnsätze) (?:haben sich|wurden|sind)(?: zuletzt| diesen monat| im .+)? (?:geändert|erhöht|angepasst)(?: worden)?`, Z("koo-f7", "satzgeaendert")),
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person)) hat(?: zuletzt)? (?:einen neuen stundensatz|eine lohnerhöhung|mehr lohn) (?:bekommen|gekriegt|erhalten)`, Z("koo-f7", "satzgeaendert")),
     B(`was (?:ist|bedeutet|heißt)(?: das| die)? (?:brutto|auszahlung)(?: im lohn(?:-monat)?)?`, Z("koo-f7", "brutto")),
     // Stunden und Schichten
     B(`(?:welche|wie viele|gibt es|sind|haben wir)${M}(?: noch| offene| alle| die)* (?:ist-?zeiten|arbeitszeiten|stundenzettel)(?: sind| gibt es| habe ich| haben wir| muss ich| müssen wir| soll ich)?${M}${NOCH}(?: alle)? ?(?:offen|da|vollständig|prüfen|zu prüfen|entscheiden|zu entscheiden|freigeben|bestätigen|ungeprüft|nicht geprüft|nicht bestätigt)?${M}`, "Welche Ist-Zeiten fehlen noch$1$2$3"),

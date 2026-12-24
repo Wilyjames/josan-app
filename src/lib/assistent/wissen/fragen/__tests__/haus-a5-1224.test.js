@@ -1,6 +1,7 @@
 // A5 · JOSAN, UNTERKUNFT UND FAHRGEMEINSCHAFT (24.12.2026) : Sätze, die in der montierten App die Übersicht statt der Antwort bekamen, oder keine. Erfundene Namen.
 import { describe, it, expect } from "vitest";
 import { jede, frag, id, text } from "./hilfe-neu-1224.js";
+import { ausNebensatz } from "../../../../../modules/assistent/unterwegs.js";
 
 describe("Unterkunft und Fahrgemeinschaft, wie man fragt", () => {
   jede("unterkunft", [
@@ -11,6 +12,17 @@ describe("Unterkunft und Fahrgemeinschaft, wie man fragt", () => {
   jede("fahrgemeinschaft", [
     ["Wer ist morgen der Fahrer?", "fg-f1", "1 Fahrt ist eingetragen"], ["Welches Auto ist überfüllt?", "fg-f5", "Kein Auto ist überfüllt"], ["Welche Fahrten passen nicht mehr zum Plan?", "fg-f3", "Planänderung"], ["Wie viele Autos brauchen wir morgen?", "fg-f2", "keinen Platz im Auto"],
   ]);
+  jede("unterkunft", [
+    ["Wann zieht Max Muster aus?", "unt-f3", "Max Muster wohnt bis"], ["Wie lange wohnt Max Muster noch in der Unterkunft?", "unt-f3", "Max Muster wohnt bis"], ["Welche Unterkunft gehört zur Baustelle Hanau?", "unt-f16", "Für Hanau"],
+    ["Gibt es Doppelbelegungen?", "unt-f2", "Kein Bett ist doppelt belegt"], ["Zeig mir die Belegung", "unt-f12", "wohnt in 1 Unterkunft"], ["Wer wohnt nächste Woche wo?", "unt-f12", ""],
+  ]);
+  jede("fahrgemeinschaft", [
+    ["Wann fährt das Auto von Max Muster morgen los?", "fg-f1", ""], ["Wie viele Leute sitzen im Auto von Max Muster?", "fg-f1", ""], ["Wo wird Max Muster morgen abgeholt?", "fg-f1", ""], ["Ist für morgen alles eingeteilt?", "fg-f2", "keinen Platz im Auto"],
+  ]);
+  it("ein Brief an eine Person steht in der Du-Form ; an ein Team bleibt der Satz", () => {
+    expect(ausNebensatz("dass er am Freitag ausziehen muss", { anPerson: true })).toBe("du musst am Freitag ausziehen"); expect(ausNebensatz("dass sie morgen ihre Schuhe mitbringt", { anPerson: true })).toBe("du bringst morgen deine Schuhe mit");
+    expect(ausNebensatz("dass sie später kommen", { anPerson: true })).toBe("sie kommen später"); expect(ausNebensatz("dass er morgen kommt.")).toBe("er kommt morgen");
+  });
   it("die Adresse des Hauses einer Person steht nur da, wo der Bildschirm Unterkunft im Menü ist", () => {
     expect(text(frag("unterkunft", "Wie ist die Adresse der Unterkunft von Max Muster?"))).toMatch(/Adresse: /); for (const d of ["lohn", "kraftstoff", "material"]) expect((() => { const r = frag(d, "Wie ist die Adresse der Unterkunft von Max Muster?"); return (r && text(r)) || ""; })(), d).not.toMatch(/Adresse: /);
     expect(text(frag("unterkunft", "Wo schläft Max Muster?"))).not.toMatch(/Adresse: /); expect(id(frag("unterkunft", "Wo schläft Max Muster?"))).toBe("unt-f3");

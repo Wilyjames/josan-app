@@ -84,6 +84,7 @@ const ALLTAG = [
   P(`hat (.+?)(?: (?:schon|die|seine|ihre))* ?(?:schicht |schichten )?(?:bestätigt|zugesagt|geantwortet)`, Z("plan-f4", "〔$1〕"), 1),
   P(`hat (.+?)(?: (?:die|seine|ihre) (?:schicht|schichten))?${ZEITEN} (abgesagt|abgelehnt)`, Z("plan-f4", "〔$1〕$2 abgesagt"), 1),
   P(`(?:plan(?: von)?|was macht) (.+?)${ZEITEN}`, Z("plan-f17", "〔$1〕$2"), 1),
+  P("wann zieht (.+?) aus", Z("unt-f3", "bis 〔$1〕"), 1),
   P("(?:hat (.+?) ein (?:bett|zimmer)|wann zieht (.+?) (?:aus|ein))", Z("unt-f3", "〔$1$2〕"), 1),
   P("was muss (.+?)(?: noch)? (?:zurückgeben|zurückbringen|abgeben)", Z("mat-f4", "〔$1〕"), 1),
   P("welche(?: offenen)? anträge hat (.+?)(?: offen| gestellt)?", Z("pers-f6", "〔$1〕"), 1),

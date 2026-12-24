@@ -207,3 +207,4 @@ export function a5HausTueren() {
     },
   };
 }
+export const A5_INNEN = Object.freeze({ lebend, tagVon, gleich, wer1, bildFg, KEINE_FRAGE, tagIm, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO });

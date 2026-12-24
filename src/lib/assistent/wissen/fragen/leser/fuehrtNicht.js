@@ -13,6 +13,8 @@ export const FUEHRT_NICHT = Object.freeze({
   urlaubsgeld: ["Ein eigenes Urlaubsgeld führt die App nicht.", "Bezahlter Urlaub steht im Lohn-Monat als bezahlte Abwesenheit und zählt zum Brutto. Den Resturlaub einer Person sage ich dir."],
   abrechnunggelesen: ["Ob jemand seine Lohnabrechnung gelesen hat, führt die App nicht.", "Welche Abrechnung abgelegt ist und welche fehlt, sage ich dir. Frag mich: „Welche Abrechnung fehlt?“"],
   brutto: ["Brutto ist Grundlohn, Zuschläge, bezahlte Abwesenheit und Aufstockung zusammen. Die Auszahlung ist das Brutto ohne die Lohnabzüge, zum Beispiel Vorschuss, Kraftstoff oder Schäden.", "Beides steht vor Steuern und Sozialabgaben. Die rechnet das Steuerbüro, nicht die App."],
+  lohnpause: ["Der Lohn zählt die Stunden ohne Pause.", "Sind Ist-Zeiten eingetragen, zählt die Zeit von dort, ohne die eingetragene Pause. Sonst zählt die Schicht aus dem Wochenplan, ohne Pause. Die Pause jedes Tages steht im Stundennachweis."],
+  satzgeaendert: ["Eine Liste der geänderten Stundensätze lese ich noch nicht vor.", "Jeder Stundensatz steht mit seinem Datum „gültig ab“ unter „Stundenlöhne“. Dort siehst du auch, was vorher galt. Wo ein Stundensatz fehlt, sage ich dir."],
   baujahr: ["Baujahr und Erstzulassung führt die App nicht.", "Das älteste Fahrzeug kann ich deshalb nicht nennen. Die Kilometer kenne ich aus den Übergabe-Protokollen."],
   oel: ["Einen Termin für den Ölwechsel führt die App nicht.", "Termine in der Werkstatt stehen als Wartung mit Datum im Fuhrpark."],
   reifen: ["Den Zustand der Reifen führt die App nicht.", "Ein Reifenwechsel steht als Wartung mit Datum im Fuhrpark."],
