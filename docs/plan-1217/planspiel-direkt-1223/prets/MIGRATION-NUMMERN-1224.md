@@ -158,3 +158,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224009800 | A4 : Tankbeleg ablehnen und Teilannahme, Kommentar freiwillig (réponse du Chef) | c4/lexoffice-regeln-1224 |
 
 **Prochain libre : 20261224009900**
+
+| 20261224009900 | netz_verlauf_schnell_1224 (`netz_zwilling_verlauf` : les verdicts de protection lus ensemble au lieu de 5 000 demandes ; même réponse) | Z1 |
+
+**Prochain libre : 20261224010000**
