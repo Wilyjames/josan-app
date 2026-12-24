@@ -28,7 +28,7 @@ import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSch
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../fahrgemeinschaft/handfahrtenHeute1223.js";
 import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankTeile, mitEigenerKrankmeldung } from "./krankHeute1223.jsx"; import { mappeOhneAbwesenheit } from "../maHeute/ohneAbwesenheit.js"; import { naechsteDa } from "./naechsteDa1224.js";   // A2-ma-15 · Z5 23.12
-import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
+import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { knopfFuer, maKnoepfeAn } from "../maHeute/knoepfe1224.js"; import { LoesZeile } from "../maHeute/components/LoesKnopf.jsx"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
@@ -189,7 +189,7 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null }) {   // T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null, knopf = null }) { const [getan, setGetan] = useState([]);   // 24.12 `knopf` (knoepfe1224.js) : le bouton qui règle la ligne ; T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
   // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
   if (!bereit) return (
     <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
@@ -209,14 +209,14 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
             const inhalt = (<>
                 <span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>
                 <span className="mx-tx"><b>{z.zahl ? `${z.zahl} ` : ""}{tt(z.verb)}</b>{z.sub ? <small>{z.sub}</small> : null}</span>
-                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}</>);
+                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}</>); const k = knopf ? knopf(z) : null; if (k) return <LoesZeile key={z.id} z={z} k={k} fristKlasse={fristKlasse(z)} bild={<span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>} onGetan={(text) => setGetan((l) => [...l.filter((x) => x.id !== z.id), { id: z.id, verb: z.verb, text }])} />;
             // Sans porte (viewAs) : la ligne se lit, elle n'est pas un bouton grisé (A 16:11Z).
             return z.tuer
               ? <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} onClick={z.tuer}>{inhalt}</button>
               : <div key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id}>{inhalt}</div>;
           })}
         </div>)) : <LeerOderFehlerSchalter quelle={quelle} className="mx-lead"><p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p></LeerOderFehlerSchalter>}
-      {erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
+      {getan.filter((x) => !liste.some((z) => z.id === x.id)).map((x) => <div key={x.id} className="mx-done-l" role="status" data-anker="loesen.getan"><Ic n="check" />{tt(x.verb)}: {tt(x.text)}</div>)}{erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
     </section>);
 }
 
@@ -497,7 +497,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
   const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
-  const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
+  const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN} knopf={maKnoepfeAn() ? (z) => knopfFuer(z, { nurLesen }) : null}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." /><GespraechTerminHeuteKarte nurLesen={nurLesen} jetzt={zeit} />{stand ? <div ref={setNachOffen} data-anker="heute.nach-offen" style={{ display: "contents" }} /> : null}{morgenKarte}</>;
   const zu = <><ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} /><MeinZwillingPlatz nurLesen={nurLesen} /></>;   // K2 05.12 : Mein digitaler Zwilling (clé zwilling:mein_zwilling_ma_1205) après « Zur Unterschrift », aux deux mises en page (AUS : null, rendu inchangé)
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
