@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
-import { SERVER_JOBS, SERVER_JOBS_1222, BROWSER, DURCH, bereichVonJob } from "../register.js";
+import { SERVER_JOBS, SERVER_JOBS_VON_HAND, SERVER_JOBS_NOCH_NICHT, BROWSER, DURCH, bereichVonJob } from "../register.js";
 import { ueberwachungBild, zeitText } from "../modell.js";
 import { SERVER_JOBS_1219 } from "../server1219.js";
 
@@ -26,7 +26,11 @@ describe("registre", () => {
     expect(gelesen.length).toBeGreaterThan(100);
     expect(gelesen.filter((f) => /lohn/i.test(f))).toEqual([]);
     expect(fs.readdirSync(MIG).filter((x) => /lohn/i.test(x)).length).toBeGreaterThan(0);   // l'exclusion porte sur de vraies migrations
-    expect([...SERVER_JOBS, ...SERVER_JOBS_1219, ...SERVER_JOBS_1222].sort()).toEqual([...namen].sort());   // K-R8 (C3, 19.12) : + le job de 20261219691900, porté par server1219.js (clé écran) — égalité exacte inchangée
+    const vonHand = Object.keys(SERVER_JOBS_VON_HAND);
+    expect(vonHand.filter((n) => namen.has(n))).toEqual([]);   // un job qu'une migration pose n'a rien à faire dans la liste « à la main »
+    for (const [n, f] of Object.entries(SERVER_JOBS_VON_HAND)) expect(fs.existsSync(path.join(WURZEL, f)), `${n} : ${f}`).toBe(true);
+    expect(new Set(SERVER_JOBS).size).toBe(SERVER_JOBS.length);
+    expect([...SERVER_JOBS, ...SERVER_JOBS_1219, ...SERVER_JOBS_NOCH_NICHT].sort()).toEqual([...namen, ...vonHand].sort());   // K-R8 (C3, 19.12) : + le job de 20261219691900, porté par server1219.js (clé écran) — égalité exacte inchangée
   });
   it("chaque producteur navigateur cite une ligne de code qui existe et dit ce qu'il fait", () => {
     for (const b of BROWSER) {
@@ -74,7 +78,7 @@ describe("image", () => {
     expect(b.bereiche.find((x) => x.bereich === "Zwilling und Vernetzung").browser.map((x) => x.id)).toEqual(["vernetzung-faellig"]);
   });
   it("enquête cron 18.12 : dokumente-ablauf et erinnerungen-verarbeiten sans job propre → « durch waechter-uhr » (preuve dans le tick)", () => {
-    expect(Object.keys(DURCH).sort()).toEqual(["dokumente-ablauf", "erinnerungen-verarbeiten"]);
+    expect(Object.keys(DURCH).filter((n) => DURCH[n].job === "waechter-uhr").sort()).toEqual(["dokumente-ablauf", "erinnerungen-verarbeiten"]);
     const tick = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261130194100_material_rueckgabe_server.sql"), "utf8");
     expect(tick).toContain("select public.dokumente_ablauf_pruefen()");
     expect(tick).toContain("select public.erinnerungen_verarbeiten()");
@@ -89,6 +93,20 @@ describe("image", () => {
     expect(lauf([])["erinnerungen-verarbeiten"]).toMatchObject({ zustand: "nicht eingeplant", durch: null });
     const eigen = lauf([{ name: "dokumente-ablauf", zeitplan: "0 7 * * *", aktiv: true }, { name: "waechter-uhr", zeitplan: "*/5 * * * *", aktiv: true }]);
     expect(eigen["dokumente-ablauf"]).toMatchObject({ zustand: "eingeplant", durch: null, zeitplan: "0 7 * * *" });
+  });
+
+  it("24.12 : les huit jobs fondus se disent « durch » leur job commun ; la liste est celle de la migration", () => {
+    const sql = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261216300000_signale_v2.sql"), "utf8");
+    const fusion = [...sql.matchAll(/^ {2}\('(signale-v2-[a-z-]+)', '[^']+', array\[([^\]]+)\]/gm)].flatMap((m) => [...m[2].matchAll(/'([^']+)'/g)].map((x) => [x[1], m[1]]));
+    expect(fusion).toHaveLength(8);
+    expect(Object.fromEntries(Object.entries(DURCH).filter(([, d]) => d.job !== "waechter-uhr").map(([n, d]) => [n, d.job]))).toEqual(Object.fromEntries(fusion));
+    const s = Object.fromEntries(ueberwachungBild({ stand: "2026-12-24T04:00:00Z", quellen: [], jobs: [{ name: "signale-v2-fuhrpark", zeitplan: "9 4,5 * * *", aktiv: true, zuletzt: null, status: null }] })
+      .bereiche.flatMap((x) => x.server.map((y) => [y.name, { ...y, bereich: x.bereich }])));
+    expect(s["fuhrpark-adac"]).toMatchObject({ zustand: "durch signale-v2-fuhrpark", bereich: "Fuhrpark" });
+    expect(s["signale-v2-fuhrpark"]).toMatchObject({ zustand: "eingeplant", bereich: "Fuhrpark" });
+    expect(s["n3-ln-kw-fehlt-alle"].zustand).toBe("nicht eingeplant");
+    expect(SERVER_JOBS.filter((n) => bereichVonJob(n) === "System").sort()).toEqual(["erinnerungen-verarbeiten", "event-log-partitionen", "g6-event-log-pflege", "kv-spiegel-fehler-alarm",
+      "notifications-gelesen-purge", "notify-auto-taeglich", "papierkorb-frist", "push-abo-erinnerung", "push-uhr", "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "verlauf-archiv-tage"]);
   });
 
   it("zeitText : heure d'hiver et d'été de Berlin", () => {
