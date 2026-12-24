@@ -10,6 +10,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - **Correctif de h105** : 01beac38482b14b2d118b4c419ef6af314ced689 | c4/listen-schatten-1224 | Longues listes : l'ombre du bas ne passe plus par une animation du navigateur, qui figeait un banc Chromium | — | —
 - 3fe829516322757f7ff0b1e2c5ff2afbc48a4db7 | c4/lexoffice-zuschneiden-1224 | Tankbeleg : rogner jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
 - 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
+- e3a244494f693df9e559d6c1c7fbc135457af06d | c4/lot-ja-recht-1224 | « Ja » à un ordre : le droit se vérifie d'abord, un compte sans droit n'apprend plus rien de l'ordre (rien de visible pour le Chef) | 20261224001700, seule (supabase/migrations) ; attendre « kein warning » | —
+- 9a5105c20ba7880fc9e47c6099665e0f598b9de5 | c4/lot-prognose-erste-woche-1224 | Prévision dès la première semaine mesurée, avec le nombre de semaines sur lequel elle s'appuie ; la Spanne vient avec la deuxième | 20261224001800 (supabase/migrations), avec l'app | aucune clé neuve ; la carte « Festgehaltene Prognosen » reste sous planspiel:prognose_datiert_1223
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
