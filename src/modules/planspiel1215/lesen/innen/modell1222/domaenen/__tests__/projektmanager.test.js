@@ -5,6 +5,10 @@ describe("Projektleitung : bleibt jedes Projekt im Vertrag?", () => {
   it("sources absentes", () => leer(modell, ["Projekte", "Nachträge"]));
   const P = (id, stufe, quote, mehr = {}) => ({ id, titel: `Projekt ${id}`, baustellen: ["Probebaustelle Nord"], bis: "2027-03-01", budget: { gesamt: 1000, verbraucht: 1000 * (quote || 0), quote, stufe, stunden: 40 }, ...mehr });
   const N = (id, projektId, status, betrag = 100) => ({ id, projektId, projekt: `Projekt ${projektId}`, betreff: "Mehrstunden", betrag, status, ts: "2026-12-12T08:00:00Z" });
+  it("un projet à LV se lit contre ce qui est abgerufen : le mot le dit (K7 : « 0 % verbraucht » à côté de 1.755 heures)", () => {
+    const p = P("1", "ok", 0); p.budget = { ...p.budget, abgerechnet: true, stunden: 1755, stundenSoll: 1400 };
+    expect(von(vertrag(modell(ein({ projekte: [p], nachtraege: [] }))), "projekt:1").grund).toBe("1.755 Std. gearbeitet, 355 Std. mehr als im Vertrag · 0 % des Vertrags abgerufen · kein Nachtrag gestellt");
+  });
   it("dépassé sans Nachtrag = bloqué ; avec un Nachtrag en route = ouvert ; sans prix = non mesurable", () => {
     const m = vertrag(modell(ein({ projekte: [P("1", "ueber", 1.2), P("2", "ueber", 1.1), P("3", "warnung", 0.85), P("4", "ok", 0.3), P("5", "ohne_preis", null), P("6", "ok", 0.2, { bis: "2026-12-01" })], nachtraege: [N("n1", "2", "erfasst"), N("n2", "3", "eingereicht", 0), N("n3", "3", "eingereicht"), N("n4", "4", "abgerechnet"), N("n5", "4", "genehmigt")] })));
     expect(von(m, "projekt:1")).toMatchObject({ zustand: "blockiert", grund: "120 % des Vertrags verbraucht · kein Nachtrag gestellt", frist: "01.03.2027", stunden: 40 });
