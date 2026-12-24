@@ -274,7 +274,7 @@ export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suc
   const ergebnis = (plaene, fertig) => {
   const wortZahl = ["Kein Plan", "Ein Plan", "Zwei Pläne", "Drei Pläne"][plaene.length];
   const satz = !plaene.length ? !fertig ? "" : `Für ${baustelle} in KW ${kw} geht kein ganzes Team: an keinem der ${neu.length} Tage sind ${kopf.personenJeSchicht} Personen frei, auch nicht mit Verstärkung.`
-    : `${wortZahl} für ${baustelle}, KW ${kw}: ${kopf.personenJeSchicht} Personen je Schicht, ${neu.length} Schichten.${fertig && plaene.length < 3 ? " Mehr verschiedene Pläne hat die Suche nicht gefunden." : ""}`;
+    : `${wortZahl} für ${baustelle}, KW ${kw}: ${kopf.personenJeSchicht} ${kopf.personenJeSchicht === 1 ? "Person" : "Personen"} je Schicht, ${neu.length} ${neu.length === 1 ? "Schicht" : "Schichten"}.${fertig && plaene.length < 3 ? " Mehr verschiedene Pläne hat die Suche nicht gefunden." : ""}`;
   return Object.freeze({ fertig, gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, ziel: kopf, plaene, satz, gefragtMinuten: gefragt,
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),

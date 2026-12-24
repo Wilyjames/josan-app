@@ -35,6 +35,15 @@ window.__mitTueren = (karte, rolle, ziel) => {
   zeichnen();
 };
 const ANFAHRT = () => (id) => { const n = [...String(id)].reduce((x, c) => x + c.charCodeAt(0), 0); return n % 7 === 0 ? { km: null, grund: "Diese Strecke ist noch nicht berechnet." } : { km: 12 + (n % 80) }; };
+// T6 : la première semaine a vraiment tourné (UNE personne abgerechnet par Schicht sur « Baustelle 01 ») ; on est la semaine d'après
+window.__gelernt = (karte, rolle) => {
+  _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
+  const weeks = W.wochen.map((w) => JSON.parse(JSON.stringify(wocheEntpacken(w))));
+  for (const b of weeks[0].blocks) for (let d = 0; d < 7; d++) { if (b.titles[d] !== "Baustelle 01") continue; const r = b.pers.find((p) => p.perDay[d] && p.perDay[d].gemeldet); if (r) r.perDay[d].abgerechnet = r.perDay[d].gemeldet; }
+  if (window.__root) window.__root.unmount();
+  window.__root = createRoot(document.getElementById("wurzel"));
+  window.__root.render(h(DreiPlaene, { stand: { weeks, sd: W.stammdaten, verf: null }, heute: "2026-11-30", rolle, ziel: { baustelle: "Baustelle 01", montag: "2026-11-30" }, anfahrtVon: ANFAHRT }));
+};
 window.__zeigen = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   if (window.__root) window.__root.unmount();
@@ -170,6 +179,21 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     expect(await page.evaluate(() => document.querySelectorAll(".zp-plan").length)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.querySelectorAll("[data-kosten]").length)).toBe(0);
     expect(await page.evaluate(() => document.body.textContent.includes("€"))).toBe(false);
+    await ctx.close();
+  }, 180000);
+
+  for (const [breite, dunkel] of [[1440, false], [390, true]]) it(`mémoire allumée : la ligne « Gelernt » sur la page · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel, dsf: ZIEL ? 2 : 1 });
+    await page.evaluate((k) => window.__gelernt(k, "chefin"), { ...AN, "zwilling:ein_gedaechtnis_1224": "an" });
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
+    const g = await page.evaluate(() => { const e = document.querySelector('[data-gelernt-zeile="team"]'), b = e && e.getBoundingClientRect(); return e ? [e.textContent, b.height > 0 && !e.closest("details"), document.querySelectorAll('[data-annahme$="_gelernt"]').length] : null; });
+    expect(g && g[0]).toMatch(/^Gelernt: 1 statt \d+ Leute je Schicht, wie zuletzt gebraucht \(KW 48\)\.$/);
+    expect(g[1], "la ligne se lit sans rien ouvrir").toBe(true); expect(g[2], "dite une seule fois").toBe(0);
+    expect(await page.textContent("[data-ziel-satz]")).toBe("Drei Pläne für Baustelle 01, KW 49: 1 Person je Schicht, 5 Schichten.");
+    expect(await page.textContent("[data-ziel-titel]")).toBe("Baustelle 01 · KW 49 · 1 Person je Schicht");
+    expect(fehler).toEqual([]);
+    await bild(page, `gelernt-zeile-${breite}-${dunkel ? "dunkel" : "hell"}`);
     await ctx.close();
   }, 180000);
 
