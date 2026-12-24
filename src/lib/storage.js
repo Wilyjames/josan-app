@@ -433,7 +433,7 @@ const geprueftWerte=new Map();
 // valeur) : la lecture suivante repart au serveur. Hôte sans attestation (démo, poste seul, doublure, canal fermé) :
 // chaque lecture part, comme avant. Ni disque, ni miroir : la mémoire de l'onglet seulement.
 const ABWESEND_MS=120000,abwesend=new Map();
-function abwesendMerken(key,stand,frisch,ab){if(frisch&&stand&&stand.da===false&&Number.isFinite(ab))abwesend.set(key,{stand,ab,konto:kontoJetzt()});else abwesend.delete(key);}
+function abwesendMerken(key,stand,frisch,ab){if(stand&&stand.da===false)leerMelden(key);if(frisch&&stand&&stand.da===false&&Number.isFinite(ab))abwesend.set(key,{stand,ab,konto:kontoJetzt()});else abwesend.delete(key);}
 function abwesendGilt(key){const a=abwesend.get(key);if(!a)return false;let ok;
   try{const s=typeof window!=="undefined"?window.storage:null;
     ok=Date.now()-a.ab<=ABWESEND_MS&&a.konto===kontoJetzt()&&versionen.get(key)===a.stand&&ausstandWert(key)==null&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key)
@@ -482,7 +482,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);
       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
-      if(r&&r.value!=null){abwesend.delete(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
+      if(r&&r.value!=null){abwesend.delete(key);leerWeg(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant · LOT H : retenue absente (abwesendGilt)
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
@@ -549,7 +549,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
       if(frisch&&!basisWeg)nachKollision.delete(key);
       const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
-      if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      if(z&&z.value!=null){abwesend.delete(key);leerWeg(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});if(nachlesen.length)await einzeln(nachlesen);
   }};const warten=[...lose];await Promise.all(Array.from({length:Math.min(GRUPPEN_PARALLEL,warten.length)},async()=>{while(warten.length)await einLos(warten.shift());}));}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
 export function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return Promise.resolve(null);if(key===FRISCHE_KOPF&&frischeAn())return frischLesen("kv:kopf:"+key,()=>sKopfGeteilt(key));return sKopfGeteilt(key);}const FRISCHE_KOPF="state:dokumente";   // LOT FRAÎCHEUR (PR-tl-l-03, 11.11) : interrupteur lesen:frische_15s allumé, la tête de state:dokumente rendue est resservie ≤ 15 s (src/lib/frische.js) ; éteint, le partage en vol seul, comme avant
@@ -2706,7 +2706,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, zustandNeuLesen } from "./leseFehler.js"; import { schalterAn as gewonnenSchalterAn } from "./schalterKarte.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { leerMelden, leerWeg, leerVergessen } from "./leereAntwort.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, zustandNeuLesen } from "./leseFehler.js"; import { schalterAn as gewonnenSchalterAn } from "./schalterKarte.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 // PR-off-l-01 (complément, 11.11.2026, M2.p-off-l : « rejeu séquentiel, 2 requêtes par entrée », 500 entrées ≈ 100 s
 // à 100 ms d'aller-retour) — la quittance (« cette saisie est-elle déjà arrivée ? ») ne change pas : c'est la garantie
 // qu'une saisie arrivée ne repart pas. Elle est seulement DEMANDÉE D'AVANCE, QUITTUNG_PARALLEL à la fois, pendant que
@@ -2774,7 +2774,7 @@ export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!ist
 //  (P2/P3, H1). H3 (Koordinator) : quitter un compte CONNU (A → B, A → personne)
 //  oublie aussi `MEM` et le miroir — le repli hors ligne de B n'est pas A.
 let werteKonto=null,kontoGen=0;
-export function kontoWerteVergessen(){kontoGen++;try{frischSitzungWechsel();}catch{/* LOT FRAÎCHEUR */}if(ROH_BUENDEL)ROH_BUENDEL.vergessen();geprueftWerte.clear();abwesend.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
+export function kontoWerteVergessen(){kontoGen++;try{frischSitzungWechsel();}catch{/* LOT FRAÎCHEUR */}if(ROH_BUENDEL)ROH_BUENDEL.vergessen();geprueftWerte.clear();abwesend.clear();leerVergessen();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
 function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
 // ============================================================
 //  30.10.2026 · K4-TEIL-ABGELEHNT (r363.1, Koordinator #43 6522210824 /
