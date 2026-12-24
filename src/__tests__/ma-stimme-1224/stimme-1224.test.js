@@ -1,5 +1,5 @@
 // MA-1 (24.12.2026) — der Mitarbeiter spricht, in sechs Sprachen und in gebrochenem Deutsch : jede Bitte findet ihre Antwort, kein « nicht », kein Kollege wird dazu gemacht.
-import { it, expect, describe, vi, beforeAll } from "vitest";
+import { maGeste } from "../../modules/assistent/voll1224/ma.js"; import { it, expect, describe, vi, beforeAll } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
 import { maStimme } from "../../lib/assistent/maStimme1224.js";
@@ -9,7 +9,7 @@ const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()
 const { lauf, laden } = await import("./_lauf.js"); beforeAll(async () => { Object.assign(K, PROD, { "josan:zwilling_eins_1223": "an" }); schalterLeserSetzen(() => K); await laden(); });
 const Z = { work_tomorrow: "ma-f1", where_tomorrow: "ma-f1,ma-f2", start: "ma-f1", nextweek: "ma-f1", nextshift: "ma-f1,ma-f11,ma-f17", off: "ma-f19,ma-f1", ride: "ma-f8,ma-f12,ma-f3", car: "ma-f18", leave: "ma-f8", meeting: "ma-f2", address: "ma-f20", team: "ma-f17", boss_call: "ma-f22", sleep: "ma-f7", hours: "ma-f5", overtime: "ma-f5", vac_left: "ma-f6", vac_ok: "ma-f6,ma-f26", payslip: "ma-f13", payday: "ma-f13", advance_ok: "ma-f16", fuel_ok: "ma-f27", todo: "ma-f24", licence: "ma-f14", training: "ma-f28", ppe: "ma-f23", contract: "vertrag", until: "ma-f1", material: "ma-f21", sick: "g:ma_krank", vac_ask: "g:ma_urlaub", confirm: "g:ma_ja", late: "g:ma_spaeter", advance: "g:ma_vorschuss", fuel: "tanken", ask_office: "g:ma_frage", evening: "g:ma_abend" };
 /** Noch nicht verstanden, ehrlich gezählt. Einer weniger : aus der Liste nehmen. */
-const OFFEN = ["bir dahaki izin günüm hangi gün", "what vehicle am i down for", "którego busa mam wziąć", "straße von baustelle bitte", "welche kollege kommt morgen mit", "has my leave gone through yet", "izin işim ne oldu kabul ettiler mi", "paramı ne zaman alacağım", "can i put in for some time off", "schicht ist ok ich komme", "yeah shift's fine put me down as confirmed", "vardiya tamam geliyorum onaylıyorum", "büro fragen was ist mit lohnzettel", "spytaj biuro co z moim urlopem", "kannst du immer abends schreiben welche baustelle morgen", "przypominaj mi każdego wieczora na jaką budowę jadę rano", "haftaya iş nasıl"];
+const OFFEN = ["bir dahaki izin günüm hangi gün", "what vehicle am i down for", "którego busa mam wziąć", "straße von baustelle bitte", "welche kollege kommt morgen mit", "has my leave gone through yet", "izin işim ne oldu kabul ettiler mi", "paramı ne zaman alacağım", "can i put in for some time off", "yeah shift's fine put me down as confirmed", "büro fragen was ist mit lohnzettel", "spytaj biuro co z moim urlopem", "kannst du immer abends schreiben welche baustelle morgen", "przypominaj mi każdego wieczora na jaką budowę jadę rano", "haftaya iş nasıl"];
 describe("die vierzig häufigsten Bitten", () => { for (const l of SPRACHEN) it(l, () => { expect(SAETZE.length).toBe(40); expect(SAETZE.flatMap((z) => z.s[l].filter((s) => !z.ziel.includes(lauf(s).ziel)))).toEqual([]); }); });
 it("zwei blind geschriebene Listen : genau die offenen fehlen", () => { expect(BLIND.filter(([t, , q]) => t !== "none" && !Z[t].split(",").includes(lauf(q).ziel)).map((x) => x[2])).toEqual(OFFEN); });
 it("Verneinung, Kollegen, gestern, etwas anderes : 102 Sätze, keiner wird zu einer Bitte gemacht", () => { const n = BLIND.filter((x) => x[0] === "none"); expect(n.length).toBe(102); expect(n.filter((x) => maStimme(x[2])).map((x) => x[2])).toEqual([]); });
@@ -18,3 +18,9 @@ it("ein unbekanntes Wort : nichts geraten ; Datum und Tag bleiben", () => {
   for (const q of ["Muss ich morgen arbeiten?", "Wo arbeite ich morgen?", "Ist mein Urlaub genehmigt?"]) expect(maStimme(q, { kennt: () => true })).toBe(null);
 });
 it("richtiges Deutsch behält seinen Weg, auch ein Feierabend", () => { for (const q of ["Feierabend", "Schluss für heute", "Wer holt mich ab?", "Mit wem fahr ich morgen?", "Wieviel Urlaub hab ich noch?", "Wann hab ich Feierabend?"]) expect([q, maStimme(q, { kennt: () => true })]).toEqual([q, null]); expect(maStimme("Feierabend")).toBe(null); });
+it("MA-3 : « Schicht ist ok, ich komme » bestätigt, in sechs Sprachen ; ein Nein, eine Verspätung oder eine Frage nicht", () => {
+  for (const q of ["vardiya tamam geliyorum", "le poste est ok je viens", "the shift is ok I'm coming", "zmiana ok przyjdę", "tura este ok voi veni"]) expect([q, maStimme(q)]).toEqual([q, "Bestätige meine Schicht"]);
+  for (const q of ["Schicht ist ok, ich komme", "Ja, ich komme morgen", "Die Schicht am Montag geht klar", "Bestätige meine Schicht"]) expect([q, (maGeste(q) || {}).id]).toEqual([q, "ma_ja"]);
+  for (const q of ["Ich komme heute nicht", "Schicht passt nicht", "Ist meine Schicht ok?", "Ich komme aus Berlin", "Ich komme später"]) expect([q, (maGeste(q) || {}).id === "ma_ja"]).toEqual([q, false]);
+  for (const q of ["nie przyjdę", "je ne viens pas", "I'm not coming", "gelmiyorum"]) expect(maStimme(q)).toBe(null);
+});

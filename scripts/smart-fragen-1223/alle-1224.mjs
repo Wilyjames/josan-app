@@ -1,5 +1,5 @@
 // S1 · 24.12.2026 — alle freien Fragen, jedes Profil seine eigenen, in der montierten App (erfundene Welt). Zählt « nicht gelesen ».
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase> [profil,…] [breite]
+//  [LANGSAM=4] [AN=clé,clé] [PANNE=1] KARTE=<cles.tsv> BANK_TMP=<dossier> node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase> [profil,…] [breite]
 import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const [aus, datei, nur = "", breite = "1440"] = process.argv.slice(2), je = new Map();
@@ -12,6 +12,7 @@ for (const [p, fragen] of je) { const drole = p === "ma" ? "mitarbeiter" : p, B 
   const s = await bank.sitzung({ drole, breite: B, hoehe: 900, planspiel: false, fremdRest: konten(drole) });
   if (p !== "ma") await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); }
   await s.ruhig(15000, 900);
+  if (process.env.LANGSAM) { const c = await s.page.context().newCDPSession(s.page); await c.send("Emulation.setCPUThrottlingRate", { rate: +process.env.LANGSAM }); }   // LANGSAM=4 : ein Telefon, viermal langsamer als diese Maschine
   const weg = new Set(); let mark = 0; if (process.env.PANNE) s.stoerung = (pfad, m, voll) => { if (!/\/rest\/v1\//.test(pfad) || /schreiben|setzen|senden/.test(pfad)) return false; const k = `${mark}|${voll.slice(0, 300)}`; if (weg.has(k)) return false; weg.add(k); return true; };
   for (const q of fragen) { mark += 1;
     const vorher = await s.page.evaluate(() => { const a = [...document.querySelectorAll(".ja-antwort")]; return `${a.length}|${a.length ? a[a.length - 1].innerText.replace(/\s+/g, " ").slice(0, 900) : ""}`; });

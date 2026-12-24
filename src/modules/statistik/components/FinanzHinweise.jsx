@@ -5,7 +5,7 @@
 //  · die Tabellen zeigen den Lohn je Einsatz, oben steht der ganze Lohn.
 import { OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js";
 import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format.js";
-import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme } from "../lohnabzugNetto1224.js";
+import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme, MATERIAL_LOHNABZUG_QUELLE } from "../lohnabzugNetto1224.js";
 
 /** « 2 Mitarbeiter ohne Lohnsatz » unter Gewinn und Marge. Niemand : nichts. */
 export function OhneLohnsatz({ zahl, anker }) {
@@ -36,6 +36,6 @@ export function LohnAusAblage({ an = false, lohn = null, anker }) {
 
 /** Bußgeld und Selbstbeteiligung : der ganze Betrag, was der Lohn einbehalten hat, was der Firma bleibt (lohnabzugNetto1224.js). Nichts einbehalten : nichts. */
 export function LohnabzugNetto({ positionen }) {
-  const s = lohnabzugSumme(positionen);
-  return s ? <div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{tt("Bußgeld und Selbstbeteiligung mit Lohnabzug")}: {tt("brutto")} {euro(s.brutto)}, {tt("vom Lohn einbehalten")} {euro(s.einbehalten)}, {tt("netto")} {euro(s.netto)}. {tt("In den Kosten zählt das Netto.")}</div> : null;
+  const l = [["Bußgeld und Selbstbeteiligung mit Lohnabzug", lohnabzugSumme(positionen)], ["Verlorenes Material mit Lohnabzug", lohnabzugSumme(positionen, MATERIAL_LOHNABZUG_QUELLE)]].filter(([, s]) => s);
+  return l.length ? <div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{l.map(([w, s]) => <span key={w}>{tt(w)}: {tt("brutto")} {euro(s.brutto)}, {tt("vom Lohn einbehalten")} {euro(s.einbehalten)}, {tt("netto")} {euro(s.netto)}. </span>)}{tt("In den Kosten zählt das Netto.")}</div> : null;
 }

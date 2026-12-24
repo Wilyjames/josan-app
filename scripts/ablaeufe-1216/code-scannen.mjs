@@ -150,7 +150,14 @@ const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/pas
  *  (statusMelden, qui reste au catalogue) ; aucun clic ne la lance. Nommée fonction par fonction : tout autre geste du fichier reste scanné. */
 const NACHSENDEN = new Set(["src/modules/antraege/checkinStatus.js#wartendeStatusSenden"]);
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
-const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
+const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\//;
+/** La matrice des Schreibrechte dans App.jsx : les lignes de `function rechteGesten`, trouvées par son nom (un numéro écrit en dur glisse à chaque ajout au-dessus). */
+function rechteGestenOrte() {
+  const z = readFileSync(path.join(ROOT, "src/legacy/App.jsx"), "utf8").split("\n"), a = z.findIndex((l) => l.startsWith("function rechteGesten(")), out = new Set();
+  if (a < 0) throw new Error("code-scannen : « function rechteGesten » introuvable dans App.jsx");
+  for (let i = a + 1; i < z.length && !z[i].startsWith("}") && !/^(export |async )?function /.test(z[i]); i++) out.add(`src/legacy/App.jsx:${i + 1}`);
+  return out;
+}
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */
 const SITZUNG = /^src\/(AuthGate|main)\.jsx:/;
 /** Un droit que tous les profils du bureau portent : le geste est le travail de chacun pour lui-même. */
@@ -190,6 +197,7 @@ export function scannen() {
   const importeur = new Map(liste.map((d) => [d, []]));
   for (const [d, s] of imp) for (const z of s) importeur.get(z).push(d);
   const lesenRpc = rpcNurLesen();
+  const rechteGesten = rechteGestenOrte();
 
   // les écritures
   const SCHREIBT = /\bsSet\(|\.(?:insert|upsert)\(|\.delete\(\s*\)|\.update\(\s*[{\w]/;
@@ -256,7 +264,7 @@ export function scannen() {
     domaene(modul, "module"); domaene(pfad, "chemin du fichier");
     if (!recht) { recht = rechtIn(z, 0, z.length - 1, g.datei); if (recht) quelle = "fichier"; }
     domaene(sMod, "module de l'écran");
-    if (!recht && NUR_MASTER.test(s.schirm)) { recht = { bereich: "admin", profile: ["master"], zeile: null }; quelle = "écran Administrator"; }
+    if (!recht && (NUR_MASTER.test(s.schirm) || rechteGesten.has(s.schirm))) { recht = { bereich: "admin", profile: ["master"], zeile: null }; quelle = "écran Administrator"; }
     if (!recht && SITZUNG.test(s.schirm)) { recht = { bereich: "meldungen", profile: [...SCHREIB_BEREICHE.meldungen.standard], zeile: null }; quelle = "session"; }
     const ma = istMaSchirm(s.schirm);
     let profil, auch = [];
