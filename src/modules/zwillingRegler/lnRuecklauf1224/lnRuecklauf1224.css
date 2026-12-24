@@ -17,8 +17,9 @@
 .lnr > details > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-inline-end: 4px; border: solid var(--tx-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .lnr > details[open] > summary::after { transform: rotate(225deg); }
 .lnr-wochen { padding: 0; list-style: none; }
-.lnr-wochen > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--linie-weich); font-size: .875rem; line-height: 1.3125rem; color: var(--tx-body); font-variant-numeric: tabular-nums; }
+.lnr-wochen > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--linie-weich); font-size: .875rem; line-height: 1.3125rem; color: var(--tx-body); font-variant-numeric: tabular-nums; }
 .lnr-wochen > li > b { font-weight: 600; color: var(--tinte); }
+.lnr-wochen > li > em { font-style: normal; color: var(--tinte); white-space: nowrap; }
 .lnr > .lnr-fuss { margin-top: 12px; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
 @media (max-width: 620px) {
   .lnr-zahlen { grid-template-columns: minmax(0, 1fr); }
@@ -26,5 +27,7 @@
   .lnr-zahlen > li:first-child { border-top: 0; }
   .lnr-zahlen span { font-size: .875rem; line-height: 1.3125rem; color: var(--tinte); }
   .lnr-zahlen b { grid-column: 2; grid-row: 1 / 3; align-self: center; }
-  .lnr-wochen > li { grid-template-columns: minmax(0, 1fr); }
+  .lnr-wochen > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .lnr-wochen > li > em { grid-column: 2; grid-row: 1; }
+  .lnr-wochen > li > span { grid-column: 1 / -1; grid-row: 2; color: var(--tx-muted); }
 }
