@@ -66,7 +66,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       if (!r.ok) return r;
       const n = r.woche.blocks[neu];
       if (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle))) return nein(FEHLT.code, FEHLT.text);
-      const offen = liste(n.pers).reduce((s, p) => s + tage.filter((d) => !txt(p.perDay && p.perDay[d] && p.perDay[d].gemeldet)).length, 0);
+      const offen = liste(n.pers).reduce((s, p) => s + tage.filter((d) => !txt(p.perDay && p.perDay[d] && (p.perDay[d].abgerechnet || p.perDay[d].gemeldet))).length, 0);
       await verlauf({ aktion: "schichten_angelegt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: neu, neu: [neu], zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       return { ok: true, neu, inhalt: kastenBild(n), offen, hinweis: offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : null };
     },

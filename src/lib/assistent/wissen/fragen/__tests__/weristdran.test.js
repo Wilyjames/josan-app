@@ -25,7 +25,8 @@ describe("S1-FRAGEN · wer es sehen kann", () => {
     expect(text("unt-f1", "lnb")).toContain("Sehen können es: Unterkunft oder Einsatzleitung.");
     expect(text("fz-f3", "lnb")).toContain("Sehen können es: Fuhrpark oder Einsatzleitung.");
     expect(text("mat-f7", "lohn")).toContain("Sehen können es: Materialwirtschaft oder Einsatzleitung.");
-    expect(text("plan-f10", "einsatzleiter")).toContain("Sehen können es: Geschäftsführung oder Teamleiter.");
+    expect(darfFrage("plan-f10", { drole: "einsatzleiter" })).toBe(true);   // Recht 5 (Chef, 24.12.) : die Einsatzleitung sieht, was sich im Plan geändert hat
+    expect(text("plan-f10", "lohn")).toMatch(/Sehen können es: .*Einsatzleitung/);
   });
   it("die Weitergabe geht nur an Profile, die antworten können", () => {
     const falsch = [];
