@@ -426,21 +426,21 @@
    ]
   },
   "src/modules/lohn/components/BueroPersonal.jsx": {
-   "lignes": 307,
+   "lignes": 306,
    "tranches": [
     [
      1,
-     122,
-     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     121,
+     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     123,
-     186,
+     122,
+     185,
      "Gesten: speichern (neu -> bueroPersonAnlegen, sonst bueroFicheAendern und bueroKonditionenSetzen mit Frist, Toast mit Gueltig-ab), austreten (setzt nur das Austrittsdatum ueber bueroFicheAendern; loest keine Schlussabrechnung und kein Signal aus), loeschen (weich mit Grund) und wiederherstellen; Liste wird im finally neu gelesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     187,
-     307,
+     186,
+     306,
      "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -556,17 +556,17 @@
     [
      1,
      123,
-     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 47a26844469) ; le contenu du changement n'est pas relu ici."
     ],
     [
      124,
      248,
-     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 47a26844469) ; le contenu du changement n'est pas relu ici."
     ],
     [
      249,
      402,
-     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 47a26844469) ; le contenu du changement n'est pas relu ici."
     ],
     [
      403,

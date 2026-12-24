@@ -759,6 +759,8 @@ export const K11_APP = Object.freeze([
 /** Version d'après h99 (23.12.2026), sans clé, retirées EN DERNIER, mot pour mot [aujourd'hui, avant] : d3837fb327b (chaque vue du bureau s'ouvre en haut),
  *  976d306c5db (« Krankmeldung bestätigt »), e230585b6f3 et 73214ff913d (la recherche reste en vue, « Ersatz suchen » : leurs imports, côte à côte depuis la réunion). */
 export const NEXT_APP = Object.freeze([
+  // Projektierung (cac90e83c63) : la Bedarfsplanung reçoit « wocheFertig » (App.jsx:6018)
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),
   Object.freeze(["(status===\"genehmigt\"?(a&&a.typ===\"krank\"?\"Krankmeldung bestätigt\":\"Antrag genehmigt\"):status===", "(status===\"genehmigt\"?\"Antrag genehmigt\":status==="]),
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
@@ -932,6 +934,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // Anträge : la ligne passe à la ligne au lieu d'écraser son texte (styles.js:869)
+  Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas

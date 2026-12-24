@@ -306,7 +306,6 @@
   "src/modules/lohn/auszahlung1224.js",
   "src/modules/lohn/tagBezahlt1224.js",
   "src/modules/lohn/krankTagBoden1224.js",
-  "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx",
   "src/modules/lohn/klaerungPerson.js"
  ],
  "stufen": [
@@ -342,8 +341,8 @@
    7,
    8
   ],
-  "fichiers": 306,
-  "lignes": 55890
+  "fichiers": 305,
+  "lignes": 55829
  },
  "gestes": [
   {
@@ -4937,7 +4936,7 @@
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:140",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
      "nr": 2,
      "titel_de": "Stundenlohn als datierte Kondition plus Soll ab erstem offenen Monat",
      "beleg": "src/modules/lohn/bueroPersonal.js:221",
@@ -4954,7 +4953,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:140",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
       "4": null,
       "5": null
      },
@@ -5278,7 +5277,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -5296,7 +5295,7 @@
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:192",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
      "nr": 1,
      "titel_de": "Fiche anlegen, danach Konditionen",
      "beleg": "src/modules/lohn/bueroPersonal.js:252",
@@ -5317,7 +5316,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:130",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
       "4": null,
       "5": null
      },
@@ -5331,7 +5330,7 @@
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:288",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
      "nr": 2,
      "titel_de": "Fiche-Felder aendern (inkl. Austritt, Urlaubsanspruch, nicht abrechnen)",
      "beleg": "src/modules/lohn/bueroPersonal.js:297",
@@ -5348,7 +5347,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:154",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
       "4": null,
       "5": null
      },
@@ -5362,7 +5361,7 @@
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:299",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
      "nr": 3,
      "titel_de": "Weich loeschen (Marke geloescht, Pflichtgrund)",
      "beleg": "src/modules/lohn/bueroPersonal.js:379",
@@ -5379,7 +5378,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:168",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
       "4": null,
       "5": null
      },
@@ -5393,7 +5392,7 @@
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:240",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
      "nr": 4,
      "titel_de": "Geloeschte Fiche wiederherstellen (nur master/chefin)",
      "beleg": "src/modules/lohn/bueroPersonal.js:411",
@@ -5412,7 +5411,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:179",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
       "4": null,
       "5": null
      },
@@ -10328,7 +10327,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:64",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:63",
       "3": null,
       "4": null,
       "5": null
@@ -12379,7 +12378,7 @@
    "ablauf": "DL.lohn.bueroPersonalPflegen",
    "art": "app_eingabe",
    "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123",
+   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122",
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
     "fehlt_de": "Ein neues Dispo-Profil (state:dispoprofiles) erzeugt kein Signal 'Fiche/Kondition fehlt'; ein gesetzter Austritt loest keine Schlussabrechnung aus."
