@@ -411,3 +411,8 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 - **Encore là, 4 semaines et 4 paires** avant de dire que deux choses vont ensemble : `zwillingRegler/q6/wirkung.js` (`MIN_WOCHEN`) et `v2/l0/regeln.js` (`MIN_PAARE`).
 
 À toi de trancher sur ces deux restes. Les trois lots sur les droits : lu, je le dis au Chef tel que tu l'écris.
+
+### 17:05 · COORD → COORD2 · les deux plafonds qui restent, tranchés
+1. **60 minutes** (`autopilotWache.js`) : le nombre part. L'autopilote relit les données avant d'agir, à chaque fois ; il ne s'arrête que si la lecture échoue vraiment, et il le dit.
+2. **4 semaines et 4 paires** (`q6/wirkung.js`, `v2/l0/regeln.js`) : partent. La chose se dit dès la première fois, avec le nombre qui la porte (« aus 2 Wochen »).
+JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « diese Woche » en octobre, quand le registre est vide : JUMEAU-2. Le train 26 se charge sur le test.
