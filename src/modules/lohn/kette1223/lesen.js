@@ -12,6 +12,7 @@ import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
 import { ohneBetraege } from "./ohneBetraege.js";
 
 export { darfLohnKette };
+import { gefallenesNeuLesen } from "../../../lib/assistent/selbstLesen1224.js";
 
 /** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
 const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
@@ -34,7 +35,7 @@ async function planUndStamm(welt) {
  * @returns { darf: false } | { darf: true, jePerson, monat, sd, res, zeilen, anomalien, blocker, pruefung, offen, klaerungen, antraege, vorschussBeantragt,
  *   vorschuesseOffen, kraftstoffOffen, fuhrparkOffen, azk, planFehlt, planFrueher (les semaines du plan pas lues, "" = aucune), freigaben, abschluss, abweichung, exporte, abrechnungen, konditionen, vormonatBrutto }
  */
-export async function lohnKetteLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
+async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
   if (!darfLohnKette(profil)) return { darf: false };
   const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, sperren, medizin] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
     import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../lohnSperren1223.js"), import("../../verwaltung/medizinUrteil.js")]);
@@ -114,4 +115,12 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };
   D.ungesehen = async (rolle) => { const { ungeseheneGruppen } = await import("../stunden1224/faelle.js"); return inRuhe(ungeseheneGruppen({ weeks, magazine, rolle })); };
   return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
+}
+
+// N6 24.12 (Auftrag des Chefs : lesen statt « nicht gelesen ») : ist eine Quelle gefallen, holt die Kette sie einmal selbst nach. Ein verweigertes Recht wird nicht noch einmal gefragt.
+const QUELLEN = [...RECHNEN, "state:lohnfreigabe", "state:lohnexporte", "state:lohn", "state:sonstige_antraege", "state:fuelreq", "state:fuhrpark", "state:lohnabzug_fuhrpark"];
+const gefallen = () => QUELLEN.some((k) => { const f = leseFehlerFuer(k); return !!f && f.abgelehnt !== true && f.status !== 403; });
+export async function lohnKetteLesen(o = {}, { nachholen = gefallenesNeuLesen } = {}) {
+  const D = await einmalLesen(o); if (!D.darf || !(gefallen() || D.planFehlt || D.planFrueher)) return D;
+  await nachholen(); return einmalLesen(o);
 }

@@ -4,13 +4,14 @@ const AN = { sprechen: true, eins: true, fassung: true }
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'zwilling:stadt_sprechen_1224' ? AN.sprechen : k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
-import { sprechenLesen, lesenMit } from '../frage.js'
+import { sprechenLesen, lesenMit, hinZeigen } from '../frage.js'
 import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
 import { antwortAus } from '../../josan/antwort.js'
 import { gefahrVon, gefahrZahl, summe, sonntagVon } from '../../josan/gefahr.js'
-import { zwillingFragt } from '../../josan/kopf.js'
+import { zwillingFragt, zwillingAntwort } from '../../josan/kopf.js'
+import { zielRein } from '../../josan/post.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
 import { unterwegs } from '../../../assistent/unterwegs.js'
 import { stadt } from '../../josan/__tests__/_stadt.js'
@@ -156,6 +157,21 @@ describe('« Was wäre, wenn … fehlt? » dans la ville : elle joue la panne el
     const an = await stadtAntwort(frage, b, rechne); expect(an.knoepfe[0].ziel).toEqual({ ausfall: { wie: 'person', name: p } }); expect(an.zeig).toEqual({ ausfall: { wie: 'person', name: p } })
     AN.sprechen = false; const aus = await stadtAntwort(frage, b, rechne); expect(aus.titel).toBe(an.titel); expect('zeig' in aus).toBe(false); AN.sprechen = true
   }, 120000)
+})
+
+describe('« zeig mir » dit dans l’assistant : la ville s’ouvre d’elle-même, une fois, quand la réponse est là', () => {
+  const OFFEN = { drole: 'chefin' }, alt = () => ({ saetze: [{ text: 'wie gestern' }] })
+  it('avec « zeig mir » : le cas et sa chaîne ; sans : rien ne s’ouvre, le bouton reste', async () => {
+    const b = { ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }, lesung = { holen: async () => b }
+    const auf = vi.fn(() => true), f = await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: true }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: auf })
+    expect(f.gesten[0].ziel.fall).toBeTruthy(); expect(auf).toHaveBeenCalledTimes(1); expect(auf).toHaveBeenCalledWith({ fall: f.gesten[0].ziel.fall, zeig: true })
+    const zu = vi.fn(() => true); await zwillingAntwort({ q: { art: 'gefahr', tag: null, zeig: false }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: zu }); expect(zu).not.toHaveBeenCalled()
+    const andere = vi.fn(() => true); await zwillingAntwort({ q: { art: 'brennt' }, fall: null }, OFFEN, { alt, lesung, werk: { frage: async () => null }, oeffne: andere, sofort: async () => alt() }); expect(andere).not.toHaveBeenCalled()
+  })
+  it('la poste ne laisse passer que { fall, zeig: true } ; hinZeigen ne casse jamais la réponse', () => {
+    expect(zielRein({ fall: 'niemand-1', zeig: true })).toEqual({ fall: 'niemand-1', zeig: true }); expect(zielRein({ fall: 'niemand-1', zeig: 'ja' })).toEqual({ fall: 'niemand-1' }); expect(zielRein({ fall: 'niemand-1' })).toEqual({ fall: 'niemand-1' })
+    expect(hinZeigen({ art: 'gefahr', zeig: true }, { zeig: { fall: 'x' } }, () => { throw new Error('zu') })).toBe(false); expect(hinZeigen({ art: 'gefahr', zeig: true }, { zeig: { haus: 'g2', raum: 'Hier hakt es' } }, (z) => z.haus === 'g2')).toBe(true); expect(hinZeigen({ art: 'wenn' }, { zeig: { fall: 'x' } }, () => true)).toBe(false)
+  })
 })
 
 describe('branché : l’assistant et la ville lisent la même phrase', () => {
