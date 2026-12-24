@@ -131,3 +131,26 @@ describe("Leistungsnachweis, je Schicht", () => {
     expect(f(ln("a", "3"), { y: { st: "geprueft" } })).toEqual({ wert: { ...b, y: { st: "geprueft" }, ...ln("a", "3") }, konflikte: [], weg: [], still: true });
   });
 });
+
+describe("PSA-Bestätigung (state:psaq), par case, au nom", () => {
+  const K = "2026-W52_0_3_0", A = "2026-W52_1_3_0", p = (name, ts = "1") => ({ ts, name });
+  const f = (basis, meins, server) => nachsendenDoppelt("state:psaq", { basis, meins, server, wert: {} }, () => true);
+  it("un collègue confirme entre-temps : les deux restent", () => {
+    const z = f({}, { [K]: p("Max") }, { [A]: p("Eva") });
+    expect(z.wert).toEqual({ [K]: p("Max"), [A]: p("Eva") }); expect(z.sicher).toBe(true);
+  });
+  it("la même personne sur deux téléphones : une seule, celle du serveur, sans phrase", () => {
+    const z = f({}, { [K]: p("Max", "1") }, { [K]: p("Max", "2") });
+    expect(z.wert[K].ts).toBe("2"); expect(z.konflikte).toEqual([]);
+  });
+  it("ôtée sans réseau : elle s'ôte, celle du collègue reste ; ôtée des deux côtés : rien ne bloque", () => {
+    expect(f({ [K]: p("Max") }, {}, { [K]: p("Max"), [A]: p("Eva") }).wert).toEqual({ [A]: p("Eva") });
+    expect(f({ [K]: p("Max") }, { [K]: undefined }, {}).wert).toEqual({});
+  });
+  it("ôtée ici, confirmée de nouveau là-bas : la confirmation reste", () => { expect(f({ [K]: p("Max", "1") }, {}, { [K]: p("Max", "9") }).wert[K].ts).toBe("9"); });
+  it("la semaine renumérotée, ou la case à quelqu'un d'autre : null", () => {
+    expect(f({ [K]: p("Max") }, { [K]: p("Max"), [A]: p("Max") }, { "2026-W52_2_3_0": p("Max") })).toBe(null);
+    expect(f({}, { [K]: p("Max") }, { [K]: p("Eva") })).toBe(null);
+  });
+  it("clé éteinte : la règle d'hier", () => { expect(nachsendenDoppelt("state:psaq", { basis: {}, meins: { [K]: p("Max") }, server: {}, wert: {} }, () => false)).toBe(null); });
+});
