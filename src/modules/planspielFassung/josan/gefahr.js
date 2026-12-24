@@ -20,11 +20,15 @@ function ausFolgen(f, teamStd = () => null) {
   L(f.fo).forEach((q) => aus(q[1], q[2], q[5])); if (!m.size) aus(f.stt, f.st, -1)
   return [...m.values()]
 }
+const bisVon = (f) => { const m = / bis (\d\d)\.(\d\d)\.(\d{4})/.exec(f.x || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : '' }
+export const sorteVon = sorte
+/** 0 = coûte une Schicht · 1 = ouvert cette semaine · 2 = bureau · 3 = l'app (klar.js#gruppe) ; `l` : ses Schichten à venir ou en cours */
+export function gruppeVon(f, l, heute) { const s = sorte(f.id), vorbei = /^(unterkunft|fahrzeug-bedarf|material)$/.test(s) && !!bisVon(f) && bisVon(f) < heute; return GRUND[s] && l.length ? 0 : WOCHE.includes(s) && !vorbei ? 1 : APP.includes(s) ? 3 : 2 }
 /** L'ordre de la page (klar.js#rang) : ce qui coûte une Schicht, la prochaine d'abord ; puis cette semaine ; puis le bureau ; enfin l'app. */
 export function rangNeu({ heute, jetzt }) {
-  const offen = (f) => ausFolgen(f).filter((s) => s.bis > jetzt).sort((a, b) => a.von - b.von), bis = (f) => { const m = / bis (\d\d)\.(\d\d)\.(\d{4})/.exec(f.x || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : '' }
+  const offen = (f) => ausFolgen(f).filter((s) => s.bis > jetzt).sort((a, b) => a.von - b.von)
   return (f) => {
-    const s = sorte(f.id), l = offen(f), vorbei = /^(unterkunft|fahrzeug-bedarf|material)$/.test(s) && !!bis(f) && bis(f) < heute, g = GRUND[s] && l.length ? 0 : WOCHE.includes(s) && !vorbei ? 1 : APP.includes(s) ? 3 : 2, i = [...WOCHE, ...BUERO, ...APP].indexOf(s)
+    const s = sorte(f.id), l = offen(f), g = gruppeVon(f, l, heute), i = [...WOCHE, ...BUERO, ...APP].indexOf(s)
     return g * 1e7 + (g === 0 ? Math.max(0, l[0].von - jetzt) * 10 + (f.z === 'x' ? 0 : 5) : (i < 0 ? 99 : i) * 1000)
   }
 }
@@ -34,13 +38,24 @@ const RXD = new RegExp(`(^|[^\\d.,])(${Object.keys(FN).join('|')}) (?:SI|SA W|SA
 /** Codes werden Worte, wie in der Stadt : « 1 × 150 SA nicht besetzt » → « 1 × Sakra nicht besetzt ». */
 export const fkt = (t) => String(t == null ? '' : t).replace(RXD, (m, v, c) => v + FN[c])
 
+/** Le plan de la page et les Schichten d'un cas (à venir ou en cours), avec les heures de l'équipe. */
+function lesen(D1, kern) {
+  const O = D1.o, J = kern.jetzt, alle = Object.values(kern.eo)
+  const teamStd = (d) => { const o = O[d]; if (!o || o.a !== 'schicht') return null; const t = L(o.q)[0] || '', v = /verlangt: (\d+) Person/.exec(t), h = /(\d+(?:,\d+)?) Std\. je Person/.exec(t); return v && h ? v[1] * parseFloat(h[1].replace(',', '.')) : o.s || null }
+  const plan = alle.map((d) => { const o = O[d], z = o && /^(\d\d:\d\d)–(\d\d:\d\d) Uhr/.exec(L(o.q)[0] || ''), t = o && /^(\d\d)\.(\d\d)\.(\d{4})/.exec(o.f || ''); return z && t ? { bn: o.n, d, std: teamStd(d), ...zeitraum(`${t[3]}-${t[2]}-${t[1]}`, z[1], z[2]) } : null }).filter(Boolean)
+  const schichten = (f) => { const l = ausFolgen(f, teamStd); l.forEach((s) => { if (s.d >= 0) return; const q = plan.find((x) => x.von === s.von && x.bn.toLowerCase() === s.bn.toLowerCase()); if (q) { s.d = q.d; s.std = s.std || q.std } }); return l.filter((s) => s.bis > J) }
+  return { plan, schichten }
+}
+/** (f) => ses Schichten, la prochaine d'abord ; sans le plan : dans ses propres phrases seulement. */
+export function schichtenVon({ D1, kern }) {
+  const da = D1 && Array.isArray(D1.o) && kern.eo ? lesen(D1, kern).schichten : (f) => ausFolgen(f).filter((s) => s.bis > kern.jetzt)
+  return (f) => da(f).sort((a, b) => a.von - b.von)
+}
 /** Les Schichten en danger, la prochaine d'abord : [{ bn, tag, von, bis, std, grund, fall, d }]. null : ni le plan ni l'heure n'ont été lus. */
 export function gefahrVon({ D1, D2, kern } = {}) {
   if (!D1 || !Array.isArray(D1.o) || !kern || !kern.eo || !Number.isFinite(kern.jetzt)) return null
   const O = D1.o, J = kern.jetzt, alle = Object.values(kern.eo); if (alle.length && !alle.some((d) => O[d] && L(O[d].q).length)) return null   // sans les heures des Schichten, la somme serait trop petite
-  const teamStd = (d) => { const o = O[d]; if (!o || o.a !== 'schicht') return null; const t = L(o.q)[0] || '', v = /verlangt: (\d+) Person/.exec(t), h = /(\d+(?:,\d+)?) Std\. je Person/.exec(t); return v && h ? v[1] * parseFloat(h[1].replace(',', '.')) : o.s || null }
-  const plan = alle.map((d) => { const o = O[d], z = o && /^(\d\d:\d\d)–(\d\d:\d\d) Uhr/.exec(L(o.q)[0] || ''), t = o && /^(\d\d)\.(\d\d)\.(\d{4})/.exec(o.f || ''); return z && t ? { bn: o.n, d, std: teamStd(d), ...zeitraum(`${t[3]}-${t[2]}-${t[1]}`, z[1], z[2]) } : null }).filter(Boolean)
-  const schichten = (f) => { const l = ausFolgen(f, teamStd); l.forEach((s) => { if (s.d >= 0) return; const q = plan.find((x) => x.von === s.von && x.bn.toLowerCase() === s.bn.toLowerCase()); if (q) { s.d = q.d; s.std = s.std || q.std } }); return l.filter((s) => s.bis > J) }
+  const { plan, schichten } = lesen(D1, kern)
   const m = new Map(), k = (s) => (s.d >= 0 ? 'd' + s.d : s.bn.toLowerCase() + '|' + s.von)
   for (const s of plan) if (O[s.d].z === 'x' && s.bis > J) m.set(k(s), { ...s, grund: fkt(O[s.d].g || '').replace(/^Niemand/, 'niemand').replace(/[.\s]+$/, '') || 'nicht vollständig', fall: '' })
   for (const f of L(D2 && D2.f)) { const g = GRUND[sorte(f.id)]; if (g) for (const s of schichten(f)) { const x = m.get(k(s)); if (!x) m.set(k(s), { ...s, grund: g, fall: f.id }); else if (!x.fall) x.fall = f.id } }

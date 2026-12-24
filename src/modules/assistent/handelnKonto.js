@@ -210,6 +210,8 @@ export const laufIdNeu = () => `lauf-${Date.now()}-${Math.random().toString(36).
  *  reçoit la même prise. Un autre appareil a un autre ruf : il lit « schon beantwortet ». Migration pas posée : la prise d'hier, demandée une fois.
  */
 const RUFE = new Map();
+/** Le jeton d'une prise sans réponse, pour la garder sur le téléphone (jaWarten1224.js), et l'y remettre. */
+export const laufRuf = (schluessel, ruf = null) => { const k = `l:${txt(schluessel)}`; if (ruf) RUFE.set(k, ruf); return RUFE.get(k) || null; };
 async function mitRuf(schluessel, neu, alt) {
   const ruf = RUFE.get(schluessel) || laufIdNeu(); RUFE.set(schluessel, ruf);
   let r; try { r = await mitZweiterFrage(() => neu(ruf)); } catch (e) { if (!fehltAmServer(e)) throw e; r = await alt(); }

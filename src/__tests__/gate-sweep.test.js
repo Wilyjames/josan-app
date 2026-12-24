@@ -122,6 +122,21 @@ const LESEND_GEWORDEN = {
 };
 
 // ============================================================
+//  24.12.2026 — UN MOTIF DEVENU FACULTATIF PAR DÉCISION (REGLES-ET-ERREURS-1224 : « le motif est facultatif »).
+//  La porte ne refuse plus : elle écrit « ohne Angabe », datée et signée. Seul MISSING REASON sort, seulement pour la porte
+//  nommée, seulement vers « ohne » ; la clause « MOTIF_FACULTATIF » plus bas exige le motif, le banc et le mot écrit par la porte.
+// ============================================================
+const MOTIF_FACULTATIF = {
+  "koordinationRepository.entscheidungSchliessen": {
+    motif: "décision relayée par COORD le 24.12. (12:40, 063120ca25d) : personne n'a demandé un motif obligatoire pour « Schließen »",
+    datei: "src/modules/koordination/repository.js",
+    ersatz: 'grund: clean(grund) || "ohne Angabe"',
+    banc: "src/modules/koordination/__tests__/d4-koordination-poste-de-decision.test.jsx",
+    preuve: "sans motif, la porte ferme quand même",
+  },
+};
+
+// ============================================================
 //  04.11.2026 (train 5, Business-Audit) — DEUX VERTS HÉRITÉS, PAS MESURÉS.
 //  `projekteRepository.anlegen` et `.nachtragErfassen` portaient au registre
 //  une NOTIFICATION verte dont la preuve était la cloche de `varianteAnnehmen`
@@ -148,7 +163,7 @@ function methodenKoerper(datei, nom) {
  *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
  *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
  *  pertes ; elles ne se lisent pas de la même façon. */
-function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
+function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN, motifFacultatif = MOTIF_FACULTATIF) {
   if (!alt || !Array.isArray(alt.tore)) return [];
   const jetzt = new Map(neu.map((t) => [t.porte, t]));
   const raus = [];
@@ -163,6 +178,7 @@ function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
       if (avant !== "gruen" || apres === "gruen") continue;
+      if (k === "MISSING REASON" && apres === "ohne" && motifFacultatif[a.porte]) continue;
       raus.push({
         porte: a.porte, kontrolle: k, vorher: avant, nachher: apres || "absent",
         text: `${a.porte} · ${k} : ${avant} → ${apres || "absent"}`,
@@ -1162,6 +1178,22 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       kontrollen: { "GOOD ACTOR": { stand: "gruen", zeile: 1, beleg: "témoin" } } }] };
     expect(verlusteVon(gedaechtnis, TORE, {}).map((v) => v.porte)).toEqual([echt.porte]);
     expect(verlusteVon(gedaechtnis, TORE, { [echt.porte]: {} }), "declaree, elle sort").toEqual([]);
+  });
+
+  it("GARDE — MOTIF_FACULTATIF : la porte nommée écrit « ohne Angabe » et a son banc ; toute autre perte rougit", () => {
+    for (const [porte, d] of Object.entries(MOTIF_FACULTATIF)) {
+      expect(TORE.find((x) => x.porte === porte), `${porte} n'est plus une porte du balayage`).toBeTruthy();
+      expect(d.motif && d.motif.length, `${porte} sans motif`).toBeGreaterThan(30);
+      expect(methodenKoerper(d.datei, porte.split(".").pop()), `${porte} n'écrit plus le mot qui remplace le motif`).toContain(d.ersatz);
+      expect(readFileSync(join(RACINE_PROJEKT, d.banc), "utf8"), `le banc de ${porte} ne porte pas sa preuve`).toContain(d.preuve);
+    }
+    // Le témoin : la même perte, non déclarée, est accusée ; déclarée, un autre contrôle de la même porte l'est toujours.
+    const porte = Object.keys(MOTIF_FACULTATIF)[0], echt = TORE.find((t) => t.porte === porte);
+    const alt = (k) => ({ tore: [{ porte, schreibend: true, kontrollen: { [k]: { stand: "gruen", zeile: 1, beleg: "témoin" } } }] });
+    expect(verlusteVon(alt("MISSING REASON"), TORE, {}, {}).map((v) => v.kontrolle)).toEqual(["MISSING REASON"]);
+    expect(verlusteVon(alt("MISSING REASON"), TORE)).toEqual([]);
+    expect(echt.kontrollen["CLOSED MONTH"].stand).toBe("ohne");
+    expect(verlusteVon(alt("CLOSED MONTH"), TORE).map((v) => v.kontrolle)).toEqual(["CLOSED MONTH"]);
   });
 
   it("GARDE — VERT_HERITE retiré : la cloche de la voisine ne peint plus anlegen ni nachtragErfassen", () => {

@@ -1,6 +1,7 @@
 // JOSAN HANDELN 12 (24.12.2026) — Unterkunft, unt-a4 : les cas « nicht beurteilbar », ce qui leur manque, et une tâche à qui tient la donnée. Clé `josan:zwilling_eins_1223`.
 // Le jugement est celui du veilleur de l'écran (`pruefungLauf`) ; la tâche passe par la porte existante `aufgabeAnlegen`. Les adresses ne sont ni sur la carte ni dans la tâche.
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
+import { fallLuecken } from "../../unterkunft/fehlt.js";
 import { txt, klein, rufNeu, maVon, sdVon, tagLesen, TAGWORT, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 const QUELLE = { fahrgemeinschaften: "Fahrgemeinschaften", "fg-vorschlaege": "Vorschläge für Fahrgemeinschaften", plan: "Wochenplan", mitarbeiter: "Mitarbeiter", "baustellen-adressen": "Adressen der Baustellen", unterkuenfte: "Unterkünfte", "tank-anfragen": "Tankanfragen", regeln: "Regeln der Unterkunft", "distanz-matrix": "Entfernungen" };
@@ -13,10 +14,7 @@ const FEHLT = {
   regel: { an: "unterkunft", wort: "Regel für die Fahrtkosten", titel: () => "Fahrtkostenregel in den Parametern der Unterkunft festlegen" },
 };
 const namen = (c) => [...new Set(c.map((f) => f.mitarbeiterName))];
-/** Pour un cas sans jugement : les données absentes, par qui les tient. */
-function luecken(f) {
-  const l = []; const text = (f.motiv || []).join(" "); if (!txt(f._start)) l.push("wohnort"); if (!txt(f._ziel)) l.push("baustelle"); if (!l.length && /Entfernung/u.test(text)) l.push("strecke"); if (/Fahrtkostenregel|Kilometersatz|Verbrauch|Kraftstoffpreis/u.test(text) || !l.length) l.push("regel"); return l;
-}
+const luecken = fallLuecken;   // la même lecture que la question « Was fehlt bei den Fällen? » (modules/unterkunft/fehlt.js)
 
 /** Les mêmes sources que le veilleur. Ce qui n'est pas lu reste `null`, et le jugement le nomme. */
 async function pruefungQuellen() {

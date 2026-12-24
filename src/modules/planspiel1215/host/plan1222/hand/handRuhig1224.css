@@ -1,0 +1,15 @@
+/* 24.12.2026 · CSS-BUERO : la feuille « Übernehmen » au bureau. Un pas = une ligne : le texte à gauche, l'état et son bouton à droite. Avant, un grand bouton par pas sous le texte, et la liste ne tenait plus sur l'écran. */
+@media screen and (min-width: 641px) {
+  .hd-pas.hd-pas.hd-pas { position: relative; padding: 12px 0; }
+  .hd-pas.hd-pas.hd-pas strong { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .hd-pas.hd-pas.hd-pas > p { font-size: 14px; line-height: 21px; }
+  .hd-pas.hd-pas.hd-pas > .hd-neben { font-size: 12.5px; line-height: 18px; margin-top: 2px; }
+  .hd-pas.hd-pas.hd-pas:has(> .psd-gesten) > p { padding-inline-end: 152px; }
+  .hd-pas.hd-pas.hd-pas > .psd-gesten:has(> button:only-child) { position: absolute; inset-block-end: 12px; inset-inline-end: 0; margin: 0; }
+  .hd-pas.hd-pas.hd-pas > .psd-gesten:has(> button:only-child) > button { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  /* « Bis wann? » : le champ à la taille d'une date, son bouton à côté */
+  .hd-pas.hd-pas.hd-pas > .hd-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 8px; }
+  .hd-pas.hd-pas.hd-pas > .hd-form > .hd-feld { flex: 0 0 184px; margin: 0; }
+  .hd-pas.hd-pas.hd-pas > .hd-form > .hd-grund { order: 3; flex: 1 1 100%; margin: 0; }
+  .hd-pas.hd-pas.hd-pas > .hd-form > .psd-gesten { margin: 0; }
+}

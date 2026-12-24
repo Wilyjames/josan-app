@@ -165,7 +165,7 @@ describe("nouvelles et plan", () => {
   it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans la vue Plan : rien", async () => {
     const b = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 52"]);
     expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
-    expect(bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).toBeNull();
+    expect(bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).toMatchObject({ blockiert: true, buero: { id: "plan-fremd", fremd: true } });   // S2 24.12 : avant rien, maintenant « Das macht die Einsatzleitung »
   });
 });
 

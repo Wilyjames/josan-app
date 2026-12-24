@@ -15,7 +15,7 @@ export function rechtTeile(satz) {
   const s = txt(satz).replace(/[„“”"»«.!]/gu, " ").replace(/\s+/gu, " ").trim(); const m = /^(?:bitte\s+)?\p{L}+\s*(.*?)\s*\b(?:das|ein|dieses|den)?\s*(?:schreib)?rechte?\b\s*(.*)$/iu.exec(s); if (!m) return { rolle: "", bereich: "", an: true };
   const an = !WEG.test(txt(satz)); const vor = txt(m[1]); let nach = txt(m[2]).replace(/\s*\b(?:zu\s+schreiben|schreiben|an|ein|aus|weg)$/iu, "");
   if (vor) return { rolle: vor, bereich: nach.replace(/^(?:für|auf|im|in|bei|zum|zur|an)\s+(?:(?:den|das|die|der|dem)\s+)?(?:bereich\s+)?/iu, ""), an };
-  const f = /^(.*?)\s*\b(?:für|von)\s+((?:(?:die|das|den|der)\s+)?(?:rolle|profil|abteilung)\s+.+)$/iu.exec(nach) || /^(.*\S)\s+(?:für|von)\s+(.+)$/iu.exec(nach); return f ? { rolle: f[2], bereich: f[1].replace(/^(?:für|auf)\s+/iu, ""), an } : { rolle: "", bereich: nach, an };
+  const f = /^(.*?)\s*\b(?:für|von)\s+((?:(?:die|das|den|der)\s+)?(?:rolle|profil|abteilung)\s+.+)$/iu.exec(nach) || /^(.*\S)\s+(?:für|von)\s+(.+)$/iu.exec(nach); return f ? { rolle: f[2], bereich: f[1].replace(/^(?:für|auf)\s+/iu, "").replace(/\s+(?:zu\s+)?schreiben$/iu, "").replace(/^wochenplan$/iu, "plan"), an } : { rolle: "", bereich: nach, an };
 }
 const quellen = async () => { const [R, K, S, L, M] = await Promise.all([import("../../../lib/rechte.js"), import("../../../lib/rechteKatalog.js"), import("../../../lib/rechteSpeicher.js"), import("../../../lib/roles.js"), import("../../../lib/rechteMaSpalte.js")]); return { ...R, ...K, ...S, ...L, ...M }; };
 const namen = (l) => kurz(l.map((r) => DROLE_LABEL[r] || r), 16);

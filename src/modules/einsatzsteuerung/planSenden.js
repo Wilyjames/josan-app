@@ -859,7 +859,10 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  07.11.2026 · HOTFIX PLAN SENDEN — LA COPIE DE CE QUI PART. Chaque homme
   //  servi garde, case par case, ce qu'il vient de recevoir (lib/planKopie.js),
   //  écrit dans la semaine relue du serveur. Injectable pour le banc.
-  kopieSchreiben = kopieInWocheSchreiben }) {
+  kopieSchreiben = kopieInWocheSchreiben,
+  //  24.12.2026 (ZWILLING-SMART-4, T4) — les lits réservés en silence par un plan pris (unterkunft/stilleBetten.js).
+  //  Clé zwilling:ziel_drei_plaene_1224 éteinte : rien n'est lu. Injectable pour le banc.
+  bett = undefined }) {
   //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
   //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
   const sperre = String((week && week.tag) || "");
@@ -950,6 +953,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
   //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
   //  dans l'app manque, et la Dispo sait qui prévenir autrement.
+  await bettenMitteilen({ week, maIds: add.map((a) => a.maId), bett, toast });
   const verloren = [];
   if (melde) {
     for (const avis of avise) {
@@ -1010,6 +1014,14 @@ export async function kopieInWocheSchreiben(tag, namen, am, ohne = null) {
     { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am, ohne) : null) });
   //  Pas de semaine relue (semaine absente du magasin) : rien à copier.
   if (r && r.gespeichert) wocheNachlesen(tag); return r;
+}
+/** T4 24.12.2026 — qui vient de recevoir son plan apprend aussi son lit réservé en silence. Jamais un échec de l'envoi : il se dit. */
+async function bettenMitteilen({ week, maIds, bett, toast }) {
+  if (bett === undefined && karteSchalterAn("zwilling:ziel_drei_plaene_1224") !== true) return;
+  let ohne; const wer = akteurDerSitzung();
+  try { ohne = await (bett || (await import("../unterkunft/stilleBetten.js")).stilleMitteilen)({ week, maIds, akteur: (wer && wer.name) || (typeof wer === "string" ? wer : "") }); }
+  catch (e) { console.warn("[plan] Unterkunft", e); toast(tt("Plan gesendet. Ob eine Unterkunft mitzuteilen ist, konnte nicht gelesen werden."), "warn"); return; }
+  if (ohne && ohne.length) toast(`${tt("Plan gesendet, aber die Unterkunft ist noch nicht mitgeteilt")}: ${ohne.join(", ")}`, "warn");
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();

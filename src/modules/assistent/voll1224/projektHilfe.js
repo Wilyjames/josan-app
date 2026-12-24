@@ -32,7 +32,8 @@ export function projektFinden(satz, projekte) {
   const treffer = [];
   for (const p of projekte) { if (!p || p.geloescht) continue;
     const nr = [p.pnr, ...(p.anrs || [])].map(txt).find((x) => x && enthaelt(satz, x)); if (nr) { treffer.push({ p, w: nr, rang: 1000 }); continue; }
-    const name = [p.titel, ...(p.baustellen || [])].map(txt).filter((x) => x && enthaelt(satz, x)).sort((a, b) => b.length - a.length)[0]; if (name) treffer.push({ p, w: name, rang: name.length }); }
+    const name = [p.titel, ...(p.baustellen || [])].map(txt).filter((x) => x && enthaelt(satz, x)).sort((a, b) => b.length - a.length)[0]; if (name) { treffer.push({ p, w: name, rang: name.length }); continue; }
+    const kurzName = [p.titel, ...(p.baustellen || [])].map(txt).filter(Boolean).find((x) => { const erst = x.split(/\s+/u)[0]; return erst.length >= 4 && erst !== x && !/^(?:projekt|baustelle|auftrag|bahnhof)$/iu.test(erst) && enthaelt(satz, erst); }); if (kurzName) treffer.push({ p, w: kurzName, rang: 1 }); }   // Z0 24.12 : « Schließ Musterstadt ab » dit le nom court
   const best = Math.max(0, ...treffer.map((t) => t.rang)); const l = treffer.filter((t) => t.rang === best);
   return l.length === 1 ? { projekt: l[0].p, genannt: l[0].w } : { mehrere: l.map((t) => t.p) };
 }
