@@ -50,7 +50,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
-import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT, ablehnenSperrText } from "./geldSperren1224.js"; import { lohnzeileZurueckSperre, lohnzeileNeuSperre } from "./lohnFreigabeStand1224.js";
+import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT, ablehnenSperrText } from "./geldSperren1224.js"; import { lohnzeileZurueckSperre, lohnzeileNeuSperre } from "./lohnFreigabeStand1224.js"; import { zuVielGlocke } from "./abzugZuViel1224.js";
 import { verbuchtVon, belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -211,7 +211,7 @@ function quittiert(geschrieben, wert) { if (typeof geschrieben === "function") {
 async function melde(n) {   /* NUIT 21.11 (n°188 c) : Schalter neuf KS_ANFRAGE_GLOCKE_WEG_SCHALTER, Standard AUS (= hier) — la cloche « Neue Kraftstoff-Anfrage » (ks-anfrage:<id>) part quand le Manager tranche (annehmen / ablehnen), en tâche de fond ; fiche docs/schalter/kraftstoff-anfrage-glocke-weg-1121.md */
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
-}
+} async function zuVielMelden(maId, delta) { const g = delta > 0 && maId ? zuVielGlocke(await fuelreqSicht(), maId) : null; if (g) await melde(g); }   // 24.12.2026 : Beleg nach dem Lohnabzug korrigiert → der Lohn erfährt es (abzugZuViel1224.js), gebucht wird nichts
 
 // ------------------------------------------------------------
 //  04.09.2026 — L'OUTILLAGE COMMUN DES TROIS PORTES DE RETOUR.
@@ -1538,7 +1538,7 @@ const kv = {
       titel: "Tankbeleg nachgereicht — bitte erneut prüfen",
       text: `${dateien.length} Datei(en) · Beleg jetzt ${euro(summe)} (gesendet ${euro(alt.betragGesendet)})`,
       ziel: { view: "fuel" } });
-    if (delta !== 0 && maId)
+    await zuVielMelden(maId, delta); if (delta !== 0 && maId)
       await melde({ an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info",
         titel: "Tankbeleg-Konto angepasst",
         text: `Nachgereichter Beleg: ${euro(summe)} — Konto um ${euro(delta)} angepasst.`,
@@ -1939,7 +1939,7 @@ const kv = {
       details: { mitarbeiter: a.maId, betrag: euro(final), gesendet: euro(b.betragGesendet),
         korrektur: delta !== 0 ? euro(delta) : null, ocrUebernommen: !!ocrUebernommen,
         wer: bearbeiter || null } });
-    const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter);
+    const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter); await zuVielMelden(a.maId, delta);
     return { belegId, betragFinal: final, differenz: rund2(final - belegBasis(b)),
       korrektur: delta, zugeordnet };
   },
@@ -4043,10 +4043,10 @@ async function teileSchreiben(S, b, teile, ctx, { bearbeiter, rolle, schreibRech
   const g = teileBuchen(S, b, roh, { tx: ctx.tx, maId: ctx.maId, jetzt: ctx.jetzt, notiz });
   const S1 = { ...S, belege: S.belege.map((x) => (x.id === b.id ? g.beleg : x)), bewegungen: g.bewegungen };
   if (automatischAbschliessbar(g.beleg)) {
-    const abschluss = await kv.belegPruefen({ belegId: b.id, betragFinal: summeGeprueft(g.beleg), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S1 });
+    const abschluss = await kv.belegPruefen({ belegId: b.id, betragFinal: summeGeprueft(g.beleg), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S1 }); await zuVielMelden(ctx.maId, g.delta);
     return { beleg: g.beleg, delta: g.delta, abschluss: { ...abschluss, automatisch: true } };
   }
-  await sSet(FUELREQ_KEY, S1);
+  await sSet(FUELREQ_KEY, S1); await zuVielMelden(ctx.maId, g.delta);
   return { beleg: g.beleg, delta: g.delta, abschluss: null };
 }
 
@@ -4163,7 +4163,7 @@ Object.assign(kv, {
       titel: "Weiterer Tankbeleg eingereicht — bitte prüfen",
       text: `Teilbeleg ${euro(teil.betrag)} (freigegeben ${euro(freigegebenVon(alt))})` + (teil.ueberzogen ? ` — ${UEBERZOGEN_TEXT}` : "") + ".",
       ziel: { view: "fuel" } });
-    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag, g.beleg.id);
+    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag, g.beleg.id); await zuVielMelden(maId, g.delta);
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_eingereicht", akteur: akteur || "Mitarbeiter", ref: alt.id,
       dateien: teil.dateien, details: { mitarbeiter: maId || null, teil: g.beleg.teile.length, betrag: euro(teil.betrag),
         ocrVorschlag: teil.ocrBetrag == null ? null : euro(teil.ocrBetrag), ueberzogen: teil.ueberzogen || null, kontoKorrektur: g.delta ? euro(g.delta) : null } });
