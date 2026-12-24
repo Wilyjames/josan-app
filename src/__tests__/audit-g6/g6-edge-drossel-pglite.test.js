@@ -51,7 +51,7 @@ describe("AUD-BACK-G6-028 · edge_drossel_zaehlen", () => {
 });
 
 describe("AUD-BACK-G6-028 · le bloc g6:drossel des fonctions", async () => {
-  const KI = lies("assistent-ki"), KL = lies("kartenlink");
+  const KI = lies("konfig"), KL = lies("kartenlink");
   const js = (await transformWithOxc(block(KI), "d.ts", { lang: "ts" })).code;
   const { drosselErlaubt } = new Function(js + "\nreturn { drosselErlaubt };")();
   const basis = (uid) => ({ rpc: async (_n, a) => {
@@ -62,7 +62,7 @@ describe("AUD-BACK-G6-028 · le bloc g6:drossel des fonctions", async () => {
     expect(block(KI)).toBe(block(KL));
     expect(KI).not.toMatch(/zaehler\.get\(u\.user\.id\)/);
     expect(KL).not.toMatch(/zaehler\.get\(u\.user\.id\)/);
-    expect(KI).toContain('drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, jetzt, FENSTER_MS)');
+    expect(lies("assistent-ki")).not.toMatch(/drossel/i);   // 24.12.2026, ordre du Chef : plus de plafond pour Wily
     expect(KL).toContain('drosselErlaubt(admin, u.user.id, "kartenlink", PLAFOND, zaehler, jetzt, FENSTER_MS)');
   });
   it("② deux instances (deux Map) partagent la limite par la base", async () => {
