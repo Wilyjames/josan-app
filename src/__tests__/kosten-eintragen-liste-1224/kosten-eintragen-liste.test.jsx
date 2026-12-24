@@ -53,7 +53,7 @@ it("Schulung und PSA : ergänzen und neu, bis in die Statistik ; eine gelieferte
 });
 it("Schirm : jedes Wort öffnet die Liste, ein Feld je Artikel ; ohne den Bereich im Menü bleibt es Text", async () => {
   const module = await kostenFehlenLesen({ drole: "chefin", jetzt: JETZT }), html = (p) => renderToStaticMarkup(<KostenSaisieAnsicht module={module} fehlt={{ liste: [{ key: "lohn", wort: "Lohn", grund: "Stand", view: "lohnauto" }] }} goto={() => {}} drole="chefin" {...p} />);
-  const h = html({ offenAmAnfang: "material:preis" }); expect(h.match(/<input/g)).toHaveLength(2); expect(h).toContain('aria-label="Preis, Warnweste"'); expect(h).toContain("4 Stück schon ausgegeben"); expect(h).toMatch(/data-ziel="material"[^>]*aria-expanded="true"/);
+  const h = html({ offenAmAnfang: "material:preis" }); expect(h.match(/<input/g)).toHaveLength(2); expect(h).toContain('aria-label="Preis, Warnweste"'); expect(h).toContain("4 Stück schon ausgegeben"); expect(h).toContain("<h3>2 Artikel ohne Preis</h3>"); expect(h).toMatch(/data-ziel="material"[^>]*aria-expanded="true"/);
   const f = html({ offenAmAnfang: "fuhrpark:fahrzeug" }); expect(f).toContain("Neue Fahrzeugrechnung"); expect(f).toContain("XX-UE 103, Bus 8"); const nur = html({ drole: "statistiker", offenAmAnfang: "material:preis" }); expect(nur).toContain("Warnweste"); expect(nur).not.toContain("<input");
   const leer = html({ module: [{ key: "psa", name: "PSA", view: "psakleidung", stand: "leer", eintraege: [], teile: [] }], offenAmAnfang: "psa:neu" }); expect(leer).toContain(">nichts erfasst</button>"); expect(leer).toContain("Neue PSA-Bestellung");
 });

@@ -27,7 +27,9 @@ const SCHIRM = { material: "Material öffnen", fuhrpark: "Fuhrpark öffnen", unt
  *  Schirm im Menü dieses Profils bleibt reiner Text ; Wörter ohne Liste (Lohn, Kraftstoff …) führen wie bisher zu ihrem Schirm. */
 export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, schreibRechte = null, gespeichert = null, offenAmAnfang = null, ziel = null }) {
   const M = module || [], artenVon = (m) => [...new Set(m.eintraege.map((e) => e.art))], von = (key) => M.find((m) => m.key === key);
-  const saisie = (k) => { const [key, art] = k.split(":"), m = von(key); return m ? { k, m, neu: NEU_WORT[key] && kann(m) ? key : null, liste: m.eintraege.filter((e) => e.art === art), titel: art === "neu" ? NEU_WORT[key] : m.teile[artenVon(m).indexOf(art)] } : null; };
+  const saisie = (k) => { const [key, art] = k.split(":"), m = von(key); return m ? { k, m, neu: NEU_WORT[key] && kann(m) ? key : null, liste: m.eintraege.filter((e) => e.art === art) } : null; };
+  /** Der Titel zählt mit der Zeile herunter (MA-TELEFON, 24.12.) : der heutige Stand, nicht der beim Öffnen. */
+  const titelVon = (k) => { const [key, art] = k.split(":"), m = von(key); return art === "neu" ? NEU_WORT[key] : (m && m.teile[artenVon(m).indexOf(art)]) || "Alles eingetragen"; };
   const kann = (m) => m && m.stand !== "ungelesen" && darfSehen(drole, m.view) && (NEU_WORT[m.key] || m.eintraege.some(hatFeld));
   const [offen, setOffen] = useState(() => { if (offenAmAnfang) return saisie(offenAmAnfang); const m = ziel && von(ziel); return kann(m) ? saisie(`${ziel}:${artenVon(m)[0] || "neu"}`) : null; });   // die Liste, wie sie beim Öffnen war
   const kopf = useRef(null); useEffect(() => { if (ziel && kopf.current) { const s = kopf.current.nextElementSibling; if (s) { s.scrollIntoView({ block: "center" }); const f = s.querySelector("[data-feld]"); if (f) f.focus({ preventScroll: true }); } } }, [ziel]);
@@ -37,7 +39,7 @@ export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, 
   const um = (k) => setOffen(offen && offen.k === k ? null : saisie(k)), hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); goto(eintragView(e, offen.m.view)); };
   return <>
     <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} />
-    {ziel ? <span ref={kopf} hidden /> : null}{offen ? <KostenEintragen key={offen.k} titel={offen.titel} liste={offen.liste} neu={offen.neu} autos={offen.m.autos} wort={(e) => [e.name, zusatzVon(e)]} hin={hin} darf={(e) => typeof goto === "function" && darfSehen(drole, eintragView(e, offen.m.view))} nurLesen={!kann(offen.m)}
+    {ziel ? <span ref={kopf} hidden /> : null}{offen ? <KostenEintragen key={offen.k} titel={titelVon(offen.k)} liste={offen.liste} neu={offen.neu} autos={offen.m.autos} wort={(e) => [e.name, zusatzVon(e)]} hin={hin} darf={(e) => typeof goto === "function" && darfSehen(drole, eintragView(e, offen.m.view))} nurLesen={!kann(offen.m)}
       schirm={typeof goto === "function" && darfSehen(drole, offen.m.view) ? { text: SCHIRM[offen.m.key], auf: () => goto(offen.m.view) } : null} drole={drole} schreibRechte={schreibRechte} gespeichert={gespeichert || undefined} zu={() => setOffen(null)} /> : null}
   </>;
 }
