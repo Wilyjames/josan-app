@@ -88,7 +88,7 @@ const funktionVon = (w, wortDa) => { const e =  FUNKTIONS_KATALOG.find((x) => (f
 
 /** → null (kein Satz für die Statistik) | { massen, art, ohne, je, zeiten, vergleich, top, auf, anteil, schnitt, teilung, nacht, bisHeute, namen, datei, stark } */
 export function statFrage(f, woerter = null) {
-  if (!f || !f.zeit || f.artikel || f.fahrzeug || f.haus) return null;
+  if (!f || !f.zeit) return null;   // ein Fahrzeug, ein Artikel oder ein Haus im Satz ist ein Wort, das unten übrig bleibt
   const t = satz(f); if (nurAnders(t) || /\bwann\b|\bwo(?:hin)? muss\b/.test(t)) return null;
   const kopfPro = /\b(?:pro|je|per) (?:geleistete[rn]? |gearbeitete[rn]? )?(?:arbeits|mann)?stunde\b/.test(t) ? "stunde" : /\b(?:schnitt|durchschnitt\w*)\b/.test(t) && /\b(?:pro|je|ein|per) (?:mitarbeiter\w*|kopf|person|mann|nase)\b/.test(t) ? "kopf" : null; 
   let massen = MASS.filter(([, re]) => re.test(t)).map(([m]) => m); const arten = ARTEN.filter(([, re]) => re.test(t)).map(([a]) => a), ohneText = (/\bohne (?:die |den |das )?(.*)$/.exec(t) || [])[1] || "", ohne = ohneText ? ARTEN.filter(([, re]) => re.test(ohneText)).map(([a]) => a) : [], mitArt = arten.filter((a) => !ohne.includes(a) || ARTEN.find(([x]) => x === a)[1].test(t.slice(0, t.indexOf("ohne "))));
