@@ -282,5 +282,33 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .kvl.kvl>.kvl-projekt{gap:1rem}
  .shell .content [data-anker="v2.stammqualitaet"] details.v2e-karte:not([open]){display:block;padding-block:.375rem}
 }
+/* ⑱ MA-TELEFON 24.12, téléphone, Material : le tableau reste un tableau ; dans la Planung, jour, article et quantité tiennent dans l'écran ; dans le Lager, Verfügbar et Gesamt sont à côté du nom */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) :is(th,td){padding-inline:.25rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child{white-space:normal!important;vertical-align:top}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td{vertical-align:top}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child>.jw{width:4.25rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child .jw-knopf{padding-inline:.625rem .5rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child>.fns{display:block;margin:.125rem 0 0!important}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{width:10rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{padding-inline:.625rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp::-webkit-calendar-picker-indicator{display:none!important}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{width:3.25rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{padding-inline:.375rem;text-align:center}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6) .inp{width:11rem;min-width:0}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl tr{display:flex;width:max-content}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td){box-sizing:border-box;flex:none;width:6rem;padding-inline:.375rem;white-space:normal;order:3}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(1){order:0;width:9.5rem;max-width:none;min-width:0}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(7){order:1;width:4.5rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(4){order:2;width:5rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):is(:nth-child(5),:nth-child(6)){width:4.75rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(3){width:11rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(2){width:8rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(11){width:7rem;order:4}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.wchip{margin:.25rem 0 0!important}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.vb-leiste{padding:0;margin:.375rem 0 0;justify-content:flex-start}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
