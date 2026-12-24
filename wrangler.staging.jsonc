@@ -31,7 +31,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/assets/*"],
+    // 25.12.2026 : die Dateien kommen direkt vom Dateidienst (kostenlos, ohne Obergrenze). Vorher lief der Worker vor JEDER Datei unter
+    // /assets/ : 162 000 Aufrufe am 24.12. (Test und Produktion teilen 100 000 am Tag), um 00:40 antwortete Cloudflare mit 429, die App öffnete nicht.
+    // Der Worker läuft weiter für eine Datei, die es nicht gibt (sauberes 404, siehe assets-tor.js) ; Kopfzeilen : public/_headers.
     "not_found_handling": "single-page-application"
   }
 }
