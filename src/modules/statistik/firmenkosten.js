@@ -24,7 +24,7 @@
 //  paierait deux fois le même jour.
 // ============================================================
 import { durchziehen } from "../../lib/inSchritten1223.js"; import { firmenFichenGleichName, firmenQuellenDerFiche } from "./firmenkostenGruppe.js";   // lohn:gruppe_maid_1122 (M3.w12)
-import { mindestAusGeld } from "../lohn/logic.js";
+import { mindestAusGeld } from "../lohn/logic.js"; import { wieImPlan } from "./baustelleSchreibweise1224.js"; import { arbeitgeberSatz, mitArbeitgeber, seauMitArbeitgeber } from "./arbeitgeberAnteil1224.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { fixAbMonat } from "./fixAbMonat.js";
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistikSchritte } from "../lohn/azkAuszahlungMonat.js";
@@ -202,7 +202,8 @@ function kostenPositionenFuer(geld, st, horizont) {
 }
 
 /** La rentabilité de la période, avec exactement les entrées de l'écran. */
-export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, anker, sortBy = "gewinn" }) {
+export function rentabilitaetGesamt({ geld, st: stRoh, besondereKosten = 0, periode, anker, sortBy = "gewinn" }) {
+  const st = wieImPlan(geld, stRoh);   // 24.12.2026 : « bau nord » zählt bei « Bau Nord »
   return rentabilitaetJeBaustelle({
     einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
     // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
@@ -241,8 +242,9 @@ export const mitFirmenSeaue = (res, q) => durchziehen(mitFirmenSeaueSchritte(res
       ist: ist || {}, befund, azk: quellen.azk || null, sonderfaelle: quellen.sonderfaelle })
     : { mindest: 0, kategorien: 0, buero: 0 };
   const azkTeil = lohn[AZK_SEAU] ? { [AZK_SEAU]: lohn[AZK_SEAU] } : {};   // B-13 Folge : nur wenn es AZK-Geld gibt (sonst bleibt das Agregat wie bisher)
+  const ag = (arbeitgeberSatz(sd, ankerIso) || {}).prozent, an = (x) => seauMitArbeitgeber(x, ag); res = mitArbeitgeber(res, ag);   // 24.12.2026 : les Arbeitgeberanteile, à cette seule porte ; `lohnSeaue` (déposé) reste sans eux
   const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil } : null;
-  return { res: mitFirmenKosten(res, { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil, ...ohneBaustelleVon(res) }), lohnSeaue };
+  return { res: mitFirmenKosten(res, { mindest: an(lohn.mindest), kategorien: an(lohn.kategorien), buero: an(lohn.buero), ...(azkTeil[AZK_SEAU] ? { [AZK_SEAU]: an(azkTeil[AZK_SEAU]) } : {}), ...ohneBaustelleVon(res) }), lohnSeaue };
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */

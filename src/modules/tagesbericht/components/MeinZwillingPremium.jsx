@@ -123,9 +123,9 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
     return (
       <div {...WURZEL} data-leer="ja">
         {kopf}
-        <section className="tb-mzp-ruhe" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
+        <section className="tb-mzp-ruhe" data-anker="mein-zwilling.leer" aria-label={tt("Heute keine Funktion")}>
           <span className="tb-mzp-ikon"><StartIcon name="kreishaken" groesse={28} /></span>
-          <div className="tb-mzp-ruhe-text"><h3>{tt("Heute nichts für dich")}</h3><p>{tt(leerText)}</p></div>
+          <div className="tb-mzp-ruhe-text"><h3>{tt("Heute keine Funktion")}</h3><p>{tt(leerText)}</p></div>
         </section>
         {extra}
       </div>

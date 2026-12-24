@@ -119,7 +119,7 @@ const zeitText = (iso) => {   // revue 11.11 : l heure se lit en de-DE (activeLo
 /** Un bloc de faits : son titre et son compteur, ses cartes, ses noms en
  *  pastilles, ses phrases, et ses sources en petit dessous. */
 /** « Fuhrpark: 1 Fahrzeug … » : le mot avant les deux-points en gris (teil-ruhe1224.js) ; le texte reste le même. */ const satzTeile = (t) => { const m = /^([^:.!?„“]{2,30}:) (.+)$/s.exec(String(t == null ? "" : t)); return m ? <><span className="ja-satz-w">{m[1]}</span> {m[2]}</> : t; };
-function Block({ b }) {
+function Block({ b, onTun = null }) {
   const [offen, setOffen] = useState(false);
   const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
   const liste = offen ? b.liste : b.liste.slice(0, BLOCK_SICHTBAR * 2);
@@ -148,7 +148,7 @@ function Block({ b }) {
           {liste.map((n, i) => <li key={i} className="ja-nam">{n}</li>)}
         </ul>
       ) : null}
-      {b.saetze.map((s, i) => <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>)}
+      {b.saetze.map((s, i) => (s.tun && onTun ? <p key={i} className="ja-satz ja-satz-tun"><span data-anker="assistent.satz">{satzTeile(s.text)}</span><button type="button" className="ja-tun" data-anker="assistent.zeile-tun" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>))}
       {rest > 0 || offen ? (
         <button type="button" className="ja-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>
           {offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}
@@ -266,7 +266,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" && !f.nachfrage ? (
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
-      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} />)}</div> : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage }))} />)}</div> : null}
       {f.herkunft ? (
         <div className="ja-quelle ja-woher" data-anker="assistent.woher">
           <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" />
@@ -372,7 +372,7 @@ export default function AssistentFrage({
   // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
   maWochen = null,
   // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
-  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
+  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
@@ -413,7 +413,7 @@ export default function AssistentFrage({
   const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };
   // Clause 536 : le code brut du navigateur, à côté de la phrase.
   const [stimmCode, setStimmCode] = useState(null);
-  const [reiter, setReiter] = useState("gespraech");
+  const [reiterEigen, setReiterEigen] = useState("gespraech"), reiter = reiterWirt == null ? reiterEigen : reiterWirt, setReiter = (id) => { setReiterEigen(id); if (typeof onReiter === "function") onReiter(id); };   // ein Reiter des Wirts, den es hier nicht gibt (« start ») : nur das Feld
   const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
   // LOT F et M — LUS UNE FOIS, AU MONTAGE, ET PARESSEUSEMENT. Un `setState`
@@ -485,7 +485,7 @@ export default function AssistentFrage({
       gelerntAntwort({ profil: lernProfil, drole: lernProfil }).then((fG) => { setFaden((alt) => alt.map((x) => (x.id === idG ? { ...x, f: fG } : x))); merken(q, fG, eintragG.zeit); }, () => {});
       return;
     }
-    const kat = befehlStatt || vorbereitung || !(kontext && kontext.drole) ? null : katalogOrdre(qs); const uw = !kat && !ersetzt && !befehlStatt && !kiSatz && !vorbereitung && !entwurfId && !wortlaut && tiefe < 3 ? unterwegs(q, { welt: w0, kontext, faden, ordre: istOrdre, jetzt: jetzt || new Date() }, tiefe > 0) : null; if (uw && unterwegsTun(uw, q, dauerId, gesprochen, tiefe)) return; const zwei = !kat && !ersetzt && !befehlStatt && !kiSatz ? zwillingFragt(schriftlich(qs, woerterDerWelt(w0), kontext && kontext.drole), kontext, zuletztF()) : null; if (zwei && zwei.q) { zaehler.current += 1; const z2 = (jetzt || new Date()).toISOString(), alt2 = () => { const e2 = mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 }); fragen.nach(e2, { id: x2.id, kontext, welt: w0, nochmal: () => stellen(q, { ersetzt: x2.id, ohneKi: true }) }); return (!e2.erkannt && handbuchAntwort(q, e2, sprache, kontext)) || mitWoher(e2, formulieren(e2, sprache), { welt: w0, kontext, zeit: z2 }); }, x2 = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: WARTET, zeit: z2 }; setErgebnis(null); setFaden((l) => (gross ? [...l, x2] : [x2])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); if (dauerId) dauerGetan(dauerId); const hoch = fragen.zeigen(); zwillingAntwort(zwei, kontext, { alt: alt2, plan: () => weltStets.current(), zeig: (f2, o) => { fadenSetzen(x2.id, { f: f2 }); if (!(o && o.still)) hoch(); } }).then((f2) => { fadenSetzen(x2.id, { f: f2 }); hoch(); merken(q, f2, z2); }); return; } /* EIN KOPF (S7-EINS) : la question va au jumeau ; AUS : null */ const e = befehlStatt ? { erkannt: true, frage: null, verstanden: [] } : mitAuftragGesten(frageStellen(qs, kontext, w0), { kontext, welt: w0 });   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par la réponse de domaine (AUS : `e` lui-même)
+    const kat = befehlStatt || vorbereitung || !(kontext && kontext.drole) ? null : katalogOrdre(qs); const uw = !kat && !ersetzt && !befehlStatt && !kiSatz && !vorbereitung && !entwurfId && !wortlaut && tiefe < 3 ? unterwegs(q, { welt: w0, kontext, faden, ordre: istOrdre, kennt: (s) => { const y = frageStellen(s, kontext, w0); return !!y.erkannt && !y.refus && !y.praezisierung; }, jetzt: jetzt || new Date() }, tiefe > 0) : null; if (uw && unterwegsTun(uw, q, dauerId, gesprochen, tiefe)) return; const zwei = !kat && !ersetzt && !befehlStatt && !kiSatz ? zwillingFragt(schriftlich(qs, woerterDerWelt(w0), kontext && kontext.drole), kontext, zuletztF()) : null; if (zwei && zwei.q) { zaehler.current += 1; const z2 = (jetzt || new Date()).toISOString(), alt2 = () => { const e2 = mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 }); fragen.nach(e2, { id: x2.id, kontext, welt: w0, nochmal: () => stellen(q, { ersetzt: x2.id, ohneKi: true }) }); return (!e2.erkannt && handbuchAntwort(q, e2, sprache, kontext)) || mitWoher(e2, formulieren(e2, sprache), { welt: w0, kontext, zeit: z2 }); }, x2 = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: WARTET, zeit: z2 }; setErgebnis(null); setFaden((l) => (gross ? [...l, x2] : [x2])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); if (dauerId) dauerGetan(dauerId); const hoch = fragen.zeigen(); zwillingAntwort(zwei, kontext, { alt: alt2, plan: () => weltStets.current(), zeig: (f2, o) => { fadenSetzen(x2.id, { f: f2 }); if (!(o && o.still)) hoch(); } }).then((f2) => { fadenSetzen(x2.id, { f: f2 }); hoch(); merken(q, f2, z2); }); return; } /* EIN KOPF (S7-EINS) : la question va au jumeau ; AUS : null */ const e = befehlStatt ? { erkannt: true, frage: null, verstanden: [] } : mitAuftragGesten(frageStellen(qs, kontext, w0), { kontext, welt: w0 });   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par la réponse de domaine (AUS : `e` lui-même)
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
@@ -791,7 +791,7 @@ export default function AssistentFrage({
       ) : (
         <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Wily")}</label>
       )}
-      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
+      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross && !ohneKiKnopf ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
       {gross && !ohneReiter ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">{reiterUmbruch()}

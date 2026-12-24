@@ -89,6 +89,13 @@ export const GEWOLLT = Object.freeze({
   // A5 (9983052f36e) : dans une conversation neuve la bulle part avant l'Umfrage, le Termin ou la voix ; l'objet posé se relit tout de suite ; A2 lot 10 (fd2eb1a30bb), clé éteinte : la Baustelle du jour
   // 23.12 (h97b) C2-JAHRESWECHSEL : le bandeau discret sans suite, sous les feuilles (z-index)
   "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx": [
+    // ZWILLING-SMART-2 (24.12, T2 lot 9, clé zwilling:folgen_vor_geste_1224, AUS : FolgenImBand rend null) : la phrase du Zwilling dans le bandeau, trois lignes
+    [["import { wirkungRechnen, stundenText } from \"./wirkungRechnen.js\"; import { FolgenImBand } from \"../../zwillingFolgen/FolgenTor.jsx\";   /* T2 (24.12) : la phrase du Zwilling dans CE bandeau, clé zwilling:folgen_vor_geste_1224 (AUS : rien) */"],
+      ["import { wirkungRechnen, stundenText } from \"./wirkungRechnen.js\";"]],
+    [["  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} mehr={<FolgenImBand stand={stand} />} />;"],
+      ["  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;"]],
+    [["      <FolgenImBand stand={stand} /><ul className=\"pwb-kurz\" aria-hidden=\"true\">"],
+      ["      <ul className=\"pwb-kurz\" aria-hidden=\"true\">"]],
     [["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\"; import { ohneFolgen } from \"./ohneFolgen.js\"; import { PlanWirkungStill } from \"./PlanWirkungStill.jsx\";"],
       ["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\";"]],
     [["  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;"],

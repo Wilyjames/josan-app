@@ -12,5 +12,5 @@ describe("der Wirt", () => {
     expect(neueFrage({ text: " Wer bist du? ", t: 1 }, null)).toEqual({ text: "Wer bist du?", marke: "1" }); expect(neueFrage({ text: "Wer bist du?", t: 1 }, "1")).toBe(null); expect(neueFrage({ text: "Wer bist du?", t: 2 }, "1").marke).toBe("2");
     for (const x of [null, {}, { text: " " }]) expect(neueFrage(x, null)).toBe(null);
   });
-  it("ohne Angaben bleibt der Schirm von heute", () => { const s = fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"); expect(s).toContain("ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null"); });
+  it("ohne Angaben bleibt der Schirm von heute", () => { const s = fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"); expect(s).toContain("ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false"); });
 });

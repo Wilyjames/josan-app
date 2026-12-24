@@ -183,6 +183,7 @@ export const SERVER_GEPRUEFT = Object.freeze([
   "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
   "planspiel.lesen", "planspiel.simulieren", "planspiel.einstellen", "planspiel.tief",   // RECHTE-1223 : planspiel_darf_fuer (20261223661000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
+  "sonder.dokumentregel",   // 23.12.2026 (20261223152000) : plansperre_haupt_setzen refuse sans le droit
 ]);
 
 // C15 · E19/E21 (K1-BAU-E21K, 31.10.2026, Inhaber „alles einschalten" #43 6549378566) :

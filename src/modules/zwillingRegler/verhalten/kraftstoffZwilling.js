@@ -19,7 +19,7 @@
 //     domicile, détours) ; sans elle → « ohne Begründung ».
 //   · Tankbeleg : un Beleg plus élevé que le montant versé (+10 %) est une anomalie.
 // ============================================================
-import { kraftstoffInfo } from "./ressourcenInfo1223.js"; import { kraftstoffBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const r2 = (n) => Math.round((+n || 0) * 100) / 100;   // hotfix:chiffres_ressourcen_1215 R3 (AUS : le Befund tel quel)
+import { kraftstoffInfo } from "./ressourcenInfo1223.js"; import { anfrageZeitpunkt } from "../../kraftstoff/logic.js"; import { berlinTag } from "../../../lib/dates.js"; import { gleicherName } from "../../../lib/format.js"; import { kraftstoffBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const r2 = (n) => Math.round((+n || 0) * 100) / 100;   // hotfix:chiffres_ressourcen_1215 R3 (AUS : le Befund tel quel)
 const eur = (n) => `${r2(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 export const STANDARD_SCHWELLE = 10;
@@ -44,9 +44,30 @@ export function planFahrtVon(schichtId, fahrten = []) {
   return f && f.eur != null ? { km: f.km, eur: f.eur, datumIso: f.datumIso, baustelle: f.baustelle } : null;
 }
 
+/** Die geplanten Fahrten mit ihrer Person (die Zeile trägt sie, nicht die Fahrt). */
+export const fahrtenAus = (wochen) => (Array.isArray(wochen) ? wochen : []).flatMap((w) => ((w && w.zeilen) || []).flatMap((z) => (z.fahrten || []).map((f) => ({ ...f, maId: f.maId || z.maId || "", person: f.name || z.name || "" }))));
+/** Die geplante Fahrt einer Anfrage : ihre Schicht ; ohne Schicht die einzige Fahrt derselben Person an diesem Tag (bei mehreren die ihrer Baustelle, sonst keine). */
+export function fahrtDerAnfrage(a, fahrten = []) {
+  const l = Array.isArray(fahrten) ? fahrten : [], eigen = a && a.schichtId ? l.find((x) => x && x.schichtId === a.schichtId) : null;
+  if (eigen || !a || a.schichtId || a.besonderheit) return eigen || null;
+  const t = String(anfrageZeitpunkt(a) || ""), tag = /^\d{4}-\d{2}-\d{2}/.test(t) ? berlinTag(t) : "", name = a.maName || a.name;
+  const da = tag ? l.filter((x) => x && x.datumIso === tag && (a.maId && x.maId ? x.maId === a.maId : gleicherName(x.person, name))) : [];
+  if (da.length <= 1) return da[0] || null;
+  const orte = [a.baustelle, ...(Array.isArray(a.baustellen) ? a.baustellen : [])].filter(Boolean), passt = da.filter((x) => orte.includes(x.baustelle));
+  return passt.length === 1 ? passt[0] : null;
+}
+
+/** N6 24.12 : warum es zu einer Anfrage keinen Betrag aus dem Plan gibt, in Worten des Weges (Adresse, Verbrauch, Preis). */
+export function ohnePlanGrund(a, fahrten = []) {
+  if (betragVon(a) == null) return "Betrag fehlt in der Anfrage";
+  if (a.besonderheit) return "besondere Fahrt, steht nicht im Plan";
+  const f = fahrtDerAnfrage(a, fahrten);
+  return !f ? (a.schichtId ? "Schicht ohne geplante Fahrt" : "an dem Tag keine Fahrt im Plan") : f.grund === "nicht berechnet" ? "Weg noch nicht gemessen" : f.grund || "Weg ohne Betrag";
+}
+
 /** L'écart d'UNE demande au trajet planifié. → { stand: "passt" | "abweichung" | "ohnePlan", plan, betrag, pz, begruendung } */
 export function anfrageGegenPlan(a, fahrten = [], schwelle = STANDARD_SCHWELLE) {
-  const plan = planFahrtVon(a && a.schichtId, fahrten);
+  const f = fahrtDerAnfrage(a, fahrten), plan = f ? planFahrtVon(f.schichtId, fahrten) : null;
   const betrag = betragVon(a);
   if (!plan || !(plan.eur > 0) || betrag == null) return { stand: "ohnePlan", plan, betrag, pz: null, begruendung: begruendungVon(a) };
   const pz = Math.round(((betrag - plan.eur) / plan.eur) * 1000) / 10;
@@ -56,13 +77,13 @@ export function anfrageGegenPlan(a, fahrten = [], schwelle = STANDARD_SCHWELLE) 
 /** Le Befund du Leitstand Kraftstoff (profil principal « kraftstoff » seulement — l'appelant le garantit). */
 export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent = null, zuLexoffice = null, fahrzeugVerbrauch = [], lexofficeZahl = null, belegeFehlen = [], heute = "" } = {}) {
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : STANDARD_SCHWELLE;
-  const fahrten = (Array.isArray(wochen) ? wochen : []).flatMap((w) => ((w && w.zeilen) || []).flatMap((z) => z.fahrten || []));
+  const fahrten = fahrtenAus(wochen);
   const zeilen = [];
-  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0; const mx = { eingereicht: 0, vergleichbar: 0, ohnePlan: 0, belegZu: new Set(), ohneListe: [] };   // R3 : ce qui a été mesuré (lu seulement sous la clé)
+  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0; const mx = { eingereicht: 0, vergleichbar: 0, ohnePlan: 0, belegZu: new Set(), ohneListe: [], gruende: {} };   // R3 : ce qui a été mesuré (lu seulement sous la clé)
   for (const a of Array.isArray(anfragen) ? anfragen : []) {
     if (!a || a.geloescht) continue;
     if (a.status === "eingereicht") {
-      const v = anfrageGegenPlan(a, fahrten, schwelle); mx.eingereicht++; if (v.stand === "ohnePlan") { mx.ohnePlan++; mx.ohneListe.push(a); } else mx.vergleichbar++;
+      const v = anfrageGegenPlan(a, fahrten, schwelle); mx.eingereicht++; if (v.stand === "ohnePlan") { mx.ohnePlan++; mx.ohneListe.push(a); { const g = ohnePlanGrund(a, fahrten); mx.gruende[g] = (mx.gruende[g] || 0) + 1; } } else mx.vergleichbar++;
       if (v.stand === "passt") { passt++; continue; }
       if (v.stand !== "abweichung") continue;
       const mit = !!v.begruendung;

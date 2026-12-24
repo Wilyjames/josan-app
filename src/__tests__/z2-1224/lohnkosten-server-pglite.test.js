@@ -11,6 +11,7 @@ import { rechnen } from "../../../supabase/functions/lohnkosten-rechnen/rechner.
 import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
 
 const SQL = fs.readFileSync("supabase/migrations/20261224009200_lohnkosten_server_rechnen_1224.sql", "utf8");
+const SQL3 = fs.readFileSync("supabase/migrations/20261224009300_statistik_kosten_ergaenzt_1224.sql", "utf8");
 let db, D, wochen;
 const q = async (s, p = []) => (await db.query(s, p)).rows;
 const setze = async (key, wert) => { await db.exec("set session_replication_role = replica");
@@ -79,7 +80,7 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
   });
   it("danach ist nichts fällig ; eine geänderte Schicht macht ihren Monat fällig, ein neuer Tag alle", async () => {
     expect(await faellig("now")).toEqual([]);
-    await db.exec("update public.lohnkosten_server_monate set gerechnet_am = now() - interval '11 minutes', aufgerufen_am = now() - interval '11 minutes'"); const gleicherTag = (await q("select (now() - interval '11 minutes')::date = now()::date g"))[0].g;
+    await db.exec("update public.lohnkosten_server_monate set gerechnet_am = now() - interval '11 minutes', aufgerufen_am = now() - interval '11 minutes'"); await setze("state:lohnkosten", Object.fromEntries(Object.entries(await foto()).map(([k, v]) => [k, { ...v, _ts: new Date(Date.parse(v._ts) - 11 * 60e3).toISOString() }]))); const gleicherTag = (await q("select (now() - interval '11 minutes')::date = now()::date g"))[0].g;
     if (gleicherTag) expect(await faellig()).toEqual([]);
     const w = structuredClone(wochen[0]); w.blocks = []; const tag = D.weeks[0].tag, g = await als(db, "master", async () => (await q("select public.plan_wochen_lesen(array[$1]) r", [tag]))[0].r[tag].gelesen);
     const s = await als(db, "master", async () => (await q("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) r", [tag, JSON.stringify(w), JSON.stringify(g)]))[0].r); expect(s.ok).toBe(true);
@@ -98,10 +99,35 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
     expect((await q("select fehler from public.lohnkosten_server_monate where monat = $1", [m]))[0].fehler).toBe("Stammdaten oder Lohnsätze nicht gelesen");
     await setze("state:lohnsaetze", { loehne: D.stammdaten.loehne }); expect(await lauf({ monat: "2026-13", rpc })).toMatchObject({ ok: false, monat: null });
   });
+  it("009300 : eine fremde Summe über der des Servers wird neu gerechnet ; Monat, Quartal und Jahr", async () => {
+    const m = (await faellig(new Date(Date.now() + 26 * 3600e3).toISOString()))[0], [j, mo] = m.split("-");
+    await db.exec("update public.lohnkosten_server_monate set aufgerufen_am = now() - interval '11 minutes', gerechnet_am = now() - interval '11 minutes', stand_quellen = public.lohnkosten_server_stand_quellen(), stand_plan = public.lohnkosten_server_stand_plan(monat)");
+    const vor = await foto(), alt = new Date(Date.now() - 20 * 60e3).toISOString(), ruhig = Object.fromEntries(Object.entries(vor).map(([k, v]) => [k, { ...v, _ts: alt }]));
+    await setze("state:lohnkosten", ruhig); const basis = await faellig();
+    for (const k of [m, `${j}-Q${Math.ceil(+mo / 3)}`, j]) { await setze("state:lohnkosten", { ...ruhig, [k]: { "Alte Seite": 1, _ts: new Date().toISOString() } }); expect(await faellig(), k).toContain(m); expect(basis).not.toContain(m); }
+    expect((await lauf({ monat: m, rpc })).ok).toBe(true); expect(Object.keys((await foto())[j])).not.toContain("Alte Seite");
+  });
+  it("009300 : der Lohn setzt den Satz der Arbeitgeberanteile, und er steht danach da ; ein Fahrer nicht", async () => {
+    const lies = async () => JSON.parse((await q("select value from public.app_state where key = 'app:stammdaten'"))[0].value).arbeitgeberProzent;
+    const schreib = (rolle, n) => als(db, rolle, async () => { const r = (await q("select public.app_state_eigen_lesen('app:stammdaten') r"))[0].r, v = typeof r.value === "string" ? JSON.parse(r.value) : r.value; return q("select public.app_state_eigen_schreiben('app:stammdaten', $1, $2) r", [JSON.stringify({ ...v, arbeitgeberProzent: n }), r.version]); });
+    await schreib("lohn", 22.5); expect(await lies()).toBe(22.5); await schreib("ma", 1).catch(() => null); expect(await lies()).toBe(22.5);
+  });
+  it("009300 : die bestätigten Abzüge ohne Person, nur für den, der die Lohnkosten liest", async () => {
+    const e = (id, x) => ({ id, art: "bussgeld", ereignisId: "e-" + id, maId: "m1", maName: "Test Person", betrag: 60, grund: "x", status: "bestaetigt", entschiedenAm: "2026-12-01T23:30:00Z", ...x });
+    await setze("state:lohnabzug_fuhrpark", { entscheidungen: [e("1"), e("2", { status: "abgelehnt" }), e("3", { art: "material_verlust" })] }); const f = () => q("select * from public.fuhrpark_abzuege_bestaetigt()");
+    for (const r of ["statistiker", "lohn", "master"]) expect((await als(db, r, f)).map((x) => ({ ...x, betrag: +x.betrag })), r).toEqual([{ ereignis_id: "e-1", art: "bussgeld", betrag: 60, tag: "2026-12-02" }]);
+    await expect(als(db, "ma", f)).rejects.toThrow(/Lohn/);
+  });
+  it("009300 : die Zahl der Personen ohne Satz steht beim Monat ; der Statistiker liest sie, ein Mitarbeiter nicht", async () => {
+    const stand = () => als(db, "statistiker", () => q("select * from public.lohnkosten_stand()")), l = await stand(), m = l[0].monat; expect(l.some((x) => x.ohne_satz === 0)).toBe(true);
+    expect((await lauf({ monat: m, rpc, rechner: async (a) => ({ ...(await rechnen(a)), ohneSatz: 3 }) })).ok).toBe(true); expect((await stand()).find((x) => x.monat === m).ohne_satz).toBe(3); await lauf({ monat: m, rpc });
+    await expect(als(db, "ma", () => q("select * from public.lohnkosten_stand()"))).rejects.toThrow(/Lohn/);
+  });
   it("die Türen gehören dem Dienstschlüssel ; krumme Summen werden abgewiesen ; zweimal eingespielt und zurück", async () => {
     for (const f of ["lohnkosten_server_quellen('2026-10')", "lohnkosten_server_wochen('{}')", "lohnkosten_server_ablegen('2026-10', '{}', '', '')", "lohnkosten_server_ticken()"]) await expect(als(db, "master", () => q(`select public.${f}`)), f).rejects.toThrow(/permission denied/);
     for (const p of [{ "2026-10": { A: 1.5 } }, { "2026-10": { A: "x" } }, { "2026-10": {}, frei: {} }, { "2026-09": {} }]) await expect(rpc("lohnkosten_server_ablegen", { p_monat: "2026-10", p_perioden: p, p_stand_plan: "", p_stand_quellen: "" })).rejects.toThrow(/Summe|Summen/);
+    await db.exec(SQL3); await db.exec(SQL3); await db.exec(fs.readFileSync("supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql", "utf8")); expect((await q("select count(*)::int n from pg_proc where proname in ('lohnkosten_server_fremd', 'fuhrpark_abzuege_bestaetigt')"))[0].n).toBe(0);
     await db.exec(SQL); await db.exec(fs.readFileSync("supabase/rollback/20261224009200_lohnkosten_server_rechnen_1224_inverse.sql", "utf8"));
-    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL);
+    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL); await db.exec(SQL3);
   });
 });
