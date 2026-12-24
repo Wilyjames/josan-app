@@ -83,3 +83,30 @@
 - **Train 36 : en route** (zug36b), tête 0d00e323c81. En plus de 21:25 : FONCTIONS-1 55198d5bbbe, Z1 67745d0dcd6, MA-1 b271cb16a16, MAQUETTE eb96a6ec6b9 (Frag Wily), A1 9251be781fa, S2 fe4ed7beb1c, MA-TELEFON 1b0d6870bc0, JUMEAU-2 399bc2ab1bb.
 - **ORDRE DU CHEF, 21:39 et 21:41 : Wily comprend tout, répond à tout, fait tout, et il est entraîné.** Plan et parts : WILY-TRAINING-1224.md. Passe avant les autres travaux de S1, S2, S5, MA-1, A5, Z0, FONCTIONS-2, SMART-1.
 - Train 37 : page de la ville (LOTS-VILLE sur JUMEAU-1 35bc466b774), JUMEAU-1 (absence lue dans les Anträge), Z4 AZK-Regler, Z0, S1, A5, A6, Z2, Z3.
+
+## 22:05 (COORD)
+
+- **Train 36 : sur le test, en publication pour la production** (2f9d93cda05). Clés déjà allumées sur le test : erfahrung:lehren_eigene, fahrgemeinschaft:vorschlag_korb, team:wily_faden (production dès le OUI de MA-TELEFON).
+- **Train 37 : `c4/zug37-stand-2145`, base des lots neufs**. Dedans : Z3 d5683fd391b, MA-3 b49e7ed3d0e, d6aa150d50b et ee01fc9d867, SMART-2 17dd7adee9e, JUMEAU-2 4213fc225d5, A4 5abc9276a4e, JUMEAU-3 01cfdea65bd et 25e18ac8b96, SMART-4 074a02efd41, LOTS-RESTES 5ca507283e4 (App.jsx découpé : 23,7 → 18,7 s à la première ouverture en 4G lente), Z4 ab4cb2f56ec (AZK-Einstellungen), A6 2dc26d91df3. Migration 013200 posée test et production.
+- Essais accordés par COORD, à ne pas refaire : t36/e2-stammdaten, p083-w2-ma-tuer, s6-kette-erfahrung.
+- **SMART-3 : 3c4fb23a9 reste dehors** (l'app montée s'arrête), sha corrigé attendu.
+- Numéros : 011900 Z1 · 012000 Z4 · 013200 JUMEAU-3 (posée) · 013300 A5 · 013400 Z1 · 013500 SMART-3 (délais chaque minute) · 013600 A4 (ligne Lexoffice à libérer). **Prochain libre : 20261224013700.**
+- Tranché : « Start » garde sa police (le Chef : ne rien y changer) ; motif facultatif à la fermeture d'une Entscheidung (A6 aligne gate-sweep).
+
+**Le contrôle de COORD2 en production (SYNCHRO-COORD2.md, 21:52), réparti :**
+| Point | Fenêtre |
+|---|---|
+| 4 réponses fausses (Absage, Anträge, 17 / 16 Personen, 1.068,6 / 977:30 Std.), les réponses à côté de la question, les 7 incomplètes, « morgn » | S1 |
+| « Was hat der Zwilling heute allein gemacht? » et « … heute Nacht? » ; « Heute passiert (30) » contre 39 ; « Die Gesamtschleife ist noch nicht gelesen. » | JUMEAU-2 |
+| 68 Prüfungsscheine de 46 personnes finissent le 31.12. et aucun écran ne le dit : une ligne en tête, Verwaltung et Einsatzleitung, Lage, Tagesübersicht, Wily | Z3 |
+| Une personne inscrite à la même heure sur deux Baustellen : « Konflikte 0 » est faux ; le dire au Wochenplan, à la Lage, à Wily ; ne pas proposer de confirmer les deux | SMART-2 |
+| Un véhicule sans TÜV-Datum proposé cinq fois alors qu'il ne doit pas rouler | SMART-3 |
+| 941 cloches « Dokument läuft ab » à minuit : une seule cloche avec la liste | Z1 |
+| Absagen de novembre encore en tête du Cockpit et des Warnungen ; « Baustellen heute 14 » (5 en vrai) | Z2 |
+
+## 22:10 (COORD)
+
+- **Train 36 : en production** depuis 22:01 (2f9d93cda05, index-DCXBT2Oi.js), 0 erreur à 360 et 1440, lohnkosten-rechnen refaite test et production. Allumées en production : erfahrung:lehren_eigene_1224, fahrgemeinschaft:vorschlag_korb_1224, team:wily_faden_1224 (« Frag Wily », OUI de CSS-BUERO et MA-TELEFON).
+- **Train 37 : fermé, en route** depuis 22:05, tête f7883e1cd22. En plus de 22:05 : Z0 d7ae01f96b4, MA-TELEFON 2c1f8c97e03, SMART-2 e3e2477834c, K7 2d7bb067266, Z3 e57cacf5aac. Migrations 013200 et 014700 posées test et production.
+- **Train 38 : ouvert, base des lots neufs : `c4/zug38-stand-2215`**. Dedans : SMART-1 53a4be10b82 (josan:loesung_knopf_1224). Attendus : page de la ville (LOTS-VILLE), S1, S5, FONCTIONS-2, MAQUETTE « Start », A5, SMART-3, Z4 (Pfändung), Z1 011900, K7 Wochenplan à deux, JUMEAU-1.
+- Numéros : 013700 Z1 (une cloche par personne) · 014700 Z0. **Prochain libre : 20261224014800.**

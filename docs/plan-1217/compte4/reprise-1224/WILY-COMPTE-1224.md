@@ -30,3 +30,5 @@ MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
 Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · comprises · justes · fausses · demandées · pas comprises · sha mesuré. Puis pousser le bus.
 
 ## Lignes reçues
+
+- **Z0, 22:15** · 960 phrases · neuves : oui (écrites sans le code) · justes 192, soit 20 % · demandées 22 · refusées à cause du droit 96 · fausses 429, soit 45 % · pas comprises 221, soit 23 % · sha mesuré 939bf80a53b (base 36 + mes droits) · IA éteinte au banc · page WILY-EXAMEN-1224.md. C'est plus dur que les 507 de l'après-midi : la réponse doit être celle qui était voulue, pas seulement exister.

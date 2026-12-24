@@ -89,6 +89,7 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - Reste : « Mach das » vu jusqu'à la carte « Ja » dans l'app montée (le banc lit les cas une fois sur deux) ; essai à voix réelle (aucun micro ici) ; jugement des images par CSS-BUERO et MA-TELEFON ; accord de S1, A5 et JUMEAU-1 sur les lignes touchées chez eux.
 - 24.12., 20:40 · Wily commence par le premier cas de la page ; « Mach das » partout où UN ordre est proposé, aussi tapé dans la ville ; véhicule seul ; T2 lot 4 (« … genehmige? ») : app @ 1630bc1248f, page @ 301f2225ede.
 - 24.12., 21:15 · « Mach das » après « Was wäre, wenn … ausfällt? » ; « Mach das » sans rien à faire se dit ; plus de « 0 Std. » : app @ 9123c76a810. Reste : véhicule seul et ordre d'un autre domaine à voir dans l'app montée ; voix réelle.
+- 24.12., 22:05 · « Wily löst » : un bouton après chaque réponse qui montre un problème, 252 sur 317 : app @ 53a4be10b82, clé `josan:loesung_knopf_1224` (AUS). La feuille « Übernehmen » est à FONCTIONS-1.
 
 
 ### T2 · ZWILLING-SMART-2
@@ -231,6 +232,13 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 **Lot 6 · arrêté sur une décision (24.12., 18:33)** — le geste existe au registre (« Ersatz über die Ersatzkette einplanen », `pl.app.ersatzKette.ersatzSchichtUebernehmen`, `lib/vernetzung/wirkung/plan.js`) mais il est plafonné au niveau 1, motif écrit : « Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie », sans exécuteur ni Rückgängig. Tant que ce plafond tient, le plan B ne part qu'après « Ja » (lots 2 et 2b), quel que soit le niveau réglé. Lever ce plafond est une décision du Chef, dans un fichier de JUMEAU-3 : question posée à COORD et à JUMEAU-3, rien n'est touché.
 
 **Lot 7 · fait (24.12., 18:33)** — la liste pour le Chef : `prets/AUTOPILOT-NIE-GESTARTET-1224.md`. Compté au registre réel : 1167 gestes ; 138 ont exécution et Rückgängig ; 18 ont un déclencheur ; 19 ne partent que comme suite ; **101 ne sont lancés par rien**. Ces nombres remplacent mon estimation de 17:38 (88 / environ 65). Rien n'est branché.
+**Lots 6b et 6c · prêts le 24.12. à 22:10 (heure du banc), pas en ligne** — branche `c4/zwilling-smart-3b-1224`, sha 65a539970245cd26fe59c7025b9afcc252edcdde, clé `zwilling:ersatz_stufe_1224`, fiche `docs/schalter/zwilling-ersatz-stufe-1224.md`.
+- 6b, trouvé en jouant le niveau 4 de bout en bout : l'ordre échu partait avant que l'app ait lu le plan et finissait « Nichts geschrieben » ; il attend maintenant. Les messages passagers ne couvrent plus « Nicht einsetzen ». Le compte rendu dit la date, regroupe les lignes identiques, et la Geschäftsführung a « Zur Steuerung » dès le premier affichage.
+- 6c, décision de COORD (20:15) : délai de 24 h, sinon fini au plus tard 2 h avant la Schicht, 1 h au moins ; trop court : aucun ordre pour tout le plan, « Übernehmen » reste, carte « Ersatz jetzt entscheiden » devant « Bei dir », une cloche par Schicht, sans nom.
+- N'importe quel écran du bureau suffit. Une seule exécution : la réservation du serveur est obligatoire.
+- Banc (app montée, monde inventé, niveau 4 réglé seulement là) : `scripts/zwilling-nacht-1224/stufe.mjs`, 1440 et 390 verts ; trois postes ouverts (`/plan`, `/lage`, `/antr`), trois demandes, un seul écrit, une seule case changée, puis reprise : plan identique. Rejoué sur le code réuni avec le train 36 : 1440 (annonce) et 390 (cas pressé).
+- Pas fait, pas prouvé : la cloche passe au banc par le magasin, pas par `glocke_senden` ; elle ne se retire pas seule quand l'Ersatz est trouvé ; l'exécution vient jusqu'à 20 min environ après l'heure dite (serveur toutes les 15 min, app toutes les 5 min), l'écran dit donc « ab … Uhr » ; sans bureau ouvert, rien ne part.
+
 ### T4 et T6 · ZWILLING-SMART-4
 État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
 
