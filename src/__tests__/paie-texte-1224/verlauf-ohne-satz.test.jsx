@@ -25,7 +25,7 @@ describe("Mitarbeiter-Verlauf ohne Satz", () => {
     welt.fehler = true; const t = zeigen("lohn", 0); expect(t).toContain("nicht gelesen"); expect(t).toContain("lohn-verlauf-ungelesen"); expect(t).not.toMatch(/0,00\s*€/);
   });
   it("gelesen, aber nicht eingetragen : « ohne Satz » in der Zeile, « kein Satz » im Detail", () => {
-    const t = zeigen("lohn", 0); expect(t).toContain("ohne Satz"); expect(t).toContain("kein Satz"); expect(t).not.toMatch(/nicht gelesen|nicht sichtbar/);
+    const t = zeigen("lohn", 0); expect(t).toContain("ohne Satz"); expect(t).toContain("kein Satz"); expect(t).not.toMatch(/0,00\s*€/); expect(t).not.toMatch(/nicht gelesen|nicht sichtbar/);
   });
   it("mit Satz : die Beträge stehen da, auch wenn eine andere Lesung fiel", () => {
     welt.fehler = true; const t = zeigen("lohn", 20); expect(t).toMatch(/160,00\s*€/); expect(t).not.toContain("nicht gelesen");

@@ -53049,6 +53049,35 @@
    ]
   },
   {
+   "id": "tagesbericht_dialogrepository",
+   "name": "Dialog",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm NurLesen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Dialog: Punkte Offen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Dialog: Punkte Offen"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/dialogRepository.js:101",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:101",
+     "schirm": "src/modules/tagesbericht/components/NurLesen.jsx:19",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",

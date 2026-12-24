@@ -1800,7 +1800,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const zielMa = verlaufSicht.ma;   // M3.w11b : AUS = maByName(sd, name)
   const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);
 
-  const geldBlind = (g) => satzWeg && (+g.ohneSatz > 0 || (+g.katStunden > 0 && !(+g.katBetrag))), summeBlind = verlauf.rows.some(geldBlind), geldZu = (g, wert) => (geldBlind(g) ? geldWort : wert), summeZu = (wert) => (summeBlind ? geldWort : wert);
+  const geldBlind = (g) => (satzWeg && (+g.ohneSatz > 0 || (+g.katStunden > 0 && !(+g.katBetrag)))) || (+g.ohneSatz > 0 && !(+g.grund)), summeBlind = (satzWeg && verlauf.rows.some(geldBlind)) || (verlauf.rows.some((g) => +g.ohneSatz > 0) && !(+verlauf.summe.grund)), blindWort = satzWeg ? geldWort : tt("kein Satz"), geldZu = (g, wert) => (geldBlind(g) ? blindWort : wert), summeZu = (wert) => (summeBlind ? blindWort : wert), katBlind = summeBlind && verlauf.rows.some((g) => +g.katStunden > 0 && !(+g.katBetrag));
   return (
     <div className="kf-lt stk">
       <section className="sec">
@@ -1826,7 +1826,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
           {/* n°225 : la règle de la colonne, dite avec la clé du n°224. */}
           <div className="hint">{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}</div>
-          {summeBlind && !satzZu && <div className="hint" role="note" data-testid="lohn-verlauf-ungelesen">{tt(SATZ_UNGELESEN)}</div>}
+          {satzWeg && summeBlind && !satzZu && <div className="hint" role="note" data-testid="lohn-verlauf-ungelesen">{tt(SATZ_UNGELESEN)}</div>}
           {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap ts-karten">
@@ -1855,7 +1855,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(g.netMin)}</td>
                       <td className="r tnum" data-lbl={tt("Grundlohn")}>{geldZu(g, eur(g.grund))}</td>
                       <td className="r tnum" data-lbl={tt("Zuschläge")}>{g.zuschlagSum ? eur(g.zuschlagSum) : geldZu(g, "–")}</td>
-                      <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : geldBlind(g) && +g.katStunden > 0 ? geldWort : "–"}</td>
+                      <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : geldBlind(g) && +g.katStunden > 0 ? blindWort : "–"}</td>
                       {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}>{+g.mindest > 0 ? eur(g.mindest) : "–"}</td>}
                       {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}>{+g.azkAuszahlung ? minus(eur(g.azkAuszahlung)) : "–"}</td>}{agVerlauf && <td className="r tnum" data-testid="lohn-verlauf-ausgleich" data-lbl={tt("Ausgleich Vormonat")}>{+g.ausgleich ? minus(eur(g.ausgleich)) : "–"}</td>}<td className="r tnum b" data-lbl={tt("Brutto €")}>{geldZu(g, eur(g.brutto))}</td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}>{+g.vma ? eur(g.vma) : "–"}</td>}
                       <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? abzugWort(g.abzuege) : "–"}</td>
@@ -1881,7 +1881,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                     <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(verlauf.summe.netMin)}</b></td>
                     <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeZu(eur(verlauf.summe.grund))}</b></td>
                     <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{verlauf.summe.zuschlagSum && !summeBlind ? eur(verlauf.summe.zuschlagSum) : summeZu("–")}</b></td>
-                    <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag && !summeBlind ? eur(verlauf.summe.katBetrag) : summeZu("–")}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag && !katBlind ? eur(verlauf.summe.katBetrag) : katBlind ? blindWort : "–"}</b></td>
                     {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}><b>{eur(verlauf.summe.mindest || 0)}</b></td>}
                     {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{minus(eur(verlauf.summe.azkAuszahlung || 0))}</b></td>}{agVerlauf && <td className="r tnum" data-lbl={tt("Ausgleich Vormonat")}><b>{minus(eur(verlauf.summe.ausgleich || 0))}</b></td>}<td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeZu(eur(verlauf.summe.brutto))}</b></td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}><b>{eur(verlauf.summe.vma || 0)}</b></td>}
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? abzugWort(verlauf.summe.abzuege) : "–"}</b></td>
