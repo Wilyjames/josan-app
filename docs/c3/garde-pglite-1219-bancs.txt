@@ -1440,6 +1440,7 @@ src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js
+src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
 src/lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-glocken-pglite.test.js
