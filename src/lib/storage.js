@@ -3159,7 +3159,7 @@ var H2_SCHON_ZURUECKGEHALTEN=new Set(["teil_verweigert","verweigert"]);
 //  si ce même dépôt l'y avait mise. S, elle, remonte à l'appelant (sSeriell).
 //  Banc : src/__tests__/h2bis/h2bis-2-kollision-retenue.test.js
 // ============================================================
-function h2bisHaltVorher(key){try{const v=ausstandLesen()[key];if(!v||!HALTEGRUENDE.has(v.grund))return null;return{e:{...v},b:basisLesen()[key]};}catch{return null;}}
+function h2bisHaltVorher(key){try{const v=ausstandLesen()[key];if(!v||!HALTEGRUENDE.has(v.grund)&&!(SCHRUMPF_SCHLUESSEL.test(key)&&v.fb))return null;/* A5 24.12 : aussi les fiches qui attendent (fin du fichier) */return{e:{...v},b:basisLesen()[key]};}catch{return null;}}
 function h2bisHaltZurueck(key,vor){
   if(!vor)return;
   const o=ausstandLesen();if(o[key])return;   // quelque chose est encore en file pour K : on n'y touche pas
