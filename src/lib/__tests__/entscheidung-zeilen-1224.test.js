@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { faelleZahl, kompassFaelle, kompassZahl, lohnMinuten, zeilenVon, LOHN_SATZ } from "../entscheidungZeilen.js";
 import { kompassFuerProfil, ohneVertagte } from "../kompass.js"; import { zaehlerFuerMenue } from "../entscheidungen.js";
-import { josanZahl } from "../smart/beifahrer.js"; import { zeilenFaelle, zeilenStunden } from "../../components/zeilenWorte.js";
+import { josanZahl } from "../smart/beifahrer.js"; import { spaeterFaelle, zeilenFaelle, zeilenStunden } from "../../components/zeilenWorte.js";
 import { radarSicht } from "../../modules/koordination/sichten.js";
 import { wasLiegtBei } from "../../modules/zwillingNeu/kern/liste.js"; import { zahlenVon } from "../../modules/zwillingNeu/kern/bestand.js";
 
@@ -56,6 +56,12 @@ describe("le même nombre partout", () => {
     expect(kompassZahl(kompassFuerProfil("chefin", null))).toBe(null); expect(kompassFaelle(kompassFuerProfil("chefin", null))).toBe(null);
     expect(faelleZahl([{ id: "a", anzahl: 7 }, { id: "b" }, { id: "c", nichtGemessen: true }])).toBe(8);   // Wortlaut 294 : une source qui rend « 7 » fait sept cas
     expect([zeilenFaelle(5, 298), zeilenFaelle(1, 1), zeilenFaelle(0, 0), zeilenFaelle(38, 178, 18)]).toEqual(["5 Zeilen · 298 Fälle", "1 Zeile · 1 Fall", "0", "38 Zeilen, 18 dringend · 178 Fälle"]);
+  });
+  it("ce qui est reporté se dit à côté, en cas comme au menu ; rien de reporté : rien", () => {
+    expect([spaeterFaelle([{ id: "a", anzahl: 2 }, { id: "b" }]), spaeterFaelle(2), spaeterFaelle([]), spaeterFaelle(null), spaeterFaelle(0)]).toEqual([" · 3 auf später", " · 2 auf später", "", "", ""]);
+    const f = radarSicht("chefin", welt).fakten, a = [{ id: f[0].id, art: "vertagt", grund: "x", bis: "2027-01-05", zeit: "2026-12-23T08:00:00Z", wer: "x" }];
+    const k = kompassFuerProfil("chefin", welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: a });
+    expect(kompassFaelle(k) + faelleZahl(k.vertagt)).toBe(kompassFaelle(kompassFuerProfil("chefin", welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] })));   // les deux nombres s'expliquent
   });
   it("ce qui est vertagt sort des deux de la même façon", () => {
     const f = radarSicht("chefin", welt).fakten, a = [{ id: f[0].id, art: "vertagt", grund: "nächste Woche", bis: "2027-01-05", zeit: "2026-12-23T08:00:00Z", wer: "x" }], jetzt = "2026-12-24T08:00:00Z";

@@ -26,6 +26,7 @@ const GELESEN_3 = Object.freeze([
 ]);
 /** Z0 (24.12, COORD4) — « Wird gezählt » autour des nombres pas finis (zahlFertig.js) : à défaire en premier. */
 export const LAGE_JSX_ZAHL = Object.freeze([
+  Object.freeze(["{spaeterFaelle(k && k.vertagt)}", ""]), Object.freeze(["import { spaeterFaelle, zeilenFaelle }", "import { zeilenFaelle }"]),   // S5 24.12 : « · 2 auf später »
   Object.freeze([" import { Gezaehlt } from \"../../zwillingNeu/kern/zahlFertig.js\";", ""]),
   Object.freeze(["{\" \"}<Gezaehlt>{zuTun", "{\" \"}{zuTun"]),
   Object.freeze(["tt(\"Alles im grünen Bereich.\")}</Gezaehlt>", "tt(\"Alles im grünen Bereich.\")}"]),

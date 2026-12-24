@@ -12,7 +12,7 @@ import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zahlenVon } from "../../zwillingNeu/kern/bestand.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
-import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
+import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import "../lage-neu.css";
 
@@ -156,7 +156,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
-  const stand = nochNicht || (da && !bestand) ? tt("wird gelesen …") : da ? [bestand.offen ? (bestand.faelle ? zeilenFaelle(bestand.offen, bestand.faelle, zeilen ? 0 : dringend) : `${bestand.offen} ${tt("offen")}`) : null, bestand.weitere ? `${bestand.weitere} ${tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}` : null, zeilen || (dringend && !bestand.faelle ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
+  const stand = nochNicht || (da && !bestand) ? tt("wird gelesen …") : da ? [bestand.offen ? (bestand.faelle ? zeilenFaelle(bestand.offen, bestand.faelle, zeilen ? 0 : dringend) + spaeterFaelle(bestand.spaeter) : `${bestand.offen} ${tt("offen")}`) : null, bestand.weitere ? `${bestand.weitere} ${tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}` : null, zeilen || (dringend && !bestand.faelle ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
