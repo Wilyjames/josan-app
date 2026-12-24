@@ -32,7 +32,7 @@ Captures : `docs/plan-1217/compte4/captures/a5-b54-lohn-1224/`.
 | Deux personnes, « Alle prüfbaren » en même temps | 25 écrites une seule fois ; la deuxième lit « 0 Löhne freigegeben » | « 0 Löhne freigegeben · 25 inzwischen schon von jemand anderem freigegeben » |
 | Le montant change pendant la question (640 → 256 €) | 640 écrit, « Lohn freigegeben », puis la ligne se rouvre sans un mot | rien d'écrit, « Inzwischen geändert: … 640,00 € → 256,00 € » |
 | Serveur en panne pendant le Ja | « 25 Löhne freigegeben », lignes au vert, 0 au serveur | « wird gesendet », hors du DATEV, cloches après l'accord du serveur |
-| Mois clos pendant l'attente | la Freigabe est refusée par le serveur, l'écran la montre au vert | « nicht angenommen », aucune cloche |
+| Mois clos pendant l'attente | la Freigabe est refusée par le serveur, l'écran la montre au vert (déduit du code, pas rejoué avant la correction) | « nicht angenommen », aucune cloche |
 | Mois clos pendant la question | refus clair (déjà juste) | inchangé |
 | Freigabe reprise pendant la question DATEV | la ligne part dans le fichier | pas de fichier, la personne est nommée |
 | Mois clos pendant la question DATEV | le fichier part sans la mention « geschlossen » | pas de fichier, la phrase le dit ; au second clic, le fichier porte « geschlossen » |
