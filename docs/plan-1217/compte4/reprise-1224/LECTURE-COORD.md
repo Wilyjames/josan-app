@@ -1,4 +1,4 @@
-# LECTURE-COORD · ce que COORD a lu, et la preuve (24.12.2026, 12:40)
+# LECTURE-COORD · ce que COORD a lu, et la preuve (24.12.2026, 12:35)
 
 Ordre du Chef : « Synchronise toi ds le bus. Rpouve que tu as tt lu » puis « Lit tout avant de conzinuer quoi qur ce soit sans survoler ». Les mises en ligne sont restées arrêtées de 12:21 à 12:32 pour cela.
 Une ligne = une page lue du début à la fin, avec une chose précise qui s'y trouve.
