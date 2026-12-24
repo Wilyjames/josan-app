@@ -116,7 +116,7 @@ export const DOKUMENTE = {
     leser(x) {
       const ziel = { view: "dokumentation" }, darf = abteilungenFuer(x.drole), a = dokuAbteilung(x.f.text), B = liste(x.q.dokBuecher).filter((e) => darf.some((y) => y.id === e.abteilungId));
       const zeile = (e) => ({ text: `${txt(e.nummer)}: ${txt(e.titel) || txt(e.zeitraum) || "Buch"}${e.version > 1 ? `, Fassung ${e.version}` : ""}${datum(tagVon(e.erstelltAm)) ? `, abgelegt am ${datum(tagVon(e.erstelltAm))}` : ""}`, ziel });
-      if (a && !darf.some((y) => y.id === a.id)) return nichtGelesen(this.titel, `Die Dokumentation von ${a.label} gehört nicht zu deinem Bereich.`, ziel);
+      if (a && !darf.some((y) => y.id === a.id)) return { gemessen: false, recht: true, kopf: `Die Dokumentation von ${a.label} gehört nicht zu deinem Bereich.`, zeilen: [], ziel };
       if (a) { const l = B.filter((e) => e.abteilungId === a.id); return satz(l.length ? `${a.label} hat ${zahlWort(l.length, "abgelegtes Buch", "abgelegte Bücher")}, das neueste vom ${datum(tagVon(l[0].erstelltAm))}.` : `${a.label} hat noch keine abgelegte Dokumentation.`, l.map(zeile), { ziel }); }
       const je = darf.map((y) => ({ y, l: B.filter((e) => e.abteilungId === y.id) })), mit = je.filter((y) => y.l.length), ohne = je.filter((y) => !y.l.length).map((y) => y.y.label);
       return satz(`${mit.length} von ${zahlWort(je.length, "Abteilung", "Abteilungen")} ${mit.length === 1 ? "hat" : "haben"} eine abgelegte Dokumentation.`, mit.map(({ y, l }) => ({ text: `${y.label}: ${zahlWort(l.length, "Buch", "Bücher")}, das neueste vom ${datum(tagVon(l[0].erstelltAm))}`, ziel })), { ziel, ...(ohne.length ? { grenze: `Noch nichts abgelegt: ${ohne.join(", ")}.` } : {}) });

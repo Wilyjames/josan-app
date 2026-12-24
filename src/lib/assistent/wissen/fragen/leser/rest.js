@@ -45,7 +45,7 @@ export const REST = {
   "pers-f17": {
     titel: "Ausgegebene Schutzausrüstung", quelle: "Verwaltung (Ausgaben von Schutzausrüstung mit Unterschrift)", ansicht: "psakleidung", darf: (drole) => !!drole && hatRecht("psa.select", drole, ["master", "chefin", "verwaltung", "qm"]), braucht: ["psaAusgaben", "stammdaten"],
     leser(x) {
-      const A = x.q.psaAusgaben; if (!A.an) return nichtGelesen("Ausgegebene Schutzausrüstung", AUS_PSA, PSA);
+      const A = x.q.psaAusgaben; if (!A.an) return { gemessen: false, recht: true, kopf: AUS_PSA, zeilen: [], ziel: PSA };
       const id = (v) => txt(v).replace(/^ma:/, ""), leute = new Map(x.leute.map((m) => [id(m.id), txt(m.name)])), name = (a) => leute.get(id(a.maId)) || "nicht mehr in den Stammdaten", z = x.f.zeit.genannt ? zeitraum(x.f) : null;
       const l = liste(A.liste).map((a) => ({ ...a, name: name(a) })).filter((a) => istPerson(x, a.name) && (!z || inZeit(a.tag, z))).sort((a, b) => b.tag.localeCompare(a.tag)), offen = l.filter((a) => a.offen).length, kopf = [x.f.person, z && z.wort].filter(Boolean).join(", ");
       const teil = A.voll === false ? "Gelesen sind die letzten 1.000 Ausgaben." : "", wort = kopf ? `${kopf}: ` : "";
@@ -124,7 +124,7 @@ export const REST = {
   "ma-f23": {
     titel: "Meine Schutzausrüstung", quelle: "Meine Unterschriften (Schutzausrüstung)", braucht: ["maPsa"],
     leser(x) {
-      const A = x.q.maPsa; if (!A.an) return nichtGelesen(this.titel, `${AUS_PSA} Frag die Verwaltung.`, PROFIL);
+      const A = x.q.maPsa; if (!A.an) return { gemessen: false, recht: true, kopf: AUS_PSA, zeilen: [], grenze: "Frag die Verwaltung.", ziel: PROFIL };
       const l = liste(A.liste), offen = l.filter((a) => a.offen);
       return satz(l.length ? `Auf deinen Namen ${l.length === 1 ? "steht" : "stehen"} ${zahlWort(l.length, "Ausgabe", "Ausgaben")}${offen.length ? `, ${offen.length} musst du noch unterschreiben` : ", alles ist unterschrieben"}.` : "Auf deinen Namen ist keine Schutzausrüstung eingetragen.", l.map((a) => ({ text: `${a.was}, ${datum(a.tag)}${a.offen ? ", noch nicht unterschrieben" : ""}`, ziel: PROFIL })), { ziel: PROFIL });
     },
