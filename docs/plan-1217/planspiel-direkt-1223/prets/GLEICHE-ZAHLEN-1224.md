@@ -119,3 +119,30 @@ Le monde du banc n'en avait pas, l'épreuve ne pouvait donc pas voir l'écart de
 | gearbeitet, ville contre Lage | 225 et 225 | 225 et 225 |
 
 Résultat : 19 nombres sur 19 égaux ; deux ne se comparent pas pour ce profil, comme avant.
+
+# Suite : « Start » de Wily contre les écrans (24.12., 23:40)
+
+App `c4/jumeau1-1224` sur zug39-stand-2258, monde inventé, clés `josan:wily_plattform_1224` et `josan:wily_startseite_1224` allumées au banc, le soir et le matin (10:00). « Écran » = la page que la carte ouvre.
+
+| Profil | Carte de « Start » | Écran | Résultat |
+|---|---|---|---|
+| les quatre | Bei dir | la phrase de la Lage, au même instant (Geschäftsführung 38 et 38, Einsatzleitung 19 et 19, Fuhrpark 7 et 7, Lohn 5 et 5) | égal |
+| Geschäftsführung (matin) | Heute im Einsatz : 10 | Lage : 10 Leute ; ville : 10 heute | égal |
+| Geschäftsführung, Einsatzleitung (soir) | Morgen im Einsatz : 7 | Wochenplan de vendredi : 8 inscrits, 1 absent | égal |
+| Geschäftsführung, Einsatzleitung | Nächste 72 Stunden : 1, et 4 avec trois Schichten sans fonction | Wochenplan : Fr 2, Sa 1, So 1 Posten offen | égal |
+| Einsatzleitung (matin) | Beginn in 24 Stunden : 2 nicht bestätigt | Lage : « Bestätigungen nachfassen », 2 Leute | égal |
+| Fuhrpark | Führerscheine : 1 läuft ab | Führerscheine : « 1 läuft bald ab » | égal |
+| Fuhrpark | Fahrzeuge : 2 Schichten ohne passendes Fahrzeug | Auto ↔ Mitarbeiter : « Punkte warten 2 » | égal |
+| Fuhrpark (soir) | Übergabe-Protokolle : 6 fehlen | Übergabe-Protokolle : « Fahrer laut Fuhrpark ≠ letztes Protokoll (6) » | égal |
+| Lohn | Tankbelege : 2 fehlen | Kraftstoff : « 2 Tankbelege FEHLEN » ; ville : 2 | égal |
+| Lohn | Durchführung : 16 | Durchführung : 14 cette semaine, plus 2 de la semaine d'avant | égal ; la carte dit maintenant « 7 Tage » |
+
+Écarts corrigés à la source (app d75dea8c832) :
+1. la bande sous « Start » : « in deiner Lage wartet etwas » comptait 75 cas ; maintenant 21, comme la Lage ;
+2. « Alle zeigen (107) » sous « 41 Sachen », dans « Heute » et dans la Lage : le bouton ne montre un nombre que si c'est celui de la phrase ; « Mein Überblick » aussi ;
+3. « Heute » dit la phrase de la Lage, au lieu de « 41 Zeilen, 173 Fälle » ;
+4. au Lohn, rien n'est à lui : « Dir selbst ist nichts zugeteilt. Du siehst 7 Sachen mit » dans « Heute » et dans la Lage, comme sur « Start ».
+
+Pas comparés : la ville dit « Fälle », « Start » dit « Sachen ». Ce sont deux comptes (un Fall réunit plusieurs Sachen, et la ville n'y met pas tout) ; les mots sont différents, je n'y ai pas touché.
+
+Épingles de la scène : les 15 des quatre profils ouvertes une par une, chacune montre autant de lignes que son nombre.

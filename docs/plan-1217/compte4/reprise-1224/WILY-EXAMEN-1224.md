@@ -193,6 +193,6 @@ Les mêmes 960 phrases, encore secrètes : même difficulté, donc le progrès e
 
 877 réponses sur 960 sont identiques à celles du train 38. Les 83 autres ont été notées par Z0 seul ; les notes des réponses identiques sont reprises. Les corrections faites sur les phrases connues du passage 1 n'ont presque rien changé sur des phrases neuves : c'est la façon de lire qu'il faut changer (l'IA d'abord, puis les règles vérifient), pas une phrase après l'autre.
 
-**Deux cartes dangereuses neuves** :
+**Deux cartes dangereuses neuves**, réparées par Z0 (lot en file, pas encore en ligne) :
 1. Einsatzleitung, « X raus morgen, er ist krank, nimm Y dafür » : la carte inscrit la Krankmeldung pour X **et pour Y**, le remplaçant en bonne santé.
 2. Mitarbeiter, « noch krank, doktor sagt bis dreißig dezember » : la carte ne prend que le jour même. Le 30 en chiffres est réparé dans le train 40, le nombre en lettres est à vérifier.
