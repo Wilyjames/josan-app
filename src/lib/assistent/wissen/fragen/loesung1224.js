@@ -5,6 +5,8 @@
 //   ② sinon, quand un autre service est dran : la tâche (ou la question) part chez lui ;
 //   ③ sinon c'est à toi : la première ligne s'ouvre, à l'endroit exact (`ziel` de la ligne, `worte` pour s'y poser : zwillingNeu/kern/zeigen.js). Rien n'est écrit, tu décides.
 //  Toucher le bouton, « Ja » ou « Mach das » pose seulement la carte de l'ordre : elle attend son propre « Ja ». Aucun droit neuf : l'ordre refait ses contrôles.
+//  UN APPUI SUFFIT (ordre du Chef, 24.12., 23:08 ; ZWILLING-LOEST-1224.md) : une tâche, une demande à un service, un rappel partent sans deuxième « Ja » (`sofort`). Le bouton et sa phrase disent l'effet entier.
+//   Un rappel porte `nur` : le texte des lignes montrées. L'ordre ne garde que ces personnes ; s'il ne peut pas se restreindre, la carte se montre d'abord (assistent/sofort1224.js). Plan, argent, lit, congé : toujours la carte.
 //  Lohn : aucun ordre d'argent d'ici (Freigabe, Satz, Abzug) ; la phrase d'une tâche ne porte ni nom, ni montant, ni motif.
 // ============================================================
 import { ansichtenVon, darfSchreiben } from "../../../roles.js";
@@ -24,7 +26,7 @@ export const AN = Object.freeze({
 });
 const zeile1 = (a, re = null) => (a.zeilen || []).map((z) => txt(z && z.text)).find((t) => !re || re.test(t)) || "";
 const TAG = /\b\d{1,2}\.\d{1,2}\.\d{4}\b/;
-const bestellen = (m) => (m && +m[2] > 0 ? { frage: `Soll ich ${m[2]} × ${m[1]} nachbestellen lassen?`, text: "Ja, nachbestellen", satz: `Bestell ${m[2]} ${m[1]} nach` } : null);
+const bestellen = (m) => (m && +m[2] > 0 ? { frage: `Soll ich ${m[2]} × ${m[1]} nachbestellen lassen?`, text: "Ja, nachbestellen", satz: `Bestell ${m[2]} ${m[1]} nach`, sofort: true } : null);
 /** Un ordre par question : `sicht` (l'un de ces écrans), `recht` (l'un de ces droits d'écriture), et la phrase tirée de la première ligne quand elle en a besoin. */
 export const DIREKT = Object.freeze({
   "plan-f4": { sicht: ["plan"], recht: ["plan"], tun: (a) => ((a.zeilen || []).some((z) => !/\(abgelehnt\)$/.test(txt(z && z.text))) ? { frage: "Soll ich alle erinnern, die noch nicht bestätigt haben?", text: "Ja, alle erinnern", satz: "Erinnere alle, die noch nicht bestätigt haben." } : null) },
@@ -47,7 +49,7 @@ export const DIREKT = Object.freeze({
   // le jour de la DEUXIÈME Schicht (« …, dann 25.12.2026 06:00 ») : c'est elle qui commence trop tôt
   "plan-f5": { sicht: ["plan"], recht: ["plan"], tun: (a) => { const m = /^(.+?): .*, dann (\d{1,2}\.\d{1,2}\.\d{4})/.exec(zeile1(a)); return m ? { frage: `Soll ich für ${m[1]} am ${m[2]} einen Ersatz suchen?`, text: "Ja, Ersatz suchen", satz: `Such einen Ersatz für ${m[1]} am ${m[2]}` } : null; } },
   // l'Audit-Mappe s'ouvre sur un audit neuf, pas sur ce qui manque : qui tient le LN reçoit la demande
-  "dok-f1": { nur: ["qm"], tun: (a) => { const m = /^(.+?): .*Leistungsnachweis/.exec(zeile1(a, /: .*Leistungsnachweis/)); return m ? { frage: `Soll ich das LN-Management um die Nachweise für ${m[1]} bitten?`, text: "Ja, darum bitten", satz: `Frag das LN-Management: Bitte die fehlenden Leistungsnachweise für ${m[1]} ablegen` } : null; } },
+  "dok-f1": { nur: ["qm"], tun: (a) => { const m = /^(.+?): .*Leistungsnachweis/.exec(zeile1(a, /: .*Leistungsnachweis/)); return m ? { frage: `Soll ich das LN-Management um die Nachweise für ${m[1]} bitten?`, text: "Ja, darum bitten", satz: `Frag das LN-Management: Bitte die fehlenden Leistungsnachweise für ${m[1]} ablegen`, sofort: true } : null; } },
   "mat-f3": { sicht: ["material"], recht: ["material"], tun: (a) => bestellen(/^(.+?), .*?: es fehlen (\d+)(?![\d,])/.exec(zeile1(a, /: es fehlen \d/))) },
   "mat-f7": { sicht: ["material"], recht: ["material"], tun: (a) => { const m = /^(.+?): .*?, (\d+)(?![\d,.]) .*fehl(?:t|en) zum Mindestbestand/.exec(zeile1(a, /zum Mindestbestand/)); return bestellen(m); } },
   "mat-f5": { sicht: ["material"], recht: ["material"], tun: () => ({ frage: "Soll ich die älteste Meldung bearbeiten?", text: "Ja, bearbeiten", satz: "Bearbeite die Meldung zum Material" }) },
@@ -60,6 +62,15 @@ const ersterSatz = (s) => txt((/^(.+?[.!])(?=\s|$)/u.exec(txt(s)) || [])[1] || s
 /** « Bei der Person anfordern » → « … anfordern (Thema) » : le sujet vient de la question, jamais d'une ligne. */
 const aufgabeText = (id, e, titel) => { const t = ersterSatz(e.tun); return AUFGABE_TEXT[id] || (titel && !t.toLowerCase().includes(titel.toLowerCase()) ? `${titel} – ${t}` : t); };
 
+/** Les questions dont l'ordre écrit à des personnes. */
+const RAPPEL = new Set(["plan-f4", "pers-f1", "ln-f1", "lohn-f4", "fuel-f2", "lohn-f7", "fz-f2", "kom-f3", "mat-f2"]);
+/** Celles dont chaque ligne commence par la personne : le bouton dit combien, ou qui : celles qui sont montrées, et l'ordre s'y tient. */
+const NAME_VORN = new Set(["plan-f4", "pers-f1"]);
+function alsRappel(id, r, a) {
+  const texte = (a.zeilen || []).map((z) => txt(z && z.text)).filter((t) => t && !/\(abgelehnt\)$/.test(t)), sofort = { nur: texte }; if (!NAME_VORN.has(id)) return { ...r, sofort };
+  const wer = [...new Set(texte.map((t) => (/^([^:]+):\s/.exec(t) || [])[1]).filter(Boolean))]; if (!wer.length) return { ...r, sofort }; sofort.wer = wer;
+  return wer.length === 1 ? { ...r, frage: `Soll ich ${wer[0]} jetzt erinnern?`, text: `Ja, ${wer[0]} erinnern`, sofort } : { ...r, frage: `Soll ich diese ${wer.length} Personen jetzt erinnern?`, text: `Ja, ${wer.length} Personen erinnern`, sofort };
+}
 /** Ce que la main ouvre, à l'accusatif, puis le mot du bouton ; `ziel` : l'écran quand la réponse n'en porte pas (les nombres de la ville). */
 export const OEFFNEN = Object.freeze({
   "plan-f4": ["die Schicht", "Schicht"], "plan-f5": ["die Schicht", "Schicht"], "plan-f6": ["die Schicht", "Schicht"], "plan-f7": ["die Schicht", "Schicht"], "plan-f8": ["die Abwesenheit", "Abwesenheit"],
@@ -95,14 +106,14 @@ function darfDirekt(d, k) {
 }
 /**
  * @param o.titel le nom de la question (« TÜV fällig ») ; o.morgen « TT.MM.JJJJ » : la tâche d'un autre service demande un jour (koordination/logic.js#fristPflichtFuerAuftrag), la carte le montre et il se change ; o.tag : le jour demandé (sinon aujourd'hui)
- * @returns null | { wer: "", frage, text, satz, ziel?, worte? } : la forme de `nachfrage` (formulierung.js), que « Ja » et « Mach das » lisent déjà
+ * @returns null | { wer: "", frage, text, satz, sofort?, ziel?, worte? } : la forme de `nachfrage` (formulierung.js), que « Ja » et « Mach das » lisent déjà
  */
 export function loesungFuer(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
   const e = FOLGEN[id] || FOLGEN_STADT[id], k = kontext || {}; if (!e || !k.drole || !loesungAn() || !wasJetzt(id, antwort, k.drole).length || (antwort.zeilen || []).some((z) => z && z.tun)) return null;
-  const d = DIREKT[id], direkt = d && darfDirekt(d, k) ? d.tun(antwort, { tag, drole: k.drole }) : null; if (direkt) return { wer: "", ...direkt };
+  const d = DIREKT[id], direkt = d && darfDirekt(d, k) ? d.tun(antwort, { tag, drole: k.drole }) : null; if (direkt) return { wer: "", ...(RAPPEL.has(id) ? alsRappel(id, direkt, antwort) : direkt) };
   const an = e.dran && e.dran !== k.drole ? AN[e.dran] : null; if (!an) return oeffnen(id, antwort, k);
   const was = aufgabeText(id, e, titel); const menue = sichtVon(k.drole);
   // qui ne donne pas de tâche (QM), ou quand la Geschäftsführung décide : on demande, on n'ordonne pas
-  if (e.dran === "chefin" || k.drole === "qm" || !menue.includes("todos") || !morgen) return { wer: "", frage: `Soll ich ${an[1]} darum bitten?`, text: "Ja, darum bitten", satz: `Frag ${an[1]}: Bitte ${was.charAt(0).toLowerCase()}${was.slice(1)}` };
-  return { wer: "", frage: `Soll ich das ${an[0]} als Aufgabe geben?`, text: `Ja, an ${an[1]}`, satz: `Weise ${an[0]} eine Aufgabe zu: ${was}, bis ${morgen}` };
+  if (e.dran === "chefin" || k.drole === "qm" || !menue.includes("todos") || !morgen) { const bitte = `Bitte ${was.charAt(0).toLowerCase()}${was.slice(1)}`; return { wer: "", frage: `Soll ich ${an[1]} fragen: „${bitte}“?`, text: `Ja, ${an[1]} fragen`, satz: `Frag ${an[1]}: ${bitte}`, sofort: true }; }
+  return { wer: "", frage: `Soll ich ${an[0]} die Aufgabe geben: „${was}“, bis ${morgen}?`, text: `Ja, Aufgabe an ${an[1]}`, satz: `Weise ${an[0]} eine Aufgabe zu: ${was}, bis ${morgen}`, sofort: true };
 }

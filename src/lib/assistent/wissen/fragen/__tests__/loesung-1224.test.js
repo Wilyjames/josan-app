@@ -76,4 +76,13 @@ if (process.env.MESURE) (await import("node:fs")).writeFileSync(process.env.MESU
     expect(worteDerZeile("XX-UE 101 (Kastenwagen 2 (Übung)): bis 18.12.2026")).toEqual(["XX-UE 101"]); expect(worteDerZeile("Panne XX-UE 104 (Bus 5), 23.12.2026: offen")).toEqual(["XX-UE 104"]); expect(worteDerZeile("Gesa Test an das Büro: seit 10:33")).toEqual(["Gesa Test"]); expect(worteDerZeile("Rechnung UE-1 – Testdorf: überfällig")).toEqual([["UE-1", "Testdorf"], "UE-1", "Testdorf"]); expect(worteDerZeile("Zwei Speicher der App stimmen nicht überein, das ist noch nicht geklärt")).toEqual([]);
     for (const id of Object.keys(OEFFNEN)) expect([id, !!(FOLGEN[id] || FOLGEN_STADT[id])]).toEqual([id, true]);
   });
+  it("un appui suffit pour une tâche, une demande, un rappel ; jamais pour le plan, l'argent, un lit ou un congé", () => {
+    const falsch = []; for (const id of [...Object.keys(FOLGEN), ...Object.keys(FOLGEN_STADT)]) for (const p of DROLE_ORDER) { if (FOLGEN[id] ? !darfFrage(id, { drole: p }) : p !== "chefin") continue; const r = frag(id, p); if (!r || r.ziel) continue; if (!!r.sofort !== /^(?:Weise|Frag|Bestell|Erinnere|Mahne|Fordere)\b/.test(r.satz) && r.satz !== "Fordere die fehlenden Angaben an") falsch.push(`${id} ${p}: ${r.satz}`); }
+    expect(falsch).toEqual([]);
+  });
+  it("le rappel dit combien, ou qui : les personnes montrées", () => {
+    const z = (n) => ({ text: `${n}: Freitag, 25.12.2026, 06:00–14:00, Testdorf` }), a = (kopf, ...n) => frag("plan-f4", "einsatzleiter", { gemessen: true, kopf, zeilen: n.map(z) });
+    expect(a("2 Zusagen fehlen.", "Alba Testmann", "Joris Probe")).toMatchObject({ text: "Ja, 2 Personen erinnern", sofort: { nur: [z("Alba Testmann").text, z("Joris Probe").text], wer: ["Alba Testmann", "Joris Probe"] } });
+    expect(a("1 Zusage fehlt.", "Alba Testmann").text).toBe("Ja, Alba Testmann erinnern"); expect(a("12 Zusagen fehlen.", "Alba Testmann", "Joris Probe").frage).toBe("Soll ich diese 2 Personen jetzt erinnern?");
+  });
 });
