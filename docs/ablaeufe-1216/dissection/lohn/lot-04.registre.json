@@ -271,17 +271,17 @@
    ]
   },
   "src/modules/lohn/lohnAusgleich.js": {
-   "lignes": 190,
+   "lignes": 197,
    "tranches": [
     [
      1,
-     122,
-     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     127,
+     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     123,
-     190,
-     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen."
+     128,
+     197,
+     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -361,12 +361,12 @@
    ]
   },
   "src/modules/lohn/lohnMonatQuelle.js": {
-   "lignes": 198,
+   "lignes": 201,
    "tranches": [
     [
      1,
      98,
-     "Einziger Argumentsatz des Lohn-Monats für LohnBereich und LohnMonatView (AUD-D16-G5-012/013): allEinsaetzeLohn mit WeakMap-Cache, lohnEinsaetzeAus (datiert, ohne 'Kein Bestellung'), lohnZaehltMarkiert (lohnZaehltNicht/lohnDoppelzeile), lohnMonatKonfig (bisTag/bisJetzt Berlin), kategorienJeMaBauer je Monat, lohnMonatArgumente, ausgleichArgument, lohnMonatMitAusgleich. Rein; Erkennungsbasis für jeden Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Einziger Argumentsatz des Lohn-Monats für LohnBereich und LohnMonatView (AUD-D16-G5-012/013): allEinsaetzeLohn mit WeakMap-Cache, lohnEinsaetzeAus (datiert, ohne 'Kein Bestellung'), lohnZaehltMarkiert (lohnZaehltNicht/lohnDoppelzeile), lohnMonatKonfig (bisTag/bisJetzt Berlin), kategorienJeMaBauer je Monat, lohnMonatArgumente, ausgleichArgument, lohnMonatMitAusgleich. Rein; Erkennungsbasis für jeden Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      99,
@@ -375,8 +375,8 @@
     ],
     [
      151,
-     198,
-     "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     201,
+     "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
