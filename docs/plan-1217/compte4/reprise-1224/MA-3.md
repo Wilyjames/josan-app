@@ -10,9 +10,11 @@
 - 4f735eae4d308f6ca286d2066a7642a7ed9368c5, c4/ma3-rueckfrage-1224 : répondre à une Rückfrage (Vorschuss, Tausch). Sans clé.
 - 811be327bb294b9c053ae072d5c02d4a32b657c2, c4/ma3-beleg-satz-1224 : le bandeau sans réseau (J1). Sans clé.
 - 23a5e8f2fd3f65b1e208415b5dcdb3952308947b, c4/ma3-josan-telefon-1224 : Josan au téléphone, le bon jour dans le formulaire. Sans clé.
+- 355ec52ffa6df42fa15480c6b30628893cc5cb80, c4/ma3-netz-mitte-1224 : réseau lent, coupure, deux appareils (F2). Clé `ma:zwei_geraete_1224` à allumer.
 
 ## Prochain pas exact
-Jouer le prochain sha de S2 (c4/josan-auftraege-voll-1224) : Tankbeleg avec photo après « Ja », « Ja, rückgängig machen », « nein, am Freitag ». Les questions de S1 sont vues et justes. Phrases et résultats : prets/MA-3-SACHEN.md, lot 15.
+1. Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224`, sur 355ec52ffa6.
+2. Jouer le prochain sha de S2 (c4/josan-auftraege-voll-1224) : Tankbeleg avec photo après « Ja », « Ja, rückgängig machen », « nein, am Freitag ». Les questions de S1 sont vues et justes. Phrases et résultats : prets/MA-3-SACHEN.md, lot 15.
 
 ## Pièges
 - La photo en attente dans `josan-dateien` (lib/files.js) porte maintenant son compte (5a88c66025b).
