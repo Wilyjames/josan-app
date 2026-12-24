@@ -22,6 +22,7 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 | Lage › « Fristen, die eine Kette brauchen » : « als Kette vorbereiten » | visible | pas vu, même « Alle Zahlen und Ansichten » ouvert | à chercher | S5 |
 | Mein digitaler Zwilling | page longue | nouvelle page | demandé par le Chef | Z0 |
 | Disposition | liste des Konflikte et Offene Posten par jour | partie | à chercher | A1 |
+| Planung, Material | envoi « An das Team des Tages » | parti | à chercher | Z4 |
 | Finanzen | 11 537 de haut | 2 331 | à chercher | Z2 |
 | LN-Archiv | 6 171 de haut | 1 947 | à chercher | LOTS-RESTES |
 | Unterkunft, Kraftstoff, Material : onglets | avec pictogrammes | mêmes onglets, autres noms ou sans pictogramme | | rien à faire, sauf avis contraire de A4, K11, Z4 |
