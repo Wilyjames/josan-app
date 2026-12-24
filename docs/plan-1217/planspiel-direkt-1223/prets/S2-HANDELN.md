@@ -1,6 +1,6 @@
 # S2-HANDELN, lot 25 : la même vérité dans l'app montée, et Josan une journée à la voix (24.12.2026)
 
-**À prendre : `c4/h98-josan-tag-1224` @ `7065af8b6c09ba16020be958bec4656787aa7203`** (base e4e2aac4610). Aucune migration, aucune clé neuve, aucun droit changé. La voix est sous `josan:zwilling_eins_1223` ; clé éteinte, rien n'est lu tout seul et les phrases sont celles d'hier.
+**À prendre : `c4/h98-josan-tag-1224` @ `07c8a4e56896d37bd8a37e135da7b229677afad1`** (contient 7065af8b6c0 ; production h176 réunie). Revérifié le 24.12. à 12:40 : 2 443 épreuves vertes de Josan, 22 des liens ; la journée à la voix dans l'app, 26 étapes sur 26 à 360 et à 1440. Neuf : `src/modules/assistent/insBild.js`, la fin de la réponse vient toute seule dans l'écran. Aucune migration, aucune clé neuve, aucun droit changé. La voix est sous `josan:zwilling_eins_1223` ; clé éteinte, rien n'est lu tout seul et les phrases sont celles d'hier.
 
 **« Diesen Weg nehmen » et les ordres du Zwilling, dans l'app montée**
 - « Plan senden » disait « Alle … haben den aktuellen Plan schon » alors que le plan venait de changer. Corrigé.
