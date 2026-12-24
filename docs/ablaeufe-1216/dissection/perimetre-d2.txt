@@ -127,6 +127,7 @@ src/modules/ln/kanalRepository.js
 src/modules/ln/kastenNachweise.js
 src/modules/ln/kastenNummern.js
 src/modules/ln/ketteLnSchirm1223.js
+src/modules/ln/ketteLnSchirmLesen1224.js
 src/modules/ln/klaerung.js
 src/modules/ln/klaerungFrist.js
 src/modules/ln/kompassWoche.js

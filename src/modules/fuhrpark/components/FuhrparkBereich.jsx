@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -472,7 +472,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // même geste que `tuZuordnen` douze cartes plus bas.
     try {
       await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || "").trim() });
-      toast && toast(tt("Fahrzeug gelöscht"));
+      toast && toast(wortOderWartet(tt("Fahrzeug gelöscht"), "state:fuhrpark", tt(WARTET_TEXT)));
     } catch (e) { toast && toast(tt(e.message), "err"); }};
 
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
@@ -1142,7 +1142,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     // croyait l avoir retire. La porte se nomme, comme pour `fp.loeschen`.
     try {
       await fp.fahrzeugDokumentLoeschen({ id: d.id, grund: String(a.text || "").trim() });
-      toast && toast(tt("Dokument entfernt"));
+      toast && toast(wortOderWartet(tt("Dokument entfernt"), "state:fuhrpark", tt(WARTET_TEXT)));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Dokument nicht entfernt"), "err"); }
   };
   return (
@@ -1716,7 +1716,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
     // Sans `catch`, un effacement refuse ne disait rien du tout.
     try {
       await fp.ereignisLoeschen({ id: e.id, grund: String(antwortEr.text || "").trim() });
-      toast && toast(tt("Ereignis entfernt"));
+      toast && toast(wortOderWartet(tt("Ereignis entfernt"), "state:fuhrpark", tt(WARTET_TEXT)));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Ereignis nicht entfernt"), "err"); }
   };
   const filePick = () => fileRef.current && fileRef.current.click();
@@ -2041,7 +2041,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
     if(!a||!a.ok)return;
     // BUGS-947 S135-1 (second site) : un refus MUET laissait le contrat en
     // place sans un mot. La porte se nomme, comme `speichern` juste au-dessus.
-    try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
+    try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(wortOderWartet(tt("Versicherung gelöscht"), "state:fuhrpark", tt(WARTET_TEXT)));}
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
@@ -2114,7 +2114,7 @@ function KfzKostenTab({ fp, toast }) {
     // et l ecran se taisait.
     try {
       await fp.kfzKostenLoeschen({ id: p.id, grund: String(a.text || "").trim() });
-      toast && toast(tt("Kostenposition entfernt"));
+      toast && toast(wortOderWartet(tt("Kostenposition entfernt"), "state:fuhrpark", tt(WARTET_TEXT)));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Kostenposition nicht entfernt"), "err"); }
   };
 

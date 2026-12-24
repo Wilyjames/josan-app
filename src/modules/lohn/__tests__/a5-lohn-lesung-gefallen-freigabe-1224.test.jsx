@@ -21,7 +21,7 @@ describe("lecture tombée : la Freigabe se ferme et le dit", () => {
   });
   it("l'heure : la plus ancienne des lectures ; jamais lue, la phrase le dit", () => {
     expect(html({ art: "fehler", text: "x" })).toContain("noch nie vollständig gelesen");
-    const t = new Date(2026, 11, 24, 1, 5).getTime();
+    const t = Date.UTC(2026, 11, 24, 0, 5) /* 01:05 à Berlin, quel que soit le fuseau du poste */;
     lohnStandMerken([t + 60000, t]); expect(lohnStandLesen()).toBe(t);
     lohnStandMerken([0]); expect(lohnStandLesen(), "une lecture jamais aboutie ne date rien").toBe(t);
     expect(lohnStandText(t)).toContain("24.12.2026 um 01:05 Uhr");

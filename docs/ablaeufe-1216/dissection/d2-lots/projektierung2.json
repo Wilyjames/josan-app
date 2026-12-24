@@ -845,6 +845,26 @@
      "Neuf, lu en entier le 23.12 : lit un nombre à l'allemande ; pour un km le point est la virgule ; pur."
     ]
    ]
+  },
+  "src/modules/projektierung/werktag1224.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "keinWerktag(datum, { stammdaten, namen }) : dimanche, ou jour férié du Land de la Baustelle (Stammdaten, lib/feiertageLand.js) ; sans Land, seulement les fériés des seize Länder. Pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/wochenplanAntwort1224.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "mitAntwort (le même updateWeek, qui sait répondre pour les semaines posées, par planBestaetigungTuer) et nachAntwort (parle une fois : ok, noch nicht gesendet, ou le refus). Le geste reste chez l'appelant."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1290,9 +1310,9 @@
   {
    "id": "projektierung.schichtenSerieAnlegen",
    "titre_de": "Schichten-Serie aus dem Sicherungsplan im Wochenplan anlegen",
-   "fichier_ligne": "src/modules/projektierung/components/SchichtenSerie.jsx:69",
+   "fichier_ligne": "src/modules/projektierung/components/SchichtenSerie.jsx:66",
    "appels": [
-    "src/modules/projektierung/components/SchichtenSerie.jsx:69",
+    "src/modules/projektierung/components/SchichtenSerie.jsx:66",
     "src/modules/projektierung/components/SchichtenSerie.jsx:73"
    ],
    "autres_lieux": [],
@@ -1544,6 +1564,13 @@
     "src/modules/projektierung/components/ProjektierungBereich.jsx:802"
    ],
    "raison": "Reconstruction de l'index des dossiers à partir des dossiers stockés (réparation dérivée, sans valeur métier propre) — bouton « Index neu aufbauen »"
+  },
+  {
+   "id": "projektierung.tech.wochenplanAntwort",
+   "appels": [
+    "src/modules/projektierung/wochenplanAntwort1224.js:19"
+   ],
+   "raison": "mitAntwort : enveloppe d'updateWeek qui attend la réponse du serveur ; les gestes sont chez les appelants (SchichtenSerie, BesetzungVorschlag, PlanungAusSipla, ProjektierungBereich)"
   }
  ],
  "lectures": [

@@ -361,6 +361,7 @@ export const MUSTER = Object.freeze({
   "lohn-f8": ["ueberstunden !meine", "wieviel ueberstunden", "ueberstunden baustelle"],
   "lohn-f9": ["unterschied buero", "unterschied buero lohn", "unterschied buero baustelle", "unterschied buero lohn baustelle"],
   // Material
+  "mat-f16": ["material auftrag nicht plan", "braucht auftrag nicht plan", "auftrag nicht plan !person !schicht", "projektwort nicht plan !person !schicht", "material projektwort nicht plan"],
   "mat-f7": ["mindest !wiemache !bett", "material mindest !wiemache", "wenig material !schicht !fehlt !baustelle"],
   "mat-f8": ["material defektweg !fahrzeug", "material defektweg wer !fahrzeug"],
   "mat-f9": ["wieviel material bestand !fehlt !mindest !kosten !hinaus", "material bestandvon"],

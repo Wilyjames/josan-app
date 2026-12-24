@@ -164,7 +164,11 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
     const P13_ALT = 'supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));';
     const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
     expect(heute.split(P13_NEU).length - 1).toBe(p.endsWith("tagesbericht/repository.js") ? 1 : 0);
-    const neu = heute.replace(P13_NEU, () => P13_ALT).split("\n");
+    // MA-3 (24.12., 1a034909105) : serveur en panne = rien n'est jugé. Deux lignes NOMMÉES, à l'octet, une fois chacune.
+    const PANNE = p.endsWith("tagesbericht/repository.js") ? [['import { istNetzAusfall, rpcPanne } from', 'import { istNetzAusfall } from'],
+      ["  if (rpcPanne(res)) return { fehler: OHNE_NETZ_TEXT, code: error.code || null, ohneNetz: true, serverPanne: true };   // MA-3 24.12 : rien n'est jugé, l'éditeur garde le jour et réessaie\n", ""]] : [];
+    for (const [z] of PANNE) expect(heute.split(z).length - 1, z).toBe(1);
+    const neu = PANNE.reduce((s, [z, v]) => s.replace(z, () => v), heute.replace(P13_NEU, () => P13_ALT)).split("\n");
     // 23.12. (C2-BAUSTELLE-GANZ) : la petite ligne des sources a reçu un bouton et « Bitte prüfen » ; ces deux fichiers
     // ont donc des lignes de plus. Ce qui reste jugé : seules les lignes nommées ici ont quitté l'ancien texte.
     if (MEHR_1223[p]) {

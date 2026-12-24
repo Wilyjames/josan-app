@@ -8,6 +8,7 @@ vi.mock('../../host/buehne.js', () => ({ sitzungDa: () => B.da, buehneNeu: (o) =
 import { aufgehobenAm, stadtVorbereiten } from '../stadt.js'
 import { listeVorbereiten, stadtTeile, vorbereiten, vorbereitenPlanen, _vergessen } from '../anstoss.js'
 import { halterNeu } from '../../host/halten.js'
+import { AUFFRISCHEN_MS } from '../../josan/bereit.js'
 
 const JETZT = 10_000_000
 function welt() {
@@ -32,6 +33,9 @@ describe('die Stadt', () => {
   it('ein anderes Konto ist inzwischen da: nichts wird aufgehoben', async () => { const W = welt(); await W.los(); W.wer = 'anders'; W.motoren[0].o.gib(P()); expect(W.ablage.ablegen).not.toHaveBeenCalled() })
   it('frisch, schon offen, kein Konto, kein Recht: kein Motor', async () => {
     const W = welt(); expect(await W.los({ gelesen: JETZT - 1000 })).toBe(false); expect(await W.los({ profil: 'mitarbeiter' })).toBe(false); B.da = true; expect(await W.los()).toBe(false); B.da = false; W.wer = null; expect(await W.los()).toBe(false); expect(W.motoren).toHaveLength(0)
+  })
+  it('SRV2 josan:stadt_bereit_1224: eine Lesung über 30 Minuten wird erneuert, eine jüngere nicht', async () => {
+    const W = welt(), alt = AUFFRISCHEN_MS; expect(await W.los({ gelesen: JETZT - alt + 1, alt })).toBe(false); expect(W.motoren).toHaveLength(0); expect(await W.los({ gelesen: JETZT - alt, alt })).toBe(true); W.motoren[0].o.gib(P()); expect(W.ablage.ablegen).toHaveBeenCalledTimes(1)
   })
   it('« noch nie » und « nicht gelesen » sind zweierlei', async () => {
     const sb = (r) => ({ from: () => ({ select: () => ({ like: async () => r }) }) }), code = async () => 'form-2'

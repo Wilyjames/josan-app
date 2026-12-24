@@ -3,21 +3,27 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 const faux = vi.hoisted(() => ({ aufrufe: [], tabellen: {}, gruppeFehlt: false, weg: false }));
-vi.mock("../../../supabase.js", () => ({
-  supabase: {
-    rpc: async (nom, args) => {
-      faux.aufrufe.push({ nom, args }); if (faux.weg) return { data: null, error: { message: "Failed to fetch" }, status: 0 };
-      const eine = (tag) => (faux.tabellen[tag] === "kein_recht" ? { woche: null, gelesen: null, version: null, grund: "kein_recht" }
-        : faux.tabellen[tag] ? { woche: faux.tabellen[tag], gelesen: { struktur: "s-" + tag }, version: 2 } : { woche: null, gelesen: null, version: null });
-      if (nom === "plan_woche_lesen") return { data: eine(args.p_tag), error: null };
-      if (nom === "plan_wochen_lesen") {
-        if (faux.gruppeFehlt) return { data: null, error: { code: "PGRST202", message: "Could not find the function" }, status: 404 };
-        return { data: Object.fromEntries(args.p_tags.map((t) => [t, eine(t)])), error: null };
-      }
-      return { data: { ok: true }, error: null };
-    },
-  },
-}));
+/** 24.12. (Z2) : pendant plusieurs import() parallèles, vitest rend parfois le VRAI src/supabase.js au lieu du faux. Son client n'avait pas de session,
+ *  il refusait, et la boucle relisait semaine par semaine : le banc rougissait, pas l'app. Les deux portes rendent maintenant la même réponse inventée. */
+const klient = vi.hoisted(() => {
+  const nichts = () => new Proxy(function () {}, { get: (_, k) => (k === "then" ? (ok) => Promise.resolve(ok({ data: null, error: null })) : () => nichts()) });
+  return { rpc: null, from: nichts, channel: () => ({ on() { return this; }, subscribe() { return this; }, unsubscribe() {} }), removeChannel() {}, removeAllChannels() {}, getChannels: () => [], realtime: { setAuth() {}, connect() {}, disconnect() {} },
+    auth: { getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({ error: null }) } };
+});
+klient.rpc = async (nom, args) => {
+    if (nom === "plan_da") { faux.aufrufe.push({ nom, args }); return { data: true, error: null }; }   // une question à part, après une semaine vide : notée (le banc l'attend plus bas), mais elle ne compte pas dans la vague
+    faux.aufrufe.push({ nom, args }); if (faux.weg) return { data: null, error: { message: "Failed to fetch" }, status: 0 };
+    const eine = (tag) => (faux.tabellen[tag] === "kein_recht" ? { woche: null, gelesen: null, version: null, grund: "kein_recht" }
+      : faux.tabellen[tag] ? { woche: faux.tabellen[tag], gelesen: { struktur: "s-" + tag }, version: 2 } : { woche: null, gelesen: null, version: null });
+    if (nom === "plan_woche_lesen") return { data: eine(args.p_tag), error: null };
+    if (nom === "plan_wochen_lesen") {
+      if (faux.gruppeFehlt) return { data: null, error: { code: "PGRST202", message: "Could not find the function" }, status: 404 };
+      return { data: Object.fromEntries(args.p_tags.map((t) => [t, eine(t)])), error: null };
+    }
+    return { data: { ok: true }, error: null };
+  };
+vi.mock("@supabase/supabase-js", () => ({ createClient: () => klient }));
+vi.mock("../../../supabase.js", () => ({ supabase: klient }));
 
 import { packWeek, emptyBlock } from "../../../lib/woche.js";
 import * as PL from "../planung.js";

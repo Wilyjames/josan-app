@@ -997,7 +997,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:72",
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:74",
         "komponente": "UnterkunftZuordnungen",
         "knopf_de": "Anlegen"
       },
@@ -1080,7 +1080,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:97",
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:99",
         "komponente": "UnterkunftZuordnungen (zahlSetzen, champs geplant/tatsächlich)",
         "knopf_de": null
       },
@@ -1141,7 +1141,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:128",
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:130",
         "komponente": "UnterkunftZuordnungen",
         "knopf_de": "⏹ beenden"
       },
@@ -1221,7 +1221,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:143",
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:145",
         "komponente": "UnterkunftZuordnungen",
         "knopf_de": "↺ wieder öffnen"
       },
@@ -3046,10 +3046,10 @@
     {
       "id": "unterkunft.uebersichtMelden",
       "titel_de": "Miete fällig / Vertrag läuft ab / Kapazität / Noch aktuell?",
-      "definition": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:407",
+      "definition": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:410",
       "schreibt": [],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:513",
+        "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:516",
         "komponente": "UnterkunftUebersicht",
         "knopf_de": null
       },
@@ -3069,7 +3069,7 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:517"
         },
         {
           "art": "glocke",
@@ -3077,7 +3077,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:518"
         },
         {
           "art": "raeumen",
@@ -3086,7 +3086,7 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:522"
         },
         {
           "art": "raeumen",
@@ -3095,7 +3095,7 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:524"
         },
         {
           "art": "raeumen",
@@ -3104,7 +3104,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:528"
         },
         {
           "art": "raeumen",
@@ -3112,16 +3112,16 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:532"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514",
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515",
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519",
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521",
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525",
-        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:517",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:518",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:522",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:524",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:528",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:532"
       ],
       "zweifel": "Sentinelle d'écran : elle sonne et balaie pour quiconque ouvre l'Übersicht (y compris un profil sans droit d'écriture unterkunft)."
     },
