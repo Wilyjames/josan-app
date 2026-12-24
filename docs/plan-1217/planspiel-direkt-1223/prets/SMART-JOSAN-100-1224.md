@@ -119,6 +119,43 @@ Mitarbeiter, en plus du catalogue : Vorschuss (sans retour), Schicht tauschen (j
 Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, personne, Baustelle, motif, texte) corrige l’ordre qui attend ; plusieurs ordres dans une phrase, une carte chacun, un seul « ja » écrit les fait tous. En allemand seulement pour l’instant.
 <!-- S2-ENDE -->
 
+<!-- Z0-ANFANG -->
+## Part de Z0 : les seize profils, matin et soir, la mesure, « Heute » de Josan (V5 §4.3, §5, §12)
+Lot f02fca3295a (`c4/z0-josan-profile-1224`, sur zug10). « Vu » = dans l'app montée au banc, monde inventé, clés de la production ; la carte de chaque geste lue, jamais envoyée. Pas essayé : vraie base, vrai téléphone, vrai « Ja » du lot.
+
+| Quoi | En ligne | Ce lot | Vu | Ce qui manque |
+|---|---|---|---|---|
+| « Heute » de Josan sur la même liste que « Mein digitaler Zwilling » et la Lage (S7-EINS, MANQUE) | non, il comptait seul et disait « nicht gemessen » à trois métiers | FAIT, même phrase, même ordre, même nombre | 15 profils à 390, 4 à 1440 | |
+| Dans « Heute » : le bouton de la ligne fait faire le travail à Josan ; « öffnen » reste dans la feuille | non | FAIT | 15 profils | |
+| Dans la Lage : la feuille d'une chose porte « Josan: Anmahnen » ; un toucher, la carte attend le « Ja » | non | FAIT | 8 profils | |
+| « Dein Tag » (matin) et « Dein Abend » (dès 16 h) dans la Lage et maintenant chez Josan, avec gestes | la carte oui, les gestes non | FAIT | matin 15 profils, soir 3 | |
+| « Wartet auf morgen » compté dans la même liste | non | FAIT | oui | |
+| Un seul chiffre pour « hilft Josan ? » : « 30 % der Hinweise von Josan führten dazu, dass die Sache erledigt wurde » | les quatre nombres oui, le chiffre non | FAIT ; l'onglet « Heute » compte aussi | aux essais | des semaines de vraies données |
+| Rien en haut de l'écran (ordre 556) | oui | inchangé : la Lage garde sa place et sa hauteur | oui | |
+
+### Par profil : le geste que Josan fait d'une chose qui attend
+| Profil | Gestes | Encore seulement un écran |
+|---|---|---|
+| Mitarbeiter | les siens, dans Heute (bestätigen, melden, hochladen) : pas touché | |
+| Einsatzleitung | Posten besetzen, Ersatz suchen, alle erinnern, Ist-Zeiten anfordern, nachfragen | Tausch, Ruhezeit |
+| Teamleiter | alle erinnern, LN anmahnen, Maßnahme, nachfragen | Status d'une Aufgabe, Schicht ohne Rückmeldung |
+| Geschäftsführung | besetzen, erinnern, anmahnen, anfordern, nachfragen | überfällige Rechnung |
+| Lohn | Ist-Zeiten und Tankbelege anfordern, alle erinnern, nachfragen | Ist-Abweichung, Abschluss : la personne décide |
+| Verwaltung | Dokument anfordern, alle erinnern, Urlaub vorbereiten, nachfragen | Unfallanzeige, neue Person |
+| Material | Rückgabe anmahnen, nachfragen | nicht bereit, Bestand nachbestellen |
+| Fuhrpark | Protokolle anfordern, Führerschein, TÜV-Termin und Fahrzeug (la personne ajoute la date ou la plaque) | |
+| Kraftstoff | Belege anfordern, Entscheidung vorbereiten | Salden, doppelte Belege |
+| Unterkunft | la personne reçoit la question « Brauchst du ein Bett? » | buchen |
+| Fahrgemeinschaft | Fahrt bestätigen, Besatzung informieren | |
+| Statistiker | Einsatzleitung fragen (Kosten ohne Baustelle), nachfragen | |
+| LN-Management | fehlende LN anmahnen | Rücklauf, Scan, Unterschrift |
+| Projektmanager | Einsatzleitung fragen (Stunden ohne LV) | Nachtrag, Los |
+| Qualitätsmanagement | Maßnahme anlegen, alle erinnern, nachfragen | Wirksamkeit |
+| Administrator | besetzen, erinnern, anfordern, anmahnen | Rechte, doppelte Akten : la personne décide |
+
+« Nachfragen » : la chose est à un autre métier ; la question part à lui, la réponse revient. Jamais le nom d'un document dans la question.
+<!-- Z0-ENDE -->
+
 <!-- S5-ANFANG -->
 ## Part de S5 : la Lage de chaque profil, « Josan denkt mit », « Verbunden »
 Essayé dans l'app montée au banc, monde inventé, clés de production. Pas essayé : la vraie base, un vrai téléphone, le mode sombre. Trois lots, tous dans « À poser », aucune clé neuve, aucune migration :
