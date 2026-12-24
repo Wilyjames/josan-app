@@ -60,4 +60,13 @@ Images (noms inventés) : `compte4/captures/zwilling-1223/s1-person-*.jpg` (360 
 
 **Tests :** 3287 verts en UTC et à Berlin (assistant, smart, `planspielFassung/josan`). Dans l'app montée : 87 réponses de Geschäftsführung identiques à avant, 11 nouvelles chez Lohn, Geschäftsführung et QM, 5 chez le Mitarbeiter. Pas joués : suite entière ; le doigt sur un nom possible et sur « Noch einmal » (seulement au banc).
 
-**Blocages au-dessus de 200 ms :** encore là, jusqu'à 253 ms chez Geschäftsführung, dès la sixième question. Cause pas encore trouvée ; ce n'est pas la longueur de la conversation.
+ABNAHME-2 : BON sur c2126a22656. Les deux doigts ont été joués ensuite dans l'app montée (partie 6).
+
+## 6. Restes d'ABNAHME-2, « Noch einmal » et blocages : sha ec1c85bc348
+- **Faute de frappe dans un nom** (« hat fernbch einen vorschuss ») : Josan propose le nom, plus la liste de tous.
+- **Mitarbeiter, « Ist der Lohn von Jan freigegeben? »** : Jan est lu comme un nom.
+- **« Noch einmal »** : joué dans l'app, serveur en panne puis revenu. Il reprenait la lecture ratée ; il en commence maintenant une neuve et donne la réponse. Une lecture incomplète ne vaut plus que 5 s au lieu d'une minute, pour toutes les questions qui passent par le Zwilling.
+- **Blocages :** deux causes, vues dans la trace du navigateur.
+  - À nous : l'écran sautait deux fois à chaque question. Il ne saute plus qu'une fois. Le travail de l'app passe de 222 ms à 169 ms au plus, sur 9 questions jouées deux fois.
+  - Au conteneur : il dessine l'image sans carte graphique (138 à 314 ms). **Pas prouvé sur un vrai téléphone.** Il faut l'essayer là.
+- **Tests :** dernière série large, 3289 verts et 1 rouge dans les deux fuseaux ; le rouge était un mauvais exemple dans mon propre test. Exemple changé, ce test et ses voisins sont verts en UTC et à Berlin. 87 réponses de Geschäftsführung identiques à avant.
