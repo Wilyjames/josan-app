@@ -5446,7 +5446,7 @@
     "app.rollenSpeichern"
    ],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:112 (kontoTor ; EINLADE_ROLLEN l.409)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:151 (kontoTor ; EINLADE_ROLLEN l.409)",
    "peutAussi": [
     "master"
    ],
@@ -5459,7 +5459,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "supabase/functions/admin-accounts/index.ts:112",
+     "ou": "supabase/functions/admin-accounts/index.ts:151",
      "quoi": "trace côté serveur (verlauf_anhaengen, AUD-D01-G1-009)",
      "devrait": false
     }
@@ -5485,7 +5485,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5517,7 +5517,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5549,7 +5549,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:297 (passwortTor : chefin/lohn réservés à l'Administrator)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:336 (passwortTor : chefin/lohn réservés à l'Administrator)",
    "peutAussi": [
     "master"
    ],
@@ -5581,7 +5581,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],

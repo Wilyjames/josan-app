@@ -386,8 +386,8 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       vorschlagKey: vorschlagKeyFuer("auto:dok:", ref, x, i),
       besitzerRolle: VORSCHLAG_ROLLE.dok,
       titel: `${ex ? "Dokument abgelaufen" : "Dokument läuft ab"}${x.maName ? ": " + x.maName : ""}`,
-      beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : (x.tage !== null && x.tage !== "" && +x.tage === 0 ? "läuft heute ab." : +x.tage === 1 ? "läuft morgen ab." : `läuft in ${x.tage ?? "?"} Tagen ab.`)} Verlängerung anfordern.`,
-      prioritaet: ex ? "kritisch" : "wichtig", quelle: "auto_vorschlag",
+      beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? (x.sperrt === false ? "ist abgelaufen." : "ist abgelaufen — Mitarbeiter nicht planbar.") : (x.tage !== null && x.tage !== "" && +x.tage === 0 ? "läuft heute ab." : +x.tage === 1 ? "läuft morgen ab." : `läuft in ${x.tage ?? "?"} Tagen ab.`)} Verlängerung anfordern.`,
+      prioritaet: ex && x.sperrt !== false ? "kritisch" : "wichtig", quelle: "auto_vorschlag",   // Z4 24.12 : ohne eingeschaltete Sperre ist niemand gesperrt (wie die Glocke, ablaufSperrt1223.js)
       refTabelle: "ma_dokumente", refId: x.refId || null,
       // n154 : l echeance EST la date de peremption. `now + tage` donnait la
       // meme valeur le premier jour puis derivait a chaque nouveau rendu —
@@ -401,8 +401,8 @@ export function autoTodos(anomalien = {}, now = new Date()) {
     V.push({
       vorschlagKey: vorschlagKeyFuer("auto:re:", ref, x, i),
       besitzerRolle: "lnb",
-      titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
-      beschreibung: "System-Radar: Baustelle mit angenommenem Leistungsnachweis ohne zugeordnete Rechnung.",
+      titel: x.titel || `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
+      beschreibung: x.satz || "System-Radar: Baustelle mit angenommenem Leistungsnachweis ohne zugeordnete Rechnung.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "rechnungen", refId: null,
       // n154 : ancre sur le DERNIER jour actif du chantier cette semaine.

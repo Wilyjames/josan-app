@@ -20,6 +20,7 @@
 //  Alle Daten erfunden.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { execSync } from "node:child_process";
 import { AsyncLocalStorage } from "node:async_hooks";
@@ -583,7 +584,7 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     }
     // train 32b (A.mig) : une seule policy qui OUVRE, la lecture par app_state_lesbar ; une RESTRICTIVE ne peut que fermer —
     // seule admise : konto_gueltig_sperre (S-DROITS-01, 20261111424000 ; retirée par 424010 tant que la porte e42_40 est AUS).
-    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege' and permissive = 'PERMISSIVE'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    expect(nachSchluesselZeilen(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege' and permissive = 'PERMISSIVE'"))).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
     expect((await q("select policyname from pg_policies where tablename = 'rest_kv_eintraege' and permissive <> 'PERMISSIVE'")).map((r) => r.policyname).filter((n) => n !== "konto_gueltig_sperre")).toEqual([]);
     const sicht = await maSicht();
     for (const d of Object.keys(SIEBEN)) expect(sicht[d].alle, d + " : Zeilen da (NEUE SPIEGEL)").toBeGreaterThan(0);

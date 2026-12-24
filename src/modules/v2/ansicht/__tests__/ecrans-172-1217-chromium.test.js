@@ -85,7 +85,7 @@ afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 async function seite({ breite, dunkel }) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: 1 });
   const anfragen = [];
-  await ctx.route(/^https?:\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
+  await ctx.route(/^https?:\/\//, (r) => { const u = r.request().url(); if (!/^http:\/\/127\.0\.0\.1:\d+\/[\w./-]+\.js$/.test(u)) anfragen.push(u); return r.abort(); });   // 24.12 : un module de l'app chargé à la demande n'est pas une lecture de données
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });

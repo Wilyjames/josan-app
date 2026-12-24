@@ -3,7 +3,7 @@
 //  Gemessen in der montierten App (17:30, erfundene Welt) : 99 Lesungen für den Teamleiter, davon rund 30 für etwas, das keine drei Sekunden vorher schon
 //  gelesen war — nur in anderer Zusammenstellung (« unterkunft », dann « unterkunft + fahrgemeinschaft »). leseFenster.js (C2) teilt nur Anfragen mit
 //  genau gleichem Wortlaut. Hier zählt jeder SCHLÜSSEL : ist für alle verlangten einer da, geht nichts mehr an den Server.
-//  Vier Türen nach Schlüssel : app_state (mit Wert), kv_tabellen_lesen (auch versioniert), app_state_eigen_viele_lesen, plan_wochen_lesen ;
+//  Fünf Türen nach Schlüssel : app_state (mit Wert), kv_tabellen_lesen (auch versioniert), kv_zeilen_lesen (auch « nur, was neu ist »), app_state_eigen_viele_lesen, plan_wochen_lesen ;
 //  jede andere Lesung nach genau gleichem Wortlaut, wie dort.
 //  Wie bei leseFenster.js wird vergessen : bei jeder Schreibung (vorher und nachher), bei jedem Echtzeit-Ereignis, nach 15 Sekunden ; ein Fehler wird nie
 //  aufgehoben ; ein anderes Konto vergisst alles (das Zugangswort kommt erst unter diesem Fenster dazu, es steht also nicht im Schlüssel). Nur in den ersten 20 Sekunden nach dem Öffnen. Nichts wird später gelesen als bisher.
@@ -52,6 +52,13 @@ export function zerlegen(u, o = {}) {
   // einzeln gefragt, dieselbe Form je Schlüssel wie in der Tür für viele (lib/kvEigen.js)
   if (tuer[1] === "app_state_eigen_lesen") return b && typeof b.p_key === "string" && Object.keys(b).length === 1 ? { art: "app_state_eigen_viele_lesen", keys: [b.p_key], lies: (d) => new Map([[b.p_key, d === undefined ? null : d]]), baue: (ks, w) => w.get(ks[0]) ?? null, gut: () => true } : null;
   if (tuer[1] === "plan_wochen_lesen") return nur(b, ["p_tags"]) ? { art: tuer[1], keys: b.p_tags, ...wieObjekt } : null;
+  // Z1 24.12 : die Zeilen (lib/liesZeile.js), in Produktion der Weg fast jedes Schlüssels. « unveraendert » hat keinen Wert : nur für den, der denselben Stand schon hat
+  if (tuer[1] === "kv_zeilen_neu_lesen" || tuer[1] === "kv_zeilen_lesen") {
+    const neu = tuer[1] === "kv_zeilen_neu_lesen"; if (!nur(b, neu ? ["p_keys", "p_staende"] : ["p_keys"]) || (neu && b.p_staende.length !== b.p_keys.length)) return null;
+    const v = new Map(b.p_keys.map((k, i) => [k, neu ? b.p_staende[i] : null]));
+    return { art: "zeilen", keys: b.p_keys, lies: (d, keys) => zeilenKarte(keys, d), gut: (k, z) => !!z && (z.quelle !== "unveraendert" || (v.get(k) != null && v.get(k) === z.stand)), baue: (ks, w) => ks.map((x) => w.get(x)).filter(Boolean),
+      rest: (ks) => ({ p_keys: ks, ...(neu ? { p_staende: ks.map((k) => v.get(k) ?? null) } : null) }) };
+  }
   const mitV = tuer[1] === "kv_tabellen_lesen_versioniert"; if (!mitV && tuer[1] !== "kv_tabellen_lesen") return null;
   if (!nur(b, mitV ? ["p_keys", "p_versionen"] : ["p_keys"]) || (mitV && b.p_versionen.length !== b.p_keys.length)) return null;
   const v = new Map(b.p_keys.map((k, i) => [k, mitV ? b.p_versionen[i] : null]));
@@ -99,6 +106,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     e.p = p.then((a) => { if (a.status !== 200) { weg(); return null; } try { const m = t.lies(JSON.parse(a.text), t.keys);
       // « unveraendert » : der Wert von eben gilt, wenn er dieselbe Version trägt
       if (t.art === "kv") for (const [k, z] of m) { const f = frueher.get(k); if (z && z.quelle === "unveraendert" && f && f.quelle !== "unveraendert" && f.value != null && String(f.version) === String(z.version)) m.set(k, f); }
+      if (t.art === "zeilen") for (const [k, z] of m) { const f = frueher.get(k); if (z && z.quelle === "unveraendert" && f && f.value != null && f.stand && f.stand === z.stand) m.set(k, f); }
       e.fertig = { m }; return m; } catch { weg(); return null; } }, () => { weg(); return null; });
     z.netz++; return antwortAus(await p);
   }
@@ -111,7 +119,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     const teile = Promise.race([roh.then((a) => { const j = a.daten !== undefined ? a.daten : a.status === 200 ? JSON.parse(a.text) : null; return Array.isArray(j) && j.length === rufe.length ? j : null; }, () => null), zuLang]).catch(() => null).finally(() => clearTimeout(uhr));
     rufe.forEach((r, i) => {
       const teil = teile.then((l) => (l && l[i] && l[i].ok === true ? l[i] : null)), namen = [], e = { seit, p: null }, leg = (n, x = e) => { if (!merk.has(n)) { merk.set(n, x); namen.push(n); } };
-      if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f; e.p = teil.then((x) => (!x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
+      if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f === "kv_zeilen_neu_lesen" ? "zeilen" : r.f; e.p = teil.then((x) => (x && Array.isArray(x.ohne) && x.ohne.forEach((k) => { const n = name(wer, art, k); if (merk.get(n) === e) merk.delete(n); }), !x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
       else if (r.f === "wochen") {
         e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan, kv } = x.d, fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
           const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); return true; });
@@ -136,6 +144,14 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       for (let i = 0; i < da.length && gut; i++) { const m = await da[i].p, k = t.keys[i], x = m ? m.get(k) : undefined; gut = !!m && t.gut(k, x); w.set(k, x); }
       // zwischen Frage und Antwort vergessen (Schreibung, Ereignis) : neu lesen
       if (gut && !zu && da.every((e, i) => merk.get(name(wer, t.art, t.keys[i])) === e)) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
+    }
+    // Z1 24.12 : ist ein Teil der Zeilen schon da oder unterwegs, geht nur der Rest hinaus
+    const ist = (e) => !!e && jetzt() - e.seit <= FENSTER_MS, hier = t.rest ? t.keys.filter((_, i) => ist(da[i])) : [], fehlt = t.keys.filter((k) => !hier.includes(k));
+    if (hier.length && fehlt.length) {
+      const es = hier.map((k) => merk.get(name(wer, t.art, k))), [r, ...ms] = await Promise.all([hinaus(u, { ...o, body: JSON.stringify(t.rest(fehlt)) }, { ...t, keys: fehlt }, wer), ...es.map((e) => e.p)]);
+      if (r.status !== 200) return r;
+      const w = zeilenKarte(fehlt, await r.json()); let gut = true; hier.forEach((k, i) => { const x = ms[i] ? ms[i].get(k) : undefined; gut = gut && t.gut(k, x) && merk.get(name(wer, t.art, k)) === es[i]; w.set(k, x); });
+      if (gut && !zu) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
     }
     return hinaus(u, o, t, wer);
   }

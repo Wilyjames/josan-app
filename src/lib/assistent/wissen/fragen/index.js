@@ -15,7 +15,7 @@ import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
-import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
+import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
 import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
@@ -89,10 +89,13 @@ const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|k
 const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
-const KANN_ZEIT = { zuletzt: new Set(["qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
+const KANN_ZEIT = { zuletzt: new Set(["lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
 const KANN_WENIG = new Set(["wi-f12", "wi-f13", "fg-f8", "plan-f25", "mat-f15", "fz-f15", "fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
 /** Les noms possibles, à toucher : la même question avec le nom entier. */
 const vorschlagNamen = (name, personen, roh) => (name ? aehnliche(name, personen).map((p) => ({ text: p, ersetzen: mitName(roh, teile(name), p) })) : []);
+/** « Wer wohnt im Haus Muster? », ein Haus, das es nicht gibt : es wird ein Haus gesucht, keine Person ; die eingetragenen Häuser stehen zum Antippen da, sobald sie gelesen sind. */
+const HAUSWORT = /^(haus|pension|hotel|wohnung|ferienwohnung|apartment|appartement|monteurzimmer|unterkunft|gasthof|gästehaus|hostel)\b/i;
+const hausAntwort = (name, haeuser, roh) => ({ kopf: `„${name}“: Diese Unterkunft finde ich nicht.${haeuser.length ? " Meinst du eine davon?" : ""}`, zeilen: haeuser.slice(0, 8).map((h) => ({ text: h, ersetzen: mitName(roh, teile(name), h) })) });
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text } = {}) {
@@ -100,6 +103,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
   const f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   const statt = ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
+  const hausName = !ma && statt ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
   if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste/.test(r); f.roh = roh; f.personen = woerter.personen; }
   if (!ma && f && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
@@ -117,6 +121,8 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
 }
 
 /** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */
+/** Wer das Register der Abweichungen aus dem Stand der App liest. */
+const ABW_LESER = /^(qm-|frei-f4|plan-f31|dok-)/;
 const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g, "„$1“") : v);
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
@@ -136,7 +142,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
     verstanden: f.verstanden, frageStand: standVon(f) };
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
-  if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
+  if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
@@ -145,7 +151,12 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
     const e = welt.fragen && welt.fragen[quellenSchluessel(n, f)]; if (e && e.stand && (!stand || e.stand < stand)) stand = e.stand;
   }
   if (fehlt.length) return { ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: fehlt.map((name) => ({ name, schluessel: quellenSchluessel(name, f) })), frageGelesen: f };
+  // N1 (24.12) : fehlt etwas, holt Josan es selbst (welt.nachgelesen : was in dieser Minute schon ein zweites Mal gelesen wurde ; ohne sie, wie gestern)
+  const NG = welt.nachgelesen || null, nochEinmal = (namen, marke) => ({ ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: namen.map((name) => ({ name, schluessel: quellenSchluessel(name, f), erneut: true, marke })), frageGelesen: f });
+  const offen1 = NG ? tot.filter((n) => !NG.has(quellenSchluessel(n, f))) : []; if (offen1.length) return nochEinmal(offen1, "");
+  if (tot.length && NG) return huelle(panne({ kopf: `${L.titel}: nicht gelesen.`, zeilen: [], ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) }, f.roh || f.text));
   if (tot.length) return huelle({ gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Die Daten dazu konnten gerade nicht gelesen werden. Das heißt nicht, dass es nichts gibt.", ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) });
+  if (f.unbekannt && !L.nenntSelbst && HAUSWORT.test(f.unbekannt)) return huelle({ gemessen: true, rueckfrage: true, ...hausAntwort(f.unbekannt, liste(woerterVon(welt).haeuser).filter(Boolean), f.roh || f.text) });
   if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: MIT_PERSON.has(f.id) && namensForm(f.unbekannt) ? ((f.personen || []).length ? nichtGefunden(f.unbekannt) : LISTE_FEHLT(f.unbekannt)) : `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: MIT_PERSON.has(f.id) ? vorschlagNamen(f.unbekannt, f.personen, f.roh || f.text) : [] });   // jamais la réponse de tout le monde à la place d'une personne
   const sd = (welt.data && welt.data.stammdaten) || {};
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
@@ -154,8 +165,10 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
     if (f.wenig && !f.id.startsWith("frei-") && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
     for (const w of ["zuletzt", "zuerst"]) if (f[w] && !f.id.startsWith("frei-") && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  if (NG && a && a.gemessen === false && !a.recht && !a.rueckfrage) { const marke = `leser:${f.id}`; if (!NG.has(marke)) return nochEinmal([...new Set([...liste(L.braucht), ...liste(L.gern), ...(ABW_LESER.test(f.id) ? ["abweichungen"] : [])])], marke); a = panne(a, f.roh || f.text); }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
-  if (teile.length) a = { ...a, grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
+  if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann
+  if (teile.length) a = { ...a, ...(NG ? { nochmal: f.roh || f.text } : {}), grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }

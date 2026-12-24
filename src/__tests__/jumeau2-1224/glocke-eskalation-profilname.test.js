@@ -14,13 +14,13 @@ it("chaque métier qui peut porter une Aufgabe a son nom", () => {
     expect(eskalationKlartext(AUFGABE_ESKALATION_TYP, satz(r))).toBe(satz(DROLE_LABEL[r]));
   }
 });
-it("le texte que l'émetteur écrit aujourd'hui a bien la forme attendue (sinon rien ne serait remplacé, sans bruit)", () => {
+it("depuis le lot 8 l'émetteur écrit lui-même le nom du profil ; l'affichage ne change plus rien à ce texte (il ne sert qu'aux anciennes cloches)", () => {
   const t = { id: "t1", titel: "Material bestellen", besitzerRolle: "material", zugewiesenVon: "chefin", status: "offen", createdAt: "2026-12-20T08:00:00.000Z", deadline: "2026-12-25" };
   const l = aufgabeEskalationNotifikationen([t], { jetzt: new Date("2026-12-24T10:00:00Z") });
   expect(l.length).toBeGreaterThan(0);
   expect(l[0].typ).toBe(AUFGABE_ESKALATION_TYP);
-  expect(l[0].text).toContain(" — material hat seit über 24 Stunden nicht reagiert");
-  expect(eskalationKlartext(l[0].typ, l[0].text)).toContain(" — Materialwirtschaft hat seit über 24 Stunden nicht reagiert");
+  expect(l[0].text).toContain(" — Materialwirtschaft hat seit über 24 Stunden nicht reagiert");
+  expect(eskalationKlartext(l[0].typ, l[0].text)).toBe(l[0].text);
 });
 it("rien d'autre ne change : autre type, code inconnu, repli « die zuständige Abteilung », texte vide", () => {
   expect(eskalationKlartext("fz_tuev", satz("lnb"))).toBe(satz("lnb"));

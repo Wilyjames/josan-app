@@ -21095,10 +21095,10 @@
       "symbole": [
         {
           "datei": "src/modules/ln/management.js",
-          "symbol": "entscheidungGesperrt"
+          "symbol": "ungeleseneDateien"
         }
       ],
-      "pruefen": "À l'écran, sous gf ; ancre chefin-digest : Dans la table Klassisch, un bouton Prüfen ou Ablehnen grisé affiche un indice lisible (zuerst öffnen, ou lecture seule selon le verrou actif), dans les cinq langues, et un Nachweis sans fichier ne verrouille rien.",
+      "pruefen": "À l'écran, sous gf ; ancre chefin-digest : Dans la table Klassisch, Prüfen et Ablehnen marchent sans avoir ouvert le fichier (ordre du Chef du 24.12.2026, le verrou entscheidungGesperrt est retiré) ; en lecture seule, un bouton grisé affiche toujours un indice lisible qui dit pourquoi.",
       "banc": "src/modules/ln/__tests__/n209-le-verrou-etait-muet.test.js",
       "methode": "code+fonction",
       "score": 0.149

@@ -16,7 +16,7 @@ describe("S1-FRAGEN · Material", () => {
   });
   it("mat-f2: überfällige Rückgaben", () => { expect(text(frag("Was ist überfällig zurück?"))).toContain("Warnbake, Altbau Fertig"); });
   it("mat-f3: was einer Baustelle fehlt", () => {
-    expect(text(frag("Welches Material fehlt für Gleis Beispiel am Donnerstag?"))).toContain("es fehlen 7 Rollen");
+    expect(text(frag("Welches Material fehlt für Gleis Beispiel am Donnerstag?"))).toContain("es fehlen 5 Rollen");   // 24.12 (P1) : les 2 Rollen du mardi sont passées, seul le jeudi manque encore (8 gebraucht, 3 im Lager)
     expect(kopf("Haben wir genug Material für Bahnhof Muster?")).toContain("Das geplante Material ist da");
     expect(kopf("Haben wir genug Material für Bahnhof Muster?", leereWelt())).toContain("Im Plan steht kein Material");
   });

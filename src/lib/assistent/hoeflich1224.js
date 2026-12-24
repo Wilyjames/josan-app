@@ -20,12 +20,12 @@ const DE = Object.freeze(Object.fromEntries(`
 planen:Plane einplanen:Plane+ein einteilen:Plane+ein einsetzen:Plane+ein eintragen:Trag+ein nachtragen:Trag+nach
 anfordern:Fordere+an fordern:Fordere mahnen:Mahne anmahnen:Mahne+an erinnern:Erinnere
 schicken:Schick verschicken:Schick senden:Sende schreiben:Schreib informieren:Informiere benachrichtigen:Benachrichtige sagen:Sag geben:Gib
-verschieben:Verschieb ablehnen:Lehn+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
+verschieben:Verschieb ablehnen:Lehn+ab freigeben:Gib+frei genehmigen:Genehmige abziehen:Zieh+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
 vorbereiten:Bereite+vor bearbeiten:Bearbeite bestätigen:Bestätige setzen:Setz festlegen:Setz
 zuweisen:Weise+zu zuteilen:Teile+zu zuordnen:Ordne+zu kopieren:Kopiere duplizieren:Dupliziere übernehmen:Übernimm
 füllen:Fülle auffüllen:Fülle besetzen:Besetze suchen:Such finden:Finde fragen:Frag nachfragen:Frag anfragen:Frag tauschen:Tausche zurücknehmen:Nimm+zurück
 erstellen:Erstell machen:Mache zusammenstellen:Stell+zusammen einladen:Lade+ein hochladen:Lade+hoch buchen:Buche beantragen:Beantrage beenden:Beende abschließen:Schließ+ab
-simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige vorlesen:Lies+vor
+simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige ändern:Ändere umstellen:Stell+um entfernen:Entferne vorlesen:Lies+vor
 `.trim().split(/\s+/).map((z) => { const [inf, r] = z.split(":"), [imp, zu = ""] = r.split("+"); return [inf, { imp, zu }]; })));
 /** « … einzuplanen », « … zu planen » : après « Wärst du so nett, … ». */
 const MIT_ZU = Object.freeze(Object.fromEntries(Object.entries(DE).map(([inf, v]) => [v.zu ? `${v.zu}zu${inf.slice(v.zu.length)}` : `zu ${inf}`, v])));

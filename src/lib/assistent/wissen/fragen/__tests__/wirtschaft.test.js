@@ -48,6 +48,6 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   });
   it("wi-f7: was verschwunden ist, nie ein geschützter Fall ; kein Recht ist keine Null", () => {
     const e = frag("Was hat Josan letzte Woche verhindert?"); expect(e.antwort.kopf).toContain("KW 50"); expect(text(e)).toContain("TÜV Muster-Fahrzeug fällig"); expect(text(e)).toContain("nicht gemessen"); expect(JSON.stringify(e)).not.toContain("GEHEIM");
-    expect(frag("Was hat Josan in dieser Woche verhindert?", mit("wirtschaftBilanz", { keinRecht: true, wer: ["master", "chefin", "teamleiter", "qm"] })).antwort).toMatchObject({ gemessen: false, grenze: "Die Bilanz ist für dein Profil nicht freigegeben. Sehen können es: Teamleiter oder Qualitätsmanagement." });
+    expect(frag("Was hat Josan in dieser Woche verhindert?", mit("wirtschaftBilanz", { keinRecht: true, wer: ["master", "chefin", "teamleiter", "qm"] })).antwort).toMatchObject({ gemessen: false, recht: true, kopf: "Die Bilanz von Josan ist für dein Profil nicht freigegeben.", grenze: "Sehen können es: Teamleiter oder Qualitätsmanagement." });
   });
 });
