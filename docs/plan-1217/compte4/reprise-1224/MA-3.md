@@ -9,7 +9,7 @@
 - fcbf5f41a998b088b18fbfe69a6de6852aad962e, c4/ma3-meldungen-panne-1224 : Unfall, Schaden, PSA, Bautagebuch, Tagesbericht en panne. Sans clé.
 - 4f735eae4d308f6ca286d2066a7642a7ed9368c5, c4/ma3-rueckfrage-1224 : répondre à une Rückfrage (Vorschuss, Tausch). Sans clé.
 - 811be327bb294b9c053ae072d5c02d4a32b657c2, c4/ma3-beleg-satz-1224 : le bandeau sans réseau (J1). Sans clé.
-- bfc7e117d07a5068ec92704a16bf5f21e752e1a0, c4/ma3-josan-telefon-1224 : Josan au téléphone, le bon jour dans le formulaire. Sans clé.
+- 23a5e8f2fd3f65b1e208415b5dcdb3952308947b, c4/ma3-josan-telefon-1224 : Josan au téléphone, le bon jour dans le formulaire. Sans clé.
 
 ## Prochain pas exact
 Retaper à 360 et 390 les ordres de S2 (c4/josan-auftraege-voll-1224), puis les questions de S1 quand il donne son sha. Phrases et résultats : prets/MA-3-SACHEN.md, lot 15. Ce qui a été vu et ce qui ne l'a pas été : prets/MA-3-SACHEN.md, lot 14.
