@@ -19,7 +19,8 @@ import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatz
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
 import { folgenSicht, kostenSatz, std } from "../sicht.js";
-import { mitPersonId } from "../rechnen.js";
+import { mitPersonId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
+import FolgenTor from "../FolgenTor.jsx";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -53,12 +54,26 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("bestaetigung", { einsaetze: [e(0), { ...e(1), name: "Person p2", maId: "p2" }] })).toBeNull();          // deux personnes : pas une Rückmeldung
     expect(ereignisseAus("bestaetigung", { einsaetze: [{ id: "x", name: "Person p1" }] })).toBeNull();                          // sans jour lisible : rien
   });
+  it("① Fuhrpark, un véhicule en Werkstatt = la panne du moteur ; Unterkunft, Vertrag beenden = la maison s'en va", () => {
+    const fz = ereignisseAus("fahrzeug_aus", { fahrzeugId: "F1", kennzeichen: "XX-1" });
+    expect(fz).toEqual({ ereignisse: [{ art: "panne", fahrzeugId: "F1" }], wer: "XX-1", ziel: { ausfall: { wie: "fahrzeug", name: "XX-1" } } });
+    const sf = folgenSicht(R(voll(), fz.ereignisse));
+    expect(sf).toMatchObject({ art: "folgen", was: "offen in 1 Schicht" });                 // Süd roule avec F1
+    expect(sf.teile.map((t) => t.key)).toContain("fahrzeug");
+    expect(folgenSicht(R(voll(), ereignisseAus("fahrzeug_aus", { fahrzeugId: "F2" }).ereignisse)).art).toBe("ruhig");   // F2 est libre : rien n'est touché
+    const uk = ereignisseAus("unterkunft_ende", { hausId: "H1", name: "Haus Süd" });
+    expect(uk.ereignisse).toEqual([{ art: "unterkunft_weg", hausId: "H1" }]);
+    const su = folgenSicht(R(voll(), uk.ereignisse));
+    expect(su.art).toBe("folgen");
+    expect(su.teile.map((t) => t.key)).toContain("unterkunft");
+    expect(ereignisseAus("fahrzeug_aus", {})).toBeNull(); expect(ereignisseAus("unterkunft_ende", {})).toBeNull();
+  });
   it("① un geste inconnu, une date illisible, une fin avant le début : rien", () => {
     expect(ereignisseAus("unbekannt", { antrag: antrag("p3", MI, MI) })).toBeNull();
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -180,6 +195,17 @@ describe("T2 · à l'écran (FolgenZeile) et la feuille « Übernehmen »", () =
   });
 });
 
+describe("T2 · le calcul à côté (rechnen.js)", () => {
+  it("⑨ sans Worker, le calcul se fait dans la page avec l'état donné ; pas d'état : null", async () => {
+    const zurueck = _workerFabrik(null);
+    try {
+      const e = await folgenRechnen([{ art: "ausfall", personId: "name:Person p3", von: MI, bis: MI }], { standVon: () => voll(), jetzt: Date.parse("2026-12-21T08:00:00Z") });
+      expect(e.r.summe.minuten).toBe(900);                                          // le nom a retrouvé sa fiche, le même nombre que ②
+      expect(await folgenRechnen([{ art: "ausfall", personId: "p3", von: MI, bis: MI }], { standVon: () => null })).toBeNull();
+    } finally { zurueck(); _folgenVergessen(); }
+  });
+});
+
 describe("T2 · la clé", () => {
   it("⑧ livrée éteinte ; éteinte, l'aperçu d'hier est rendu tel quel", () => {
     expect(FOLGEN_VOR_GESTE).toBe("zwilling:folgen_vor_geste_1224");
@@ -193,6 +219,7 @@ describe("T2 · la clé", () => {
     // allumée, un geste que la pièce ne joue pas encore garde l'aperçu d'hier, exactement
     const tausch = { ...props, geste: "tausch", antrag: { id: "t1", typ: "tausch", schichtRef: { baustelle: "Süd", uhrzeit: "06:00-14:00" } } };
     expect(renderToStaticMarkup(h(ImpaktVorschau, tausch))).toBe((folgenVorGesteSetzen(false), renderToStaticMarkup(h(ImpaktVorschau, tausch))));
+    expect(renderToStaticMarkup(h(FolgenTor, { geste: "fahrzeug_aus", daten: { fahrzeugId: "F1" } }))).toBe("");   // la porte des écrans : éteinte, rien
     // éteinte, la Krankmeldung ne reçoit rien (elle n'avait pas d'aperçu hier)
     expect(renderToStaticMarkup(h(ImpaktVorschau, { geste: "krank", antrag: { ...antrag("p3", MI, MI), typ: "krank" }, welt: null, profil: "chefin", lektionen: [] }))).toBe("");
   });
