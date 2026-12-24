@@ -111,7 +111,7 @@ html.ruhe #tafelR .ruhe-abc thead th{padding:0}
 html.ruhe #tafelR .ruhe-abc thead button{display:grid;gap:4px;justify-items:start;width:100%;min-height:44px;padding:var(--a2);border:0;border-radius:var(--r1) var(--r1) 0 0;background:none;color:var(--txt);text-align:left;font:inherit}
 html.ruhe #tafelR .ruhe-abc thead button:hover{background:#ffffff0b}
 html.ruhe #tafelR .ruhe-abc thead th.an button{box-shadow:inset 0 2px 0 var(--mode,var(--lila))}
-html.ruhe #tafelR .ruhe-abc thead small{font-size:12.5px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html.ruhe #tafelR .ruhe-abc thead small{font-size:12.5px;line-height:16px;color:var(--txt2);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
 html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 /* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
 html.ruhe #ebenen #ebAn{display:none}
@@ -122,3 +122,5 @@ html.ruhe #ebenen #ebAn{display:none}
 @media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}
 /* Ein Farbpunkt öffnet die Legende: Der Punkt bleibt klein, die Fläche zum Antippen ist 40 px */
 html.ruhe .ruhe-farbe{position:relative;cursor:pointer}html.ruhe .ruhe-farbe::before{content:"";position:absolute;inset:-16px -10px -16px -22px}html.ruhe .ruhe-farbe:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+/* « Stand 14:03 Uhr » steht schon im Kopf der Seite ; ein Grund, den niemand eingetragen hat, ist auf der ersten Seite kein Satz wert (im Fall steht er) */
+html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!important}

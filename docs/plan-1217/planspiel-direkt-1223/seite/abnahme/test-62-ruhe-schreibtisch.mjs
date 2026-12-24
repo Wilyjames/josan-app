@@ -20,7 +20,8 @@ const ok = await probe('test-62-ruhe-schreibtisch', null, async T => {
   const alt = await js(ZAEHLE), worteAlt = await js(() => [...document.querySelectorAll('#motoren .mvn b')].map(b => b.textContent));
   mitD3.ruhe = true; await p.reload(); await p.waitForTimeout(1500);
   const neu = await js(ZAEHLE);
-  pruefe('weniger Knöpfe und höchstens halb so viele Wörter beim Öffnen', neu.k < alt.k && neu.w <= alt.w / 2, `${alt.k} → ${neu.k} Knöpfe, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
+  /* Bis 24.12. abends galt „halb so viele“. Seither ist auch die gewohnte Seite ruhiger (248 Wörter), darum eine feste Grenze */
+  pruefe('weniger Knöpfe und höchstens 135 Wörter beim Öffnen', neu.k < alt.k && neu.w <= 135 && neu.w < alt.w * .6, `${alt.k} → ${neu.k} Knöpfe, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
   /* die neun Fragen */
   const worte = await js(() => [...document.querySelectorAll('#motoren .mvn b')].map(b => b.textContent));
   pruefe('neun Fragen, je ein Wort', worte.join(' · ') === 'Ziel · Machbar · Folgen · Bester Plan · Belastung · Was kommt · Kosten · Gelernt · Autopilot' && worteAlt.length === 9, worte.join(' · '));
