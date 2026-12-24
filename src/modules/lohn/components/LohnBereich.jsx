@@ -1921,7 +1921,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       <td className="r tnum" data-lbl={tt("Satz")}>{e.L.rate ? eur(e.L.rate) : satzWeg ? geldWort : tt("kein Satz")}</td>
                       <td className="r tnum" data-lbl={tt("Grund")}>{e.L.rate ? eur(e.L.grund) : satzWeg ? geldWort : tt("kein Satz")}</td>
                       <td className="r fns" data-lbl={tt("Zuschläge")}>{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
-                      <td className="r tnum b" data-lbl={tt("Gesamt")}>{satzWeg && !e.L.rate ? geldWort : eur(einsatzAnzeigeTotal(e.L))}</td>
+                      <td className="r tnum b" data-lbl={tt("Gesamt")}>{!e.L.rate && !(+einsatzAnzeigeTotal(e.L)) ? blindWort : eur(einsatzAnzeigeTotal(e.L))}</td>
                     </tr>
                   ))}
                   {/* 04.11.2026 · AUD-D16-G5-003 — le plancher de 8 h du mois, sur sa propre ligne : sans elle, « Gesamt » des Einsätze (348,00 €) ne disait pas le Brutto (371,20 €). Même moteur que la paie (`mindestJeTag`). */}
