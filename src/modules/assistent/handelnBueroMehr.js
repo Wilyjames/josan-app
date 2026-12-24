@@ -6,7 +6,7 @@
 //  suites que Josan ne refait pas) : Josan rassemble les faits, les montre, et ouvre l'écran. Il ne dit jamais « genehmigt ».
 // ============================================================
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } from "./voll1224/rsLesen.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu, tankEntscheidenLesen, nichtErhalten } from "./handelnRessourcen.js";
+import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } from "./voll1224/rsLesen.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { KORB_GESTEN, GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu, tankEntscheidenLesen, nichtErhalten } from "./handelnRessourcen.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -120,7 +120,7 @@ async function tankLesen(o) {
 
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
-  ...GESTEN_RESSOURCEN,
+  ...KORB_GESTEN, ...GESTEN_RESSOURCEN,
   { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankEntscheidenLesen },
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
   { id: "dokument", titel: "Dokument anfordern", auftrag: "erinnern", ansichten: ["dokumente"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b/iu,

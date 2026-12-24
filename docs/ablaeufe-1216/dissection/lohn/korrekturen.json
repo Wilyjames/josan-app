@@ -53,7 +53,7 @@
   "src/modules/lohn/components/UrlaubKuerzungEntscheidung.jsx:49": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/datevPnrUebernahme.js:139": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
   "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:71": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
-  "src/modules/lohn/fuhrparkAbzug.js:42": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
+  "src/modules/lohn/fuhrparkAbzug.js:43": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
   "src/modules/lohn/hooks.js:84": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/klaerungNummer.js:49": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/pruefassistent.js:216": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",

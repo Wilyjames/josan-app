@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1448"
+    "beleg": "src/modules/dokumentation/repository.js:1449"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1284"
+    "beleg": "src/modules/dokumentation/repository.js:1285"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:986"
+    "beleg": "src/modules/dokumentation/repository.js:987"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9557,7 +9557,7 @@
    ],
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:338"
+    "beleg": "src/modules/tagesbericht/repository.js:305"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -9676,7 +9676,7 @@
    ],
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:332"
+    "beleg": "src/modules/tagesbericht/repository.js:299"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9800,7 +9800,7 @@
    ],
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:619"
+    "beleg": "src/modules/tagesbericht/repository.js:586"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -9926,7 +9926,7 @@
    ],
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:300"
+    "beleg": "src/modules/tagesbericht/repository.js:267"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:492"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:495"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:926"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:933"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:683"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:690"
    },
    "schritte": [
     {
@@ -13585,7 +13585,7 @@
     {
      "geste": "datencenter.registerNachfuehren",
      "profil": "kraftstoff",
-     "ecran": "aucun écran (src/main.jsx:190)",
+     "ecran": "aucun écran (src/main.jsx:193)",
      "beleg": null
     },
     {
@@ -13605,7 +13605,7 @@
    "suite_hors": [],
    "trous": [
     "Seul le domaine tankbelege est allumé (domaenen.js:40-41) : Personalakte, Fuhrpark, Anträge, Aushang, Berichte n'entrent au registre que par le semis manuel — brancher un domaine à la fois après décision ② de la propriétaire.",
-    "weeksLesen: () => [] et von: null (src/main.jsx:190) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
+    "weeksLesen: () => [] et von: null (src/main.jsx:193) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
     "Écritures d'un autre navigateur non suivies (registerNachfuehrung.js:18-21) — brancher un déclencheur serveur."
    ],
    "niveau": {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:704"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:711"
    },
    "schritte": [
     {
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1375) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -19085,7 +19085,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Neues Dokument (Stand neu) eines Mitarbeiters gleichen Typs nach einer Glocke dokument-angefordert/unterlage-angefordert",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:164"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:165"
    },
    "schritte": [
     {
@@ -19349,31 +19349,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Geste 'Lehre festhalten' in der Karte Erfahrung (LN-Vorbereitung, Unterkunft, Material).",
-    "beleg": "src/lib/erfahrung/repository.js:133"
+    "beleg": "src/lib/erfahrung/repository.js:137"
    },
    "schritte": [
     {
      "geste": "erfahrung.lehreSchreiben",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:133"
+     "beleg": "src/lib/erfahrung/repository.js:137"
     },
     {
      "geste": "erfahrung.lehreSchliessen",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:182"
+     "beleg": "src/lib/erfahrung/repository.js:186"
     },
     {
      "geste": "erfahrung.lehreWiederoeffnen",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:212"
+     "beleg": "src/lib/erfahrung/repository.js:217"
     }
    ],
    "endSignal": {
     "was": "lehre_geschlossen / lehre_wiedergeoeffnet (Glocke)",
-    "beleg": "src/lib/erfahrung/repository.js:94"
+    "beleg": "src/lib/erfahrung/repository.js:96"
    },
    "weiter": [],
    "suite_hors": [
@@ -20856,14 +20856,14 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Frist läuft heute oder morgen ab",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:53"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:211"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:314"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:319"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:342"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:347"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -20913,7 +20913,7 @@
    ],
    "endSignal": {
     "was": "Soll gespeichert (zwilling_soll gesamt)",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:53"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:57"
    },
    "weiter": [],
    "suite_hors": [],
@@ -22311,7 +22311,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Genehmigte Abwesenheit trifft eine geplante Schicht der nächsten 14 Tage",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:336"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:337"
    },
    "schritte": [
     {
@@ -22346,19 +22346,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Verlaufseintrag arbeitsunfall_gemeldet",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:387"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:388"
    },
    "schritte": [
     {
      "geste": "verhalten.unfallAnzeigen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101",
-     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397"
+     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -22460,18 +22460,18 @@
      "geste": "verwaltung.anforderungSchliessen",
      "profil": "verwaltung",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40"
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:41"
     },
     {
      "geste": "verwaltung.anforderungVerlauf",
      "profil": "verwaltung",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42"
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:43"
     }
    ],
    "endSignal": {
     "was": "Verlauf anforderung_erfuellt",
-    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42"
+    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:43"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23413,19 +23413,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:169"
    },
    "schritte": [
     {
      "geste": "leitstand.gesamtSollSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
-     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85"
+     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:155",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
     }
    ],
    "endSignal": {
     "was": "Meldung „Gesamt-Soll gespeichert“",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:87"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:88"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23874,19 +23874,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'.",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+    "beleg": "src/modules/lohn/lohnAusgleich.js:55"
    },
    "schritte": [
     {
      "geste": "lohn.ausgleichRechnen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/lohnAusgleich.js:133"
+     "beleg": "src/modules/lohn/lohnAusgleich.js:137"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471) (aucun signal de fin)",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:133",
+    "beleg": "src/modules/lohn/lohnAusgleich.js:137",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23917,7 +23917,7 @@
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:152",
      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
     },
     {
@@ -24027,7 +24027,7 @@
      "geste": "lohn.azkVorschlagAnwenden",
      "profil": "system",
      "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:76",
-     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
+     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:151"
     },
     {
      "geste": "lohn.azkEntscheiden",
@@ -25459,7 +25459,7 @@
     {
      "art": "frist",
      "was": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-     "beleg": "src/modules/abschluss/logic.js:623",
+     "beleg": "src/modules/abschluss/logic.js:627",
      "von": "D4.abschluss.monatSchliessen"
     }
    ],
@@ -27903,7 +27903,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mit Lexoffice abgleichen » — src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:520",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27911,7 +27911,7 @@
      "geste": "kraftstoff.lexofficeAbgleichen",
      "profil": "kraftstoff",
      "ecran": "LexofficeAbgleich",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:520"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525"
     },
     {
      "geste": "kraftstoff.lexofficeFreigeben",
@@ -28495,7 +28495,7 @@
    "titel_de": "Material zurückgeben und Verlust melden (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:596",
+    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:597",
     "beleg": "src/modules/material/repository.js:2941",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28535,7 +28535,7 @@
    "titel_de": "QR scannen und mitnehmen (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:584",
+    "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:585",
     "beleg": "src/modules/material/repository.js:2903",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28571,7 +28571,7 @@
    "titel_de": "Übergabe beantworten (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:348",
+    "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:349",
     "beleg": "src/modules/material/repository.js:2925",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

@@ -1029,6 +1029,14 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
+  Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
+  Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),
+  Object.freeze(["anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */if(z.", ""]),
+  Object.freeze(["SCHEINE_WO.includes(view)&&SCHEINE_WER.includes(drole)&&<ScheineEnde weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} drole={drole} onListe={allow.includes(\"dokumente\")?()=>go(\"dokumente\"):null}/>}{", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(['Dieser Schritt ist unwiderruflich."));}', 'Dieser Schritt ist unwiderruflich."));']),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
   // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
   Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
   Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
@@ -1083,6 +1091,12 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["const bauen=(week)=>{const kontext=planungsKontext", "const kontext=planungsKontext"]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["};return Object.assign(bauen(week),{fuer:bauen});   /* T5 lot 6c (24.12.) : le même jugement pour une autre semaine que celle à l écran */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  // Train 37 (24.12), lu (A4) : la corbeille du Material (JUMEAU-3, sous sa clé, en lecture sans le droit) ; Z0 suit l'ancre d'une cible, l'écran déjà permis par go()
+  Object.freeze([" import MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\";", ""]),
+  Object.freeze(["if(z.anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(["zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));}\n    // 17.09.2026 (Gate Sweep ⑤)", "zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));\n    // 17.09.2026 (Gate Sweep ⑤)"]),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([

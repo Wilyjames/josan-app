@@ -88,8 +88,8 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null, absage 
   };
 }
 
-/** A1 24.12 : `baustellen` porte une ligne par Kasten ; le même lieu peut y être trois fois (Früh, Spät, Nacht). Combien de Baustellen, vraiment. */
-export const orteZahl = (baustellen) => new Set((baustellen || []).map((b, i) => txt(b && b.name).toLowerCase() || i)).size;   // ohne Namen : jede für sich
+/** A1 24.12 : `baustellen` porte une ligne par Kasten ; le même lieu peut y être trois fois (Früh, Spät, Nacht). Combien de Baustellen, vraiment. 24.12. (COORD2) : « 5 Leute auf 14 Baustellen » — un lieu où personne ne vient aujourd'hui (tous absents) reste dans la liste, mais n'est pas compté. */
+export const orteZahl = (baustellen) => new Set((baustellen || []).filter((b) => !(b && b.leute === 0)).map((b, i) => txt(b && b.name).toLowerCase() || i)).size;   // ohne Namen : jede für sich
 
 /** Index (0 = Montag) des Tages `tagIso` in der Woche `w`, sonst -1. */
 const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tagIso) return d; } return -1; };

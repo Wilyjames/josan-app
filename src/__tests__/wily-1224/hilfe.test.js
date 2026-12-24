@@ -16,7 +16,7 @@ describe("Wily stellt sich vor", () => {
     expect(a.vorschlaege).toHaveLength(6); expect(a.vorschlaege.at(-1)).toMatchObject({ text: "Alles, was ich kann", ersetzen: "Was kannst du alles?" });
     if (d) { const erlaubt = domaenenFuer(ktx(d)).map((x) => x.beispiel); for (const v of a.vorschlaege.slice(0, 5)) expect(erlaubt, `${d}: ${v.text}`).toContain(v.text); }
     const katalog = SMART_KATALOG.filter((k) => k.domaene === "mitarbeiter").map((k) => k.satz);
-    for (const v of a.vorschlaege.slice(0, 5)) { if (!d) { expect(katalog, v.text).toContain(v.text); continue; } const r = frageStellen(v.ersetzen, ktx(d), {}); expect([r.erkannt, r.refus || null], `${d}: ${v.text}`).toEqual([true, null]); }
+    for (const v of a.vorschlaege.slice(0, 5)) { if (!d) { expect(katalog, v.text).toContain(v.text); continue; } if (/^⇢/.test(schriftlich(v.ersetzen, null, d) || "")) continue; /* geschriebener Weg der App */ const r = frageStellen(v.ersetzen, ktx(d), {}); expect([r.erkannt, r.refus || null], `${d}: ${v.text}`).toEqual([true, null]); }
   });
   it("« Wo ist mein Treffpunkt? » geht an die eigene Schicht, nie an die Fahrten der Firma", () => { for (const q of ["Wo ist mein Treffpunkt?", "Wo ist morgen der Treffpunkt?", "Wo treffen wir uns morgen?"]) expect(schriftlich(q, null, null), q).toMatch(/^⇢ma-f2/); });
   it("alles : nach Themen, höchstens zehn Zeilen, ohne innere Wörter", () => {
