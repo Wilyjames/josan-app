@@ -80,6 +80,7 @@ export function maTueren(K) {
     maMaterialFehlt: tuer(async (a) => { const r = await K.material.nichtErhaltenMelden({ sid: a.sid, weekTag: a.weekTag, block: a.block, tag: a.tag, datum: a.datum, beginn: a.beginn, baustelle: a.baustelle, artikel: a.artikel, artikelId: a.artikelId, menge: a.menge, person: K.name, wer: K.name, rolle: "mitarbeiter" }); return { ok: true, id: r && r.id, schon: !!(r && r.wiederholt) }; }),
     maMaterialFehltZurueck: tuer(async (a) => { const e = a.ergebnis || {}; if (!e.id) return nein("unbekannt", "Diese Meldung findet Josan nicht mehr."); if (e.schon) return nein("schon_da", "Diese Meldung stand schon vorher da. Josan nimmt sie nicht zurück."); await K.material.nichtErhaltenZuruecknehmen(e.id, RUECKNAHME, K.name, { rolle: "mitarbeiter" }); return { ok: true }; }),
     maAbweichung: tuer((a) => abweichung(a)), maAbweichungZurueck: tuer((a) => abweichung(a, true)), maTankbeleg: tuer(beleg), ...ma2Tueren(K, tuer),
+    logEreignis: async (e) => { if (K.nurLesen) throw new Error("nur lesen"); const { logEreignis } = await import("../../../lib/verlauf.js"); return logEreignis(e); },   // la trace promise sur la carte (« Den Vorgang im Verlauf eintragen »)
   };
 }
 

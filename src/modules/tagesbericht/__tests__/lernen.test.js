@@ -108,9 +108,9 @@ describe("② écartés : un cas par motif, jamais proposés", () => {
     expect(ausschlussGrund("frauenbeauftragte informieren")).toBeNull();
   });
   it("un texte à montant ne prête ni son jour ni son texte à la forme sans montant (même noyau)", () => {
-    const r = rechne([bericht(P1, [["2026-11-20", TH.tank, "Rechnung prüfen"], ["2026-11-23", TH.tank, "Rechnung prüfen"],
+    const r = rechne([bericht(P1, [["2026-11-23", TH.tank, "Rechnung prüfen"],
       ["2026-11-24", TH.tank, "Rechnung 120 € prüfen"]]), bericht(P2, [["2026-11-24", TH.tank, "Rechnung 99,90 prüfen"]])]);
-    expect(r.vorschlaege).toEqual([]);   // 2 jours seulement sans montant
+    expect(r.vorschlaege).toEqual([]);   // 1 jour seulement sans montant (24.12 : le seuil est 2)
     const r2 = rechne([bericht(P1, [["2026-11-20", TH.tank, "Rechnung prüfen"], ["2026-11-23", TH.tank, "Rechnung prüfen"],
       ["2026-11-24", TH.tank, "Rechnung prüfen"], ["2026-11-25", TH.tank, "Rechnung 120 € prüfen"]])]);
     expect(r2.vorschlaege.map((v) => v.text)).toEqual(["Rechnung prüfen"]);
@@ -118,25 +118,25 @@ describe("② écartés : un cas par motif, jamais proposés", () => {
   });
 });
 
-describe("③ le seuil : le détecteur existant de koordination (3 jours distincts sur 28)", () => {
+describe("③ le seuil : le détecteur existant de koordination (2 jours distincts sur 28 ; 3 jusqu'au 24.12)", () => {
   it("importé, pas recopié : lernen.js n'écrit ni 3 ni 28", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/lernen.js"), "utf8");
     expect(src).toMatch(/import \{[^}]*istWiederkehrend[^}]*\} from "\.\.\/koordination\/logic\.js"/);
     expect(src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")).not.toMatch(/\b(28|WIEDERKEHR_MAL\s*=)\b/);
-    expect([WIEDERKEHR_MAL, WIEDERKEHR_TAGE]).toEqual([3, 28]);
+    expect([WIEDERKEHR_MAL, WIEDERKEHR_TAGE]).toEqual([2, 28]);
   });
-  it("3 jours distincts → proposé ; 2 jours → rien", () => {
-    const drei = rechne([bericht(P1, [["2026-11-02", TH.tank, "Postfach leeren"], ["2026-11-10", TH.tank, null, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"]])]);
-    expect(drei.vorschlaege.map((v) => [v.funktion_id, v.text])).toEqual([["tank", "Postfach leeren"]]);
-    const zwei = rechne([bericht(P1, [["2026-11-10", TH.tank, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"]])]);
-    expect(zwei.vorschlaege).toEqual([]);
+  it("2 jours distincts → proposé ; 1 jour → rien (24.12 : « qui revient » = la deuxième fois)", () => {
+    const zwei = rechne([bericht(P1, [["2026-11-10", TH.tank, null, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"]])]);
+    expect(zwei.vorschlaege.map((v) => [v.funktion_id, v.text])).toEqual([["tank", "Postfach leeren"]]);
+    const eins = rechne([bericht(P1, [["2026-11-24", TH.tank, "Postfach leeren"]])]);
+    expect(eins.vorschlaege).toEqual([]);
   });
   it("le même jour deux fois (Erledigt ET Geplant, ou deux personnes) compte UNE fois", () => {
-    const r = rechne([bericht(P1, [["2026-11-23", TH.tank, "Postfach leeren", "Postfach leeren"]]), bericht(P2, [["2026-11-23", TH.tank, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"]])]);
+    const r = rechne([bericht(P1, [["2026-11-23", TH.tank, "Postfach leeren", "Postfach leeren"]]), bericht(P2, [["2026-11-23", TH.tank, "Postfach leeren"]])]);
     expect(r.vorschlaege).toEqual([]);
   });
   it("hors de la fenêtre (plus de 28 jours) : ne compte pas ; un jour futur non plus", () => {
-    const r = rechne([bericht(P1, [["2026-10-20", TH.tank, "Postfach leeren"], ["2026-11-23", TH.tank, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"], ["2026-11-27", TH.tank, "Postfach leeren"]])]);
+    const r = rechne([bericht(P1, [["2026-10-20", TH.tank, "Postfach leeren"], ["2026-11-24", TH.tank, "Postfach leeren"], ["2026-11-27", TH.tank, "Postfach leeren"]])]);
     expect(r.vorschlaege).toEqual([]);
     expect(lernZeitraum(HEUTE)).toEqual({ von: "2026-10-28", bis: HEUTE });
     expect(lernZeitraum("25.11.2026")).toBeNull();
@@ -144,9 +144,9 @@ describe("③ le seuil : le détecteur existant de koordination (3 jours distinc
 });
 
 describe("④ par fonction", () => {
-  it("le même texte dans deux fonctions ne s'additionne pas (2 + 2 jours → rien)", () => {
-    const r = rechne([bericht(P1, [["2026-11-20", TH.tank, "Ordner sortieren"], ["2026-11-23", TH.tank, "Ordner sortieren"],
-      ["2026-11-20", TH.ln, "Ordner sortieren"], ["2026-11-24", TH.ln, "Ordner sortieren"]])]);
+  it("le même texte dans deux fonctions ne s'additionne pas (1 + 1 jour → rien)", () => {
+    const r = rechne([bericht(P1, [["2026-11-23", TH.tank, "Ordner sortieren"],
+      ["2026-11-24", TH.ln, "Ordner sortieren"]])]);
     expect(r.vorschlaege).toEqual([]);
   });
   it("chaque fonction a ses propositions, rangées par position de fonction ; une fonction archivée ne propose rien", () => {

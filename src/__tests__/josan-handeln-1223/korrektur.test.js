@@ -1,5 +1,5 @@
 // JOSAN HANDELN 13 (24.12.2026) — « nein, am Freitag » et plusieurs ordres dans une phrase. Noms inventés.
-import { describe, it, expect } from "vitest"; import { korrigiert, teileOrdre } from "../../modules/assistent/korrektur1224.js";
+import { describe, it, expect } from "vitest"; import { korrigiert, teileOrdre, teileOrdnen } from "../../modules/assistent/korrektur1224.js";
 const welt = { data: { stammdaten: { mitarbeiter: [{ id: "1", name: "Max Muster" }, { id: "2", name: "Timo Beispiel" }, { id: "3", name: "Dario Beispiel" }] }, weeks: [{ tag: "KW02", monday: "2027-01-11", blocks: [{ titles: ["Hanau"] }, { titles: ["Fulda"] }] }] } };
 const auf = (text, frage = "") => ({ text, stand: "offen", befehl: { blockiert: !!frage, pruefungen: frage ? [{ text: frage }] : [] } }); const k = (alt, q, frage) => { const r = korrigiert(q, auf(alt, frage), { welt }); return r && (r.nein ? "NEIN" : r.satz); };
 
@@ -17,6 +17,7 @@ describe("la correction d'un ordre qui attend son « Ja »", () => {
     ["Ich brauche einen Vorschuss von 200 Euro", "lieber 300 Euro", "Ich brauche einen Vorschuss von 300 Euro"],
     ["Plane die Woche KW 2", "nein, KW 3", "Plane die Woche KW 3"], ["Verschieb den Termin auf Montag um 8 Uhr", "nein, um 9 Uhr", "Verschieb den Termin auf Montag um 9 Uhr"],
     ["Schick Max Muster eine Nachricht: Komm um 7", "nein, schreib: Komm um 8", "Schick Max Muster eine Nachricht: Komm um 8"],
+    ["Weise der Verwaltung eine Aufgabe zu: Schlüssel prüfen, bis Montag", "nein, bis Dienstag", "Weise der Verwaltung eine Aufgabe zu: Schlüssel prüfen, bis Dienstag"],
     ["Aufgabe an Max Muster bis Freitag: Lager", "nein, Montag", "Aufgabe an Max Muster bis Montag: Lager"],
   ])("%s · %s", (alt, q, soll) => { expect(k(alt, q)).toBe(soll); });
   it("la réponse à la question de la carte complète l'ordre", () => {
@@ -37,5 +38,8 @@ describe("plusieurs ordres dans une phrase", () => {
     ["Schick Max eine Nachricht: Komm um 8. Dann erinnere ihn am Freitag: Schlüssel", ["Schick Max eine Nachricht: Komm um 8", "erinnere Max Muster am Freitag: Schlüssel"]],
     ["Bestätige meine Schicht. Öffne den Plan und schick Max eine Nachricht: Bis gleich", ["Bestätige meine Schicht", "Öffne den Plan", "schick Max eine Nachricht: Bis gleich"]],
   ])("%s", (q, soll) => { expect(teileOrdre(q, ordre, welt)).toEqual(soll); });
+  it("un écran à ouvrir ne passe jamais après un ordre qui attend son « Ja »", () => {
+    expect(teileOrdnen(["Melde mich krank", "öffne den Plan"])).toEqual({ l: ["öffne den Plan", "Melde mich krank"], bleib: true }); for (const l of [["Öffne den Plan", "zeig mir die Woche"], ["Melde mich krank", "bestätige meine Schicht"]]) expect(teileOrdnen(l)).toEqual({ l, bleib: false });
+  });
   it("un seul ordre reste entier", () => { for (const q of ["Schick Max und Timo eine Nachricht: Hallo", "Schick Max eine Nachricht: Hol den Schlüssel und schick mir ein Foto", "Bestätige meine Schicht am Montag und am Dienstag", "Beantrage Urlaub vom 11. Januar bis 15. Januar", "Kannst du mich krank melden und den Plan öffnen?"]) expect(teileOrdre(q, ordre, welt)).toBe(null); });
 });

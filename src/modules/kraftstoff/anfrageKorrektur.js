@@ -74,7 +74,7 @@ export function schichtNeuFehler(anfragen, neu, { karte = null } = {}) {
 
 /** (C) Offen pour le Mitarbeiter : pas encore traitée. Même définition que T04 (`offenFuerMa`) et que le serveur. */
 export function korrigierbar(a) {
-  return !!a && a.status === "eingereicht" && !s(a.bearbeiter) && !s(a.ablehnungsgrund) && !a.zurueckgezogen;
+  return !!a && a.status === "eingereicht" && !s(a.bearbeiter) && !s(a.ablehnungsgrund) && !a.zurueckgezogen && !a.imAusgang;
 }
 
 /** La demande corrigée : seuls les champs de saisie bougent ; `korrektur` garde la trace (combien, quand). */

@@ -30,7 +30,8 @@ function block(ma = vollzeit) {
   //  P1 P54 (d1), delta M5 : la ligne lit un nom de plus, `kontoRoh`. Le harnais
   //  est COMPLÉTÉ, pas allégé — aucune assertion n'est touchée, et le compte
   //  injecté est celui de l'année en cours, donc le droit lu est le même qu'avant.
-  const std = ausfuehren(`${stdCode} return std;`, { urlaubSaisieFestAn, urlaubAnspruchStandardFest, urlaubsAnspruchStandard, ma, kontoRoh: { jahr: 2026 } });
+  const std = ausfuehren(`${stdCode} return stdKonto;`,   // A6 24.12 : le droit de l'année du compte s'appelle stdKonto ; `std` est celui de l'année montrée (urlaubMaKonto)
+    { urlaubSaisieFestAn, urlaubAnspruchStandardFest, urlaubsAnspruchStandard, ma, kontoRoh: { jahr: 2026 } });
   const konto = {}; const now = new Date(2026, 10, 12);
   const anz = urlaubAnspruchAnzeige(konto, std);
   const total = anz.wert == null ? 0 : anz.wert;
