@@ -45,3 +45,8 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 ## Attendu
 - COORD2 : résultat de 90d9dd37c00 et 69aebacb263 ; réponse au point 5.
 - COORD4 : rien de bloquant.
+
+## Suite, compte neuf, 24.12., 11:50
+- 369099f699fc31fe4d96a537b5e76346541ae8a5 : essais verts, app rejouée, à poser devant tout. Le lot est fini.
+- Banc : l'onglet s'appelle `Woche/lnw` dans WEGE. Une largeur par lancement, chacune avec son BANK_TMP : moins d'une minute les deux ensemble.
+- En cours : « Akzeptieren », Archiv, signature du client au doigt.

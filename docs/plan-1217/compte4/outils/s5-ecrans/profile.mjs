@@ -1,0 +1,6 @@
+import path from "node:path"; const E=process.env; const { bankStarten } = await import(path.join(E.ARBRE,"scripts/planspiel-abnahme-1222/bank.mjs")); const b=await bankStarten({karte:E.KARTE,dist:E.DIST});
+for(const d of E.DROLES.split(",")) try { const s=await b.sitzung({drole:d,breite:1440,hoehe:900,planspiel:false}),p=s.page; await s.geh("/lage"); await p.waitForTimeout(2500); await s.ruhig(20000,1500); await p.waitForTimeout(2000);
+ const y=await p.evaluate(()=>{const o={};for(const a of ["start.heute","start.erledigen","start.aufgaben","mein-zwilling","lage.heute-zuerst","v2.lage.voll","start.mehr","lage.mehr"]){const e=[...document.querySelectorAll(`[data-anker="${a}"]`)].find(x=>x.getBoundingClientRect().height>1);o[a]=e?Math.round(e.getBoundingClientRect().top+scrollY):"-";}return o;});
+ const k=p.locator('[data-anker="start.heute.plan"]').first(); let z="kein Knopf"; if(await k.count()){await k.click();await p.waitForTimeout(2500);z=new URL(p.url()).pathname;}
+ console.log(d,JSON.stringify(y),"Tagesplan→",z,"Fehler",s.konsole.filter(x=>/pageerror/.test(x)).length); await p.context().close(); } catch(e){console.log("FEHLER",d,String(e).slice(0,160));}
+await b.zu(); process.exit(0);

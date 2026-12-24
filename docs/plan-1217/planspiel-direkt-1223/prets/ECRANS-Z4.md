@@ -23,3 +23,8 @@ Réunis en un lot : **a1265b3457b** (`c4/material-zurueck-1224`), sur la product
 
 ## Pas vu
 - PSA-Ausgaben signées (table du serveur, vide au banc). L'app Mitarbeiter (Material) est chez MA-3.
+
+## 24.12., 12:05 (compte 5) : les tables sont revenues
+- Lot 858905f489f (`c4/material-tabelle-telefon-1224`), remplace a1265b3457b. Planung & Ausgabe et Lager & Bestand : tables avec en-tête à 390, comme le 22.12. Comparé à a638160e5ba avec `CLES-AVANT-1222-CORRIGE.tsv`, à 390 et 1440 : mêmes en-têtes, mêmes hauteurs de ligne ; page Planung à 390 : 5 187 px contre 5 120.
+- Le stock (28 articles dans l'essai) reste dans sa boîte de 591 px : ordre du Chef du 24.12., 00:51.
+- Le style `tk-dicht` reste : trois tables d'Unterkunft s'en servent (S2).

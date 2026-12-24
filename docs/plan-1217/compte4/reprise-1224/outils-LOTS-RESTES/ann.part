@@ -1,0 +1,9 @@
+
+await s.zu(); await amt(); await s.geh("/ln"); await warte(1200); await zone("Zu prüfen"); await warte(); await seg("projekte"); await da('[data-testid="ln-projekte"]');
+const Z2 = '[data-testid="ln-projekt-zeile"]'; const reihe = p.locator(Z2).filter({ hasText: "K-2026-0002" }); log("ZEILE", (await reihe.first().innerText({ timeout: 4000 }).catch(() => "nicht gemalt")).replace(/\n+/g, " ¦ "), "sichtbar", await reihe.filter({ visible: true }).count());
+await bild("tafel"); if (!(await reihe.filter({ visible: true }).count())) { await p.evaluate(() => { for (const d of document.querySelectorAll('[data-testid="ln-projekt-uebrige"],[data-testid="ln-projekt-archiv"]')) d.open = true; }); await warte(); log("aufgeklappt", await reihe.filter({ visible: true }).count()); }
+await klick("Öffnen", reihe.locator('[data-testid="ln-projekt-oeffnen"]').first()); await warte(800); await bild("detail"); log("Knöpfe", JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('[data-testid="ln-projekt-detail"] button')].map((x) => x.innerText.trim() + (x.disabled ? " [zu: " + x.title + "]" : "")))));
+await klick("Annehmen", `[data-anker="ln-postfach.annehmen"]`); await warte(1200); await bild("annehmen"); log("nach Annehmen", await dok());
+{ const t = p.locator('[data-testid="ln-projekt-detail"] textarea').filter({ visible: true }).first(); if (await t.count()) { await t.fill("Übung"); await warte(200); } }
+if (!/annahme/i.test(await dok())) log("Dialogtext", (await p.locator('[data-testid="ln-projekt-detail"]').innerText().catch(() => "")).replace(/\n+/g, " ¦ ").slice(0, 900));
+log("Dialog", JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('[role="dialog"] button, [data-testid="ln-projekt-detail"] button, .lnp-pruef button')].filter((x) => x.getBoundingClientRect().width > 0).map((x) => x.innerText.trim() + (x.disabled ? " [zu: " + x.title + "]" : "")))));

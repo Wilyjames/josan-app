@@ -1,0 +1,6 @@
+const lin=(t)=>t.split("\n").filter(z=>/^Linus/.test(z)).join();let t;await Z.L.zu();Z.L=await Z.auf("lohn");const s=Z.L,p=s.page;await s.geh("/lohnmonat");await p.waitForTimeout(5000);log(await Z.k(s,"main button",/Zeiterfassung$/));await p.waitForTimeout(4000);
+Z.box=async(txt)=>{const d=p.locator("[role=dialog]:visible").last();const f=d.locator("textarea,input").first();if(await f.count())await f.fill(txt);await p.waitForTimeout(300);const b=d.locator("button:visible").last();const w=await b.innerText();await b.click();await p.waitForTimeout(4000);return w;};
+for(const v of ["2026-11-16","2026-11-17"])log(v,await Z.k(s,'[data-anker="ze-abwesenheit"]'),await Z.box(`Linus Tannreich; Krank; ${v}; ${v}`),await Z.dlg(s));
+t=await Z.monat();log("[Krank 16.+17. laufend, beide abgerechnet] "+(Z.kopf||"").replace(/\n/g," ")+"\n"+lin(t));
+for(let i=1;i<3;i++){log("zurück",i,await Z.k(s,'[data-anker="ze-ruecknahme"]'));await p.waitForTimeout(1200);if(await Z.dlg(s))log(await Z.box("Übung: zurück "+i));t=await Z.monat();log(lin(t));}
+log((await G("state:antraege")).filter(x=>/Linus/.test(x.name)).map(x=>[x.typ,x.von,x.status]));log((await Z.zaehl()).filter(x=>/Linus/.test(x.name)).map(x=>[x.tag,x.minuten]).join(" ; "));
