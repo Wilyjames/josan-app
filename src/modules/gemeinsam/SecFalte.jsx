@@ -18,9 +18,9 @@ export default function SecFalte({ falte = true, offen = false, kopf, zahl = nul
       {children}
     </details>);
   return (
-    <section className="sec" {...rest}>
+    <section className="sec" {...rest}>{/* le corps « sec-b » est posé par l'appelant */}
       <div className="sec-h">{kopf}{akt && <><span className="grow" />{akt}</>}</div>
-      {/* le corps `sec-b` est posé par l'appelant */}{children}
+      {children}
     </section>);
 }
 
