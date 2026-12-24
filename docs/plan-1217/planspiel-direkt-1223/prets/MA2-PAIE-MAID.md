@@ -1,12 +1,12 @@
 # MA-2 · La paie par numéro de personne au lieu du nom (`lohn:gruppe_maid_1122`)
 
-Clé **éteinte** aujourd'hui. Rien n'est allumé ici : le Chef décide. Aucune migration.
+**Correction du 24.12., 09:40 : la clé est ALLUMÉE en production** (carte lue le 23.12., docs/plan-1217/controle/CLES-PROD-1223-H96.tsv). J'avais écrit « éteinte » par erreur, d'après la fiche et non d'après la carte. La paie suit donc déjà le numéro de la personne. Rien à allumer, aucune migration.
 
 ## Preuve : 300 mois inventés, au centime
 Essai `src/modules/lohn/__tests__/ma2-gleicher-name-300-monate-1224.test.js` (branche c4/paie-tete-1224). Quatre personnes par mois : Schichten, Urlaub, Krank, Schulung, AZK, Vorschuss, Kraftstoff.
 La vérité = le même mois avec quatre noms différents. Puis deux des quatre reçoivent le même nom, rien d'autre ne change.
 
-| Cas | Clé éteinte (aujourd'hui) | Clé allumée |
+| Cas | Clé éteinte (avant) | Clé allumée |
 |---|---|---|
 | Aucun nom en double, 300 mois | référence | identique, ligne par ligne, 0 centime d'écart |
 | Deux personnes du même nom, 300 mois | faux dans 300 mois sur 300 | juste dans 300 mois sur 300 |
@@ -20,8 +20,8 @@ Exemple inventé, un mois (Auszahlung) :
 
 Total des deux personnes sur les 300 mois : vrai 1.523.851,95 € ; clé éteinte 1.141.586,25 € ; clé allumée 1.523.851,95 €.
 
-## Ce qui change si on l'allume et qu'un nom est en double
-Une Schicht, un Urlaub ou un Abzug **sans numéro** à ce nom n'est plus payé ni retenu : l'écran Lohn-Monat le signale (« Nicht zugeordnet »), et quelqu'un choisit la personne. Avant d'allumer, il faut donc savoir combien de Schichten sont sans numéro : dernière colonne ci-dessous. La requête ne compte pas les demandes ni les Abzüge sans numéro.
+## Ce que la clé fait aujourd'hui quand un nom est en double
+Une Schicht, un Urlaub ou un Abzug **sans numéro** à ce nom n'est plus payé ni retenu : l'écran Lohn-Monat le signale (« Nicht zugeordnet »), et quelqu'un choisit la personne. Il faut donc savoir **maintenant** combien de Schichten sont sans numéro (dernière colonne ci-dessous) : si ce n'est pas 0, elles ne sont pas payées tant que personne n'a choisi. La requête ne compte pas les demandes ni les Abzüge sans numéro.
 Pas couvert par cette preuve : le Büro, les Sonderfälle, les mois déjà fermés, et l'écran lui-même. D'autres essais en couvrent une partie, voir docs/schalter/lohn-gruppe-maid-1122.md.
 
 ## Pour COORD2 : compter, lecture seule, des nombres seulement

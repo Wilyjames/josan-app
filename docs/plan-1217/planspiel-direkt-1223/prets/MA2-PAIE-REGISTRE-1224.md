@@ -28,4 +28,4 @@ Branche `c4/namensgleiche-1224` (elle contient tout ce qui précède). Règle : 
 | Personal (`personalLage.js`) | Les Schichten de l'autre étaient « à remplacer ». | Seulement celles de la personne absente. |
 | Vertragsverlauf (`vertragVerlaufNachtrag.js`) | Le journal ne porte que le nom : risque d'écrire le contrat de l'autre. | Nom partagé : rien n'est proposé, le conflit est nommé. |
 
-Laissé, à décider par le Chef : heures et AZK par nom (clé `lohn:gruppe_maid_1122`, éteinte) et la limite d'un Abzug (`abzugVerfuegbar.js`), parce que des montants changent ; Klärung, Rückmeldung et confirmations ne portent que le nom dans leurs données.
+Laissé, à décider par le Chef : heures et AZK par nom (clé `lohn:gruppe_maid_1122` ; corrigé le 24.12. : elle est ALLUMÉE en production, rien à décider) et la limite d'un Abzug (`abzugVerfuegbar.js`), parce que des montants changent ; Klärung, Rückmeldung et confirmations ne portent que le nom dans leurs données.
