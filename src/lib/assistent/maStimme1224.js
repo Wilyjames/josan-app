@@ -118,6 +118,7 @@ const REGELN = [
   ["TANKG OK", "GELD WILL CHEF", (z) => (z ? null : "Ist mein Tankgeld genehmigt?")], ["TANK OK", "GELD WILL CHEF", (z) => (z ? null : "Ist mein Tankgeld genehmigt?")],
   ["TANKG/TANK", "WILL GELD OFFEN TANK AUTO", (z, d, da) => ((z && z !== "heute") || (!da.has("WILL") && !da.has("TANK")) ? null : "Ich muss tanken")],
   ["VERTRAG", "WO ZEIG WILL", (z) => (z ? null : "Wo ist mein Vertrag?")],
+  ["PSA WELCH/WAS WILL", "SCHICHT ARBEIT", (z) => (/Woche|Monat/.test(z) ? null : `Welche PSA brauche ich${mitZ(z)}?`)],
   ["PSA", "KRIEG WO OK", (z) => (z ? null : "Habe ich meine Schutzkleidung bekommen?")],
   ["KURS", "WANN NAECHST WELCH FAHREN", (z) => (z ? null : "Wann ist meine nächste Schulung?")],
   ["FS", "WANN AB BIS ENDE VIEL", (z) => (z ? null : "Wann läuft mein Führerschein ab?")],
