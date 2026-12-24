@@ -81,6 +81,8 @@ export const JOB_NAMEN = Object.freeze({
   "planspiel-prognose-datiert": "Digitaler Zwilling: Prognose festhalten und später vergleichen",    // planspiel_prognose_festhalten
   "signale-faelle-zu": "Meldungen: Erledigtes zurücknehmen (Schichten, Anträge, Aufgaben)",          // signale_faelle_zu_1223
   "signale-faelle-zu-2": "Meldungen: Erledigtes zurücknehmen (Gespräche, Ziele, Notfälle)",          // signale_faelle_zu_2_1223
+  "dok-glocken-geregelt": "Meldungen: „Dokument läuft ab“ zurücknehmen, wenn es geregelt ist",          // dok_glocken_geregelt_1224
+  "glocken-rest-geregelt": "Meldungen: Erledigtes zurücknehmen (Lohn-Anträge, Abwesenheiten, Auskünfte)",          // glocken_rest_geregelt_1224
   "signale-v2-fuhrpark": "Fuhrpark: TÜV, Führerschein und ADAC gemeinsam prüfen",                    // signale_v2_cron_fusion
   "signale-v2-ln-woche": "Leistungsnachweise: fehlende Nachweise der Woche melden",                  // signale_v2_cron_fusion
   "stufe4-server-lauf": "Zwilling: Aufträge der Verwaltung ohne offenes Fenster ausführen",          // stufe4_lauf

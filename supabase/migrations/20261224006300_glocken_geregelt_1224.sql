@@ -8,6 +8,8 @@
 -- Glocke wegen « anderer Inhalt » wieder).
 --   Zurück, wenn : ① das Dokument gelöscht ist ; ② sein Datum ein anderes ist ; ③ die Person ausgetreten ist ; ④ ein neueres, geprüftes Dokument derselben Art länger gilt ;
 --                  ⑤ dieselbe Person im Büro oder draußen schon die nächste Stufe hat ; ⑥ « läuft in N Tagen ab » steht, aber der Tag vorbei ist (der Satz stimmt nicht mehr).
+--                  ⑦ eine namenlose Kopie (« …:sv2:verwaltung », « Ein Nachweis läuft in N Tagen ab. ») : dieselbe Person hat dieselbe Sache mit dem Namen des Dokuments
+--                     (Produktion : 681 Kopien, ohne Dokument und ohne ref) ; oder der Tag, den sie meint, ist vorbei.
 --   Bleibt : die letzte Stufe eines Dokuments, das wirklich endet oder abgelaufen ist, und alles, was sich nicht sicher zuordnen lässt.
 -- SOFORT : beim Schreiben eines Dokuments (ma_dokumente) und einer neuen Glocke dieser Art ; dazu einmal am Tag für das, was nur mit der Zeit kommt.
 -- Inverse : supabase/rollback/20261224006300_glocken_geregelt_1224_inverse.sql · Bank : node scripts/alarm-wahr-1224/glocken.pglite.mjs (erfundene Daten)
@@ -46,8 +48,19 @@ language sql stable security definer set search_path = '' as $$
                         and coalesce(y.daten -> 'pruefung' ->> 'status', case when y.created_at < '2026-08-04' then 'geprueft' end) = 'geprueft') then 'Dokument erneuert'
         when exists (select 1 from n z where z.dok = n.dok and z.empfaenger_id = n.empfaenger_id and z.typ = n.typ and z.art = n.art and z.id <> n.id and z.stufe < n.stufe) then 'nächste Stufe hat geklingelt'
         when n.stufe >= 0 and n.text ~ 'läuft in \d{1,4} Tagen ab' and n.ablauf_am < (select t.heute from t) then 'der Tag ist vorbei' end as grund
-      from n)
+      from n
+  ), k as (   -- die Kopien nennen kein Dokument : ihr Tag ist der Tag, an dem sie kamen, plus N ; die Glocke mit Namen trägt genau diesen Tag und diese Stufe
+    select g.id, g.empfaenger_id, s.n, (g.created_at at time zone 'Europe/Berlin')::date + s.n::int as ende
+      from public.notifications g, lateral (select substring(g.text from 'läuft in (\d{1,4}) Tagen ab') as n) s
+     where (p_ma is null or p_ma = '00000000-0000-0000-0000-000000000000') and g.typ in ('dokument_ablauf', 'eskalation_dokument_ablauf') and g.zurueckgezogen_am is null
+       and g.ref_id is null and g.quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}:sv2:' and s.n is not null
+  )
   select u.id, u.grund from u where u.grund is not null
+  union all
+  select k.id, case when z.da then 'steht schon mit Namen da' else 'der Tag ist vorbei' end
+    from k, lateral (select exists (select 1 from public.notifications y where y.empfaenger_id = k.empfaenger_id and y.typ = 'dokument_ablauf' and y.quelle_id like 'dok-ablauf:%'
+                                       and left(split_part(y.quelle_id, ':', 3), 10) = k.ende::text and split_part(y.quelle_id, ':', 4) = k.n) as da) z
+   where z.da or k.ende < (select t.heute from t)
 $$;
 revoke all on function public.dok_glocken_urteil_1224(uuid, date) from public, anon, authenticated;
 grant execute on function public.dok_glocken_urteil_1224(uuid, date) to service_role;
@@ -86,7 +99,8 @@ declare v_ma uuid;
 begin
   select d.mitarbeiter_id into v_ma from public.ma_dokumente d
    where (new.ref_tabelle = 'ma_dokumente' and d.id = new.ref_id) or coalesce(nullif(d.source_key, ''), d.id::text) = split_part(new.quelle_id, ':', 2) limit 1;
-  if v_ma is not null then perform public.dok_glocken_geregelt_1224(v_ma); end if;
+  -- ohne Dokument : nur die Kopien ansehen (die Null-Person hat keine Dokumente)
+  if v_ma is not null or new.quelle_id like '%:sv2:%' then perform public.dok_glocken_geregelt_1224(coalesce(v_ma, '00000000-0000-0000-0000-000000000000')); end if;
   return null;
 exception when others then return null;
 end;
