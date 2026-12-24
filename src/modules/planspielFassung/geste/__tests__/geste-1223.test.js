@@ -87,8 +87,25 @@ describe("Vom Weg zum Schritt", () => {
     const r = await uebersetzen(lies(M({ schichten: [S(), zwei] })), x.p); expect(r.aktionen.map((a) => a.werte.name || a.werte.ersatz || "-")).toEqual(["Carl Probe", "Berta Muster", "-"]);
     const o = await uebersetzen(lies(M({ schichten: [S()] })), x.p); expect(o.aktionen).toEqual([]); expect(o.selbst[0].grund).toContain("schon woanders eingeplant");
   });
-  it("steht die Person schon dort: nichts zu tun", async () => {
-    const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), r = await uebersetzen(lies(M({ schichten: [S()] })), x.p); expect(r).toMatchObject({ aktionen: [], selbst: [] });
+  it("steht die Person schon dort und hat den Plan: nichts zu tun", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }], { gesendet: true }), r = await uebersetzen(lies(M({ schichten: [S()] })), x.p); expect(r).toMatchObject({ aktionen: [], selbst: [] });
+  });
+  it("nach einer Panne: die Person steht schon dort, der Plan ist nicht gesendet → der Rest nennt „Plan senden“, und wer ihn öffnet, macht ihn fertig", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), r = await uebersetzen(lies(M({ schichten: [S()] })), x.p);
+    expect(arten(r)).toEqual(["plan.senden"]); expect(r.punkte[0].titel).toBe("Berta Muster hat noch nicht zugesagt");
+    const erg = await handAusfuehren(await handPlan(r.aktionen, { porten: x.p, schonFertig: true }), { ja: true, porten: x.p });
+    expect(erg.stand).toBe("ganz"); expect(x.namen()).toContain("senden"); expect((await uebersetzen(lies(M({ schichten: [S()] })), x.p)).aktionen).toEqual([]);
+  });
+  it("der Bildschirm der zweiten Person ist älter als der Server: erst nachziehen, dann sagen, ob der Plan noch hinaus muss", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), alt = x.fenster.week, neu = { ...alt, blocks: [{ ...alt.blocks[0], frisch: true }] };
+    x.p.woche = async () => neu; x.fenster.updateWeek = (t, f) => { const c = { ...x.fenster.week }; f(c); x.fenster.week = c; x.fenster.weeks = [c]; };
+    const s0 = x.p.senden; x.p.senden = async () => ({ ...(await s0()), lage: ({ week }) => ({ zuSenden: week.blocks[0].frisch ? ["Berta Muster"] : [], einsaetze: [] }) });
+    expect(arten(await uebersetzen(lies(M({ schichten: [S()] })), x.p))).toEqual(["plan.senden"]);
+    x.fenster.week = alt; x.fenster.weeks = [alt]; x.p.tippt = async () => true; const r = await uebersetzen(lies(M({ schichten: [S()] })), x.p); expect(r.aktionen).toEqual([]); expect(r.selbst).toHaveLength(1);
+  });
+  it("wartet nur jemand anderes auf den Plan: kein Schritt von diesem Weg ; Sendestand nicht gelesen: es wird gesagt, nie „nichts zu tun“", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }], { gesendet: true, gesperrt: ["Anton Beispiel"] }); expect((await uebersetzen(lies(M({ schichten: [S()] })), x.p)).aktionen).toEqual([]);
+    x.fenster.waState = null; const r = await uebersetzen(lies(M({ schichten: [S()] })), x.p); expect(r.aktionen).toEqual([]); expect(r.selbst[0]).toMatchObject({ text: "Plan senden", grund: expect.stringContaining("weiß gerade nicht") });
   });
   it("Fahrzeug: nur mit eindeutigem Kennzeichen und Fahrer ; wer es schon hat, bekommt keinen Schritt", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [] } }]), los = async (f) => uebersetzen(lies(M({ schichten: [S({ personen: [], fahrzeug: f })] })), x.p);
