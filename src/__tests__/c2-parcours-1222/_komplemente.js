@@ -796,7 +796,7 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700", "color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700"]),
     // MA-3 24.12 (F2, clé ma:zwei_geraete_1224, éteinte) : l'écran de connexion dit que des saisies attendent encore sur l'appareil
     Object.freeze([" import { ANMELDUNG_TEXT, wartetVorAnmeldung } from \"./lib/wartetHier1224.js\";", ""]),
-    Object.freeze(["{wartetVorAnmeldung() && <div style={infoStyle} data-anker=\"anmeldung-wartet\">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}", ""]),
+    Object.freeze(["{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: \"#F0DFB8\", background: \"rgba(185,154,86,.20)\" }} data-anker=\"anmeldung-wartet\">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}", ""]),
     // A1 23.12 : l'écran « Keine Verbindung zum Server » dit ce que l'appareil garde encore
     Object.freeze(["import { geraetHaeltText } from \"./lib/geraetHaelt1223.js\"; ", ""]),
     Object.freeze(["{geraetHaeltText() && <div role=\"status\" data-testid=\"geraet-haelt\" style={{ color: \"#8A97A6\", maxWidth: 360, fontSize: \"var(--fs-lg)\", lineHeight: 1.55 }}>{geraetHaeltText()}</div>}", ""]),
@@ -940,6 +940,9 @@ export const CSS_BUERO_APP = Object.freeze([
 /** ZWILLING-SMART-2 (24.12.2026, T2, clé zwilling:folgen_vor_geste_1224) : la Krankmeldung reçoit la ligne du Zwilling qu'a déjà l'Urlaub ; une condition et une valeur. Clé éteinte : rien de rendu pour « krank ». */
 export const ZS2_APP = Object.freeze([
   Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&<ImpaktVorschau geste={a.typ} antrag={a}", "{a.typ===\"urlaub\"&&<ImpaktVorschau geste=\"urlaub\" antrag={a}"]),
+  // lot 4 : « Schicht absagen » — la question discrète sous le sélecteur de statut du Kasten ; clé éteinte : FolgenTor rend null, rien n'est chargé.
+  Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),
+  Object.freeze(["{!nurLesen&&D.status!==\"Storniert\"&&<FolgenTor geste=\"schicht_absagen\" frage=\"Was löst eine Absage aus?\" sonst=\"Diese Schicht liest der Zwilling gerade nicht.\" daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||\"\"}}/>}", ""]),
 ]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([

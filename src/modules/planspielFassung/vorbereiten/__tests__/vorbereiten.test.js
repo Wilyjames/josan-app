@@ -44,7 +44,7 @@ describe('die Stadt', () => {
   })
 })
 describe('der Anstoß', () => {
-  const o = (x) => ({ an: () => true, wer: () => 'k', profil: () => 'chefin', darf: async () => true, liste: vi.fn(async () => {}), stadt: vi.fn(async () => {}), ...x })
+  const o = (x) => ({ an: () => true, wer: () => 'k', profil: () => 'chefin', darf: async () => true, seiten: vi.fn(async () => {}), liste: vi.fn(async () => {}), stadt: vi.fn(async () => {}), ...x })
   it('Schlüssel AUS: nichts, auch kein Merken ; AN: Liste, dann Stadt, einmal je Sitzung', async () => {
     const a = o({ an: () => false }); expect(await vorbereiten(a)).toBe(false); expect(a.liste).not.toHaveBeenCalled()
     const b = o(); expect(await vorbereiten(b)).toBe(true); expect(await vorbereiten(b)).toBe(false); expect(b.liste).toHaveBeenCalledTimes(1); expect(b.stadt).toHaveBeenCalledTimes(1); expect(b.liste.mock.invocationCallOrder[0]).toBeLessThan(b.stadt.mock.invocationCallOrder[0])
@@ -59,7 +59,7 @@ describe('der Anstoß', () => {
   })
   it('der Katalog kommt nur für wen die Stadt offen ist, und nicht beim Sparen von Daten', async () => {
     const katalog = vi.fn(async () => 3), sparen = () => false; expect(await stadtTeile('qm', { offen: async () => false, katalog, sparen })).toBe(false); expect(katalog).not.toHaveBeenCalled()
-    expect(await stadtTeile('chefin', { offen: async () => true, katalog, sparen: () => true })).toBe(true); expect(katalog).not.toHaveBeenCalled(); await stadtTeile('chefin', { offen: async () => true, katalog, sparen }); expect(katalog).toHaveBeenCalledTimes(1)
+    expect(await stadtTeile('chefin', { offen: async () => true, dateien: async () => 0, katalog, sparen: () => true })).toBe(true); expect(katalog).not.toHaveBeenCalled(); await stadtTeile('chefin', { offen: async () => true, dateien: async () => 0, katalog, sparen }); expect(katalog).toHaveBeenCalledTimes(1)
   })
   it('wartet, bis die Seite sichtbar ist, und läuft dann einmal', () => {
     let h = null; const dok = { visibilityState: 'hidden', addEventListener: (_n, f) => { h = f }, removeEventListener: () => { h = null } }, los = vi.fn(async () => {}), ruhe = (f) => { f(); return () => {} }

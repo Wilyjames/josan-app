@@ -163,8 +163,8 @@ describe("④ niveaux (Q-A) et garde-fous §7", () => {
   it("répartition par défaut (chiffres figés : un changement se voit)", () => {
     const z = { 1: 0, 2: 0, 3: 0 };
     for (const s of alleSchritte()) z[niveauDefaut(s)] += 1;
-    expect(alleSchritte()).toHaveLength(227 + 32);   // M9 (01.12) : 34 étapes de chaîne distinctes − 2 d'ersatz_schichten (décrites à part, une fois) ; erneuerung_material (3) sans ligne (hier : 227 + 42, ersatz répété 4 fois)
-    expect(z).toEqual({ 1: 86, 2: 138, 3: 35 });   // M9 (01.12) : − 6 copies d'ersatz_schichten (niveau 3) − 4 étapes de la chaîne de material_qr (3 niveau 3, 1 niveau 1) (hier : 87 / 138 / 44)
+    expect(alleSchritte()).toHaveLength(227 + 33);   // 24.12 : + fahrzeug_bereitstellen (neuer_auftrag)   // M9 (01.12) : 34 étapes de chaîne distinctes − 2 d'ersatz_schichten (décrites à part, une fois) ; erneuerung_material (3) sans ligne (hier : 227 + 42, ersatz répété 4 fois)
+    expect(z).toEqual({ 1: 86, 2: 138, 3: 36 });   // M9 (01.12) : − 6 copies d'ersatz_schichten (niveau 3) − 4 étapes de la chaîne de material_qr (3 niveau 3, 1 niveau 1) (hier : 87 / 138 / 44)
   });
 });
 

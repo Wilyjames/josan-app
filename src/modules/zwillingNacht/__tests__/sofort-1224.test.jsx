@@ -98,8 +98,8 @@ describe("„Übernehmen“: das Blatt der App, nichts geht vorher hinaus", () =
     const mit = sofortSicht(pr, namen), ohne = sofortSicht(pr, { ...namen, abwesenheitDa: true });
     expect(JSON.stringify(mit.karte.klaeren)).toMatch(/Zuerst die Abwesenheit/);
     expect(JSON.stringify(ohne.karte.klaeren)).not.toMatch(/Abwesenheit/);
-    expect(JSON.stringify(sofortGeste(pr, mit, { ruf: "a" }).offen)).toMatch(/Abwesenheit eintragen/);
-    expect(JSON.stringify(sofortGeste(pr, ohne, { ruf: "b" }))).not.toMatch(/Abwesenheit eintragen/);
+    expect(JSON.stringify(sofortGeste(pr, mit, { ruf: "a" }).offen)).toMatch(/Zuerst die Abwesenheit von Person p1 eintragen/);   // la feuille dit pour qui
+    expect(JSON.stringify(sofortGeste(pr, ohne, { ruf: "b" }))).not.toMatch(/Abwesenheit( von [^"]+?)? eintragen/);
     expect(pr.ergebnis.optionen[0].handarbeit.some((h) => /Abwesenheit eintragen/.test(h.text))).toBe(true);   // l'ERGEBNIS du moteur n'est pas modifié
   });
   it("mit Fahrzeug: der Fahrer wechselt mit", () => {
@@ -120,5 +120,35 @@ describe("die Tür", () => {
   it("Schalter aus: false, nichts geladen; ohne Antrag: false", () => {
     expect(ausfallSofort({ maId: "p1", von: DI })).toBe(false);
     nachtProbeSetzen(true); expect(ausfallSofort(null)).toBe(false);
+  });
+});
+
+describe("ein Fahrzeug fällt aus", () => {
+  it("welcher Griff im Fuhrpark ein Fahrzeug fallen lässt", async () => {
+    const { gefallenesFahrzeug, fahrzeugSofort } = await import("../sofortTor.js");
+    expect(gefallenesFahrzeug("panneMelden", { fahrzeugId: "F1", beschreibung: "x" })).toBe("F1");
+    expect(gefallenesFahrzeug("ereignisSpeichern", { typ: "panne", fahrzeugId: "F1" })).toBe("F1");
+    expect(gefallenesFahrzeug("ereignisSpeichern", { typ: "panne", fahrzeugId: "F1", id: "e1" })).toBe(null);     // une panne déjà connue, corrigée
+    expect(gefallenesFahrzeug("ereignisSpeichern", { typ: "wartung", fahrzeugId: "F1" })).toBe(null);
+    const vorher = [{ id: "F1", status: "verfuegbar" }, { id: "F2", status: "werkstatt" }];
+    expect(gefallenesFahrzeug("speichern", { id: "F1", status: "werkstatt" }, vorher)).toBe("F1");
+    expect(gefallenesFahrzeug("speichern", { id: "F2", status: "stillgelegt" }, vorher)).toBe(null);                // il était déjà tombé
+    expect(gefallenesFahrzeug("speichern", { id: "F1", status: "unterwegs" }, vorher)).toBe(null);
+    expect(gefallenesFahrzeug("speichern", { status: "werkstatt" }, vorher)).toBe(null);                            // un véhicule neuf
+    expect(fahrzeugSofort("F1")).toBe(false);                                                                       // clé éteinte
+  });
+  it("die Panne beginnt heute, ohne bekanntes Ende; ein unbekanntes Fahrzeug wird nicht gespielt", async () => {
+    const { panneAusFahrzeug } = await import("../sofort.js");
+    expect(panneAusFahrzeug("F1", stand, DI)).toEqual({ art: "fahrzeug", id: "F1", tag: DI, bis: null });
+    expect(panneAusFahrzeug("F9", stand, DI)).toBe(null); expect(panneAusFahrzeug("", stand, DI)).toBe(null);
+  });
+  it("die Karte: das andere Fahrzeug übernimmt, „Übernehmen“ trägt Fahrzeug und Fahrer", async () => {
+    const { panneAusFahrzeug } = await import("../sofort.js");
+    const pr = planPruefenMitErgebnis({ stand, heute: DI }, panneAusFahrzeug("F1", stand, DI)), s = sofortSicht(pr, namen);
+    expect(s).toMatchObject({ zustand: "bereit", titel: "Ersatzplan für Fahrzeug XX-1", kannNehmen: true });
+    expect(s.satz).toBe("Gerade mit dem Stand dieser Minute gerechnet. 15 Std. werden offen. Der Ersatzplan deckt alles, eine Bestätigung steht noch aus.");
+    const g = sofortGeste(pr, s, { ruf: "f" });
+    expect(g.schichten.map((x) => x.id)).toEqual([SUED]); expect(g.schichten[0].fahrzeug).toMatchObject({ id: "F2" });
+    expect(wahlLesen(g)).toBeTruthy();
   });
 });

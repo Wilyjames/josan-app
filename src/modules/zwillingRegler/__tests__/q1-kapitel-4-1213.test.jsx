@@ -198,7 +198,7 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     // 14 semaines : les deux premières (0,99 et 0,99) sortent de la fenêtre de 12 ; meilleures des 12 : .96 .95 .93 .92
     const serie = [0.99, 0.99, 0.80, 0.82, 0.96, 0.85, 0.93, 0.84, 0.95, 0.81, 0.92, 0.83, 0.86, 0.87];
     expect(historienSoll(serie)).toBe(0.94);                 // (0,95 + 0,93) / 2
-    expect(historienSoll(serie.slice(0, 3))).toBeNull();     // moins de 4 semaines : rien (la source suivante prend la main)
+    expect(historienSoll(serie.slice(0, 3))).toBe(0.99); expect(historienSoll(serie.slice(0, 1))).toBeNull();   // 24.12.2026 : dès deux semaines ; une seule : rien (la source suivante prend la main)
     const a = anteileAusHistorie(historie(14, { 3: serie }));
     expect(a[3]).toHaveLength(14);
     const s = sollJeGliederVoll([], a, { gemessen: new Set([1, 2, 3]) });
@@ -210,7 +210,7 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     const { STARTWERTE } = await import("../stundenKette.js");
     const { anteileAusHistorie, sollJeGliederVoll } = await import("../leitstand/kette.js");
     expect(STARTWERTE).toEqual({ 2: 1, 3: 0.97, 4: 0.97, 5: 0.95, 6: 0.95, 7: 0.95 });
-    const s = sollJeGliederVoll([], anteileAusHistorie(historie(3, { 3: 0.99 })));   // 3 semaines : pas assez d'historique
+    const s = sollJeGliederVoll([], anteileAusHistorie(historie(1, { 3: 0.99 })));   // 1 semaine : pas assez d'historique (24.12.2026 : dès deux semaines, l'historique parle)
     expect(s[3]).toMatchObject({ quelle: "start", rang: 6, wert: 0.97 });
   });
 

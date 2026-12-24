@@ -22,8 +22,10 @@ Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/
 - Écran de connexion : « Auf diesem Gerät liegen noch nicht gesendete Eingaben. … » tant que l'appareil garde quelque chose. Aucun nom ni nombre.
 - Sans carte lue, la dernière valeur du serveur gardée par l'appareil répond (`v2:schalter_gemerkt`).
 
+- Bautagebuch : avant d'envoyer la feuille, l'app relit l'entrée du jour et réunit les deux. Textes et photos des deux appareils restent ; un élément changé des deux côtés est gardé deux fois ; Wetter et Temperatur n'ont qu'une valeur, la plus récente, et la feuille nomme l'autre. Elle dit « Zu diesem Tag gab es schon einen anderen Eintrag. Beide sind jetzt zusammen gespeichert. » Clé éteinte : la dernière feuille arrivée remplace, champ par champ (l'ancienne valeur reste dans `korrekturen`).
+
 ## Toujours (sans la clé)
 
 - « 1 Änderung wartet — … sie **wird** automatisch gesendet » (hier « werden »). Une saisie qui attend une décision n'est plus promise « automatisch ».
 
-Essais : `src/__tests__/nachsenden-doppelt-1224.test.js`, `src/__tests__/gesendet-1224.test.js`. À l'écran : `scripts/ma-sachen-1223/proben/netz-mitte.js`.
+Essais : `src/__tests__/nachsenden-doppelt-1224.test.js`, `src/__tests__/gesendet-1224.test.js`, `src/modules/bautagebuch/__tests__/zusammen-1224.test.js`. À l'écran : `scripts/ma-sachen-1223/proben/netz-mitte.js`.

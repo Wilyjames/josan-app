@@ -137,6 +137,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("plan-f30", "planung", "Wer arbeitet diese Woche zu viel?", "plan"),
   E("plan-f31", "planung", "Welcher Kunde macht die meisten Probleme?", "plan"),
   E("pers-f22", "personen", "Bei wem fehlt die Bescheinigung vom Arzt?", "abwesenheiten"),
+  E("pers-f23", "personen", "Wer hat kein Profilfoto?", "stamm"),
   E("sys-f6", "system", "Wie viele Konten haben wir?", "diagnose"),
   E("sys-f7", "system", "Wer darf den Lohn sehen?", "diagnose"),
   E("sys-f8", "system", "Wer hat die Rechte geändert?", "verlauf"),

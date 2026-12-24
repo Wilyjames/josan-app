@@ -1,0 +1,16 @@
+// « Vor dem Senden prüfen » : Aufnahmen der Bühne (ERFUNDENE Daten, kein Netz, kein Lexoffice).  node scripts/kraftstoff-kommentar-freiwillig-1224/bilder.mjs <Ordner>
+import path from "node:path"; import fs from "node:fs"; import process from "node:process"; import { createServer } from "vite"; import { chromium } from "playwright";
+const W = process.cwd(), B = path.join(W, "src/__tests__/hotfix-lexoffice-vorschau-1214/buehne"), STUB = path.join(B, "supabase-stub.js"), ziel = process.argv[2]; fs.mkdirSync(ziel, { recursive: true });
+const server = await createServer({ root: W, configFile: path.join(W, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, plugins: [{ name: "doublure", enforce: "pre", resolveId: (src, von) => (von && von !== STUB && /(^|\/)supabase\.js$/.test(src) && /kraftstoff/.test(von) ? STUB : null) }] });
+await server.listen(); const basis = `http://127.0.0.1:${server.httpServer.address().port}`, browser = await chromium.launch(); let schlecht = 0;
+for (const breite of [1440, 390]) for (const dunkel of [false, true]) {
+  const ctx = await browser.newContext({ viewport: { width: breite, height: breite < 600 ? 844 : 900 }, deviceScaleFactor: 2, locale: "de-DE", timezoneId: "Europe/Berlin", colorScheme: dunkel ? "dark" : "light", reducedMotion: "reduce" }), page = await ctx.newPage(), fehler = []; page.on("pageerror", (e) => fehler.push(String(e)));
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || ["data:", "blob:"].includes(u.protocol) ? r.continue() : r.abort(); });
+  await page.goto(`${basis}/src/__tests__/hotfix-lexoffice-vorschau-1214/buehne/vorschau.html?an=1&${dunkel ? "dunkel=1" : ""}`, { timeout: 300000 }); await page.waitForFunction(() => window.__fertig === true, null, { timeout: 120000 });
+  await page.locator("[data-anker='kraftstoff.bereich-belege']").click(); await page.locator("[data-anker='kraftstoff.reiter-lexoffice']").click(); await page.locator("[data-anker='kraftstoff.lexoffice-tab'] .kflx-zeile").first().waitFor();
+  await page.getByRole("button", { name: /An Lexoffice freigeben/ }).first().click(); const feld = page.getByText("Name der Person in Lexoffice").first(); await feld.waitFor({ timeout: 15000 }); await feld.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+  const k = await page.evaluate(() => [...document.querySelectorAll('.glv-knoepfe button')].map((b) => { const r = b.getBoundingClientRect(), c = getComputedStyle(b); return [Math.round(r.top), Math.round(r.height), c.marginTop, c.minHeight, c.padding].join(' '); })); console.log(k.join(' | ')); if (new Set(k.map((x) => x.split(' ').slice(0, 2).join())).size > 1) schlecht++;
+  const quer = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (quer > 0 || fehler.length) schlecht++; console.log(breite, dunkel ? "dunkel" : "hell", "quer", quer, "Fehler", fehler.length, fehler[0] || "");
+  await page.screenshot({ path: path.join(ziel, `blatt-${breite}-${dunkel ? "dunkel" : "hell"}.png`) }); await ctx.close();
+}
+await browser.close(); await server.close(); process.exit(schlecht ? 1 : 0);

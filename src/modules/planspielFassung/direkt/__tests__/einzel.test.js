@@ -13,6 +13,8 @@ import { halten, offenLassen, teil, zuerst } from '../teile/einzel.js'
 import { lochIn } from '../hilfe/luecke.js'
 
 const ohneUhr = (x) => JSON.parse(JSON.stringify(x, (k, v) => (['gelesenAm', 'quellenAm', 'gelesen', 'seit'].includes(k) ? undefined : v)))
+// la nouvelle ville ne redit pas une phrase nue « Signale: nicht gelesen. » (haus.js, ohneGrundWeg) : c'est la SEULE différence permise avec l'hôte
+const NACKT = /^[^:.]+: nicht gelesen\.$/, ohneNackt = (r) => ({ ...r, modell: { ...r.modell, modell1222: { ...r.modell.modell1222, hinweise: r.modell.modell1222.hinweise.filter((t) => !NACKT.test(t)) } } })
 // comme en vrai : les états viennent de la lecture, pas de la scène
 const roh = () => { const b = basis(); for (const k of ['bestaetigungen', 'durchfuehrung', 'lnStaende', 'lnDigital', 'sperren']) delete b[k]; return { ...b, katalog1217: true } }
 const o = (quellen) => ({ profil: 'chefin', heute: HEUTE, quellen })
@@ -25,7 +27,7 @@ describe('planspielFassung · direkt · einzel', () => {
       ruf.kaputt = kaputt; const q = roh(), v = await innenViele(domaene, o(q)); let n = 0
       for (const x of q[domaene === 'baustelle' ? 'baustellen' : 'mitarbeiter']) for (const kw of [null, '2026-W50']) {
         const soll = await innenLesen({ domaene, ziel: x.id }, { ...o(q), kw }), ist = await v.lies(x.id, { kw })
-        expect(soll.modell.modell1222, x.id).toBeTruthy(); expect(ohneUhr(ist), `${x.id} ${kw}`).toEqual(ohneUhr(soll)); n++
+        expect(soll.modell.modell1222, x.id).toBeTruthy(); expect(ohneUhr(ist), `${x.id} ${kw}`).toEqual(ohneUhr(ohneNackt(soll))); n++
       }
       expect(n).toBeGreaterThan(2)
     }, 60000)

@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
+import { kostenVollAn } from "./kostenVoll1224.js"; import { berlinTag } from "../../lib/dates.js"; import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
 import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
@@ -116,7 +116,7 @@ export function kostenAusFuhrpark(fp = {}) {
       if (gesamt <= 0) return [];
       if (monate.length < 2)
         return [{ ...grund, id: `fuhrpark:versicherung:${v.id}`, betrag: gesamt,
-          datum: v.bis || v.von || null }];
+          datum: v.bis || v.von || (kostenVollAn() ? berlinTag(v.createdAt) : null) || null }];   // ohne Datum zählte die Prämie in JEDEM Monat ganz (kostenVoll1224.js)
       // Les centimes se répartissent sans se perdre : le dernier mois porte
       // le reste, donc la somme des parts est EXACTEMENT la prime.
       const cent = Math.round(gesamt * 100);

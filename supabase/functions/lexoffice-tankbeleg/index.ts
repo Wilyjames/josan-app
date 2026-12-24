@@ -34,7 +34,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
-import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
+import { mitZuschnitt, versandBereit, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
 import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
 import { vorschauAn, mitVorschau, kategorienLauf } from "./kern.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214
@@ -243,18 +243,20 @@ Deno.serve(async (req: Request) => {
       return typeof data === "string" ? data : "";
     });
     // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 : AN → la pièce rognée (file:<id>-zuschnitt) part à la place de
-    // l'original ; carte illisible = AUS (la pièce d'hier)
+    // l'original ; carte illisible = AUS : alors rien ne part (versandBereit, plus bas)
     let zAn = false;
     let sAn = false;   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 — lue dans la MÊME lecture de read_from ; illisible = AUS
     let stAn = false;   // M3 08.12 kraftstoff:lexoffice_streng_1208 — même lecture ; illisible = AUS
     let vAn = false;   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 — même lecture ; illisible = AUS
+    let karte: unknown = null;
     try {
       const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      karte = rf ? rf.value : null;
       zAn = zuschnittAn(rf ? rf.value : null);
       sAn = schonDaAn(rf ? rf.value : null);
       stAn = strengAn(rf ? rf.value : null);
       vAn = vorschauAn(rf ? rf.value : null);
-    } catch { zAn = false; sAn = false; stAn = false; vAn = false; }
+    } catch { karte = null; zAn = false; sAn = false; stAn = false; vAn = false; }
     // M3 08.12 schon-da : le Abgleich À BLANC (RPC kraftstoff_lexoffice_abgleichen → pg_net → ici). Jamais un POST
     // chez Lexware, jamais holen : il marque seulement (kraftstoff_lexoffice_schon_da_melden, quelle « abgleich »).
     if (aktion === "abgleichen" && sAn) {   // AUS : le corps est ignoré, le passage d'hier
@@ -315,6 +317,12 @@ Deno.serve(async (req: Request) => {
           if (error) throw error;
         } });
       } catch { kat = { kategorien: "fehler" }; }
+    }
+    // A4 24.12 (réponse du Chef) : sans rognage ou sans recherche, l'envoi réel attend ; aucune ligne n'est réclamée
+    const tor = versandBereit(karte, env);
+    if (!tor.bereit) {
+      console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", modus: "echt", schritt: "wartet_auf_pruefung", fehlt: tor.fehlt }));
+      return Response.json({ geholt: 0, wartet_auf_pruefung: tor.fehlt, ...(vorab ? { vorab } : {}), ...(kat ? kat : {}) });
     }
     const r = await lauf({
       ...(stAn ? { takt } : {}),
