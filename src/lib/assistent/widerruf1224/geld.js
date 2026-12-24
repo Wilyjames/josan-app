@@ -9,6 +9,7 @@ export const GELD_WIDERRUF = Object.freeze({
   loehneFreigeben: { porte: "loehneFreigebenZurueck", text: "Die Freigabe zurücknehmen" },
   lohnFreigabeWeg: { porte: "lohnFreigabeWieder", text: "Den Lohn wieder freigeben" },
   vorschussGenehmigen: { porte: "vorschussGenehmigenZurueck", text: "Die Genehmigung zurücknehmen" },
+  vorschussAblehnen: { porte: "vorschussAblehnenZurueck", text: "Die Ablehnung zurücknehmen" },
   vorschussVomLohn: { porte: "vorschussVomLohnZurueck", text: "Den Abzug zurücknehmen" },
   rechtSetzen: { porte: "rechtZurueck", text: "Das Recht wieder wie vorher setzen" },
   importNamenZuordnen: { porte: "importNamenZurueck", text: "Die alten Namen wieder in den Plan setzen" },

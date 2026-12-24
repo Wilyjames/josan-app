@@ -17,8 +17,8 @@ import { belegFehlt } from "../../../../../modules/kraftstoff/logic.js";
 import { blockDays, niemandVorOrt } from "../../../../woche.js";
 import { UEZ_REFERENZ_STANDARD } from "../../../../lohn.js";
 import { dayDate, isoDay } from "../../../../dates.js";
-import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, stunden, rueckfrage, zeitpunkt } from "../werkzeug.js";
+import { gleicherName } from "../../../../format.js"; import { datevPnrPruefliste } from "../../../../datevPersonalnr.js"; import { istBuero } from "../../../../einsatzbereich.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, aktive, stunden, rueckfrage, zeitpunkt } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
 const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
@@ -175,6 +175,10 @@ export const LOHN = {
       if (x.f.zuletzt && !x.f.zeit.genannt) {   // « Wann wurde sie zuletzt erstellt? » : tous les mois, la plus récente d'abord
         const l = x.q.lohnExporte.filter((e) => e.typ === "DATEV" && txt(e.ts)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), was = (e) => `${monatWort(e.monat)}, ${e.kanal === "buero" ? "Büro" : "Baustelle"}`;
         return satz(l.length ? `Die letzte DATEV-Datei ist vom ${zeitpunkt(l[0].ts)} (${was(l[0])}).` : "Es ist keine DATEV-Datei abgelegt.", l.slice(1, 6).map((e) => ({ text: `Davor: ${zeitpunkt(e.ts)} (${was(e)})`, ziel: MONAT })), { ziel: MONAT, grenze: "Eine Datei, die ohne Ablage heruntergeladen wurde, sehe ich hier nicht." });
+      }
+      if (/^nummer\b/.test(x.f.text)) {   // dieselbe Prüfliste wie vor dem Export : fehlt, ungültig, doppelt
+        const alle = aktive(x).filter((m) => !istBuero(m)), l = datevPnrPruefliste(alle.map((m) => ({ maId: m.id, name: m.name })), x.sd).sort((a, b) => a.name.localeCompare(b.name));
+        return satz(l.length ? `${zahlWort(l.length, "Person hat", "Personen haben")} keine gültige DATEV-Personalnummer.` : "Jede Person der Baustellen hat eine DATEV-Personalnummer.", l.map((p) => ({ text: `${p.name}: ${p.grund === "fehlt" ? "fehlt" : p.grund === "doppelt" ? `doppelt mit ${p.mit}` : "ungültig"}`, ziel: { view: "loehne", name: p.name } })), { ziel: { view: "loehne" }, max: 30, grenze: "Ohne gültige Nummer entsteht keine DATEV-Datei. Eingetragen wird sie bei den Stundenlöhnen." });
       }
       const L = lage(x), da = x.q.lohnExporte.filter((e) => e.typ === "DATEV" && e.monat === L.mk), je = new Set(L.im.map((e) => e.id));
       const grenze = "Geprüft sind Ist-Zeiten und Abschluss der Baustelle. Ob sich ein Satz, ein Abzug oder ein Betrag geändert hat, prüfe ich nicht.";

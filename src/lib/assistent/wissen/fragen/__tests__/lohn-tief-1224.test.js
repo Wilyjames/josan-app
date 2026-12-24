@@ -36,6 +36,13 @@ const FAELLE = [
   ["Welche Abzüge gibt es im November?", "lohn-f14", "150,00 € Abzüge bei 1 Person"],
   ["Stimmt der Lohn von Max Muster?", "lohn-f3", "Punkte sind noch offen"],
   ["lohn max november", "lohn-f14", "Max Muster, November 2026: 1.750,00 €."],
+  ["Was kostet uns der November an Lohn?", "lohn-f14", "2 Personen der Baustellen, November 2026"],
+  ["Wer fehlt noch in der DATEV-Datei?", "lohn-f16", "freigegeben"],
+  ["Wer hat keine DATEV-Nummer?", "lohn-f10", "DATEV-Personalnummer"],
+  ["Warum bekommt Max Muster null Euro?", "lohn-f17", "Max Muster"],
+  ["Hat Max Muster zu wenig Lohn bekommen?", "lohn-f3", "Max Muster"],
+  ["Wie viel Nachtzuschlag bekommt Max Muster?", "lohn-f21", "Max Muster, November 2026"],
+  ["Wann bekommen die Leute ihr Geld?", "lohn-f16", "bezahlt"],
   ["Zeig mir den Nachweis von Max Muster für Dezember", "lohn-f11", "Max Muster"],
 ];
 const geld = (f) => { const G = structuredClone(welt().fragen["lohnGeld|2026-11"].wert); f(G.jetzt.zeilen); return mit("lohnGeld", G); };

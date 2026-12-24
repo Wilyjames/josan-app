@@ -5,7 +5,7 @@ import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } fro
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
 
-export const LOHN5_TUER = Object.freeze({ FREI: "loehneFreigeben", ZURUECK: "lohnFreigabeWeg", AUF: "lohnMonatOeffnen", VORSCHUSS: "vorschussGenehmigen", ABZUG: "vorschussVomLohn", DATEV: "datevErstellen" });
+export const LOHN5_TUER = Object.freeze({ FREI: "loehneFreigeben", ZURUECK: "lohnFreigabeWeg", AUF: "lohnMonatOeffnen", VORSCHUSS: "vorschussGenehmigen", VORSCHUSS_NEIN: "vorschussAblehnen", ABZUG: "vorschussVomLohn", DATEV: "datevErstellen" });
 const NICHT = "Der Lohn dieses Monats ist nicht ganz gelesen. Es wird nichts geändert.";
 const cent = (v) => Math.round((Number(v) || 0) * 100);
 const lohnRepo = async () => (await import("../../lohn/repository.js")).lohnRepository;
@@ -83,16 +83,27 @@ async function aufLesen(o) {
 const vorschuesse = async (o) => { if (o.lesen.vorschuesse) return o.lesen.vorschuesse(); const [u, { leseFehlerFuer }] = await Promise.all([(await antragRepo()).uebersicht(), import("../../../lib/leseFehler.js")]); return u && Array.isArray(u.antraege) && !leseFehlerFuer("state:sonstige_antraege") ? u.antraege : null; };
 const seine = (l, p) => l.filter((a) => a && a.typ === "vorschuss" && !a.geloescht && !a.deletedAt && (a.mitarbeiterId ? txt(a.mitarbeiterId) === p.maId : klein(a.name) === klein(p.name)));
 const VOR_NICHT = "Die Vorschüsse sind nicht gelesen. Es wird nichts geändert.";
-async function vorschussLesen(o) {
-  const p = eine(o.satz, o, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster" }); if (p.halt) return p; const { kannBearbeiten, antragWartetAufEntscheidung } = await import("../../antraege/logic.js");
+/** L'antrag de cette personne qui attend une réponse : un seul, ou la raison de s'arrêter. */
+async function wartenderVorschuss(o, satz, { muss, folge, wort }) {
+  const p = eine(satz, o, { muss }); if (p.halt) return p; const { kannBearbeiten, antragWartetAufEntscheidung } = await import("../../antraege/logic.js");
   if (!kannBearbeiten(o.kontext.drole, "vorschuss")) return { halt: "Einen Vorschuss entscheidet die Lohnbuchhaltung oder die Geschäftsführung." }; const alle = await vorschuesse(o); if (!alle) return { halt: VOR_NICHT };
-  const betrag = betragIm(o.satz); const l = seine(alle, p.person).filter((a) => antragWartetAufEntscheidung(a.status)); const zeilen = [["Person", p.person.name], ...(l.length ? [["Wartet auf Antwort", l.map((a) => euro(a.betrag)).join(", ")]] : [])];
+  const betrag = betragIm(satz); const l = seine(alle, p.person).filter((a) => antragWartetAufEntscheidung(a.status)); const zeilen = [["Person", p.person.name], ...(l.length ? [["Wartet auf Antwort", l.map((a) => euro(a.betrag)).join(", ")]] : [])];
   if (Number.isNaN(betrag)) return { zeilen, halt: "Bitte nur einen Betrag nennen." };
-  if (!l.length) return { zeilen, halt: `Von ${p.person.name} wartet kein Vorschuss-Antrag. Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.` };
-  const t = betrag == null ? l : l.filter((a) => cent(a.betrag) === cent(betrag)); if (!t.length) return { zeilen, halt: `Beantragt ${l.length === 1 ? "ist" : "sind"} ${l.map((a) => euro(a.betrag)).join(" und ")}. Genehmigt wird genau der beantragte Betrag.` };
+  if (!l.length) return { zeilen, halt: `Von ${p.person.name} wartet kein Vorschuss-Antrag.${folge}` };
+  const t = betrag == null ? l : l.filter((a) => cent(a.betrag) === cent(betrag)); if (!t.length) return { zeilen, halt: `Beantragt ${l.length === 1 ? "ist" : "sind"} ${l.map((a) => euro(a.betrag)).join(" und ")}. ${wort} wird genau der beantragte Betrag.` };
   if (t.length > 1) return { zeilen, halt: "Es warten mehrere Anträge. Nenn bitte den Betrag dazu." };
-  return { zeilen: [["Person", p.person.name], ["Betrag", euro(t[0].betrag)], ...(txt(t[0].grund) ? [["Grund", txt(t[0].grund)]] : [])], offen: ["Josan überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${p.person.name} bekommt eine Nachricht.`],
-    schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: t[0].id, betrag: t[0].betrag, status: t[0].status, ...wer(o) }, text: `Den Vorschuss von ${euro(t[0].betrag)} für ${p.person.name} genehmigen` } };
+  return { person: p.person, a: t[0], zeilen: [["Person", p.person.name], ["Betrag", euro(t[0].betrag)], ...(txt(t[0].grund) ? [["Grund", txt(t[0].grund)]] : [])] };
+}
+async function vorschussLesen(o) {
+  const w = await wartenderVorschuss(o, o.satz, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster", folge: " Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.", wort: "Genehmigt" }); if (w.halt) return w; const { a, person } = w;
+  return { zeilen: w.zeilen, offen: ["Josan überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
+    schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: a.id, betrag: a.betrag, status: a.status, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} genehmigen` } };
+}
+async function vorschussNeinLesen(o) {
+  const w = await wartenderVorschuss(o, ohneGrund(o.satz), { muss: "Für wen? Zum Beispiel: Lehne den Vorschuss von Max Muster ab: der letzte ist noch offen", folge: "", wort: "Abgelehnt" }); if (w.halt) return w; const { a, person } = w; const grund = grundIm(o.satz);
+  if (!grund) return { zeilen: w.zeilen, halt: `Dafür braucht es einen Grund. Zum Beispiel: Lehne den Vorschuss von ${person.name} ab: der letzte ist noch offen` };
+  return { zeilen: [["Person", person.name], ["Betrag", euro(a.betrag)], ["Dein Grund", grund]], offen: [`${person.name} bekommt eine Nachricht mit deinem Grund.`],
+    schritt: { porte: LOHN5_TUER.VORSCHUSS_NEIN, args: { id: a.id, betrag: a.betrag, status: a.status, grund, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} ablehnen` } };
 }
 /** Le Brutto encore libre du mois d'échéance : la même limite que l'écran « Lohnabzüge ». `undefined` : pas lisible, donc rien ne part. */
 async function grenzeIm(monat, name, maId, alle, profil, lesenD = lesenMonat) {
@@ -118,10 +129,15 @@ async function abzugLesen(o) {
 
 // ---- 6. die Lohnabrechnung : sagen, dass sie da ist ---------------------------------
 async function abrechnungLesen(o) {
-  const p = eine(o.satz, o, { muss: "An wen? Zum Beispiel: Schick Max Muster seine Lohnabrechnung" }); if (p.halt) return p; const l = await (o.lesen.abrechnungen ? o.lesen.abrechnungen() : stand("state:lohn", [])); if (!Array.isArray(l)) return { halt: "Die Lohnabrechnungen sind nicht gelesen. Es wird nichts gesendet." };
-  const m = monatDesSatzes(o.satz, o.jetzt); const sein = l.filter((a) => a && !a.deletedAt && (a.maId ? txt(a.maId) === p.person.maId : klein(a.name) === klein(p.person.name)) && (!m || a.monat === m)).sort((a, b) => txt(b.monat).localeCompare(txt(a.monat)));
+  const alle = /\b(?:allen|alle|jedem)\b/iu.test(o.satz); const p = eine(o.satz, o, alle ? undefined : { muss: "An wen? Zum Beispiel: Schick Max Muster seine Lohnabrechnung" }); if (p.halt) return p; const l = await (o.lesen.abrechnungen ? o.lesen.abrechnungen() : stand("state:lohn", [])); if (!Array.isArray(l)) return { halt: "Die Lohnabrechnungen sind nicht gelesen. Es wird nichts gesendet." };
+  const m = monatDesSatzes(o.satz, o.jetzt); const text = (monat) => `Deine Lohnabrechnung für ${monatText(monat)} liegt in der App.`;
+  if (!p.person) {   // « allen » : ein Monat, jede Person einmal ; ohne Monat der letzte abgelegte
+    const da = l.filter((a) => a && !a.deletedAt && txt(a.monat)); const monat = m || da.map((a) => txt(a.monat)).sort().at(-1); const sein = da.filter((a) => a.monat === monat); if (!sein.length) return { zeilen: monat ? [["Monat", monatText(monat)]] : [], halt: `${monat ? `Für ${monatText(monat)} ist` : "Es ist"} keine Lohnabrechnung in der App abgelegt. Leg sie zuerst unter „Lohnabrechnungen“ ab.` };
+    return nachrichten(sein.map((a) => ({ name: txt(a.name), maId: txt(a.maId), text: text(monat) })), { ...o, zeilen: [["Monat", monatText(monat)]] });
+  }
+  const sein = l.filter((a) => a && !a.deletedAt && (a.maId ? txt(a.maId) === p.person.maId : klein(a.name) === klein(p.person.name)) && (!m || a.monat === m)).sort((a, b) => txt(b.monat).localeCompare(txt(a.monat)));
   if (!sein.length) return { zeilen: [["Person", p.person.name], ...(m ? [["Monat", monatText(m)]] : [])], halt: `Für ${p.person.name} ist ${m ? `für ${monatText(m)} ` : ""}keine Lohnabrechnung in der App abgelegt. Leg sie zuerst unter „Lohnabrechnungen“ ab.` };
-  return nachrichten([{ name: p.person.name, maId: p.person.maId, text: `Deine Lohnabrechnung für ${monatText(sein[0].monat)} liegt in der App.` }], { ...o, zeilen: [["Monat", monatText(sein[0].monat)]] });
+  return nachrichten([{ name: p.person.name, maId: p.person.maId, text: text(sein[0].monat) }], { ...o, zeilen: [["Monat", monatText(sein[0].monat)]] });
 }
 
 // ---- 7. die DATEV-Datei -------------------------------------------------------
@@ -142,13 +158,14 @@ async function datevLesen(o) {
 
 const MONATSNAME = `(?:${MONATE.join("|")})`; const LOHNWORT = /\b(?:lohn|löhne\w*|lohnabrechnung\w*|abrechnung\w*|gehalt|gehälter\w*)\b/iu;
 export const LOHN5_GESTEN = Object.freeze([
-  { id: "lohn-freigeben", titel: "Lohn freigeben", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gib|gebe?)\b.*\bfrei\s*[.!]*$/iu, passt: (s) => LOHNWORT.test(s), lesen: freiLesen },
-  { id: "lohn-freigabe-weg", titel: "Freigabe zurücknehmen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:nimm|nehme?|zieh|ziehe)\b.*\b(?:lohn-?)?freigaben?\b.*\bzurück\b/iu, passt: (s) => !FREMD.test(ohneGrund(s)), lesen: zurueckLesen },
+  { id: "lohn-freigeben", titel: "Lohn freigeben", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gib|gebe?)\b.*\bfrei\s*[.!]*$|^(?:den\s+|die\s+|alle\s+)*(?:lohn|löhne)\b.*\bfreigeben\s*[.!]*$/iu, passt: (s) => LOHNWORT.test(s), lesen: freiLesen },
+  { id: "lohn-freigabe-weg", titel: "Freigabe zurücknehmen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:nimm|nehme?|zieh|ziehe)\b.*\b(?:lohn-?)?freigaben?\b.*\bzurück\b|^(?:die\s+)?(?:lohn-?)?freigabe\b.*\bzurücknehmen\b/iu, passt: (s) => !FREMD.test(ohneGrund(s)), lesen: zurueckLesen },
   { id: "lohn-monat-auf", titel: "Monat wieder öffnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["abschluss"], re: new RegExp(`^(?:bitte\\s+)?(?:öffne|mach|mache)\\s+(?:bitte\\s+)?(?:den\\s+)?(?:(?:letzten\\s+)?(?:lohn-?\\s?)?monat\\b|${MONATSNAME}).*\\b(?:wieder|erneut|noch\\s*mal)\\b`, "iu"), lesen: aufLesen },
   { id: "vorschuss-abzug", titel: "Vorschuss vom Lohn abziehen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn"], recht: ["lohn_abzuege"], re: /^(?:bitte\s+)?(?:zieh|ziehe)\b(?!.*\bzurück\b).*\bab(?=\s*(?:[.!:,]|$|wegen\b|weil\b))/iu, passt: (s) => /\d\s*(?:€|euro\b)|\bvorschuss|\bvorschüsse|\bvom\s+(?:lohn|gehalt)\b/iu.test(s), lesen: abzugLesen },
-  { id: "vorschuss-ja", titel: "Vorschuss genehmigen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?(?:zahle?|gib|gebe?|genehmige?|bewillige?|erlaube?)\b.*\bvorschuss\b(?!.*\?\s*$)/iu, lesen: vorschussLesen },
-  { id: "lohnabrechnung-da", titel: "Lohnabrechnung mitteilen", auftrag: "nachricht-senden", ansichten: ["lohn"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:schicke?|sende?|verschicke?)\b(?!.*\b(?:kunde|leistungsnachweis))[^:]*\b(?:lohnabrechnung|lohnzettel|gehaltsabrechnung|abrechnung)\s*(?:\b(?:für|vom|von|im|des)\b[^:]*)?[.!]*$/iu, lesen: abrechnungLesen },
-  { id: "datev-datei", titel: "DATEV-Datei erstellen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:erstelle?|erzeuge?|mache?|exportiere?|bereite?|lade?|zieh|ziehe)\b.*\bdatev\b(?!.*\b(?:personal)?nummer)/iu, lesen: datevLesen },
+  { id: "vorschuss-ja", titel: "Vorschuss genehmigen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?(?:zahle?|gib|gebe?|genehmige?|bewillige?|erlaube?)\b.*\bvorschuss\b(?!.*\?\s*$)|^(?:den\s+|der\s+)?vorschuss\b.*\b(?:genehmigen|bewilligen|geht\s+(?:klar|in\s+ordnung)|ist\s+(?:ok|okay|in\s+ordnung))\s*[.!]*$/iu, lesen: vorschussLesen },
+  { id: "vorschuss-nein", titel: "Vorschuss ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?lehne?\b.*\bvorschuss\b.*\bab\b|^(?:den\s+)?vorschuss\b.*\bablehnen\b/iu, lesen: vorschussNeinLesen },
+  { id: "lohnabrechnung-da", titel: "Lohnabrechnung mitteilen", auftrag: "nachricht-senden", ansichten: ["lohn"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:schicke?|sende?|verschicke?)\b(?!.*\b(?:kunde|leistungsnachweis))[^:]*\b(?:lohnabrechnung(?:en)?|lohnzettel|gehaltsabrechnung(?:en)?|abrechnung(?:en)?)\s*(?:\b(?:für|vom|von|im|des)\b[^:]*)?[.!]*$/iu, lesen: abrechnungLesen },
+  { id: "datev-datei", titel: "DATEV-Datei erstellen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:erstelle?|erzeuge?|mache?|exportiere?|bereite?|lade?|zieh|ziehe)\b.*\bdatev\b(?!.*\b(?:personal)?nummer)|^(?:die\s+)?datev\b.*\b(?:erstellen|erzeugen|exportieren|machen)\s*[.!]*$/iu, lesen: datevLesen },
 ]);
 
 /** « Gib den Lohn von … frei », « Schick … seine Lohnabrechnung » : ein Auftrag, keine diktierte Nachricht (`unterwegs.js`). */
@@ -178,6 +195,14 @@ export const lohn5Tueren = () => ({
   [LOHN5_TUER.VORSCHUSS]: async ({ id, betrag, status, profil } = {}) => {
     const l = await vorschuesse({ lesen: {} }); if (!l) return nein("nicht_gelesen", VOR_NICHT); const a = l.find((x) => x && x.id === id); if (!a) return nein("weg", "Diesen Antrag gibt es nicht mehr."); if (a.status === "genehmigt") return { ok: true, neu: false, hinweis: "Dieser Vorschuss ist schon genehmigt." };
     if (a.status !== status || cent(a.betrag) !== cent(betrag)) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wurde nichts genehmigt."); const r = await (await antragRepo()).antragBearbeiten({ id, status: "genehmigt", notiz: "", bearbeitetVon: profil }); return { ok: true, neu: true, am: (r && r.updatedAt) || null };
+  },
+  [LOHN5_TUER.VORSCHUSS_NEIN]: async ({ id, betrag, status, grund, profil } = {}) => {
+    const l = await vorschuesse({ lesen: {} }); if (!l) return nein("nicht_gelesen", VOR_NICHT); const a = l.find((x) => x && x.id === id); if (!a) return nein("weg", "Diesen Antrag gibt es nicht mehr."); if (a.status === "abgelehnt") return { ok: true, neu: false, hinweis: "Dieser Vorschuss ist schon abgelehnt." };
+    if (a.status !== status || cent(a.betrag) !== cent(betrag)) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wurde nichts abgelehnt."); const r = await (await antragRepo()).antragBearbeiten({ id, status: "abgelehnt", notiz: grund, bearbeitetVon: profil }); return { ok: true, neu: true, am: (r && r.updatedAt) || null };
+  },
+  vorschussAblehnenZurueck: async ({ id, profil, ergebnis } = {}) => {
+    if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Vorschuss war schon abgelehnt."); const l = await vorschuesse({ lesen: {} }); const a = l && l.find((x) => x && x.id === id); if (!a) return nein("nicht_gelesen", VOR_NICHT); if (a.status !== "abgelehnt" || (a.updatedAt || null) !== ergebnis.am) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wird nichts überschrieben.");
+    await (await antragRepo()).antragBearbeiten({ id, status: "pruefung", notiz: RUECKNAHME, bearbeitetVon: profil }); return { ok: true };
   },
   vorschussGenehmigenZurueck: async ({ id, profil, ergebnis, von } = {}) => {
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Vorschuss war schon genehmigt."); const l = await vorschuesse({ lesen: {} }); const a = l && l.find((x) => x && x.id === id); if (!a) return nein("nicht_gelesen", VOR_NICHT); if (a.status !== "genehmigt" || (a.updatedAt || null) !== ergebnis.am) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wird nichts überschrieben.");
