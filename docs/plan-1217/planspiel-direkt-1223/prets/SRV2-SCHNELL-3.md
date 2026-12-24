@@ -490,3 +490,11 @@ Base de test (COORD2, 09:13) : aucun écart de droit entre base et stockage. Pas
 - **`rls-app-state`, `s1-rls-fermer` :** leur base est construite sans 20261223621000, et 20261223659100 s'arrête alors. Réparé dans `c4/lot-bancs-rouges-1224`. Aucune table lue trop largement trouvée.
 - **Ce que 659100 ouvre, regardé à part** (base inventée, 149 clés, 16 profils) : quatre clés de plus pour le Planspiel (`state:fuhrpark`, `state:material`, `state:unterkunft_probleme`, `state:fuelwk`), en lecture seule. Rien pour le Mitarbeiter, ni paie ni santé. Le serveur reconnaît le Planspiel à un en-tête de requête, que l'appelant pourrait poser lui-même ; il lui faut quand même le droit « planspiel.lesen ».
 - **`material-rueckgabe-einreichen` :** l'essai attendait la forme d'avant le 23.12. ; mis à jour, et l'attente du réseau y est essayée.
+
+## 33. La photo de nuit : 41 Mo au lieu de 71, il ne manque rien d'après les chiffres lus (24.12., 12:58)
+Les deux nombres ne parlent pas de la même chose.
+- **41 Mo**, c'est `gewicht_bytes` : les **tables** de saisie, compressées. Ce nombre était déjà 39 à 40 Mo chaque nuit depuis le 15.12.
+- **71 Mo**, c'était l'**ancien magasin** `app_state` (texte, mesuré le 12.11.). Depuis 20261223650000 il est rangé à part, dans `sicherung_kv` et `sicherung_kv_werte`, et n'entre pas dans les 41 Mo. Il est bien copié : 795 valeurs, 167 Mo, première copie en 11 s (relevé de COORD2, `SRV3-GRUND-lecture-prod.txt`).
+- La photo dit elle-même ce qu'elle laisse : `event_log` seulement, voulu.
+- **Preuve à lire :** `prets/SRV2-SCHNELL-sicherung-41.sql` (lecture seule, essayée sur une base inventée) : les deux parts côte à côte, les tables absentes, les tables sans classe, les réglages de plus de 16 Mo. Ces derniers sont laissés de côté et **rien ne l'écrit** dans la photo : la question 4 dit s'il y en a.
+- **Ce qui reste vrai :** toutes ces photos sont dans la même base que l'app. Aucune copie hors de la base n'est prouvée (0 sur 13). Il faut le geste du Chef : `docs/sicherung/INSTALLATION-SIMPLE.md`.
