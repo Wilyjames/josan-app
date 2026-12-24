@@ -36,12 +36,37 @@ export function ZpWarum({ e, schutz }) {
   );
 }
 
+/** « Später » et « Dossier öffnen » de Josan sur la ligne du même cas (seite:ein_block_1224). */
+const BandGesten = ({ g }) => (g ? <>{g.spaeter ? <ZpAktion art="leise" data-anker="josan-spaeter" onClick={g.spaeter}>{tt("Später")}</ZpAktion> : null}{g.dossier ? <ZpAktion art="leise" data-anker="josan-dossier" onClick={g.dossier}>{tt("Dossier öffnen")}</ZpAktion> : null}</> : null);
+
+/** Les cas de cet écran, l'un sous l'autre, chacun avec ses gestes : la bande et EinBlock.jsx dessinent les mêmes lignes. */
+export function BandFaelle({ s, faelle, view, drole, welt, go, reste = null, faden = null, gesten = null }) {
+  const [alle, setAlle] = useState(false), lohn = s.schutz === "lohn", sicht = alle ? faelle : faelle.slice(0, MAX);
+  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  return (
+    <>
+      <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>
+        {sicht.map((e, i) => {
+          const objekt = lohn ? null : fadenObjekt(e, s.faden);
+          const stand = e.nichtGemessen ? "ungemessen" : SCHWERE[e.schwere] || "info";
+          return (
+            <ZpZeile key={e.id} erst={i === 0} data-regel={e.regel} vorne={<ZpStatus stand={stand} />}
+              titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
+              meta={[!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : "", ohneStundenwert(e, lohn) ? tt("ohne Stundenwert") : ""].filter(Boolean).join(" · ")}
+              rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
+              mehr={<div className="zp-chips">{reste && reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={reste.jetzt} /> : <ZpWarum e={e} schutz={s.schutz} />}{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}{gesten ? <BandGesten g={gesten(e)} /> : null}{faden ? <BandFaden e={e} schutz={s.schutz} reste={faden} faelle={s.faelle} go={go} /> : null}</div>} />
+          );
+        })}
+      </ZpListe>
+      {faelle.length > MAX ? <ZpAktion art="sek" breit data-geste="alle" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${faelle.length} zeigen`)}</ZpAktion> : null}
+    </>
+  );
+}
+
 export default function BandPremium({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
   const [liste, setListe] = useState(!!listeOffen);
-  const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
-  const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
   const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const ruhig = !s.anzahl && !s.ungemessen && !laedt;
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
@@ -68,20 +93,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
           {wasWaere ? wasWaere.panel : null}
           {s.faelle.length && liste ? (
             <>
-              <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>
-                {sicht.map((e, i) => {
-                  const objekt = lohn ? null : fadenObjekt(e, s.faden);
-                  const stand = e.nichtGemessen ? "ungemessen" : SCHWERE[e.schwere] || "info";
-                  return (
-                    <ZpZeile key={e.id} erst={i === 0} data-regel={e.regel} vorne={<ZpStatus stand={stand} />}
-                      titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
-                      meta={[!lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : "", ohneStundenwert(e, lohn) ? tt("ohne Stundenwert") : ""].filter(Boolean).join(" · ")}
-                      rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
-                      mehr={<div className="zp-chips">{reste && reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={reste.jetzt} /> : <ZpWarum e={e} schutz={s.schutz} />}{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}{faden ? <BandFaden e={e} schutz={s.schutz} reste={faden} faelle={s.faelle} go={go} /> : null}</div>} />
-                  );
-                })}
-              </ZpListe>
-              {s.faelle.length > MAX ? <ZpAktion art="sek" breit data-geste="alle" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${s.faelle.length} zeigen`)}</ZpAktion> : null}
+              <BandFaelle s={s} faelle={s.faelle} view={view} drole={drole} welt={welt} go={go} reste={reste} faden={faden} />
             </>
           ) : null}
         </ZpKarte>

@@ -64,5 +64,6 @@ export function lnLage({ liste, file = null, gelesen = true } = {}) {
   const satz = !pflicht.length ? "In dieser Woche ist kein Leistungsnachweis nötig." : [
     `Für ${wort(da)} von ${wort(pflicht.length)} Einsatztagen ist der Leistungsnachweis da`,
     ...(fehlt.length ? [`${wort(fehlt.length)} ${fehlt.length === 1 ? "fehlt" : "fehlen"}`] : []), ...(wartet ? [`${wort(wartet)} ${wartet === 1 ? "wartet" : "warten"} auf eine Entscheidung`] : []), ...(kommt ? [`${wort(kommt)} ${kommt === 1 ? "kommt" : "kommen"} noch, weil die Schicht nicht beendet ist`] : [])].join(", ") + ".";
-  return { punkte, satz, hinweis: gelesen ? "" : "Das Postfach ist noch nicht gelesen: Es können Eingänge dazukommen." };
+  const deckt = Object.fromEntries([["ln_fehlt", fehlt], ["ln_abgelehnt", abgelehnt]].filter(([, l]) => l.length).map(([r, l]) => [r, { n: l.length, sids: l.map((e) => e.sid).filter(Boolean) }]));   // ce que la liste commune dit aussi (gemeinsam/einBlock.js)
+  return { punkte, deckt, satz, hinweis: gelesen ? "" : "Das Postfach ist noch nicht gelesen: Es können Eingänge dazukommen." };
 }

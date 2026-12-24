@@ -14,7 +14,7 @@
 import { zahlenOhneNull, leerSatz, nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { Component, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
+import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { ImBlock, UnterKarte, Woher } from "../../gemeinsam/EinBlock.jsx"; import { luecken, unterDerKarte, useBlockTeile } from "../../gemeinsam/einBlock.js"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -109,11 +109,26 @@ function Ansicht({ b: bRoh, anker }) {
   );
 }
 
+/** Un accident ou une alarme de sécurité se lit là où il est, jamais dans une ligne fermée. */
+const IMMER_HIER = new Set(["zwilling.sicherheit", "zwilling.unfall"]);
+/** Posée au milieu d'un écran, elle dit pourtant la même chose que le bas de la page. */
+const IM_SCHIRM = new Set(["zwilling.qm-risiko"]);
+/** seite:ein_block_1224 : la même ligne, sans sa phrase de concept (elle est sous « Woher kommt das? ») ; sous la carte de la page qui dit la même chose, fermée. */
+function ImTeil({ b, anker, wartet }) {
+  const teile = useBlockTeile(), unter = unterDerKarte(anker, teile), sub = b.ruhig ? b.ruhigSub : b.sub, fehlt = luecken(sub);
+  const inhalt = <><Ansicht b={{ ...b, sub: fehlt, ruhigSub: fehlt}} anker={anker} />{sub !== fehlt ? <Woher text={sub} /> : null}</>;
+  return unter && wartet ? <UnterKarte>{inhalt}</UnterKarte> : inhalt;
+}
+
 const FEHLER = Object.freeze({ fehler: true });
 function Rechner({ rechne, daten, anker, ueber }) {
   const b = useMemo(() => { try { return rechne(daten || {}); } catch { return FEHLER; } }, [rechne, daten]);
   if (b === FEHLER) return <Ruhig anker={anker} ueber={ueber} text="Der Abgleich ist gerade nicht verfügbar." sub="Der Schirm arbeitet wie gewohnt weiter." fehler />;
-  const karte = <Ansicht b={b ? { ueber, ...b } : null} anker={anker} />; return b && b.unten ? <>{karte}<GanzUnten anker={`${anker}.info`} titel={ueber} satz={b.unten.titel || b.unten.ruhigText}><Ansicht b={{ ueber, ...b.unten, kurz1215: null, frei: true }} anker={`${anker}.alles`} /></GanzUnten></> : karte;   // ressourcen:info_1223 : la version riche tout en bas, fermée
+  const karte = <Ansicht b={b ? { ueber, ...b } : null} anker={anker} />; const heute = b && b.unten ? <>{karte}<GanzUnten anker={`${anker}.info`} titel={ueber} satz={b.unten.titel || b.unten.ruhigText}><Ansicht b={{ ueber, ...b.unten, kurz1215: null, frei: true }} anker={`${anker}.alles`} /></GanzUnten></> : karte;   // ressourcen:info_1223 : la version riche tout en bas, fermée
+  if (!b || IMMER_HIER.has(anker)) return heute;
+  const r = b.unten ? { ...b, ...b.unten, aktion: b.unten.aktion || b.aktion } : b, warten = r.ruhig ? 0 : (r.zeilen || []).filter((z) => !["ok", "info"].includes(z.ton || "orange")).length;   // seite:ein_block_1224 : une seule version, la riche
+  const satz = r.ruhig ? r.ruhigText || r.titel : r.titel, meta = satz ? { art: r.ruhig && !r.ruhigOffen ? "gut" : warten ? "befund" : "stand", titel: ueber, satz, zahl: warten } : null;
+  return <ImBlock id={anker} meta={meta} ueberall={IM_SCHIRM.has(anker)} sonst={heute}><ImTeil b={{ ueber, ...r, kurz1215: null, frei: true }} anker={anker} wartet={!!meta && meta.art === "befund"} /></ImBlock>;
 }
 
 /**

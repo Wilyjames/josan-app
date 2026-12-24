@@ -19,7 +19,7 @@ import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbs
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { bandKurz, entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import BandPremium from "../premium/BandPremium.jsx"; import { bandPremiumResteAn } from "../premium/bandPremiumReste.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { bandKurz, entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import BandPremium from "../premium/BandPremium.jsx"; import BandImBlock from "../premium/BandImBlock.jsx"; import { useBlockAktiv } from "../../gemeinsam/einBlock.js"; import { bandPremiumResteAn } from "../premium/bandPremiumReste.jsx";   // Z1 D1 (13.12)
 import { useBandHandeln } from "../verhalten/useBandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : zwilling:band_handeln_1213 — src/modules/zwillingRegler/verhalten/bandHandeln.js ; AUS : rien
 import { useBandPrognose } from "../q2/bandPrognose.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
@@ -134,10 +134,12 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
     return () => zwillingMelden(null);
   }, [melden, drole, view, welt, ansichten, s]);
   const handeln0 = useBandHandeln({ bandAn: ein && (!premiumUeberallAn() || bandPremiumResteAn()), view, schutz: s ? s.schutz : null, fakt: s ? s.beste : null, profil: drole }); const handeln = handelnSzene || handeln0;   /* scènes de capture seulement (handelnSzene) */   // Z1 Fähigkeit 9 : AUS → null ; bande premium : rien ne part (elle ne montrerait pas « Rückgängig »)
+  const imBlock = useBlockAktiv();   // seite:ein_block_1224 : la bande entre dans le bloc unique du bas (AUS : false)
   if (!s) return null;
   const wwAn = ein && wasWaereUeberallAn() && ((wasWaereFuer(view, { grenzen: grenzenL7An() }) || {}).arten || []).length > 0;   // Z1 Zeile 201 : AUS → false, la bande d'hier
   const wwKnopf = wwAn ? <button type="button" className="zmb-k" aria-expanded={ww} data-geste="was-waere-inline" onClick={() => setWw(!ww)}>{tt("Was wäre wenn?")}</button> : null;
   const wwPanel = wwAn && ww ? <WasWaerePanel view={view} drole={drole} s={s} go={go} jetzt={jetzt} quellen={wasWaereQuellen} /> : null; const BandPremium = entlastenAn() ? BandPremiumGefaltet : BandPremiumModul;   // hotfix:entlasten_1215
+  if (premiumUeberallAn() && imBlock) return <BandImBlock s={s} view={view} drole={drole} welt={welt} go={go} prognose={prognose} wasWaere={wwAn ? { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } : null} handeln={bandPremiumResteAn() ? handeln : null} reste={bandPremiumResteAn() ? { ...reste, jetzt } : null} faden={fadenPremiumAn() ? reste : null} />;
   if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} {...(wwAn ? { wasWaere: { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } } : {})} {...(bandPremiumResteAn() ? { handeln, reste: { ...reste, jetzt } } : {})} {...(fadenPremiumAn() ? { faden: reste } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
