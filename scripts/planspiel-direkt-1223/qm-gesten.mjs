@@ -37,7 +37,7 @@ for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) 
     ok(N + "die App setzt ihre Marke", await js(() => sessionStorage.getItem("josan-planspiel-qm-an") === "1"));
     // die Erinnerungen, die die App von selbst schreibt (Aufgabe einer Kette über der Frist), sind keine Geste ; alles andere zählt
     // … und das Merkblatt des Wächters (todo/erinnerungsWaechter.js : welche Aufgabe heute schon erinnert wurde)
-    const vonSelbst = (x) => /\/app_state$/.test(x.pfad) && (/^\{"value":"\[\{\\"id\\":\\"aufgabe:kette:/.test(x.body) || /^\{"key":"state:aufgabenerinnerung"/.test(x.body));
+    const vonSelbst = (x) => /\/app_state$/.test(x.pfad) && (/^\{"value":"\[\{\\"id\\":\\"aufgabe(-eskal)?:kette:/.test(x.body) || /^\{"key":"state:aufgabenerinnerung"/.test(x.body));
     const n0 = s.schreiben.length, wo = () => p.evaluate(() => location.pathname);
     const f1 = await js(() => { const i = QMLEIT.alle().findIndex((x) => x.weg == null && x.wer !== "qm" && x.b < 0); act("qmF:" + i); const l = [...document.querySelectorAll("#fenster button")].map((b) => b.innerText); return [i, QMLEIT.alle()[i].a, l]; }); ok(N + "beide Knöpfe da", /Als Abweichung/.test(f1[2].join()) && /nachfassen/.test(f1[2].join()), JSON.stringify(f1));
     await bild("x-fall"); await (await stadtFinden(p, 20000)).locator('#fenster [data-do^="qmA:"]').click(); await p.waitForFunction(() => /abweichungen/.test(location.pathname), null, { timeout: 20000 }).catch(() => 0); await warte(4000);
