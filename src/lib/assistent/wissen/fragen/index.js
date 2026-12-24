@@ -26,12 +26,19 @@ const KATALOG = new Map(ALLE_FRAGEN.map((e) => [e.id, e]));
 /** Les phrases du catalogue, telles que l'écran les envoie (allemand). */
 const SAETZE = ALLE_FRAGEN.map((e) => [e.id, e.satz]);
 
+/** Le mois d'une question de paie : le mois dit ; sinon le dernier mois fini. Et celui d'avant. */
+export function lohnGeldMonate(f) {
+  const davor = (m) => { const [j, n] = m.split("-").map(Number); return n === 1 ? `${j - 1}-12` : `${j}-${String(n - 1).padStart(2, "0")}`; };
+  const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
+}
+
 /** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
 export function quellenSchluessel(name, f) {
   const z = f && f.zeit;
   if (!z) return name;
   const seit = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : "gestern";
   if (name === "verlauf") return `${name}|${seit}`;
+  if (name === "lohnGeld") return `${name}|${lohnGeldMonate(f).mk}`;
   if (name === "bauChat") return `${name}|${txt(f.baustelle)}|${seit}`;
   return name;
 }
@@ -51,7 +58,7 @@ const weeksVon = (welt) => (welt.data && Array.isArray(welt.data.weeks) ? welt.d
 
 const menuVon = (drole) => { try { return ansichtenVon(drole) || []; } catch { return []; } };
 export function darfFrage(id, kontext) {
-  const L = LESER[id], k = KATALOG.get(id); if (!L) return false;
+  const L = LESER[id], k = KATALOG.get(id); if (!L || (L.darf && !L.darf(kontext && kontext.drole))) return false;
   if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
   return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
@@ -97,7 +104,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.verstanden, frageStand: standVon(f) };
-  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
