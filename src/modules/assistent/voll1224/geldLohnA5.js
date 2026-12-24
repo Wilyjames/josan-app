@@ -112,7 +112,7 @@ async function vorschussNeinLesen(o) {
 async function grenzeIm(monat, name, maId, alle, profil, lesenD = lesenMonat) {
   const D = await lesenD(monat, profil); if (!D || D.darf === false || !D.res || D.planFehlt) return undefined; const A = D.res.rows.find((x) => txt(x.maId) === maId) || D.res.rows.find((x) => klein(x.name) === klein(name)); if (!A) return null;
   const { abzugVerfuegbar } = await import("../../lohn/abzugVerfuegbar.js"); const [{ kraftstoffRepository }, { fuhrparkAbzugRepository }] = await Promise.all([import("../../kraftstoff/repository.js"), import("../../lohn/fuhrparkAbzug.js")]);
-  const [kraftstoff, fuhrpark] = await Promise.all([kraftstoffRepository.lohnabzuege(null), fuhrparkAbzugRepository.bestaetigte()]); return abzugVerfuegbar({ name, maId, monat, zeilen: D.res.rows, vorschuesse: alle, kraftstoff: kraftstoff || [], fuhrpark: fuhrpark || [] });
+  const [kraftstoff, fuhrpark, pfaendungen] = await Promise.all([kraftstoffRepository.lohnabzuege(null), fuhrparkAbzugRepository.bestaetigte(), import("../../lohn/pfaendung.js").then((p) => p.pfaendungRepository.stand())]); return abzugVerfuegbar({ name, maId, monat, zeilen: D.res.rows, vorschuesse: alle, kraftstoff: kraftstoff || [], fuhrpark: fuhrpark || [], pfaendungen });
 }
 /** « Storniere den Abzug von … : doppelt abgezogen » : la coupe la plus récente d'un Vorschuss revient, avec le motif dit. La porte de la maison (`abzugStornieren`) garde le droit et le mois clos. */
 const abzuegeEines = (a) => (Array.isArray(a.abzuege) && a.abzuege.length ? a.abzuege : a.abzugMonat ? [{ monat: a.abzugMonat, betrag: a.abzugBetrag }] : []);

@@ -274,7 +274,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   }
 
   if (typeof tueren.jaMessen === "function" && !laufOffen({ bericht })) Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
-  if (opt.wahl === true && gemerkt) laufGemerkt({ id: eintrag.id, person: name, rueckgaengig: getan });   // S2 24.12 : l'onglet « Aufträge » peut encore le défaire
+  if (opt.wahl === true && gemerkt) laufGemerkt({ id: eintrag.id, person: name, rueckgaengig: getan, buch: speicher });   // S2 24.12 : l'onglet « Aufträge » peut encore le défaire
   return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
 }
 
@@ -366,6 +366,6 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
     } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
-  if (da) { let i = 0; const rest = plan.map((p) => (p.art === "gegenmeldung" ? null : bericht[i++])).map((b, k) => (b && ![SCHRITT_STAND.DURCH, SCHRITT_STAND.NICHT_VERSUCHT].includes(b.stand) ? k : -1)).filter((k) => k >= 0); laufZurueck(da.id, [...da.rueckgaengig].reverse().filter((_, k) => rest.includes(k)).reverse()); }
+  if (da) { let i = 0; const rest = plan.map((p) => (p.art === "gegenmeldung" ? null : bericht[i++])).map((b, k) => (b && ![SCHRITT_STAND.DURCH, SCHRITT_STAND.NICHT_VERSUCHT].includes(b.stand) ? k : -1)).filter((k) => k >= 0); laufZurueck(da.id, [...da.rueckgaengig].reverse().filter((_, k) => rest.includes(k)).reverse(), opt.speicher); }
   return { bericht, vorschlaege, ok: !gefallenerSchritt(bericht) };
 }

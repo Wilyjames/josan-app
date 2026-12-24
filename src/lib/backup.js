@@ -338,6 +338,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  qu'un reset des tableaux détruit ne change pas ici.
   "state:lohnexporte",
   "state:lohnabzug_fuhrpark",   // T07 (13.11.2026) : les retenues Fuhrpark décidées par le Lohn (lohn/fuhrparkAbzug.js) — même place que `state:lohnfreigabe` : dans la SAUVEGARDE, pas dans `STATE_KEYS`
+  "state:lohnpfaendung",   // 24.12.2026 : lohn/pfaendung.js, même place
   // 08.10.2026 · chaîne 14, clause 480 : LE COMPTEUR DE L'ARCHIVE PAR
   //  TRANCHES (`lib/verlauf.js`, EVENTLOG_ARCHIV_STAND_KEY). Les tranches de
   //  jour entrent dans la photo par `archivScheiben` (sammleBackup) ; leur

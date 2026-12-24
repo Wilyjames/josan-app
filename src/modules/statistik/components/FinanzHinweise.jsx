@@ -5,7 +5,7 @@
 //  · die Tabellen zeigen den Lohn je Einsatz, oben steht der ganze Lohn.
 import { OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js";
 import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format.js";
-import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme, MATERIAL_LOHNABZUG_QUELLE } from "../lohnabzugNetto1224.js";
+import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme, LOHNABZUG_QUELLE, MATERIAL_LOHNABZUG_QUELLE } from "../lohnabzugNetto1224.js"; import ZahlTeile, { Zahl } from "./ZahlAuf.jsx"; import { useZahlAuf } from "../zahlAuf1224.js"; import { abzugTeile } from "../kostenTeile1224.js";
 
 /** « 2 Mitarbeiter ohne Lohnsatz » unter Gewinn und Marge. Niemand : nichts. */
 export function OhneLohnsatz({ zahl, anker }) {
@@ -35,7 +35,9 @@ export function LohnAusAblage({ an = false, lohn = null, anker }) {
 }
 
 /** Bußgeld und Selbstbeteiligung : der ganze Betrag, was der Lohn einbehalten hat, was der Firma bleibt (lohnabzugNetto1224.js). Nichts einbehalten : nichts. */
-export function LohnabzugNetto({ positionen }) {
-  const l = [["Bußgeld und Selbstbeteiligung mit Lohnabzug", lohnabzugSumme(positionen)], ["Verlorenes Material mit Lohnabzug", lohnabzugSumme(positionen, MATERIAL_LOHNABZUG_QUELLE)]].filter(([, s]) => s);
-  return l.length ? <div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{l.map(([w, s]) => <span key={w}>{tt(w)}: {tt("brutto")} {euro(s.brutto)}, {tt("vom Lohn einbehalten")} {euro(s.einbehalten)}, {tt("netto")} {euro(s.netto)}. </span>)}{tt("In den Kosten zählt das Netto.")}</div> : null;
+export function LohnabzugNetto({ positionen, drole = null, goto = null }) {
+  const za = useZahlAuf(), l = [["Bußgeld und Selbstbeteiligung mit Lohnabzug", lohnabzugSumme(positionen), LOHNABZUG_QUELLE], ["Verlorenes Material mit Lohnabzug", lohnabzugSumme(positionen, MATERIAL_LOHNABZUG_QUELLE), MATERIAL_LOHNABZUG_QUELLE]].filter(([, s]) => s);
+  const auf = za.auf && l.find(([, , q]) => q === za.auf.k), z = (q, s, x) => <Zahl za={za} k={q} s={s} leer={!x}>{euro(x)}</Zahl>;
+  return l.length ? <><div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{l.map(([w, s, q]) => <span key={w}>{tt(w)}: {tt("brutto")} {z(q, "brutto", s.brutto)}, {tt("vom Lohn einbehalten")} {z(q, "einbehalten", s.einbehalten)}, {tt("netto")} {z(q, "netto", s.netto)}. </span>)}{tt("In den Kosten zählt das Netto.")}</div>
+    {auf ? <ZahlTeile key={`${auf[2]}|${za.auf.s}`} za={za} k={auf[2]} drole={drole} goto={goto} rechne={abzugTeile(positionen, auf[2], auf[0])} /> : null}</> : null;
 }

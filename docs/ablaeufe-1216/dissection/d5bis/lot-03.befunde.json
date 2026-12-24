@@ -696,11 +696,11 @@
      "nr": 1,
      "geste": "erfahrung.lehreSchreiben",
      "titel_de": "Lehre mit Geltung, Aktion und Quelle festhalten",
-     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:491",
+     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:495",
      "schreibt": "Lehren-Ablage via lehrenRepository.lehreSchreiben (Bereich LEHREN_BEREICH)",
      "profil": "Profile mit Schreibrecht im Bereich erfahrung (darfSchreiben)",
      "auch": [],
-     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475",
+     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479",
      "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:285",
      "stufen": {
       "1": "Die Karte zeigt die geltenden Lehren in der Vorbereitung.",
@@ -719,7 +719,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479"
      },
      "schutz": null
     },
@@ -727,13 +727,13 @@
      "nr": 2,
      "geste": "erfahrung.lehreSchliessen",
      "titel_de": "Lehre mit Grund schliessen / wieder oeffnen",
-     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497",
+     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501",
      "schreibt": "Lehren-Ablage via lehreSchliessen/lehreWiederoeffnen",
      "profil": "Profile mit Schreibrecht im Bereich erfahrung",
      "auch": [
-      "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503"
+      "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507"
      ],
-     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475",
+     "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479",
      "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:207",
      "stufen": {
       "1": "Geschlossene Lehren werden getrennt gezeigt.",
@@ -752,7 +752,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+      "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479"
      },
      "schutz": null
     }
@@ -998,24 +998,24 @@
   },
   {
    "id": "erfahrung.lehreSchreiben",
-   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:491",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:495",
    "schreibt": "Lehren-Ablage",
    "profil": "Bereich erfahrung (darfSchreiben)",
-   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479"
   },
   {
    "id": "erfahrung.lehreSchliessen",
-   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501",
    "schreibt": "Lehren-Ablage (Schluss mit Grund)",
    "profil": "Bereich erfahrung",
-   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479"
   },
   {
    "id": "erfahrung.lehreWiederoeffnen",
-   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503",
+   "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507",
    "schreibt": "Lehren-Ablage (Wiederoeffnen mit Grund)",
    "profil": "Bereich erfahrung",
-   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:475"
+   "rechtZeile": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:479"
   },
   {
    "id": "ketten.vorbereiten",

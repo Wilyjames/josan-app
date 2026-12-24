@@ -81,6 +81,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, quelle = nu
   const DIST = bauen ? appBauen({ dist, zusatz }) : quelle ? null : path.resolve(dist);
   const server = http.createServer((req, res) => {
     if (quelle) { const z = new URL(req.url, quelle); if (z.hostname !== "127.0.0.1") { res.writeHead(502); return res.end(); }
+      if (req.headers["sec-fetch-dest"] === "worker") { res.writeHead(404); return res.end(); }   // sans build, un Worker n'a pas sa protection (worker-ohne-netz.mjs) : il fermerait la session ; l'app calcule alors sans lui
       return http.get(z, { headers: { accept: req.headers.accept || "*/*", ...(req.headers["sec-fetch-dest"] ? { "sec-fetch-dest": req.headers["sec-fetch-dest"] } : {}) } }, (a) => { res.writeHead(a.statusCode, a.headers); a.pipe(res); }).on("error", () => { res.writeHead(502); res.end(); }); }
     let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
     if (f.startsWith(DIST) && f !== DIST && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");   // /planspiel-fassung/ : sa propre page, comme en ligne

@@ -213,7 +213,7 @@ describe("③ l'accroche au dépôt", () => {
     expect(UEBERALL_SCHALTER).toBe("zwilling:katalog_ueberall_1213");
     const repo = fs.readFileSync(path.join(process.cwd(), "src/modules/notifications/repository.js"), "utf8");
     const zeile = repo.split("\n").find((l) => l.includes("katalogGlockeAnbringen("));
-    expect(zeile).toContain("signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn);");
+    expect(zeile).toContain("signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht);");
   });
 });
 

@@ -27,6 +27,7 @@ export const SORTEN = Object.freeze({
   au_fehlt: { folge: "die Krankmeldung bleibt ohne Bescheinigung", tun: "AU nachreichen", woher: "aus der Krankmeldung" },
   au_eingegangen: { tun: "AU ansehen", woher: "aus der hochgeladenen Bescheinigung" },
   dokument_ablauf: { folge: "nach dem Ablauf fehlt der Nachweis", tun: "neues Dokument hochladen", woher: "aus der Personalakte" },
+  dokument_ablauf_liste: { folge: "nach dem Ablauf fehlen die Nachweise", tun: "neue Dokumente anfordern", woher: "aus den Personalakten" },
   dokument_angefordert: { folge: "der Nachweis fehlt weiter in der Akte", tun: "Dokument hochladen", woher: "aus der Personalakte" },
   kraftstoff_anfrage: { folge: "die Person kann nicht tanken", tun: "Anfrage entscheiden", woher: "aus der Anfrage" },
   kraftstoff_rueckzahlung: { folge: "die Rückzahlung steht weiter aus", tun: "Rückzahlung klären", woher: "aus dem Tankkonto" },

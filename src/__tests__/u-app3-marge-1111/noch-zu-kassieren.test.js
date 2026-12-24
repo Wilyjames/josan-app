@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
 const euro = (v) => `${v} €`;
-const TUILE = '{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}';
+const TUILE = '{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} {...(SE.zuKassieren?zk("zuKassieren"):{})} c={C.amber}/>}';   // zk : der Klick öffnet die Teile (24.12)
 const TEXT = '${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}';
 
 describe("Noch zu kassieren · tuile et Bericht", () => {

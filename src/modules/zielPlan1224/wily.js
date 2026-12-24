@@ -90,8 +90,8 @@ async function zielLesen(o, mit = null) {
   const stand = await standVon(o, mit);
   if (!stand) return { halt: "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
-  const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
-  const r = dreiPlaene(stand, { heute: heuteVon(jetzt), ziel: { baustelle: z.baustelle, anzahl: z.anzahl, kw: z.kw, ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined), ...((mit && mit.opt) || {}) });
+  const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole, lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen();
+  const r = dreiPlaene(stand, { lehren, heute: heuteVon(jetzt), ziel: { baustelle: z.baustelle, anzahl: z.anzahl, kw: z.kw, ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined), ...((mit && mit.opt) || {}) });
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
   const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")]];

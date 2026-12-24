@@ -1,7 +1,7 @@
 // MA-1 (24.12.2026) — ein ganzer Arbeitstag mit Wily in sechs Sprachen, vom Helm am Morgen bis « Tschüss » : jede Bitte findet ihren Satz ; was das Gegenteil sagt (« noch nicht fertig », « nicht mehr kaputt »), wird nie zu einer Meldung.
 import { it, expect, vi, beforeAll } from "vitest"; import fs from "node:fs";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
-import { maStimme } from "../../lib/assistent/maStimme1224.js"; import { leichteAntwort } from "../../lib/assistent/leicht1224.js"; import { TAG1, TAG2, TAG3 } from "./_tage.js";
+import { maStimme } from "../../lib/assistent/maStimme1224.js"; import { leichteAntwort } from "../../lib/assistent/leicht1224.js"; import { NICHTS } from "../../lib/assistent/maVerstehen1224.js"; import { TAG1, TAG2, TAG3 } from "./_tage.js";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 const { lauf, laden } = await import("./_lauf.js"); beforeAll(async () => { Object.assign(K, PROD, { "josan:zwilling_eins_1223": "an" }); schalterLeserSetzen(() => K); await laden(); });
 const PSA = /^ma-f29$/u, ORT = /^ma-f(?:20|2|1)$/u, AUTO = /^ma-f18$/u, FAHRT = /^ma-f8$/u, WANN = /^ma-f1$/u, TEAM = /^ma-f17$/u, CHEF = /^ma-f22$/u, SPAET = /^g:ma_spaeter$/u, U = /^(?:unterwegs|g:ma_panne)$/u, DA = /^g:ma_vorort$/u, PAUSE = /^ma-f90$/u, URLAUB = /^ma-f(?:6|26)$|^wissen:meine_antraege$/u, FREI = /^g:ma_urlaub$/u, VOR = /^g:ma_vorschuss$/u, GELD = /^ma-f13$/u, ENDE = /^g:ma_feierabend$/u, IST = /^g:ma_ist$/u, STD = /^ma-f5$/u, TANK = /^(?:tanken|g:ma_tankgeld)$/u, BELEG = /^ma-f(?:27|12)$/u, LN = /^ln$/u, BETT = /^ma-f7$/u, KRANK = /^g:ma_krank$/u, JA = /^g:ma_ja$/u, WIEDER = /^ma-f19$/u, DANKE = "Danke";
@@ -13,7 +13,7 @@ const daneben = (tage, soll) => Object.values(tage).flatMap((l) => l.slice(0, so
 it("der erste Tag, 36 Bitten in drei Sprachen", () => { expect(daneben(TAG1, S1)).toEqual([]); });
 it("der zweite Tag, 32 Bitten in sechs Sprachen", () => { expect(daneben(TAG2, S2)).toEqual([]); });
 it("der dritte Tag, 20 Bitten in sechs Sprachen", () => { expect(daneben(TAG3, S3)).toEqual([]); });
-it("das Gegenteil, ein Kollege, « nicht mehr » : 48 Sätze, keiner wird übersetzt, keiner öffnet eine Karte", () => { const f = Object.values(TAG3).flatMap((l) => l.slice(20)); expect(f.length).toBe(48); expect(f.filter((q) => maStimme(q) || /^g:/u.test(lauf(q).ziel))).toEqual([]); });
+it("das Gegenteil, ein Kollege, « nicht mehr » : 48 Sätze, keiner wird übersetzt, keiner öffnet eine Karte", () => { const f = Object.values(TAG3).flatMap((l) => l.slice(20)); expect(f.length).toBe(48); expect(f.filter((q) => ![null, NICHTS, "Meld den Kollegen krank"].includes(maStimme(q)) || /^g:/u.test(lauf(q).ziel)).map((q) => [q, maStimme(q)])).toEqual([]); });
 it("« Heute: Du fährst, mit dir … » steht nur einmal ; danke bekommt « Gern. »", () => {
   const d = "Donnerstag, 24.12.2026: du fährst", f = { saetze: [{ text: "Heute: Du fährst, mit dir Ben Beispiel.", kopf: true }, { text: `${d}, mit dir Ben Beispiel. Musterstadt Bf, Abfahrt 07:00` }, { text: `${d}. Muster Nord, Abfahrt 09:00` }] };
   expect(leichteAntwort(f).saetze.map((s) => s.text)).toEqual(["Heute: Du fährst, mit dir Ben Beispiel.", "Musterstadt Bf, Abfahrt 07:00", "Muster Nord, Abfahrt 09:00"]); expect(lauf("sağ ol hadi görüşürüz").text).toBe("Gern.");

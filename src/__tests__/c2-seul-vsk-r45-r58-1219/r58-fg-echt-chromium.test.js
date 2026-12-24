@@ -78,7 +78,7 @@ async function paquet(quelle) {
     const code = await einSkript((zusatz) => rolldown({
       input: eingang, shimMissingExports: true, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "zeuge", load(id) { geladen.add(modulName(id)); return null; } }, paieBenannt(bouchons), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "zeuge", load(id) { geladen.add(modulName(id)); return null; } }, paieBenannt(bouchons), { name: "css-leer", load(id) { return /\.(?:css|webp)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
     }));
     return { code, bouchons: [...bouchons].sort(), geladen: [...geladen] };
@@ -104,6 +104,9 @@ async function zeigen(karte, profil, fahrer = "e02", breite = 390) {
   return { ...r, porte, fehler, anfragen };
 }
 
+// 24.12 : la carte écrit une chose par ligne (plus « a: b · c » sur une seule) ; mêmes mots, même ordre
+const zeilen = (t) => t.split("\n").map((z) => z.trim()).filter(Boolean).join(" | ");
+
 describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
   it("paquet : la paie n'est jamais lue (bouchons seulement) ; porte A61 remplie, faul est une fonction ; écran monté non vide", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
@@ -121,8 +124,8 @@ describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
     for (const p of ["chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"]) {
       const r = await zeigen(AN, p);
       if (r.mitPatch) {
-        expect(r.text, p).toContain("17.12.2026 · Baustelle Nord: Vorschlag berechnet, nichts bestätigt. · Letzte Analyse: 16.12.2026 15:30 Uhr · Auslöser: nicht gespeichert");
-        expect(r.text, p).toContain("0 bestätigt (ein Vorschlag ist keine Bestätigung)");
+        expect(zeilen(r.text), p).toContain("17.12.2026 · Baustelle Nord | Vorschlag berechnet, nichts bestätigt. | Letzte Analyse: 16.12.2026 15:30 Uhr · Auslöser: nicht gespeichert");
+        expect(zeilen(r.text), p).toContain("0 bestätigt | ein Vorschlag ist keine Bestätigung");
       } else expect(r.text, p).toContain("Fahrgemeinschaft: nicht gelesen");
       expect(`${r.text}\n${r.html}`, p).not.toMatch(NAMEN);
       expect(r.text, p).not.toMatch(/\d\s?h\b|\d{4}-\d{2}-\d{2}/);   // « Uhr », jamais « h » ; dates TT.MM.JJJJ
@@ -134,7 +137,7 @@ describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
     if (!c.browser) return ctx.skip(c.grund);
     const r = await zeigen(AN, "einsatzleiter", "e05");
     if (!r.mitPatch) return expect(r.text).toContain("Fahrgemeinschaft: nicht gelesen");
-    expect(r.text).toContain("Neu berechnen: fahrer geändert. · Letzte Analyse: 16.12.2026 15:30 Uhr · Auslöser: nicht gespeichert");
+    expect(zeilen(r.text)).toContain("Neu berechnen: fahrer geändert. | Letzte Analyse: 16.12.2026 15:30 Uhr · Auslöser: nicht gespeichert");
     expect(r.text).toContain("1 neu zu berechnen · 0 bestätigt");
     expect(`${r.text}\n${r.html}`).not.toMatch(NAMEN);
   }, 60000);
