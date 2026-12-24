@@ -4,8 +4,11 @@ import { probe, mitD3 } from './lib.mjs';
 mitD3.ruhe = true;
 await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   const { js, pruefe } = T; await T.p.reload(); await T.warte('window.FERTIG===1'); await js(() => { S.spielt = false; S.ruhig = true; sessionStorage.setItem('josan-planspiel-josan-an', '1'); });
-  const l = await js(() => faelle().map(f => f.id)), ziel = l[1] || l[0], frage = 'Zeig mir, was morgen gefährlich ist.';
-  const antwort = (mehr = {}) => ({ titel: 'Morgen: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Probe, 06:00 Uhr.', saetze: [], karten: [{ name: 'Probe · 06:00–14:00 Uhr', zahl: '16 Std.', zeilen: ['Fahrzeug oder Fahrer fehlt.', 'Das hängt daran: Fuhrpark: kein Fahrzeug nutzbar.', 'Dran ist: Fuhrpark.'] }], grenzen: ['Gerechnet, nicht ausgeführt. Du entscheidest.'], knoepfe: [{ text: 'Öffnen', ziel: { fall: ziel } }], fragen: [], quelle: { art: 'gefahr' }, gelesen: null, alt: false, ...mehr });
+  /* Die Antwort der Probe spricht wie die echte (App: stadtSprechen/antwort.js): derselbe Tag wie die Frage, derselbe Name der Baustelle wie im Knopf „Fall ansehen“, ruhige Zeilen, der beste Weg. */
+  const l = await js(() => faelle().map(f => f.id)), ziel = l[1] || l[0];
+  const wo = await js(z => { const f = FALL.find(x => x.id === z), t = KLAR.titel(f), m = /(Heute|Morgen|Übermorgen)/.exec(t); return { tag: m ? m[1] : 'Heute', ort: (/^([^:]{2,60}): /.exec(t) || ['', 'die Baustelle'])[1] }; }, ziel);
+  const frage = `Zeig mir, was ${wo.tag.toLowerCase()} gefährlich ist.`;
+  const antwort = (mehr = {}) => ({ titel: `${wo.tag}: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: ${wo.ort}, 06:00 Uhr.`, saetze: ['Soll ich dort einen Ersatz suchen?'], karten: [{ name: `${wo.ort} · 06:00–14:00 Uhr`, zahl: '16 Std.', zeilen: ['Es fehlt ein Fahrzeug.', 'Daran hängt: Fuhrpark, Einsatzleitung.', 'Dran: Fuhrpark · Frist 06:00 Uhr.', 'Bester Weg: 1 Fahrzeug wechselt (16 Std. gerettet).'] }], grenzen: ['Gerechnet, nicht ausgeführt. Du entscheidest.'], knoepfe: [{ text: 'Öffnen', ziel: { fall: ziel } }], fragen: [{ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }], quelle: { art: 'gefahr' }, gelesen: null, alt: false, ...mehr });
   const frag = async (a) => { await js(f => JOSAN.schicken(f), frage); await T.p.waitForTimeout(200); const nr = (await T.letzte('josan-hier') || {}).nr; await T.app({ von: 'josan-app', art: 'josan-hier-stand', nr, stand: 'antwort', antwort: a }, 700); return nr; };
   const lage = () => js(() => ({ fall: S.fall, folgen: S.folgen, modus: S.modus, offen: document.getElementById('fenster').open, titel: (document.querySelector('#fenster [data-jo="da"] .sprich') || {}).innerText || '', px: S.px, py: S.py, haus: S.haus }));
   /* 1 · ohne zeig: Die Antwort steht da, die Stadt bleibt, wo sie war */
@@ -24,5 +27,16 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   /* 5 · ein Haus: Die Karte fliegt hin, das Haus geht nicht auf */
   const v5 = await lage(); await frag(antwort({ zeig: { haus: 'fuhrpark' } })); const a5 = await lage(); await T.bild('zeig-haus');
   pruefe('Haus: die Karte hat sich bewegt', a5.px !== v5.px || a5.py !== v5.py); pruefe('Haus: kein Haus offen, Fenster offen', !a5.haus && a5.offen);
+  /* 6 · „Was wäre, wenn … fehlt?“: Die Annahme steht in der Simulation, die Tafel zeigt Vorher und Nachher (dieselbe Rechnung wie Josans Antwort) ; ein unbekannter Name ändert nichts */
+  const wer = await js(() => { const K = ZUSATZ.kern, i = K.p.find(x => x >= 0 && MA[x] && MA.filter(m => m.n === MA[x].n).length === 1); return { i, n: MA[i].n }; });
+  await js(() => { AN.leeren(); }); await frag(antwort({ titel: 'Fällt die Person aus, reißt das 8 Std. auf, in 1 Schicht.', zeig: { ausfall: { wie: 'person', name: 'Gibt Es Nicht' } } })); pruefe('Ausfall, unbekannter Name: keine Annahme', await js(() => AN.zahl() === 0));
+  await frag(antwort({ titel: 'Fällt die Person aus, reißt das 8 Std. auf, in 1 Schicht.', zeig: { ausfall: { wie: 'person', name: wer.n } } })); await T.rechnet(); const a6 = await js(i => ({ an: !!AN.aus[i], zahl: AN.zahl(), modus: S.modus, sim: S.sim, offen: document.getElementById('fenster').open, cls: document.getElementById('fenster').className }), wer.i); await T.bild('zeig-ausfall');
+  pruefe('Ausfall: die Annahme steht', a6.an && a6.zahl === 1); pruefe('Ausfall: Simulation, „Was wäre wenn?“', a6.modus === 2 && a6.sim === 6, a6.modus + '/' + a6.sim); pruefe('Ausfall: die Probe steht an der Tafel, kein Fenster davor', !a6.offen && await js(() => /Probe mit 1 Annahme/.test(document.body.innerText)));
+  await js(() => { AN.leeren(); });
+  /* 7 · „Zeig mir …“ im Assistenten der App: Das Ziel kommt mit zeig → der Fall UND seine Kette; ohne zeig → nur der Fall, wie bisher */
+  await js(() => { document.getElementById('fenster').close(); act('folgenZu'); });
+  await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z } } })); }, ziel); await new Promise(r => setTimeout(r, 700)); const a7 = await lage(); pruefe('Ziel aus der App ohne zeig: der Fall, keine Kette', a7.fall === ziel && !a7.folgen);
+  await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z, zeig: true } } })); }, ziel); await new Promise(r => setTimeout(r, 900)); const a8 = await lage(); await T.bild('zeig-aus-app');
+  pruefe('Ziel aus der App mit zeig: der Fall und Was daran hängt', a8.fall === ziel && a8.folgen === 1 && a8.modus === 0);
   await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
 });
