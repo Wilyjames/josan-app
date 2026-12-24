@@ -746,13 +746,13 @@
   {
    "id": "tagesbericht.ablaufVorlageSpeichern",
    "titre_de": "Ablaufvorlage speichern oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:85",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:86",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:85"
+    "src/modules/tagesbericht/ablaufRepository.js:86"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:152",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157"
    ],
    "ecrit": [
     {
@@ -760,7 +760,7 @@
      "cible": "tagesbericht_ablauf_schreiben → table tagesbericht_ablaeufe (version + 1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:147",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:148",
    "bouton": "« Speichern » / « Archivieren » / « Wieder aktiv »",
    "declencheur": "clic",
    "suivants": [
@@ -804,7 +804,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung crée le modèle à la main ; aucun signal",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:152"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153"
     },
     "ref": "keiner",
     "regler": "aucun — le modèle n'est réglé par aucun niveau (granularité : aucune)"
@@ -813,16 +813,16 @@
   {
    "id": "tagesbericht.ablaufStarten",
    "titre_de": "Ablauf mit Anlass starten",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:130",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:131",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:140",
-    "src/modules/tagesbericht/ablaufRepository.js:143",
-    "src/modules/tagesbericht/ablaufRepository.js:145",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157",
+    "src/modules/tagesbericht/ablaufRepository.js:141",
+    "src/modules/tagesbericht/ablaufRepository.js:144",
+    "src/modules/tagesbericht/ablaufRepository.js:146",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:158",
     "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
@@ -835,7 +835,7 @@
      "cible": "state:koordination.todos (tâche kette:<dossier>:folge_1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:205",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:206",
    "bouton": "« Starten » (Anlass obligatoire)",
    "declencheur": "clic",
    "suivants": [
@@ -987,15 +987,15 @@
   {
    "id": "tagesbericht.ablaufSchrittWeitergeben",
    "titre_de": "Erledigt melden und an ‹Funktion› weitergeben",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:154",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:155",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:211",
-    "src/modules/tagesbericht/ablaufRepository.js:94"
+    "src/modules/tagesbericht/ablaufRepository.js:212",
+    "src/modules/tagesbericht/ablaufRepository.js:95"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:196",
-    "src/modules/tagesbericht/ablaufRepository.js:200",
-    "src/modules/tagesbericht/ablaufRepository.js:204",
+    "src/modules/tagesbericht/ablaufRepository.js:197",
+    "src/modules/tagesbericht/ablaufRepository.js:201",
+    "src/modules/tagesbericht/ablaufRepository.js:205",
     "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
     "src/modules/tagesbericht/components/MeinZwilling.jsx:114"
    ],
@@ -1098,20 +1098,20 @@
   {
    "id": "tagesbericht.ablaufDossierLeitung",
    "titre_de": "Wartenden Schritt weitergeben, Weitergaben eintragen oder Ablauf abbrechen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:221",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:222",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:226",
-    "src/modules/tagesbericht/ablaufRepository.js:228",
-    "src/modules/tagesbericht/ablaufRepository.js:247",
-    "src/modules/tagesbericht/ablaufRepository.js:249",
-    "src/modules/tagesbericht/ablaufRepository.js:260",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:329",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:337"
+    "src/modules/tagesbericht/ablaufRepository.js:227",
+    "src/modules/tagesbericht/ablaufRepository.js:229",
+    "src/modules/tagesbericht/ablaufRepository.js:248",
+    "src/modules/tagesbericht/ablaufRepository.js:250",
+    "src/modules/tagesbericht/ablaufRepository.js:261",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:319",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:330",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:338"
    ],
    "ecrit": [
     {
@@ -1123,7 +1123,7 @@
      "cible": "state:koordination.todos (tâche de l'étape, via folgeAusfuehren)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:316",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
    "bouton": "« An ‹Funktion› weitergeben » / « Weitergaben eintragen » / « Ablauf abbrechen »",
    "declencheur": "clic",
    "suivants": [
@@ -1174,7 +1174,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung voit « Wartet auf Weitergabe » et clique",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:319"
     },
     "2": {
      "tut": "proposition dans le Cockpit",
@@ -1199,9 +1199,9 @@
   {
    "id": "tagesbericht.qeAnlegen",
    "titre_de": "Q-E-Fiche anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:106",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:107",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:107"
+    "src/modules/tagesbericht/ablaufRepository.js:108"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/QeAnlegen.jsx:28"
@@ -1212,7 +1212,7 @@
      "cible": "netz_qe_saisie_1202 (Aufgaben, Fristen, Abläufe Q-E, une fois)"
     }
    ],
-   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:175",
+   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:176",
    "bouton": "« Q-E anlegen »",
    "declencheur": "clic",
    "suivants": [
@@ -1883,25 +1883,25 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:81"
+    "src/modules/tagesbericht/ablaufRepository.js:82"
    ],
    "raison": "RPC tagesbericht_ablaeufe_lesen : lecture des modèles"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:89"
+    "src/modules/tagesbericht/ablaufRepository.js:90"
    ],
    "raison": "RPC tagesbericht_ablauf_empfaenger : lecture du porteur du jour"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:100"
+    "src/modules/tagesbericht/ablaufRepository.js:101"
    ],
    "raison": "RPC netz_profil_empfang : nombre de membres actifs d'un profil (lecture)"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:104"
+    "src/modules/tagesbericht/ablaufRepository.js:105"
    ],
    "raison": "RPC netz_dossier_profil_lesen : lecture du modèle à jour d'un dossier"
   },
@@ -2081,7 +2081,7 @@
    },
    "endSignal": {
     "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
-    "beleg": "src/modules/tagesbericht/ablaufRepository.js:211"
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:212"
    },
    "weiter": [
     "D2.tagesbericht.ablaufEinrichten",
@@ -2252,7 +2252,7 @@
   },
   {
    "was": "Le porteur suivant est lu AVANT toute écriture ; non couvert / ambigu → rien n'est écrit",
-   "beleg": "src/modules/tagesbericht/ablaufRepository.js:172"
+   "beleg": "src/modules/tagesbericht/ablaufRepository.js:173"
   },
   {
    "was": "SAMMEL_JA_ERLAUBT = false : le bouton Starten ne couvre que l'étape 1",
