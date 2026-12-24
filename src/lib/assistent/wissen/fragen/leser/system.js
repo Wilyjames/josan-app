@@ -60,7 +60,7 @@ export const SYSTEM = {
     titel: "Anmeldungen", quelle: "Konten (letzte Anmeldung)", braucht: ["sysKonten"],
     leser(x) {
       const K = liste(x.q.sysKonten), ziel = { view: "stamm" };
-      if (!K.some((p) => Object.prototype.hasOwnProperty.call(p, "last_sign_in_at"))) return nichtGelesen(this.titel, "Die letzte Anmeldung zeigt der Server nur der Administration. Das ist keine Null.", ziel);
+      if (!K.some((p) => Object.prototype.hasOwnProperty.call(p, "last_sign_in_at"))) return { gemessen: false, recht: true, kopf: "Die letzte Anmeldung zeigt der Server nur der Administration.", zeilen: [], ziel };
       const z = zeitraum(x.f, "tag"), l = K.filter((p) => p.last_sign_in_at && inZeit(tagVon(p.last_sign_in_at), z)).sort((a, b) => txt(b.last_sign_in_at).localeCompare(txt(a.last_sign_in_at)));
       const grenze = `Wer angemeldet geblieben ist und die App nur geöffnet hat, steht hier nicht.${z.bis < x.heute ? " Gespeichert ist nur die letzte Anmeldung, eine spätere ersetzt sie." : ""}`;
       if (!l.length) return satz(`${z.wort}: Niemand hat sich neu angemeldet.`, [], { ziel, grenze });

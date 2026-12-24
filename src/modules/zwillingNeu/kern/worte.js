@@ -1,6 +1,7 @@
 // ZWILLING NEU — les mots de la liste, sujet par sujet (codes de règle de lib/entscheidungen.js). PUR.
 // thema : le nom du groupe ; was : une chose ; folge : ce qui arrive si rien n'est fait ; geste : le verbe du bouton.
 // Une règle absente d'ici garde son propre texte ; `folge` vaut alors null et l'écran n'écrit rien : jamais de conséquence inventée.
+import { istRegisterLeer } from "../../ln/rechnungWochen1223.js";
 const w = (thema, was, folge, geste) => Object.freeze({ thema, was, folge, geste });
 const ANFORDERUNG = w("Anforderungen ohne Antwort", "Antworten auf eine Anforderung fehlen", "Die Angaben der Mitarbeiter fehlen weiter.", "Anforderung öffnen");
 
@@ -94,16 +95,18 @@ export const ohneTag = (titel, tag) => (tag ? String(titel).replace(` am ${tag}`
 /** L'alarme du LV-Wächter porte dans son titre « Projekt · Los N: LV fast verbraucht (…) — Nachtrag prüfen » : le lieu d'un côté, une phrase simple de l'autre. Autre forme : null. */
 export function lvSatz(titel) {
   const m = /^LV-Wächter\s*·\s*(.+?):\s*(.+)$/.exec(String(titel || "").trim()); if (!m) return null;
-  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
-  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
+  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), ganz = /ganz verbraucht/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !ganz && !fast) return null;
+  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : ganz ? "Alles Bestellte ist abgerufen" : "Fast alles ist abgerufen", geste: /Nachtrag läuft/.test(m[2]) ? "Beim Nachtrag nachfassen" : mehr || ganz ? "Nachtrag beantragen" : "Nachtrag prüfen" };
 }
 /** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
 const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });
-export const ablaufWort = (regel, frist, heute) => (ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
+export const ablaufWort = (regel, frist, heute, zustand = null) => (ABLAUF[regel] && zustand === "ohne" ? "Das TÜV-Datum eines Fahrzeugs fehlt" : ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
+/** Une cause pour tous les Kästen (ln/rechnungWochen1223.js) : ses propres mots. */
+const REGISTER = w("Rechnungsregister", "Rechnungsregister ist leer", "Die App sieht nicht, was schon abgerechnet ist.", "Rechnungen öffnen");
 /** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
 const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });
-export const wortZu = (f, regel = f.regel) => (RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));
+export const wortZu = (f, regel = f.regel) => (regel === "rechnung_fehlt" && istRegisterLeer(f) ? REGISTER : RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
 export const SORTE = Object.freeze({

@@ -6,6 +6,7 @@ import { ZnKnopf } from "../kern/Karten.jsx";
 import { uhrzeitBerlin } from "../../zwillingRegler/vernetzung/auftragText.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { darfEntscheiden, inhaltVon, zahl } from "./auftraege.js";
+import { zusatzGeste } from "../../../lib/vernetzung/pflege1223.js";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 
 // un nombre a toujours son mot et son état : [un, plusieurs]
@@ -18,7 +19,7 @@ const ALLE = { ja: "Alle ausführen", nein: "Alle verwerfen", stopp: "Alle stopp
 const FRAGE = { ja: "Alle auf einmal ausführen? Jeder lässt sich danach einzeln rückgängig machen.", nein: "Alle verwerfen? Das gilt für das ganze Büro und lässt sich nicht zurückholen.", stopp: "Alle stoppen? Der Zwilling führt sie dann nicht aus. Das gilt für das ganze Büro." };
 const EINER = { einspruch_frist: "Einspruch", wartet_ja: "Nein", vorschlag: "Verwerfen" };
 
-function Gruppe({ g, platz, meldung, mindestens, laeuft, laden, alle, einer }) {
+function Gruppe({ g, platz, meldung, mindestens, laeuft, laden, alle, einer, onZiel }) {
   const [auf, setAuf] = useState(false), [frage, setFrage] = useState(false), [liste, setListe] = useState(undefined), [fertig, setFertig] = useState(0);
   const zeig = g.auftraege || (Array.isArray(liste) && g.ids.length ? liste.filter((a) => g.ids.includes(a.id)) : liste);   // un ordre réglé quitte la liste ouverte ; undefined : pas encore lu ; null : nicht gelesen
   const oeffnen = async () => { setAuf(true); if (!g.auftraege && !Array.isArray(liste)) { setListe(undefined); setListe(await laden(g)); } };
@@ -31,9 +32,9 @@ function Gruppe({ g, platz, meldung, mindestens, laeuft, laden, alle, einer }) {
   const viele = !!g.sammel && g.anzahl > 1 && g.darf !== false && !(fremd && !meine.length), breit = viele && g.sammel === "ja", fragen = () => { setFrage(true); if (erstLesen) oeffnen(); };
   // la réponse : sous la ligne de l'ordre touché si la liste est ouverte, sinon sous le groupe
   const eigen = hier(meldung, platz.liste) && meldung.wo.id === g.id, inReihe = eigen && !!meldung.wo.reihe && auf && Array.isArray(zeig);
-  const reihe = (a, i) => { const hin = { ...platz, reihe: wo(g.id, a.id, i) }, inhalt = a.worauf || inhaltVon(a.entwurf), seit = a.erstellt_am ? `${tt("vorgeschlagen am")} ${deTag(berlinJetzt(Date.parse(a.erstellt_am)).tag)}` : "";
+  const reihe = (a, i) => { const hin = { ...platz, reihe: wo(g.id, a.id, i) }, inhalt = a.worauf || inhaltVon(a.entwurf), mehr = zusatzGeste(a), seit = a.erstellt_am ? `${tt("vorgeschlagen am")} ${deTag(berlinJetzt(Date.parse(a.erstellt_am)).tag)}` : "";
     return <Reihe key={a.id} data-auftrag={a.id} was={inhalt || `${tt("Auftrag")} ${i + 1}`} unter={[inhalt ? "" : tt("Der Zwilling hat dazu nichts weiter notiert"), a.status === "fehler" && a.ergebnis && a.ergebnis.text ? tt(a.ergebnis.text) : "", seit, !darfEntscheiden(a) && g.darf !== false && a.entscheidet ? tt(a.entscheidet) : ""].filter(Boolean).join(" · ")}
-      knopf={EINER[a.status] && darfEntscheiden(a) ? <span className="zn-paar">{a.status === "wartet_ja" ? <ZnKnopf disabled={laeuft} data-geste="zn-ja" onClick={() => einer("ja", a, hin)}>{tt("Ja, ausführen")}</ZnKnopf> : null}<ZnKnopf disabled={laeuft} data-geste="zn-nein" onClick={() => einer("nein", a, hin)}>{tt(EINER[a.status])}</ZnKnopf></span> : null} />; };
+      knopf={(EINER[a.status] || mehr) && darfEntscheiden(a) ? <span className="zn-paar">{mehr === "stammdaten" ? <ZnKnopf data-geste="zn-stammdaten" onClick={() => onZiel({ pfad: "/stamm" }, a, hin)}>{tt("Stammdaten öffnen")}</ZnKnopf> : mehr ? <ZnKnopf disabled={laeuft} data-geste={mehr === "fehler" ? "zn-noch-einmal" : "zn-ja"} onClick={() => einer(mehr === "fehler" ? "noch_einmal" : "vorschlag_ja", a, hin)}>{tt(mehr === "fehler" ? "Noch einmal" : "Ja, ausführen")}</ZnKnopf> : null}{a.status === "wartet_ja" ? <ZnKnopf disabled={laeuft} data-geste="zn-ja" onClick={() => einer("ja", a, hin)}>{tt("Ja, ausführen")}</ZnKnopf> : null}<ZnKnopf disabled={laeuft} data-geste="zn-nein" onClick={() => einer(mehr === "fehler" ? "verwerfen" : "nein", a, hin)}>{tt(EINER[a.status] || "Verwerfen")}</ZnKnopf></span> : null} />; };
   return (
     <li className="zn-ordnung" data-gruppe={g.id}>
       <div className="zn-gruppe">

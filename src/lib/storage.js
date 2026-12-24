@@ -2403,7 +2403,7 @@ export function ausstandSelbstErledigen(key,eintrag,optionen={}){
 async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null,fehler=null}={}){
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag,fehler);
-  if(h2Geparkt(eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
+  if(h2Geparkt(eintrag)&&!geparktNochmal(key,eintrag))return"offen";   // H2 · fusion : garée pour une décision explicite (ausstandBestaetigen / ausstandVerwerfen)
   if(schleifeErreicht(key,eintrag)){fileJournal("schleife",key,eintrag,"schleife: "+SCHLEIFE_MAX+"×");schleifeSpur(key,eintrag);return zurEntscheidungParken(key,eintrag,"schleife");}try{const r=await zusammenfuehrenUndSenden(key,eintrag,serverStand);if(r==="gesendet")schleifeZaehlen(key,eintrag);return r;}
   catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag,e);throw e;}
 }
@@ -2443,8 +2443,8 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
-    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);const leerVorher=basis===undefined&&!!eintrag.erw&&eintrag.erw.da===false,nd=da&&(basis!==undefined||leerVorher)&&!(eg&&eg.entschieden)&&DOPPELT_REGEL?DOPPELT_REGEL.fusion(key,{basis:leerVorher?{}:basis,meins,server,wert}):null;if(nd){wert=nd.wert;konflikte=nd.konflikte||konflikte;if(nd.konflikte&&konflikte.length){meinsGewinnt=konflikte.every((k)=>k.gewinner==="meins");try{window.dispatchEvent(new CustomEvent("josan:doppelt-neuere",{detail:{key}}));}catch{/* sans fenêtre */}}json=JSON.stringify(wert);schonDa=!konflikte.length&&gleichwertig(wert,server);if(nd.weg.length)doppeltWeg(key,nd.weg);}   // MA-3 24.12 (ma:zwei_geraete_1224, AUS : null) : le même geste déjà arrivé d'un autre appareil
+    {const parken=nd&&nd.sicher?null:h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
     {if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
@@ -3044,12 +3044,12 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
 //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
 //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
 // ============================================================
-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js"; import { sensibleKonflikte } from "./offlineSensibel.js";   // LOT G 1 (11.11.2026) : champs sensibles, module pur
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js"; import { sensibleKonflikte, nurServerStempel } from "./offlineSensibel.js";   // LOT G 1 (11.11.2026) : champs sensibles, module pur
 const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
 const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 const H2_UEBERHOLT="Automatisch zurückgehalten (Zusammenführung unsicher), dann von einer neuen Eingabe abgelöst — hier aufbewahrt";   // une saisie garée qu'une nouvelle remplace va au Papierkorb, jamais à la trappe ; quota plein → elle reste en file
-function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));} const h2Sensibel=(key,konflikte)=>offlineSensibelAn&&!istEventlogFamilie(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&sensibleKonflikte(key,konflikte).felder.length>0;   // LOT G 1 : un champ sensible (heures, paie, argent, quantités, statut) changé des DEUX côtés ne se tranche jamais seul — derrière l'interrupteur read_from["offline_sensibel"] (AUS par défaut : l'ordre du 22.10 « tout automatiquement, sans OK » reste la règle ; fin du fichier)
+function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund)&&!nurServerStempel(e.geparkt));} const h2Sensibel=(key,konflikte)=>offlineSensibelAn&&!istEventlogFamilie(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&sensibleKonflikte(key,konflikte).felder.length>0;   // LOT G 1 : un champ sensible (heures, paie, argent, quantités, statut) changé des DEUX côtés ne se tranche jamais seul — derrière l'interrupteur read_from["offline_sensibel"] (AUS par défaut : l'ordre du 22.10 « tout automatiquement, sans OK » reste la règle ; fin du fichier)
 /** Le jeu des chemins (index compris) de deux valeurs est-il le même ? Une ré-indexation retire, ajoute ou décale des chemins. */
 function h2Pfade(v,pre="",aus=new Set()){if(v&&typeof v==="object"){const k=Object.keys(v);if(!k.length)aus.add(pre+"{}");for(const x of k)h2Pfade(v[x],pre+"/"+x,aus);}else aus.add(pre);return aus;}
 function h2GleicheIndizes(a,b){const x=h2Pfade(a),y=h2Pfade(b);if(x.size!==y.size)return false;for(const p of x)if(!y.has(p))return false;return true;}
@@ -3763,4 +3763,20 @@ function fichenAbgelehnteDazu(key,vor,teil){
   if(!Array.isArray(meins)||!Array.isArray(alt))return;
   ausstandSchreiben({...o,[key]:{...e,json:JSON.stringify(fichenAuflegen(meins,alt,new Set(rest))),
     fb:{...e.fb,e:[...new Set([...e.fb.e.map(String),...rest])],b:{...(v.fb.b||{}),...(e.fb.b||{})},...(v.fb.g||e.fb.g?{g:{...(v.fb.g||{}),...(e.fb.g||{})}}:{})}}});
+}
+// MA-3 24.12.2026 (F2) : le geste ne repart pas, le serveur a déjà le même d'un autre appareil : ses cloches en file ne partent pas non plus, et qui garde
+// un avis d'arrivée pour lui l'oublie (événement « josan:doppelt-weg », chat/eingangWarten.js). Règle et fiche : lib/nachsendenDoppelt1224.js,
+// annoncée par lib/nachsendenAnbinden1224.js (chargé avec la barre hors ligne), comme `nachPruefungSetzen` : ce fichier n'importe rien de plus.
+let DOPPELT_REGEL=null;
+export function doppeltRegelSetzen(r){DOPPELT_REGEL=r&&typeof r.fusion==="function"&&typeof r.glocken==="function"&&typeof r.an==="function"?r:null;}
+function doppeltWeg(key,weg){
+  const o=ausstandLesen(),k=echteKey("state:notifv2"),e=o[k],json=e&&typeof e.json==="string"?DOPPELT_REGEL.glocken(e.json,weg):null;
+  if(json){const n={...o};if(json==="[]"&&!basisLesen()[k])delete n[k];else n[k]={...e,json};ausstandSchreiben(n);}
+  try{window.dispatchEvent(new CustomEvent("josan:doppelt-weg",{detail:{key,weg}}));}catch{/* sans fenêtre */}
+}
+/** Une Zusage, une Ist-Zeit ou une Anwesenheit garée hier se rejuge UNE fois par page au contenu ; un doute la laisse garée. */
+const nochmalGeprueft=new Set();
+function geparktNochmal(key,e){
+  if(!["state:conf2","state:ist","state:anwesen","state:zeitbefunde"].includes(key)||!e.geparkt||!(e.geparkt.ursache==="positionell"||(key!=="state:conf2"&&e.geparkt.ursache==="sensibel"))||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
+  const m=key+"|"+e.ts;if(nochmalGeprueft.has(m))return false;nochmalGeprueft.add(m);return true;
 }

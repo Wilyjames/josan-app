@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { LAGE_APP_WAHR } from "../smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
@@ -29,6 +30,14 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["import { DROLE_LABEL } from \"../../../lib/roles.js\"; import { berlinZeit, berlinDatum } from \"../../../lib/dates.js\";", "import { berlinZeit, berlinDatum } from \"../../../lib/dates.js\";"]),
     Object.freeze(["  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier; const herkunftOrt = ursprung.gelesen ? [...(ursprung.zustaendig ? [DROLE_LABEL[ursprung.zustaendig] || ursprung.zustaendig] : []), ...ursprung.quellen.map(quelleWort)] : [];   // AUDIT2-1113 A2-outils-08", "  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier;   // AUDIT2-1113 A2-outils-08"]),
     Object.freeze(["            {/* 23.12 : en mots de tous les jours, et rien de vide. La provenance d'une règle (« Konzept SMART, Lot J ») est l'affaire du code :\n                elle reste dans la file, plus à l'écran. L'heure n'existe que si l'objet la portait. */}\n            <dt>{tt(\"Gemeldet von\")}</dt><dd>{ursprung.autor || tt(melderWort(ursprung.gelesen_quelle))}</dd>\n            {herkunftOrt.length ? <><dt>{tt(herkunftOrt.length > 2 ? \"Quellen\" : \"Quelle\")}</dt><dd>{herkunftOrt.map((w) => tt(w)).join(\", \")}</dd></> : null}\n            {ursprung.schicht ? <><dt>{tt(\"Ebene\")}</dt><dd>{tt(schichtWort(ursprung.schicht))}</dd></> : null}\n            {ursprung.zeit ? <><dt>{tt(\"Gemeldet am\")}</dt><dd>{berlinZeit(ursprung.zeit)}</dd></> : null}", "            <dt>{tt(\"Ebene\")}</dt><dd>{ursprung.schicht ? tt(schichtWort(ursprung.schicht)) : \"—\"}</dd>\n            <dt>{tt(\"Herkunft\")}</dt>\n            <dd>{ursprung.herkunft\n              ? herkunftTeile(ursprung.herkunft).map((h, i) => (\n                <span key={i} className=\"ds-herkunft-teil\">{i ? \" · \" : \"\"}{tt(h.wort)}{h.zahl ? <> <span className=\"ds-zahl\">{h.zahl}</span></> : null}{h.zusatz ? ` ${h.zusatz}` : \"\"}</span>\n              ))\n              : \"—\"}</dd>\n            <dt>{tt(\"Quellen\")}</dt><dd>{ursprung.quellen.length ? ursprung.quellen.map((q) => tt(quelleWort(q))).join(\" · \") : \"—\"}</dd>\n            <dt>{tt(\"Gelesen aus\")}</dt><dd>{ursprung.gelesen_quelle ? tt(quelleWort(ursprung.gelesen_quelle)) : \"—\"}</dd>\n            {/* L'auteur et l'heure n'existent que si l'objet les portait :\n                aucune date n'est calculée à partir de rien. */}\n            <dt>{tt(\"Erfasst von\")}</dt><dd>{ursprung.autor || tt(\"nicht angegeben\")}</dd>\n            {/*  BUGS-947/S188-1 : l heure de la maison (Europe/Berlin), comme\n                 partout ailleurs sur cette page — et non l horodatage brut. */}\n            <dt>{tt(\"Erfasst am\")}</dt><dd>{ursprung.zeit ? berlinZeit(ursprung.zeit) : tt(\"nicht angegeben\")}</dd>"]),
+  ]),
+  // 6085a7fa674 (24.12) : l'exemple dans le champ vide de Josan vient du plan d'aujourd'hui (beispielSatz) ; deux mots
+  "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
+    // la voix au choix de l'appareil (24.12., stimmeGeraet.js, FONCTIONS-2) : le même essai du micro, par l'autre fichier
+    Object.freeze(['import { dikatVerfuegbarWahl } from "../stimmeGeraet.js";', 'import { dikatVerfuegbar } from "../stimme.js";']),
+    Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
+    Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
+    Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
@@ -157,10 +166,6 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
-  // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
-  Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
-  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
-  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
   // MA-3, 24.12 : « Antworten » auf eine Rückfrage zu Vorschuss oder Tausch (antraege/components/RueckfrageAntworten.jsx), zuerst zurückgenommen
   Object.freeze(["onTeam={(z)=>{setAntrOeffne(null);if(z)setTeamZiel(z===\"dispo\"?{dispo:true}:teamAbteilungZiel(z));}} zurueckZuTeam", "onTeam={()=>setAntrOeffne(null)} zurueckZuTeam"]),
   Object.freeze([" ansicht={bereich} onAntworten={antworten}", " ansicht={bereich}"]),
@@ -513,6 +518,14 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // JOSAN HANDELN 12 (24.12, ordre du Chef) : Josan dans l'app du Mitarbeiter reçoit ses données et ses portes
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze(["/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
+  // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
+  Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
+  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
+  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
   // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
   Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
   // 24.12 (ordre du Chef, LN préparés des projets) : « → Wochenplan » ouvre la semaine du LN ; « Kundenstammdaten öffnen » de la même carte marche aussi
@@ -781,6 +794,9 @@ export const Z5_NEUER_MA = Object.freeze({
   "src/AuthGate.jsx": Object.freeze([
     // CSS-TELEFON (23.12, ordre du Chef sur le téléphone) : la mention légale de la porte ne descend plus sous 12 px
     Object.freeze(["color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700", "color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700"]),
+    // MA-3 24.12 (F2, clé ma:zwei_geraete_1224, éteinte) : l'écran de connexion dit que des saisies attendent encore sur l'appareil
+    Object.freeze([" import { ANMELDUNG_TEXT, wartetVorAnmeldung } from \"./lib/wartetHier1224.js\";", ""]),
+    Object.freeze(["{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: \"#F0DFB8\", background: \"rgba(185,154,86,.20)\" }} data-anker=\"anmeldung-wartet\">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}", ""]),
     // A1 23.12 : l'écran « Keine Verbindung zum Server » dit ce que l'appareil garde encore
     Object.freeze(["import { geraetHaeltText } from \"./lib/geraetHaelt1223.js\"; ", ""]),
     Object.freeze(["{geraetHaeltText() && <div role=\"status\" data-testid=\"geraet-haelt\" style={{ color: \"#8A97A6\", maxWidth: 360, fontSize: \"var(--fs-lg)\", lineHeight: 1.55 }}>{geraetHaeltText()}</div>}", ""]),
@@ -921,6 +937,13 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
 ]);
+/** ZWILLING-SMART-2 (24.12.2026, T2, clé zwilling:folgen_vor_geste_1224) : la Krankmeldung reçoit la ligne du Zwilling qu'a déjà l'Urlaub ; une condition et une valeur. Clé éteinte : rien de rendu pour « krank ». */
+export const ZS2_APP = Object.freeze([
+  Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&<ImpaktVorschau geste={a.typ} antrag={a}", "{a.typ===\"urlaub\"&&<ImpaktVorschau geste=\"urlaub\" antrag={a}"]),
+  // lot 4 : « Schicht absagen » — la question discrète sous le sélecteur de statut du Kasten ; clé éteinte : FolgenTor rend null, rien n'est chargé.
+  Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),
+  Object.freeze(["{!nurLesen&&D.status!==\"Storniert\"&&<FolgenTor geste=\"schicht_absagen\" frage=\"Was löst eine Absage aus?\" sonst=\"Diese Schicht liest der Zwilling gerade nicht.\" daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||\"\"}}/>}", ""]),
+]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
@@ -938,6 +961,19 @@ export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["SE&&(SE.ohne||[]).includes(\"kraftstoff\")?tt(\"nicht gelesen\"):", ""]),
   Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
   Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
+]);
+/** LN (a5d8e7e20ac, aa0de009060 ; 24.12.2026, ordre du Chef) : accepter ou refuser sans avoir ouvert le fichier. Défait en premier, une fois chaque morceau, ou absent. */
+export const LN_FREI_APP = Object.freeze([
+  Object.freeze(["oche\");\n  const[lnVorschau,setLn", "oche\");\n  const[seen,setSeen]=useState(new Set());const[lnVorschau,setLn"]),
+  Object.freeze(["r&&r.bi,d:r&&r.d}).grund;\n  // L", "r&&r.bi,d:r&&r.d,ungelesen:0}).grund;\n  // L"]),
+  Object.freeze(["// 24.12.2026 (ordre du Chef) : ouvrir le fichier n'est plus une condition pour décider (n°209 retiré).", "const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));"]),
+  Object.freeze(["n;}\n    // 24.12.2026 : plus de « Bitte zuerst öffnen » ici.\n    // ", "n;}\n    if((st===\"geprueft\"||st===\"abgelehnt\")&&lnMustRead(r))return toast(ft3()?tt(\"Bitte zuerst den Nachweis öffnen\"):\"Bitte zuerst den Nachweis öffnen\",\"warn\");\n    // "]),
+  Object.freeze(["top(r))return;if(nurLesenStop(r))return;\n    if(!await erstNachAntwort(setRec(r.bi,r.d,{...(r.re", "top(r))return;if(nurLesenStop(r))return;\n    if(lnMustRead(r))return toast(ft3()?tt(\"Bitte zuerst den Nachweis öffnen\"):\"Bitte zuerst den Nachweis öffnen\",\"warn\");if(!await erstNachAntwort(setRec(r.bi,r.d,{...(r.re"]),
+  Object.freeze(["rn;\n    // 24.12.2026 : plus de « Bitte zuerst öffnen » ici.\n    // ", "rn;\n    if(lnMustRead(r))return toast(ft3()?tt(\"Bitte zuerst den Nachweis öffnen\"):\"Bitte zuerst den Nachweis öffnen\",\"warn\");\n    // "]),
+  Object.freeze(["\n    setLnVorschau({...f,name:lnName(r.title,r.dd,f.name),fileId:r.rec.fileId});};", "setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));\n    setLnVorschau({...f,name:lnName(r.title,r.dd,f.name),fileId:r.rec.fileId});};/* 23.10 : `setSeen` ci-dessus debloque `lnMustRead` (n°209) — il reste POSE */"]),
+  Object.freeze([", puis 24.12.2026 (ordre du Chef).\n                Le n°209 fermait « ✓ geprüft » et « ablehnen » tant que le\n                fichier n'était pas ouvert, et le disait en ambre.\n                Ouvrir le fichier n'est plus une condition : les deux\n                boutons sont ouverts, sauf en lecture seule (`nurLesen`),\n                qui dit toujours pourquoi dans le `title`.\n                Le fichier reste à un clic, à gauche.\n                La même chose vaut pour la carte d'un jour et pour le\n                LN-Dossier (modules/ln).\n                (dix lignes, comme avant : des bancs visent des numéros) */", " : UN VERROU MUET N EST PAS UN VERROU JUSTE.\n                `pruefen` et `ablehnen` portent tous deux la garde\n                `if(lnMustRead(r))return toast(\"Bitte zuerst den Nachweis\n                oeffnen\")` — mais leur bouton est `disabled`, et un bouton\n                desactive n emet pas de clic : le message etait ecrit et\n                INATTEIGNABLE. Le voisin correct existe deja dans le module\n                LN (`LnManagementView.jsx:351`), qui affiche « zuerst\n                oeffnen » en ambre des que le verrou tombe. On reprend SA\n                convention, mot pour mot. */}\n            {lnMustRead(r)&&<span className=\"fns\" style={{color:kvFarbe(C.amber),marginLeft:8}}>· {tt(\"zuerst öffnen\")}</span>"]),
+  Object.freeze(["(24.12.2026, ordre du Chef : ouvrir le fichier n'est plus exigé). */}\n            {/* BOUTON ④ — un motif, et JAMAIS un motif vide :\n                la lecture seule (elle vaut pour toute la vue).\n                Le fichier non ouvert n'en est plus un (24.12.2026). */}\n            {r.rec&&r.rec.st&&![\"geprueft\",\"excel\",\"whatsapp\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8}} disabled={nurLesen} title={nurLesen?tt(lesegrund(r)):undefined", "sans fichier la garde « zuerst öffnen » ne mordait pas. */}\n            {/* BOUTON ④ — deux motifs possibles, et JAMAIS un motif vide :\n                la lecture seule d'abord (elle vaut pour toute la vue), la\n                pièce non ouverte ensuite. */}\n            {r.rec&&r.rec.st&&![\"geprueft\",\"excel\",\"whatsapp\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)"]),
+  Object.freeze(["sabled={nurLesen} title={nurLesen?tt(lesegrund(r)):undefined} onClick={()=>a", "sabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)} onClick={()=>a"]),
 ]);
 /** Lohn-Kopf (24.12.2026, b13413e5b13) : « Std. » au lieu de « h » dans les titres et les notes d'App.jsx ; des mots seulement, aucun calcul. Retirées en premier : une fois chacune, ou absentes. */
 export const STD_APP = Object.freeze([
@@ -969,9 +1005,45 @@ export const STD_APP = Object.freeze([
   Object.freeze(["tion\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Se", "tion\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Se"]),
   Object.freeze(["bst €/Std. → Zie", "bst €/h → Zie"]),
 ]);
+// 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
+const ZUG25_APP = Object.freeze([
+  // JUMEAU-2 (40951644295, 24.12) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte ; ligne existante complétée
+  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */",""]),
+  // 24.12 (train 27) : factures sans semaine (JUMEAU-2), fausses alertes (Z2)
+  ["mport(\"../lib/ketten/repository.js\")).kettenRepository.listeMitBedingungen()});", "mport(\"../lib/ketten/repository.js\")).kettenRepository.liste()});"],
+  [")){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */if(v===\"stamm\"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zum", ")){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v===\"stamm\"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zum"],
+  Object.freeze([", lnManagementListe",""]),
+  Object.freeze(["usePersonenLageMelden } from \"../modules/abwesenheit/usePersonenLage1224.js\"; import { personenLage } from \"../modules/abwesenheit/trittAn1224.js\"; import { ",""]),
+  Object.freeze(["import { useOhneGeschlosseneMonate } from \"../modules/zeitbefund/ohneGeschlossen1224.js\";",""]),
+  Object.freeze([",{rolle:session&&session.drole});\n  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2,session&&session.drole",");\n  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2"]),
+  Object.freeze(["st lohnIstRoh","st lohnIstAbweichung"]),
+  Object.freeze(["const lohnIstAbweichung=useOhneGeschlosseneMonate(lohnIstRoh);   // Z4 24.12 : ein abgeschlossener Monat meldet keine Abweichung mehr",""]),
+  Object.freeze(["//  24.12.2026 — UNE SEULE RÈGLE. Ce compteur refaisait la sienne et se\n  //  trompait : il disait « LN fehlt » pour un jour déjà couvert par le\n  //  Leistungsnachweis d'un autre jour (Zeitraum), et pour un Kasten où\n  //  personne n'est posé. Il lit maintenant la liste du LN-Management :\n  //  `lnStand` « fehlt » = la Schicht est finie et rien n'est là, ou le\n  //  Nachweis est refusé. Le menu, la Lage et le module disent le même\n  //  nombre. `minuteTick` : une Schicht qui finit entre au compte sans\n  //  attendre que l'écran change pour une autre raison.\n  //  Banc : src/__tests__/alarm-wahr-personen-1224/\n  const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand===\"fehlt\").length:0,[week,props.lnState,minuteTick]","const lnOffen=(()=>{if(!week)return 0;let n=0;\n    week.blocks.forEach((b,bi)=>{\n      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];\n      for(let d=0;d<7;d++){const D=b.days[d];\n      if(!(tagGeplant(D)))continue;\n      if(clean(D.status)===\"Storniert\")continue;\n      if(isX(D.ln))continue;\n      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;\n      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);\n      if(!rec||rec.st===\"abgelehnt\")n++;}});return n;})("]),
+  Object.freeze(["usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter});",""]),
+  Object.freeze([",personenLage()],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks,personenLage()","],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks"]),
+  Object.freeze(["(e)<=bis&&geplanteSchicht(e)","(e)<=bis&&clean(e.status)!==\"Storniert\""]),
+  Object.freeze([" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}",""]),
+  Object.freeze(["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""]),   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
+  Object.freeze(["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""]),   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}})}/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen}),maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}","})}\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen})"]),
+]);
+/** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
+export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
+  Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
+  Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
+]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
+  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
+  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
+]) });
+
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
-  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of STD_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
+  if (pfad === "src/legacy/App.jsx") quelle = ohneAbsageApp(quelle);
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of ZUG25_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of [...LN_FREI_APP, ...STD_APP]) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
+  for (const [neu, alt] of WILY_1224[pfad] || []) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
   quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
@@ -1001,7 +1073,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...ZS2_APP, ...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

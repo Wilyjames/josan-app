@@ -12,6 +12,7 @@ import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
 import { ohneBetraege } from "./ohneBetraege.js";
 
 export { darfLohnKette };
+import { gefallenesNeuLesen } from "../../../lib/assistent/selbstLesen1224.js";
 
 /** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
 const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
@@ -34,7 +35,7 @@ async function planUndStamm(welt) {
  * @returns { darf: false } | { darf: true, jePerson, monat, sd, res, zeilen, anomalien, blocker, pruefung, offen, klaerungen, antraege, vorschussBeantragt,
  *   vorschuesseOffen, kraftstoffOffen, fuhrparkOffen, azk, planFehlt, planFrueher (les semaines du plan pas lues, "" = aucune), freigaben, abschluss, abweichung, exporte, abrechnungen, konditionen, vormonatBrutto }
  */
-export async function lohnKetteLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
+async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
   if (!darfLohnKette(profil)) return { darf: false };
   const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, sperren, medizin] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
     import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../lohnSperren1223.js"), import("../../verwaltung/medizinUrteil.js")]);
@@ -45,7 +46,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const [{ weeks, sd }, konfigRoh, ist, antraege, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, verwaltung, sonstigeU, kraftstoffAlle, fuhrpark, exporte, freigaben, klaerRoh, lnState, abrechnungen, konditionen, auszahlungen] = await Promise.all([
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
-    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen()), import("../auszahlung1224.js").then((x) => x.auszahlungenLesen())]);
+    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen()), import("../auszahlung1224.js").then((x) => (x.darfAuszahlungLesen(profil) ? x.auszahlungenLesen() : undefined))]);
   const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []), auszahlungen, freigaben: leseFehlerFuer("state:lohnfreigabe") ? null : freigaben, wiederOffen: schalterAn("lohn:wieder_offen_zeigen_1224") === true });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter(Boolean) : null;   // un Abzug d'un mois passé, jamais décidé, attend encore (l'écran Abzüge le montre) ; mitAbzuegen ne retient que ceux du mois
@@ -99,7 +100,9 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   if (D.blocker && D.klaerungen && !leseFehlerFuer(LN.LN_KEY)) {
     const nachweisTage = weeks.flatMap((w) => woche.blockDays(w).filter((x) => String(x.status || "").trim() !== "Storniert").map((x) => ({ key: `${w.tag}|${x.block}|${x.tag}`, date: dates.dayDate(w.monday, x.tag) })).filter((x) => x.date));
     const { lnVorbereitetNurAufWunsch } = await import("../../../lib/lnPapier.js");
-    D.pruefung = abLogik.abschlussPruefung({ einsaetze, statusMap, monat: m, offeneIstZeiten: (D.offen.istOffen || []).length, lnState: lnState || {}, lohnBlocker: D.blocker.gesamt, offeneKlaerungen: D.klaerungen.length, nachweisTage, nurBestaetigt: !!konfig.nurBestaetigt,
+    // Z2 24.12 : les Tankbelege manquants du mois, comme l'écran Lohn-Monat (même interrupteur) ; pas lus : pas comptés, l'étape Kraftstoff le dit
+    const { planenSmartAn } = await import("../../planenSmart/schalter.js"), tank = planenSmartAn() && !leseFehlerFuer("state:fuelreq") ? await oder(() => kraftstoffRepository.leitstand()) : null, { belegeFehlenBis, belegeImMonat } = await import("../../planenSmart/pruefung/quellen1224.js");
+    D.pruefung = abLogik.abschlussPruefung({ einsaetze, statusMap, monat: m, offeneIstZeiten: (D.offen.istOffen || []).length, lnState: lnState || {}, lohnBlocker: D.blocker.gesamt, offeneKlaerungen: D.klaerungen.length, offeneBelege: belegeImMonat(belegeFehlenBis({ anfragen: tank && tank.anfragen, monat: m, jetzt: new Date(jetztMs) })), nachweisTage, nurBestaetigt: !!konfig.nurBestaetigt,
       wochen: lnVorbereitetNurAufWunsch() ? weeks : null, offeneKonstate: L.konstatOffenImMonat({ einsaetze, konfig, ist, befund: befund, monat: m, statusMap }), konstatPflicht: schalterAn(abLogik.KONSTAT_PFLICHT_SCHALTER) === true });
   }
   await atem();
@@ -112,4 +115,12 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };
   D.ungesehen = async (rolle) => { const { ungeseheneGruppen } = await import("../stunden1224/faelle.js"); return inRuhe(ungeseheneGruppen({ weeks, magazine, rolle })); };
   return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
+}
+
+// N6 24.12 (Auftrag des Chefs : lesen statt « nicht gelesen ») : ist eine Quelle gefallen, holt die Kette sie einmal selbst nach. Ein verweigertes Recht wird nicht noch einmal gefragt.
+const QUELLEN = [...RECHNEN, "state:lohnfreigabe", "state:lohnexporte", "state:lohn", "state:sonstige_antraege", "state:fuelreq", "state:fuhrpark", "state:lohnabzug_fuhrpark"];
+const gefallen = () => QUELLEN.some((k) => { const f = leseFehlerFuer(k); return !!f && f.abgelehnt !== true && f.status !== 403; });
+export async function lohnKetteLesen(o = {}, { nachholen = gefallenesNeuLesen } = {}) {
+  const D = await einmalLesen(o); if (!D.darf || !(gefallen() || D.planFehlt || D.planFrueher)) return D;
+  await nachholen(); return einmalLesen(o);
 }

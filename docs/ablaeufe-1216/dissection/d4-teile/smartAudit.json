@@ -17,7 +17,7 @@
     [
      1,
      37,
-     "useAbweichungenWelt : useQuery(NK_QK) sur nichtkonformitaetenRepository.liste() (lecture de state:nichtkonformitaeten) pour welt.abweichungen du Josan-Assistent ; rend null sur erreur ou non lu (S094-4), jamais une liste périmée. Aucune écriture."
+     "useAbweichungenWelt : useQuery(NK_QK) sur nichtkonformitaetenRepository.liste() (lecture de state:nichtkonformitaeten) pour welt.abweichungen du Wily ; rend null sur erreur ou non lu (S094-4), jamais une liste périmée. Aucune écriture."
     ]
    ]
   },
@@ -497,7 +497,7 @@
     [
      1,
      49,
-     "Feuille CSS des cibles 44 px (tactile) de la Lage et du Josan Assistant ; zieleStilEinsetzen la pose dans <head> sous smart.ziele_44. Écriture DOM d'affichage seulement."
+     "Feuille CSS des cibles 44 px (tactile) de la Lage et du Wily ; zieleStilEinsetzen la pose dans <head> sous smart.ziele_44. Écriture DOM d'affichage seulement."
     ]
    ]
   },
@@ -517,7 +517,7 @@
     [
      1,
      59,
-     "Hôte du bilan « Was hat Josan verhindert? » : choisit la semaine parmi les photos (bilanzZeitraeume), calcule bilanzDerWoche, nomme les semaines sans photo sous smart:bilanz_luecke, BilanzStunden (zwilling:raccord_36_1213). Aucune écriture."
+     "Hôte du bilan « Was hat Wily verhindert? » : choisit la semaine parmi les photos (bilanzZeitraeume), calcule bilanzDerWoche, nomme les semaines sans photo sous smart:bilanz_luecke, BilanzStunden (zwilling:raccord_36_1213). Aucune écriture."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      1,
      64,
-     "Bouton Josan fixe avec pastille (zahl/dringend/anderswo) et retrait au défilement pour le MA (rolltWache) ; navigation seule (onOeffnen). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Bouton Wily fixe avec pastille (zahl/dringend/anderswo) et retrait au défilement pour le MA (rolltWache) ; navigation seule (onOeffnen). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -687,7 +687,7 @@
     [
      1,
      99,
-     "Tiroir de Josan sur l'écran courant : contexte de l'écran, phrases de la bande (JosanSatz avec gestes onGehZu/onSpaeter/onDossier fournis par l'hôte), ZwillingStimme (zwilling:modul_band_1213), champ de question rendu par l'hôte ; « ne calcule rien et n'écrit rien »."
+     "Tiroir de Wily sur l'écran courant : contexte de l'écran, phrases de la bande (JosanSatz avec gestes onGehZu/onSpaeter/onDossier fournis par l'hôte), ZwillingStimme (zwilling:modul_band_1213), champ de question rendu par l'hôte ; « ne calcule rien et n'écrit rien »."
     ]
    ]
   },
@@ -797,7 +797,7 @@
     [
      99,
      146,
-     "anlegen l.108 : ÉCRITURE sSet l.114 (constat seul) ou l.117 + Verlauf dossier_angelegt ; abgleichen l.125 : constat automatique de la file, ÉCRITURE sSet l.132, Verlauf par événement (fakt_geaendert, loesung_festgestellt, fakt_wieder_da, aufschub_abgelaufen, entschieden) au nom de Josan."
+     "anlegen l.108 : ÉCRITURE sSet l.114 (constat seul) ou l.117 + Verlauf dossier_angelegt ; abgleichen l.125 : constat automatique de la file, ÉCRITURE sSet l.132, Verlauf par événement (fakt_geaendert, loesung_festgestellt, fakt_wieder_da, aufschub_abgelaufen, entschieden) au nom de Wily."
     ],
     [
      147,
@@ -887,7 +887,7 @@
     [
      1,
      53,
-     "En-tête bande « Josan denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "En-tête bande « Wily denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      54,
@@ -1002,7 +1002,7 @@
     [
      513,
      600,
-     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Wily (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -2063,7 +2063,7 @@
      "cible": "state:smart-bilanz (wochen[])"
     }
    ],
-   "ecran": "Lage › bilan « Was hat Josan verhindert? » (BilanzWoche, effet App.jsx:4609)",
+   "ecran": "Lage › bilan « Was hat Wily verhindert? » (BilanzWoche, effet App.jsx:4609)",
    "bouton": null,
    "declencheur": "ouverture d'écran",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:321)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -2265,7 +2265,7 @@
      "cible": "state:dossiers"
     }
    ],
-   "ecran": "Lage / bande Josan › « Dossier öffnen » (effet App.jsx:4891)",
+   "ecran": "Lage / bande Wily › « Dossier öffnen » (effet App.jsx:4891)",
    "bouton": "Dossier öffnen",
    "declencheur": "clic",
    "suivants": [
@@ -3585,8 +3585,8 @@
    "titre_de": "Dossier zu einer Entscheidung führen (Einsatzleitung)",
    "ereignis": {
     "art": "eingabe",
-    "quoi": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
-    "ou": "src/modules/smart/components/JosanBand.jsx:97"
+    "quoi": "« Dossier öffnen » sur une phrase de Wily (bande ou Lage)",
+    "ou": "src/modules/smart/components/JosanBand.jsx:98"
    },
    "erkennung": {
     "heute": "src/legacy/App.jsx:4902 (anlegen au clic, sur une entscheidung déjà dans la file)",
@@ -3641,7 +3641,7 @@
     {
      "geste": "smart.dossierAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "Lage / bande Josan › Dossier öffnen",
+     "ecran": "Lage / bande Wily › Dossier öffnen",
      "teile": [
       [
        "smart.dossierWeitergeben",
@@ -3856,7 +3856,7 @@
   },
   {
    "id": "D4.smart.bilanzWochenbild",
-   "titre_de": "Wochenbild der Josan-Bilanz festhalten",
+   "titre_de": "Wochenbild der Wily-Bilanz festhalten",
    "ereignis": {
     "art": "frist",
     "quoi": "ouverture de la Lage dans une nouvelle semaine",
@@ -3880,7 +3880,7 @@
     "wo": [],
     "granularite": "aucun"
    },
-   "kette": "aucune suite : l'image est lue par la carte « Was hat Josan verhindert? »",
+   "kette": "aucune suite : l'image est lue par la carte « Was hat Wily verhindert? »",
    "schutz": [
     {
      "ou": "src/modules/smart/bilanzRepository.js:36",
@@ -3918,7 +3918,7 @@
   },
   {
    "id": "D4.smart.kiSchalter",
-   "titre_de": "KI-Modell für Josan ein- oder ausschalten (Chefin)",
+   "titre_de": "KI-Modell für Wily ein- oder ausschalten (Chefin)",
    "ereignis": {
     "art": "eingabe",
     "quoi": "interrupteur KI dans l'assistant",

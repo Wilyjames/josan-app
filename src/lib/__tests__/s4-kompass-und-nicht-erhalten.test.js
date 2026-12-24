@@ -432,7 +432,7 @@ describe("S4 · unité — le matériel attendu se lit par Kasten, pas par jour"
     expect(m.posten).toBeNull();
   });
 
-  it("la propriété non lue reste `null` et ne devient pas « Josan »", () => {
+  it("la propriété non lue reste `null` et ne devient pas « Wily »", () => {
     expect(materialDerSchicht([], [], null).eigentum).toBeNull();
     expect(materialDerSchicht([], [], { wert: "fremd", firma: "Muster-Bau GmbH" }).eigentum.label)
       .toBeTruthy();

@@ -26,7 +26,7 @@ const JETZT = new Date("2026-12-23T09:00:00Z");
 const EL = { drole: "einsatzleiter", person: { name: "Eva Einsatz" } }; const M = { drole: "master", person: { name: "Mia Master" } };
 const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen: { ohneKonto: async () => [], ist: async () => ({}), ln: async () => ({}), ...lesen } }) : Promise.resolve(b); };
 const gesendet = []; const geoeffnet = [];
-const T = () => mitBueroTueren({ sende: async (n) => { gesendet.push(n); return {}; }, gehZu: (z) => { geoeffnet.push(z); } });
+const T = () => mitBueroTueren({ sende: async (n) => { gesendet.push(n); return {}; }, gehZu: (z) => { geoeffnet.push(z); }, planWarten: 40 });
 const ja = (b, kontext = M) => auftragAusfuehren(b.auftrag, { akteur: { name: kontext.person.name, rolle: kontext.drole }, tueren: T(), speicher: null, frage: "x" });
 const zurueck = (lauf) => rueckgaengigAusfuehren(lauf, { tueren: T(), akteur: { name: "Mia Master" } });
 const grund = (b) => b.pruefungen.at(-1).text;
@@ -37,7 +37,8 @@ beforeEach(() => {
 });
 
 it("AUS, sans profil, ou une autre phrase : null, et les portes sont celles d'hier", () => {
-  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere die Unterschrift des Kunden an.", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
+  expect(bueroBefehl("Fordere die Unterschrift des Kunden an.", { welt: WELT, kontext: M, jetzt: JETZT }).buero.id).toBe("unterschrift");   // 24.12 : la demande va à qui porte le Leistungsnachweis sur place, plus « Empfänger unbekannt »
+  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: { drole: null } })).toBeNull();
   delete KARTE["josan:zwilling_eins_1223"]; const t = {};
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: M })).toBeNull(); expect(mitBueroTueren(t)).toBe(t);
@@ -75,7 +76,7 @@ describe("demander ce qui manque", () => {
     expect(grund(await karte("Fordere die Ist-Zeiten von Stefan an"))).toContain("Mehrere Personen heißen so: Stefan");
     const n = await karte("Fordere die fehlenden Ist-Zeiten an", { lesen: { ist: async () => null } }); expect(n.blockiert).toBe(true); expect(grund(n)).toContain("nicht gelesen");
     expect(grund(await karte("Fordere die fehlenden Ist-Zeiten der KW 20 an"))).toContain("nicht geladen");
-    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toContain("nicht gelesen");
+    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toBe("Kein Tankbeleg fehlt.");   // N3 : pas chargé, Josan lit lui-même ; la base du banc est vide
   });
   it("déjà demandé aujourd'hui, sans compte : dit, et le retour ne touche pas la demande d'avant", async () => {
     const b = await karte("Fordere die fehlenden Ist-Zeiten an.");
@@ -150,12 +151,12 @@ describe("nouvelles et plan", () => {
   });
   it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans la vue Plan : rien", async () => {
     const b = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 52"]);
-    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");
+    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
     expect(bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).toBeNull();
   });
 });
 
-it("sous sa Stufe, Josan lit et montre, mais le seul bouton ouvre l'écran", async () => {
+it("sous sa Stufe, Wily lit et montre, mais le seul bouton ouvre l'écran", async () => {
   KARTE["josan:voll_handeln_1213"] = "an"; const { auftragZeile } = await import("../../lib/assistent/wissen/vollHandeln.js"); const id = auftragZeile("erinnern").zeile;
   const mit = (stufe) => ({ ...WELT, wissen: { zwillingAutonomie: { zeilen: [{ id, stufe, grenze: 5 }] } } });
   const b = await karte("Fordere die fehlenden Ist-Zeiten an.", { welt: mit(2) }); expect(b.auftrag.id).toBe("erinnern:vorbereitet"); expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]); expect(b.entwurf.zeilen).toContainEqual(["An (2)", "Max Muster, Erika Beispiel"]); expect(b.blockiert).toBe(false);

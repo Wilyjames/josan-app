@@ -34,6 +34,7 @@ const LADEPHASE = [
   ["schichten = null, antraege = null }) {\n  const teile = heuteBueroTeile({ schichten, antraege });", "schichten = null, antraege = null, laedt = false }) {\n  const teile = heuteBueroTeile({ schichten, antraege, laedt });"],
   ["const heute = heuteIso();", "const heute = heuteIso(), laedt = useLadephase();"],
   ["antraege={antraege} />;", "antraege={antraege} laedt={laedt} />;"],
+  ["<b>Josan</b>: {teile.map", "<b>Wily</b>: {teile.map"],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
 ];
 
 beforeAll(async () => {
@@ -69,8 +70,8 @@ describe("① AUS : à l'octet de la prod", () => {
   });
 });
 
-describe("② AN : une feuille avant la ligne Josan, profils Leitung seulement", () => {
-  it("chefin, master, einsatzleiter : <style data-v2-lage-desktop> en premier, puis Josan, puis l'élément", () => {
+describe("② AN : une feuille avant la ligne Wily, profils Leitung seulement", () => {
+  it("chefin, master, einsatzleiter : <style data-v2-lage-desktop> en premier, puis Wily, puis l'élément", () => {
     setzen("an");
     for (const p of PROFILE) {
       const html = renderToStaticMarkup(heuteBueroDazu(p, EL));

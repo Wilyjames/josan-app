@@ -129,7 +129,7 @@ ma-a5|Material als nicht erhalten melden
 ma-a6|eine Abweichung melden
 ma-a7|der Dispo sagen|, dass ich krank bin
 ma-a8|mir meine Schicht vorlesen`.split("\n").map((z) => { const [id, kopf, nach = ""] = z.split("|"); return { id, kopf, nach }; });
-const FORMEN = [["Kannst du", "?"], ["Könntest du", "?"], ["Würdest du bitte", "?"], ["Bitte", "."], ["Können Sie", "?"], ["Josan, kannst du mal", " bitte?"]];
+const FORMEN = [["Kannst du", "?"], ["Könntest du", "?"], ["Würdest du bitte", "?"], ["Bitte", "."], ["Können Sie", "?"], ["Wily, kannst du mal", " bitte?"]];
 const fall = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const wie = (s) => fall(s).replace(/^(\p{L}+?)e? /u, "$1 ");   // « Such » et « Suche », « Leg » et « Lege »
 
@@ -182,7 +182,7 @@ describe("eine Frage bleibt eine Frage, ein Nein bleibt ein Nein", () => {
   it("sagen, zeigen, erklären, prüfen ob", () => { for (const q of ["Kannst du mir sagen, wer morgen krank ist?", "Kannst du mir sagen wer morgen fehlt", "Könntest du mir zeigen, wer frei ist?", "Kannst du mir den Verlauf zeigen?", "Kannst du mir das erklären?", "Kannst du mir helfen?", "Kannst du prüfen, ob alle bestätigt haben?", "Bitte sag mir, wer fehlt?", "Wer kann morgen einplanen?", "Kann ich Max Muster morgen einplanen?", "Können wir morgen planen?", "Was kannst du planen?", "Kannst du planen?", "Bitte Max Muster", "Bitte um Rückruf"]) if (!q.startsWith("Bitte sag")) expect(alsBefehl(q), q).toBe(null); expect(weg("Bitte sag mir, wer fehlt?").b).toBeFalsy(); });
   it("krankmelden : für die genannte Person, nie für den, der spricht", () => {
     for (const [q, b] of [["Kannst du Max Muster krankmelden?", "Trag eine Krankmeldung für Max Muster ein"], ["Kannst du Max Muster ab morgen krank melden?", "Trag eine Krankmeldung für Max Muster ein, ab morgen"], ["Melde Max Muster krank", "Trag eine Krankmeldung für Max Muster ein"], ["Kannst du mich krank melden?", "Melde mich krank"]]) expect(alsBefehl(q), q).toBe(b);
-    expect(weg("Kannst du Max Muster krankmelden?").b.buero.id).toBe("krank"); expect(alsBefehl("Melde mich krank")).toBe(null);
+    expect(weg("Kannst du Max Muster krankmelden?").b.buero.id).toBe("krank_eintragen"); expect(alsBefehl("Melde mich krank")).toBe(null);
   });
   it("der Auftrag am Satzende : kein « Meintest du », auch türkisch", () => { for (const q of ["Max Muster morgen einplanen", "Max Muster yarın planla"]) { const { e, b } = weg(q); expect(b && b.titel, q).toBe(weg("Plane Max Muster morgen ein").b.titel); expect(e.frage, q).not.toBe("wissen:frage_nah"); } expect(weg("Lässt sich Max Muster morgen einplanen?").b).toBeFalsy(); });
   it("etwas schicken lassen ist kein Auftrag", () => { for (const q of ["Kannst du mir den Plan schicken?", "Kannst du uns die Fahrerliste senden?"]) expect(alsBefehl(q), q).toBe(null); });
@@ -191,11 +191,15 @@ describe("eine Frage bleibt eine Frage, ein Nein bleibt ein Nein", () => {
 });
 
 describe("die anderen Sprachen", () => {
-  it("fr, en, tr, pl, ro : der Befehl, den Josan schon kennt", () => {
+  it("fr, en, tr, pl, ro : der Befehl, den Wily schon kennt", () => {
     for (const [q, s] of [["Peux-tu planifier Max Muster demain ?", "Planifie Max Muster demain"], ["Tu pourrais me rappeler demain à 8h : contrat", "Rappelle-moi demain à 8h : contrat"], ["Peux-tu me dire quand le LN Hanau arrive ?", "Dis-moi quand le LN Hanau arrive"],
       ["Can you please schedule Max Muster tomorrow?", "Schedule Max Muster tomorrow"], ["Could you let me know when the LN Hanau is in?", "Let me know when the LN Hanau is in"], ["Max Muster'i yarın planlar mısın?", "Max Muster'i yarın planla"], ["Eksik saatleri isteyebilir misin?", "Eksik saatleri iste"],
       ["Czy możesz zaplanować Max Muster jutro?", "Zaplanuj Max Muster jutro"], ["Poți să planifici Max Muster mâine?", "Planifică Max Muster mâine"]]) expect(alsBefehl(q), q).toBe(s);
     for (const q of ["Peux-tu me montrer qui est absent ?", "Peux-tu me dire qui est absent ?", "Can you show me who is free?", "Can you tell me who is free?", "Can you help?", "Bana yardım eder misin?", "Czy możesz mi pomóc?"]) expect(alsBefehl(q), q).toBe(null);
     for (const q of ["Peux-tu planifier Max Muster demain ?", "Can you please schedule Max Muster tomorrow?", "Czy możesz zaplanować Max Muster jutro?", "Poți să planifici Max Muster mâine?", "Max Muster yarın planlar mısın?"]) expect(weg(q).b && weg(q).b.titel, q).toMatch(/^Im Plan schreiben/);
+  });
+  it("les ordres du Lohn dits poliment (A5)", () => {
+    expect(alsBefehl("Kannst du den Lohn von Max Muster freigeben?")).toBe("Gib den Lohn von Max Muster frei"); expect(alsBefehl("Könntest du bitte den Vorschuss von Max Muster genehmigen?")).toBe("Genehmige den Vorschuss von Max Muster");
+    expect(alsBefehl("Kannst du Max Muster 50 Euro abziehen?")).toBe("Zieh Max Muster 50 Euro ab");
   });
 });

@@ -115,7 +115,7 @@ export const KOMMUNIKATION = Object.freeze([
       const p = msgs && themen.includes("problem") ? msgsBefund({ msgs, mitarbeiter: ma(sd), weeks: wochen, sichtbar: (m) => msgTopic(m) === "problem", heute, jetzt }) : null;
       return vereinen([{ name: "Gemeldete Probleme", befund: p && { ...p, ruhigText: "Kein gemeldetes Problem ohne Antwort" } }, { name: "Aufgaben aus dem Chat", befund: teamPost && ken.length ? chatAufgabenBefund(teamPost, { meine, heute }) : null }]);
     } },
-  { id: "assistent", viertel: KO, name: "Josan", haus: "org.stimme", orte: ["mod.assistent"], ansicht: "assistent", rechte: ["assistent"],
+  { id: "assistent", viertel: KO, name: "Wily", haus: "org.stimme", orte: ["mod.assistent"], ansicht: "assistent", rechte: ["assistent"],
     tut: "Die Stimme: du fragst in eigenen Worten, er antwortet mit den Daten der App und führt erst nach deinem Ja aus.",
     quellen: [["vorbereitungen", "Deine Vorbereitungen"]],
     rechne: async ({ vorbereitungen }) => assistentBefund((await import("../../../../assistent/dauerauftragServer.js")).wartendeVorbereitungen(vorbereitungen), vorbereitungen) },

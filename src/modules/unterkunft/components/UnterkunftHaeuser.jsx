@@ -6,7 +6,7 @@
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
 import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -501,7 +501,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
                 {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}
                 {u.notiz && <span>📝 {u.notiz}</span>}
-              </div>
+              </div><VerbundenKnopf objekt={{ art: "haus", id: u.id }} />
 
               {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
               {(u.belegungen || []).length > 0 &&
@@ -746,7 +746,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   });
                   if (!a || !a.ok) return;
                   try {
-                    await unterkunftRepository.loeschen(u.id, akteur, a.text);
+                    const zw = await import("../../zwillingNacht/sofortTor.js").then((m) => m.hausSofortVor(u.id)).catch(() => null); await unterkunftRepository.loeschen(u.id, akteur, a.text); if (zw) zw();   /* T3 (24.12.) : clé zwilling:nacht_probe_1224 AUS → rien */
                     toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>

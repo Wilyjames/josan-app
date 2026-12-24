@@ -18,14 +18,12 @@ export const SERVER_JOBS_VON_HAND = Object.freeze({
   "signale-v2-fuhrpark": "supabase/migrations/20261216300000_signale_v2.sql",
   "signale-v2-ln-woche": "supabase/migrations/20261216300000_signale_v2.sql",
   "tagesbericht-anhang-loeschen": "supabase/functions/tagesbericht-anhang-loeschen/index.ts",
-  "v2-sicht-audit-purge": "docs/schalter/concept-v2-sicht-audit-1220.md",
-  "zwilling-vertretung-rechte-1223": "supabase/migrations/20261217200500_fix_vertretung_recht.sql",
 });
 
 export const SERVER_JOBS = Object.freeze([
   "au-fehlt-server", "aufbewahrung-inventar", "bestaetigung-ep-erinnern", "dokumente-ablauf", "dokumente-blob-nachzug", "erinnerungen-verarbeiten", "event-log-partitionen", "fuhrpark-adac",
   "fuhrpark-fristen", "fuhrpark-fs-60", "fuhrpark-glocken", "fuhrpark-tuev-60", "g6-event-log-pflege", "geld-lexoffice-auto-abgleich",
-  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
+  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "ks-schaetz-waechter", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
   "l2-fristen-glocken", "l3-klaerung-fristen", "ln-mail", "ln-offenbach-ln-fehlt", "ma-fristen-glocken", "material-bestand", "material-miete-ende",
   "n3-bg-frist", "n3-fz-tuev-sortie", "n3-ln-kw-fehlt-alle", "n3-lv-verbrauch", "netz-perf-weiter", "notifications-gelesen-purge",
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
@@ -34,11 +32,13 @@ export const SERVER_JOBS = Object.freeze([
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen", "zwilling-tag-vorbei",
   // 24.12 : posés en production depuis le 22.12 (avant : une liste à part, pas encore montrée)
   "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
-  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung",
+  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
+  // 24.12, Zug 25 : posés avec 20261224005600, 005700, 005900, 006100, 006300
+  "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich", "zwilling-ereignis-ausgang", "glocken-rest-geregelt",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 
-/** Les jobs des migrations du dépôt PAS ENCORE posées (aujourd'hui : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
+/** Les jobs des migrations du dépôt PAS ENCORE posées (24.12, Zug 25 : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
  *  « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
 export const SERVER_JOBS_NOCH_NICHT = Object.freeze([]);
 
@@ -58,19 +58,19 @@ const BEREICH_NACH_NAME = [
   [/^(fuhrpark-|n3-fz-|signale-v2-fuhrpark)/, "Fuhrpark"],
   [/^(material-|psa-|aufbewahrung-inventar)/, "Material"],
   [/^unterkunft-/, "Unterkunft"],
-  [/^(kraftstoff-|geld-|zuordnung-)/, "Kraftstoff und Geld"],
+  [/^(kraftstoff-|geld-|zuordnung-|ks-)/, "Kraftstoff und Geld"],
   [/^(ln-|n3-ln-|n3-lv-|signale-v2-ln-)/, "Leistungsnachweise"],
-  [/^(ma-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
+  [/^(ma-|dok-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|ketten-|zwilling-|signale-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|ketten-|zwilling-|signale-|glocken-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 
 /** Ce qui ne tourne QUE dans un navigateur ouvert (preuve : la ligne de code). */
 export const BROWSER = Object.freeze([
   { id: "kompass", quelle: "kompass", text: "Kompass-Prüfungen (Regeln, die ein offener Browser misst und meldet)", bereich: "alle Bereiche",
-    beleg: "src/modules/zwillingZustand/zustand.js:157" },
+    beleg: "src/modules/zwillingZustand/zustand.js:158" },
   { id: "assistent", quelle: "assistent", text: "Befunde der Assistenten", bereich: "alle Bereiche", beleg: "src/modules/zwillingZustand/laden.js:50" },
   { id: "vernetzung-faellig", quelle: null, text: "Fällige Vernetzungs-Aufträge ausführen", bereich: "Zwilling und Vernetzung",
     beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:26", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Überblick“ öffnet." },

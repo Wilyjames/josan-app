@@ -40,7 +40,7 @@ const jetztMin = (welt) => { const j = welt && welt.jetzt; const t = j instanceo
 
 /** Kein Urteil heißt nicht « keine Schicht » : steht jemand im Wochenplan dieser Woche, sagt der Satz es ; gezählt wird hier nichts (dieser Leser kennt woche.js nicht). */
 function ohneUrteil(stand, heute) {
-  const w = wocheWaehlen(stand, heute).week, da = liste(w && w.blocks).some((b) => liste(b && b.pers).some((p) => Object.values((p && p.perDay) || {}).some((d) => d && String(d.gemeldet || "").trim())));
+  const w = wocheWaehlen(stand, heute).week, da = liste(w && w.blocks).some((b) => liste(b && b.pers).some((p) => Object.values((p && p.perDay) || {}).some((d) => d && String(d.abgerechnet || d.gemeldet || "").trim())));
   return da ? "Für diese Woche hat der Zwilling noch kein Urteil. Die geplanten Schichten stehen im Wochenplan." : "Diese Woche ist keine Schicht geplant.";
 }
 
@@ -50,7 +50,7 @@ export function v2Antworten(p = {}, welt = {}) { const a = v2AntwortenRoh(p, wel
   const jm = jetztMin(welt);
   const heute = jm != null ? berlinTeile(jm).tag : "";
   const absicht = absichtErkennen(p.text || "");
-  const grenzeMit = (offen, nicht = NICHT_GEPRUEFT) => `Nur lesen: Josan führt nichts aus. ${nicht}${offen.length ? ` Nicht gelesen: ${offen.join(", ")} — solange ist kein Verdikt „bereit“.` : ""}`;
+  const grenzeMit = (offen, nicht = NICHT_GEPRUEFT) => `Nur lesen: Wily führt nichts aus. ${nicht}${offen.length ? ` Nicht gelesen: ${offen.join(", ")} — solange ist kein Verdikt „bereit“.` : ""}`;
   let grenze = grenzeMit([]);
   if (!stand) {
     return { gemessen: false, kopf: "Verdikte des Zwillings: der Wochenplan ist nicht gelesen.", zeilen: [], grenze, ziel: PLAN,

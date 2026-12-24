@@ -97,6 +97,7 @@ const IMPORTEURE_ERLAUBT = Object.freeze({
   "modules/planspiel1215/host/wirtschaftGeld1222.js": ["BETRAEGE_STANDARD", "betraegeFuer"],   // 22.12 M.7 : planspiel:wirtschaft_1222 et planspiel:innen_modell_1222 AUS
   "modules/v2/ansicht/inverse/reelSchalter.js": ["BETRAEGE_STANDARD"],
   "modules/v2/ansicht/inverse/reelWelt.js": ["BETRAEGE_STANDARD", "betraegeFuer"],
+  "modules/zielPlan1224/dreiPlaene.js": ["betraegeFuer"],   // ZWILLING-SMART-4, 24.12 : zwilling:ziel_drei_plaene_1224 AUS (« Ein Ziel, drei Pläne » : les montants seulement pour qui les voit)
   "modules/v2/ansicht/tafelZusatz/rahmenTafel.js": ["RESERVE_SOLL_STANDARD", "aenderungsLast", "erwerbWirkung", "reserveSollPruefen"],   // 80cd546ff22 (train 6, K-CONCEPT-TAFEL T3) : concept:v2_reserve_soll_1220 AUS
 });
 describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lecteurs nommés d'inverse-reel", () => {
@@ -118,9 +119,9 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
     const INVERSE = ["src/modules/v2/ansicht/inverse/reelSchalter.js", "src/modules/v2/ansicht/inverse/reelWelt.js"];
     const rel = (f) => f.slice(SRC.length - "src".length);
     const TAFEL = ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js"];   // 80cd546ff22 (train 6) : concept:v2_reserve_soll_1220 AUS — LISTE EXACTE
-    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL, "src/modules/planspiel1215/host/wirtschaftGeld1222.js"].sort());
+    expect(importeure.map(rel).sort()).toEqual([...INVERSE, ...TAFEL, "src/modules/planspiel1215/host/wirtschaftGeld1222.js", "src/modules/zielPlan1224/dreiPlaene.js"].sort());
     const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
-    expect(vonInverse).toEqual(["src/modules/planspiel1215/host/KonzeptInverse1221.jsx", "src/modules/planspiel1215/host/KonzeptKrise1221.jsx", "src/modules/planspiel1215/host/konzeptInverseModell1221.js", "src/modules/planspiel1215/host/konzeptKriseModell1221.js", "src/modules/planspiel1215/host/plan1222/ville-entscheidungen/verbessern.js", /* K10, 22.12 : planspiel:ville_entscheidungen_1222 (AUS : non chargé), strategieReal seul */ "src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);   // + C2-PS-KONZEPT-KRISE P1 et P3 (21.12) : la crise et le jumeau inversé du Planspiel lisent zielEcht / strategieReal / betragRolle (clés planspiel:konzept_krise_1221, planspiel:konzept_inverse_1221 AUS)
+    expect(vonInverse).toEqual(["src/modules/planspiel1215/host/KonzeptInverse1221.jsx", "src/modules/planspiel1215/host/KonzeptKrise1221.jsx", "src/modules/planspiel1215/host/konzeptInverseModell1221.js", "src/modules/planspiel1215/host/konzeptKriseModell1221.js", "src/modules/planspiel1215/host/plan1222/ville-entscheidungen/verbessern.js", /* K10, 22.12 : planspiel:ville_entscheidungen_1222 (AUS : non chargé), strategieReal seul */ "src/modules/v2/ansicht/inverse/InverseEcht.jsx", /* JUMEAU-3, 24.12 : zwilling:ruhe_1224 (AUS : rien de plus au rendu), la carte « Ziel, Abstand, bester Schritt » lit zielEcht / strategieReal */ "src/modules/v2/ansicht/inverse/VergleichRuhe1224.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js", /* ZWILLING-SMART-4, 24.12 : zwilling:ziel_drei_plaene_1224 (AUS : null), betraegeDarf et betragRolle */ "src/modules/zielPlan1224/ZielPlanHost.jsx", "src/modules/zielPlan1224/dreiPlaene.js"]);   // + C2-PS-KONZEPT-KRISE P1 et P3 (21.12) : la crise et le jumeau inversé du Planspiel lisent zielEcht / strategieReal / betragRolle (clés planspiel:konzept_krise_1221, planspiel:konzept_inverse_1221 AUS)
     expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);
   });
 });

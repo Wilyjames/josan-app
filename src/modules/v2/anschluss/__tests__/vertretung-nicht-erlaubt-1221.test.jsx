@@ -150,7 +150,9 @@ const BASIS = "36289ec2303";
 const HOSTS = ["src/modules/tagesbericht/repository.js", "src/modules/v2/anschluss/EchtAnsicht.jsx", "src/modules/v2/anschluss/QuellenBand.jsx",
   "src/modules/v2/anschluss/quellenZeit.js", "src/modules/v2/ansicht/quellenUnten1221.jsx", "src/modules/v2/ansicht/quellenUnten1221Schalter.js"];
 // C2-PROFILE13 (4f5b385371a, en production depuis h97a) : la lecture d'équipe ne part plus pour qui le serveur refuse. LISTE FERMÉE, mot pour mot.
-const SPAETER = ["    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
+const SPAETER = [
+  // WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily
+  "      <p className=\"v2e-leise\">{tt(\"Für Verstärkung kennt die App keinen Preis: „nicht gemessen“, nie geschätzt. Wily bucht und teilt nie selbst ein.\")}</p>","    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
 const MEHR_1223 = {
   "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
   "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,

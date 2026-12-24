@@ -28,7 +28,7 @@ const z = (fn, name, id) => [fn, name, "", "", id];
 const leer = () => ["", "", "", "", ""];
 const heute = new Date();
 const WERTE = {
-  "app:stammdaten": { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
+  "app:stammdaten": { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
   "plan:week:KW45": { tag: "KW45", monday: new Date(Date.UTC(heute.getUTCFullYear(), heute.getUTCMonth(), heute.getUTCDate() + 8 - (heute.getUTCDay() || 7))).toISOString(), blocks: [
     { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [], p: [[leer(), z("100", "Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] },
     { a: "Baustelle B", rn: "", t: ["", "B", "", "", "", "", ""], d: [], m: [], p: [[leer(), z("100", "Carl Cohn", "carl-c"), leer(), leer(), leer(), leer(), leer()]] }] },

@@ -452,13 +452,12 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 23.12 · CSS-BUERO (scène pleine). « Frei geworden » : la note prenait la ligne, le nom et le chantier tombaient à 12 signes de large ; elle passe dessous. */
 @media (min-width:431px){.dispo-plan .pa2-frei .pa2-zeile>.pa2-was{flex-basis:min(100%,24rem)}}
 /* 23.12 · CSS-BUERO : LE WOCHENPLAN COMMENCE PLUS HAUT à l'ordinateur (1950 avant le tableau). L'ordre des bandeaux vient d'ordres du Chef : il ne change pas.
-   Les petits se mettent à deux, puis à trois par ligne ; la question à Josan tient sur une ligne ; l'assistant au repos est plus court et défile. Un mode actif (bord pointillé) ou une saisie ouverte (.gb-fokus) garde toute la ligne. */
+   Les petits prennent toute la ligne, comme le 22.12. (wochenplanMitte1224.css) ; la question à Josan tient sur une ligne ; l'assistant au repos est plus court et défile. Un mode actif (bord pointillé) ou une saisie ouverte (.gb-fokus) garde toute la ligne. */
 @media (min-width:1024px){
 .content .dispo-plan[data-anker="plan"]{flex-flow:row wrap;column-gap:8px;align-content:flex-start}
 .dispo-plan>*{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box}
 .dispo-plan>#geo-lauf:has(+.dist-korr>[data-anker="distanz.korrektur-auf"]){flex:1 1 0}
 .dispo-plan>#geo-lauf+.dist-korr:has(>[data-anker="distanz.korrektur-auf"]){flex:0 0 auto;margin:0 8px 8px}
-.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex:1 1 calc(50% - 8px)}
 .dispo-plan>.geld-banner:has([data-anker="barem.feinjustierung"])>.jw{flex:0 1 18rem;width:auto;padding:0;border:0;background:none}
 .content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;gap:4px 16px;padding:10px 16px}
 .content .dispo-plan>.card.ja>*{flex:1 1 100%}
@@ -470,8 +469,9 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>.dist-korr{margin-block:0 8px}}
 /* 24.12.2026 — Planungsassistent : quand un jour est ouvert, les onglets gardent leur hauteur ; c'est la liste qui défile. */
 .pa2-koerper>.pa2-reiter{flex:none}
-@media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
 @media (max-width:40rem){ .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile)>.lnp-kopf .lnp-titel.lnp-titel{display:block;align-content:center;text-align:start}
  /* une étiquette sur deux lignes grandit avec son texte */
  .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile) .wchip.wchip{height:auto;min-height:1.375rem;padding-block:.125rem;line-height:1.35;white-space:normal}}
+/* CSS-BUERO 24.12. : « · noch keine Rechnung zu den A-Nummern dieser Woche » (couleur écrite dans la balise, contraste 2,9) se lit : la couleur des textes discrets */
+.geld-banner>span[style*="136, 148, 162"]{color:var(--tx-muted)!important}
 `;

@@ -326,6 +326,7 @@ const uhr = (ms) => tsLabel(new Date(ms).toISOString());
 const KLARTEXT = [
   [/^datei:fehlt/, "Beleg-Datei fehlt"],
   [/^datei:nicht_lesbar/, "Beleg-Datei gerade nicht lesbar"],
+  [/^datei:nicht_zugeschnitten/, "Beleg ist noch nicht zugeschnitten, nicht gesendet"],
   [/^datei:typ/, "Dateityp wird von Lexoffice nicht angenommen"],
   [/^datei:zu_gross/, "Datei zu groß für Lexoffice (höchstens 5 MB)"],
   [/^daten:name_fehlt/, "Bezeichnung fehlt"],
@@ -591,6 +592,7 @@ const STRENG_GRUND = Object.freeze({
   lexoffice: "Lexoffice antwortet gerade nicht.", aus: "Die Prüfung ist auf dem Server ausgeschaltet.",
   unbekannt: "Der Server kennt diesen Tankbeleg nicht. Bitte die Seite aktualisieren.",
   jwt_fehlt: "Die Anmeldung ist abgelaufen. Bitte neu anmelden.", jwt_ungueltig: "Die Anmeldung ist abgelaufen. Bitte neu anmelden.",
+  zu_viele_anfragen: "Zu viele Prüfungen in kurzer Zeit. Bitte eine Minute warten.",
   lauf: "Auf dem Server ist ein Fehler aufgetreten.", auftrag: "Auf dem Server ist ein Fehler aufgetreten.", "env fehlt": "Auf dem Server ist ein Fehler aufgetreten.",
 });
 export const STRENG_OHNE_GRUND = "Der Server hat nicht geantwortet oder keinen Grund genannt. Bitte die Verbindung prüfen.";

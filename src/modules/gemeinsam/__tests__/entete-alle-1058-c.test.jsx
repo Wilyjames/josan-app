@@ -38,6 +38,7 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    s = s.replaceAll("Vorschau, Dossiers, Wily", "Vorschau, Dossiers, Josan").replaceAll("Deine Aufträge an Wily", "Deine Aufträge an Josan");   // 24.12 : l'assistant s'appelle Wily (F/WILY-1224.md) — pas de 1058-c
     s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, ordre du Chef, 19:40), liste fermée
     // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
     for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"]]) s = s.replace(neu, () => alt);
@@ -57,6 +58,12 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     { const n = s.split("=\"button\" className=\"sx-zeile\" onClick={() => { const z = baustelleZiel(h, b); return z ? onGehZu(z) : onPlan(); }} title={b.namen.join(\", \")}>{inhalt}</b").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("=\"button\" className=\"sx-zeile\" onClick={() => { const z = baustelleZiel(h, b); return z ? onGehZu(z) : onPlan(); }} title={b.namen.join(\", \")}>{inhalt}</b", () => "=\"button\" className=\"sx-zeile\" onClick={onPlan} title={b.namen.join(\", \")}>{inhalt}</b"); }
     { const n = s.split("te ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("te ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}", () => "te ? <Heute h={heute} onPlan={planTuer} /> : null}"); }
     { const n = s.split("import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";   // audit mod").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";   // audit mod", () => "import { lageSichtErlaubt } from \"../lageTuer.js\";   // audit mod"); }
+    // A1 (24.12) : quatre phrases de la page de démarrage (« und 72 weitere Fälle », « Zuerst von 169 Fällen ») — pas de 1058-c : retirées aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["{namen}{g.zahl > 1 ? ` ${tt(\"und\")} ${g.zahl - 1} ${tt(g.zahl === 2 ? \"weiterer Fall\" : \"weitere Fälle\")}` : \"\"}", "{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : \"\"}"],
+      ["warnungen = [], offen = null })", "warnungen = [] })"], ["<MorgenAbend offen={offen} ma=", "<MorgenAbend ma="],
+      ["{`${tt(\"Zuerst von\")} ${offen || z.zahl} ${tt(\"Fällen\")}`}", "{`${tt(\"Offene Aufgaben\")}: ${z.zahl}`}"],
+    ]) { if (s.split(neu).length !== 2) throw new Error(`A1 Lage.jsx : ${neu.slice(0, 30)}`); s = s.replace(neu, () => alt); }
     // A2-TERRAIN (23.12, n° 63) : « entscheidet: … » sous un fait que le profil voit sans le trancher — pas de 1058-c : retiré aussi (paires exactes).
     for (const neu of ["import { werEntscheidet } from \"../../../lib/nurSehen.js\"; ", "{e.nurSehen ? <span className=\"sx-tun-sub\"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}"]) { if (s.split(neu).length !== 2) throw new Error(`A2 Lage.jsx : ${neu.slice(0, 30)}`); s = s.replace(neu, () => ""); }
     // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).

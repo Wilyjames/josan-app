@@ -138,7 +138,7 @@ export function v2BestaetigteLaden({ weeks = null } = {}) {
  *  Une des deux lectures n'a pas atteint le serveur (miroir, repli, refus) → null : « nicht gelesen », jamais un état deviné.
  *  @param o { weeks (les semaines du relais), sd (Stammdaten du relais) ; lesen, frisch : injectables (bancs) }
  *  @returns Promise<null | { [weekTag]: { gesendet: bool, offen: ["<block>_<tag>", …] } }> */
-export function v2PlanVersandLaden({ weeks = null, sd = null, lesen = null, frisch = null } = {}) {
+export function v2PlanVersandLaden({ weeks = null, sd = null, lesen = null, frisch = null, mitZeit = false } = {}) {
   if (!Array.isArray(weeks) || !weeks.length || !sd || typeof sd !== "object") return Promise.resolve(null);
   return Promise.all([import("../modules/einsatzsteuerung/planSenden.js"), import("./storage.js")])
     .then(async ([ps, st]) => {
@@ -154,7 +154,9 @@ export function v2PlanVersandLaden({ weeks = null, sd = null, lesen = null, fris
         const alle = ps.planSendenEinsaetze(w), eins = ps.personenKanon(alle, sd).eins;
         alle.forEach((e, i) => { if (e && e.name && !ps.waZelleGesendet(ws, w, eins[i], sd, eins)) offen.add(`${e.block}_${e.tag}`); });
         for (const k of ps.nichtGesendeteSchichten({ week: w, waState: ws, stammdaten: sd }).keys()) offen.add(String(k).slice(praefix.length).split("_").slice(0, 2).join("_"));
-        out[w.tag] = { gesendet: Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k]), offen: [...offen].sort() };
+        //  24.12. (ville, « nicht gelesen ») : l'heure du DERNIER envoi de la semaine, celle que l'envoi garde déjà par cellule ; seulement pour l'appelant qui la demande (mitZeit), absente si aucune heure lisible.
+        const zuletzt = Object.keys(ws).filter((k) => k.startsWith(praefix) && typeof ws[k] === "string" && Number.isFinite(Date.parse(ws[k]))).map((k) => ws[k]).sort((x, y) => Date.parse(x) - Date.parse(y)).pop();
+        out[w.tag] = { gesendet: Object.keys(ws).some((k) => k.startsWith(praefix) && ws[k]), offen: [...offen].sort(), ...(mitZeit && zuletzt ? { zuletzt } : {}) };
       }
       return out;
     })

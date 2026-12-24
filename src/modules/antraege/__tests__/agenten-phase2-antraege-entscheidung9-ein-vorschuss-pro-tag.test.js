@@ -224,7 +224,7 @@ describe("DÉCISION 9 À LA PORTE — un Vorschuss par homme et par jour de Berl
       um(BERLIN_1940);
       const a = await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
       await repo.antragBearbeiten({ id: a.id, status, notiz: "kein Budget",
-        bearbeitetVon: "Frau Josan", darfEntscheiden: true });
+        bearbeitetVon: "Frau Wily", darfEntscheiden: true });
       um("2026-09-09T19:40:00.000Z");
       const neu = await repo.antragStellen({ ...HASAN, id: "entwurf-2" });
       expect(neu.id, `après ${status}, le besoin peut renaître`).toBe("entwurf-2");

@@ -162,7 +162,7 @@ describe("garde de source : le banc compose le lot comme le JSX", () => {
       "titel: vertragGlockeTitel(a),",
       'text: `${a.haus ? a.haus.name : a.v.unterkunftId} · ${a.v.partner || ""} · ${tt("bis")} ${a.v.bis || "—"}`,',
       'if (status !== "Überfällig" && status !== "Fällig") continue;',
-      'if ((v.status || "Aktiv") === "Beendet" || v.status === "Storniert") continue;',
+      'if ((v.status || "Aktiv") === "Beendet" || v.status === "Storniert" || vertragFortgesetzt(v, vertraege)) continue;',   // 24.12 : la suite déjà signée ne sonne plus ; même règle au serveur, 20261224005500
       "const warnTage = Number.isFinite(warnZahl) && warnZahl >= 0 ? warnZahl : 60;",
       'const rest = v.bis ? Math.round((new Date(v.bis + "T00:00:00") - new Date(tag + "T00:00:00")) / 86400000) : null;',
       "if (rest != null && rest >= 0 && rest <= warnTage)",

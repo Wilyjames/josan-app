@@ -85,7 +85,7 @@ describe("LAUF 4 · GATE SWEEP ① · rejeu-garde — les 12 portes du groupe", 
     const a = await auditMappeRepository.anlegen({ titel: "GS1 · Audit 2026-11" });
     const id = a.mappe.id;
     const basis = a.mappe.version;
-    const baustellen = [{ aNummer: "A-4711", name: "Nord", kunde: "Josan", von: "2026-11-02", bis: "2026-11-27" }];
+    const baustellen = [{ aNummer: "A-4711", name: "Nord", kunde: "Wily", von: "2026-11-02", bis: "2026-11-27" }];
     const R = ruf("umfang");
     const un = await auditMappeRepository.umfangSetzen({ id, basis, baustellen, auswahl: {}, clientRequestId: R });
     const deux = await auditMappeRepository.umfangSetzen({ id, basis, baustellen, auswahl: {}, clientRequestId: R });

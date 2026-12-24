@@ -364,13 +364,15 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => (nurSehenRang(x.a) - nurSehenRang(y.a)) || (x.dr - y.dr))
     .slice(0, 3)
     .map(({ a, hh, dr }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null, ...(a.nurSehen ? { nurSehen: true } : null),   // A2 n° 63
-      ...(ordnungAn ? { ordnung: ordnungVon(a, dr) } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
+      ...(ordnungAn ? { ordnung: ordnungVon(a, dr), wo: aktionWo(a), fall: a } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,
     regler: d.def.regler === true, gelesen, ziele, stunden, stundenArt, faelle, aktionen, hebel: q1KonzeptAn() ? hebelMitGeste(HEBEL[profil]) : (HEBEL[profil] || []), gewicht: ctx.gewicht || null, alleWahr,
     ...(M ? { messung: true } : {}),
     ...(ordnungAn ? { ordnungRegel: ordnungRegelText({ messung: !!M, engpass: !!(ctx.engpass && q1KonzeptAn()) }) } : {}) };   // lot 9 n°105 ; AUS : rien
 }
+/** A1 (24.12) : où, quand, qui — deux lignes « Fahrzeug fehlt im Wochenplan » se distinguent enfin. */
+const aktionWo = (a) => [a.baustelle, isoTag(a.tag) ? `${isoTag(a.tag).slice(8, 10)}.${isoTag(a.tag).slice(5, 7)}.${isoTag(a.tag).slice(0, 4)}` : "", a.person].map((x) => String(x == null ? "" : x).trim()).filter(Boolean).join(" · ");
 import { stundenEinmalAn, ausnahmeDazu } from "./stundenEinmal.js"; import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
 /** Q1 #22 (zwilling:q1_konzept_1213) : le refus de poser un Soll (Frist « objektiv ») sur un objectif sans levier. AUS ou autre sorte : null. */
 export function zielOhneHebelGrund(art, element) {

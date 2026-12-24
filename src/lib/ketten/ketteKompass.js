@@ -29,7 +29,7 @@ import { BAUSTELLENENDE_KETTE } from "./baustellenende.js";
 import { NEUER_AUFTRAG_KETTE } from "./neuerAuftrag.js";
 import { AUFNAHME_KETTE } from "./aufnahme.js";
 import { AUDIT_PROBE_KETTE } from "./auditProbe.js";
-import { schrittStand, ausfuehrungsSchluessel } from "./kette.js";
+import { schrittStand, schrittZaehlt, ausfuehrungsSchluessel } from "./kette.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -84,6 +84,7 @@ export function ketteWartetAuf(def, kette, opt = {}) {
   const schritte = [...liste(def.schritte)].sort((a, b) => (a.nr || 0) - (b.nr || 0));
   let vorher = txt(kette.eroeffnetAm) || null;
   for (const d of schritte) {
+    if (!schrittZaehlt(kette, d.code)) continue;   // une étape née après ce dossier
     const st = schrittStand(kette, d.code);
     if (!st || st.stand !== "erledigt") {
       return { schritt: d.code, nr: d.nr, art: WARTE_ART.FREIGABE, wer: eroeffner, seit: vorher, ungelesen: false };
@@ -123,7 +124,7 @@ export function kettenSchritteWartend(ketten, opt = {}) {
   for (const k of ketten) {
     if (!k || !txt(k.id)) continue;
     const def = defs[txt(k.kette)] || null;
-    const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : null;
+    const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : k.beobachtet || null;   // 24.12 : ce que la porte a lu (listeMitBedingungen)
     const w = ketteWartetAuf(def, k, { beobachtet: beob, todos: o.todos });
     if (!w) continue;
     out.push({
@@ -144,13 +145,20 @@ export function kettenSchritteWartend(ketten, opt = {}) {
   return out;
 }
 
+/** 24.12.2026 — LES FAITS CERTAINS. Une condition que personne n'a lue n'est pas une réponse qui manque : « Kette wartet auf deine Antwort »
+ *  s'affichait chez Unterkunft, Teamleiter ou Einsatzleitung alors que leur Aufgabe était finie. La file et la Lage ne disent que ce qui est lu. */
+export function kettenSchritteGewiss(ketten, opt = {}) {
+  const w = kettenSchritteWartend(ketten, opt);
+  return Array.isArray(w) ? w.filter((x) => !x.ungelesen) : w;
+}
+
 /**
  *  LA VUE « KETTEN » DE LA LAGE : ce qui court, ce qui attend CE profil, depuis
  *  quand. Trois états : `gelesen: false` quand la source n'a pas répondu.
  */
 export function kettenLage(profil, ketten, opt = {}) {
   const p = txt(profil);
-  const w = kettenSchritteWartend(ketten, opt);
+  const w = kettenSchritteGewiss(ketten, opt);   // 24.12 : « wartet auf dich » seulement si c'est lu
   if (!Array.isArray(w)) return { gelesen: false, laeuft: null, wartetAufDich: [], wartetAufAndere: null };
   const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen"); const nichtLaeuft = vorbereitetNichtLaeuftAn() ? offen.filter(ohneJaUndOhneStart) : [];   // FAUTE-A2-partiels-14 (13.11, OUI M1 …4q8n) : sous EIN, un dossier sans aucun oui ni étape partie ne « läuft » pas
   const mir = w.filter((x) => x.fuer.includes(p));
@@ -158,9 +166,12 @@ export function kettenLage(profil, ketten, opt = {}) {
     gelesen: true,
     laeuft: offen.length - nichtLaeuft.length, ...(vorbereitetNichtLaeuftAn() ? { vorbereitet: nichtLaeuft.length } : null),   // FAUTE-A2-partiels-14 : compté à part sous EIN ; sous AUS, l'objet d'avant
     wartetAufDich: mir.map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, ungelesen: x.ungelesen })),
-    wartetAufAndere: w.length - mir.length,
+    wartetAufAndere: w.length - mir.length, ...(werWartetAn() ? { andereWer: beiWem(w.filter((x) => !x.fuer.includes(p))) } : null),   // A1 24.12 : « warten auf andere Profile » dit chez QUI
   };
 }
 
 // SMART CH8 · 12.11.2026 — import en fin de fichier (hissé).
-import { ERNEUERUNG_KETTEN } from "./erneuerung.js"; import { schalterAn } from "../../data/backendFlag.js"; export const VORBEREITET_NICHT_LAEUFT_SCHALTER = "ketten.vorbereitet_nicht_laeuft"; function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } } function ohneJaUndOhneStart(k) { const ss = Array.isArray(k && k.schritte) ? k.schritte : []; return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand)); }   // FAUTE-A2-partiels-14 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités
+import { ERNEUERUNG_KETTEN } from "./erneuerung.js"; import { schalterAn } from "../../data/backendFlag.js"; export const VORBEREITET_NICHT_LAEUFT_SCHALTER = "ketten.vorbereitet_nicht_laeuft"; function werWartetAn() { try { return schalterAn("josan:zwilling_eins_1223") === true; } catch { return false; } }
+/** [{ profil, zahl }], le plus grand nombre d'abord. */
+const beiWem = (l) => { const m = new Map(); for (const x of l) for (const p of x.fuer) m.set(p, (m.get(p) || 0) + 1); return [...m].map(([profil, zahl]) => ({ profil, zahl })).sort((a, b) => b.zahl - a.zahl || a.profil.localeCompare(b.profil)); };
+function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } } function ohneJaUndOhneStart(k) { const ss = Array.isArray(k && k.schritte) ? k.schritte : []; return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand)); }   // FAUTE-A2-partiels-14 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités

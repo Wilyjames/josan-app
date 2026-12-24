@@ -156,7 +156,7 @@ describe("Leitstand › Lage · Kette der Stunde et Tempo des Regelkreises (hotf
     const { totzeitKlartext } = await import(`${ZR}/leitstandPremium/TotzeitKlar.jsx`);
     const { einheitZeile } = await import(`${ZR}/leitstandPremium/lageHf1214.js`);
     expect(totzeitKlartext(TZ[0])).toEqual({ wert: "74 Tage", urteil: "Die älteste wartet schon 74 Tage — erlaubt: 1 Tag", ok: false, details: ["noch keine erledigt", "6 warten noch"] });
-    expect(totzeitKlartext(TZ[2])).toEqual({ wert: "5,3 Stunden", urteil: "Im Rahmen — erlaubt: 24 Stunden", ok: true, details: ["üblich 5,3 Stunden · 9 von 10 bis 11 Stunden · 4 erledigt"] });
+    expect(totzeitKlartext(TZ[2])).toEqual({ wert: "5,3 Stunden", urteil: "Im Rahmen — erlaubt: 24 Stunden", ok: true, details: ["üblich 5,3 Stunden · 9 von 10 nach höchstens 11 Stunden · 4 erledigt"] });
     expect(totzeitKlartext(TZ[1]).wert).toBe("80 Tage");
     expect(einheitZeile({ grenzeH: 24, gemessen: true, medianH: 10, p90H: 48 })).toBe("tage");
     expect(einheitZeile({ grenzeH: 24, gemessen: true, medianH: 10, p90H: 47.9 })).toBe("std");

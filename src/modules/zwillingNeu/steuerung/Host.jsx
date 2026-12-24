@@ -9,11 +9,14 @@ import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { steuerungLesen } from "./lesen.js";
-import { uebernehmen, zurueck, alles, vonAllem } from "./tun.js";
+import { uebernehmen, zurueck, alles, vonAllem, gesteMitNachlesen } from "./tun.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import Steuerung from "./Steuerung.jsx";
 import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { stauAn, stauZeilen, STAU_PORTEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
+import { stauAbsichtNehmen } from "./stauAbsicht1224.js";
+import { ruheAn } from "./ruhe1224.js";   // JUMEAU-3 24.12 : zwilling:ruhe_1224 (AUS : les pages d'hier restent ouvertes sous la nouvelle, sans clic)
 
 export const NEU_MS = 60000;
 const RUECK = Object.freeze({ kein_recht: "Das darfst du nicht zurücknehmen.", vergeben: "Jemand nimmt das gerade zurück.", ohne_rueckweg: "Dieser Schritt lässt sich nicht zurücknehmen.", nicht_ausgefuehrt: "Das ist schon zurückgenommen." });
@@ -24,7 +27,13 @@ const profilEcht = () => { try { const a = verlaufAkteur(); return (a && a.drole
 const tabVerlangt = () => { try { return simAbsichtDa(); } catch { return false; } };
 const hoerenEcht = (f) => zwillingEchtzeit(f, { an: () => true });
 
-export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null, profil = profilEcht }) {
+export const STAU_ZIEL = '[data-anker="warum-stau"]';
+/** Combien de points ne vont pas plus loin (la somme que la cloche annonce) ; illisible ou refusé → null, jamais un faux 0. */
+export async function stauZahl(porten = STAU_PORTEN) {
+  try { const z = stauZeilen(await porten.lesen()); return z ? z.reduce((n, x) => n + x.anzahl, 0) : null; } catch { return null; }
+}
+
+export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null, profil = profilEcht, stauPorten = STAU_PORTEN }) {
   const [P] = useState(() => porten || pultPorten()), [d, setD] = useState(null), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null), unten = useRef(null);
   const lauf = useRef(0), besetzt = useRef(false);
   const frisch = useCallback(async () => {
@@ -42,13 +51,23 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   const geste = async (f) => {
     if (besetzt.current) return false;
     besetzt.current = true; setLaeuft(true); setMeldung(null);
-    let r; try { r = await f(); } catch { r = { ok: false, text: "Nicht gespeichert. Bitte noch einmal versuchen." }; }
-    await frisch(); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
+    const r = await gesteMitNachlesen(f, frisch); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
   };
   // « Was wäre, wenn? » d'un autre écran demande un onglet des pages d'hier : on y va
   const [ziel] = useState(tabVerlangt), da = d !== null && !!bisher;
   useEffect(() => { if (da && ziel && unten.current) unten.current.scrollIntoView({ block: "start" }); }, [da, ziel]);
-  return <><Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann}
-    onUebernehmen={(p, grund) => geste(() => uebernehmen(p, { porten: P, frisch, grund }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste(() => zurueck(z, { porten: P, frisch }))}
-    onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />{da ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}</>;
+  // Ruhe (ordre du Chef, 14:32, tranché par COORD) : les pages d'hier sont derrière « Alle weiteren Einstellungen », un clic ; ouvertes d'office si un autre écran en demande un onglet
+  const [vonGlocke] = useState(() => stauAbsichtNehmen());   // la cloche « Punkte gehen nicht weiter » vient d'être cliquée : les pages s'ouvrent et la carte des raisons vient sous les yeux
+  const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(() => !!ziel), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
+  useEffect(() => { if (vonGlocke) setAuf(true); }, [vonGlocke]);
+  // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans les pages d'hier → une ligne en haut les ouvre et y descend
+  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = ruhe && stauAn();
+  useEffect(() => { if (!stauDa) return undefined; let lebt = true; stauZahl(stauPorten).then((n) => { if (lebt) setStauN(n); }); return () => { lebt = false; }; }, [stauDa, stauPorten]);
+  useEffect(() => { if (!((auf || !ruhe) && zumStau.current && unten.current)) return undefined; zumStau.current = false;
+    const t = setTimeout(() => { const e = unten.current && unten.current.querySelector(STAU_ZIEL); (e || unten.current).scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); return () => clearTimeout(t); }, [ruhe, auf, stauN, da]);
+  const stau = stauDa && stauN ? { n: stauN, auf: () => { zumStau.current = true; geklickt.current = false; if (auf) { const e = unten.current && unten.current.querySelector(STAU_ZIEL); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); zumStau.current = false; } else setAuf(true); } } : null;
+  useEffect(() => { if (ruhe && auf && geklickt.current && unten.current) { geklickt.current = false; unten.current.scrollIntoView({ block: "start", behavior: "smooth" }); } }, [ruhe, auf]);
+  return <><Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} {...mehr} stau={stau}
+    onUebernehmen={(p, grund) => geste((spaeter) => uebernehmen(p, { porten: P, frisch, grund, spaeter }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste((spaeter) => zurueck(z, { porten: P, frisch, spaeter }))}
+    onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}</>;
 }

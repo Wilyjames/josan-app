@@ -3,9 +3,10 @@ import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMat
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
+import { MEHR_MATERIAL } from "./mehrMaterial.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive } from "../werkzeug.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
@@ -74,8 +75,12 @@ export const MATERIAL = {
     },
   },
   "mat-f4": {
-    titel: "Wer hat das Gerät", quelle: "Lager (Ausgaben und Rückgaben)", braucht: ["material"],
+    titel: "Wer hat das Gerät", quelle: "Lager (Ausgaben und Rückgaben)", braucht: ["material"], gern: ["stammdaten"],
     leser(x) {
+      const wahl = (/^(ehemalige|meiste|pruefung)\b/.exec(x.f.text) || [])[1];
+      if (wahl === "pruefung") { const r = liste(x.q.material.rueckgaben).filter((e) => e.status === "pruefung"), je = new Map(inventar(x).map((a) => [a.id, a])); return satz(r.length ? `${zahlWort(r.length, "Rückgabe wartet", "Rückgaben warten")} auf die Prüfung.` : "Keine Rückgabe wartet auf die Prüfung.", r.map((e) => ({ text: `${txt(e.name || e.maName || e.von) || "Ohne Namen"}: ${stueck(e.menge, je.has(e.artikelId) ? je.get(e.artikelId).einheit : "")} ${je.has(e.artikelId) ? artName(je.get(e.artikelId)) : txt(e.artikelName) || "Artikel"}${txt(e.baustelle) ? `, ${txt(e.baustelle)}` : ""}`, ziel: VER })), { ziel: VER }); }
+      if (wahl === "meiste") { const je = new Map(); for (const h of halter(x, inventar(x))) if (h.name) je.set(h.name, [...(je.get(h.name) || []), h]); const l = [...je].map(([name, k]) => ({ name, k, n: k.reduce((s, h) => s + (+h.menge || 0), 0) })).sort((a, b) => b.n - a.n); return satz(l.length ? `Am meisten hat ${l[0].name}: ${zahlWort(l[0].n, "Stück", "Stück")}.` : "Es ist gerade kein Material mit Namen ausgegeben.", l.map((e) => ({ text: `${e.name}: ${e.k.map((h) => `${stueck(h.menge, h.a.einheit)} ${artName(h.a)}`).join(", ")}`, ziel: VER })), { ziel: VER, max: 10 }); }
+      if (wahl === "ehemalige") { const da = aktive(x); if (!x.leute.length) return satz("Die Personen sind nicht gelesen. Ich kann nicht sagen, wer noch da ist.", [], { ziel: VER }); const l = halter(x, inventar(x)).filter((h) => h.name && !da.some((m) => gleicherName(m.name, h.name))), n = einmal(l.map((h) => h.name)).length; return satz(n ? `${zahlWort(n, "Person ist", "Personen sind")} nicht mehr aktiv und ${n === 1 ? "hat" : "haben"} noch Material.` : "Niemand, der nicht mehr da ist, hat noch Material.", l.map((h) => ({ text: `${h.name}: ${stueck(h.menge, h.a.einheit)} ${artName(h.a)}${h.wo ? `, ${h.wo}` : ""}`, ziel: VER })), { ziel: VER }); }
       const inv = inventar(x), einzel = x.f.artikel ? inv.filter((a) => gleich(artName(a), x.f.artikel)) : [];
       if (!x.f.artikel && !x.f.person && !x.f.baustelle) {
         const namen = einmal(halter(x, inv).map((h) => artName(h.a)));
@@ -131,9 +136,10 @@ export const MATERIAL = {
     },
   },
   "mat-f9": {
-    titel: "Bestand eines Artikels", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"],
+    titel: "Bestand eines Artikels", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"], nenntSelbst: true,
     leser(x) {
       const inv = inventar(x), wahl = inv.filter((a) => x.f.artikel && gleich(artName(a), x.f.artikel)), B = x.q.material.bewegungen;
+      if (!wahl.length && x.f.unbekannt) return MEHR_MATERIAL["mat-f12"].leser(x);   // « Funkgeräte » : im Lager heißt es GSM-R ; steht es nicht im Lager, sagt sie das
       if (!wahl.length) return inv.length ? rueckfrage("Welchen Artikel meinst du?", einmal(inv.map(artName))) : satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       const S = wahl.map((a) => ({ a, s: artikelStand(a, B) })), sum = (k) => S.reduce((n, e) => n + (e.s[k] || 0), 0), e = wahl[0].einheit;
       return satz(`${artName(wahl[0])}: ${stueck(sum("bestand"), e)} im Bestand, davon ${sum("imLager") ? stueck(sum("imLager"), e) : "nichts"} im Lager.`,

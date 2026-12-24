@@ -70,7 +70,7 @@ const teil = async (sub, key) => { const r = (await alsSub(sub, () => q("select 
 
 beforeAll(async () => {
   db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
-  await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen("app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
   await setzen(VK, { dokumentTypen: TYPEN, maDokumente: DOKS });
   for (const [n, sub, maId] of [["bertma", EXTRA.bertma, "bert-b"], ["ohnemaid", EXTRA.ohnemaid, null]]) {

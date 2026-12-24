@@ -15,11 +15,30 @@ const seit = (x, a) => { const t = belegFehltSeitTagen(a, x.jetzt); return t ? `
 /** Les raisons du jugement ; celles qui portent un montant se disent sans lui. */
 const ohneGeld = (u) => einmal(u.punkte.filter((p) => ["hoch", "mittel"].includes(p.schwere)).map((p) => txt(p.grund)).map((g) => (!g.includes("€") ? g.replaceAll(" — ", ", ") : /belegt/.test(g) ? "Auszahlung und Beleg passen nicht zusammen" : /ohne berechnete/.test(g) ? "hoher Betrag ohne berechnete Strecke" : "der Betrag ist hoch für die Strecke"))).join(", ");
 
+/** Les Belege geprüft qui ne sont pas encore dans Lexoffice, avec l'état que l'écran Kraftstoff montre à côté de chacun. */
+function lexofficeOffen(x) {
+  const L = x.q.kraftstoff.lexoffice, ende = { ziel: FUEL, grenze: "Wily schickt nichts an Lexoffice. Freigeben tust du im Modul Kraftstoff, Beleg für Beleg." };
+  if (L && L.recht === false) return satz("Welche Belege in Lexoffice sind, gehört nicht zu deinem Bereich. Das wissen Kraftstoff, Lohnbuchhaltung und Geschäftsführung.", [], { ziel: FUEL });
+  if (!L) return satz("Der Stand bei Lexoffice antwortet gerade nicht. Wily hat es zweimal versucht.", [], { ziel: FUEL, grenze: "Das heißt nicht, dass alle Belege dort sind." });
+  const je = new Map(); for (const z of L.zeilen) je.set(z.belegId, [...(je.get(z.belegId) || []), z]); const { l, wo } = auswahl(x), geprueft = l.filter((a) => a.beleg && a.beleg.status === "geprueft").sort((a, b) => tag(a).localeCompare(tag(b)));
+  const drin = (a) => { const z = je.get(a.beleg.id) || []; return z.length > 0 && z.every((y) => y.drin); }, f = geprueft.filter((a) => !drin(a)), n = geprueft.length - f.length, wort = (a) => [...new Set((je.get(a.beleg.id) || []).filter((y) => !y.drin).map((y) => y.text).filter(Boolean))].join(", ") || "noch nicht freigegeben";
+  if (!geprueft.length) return satz(`${wo}Noch kein Tankbeleg ist geprüft. An Lexoffice gehen nur geprüfte Belege.`, [], ende);
+  return satz(f.length ? `${wo}${zahlWort(f.length, "geprüfter Tankbeleg ist", "geprüfte Tankbelege sind")} noch nicht in Lexoffice.` : n === 1 ? `${wo}Der eine geprüfte Tankbeleg ist in Lexoffice.` : `${wo}Alle ${n} geprüften Tankbelege sind in Lexoffice.`, f.length ? [...f.map((a) => ({ text: `${[wer(x, a), wofuer(a)].filter(Boolean).join(": ")}, ${wort(a)}`, ziel: FUEL })), { text: `Schon in Lexoffice: ${n}`, ziel: FUEL }] : [], ende);
+}
 export const KRAFTSTOFF = {
   "fuel-f1": {
     titel: "Offene Tankanfragen", quelle: "Kraftstoff (Anfragen)", braucht: ["kraftstoff"],
     leser(x) {
       const { l, wo } = auswahl(x), offen = l.filter((a) => a.status === "eingereicht").sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
+      if (/^alles\b/.test(x.f.text)) {   // « Was ist noch zu tun? » : à décider, à vérifier, à réclamer
+        const pruefen = l.filter((a) => a.beleg && a.beleg.status === "eingereicht"), fehlt = l.filter((a) => belegFehlt(a, x.jetzt)), zeilen = [["entscheiden", offen], ["Beleg prüfen", pruefen], ["Beleg fehlt", fehlt]].flatMap(([was, k]) => k.map((a) => ({ text: `${was[0].toUpperCase()}${was.slice(1)}: ${[wer(x, a), wofuer(a)].filter(Boolean).join(", ")}`, ziel: FUEL })));
+        return satz(zeilen.length ? `${[offen.length && `${zahlWort(offen.length, "Tankanfrage", "Tankanfragen")} entscheiden`, pruefen.length && `${zahlWort(pruefen.length, "Beleg", "Belege")} prüfen`, fehlt.length && `${zahlWort(fehlt.length, "fehlenden Beleg", "fehlende Belege")} anfordern`].filter(Boolean).join(", ")}.` : "Beim Kraftstoff ist nichts offen.", zeilen, { ziel: FUEL, max: 20 });
+      }
+      if (/^auszahlung\b/.test(x.f.text)) {   // « Wer wartet auf Geld? » : genehmigt, aber noch nicht ausgezahlt ; was noch niemand entschieden hat, steht dahinter
+        const zahlen = l.filter((a) => a.status === "angenommen" && !a.transaktion), zeile = (was) => (a) => ({ text: `${wer(x, a)}: ${[was, wofuer(a)].filter(Boolean).join(", ")}`, ziel: FUEL });
+        return satz(`${zahlen.length ? `${zahlWort(einmal(zahlen.map((a) => wer(x, a))).length, "Person wartet", "Personen warten")} auf eine genehmigte Auszahlung` : "Auf eine genehmigte Auszahlung wartet niemand"}${offen.length ? `. ${zahlWort(offen.length, "Tankanfrage ist", "Tankanfragen sind")} noch nicht entschieden` : ""}.`,
+          [...zahlen.map(zeile("genehmigt, nicht ausgezahlt")), ...offen.map(zeile("noch nicht entschieden"))], { ziel: FUEL, max: 20, grenze: "Beträge nenne ich hier nicht." });
+      }
       return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
         offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
     },
@@ -85,6 +104,11 @@ export const KRAFTSTOFF = {
       // Les demandes à décider et celles payées dont la pièce est là : ce que le Leitstand juge, avec le montant du Beleg.
       const pruef = l.filter((a) => a.status === "eingereicht" || istGenehmigt(a.status)).map((a) => ({ a, u: plausibilitaet(a, plausiUmfeldAus(a, alle, { ...(a.beleg && a.beleg.belegBetrag != null ? { belegBetrag: a.beleg.belegBetrag } : {}) })) }));
       const RANG = { kritisch: 0, ungewoehnlich: 1, pruefung: 2 }, f = pruef.filter((e) => e.u.stufe !== "plausibel").sort((a, b) => RANG[a.u.stufe] - RANG[b.u.stufe] || tag(b.a).localeCompare(tag(a.a)));
+      if (/^offen\b/.test(x.f.text)) {   // « Ist die Anfrage von … ok? » : seulement celles qui attendent ; la décision reste à la personne
+        const da = pruef.filter((e) => e.a.status === "eingereicht"), grenze = "Entscheiden tust du im Modul Kraftstoff. Den Betrag siehst du dort."; if (!da.length) return satz(`Von ${x.f.person || "dieser Person"} wartet keine Tankanfrage.`, [], { ziel: FUEL });
+        const schlecht = da.filter((e) => e.u.stufe !== "plausibel"); return satz(schlecht.length ? `Bei ${x.f.person || "dieser Person"} ${schlecht.length === 1 ? "ist 1 offene Tankanfrage" : `sind ${schlecht.length} offene Tankanfragen`} auffällig.` : `An ${da.length === 1 ? "der offenen Tankanfrage" : `den ${da.length} offenen Tankanfragen`} von ${x.f.person || "dieser Person"} fällt nichts auf.`,
+          da.map(({ a, u }) => ({ text: `${wofuer(a) || "Tankanfrage"}: ${u.stufe === "plausibel" ? "nichts auffällig" : `${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`}`, ziel: FUEL })), { ziel: FUEL, grenze });
+      }
       if (!pruef.length) return satz(`${wo}Es gibt keine Tankanfrage zu prüfen.`, [], { ziel: FUEL });
       return satz(f.length ? `${wo}${f.length} von ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} ${f.length === 1 ? "ist" : "sind"} auffällig.` : `${wo}Bei ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} fällt nichts auf.`,
         f.map(({ a, u }) => ({ text: `${wer(x, a)}${wofuer(a) ? `, ${wofuer(a)}` : ""}: ${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`, ziel: FUEL })), { ziel: FUEL, ...(f.length ? { grenze: "Die Beträge dazu stehen im Modul Kraftstoff." } : {}) });
@@ -106,6 +130,7 @@ export const KRAFTSTOFF = {
   "fuel-f7": {
     titel: "Tankbelege zu prüfen", quelle: "Kraftstoff (eingereichte Belege)", ansicht: "fuel", braucht: ["kraftstoff"],
     leser(x) {
+      if (/^lexoffice\b/.test(x.f.text)) return lexofficeOffen(x);
       const { l, wo } = auswahl(x), f = l.filter((a) => a.beleg && a.beleg.status === "eingereicht").sort((a, b) => tag(a).localeCompare(tag(b)));
       return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg wartet", "Tankbelege warten")} auf die Prüfung.` : `${wo}Kein Tankbeleg wartet auf die Prüfung.`, f.map((a) => ({ text: [wer(x, a), wofuer(a)].filter(Boolean).join(": "), ziel: FUEL })), { ziel: FUEL });
     },

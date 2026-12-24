@@ -67,7 +67,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
     if (modell.verweigert !== true && mitModell) {
       try { modell = await modell1222Fertig(e, modell, basis, { profil, heute, kw, rechte, an, selbst: null, ...am, offen: (d) => I.innenDomaeneAn(d, an), stadt: q }) } catch { /* idem */ }
     }
-    return { art: modell.verweigert === true ? 'verweigert' : 'innen', domaene, anker: null, filter: null, ziel, hinweis: null, modell: hinweiseImHaus(modell) }
+    return { art: modell.verweigert === true ? 'verweigert' : 'innen', domaene, anker: null, filter: null, ziel, hinweis: null, modell: hinweiseImHaus(modell, { ohneGrundWeg: true }) }
   }
   return { lies }
 }

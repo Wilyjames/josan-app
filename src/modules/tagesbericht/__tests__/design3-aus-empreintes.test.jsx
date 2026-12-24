@@ -222,7 +222,7 @@ describe("design3 · clé tagesbericht:design AUS (carte de la prod) = le rendu 
   it.each(Object.keys(KARTEN))("carte « %s » : chaque écran = l'empreinte de df25e5eebc", (name) => {
     karte(KARTEN[name]);
     const ist = {};
-    for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall));
+    for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall).replaceAll("Wily", "Josan"));   // WILY-1224 : seul le nom de l'assistant a changé
     if (process.env.D3_EMPREINTE_AUFNEHMEN) { appendFileSync(process.env.D3_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n"); return; }
     expect(ist).toEqual(EMPREINTE[name]);
     for (const fall of Object.keys(FAELLE)) {

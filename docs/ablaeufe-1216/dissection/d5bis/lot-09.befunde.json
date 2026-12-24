@@ -253,13 +253,13 @@
       "id": "D5.kraftstoff.schaetzWaechter",
       "titel_de": "Kraftstoff über der Wochenschätzung → Glocke vom Server",
       "ereignis": { "art": "frist_cron", "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:104" },
-      "erkennung": { "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:25", "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen." },
-      "signal": { "name": "ks_schaetz_glocken_fuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49" },
+      "erkennung": { "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69", "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen." },
+      "signal": { "name": "ks_schaetz_glocken_fuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94" },
       "schritte": [
         {
           "nr": 1, "geste": "kraftstoff.schaetzGlockeFuehren", "titel_de": "Glocken je Woche einmal schreiben",
           "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:106", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "auch": ["kraftstoff"],
-          "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25", "schirm": null,
+          "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:69", "schirm": null,
           "stufen": { "1": "Glocke an Kraftstoff, wenn Schalter kraftstoff:alarm_server an.", "2": "Regler ohne Wirkung: keine Stufe gelesen.", "3": "Regler ohne Wirkung: keine Stufe gelesen.", "4": "Regler ohne Wirkung: keine Stufe gelesen.", "5": "Regler ohne Wirkung: kein Lernen." },
           "ausfuehrung": { "1": "supabase/functions/ks-schaetz-waechter/kern.js:106", "2": null, "3": null, "4": null, "5": null },
           "regler": { "wo": "keiner", "ebene": "global", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96" },
@@ -321,8 +321,8 @@
     { "beleg": "src/modules/zwillingRegler/verhalten/planIstAbgleich.js:99", "text_de": "Freigabe-Vorschlag vergleicht ist.abgleich mit istOk (Marke aus abrechnung.js IST_MARKE_OK).", "marke": "Lohn — D-LOHN" },
     { "beleg": "src/modules/zwillingRegler/verhalten/register.js:144", "text_de": "Lohn-Schirme lohn/lohnauto/lohnmonat/loehne nur mit Verhalten 'band'.", "marke": "Lohn — D-LOHN" },
     { "beleg": "src/modules/zwillingZustand/assistenten.js:389", "text_de": "lohnPruefKonstate (Lohn-Prüfassistent) nicht angeschlossen.", "marke": "Lohn — D-LOHN" },
-    { "beleg": "supabase/functions/backfill/index.ts:785", "text_de": "Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng.", "marke": "Lohn — D-LOHN" },
-    { "beleg": "supabase/functions/admin-accounts/index.ts:296", "text_de": "Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte).", "marke": "Lohn — D-LOHN" }
+    { "beleg": "supabase/functions/backfill/index.ts:846", "text_de": "Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "supabase/functions/admin-accounts/index.ts:335", "text_de": "Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte).", "marke": "Lohn — D-LOHN" }
   ],
   "katalog_alt": [
     { "id": "abwesenheit_ersatz", "urteil": "ersetzt", "durch": "D5.zustand.ausfallSchichtOffen", "beleg": "src/modules/zwillingZustand/ausfall.js:30" },
@@ -341,10 +341,10 @@
     { "id": "nk.fotoAblegen", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:158", "schreibt": "Dateispeicher (saveFile, nkf-Id)", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:156" },
     { "id": "band.handeln", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "schreibt": "Modul-Schreibung + Verlauf mit Rückgängig", "profil": "Profil des Schirms", "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47" },
     { "id": "diagnose.vorhersageFesthalten", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128", "schreibt": "KV state:zwilling-vorhersage + Verlauf", "profil": "master", "rechtZeile": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112" },
-    { "id": "kraftstoff.schaetzGlockeFuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25" },
-    { "id": "konten.verwalten", "beleg": "supabase/functions/admin-accounts/index.ts:792", "schreibt": "profiles, auth.users, event_log (verlauf_anhaengen)", "profil": "chefin", "rechtZeile": "supabase/functions/admin-accounts/index.ts:410" },
-    { "id": "backfill.phasen", "beleg": "supabase/functions/backfill/index.ts:558", "schreibt": "schichten, zuweisungen, fahrzeuge, kraftstoff_*, ma_konto_bewegungen, notifications, nachrichten, leistungsnachweise", "profil": "chefin", "rechtZeile": "supabase/functions/backfill/index.ts:163" },
-    { "id": "konfig.setzen", "beleg": "supabase/functions/konfig/index.ts:257", "schreibt": "app_config read_from (RPC konfig_read_from_setzen), profiles.rolle", "profil": "chefin", "rechtZeile": "supabase/functions/konfig/index.ts:121" }
+    { "id": "kraftstoff.schaetzGlockeFuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:69" },
+    { "id": "konten.verwalten", "beleg": "supabase/functions/admin-accounts/index.ts:833", "schreibt": "profiles, auth.users, event_log (verlauf_anhaengen)", "profil": "chefin", "rechtZeile": "supabase/functions/admin-accounts/index.ts:451" },
+    { "id": "backfill.phasen", "beleg": "supabase/functions/backfill/index.ts:619", "schreibt": "schichten, zuweisungen, fahrzeuge, kraftstoff_*, ma_konto_bewegungen, notifications, nachrichten, leistungsnachweise", "profil": "chefin", "rechtZeile": "supabase/functions/backfill/index.ts:223" },
+    { "id": "konfig.setzen", "beleg": "supabase/functions/konfig/index.ts:298", "schreibt": "app_config read_from (RPC konfig_read_from_setzen), profiles.rolle", "profil": "chefin", "rechtZeile": "supabase/functions/konfig/index.ts:160" }
   ],
   "zweifel": [
     "Die Server-Abläufe der Ereignisse (Migration 20261213661000) liegen nicht in diesem Lot; ob dort eine Stufe gelesen wird, ist hier nicht belegt.",

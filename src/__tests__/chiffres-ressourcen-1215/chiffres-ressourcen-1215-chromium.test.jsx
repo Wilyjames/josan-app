@@ -62,7 +62,7 @@ function rendern(karte) {
 }
 
 const GOLD = {
-  vorausblick: ["nicht erfasst · 0 von 7 Fahrten mit Betrag", "Posten ohne sichere Person · Bedarf 156 Posten · SI, SA"],
+  vorausblick: ["nicht erfasst · 0 von 7 Fahrten mit Betrag", "Posten noch nicht sicher besetzt · Bedarf 156 Posten · SI, SA"],
   kraftstoff: ["1 offener Tankbeleg über der Auszahlung (noch nicht geprüft)", "3 Belege warten im Lexoffice-Reiter"],
   fuhrpark: ["1 Fahrer braucht eine Entscheidung vor der Schicht (4 Fahrtage)", "1 Fahrzeug mit abgelaufenem TÜV ohne geplante Fahrt"],
   betrieb: ["Keine Buchung in den nächsten 14 Tagen", "2 ohne Mindestbestand nicht gemessen", "Prognose für 1 Projekt noch nicht gemessen", "Defizit nicht gemessen"],

@@ -19,7 +19,7 @@ import { r32Base, PROFILE, ok, abgewiesen } from "../w4/_r32.js";
 const MIGRATION = "20261031146100_k1_baustellen_adresse_recht.sql";
 const SQL = fs.readFileSync(path.resolve(process.cwd(), "supabase", "migrations", MIGRATION), "utf8");
 const SD = () => ({
-  firma: "Josan", schreibrechte: {}, kunden: ["Kunde A"], chefTel: "49170000",
+  firma: "Wily", schreibrechte: {}, kunden: ["Kunde A"], chefTel: "49170000",
   mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", tel: "1" }], austritte: {},
   baustellenAdr: { "Hbf Speyer": "Bahnhofplatz 1, 67346 Speyer" },
 });

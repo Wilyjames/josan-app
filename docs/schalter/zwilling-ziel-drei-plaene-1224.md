@@ -1,0 +1,37 @@
+# zwilling:ziel_drei_plaene_1224 — « Ein Ziel, drei Pläne » (ZWILLING-SMART-4, T4, 24.12.2026)
+
+**Clé** : `read_from["zwilling:ziel_drei_plaene_1224"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
+Modules : `src/modules/zielPlan1224/`. Moteurs appelés, aucun nouveau : `v2/ziel/lesen/realZustand.js`, `v2/ziel/rbPruefer.js`, la recherche de la maison (`sucheFuer()`), `v2/anschluss/gesamtEcht.js`, `v2/ziel/rahmen.js`.
+
+**Retour / Rückweg** : « aus » ou absente → rien n'est monté, rien n'est calculé ; les écrans d'hier, à l'octet.
+
+## Le défaut
+
+« Ziel suchen » compare trois variantes sur le plan de la semaine, mais ne rend que des heures et un état : ni les personnes ni les Schichten d'un plan ne sortent, donc rien ne peut être pris. Un chantier neuf (« Baustelle X, 12 Leute, KW 2 ») ne se demande nulle part.
+
+## Ce qui change, clé allumée
+
+Lot 1 (ce commit) : le calcul. `dreiPlaene(stand, { heute, ziel, rolle })` :
+
+- le but devient un mandat : une Schicht par jour de la KW pour le chantier, équipe entière. Ce qui n'est pas dit (heures, jours, fonctions) vient du plan lu et sort comme « Annahme », modifiable ;
+- trois plans au plus, différents par leur équipe : « Sparsam » et « Robust » de la recherche, puis la même recherche avec un départage (`mandat.vorzug`) : « Festes Team », « Fahrzeug zuerst », « Gleichmäßig verteilt », « Erfahren ». Moins de trois plans différents : la phrase le dit ;
+- chaque plan est complet : par jour les personnes (identifiant, fonction, titre « gültig » ou « offen », repos avant et après), les postes tenus par un renfort externe, véhicule, lit et matériel jugés par le moteur avec CETTE équipe, le coût pour qui a le droit des montants (`sonder.gewinn_sehen`) ;
+- la semaine du but n'est pas chargée : « nicht gelesen », la semaine manquante est nommée (l'écran la charge lui-même, lot 2).
+
+Le plan tenu reste en place : le juge du personnel refuse une personne déjà prise, absente, sans titre ou sans 11 Std. de repos.
+
+Lot 2 : la page calme `DreiPlaene1224.jsx` — le but en une ligne, A, B, C côte à côte (l'un sous l'autre au téléphone), un chiffre fort par plan, « Wer an welchem Tag », « Ziel ändern » et « Wie gerechnet wurde » repliés. Le calcul vient après l'affichage, un plan par tour.
+
+Lot 3 : un « Ja », un « Rückgängig » (`uebernehmen.js`). « Plan B übernehmen » montre d'abord ce qui sera écrit (chantier, semaine, jours, heures, équipe, ce qui reste ouvert). « Ja, eintragen » pose UN Kasten avec l'équipe par UNE écriture de la semaine, relue au serveur dans la file d'écriture ; si le plan n'est plus celui que le calcul a vu, ou si le mois est clos, rien ne s'écrit et la raison se lit. « Rückgängig » enlève ce Kasten s'il est resté tel que posé et s'il est encore le dernier ; sinon il le dit et ne supprime rien. Trace au Verlauf (`schichten_angelegt`, `schicht_geloescht`, « über den Zwilling »). Un poste tenu par un renfort externe reste une ligne ouverte. Les personnes ne sont prévenues qu'avec « Plan senden » ; lit, véhicule et trajet se saisissent après (dit sur la carte).
+
+Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wily : la même fonction `dreiPlaene` répond par trois phrases (A, B, C) et trois réponses à toucher « Nimm Plan A/B/C ». « Nimm Plan B » montre la carte de ce qui sera écrit ; le « Ja » de Wily passe par la même porte que la page (`zielPlanUebernehmen`), son « Rückgängig » par la même porte de retour. Trois lignes ajoutées dans `assistent/voll1224/haus.js` et `lib/assistent/widerruf1224/haus.js`. Les moteurs ne sont chargés qu'à la demande.
+
+Lot 6 (T6) : la trace du « Ja » au Verlauf porte aussi `geplant` (par jour, les identifiants posés, aucun nom), pour le prévu → réel de `zwilling:ein_gedaechtnis_1224`.
+
+## Ce qui ne change pas
+
+Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
+
+## Essais
+
+`src/modules/zielPlan1224/__tests__/` : `drei-plaene-1224.test.js`, `uebernehmen-1224.test.js`, `drei-plaene-1224-chromium.test.js`, `host-1224.test.jsx`, `wily-1224.test.js` (monde inventé, dépôt du plan en mémoire) : trois plans différents et complets ; personne prise deux fois, repos tenu ; le même jugement que « Neue Baustelle: ab wann geht ein ganzes Team? » ; montants cachés sans le droit.

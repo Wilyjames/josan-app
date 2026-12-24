@@ -343,9 +343,9 @@ describe("⑤ garde statique", () => {
     L(APP, 5878, '{view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
     L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
     L(LAT, 457, "<>"); L(LAT, 459, '<section className="sec">'); L(LAT, 471, '<div className="sec-b">'); L(LAT, 472, '<div className="hint">');
-    L(ABW, 525, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'); L(ABW, 526, '<section className="sec">');
-    L(ABW, 535, '<div className="sec-b">'); L(ABW, 536, '<div className="hint">');
-    L(ABW, 562, "<UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben ");
+    L(ABW, 528, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'); L(ABW, 529, '<section className="sec">');
+    L(ABW, 538, '<div className="sec-b">'); L(ABW, 539, '<div className="hint">');
+    L(ABW, 565, "<UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben ");
     L("src/modules/lohn/zuschlagSaetze.js", 67, "export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });");
   });
 
@@ -377,7 +377,7 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
-const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((x) => c.startsWith(x));
+const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, ...PAIE_1224].some((x) => c.startsWith(x));
 const ABW_PAARE = [
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
   [/darfResturlaubLesen, resturlaubWort, resturlaubJeName/g, "darfResturlaubLesen, resturlaubJeName", 1],
@@ -393,10 +393,28 @@ const ABW_PAARE = [
   [/useState\(wunsch \? wunsch\.name : ""\)/g, 'useState("")', 1],
   [/useState\(wunsch \? wunsch\.monat : ""\)/g, 'useState("")', 1],
   [/\{wunsch && wunsch\.faelle\.length && filterMonat === wunsch\.monat && filterName === wunsch\.name \? <StundenTrotzAbwesenheit faelle=\{wunsch\.faelle\} zeilen=\{raster\.zeilen\} \/> : null\}/g, "", 1],
+  // 20f6f6e22e8 (24.12.2026) : la liste compte les jours dans l'unité du compte ; les quatre lignes du Resturlaub sont montées telles quelles, avant la liste
+  [/^const KEINE_KONTEN = Object\.freeze\(\{\}\);\n/gm, "", 1],
+  [/(  \/\/ QCM ABW\.1 : la colonne « Resturlaub »(?:[^\n]*\n){5})  const kontoUngelesen = useLeseFehler\("state:verwaltung"\), urlaubKonto = darfRest && vwQ\.data && !kontoUngelesen \? vwQ\.data\.urlaubKonto \|\| KEINE_KONTEN : null;[^\n]*\n([\s\S]*?)    urlaubKonto,\n  \}\), \[antraege, verf, data, heuteTag, urlaubKonto\]\);\n((?:[^\n]*\n){9})/g, (_, block, vor, nach) => `${vor}  }), [antraege, verf, data, heuteTag]);\n${nach}${block}`, 1],
   // 24.12.2026 : ein gewählter Monat sagt nicht « Niemand … », wenn die Abwesenheiten nicht gelesen wurden
   [/\{raster\.zeilen\.length \|\| !abwUngelesen \? (<MonatsRaster raster=\{raster\} \/>) : <div className="hint" role="status">\{tt\("nicht gelesen — die Abwesenheiten konnten nicht geladen werden"\)\}<\/div>\}/g, "<MonatsRaster raster={raster} />", 1],
 ];
-const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [...x.matchAll(neu)].length; if (da > n) throw new Error(`NON PROUVÉ : ${neu} trouvé ${da} fois`); return x.replace(neu, () => alt); }, t);
+const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [...x.matchAll(neu)].length; if (da > n) throw new Error(`NON PROUVÉ : ${neu} trouvé ${da} fois`); return x.replace(neu, typeof alt === "function" ? alt : () => alt); }, t);
+// 24.12.2026 (Z5) : trois commits d'A6 touchent aussi les cinq JSX. 20f6f6e22e8 : les jours dans l'unité du compte (affichage) ; 94c75a6f82f : on retire la coupe
+// du Vorschuss vue à l'ouverture ; 7ab161baf08 : « Zu viel abgezogen: zurückzahlen » (lohn:abzug_erstattung_1224, éteinte). Les deux derniers changent des
+// fichiers de la paie, avec leurs propres essais (paie-1224-*) ; ils ne sont pas du lot M9. Leurs mots sont une LISTE FERMÉE, chacun une fois.
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08"];
+const LAT_PAARE = [
+  ["hrparkAbzuegeTeil.jsx\"; import ZuVielAbgezogenTeil from \"./ZuVielAbgezogenTeil.jsx\"; import { erstattetSumme, erstattungen } from \"../../kraftstoff/erstattung1224.js\";   // T07", "hrparkAbzuegeTeil.jsx\";   // T07"],
+  ["euro(l.gekuerzt)}` : \"\"}{erstattungen(l).map((e) => ` · ↩ ${euro(e.betrag)} ${tt(\"zurück mit Lohn\")} ${anzeigeDatum(e.monat)}`).join(\"\")}", "euro(l.gekuerzt)}` : \"\"}"],
+  [" => s + (+l.betrag || 0) - erstattetSumme(l), 0);", " => s + (+l.betrag || 0), 0);"],
+  ["StoIndex] = useState(0); const [stoAbzug, setStoAbzug] = useState(null);   // A6 24.12 : la coupe vue à l'ouverture", "StoIndex] = useState(0);"],
+  ["id: a.id, abzugIndex: i, abzug: stoAbzug,", "id: a.id, abzugIndex: i,"],
+  ["; setStoIndex(i); setStoAbzug(z); setStoGrund(\"\"); }} data-anker", "; setStoIndex(i); setStoGrund(\"\"); }} data-anker"],
+  ["    </section><ZuVielAbgezogenTeil bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darf={darfZurueck && darfAbzug} /><FuhrparkAbzuegeTeil mona", "    </section><FuhrparkAbzuegeTeil mona"],
+];
+const latZurueck = (t) => LAT_PAARE.reduce((x, [neu, alt]) => { if (x.split(neu).length > 2) throw new Error(`NON PROUVÉ : ${neu} plus d'une fois`); return x.replace(neu, () => alt); }, t);
+const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -407,7 +425,7 @@ const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").repl
 describe("⑥ garde d'invariance de la paie (condition de la coordination)", () => {
   const nurKlasse = (von, bis, lesen) => {   // la règle : une ligne au plus par fichier, et hors className/commentaire, celle de `von`
     for (const rel of JSX) {
-      const b = git("show", `${von}:${rel}`).split("\n"); const roh = lesen(rel), p = (rel === ABW && bis === "pointe" ? abwZurueck(roh) : roh).split("\n");
+      const b = git("show", `${von}:${rel}`).split("\n"); const roh = lesen(rel), p = (bis === "pointe" ? heim(rel, roh) : roh).split("\n");
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);

@@ -28,7 +28,7 @@ function Zeile({ z, vor = null, offen, onAuf, onErinnern, onZurueck, nurLesen, l
       {offen && <div className="dt-anf-detail">
         {z.text && <p className="dt-anf-notiz">{z.text}</p>}
         <ul className="dt-anf-empf">{z.empfaenger.map((e) => (
-          <li key={e.profil} data-status={e.status}><span>{e.name}</span><small>{tt(STATUS_WORT[e.status] || e.status)}{e.erinnert ? " · " + e.erinnert + "×" : ""}</small></li>))}</ul>
+          <li key={e.profil} data-status={e.status}><span>{e.name}</span><small>{tt(e.kann === undefined ? STATUS_WORT[e.status] || e.status : e.kann ? "Kann einspringen" : "Kann nicht")}{e.erinnert ? " · " + e.erinnert + "×" : ""}</small></li>))}</ul>
         {!nurLesen && (z.darfErinnern || z.darfZurueckziehen) && <div className="dt-anf-aktionen">
           {z.darfErinnern && <button type="button" className="btn sm" disabled={laeuft} onClick={onErinnern} data-anker={"team.anforderung.erinnern." + z.id}>{tt("Erinnern")}</button>}
           {z.darfZurueckziehen && <button type="button" className="btn sm" disabled={laeuft} onClick={onZurueck} data-anker={"team.anforderung.zurueck." + z.id}>{tt("Zurückziehen")}</button>}
@@ -88,11 +88,11 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
     </form>);
 }
 
-export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false, data = null }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
+export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeiter = [], repo = anforderungenRepository, bezug = null, startNeu = false, data = null, startAuf = "" }) {   // E8 : ouverte depuis un fil (＋ → Anforderung) = formulaire ouvert, source posée
   const [lesungS, setLesung] = useState(null);   // Lot 1061-b : `lesung` / `fehler` se lisent plus bas (AUS : ces deux états, comme hier)
   const [fehlerS, setFehler] = useState("");
   const [filter, setFilter] = useState("alle");
-  const [auf, setAuf] = useState(null);
+  const [aufWahl, setAuf] = useState(undefined);   // 24.12 : la cloche « … kann einspringen » ouvre SA carte, aussi quand elle est déjà erledigt
   const [neu, setNeu] = useState(!!startNeu && !nurLesen);
   const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // synchron : der zweite Tipp im selben Augenblick sendet nichts
   const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn); const fq = useFrischeLesung({ an: frisch, schluessel: ["anforderungen", "dispo"], lesen: () => repo.lesen(), nachlauf });   // Lot 1061-b : AN = useQuery (geste, focus, 30 s)
@@ -105,6 +105,8 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
   }, [repo, nachlauf, frisch]); const lesung = frisch ? (fq.data !== undefined ? (fq.data || { anforderungen: [] }) : null) : lesungS; const fehler = frisch ? (fq.data === undefined && fq.error ? (fehlerKlartext(fq.error) || "Nicht geladen") : "") : fehlerS;
 
   const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
+  const zielId = startAuf ? ([...ansicht.offen, ...ansicht.erledigt].find((z) => String(z.id).toLowerCase() === String(startAuf).toLowerCase()) || {}).id || "" : "", auf = aufWahl === undefined ? zielId || null : aufWahl;
+  useEffect(() => { if (!zielId || typeof document === "undefined") return undefined; const t = setTimeout(() => { const el = [...document.querySelectorAll("[data-anker]")].find((x) => x.dataset.anker === "team.anforderung." + zielId); if (el) el.scrollIntoView({ block: "center" }); }, 60); return () => clearTimeout(t); }, [zielId]);
   const vorSchicht = useMemo(() => (modulVerhaltenAn() && data ? Object.fromEntries(((lesung && lesung.anforderungen) || []).map((a) => [a && a.id, checklisteVorSchicht(a, data)])) : {}), [lesung, data]);   // J2 13.12 (tableau C l. 104) : la Checkliste ouverte avant la Schicht — zwilling:modul_verhalten_1213 (AUS : {})
   const tun = useCallback(async (fn, ok) => {
     if (sperre.current) return; sperre.current = true; setLaeuft(true);
@@ -133,7 +135,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         {!ansicht.offen.length && !ansicht.erledigt.length && <p className="dt-keine" data-anker="team.anforderungen.leer">{tt("Keine offene Anforderung.")}</p>}
         <ul className="dt-anf-liste">{ansicht.offen.map((z) => <Zeile key={z.id} z={z} vor={vorSchicht[z.id]} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
           onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul>
-        {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt"><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
+        {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt" open={(!!zielId && ansicht.erledigt.some((z) => z.id === zielId)) || undefined}><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
           <ul className="dt-anf-liste">{ansicht.erledigt.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
             onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => {}} onZurueck={() => zurueck(z.id)} />)}</ul></details>}
       </>}

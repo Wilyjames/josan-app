@@ -50,7 +50,7 @@ describe("① la question et le moteur pur", () => {
   });
 });
 
-describe("② dans Josan (domaine V2, clé concept:v2_assistent_1218)", () => {
+describe("② dans Wily (domaine V2, clé concept:v2_assistent_1218)", () => {
   it("réponse sur la semaine réelle : cadre complet, aucun chiffre sans source, rien exécuté, gestes vers le contrôle commun", () => {
     alsProfil("chefin");
     const a = v2Antworten({ text: "Müssen wir Personal einstellen?" }, welt(MITTWOCH_NEIN()));

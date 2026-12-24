@@ -8,7 +8,11 @@ import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
 import { werVon } from '../../zwillingNeu/kern/konto.js'
 import { wortVon } from '../../zwillingNeu/kern/worte.js'
 import { themaForm } from './thema.js'
+import { bestandVon } from '../../smart/lageStand.js'
+import { einfachSatz } from '../../../components/zeilenWorte.js'
+import { zwillingEinsAn } from './schalter.js'
 import { rechtOderStandard } from '../../../lib/rechteSpeicher.js'
+import { regelVon } from '../../../lib/entscheidungen.js'
 import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
 
@@ -19,12 +23,12 @@ const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `${bi
 
 /** Le nom d'un Nachweis peut être une visite médicale : sans le droit de les lire, Josan dit la chose, jamais son nom (la garde de zwillingNeu/kern/liste.js, tenue ici une seconde fois pour chaque chemin vers la réponse). */
 const NACHWEIS = /nachweis|pflicht|planbar|dokument|zertifikat|unterlage|schulung/i, darfMedizin = (profil) => rechtOderStandard('dokumente.medizinisch.select', profil, ['master', 'chefin', 'verwaltung'])
-const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && /^[^:]+: \d+$/.test(e.was || '') ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' ? e.wo : null })
+const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && (e.gruppe || /^(?:[^:]+: \d+|\d+ Nachweise [^:]+)$/.test(e.was || '')) ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, warum: (regelVon(e.regel) || {}).ursache || null, lage: null, wo: e.person || e.art === 'fall' || (e.gruppe && e.woArt === 'baustelle') ? e.wo : null })
 export const ohneMedizin = (l, profil) => (!l || darfMedizin(profil) ? l : { ...l, ...Object.fromEntries(['eintraege', 'danach', 'vorn', 'vertagt', 'andere', 'karten'].filter((k) => Array.isArray(l[k])).map((k) => [k, l[k].map(ohneName)])) })
 
-const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) })
-const nochOffen = (l) => L(l.laedt).length > 0 || L(l.nichtGelesen).some((x) => KERN.includes(x))   // une source entière manque ou arrive, ou ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
-const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_liste', art: 'navigation', ziel: { view: 'lage' }, text: 'Zur Lage' }] : []), ...vorn.filter((e) => e.ziel && e.ziel.view && e.ziel.view !== 'lage' && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' }))]
+export const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) })
+export const nochOffen = (l) => L(l.laedt).length > 0 || L(l.nichtGelesen).some((x) => KERN.includes(x))   // une source entière manque ou arrive, ou ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
+export const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_liste', art: 'navigation', ziel: { view: 'lage' }, text: 'Zur Lage' }] : []), ...vorn.filter((e) => e.ziel && e.ziel.view && e.ziel.view !== 'lage' && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' }))]
 /** Une question sur une sorte (thema.js) : la même liste, seulement ses entrées. */
 export const themaVon = (id, tag = null, profil = null) => (l) => themaForm(id, l, { tag, profil, offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
 
@@ -33,10 +37,13 @@ export function liegtForm(l) {
   // le nombre est celui de la Lage (le bouton y mène) ; « von dir » : ce que ce profil porte (meins), le reste, il le voit seulement
   const n = l.eintraege.length, fremd = l.eintraege.filter((e) => e.meins === false).length, wessen = !fremd ? (n === 1 ? 'von dir' : 'alle von dir') : fremd === n ? 'keine von dir, du siehst sie nur' : `${n - fremd} von dir, ${fremd} bei anderen im Betrieb`, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
   const nochAb = nochOffen(l)
-  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
+  // Z0 24.12 (COORD) : dieselbe Phrase wie im Kopf von « Mein digitaler Zwilling » und in der Lage, mit den Zahlen der Lage (Zeilen), dann wie viele davon von dir sind
+  const best = zwillingEinsAn() && !nochAb ? bestandVon(l) : null, einfach = n && best && best.offen ? einfachSatz(best) : '', zeilen = L(l.karten).length ? l.karten : l.eintraege, mein = einfach ? Math.min(best.offen, zeilen.filter((e) => e.meins !== false).length) : 0
+  const vonDir = !einfach ? '' : !fremd || mein === best.offen ? 'Alle sind von dir.' : mein === 0 ? 'Keine davon ist von dir, du siehst sie nur.' : mein === 1 ? 'Eine davon ist von dir.' : `${mein} davon sind von dir.`
+  const kopf = einfach ? `${einfach} ${vonDir}` : n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: n && fremd === n ? 'zwilling_sieht' : 'zwilling_liegt', karte: karte(e) })),
-    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
+    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Wily hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
       l.nichtGelesen.length ? `Nicht gelesen: ${l.nichtGelesen.join(', ')}.` : '', l.stand && l.stand.text ? punkt(l.stand.text) : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
   ], gesten: gestenVon(l, vorn, n) }
 }

@@ -50,12 +50,14 @@ async function rendern(innen, titel, m, start) {
   const C = start === "liste" && A && A.liste ? universHuelle(A.liste, "profil", { start: "liste" }) : A;
   return renderToStaticMarkup(<C {...props(innen, titel)} />);
 }
+// WILY-1224 (ordre du Chef, 24.12.) : l'assistant porte un nouveau nom ; l'empreinte se prend sur le nom d'avant, le reste reste au même octet.
+const nameVorher = (t) => t.replaceAll("Wily fragen", "Josan-Assistent fragen").replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replace(/Wily: (Person|Einplanung|Meldung)/g, "Josan-Assistent: $1").replaceAll("Wily", "Josan");
 async function empreintes() {
   const out = {};
   for (const [ziel, titel] of PROFILE_FAELLE) {
     for (const [k, m] of Object.entries(KARTEN_AUS)) {
-      out[`${ziel}|${k}|bild`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "bild")));
-      out[`${ziel}|${k}|liste`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "liste")));
+      out[`${ziel}|${k}|bild`] = sha(nameVorher(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "bild"))));
+      out[`${ziel}|${k}|liste`] = sha(nameVorher(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "liste"))));
     }
   }
   return out;

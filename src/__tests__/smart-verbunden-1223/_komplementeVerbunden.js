@@ -2,10 +2,31 @@
 // épinglés par d'autres lots, mot pour mot [après, avant]. Des lignes EXISTANTES complétées, aucune ajoutée. Tous présents, chacun une
 // fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
 // Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base 9e00eb3b0ba).
+// 24.12, S5 : « Was wäre, wenn … » sous un nombre (WennZahl), mêmes clés, même liste fermée ; prouvé par smart/__tests__/wenn-zahl-1224.
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
   [
-   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import WarumZahl from \"../modules/smart/components/WarumZahl.jsx\"; import { herkunftUnterkunftFaelle } from \"../lib/smart/herkunftZahlen.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
+   "import WennZahl from \"../modules/smart/components/WennZahl.jsx\"; ",
+   ""
+  ],
+  [
+   "<WennZahl view=\"cockpit\" zahl=\"Schichten Woche\" woche=\"diese\"/>",
+   ""
+  ],
+  [
+   "import VerbundenKnopf from \"../modules/smart/components/VerbundenKnopf.jsx\"; ",
+   ""
+  ],
+  [
+   "<VerbundenKnopf objekt={{art:\"artikel\",id:a.id,name:a.name}} welt={{materialVerlauf:planVerlauf}}/>",
+   ""
+  ],
+  [
+   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; ",
+   ""
+  ],
+  [
+   "import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import WarumZahl from \"../modules/smart/components/WarumZahl.jsx\"; import { herkunftUnterkunftFaelle } from \"../lib/smart/herkunftZahlen.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
    ""
   ],
   [
@@ -73,6 +94,14 @@ export const VERBUNDEN_HOTE = Object.freeze({
  ],
  "src/modules/koordination/components/GfCockpit.jsx": [
   [
+   "WennZahl from \"../../smart/components/WennZahl.jsx\"; import ",
+   ""
+  ],
+  [
+   "<WennZahl view=\"gfcockpit\" zahl=\"Gewinn\" />",
+   ""
+  ],
+  [
    "WarumZahl from \"../../smart/components/WarumZahl.jsx\"; import { herkunftGewinn } from \"../../../lib/smart/herkunftZahlen.js\"; import ",
    ""
   ],
@@ -93,7 +122,7 @@ export const VERBUNDEN_HOTE = Object.freeze({
  ]
 });
 /** Les commits du lot qui complètent App.jsx, nommés un par un (garde de ma-optionen) ; l'état final est prouvé à l'octet par la liste ci-dessus. */
-export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578"]);
+export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578", "f452e6f9bf11801ba8538f2ec3d5d2910a492548", "2986081cec58d70e00add0222d7ee703c95e7aba"]);
 export function ohneVerbunden(text, pfad = "src/legacy/App.jsx") {
   const t = String(text), p = String(pfad).replace(/\\/g, "/"), k = Object.keys(VERBUNDEN_HOTE).find((h) => p === h || p.endsWith("/" + h));
   if (!k) return t;

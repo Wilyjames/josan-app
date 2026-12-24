@@ -31,6 +31,17 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 &
 const AUS = arg("--aus", join(R, "docs/v2-1216/REGISTRE-LIVRAISON.md"));
 const RF = arg("--read-from", join(R, "docs/v2-1216/registre/read_from.json"));
 const git = (...a) => { try { return execFileSync("git", a, { cwd: R, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
+// Z5 24.12 · TEMPO : une centaine de « git log » par lancement. REGISTRE_GIT_MEMO=<fichier> (le banc, qui lance le script quatre fois) garde leurs
+// réponses sous le commit entier de HEAD : même commit, même réponse. Sans la variable : tout est demandé à git, comme avant.
+const MEMO = process.env.REGISTRE_GIT_MEMO || null; let memo = null;
+const gitLog = (...a) => {
+  if (!MEMO) return git("log", ...a);
+  if (!memo) { try { memo = JSON.parse(readFileSync(MEMO, "utf8")); } catch { memo = {}; } }
+  const k = [memoKopf ||= git("rev-parse", "HEAD"), ...a].join("\0");
+  if (!(k in memo)) { memo[k] = git("log", ...a); writeFileSync(MEMO, JSON.stringify(memo)); }
+  return memo[k];
+};
+let memoKopf = "";
 // C2 1219e (ordre COORD2 14:14Z) : un chemin de paie (« lohn » n'importe où, règle commune istPaie) ou une migration *lohn* n'est
 // JAMAIS lu : il est sauté AVANT la lecture (rend "", comme un fichier absent) ; les parcours ne descendent pas dedans.
 const paieWeg = (p) => istPaie(p) || istPaieMigration(p) || /lohn/i.test(relative(R, String(p)));
@@ -154,7 +165,7 @@ function funktion({ id, dateien, tests, schluessel, dir = null }) {
   ];
   let stand = "—";
   for (const [n, ok] of stufen) { if (!ok) break; stand = n; }
-  const revision = (code.length ? git("log", "-1", "--format=%h %cs", "--", ...code) : fiches.length ? git("log", "-1", "--format=%h %cs", "--", ...fiches.map(fiche)) : "") || "—";   // 19.12 (C) : sans fichier de code, jamais « git log -1 » nu (= HEAD, --check jamais vert) ; la fiche, sinon « — »
+  const revision = (code.length ? gitLog("-1", "--format=%h %cs", "--", ...code) : fiches.length ? gitLog("-1", "--format=%h %cs", "--", ...fiches.map(fiche)) : "") || "—";   // 19.12 (C) : sans fichier de code, jamais « git log -1 » nu (= HEAD, --check jamais vert) ; la fiche, sinon « — »
   // les cas de recette (katalog.js) : le moteur du cas est dans le code de la fonction, ou son test est un banc de la fonction
   const faelle = RECETTE_FAELLE.filter((c) => (dir && c.motor.modul === rel(dir)) || (c.test && bank.includes(c.test))).map((c) => ({ id: c.id, g: geprueft(c.id) }));
   const sektionen = new Set();

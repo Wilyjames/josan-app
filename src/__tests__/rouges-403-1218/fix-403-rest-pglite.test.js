@@ -161,6 +161,7 @@ describe("ROUGES 403 — le scan C2-403 sur les douze (neuf lectures serveur, de
   }, 300000);
   it("678000 : dans l'ordre de la production, l'inverse retire la greffe des deux lectures à l'octet, la pose la rend, deux fois de même", async () => {
     const zwei = async () => (await welt.query("select proname n, md5(pg_get_functiondef(oid)) h, proacl::text a, position('678000 FIX-403' in prosrc) > 0 g from pg_proc where proname in ('zwilling_eine_hand_lesen', 'zwilling_auftraege_lesen') order by 1")).rows;
+    await welt.exec(lies("supabase/rollback/20261224007900_auftraege_lesen_einmal_1224_inverse.sql"));   // bâtie dessus (24.12.) : elle se défait d'abord, et se repose à la fin
     const an = await zwei(); expect(an.map((x) => x.g)).toEqual([true, true]);
     await welt.exec(lies(`supabase/rollback/${ZWEI_INV}`)); await welt.exec(lies(`supabase/rollback/${ZWEI_INV}`)); const ohne = await zwei(); expect(ohne.map((x) => x.g)).toEqual([false, false]); expect(ohne.map((x) => x.a)).toEqual(an.map((x) => x.a));
     for (const [n, datei] of [["zwilling_auftraege_lesen", "20261223140000_zwilling_auftrag_pflege_1223"], ["zwilling_eine_hand_lesen", "20261222125100_perf_zwilling_eine_hand_lesen_1222"]]) {
@@ -168,6 +169,7 @@ describe("ROUGES 403 — le scan C2-403 sur les douze (neuf lectures serveur, de
       expect((await welt.query("select prosrc p from pg_proc where proname = $1", [n])).rows[0].p, n).toBe(f.slice(a, f.indexOf("$$;", a)));
     }
     await welt.exec(lies(`supabase/migrations/${ZWEI}`)); await welt.exec(lies(`supabase/migrations/${ZWEI}`)); expect(await zwei()).toEqual(an);
+    await welt.exec(lies("supabase/migrations/20261224007900_auftraege_lesen_einmal_1224.sql"));
   });
   const douze = () => res.ziele.filter((z) => z.art === "rpc" || (z.name === "app_config" && z.ops.includes("upsert") && z.orte.some((o) => o.startsWith("src/modules/fuhrpark/repository.js"))));
   it("les douze sont appelées par le front", () => {

@@ -30,6 +30,6 @@ export function josanWahlen(eintraege, { jetzt, tage = 14 }) {
   for (const e of meine) if (e.aktion === JOSAN_ZURUECK && (!rueck.has(id(e)) || d(e).ausgang === AUSGANG.ZURUECK)) rueck.set(id(e), e);
   return meine.filter((e) => e.aktion === JOSAN_AKTION && WORT[d(e).ausgang] && d(e).stufe !== "zeigen" && Date.parse(e.ts) >= ab).map((e) => {
     const r = rueck.get(id(e)); const ganz = r && d(r).ausgang === AUSGANG.ZURUECK;
-    return { id: String(e.id), art: "josan", titel: `Mit Josan: ${txt(d(e).titel) || "Auftrag"}`, um: e.ts, von: txt(e.rolle) || null, grund: null, stand: r && !ganz ? "nur teilweise zurückgenommen" : WORT[d(e).ausgang], zurueck: ganz ? { um: r.ts, grund: null } : null, wirkung: null };
+    return { id: String(e.id), art: "josan", titel: `Mit Wily: ${txt(d(e).titel) || "Auftrag"}`, um: e.ts, von: txt(e.rolle) || null, grund: null, stand: r && !ganz ? "nur teilweise zurückgenommen" : WORT[d(e).ausgang], zurueck: ganz ? { um: r.ts, grund: null } : null, wirkung: null };
   });
 }

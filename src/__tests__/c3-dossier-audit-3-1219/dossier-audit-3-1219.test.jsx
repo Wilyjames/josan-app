@@ -25,7 +25,7 @@ import DatencenterDossiers from "../../modules/datencenter/components/Datencente
 import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx";
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
-import { A5_KOMM, Z5_KOPFZAHL } from "./_hoteKomplemente.js";
+import { A5_KOMM, Z5_KOPFZAHL, S5_ANTWORT } from "./_hoteKomplemente.js";
 import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
@@ -100,7 +100,7 @@ describe("③ gardes", () => {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
       const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, lies(p)).split("\n");
       expect(n.length).toBe(a.length);
-      const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? [...A5_KOMM, ...Z5_KOPFZAHL].reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
+      const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? [...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT].reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
       const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => ohneA5(z) !== a[i - 1]);
       expect(geaendert.length).toBeGreaterThan(0);
       for (const [i, z] of geaendert) expect(TRAEGT.test(z), `${p}:${i}`).toBe(true);
@@ -115,8 +115,12 @@ describe("③ gardes", () => {
     // planspiel:fassung_1223 (ordre du Chef 23.12. ; AUS : le bouton rend null) : LISTE FERMÉE des deux compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
     const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];   // « Leitwerk » (le nouveau nom, 23.12) est nommé une seule fois : _komplemente.js
     const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
+    // Regler (07df0378a08, 24.12, sans clé) : « erreichbar » dit le nombre de semaines quand la mesure n'en a que 2 ou 3. LISTE FERMÉE, un ajout par écran.
+    const WOCHEN = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": '${s.wochen >= 2 && s.wochen < 4 ? ` (${tt("aus")} ${s.wochen} ${tt("Wochen")})` : ""}',
+      "src/modules/zwillingRegler/premium/LeitstandPremium.jsx": '${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}' };
+    const ohneWochen = (t, f) => { if (!WOCHEN[f]) return t; expect(t.split(WOCHEN[f]).length, f).toBe(2); return t.replace(WOCHEN[f], () => ""); };
     // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
-    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(vorModul1224(f, lies(f)), f)), f) !== amBasis(f)).join("\n")).toBe("");
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(vorModul1224(f, ohneWochen(lies(f), f)), f)), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);

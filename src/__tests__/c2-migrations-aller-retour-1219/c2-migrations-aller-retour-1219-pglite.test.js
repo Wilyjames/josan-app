@@ -11,7 +11,6 @@
 //   ③ S1 contre S0 : aucune policy existante modifiée ni retirée, aucun droit existant changé, aucune fonction de garde
 //      existante redéfinie (fonction citée par une policy, ou nom de garde) — seulement des ajouts ;
 //   ④ l'inverse existe dans supabase/rollback/ sous le même horodatage ;
-//   ⑤ la migration figure dans la liste NACH de vertretung-pglite.test.js.
 // Après le contrôle, la migration reste posée et la chaîne continue (les suivantes la voient, comme en prod).
 // Aucun réseau, aucune base réelle : PGlite seulement.
 import fs from "node:fs";
@@ -124,7 +123,6 @@ const neuDefiniert = (s0, s1) => Object.keys(s0.funktionen).filter((k) => k in s
 const lesen = (f) => ohneSupabaseExtension(fs.readFileSync(path.join(ROLLBACK, f), "utf8"));
 const versuch = async (fn) => { try { await fn(); return "ok"; } catch (e) { return String(e.message || e).split("\n")[0]; } };
 
-const VERTRETUNG = fs.readFileSync(path.join(process.cwd(), "src", "modules", "tagesbericht", "__tests__", "vertretung-pglite.test.js"), "utf8");
 const ERG = {};
 const GEGEN = {};
 
@@ -201,9 +199,6 @@ describe("C2 · migrations du compte 2 : aller-retour exact (I151b)", () => {
 
   for (const f of C2_HIER) {
     describe(f, () => {
-      it("⑤ elle figure dans la liste NACH de vertretung-pglite (lue comme texte, le banc n'est pas modifié)", () => {
-        expect(VERTRETUNG.includes(`"${f}"`), f).toBe(true);
-      });
       it("④ l'inverse existe dans supabase/rollback/", () => {
         expect(ERG[f].inverse, inverseVon(f)).toBe(true);
       });

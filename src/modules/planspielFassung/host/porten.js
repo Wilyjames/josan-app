@@ -1,6 +1,7 @@
 // PLANSPIEL-FASSUNG · HÔTE — les pièces réelles de l'hôte (Host.jsx) et de la lecture d'avance (vorlesen.js) ; les bancs donnent les leurs.
 import { lesesicht } from '../direkt/lesesicht.js'
 import { supabase } from '../../../supabase.js'
+import { gelesenLeihen } from '../../../lib/nurNeues1224.js'
 import { DROLE_LABEL } from '../../../lib/roles.js'
 import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
 import { alleTeile } from '../direkt/lauf.js'
@@ -28,7 +29,8 @@ const wachen = () => { if (wache) return; wache = true; let wer; supabase.auth.o
 export const PORTEN = {
   // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
   antrieb: (o, profil) => antriebImArbeiter(o, {
-    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteFuerMotor(schalterAn('zwilling:rechte_geliehen_1223') ? rechteLeihgabe() : null), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteFuerMotor(schalterAn('zwilling:rechte_geliehen_1223') ? rechteLeihgabe() : null), gelesen: gelesenLeihen, huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    netz: () => ({ url: supabase.rest.url, key: supabase.supabaseKey }),
     sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
     aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
     hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil: lesesicht(profil), wer: profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),

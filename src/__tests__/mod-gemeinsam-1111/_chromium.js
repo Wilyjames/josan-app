@@ -113,6 +113,9 @@ export const appTorTeil = (name) => {
   },
 };
 export async function einSkript(bauen) {
+  // Z5 24.12 : d'abord l'iife seule. Rien laissé à part (le cas courant) : c'est le script d'hier, à l'octet, en un assemblage au lieu de deux.
+  // Refusée (morceaux à part) : l'essai esm les nomme, puis le repli, comme avant ; toute autre erreur y ressort aussi.
+  try { return (await (await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache])).generate({ format: "iife", codeSplitting: false })).output[0].code; } catch { /* le repli ci-dessous */ }
   const b = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));

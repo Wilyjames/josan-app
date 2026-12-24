@@ -168,7 +168,7 @@ describe("V5 §7.4.3 · les réparations rangées par responsable", () => {
   });
 });
 
-describe("§9 · « Plane … » passe du Josan-Assistent au Planungsassistent, une seule fois", () => {
+describe("§9 · « Plane … » passe du Wily au Planungsassistent, une seule fois", () => {
   it("déposée, retirée une fois, puis vide", () => {
     expect(satzAblegen("  ")).toBe(false);
     expect(satzAblegen("Plane Hanau am Montag, 22 bis 6, eine SA")).toBe(true);
@@ -195,7 +195,7 @@ describe("CÂBLAGE · le panneau, l'assistant et l'hôte", () => {
     expect(P).not.toContain("Die Reihenfolge der Vorschläge, die Entfernungs-Matrix und die Simulation stehen unter dem Plan.");
     for (const a of ["planung.reihenfolge", "planung.matrix", "planung.verantwortung", "planung.verantwortung-schicken", "planung.verantwortung-oeffnen"]) expect(P).toContain(`"${a}"`);
     expect(P).toContain("STRATEGIE_REIHENFOLGE.map");
-    expect(STRATEGIE_REIHENFOLGE.length).toBe(6);
+    expect(STRATEGIE_REIHENFOLGE.length).toBe(7);   // A1 24.12 : « kurze Wege »
   });
   it("le relais part par le livre des ordres (refus dit, trace)", () => {
     expect(P).toContain("auftragAusfuehren(relaisAlsAuftrag(v)");
@@ -216,6 +216,6 @@ describe("CÂBLAGE · le panneau, l'assistant et l'hôte", () => {
   it("l'assistant reconnaît « Plane … » et dépose la phrase avant d'ouvrir le plan", () => {
     expect(A).toContain('data-anker="assistent.plan-satz"');
     expect(A).toContain('if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" });');
-    expect(P).toContain("const [post] = useState(() => satzAbholen());");
+    expect(P).toContain("const [post0] = useState(() => satzAbholenMitJa()), post = post0.text");   // 24.12 : la phrase et sa marque « Ja déjà donné »
   });
 });

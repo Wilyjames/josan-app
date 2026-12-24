@@ -31,7 +31,8 @@ describe("die Wörter", () => {
   });
   it("ein Mitarbeiter behält seinen Satz, ein anderes Profil auch", () => {
     expect(schriftlich("Wer kommt morgen an?", W)).toBe("Wer kommt morgen an?"); expect(schriftlich("Wer kommt morgen an?", W, "einsatzleiter")).toBe("Wer kommt morgen an?");
-    expect(schriftlich("Welche Verträge laufen aus?", W, "verwaltung")).toBe("Welche Verträge laufen aus?");
+    expect(schriftlich("Welche Verträge laufen aus?", W, "material")).toBe("Welche Verträge laufen aus?"); expect(schriftlich("Welche Verträge laufen aus?", W, "unterkunft")).toBe("Welche Unterkunft endet bald?");
+    expect(schriftlich("Welche Verträge laufen aus?", W, "verwaltung")).toBe("⇢pers-f18 ende");   // A6 24.12 : im Personal sind es die Arbeitsverträge (gesprochenPersonal.js)
   });
 });
 
@@ -86,7 +87,7 @@ describe("Verwaltung", () => {
   it("Untersuchungen : kein Name, kein Datum, der Weg genannt", () => { const e = frag("verwaltung", "Wer braucht eine neue Untersuchung?"); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toMatch(/Beispiel Ben|GEHEIME/); expect(text(e)).toContain("Dokumente & Scheine"); });
   it("der Ausweis einer Person", () => { const t = text(frag("verwaltung", "Ist der Ausweis von Beispiel Ben noch gültig?")); expect(t).toContain("Beispiel Ben: Sipo-Schein"); expect(t).not.toContain("Max Muster"); });
   it("pers-f10: neu im Betrieb ; ohne Eintritt nicht gelesen", () => {
-    expect(frag("verwaltung", "Wer ist neu bei uns?").antwort.gemessen).toBe(false);
+    expect(frag("verwaltung", "Wer ist neu bei uns?").antwort).toMatchObject({ leer: true });
     const w = welt(); w.data.stammdaten.mitarbeiter[0].eintritt = "2026-12-01"; w.data.stammdaten.mitarbeiter[1].eintritt = "2019-01-01";
     const e = frag("verwaltung", "Wer ist neu bei uns?", w); expect(e.antwort.kopf).toBe("In den letzten 90 Tagen: 1 Person hat neu angefangen."); expect(text(e)).toContain("Max Muster: seit 01.12.2026"); expect(e.antwort.grenze).toBe("Bei 1 Person fehlt der Eintritt.");
   });

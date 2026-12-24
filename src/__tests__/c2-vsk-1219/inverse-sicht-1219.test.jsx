@@ -8,6 +8,7 @@
 //  ③ AN : chefin / einsatzleiter / master / statistiker / projektmanager (droit plan) → le même HTML qu'AUS.
 //  Scène : ./_scene.jsx, copie de _buehne.jsx (vrais écrans, appStandMelden, setRechteZeilen(standardZeilen())). Aucun fichier de paie.
 // ============================================================
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -17,7 +18,7 @@ import { V2_INVERSE_SICHT, v2InverseSichtAn } from "../../modules/v2/ansicht/inv
 import { weltA } from "./faelle-a.js";
 
 const REF = JSON.parse(fs.readFileSync(path.join(__dirname, "ref/vergleich-tete-a5f889b827.json"), "utf8"));
-const sha = (s) => createHash("sha256").update(s).digest("hex");
+const sha = (s) => createHash("sha256").update(nameVorher(s)).digest("hex");
 const PROFILE = ["chefin", "einsatzleiter", "mitarbeiter", "master", "disposition", "projektmanager", "statistiker", ""];
 const K = karte(true);   // la carte de la scène (objet de _scene.jsx) : la clé y est posée / retirée ici
 const setzen = (v) => { if (v === undefined) delete K[V2_INVERSE_SICHT]; else K[V2_INVERSE_SICHT] = v; karte(true); };

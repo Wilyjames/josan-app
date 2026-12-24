@@ -361,7 +361,7 @@ describe("Bande Zwilling des modules (etape5/ZwillingModulBand.jsx)", () => {
   });
 });
 
-describe("Tiroir du Josan-Knopf : la voix du Zwilling (etape5/ZwillingStimme.jsx, raccord7/StimmeGesamt.jsx)", () => {
+describe("Tiroir du Wily-Knopf : la voix du Zwilling (etape5/ZwillingStimme.jsx, raccord7/StimmeGesamt.jsx)", () => {
   const BAND = { anzahl: 3, stunden: 16, ungemessen: 1, schwere: "rot", modul: "Einsatzsteuerung", satz: "Wochenplan", schutz: null,
     beste: { id: "a", regel: "schicht_problem", text: "Schicht ohne Besetzung", ursache: "Für die Schicht fehlt eine Person.", anker: "plan.x", beleg: {} } };
   it("AUS : la section d'hier (zst-)", async () => {

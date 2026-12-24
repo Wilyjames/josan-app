@@ -601,6 +601,24 @@ describe("le bac à sable rendu moins cher rend la même chose", () => {
     const neuf = { mem: { ...z.mem, "state:x": { a: 2 } }, meldungen: [] };
     expect(fussabdruck(neuf)["state:x"]).not.toBe(un["state:x"]);
   });
+
+  it("l'empreinte réutilisée : même texte qu'au premier calcul, et toute différence se voit, même en profondeur, même sur l'objet d'hier", async () => {
+    const { fussabdruck, kanonisch, strenggleich } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const wert = () => ({ b: [1, { t: "x", ts: "2026-12-24T10:00:00Z" }], a: { "s1-mwx32u80-8-oeucvl": { z: 1 } }, leer: null, weg: undefined });
+    const f = (v, meldungen = []) => fussabdruck({ mem: { "state:probe1224": v }, meldungen })["state:probe1224"];
+    const soll = JSON.stringify(kanonisch(wert()));
+    expect(f(wert())).toBe(soll); expect(f(wert())).toBe(soll);
+    const spaeter = wert(); expect(f(spaeter)).toBe(soll);
+    spaeter.b[1].t = "y"; expect(f(spaeter)).toBe(JSON.stringify(kanonisch(spaeter))); expect(f(spaeter)).not.toBe(soll);
+    for (const anders of [{ ...wert(), b: [1] }, { ...wert(), leer: 0 }, { ...wert(), b: { 0: 1, 1: wert().b[1] } }, { ...wert(), neu: undefined }])
+      expect(f(anders)).toBe(JSON.stringify(kanonisch(anders)));
+    expect(f(wert())).toBe(soll);
+    const m = (titel) => fussabdruck({ mem: {}, meldungen: [{ id: "n1", titel }] })["<meldungen>"];
+    expect(m("A")).toBe(m("A")); expect(m("A")).not.toBe(m("B"));
+    expect(strenggleich({ a: 1, b: 2 }, { b: 2, a: 1 })).toBe(false);
+    expect(strenggleich({ d: new Date(0) }, { d: new Date(0) })).toBe(false);   // forme inconnue : recalculée
+    expect(strenggleich([NaN, undefined], [NaN, undefined])).toBe(true); expect(strenggleich([undefined], [null])).toBe(false); expect(strenggleich([0], [-0])).toBe(false);
+  });
 });
 
 // ============================================================

@@ -84,10 +84,10 @@ describe("ⓑ AN : une absence est exclue après rapprochement", () => {
     expect(j).toEqual({ x: [0.4, 0, 0, 0], y: [0.2, 0, 0, 0], wochen: [S[0], S[1], S[3], S[5]] });
     expect(W.wirkungGemessen(a, 3, HEBEL)).toEqual({ datiert: true, gemessen: true, wirkt: [{ nr: 3 }, { nr: 5, r: 1, n: 4 }], zuWenig: [], n: 6 });
   });
-  it("une absence de plus (S2 vide) : 3 semaines communes → « zu wenig Verlauf », rien n'est mesuré", async () => {
+  it("une absence de plus (S2 vide) : 3 semaines communes, mesurées et dites avec leur nombre (24.12. : plus de minimum de 4)", async () => {
     const { K, W } = await lade({ [SCHALTER]: "an" });
     const a = K.anteileAusHistorie([...BASIS, ...reihe(3, [40, 0, 40, 0, 40, 0]), ...reihe(5, [20, "", undefined, 0, null, 0])]);
-    expect(W.wirkungGemessen(a, 3, HEBEL)).toEqual({ datiert: true, gemessen: false, wirkt: [{ nr: 3 }, { nr: 5 }], grund: "zu_wenig_verlauf", n: 3, nArt: "gemeinsam" });
+    expect(W.wirkungGemessen(a, 3, HEBEL)).toEqual({ datiert: true, gemessen: true, wirkt: [{ nr: 3 }, { nr: 5, r: 1, n: 3 }], zuWenig: [], n: 6 });
   });
 });
 

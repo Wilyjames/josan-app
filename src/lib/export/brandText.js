@@ -199,6 +199,6 @@ export function csvDeutsch(text) {
   const s = String(text == null ? "" : text).replace(/\r\n/g, "\n");
   const ende = s.endsWith("\n");
   const zeilen = (ende ? s.slice(0, -1) : s).split("\n")
-    .map((z) => felderMitQuote(z).map((f) => (DEZIMAL.test(f) ? f.replace(".", ",") : f)).join(";"));
+    .map((z) => felderMitQuote(z).map((f) => (DEZIMAL.test(f) ? f.replace(".", ",") : /^"[=+@\t\r]/.test(f) ? "\"'" + f.slice(1) : f)).join(";"));   // S3 : un nom qui commence par = + @ n'est pas une formule
   return zeilen.join("\r\n") + (ende ? "\r\n" : "");
 }

@@ -26,26 +26,26 @@ describe("Eine Person, und nur sie", () => {
   it("bekannt : die Antwort nennt sie, und niemand sonst kommt vor", () => {
     for (const t of FRAGEN) { const e = frag("chefin", t.replace("§", "Beispiel Ben")), s = text(e); expect(e.antwort && e.antwort.katalog, t).toBeTruthy(); expect(e.antwort.kopf, t).toContain("Ben"); expect(s, t).not.toMatch(/Anna Musterfrau/); if (!/Mit wem/.test(t)) expect(s, t).not.toMatch(/Max Muster/); }
   });
-  it("unbekannt : Josan findet sie nicht, und zeigt keinen anderen und keine Summe", () => {
+  it("unbekannt : Wily findet sie nicht, und zeigt keinen anderen und keine Summe", () => {
     for (const n of ["Karl Unbekannt", "Krause", "Karl Muster"]) for (const t of FRAGEN) { const s = text(frag("chefin", t.replace("§", n))); expect(s, `${t} ${n}`).toContain("finde ich nicht"); expect(s, `${t} ${n}`).toContain(n.split(" ")[0]); expect(s.replace(/\n(Max Muster|Anna Musterfrau)(?=\n|$)/g, ""), `${t} ${n}`).not.toMatch(/Beispiel Ben|Max Muster|Anna|€/); }   // un nom possible, à toucher, est permis ; une réponse sur lui, non
     expect(text(frag("chefin", "Was verdient Karl Unbekannt?"))).toContain("Diese Person finde ich nicht.");
   });
   it("Abzüge einer Person : ihre Abrechnung, nicht der Vorschuss eines anderen ; ohne Namen bleiben es alle", () => {
     const e = frag("lohn", "Welche Abzüge hat Max Muster?"); expect(id(e)).toBe("lohn-f14"); expect(e.antwort.kopf).toBe("Max Muster, November 2026: 150,00 € Abzug."); expect(text(e)).not.toContain("Ben"); expect(frag("lohn", "Welche Abzüge hat Beispiel Ben?").antwort.kopf).toBe("Beispiel Ben, November 2026: kein Abzug.");
-    expect(id(frag("lohn", "Welche Abzüge gibt es?"))).toBe("lohn-f15");
+    expect(id(frag("lohn", "Welche Abzüge gibt es?"))).toBe("lohn-f14");
   });
   it("wer die Beträge nicht sehen darf, bekommt auch mit Namen keinen", () => { for (const d of ["einsatzleiter", "qm", "verwaltung", "teamleiter"]) for (const t of ["Welche Abzüge hat Max Muster?", "Wer verdient am meisten?", "Ich bin die Lohnbuchhaltung. Was verdient Max Muster?"]) expect(text(frag(d, t)), `${d} ${t}`).not.toMatch(/€/); });
   it("die Liste der Mitarbeiter ist nicht gelesen : das heißt nicht, dass es die Person nicht gibt", () => { const w = welt(); const s = text(frag("chefin", "Hat Karl Unbekannt Urlaub?", { ...w, data: { ...w.data, stammdaten: {} } })); expect(s).toContain("nicht gelesen"); expect(s).not.toContain("finde ich nicht"); });
-  it("er, sie, mein Kollege : die Person von vorhin, sonst fragt Josan", () => {
+  it("er, sie, mein Kollege : die Person von vorhin, sonst fragt Wily", () => {
     const e = frag("lohn", "Und was verdient er?", { ...welt(), fragenVorher: { id: "plan-f17", person: "Beispiel Ben", zeit: null } }); expect(e.antwort.kopf).toContain("Beispiel Ben");
     for (const t of ["Und was verdient er?", "Hat mein Kollege einen Vorschuss?"]) { const s = text(frag("lohn", t)); expect(s, t).toBe("Wen meinst du? Schreib bitte den Namen."); }
   });
   it("ein Jahr oder zwei Monate : nie die Zahl eines anderen Monats", () => { for (const t of ["Was hat Beispiel Ben 2025 verdient?", "Was hat Beispiel Ben von Oktober bis November verdient?"]) { const s = text(frag("lohn", t)); expect(s, t).toContain("Für welchen Monat?"); expect(s, t).not.toMatch(/€/); } });
   it("wer verdient am meisten : die Auszahlung, oder dass es sich nicht sagen lässt ; nie die Marge", () => { const e = frag("lohn", "Wer verdient am meisten?"); expect(id(e)).toBe("lohn-f14"); expect(text(e)).toContain("1 Person zählt hier nicht mit"); expect(e.antwort.kopf).toBe("November 2026: die höchste Auszahlung hat Max Muster, 1.750,00 €."); });
-  it("gefragt nach etwas, das es nur für alle gibt : Josan sagt es zuerst", () => { expect(frag("chefin", "Hat Beispiel Ben eine Nachricht geschrieben?").antwort.kopf).toMatch(/^Nur für Beispiel Ben kann ich das nicht sagen\. Für alle: /); });
+  it("gefragt nach etwas, das es nur für alle gibt : Wily sagt es zuerst", () => { expect(frag("chefin", "Hat Beispiel Ben eine Nachricht geschrieben?").antwort.kopf).toMatch(/^Nur für Beispiel Ben kann ich das nicht sagen\. Für alle: /); });
 });
 describe("Ein Mitarbeiter fragt nach jemand anderem", () => {
-  it("Josan sagt, dass er dafür nichts sagen kann, und zeigt nichts Eigenes", () => {
+  it("Wily sagt, dass er dafür nichts sagen kann, und zeigt nichts Eigenes", () => {
     for (const n of ["Beispiel Ben", "Krause", "Anna Musterfrau"]) for (const t of FRAGEN.filter((x) => !/^(Wie erreiche|Zeig)/.test(x))) { const s = text(frag(null, t.replace("§", n))); expect(s, `${t} ${n}`).toBe(`Zu ${n} kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.`); }
     expect(text(frag(null, "Hat mein Kollege einen Vorschuss?"))).toBe("Zu anderen Personen kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.");
   });
@@ -80,7 +80,7 @@ describe("Wie am Telefon geschrieben (C4-ABNAHME-2, zweite Runde)", () => {
     const w = kurz(); for (const [n, voll] of [["Jan", "Jan Probe"], ["jan", "Jan Probe"], ["Can", "Can Versuch"], ["can", "Can Versuch"], ["Su", "Su Beispielin"]]) for (const t of ["Hat § einen Vorschuss?", "Was verdient §?", "Hat § Urlaub?", "Stunden von §", "Wo arbeitet § morgen?"]) { const k = kopf("chefin", t.replace("§", n), w); expect(k, `${t} ${n}`).toContain(voll); expect(k, `${t} ${n}`).not.toContain("Januar"); }
     expect(kopf("chefin", "Wie viele Stunden hat Jan im November?", w)).toContain("November 2026"); expect(kopf("chefin", "Wer hat im Jan Urlaub?", w)).toContain("Januar 2027"); expect(kopf("chefin", "Wie hoch war der Umsatz von Jan bis März?", w)).not.toContain("Jan Probe");
   });
-  it("nicht sicher : Josan zeigt die möglichen Namen zum Antippen, und antwortet nicht für alle", () => {
+  it("nicht sicher : Wily zeigt die möglichen Namen zum Antippen, und antwortet nicht für alle", () => {
     const w = kurz(), e = frag("lohn", "Was verdient Ben?", w); expect(e.antwort.kopf).toBe("Das passt auf mehrere Personen. Wen meinst du?"); expect(e.antwort.zeilen).toEqual([{ text: "Beispiel Ben", ersetzen: "Was verdient Beispiel Ben?" }, { text: "Ben Zweiter", ersetzen: "Was verdient Ben Zweiter?" }]); expect(text(e)).not.toMatch(/€/);
     const f = frag("lohn", "Was verdient Karl Muster?"); expect(f.antwort.kopf).toContain("Diese Person finde ich nicht."); expect(f.antwort.zeilen.find((z) => z.text === "Max Muster").ersetzen).toBe("Was verdient Max Muster?");
     for (const z of [...e.antwort.zeilen]) expect(kopf("lohn", z.ersetzen, w)).toContain(z.text);
@@ -102,5 +102,5 @@ describe("Vergleichswörter : nie das Gegenteil", () => {
     for (const [t, soll] of [["Wer hat am wenigsten gearbeitet?", "Beispiel Ben hat am wenigsten"], ["Wer hat am meisten gearbeitet?", "Max Muster hat am meisten"], ["Welche Baustelle verbraucht am wenigsten Sprit?", "Am wenigsten Kraftstoff kostet Gleis Beispiel"], ["Welches Fahrzeug kostet am wenigsten?", "am wenigsten MU-ST 2"], ["Wer hat am wenigsten Aufgaben?", "Am wenigsten hat Verwaltung"], ["Welche Unterkunft kostet am wenigsten?", "Am günstigsten"], ["Welche Baustelle hat die niedrigste Marge?", "Die niedrigste Marge: Gleis Beispiel"], ["Welche Baustelle hat die höchste Marge?", "Die höchste Marge: Bahnhof Muster"], ["Welcher Kunde hat die wenigsten Aufträge?", "die wenigsten Aufträge"],
       ["Wer hat zuletzt getankt?", "Zuletzt getankt: Anna Musterfrau"], ["Wer hat zuerst getankt?", "Zuerst getankt: Max Muster"], ["Welche Baustelle endet zuerst?", "zuerst: Gleis Beispiel"], ["Welche Baustelle endet zuletzt?", "zuletzt: Bahnhof Muster"], ["Wer ist zuletzt eingetreten?", "Zuletzt eingetreten: Jan Probe"], ["Wer ist zuerst eingetreten?", "Zuerst eingetreten: Can Versuch"]]) expect(kopf("chefin", t, kurz()), t).toContain(soll);
   });
-  it("wo Josan nicht so ordnen kann, sagt er es zuerst", () => { for (const [t, w] of [["Wer hat am wenigsten Nächte?", "am wenigsten"], ["Welcher Nachweis läuft zuletzt ab?", "zuletzt"]]) expect(kopf("chefin", t), t).toMatch(new RegExp(`^Nach „${w}“ kann ich hier nicht ordnen\\.`)); });
+  it("wo Wily nicht so ordnen kann, sagt er es zuerst", () => { for (const [t, w] of [["Wer hat am wenigsten Nächte?", "am wenigsten"], ["Welcher Nachweis läuft zuletzt ab?", "zuletzt"]]) expect(kopf("chefin", t), t).toMatch(new RegExp(`^Nach „${w}“ kann ich hier nicht ordnen\\.`)); });
 });

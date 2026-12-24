@@ -39,7 +39,7 @@ describe("registre", () => {
       const von = Number(l.split("-")[0]);
       expect(zeilen.length, b.id).toBeGreaterThanOrEqual(von);
     }
-    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[156]).toContain("zwilling_fakten_melden");
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[157]).toContain("zwilling_fakten_melden");
     // l'écran « Mein Zwilling » (ZwillingAuftraege) exécute les ordres fällig à son ouverture : c'est la preuve (pas un import de la Vernetzung)
     expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"), "utf8").split("\n").slice(25, 37).join("\n")).toMatch(/^\s*const automatik = useAutomatikDarf\(\); useEffect\([\s\S]*await faelligeAusfuehren\(/);   // 23.12. : l'effet tient sur plusieurs lignes depuis h96d (register.js cite sa première ligne, 26 dans la réunion h97b + h98) ; la porte des automates (réglages pas lus = rien ne s'exécute) est lue juste devant, sur la même ligne
   });
@@ -106,7 +106,7 @@ describe("image", () => {
     expect(s["signale-v2-fuhrpark"]).toMatchObject({ zustand: "eingeplant", bereich: "Fuhrpark" });
     expect(s["n3-ln-kw-fehlt-alle"].zustand).toBe("nicht eingeplant");
     expect(SERVER_JOBS.filter((n) => bereichVonJob(n) === "System").sort()).toEqual(["erinnerungen-verarbeiten", "event-log-partitionen", "g6-event-log-pflege", "kv-spiegel-fehler-alarm",
-      "notifications-gelesen-purge", "notify-auto-taeglich", "papierkorb-frist", "push-abo-erinnerung", "push-uhr", "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "verlauf-archiv-tage"]);
+      "notifications-gelesen-purge", "notify-auto-taeglich", "papierkorb-frist", "push-abo-erinnerung", "push-uhr", "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "server-heilung-lauf", "server-heilung-waechter", "sicherung-taeglich", "sicherung-waechter", "verlauf-archiv-tage"]);
   });
 
   it("zeitText : heure d'hiver et d'été de Berlin", () => {

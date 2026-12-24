@@ -37,7 +37,7 @@ let replace;
 const mitAdresse = (href) => {
   replace = vi.fn();
   vi.stubGlobal("window", { location: { href }, history: { replaceState: replace }, addEventListener: () => {}, removeEventListener: () => {} });
-  vi.stubGlobal("document", { title: "Josan", addEventListener: () => {}, removeEventListener: () => {} });
+  vi.stubGlobal("document", { title: "Wily", addEventListener: () => {}, removeEventListener: () => {} });
 };
 const rendere = async (props = {}) => {
   const onOpen = vi.fn();

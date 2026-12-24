@@ -12,7 +12,7 @@ import { vorModul1224 } from "../../../../../__tests__/zwilling-modul-1224/_komp
 import fs from "node:fs";
 import { ohneBandPlan } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
-import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_1223, MA3_QUELLE, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_1223, MA3_QUELLE, WILY_1224, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import { VERBUNDEN_HOTE } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";   // S4-VERBUNDEN (23.12, AUS)
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -190,6 +190,10 @@ describe("④ gardes", () => {
     const FRAGE = "src/modules/assistent/components/AssistentFrage.jsx";
     expect(dateien).toContain(FRAGE);
     expect(ohneReiterEmoji(vorParcours(FRAGE, lies(FRAGE)), FRAGE) === ohneReiterEmoji(execFileSync("git", ["show", `${gemeinsam}:${FRAGE}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }), FRAGE)).toBe(true);
+    // KraftstoffLeitstand.jsx (24.12, kraftstoff:nicht_durchgefuehrt_lesen_1224, éteinte : un bloc de plusieurs lignes) : comparé EN ENTIER de la même façon
+    const LEIT = "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx";
+    expect(dateien).toContain(LEIT);
+    expect(ohneReiterEmoji(vorParcours(LEIT, lies(LEIT)), LEIT) === ohneReiterEmoji(execFileSync("git", ["show", `${gemeinsam}:${LEIT}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }), LEIT)).toBe(true);
     // App.jsx (réunion c638ec8f1d7) : comparé EN ENTIER aussi. Des ajouts voulus tiennent dans une même ligne : retirés dans l'ordre de vorParcours, il reste le point de départ, à l'octet
     const APP = "src/legacy/App.jsx";
     expect(ohneReiterEmoji(vorParcours(APP, lies(APP)), APP) === ohneReiterEmoji(execFileSync("git", ["show", `${gemeinsam}:${APP}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }), APP)).toBe(true);
@@ -198,10 +202,10 @@ describe("④ gardes", () => {
     expect(dateien).toContain(TOR);
     expect(ohneTor(vorModul1224(TOR, lies(TOR)))).toBe(ohneTor(execFileSync("git", ["show", `${gemeinsam}:${TOR}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 })));
     const BLICK_TAG = [['{b.baustelle}{b.tag ? ` · ${b.tag}` : ""}</b>', "{b.baustelle}</b>"]];   // a98a955695b (JUMEAU-2, 24.12) : « Im Blick behalten » nomme le jour de la Schicht
-    for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== APP && x !== TOR)) {
+    for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== LEIT && x !== APP && x !== TOR)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, [...(MA3_QUELLE[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f.endsWith("/mz/V2MeinZwilling.jsx") ? BLICK_TAG : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, [...(MA3_QUELLE[f] || []), ...(WILY_1224[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f.endsWith("/mz/V2MeinZwilling.jsx") ? BLICK_TAG : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

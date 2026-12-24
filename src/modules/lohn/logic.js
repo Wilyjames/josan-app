@@ -565,7 +565,7 @@ export function maVerlauf(alles = {}) { const { einsaetze = [], sd, konfig, ist 
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
     });
-    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto; (mindestRows[key] || (mindestRows[key] = [])).push({ ...e, L });   // audit 10.11 Lohn B1 : la ligne ENTIÈRE (statut, fonction) — comme le Lohn-Monat (`A.rows`)
+    if (!L.rate) g.ohneSatz = (g.ohneSatz || 0) + 1; g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto; (mindestRows[key] || (mindestRows[key] = [])).push({ ...e, L });   // audit 10.11 Lohn B1 : la ligne ENTIÈRE (statut, fonction) — comme le Lohn-Monat (`A.rows`)
     g.einsatzStd += rund2(L.netMin / 60); // n°229 : même chemin d'heures que le Lohn-Monat
     // n°230 : par Lohnart, EXACT — la période arrondit ses lignes à la clôture
     // ci-dessous. Sans ce détail, `zuschlagSum` était un seul arrondi global et
