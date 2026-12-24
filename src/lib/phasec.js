@@ -124,6 +124,7 @@ export function phaseCOeffnen(descr = {}) {
     // C'est le garde-fou `x || {}` sous une autre forme, et il ment pareil.
     tag: descr.tag !== null && descr.tag !== undefined && descr.tag !== ""
       && Number.isInteger(Number(descr.tag)) ? Number(descr.tag) : null,
+    ...(descr.jetzt === true ? { jetzt: true } : {}),   // 24.12.2026, « Kontrolle jetzt machen » (QM) : le Bogen se remplit ici, dans l'app
   };
   letzter = ziel;
   if (abonnent) abonnent(ziel); else warten = ziel;

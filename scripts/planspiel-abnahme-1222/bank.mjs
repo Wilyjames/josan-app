@@ -92,7 +92,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
-    const k = { ...welt0, ...kartelesen(karte), verlauf: "tables" };   /* valeur de la prod, confirmée par COORD2 le 22.12. */ for (const x of mehr) k[x] = "an"; for (const x of weg) delete k[x];
+    const k = { ...welt0, ...kartelesen(karte), verlauf: "tables" };   /* valeur de la prod, confirmée par COORD2 le 22.12. */ for (const x of mehr) { const [n, w = "an"] = x.split("="); k[n] = w; } for (const x of weg) delete k[x];
     await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); return Object.keys(k).length;
   };
   log(`carte : ${await kartePosen()} clés (+${an.join(", ") || "—"})`);

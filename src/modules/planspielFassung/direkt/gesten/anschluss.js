@@ -6,7 +6,8 @@
 // ============================================================
 import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigation/adresse.js'
 import { lnKey } from '../../../ln/logic.js'
-import { QM_AN_MARKE, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
+import { phaseCOeffnen } from '../../../../lib/phasec.js'
+import { QM_AN_MARKE, berichtLegen, berichtWeg, kontrolleZiel, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
 import { handFenster } from '../../../planspiel1215/host/plan1222/hand/fenster.js'
 
 import { lohnSegmentMerken } from '../../../lohn/lohnSegmentMerken.js'
@@ -18,7 +19,15 @@ export const GESTE = 'geste-oeffnen'
 export const ANTWORT = 'geste-antwort'
 
 /** Ouvre l'écran. '' = ouvert ; sinon la raison. */
-export function gesteOeffnen({ pfad, ln, unteransicht = null, qm = null, lohn = null }, fenster, hand = handFenster) {
+export function gesteOeffnen(wunsch, fenster, hand = handFenster) {
+  const { qm = null } = wunsch, bogen = qm && qm.tun === 'kontrolle' ? kontrolleZiel(qm) : null
+  if (qm && qm.tun === 'kontrolle' && !bogen) return 'ziel_ungueltig'
+  if (qm && qm.tun === 'wochenbericht') berichtLegen()
+  const grund = schirmOeffnen(wunsch, fenster, hand)
+  if (grund) berichtWeg(); else if (bogen) phaseCOeffnen(bogen)   // d'abord le Postfach (son droit), puis le Bogen de la bonne Schicht par-dessus
+  return grund
+}
+function schirmOeffnen({ pfad, ln, unteransicht = null, qm = null, lohn = null }, fenster, hand) {
   if (qm && qm.tun === 'nachfassen' && !nachfassLegen(qm.fall)) return 'ziel_ungueltig'
   if (qm && qm.tun === 'abweichung' && !vorlageLegen(qm)) return 'ziel_ungueltig'   // la feuille arrive remplie ; rien n'est écrit avant « Erfassen »
   const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'

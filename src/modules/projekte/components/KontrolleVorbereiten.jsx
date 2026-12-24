@@ -67,7 +67,7 @@ import {
 } from "../../../lib/kontrolle.js";
 
 export default function KontrolleVorbereiten({
-  week = null, bi = null, startTag = null, sd = null, akte = null,
+  week = null, bi = null, startTag = null, gleichApp = false, sd = null, akte = null,
   dokumente = null, aktuellesDokument = null, kette = null,
   qualifikationen = null, freigabe = null,
   akteur = "", darfSchreiben = false, darfVorbereiten = darfSchreiben,   // QCM C9 (30.10.2026) : VORBEREITEN hat ein eigenes Recht (`sonder.kontrolle_vorbereiten` ODER « Dateien & Postfach », vom Host geurteilt) ; die übrigen Gesten am Dokument bleiben bei `darfSchreiben`
@@ -227,6 +227,8 @@ export default function KontrolleVorbereiten({
     letzterTag.current = gewaehlt.includes(d) ? null : d;
   };
 
+  const erfassung = aktuellesDokument ? <KontrolleErfassung gleichApp={gleichApp} dokument={aktuellesDokument} darfSchreiben={darfErfassen} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} /> : null;
+  const heutigerBogen = !!aktuellesDokument && schonDa.some((d) => d && d.id === aktuellesDokument.id), titel = gleichApp ? week?.blocks?.[bi]?.titles : null, ortName = clean(titel?.[Number(startTag)]) || clean(titel?.find(Boolean));
   const vorbereiten = async () => {
     // Le refus est JUGÉ avant le geste : un bouton qui ouvre une question dont
     // la réponse est « non » fait perdre un geste (mesure du 24.09).
@@ -337,6 +339,20 @@ export default function KontrolleVorbereiten({
 
       {refusText &&
         <div className="kvb-refus" role="alert" data-testid="kvb-refus" data-anker="kontrolle.refus">{tt(refusText)}</div>}
+
+      {/* ---- 24.12.2026 — « Kontrolle jetzt machen » (Quality Manager, sur la Baustelle) : la saisie d'abord. Le reste de l'écran suit, inchangé.
+              Le Bogen n'est repris que s'il est celui de CETTE Schicht ; un ancien Bogen du chantier ne se remplit pas par erreur. ---- */}
+      {gleichApp &&
+        <section className="kvb-block" data-testid="kvb-jetzt" data-anker="kontrolle.jetzt">
+          <h4>{[ortName, ...tage.filter((t) => gewaehlt.includes(t.tag)).map((t) => `${tt(DAYS_S[t.tag])} ${anzeigeTag(t.datum)}`)].filter(Boolean).join(" · ")}</h4>
+          {heutigerBogen ? erfassung : <>
+            <p className="kvb-leer">{tt("Der Bogen für diese Schicht wird angelegt. Danach bewertest du hier, hältst Mängel fest und machst Fotos.")}</p>
+            {darfVorbereiten &&
+              <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus || !freigabeGelesen}
+                title={vorbereitung.refus ? tt(vorbereitung.refus.text) : laeuft ? tt("Wird gerade vorbereitet …") : !qmGelesen ? tt("Die QM-Freigabe wird gelesen …") : akteGefallen ? tt(AKTEN_LESEFEHLER) : !akteGelesen ? tt(AKTEN_LAEDT) : ""}
+                data-testid="kvb-beginnen" onClick={vorbereiten}>{tt("Kontrolle beginnen")}</button>}
+          </>}
+        </section>}
 
       {/* ---- le conflit de version, MESURÉ et montré ---- */}
       <section className="kvb-block" data-testid="kvb-konflikt" data-anker="kontrolle.konflikt">
@@ -533,7 +549,7 @@ export default function KontrolleVorbereiten({
       {/* ---- le document lui-même : aperçu, PDF, impression, versions,
               retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
               lisent la même règle. ---- */}
-      {aktuellesDokument && <KontrolleErfassung dokument={aktuellesDokument} darfSchreiben={darfErfassen} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} />}{aktuellesDokument &&
+      {gleichApp ? null : erfassung}{aktuellesDokument &&
         <section className="kvb-block kvb-dok" data-testid="kvb-dokument" data-anker="kontrolle.dokument">
           <DokumentAnsicht
             dokument={aktuellesDokument}

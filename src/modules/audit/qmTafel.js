@@ -24,6 +24,7 @@ const wochen = (f) => { const k = f.regel === "rechnung_fehlt" ? wocheKurz(f.war
 /** `profil` : la QM-Übersicht est aussi ouverte à la direction et à l'Administrator ; « Dran bist du » et l'écran ouvert suivent celui qui regarde. */
 export function zeileVon(f, heute, profil = "qm", nachfassen = null) {
   const wer = s(f.wer), ziel = f.regel === "abweichung" ? { view: QM_REGISTER, anker: "nk.dossier", reiter: null, pfad: `/${QM_REGISTER}` } : zielVon({ regel: f.regel, ziel: f.ziel && f.ziel.view, sid: f.sid, tag: f.tag, anker: f.ziel && f.ziel.anker }, profil);
+  if (f.kontrolle) ziel.kontrolle = f.kontrolle;
   const bis = f.bis ? (f.ueberfaellig ? deTag(f.bis) : bisText(f.bis, heute)) : null, seit = f.seit ? deTag(f.seit) : "", was = f.regel === "abweichung" ? `${f.art}: ${f.was}` : f.ueberfaellig ? f.art.replace(/ läuft ab$/, " ist abgelaufen") : f.art;
   return {
     id: f.id, art: "meldung", was, kurz: wochen(f) ? `${parseInt(wochen(f), 10)} Rechnungen fehlen` : null, wo: [f.wen, wochen(f), f.wo || (f.objekt !== f.wen && f.objekt !== EIN_NACHWEIS ? f.objekt : null)].filter(Boolean).join(", ") || null, wann: f.tag ? wannText(null, f.tag) : null,

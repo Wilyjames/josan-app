@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { bueroFreigabeRefus } from "../../modules/ln/projektBuero.js"; /* OF-1 (03.12) : la garde de la Freigabe Büro (AUS : jamais) */ import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
-import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
+import { torWache } from "../torwache.js"; import { c9Fremd, c9Sitzung } from "./kontrolleVorbereitenTuer.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -167,7 +167,7 @@ const wache = torWache(DOKUMENTE_BEREICH, {
   // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
   // que retirer une pièce de la circulation n est pas la même chose que la
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
-  je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
+  je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" }, auch: { nachfuehren: c9Sitzung },
 });
 // La demande de correction du MANAGER (art « manager ») : même domaine, sans
 // l'exemption des destinataires (voir `korrekturAnfordern`).
@@ -659,7 +659,7 @@ const _ablageRoh = {
    */
   async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren"); const c1Args = arguments[0] || {}; const c1Nach = async (dok, antwort) => { const mit = await lnNummerNachzug(dok, c1Args.lnNummerHolen); if (!mit) return antwort; await sSet(DOKUMENTE_KEY, setze(liste, mit), nurDok(mit, ohneGeste)); schnappMerken(setze(liste, mit)); invalidierenOderMerken(gebuendelt); dokumentSpur("ln_nummer_nachgezogen", mit, { nummer: mit.lnNummer, projekt: mit.lnProjekt || null }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null); if (typeof c1Args.lnNummerZuordnen === "function") { const z = c1Args.lnNummerZuordnen; void Promise.resolve().then(() => z(mit)).catch(() => {}); } return { ...antwort, dokument: mit, lnNummerNachgezogen: mit.lnNummer }; };   // M3 AUDIT C1 (08.12) : un LN Büro né SANS numéro le tire au prochain passage (chaîne inchangée : la fiche reçoit son numéro sur place ; version neuve : plus bas) — jamais un second
-    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (nein || c9Fremd(vorlage)) return { refus: refus("keine_berechtigung", { grund: nein || "Dieses Recht gilt nur für den Kontrollbogen." }) };   // C9 (sonder.kontrolle_vorbereiten), clé dokumente:kontrolle_vorbereiten
     if (!vorlage) return { refus: refus("kein_feldname") };
     const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
     const nummer = String(akte || "").trim();
@@ -2403,7 +2403,7 @@ export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
     // Décision Q-B1, ordre de fusion : `archivieren` a ici le même domaine
     // étroit que dans la garde interne (décision 26). Sans lui, l'export
     // jugeait l'archivage sous « dateien », et les deux gardes divergeaient.
-    je: { versenden: "dokument-senden", geteilt: "dokument-senden", archivieren: "dokument_archivieren" },
+    je: { versenden: "dokument-senden", geteilt: "dokument-senden", archivieren: "dokument_archivieren" }, auch: { nachfuehren: c9Sitzung },
   }),
   verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });

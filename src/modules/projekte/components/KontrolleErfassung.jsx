@@ -40,7 +40,7 @@ function FotoVorschau({ id }) {
     : <span className="kvb-e-grund">{tt("Foto")} {id}{kaputt && lnAuditFixAn() ? ` — ${tt("nicht ladbar")}` : ""}</span>;
 }
 
-export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {
+export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast, gleichApp = false }) {
   const gespeichert = useMemo(() => erfassungLesen(dokument), [dokument]);
   // AUDIT 14-H2 (30.10.2026, delta H) — la saisie ne se perd plus sans un mot.
   // Les décisions vivent dans `../kontrolleEntwurf.js` (pures, au banc) ; ici
@@ -94,6 +94,13 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
     setE(naechste);
     speichern(naechste);
   };
+  // 24.12.2026 — « Kontrolle jetzt machen » (Quality Manager) : le Bogen vide s'ouvre déjà sur « In der App ausfüllen », une fois. Rien n'est écrit avant « Speichern » ; un Bogen commencé garde son choix.
+  const gleich = useRef(gleichApp);
+  useEffect(() => {
+    if (!gleich.current || !kannAendern || !dokument) return; gleich.current = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- un vœu lu une fois, quand le Bogen est là
+    if (e.modus !== ERFASSUNG.APP) setE((alt) => ({ ...alt, modus: ERFASSUNG.APP, kraefte: alt.kraefte.length ? alt.kraefte : kraefteVorschlag(dokument) }));
+  });
   const setze = (patch) => setE((alt) => ({ ...alt, ...patch }));
   const kraftSetzen = (i, feld, wert) => setze({ kraefte: e.kraefte.map((r, j) => (j === i ? { ...r, [feld]: wert } : r)) });
   const mangelSetzen = (i, patch) => setze({ maengel: e.maengel.map((m, j) => (j === i ? { ...m, ...patch } : m)) });

@@ -11,3 +11,5 @@
 **Retour** : `aus`. **Bancs** : `src/modules/audit/__tests__/qm-tafel-1223.test.jsx`, `qm-leitwerk-1223.test.js`.
 
 **Place (Chef, 23.12, 23:05 : « ganz unten »)** : la carte est tout en bas de la page, après tout le reste, fermée sur une ligne ; un clic l'ouvre. Le reste de la page est celui d'aujourd'hui (`src/modules/gemeinsam/GanzUnten.jsx`).
+
+**24.12. (C4-LOTS-VILLE)** : « Kontrolle jetzt machen » (ville et liste) ouvre le Bogen de la Schicht d'aujourd'hui, déjà sur « In der App ausfüllen » ; sans Schicht aujourd'hui, « Kontrolle vorbereiten » ouvre la prochaine. Rien n'est créé avant « Kontrolle beginnen ». Il faut la migration 20261224000600 et la clé `dokumente:kontrolle_vorbereiten` = `ein`, sinon l'app refuse le Bogen au QM. « Wochenbericht erstellen » pose une question, puis fait un PDF avec les nombres de l'écran, sans nom de personne ; rien n'est envoyé.

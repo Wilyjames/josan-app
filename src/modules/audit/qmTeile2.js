@@ -52,10 +52,10 @@ export function qmKontrollen({ weeks = null, elkontrolle = null, dokumente = nul
     const vorbei = b.tage.filter((t) => t.iso < heute), da = (t) => ["bestaetigt", "abgeschlossen"].includes((elkontrolle[t.key] || {}).status);
     const letzte = [...vorbei.filter(da).map((t) => t.iso), ...b.tage.map((t) => fertig.get(t.kasten)).filter((x) => x && x <= heute)].sort().pop() || null;
     const offen = [...new Set(vorbei.filter((t) => !letzte || t.iso > letzte).map((t) => t.iso))]; if (!offen.length) continue;
-    const n = offen.length, naechste = b.tage.find((t) => t.iso >= heute);
+    const n = offen.length, naechste = b.tage.find((t) => t.iso >= heute), bogen = naechste || b.tage[b.tage.length - 1], jetzt = bogen.iso === heute;   // le Bogen s'ouvre pour la Schicht d'aujourd'hui, sinon la prochaine, sinon la dernière
     faelle.push(fall({ id: `kontrolle:${k}`, regel: "kontrolle_faellig", teil: 4, art: letzte ? "Seit der letzten Kontrolle gearbeitet" : "Keine Kontrolle eingetragen", was: `${n} ${n === 1 ? "Schicht-Tag" : "Schicht-Tage"} ohne Kontrolle`, wo: b.name, tag: naechste ? naechste.iso : null, seit: offen[0],
       warum: `${n} ${n === 1 ? "Schicht-Tag" : "Schicht-Tage"} ohne Kontrolle. ${letzte ? `Letzte Kontrolle: ${letzte.split("-").reverse().join(".")}, vor ${tageZwischen(letzte, heute)} Tagen.` : `${seitWoche(sicht)} ist keine Kontrolle eingetragen.`}`,
-      sonst: "Ein Mangel auf der Baustelle bleibt unbemerkt.", tun: "Kontrolle vorbereiten", ziel: { view: "postfach", anker: null }, stueck: n, quelle: "Wochenplan und Kontrollen", letzte }));
+      sonst: "Ein Mangel auf der Baustelle bleibt unbemerkt.", tun: jetzt ? "Kontrolle jetzt machen" : "Kontrolle vorbereiten", kontrolle: { kasten: bogen.kasten, tag: Number(bogen.key.split("|")[2]), jetzt }, ziel: { view: "postfach", anker: null }, stueck: n, quelle: "Wochenplan und Kontrollen", letzte }));
   }
   // jamais contrôlée d'abord, puis la plus ancienne Kontrolle, puis le plus de jours
   faelle.sort((a, b) => String(a.letzte || "").localeCompare(String(b.letzte || "")) || b.stueck - a.stueck || (a.id < b.id ? -1 : 1));

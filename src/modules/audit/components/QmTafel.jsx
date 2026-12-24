@@ -8,7 +8,7 @@ import { isoDay } from "../../../lib/dates.js";
 import { entscheidungenFuer } from "../../../lib/entscheidungen.js";
 import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import GanzUnten from "../../gemeinsam/GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée sur une ligne
-import { Zn, ZnAbschnitt, ZnListe } from "../../zwillingNeu/kern/Karten.jsx";
+import { Zn, ZnAbschnitt, ZnBlatt, ZnKnopf, ZnListe } from "../../zwillingNeu/kern/Karten.jsx";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { Reihe } from "../../zwillingNeu/mein/Reihe.jsx";
 import "../../zwillingNeu/mein/mein.css";
@@ -18,7 +18,8 @@ import { qmLeitwerk } from "../qmLeitwerk.js";
 import { mappeQuellenLaden } from "../mappeQuellen.js";
 import { qmAudit, qmKontrollen, qmWoche } from "../qmTeile2.js";
 import { qmStundenOhneLn } from "../qmStunden.js";
-import { nachfassSehen, nachfassWeg, vorlageLegen } from "../abweichungVorlage.js";
+import { berichtSehen, berichtWeg, nachfassSehen, nachfassWeg, vorlageLegen } from "../abweichungVorlage.js";
+import { berichtBlatt, qmBericht } from "../qmBericht.js";
 import QmNachfassen from "./QmNachfassen.jsx";
 import { kannNachfassen, zeilenVon } from "../qmTafel.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
@@ -29,10 +30,10 @@ const mitStunden = (w, quellen, heute) => { if (!quellen) return w; const st = q
 
 /** Pur (bancs, scènes) : `leitwerk` = ce que rend qmLeitwerk. `laedt` : d'autres cas arrivent encore ; avant la fin, ni « rien » ni « Ja », et un nombre dit « bisher » ; un « Nein » trouvé reste vrai, il se dit tout de suite.
  *  Premier écran court (Chef, 19:40) : la réponse et les cinq premières lignes de la première partie qui a des cas ; les autres parties sont fermées dessous, avec leur nombre. */
-export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false, teilweise = false, spaeter = null, meldung = null, nachfassen = null, blatt = null, auf = false, oeffnen }) {
+export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false, teilweise = false, spaeter = null, meldung = null, nachfassen = null, bericht = null, blatt = null, auf = false, oeffnen }) {
   const hin = (ziel, x) => { if (x && x.vorlage) vorlageLegen(x.vorlage); return oeffnen(ziel, x); };
   const teile = [...q.teile, ...(spaeter ? spaeter.teile : [])].sort((a, b) => (a.teil || 9) - (b.teil || 9)), vorn = teile.find((t) => t.zahl) || teile[0];
-  const teil = (t) => t.teil === 7 ? <Zahlen key={7} t={t} /> : <Teil key={t.teil} t={t} auf={t === vorn} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />;
+  const teil = (t) => t.teil === 7 ? <Zahlen key={7} t={t} bericht={bericht} /> : <Teil key={t.teil} t={t} auf={t === vorn} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />;
   return (
     <GanzUnten anker="qm.ganz-unten" titel="Läuft alles so, wie es soll?" satz={laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz} auf={auf}><Zn data-schirm="qm" data-anker="qm.tafel" data-lage={q.lage}>
       <p className="zn-satz" role="status" data-anker="qm.antwort"><b>{tt(laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz)}</b>{laedt && q.lage === "rot" ? ` ${tt("Weitere Fälle werden noch gelesen …")}` : ""}</p>
@@ -52,16 +53,17 @@ function Teil({ t, auf, heute, profil, laedt, nachfassen, oeffnen }) {
 }
 const Zu = ({ nr, name, neben, children }) => <details className="zn-mehr zn-zu" data-anker={`qm.teil.${nr}`}><summary><span>{tt(name)}</span>{neben ? <small>{neben}</small> : null}</summary><div>{children}</div></details>;
 /** « Diese Woche in Zahlen » : chaque nombre avec son unité et la semaine d'avant ; rien à mesurer se dit en phrase. */
-function Zahlen({ t }) {
+function Zahlen({ t, bericht = null }) {
   return <Zu nr={7} name={t.name} neben={t.gelesen ? "" : tt("nicht gelesen")}>
     {!t.gelesen ? <p className="zn-hinweis">{tt("Nicht gelesen")}</p> : <ul className="zn-reihen">{t.zahlen.map((z) => <Reihe key={z.name} was={tt(z.name)} unter={z.wert === null ? tt(z.leer) : `${z.wert.toLocaleString("de-DE")} ${tt(z.einheit)}${z.vorwoche === null ? "" : ` · ${tt("letzte Woche")} ${z.vorwoche.toLocaleString("de-DE")}`}`} />)}</ul>}
+    {bericht ? <ZnKnopf data-geste="qm-wochenbericht" onClick={bericht}>{tt("Wochenbericht erstellen")}</ZnKnopf> : null}
   </Zu>;
 }
 
 /** `welt` : seulement pour l'écran qui n'a pas encore la file du serveur ; sinon la même file que la ville. */
 export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }) {
-  const [meldung, setMeldung] = useState(null), [frage, setFrage] = useState(null);
-  const oeffnen = (ziel) => { const g = gesteOeffnen({ pfad: ziel.pfad, unteransicht: ziel.unteransicht || null }, window); setMeldung(!g ? null : { ok: false, text: g === "nicht_offen" ? "Dieser Bildschirm ist für dein Profil nicht offen." : "Der Bildschirm ließ sich nicht öffnen." }); return g; };
+  const [meldung, setMeldung] = useState(null), [frage, setFrage] = useState(null), [bericht, setBericht] = useState(false);
+  const oeffnen = (ziel) => { const g = gesteOeffnen({ pfad: ziel.pfad, unteransicht: ziel.unteransicht || null, qm: ziel.kontrolle ? { tun: "kontrolle", ...ziel.kontrolle } : null }, window); setMeldung(!g ? null : { ok: false, text: g === "nicht_offen" ? "Dieser Bildschirm ist für dein Profil nicht offen." : "Der Bildschirm ließ sich nicht öffnen." }); return g; };
   const version = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion), abweichungen = useAbweichungenWelt(), heute = isoDay(new Date(jetzt()));
   const { file, laedt, teilweise } = useMemo(() => {
     if (!zustandStand()) return { file: welt ? entscheidungenFuer(profil, welt) : null, laedt: zustandAn() || !welt, teilweise: zustandAn() };
@@ -83,5 +85,13 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte lue une fois, quand la liste est arrivée
     if (f && darf && kannNachfassen(f, profil)) setFrage(f); else setMeldung({ ok: false, text: !f ? "Dieser Fall steht nicht mehr in deiner Liste." : !darf ? "Keine Berechtigung zum Nachfassen." : "Für diesen Fall gibt es kein anderes Profil zum Erinnern." });
   }, [fertig, q, darf, profil]);
-  return <QmTafelSicht auf={!!frage || !!meldung} nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} blatt={<QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} />} oeffnen={oeffnen} />;
+  // « Wochenbericht erstellen », ici ou depuis la ville : d'abord la feuille, le PDF après le Ja. Il attend aussi les parties 4, 6 et 7 ; une lecture tombée s'écrit « nicht gelesen ».
+  const bereit = fertig && (!spaeter.laedt || zuLange);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte lue une fois, quand les nombres sont là
+  useEffect(() => { if (!bereit || !berichtSehen()) return; berichtWeg(); setBericht(true); }, [bereit]);
+  const laden = async () => {
+    try { const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js"); await erzeugePremiumPdf(qmBericht({ leitwerk: q, weitere: spaeter.teile, heute, stand: new Date(jetzt()).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }), laedt: laedt || teilweise || spaeter.laedt })); setMeldung({ ok: true, text: "Der Wochenbericht ist erstellt." }); }
+    catch { setMeldung({ ok: false, text: "Der Wochenbericht ließ sich nicht erstellen." }); }
+  };
+  return <QmTafelSicht bericht={bereit ? () => setBericht(true) : null} auf={!!frage || !!meldung || bericht} nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} blatt={bericht ? <ZnBlatt eintrag={berichtBlatt({ leitwerk: q, heute, laedt: laedt || teilweise || spaeter.laedt })} tun={laden} onZu={() => setBericht(false)} /> : <QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} />} oeffnen={oeffnen} />;
 }
