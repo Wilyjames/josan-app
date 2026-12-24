@@ -1,0 +1,1 @@
+update public.app_config set value = value - 'josan:zwilling_eins_1223' - 'josan:oeffnung_buendel_1223' - 'fahrgemeinschaft:handfahrten_heute_1223' - 'fahrgemeinschaft:fahrer_abwesend_1223' - 'planung:absage_im_plan_1223' where key='read_from'

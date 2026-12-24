@@ -1,0 +1,7 @@
+// auf-fehler.mjs <kopie> <daten> <breite> : warum geht die direkte Seite nicht auf? Zeigt nur Fehlermeldungen (gekürzt) und den Zustand der Rahmen.
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const S = '/tmp/claude-0/s/431028195639/scratchpad', [, , K, D, W] = process.argv; process.env.PS_DIREKT = K + '/oeff'; process.env.PS_APP_DATEN = `${S}/prod/abn96/daten-${D}.json`;
+const { oeffne } = await import(K + '/abnahme/lib.mjs'), b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }), p = await b.newPage({ viewport: { width: +W, height: 900 } });
+p.on('pageerror', e => console.log('SEITE', String(e.stack || e.message).replace(/http:\/\/[^/]+/g, '').slice(0, 700))); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('KONSOLE', m.text().replace(/http:\/\/[^/]+/g, '').slice(0, 300)); });
+const t = setTimeout(async () => { for (const f of p.frames()) console.log('RAHMEN', f.url().replace(/http:\/\/[^/]+/, ''), await f.evaluate(() => [window.FERTIG, document.getElementById('laden') ? document.getElementById('laden').textContent.slice(0, 80) : '-', window.frameElement ? window.frameElement.className : ''].join(' · ')).catch(e => String(e.message).slice(0, 100))); await b.close(); process.exit(0); }, 25000);
+try { await oeffne(p, ''); console.log('AUF'); } catch (e) { console.log(String(e.message).slice(0, 200)); } clearTimeout(t); await b.close(); process.exit(0);

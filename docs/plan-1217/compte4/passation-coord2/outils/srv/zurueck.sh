@@ -1,0 +1,3 @@
+#!/bin/bash
+# zurueck.sh <ref> : Rückweg, in umgekehrter Reihenfolge
+set -o pipefail; S=/tmp/claude-0/s/431028195639/scratchpad; for f in $(ls $S/prod/srv/inv | sort -r); do echo "--- $f"; node -e 'const fs=require("fs");(async()=>{const r=await fetch(`https://api.supabase.com/v1/projects/${process.argv[1]}/database/query`,{method:"POST",headers:{Authorization:`Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`,"Content-Type":"application/json"},body:JSON.stringify({query:fs.readFileSync(process.argv[2],"utf8")})});console.log(r.status,(await r.text()).slice(0,200));process.exit(r.ok?0:1)})()' $1 $S/prod/srv/inv/$f || exit 1; done

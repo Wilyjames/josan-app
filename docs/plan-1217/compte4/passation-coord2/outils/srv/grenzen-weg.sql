@@ -1,0 +1,2 @@
+update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf":500,"max_glocken_pro_lauf":200,"max_glocken_pro_empfaenger_tag":50}'::jsonb, version = version + 1, geaendert_am = now(), grund = 'Auftrag des Chefs, 24.12.2026: keine Obergrenze mehr' where id = 1;
+select werte->'max_aktionen_pro_lauf' as aktionen, werte->'max_glocken_pro_lauf' as glocken, werte->'max_glocken_pro_empfaenger_tag' as je_person, version from public.netz_motor_einstellungen where id = 1;

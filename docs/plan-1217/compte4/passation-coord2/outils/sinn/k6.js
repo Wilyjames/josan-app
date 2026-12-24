@@ -1,0 +1,13 @@
+const f = F(); const aus = {};
+await f.evaluate(() => { act('mauto:2'); }); await p.waitForTimeout(1500);
+aus.tab = await f.evaluate(() => ({ auto: S.auto, tab: AUTO.st.tab, tun: [...document.querySelectorAll('[data-do]')].filter((b) => b.offsetParent && /^(stopp|apT|autoZu)/.test(b.dataset.do)).map((b) => b.dataset.do + ' · ' + b.textContent.trim().replace(/\s+/g, ' ').slice(0, 44)), text: [...document.querySelectorAll('[data-stopp]')].map((e) => e.textContent.trim().replace(/\s+/g, ' ')).slice(0, 14) }));
+await bild('autopilot-stopp-liste');
+const vorDb = await sql("select (select count(*) from zwilling_bereich_stopp) as stopp, (select count(*) from zwilling_regler_verlauf) as verlauf");
+aus.vorDb = vorDb[0];
+const k = await f.$('[data-do="stopp:notation:stopp"]');
+if (!k) return { ...aus, halt: 'kein Knopf für Notation' };
+await k.click({ timeout: 20000 });
+aus.blatt = await warte(async () => p.evaluate(() => { const d = document.querySelector('dialog.pfs-dialog'); const t = d && d.innerText.replace(/\s+/g, ' ').trim(); return t && !/wird gelesen/.test(t) ? t : null; }), 20000);
+await bild('stopp-frage');
+aus.zwischenDb = (await sql("select (select count(*) from zwilling_bereich_stopp) as stopp, (select count(*) from zwilling_regler_verlauf) as verlauf"))[0];
+return aus;

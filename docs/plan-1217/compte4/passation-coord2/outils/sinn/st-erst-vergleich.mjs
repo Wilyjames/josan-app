@@ -1,0 +1,3 @@
+// st-erst-vergleich.mjs <vorher> <nachher> : gleiche Elemente, gleiche Maße, gleiche Stile?
+import fs from 'node:fs'; const [, , A, B] = process.argv
+for (const n of fs.readdirSync(A).filter((x) => x.endsWith('.json'))) { const a = JSON.parse(fs.readFileSync(`${A}/${n}`)), b = fs.existsSync(`${B}/${n}`) ? JSON.parse(fs.readFileSync(`${B}/${n}`)) : []; let anders = 0; const bsp = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i], y = b[i]; if (!x || !y || x[0] !== y[0] || x[1] !== y[1] || x[2] !== y[2]) { anders++; if (bsp.length < 4) bsp.push([x && x[0], x && x[1], y && y[1], x && y && x[2] !== y[2] ? 'Stil' : '']) } } console.log(n, 'Elemente', a.length, b.length, 'anders', anders, JSON.stringify(bsp).slice(0, 420)) }

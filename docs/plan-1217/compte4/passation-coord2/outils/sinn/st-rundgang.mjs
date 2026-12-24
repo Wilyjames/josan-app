@@ -1,0 +1,19 @@
+// st-rundgang.mjs <ziel> [breite] [höhe] : öffnet jeden Eintrag der linken Leiste (Testkonto, Staging) und meldet, was nicht stimmt ; keine Namen in der Ausgabe
+import fs from 'node:fs'; import { oeffne } from './st-oeffnen.mjs'
+const [, , ZIEL, W = '1440', H = '900'] = process.argv; fs.mkdirSync(ZIEL, { recursive: true })
+const { p, ende } = await oeffne({ drole: process.env.DROLE || 'chefin', W: +W, H: +H, vor: undefined })
+let kons = [], schlecht = {}, seite = []
+p.on('console', (m) => { if (m.type() === 'error') kons.push(m.text().replace(/https?:\/\/\S+/g, 'URL').slice(0, 160)) }); p.on('pageerror', (e) => seite.push(String(e).slice(0, 200)))
+p.on('response', (r) => { if (r.status() >= 400) { const k = r.status() + ' ' + new URL(r.url()).pathname.replace(/^\/(rest|functions|auth|storage)\/v1\//, ''); schlecht[k] = (schlecht[k] || 0) + 1 } })
+await p.waitForSelector('nav, [role=navigation]', { timeout: 90000 }).catch(() => console.log('kein nav')); await p.waitForTimeout(9000)
+const eintraege = () => p.evaluate(() => { const n = document.querySelector('nav, [role=navigation]') || document.body; return [...new Set([...n.querySelectorAll('button,a')].map((x) => (x.textContent || '').replace(/[0-9]+\+?$/, '').replace(/\s+/g, ' ').trim()).filter((t) => t && t.length < 40))] })
+const NUR = process.env.NUR ? process.env.NUR.split('|') : null, liste = (await eintraege()).filter((t) => !/Abmelden|Profil wechseln|Ansicht|schließen|öffnen|Menü|Hell|Dunkel|Diese Seite|Tutorial|installieren/i.test(t)).filter((t) => !/^[A-ZÄÖÜ]{2}[A-ZÄÖÜ][a-zäöüß]/.test(t) && !/^[A-ZÄÖÜ][a-zäöüß-]+ [A-ZÄÖÜ][a-zäöüß-]+$/.test(t)).filter((t) => !NUR || NUR.some((x) => t.startsWith(x)))
+const [TA, TB] = (process.env.TEIL || '1/1').split('/').map(Number), von = Math.floor(liste.length * (TA - 1) / TB), bis = Math.floor(liste.length * TA / TB); console.log('Einträge', liste.length, 'davon', von + 1, 'bis', bis); let nr = von; const alles = []
+for (const t of liste.slice(von, bis)) { kons = []; schlecht = {}; seite = []; nr++
+  const a = Date.now(), ok = await p.evaluate((w) => { const n = document.querySelector('nav, [role=navigation]') || document.body, x = [...n.querySelectorAll('button,a')].find((y) => (y.textContent || '').replace(/[0-9]+\+?$/, '').replace(/\s+/g, ' ').trim() === w); if (x) x.click(); return !!x }, t).catch(() => false)
+  await p.waitForTimeout(+(process.env.WARTE || 5000)); const s = await p.evaluate(() => { const m = document.querySelector('main, [role=main], [data-anker$=".schirm"]') || document.body, tx = (m.innerText || ''), all = document.body.innerText || ''; return { laenge: tx.length, krach: /schiefgelaufen|Fehler im Bildschirm|unerwarteter Fehler|konnte nicht geladen/i.test(all), nicht: (all.match(/nicht gelesen/gi) || []).length, laedt: (all.match(/wird (geladen|gelesen)/gi) || []).length, breit: Math.max(0, document.documentElement.scrollWidth - innerWidth) } }).catch((e) => ({ fehler: String(e).slice(0, 80) }))
+  await p.screenshot({ path: `${ZIEL}/${String(nr).padStart(2, '0')}.png` }).catch(() => {})
+  const z = { nr, t, ok, ...s, seite: seite.slice(0, 2), http: schlecht, kons: kons.filter((k) => !/Failed to load resource/.test(k)).slice(0, 2) }; alles.push(z)
+  const rot = !ok || s.krach || s.fehler || s.laenge < 80 || seite.length || Object.keys(schlecht).length || z.kons.length || s.breit > 4 || s.nicht > 3
+  console.log((rot ? 'ROT  ' : 'ok   ') + String(nr).padStart(2) + ' ' + t + ` · ${s.laenge} Zeichen` + (s.nicht ? ` · nicht gelesen ${s.nicht}` : '') + (s.laedt ? ` · lädt ${s.laedt}` : '') + (rot ? ' · ' + JSON.stringify({ ok, krach: s.krach, breit: s.breit, seite: z.seite, http: z.http, kons: z.kons }).slice(0, 420) : '')) }
+fs.writeFileSync(ZIEL + '/rundgang.json', JSON.stringify(alles, null, 1)); console.log('FERTIG', alles.length); await ende().catch(() => {}); process.exit(0)

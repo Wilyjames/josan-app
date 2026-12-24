@@ -1,0 +1,2 @@
+const f = F();
+return await f.evaluate(() => { const aus = {}; try { aus.act = Object.keys(ACT).filter((k) => /auto|^ap|stopp|pilot/i.test(k)); } catch (e) { aus.act = String(e); } try { aus.auto = Object.keys(AUTO).slice(0, 40); } catch (e) { aus.auto = String(e); } try { aus.s = Object.keys(S).slice(0, 80); } catch (e) { aus.s = String(e); } try { aus.f = Object.entries(ACT).filter(([k]) => /auto|pilot/i.test(k)).map(([k, v]) => k + ' ' + String(v).slice(0, 160)); } catch (e) { /* */ } return aus; });

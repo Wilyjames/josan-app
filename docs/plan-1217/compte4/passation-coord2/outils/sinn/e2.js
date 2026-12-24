@@ -1,0 +1,2 @@
+const f = F(); const a = await f.evaluate(() => ({ url: location.href, skripte: [...document.scripts].map((s) => s.src || 'inline ' + s.textContent.length), res: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /planspiel-fassung/.test(n)).slice(0, 12) }));
+const b = await p.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /planspiel-fassung/.test(n)).slice(0, 12)); return { a, b };

@@ -1,0 +1,3 @@
+const t0 = Date.now(); const da = await planspiel(); const s = () => ((Date.now() - t0) / 1000).toFixed(1) + ' s'; const t1 = s();
+const x = await warte(async () => F() && F().evaluate(() => { const l = FALL.map((x) => x.id.replace(/(-).*/, '$1…')); return l.some((q) => q.startsWith('abwesend-')) ? l : false; }), 200000); await bild('fall-abwesend');
+return { da, stadt: t1, abwesend: s(), x, alle: await F().evaluate(() => FALL.map((x) => x.id.replace(/(-).*/, '$1…'))), band: await F().evaluate(() => [...document.querySelectorAll('.direkt')].map((e) => e.innerText.replace(/\s+/g, ' ')).join(' | ')) };

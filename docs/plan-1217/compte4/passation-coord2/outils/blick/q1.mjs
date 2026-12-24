@@ -1,0 +1,3 @@
+import {auf,S} from "./lib.mjs"; import fs from "node:fs"; const [n,w,h]=process.argv.slice(2); const {b,page}=await auf(+w,+h); await page.screenshot({path:`${S}/${n}-0.png`});
+const o=await page.evaluate(()=>({orte:[...PL.ORT.keys()],kn:[...document.querySelectorAll('button,[role=tab],[role=button]')].filter(e=>e.getClientRects().length).map(e=>(e.getAttribute('aria-label')||e.textContent||'').trim().slice(0,60)),text:document.body.innerText.slice(0,3500),pl:Object.keys(PL)}));
+o.f=page.f; fs.writeFileSync(`${S}/${n}.json`,JSON.stringify(o)); console.log(n,o.f,o.orte.length,JSON.stringify(o.kn).slice(0,3500)); if(n==="pc"){console.log(o.orte.join(" "));console.log(o.pl.join(" "));console.log(o.text)} await b.close();

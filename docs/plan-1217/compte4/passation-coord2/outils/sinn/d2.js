@@ -1,0 +1,10 @@
+const f = F(); const id = await f.evaluate(() => (FALL.find((x) => x.id.startsWith('abwesend-')) || {}).id); await f.evaluate((i) => act('fallId:' + i), id); await p.waitForTimeout(1200); await bild('fall');
+await f.evaluate(() => act('modus:2')); await warte(async () => f.evaluate(() => !!document.querySelector('[data-do="opt:0"]')), 60000); await p.waitForTimeout(800); await bild('simulation');
+const wer = await f.evaluate(() => opts().map((o) => (o.x.p || []).map((i) => NM(i)))); const urteil = [];
+for (const l of wer) { const n = l[0]; const r = n ? await sql("select public.plan_sperre_ma_gesperrt(m.id, '200 HELFER', null) zu, exists (select 1 from public.profiles p join auth.users u on u.id = p.id where u.email like '%.invalid' and p.mitarbeiter_id::text in (m.id::text, m.source_key)) test, exists (select 1 from public.profiles p join auth.users u on u.id = p.id where u.email not like '%.invalid' and p.mitarbeiter_id::text in (m.id::text, m.source_key)) echt from public.mitarbeiter m where m.aktiv and m.name = '" + n.replace(/'/g, "''") + "'") : []; urteil.push(r[0] || null); }
+const i = urteil.findIndex((u) => u && !u.zu && u.test && !u.echt); if (i < 0) return { urteil };
+const box = await f.evaluate((k) => { const b = document.querySelector('[data-do="opt:' + k + '"]'); b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, innerWidth, innerHeight].map(Math.round); }, i); await p.waitForTimeout(400); await bild('weg');
+await f.locator('[data-do="opt:' + i + '"]').filter({ visible: true }).first().tap({ timeout: 25000 }); await p.waitForTimeout(700);
+await f.locator('[data-do="nehmen"]').filter({ visible: true }).first().tap({ timeout: 25000 }); await p.waitForTimeout(1200); await bild('vor-dem-ja');
+const knopf = await f.evaluate(() => { const b = document.querySelector('[data-do="inapp"]'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }); await p.waitForTimeout(400); await bild('knopf-in-der-app');
+return { weg: 'ABC'[i], box, knopf };

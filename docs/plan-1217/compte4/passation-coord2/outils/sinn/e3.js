@@ -1,0 +1,1 @@
+const t = await p.evaluate(async () => { const r = await fetch('/planspiel-fassung/direkt-8fe87695.js', { cache: 'no-store' }); const x = await r.text(); return [r.status, x.length, x.includes('function heim()'), (x.match(/const INAPP = /g) || []).length]; }); return { t, ersetzt };

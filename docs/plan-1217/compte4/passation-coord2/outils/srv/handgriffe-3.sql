@@ -1,0 +1,1 @@
+select g.art, count(*) as nombre from public.zwilling_messung_geste g where g.am > now() - interval '30 days' and g.art ~ '^[A-Za-z0-9_:.-]{2,60}$' group by 1 order by 2 desc, 1 limit 40

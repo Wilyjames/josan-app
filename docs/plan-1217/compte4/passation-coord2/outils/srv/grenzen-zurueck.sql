@@ -1,0 +1,1 @@
+update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf":25,"max_glocken_pro_lauf":10,"max_glocken_pro_empfaenger_tag":3}'::jsonb, version = version + 1, geaendert_am = now(), grund = 'zurück auf den Stand vom 06.12.2026' where id = 1;

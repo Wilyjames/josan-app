@@ -1,0 +1,2 @@
+select regexp_replace(btrim(w), '\d[\d.,]*', 'N', 'g') as fehlt, count(*) baustellen, sum((substring(w, '(\d+) Schichten'))::int) schichten, min(substring(n.text, '^\[([^\]]+)\]')) aeltester_zeitraum, max(substring(n.text, '^\[([^\]]+)\]')) neuester_zeitraum from public.notifications n, lateral regexp_split_to_table(rtrim(substring(n.text, 'Datenqualität[^—]*— (.*)$'), '.'), ',') w
+ where n.an = 'dispo:chefin' and n.typ = 'statistik_daten_unvollstaendig' and n.bestaetigt_am is null and n.zurueckgezogen_am is null group by 1 order by 2 desc

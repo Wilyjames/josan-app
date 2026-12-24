@@ -1,0 +1,1 @@
+await bild('einst-stand'); return await p.evaluate(() => { const d = document.querySelector('dialog.pfe-dialog'); return d ? { offen: d.open, t: d.innerText.slice(0, 900), k: [...d.querySelectorAll('button')].map((b) => [b.innerText, b.className, b.disabled]) } : 'keine Liste'; });

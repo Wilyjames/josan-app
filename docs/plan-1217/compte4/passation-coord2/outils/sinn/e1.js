@@ -1,0 +1,1 @@
+const da = await planspiel(); const x = await warte(async () => F() && F().evaluate(() => { const l = FALL.map((x) => x.id.replace(/(-).*/, '$1…')); return l.length ? l : false; }), 120000); return { da, um: uhr(), ersetzt, x };

@@ -1,0 +1,6 @@
+#!/bin/bash
+S=/tmp/claude-0/s/431028195639/scratchpad
+until grep -q D-FERTIG $S/sinn/lauf-d.txt; do sleep 3; done
+export KOPIE=$S/sinn/lauf-zwei13 JOSAN_APP=$S/baum-h97b ZEICHEN=160
+bash $S/sinn/lauf-h96i.sh h96im test-28:1440 test-28:390 test-50-neun-uhrzeiten:1440 test-50-neun-uhrzeiten:390 test-50-wie-frueher:1440 test-50-wie-frueher:390 test-35-dingkarte:1440 test-35-dingkarte:390 test-51-dahinter:1440 test-51-dahinter:390 test-33-nur-ansehen:1440 test-33-nur-ansehen:390 test-36-empfang:1440 test-36-empfang:390 test-41-aufbau:1440 test-41-aufbau:390 test-43-engpass:1440 test-43-engpass:390 test-49-taeglich:1440 test-49-taeglich:390 test-40-faden:1440 test-40-faden:390 test-26-tage:1440 test-26-tage:390 test-30-tastatur:1440 test-30-tastatur:390 test-42-einst-vorn:1440 test-42-einst-vorn:390 test-27:1440 test-27:390 test-27-zurueck:1440 test-27-zurueck:390 test-39-groessen:1440 test-13:1440 test-13:390 test-16-gelesen:1440 test-16-gelesen:390 test-20-kosten:1440 test-20-kosten:390 test-22b-neuer-stand:1440 test-22b-neuer-stand:390 test-25-stellen:1440 test-25-stellen:390 test-09-motoren:1440 test-09-motoren:390 test-22-wache:1440 test-22-wache:390 test-21-voraus:1440 test-21-voraus:390 test-19-krise:1440 test-19-krise:390 test-15-vollbild:1440 test-15-vollbild:390
+echo E-FERTIG

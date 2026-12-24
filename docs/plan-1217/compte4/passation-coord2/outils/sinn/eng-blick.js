@@ -1,0 +1,9 @@
+async () => {
+  const IW = innerWidth, name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 3).join('.') : ''), kette = e => { const l = []; for (let x = e; x && x !== document.body && l.length < 5; x = x.parentElement) l.unshift(name(x)); return l.join('>'); };
+  const eng = () => { const aus = new Map(), g = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = g.nextNode(); n; n = g.nextNode()) { const t = n.data, e = n.parentElement; if (t.trim().length < 5 || !e || /^(SCRIPT|STYLE|TITLE|TEXT)$/i.test(e.tagName) || e.closest('svg,[hidden]')) continue; const c = getComputedStyle(e); if (c.visibility === 'hidden') continue; const R = document.createRange(); for (const m of t.matchAll(/\S{4,}/g)) { R.setStart(n, m.index); R.setEnd(n, m.index + m[0].length); const q = [...R.getClientRects()].filter(r => r.width > 0), z = new Set(q.map(r => Math.round(r.top))).size; if (z >= 3) { const k = kette(e); const a = aus.get(k) || { n: 0, z: 0, l: 0 }; a.n++; a.z = Math.max(a.z, z); a.l = Math.max(a.l, m[0].length); aus.set(k, a); } } } return [...aus].map(([k, a]) => `${a.n}× ${a.z} Zeilen für ein Wort mit ${a.l} Zeichen: ${k}`); };
+  const W = {}; S.spielt = false; S.ruhig = true; const w = ms => new Promise(r => setTimeout(r, ms));
+  const sieh = async n => { await w(350); const l = eng(); if (l.length) W[n] = l; };
+  act('modus:1'); await sieh('verlauf'); const T = new Set([...document.querySelectorAll('#seite [data-do],#zeit [data-do]')].map(e => e.dataset.do).filter(d => !/^(geste|modus:0|fallId|haus|dk|ding|zu$|los|tour)/.test(d))); let k = 0;
+  for (const d of [...T].slice(0, 70)) { try { if (S.modus !== 1) act('modus:1'); act(d); await sieh(d.replace(/[A-ZÄÖÜ][a-zäöüß]{2,}.*/, '…')); if (document.getElementById('fenster').open) act('zu'); k++; } catch (e) { /* weiter */ } }
+  return { geprueft: k, W };
+}

@@ -1,0 +1,7 @@
+import fs from 'node:fs'; import { sql } from './st-oeffnen.mjs';
+const Z = process.argv[2]; fs.mkdirSync(Z, { recursive: true });
+const keys = ['app:stammdaten', 'state:wa', 'state:conf', 'state:conf2', 'state:msgs', 'state:koordination', 'state:antraege', 'state:fuhrpark'];
+for (const k of keys) { const r = await sql(`select key, value, version from app_state where key='${k}'`); fs.writeFileSync(`${Z}/${k.replace(/[^a-z0-9]/gi, '_')}.json`, JSON.stringify(r)); console.log(k, r.length ? 'v' + r[0].version + ' ' + JSON.stringify(r[0].value).length : 'fehlt'); }
+const w = await sql(`select * from plan_wochen where tag='21.12-27.12.26'`); fs.writeFileSync(`${Z}/plan_wochen.json`, JSON.stringify(w)); const b = await sql(`select b.* from plan_bloecke b join plan_wochen w on w.id=b.woche_id where w.tag='21.12-27.12.26'`); fs.writeFileSync(`${Z}/plan_bloecke.json`, JSON.stringify(b)); console.log('Woche', w.length, 'v', w[0] && w[0].version, 'Kasten', b.length);
+const c = await sql(`select value from app_config where key='read_from'`); fs.writeFileSync(`${Z}/read_from.json`, JSON.stringify(c)); console.log('read_from', Object.keys(c[0].value).length);
+const n = await sql(`select (select count(*) from notifications) n, (select count(*) from event_log) e, (select count(*) from zwilling_bereich_stopp) s, (select count(*) from zwilling_regler_verlauf) v`).catch((e) => String(e.message)); fs.writeFileSync(`${Z}/zahlen.json`, JSON.stringify(n)); console.log(JSON.stringify(n));

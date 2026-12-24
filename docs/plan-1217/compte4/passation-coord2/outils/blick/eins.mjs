@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+await p.goto('file:///tmp/claude-0/s/431028195639/scratchpad/final/probe-a.html'); await p.waitForFunction('window.FERTIG===1', null, { timeout: 90000 }); await p.waitForTimeout(500);
+const tu = async (d, ms = 500) => { await p.evaluate((d) => act(d), d); await p.waitForTimeout(ms); };
+await tu('profil:gf'); await tu('einstAlle:0', 700);
+const hin = async (t) => { await p.evaluate((t) => { const e = [...document.querySelectorAll('#tafelR h3')].find(h => h.textContent.includes(t)); if (e) e.scrollIntoView({ block: 'start' }); }, t); await p.waitForTimeout(300); };
+await hin('mit dem Standard gefüllt'); await p.screenshot({ path: '/tmp/claude-0/s/431028195639/scratchpad/blick/eins-1.png', clip: { x: 1074, y: 60, width: 366, height: 840 } });
+await tu('eStdAus', 600); await hin('fehlen'); await p.screenshot({ path: '/tmp/claude-0/s/431028195639/scratchpad/blick/eins-2.png', clip: { x: 1074, y: 60, width: 366, height: 840 } });
+console.log(await p.evaluate(() => [...document.querySelectorAll('#tafelR h3')].map(h => h.textContent.slice(0, 60)).join(' | ')));
+await b.close();

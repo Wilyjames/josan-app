@@ -1,0 +1,3 @@
+const f = F(); const v = []; for (let i = 0; i < 2; i++) { const t0 = Date.now(); let g = null; try { await f.locator('[data-do="nehmen"]').filter({ visible: true }).first().tap({ timeout: 60000 }); } catch (e) { g = String(e.message).slice(0, 200); } v.push([Date.now() - t0, g]); if (!g) break; }
+await p.waitForTimeout(1200); await bild('vor-dem-ja'); const knopf = await f.evaluate(() => { const b = document.querySelector('[data-do="inapp"]'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }); await p.waitForTimeout(500); await bild('knopf-in-der-app');
+return { v, knopf };

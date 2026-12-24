@@ -1,0 +1,3 @@
+const l = () => p.evaluate(() => [...document.querySelectorAll('dialog')].map((d) => ({ offen: d.open, klasse: d.className, titel: (d.querySelector('h2') || {}).innerText, knoepfe: [...d.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()), kopf: d.innerText.slice(0, 200) })));
+const vor = await l(); await bild('stand'); let grund = null; try { await p.locator('dialog.pfg-dialog button').filter({ hasText: /^Schließen$/ }).click({ timeout: 4000 }); } catch (e) { grund = String(e.message).slice(0, 700); }
+await p.waitForTimeout(800); return { vor, grund, nach: await l() };

@@ -1,0 +1,3 @@
+await F().locator('#fenster [data-do^="einApp:"]').filter({ visible: true }).first().click({ timeout: 25000 });
+const da = await warte(async () => p.evaluate(() => { const d = document.querySelector('dialog.pfe-dialog'); return !!d && !/werden gelesen/.test(d.innerText); }), 60000); await p.waitForTimeout(600); await bild('einst-app-liste');
+const x = await p.evaluate(() => { const d = document.querySelector('dialog.pfe-dialog'); return d ? { t: d.innerText.slice(0, 1500), k: [...d.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim() + (b.disabled || b.getAttribute('aria-disabled') === 'true' ? ' (zu)' : '')) } : null; }); return { da, x };

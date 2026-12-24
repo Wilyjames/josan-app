@@ -1,0 +1,14 @@
+// st-lohnkette.mjs <ziel> : die Zeile „Lohn-Monat“ im Zwilling (Test-App) : wo sie steht, wie hoch, was sie sagt (Beträge und Namen maskiert)
+import fs from 'node:fs'; import { oeffne } from './st-oeffnen.mjs'
+const [, , ZIEL] = process.argv; fs.mkdirSync(ZIEL, { recursive: true })
+const maske = (s) => s.replace(/\d[\d.]*,\d\d ?€/g, '# €').replace(/\s+/g, ' ')
+for (const [drole, W, H] of [['chefin', 360, 780], ['chefin', 1440, 900]]) {
+  const o = await oeffne({ drole, W, H, sw: 'block' }), p = o.p; await p.waitForSelector('nav, [role=navigation]', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(2500)
+  await p.evaluate((x) => { history.pushState({}, '', x); dispatchEvent(new PopStateEvent('popstate')) }, drole === 'lohn' ? '/mein_zwilling' : '/tagesberichte_team'); await p.waitForTimeout(6000)
+  const reiter = await p.evaluate(() => [...document.querySelectorAll('[role=tab], .zentrale-glied')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim().slice(0, 40))); console.log(drole, W, 'Reiter:', JSON.stringify(reiter))
+  const geklickt = await p.evaluate(() => { const k = [...document.querySelectorAll('[role=tab], button')].find((e) => /^(Entscheidungen & )?Abläufe/.test(e.textContent.trim()) && e.getClientRects().length); if (!k) return false; k.click(); return true }); console.log('  Abläufe geklickt:', geklickt); await p.waitForTimeout(5000)
+  const z = await p.evaluate(() => { const l = [...document.querySelectorAll('*')].filter((e) => /Lohn-Monat \d\d\.\d{4}/.test(e.textContent) && e.getClientRects().length); if (!l.length) return null; const e = l[l.length - 1], z = e.closest('button, li, article, section') || e, r = z.getBoundingClientRect(); return { art: z.tagName, hoehe: Math.round(r.height), oben: Math.round(r.top + scrollY), text: z.textContent.replace(/\s+/g, ' ').slice(0, 260), seite: document.documentElement.scrollHeight, quer: document.documentElement.scrollWidth - innerWidth } }); if (z) z.text = maske(z.text); console.log('  Zeile:', JSON.stringify(z)); await p.screenshot({ path: `${ZIEL}/${drole}-${W}-ablaeufe.png` })
+  if (z) { await p.evaluate(() => { const l = [...document.querySelectorAll('button')].filter((e) => /Lohn-Monat \d\d\.\d{4}/.test(e.textContent) && e.getClientRects().length); (l[l.length - 1] || {}).click && l[l.length - 1].click() }); await p.waitForTimeout(3500); await p.screenshot({ path: `${ZIEL}/${drole}-${W}-blatt.png` }); console.log('  Blatt:', maske(await p.evaluate(() => { const b = document.querySelector('[role=dialog], .modal, .zn-blatt'); return b ? b.innerText.slice(0, 900) : 'kein Blatt' })).slice(0, 900)) }
+  console.log('  Seitenfehler', o.fehler.length, JSON.stringify(o.fehler.slice(0, 2))); await o.ende().catch(() => {}); await o.b.close().catch(() => {})
+}
+process.exit(0)

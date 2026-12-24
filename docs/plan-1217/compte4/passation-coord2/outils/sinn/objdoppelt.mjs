@@ -1,0 +1,8 @@
+// objdoppelt.mjs <kopie> <daten> : wie viele Schichten teilen sich einen Schlüssel (alt und neu); nur Zahlen
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const [, , KOPIE, DAT] = process.argv; process.env.PS_DIREKT = KOPIE + '/oeff'; process.env.PS_APP_DATEN = DAT; const { oeffne } = await import(KOPIE + '/abnahme/lib.mjs');
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1440, height: 900 } }), p0 = await c.newPage(); const p = await oeffne(p0, '');
+console.log(await p.evaluate(() => { const dop = f => { const m = new Map(); OBJ.filter(o => o.a === 'schicht').forEach(o => { const k = f(o); m.set(k, (m.get(k) || 0) + 1); }); const l = [...m.values()].filter(v => v > 1); return l.length + ' Gruppen, zusammen ' + l.reduce((a, q) => a + q, 0) + ', größte ' + Math.max(0, ...l); };
+  const tag = o => (/\d\d\.\d\d\.\d{4}/.exec(o.u || '') || [''])[0], ma = new Set(MA.map(m => m.n)), bs = new Set(BS.map(q => q.n)), S0 = OBJ.filter(o => o.a === 'schicht');
+  return JSON.stringify({ anzahl: S0.length, alt: dop(o => o.a + '|' + o.n + '|' + o.u), nurTag: dop(o => o.a + '|' + o.n + '|' + tag(o)), tagF: dop(o => o.a + '|' + o.n + '|' + tag(o) + '|' + (o.f || '').replace(/\d\d:\d\d/g, '')), nIstPerson: S0.filter(o => [...ma].some(q => q && o.n.includes(q))).length, nIstBaustelle: S0.filter(o => [...bs].some(q => q && o.n.includes(q))).length, felder: Object.keys(S0[0]), bsp: S0.slice(0, 1).map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/[A-ZÄÖÜa-zäöü][\p{L}-]+/gu, 'W') : typeof v]))) }, null, 1); }));
+await b.close(); process.exit(0)

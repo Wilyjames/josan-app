@@ -1,0 +1,8 @@
+// seite.mjs <kopie> <daten> <ziel> <name> <breite> <höhe> [befehl;befehl…] [ganz] : die Seite, wie sie nach den Befehlen dasteht (Bild 1:1, Telefon 2:1)
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const [, , KOPIE, DAT, ZIEL, NAME, BR = '1440', HO = '900', BEF = '', GANZ = ''] = process.argv; process.env.PS_DIREKT = KOPIE + '/oeff'; process.env.PS_APP_DATEN = DAT; const { oeffne } = await import(KOPIE + '/abnahme/lib.mjs');
+fs.mkdirSync(ZIEL, { recursive: true }); const tel = +BR < 700, b = await chromium.launch(), c = await b.newContext({ viewport: { width: +BR, height: +HO }, deviceScaleFactor: tel ? 2 : 1, isMobile: tel, hasTouch: tel }), p0 = await c.newPage(); const fehler = []; p0.on('pageerror', (e) => fehler.push(String(e.message).slice(0, 300)));
+const p = await oeffne(p0, ''); await p.waitForTimeout(1500); for (const q of BEF.split(';').filter(Boolean)) { await p.evaluate((q) => act(q), q); await p.waitForTimeout(700); }
+await p.evaluate(() => (window.R && R.laeuft ? new Promise((r) => { const t = setInterval(() => { if (!R.laeuft) { clearInterval(t); r(); } }, 100); setTimeout(r, 25000); }) : 0)); await p.waitForTimeout(700);
+if (GANZ) { const h = await p.evaluate(() => document.documentElement.scrollHeight); await p0.setViewportSize({ width: +BR, height: Math.min(4200, h) }); await p.waitForTimeout(500); }
+await p0.screenshot({ path: `${ZIEL}/${NAME}-${BR}.png` }); console.log(NAME, BR, 'Fehler', fehler.length, fehler.slice(0, 2)); await b.close(); process.exit(0)

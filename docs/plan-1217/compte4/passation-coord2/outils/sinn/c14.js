@@ -1,0 +1,4 @@
+const lies = () => F().evaluate(() => ({ faelle: FALL.map((x) => x.id.replace(/(-).*/, '$1…')), kopf: (document.querySelector('header,.kopf,#kopf') || {}).innerText || null, stand: (typeof STAND !== 'undefined' && STAND) || null, inapp: (document.querySelector('[data-inapp]') || {}).innerText || null }));
+const t0 = Date.now(), verlauf = []; let letzt = ''; await p.locator('dialog.pfg-dialog button').filter({ hasText: /^Schließen$/ }).click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(500); await bild('seite-nach-ja');
+for (let i = 0; i < 120; i++) { const x = await lies().catch((e) => ({ weg: String(e.message).slice(0, 80) })); const s = JSON.stringify([x.faelle, x.inapp, x.weg]); if (s !== letzt) { verlauf.push([((Date.now() - t0) / 1000).toFixed(1), x]); letzt = s; } if (x.faelle && !x.faelle.some((q) => q.startsWith('niemand-'))) break; await p.waitForTimeout(1000); }
+await bild('stadt-nach-ja'); return verlauf;

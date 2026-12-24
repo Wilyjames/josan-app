@@ -1,0 +1,1 @@
+const d = p.frames().find((f) => /planspiel-fassung\/direkt/.test(f.url())); await d.evaluate(() => { const x = document.getElementById('probe'); if (x) x.src = 'about:blank'; }); await p.waitForTimeout(800); return p.frames().map((f) => f.url().replace(/.*workers.dev/, '').slice(0, 60));

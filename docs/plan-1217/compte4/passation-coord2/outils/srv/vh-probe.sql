@@ -1,0 +1,1 @@
+select count(*) as zeilen, count(*) filter (where p.stunden is null) as vorher_ohne, count(*) filter (where p.stunden is null and jsonb_array_length(p.annahmen->'basis') > 0) as jetzt_dazu, count(*) filter (where jsonb_array_length(p.annahmen->'basis') = 0) as ohne_woche from public.planspiel_prognose_datiert p

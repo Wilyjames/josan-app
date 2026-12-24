@@ -1,0 +1,1 @@
+async () => { const w = n => new Promise(r => setTimeout(r, n)); S.spielt = false; act('modus:1'); await w(900); return JSON.stringify([document.title, document.documentElement.scrollWidth > innerWidth]); }

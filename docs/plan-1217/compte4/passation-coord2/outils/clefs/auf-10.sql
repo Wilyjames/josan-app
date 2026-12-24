@@ -1,0 +1,2 @@
+update public.app_config set value = value || '{"ma:krank_heute_1223":"an","fix:team_chats_zahl_1224":"an","fix:adressen_server_1224":"an","lohn:vorschuss_neue_faelligkeit_1223":"an","planspiel:vorbereiten_1224":"an","fix:tank_adressen_bekannt_1224":"an","urlaub:vertrag_am_1224":"an"}'::jsonb where key='read_from';
+select (select count(*) from jsonb_each_text((select value from public.app_config where key='read_from')) e where e.value='an') as an;

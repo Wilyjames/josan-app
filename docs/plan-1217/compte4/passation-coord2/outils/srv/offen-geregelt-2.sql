@@ -1,0 +1,2 @@
+select btrim(w) as fehlt, count(*) baustellen from public.notifications n, lateral regexp_split_to_table(rtrim(substring(n.text, '^.* — (.*)$'), '.'), ',') w
+ where n.an = 'dispo:chefin' and n.typ = 'statistik_daten_unvollstaendig' and n.bestaetigt_am is null and n.zurueckgezogen_am is null group by 1 order by 2 desc

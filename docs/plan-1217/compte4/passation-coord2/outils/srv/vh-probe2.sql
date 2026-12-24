@@ -1,0 +1,3 @@
+select p.glied, p.horizont_tage as t, p.stunden as fest, coalesce(p.stunden, b.mitte) is not null as jetzt, jsonb_array_length(p.annahmen->'basis') as wochen, (b.klein <= b.mitte and b.mitte <= b.gross) as ordnung
+from public.planspiel_prognose_datiert p cross join lateral (select round(percentile_cont(0.5) within group (order by (x ->> 1)::float8)::numeric * p.wochen, 1) mitte, round(min((x ->> 1)::numeric) * p.wochen, 1) klein, round(max((x ->> 1)::numeric) * p.wochen, 1) gross
+ from jsonb_array_elements(case when p.stunden is null and jsonb_typeof(p.annahmen -> 'basis') = 'array' then p.annahmen -> 'basis' else '[]'::jsonb end) x) b order by 1,2

@@ -1,0 +1,10 @@
+// profile-bild.mjs <kopie> <daten> <ziel> : erste Ansicht jedes Profils (Kacheln + Tafel oben), auf Bögen zu 5
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const [, , KOPIE, DAT, ZIEL] = process.argv; process.env.PS_DIREKT = KOPIE + '/oeff'; process.env.PS_APP_DATEN = DAT; const { oeffne } = await import(KOPIE + '/abnahme/lib.mjs');
+fs.mkdirSync(ZIEL, { recursive: true }); const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1440, height: 1000 } }), p0 = await c.newPage(); const fehler = []; p0.on('pageerror', (e) => fehler.push(String(e.message).slice(0, 200)));
+const p = await oeffne(p0, ''); await p.waitForTimeout(1500); const pr = await p.evaluate(() => PROFIL.map(q => q[0])); const bilder = [];
+for (const k of pr) { await p.evaluate((k) => { act('profil:' + k); S.spielt = false; }, k); await p.evaluate(() => new Promise((r) => { const t0 = Date.now(), t = setInterval(() => { if (!hatFall() || !GERECHNET(S.fall) || RF() || Date.now() - t0 > 15000) { clearInterval(t); setTimeout(r, 300); } }, 60); }));
+  const q = await p.evaluate(() => ({ w: [...document.querySelectorAll('#werte .wert')].map(x => x.innerText.replace(/\s+/g, ' ')), n: faelle().length })); console.log(k, '| Fälle', q.n, '|', q.w.join(' || '));
+  const a = await p.evaluate(() => { const x = document.getElementById('seite').getBoundingClientRect(); return { x: x.x, y: x.y, w: x.width, h: x.height }; }); bilder.push((await p0.screenshot({ clip: { x: a.x, y: a.y, width: a.w, height: a.h } })).toString('base64')); }
+const s = await b.newPage({ viewport: { width: 380 * 6, height: 900 } }); for (let i = 0; i < bilder.length; i += 6) { await s.setContent('<body style="margin:0;background:#444;display:flex;gap:8px">' + bilder.slice(i, i + 6).map((x) => `<img src="data:image/png;base64,${x}" style="width:368px">`).join('') + '</body>'); await s.waitForTimeout(150); await s.screenshot({ path: `${ZIEL}/profile-${1 + i / 6}.png`, fullPage: true }); }
+console.log('Fehler', fehler.length, fehler.slice(0, 3)); await b.close(); process.exit(0)
