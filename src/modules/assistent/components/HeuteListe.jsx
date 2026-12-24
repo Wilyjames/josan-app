@@ -8,7 +8,6 @@
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { useLageListe } from "../../smart/useLageListe.js";
 import { standSatz } from "../../smart/lageStand.js";
 import { auftragFuer } from "../../smart/profil/auftrag.js";
 import ProfilTag from "../../smart/profil/ProfilTag.jsx";
@@ -67,8 +66,8 @@ function Tag({ profil, welt, auftraege, plan, jetzt, oeffnen, onAuftrag }) {
   return lage.profilWelt ? <ProfilTag unterListe drole={profil} lage={lage} plan={plan} radar={radar} jetzt={jetzt} onGehZu={oeffnen} onAuftrag={onAuftrag} /> : null;
 }
 
-export default function HeuteListe({ profil, welt = null, auftraege = null, plan = null, jetzt = null, oeffnen, onAuftrag = null, schreibRechte = null }) {
-  const liste = useLageListe({ an: true, drole: profil }), zeit = useMemo(() => (jetzt ? new Date(jetzt) : new Date()), [jetzt]);
+export default function HeuteListe({ liste, profil, welt = null, auftraege = null, plan = null, jetzt = null, oeffnen, onAuftrag = null, schreibRechte = null }) {
+  const zeit = useMemo(() => (jetzt ? new Date(jetzt) : new Date()), [jetzt]);
   return (
     <HeuteListeAnsicht liste={liste} profil={profil} oeffnen={oeffnen} onAuftrag={onAuftrag} schreibRechte={schreibRechte} jetzt={zeit.getTime()}>
       {welt ? <Tag profil={profil} welt={welt} auftraege={auftraege} plan={plan} jetzt={zeit} oeffnen={oeffnen} onAuftrag={onAuftrag} /> : null}
