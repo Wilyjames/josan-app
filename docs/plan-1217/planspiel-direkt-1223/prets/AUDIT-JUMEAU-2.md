@@ -145,3 +145,17 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | Wily : « heute Nacht allein » (2) | aucune réponse | corrigé : 69 étapes, 41 personnes, l'heure, « Stoppen » par sorte et pour tout ; joué : 3 ordres arrêtés, relus dans la base du banc. `wily-3-nacht.png` |
 | Steuerung « Heute passiert (30) » (3) | le serveur rend 30 lignes | corrigé : 39 partout, la liste entière. `wily-2-ansehen.png` |
 | Wily, questions d'argent du train 41 | deux questions sous wi-f18, « Welche Zahl meinst du? » | corrigé : wi-f34 ; les 37 essais rouges sont verts |
+
+## Nuit du 25.12. : chaque problème a un bouton, et le bouton marche
+
+| Point | Vu à l'écran | Fait | sha | État |
+|---|---|---|---|---|
+| Carte d'une chose (88 sur 88) et carte d'un cas (21 sur 21) | aucun bouton qui agit, seulement « ouvrir l'écran » | les mêmes boutons que dans la fenêtre de la cause, juste sous la phrase ; un seul bouton plein. Images `karten-loesen-vorher-nachher.png`, `karten-loesen-signale-nachher.png` | page d9fc6eb757c | **fermé** au banc, à mettre en ligne |
+| Champ rempli sur la carte alors que la même zone est dans une fenêtre fermée | la page lisait les champs de la fenêtre cachée | elle lit ceux qu'on voit | page f8debe4193e | **fermé** |
+| « Uhrzeit wie bei der letzten Schicht » sans Schicht d'avant | le bouton répondait non | il n'apparaît que là où il y a une heure à reprendre | app 44ec12a313d | **fermé** |
+| « Ersatz suchen » avec une liste vide | « nichts zur Auswahl » | le bouton disparaît, le chemin suivant prend sa place | app 44ec12a313d | **fermé** |
+| « 23 Personen zur App einladen » sans e-mail dans les Akten | 23 fois non | compte seulement les personnes qui ont une adresse | app 44ec12a313d | **fermé** |
+| « Ist geprüft » sur un Nachweis déjà contrôlé ; « Ausgeben, was da ist » avec un dépôt vide | le bouton répondait non | il n'apparaît plus | app 44ec12a313d, f718b29d54a | **fermé** |
+| « Den Fuhrpark bekommt eine Aufgabe », « Die Meldung … verlassen deine Liste » | deux fautes d'allemand | corrigées | app 44ec12a313d | **fermé** |
+| Pilot et Krise en rouge dans les essais | l'écran n'a rien perdu, l'essai attendait 400 ms fixes | l'essai attend la zone | c75d840168a | **fermé** |
+| Les 14 autres profils, refaits sur cet état | compte en cours | la table suit dans ZWILLING-LOEST-ZAEHLUNG-1224.md | — | **ouvert** |
