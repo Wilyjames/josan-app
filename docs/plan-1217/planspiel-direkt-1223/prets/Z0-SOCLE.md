@@ -349,3 +349,5 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 7. Une seule phrase quand le droit manque : « Nur ansehen. Freigeben kann der Administrator. »
 
 Elle reste éteinte. Le serveur vérifie toujours lui-même, clé allumée ou non.
+
+**10:35, corrige la section ci-dessus : le lot 91dc750c0a2 (« Deine Schritte nach Profil ») est RETIRÉ de la file. NE PAS POSER.** Le Chef a fait enlever cette carte le 23.12. ; je n'avais pas lu la correction de COORD4 (08:09) avant d'inscrire la ligne. Restent deux lots : 2cf5c6d0ef9 et ad84d4dd2ae, qui ne la contiennent pas.
