@@ -73,7 +73,7 @@ Vérifié dans le code de c4/h98-naechste-1224 @ ae178fef865, dans `registre/sta
 |---|---|---|
 | A2 | Ses clés éteintes | FAIT [code] : celles que j'ai lues sont allumées, `qm:lage_zuerst_1223` comprise |
 | A2 | « Rechnung fehlt » pour une Schicht pas encore faite | À VÉRIFIER : P1 |
-| A2 | « Alle messbaren Ziele erreicht » au-dessus de « LN fehlt » ; « Punkte warten 0 · ruhig » à côté d'une BG-Anzeige | À VÉRIFIER : Z0 |
+| A2 | « Alle messbaren Ziele erreicht » au-dessus de « LN fehlt » ; « Punkte warten 0 · ruhig » à côté d'une BG-Anzeige | CORRIGÉ par Z0, 17d07942ea1, à poser |
 | A2 | « 5/5 bestätigt » pour un malade | Voir le n° 5 ; écran du plan : A1 |
 | A2 | « blitz », nom de code possible dans `EntscheidungsSicht.jsx` ; cloches relues 5 fois à la Durchführung | À VÉRIFIER : A6 ; A5 |
 | **A3** | **Le Mitarbeiter ne peut pas répondre à une Rückfrage sur un Tausch ou un Vorschuss** | À DONNER : MA-3. [code] rien trouvé dans MaSonstigeAntraege.jsx |
@@ -82,7 +82,7 @@ Vérifié dans le code de c4/h98-naechste-1224 @ ae178fef865, dans `registre/sta
 | A3 | Cercle d'imports alarmZentrale / nachtragModell | PLUS TROUVÉ [code] |
 | A3 | Congés au prorata | FAIT [code] : « ein », 0 compte change |
 | A3 | Motif d'un refus dans le chat ; fin de validité d'une Unterweisung ; Leistungsnachweise dans le Speicher | FAIT [fiche] |
-| A3 | « Summe 0 · 0,00 € » au Lohn-Monat, « 0 Einsätze » au Zahlen-Cockpit quand rien n'est lu | À VÉRIFIER : A5 ; Z0 |
+| A3 | « Summe 0 · 0,00 € » au Lohn-Monat, « 0 Einsätze » au Zahlen-Cockpit quand rien n'est lu | Zahlen-Cockpit : « 0 Einsätze » déjà réglé, « 0,00 € » corrigé par Z0, 17d07942ea1, à poser. Lohn-Monat : À VÉRIFIER : A5 |
 | A3 | Zones tactiles « ablehnen / genehmigen » qui se touchent | À VÉRIFIER : CSS-TELEFON |
 | A3 | Verlauf : taux de paie généraux lisibles par QM et Teamleitung ; lignes du Chat et des Anträge pour tout le bureau | À DÉCIDER : le Chef. Les droits restent comme ils sont ; `verlauf:personendaten_ohne_wert_1223` attend aussi son mot |
 
