@@ -47,7 +47,7 @@ const antworten = async () => {
 beforeAll(async () => {
   const w = await weltBauen({ log: () => {}, lesetuer: LESETUER_STAGING }); db = w.db; await wocheBauen(db, { tags: w.tags, konten: KONTEN });
   await db.exec("set session_replication_role = origin");
-  for (const m of ["20261223152000_plansperre_haupt_1223", "20261223520400_verlauf_lohnsaetze_1223", "20261223520300_verlauf_personendaten_ohne_wert_1223"]) await db.exec(lies(`supabase/rollback/${m}_inverse.sql`));   // A3 23.12 : en production 624000 passe AVANT ces deux-là ; le numéro les range avant. Le banc juge l'ordre de la production. 152000 complète le corps que pose 135000 : elle aussi vient après.
+  for (const m of ["20261223152100_ablauf_glocken_sperre_1223", "20261223152000_plansperre_haupt_1223", "20261223520400_verlauf_lohnsaetze_1223", "20261223520300_verlauf_personendaten_ohne_wert_1223"]) await db.exec(lies(`supabase/rollback/${m}_inverse.sql`));   // A3 23.12 : en production 624000 passe AVANT ces deux-là ; le numéro les range avant. Le banc juge l'ordre de la production. 152000 complète le corps que pose 135000 : elle aussi vient après, et 152100 (les cloches de la nuit) après elle : son inverse se joue d'abord.
   for (const m of [...ORDNUNG].reverse()) await db.exec(lies(`supabase/rollback/${m}_inverse.sql`));
   const c = process.env.CLES_TSV ? Object.fromEntries(fs.readFileSync(process.env.CLES_TSV, "utf8").split("\n").map((l) => l.split("\t")).filter((x) => x.length > 1))
     : JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
