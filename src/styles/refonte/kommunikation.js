@@ -326,7 +326,8 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
 /* 23.12 · CSS-BUERO : à 1024, « bestätigt » passait sous « Tag zurücknehmen » */
 @media(min-width:768px) and (max-width:1200px){.rf-komm-wa .wax-tagz{gap:6px 8px;flex-wrap:wrap;padding-block:8px}.rf-komm-wa .wax-tagn{min-width:72px}.rf-komm-wa .wax-tagst{flex:none;padding-inline:0}}
-/* 24.12 · C4 : Anträge au téléphone. Dix sections : l'écart comptait deux fois (gap et marge), une section vide prenait un cadre entier. Les listes gardent leur hauteur d'avant. */
+/* 24.12 · C4 : Anträge au téléphone. Dix sections : l'écart comptait deux fois (gap et marge), une section vide prenait un cadre entier.
+   Les listes gardent leur hauteur du 22.12. (ordre du Chef, 24.12. : « tu me les remets »). */
 @media(max-width:640px){
  .shell .content .rf-komm.rf-komm-antr>.sec.sec{margin-block:0}
  .shell .content .rf-komm.rf-komm-antr>.sec>.sec-b>.empty:only-child{border:0;padding:0;min-height:0;text-align:start}
