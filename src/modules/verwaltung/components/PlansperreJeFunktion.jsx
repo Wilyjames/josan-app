@@ -108,7 +108,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
         {typenFehlen ? <LeseFehlerHinweis quelle={VERWALTUNG_KEY} className="hint" /> : <>{/* C4 23.12 : ohne gelesene Typen weder « 0 » noch « läuft durch keinen Filter » */}
         {/* M40-BV2 (04.12, porte visuelle) : le sélecteur des Funktionen est une rangée de puces de filtre du Planungsassistant
             (.fp-typ / .fp-typ-on, jetons --sp-*) — plus de bouton actif en 700 à bordure double ; graisses de la carte : 400/600. */}
-        <div className="reihe fp-typ" style={{ flexWrap: "wrap", marginTop: "var(--sp-2)" }} role="tablist">
+        <div className="reihe fp-typ psp-funktionen" role="tablist">
           {FUNKTIONS_KATALOG.map((x) => {
             const z = zaehler[x.code] || { sperrt: 0, hinweis: 0 };
             return (

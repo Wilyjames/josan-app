@@ -4,6 +4,7 @@ import { kompassZahl, lohnMinuten, zeilenVon, LOHN_SATZ } from "../entscheidungZ
 import { kompassFuerProfil, ohneVertagte } from "../kompass.js";
 import { josanZahl } from "../smart/beifahrer.js";
 import { radarSicht } from "../../modules/koordination/sichten.js";
+import { wasLiegtBei } from "../../modules/zwillingNeu/kern/liste.js"; import { zahlenVon } from "../../modules/zwillingNeu/kern/bestand.js";
 
 const abw = (n, monat, minuten, ab = 0) => Array.from({ length: n }, (_, i) => ({ sid: `s-${monat}-${i + ab}`, id: `ist_abweichung_${monat}_${i + ab}`, title: `Person ${i}`, person: `Person ${i}`, tag: `${monat}-${String((i % 27) + 1).padStart(2, "0")}`, stand: minuten > 0 ? "mehr" : "weniger", minuten }));
 const welt = { lohnIstAbweichung: [...abw(8, "2026-10", 30), ...abw(2, "2026-10", -60, 8), ...abw(3, "2026-11", 15), ...abw(1, "2026-12", 45)] };
@@ -56,4 +57,17 @@ describe("le même nombre partout", () => {
     const k = kompassFuerProfil("chefin", welt, { jetzt, aufschuebe: a }), r = ohneVertagte(f, a, jetzt);
     expect(k.vertagt).toHaveLength(1); expect(r.vertagt.map((e) => e.id)).toEqual(k.vertagt.map((e) => e.id)); expect(zeilenVon(r.dran)).toHaveLength(kompassZahl(k));
   });
+});
+
+describe("« Mein Überblick » und die Lage", () => {
+  const liste = (zeilen, eintraege) => ({ zeilen, eintraege, karten: eintraege });
+  it("die Zeilen des Kompass ; was er nicht kennt, steht daneben ; der Lohn zählt mit, auch ohne eigene Karte", () => {
+    const l = liste([["lohn:1", "lohn:2"], ["a"], ["b", "c"]], [{ id: "x", ids: ["A"], dringend: true }, { id: "y", ids: ["b"], dringend: false }, { id: "z", ids: ["c"], dringend: true }, { id: "aufgabe:1", ids: [], dringend: true }]);
+    expect(zahlenVon(l)).toEqual({ offen: 3, weitere: 1, rot: 3 });
+  });
+  it("die Liste selbst sagt dasselbe wie der Kompass", () => {
+    const f = radarSicht("chefin", welt).fakten, l = wasLiegtBei({ profil: "chefin", jetzt: Date.parse("2026-12-24T08:00:00Z"), teile: { FILES: { chefin: { faelle: f, abgeglichen: true } } } });
+    expect(zahlenVon(l).offen).toBe(kompassZahl(kompassFuerProfil("chefin", welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] })));
+  });
+  it("ohne Datei des Kompass : wie gestern, jede Sache zählt", () => expect(zahlenVon({ eintraege: [{ id: "1", dringend: true }, { id: "2" }] })).toEqual({ offen: 2, rot: 1 }));
 });

@@ -6,8 +6,9 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
+import { vorbereitenPlanen } from "../planspielFassung/vorbereiten/anstoss.js";
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
@@ -18,6 +19,9 @@ async function echtesRpc(name, args) {
   if (error) throw error;
   return data;
 }
+// 24.12 : une demande qui ne répond jamais bloquait toutes les suivantes. Passé ce délai elle compte comme tombée ; sa réponse tardive, si elle vient, est encore prise.
+export const ANTWORT_MS = 25 * 1000;
+const mitFrist = (p, dann) => { let uhr; return Promise.race([p, new Promise((ok, nein) => { uhr = setTimeout(() => dann(ok, nein), ANTWORT_MS); })]).finally(() => clearTimeout(uhr)); };
 const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
@@ -33,7 +37,7 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
 
 let laufend = null;
 export function zustandNeuLesen(opt) {
-  if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
+  if (!laufend) laufend = mitFrist(zustandLesen(opt), (ok) => ok(null)).finally(() => { laufend = null; });
   return laufend;
 }
 // Z4 23.12.2026 — UN CONSTAT D'ASSISTANT REVIENT TOUJOURS À L'ÉCRAN. Il ne passe pas par `nachMelden` : seul le signal du serveur le faisait relire. Sans
@@ -49,8 +53,8 @@ export function nachlesenFallsStill({ stand = () => begonnen, lies = zustandNeuL
 export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   return Object.assign(async (n, a) => {
     const fertig = n === "zwilling_fakten_melden" ? meldungLaeuft() : null; let r;
-    try { r = await rpc(n, a); } finally { if (fertig) fertig(); }
-    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); }); }).catch(() => {});
+    try { r = await (fertig ? mitFrist(rpc(n, a), (_, nein) => nein(new Error("keine Antwort"))) : rpc(n, a)); } finally { if (fertig) fertig(); }
+    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); else abgleichUngelesen(marke); }); }).catch(() => {});
     return r;
   }, { liestNach: true });
 }
@@ -105,6 +109,7 @@ export function useZwillingZustand() {
     Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
     return () => { aus = true; clearInterval(t); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
+  useEffect(() => vorbereitenPlanen(), []);   // Z1 24.12 : le premier Öffnen prêt d'avance (planspiel:vorbereiten_1224 ; AUS : rien)
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
 }
 
