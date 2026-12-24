@@ -9,7 +9,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { tt } from "../i18n.js"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   // T27 : LA table statut → mot (M2 13:00Z)
 import { C } from "../styles.js";
 import { clean, gleicherName } from "../lib/format.js";
-import { dateLabel } from "../lib/dates.js";
+import { dateLabel, dayDate } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
@@ -39,7 +39,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
         if (!gleicherName(e.name, name) || (e.wirk && e.wirk.label === "Storniert")) continue;   // n°320
         const hay = norm([e.baustelle, e.kunde, e.anr, e.funktion, e.tp].filter(Boolean).join(" "));
         if (!hay.includes(query)) continue;
-        const dd = w.monday ? new Date(new Date(w.monday).getTime() + e.tag * 86400000) : null;
+        const dd = w.monday ? dayDate(w.monday, e.tag) : null;
         const sammeln = (...args) => schichten.push({ t: dd ? dd.getTime() : NaN, i: schichten.length, args });
         sammeln(tt("Schicht"), "🛠", e.baustelle || "—",
           [dd ? dateLabel(dd) : w.tag, e.uhrzeit, e.funktion].filter(Boolean).join(" · "),
