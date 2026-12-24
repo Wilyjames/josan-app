@@ -158,3 +158,18 @@ M3 (ABNAHME-3) : « Name nicht gelesen » quand les Stammdaten ne sont pas lues 
 
 Reste ouvert après le Ja, à raison : TÜV toujours expiré ; Abwesenheit toujours sans réponse. Vu, pas touché : l'aperçu dit « geht an 1 Person », l'envoi « 2 von 2 » (la personne retirée est aussi prévenue).
 Pas essayé : production ; « Diesen Weg nehmen » en sombre ; QM et Administrator avec ce bouton.
+
+## 24.12. (matin) · tête 34f84bbd463 : un cas, une seule décision
+Deux personnes prennent le même cas. Avant : au même instant, les deux voyaient « Alles erledigt », avec 2 tâches et 2 envois.
+- `geste/einmal.js` (neuf). Le premier Ja réserve le cas au serveur, juste avant d'écrire, par `verlauf_anhaengen` (une même id ne passe qu'une fois). **Aucune migration, aucune clé neuve.**
+- L'autre personne lit, dès l'ouverture et toutes les 3 à 15 s : « Wird gerade übernommen » ou « Schon entschieden », quel chemin, par qui, à quelle heure, et si c'est le même que le sien. Son Ja disparaît.
+- Nichts geändert ou zurückgenommen : le cas se rouvre. Téléphone mort en route : libre après 5 minutes, pour une seule personne.
+- Panne au milieu : l'autre lit « 1 von 3 Schritten ist erledigt » et peut « Offenen Rest prüfen » ; un pas qui attend le réseau n'est pas proposé une deuxième fois.
+- Corrigé en plus : après une panne, un pas « nicht bestätigt » n'était plus proposé et bloquait « Plan senden ». Il se relit et repart, une seule fois (`hand/handgriffe/besetzen.js`).
+- Au Verlauf, deux lignes par décision (domaine planung, lisible avec le droit du Wochenplan) : ni nom de la personne touchée, ni titre du cas (il peut nommer un document).
+- Serveur muet au moment du Ja : rien n'est écrit, et c'est dit. Verlauf éteint : la feuille d'hier.
+
+Banc `Z3-ZWEI-PERSONEN-BANK.mjs`, vrais clics, monde inventé, 360 : 8 cas au même instant, 8 en décalé, 8 avec panne, 4 avec la sonnette → une seule écriture à chaque fois. La fin après la panne : A reprend (1 cas), B prend le reste (2 cas). « Schon entschieden » vu aussi à 768 (Einsatzleitung) et 1440.
+
+Limites : la page du Planspiel ne dit pas le cas, elle n'est donc pas protégée (il faudrait `fall` et `weg` dans son message ; `seite/` est à COORD2). Chez l'Einsatzleitung, un cas décidé par un autre peut rester jusqu'à 5 min dans la liste ; la feuille l'arrête. Une feuille gardée plus de 5 min sur « Plan senden ? » peut être doublée par quelqu'un d'autre.
+Pas essayé : production, sombre à part (la feuille est toujours sombre), téléphone réel, vraie mort d'un téléphone en route (test seulement).

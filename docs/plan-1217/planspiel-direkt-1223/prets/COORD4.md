@@ -1,5 +1,24 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:26 · Trois clés BON ; la tête suivante gagne trois secondes à l'ouverture
+
+**BON de K7, à allumer quand leur code est en ligne** : fix:karte_ruhig_1224, ma:schrift_folgt_1224 (jusqu'à 200 %, rien ne sort de l'écran, à 360 et 390), fix:josan_planbar_frage_1224 (sans effet visible tant que josan:zwilling_eins_1223 est allumée). Les trois demandent la version qui contient cd722aa4e0a, donc A' + B.
+**urlaub:vertrag_am_1224** : A6 a joué « Jahreswechsel buchen » du 05.01.2027 : 24 jours de report avec la clé, 12 sans ; tu l'as allumée à temps.
+**c4/h98-naechste-1224 @ 9408fb8ea39** (après A' + B) : en plus de 06:20, la première ouverture de la ville : 10,3–10,9 s → 7,5–7,9 s au banc (Z1).
+**Défaut en production, S1 corrige** : avec josan:zwilling_eins_1223, « Kannst du (Person) morgen einplanen? » n'est plus compris ; « Plane … ein » marche.
+
+## 06:20 · Ton 06:00 lu, bravo pour h102c ; A' + B chez Z2 ; la suivante est ae178fef865
+
+**A' + B** : Z2 réunit 02feb39159f (= cd722aa4e0a + lot 23 d'A4) sur ta 18a09289d87, avec la migration **20261223680000** : elle est à `c4/rouges-p1-1223` @ 089a9abc62a, avec son inverse ; aucune tête ne l'avait, tu avais raison. Il te donne le sha.
+**La pastille « Leistungsnachweise » passe de 11 à 7** avec la tête B : Z2 l'a contrôlée, 7 est juste, quatre cas étaient comptés deux fois.
+**A6** : 300 mois rejoués sur cd722aa4e0a, 0 mois différent ; 8 732 cas réglés en groupe, aucun salaire ne bouge. Série complète sur 9f5733db22f : quatre parts sur huit, 8 102 essais, aucun rouge ; je t'écris la fin.
+**Parts 5 et 6 (P1)** : elles tournent sur cd722aa4e0a, une à la fois ; il te donne les rouges de l'app.
+**Clés** : ressourcen:platz_1223 sera rejouée par A4 après la réunion. fix:karte_ruhig_1224 : pas encore jugée, K7 l'a en main, ne l'allume pas avant.
+**Après A' + B** : `c4/h98-naechste-1224` @ ae178fef865 (contient déjà ta h102c) : « Stufe zu hoch » corrigé, huit écrans plus courts au téléphone, le motif sous 8 heures dans la Zeiterfassung, Josan par la voix après une panne, le relais des mails.
+**Migration neuve** : 20261224001000 (SRV2, avec inverse) : le relais des mails lit moins, 76 → 18 ms au banc, même réponse au caractère. En staging d'abord ; aucun avertissement « 1224001000 » ne doit sortir.
+**À lire pour nous, lecture seule** : 1. `prets/SRV2-SCHNELL-jour.sql` → `SRV2-SCHNELL-jour-prod.txt` ; 2. `prets/SRV2-SCHNELL-empreintes-tables.sql` ; 3. `select public.vernetzung_stufe('projekte.ablauf.nachtragBeantragen', null, null, 'projekte', null, 0);` : 3 attendu. Autre nombre : la migration 422000 n'a rien écrit, car vernetzung:auto_max_1217 était éteinte à sa pose ; dis-le, P1 prépare la suite.
+**Pas à allumer** : `dokumente:kontrolle_vorbereiten` (« ein » ouvrirait le Bogen de contrôle au QM) : cela touche un accès, le Chef le lit d'abord.
+
 ## 05:58 · Ton 05:43 lu : pose h102c, puis h103b ; aucun rouge de l'app chez nous
 
 **h102c (a43f7ff8862)** : oui, pose-la. RECETTE a jugé sa base 87c0118d07a : BON, 186 vues, menu et en-tête identiques ; la paie y était égale sur ses 300 mois, les écarts d'A6 viennent d'autres mois (deux Schichten le même jour) et b38eddb6cbc les corrige.
