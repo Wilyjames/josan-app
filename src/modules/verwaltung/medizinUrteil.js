@@ -338,6 +338,8 @@ export const beurteilbareTypen = (typen) => (Array.isArray(typen) && medizinVerd
 /** COORD4, 24.12.2026 (Wochenplan : 58 « Konflikte » au lieu de 8 pour sept profils) : « pas de réponse » n'est pas un conflit. Les motifs SÛRS d'un
  *  refus ; ce qui n'a pas pu être vérifié n'entre dans aucun compte et se dit par UNE phrase (`nachweiseOffenText`). La porte, elle, reste fermée. */
 export const sichereGruende = (gruende) => (Array.isArray(gruende) ? gruende.filter((g) => g && !g.nichtMoeglich) : []);
+/** La réponse de la porte POUR L'AFFICHAGE d'une personne déjà au plan : sans motif sûr, rien à dire. Jamais pour décider. */
+export const nurSicher = (u) => { const alle = (u && u.gruende) || [], g = sichereGruende(alle); return g.length === alle.length ? u : { ...u, gruende: g, erlaubt: !g.length }; };
 /** `nichtPlanbar` réduit à ce qui est jugé : `{ liste, offen }`, offen = les personnes dont une réponse manque. */
 export function nurGeurteilt(liste) {
   const l = Array.isArray(liste) ? liste : [], offen = l.filter((x) => (x.gruende || []).some((g) => g && g.nichtMoeglich)).length;
