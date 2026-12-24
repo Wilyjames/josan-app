@@ -71,6 +71,7 @@ describe("② clé AUS et droits", () => {
   it("AUS : le tick ne LIT rien (espions sur chaque table lue AN) et n'écrit rien", async () => {
     await glocke("einsatzleiter", "fahrgemeinschaft_fahrer_fehlt", "fahrt-fahrer-fehlt:anna-a:2026-12-16", "Fahrer fehlt — Schicht nicht durchgeführt");
     await q("insert into public.tagesbericht_funktionen (id, name) values ('disposition', 'Disposition')");
+    await q("insert into public.tagesbericht_ablaeufe (id, name, schritte) values ('l2_probe', 'Probe', $1::jsonb)", [J([{ nr: 1, funktion_id: "disposition", titel: "A" }])]);   // 005800 : seule une fonction qu'un Ablauf emploie attend quelqu'un
     await schalter(false);
     await W.exec("begin");
     try {
@@ -111,9 +112,9 @@ describe("③ les quatre reflets", () => {
     expect(fg.frist).toBe("2026-12-16");
     expect(f.find((x) => x.herkunft === "unterkunft_weg").objekt_ref).toBe("auf-7");
     expect(f.find((x) => x.herkunft === "lv_knapp").objekt_ref).toBe("p-1:los-2");
-    expect(f.find((x) => x.herkunft === "verantwortlich_fehlt")).toMatchObject({ objekt_ref: "disposition", frist: "2026-12-16", inhaber: ["teamleiter", "chefin"] });
+    expect(f.find((x) => x.herkunft === "verantwortlich_fehlt")).toMatchObject({ objekt_ref: "disposition", titel: "Funktion ungedeckt: Disposition — Vertretung oder Übergabe klären", frist: "2026-12-16", inhaber: ["teamleiter", "chefin"] });
     const alles = JSON.stringify(f);
-    expect(alles).not.toMatch(/anna|bernd|Anna|Text mit|Disposition/);
+    expect(alles).not.toMatch(/anna|bernd|Anna|Text mit/);
     for (const k of Object.values(KONTEN)) expect(alles).not.toContain(k.sub);
     await ticken(plus(15));
     expect((await fakten()).length).toBe(4);   // pas de doublon

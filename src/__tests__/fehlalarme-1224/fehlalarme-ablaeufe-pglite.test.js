@@ -22,6 +22,11 @@ async function beide(szene) {
 beforeAll(async () => { db = await basisAufbauen(); await db.exec(M); await db.exec(I); await db.exec(M); }, 600_000);
 afterAll(async () => { await db?.close(); });
 
+it("ein anderer Körper als erwartet : die Migration hält an und ändert nichts", async () => {
+  await db.exec("begin");
+  try { await db.exec("create or replace function public.zwilling_stau_rechnen(p_jetzt timestamptz default now()) returns jsonb language sql stable as $x$ select '[]'::jsonb $x$"); await expect(db.exec(M)).rejects.toThrow(/anderer Körper/); } finally { await db.exec("rollback"); }
+});
+
 describe("Funktion ungedeckt, Fahrer, Unterkunft (v2_befund_l2_ticken)", () => {
   const offen = async (art) => (await q("select titel, objekt_ref ref from public.zwilling_fakten where herkunft = $1 and offen order by ref", [art]));
   const ticken = async () => { await schalter({ "concept:v2_befund_l2_1218": "an", "zwilling:eine_verteilung_1213": "an" }); return r1("select public.v2_befund_l2_ticken($1::timestamptz) r", [MI]); };
@@ -39,7 +44,7 @@ describe("Funktion ungedeckt, Fahrer, Unterkunft (v2_befund_l2_ticken)", () => {
   });
   it("Fahrer : die Fahrt von gestern ist vorbei, die von morgen nicht", async () => {
     const [g, j] = await beide(async () => { await glocke("fahrgemeinschaft_fahrer_fehlt", "fahrt-fahrer-fehlt:a:2026-12-15", "x"); await glocke("fahrgemeinschaft_fahrer_fehlt", "fahrt-fahrer-fehlt:b:2026-12-17", "x"); await ticken(); return (await offen("fahrer_fehlt")).length; });
-    expect([g, j]).toEqual([2, 1]);
+    expect([g, j]).toEqual([1, 1]);   // P1 (005500) : schon still, bleibt still
   });
   it("Unterkunft : Zeitraum vorbei oder ein anderer Aufenthalt : still ; sonst Alarm", async () => {
     const [g, j] = await beide(async () => {
@@ -47,7 +52,7 @@ describe("Funktion ungedeckt, Fahrer, Unterkunft (v2_befund_l2_ticken)", () => {
       for (const [ma, z] of [["m1", "01.12.2026 → 10.12.2026"], ["m2", "14.12.2026 → 20.12.2026"], ["m3", "14.12.2026 → 20.12.2026"], ["m4", "14.12.2026 → offen"]]) await glocke("unterkunft_zugewiesen", `uk-belegt:${ma}:b-${ma}`, "Aufenthalt entfernt", `Haus — ${z} entfällt.`);
       await ticken(); return (await offen("unterkunft_weg")).map((x) => x.ref);
     });
-    expect(g).toEqual(["b-m1", "b-m2", "b-m3", "b-m4"]); expect(j).toEqual(["b-m3", "b-m4"]);
+    expect(g).toEqual(["b-m2", "b-m3", "b-m4"]); expect(j).toEqual(["b-m3", "b-m4"]);
   });
 });
 
