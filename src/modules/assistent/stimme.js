@@ -21,6 +21,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { wily } from "./stimmeWily.js";
+import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
 
 export const STIMME_KEY = "josan:assistent:stimme";
 
@@ -40,15 +41,10 @@ export function vorlesenVerfuegbar(w = fenster()) {
 
 /** L'accord de la personne pour la dictée, sur cet appareil. `null` = le
  *  stockage n'a pas répondu ; `false` = pas donné ; `true` = donné. */
-export function dikatErlaubt(speicher) {
-  if (!speicher || typeof speicher.getItem !== "function") return null;
-  try { return speicher.getItem(STIMME_KEY) === "ja"; } catch { return null; }
-}
+export const dikatErlaubt = (speicher) => erlaubt(speicher, STIMME_KEY);
 
-export function dikatErlauben(speicher, ja) {
-  if (!speicher || typeof speicher.setItem !== "function") return false;
-  try { if (ja) speicher.setItem(STIMME_KEY, "ja"); else speicher.removeItem(STIMME_KEY); return true; } catch { return false; }
-}
+/** 25.12 : un stockage plein n'éteint plus le micro ; l'accord vaut au moins jusqu'à la fin de la session (lib/stimme/erlaubnis1225.js). */
+export const dikatErlauben = (speicher, ja) => erlauben(speicher, STIMME_KEY, ja);
 
 /** La langue du moteur pour la langue de l'écran. */
 export const SPRACHE_BCP47 = Object.freeze({

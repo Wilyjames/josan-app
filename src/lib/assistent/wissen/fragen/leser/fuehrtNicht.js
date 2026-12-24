@@ -78,6 +78,27 @@ export const FUEHRT_NICHT = Object.freeze({
   abfahrt: ["Wann jemand wirklich losgefahren ist, führt die App nicht.", "Die geplante Abfahrt jeder Fahrt sage ich dir. Wer sich vor Ort gemeldet hat, auch."],
   frueher: ["Ob du früher gehen kannst, entscheidet die Einsatzleitung.", "Schreib ihr im Chat. Wann deine Schicht endet, sage ich dir."],
   wetter: ["Das Wetter lese ich nicht.", "Schau in deine Wetter-App. Baustelle und Uhrzeit sage ich dir."],
+  mahnung: ["Mahnungen führt die App nicht.", "Welche Rechnung überfällig ist und seit wann, sage ich dir. Frag mich: „Welche Rechnungen sind überfällig?“"],
+  azk: ["Den Stand eines Stundenkontos lese ich hier nicht vor.", "Er steht im Stundennachweis der Person, in der Zeile „AZK“, unter Lohn-Monat. Geplante Stunden und Stunden über 8 am Tag sage ich dir."],
+  zuschlagsatz: ["Den Prozentsatz eines Zuschlags lese ich hier nicht vor.", "Die Sätze stehen in den Lohn-Einstellungen. Wie viel Zuschlag im Monat angefallen ist, sage ich dir."],
+  zulage: ["Zulagen und Fahrgeld je Person führt die App nicht als eigenes Feld.", "Ein höherer Satz je Funktion steht unter „Stundenlöhne“. Verpflegung und Zuschläge stehen im Lohn-Monat."],
+  lohnfortzahlung: ["Ab wann die Krankenkasse zahlt, rechnet die App nicht.", "In der Regel zahlt der Betrieb sechs Wochen. Wie lange jemand krank gemeldet ist, sage ich dir."],
+  kraftstoffart: ["Ob ein Fahrzeug Diesel oder Benzin braucht, führt die App nicht.", "Auch AdBlue und die Mehrwertsteuer sind keine eigenen Felder. Die Kraftstoffart steht im Tankdeckel und im Fahrzeugschein."],
+  spritbudget: ["Ein Budget für Kraftstoff führt die App nicht.", "Was dieses Jahr getankt wurde, sage ich dir. Frag mich: „Was haben wir dieses Jahr getankt?“"],
+  verbrauchverlauf: ["Wie sich der Verbrauch entwickelt, misst die App nicht.", "Am Fahrzeug steht ein fester Wert in Litern auf 100 km. Beträge je Monat sage ich dir."],
+  eigentum: ["Ob ein Fahrzeug gekauft, geleast oder gemietet ist, führt die App nicht.", "Im Fuhrpark stehen nur gebuchte Leasingkosten."],
+  bewerbung: ["Bewerbungen führt die App nicht.", "Neue Personen stehen in den Stammdaten, sobald sie angelegt sind."],
+  autoausstattung: ["Verbandskasten, Feuerlöscher, Anhängerkupplung und Winterreifen führt die App nicht als Feld.", "Eine Notiz am Fahrzeug hilft. Schäden und Termine in der Werkstatt kenne ich."],
+  inventur: ["Eine Inventur führt die App nicht.", "Bestand, Mindestbestand und jede Buchung im Lager sage ich dir."],
+  ausschreibung: ["Ausschreibungen mit Abgabefrist führt die App nicht.", "Offene Angebote und neue Projektanfragen sage ich dir."],
+  siplaversion: ["Welche Version eines Sicherungsplans gilt, führt die App nicht.", "Die Nummern von Betra und SiPla stehen am Tag der Baustelle im Wochenplan, die Dateien im Datencenter."],
+  krankfrist: ["Eine feste Frist steht nicht in der App.", "Üblich ist: spätestens am vierten Krankheitstag muss der Schein im Büro sein, wenn dein Vertrag nichts anderes sagt. Schick das Foto gleich hier in der App."],
+  zuschlagma: ["Wie viel du für Nacht, Sonntag oder Feiertag mehr bekommst, zeige ich hier nicht.", "Der Zuschlag steht auf deiner Lohnabrechnung. Frag das Lohnbüro nach dem Satz."],
+  pauseabzug: ["Der Lohn zählt deine Stunden ohne Pause.", "Welche Pause an einem Tag eingetragen ist, steht in deinem Stundennachweis. Wenn etwas nicht stimmt, melde es dem Büro."],
+  psabestellung: ["Wann eine bestellte Kleidung kommt, führt die App für dich nicht.", "Frag im Büro nach. Was du schon bekommen hast, sage ich dir."],
+  maauto: ["Den Stand der Firmenautos sehe ich hier nicht.", "Das weiß der Fuhrpark. Welches Auto du hast, sage ich dir."],
+  fremderlohn: ["Was andere verdienen, sage ich nicht.", "Deine eigene Abrechnung findest du in deinem Bereich."],
+  nachrichtma: ["Deine Nachrichten vom Büro stehen im Chat.", "Neue Nachrichten zeigt die Glocke oben."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 const antwort = (x) => {
@@ -88,7 +109,7 @@ const antwort = (x) => {
 export const FUEHRT = {
   "ma-f90": { titel: "Das führt die App nicht", quelle: "Felder der App", braucht: [], leser: antwort },   // dieselbe Antwort auf dem Telefon des Mitarbeiters
   "koo-f7": {
-    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", braucht: [],
+    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [],
     leser: antwort,
   },
 };

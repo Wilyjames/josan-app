@@ -48,6 +48,7 @@ describe("Büro · recht", () => {
     const Z = haus(); Z.R["ansicht.fzprotokoll"].push("kraftstoff"); expect((await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF)).nicht[0][1]).toContain("schon"); expect(Z.todos).toEqual([]); Z.R["ansicht.fzprotokoll"].pop(); const g = await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF); expect(Z.todos[0].besitzerRolle).toBe("master"); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff"); await zurueck(Z, g, GF); expect(Z.todos).toEqual([]);
     const a = await Z.T.bueroRechtGeben({ dinge: [TOR] }, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).toContain("kraftstoff"); await zurueck(Z, a, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff");
   });
+  it("ein Konto ohne Namen: nie seine E-Mail", () => { const K = [{ id: U(5), name: "x@bank.test", drole: "fuhrpark", profile: ["fuhrpark"] }]; expect(mitRecht({ ding: rechtDing(TOR), stamm: { zuordnungen: [] }, konten: K, rollen: ["fuhrpark"], tag: "2026-12-24" })[0].name).toBe("Fuhrpark (ohne Namen)"); });
   it("ein fremdes Ding wird nicht verstanden", () => { expect(rechtDing("signal:1")).toBe(null); expect(mitRecht({ ding: rechtDing(TOR), stamm: { zuordnungen: [] }, konten: [], rollen: ["fuhrpark"], tag: "2026-12-24" })).toEqual([]); });
 });
 describe("Büro · konto", () => {
