@@ -3,7 +3,8 @@ import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import StammFalten, { STAMM_FALTEN_CSS, SCHMAL, HIN, hinMelden, abschnitte } from "../StammFalten.jsx";
+import StammKopf from "../StammKopf.jsx";
+import { STAMM_FALTEN_CSS, SCHMAL, HIN, hinMelden, abschnitte } from "../StammFalten.jsx";
 
 const lies = (p) => fs.readFileSync(p, "utf8");
 const sec = (id, anker, eltern) => ({ id, getAttribute: () => anker, querySelector: () => ({}), parentElement: { closest: () => eltern } });
@@ -21,7 +22,8 @@ describe("Stammdaten, sections repliées au téléphone", () => {
     expect(rest).not.toMatch(/\d+px/);
   });
   it("au serveur : aucun nœud de plus", () => {
-    expect(renderToStaticMarkup(createElement(StammFalten, { marke: { current: null } }))).toBe("");
+    expect(renderToStaticMarkup(createElement(StammKopf))).not.toMatch(/sf-|data-stamm-falten/);
+    expect(lies("src/modules/stammdaten/StammKopf.jsx"), "la référence et le crochet dans le même composant").toMatch(/nav = useRef\(null\), falten = useStammFalten\(nav\)/);
   });
   it("un saut le dit avant de partir : l'événement remonte ; sans élément, rien ne casse", () => {
     const el = { dispatchEvent: vi.fn() }; hinMelden(el); hinMelden(null);

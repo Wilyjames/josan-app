@@ -40,8 +40,9 @@ const OFFEN_BLEIBT = "stamm-mitarbeiter", BUERO = "lohn.buero-personal";   // le
 /** Les sections du premier rang de l'écran : pas une section dans une autre, pas la liste des Mitarbeiter ; le Büro-Personal en plus. */
 export const abschnitte = (wurzel) => [...wurzel.querySelectorAll(".sec")].filter((s) => s.id !== OFFEN_BLEIBT && s.querySelector(":scope>.sec-h") && (s.getAttribute("data-anker") === BUERO || !(s.parentElement && s.parentElement.closest(".sec"))));
 
-/** `marke` : la référence d'un élément de l'écran (la barre de sauts) ; ce composant n'ajoute aucun nœud à sa place. */
-export default function StammFalten({ marke }) {
+/** `marke` : la référence d'un élément que l'APPELANT rend (la barre de sauts). Un crochet, pas un composant enfant : les effets
+ *  d'un enfant passent avant que la référence de son parent soit posée, et rien ne se repliait. Rend ce que l'appelant affiche. */
+export function useStammFalten(marke) {
   const offen = useRef(new WeakSet());
   const [koepfe, setKoepfe] = useState([]);
   const [, neu] = useState(0);

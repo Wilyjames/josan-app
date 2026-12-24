@@ -2,11 +2,11 @@
 // Sprungleiste zu den Abschnitten und eine Zeile zu den eigenen Rechten.
 import { STAMM_ORDNUNG, STAMM_SPRUENGE, sprungId, stammRechteZeile } from "./stammSchirm.js";
 import { kundenOhneTyp } from "./kundenOhneTyp.js";
-import { useRef } from "react"; import StammFalten, { hinMelden } from "./StammFalten.jsx";   // 24.12 : au téléphone, une ligne par section
+import { useRef } from "react"; import { useStammFalten, hinMelden } from "./StammFalten.jsx";   // 24.12 : au téléphone, une ligne par section
 import "./stammZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
-  const nav = useRef(null), ohneTyp = kundenOhneTyp(sd);
+  const nav = useRef(null), falten = useStammFalten(nav), ohneTyp = kundenOhneTyp(sd);
   // Nur Ziele zeigen, die für diese Rolle gerendert werden: Der Abschnitt
   // „Schreibrechte“ erscheint nur mit dem Recht, Rechte zu ändern.
   const da = STAMM_SPRUENGE.map((s) => s.sprung).filter((s) => s !== "rechte" || (darf && darf.rechte));
@@ -41,7 +41,7 @@ export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
           {tt("Nur lesen:")} {rechte.lesen.map(tt).join(", ")}.
         </div>
       )}
-      <StammFalten marke={nav} />
+      {falten}
     </nav>
   );
 }
