@@ -1,5 +1,5 @@
 // MA-1 (24.12.2026) — der Mitarbeiter spricht, in sechs Sprachen und in gebrochenem Deutsch : jede Bitte findet ihre Antwort, kein « nicht », kein Kollege wird dazu gemacht.
-import { it, expect, describe, vi, beforeAll } from "vitest";
+import { maGeste } from "../../modules/assistent/voll1224/ma.js"; import { it, expect, describe, vi, beforeAll } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
 import { maStimme } from "../../lib/assistent/maStimme1224.js";
@@ -20,4 +20,10 @@ it("die siebzehn letzten : ihre Nachbarn auch, und ein « aber » oder « nicht 
   const J = { "ok ich komme meine schicht morgen": "Bestätige meine Schicht morgen", "schicht morgen passt ich komme": "Bestätige meine Schicht morgen", "shift's ok i'll be there": "Bestätige meine Schicht", "ne zaman izin günüm": "Wann habe ich wieder frei?", "którym busem jadę": "Welches Auto habe ich?", "wie ist straße baustelle morgen": "Wie ist morgen die Adresse der Baustelle?", "welcher kollege kommt freitag mit": "Wer ist am Freitag mit mir im Team?", "is my leave approved": "Ist mein Urlaub genehmigt?", "could i put in for some leave": "Ich möchte Urlaub beantragen", "büro fragen was ist mit vertrag": "Frag das Büro nach meinem Vertrag", "kannst du jeden abend schreiben wo arbeiten": "Sag mir jeden Abend, wo ich morgen arbeite" };
   expect(Object.keys(J).map((q) => [q, maStimme(q)])).toEqual(Object.entries(J));
   for (const q of ["schicht ist ok ich komme nicht", "schicht ist ok ich komme später", "ist meine schicht ok", "ok ich komme", "vardiya tamam değil", "vardiya tamam geliyorum ama hastayım", "shift's not fine", "what time do i leave the office", "bugün iş nasıl", "straße nicht gefunden"]) expect([q, maStimme(q)]).toEqual([q, null]);
+});
+it("MA-3 : « Schicht ist ok, ich komme » bestätigt, in sechs Sprachen ; ein Nein, eine Verspätung oder eine Frage nicht", () => {
+  for (const q of ["vardiya tamam geliyorum", "le poste est ok je viens", "the shift is ok I'm coming", "zmiana ok przyjdę", "tura este ok voi veni"]) expect([q, maStimme(q)]).toEqual([q, "Bestätige meine Schicht"]);
+  for (const q of ["Schicht ist ok, ich komme", "Ja, ich komme morgen", "Die Schicht am Montag geht klar", "Bestätige meine Schicht"]) expect([q, (maGeste(q) || {}).id]).toEqual([q, "ma_ja"]);
+  for (const q of ["Ich komme heute nicht", "Schicht passt nicht", "Ist meine Schicht ok?", "Ich komme aus Berlin", "Ich komme später"]) expect([q, (maGeste(q) || {}).id === "ma_ja"]).toEqual([q, false]);
+  for (const q of ["nie przyjdę", "je ne viens pas", "I'm not coming", "gelmiyorum"]) expect(maStimme(q)).toBe(null);
 });
