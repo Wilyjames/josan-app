@@ -370,3 +370,5 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - C4-CSS-BUERO, lot 23 : `c4/h98-karten-unten-1223` @ f93b62e2b54 (PRÊT), base `c4/h98-konto-1223` @ 9b38214723a. Les cartes des clés tout en bas, fermées.
 - C4-CSS-BUERO, lot 23, suite : `c4/h98-karten-unten-1223` @ 8468de69424 (PRÊT), remplace f93b62e2b54.
 - C4-CSS-BUERO, lot 24 : `c4/h98-css-inhalt-buero-1224` @ 84adb20f3af (PRÊT), base `c4/h98-konto-1223` @ 7b6a26c8463. L'intérieur des pages du bureau, sans en-tête, menu ni barre.
+- C4-CSS-BUERO, lot 25 : `c4/h98-listen-1224` @ deb58c3c22d (PRÊT), base production `ffbd151726d`. Les longues listes défilent dans leur boîte, téléphone et bureau.
+- C4-CSS-BUERO : `c4/h98-karten-unten-1223` @ cced250b8ec (PRÊT), le même nombre de Fahrtage sur les trois pages. Remplace 8468de69424.

@@ -1,5 +1,36 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 25 (une liste défile dans sa boîte, pas dans la page) : `c4/h98-listen-1224` @ deb58c3c22d
+Base : production `ffbd151726d`. Aucune clé, aucune migration, aucun calcul touché.
+
+**Cause** : `styles/mobilA.js` P2-3 (30.11., « un seul défilement au téléphone ») ouvrait toutes les boîtes sous 620 px. L'ordre du 24.12. la remplace pour les longues listes.
+**La pièce** : `src/styles/listenBox1224.js`. `.kf-liste`, `.table-scroll` et `.tbl-wrap` défilent d'eux-mêmes au-delà de 4 lignes. Pour une autre liste : la classe `lange-liste` (elle existait). 62 % de l'écran ; au bout, le doigt passe à la page ; l'impression sort tout. Le titre, le nombre et la recherche restent au-dessus.
+**Écart avec le plan de COORD2** : 4 lignes au lieu de 12, parce qu'une ligne est une carte de 300 à 900 px au téléphone.
+
+Mesuré dans un grand monde inventé (`scripts/css-messung-1223/welt-gross.mjs`, environ 120 lignes par liste ; ce ne sont pas les hauteurs de la production) :
+
+| À 390 | avant | après | | À 390 | avant | après |
+|---|---|---|---|---|---|---|
+| Datencenter | 348 043 | 3 721 | | Fahrzeugliste | 46 818 | 3 834 |
+| Kosten-Zuordnung | 302 721 | 6 233, puis 4 108 (360) | | Kraftstoff | 42 116 | 4 661 |
+| Stammdaten | 144 136 | 18 821 | | Urlaub | 37 982 | 4 776 |
+| Anträge | 129 019 | 7 556 | | Fahrgemeinschaft | 32 677 | 4 638 |
+| Auto ↔ Mitarbeiter | 126 599 | 6 429 | | Defizit | 28 360 | 7 176 (360) |
+| Abweichungen | 82 114 | 1 653 | | Überwachung | 27 509 | 3 791 |
+| Fahrten je Fahrzeug | 77 478 | 3 441 | | Kosten & Erlöse | 18 647 | 3 329 (360) |
+| Projekte | 50 203 | 2 985 | | Rentabilität | 13 031 | 6 363 (360) |
+
+À 1440 : Abweichungen 31 196 → 1 410, Fahrten 26 306 → 2 812, Projekte 17 369 → 2 212, Kosten & Erlöse 12 589 → 2 359, Defizit 11 714 → 5 810.
+**But de 8 écrans (6 240 px à 360 × 780)**, mes six pages : Kraftstoff, Kosten-Zuordnung, Kosten & Erlöse, Überwachung : atteint. Rentabilität : 8,2 écrans. Defizit : 9,2 écrans, des sections différentes, plus de longue liste.
+**Restent hautes chez d'autres** : Lage 35 481, GF-Cockpit 23 480, Stammdaten 18 821 (A6), Baustellen-Postfach 10 250, Dokumente 8 078, Anträge 7 556, Wochenplan 7 471, Assistent 7 192 : beaucoup de sections, pas une longue liste ouverte.
+**Change aussi** : au téléphone, le calculateur « Szenario » de Wirtschaft est fermé sur son titre ; un toucher l'ouvre.
+**En-tête, menu, barre** : chaque élément comparé avant et après sur 4 pages, à 360 et 1440, clair et sombre : identiques.
+**Tests** : 1 740 fichiers au premier état (c6b4dc7a61e), 18 915 verts. Onze rouges venaient de moi, tous corrigés, dont trois bancs qui nommaient l'ancienne règle « la liste entière » et portent maintenant l'ordre du Chef. Sur deb58c3c22d : 452 fichiers, 4 425 verts, 1 rouge (`r33-lohnkosten-ablage-je-rolle-pglite` : la migration 20261223658000 ne trouve pas sa ligne), rouge aussi sur la production. Treize autres rouges du premier passage sont sur la production aussi. **Pas joué** : la suite entière sur deb58c3c22d ; un vrai téléphone.
+Image : `bilder-css-buero/listen-1224.jpg`.
+
+## Fahrtage : `c4/h98-karten-unten-1223` @ cced250b8ec
+Fahrzeugliste, TÜV & Wartung et Führerschein disent le même nombre, d'une seule fonction (`fahrtageSatz`), avec la raison : Fahrzeug, Fahrer, ou les deux. 1 263 verts. Pas encore en production, comme 8468de69424.
+
 ## PRÊT, lot 24 (l'intérieur des pages du bureau, pour la tête A) : `c4/h98-css-inhalt-buero-1224` @ 84adb20f3af
 Base : `c4/h98-konto-1223` @ 7b6a26c8463, réunie. Aucune clé allumée, aucune migration, aucun calcul touché. Repris de `c4/app-css-buero-1223`, sans l'en-tête, le menu ni la barre, et sans les feuilles du téléphone.
 
