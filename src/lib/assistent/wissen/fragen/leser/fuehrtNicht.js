@@ -11,6 +11,7 @@ export const FUEHRT_NICHT = Object.freeze({
   oel: ["Einen Termin für den Ölwechsel führt die App nicht.", "Termine in der Werkstatt stehen als Wartung mit Datum im Fuhrpark."],
   reifen: ["Den Zustand der Reifen führt die App nicht.", "Ein Reifenwechsel steht als Wartung mit Datum im Fuhrpark."],
   leasing: ["Das Ende eines Leasingvertrags führt die App nicht.", "Im Fuhrpark stehen nur die gebuchten Leasingkosten."],
+  lieferung: ["Einen Liefertermin für Material führt die App nicht.", "Was unter dem Mindestbestand liegt, sage ich dir. Frag mich: „Was muss ich nachbestellen?“"],
 });
 export const FUEHRT = {
   "koo-f7": {

@@ -4,6 +4,7 @@
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
+const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
@@ -51,8 +52,23 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   B(`welche[srn]? ${FZE} ist (?:am|das|der) (?:ältesten?|neuesten?)(?: ${FZE})?`, Z("koo-f7", "baujahr")),
   B(`(?:wie alt ist|welches baujahr hat|wann ist die erstzulassung von)${ART}.*(?:${FZ}|\\d).*`, Z("koo-f7", "baujahr")),
   B("(?=.*ölwechsel).+", Z("koo-f7", "oel")), B("(?=.*(?:reifen|reifenprofil)\\b).+", Z("koo-f7", "reifen")), B("(?=.*(?:leasingvertrag|leasing).*(?:end|ab|aus|läuft)).+", Z("koo-f7", "leasing")),
+  // Material
+  B(`(?:wo (?:sind|ist|liegen|liegt|stecken|steckt)|wie viele|wie viel|haben wir)(?: noch| gerade| eigentlich)*(?: die| der| das| unsere| unser| unseren)? ([a-zäöüß-]*?(?:${GERAET})[a-zäöüß-]*)(?: haben wir| sind| ist| gibt es| liegen)?(?: noch| gerade| jetzt| da| übrig| im lager| auf lager)*`, Z("mat-f12", "wo 〔$1〕")),
+  B(`(?:wer hat|wer hatte|wem haben wir)(?: das| den| die)? letzte[ns]? ([a-zäöüß-]*?(?:${GERAET})[a-zäöüß-]*)(?: genommen| bekommen| geholt| gekriegt| gegeben)?`, Z("mat-f12", "letzte 〔$1〕")),
+  B(`(?:was|wie viel) (?:kostet|kosten)(?: ein| eine| die| das| der)? ([a-zäöüß-]*?(?:${GERAET})[a-zäöüß-]*)`, Z("mat-f12", "preis 〔$1〕")),
+  B(`(?:was|welches material|welche geräte) (?:muss|soll|müssen|sollen) (?:ich|wir)${ZEIT}(?: alles| noch)? (?:packen|vorbereiten|ausgeben|bereitstellen|rausgeben|einpacken|laden)`, Z("mat-f1", "$1"), LAGER),
+  B(`(?:was|welches material) (?:geht|muss)${ZEIT}(?: alles)? (?:raus|hinaus|aus dem lager)${ZEIT}`, Z("mat-f1", "$1$2"), LAGER),
+  B(`(?:was|welches material) (?:brauchen wir|wird gebraucht|brauche ich)(?: für)?(?: die)?${ZEIT}(?: an material)?`, Z("mat-f1", "$1"), LAGER),
+  B(`(?:was|welches material) (?:wurde|haben wir|hat man)${ZEIT}(?: alles)? (?:ausgegeben|rausgegeben|verliehen)${ZEIT}`, Z("mat-f1", "$1$2"), LAGER),
+  B(`(?:was|welches material|welche geräte) (?:kommt|kommen|muss|müssen|soll)${ZEIT}(?: alles| wieder)? (?:zurück|rein|retour)(?: kommen| sein)?${ZEIT}`, Z("mat-f13", "$1$2"), LAGER),
+  B("wer schuldet(?: mir| uns)?(?: noch)? (?:material|geräte|werkzeug)|(?:von wem|bei wem) (?:fehlt|bekomme ich|kriege ich)(?: noch)? material(?: zurück)?", Z("mat-f11")),
+  B("(?:welche baustelle|wo) (?:hat|ist|liegt)(?: gerade)?(?: das)? (?:am )?(?:meiste|meisten|wenigste|wenigsten) (?:material|geräte|sachen)", Z("mat-f15")),
+  B("(?:welches material|was|welche geräte) (?:ist|sind|liegt)(?: schon)? (?:(?:seit wochen|seit monaten|zu lange|seit langem|lange|am längsten) (?:draußen|unterwegs|weg|ausgegeben|auf der baustelle)|(?:draußen|weg) seit wochen)", Z("mat-f14")),
+  B(`(?:ist|sind|haben wir)(?: das material| alles)? für (.+?)${ZEIT}(?: schon)?(?: alles)? (?:gepackt|bereit|vorbereitet|fertig gepackt|zusammen)`, Z("mat-f3", "〔$1〕$2")),
+  B("(?:wann|kommt|welche|wann kommt|wann ist)(?: die)?(?: nächste)?(?: kommt)?(?: die)?(?: nächste)? lieferung(?: heute| morgen)?(?: an)?", Z("koo-f7", "lieferung"), ["material", "teamleiter", "einsatzleiter"]),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
   B("combien d['’ ]?heures(?: avons-nous| au total)?(.*)", Z("plan-f11", "$1 stunden")),
+  B("co (?:trzeba|mam|musimy) (?:przygotować|spakować|wydać)(?: na)?(.*)", Z("mat-f1", "$1"), LAGER),
 ];

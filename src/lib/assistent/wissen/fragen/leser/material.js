@@ -45,7 +45,8 @@ export const MATERIAL = {
       const plan = nr(planZeilen(x, wochenIn(x, z)).filter((r) => inZeit(r.dateIso, z) && istOrt(x, r.baustelle) && istArtikel(x, r.name)));
       const inv = new Map(inventar(x).map((a) => [a.id, a]));
       const raus = x.q.material.bewegungen.filter((b) => lebt(b) && b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && !txt(b.quelle).startsWith("transfer") && inZeit(tagVon(b.ts), z) && istOrt(x, b.baustelle) && (!x.f.artikel || istArtikel(x, inv.has(b.artikelId) ? artName(inv.get(b.artikelId)) : "")));
-      if (!plan.length && !raus.length) return satz(`${z.wort}${ORT(x)}: Es geht kein Material hinaus.`, [], { ziel: MAT });
+      if (!plan.length && !raus.length && !wochenIn(x, z).length) return satz(`${z.wort}${ORT(x)}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: MAT });
+      if (!plan.length && !raus.length) return satz(`${z.wort}${ORT(x)}: ${z.bis < x.heute ? "Es ist kein Material hinausgegangen" : "Es geht kein Material hinaus"}.`, [], { ziel: MAT });
       return satz(`${z.wort}${ORT(x)}: ${plan.length ? `${zahlWort(plan.length, "Position ist", "Positionen sind")} geplant` : "Im Plan steht kein Material"}, ${raus.length ? `${zahlWort(raus.length, "Ausgabe ist", "Ausgaben sind")} gebucht` : "noch keine Ausgabe gebucht"}.`, [
         ...plan.map((r) => ({ text: `Geplant: ${r.name}, ${stueck(r.menge, r.einheit)}, ${r.baustelle}${ganz ? `, ${tagWort(r.dateIso)}` : ""} (${r.status})`, ziel: MAT })),
         ...raus.map((b) => ({ text: `Ausgegeben: ${inv.has(b.artikelId) ? artName(inv.get(b.artikelId)) : "Artikel nicht mehr im Bestand"}, ${stueck(b.menge, inv.has(b.artikelId) ? inv.get(b.artikelId).einheit : "")}${txt(b.empfaenger) ? ` an ${txt(b.empfaenger)}` : ""}${txt(b.baustelle) ? `, ${txt(b.baustelle)}` : ""}${ganz ? `, ${datum(tagVon(b.ts))}` : ""}`, ziel: VER })),
