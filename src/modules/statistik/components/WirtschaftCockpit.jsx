@@ -16,7 +16,7 @@ import InfoLage from "./InfoLage.jsx"; import Ohne, { SpalteOderLuecke } from ".
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
-import { sGet } from "../../../lib/storage.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { sGet } from "../../../lib/storage.js"; import { anzeigeTag, berlinTag, berlinZeit } from "../../../lib/dates.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
@@ -32,7 +32,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 } from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
-import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
+import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT, periodenFenster } from "../logic.js"; import { anschlussRentab, zeileWieRentab, lohnAblageHinweis } from "../wirtschaftGleich1224.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -105,8 +105,8 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   // projet ne porte — la colonne Prognose ne pouvait s'allumer sous AUCUNE
   // donnée.
   const zeitraumBy = useMemo(
-    () => projektZeitraeume({ projekte: qPj.data || [], zeilen: res.zeilen }),
-    [qPj.data, res.zeilen]);
+    () => projektZeitraeume({ projekte: qPj.data || [], zeilen: res.zeilen, fenster: periodenFenster(ctx.periode, ctx.anker) }),   // E4 : der Takt mit den Tagen des gewählten Zeitraums
+    [qPj.data, res.zeilen, ctx.periode, ctx.anker]);
 
   // §B.9 — la Verwaltungspauschale par règle s'AJOUTE aux lignes (marquée),
   // puis §O : ce qui manque, nommé par Baustelle.
@@ -136,8 +136,11 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       const v = je.get(schluessel(z.baustelle)) || 0;
       if (!v) return { ...z, verwaltung: 0 };
       const kosten = R2(z.kosten + v), gewinn = R2(z.erloes - kosten);
+      // E3 (24.12.2026) : die Zahlen der Rentabilität bleiben an der Zeile (`ohneVerwaltung`) : die Tabelle zeigt unter
+      // « Kosten » dieselbe Zahl wie die Rentabilität, die Pauschale steht mit ihrem eigenen Namen daneben.
       return { ...z, verwaltung: v, kosten, gewinn,
-        marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null };
+        marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null,
+        ohneVerwaltung: { kosten: z.kosten, gewinn: z.gewinn, marge: z.marge } };
     });
      
   }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.anker, ctx.st.alleKosten]);
@@ -331,7 +334,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
-  const [springe, setSpringe] = useState(null); const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn ? null : wirtschaftLageOderNull({ rows: pilot.rows, heute: sinnHeute(), zeitraum, regeln, doppel, kosten: ctx.st.alleKosten, entscheidungenGelesen: Array.isArray(qE.data), nichtZugeordnet: res.pauschal.nichtZugeordnet, forderungen: geld.forderungen, echterKraftstoff: ctx.st.echterKraftstoff, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })), [infoAn, qE.data, pilot.rows, zeitraum, regeln, doppel, ctx.st.alleKosten, ctx.st.echterKraftstoff, res.pauschal, geld, ctx.periode, ctx.anker]);   // A6 (23.12.) INFO-STANDARD
+  const [springe, setSpringe] = useState(null); const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn ? null : wirtschaftLageOderNull({ rows: pilot.rows, heute: sinnHeute(), zeitraum, regeln, doppel, kosten: ctx.st.alleKosten, entscheidungenGelesen: Array.isArray(qE.data), nichtZugeordnet: res.pauschal.nichtZugeordnet, firma: (anschlussRentab(res) || {}).firma, forderungen: geld.forderungen, echterKraftstoff: ctx.st.echterKraftstoff, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })), [infoAn, qE.data, pilot.rows, zeitraum, regeln, doppel, ctx.st.alleKosten, ctx.st.echterKraftstoff, res, geld, ctx.periode, ctx.anker]);   // A6 (23.12.) INFO-STANDARD
   const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) { setOffenRow(b); setSpringe((s) => ({ b, n: (s ? s.n : 0) + 1 })); } };
   useEffect(() => {
     if (!springe || typeof document === "undefined") return;
@@ -415,9 +418,9 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
                   <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}<Ohne von={r} /></td>
-                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}<Ohne von={r} /></td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}{r.marge != null ? <Ohne von={r} /> : null}</td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(zeileWieRentab(r).kosten)}<Ohne von={r} />{r.verwaltung > 0 ? <small className="muted" data-anker="wirtschaft.cockpit.verwaltung" style={{ display: "block" }}>+ {euro(r.verwaltung)} {tt("Verwaltung")}</small> : null}</td>
+                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (zeileWieRentab(r).gewinn < 0 ? "st-rot" : "")}>{euro(zeileWieRentab(r).gewinn)}<Ohne von={r} />{r.verwaltung > 0 ? <small className={"muted" + (r.gewinn < 0 ? " st-rot" : "")} style={{ display: "block" }}>{tt("nach Verwaltung")} {euro(r.gewinn)}</small> : null}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(zeileWieRentab(r).marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}{r.marge != null ? <Ohne von={r} /> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose bis Projektende")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? <>{euro(r.prognose.ergebnis)}<Ohne von={r} />{r.prognoseBasis ? <small className="muted" data-verlauf-ehrlich="basis" style={{ display: "block" }}>{tt(r.prognoseBasis.text)}</small> : null}</> : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
                   <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
@@ -429,6 +432,14 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                     : r.status.stufe === "rot" ? <span className="wchip red">{tt("fehlt")}</span> : "—"}</td>
                 </tr>))}
             </tbody></table>
+            {/* E1 (24.12.2026) : der Anschluss an die Rentabilität, in einer Zeile. */}
+            {(() => { const a = anschlussRentab(res, pilot.rows); if (!a) return null; return (
+              <p className="muted" role="note" data-anker="wirtschaft.cockpit.anschluss" style={{ margin: "var(--sp-2) 0 0", fontSize: "var(--t-klein)" }}>
+                {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum">{euro(a.baustellen.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.baustellen.gewinn)}</b>.
+                {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum">{euro(a.firma.betrag)}</b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum">{euro(a.firma.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.firma.gewinn)}</b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
+                {a.verwaltung > 0 ? <>{" "}{tt("Verwaltungspauschale, nur hier gerechnet")}: <b className="tnum">{euro(a.verwaltung)}</b>.</> : null}
+                {lohnAblageHinweis(rentab, berlinZeit) ? <span data-anker="wirtschaft.cockpit.lohn-ablage" style={{ display: "block" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</span> : null}
+              </p>); })()}
           </div>
           {!pilot.rows.length && <div className="empty" style={{ marginTop: "var(--sp-2)" }}>
             <span className="empty-ic" aria-hidden="true">🎛</span>
@@ -481,7 +492,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                     <option value="keine">{tt("keine")}</option>
                     <option value="prozent_erloes">{tt("% vom Erlös")}</option>
                     <option value="je_schicht">{tt("Betrag je Schicht")}</option>
-                    <option value="je_monat">{tt("Betrag im Monat")}</option>
+                    <option value="je_monat">{tt("Betrag im Monat, auf alle Baustellen verteilt")}</option>
                   </JosanWahl></label>
                 <label>{tt("Verwaltungs-Wert")}
                   <ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}
