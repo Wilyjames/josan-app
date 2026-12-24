@@ -50,3 +50,5 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - 369099f699fc31fe4d96a537b5e76346541ae8a5 : essais verts, app rejouée, à poser devant tout. Le lot est fini.
 - Banc : l'onglet s'appelle `Woche/lnw` dans WEGE. Une largeur par lancement, chacune avec son BANK_TMP : moins d'une minute les deux ensemble.
 - En cours : « Akzeptieren », Archiv, signature du client au doigt.
+- 12:10 : livrés 369099f699f, 1771faa644f, b553a9053b0, dans cet ordre (chacun contient le précédent). Outils : outils-LOTS-RESTES/kopf.mjs + les morceaux `.part` mis bout à bout.
+- Reste : LN-Archiv au téléphone, autres profils du module LN, point 5 (lecture en production par COORD).
