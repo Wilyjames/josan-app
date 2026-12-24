@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import os from "node:os";
+import { execFileSync } from "node:child_process";
 import { pruefen, gardeP015, NETZ, FAUX_URL, FAUX_KEY, WERKZEUG_ALLE, viteBin, bauUmgebung } from "./_garde-p015.mjs";
 
 const PIEGE = "http://127.0.0.1:18999";
@@ -81,9 +82,13 @@ describe("garde p015 · ROUGE : chaque cas interdit est refusé", () => {
     expect(m).not.toContain("sb_publishable_echt_erfunden");
     expect(m).not.toContain("21.0.0.9");
   });
-  it("LE CAS RÉEL : ce banc-ci, lancé sous lanceur-sur.sh avec env -u (règle M1 16:00Z), passe la garde", () => {
-    expect(pruefen(process.env)).toEqual([]);
-  });
+  it("LE CAS RÉEL : un enfant lancé par le vrai lanceur-sur.sh passe la garde ; le même enfant, sans lui, est refusé", () => {
+    const garde = path.resolve("src/__tests__/parcours-015-1111/_garde-p015.mjs");
+    const kind = [process.execPath, "--input-type=module", "-e", `import { pruefen } from ${JSON.stringify("file://" + garde)}; console.log("P015 " + JSON.stringify(pruefen()));`];
+    const lauf = (cmd, args) => JSON.parse(String(execFileSync(cmd, args, { encoding: "utf8", timeout: 60_000, stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, HTTPS_PROXY: "http://21.0.0.9:15004" } })).match(/^P015 (.*)$/m)[1]);
+    expect(lauf("bash", [path.resolve("scripts/profils-1111/lanceur-sur.sh"), ...kind])).toEqual([]);
+    expect(lauf(kind[0], kind.slice(1)).length).toBeGreaterThan(0);
+  }, 90_000);
 });
 
 describe("garde p015 · PLACE dans les deux bancs (texte lu, jamais importé)", () => {

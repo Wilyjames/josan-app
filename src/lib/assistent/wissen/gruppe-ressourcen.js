@@ -556,7 +556,7 @@ function leseQualifikationen(p, welt) {
     return antwort(seine.length ? `${txt(person.name)} hat ${zahlWort(seine.length, "Schein", "Scheine")} erfasst.` : `${txt(person.name)} hat keinen Schein erfasst.`,
       seine.map((d) => ({ text: `${ohneMedizin(d.typName)}: ${d.status === "abgelaufen" ? `abgelaufen seit ${tag(d.ablaufAm)}` : d.ablaufAm ? `gültig bis ${tag(d.ablaufAm)}` : "unbefristet"}`, ziel })), { ziel });
   }
-  const kopf = `${zahlWort(ab.length, "Schein ist", "Scheine sind")} abgelaufen, ${liste.length - ab.length} laufen bald ab${typeof nichtPlanbar === "number" ? `; ${nichtPlanbar} Mitarbeiter sind deshalb nicht planbar` : ""}.`;
+  const kopf = `${zahlWort(ab.length, "Schein ist", "Scheine sind")} abgelaufen, ${liste.length - ab.length} ${liste.length - ab.length === 1 ? "läuft" : "laufen"} bald ab${typeof nichtPlanbar === "number" ? `; ${nichtPlanbar} Mitarbeiter ${nichtPlanbar === 1 ? "ist" : "sind"} deshalb nicht planbar` : ""}.`;
   return antwort(kopf, hat(p, ABSICHT.ZAEHLEN) ? [] : liste.map((d) => dokZeile(d, ziel)), { ziel });
 }
 

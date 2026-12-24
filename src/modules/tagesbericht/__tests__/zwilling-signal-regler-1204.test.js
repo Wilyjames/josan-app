@@ -216,7 +216,7 @@ describe("④ les mots, les erreurs, l'historique, la pureté", () => {
       expect(s, f).not.toMatch(/Zielbezug|Hindernisse/);
     }
     const s = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/signalRegler.js"), "utf8").replace(/^\s*\/\/.*$/gm, "")
-      .replace('import { nurAnsehen } from "../../lib/planspielRecht1223.js";', "");   // RECHTE-1223 (d132fa7c007) : la phrase « Nur ansehen », lue de la carte des clés, sans réseau ni horloge
+      .replace('import { nurAnsehen } from "../../lib/planspielRecht1223.js"; ', "");   // PLANSPIEL-RECHT (23.12) : une seule règle, pure (582a61c70c4), « Planspiel ansehen » n'écrit pas
     expect(s).not.toMatch(/Date\.now|new Date\(\)|fetch\(|supabase|localStorage|from "react"|import /);
   });
 });

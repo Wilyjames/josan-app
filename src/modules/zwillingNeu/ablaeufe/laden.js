@@ -31,8 +31,9 @@ export const zuerst = async (lesen) => {
 /** @param da ce que ① a déjà donné */
 export const danach = async (da = {}) => {
   const [{ ablaufRepository }, { LESER }] = await Promise.all([import("../../tagesbericht/ablaufRepository.js"), import("../../planspiel1215/host/quellen.js")]);
-  const [modelle, netzVerlauf] = await Promise.all([oderNull(() => ablaufRepository.lesen()), da && da.netzVerlauf ? da.netzVerlauf : typeof LESER.netzVerlauf === "function" ? oderNull(() => LESER.netzVerlauf({})) : null]);
-  return { modelle, netzVerlauf };
+  const { anlassNamenLesen } = await import("../../tagesbericht/anlassName.js"), ketten = ((da && da.dossiers && da.dossiers.ketten) || []).map((d) => d && d.kette);
+  const [anlassNamen, modelle, netzVerlauf] = await Promise.all([anlassNamenLesen(ketten), oderNull(() => ablaufRepository.lesen()), da && da.netzVerlauf ? da.netzVerlauf : typeof LESER.netzVerlauf === "function" ? oderNull(() => LESER.netzVerlauf({})) : null]);
+  return { modelle, netzVerlauf, ...(anlassNamen ? { anlassNamen } : {}) };   // anlassNamen : le chantier et le client d'un Ablauf né d'un événement, lus seulement s'il y en a un
 };
 
 const SCHLUESSEL = /(^|:)(ketten|koordination)$/;

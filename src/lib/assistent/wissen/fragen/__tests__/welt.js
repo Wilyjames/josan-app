@@ -14,6 +14,7 @@ import { quellen as kommunikation } from "./welt-kommunikation.js";
 import { quellen as dokumente } from "./welt-dokumente.js";
 import { quellen as system } from "./welt-system.js";
 import { quellen as mitarbeiter } from "./welt-mitarbeiter.js";
+import { quellen as rest } from "./welt-rest.js";
 
 const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 export const JETZT = "2026-12-16T10:00:00";   // un mercredi, KW 51
@@ -46,6 +47,7 @@ export const quellen = () => ({
     psaBestellungen: [{ id: "b1", artikelName: "Warnweste", betrag: 340, datum: "2026-03-02", status: "geliefert" }, { id: "b2", artikelName: "Helm", betrag: 100, datum: "2026-11-02", status: "bestellt" }, { id: "b3", artikelName: "Helm", betrag: 999, datum: "2025-11-02", status: "geliefert" }],
   },
   buero: [],
+  bueroProfile: { "k1": { name: "Muster Planerin", drole: "einsatzleiter" }, "k2": { name: "Beispiel Lohn", drole: "lohn" }, "k3": { name: "Max Muster", drole: "mitarbeiter", role: "mitarbeiter" } },
   sonstige: [{ id: "a3", typ: "tausch", name: "Max Muster", mitarbeiterId: "m1", status: "beantragt", createdAt: "2026-12-14T08:00:00Z" }, { id: "a4", typ: "vorschuss", name: "Beispiel Ben", mitarbeiterId: "m2", status: "genehmigt", betrag: 777, createdAt: "2026-12-14T08:00:00Z" }],
   verlauf: [
     { ts: "2026-12-15T13:05:00Z", domaene: "plan", aktion: "schicht_geloescht", ref: "KW51", akteur: "Muster Planerin" },
@@ -59,6 +61,6 @@ const antraege = () => [
 ];
 /** `nur(name)` : la clé de la source devient n'importe quelle forme « nom|case ». */
 export function welt({ ohne = [], tot = [] } = {}) {
-  const Q = Object.assign({}, quellen(), ln(), lohn(), material(), fuhrpark(), kraftstoff(), unterkunft(), fahrt(), wirtschaft(), projekte(), qualitaet(), koordination(), kommunikation(), dokumente(), system(), mitarbeiter()), fragen = new Proxy({}, { get: (_, k) => { const n = String(k).split("|")[0]; if (ohne.includes(n) || !(n in Q)) return undefined; return { wert: tot.includes(n) ? null : Q[n], stand: new Date(LESEZEIT).toISOString() }; }, has: () => true });
+  const Q = Object.assign({}, quellen(), ln(), lohn(), material(), fuhrpark(), kraftstoff(), unterkunft(), fahrt(), wirtschaft(), projekte(), qualitaet(), koordination(), kommunikation(), dokumente(), system(), mitarbeiter(), rest()), fragen = new Proxy({}, { get: (_, k) => { const n = String(k).split("|")[0]; if (ohne.includes(n) || !(n in Q)) return undefined; return { wert: tot.includes(n) ? null : Q[n], stand: new Date(LESEZEIT).toISOString() }; }, has: () => true });
   return { jetzt: JETZT, data: { weeks: ohne.includes("plan") ? null : wochen(), stammdaten: stammdaten() }, antraege: tot.includes("antraege") ? null : antraege(), file: {}, abweichungen: abweichungen(), fragen };
 }

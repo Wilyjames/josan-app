@@ -16,12 +16,15 @@
 import { describe, it, expect } from "vitest";
 import { QUELLE_WORT, SCHICHT_WORT, HERKUNFT_WORT, quelleWort, schichtWort, herkunftTeile } from "../quellenWorte.js";
 import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
+import * as EN from "../../entscheidungen.js";
 import { BEKANNTE_QUELLEN } from "../../../modules/koordination/sichten.js";
 import { HERKUNFT_SCHICHTEN } from "../../herkunft.js";
 
 
 describe("① chaque clé de la file a son mot", () => {
   it("toutes les sources connues des règles", () => {
+    const alle = Object.keys(EN).filter((n) => /_REGELN$/.test(n) && Array.isArray(EN[n])).flatMap((n) => EN[n]).flatMap((r) => r.quellen || []);   // 23.12 : aussi les règles à interrupteur
+    expect(alle.length).toBeGreaterThan(40); expect([...new Set(alle)].filter((k) => !QUELLE_WORT[k])).toEqual([]);
     const ohne = BEKANNTE_QUELLEN.filter((k) => !Object.prototype.hasOwnProperty.call(QUELLE_WORT, k));
     expect(ohne, "sources sans mot").toEqual([]);
   });

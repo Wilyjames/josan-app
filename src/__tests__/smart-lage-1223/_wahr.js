@@ -8,13 +8,13 @@ export const LAGE_APP_WAHR = Object.freeze([
   Object.freeze([">:null;const absage=lageNeu?absageLeser({msgs:props.msgs,drole,erlaubt:allow,statusMap:ub.statusMap}):null;const lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined);const lagePlan=()=>({absage,weeks:data&&data", ">:null;const lagePlan=()=>({weeks:data&&data"]),
   Object.freeze([",antraege:props.antraege,absage}):null} ", ",antraege:props.antraege}):null} "]),
   Object.freeze(["   onGehZu={lageGeh}", "   onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined)}"]),
-  Object.freeze([")} onGehZu={lageGeh}/>} messung", ")} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} messung"]),
+  Object.freeze([")} onGehZu={lageGeh}/>}", ")} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>}"]),
   Object.freeze([")});const ohneLnListe=BD.filter(x", ")});const ohneLnTage=BD.filter(x"]),
   Object.freeze([".tag)}));const ohneLnTage=ohneLnListe.length;   ", ".tag)})).length;   "]),
   Object.freeze([".amber:C.slate} zu={lnTageSatz(ohneLnListe,week,lnState)}/><Kpi ", ".amber:C.slate}/><Kpi "]),
 ]);
 export const LAGE_JSX_WAHR = Object.freeze([
-  Object.freeze(["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { reiterFuer } from \"../../../lib/entscheidungen.js\"; import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\"; import { absageText } from \"../absageHeute.js\"; import { herkunftVon ", "import { herkunftVon "]),
+  Object.freeze(["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { reiterFuer } from \"../../../lib/entscheidungen.js\"; import { leerSatz } from \"../../../lib/planUngelesen.js\"; import { absageText } from \"../absageHeute.js\"; import { herkunftVon ", "import { herkunftVon "]),
   Object.freeze(["const reiterZu = (view, regel) => { const r = view === \"ln\" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = ", "const ZAHL_FMT = "]),
   Object.freeze(["leer\">{tt(leerSatz(\"Heute ist niemand eingeplant.\"))}</p>", "leer\">{tt(\"Heute ist niemand eingeplant.\")}</p>"]),
   Object.freeze(["     {b.absagen ? <span className=\"sx-pille sx-pille-gelb\" data-anker=\"start.heute.absage\" title={tt(\"Als Nachricht gemeldet, im Wochenplan steht die Person noch\")}><i aria-hidden=\"true\" />{tt(absageText(b.absagen))}{b.fehlt ? ` · ${b.fehlt} ${tt(b.fehlt === 1 ? \"Person fehlt\" : \"Personen fehlen\")}` : \"\"}{b.unbestaetigt ? ` · ${b.unbestaetigt} ${tt(\"unbestätigt\")}` : \"\"}</span> : b.fehlt ? ", "     {b.fehlt ? "]),

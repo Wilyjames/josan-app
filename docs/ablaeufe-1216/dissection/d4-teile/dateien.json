@@ -157,7 +157,7 @@
     [
      1,
      113,
-     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
      114,
@@ -192,22 +192,22 @@
     [
      1042,
      1160,
-     "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146)."
+     "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1161,
      1310,
-     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1311,
      1510,
-     "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1511,
      1710,
-     "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1711,
@@ -222,7 +222,7 @@
     [
      1,
      147,
-     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -257,7 +257,7 @@
     [
      327,
      626,
-     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      627,
@@ -277,7 +277,7 @@
     [
      991,
      1290,
-     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1291,
@@ -357,7 +357,7 @@
     [
      1,
      133,
-     "Boîte commune par domaine montée au Datencenter sous read_from postfach:domaenen ; lit les sources des domaines visibles (kraftstoff, material, lohn) et renvoie par zuSchirm à l'écran qui traite ; masque montants/noms Lohn sans siehtLohnJePerson. N'écrit rien. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Boîte commune par domaine montée au Datencenter sous read_from postfach:domaenen ; lit les sources des domaines visibles (kraftstoff, material, lohn) et renvoie par zuSchirm à l'écran qui traite ; masque montants/noms Lohn sans siehtLohnJePerson. N'écrit rien. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -437,7 +437,7 @@
     [
      1,
      67,
-     "zielSetzen/zielNehmen : une cible de recherche en attente 10 s (mémoire) ; zuSchirm navigue par l'adresse (history.pushState + popstate) ; zielAnwenden pose la ligne en vue et la marque (attributs DOM). Navigation, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "zielSetzen/zielNehmen : une cible de recherche en attente 10 s (mémoire) ; zuSchirm navigue par l'adresse (history.pushState + popstate) ; zielAnwenden pose la ligne en vue et la marque (attributs DOM). Navigation, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

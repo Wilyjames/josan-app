@@ -1964,7 +1964,7 @@ function mitSchreibFrist(lauf,key){
 export function spiegelVergessen(){
   if(typeof localStorage==="undefined")return 0;
   try{
-    const praefixe=["spiegel:",SPIEGELSTAND(""),"josan:ma:letzter_plan"];   /* MA-1 : ses Schichten gardées pour une panne partent avec son compte */
+    const praefixe=["spiegel:",SPIEGELSTAND(""),"josan:ma:letzter_plan","josan:ma:heute"];   /* MA-1 23.12 : les Schichten gardées pour une panne partent avec leur compte ; josan:ma:status_wartet (un geste pas encore envoyé) reste */
     const weg=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}
@@ -2965,8 +2965,8 @@ function zeileGrob(text){let v;try{v=typeof text==="string"?JSON.parse(text):tex
   return null;}
 function zeileBeobachtet(key,text,eigen){try{
   if(!ZEILEN_TUEREN.length||typeof text!=="string"||!zeilenTuerAngemeldet(key)||zeileEigen(key))return;
-  const rows=zeileGrob(text);if(!rows)return;
-  let h=ZEILE_VERLAUF.get(key);const erst=!h;if(!h){h={rows:new Map()};ZEILE_VERLAUF.set(key,h);}
+  let h=ZEILE_VERLAUF.get(key);const rows=h&&h.text===text?h.grob:zeileGrob(text);if(!rows)return;   // K11 23.12 : la copie, puis le serveur, rendent souvent le même texte : ses lignes ne se refont pas
+  const erst=!h;if(!h){h={rows:new Map()};ZEILE_VERLAUF.set(key,h);}h.text=text;h.grob=rows;
   const jetzt=Date.now();
   for(const rk of new Set([...rows.keys(),...h.rows.keys()])){
     const neu=rows.has(rk)?rows.get(rk):null;let e=h.rows.get(rk);

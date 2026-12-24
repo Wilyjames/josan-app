@@ -13,7 +13,7 @@
 //  Trois états : `null` (aucune source lue → « nicht gemessen »), liste vide
 //  (« Keine Frist verlangt eine Kette. »), liste.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
 import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
@@ -38,12 +38,12 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
     <section className="lage-fristketten sx-karte" data-anker="lage.fristketten" aria-labelledby="lage-fristketten-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="lage-fristketten-t">{tt("Fristen, die eine Kette brauchen")}</h3>
-        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? vorschlaege.length : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
+        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? zahlOderStrich(vorschlaege.length) : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
       </div>
       {!Array.isArray(vorschlaege)
         ? <p className="sx-leer" data-anker="lage.fristketten.nicht-gemessen">{tt("nicht gemessen")}</p>
         : !vorschlaege.length
-          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt("Keine Frist verlangt eine Kette.")}</p>
+          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt(leerSatz("Keine Frist verlangt eine Kette."))}</p>
           : (
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (

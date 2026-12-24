@@ -125,7 +125,7 @@ async function frist(r, wert, { quellen, P }) {
 function ausRejeu(a, w, einheit, andere, quelle) {
   const v = a.heute, n = a.simuliert, d = n.spaet - v.spaet, hv = v.spaet === 0 ? 0 : zahl(v.stunden), hn = n.spaet === 0 ? 0 : zahl(n.stunden), mitH = "stunden" in v && hv != null && hn != null;
   const dh = mitH ? R1(hn - hv) : null, ohne = Math.max(v.ohne_stunden || 0, n.ohne_stunden || 0), gesch = (v.geschaetzt || 0) + (n.geschaetzt || 0) > 0;
-  const saetze = [`Mit ${dauerText(w, einheit)} wären in den letzten vier Wochen ${n.spaet} von ${faelle(n.anzahl)} zu spät gewesen. Heute zählen ${v.spaet}.`];
+  const saetze = [`Mit ${dauerText(w, einheit).replace(/(tage|Tage)$/, "$1n")} wären in den letzten vier Wochen ${n.spaet} von ${faelle(n.anzahl)} zu spät gewesen. Heute zählen ${v.spaet}.`];
   if (mitH && dh !== 0) saetze.push(dh > 0 ? "Diese Stunden sind damit nicht gerettet. Du erfährst nur früher davon." : "Diese Stunden fallen dann später auf.");
   if (mitH && ohne) saetze.push(`${faelle(ohne)} ohne Stundenangabe ${ohne === 1 ? "ist" : "sind"} nicht mitgerechnet.`);
   if (!mitH) saetze.push("Wirkung in Stunden: nicht berechenbar.");

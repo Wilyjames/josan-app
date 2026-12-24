@@ -49,7 +49,7 @@ describe("la Schicht d'aujourd'hui jusqu'à sa fin", () => {
 
 describe("Team ouvert en premier lit la présence", () => {
   it("Team et Anträge passent par useAnwesen, plus par la seule copie de Plan ou Heute", () => {
-    for (const p of ["maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx"]) { const t = lies("../../modules/" + p); expect(t).toContain("useAnwesen("); expect(t).not.toContain("anwesenGemerkt("); }
+    for (const p of ["maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx"]) { const t = lies("../../modules/" + p); expect(t).toMatch(/useAnwesen(?:Lesen)?\(/); expect(t).not.toContain("anwesenGemerkt("); }
   });
 });
 
@@ -86,5 +86,13 @@ describe("« Vor Ort » à partir de 3 heures avant le début", () => {
   });
   it("les quatre endroits passent par la même règle", () => {
     for (const p of ["ma-design/MaHeute.jsx", "maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx", "maDesign2/plan/Plan.jsx"]) expect(lies("../../modules/" + p)).toMatch(/[^{] vorOrtZuFrueh\(/);
+  });
+});
+
+describe("« Feierabend » quand l'équipe a noté la présence (MA-RECETTE D19)", () => {
+  it("la carte dit l'heure notée et la confirme avec le même bouton ; « Vor Ort » d'abord, « Feierabend » ensuite", () => {
+    const t = lies("../../modules/ma-design/FeierabendHeute.jsx");
+    expect(t).toContain("eigen.ref === fragen && !eigen.vorOrt"); expect(t).toMatch(/await praesenz\(\{ e: schicht, s: "feierabend"[^\n]*anw: anw \|\| stand/);
+    expect(lies("../../modules/antraege/checkinStatus.js")).toMatch(/rpc\("ma_status_nachmelden", \{ p_ref: ref, p_status: "vor_ort", p_am: vorOrtAm \}\)/);
   });
 });

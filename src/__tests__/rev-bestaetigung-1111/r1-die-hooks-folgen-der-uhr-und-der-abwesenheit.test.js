@@ -19,6 +19,8 @@ vi.mock("react", async (orig) => M.reactMock(await orig()));
 vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()),
   useQuery: ({ queryKey }) => ({ data: DATEN[queryKey[0]], isLoading: false }) }));
 
+vi.mock("../../lib/leseFehlerHook.js", async (orig) => ({ ...(await orig()), useLeseFehler: () => null }));   // 23.12 : aucune lecture tombée ici (la règle « nicht gelesen » a son banc : a3-nicht-gelesen-1223)
+
 const { useBestaetigung, useUnbestaetigt } = await import("../../modules/bestaetigung/hooks.js");
 const { emptyBlock } = await import("../../lib/woche.js");
 const { wKey } = await import("../../modules/bestaetigung/logic.js");

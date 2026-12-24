@@ -150,7 +150,7 @@ const berlin = (ts) => { try { return new Intl.DateTimeFormat("sv-SE", { timeZon
 
 // ---------------------------------------------------------------- Material
 /** `engpass` : materialEngpass (ce que le plan demande et que le Lager n'a pas ; `abTag` : le prochain jour du plan ; null : non calculé) ; `inventar` : lagerInventar. */
-export const materialInfo = unten(function (b, { inventar = [], rueckgaben = [], engpass = [], heute = "", zuSeg = null } = {}) {
+export const materialInfo = unten(function (b, { inventar = [], rueckgaben = [], engpass = [], heute = "", zuSeg = null, imAlarm = false } = {}) {
   if (!infoAn() || !b || b.ruhig) return b;
   const art = new Map((inventar || []).map((a) => [a && a.id, a]));
   const knopf = (text, seg) => (typeof zuSeg === "function" ? { liste: [{ text, anker: "zwilling.mat-zeile", los: () => zuSeg(seg) }] } : null);
@@ -176,7 +176,9 @@ export const materialInfo = unten(function (b, { inventar = [], rueckgaben = [],
   zeilen.sort((x, y) => String(x._tag || "").localeCompare(String(y._tag || "")));
   const liste = (rang) => b.zeilen.filter((x) => x.rang === rang).map((x) => ({ key: x.key, text: x.wer, klein: x.was }));
   const zahlen = (b.zahlen || []).map((k, i) => { const l = liste(i); return l.length === k.n ? { ...k, text: ["Artikel unter dem Mindestbestand", "Artikel in 3 Wochen am Mindestbestand", "Rückgaben überfällig"][i] || k.text, liste: l, title: l.length ? "Zeigt die Artikel." : "Kein Artikel." } : k; });
-  return { ...b, zahlen, zeilen, aktion: null };
+  // « Woche » : l'alerte « Materialprüfung vor Einsatz », juste dessous, dit déjà ce qui manque au plan, où et quand — une seule ligne par manque ; les nombres gardent tout le monde
+  const unten = new Set(imAlarm ? (engpass || []).filter((e) => e && e.artikelId).map((e) => e.artikelId) : []), hier = zeilen.filter((x) => !unten.has(x.key));
+  return { ...b, zahlen, zeilen: hier, aktion: null, ...(hier.length < zeilen.length ? { sub: `Was dem Plan fehlt (${zeilen.length - hier.length}), steht weiter unten in der Materialprüfung vor dem Einsatz.` } : {}) };
 });
 
 // ---------------------------------------------------------------- Unterkunft

@@ -50,7 +50,7 @@ describe("Team · l'intérieur des fils comme une messagerie", () => {
   it("③ heure et coches DANS la bulle, en bas à droite ; « lu » en bleu", () => {
     expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .m .bub .meta,#komm-maquette#komm-maquette.teamapp #msgs .m.me .bub .meta")).toMatch(/^[^{]*\{float:right;display:inline-flex;align-items:center;gap:3px;position:relative;top:5px;margin:0 0 0 10px;font-size:11px/);
     expect(DS).toContain("#komm-maquette#komm-maquette.teamapp #msgs .m.me .bub .meta .read,#komm-maquette#komm-maquette.teamapp #msgs .m.me .bub .meta .read svg{color:var(--wa-lu)}");
-    expect(MS).toContain(".mx-bm .mx-bb .mx-tm2{float:right;position:relative;top:5px;margin:0 0 0 10px;font-size:11px");
+    expect(MS).toContain(".mx-bm .mx-bb .mx-tm2{float:right;position:relative;top:5px;margin:0 0 0 10px;font-size:12px");
   });
   it("④ réactions en pastille sur le bord ; citation à barre colorée", () => {
     expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .m .bub>.reacts")).toContain("position:absolute;bottom:-15px;left:8px;display:inline-flex");

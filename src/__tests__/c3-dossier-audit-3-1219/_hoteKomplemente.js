@@ -68,11 +68,11 @@ export const HOTE = Object.freeze({
       ["{ dossiers, onFiche, nichtGelesen = false }", "{ dossiers, onFiche }"],
       [`import { quellenNamen } from "../quellenNamen.js"; `, ""],   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom
       ['quellenNamen(d.fehlendeQuellen)', 'd.fehlendeQuellen.join(", ")'],
+      // 24.12 (c4/h98) : ni « kein Dokument » ni « 0 » d'une source non lue
+      [' import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
+      ['leerSatz("Kein Dokument zeigt auf dieses Objekt.")', '"Kein Dokument zeigt auf dieses Objekt."'],
+      ['zahlOderStrich(d.ohneZeiger.length)', 'd.ohneZeiger.length'],
       ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
-      // MA-3 (785efcfa2c1, 24.12) : ni 0 ni « kein » d'une source non lue
-      [` import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";`, ""],
-      ['tt(leerSatz("Kein Dokument zeigt auf dieses Objekt."))', 'tt("Kein Dokument zeigt auf dieses Objekt.")'],
-      ["{zahlOderStrich(d.ohneZeiger.length)}", "{d.ohneZeiger.length}"],
     ].map((p) => Object.freeze(p))),
   }),
   DatencenterView: Object.freeze({
@@ -86,10 +86,13 @@ export const HOTE = Object.freeze({
       // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
       [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
       ["{zahlOderStrich(zahl)}", "{zahl}"],
-      ["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"],
-      ["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"],
-      ["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"],
-      ["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"],
+      ['<span className="sec-t">{tt("DATENCENTER")} ({zahlOderStrich(dz.meine.length)})', '<span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})'],
+      ['zahl={zahlOderStrich(dossiers.gruppen.length)}', 'zahl={dossiers.gruppen.length}'],
+      [' : zahlOderStrich(dz.bilanz.neu)}', ' : dz.bilanz.neu}'],
+      [' : zahlOderStrich(dz.bilanz.in_bearbeitung)}', ' : dz.bilanz.in_bearbeitung}'],
+      [' : zahlOderStrich(dz.bilanz.bearbeitet)}', ' : dz.bilanz.bearbeitet}'],
+      [' : zahlOderStrich(dz.bilanz.archiviert)}', ' : dz.bilanz.archiviert}'],
+      ['{tt("Alle")} ({zahlOderStrich(dz.meine.length)})', '{tt("Alle")} ({dz.meine.length})'],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({

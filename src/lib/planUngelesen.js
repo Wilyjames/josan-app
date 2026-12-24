@@ -12,7 +12,7 @@
 //  Eigener Stand, nicht lib/leseFehler.js : dort löscht die gelungene Lesung der
 //  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
 // ============================================================
-import { zustandNeuLesen, leseFehlerOhneKopie, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
+import { zustandNeuLesen, leseFehlerOhneKopie, leseFehlerFuer, leseFehlerListe, abgelehnte, aufLeseFehler } from "./leseFehler.js";
 import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
 // Die Schlüssel entstehen aus Wörtern : als Text im Quellcode hielte scripts/echtzeit-karte.mjs dieses Modul für einen Leser,
@@ -129,11 +129,11 @@ export const QUELLE = Object.freeze({
 });
 /** Diese Lesungen machen keine Zahl eines Fachschirms : Chat, Brett, Glocke, Verlauf, Bedienung. */
 const NEBEN = /^(chat:|josan|app:(ui|modulnav)|state:(brett|brettack|msgs|dispomsgs|showroom|wa|hinweise|notif|eventlog))/;
-const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || leseFehlerListe().some((f) => !NEBEN.test(f.key)));
+const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || [...leseFehlerListe(), ...abgelehnte()].some((f) => !NEBEN.test(f.key)));
 /** Lage, Kompass, Abend : ihre Zahl kommt aus vielen Quellen ; eine gefallene reicht (Chat, Brett, Glocke zählen nicht). */
 export const zahlenUngewiss = () => zahlUngewiss(null);
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
-export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
+export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || abgelehnte().length > 0 || wochenUngelesen().length > 0);
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
@@ -146,6 +146,9 @@ const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(
 /** Dieselbe Regel für Bausteine mit Zahl und Wort daneben : « 0 Std. · kein Engpass » → « – · nicht gelesen ». */
 export const zahlenOhneNull = (zahlen, quelle = null) => (zahlUngewiss(quelle) ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n, quelle) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
 export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);
+
+/** Dieselbe Regel für eine Überschrift mit ihrer Zahl : « OFFEN (0) » → « OFFEN (–) », « geplant · 0 bestätigt » → « geplant · – bestätigt », « 0 offen » → « – offen ». */
+export const titelOhneNull = (t, quelle = null) => (typeof t === "string" && /^0 |\(0\)|· 0(:00)? /.test(t) && nichtAllesGeladen(quelle) ? t.replace(/^0 /, "– ").replace(/\(0\)/g, "(–)").replace(/· 0(:00)? /g, "· – ") : t);
 
 /** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */
 export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(INDEX);

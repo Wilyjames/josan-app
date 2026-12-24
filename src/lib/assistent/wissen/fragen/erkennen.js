@@ -92,16 +92,20 @@ export function istAuftrag(text) {
 
 // ------------------------------------------------------------ les noms de la maison
 const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse"]);
+const HAUS_VOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment"]);
 /** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
-export function nameFinden(worte, liste, { teil = true } = {}) {
-  const namen = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))].map((wert) => ({ wert, t: teile(wert) })).filter((x) => x.t.length);
+export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
+  const roh = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))], ohne = (w) => w.replace(/\([^)]*\)/g, " ").trim(), jeKern = new Map();
+  for (const w of roh) { const k = teile(ohne(w)).join(" "); jeKern.set(k, (jeKern.get(k) || 0) + 1); }
+  // « Bus 5 (Reserve) » se dit « Bus 5 » ; deux noms qui ne diffèrent que par la parenthèse la gardent.
+  const namen = roh.map((wert) => { const k = teile(ohne(wert)); return { wert, t: k.length && jeKern.get(k.join(" ")) === 1 ? k : teile(wert) }; }).filter((x) => x.t.length);
   const sitzt = (w) => worte.find((x) => x === w || (w.length >= 5 && (x === `${w}s` || x === `${w}n` || fastGleich(x, w))));
   const voll = namen.filter((n) => n.t.every(sitzt)).sort((a, b) => b.t.join("").length - a.t.join("").length);
   if (voll.length) return { wert: voll[0].wert, worte: voll[0].t.map(sitzt) };
   if (!teil) return null;
   const treffer = new Map();
   for (const n of namen) for (const w of n.t) {
-    if (w.length < 3 || /^\d+$/.test(w) || FUELL.has(w)) continue;
+    if ((w.length < 3 && !(sicher && sicher.has(w))) || /^\d+$/.test(w) || FUELL.has(w)) continue;
     const x = worte.find((y) => y === w || (w.length >= 4 && y === `${w}s`)); if (!x) continue;
     if (!treffer.has(n.wert)) treffer.set(n.wert, { wert: n.wert, worte: [] });
     treffer.get(n.wert).worte.push(x);
@@ -122,9 +126,25 @@ const RE = {
   gestern: /\b(gestern|hier|yesterday|dun|dunden|wczoraj|ieri)\b/,
   tage: /\b(\d{1,3})\s*(?:tag|tage|tagen|jours?|days?|gun|dni|zile)\b/,
 };
+/** Les jours de fête qui ne bougent pas, et les périodes de tous les jours : « an Weihnachten » était lu comme aujourd'hui. Mois, jour, nombre de jours. */
+const FEST = [
+  [/\b(heilig(?:er |en )?abend|weihnachtsabend|reveillon de noel|christmas eve|wigili\w*|noel arifesi|ajunul craciunului)\b/, 12, 24, 1],
+  [/\bzwischen den jahren\b/, 12, 27, 5],
+  [/\b(silvester|sylvester|saint sylvestre|st sylvestre|new year ?s eve|sylwest\w*|yilbasi gecesi|revelion)\b/, 12, 31, 1],
+  [/\b(neujahr|jour de l ?an|nouvel an|new year|nowy rok|nowym roku|yilbasi|anul nou)\b/, 1, 1, 1],
+  [/\b(weihnachten|weihnachtstage?n?|weihnachtsfeiertage?n?|noel|christmas|xmas|boze narodzenie|swieta|swietach|craciun)\b/, 12, 25, 2],
+  [/\b(tag der arbeit|erste[nr]? mai)\b/, 5, 1, 1],
+  [/\btag der (deutschen )?einheit\b/, 10, 3, 1],
+];
+/** Aussi des prénoms : « Arbeitet Noel morgen? ». */
+const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
+const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
+/** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
+const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
+const dmj = (iso) => iso.split("-").reverse().join(".");
 function naheJahr(monat, tag, heute) {
   const j = +heute.slice(0, 4), z = (x) => String(x).padStart(2, "0");
   return [j - 1, j, j + 1].map((y) => `${y}-${z(monat)}-${z(tag)}`).sort((a, b) => Math.abs(mittag(a) - mittag(heute)) - Math.abs(mittag(b) - mittag(heute)))[0];
@@ -150,12 +170,17 @@ export function zeitLesen(text, jetzt) {
   else if (RE.letzte.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, -7)); z.genannt = "woche"; }
   else if (kw != null) { z.woche = wocheAus(kwMontag(kw, jahr ? +jahr : null, heute)); z.genannt = "woche"; }
   else if (RE.diese.test(n)) z.genannt = "woche";
-  if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
+  const fest = d ? null : FEST.find(([re]) => re.test(n.replace(/['’]/g, " "))), setzeSpanne = (von, tage, wort) => { const bis = berlinTagPlus(von, tage - 1); setzeTag(von); z.tag = null; z.genannt = "spanne"; z.spanne = { von, bis, wort: `${wort} (${dmj(von)} ${tage === 2 ? "und" : "bis"} ${dmj(bis)})` }; };
+  if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
+  else if (!d && WOCHENENDE.test(n) && !Number.isInteger(g.wochentag)) {
+    let sa = berlinTagPlus(z.woche.montag, 5); if (z.genannt !== "woche") { if (/\b(nachste[ns]?|kommende[ns]?|prochain|next)\b/.test(n)) sa = berlinTagPlus(sa, 7); else if (/\b(letzte[ns]?|vergangene[ns]?|dernier|last)\b/.test(n) || (VORBEI.test(n) && sa > heute)) sa = berlinTagPlus(sa, -7); }
+    setzeSpanne(sa, 2, "Wochenende");
+  } else if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
   else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
   else if (Number.isInteger(g.wochentag)) {
     // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
-    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche" && iso < heute) iso = berlinTagPlus(iso, 7);
+    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
     setzeTag(iso);
   } else if (!z.genannt) {
     if (RE.naechsterMonat.test(n) || RE.letzterMonat.test(n)) { const [j, m] = heute.split("-").map(Number), x = new Date(j, m - 1 + (RE.letzterMonat.test(n) ? -1 : 1), 15, 12); z.monat = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; z.genannt = "monat"; }
@@ -179,11 +204,16 @@ function katalogTreffer(text, saetze, ma) {
   if (!index || index.quelle !== saetze) index = { quelle: saetze, m: new Map(saetze.map(([id, s]) => [satzNorm(s), id])) };
   const id = index.m.get(satzNorm(text)); return id && id.startsWith("ma-") === !!ma ? id : null;
 }
-export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null } = {}) {
-  const alleWorte = teile(klar(text)); if (!alleWorte.length) return null;
-  const wort = katalogTreffer(text, saetze, ma);
-  if (!wort && (istAuftrag(text) || waereWenn(text))) return null;
-  const zeit = zeitLesen(text, jetzt);
+/** gesprochen.js a reconnu la tournure : « ⇢pers-f2 Reste » nomme la question, le reste porte les noms et le temps. La bulle garde la phrase de la personne. */
+const ZIEL_MARKE = /^⇢([a-z]+-f\d+)\s*([\s\S]*)$/;
+export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null, namen = null } = {}) {
+  const marke = ZIEL_MARKE.exec(String(roh == null ? "" : roh)), text = marke ? marke[2] : roh;
+  const alleWorte = teile(klar(text)); if (!alleWorte.length && !marke) return null;
+  const wort = marke ? null : katalogTreffer(text, saetze, ma);
+  if (!wort && !marke && (istAuftrag(text) || waereWenn(text))) return null;
+  // « Hat Jan … » : à la place d'un nom, « Jan » n'est pas janvier. Les noms de la maison dits en entier non plus (« Jan Probe »).
+  const nn = new Set(namen || []); const voll = nameFinden(alleWorte, woerter.personen, { teil: false }); if (voll) voll.worte.forEach((w) => nn.add(w));
+  const zeit = zeitLesen(nn.size ? String(text).replace(/[\p{L}]+/gu, (m) => (nn.has(flach(m)) && (monatVon(flach(m)) || FESTNAME.test(flach(m))) ? " " : m)) : text, jetzt);
   const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [], text: String(text) };
   const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
   let rest = [...alleWorte]; const weg = new Set(); let idee;
@@ -194,22 +224,25 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     const felder = [["baustelle", woerter.baustellen, true], ["kunde", woerter.kunden, false], ["person", woerter.personen, true], ["fahrzeug", woerter.fahrzeuge, true], ["artikel", woerter.artikel, true], ["haus", woerter.haeuser, false]];
     for (const runde of [false, true]) for (const [feld, liste, teil] of felder) {
       if (f[feld] || (runde && !teil)) continue;
-      const x = nameFinden(rest, liste, { teil: runde }); if (!x) continue;
+      const x = nameFinden(rest, liste, { teil: runde, sicher: feld === "person" ? nn : null }); if (!x) continue;
+      // « in der Pension Probe » : après le mot de la maison, un seul mot n'est jamais une personne (les maisons ne sont peut-être pas encore lues).
+      if (runde && feld === "person" && x.worte.every((w) => HAUS_VOR.has(rest[rest.indexOf(w) - 1]))) continue;
       // Un mot seul qui est à la fois un chantier et un nom de famille : c'est le chantier après « auf, in, bei … », sinon la personne.
       if (runde && feld === "baustelle" && !ORT_VOR.has(rest[rest.indexOf(x.worte[0]) - 1]) && nameFinden(x.worte, woerter.personen, { teil: true })) continue;
       // Un seul mot, et c'est un mot du métier (« Plan », « Nacht ») : ce n'est pas un nom.
-      if (x.worte.length === 1 && !(liste || []).some((l) => teile(l).length === 1 && teile(l)[0] === x.worte[0]) && ideen(x.worte, { streng: true }).size) continue;
-      if (x.mehrere) { if (feld === "person" || feld === "baustelle") f.offen = f.offen || { feld, namen: x.mehrere }; }
+      if (x.worte.length === 1 && !(feld === "person" && nn.has(x.worte[0])) && !(liste || []).some((l) => teile(l).length === 1 && teile(l)[0] === x.worte[0]) && ideen(x.worte, { streng: true }).size) continue;
+      if (feld === "person" && runde && x.worte.every((w) => monatVon(w) && !nn.has(w))) continue;   // « von Jan bis März » : des mois
+      if (x.mehrere) { if (feld === "person" || feld === "baustelle") f.offen = f.offen || { feld, namen: x.mehrere, worte: x.worte }; }
       else { f[feld] = x.wert; f.verstanden.push({ feld: feld === "baustelle" ? "ort" : feld, wert: x.wert, text: x.worte.join(" ") }); }
       x.worte.forEach((w) => weg.add(w)); rest = rest.filter((w) => !x.worte.includes(w));
     }
     // Ce que la case nommée dit déjà : « Bahnhof Muster » vaut l'idée baustelle, une personne nommée vaut l'idée person.
-    const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
-    idee = besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
+    const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person || (f.offen && f.offen.feld === "person") ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
+    idee = marke ? { id: marke[1] } : besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
-    if (vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
+    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
@@ -217,6 +250,8 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     }
   }
   if (!idee) return null;
+  const genannt = marke && /〔([^〕]*)〕/.exec(text);
+  if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
   if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
     const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);
@@ -225,6 +260,6 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
     f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
   }
-  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: ma && HEUTE_UND_MORGEN.test(flach(text)) ? "heute und morgen" : w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
+  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || (w.spanne && w.spanne.von) || w.monat, text: ma && HEUTE_UND_MORGEN.test(flach(text)) ? "heute und morgen" : w.genannt === "tag" ? w.tag : w.genannt === "spanne" ? w.spanne.wort : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
   return { id: idee.id, ...f };
 }
