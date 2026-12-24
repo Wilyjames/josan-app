@@ -16,7 +16,7 @@ import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenz
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
-import { mittelImHorizont, echtMitAllem, zustandMitMitteln, zielMittelSucheAn, mittelMitTeam, langzeitmieteRechnen, ohneMittel } from "./alleQuellen1224.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, le calcul d'hier)
+import { mittelImHorizont, echtMitAllem, zustandMitMitteln, zielMittelSucheAn, mittelMitTeam, langzeitmieteRechnen, ohneMittel, fahrerVorzug, sucheMitVorzug } from "./alleQuellen1224.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, le calcul d'hier)
 import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
 import { plusTage, berlinTeile, stundenText } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
 
@@ -92,10 +92,11 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
   const bis = plusTage(heute, TAGE_STANDARD);
   const mittel = mittelImHorizont(stand, heute, bis), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
+  const suchen = sucheMitVorzug(suche, fahrerVorzug(stand, bis));   // zwilling:ziel_fahrer_zuerst_1224 (AUS : `suche` elle-même)
   const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD, einmal: kriseReserveAn() });
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
-  const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suche, mandat, rz.zustand, { analyse: false }, praeferenzenFuer({ leser: praeferenzenRpcLesen })) : null;
+  const roh = rz.zustand.engagements.length ? sucheMitPraeferenzen(suchen, mandat, rz.zustand, { analyse: false }, praeferenzenFuer({ leser: praeferenzenRpcLesen })) : null;
   const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen, darf: betraegeDarf }) : null;
   const varianten = !e ? [] : rang === true
     ? rangReihenfolge(roh).map((v, i) => ({ ...mitMitteln(e[v.key], mittel), platz: i + 1 }))
@@ -155,11 +156,12 @@ export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT
   const bis = plusTage(heute, horizontTage);
   const mittel = mittelImHorizont(stand, heute, bis), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
+  const suchen = sucheMitVorzug(suche, fahrerVorzug(stand, bis));   // zwilling:ziel_fahrer_zuerst_1224 (AUS : `suche` elle-même)
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const f = txt(funktion) || funktionen[0] || "";
   const mieteAn = !!mittel && zielMittelSucheAn() && mittel.quellen.Fahrzeuge === "gelesen";   // la Langzeitmiete ne se calcule que sur des véhicules lus
   const opt = liste(optionen).filter((o) => o.art !== "langzeitmiete" || mieteAn).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
-  const laeufe = [], merken = (m, z, o) => { const x = suche(m, z, o); laeufe.push(x); return x; };   // zwilling:ziel_mittel_stunden_1224 : le plan de chaque calcul (sans option, puis une option après l'autre)
+  const laeufe = [], merken = (m, z, o) => { const x = suchen(m, z, o); laeufe.push(x); return x; };   // zwilling:ziel_mittel_stunden_1224 : le plan de chaque calcul (sans option, puis une option après l'autre)
   const r = mitMiete(ohneMittelStrategie(strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt, suche: merken }), mittel, opt, laeufe), mittel, opt);
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
     wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle, darf: betraegeDarf }),
