@@ -10,6 +10,7 @@
 //  Mitarbeiter, acte légal) ; `deckelFuer(ctx)` → 0–4 pour un plafond qui dépend du fait (p. ex. « seul pour un cas gering »).
 //  P4 (23.12) : `vorJa(entwurf, ctx)` → { ja: true } ou { ja: false, grund, text } — ce que la personne doit LIRE avant que son Ja
 //  compte (jaSagen, ausfuehren.js : les deux écrans passent par là). Absent : le Ja d'hier.
+//  T5 lot 6c (24.12) : `einspruchFuer(ctx)` → 1–168 (le délai de CE fait) ou null = trop tard pour agir seul, aucun ordre de niveau 4.
 //  Vier Augen (23.12) : `vierAugen: true` = ce geste valide le travail d'un autre ; il ne compte que décidé par une personne, dans SA session
 //  (ausfuehren.js) ; jamais seul (niveau 3 au plus).
 //  Fichier PUR : un registre en mémoire, ni I/O, ni horloge.
@@ -32,7 +33,7 @@ export function gesteRegistrieren(g) {
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
     deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null, ...(g.deckelFuer && txt(g.deckelFuerGrund) ? { deckelFuerGrund: txt(g.deckelFuerGrund) } : {}),
-    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}), ...(typeof g.sammelSchluessel === "function" && typeof g.sammelAusfuehren === "function" ? { sammelSchluessel: g.sammelSchluessel, sammelAusfuehren: g.sammelAusfuehren } : {}) /* sammeln.js : mehrere Aufträge, ein Geste */ });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.bereit === "function" ? { bereit: g.bereit } : {}), ...(typeof g.einspruchFuer === "function" ? { einspruchFuer: g.einspruchFuer } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}), ...(typeof g.sammelSchluessel === "function" && typeof g.sammelAusfuehren === "function" ? { sammelSchluessel: g.sammelSchluessel, sammelAusfuehren: g.sammelAusfuehren } : {}) /* sammeln.js : mehrere Aufträge, ein Geste */ });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }

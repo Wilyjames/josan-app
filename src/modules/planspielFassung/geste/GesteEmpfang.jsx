@@ -35,13 +35,13 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog .psd-blatt-inhalt>.psd-teil:last-child,.pfg-dialog .psd-blatt-inhalt>.hd-neben:last-child{padding-bottom:var(--psd-a4)}
 .pfg-selbst{list-style:none;margin:0;padding:0}
 .pfg-dialog .hd-pas-kopf{flex-wrap:nowrap;align-items:flex-start}
-.pfg-dialog .hd-pas-kopf>strong{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:.9375rem;line-height:1.35}
+.pfg-dialog .hd-pas-kopf>strong{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-lg);line-height:1.35}
 .pfg-dialog .hd-pas-kopf>:not(strong){flex:0 0 auto;white-space:nowrap}
-.pfg-dialog .hd-pas p{font-size:.875rem}
-.pfg-dialog .hd-pas :is(.hd-neben,.hd-grund),.pfg-dialog [data-hand-stand]{font-size:.78125rem}
+.pfg-dialog .hd-pas p{font-size:var(--fs-md)}
+.pfg-dialog .hd-pas :is(.hd-neben,.hd-grund),.pfg-dialog [data-hand-stand]{font-size:var(--fs-sm)}
 .pfg-dialog [data-hand-stand]{margin:var(--psd-a3,.75rem) 0 0}
 .pfg-dialog [data-hand] .psd-teil+.psd-teil{margin-top:var(--psd-a4,1rem)}
-@media (max-width:620px){.pfg-dialog .psd-blatt-fuss .psd-gesten{flex-wrap:nowrap;width:100%}.pfg-dialog .psd-blatt-fuss .psd-knopf.psd-knopf{flex:0 0 auto;white-space:nowrap;padding-inline:.625rem}.pfg-dialog .psd-blatt-fuss .psd-knopf.psd-knopf[data-hand-ja]{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:normal}.pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-kopf .psd-blatt-titel{font-size:1.125rem}}
+@media (max-width:620px){.pfg-dialog .psd-blatt-fuss .psd-gesten{flex-wrap:nowrap;width:100%}.pfg-dialog .psd-blatt-fuss .psd-knopf.psd-knopf{flex:0 0 auto;white-space:nowrap;padding-inline:.625rem}.pfg-dialog .psd-blatt-fuss .psd-knopf.psd-knopf[data-hand-ja]{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:normal}.pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-kopf .psd-blatt-titel{font-size:var(--fs-xl)}}
 `;
 const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);
 
