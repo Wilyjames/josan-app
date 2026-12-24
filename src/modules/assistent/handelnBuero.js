@@ -108,16 +108,16 @@ const AUFGABE = /^(?:bitte\s+)?(?:(?:weise|gib|erteile|stell\S*|leg\S*)\s+.*?\ba
 const AM_ENDE = new RegExp(`[,;]?\\s*(?:bis\\s+(?:zum\\s+|am\\s+)?|fällig\\s+(?:am\\s+)?)(${TAGWORT})\\s*[.!]*$`, "iu");
 const BRAUCHT_TITEL = "Es fehlt, was zu tun ist. Schreib es nach einem Doppelpunkt, zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag";
 async function aufgabeLesen(o0) {
-  const o = { ...o0, satz: mitZitat(o0.satz) }; const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const an = abteilungIm(kopf); const zeilen = an ? [["An", DROLE_LABEL[an]]] : [];
-  if (!an) return { halt: "Es fehlt die Abteilung, oder es sind zwei genannt. Zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag" };
+  const o = { ...o0, satz: mitZitat(o0.satz) }; const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; let an = abteilungIm(kopf); const p = an ? null : await (await import("./voll1224/aufgabePerson.js")).aufgabeAnPerson(kopf, i > 0 ? txt(o.satz.slice(i + 1)) : "", o); if (p && p.halt) return p; if (p) an = p.rolle; const wem = p ? `${p.person.name}, ${DROLE_LABEL[an]}` : DROLE_LABEL[an], zeilen = an ? [["An", wem]] : [];
+  if (!an) return { halt: "Es fehlt die Abteilung oder die Person, oder es sind zwei genannt. Zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag" };
   const rest = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const m = AM_ENDE.exec(rest); const titel = txt((m ? rest.slice(0, m.index) : rest).replace(/^["„“»«]+|["“”»«.!]+$/gu, "")); const bis = m ? tagLesen(m[1], o.jetzt) : null;
   if (!titel) return { halt: BRAUCHT_TITEL, zeilen };
   if (m && !bis) return { halt: "Dieser Tag ist schon vorbei.", zeilen: [...zeilen, ["Aufgabe", titel]] };
   const { darfAufgabeZuweisen } = await import("../koordination/logic.js");
   if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen };
   const { fristPflichtFuerAuftrag } = await import("../koordination/logic.js");
-  if (!bis && fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: o.kontext.drole, besitzerRolle: an })) return { halt: `Eine zugewiesene Aufgabe braucht einen Termin. Sag zum Beispiel: Weise der ${DROLE_LABEL[an]} eine Aufgabe zu: ${titel}, bis Freitag`, zeilen: [...zeilen, ["Aufgabe", titel]] };   // la même règle que la porte (K23.9, sous sa clé) : dite avant le « Ja », pas après
-  return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", bis ? anzeigeTag(bis) : "ohne Frist"]], ...(bis ? {} : { offen: ["Du hast keinen Termin genannt. Mit „bis Freitag“ am Ende bekommt die Aufgabe eine Frist."] }), schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `Die Aufgabe an ${DROLE_LABEL[an]} geben` } };
+  if (!bis && fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: o.kontext.drole, besitzerRolle: an })) return { halt: `Eine zugewiesene Aufgabe braucht einen Termin. Sag zum Beispiel: Weise ${p ? p.person.name : `der ${DROLE_LABEL[an]}`} eine Aufgabe zu: ${titel}, bis Freitag`, zeilen: [...zeilen, ["Aufgabe", titel]] };   // la même règle que la porte (K23.9, sous sa clé) : dite avant le « Ja », pas après
+  return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", bis ? anzeigeTag(bis) : "ohne Frist"]], ...(bis ? {} : { offen: ["Du hast keinen Termin genannt. Mit „bis Freitag“ am Ende bekommt die Aufgabe eine Frist."] }), schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole, ...(p ? { person: p.person } : {}) }, text: `Die Aufgabe an ${p ? p.person.name : DROLE_LABEL[an]} geben` } };
 }
 
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
@@ -346,8 +346,8 @@ export function mitBueroTueren(tueren) {
       const keys = (ergebnis && ergebnis.keys) || []; if (!keys.length) return nein("nichts", "Eine Erinnerung an eine ältere Anforderung lässt sich nicht zurücknehmen.");
       const repo = await lnR(); for (const key of keys) await repo.erledigen({ key, grund: RUECKNAHME }); return { ok: true };
     },
-    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf } = {}) => {
-      const t = await (await koord()).todoSpeichern({ titel, besitzerRolle: an, deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
+    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf, person } = {}) => {
+      const t = await (await koord()).todoSpeichern({ titel, besitzerRolle: an, ...(person ? { besitzerName: person.name, ...(person.kontoId ? { besitzerId: person.kontoId } : {}), status: "zugewiesen" } : {}), deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
       return { ok: true, id: t.id, hinweis: t.glockeFehler ? "Die Aufgabe steht, aber die Abteilung ist noch nicht benachrichtigt." : null };
     },
     aufgabeWeg: async ({ profil, ergebnis } = {}) => {
