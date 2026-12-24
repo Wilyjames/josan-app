@@ -289,3 +289,15 @@ Maintenant, vu dans l'app à 360, monde inventé :
 - en cas de doute (pas d'heure de saisie), rien n'est remplacé : la saisie reste en attente, comme avant.
 
 Essais : 21 pour la règle, 156 fichiers du magasin. Deux rouges (`praefixliste`) sont aussi sur zug31 sans ce lot. La grande série n'a pas été jouée pour ce lot.
+
+## Lot 19 : Leistungsnachweis et Material, sans réseau et sur deux téléphones (24.12.)
+`c4/ma3-ln-zwei-1224` @ 0e2795239f9ee786b3bb3ab779d4e002808c4884, contient le lot 18, clé `ma:zwei_geraete_1224`, aucune migration. Vu à 360, monde inventé.
+- LN sans réseau : arrive seul, une fois. (J'avais annoncé un refus : c'était mon banc, qui bloque le service worker. En vrai, l'outil PDF est déjà sur le téléphone.)
+- LN de deux téléphones : le plus récent reste, dans les deux ordres. Avant, le plus ancien gagnait en silence. Accepté par le bureau : il reste (par essai seulement).
+- Material zurückbringen : arrive seul ; si les deux téléphones rendent tout, le serveur refuse le second et le total reste juste. Deux retours partiels du même nombre restent deux : le bureau voit les deux photos et décide.
+- Verlust melden, Übergabe annehmen : partent seuls au retour du réseau.
+- Pas joué : une Übergabe acceptée sur un téléphone et refusée sur l'autre ; 390.
+
+## N7, gestes du Mitarbeiter par Wily (24.12., 360, base relue)
+Avec réseau, après « Ja » : Krank, Urlaub, Schicht bestätigen, Ist-Zeiten, Abweichung, Tausch, Material nicht erhalten, Vorschuss, message à la Dispo, Verspätung, Leute anfragen : tout est écrit. Le retour marche partout où la carte le propose, sauf « Material nicht erhalten », refusé par le serveur : migration écrite, numéro demandé.
+Réseau coupé au moment du « Ja » : rien n'est écrit et Wily le dit (« Es wurde nichts ausgeführt »), mais rien ne part seul au retour. En cours.
