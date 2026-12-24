@@ -188,7 +188,7 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     _readFromFuerBank({ [NACHTRAG_MODELL_SCHALTER]: "an", "projekte:nachtrag_tracker": "an" });
     const s = schirm(modellProjekt());
     expect(s.kandidaten).toBe(0);
-    expect(s.chips).not.toMatch(/Restbudget|Marge nicht messbar/);
+    expect(s.chips).not.toMatch(/Restbudget|projekte\.marge\.nicht-messbar/);
     expect(s.register).toBe(0);
     expect(s.nachtraege).toBe(1);
     expect(s.lv[0].props).toMatchObject({ darfEntscheiden: true, drole: "chefin", darfLeitung: true });
@@ -202,13 +202,13 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     _readFromFuerBank({ [NACHTRAG_MODELL_SCHALTER]: "an", "projekte:nachtrag_tracker": "an" });
     const s = schirm(vierLose());
     expect(s.kandidaten).toBe(1);
-    expect(s.chips).toMatch(/Restbudget|Marge nicht messbar/);
+    expect(s.chips).toMatch(/Restbudget|projekte\.marge\.nicht-messbar/);
     expect(s.register).toBe(1);
     expect(s.karten).toBeGreaterThan(0); expect(s.lv[0].props.modellExtras).toBeUndefined();
   });
   it("clé AUS, projet AVEC drapeau : tout est là", () => {
     const s = schirm(modellProjekt());
     expect(s.kandidaten).toBe(1);
-    expect(s.chips).toMatch(/Restbudget|Marge nicht messbar/);
+    expect(s.chips).toMatch(/Restbudget|projekte\.marge\.nicht-messbar/);
   });
 });
