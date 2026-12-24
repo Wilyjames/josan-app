@@ -791,6 +791,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
+  [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas
   Object.freeze([".nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}.nk-inp.jw{border:0;padding:0;background:none;min-height:0}", ".nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}"]),
   // le champ de Josan ne passe plus sous la barre du bas du téléphone (431 à 620 px)

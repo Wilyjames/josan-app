@@ -6011,6 +6011,16 @@
     ]
    ]
   },
+  "src/modules/maB3/RueckTaste.jsx": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Neuf, lu en entier le 24.12 : un composant sans image : « Zurück » du téléphone ferme la feuille ouverte (crochet useRueckTaste de rueckTaste.js) ; aucune lecture, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/maB3/Rueckfall.jsx": {
    "lignes": 11,
    "tranches": [

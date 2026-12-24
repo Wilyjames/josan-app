@@ -635,6 +635,16 @@
      "Neuf, lu en entier le 24.12 : calcul pur : une seule Aufgabe pour tout ce qui revient, au plus une neuve par jour ; elle change et se ferme d'après ce qui est vu ; ce qui n'est pas lu n'est jamais tenu pour réglé ; aucune écriture ici."
     ]
    ]
+  },
+  "src/modules/maB3/RueckTaste.jsx": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Neuf, lu en entier le 24.12 : un composant sans image : « Zurück » du téléphone ferme la feuille ouverte (crochet useRueckTaste de rueckTaste.js) ; aucune lecture, aucune écriture."
+    ]
+   ]
   }
  },
  "manques": [],
