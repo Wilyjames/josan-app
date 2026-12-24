@@ -10,6 +10,18 @@
 69 écrans de la Chefin comparés au 22.12. à 1440 (hauteur, lignes visibles, boîtes, boutons « Alle anzeigen »). Pas mesuré : Anträge (trop grand dans le monde d'essai, à refaire avec « --klein »). Écrans nouveaux par choix, pas comparés ligne à ligne : Mein digitaler Zwilling, Entscheidungen, Lage (S5), Zahlen-Cockpit (S5, Z0). Fuhrpark : la carte du haut descend avec h168.
 En cours : 768, 1024, 1906, autres profils, sombre.
 
+**Les boîtes vues par COORD2 à 13:46, comparées au 22.12. (zug15, 14:20)** : `c4/buero-boxen-1224` @ 3f410d9a0fb.
+| Page | 1440 | 360 |
+|---|---|---|
+| Stammdaten | les cinq boîtes sont celles du 22.12., même taille | Mitarbeiter : boîte neuve (page 71 808 → 5 962), ordre du Chef sur les longues listes |
+| Anträge | deux, celles du 22.12. | une du 22.12., une neuve |
+| Tagesübersicht | deux, celles du 22.12. | une du 22.12., « accueil » neuve ; la carte Zwilling corrigée |
+| Wochen-Übersicht | une, celle du 22.12. | une, celle du 22.12. |
+| Bestätigungen (unbest) | une, celle du 22.12. | deux, celles du 22.12. |
+| Lage | le volet de droite, 866 sur 1 106 | six neuves, ordre du Chef sur les longues listes |
+
+Au bureau, donc, rien n'a été ajouté : pas touché. Mesuré avec 30 lignes par liste.
+
 Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), grand monde inventé, 22.12. → fbe13c6ac32 :
 
 | | 1440 | 360 |
