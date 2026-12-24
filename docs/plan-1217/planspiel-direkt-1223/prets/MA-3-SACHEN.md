@@ -378,11 +378,11 @@ La ligne de `unterwegs.js` réglée dans le train 40 est vérifiée avec les 62 
 | Bouton | Pourquoi |
 |---|---|
 | Leistungsnachweis | il faut la photo du papier signé, sur la bonne Schicht |
-| PSA unterschreiben, Unterweisung, Checkliste | il faut la signature du doigt ou des coches une par une |
-| PSA prüfen | chaque pièce a son état et sa photo |
+| PSA unterschreiben, Unterweisung | il faut la signature du doigt |
 | Dokument einreichen | il faut le fichier et la date d'expiration |
 | Wecker | c'est le réveil du téléphone ; l'app donne seulement le fichier de l'agenda |
-| Aushang gelesen, Aufgabe erledigt, Sprache | pas encore de geste chez Wily ; c'est faisable, je les prends ensuite |
+| Aushang gelesen, Aufgabe erledigt, PSA vollständig | faits dans le lot suivant : ils s'écrivent maintenant |
+| Sprache | l'app n'existe qu'en allemand ; Wily le dit, au lieu d'envoyer au profil |
 
 **Sans réseau (téléphone, 360 px, clé `ma:zwei_geraete_1224` en plus)**
 
@@ -396,3 +396,29 @@ La ligne de `unterwegs.js` réglée dans le train 40 est vérifiée avec les 62 
 **Phrases neuves** : 238 écrites à la main (dialecte, allemand cassé, corrections en cours de phrase, ordre sans verbe, 3e personne, sécurité). 201 trouvent leur carte du premier coup ; les autres reçoivent surtout une question juste ou « Meinst du … oder … ? ». Une déclaration qu'aucun geste ne reconnaît devient une carte « Nachricht an das Büro », jamais une réponse fausse.
 Joué au téléphone sur cette tête : 6 phrases, 5 justes et écrites en base ; « i kann am samstag schaffe » lisait le plan, réparé au lot suivant.
 Essais : 5 473 verts, 7 rouges. Rejoués sans ce lot : audit-schirm (5 écrans), styles.js 21 440 lignes et trois listes « kraftstoff » de ma2-sprache sont rouges pareil sur le train 40 ; « I'm done with this company » est à MA-1 ; un essai du Glossar et trois fichiers vt-lns ne trouvent pas leurs docs dans l'arbre ; regles-ecran-app-1219 n'est pas jugé : il lisait l'historique git en ligne sans finir, je l'ai arrêté.
+
+## Les phrases du Mitarbeiter, trois séries neuves (25.12., tête 9727c462887, sur c4/zug42-stand-0010)
+Quatre fautes étaient déjà en ligne :
+
+| Dit | Avant | Maintenant |
+|---|---|---|
+| Ich bin seit dem 4. Januar krank | Krankmeldung pour l'année d'après | le jour dit, jusqu'à aujourd'hui |
+| Ich habe am 5.1. von 7 bis 15 Uhr gearbeitet (jour passé) | l'année d'après, ou la Schicht d'aujourd'hui | la Schicht de ce jour |
+| Ich kann am Montag nicht kommen | « du kommst heute nicht », et les deux boutons perdaient le lundi | lundi, aussi dans les deux boutons |
+| Sakra kommt eine Stunde später | « ich komme später » : la personne se déclarait en retard | un message au bureau |
+
+Règle générale ajoutée : qui **annonce** quelque chose reçoit une carte, plus un renseignement, plus « Dann melde ich nichts ». Une question reste une question.
+Nouveau à la voix : Aushang gelesen (avec retour), Checkliste et petite Aufgabe, « Meine PSA ist vollständig » (avec retour, fonction de MA-TELEFON).
+
+**Mesure avant réparation**, sur des phrases écrites sans regarder le code :
+
+| Série | Phrases | Bonne carte | Bonne question | Ratées |
+|---|---|---|---|---|
+| 25.12., la deuxième | 72 | 46 | 12 | 14 |
+| 25.12., la quatrième | 58 | 39 | 5 | 14 |
+
+Le but de 95 sur 100 n'est donc pas encore tenu sur des phrases jamais vues. Après réparation, ces phrases passent, mais elles sont maintenant connues : seule une série neuve ou l'examen de Z0 dit le vrai chiffre.
+
+Joué au téléphone, 360 px, vraie porte du serveur au banc : Aushang, Checkliste, PSA, Krankmeldung du 22.12. au 2.1., Verfügbarkeit, heures corrigées d'hier, message, Problem : huit écritures justes. « Ich kann am Montag nicht kommen » : bonne réponse.
+Essais : 5 590 verts, 13 rouges à la grande série ; deux étaient à moi, réparés depuis. Les autres sont rouges pareil sur le train 42 sans ce lot (dix), ou cherchent un fichier docs absent de l'arbre.
+**Le train 42 ne se construit pas** : 461 fichiers dans assets/, limite 460 dans public/sw.js. Signalé à COORD à 00:39 ; ce lot n'ajoute aucun fichier.
