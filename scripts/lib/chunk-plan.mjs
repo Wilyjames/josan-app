@@ -225,19 +225,21 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // En deux, pour que « Heute » n'attende pas ce qui vient de l'assistant et du moteur.
   const gemein = new Set(), gemeinMa = new Set(); if (leicht) for (const w of ids) if (am(BUERO_WURZELN)(w)) for (const x of huelleVon(w, info)) { if (maGeteilt.has(x) || maApp.has(x)) gemeinMa.add(x); else if (maSpaetGeteilt.has(x) || frage.has(x) || lauf.has(x)) gemein.add(x); }
   const heute = new Set(); if (leicht) for (const w of ids) if (am([HEUTE_WURZEL])(w)) for (const x of huelleVon(w, info)) if ((huelle.has(x) || x === w) && !start.has(x) && !NM.test(x) && SRC.test(norm(x))) heute.add(x);   // fermé : tout ce qu'il importe est ici ou dans START
-  return { start, huelle, ma, maApp, maGeteilt, maSpaetGeteilt, mzGeteilt, heute, frage, buero, lauf, gemein, gemeinMa, beginn, blaetter, bueroSpaet, josan: leicht ? new Set() : josanEigen(ids, info) };   // S1-FRAGEN : sous ma_leicht l'assistant a déjà son morceau (geteilt-frage), avec ce que `geteilt-josan` tiendrait
+  // START-KERN (24.12.2026, scripts/lib/start-kern.mjs) : une part du noyau lue par UNE seule entrée n'est « partagée » pour personne ; sans ce morceau, l'écran tardif qui tient sa façade l'emportait, et l'entrée tirait tout l'écran.
+  const rand = new Set(); for (const id of huelle) if (/\.teil-h\.gebaut\.jsx$/.test(norm(id)) && ((info(id) || {}).importers || []).some((i) => !huelle.has(i))) rand.add(id);
+  return { start, huelle, ma, maApp, rand, maGeteilt, maSpaetGeteilt, mzGeteilt, heute, frage, buero, lauf, gemein, gemeinMa, beginn, blaetter, bueroSpaet, josan: leicht ? new Set() : josanEigen(ids, info) };   // S1-FRAGEN : sous ma_leicht l'assistant a déjà son morceau (geteilt-frage), avec ce que `geteilt-josan` tiendrait
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), rand: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const leichtAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MA_LEICHT_1223 === "an";   // Z4 : scripts/lib/ma-leicht.mjs, AUS par défaut
   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), rand: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
       plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : [], MA_SPAET); plan.stadt = stadtTeile(ids, (id) => this.getModuleInfo(id));
@@ -260,6 +262,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // Darum greift `geteilt` (nur die Hülle, deren Abhängigkeiten wieder in der Hülle liegen) ZUERST.
     ...(leichtAn ? [{ name: "geteilt-heute", test: (id) => plan.heute.has(id), priority: 15.5 }] : []),   // Z4 (perf:ma_leicht_1223), AN seulement : AVANT geteilt, qui l'importe
     { name: "geteilt", test: (id) => SRC.test(norm(id)) && plan.huelle.has(id) && !plan.josan.has(id), priority: 15, minShareCount: 2 },
+    ...(leichtAn ? [{ name: "geteilt-rand", test: (id) => plan.rand.has(id), priority: 14.5 }] : []),   // START-KERN : ce que `geteilt` n'a pas pris
     { name: "geteilt-josan", test: (id) => plan.josan.has(id), priority: 14, minShareCount: 2 },   // S1-FRAGEN : APRÈS geteilt, qui a déjà pris leurs dépendances communes
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
@@ -280,7 +283,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
   // Un 2e plugin, `enforce: "pre"` (sinon la résolution node de Vite passe avant) ; AUS : le plugin seul, comme avant.
   const umleitung = { name: "fix-vitesse-1216-xlsx-zellen", apply: "build", enforce: "pre",
     resolveId(source, importer) {
-      if (source === "xlsx" && importer && norm(importer).endsWith(VENDOR_EXPORT_UMLEITUNG.von)) return this.resolve("." + VENDOR_EXPORT_UMLEITUNG.nach, process.cwd() + "/index.html", { skipSelf: true });
+      if (source === "xlsx" && importer && norm(importer).replace(/\.teil-[hgmbr]\.gebaut\.jsx$/, ".js").endsWith(VENDOR_EXPORT_UMLEITUNG.von)) return this.resolve("." + VENDOR_EXPORT_UMLEITUNG.nach, process.cwd() + "/index.html", { skipSelf: true });
       return null;
     } };
   return { plugin: exportAn ? [plugin, umleitung] : plugin, gruppen, plan: () => plan };
