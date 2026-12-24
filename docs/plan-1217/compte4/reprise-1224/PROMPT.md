@@ -57,7 +57,7 @@ Questions encore ouvertes chez le Chef (une seule fois, courtes) : le Lieferant 
 | Z0-SOCLE | Z0 | Kompass, Bisherige Ansicht | 2cf5c6d0ef9, ad84d4dd2ae prêts ; 7c1ea8d38cb, e71aaeb83e5 à finir | essais du Kompass, ville d'abord au téléphone |
 | Z1-MEIN | Z1 | Anträge, Leitwerk | e312c99f89b (Anträge), af59a75ea23, ea08a7d49f0 ; ne pas poser 0435e57e58a | rejouer les 6 essais rouges d'e312c99f89b sur la production |
 | Z2-STEUERUNG | Z2 | Zwilling-Steuerung, Finanzen | 99f1eb48df2, 277ef9f04f1, 2caac606744 (par CSS-BUERO) ; ne pas poser les « wip » | cinq écarts de chiffres : Finanzen, Bilanz, Rentabilität |
-| Z3-ENTSCHEIDUNG | Z3 | Entscheidungen, Fuhrpark | a2b0fcc6d09 (1 essai rouge) | comparer ce rouge à la production, puis file |
+| Z3-ENTSCHEIDUNG | Z3 | Entscheidungen, Fuhrpark | c457ba53f02 (pas vert) ; ne pas poser a2b0fcc6d09 | comparer 11 fichiers rouges, jouer les parties 7 et 8 |
 | Z4-ABLAEUFE | Z4 | Abläufe, Krank | 9a893b19cc3, 7b48407b725 (remplace 362a3403956), 1df6f530741, d14d4b60956, 0cb30ea50d6 : finis, pas de travail à moitié | file (deux migrations dans sa page), puis Material au téléphone |
 | A4-RESSOURCEN | A4 | Fuhrpark, Kraftstoff, Material | 70caf9f0db4, bc243b80ac3, 15d4559fd90 prêts ; 81a9fba88fc pas prêt | comparer ses 2 essais rouges à h176 ; chemin complet du Tankbeleg |
 | A5-MITTEILUNGEN | A5 | Chat, Postfach, Lohn-Monat | ee42844390c prêt ; 4c2b221f86c, 1589e9bfa6f à réunir | boutons PDF, Excel, DATEV du Lohn à leur place |

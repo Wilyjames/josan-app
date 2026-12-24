@@ -45,3 +45,4 @@ Migrations 20261223150700, 520400, 540100, 540200, 550000, 637000, 664000, 67400
 - Production = h176, 2cb1d990d49. h168 (5d337c8940a) : test vert, production REFUSÉE à 10:06 par Cloudflare (code 971, trop de demandes). Rien n'a changé en production. À poser en premier. Entre deux poses, si 971 : attendre le temps indiqué, pas de `wrangler` pour regarder.
 - h180 (740abb6dc00) et h119 (e35d3479aac, remplacé par e312c99f89b, 6 essais rouges à comparer) : retenus. h163 (488ada20abf) : retenu. h138 = 155e0d809b7 + 2caac606744, essais à faire.
 - Clés de paie du décompte : avec `lohn:krank_tag_antwort_1224` ou après, jamais avant.
+- h147 (c457ba53f02, Z3) : retenu, PAS vert ; 11 fichiers rouges à comparer, parties 7 et 8 pas jouées. a2b0fcc6d09 : ne pas poser. Voir Z3.md.
