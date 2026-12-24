@@ -112,15 +112,17 @@ export const appTorTeil = (name) => {
 };`) };
   },
 };
+/** Une image importée par un module (ex. wilyTeam1224/imTeam.js) : une adresse vide ; hors de Vite, rolldown ne sait pas la charger. */
+const bilderLeer = { name: "bilder-leer", load(id) { return /\.(?:webp|png|jpe?g|avif)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } };
 export async function einSkript(bauen) {
   // Z5 24.12 : d'abord l'iife seule. Rien laissé à part (le cas courant) : c'est le script d'hier, à l'octet, en un assemblage au lieu de deux.
   // Refusée (morceaux à part) : l'essai esm les nomme, puis le repli, comme avant ; toute autre erreur y ressort aussi.
-  try { return (await (await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache])).generate({ format: "iife", codeSplitting: false })).output[0].code; } catch { /* le repli ci-dessous */ }
-  const b = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache]);
+  try { return (await (await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache])).generate({ format: "iife", codeSplitting: false })).output[0].code; } catch { /* le repli ci-dessous */ }
+  const b = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
   if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache, dynStatischFuer(extra)]);
+  const b2 = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache, dynStatischFuer(extra)]);
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 

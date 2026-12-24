@@ -7,7 +7,7 @@ import { siehtLohnJePerson } from "../../../lib/roles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { planUngeleseneKw, planZeitraumUngelesen } from "../../../lib/planUngelesen.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
+import { darfLohnKette } from "../../../lib/lohnRecht1223.js"; import { kontoProfile } from "../../../lib/lohnKontoProfile.js";
 import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
 import { ohneBetraege } from "./ohneBetraege.js";
 
@@ -83,7 +83,7 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
     () => L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer })));
   const roh = rechne(m);
   await atem();
-  D.res = sonst && kraft && fuhr ? L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd })) : null;
+  const pfaend = await oder(() => import("../pfaendung.js").then((p) => p.pfaendungRepository.stand())), pfOk = !leseFehlerFuer("state:lohnpfaendung"); D.res = sonst && kraft && fuhr && pfOk ? (await import("../pfaendungRegel.js")).pfaendungNeutral(L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd, pfaendungen: pfaend })), kontoProfile(profil).includes("lohn")) : null;
   // qui est gesperrt : le jugement même de l'écran Lohn-Monat. Un profil sans le droit médical a sa réponse du serveur : on pose les questions, on l'attend, puis on juge (comme la porte).
   const urteil = () => sperren.lohnSperrenImMonat({ verwaltung, sd, res: roh, jetzt: new Date(jetztMs) });
   D.sperren = urteil();
@@ -119,7 +119,7 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
 }
 
 // N6 24.12 (Auftrag des Chefs : lesen statt « nicht gelesen ») : ist eine Quelle gefallen, holt die Kette sie einmal selbst nach. Ein verweigertes Recht wird nicht noch einmal gefragt.
-const QUELLEN = [...RECHNEN, "state:lohnfreigabe", "state:lohnexporte", "state:lohn", "state:sonstige_antraege", "state:fuelreq", "state:fuhrpark", "state:lohnabzug_fuhrpark"];
+const QUELLEN = [...RECHNEN, "state:lohnfreigabe", "state:lohnexporte", "state:lohn", "state:sonstige_antraege", "state:fuelreq", "state:fuhrpark", "state:lohnabzug_fuhrpark", "state:lohnpfaendung"];
 const gefallen = () => QUELLEN.some((k) => { const f = leseFehlerFuer(k); return !!f && f.abgelehnt !== true && f.status !== 403; });
 export async function lohnKetteLesen(o = {}, { nachholen = gefallenesNeuLesen } = {}) {
   const D = await einmalLesen(o); if (!D.darf || !(gefallen() || D.planFehlt || D.planFrueher)) return D;

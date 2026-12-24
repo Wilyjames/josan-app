@@ -103,6 +103,7 @@ describe("demander ce qui manque", () => {
 
 describe("Aufgaben, Abteilung, Fahrzeug", () => {
   it("donner une Aufgabe : une seule même en double envoi ; le retour s'arrête dès que quelqu'un y travaille", async () => {
+    { const b = await karte("Weise dem Qualitätsmanagement eine Aufgabe zu: Es gab einen Beinahe-Unfall, bitte sofort bei mir melden und den Fall aufnehmen, bis 24.12.2026"); expect(b.entwurf.zeilen[0]).toEqual(["An", "Qualitätsmanagement"]); }   // Z0 : la touche « Ja, QM » d'un Beinahe-Unfall
     const b = await karte("Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Montag"); expect(b.entwurf.zeilen).toEqual([["An", "Verwaltung"], ["Aufgabe", "Vertrag prüfen"], ["Bis", "28.12.2026"]]);
     const lauf = await ja(b); await ja(b); let t = (await koordinationRepository.uebersicht({})).todos; expect(t).toHaveLength(1); expect(t[0]).toMatchObject({ titel: "Vertrag prüfen", besitzerRolle: "verwaltung", deadline: "2026-12-28", quelle: "zugewiesen", zugewiesenVon: "master" });
     await koordinationRepository.todoStatus({ id: t[0].id, status: "in_arbeit", wer: "V", rolle: "verwaltung" }); const r = await zurueck(lauf); expect(r.ok).toBe(false); expect(r.bericht[0].refus.text).toContain("schon bearbeitet");

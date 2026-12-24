@@ -41,6 +41,11 @@ export function markenNormalisieren(roh) {
   if (Number.isInteger(kv) && kv >= 0 && kv <= 6) m.kopiertVon = kv;
   else if (typeof kv === "string" && /^[^:]{1,40}:[0-6]$/.test(kv.trim())) m.kopiertVon = kv.trim(); if (typeof roh.ursprungSid === "string" && /^s[01]-[a-z0-9-]{1,60}$/.test(roh.ursprungSid)) m.ursprungSid = roh.ursprungSid;   // fix:plan_kopie_ursprung_1222 (concept 5.4) : le sid de la Schicht d'origine d'une copie de Kasten ou de semaine
   if (typeof roh.ursprung === "string" && /^s[01]-[0-9a-z-]{1,60}$/.test(roh.ursprung)) m.ursprung = roh.ursprung;
+  const ao = roh.ausfallOrt;   // lohn:ausfall_vor_ort_1224 : « War vor Ort » d'un Ausfall payé, par personne, liée au sid de la Schicht
+  if (ao && typeof ao === "object" && typeof ao.sid === "string" && ao.sid.length <= 80 && ao.je && typeof ao.je === "object") {
+    const je = Object.fromEntries(Object.entries(ao.je).filter(([k, v]) => k.length > 0 && k.length <= 120 && /^(nein|([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d)$/.test(String(v))));
+    if (Object.keys(je).length) m.ausfallOrt = { sid: ao.sid, je };
+  }
   return Object.keys(m).length ? m : null;
 }
 

@@ -11,7 +11,7 @@
 //  Une source pas demandée (undefined) ne compte pas ; une source pas lue (null) est nommée, jamais « rien appris ».
 //  Aucune ligne ne parle d'une personne : la leçon ne vise jamais une personne (lib/erfahrung/lehren.js).
 // ============================================================
-import { schalterAn } from "../schalterKarte.js";
+import { schalterAn } from "../schalterKarte.js"; import { DROLE_LABEL } from "../profilWort.js";
 import { normLehre, lehreStand, letzterSchluss, GELTUNG_TEXT } from "../erfahrung/lehren.js";
 
 export const EIN_GEDAECHTNIS_SCHALTER = "zwilling:ein_gedaechtnis_1224";
@@ -40,7 +40,7 @@ function ausLehren(lehren, darfKorrigieren) {
     const gilt = Object.entries(l.geltung || {}).filter(([, v]) => txt(v)).map(([k, v]) => `${GELTUNG_TEXT[k] || k}: ${txt(v)}`);
     return {
       id: "lehre:" + l.id, quelle: "erfahrung", text: punkt(l.text), wo: BEREICH_TEXT[l.bereich] || l.bereich,
-      gilt: gilt.join(" · ") || null, seit: tagDe(l.am), von: l.autorRolle || null,
+      gilt: gilt.join(" · ") || null, seit: tagDe(l.am), von: DROLE_LABEL[l.autorRolle] || null,   // jamais le mot interne du profil
       stand: zu ? "geschlossen" : "aktiv", zaehlt: !zu, beleg: zu && s && txt(s.grund) ? `Geschlossen: ${punkt(s.grund)}` : null,
       korrektur: darfKorrigieren ? { art: zu ? "lehre_oeffnen" : "lehre_schliessen", id: l.id } : null,
     };

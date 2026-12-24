@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { hausListe, mitKomma, stuecke, vokabelnLesen, zusammen } from "../../lib/stimme/hausSprache.js";
-import { diktierenGeraet, GERAET_SCHALTER, HAUS_SCHALTER } from "../../modules/assistent/stimmeGeraet.js";
+import { diktierenGeraet, FEST_MS, GERAET_SCHALTER, HAUS_SCHALTER } from "../../modules/assistent/stimmeGeraet.js";
 import { STIMME_KEY } from "../../modules/assistent/stimme.js";
 import { namenDavor } from "../../modules/assistent/namenDavor.js";
 
@@ -99,6 +99,22 @@ describe("in der Diktierung", () => {
     await warte(20); expect(zustaende).toContain("hoert"); for (let i = 0; i < 4; i++) knoten.onaudioprocess({ inputBuffer: { getChannelData: () => new Float32Array(4096) } });
     expect(ton).toEqual([]); r.stop(); await warte(10); expect(enden).toEqual([]); frei(); await warte(30);
     expect(ton).toEqual([4096, 4096, 4096, 4096]); expect(texte).toEqual([["Wer ist heute krank", true]]); expect(enden).toEqual(["ende"]);
+  });
+  it("AN : das Ohr ist offen, bevor das Gerät seine Dateien geprüft hat ; ein eben erst geladenes Modell beginnt frisch", async () => {
+    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an", [HAUS_SCHALTER]: "an" }));
+    for (const da of [true, false]) {
+      let frei; const ton = []; knoten = null;
+      const g = { stand: () => new Promise((ok) => { frei = () => ok({ kann: true, da, fehltMb: 47 }); }), laden: async () => true, vokabeln: async () => KENNT, hoerer: () => ({ ton: (d) => ton.push(d.length), zu() {}, fertig: async () => "" }) };
+      const r = diktierenGeraet({ speicher, w, geraet: g, zweit: { stand: async () => null }, onText: () => {}, onEnde: () => {} });
+      await warte(10); knoten.onaudioprocess({ inputBuffer: { getChannelData: () => new Float32Array(4096) } }); frei(); await warte(30);
+      expect(ton).toEqual(da ? [4096] : []); r.verwerfen();
+    }
+  });
+  it("ein Satz, den Vosk nie abschließt, bleibt nicht stehen", async () => {
+    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" })); const texte = [], enden = [];
+    const w2 = { ...w, setTimeout: (f, ms) => setTimeout(f, ms === FEST_MS ? 20 : ms) }, g = { stand: async () => ({ kann: true, da: true }), hoerer: (o) => { g.o = o; return { ton() {}, zu() {}, fertig: async () => "" }; } };
+    diktierenGeraet({ speicher, w: w2, geraet: g, zweit: { stand: async () => null }, onText: (t, e) => texte.push([t, e]), onEnde: (x) => enden.push(x) });
+    await warte(20); g.o.onTeil("wer ist krank"); await warte(60); expect(texte.at(-1)).toEqual(["Wer ist krank", true]); expect(enden).toEqual(["ende"]);
   });
   it("AN, das Nachhören scheitert : der erste Satz geht", async () => {
     schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an", [HAUS_SCHALTER]: "an" }));

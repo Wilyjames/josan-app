@@ -180,7 +180,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // (vertrag.js#absenzBezahlt : sans contrat, Krank n'est pas payé — Wortlaut
       // 64) ; ce qui manque, c'est de DIRE que la fiche n'a pas de contrat.
       vertragFehlt: !String(ma.vertrag || "").trim(),
-      unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0)
+      unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0 && !(zeitKategorie(k.kuerzel) || {}).motiv)
         .map((k) => k.kuerzel || ""),
     };
   }); if (res.abgelehntMitIst) Object.defineProperty(zeilen, "abgelehntMitIst", { value: res.abgelehntMitIst, enumerable: false }); return zeilen;   // 17.11 (M6) : für die Meldung « abgelehnt, aber Istzeit freigegeben »

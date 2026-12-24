@@ -37,7 +37,7 @@ describe("gedaechtnisEins : une liste, un nombre", () => {
     expect(zu.stand).toBe("geschlossen"); expect(zu.zaehlt).toBe(false); expect(zu.beleg).toBe("Geschlossen: gilt nicht mehr.");
     expect(zu.korrektur).toEqual({ art: "lehre_oeffnen", id: "l2" });
     expect(g.eintraege.find((e) => e.id === "lehre:l1").korrektur).toEqual({ art: "lehre_schliessen", id: "l1" });
-    expect(eintragZeile(g.eintraege.find((e) => e.id === "lehre:l1"))).toBe("Leistungsnachweis · Kunde: Kunde 01 · seit 01.12.2026 · teamleiter");
+    expect(eintragZeile(g.eintraege.find((e) => e.id === "lehre:l1"))).toBe("Leistungsnachweis · Kunde: Kunde 01 · seit 01.12.2026 · Teamleiter");
   });
   it("sans le droit « erfahrung » : lisible, pas corrigeable", () => {
     const g = gedaechtnisEins({ lehren: LEHREN });

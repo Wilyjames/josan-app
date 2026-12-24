@@ -4,9 +4,9 @@ vi.mock("../../modules/planspielFassung/josan/schalter.js", async (o) => ({ ...(
 const erledigt = vi.hoisted(() => ({ l: [] }));
 vi.mock("../../modules/notifications/repository.js", async (o) => ({ ...(await o()), schichtGlockenErledigen: async (id) => { erledigt.l.push(id); } }));
 const { planSchreibenTuer } = await import("../../lib/assistent/planTuer.js"), { planZuruecknehmenTuer } = await import("../../lib/assistent/planZurueck.js"), { entfernenPlaetze } = await import("../../lib/assistent/planEntfernen.js");
-const { PL_GESTEN } = await import("../../modules/assistent/voll1224/haus-plan.js"), { emptyBlock } = await import("../../lib/woche.js");
+const { PW_GESTEN } = await import("../../modules/assistent/voll1224/haus-plan-woche.js"), { emptyBlock } = await import("../../lib/woche.js");
 
-const JETZT = new Date("2026-12-24T08:00:00Z"), raus = PL_GESTEN.find((g) => g.id === "pl_raus");
+const JETZT = new Date("2026-12-24T08:00:00Z"), raus = PW_GESTEN[0];
 const zelle = (name, id, mehr = {}) => ({ gemeldet: name, maId: id, funktion: "100 SI", abgerechnet: "", abMaId: "", ...mehr }), sd = { mitarbeiter: [{ id: "m1", name: "Dario Beispiel" }, { id: "m2", name: "Ida Fantasius" }] };
 function wochen(mehr = {}) { const b = emptyBlock(); b.titles = Array(7).fill("Beispielhausen Bf"); b.days = b.days.map((d) => ({ ...d, uhrzeit: "07:00-15:00" })); b.pers = [{ perDay: Array.from({ length: 7 }, (_, t) => (t < 5 ? zelle("Dario Beispiel", "m1", t === 4 ? mehr : {}) : zelle("", ""))) }, { perDay: Array.from({ length: 7 }, () => zelle("Ida Fantasius", "m2")) }]; return [{ tag: "21.12-27.12.26", monday: "2026-12-20T23:00:00.000Z", blocks: [b] }]; }
 let W, spur, post, zu;
@@ -17,7 +17,7 @@ beforeEach(() => { W = wochen(); spur = []; post = []; zu = []; erledigt.l.lengt
 describe("Aus dem Plan nehmen", () => {
   it("die Sätze", () => {
     const w = o("").welt, passt = (s) => raus.re.test(s) && raus.passt(s, w);
-    for (const s of ["Nimm Dario Beispiel am Freitag aus dem Plan", "Lösch die Schicht von Dario Beispiel am Freitag", "Streich Dario Beispiel morgen aus dem Wochenplan", "Nimm Dario Beispiel morgen aus der Schicht", "Entferne Dario Beispiel am 25.12. aus dem Plan", "Plane Dario Beispiel am Freitag aus", "Nimm Dario Beispiel morgen raus"]) expect(passt(s), s).toBe(true);
+    for (const s of ["Nimm Dario Beispiel diese Woche aus dem Plan", "Lösch die Schichten von Dario Beispiel nächste Woche", "Streich Dario Beispiel in KW 53 aus dem Wochenplan", "Nimm Dario Beispiel die ganze Woche raus"]) expect(passt(s), s).toBe(true); expect(passt("Nimm Dario Beispiel am Freitag aus dem Plan")).toBe(false);   // ein Tag : haus-plan.js (S5)
     for (const s of ["Nimm Dario Beispiel morgen aus dem Auto von Ida Fantasius", "Nimm Dario Beispiel aus der Unterkunft", "Lösch die Nachricht von Dario Beispiel", "Plane Dario Beispiel am Freitag in Beispielhausen Bf ein", "Wer ist morgen aus dem Plan?", "Nimm den letzten Eintrag aus dem Plan zurück", "Such einen Ersatz für die Schicht von Dario Beispiel"]) expect(passt(s), s).toBe(false);
   });
   it("die Karte nennt Tag, Baustelle, Zeit ; ohne Tag fragt sie ; niemand eingeplant steht da", async () => {

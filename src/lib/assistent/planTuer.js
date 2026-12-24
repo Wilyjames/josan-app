@@ -33,13 +33,13 @@
 //     (`glocke: false`), elle ne l'avale pas.
 // ============================================================
 import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
-import { dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
+import { anzeigeTag, dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { funktionsCode } from "../funktionen.js";
 import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
-import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { istEntfernen, entfernenSchreiben } from "./planEntfernen.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
+import { istRaus, rausVorbereiten, rausSchreiben } from "./planRaus1224.js"; import { istEntfernen, entfernenSchreiben } from "./planEntfernen.js"; import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 
 const R = (code, text) => Object.freeze({ code, text });
 
@@ -72,6 +72,8 @@ export const PLAN_AKTION = "schicht_zugewiesen";
 export const PLAN_AKTEUR = "Wily";
 
 const klein = (s) => clean(s).toLowerCase();
+/** « SiPo-Schein » tout seul ne dit pas ce qui ne va pas : absent, ou expiré et quand (S5 24.12). */
+const grundWort = (g) => (g.ablaufAm ? `${g.text}: gilt nur bis ${anzeigeTag(g.ablaufAm)}.` : g.fehlt ? `${g.text} fehlt.` : g.text);
 const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });
 
 /** Le jour visé : `{ wi, tag, iso }` ou un refus. `zeit` est celle de la
@@ -138,7 +140,7 @@ const gleicheFunktion = (a, b) => {
  */
 export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt } = {}) {
   const a = args && typeof args === "object" ? args : {};
-  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
+  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf }); if (istRaus(a)) return rausVorbereiten({ weeks, args: a, stammdaten, darf, einplanen: planSchichtVorbereiten, jetzt });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
   if (clean(a.was) !== "plane") return nein(PLAN_REFUS.nur_plane);
 
   const personText = clean(a.person);
@@ -206,7 +208,7 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   if (!e.erlaubt) {
     //  Un refus rend son MOTIF : le premier de la porte, sinon la phrase fixe.
     const g = (e.gruende && e.gruende[0]) || null;
-    return nein(g && g.text ? R(g.code || "tuer_verweigert", g.text) : PLAN_REFUS.tuer_verweigert,
+    return nein(g && g.text ? R(g.code || "tuer_verweigert", grundWort(g)) : PLAN_REFUS.tuer_verweigert,
       { gruende: e.gruende && e.gruende.length ? e.gruende : urteilGruende });
   }
 
@@ -242,7 +244,7 @@ export function planSchreibenTuer(h = {}) {
     if (istEntfernen(args)) return entfernenSchreiben(h, args); const darf = typeof h.darf === "function" ? h.darf : null;
     if (!darf) wirf(typeof h.darf === "undefined" ? PLAN_REFUS.ohne_tuer : PLAN_REFUS.nicht_gelesen);
 
-    if (istTausch(args)) return tauschSchreiben(h, args);
+    if (istTausch(args)) return tauschSchreiben(h, args); if (istRaus(args)) return rausSchreiben(h, args, planSchichtVorbereiten);
     const r = planSchichtVorbereiten({
       weeks: h.weeks ? h.weeks() : [], anzeige: h.anzeige ? h.anzeige() : 0,
       args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf,
