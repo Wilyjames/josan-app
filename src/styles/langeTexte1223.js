@@ -344,5 +344,9 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .fp-postfach-liste .fp-postfach-kopf.fp-postfach-kopf{grid-template-columns:minmax(0,1fr);justify-items:stretch}
  .shell .content .fp-postfach-liste .fp-postfach-kopf .kf-chip{justify-self:start}
 }
+/* ㉔ MA-TELEFON 24.12, téléphone, Schulungen et Ereignisse : une phrase de deux lignes est un encadré, pas une pastille */
+@media (max-width:40rem){
+ .shell .content .sec-b>.conf-pill.conf-pill{display:block!important;margin:0 0 .625rem!important;border-radius:.75rem;text-align:start}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
