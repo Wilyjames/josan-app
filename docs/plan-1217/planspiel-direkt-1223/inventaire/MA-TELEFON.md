@@ -102,7 +102,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 95 | Une année de données : Tank 15,9 écrans, Profil 21,5 | 2,7 et 8,0 : la liste défile dans sa boîte, titre et nombre au-dessus | même branche, `welt-ma-gross.mjs` | FAIT |
 | 96 | La croix « Datei entfernen » n'était pas au milieu de son rond | Centrée | même branche | FAIT |
 | 97 | Profil, « Schaden / Unfall » ouvert sur une année de données : 8,9 écrans | Pas touché : c'est un formulaire ouvert, pas une liste | mesure | RESTE |
-| 98 | Écriture à 200 % : la barre du bas sortait de l'écran (Tank et Material), heures coupées, mots l'un sur l'autre | Tout tient à 320, 360 et 390 ; à 100 % rien ne change | `c4/h98-ma-morgen-1224` 30d6adde112 | FAIT |
+| 98 | Écriture à 200 % : la barre du bas sortait de l'écran (Tank et Material), heures coupées, mots l'un sur l'autre | Tout tient à 320, 360 et 390 ; à 100 % rien ne change | `c4/h98-ma-morgen-1224` 18295ffdff6 | FAIT |
 | 99 | « Schrift größer » n'agrandissait pas le texte des cartes du Mitarbeiter | Il suit le réglage ; clé `ma:schrift_folgt_1224`, AUS, Empfehlung : an | même branche | FAIT, clé éteinte |
 | 100 | Bautagebuch à 320 et 360 : noms de l'équipe coupés | Le nom prend sa ligne entière | même branche | FAIT |
 | 101 | Bautagebuch : la liste « Zug verspätet » faisait 20 px de haut | 46 px, avec l'aspect d'un bouton | même branche | FAIT |

@@ -222,7 +222,7 @@ Aucune clé, aucune migration, rien posé.
 
 ## Le matin du Mitarbeiter, à trois largeurs et en grande écriture · c4/h98-ma-morgen-1224
 
-- **Où** : `c4/h98-ma-morgen-1224` @ 30d6adde112, posé sur `c4/h98-naechste-1224`, avec `c4/h98-listen-ma-1224` 16652d25446 dedans. Ni migration, ni `App.jsx`.
+- **Où** : `c4/h98-ma-morgen-1224` @ 18295ffdff6, posé sur `c4/h98-naechste-1224`, avec `c4/h98-listen-ma-1224` 16652d25446 dedans. Ni migration, ni `App.jsx`.
 - **Parcours joué** : Heute, « Ich bin vor Ort », Plan, la Schicht, PSA, Zeiten, Bautagebuch, Leistungsnachweis, Kann nicht, Problem, Abwesend, Notfall, Fahrzeug-Protokoll avec le dessin au doigt, Meine Unterschriften. 13 écrans.
 - **Mesuré** : à 100 %, 320 et 360 ; à 200 %, 320, 360 et 390 ; clair et sombre mélangés. Clavier : écran réduit à 440 px de haut.
 - **Corrigé** : lignes 98 à 103 de l'inventaire. Contrastes en sombre à 360 : rien sous 4,5.
