@@ -112,12 +112,12 @@
    ]
   },
   "src/modules/projekte/nachtragNummer.js": {
-   "lignes": 33,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     33,
-     "Numéro d'un Nachtrag neuf demandé au serveur : nachtragNrVergeben → nummerZiehen({domaene:'nachtrag', bereich: projektId, boden, anfrage}) (RPC nummer_ziehen, 20261111107000, écriture du compteur — invisible pour l'extracteur) ; repli local naechsteNachtragNr si interrupteur AUS / hors ligne ; une anfrage UUID par geste pour le rejeu. Appelé par repository.nachtragErfassen."
+     48,
+     "Numéro d'un Nachtrag neuf demandé au serveur : nachtragNrVergeben → nummerZiehen({domaene:'nachtrag', bereich: projektId, boden, anfrage}) (RPC nummer_ziehen, 20261111107000, écriture du compteur — invisible pour l'extracteur) ; repli local naechsteNachtragNr si interrupteur AUS / hors ligne ; une anfrage UUID par geste pour le rejeu. Appelé par repository.nachtragErfassen. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -147,7 +147,7 @@
     [
      1,
      153,
-     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -167,7 +167,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1784 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },
@@ -272,27 +272,27 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 952,
+   "lignes": 966,
    "tranches": [
     [
      1,
      240,
-     "Repository Projekte, partie Akte : akteZaehlerSchreiben (l.101-109 : compteur AKTE monté au carnet state:dokumentationen dans la file de sa clé, jamais en recul) et aktenRegisterSchreiben (l.121 : entrées dans state:akten, retraits annoncés) ; aktenRepository.setzen (l.159 : droit projekte jugé sur le profil de SESSION, second clic sans écriture, Verlauf akten_register_gesetzt l.166) ; punktGeprueft (l.208 : droit checkliste_abzeichnen, heure et personne posées ICI, reprise sans effacer l'aller, idempotent, Verlauf checkliste_punkt_geprueft l.239, volontairement SANS cloche). Appelants : src/modules/phasec/PhaseCSchirme.jsx:293 et :519. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Repository Projekte, partie Akte : akteZaehlerSchreiben (l.101-109 : compteur AKTE monté au carnet state:dokumentationen dans la file de sa clé, jamais en recul) et aktenRegisterSchreiben (l.121 : entrées dans state:akten, retraits annoncés) ; aktenRepository.setzen (l.159 : droit projekte jugé sur le profil de SESSION, second clic sans écriture, Verlauf akten_register_gesetzt l.166) ; punktGeprueft (l.208 : droit checkliste_abzeichnen, heure et personne posées ICI, reprise sans effacer l'aller, idempotent, Verlauf checkliste_punkt_geprueft l.239, volontairement SANS cloche). Appelants : src/modules/phasec/PhaseCSchirme.jsx:293 et :519. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      241,
      500,
-     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487)."
+     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,
-     764,
-     "Machbarkeit : varianteSpeichern (l.511, variante tracée dans le projet, Verlauf, aucune cloche à la GF), varianteAnnehmen (l.545 : droit nachtrag_entscheiden, Verlauf, cloche wichtig machbarkeit_angenommen à dispo:teamleiter « Wochenplan noch nicht geändert » l.570), varianteVerwerfen (l.582 : motif, angenommen seulement par la GF, retrait de la cloche l.610) ; katalogSetzen (l.618, state:kundenkataloge, rien si identique) ; nachtragErfassen (l.636 : n° serveur nachtragNrVergeben, dédoublonnage 10 s + clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche) ; nachtragStatus (l.690 : transitions nachtragUebergangFehler, GF pour genehmigt/abgelehnt, une cause = un Nachtrag vivant, Rechnungs-Nr. obligatoire à abgerechnet, prix figés à eingereicht, Menge genehmigt ; cloches eingereicht → chefin/statistiker, entschieden → projektmanager (+ auteur), abrechenbar → lnb/projektmanager ; retrait des cloches périmées sous projekte:nachtrag_glocken_1121 l.747) ; mitWache torWache projekte / nachtrag (l.758). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     765,
+     "Machbarkeit : varianteSpeichern (l.511, variante tracée dans le projet, Verlauf, aucune cloche à la GF), varianteAnnehmen (l.545 : droit nachtrag_entscheiden, Verlauf, cloche wichtig machbarkeit_angenommen à dispo:teamleiter « Wochenplan noch nicht geändert » l.570), varianteVerwerfen (l.582 : motif, angenommen seulement par la GF, retrait de la cloche l.610) ; katalogSetzen (l.618, state:kundenkataloge, rien si identique) ; nachtragErfassen (l.636 : n° serveur nachtragNrVergeben, dédoublonnage 10 s + clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche) ; nachtragStatus (l.690 : transitions nachtragUebergangFehler, GF pour genehmigt/abgelehnt, une cause = un Nachtrag vivant, Rechnungs-Nr. obligatoire à abgerechnet, prix figés à eingereicht, Menge genehmigt ; cloches eingereicht → chefin/statistiker, entschieden → projektmanager (+ auteur), abrechenbar → lnb/projektmanager ; retrait des cloches périmées sous projekte:nachtrag_glocken_1121 l.747) ; mitWache torWache projekte / nachtrag (l.758). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     765,
-     952,
-     "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     766,
+     966,
+     "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -407,12 +407,12 @@
    ]
   },
   "src/modules/projekte/projektStammdaten.js": {
-   "lignes": 36,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     36,
-     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur."
+     39,
+     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -518,7 +518,7 @@
     "src/modules/projekte/nachtragTerrainRepository.js:40"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/MehrleistungMelden.jsx:73"
+    "src/modules/projekte/components/MehrleistungMelden.jsx:74"
    ],
    "ecrit": [
     {
@@ -530,7 +530,7 @@
      "cible": "mehrleistung_gemeldet → dispo:projektmanager (nachtragTerrain.js:113)"
     }
    ],
-   "ecran": "MehrleistungMelden src/modules/projekte/components/MehrleistungMelden.jsx:73",
+   "ecran": "MehrleistungMelden src/modules/projekte/components/MehrleistungMelden.jsx:74",
    "bouton": "« Mehrleistung melden »",
    "declencheur": "clic",
    "suivants": [
@@ -562,7 +562,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le terrain constate une prestation au-delà du LV (Menge, photos)",
-    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:73 (saisie seule)",
+    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:74 (saisie seule)",
     "brancher": "détecteur nachtragErkennen (src/modules/projekte/nachtrag.js:54 : Mehrstunden > 5 %, Personal, Verlängerung…) branché sur le Tagesbericht / l'Ist du projet, qui propose la Mehrleistung au lieu d'attendre la saisie"
    },
    "signal_aus": "Verlauf mehrleistung_gemeldet (src/modules/projekte/nachtragTerrainRepository.js:59) + cloche mehrleistung_gemeldet à dispo:projektmanager (src/modules/projekte/nachtragTerrainRepository.js:61)",
@@ -706,7 +706,7 @@
     "src/modules/projekte/nachtragTerrainRepository.js:126"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/NachtragTerrainKarte.jsx:53"
+    "src/modules/projekte/components/NachtragTerrainKarte.jsx:54"
    ],
    "ecrit": [
     {
@@ -714,7 +714,7 @@
      "cible": "state:nachtraege (dateien, einsaetze, lnIds — union)"
     }
    ],
-   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:53",
+   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:54",
    "bouton": "« Nachweis hinzufügen »",
    "declencheur": "clic",
    "suivants": [
@@ -799,7 +799,7 @@
     "src/modules/projekte/nachtragTerrainRepository.js:147"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
+    "src/modules/projekte/components/NachtragTerrainKarte.jsx:42",
     "src/modules/projekte/nachtragTerrainRepository.js:149"
    ],
    "ecrit": [
@@ -812,7 +812,7 @@
      "cible": "mehrleistung_bestaetigt → dispo:projektmanager (nachtragTerrain.js:120)"
     }
    ],
-   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
+   "ecran": "NachtragTerrainKarte src/modules/projekte/components/NachtragTerrainKarte.jsx:42",
    "bouton": "« Mehrleistung bestätigen »",
    "declencheur": "clic",
    "suivants": [
@@ -1115,7 +1115,7 @@
    ],
    "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:261",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache projekte)",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache projekte)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1216,7 +1216,7 @@
    ],
    "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:339",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache projekte)",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache projekte)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1308,7 +1308,7 @@
    ],
    "ecran": "MachbarkeitPanel src/modules/projekte/components/MachbarkeitPanel.jsx:222",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache projekte)",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache projekte)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1496,7 +1496,7 @@
    ],
    "ecran": "MachbarkeitPanel src/modules/projekte/components/MachbarkeitPanel.jsx:402",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache projekte) ; variante angenommen : src/lib/roles.js:1140 (src/modules/projekte/repository.js:595)",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache projekte) ; variante angenommen : src/lib/roles.js:1140 (src/modules/projekte/repository.js:595)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1585,7 +1585,7 @@
    ],
    "ecran": "ProjekteBereich › Preiskatalog src/modules/projekte/components/ProjekteBereich.jsx:655",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache projekte)",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache projekte)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1649,7 +1649,7 @@
    "autres_lieux": [
     "src/modules/projekte/components/ProjekteBereich.jsx:407",
     "src/lib/befehle.metier.js:214",
-    "src/modules/projekte/repository.js:840",
+    "src/modules/projekte/repository.js:841",
     "src/modules/projekte/nachtragAutor.js:47"
    ],
    "suivants": [
@@ -1663,9 +1663,9 @@
    "fichier_ligne": "src/modules/projekte/repository.js:694",
    "appels": [
     "src/modules/projekte/repository.js:697",
-    "src/modules/projekte/repository.js:715",
-    "src/modules/projekte/repository.js:717",
-    "src/modules/projekte/repository.js:751"
+    "src/modules/projekte/repository.js:716",
+    "src/modules/projekte/repository.js:718",
+    "src/modules/projekte/repository.js:752"
    ],
    "ecrit": [
     {
@@ -1679,7 +1679,7 @@
    ],
    "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:407",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:762 (torWache je nachtragErfassen/nachtragStatus : nachtrag) ; abgerechnet aussi par le droit ln (src/modules/projekte/repository.js:848)",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:763 (torWache je nachtragErfassen/nachtragStatus : nachtrag) ; abgerechnet aussi par le droit ln (src/modules/projekte/repository.js:849)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1687,19 +1687,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:717",
+     "ou": "src/modules/projekte/repository.js:718",
      "quoi": "nachtrag_<status>",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:732",
+     "ou": "src/modules/projekte/repository.js:733",
      "quoi": "Nachtrag eingereicht → chefin, statistiker (wichtig)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:751",
+     "ou": "src/modules/projekte/repository.js:752",
      "quoi": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
      "devrait": false
     }
@@ -1710,7 +1710,7 @@
     "erkannt": "src/modules/projekte/nachtrag.js:266 (nachtragUebersicht, à l'écran seulement)",
     "brancher": "Wächter liegenGeblieben qui sonne le projektmanager"
    },
-   "signal_aus": "Verlauf nachtrag_<status> (src/modules/projekte/repository.js:717) + cloches (src/modules/projekte/repository.js:751)",
+   "signal_aus": "Verlauf nachtrag_<status> (src/modules/projekte/repository.js:718) + cloches (src/modules/projekte/repository.js:752)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1729,7 +1729,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche eingereicht à la chefin/statistiker après le pas humain",
-     "pfad": "src/modules/projekte/repository.js:732"
+     "pfad": "src/modules/projekte/repository.js:733"
     },
     "2": {
      "tut": "Proposer le pas suivant (pruefung / einreichen) dans Mein Zwilling",
@@ -1755,8 +1755,8 @@
    "autres_lieux": [
     "src/modules/projekte/components/ProjekteBereich.jsx:407",
     "src/lib/befehle.metier.js:220",
-    "src/modules/projekte/repository.js:735",
-    "src/modules/projekte/repository.js:745",
+    "src/modules/projekte/repository.js:736",
+    "src/modules/projekte/repository.js:746",
     "src/modules/projekte/nachtragAutor.js:57"
    ],
    "suivants": [
@@ -1771,9 +1771,9 @@
    "fichier_ligne": "src/modules/projekte/repository.js:694",
    "appels": [
     "src/modules/projekte/repository.js:697",
-    "src/modules/projekte/repository.js:715",
-    "src/modules/projekte/repository.js:717",
-    "src/modules/projekte/repository.js:751"
+    "src/modules/projekte/repository.js:716",
+    "src/modules/projekte/repository.js:718",
+    "src/modules/projekte/repository.js:752"
    ],
    "ecrit": [
     {
@@ -1787,20 +1787,20 @@
    ],
    "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:407",
    "profil": "chefin",
-   "droit": "src/lib/roles.js:1140 (nachtrag_entscheiden : master, chefin) ; src/modules/projekte/nachtrag.js:161 (istGf) ; src/modules/projekte/repository.js:703",
+   "droit": "src/lib/roles.js:1140 (nachtrag_entscheiden : master, chefin) ; src/modules/projekte/nachtrag.js:161 (istGf) ; src/modules/projekte/repository.js:704",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:736",
+     "ou": "src/modules/projekte/repository.js:737",
      "quoi": "Nachtrag N genehmigt/abgelehnt → projektmanager",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:747",
+     "ou": "src/modules/projekte/repository.js:748",
      "quoi": "genehmigt — abrechenbar → lnb, projektmanager",
      "devrait": false
     },
@@ -1817,7 +1817,7 @@
     "erkannt": null,
     "brancher": "canal client (mail ln_mail / Postfach) qui rattache la réponse au Nachtrag ; à défaut, relance nachfassen > 14 j (nachtragModell.js:79)"
    },
-   "signal_aus": "cloches nachtrag_entschieden + nachtrag_abrechenbar (src/modules/projekte/repository.js:751) ; Verlauf nachtrag_genehmigt/abgelehnt",
+   "signal_aus": "cloches nachtrag_entschieden + nachtrag_abrechenbar (src/modules/projekte/repository.js:752) ; Verlauf nachtrag_genehmigt/abgelehnt",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1835,7 +1835,7 @@
    "stufen": {
     "1": {
      "tut": "Aucun signal à la chefin quand le client répond ; cloche eingereicht seulement",
-     "pfad": "src/modules/projekte/repository.js:732"
+     "pfad": "src/modules/projekte/repository.js:733"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -1867,11 +1867,11 @@
    "declencheur": "clic",
    "id": "projekte.nachtragAendern",
    "titre_de": "Nachtrag ändern (Betreff, Menge, Betrag, Begründung, Nr. beim Auftraggeber)",
-   "fichier_ligne": "src/modules/projekte/repository.js:791",
+   "fichier_ligne": "src/modules/projekte/repository.js:792",
    "appels": [
-    "src/modules/projekte/repository.js:793",
-    "src/modules/projekte/repository.js:818",
-    "src/modules/projekte/repository.js:821"
+    "src/modules/projekte/repository.js:794",
+    "src/modules/projekte/repository.js:819",
+    "src/modules/projekte/repository.js:822"
    ],
    "ecrit": [
     {
@@ -1881,7 +1881,7 @@
    ],
    "ecran": "ProjekteBereich src/modules/projekte/components/ProjekteBereich.jsx:1189",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:828 (torWache nachtrag)",
+   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:829 (torWache nachtrag)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1889,7 +1889,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:821",
+     "ou": "src/modules/projekte/repository.js:822",
      "quoi": "nachtrag_geaendert (vorher → nachher)",
      "devrait": false
     }
@@ -1900,7 +1900,7 @@
     "erkannt": "src/modules/projekte/components/ProjekteBereich.jsx:1189",
     "brancher": ""
    },
-   "signal_aus": "Verlauf nachtrag_geaendert (src/modules/projekte/repository.js:821)",
+   "signal_aus": "Verlauf nachtrag_geaendert (src/modules/projekte/repository.js:822)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1911,7 +1911,7 @@
      ],
      "schwelle": "Nachtrag erfasst à 0 € ou Menge inférieure au NT-Vorschlag recalculé ; statut erfasst/pruefung seulement",
      "sichtbar": "Verlauf nachtrag_geaendert « (Zwilling) Menge/Betrag nach Vorschlag »",
-     "zurueck": "modification suivante (@rueckweg src/modules/projekte/repository.js:790)",
+     "zurueck": "modification suivante (@rueckweg src/modules/projekte/repository.js:791)",
      "brancher": "recalcul du Nachtrag erfasst à chaque nouvelle consommation LV"
     }
    },
@@ -1950,11 +1950,11 @@
    "declencheur": "geste:projekte.ntAntragTracker (export PDF)",
    "id": "projekte.ntAntragDatumFestschreiben",
    "titre_de": "Datum des NT-Antrags beim ersten PDF festschreiben",
-   "fichier_ligne": "src/modules/projekte/repository.js:859",
+   "fichier_ligne": "src/modules/projekte/repository.js:860",
    "appels": [
-    "src/modules/projekte/repository.js:863",
-    "src/modules/projekte/repository.js:871",
-    "src/modules/projekte/repository.js:874"
+    "src/modules/projekte/repository.js:864",
+    "src/modules/projekte/repository.js:872",
+    "src/modules/projekte/repository.js:875"
    ],
    "ecrit": [
     {
@@ -1964,7 +1964,7 @@
    ],
    "ecran": "export PDF du NT-Antrag src/modules/projekte/export.js:168",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:879 (torWache nachtrag)",
+   "droit": "src/lib/roles.js:1139 (nachtrag) ; porte src/modules/projekte/repository.js:880 (torWache nachtrag)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1972,7 +1972,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:874",
+     "ou": "src/modules/projekte/repository.js:875",
      "quoi": "nachtrag_antrag_datum",
      "devrait": false
     }
@@ -1983,15 +1983,15 @@
     "erkannt": "src/modules/projekte/export.js:168",
     "brancher": ""
    },
-   "signal_aus": "Verlauf nachtrag_antrag_datum (src/modules/projekte/repository.js:874)",
+   "signal_aus": "Verlauf nachtrag_antrag_datum (src/modules/projekte/repository.js:875)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projekte/export.js:166-167 ; src/modules/projekte/repository.js:868 (une fois, sous projekte:nachtrag_tracker)"
+    "beleg": "src/modules/projekte/export.js:166-167 ; src/modules/projekte/repository.js:869 (une fois, sous projekte:nachtrag_tracker)"
    },
    "stufen": {
     "1": {
      "tut": "Fait seul au 1er PDF (sans niveau)",
-     "pfad": "src/modules/projekte/repository.js:871"
+     "pfad": "src/modules/projekte/repository.js:872"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -2018,16 +2018,16 @@
     "src/modules/projekte/components/NachtragZahlung.jsx:26"
    ],
    "suivants": [],
-   "doutes": "Correction du lot projekte1 : la porte est torWache('nachtrag') (src/modules/projekte/repository.js:910), pas 'projekte' — le statistiker n'y écrit pas.",
+   "doutes": "Correction du lot projekte1 : la porte est torWache('nachtrag') (src/modules/projekte/repository.js:911), pas 'projekte' — le statistiker n'y écrit pas.",
    "bouton": "« Zahlung erfassen »",
    "declencheur": "clic",
    "id": "projekte.nachtragZahlungErfassen",
    "titre_de": "Zahlungseingang am abgerechneten Nachtrag erfassen",
-   "fichier_ligne": "src/modules/projekte/repository.js:889",
+   "fichier_ligne": "src/modules/projekte/repository.js:890",
    "appels": [
-    "src/modules/projekte/repository.js:895",
-    "src/modules/projekte/repository.js:903",
-    "src/modules/projekte/repository.js:905"
+    "src/modules/projekte/repository.js:896",
+    "src/modules/projekte/repository.js:904",
+    "src/modules/projekte/repository.js:906"
    ],
    "ecrit": [
     {
@@ -2037,7 +2037,7 @@
    ],
    "ecran": "NachtragZahlung src/modules/projekte/components/NachtragZahlung.jsx:26",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:910 (torWache nachtrag — et non projekte)",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:911 (torWache nachtrag — et non projekte)",
    "peutAussi": [
     "master",
     "chefin"
@@ -2045,7 +2045,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:905",
+     "ou": "src/modules/projekte/repository.js:906",
      "quoi": "nachtrag_zahlung_erfasst",
      "devrait": false
     }
@@ -2056,13 +2056,13 @@
     "erkannt": null,
     "brancher": "rapprochement automatique Rechnungs-Nr. du Nachtrag ↔ paiement du registre (lot ln : ln.zahlungseingangSetzen)"
    },
-   "signal_aus": "Verlauf nachtrag_zahlung_erfasst (src/modules/projekte/repository.js:905)",
+   "signal_aus": "Verlauf nachtrag_zahlung_erfasst (src/modules/projekte/repository.js:906)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projekte/repository.js:899 (abgerechnet)",
+      "src/modules/projekte/repository.js:900 (abgerechnet)",
       "src/modules/projekte/nachtrag.js:352 (nachtragZahlungFehler)"
      ],
      "schwelle": "paiement du registre avec la même Rechnungs-Nr. que n.rechnungNr, montant > 0, date lisible, pas encore dans zahlungen",
@@ -2103,16 +2103,16 @@
    "suivants": [
     "projekte.nachtragStatusSetzen"
    ],
-   "doutes": "Correction du lot projekte1 : porte torWache('nachtrag') (src/modules/projekte/repository.js:941).",
+   "doutes": "Correction du lot projekte1 : porte torWache('nachtrag') (src/modules/projekte/repository.js:942).",
    "bouton": "« Nachweis speichern »",
    "declencheur": "clic",
    "id": "projekte.nachtragNachweisSetzen",
    "titre_de": "Nachweis (Belege, Einsätze, LN) am Nachtrag setzen",
-   "fichier_ligne": "src/modules/projekte/repository.js:921",
+   "fichier_ligne": "src/modules/projekte/repository.js:922",
    "appels": [
-    "src/modules/projekte/repository.js:925",
-    "src/modules/projekte/repository.js:933",
-    "src/modules/projekte/repository.js:935"
+    "src/modules/projekte/repository.js:926",
+    "src/modules/projekte/repository.js:934",
+    "src/modules/projekte/repository.js:936"
    ],
    "ecrit": [
     {
@@ -2122,7 +2122,7 @@
    ],
    "ecran": "NachtragNachweis src/modules/projekte/components/NachtragNachweis.jsx:41",
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:941 (torWache nachtrag — et non projekte)",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:942 (torWache nachtrag — et non projekte)",
    "peutAussi": [
     "master",
     "chefin"
@@ -2130,7 +2130,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:935",
+     "ou": "src/modules/projekte/repository.js:936",
      "quoi": "nachtrag_nachweis_ergaenzt",
      "devrait": false
     }
@@ -2141,13 +2141,13 @@
     "erkannt": null,
     "brancher": "même Wächter que projekte.nachtragNachweisErgaenzen"
    },
-   "signal_aus": "Verlauf nachtrag_nachweis_ergaenzt (src/modules/projekte/repository.js:935)",
+   "signal_aus": "Verlauf nachtrag_nachweis_ergaenzt (src/modules/projekte/repository.js:936)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projekte/repository.js:946 (nachweisDifferenz)",
+      "src/modules/projekte/repository.js:947 (nachweisDifferenz)",
       "src/modules/projekte/nachtrag.js:376"
      ],
      "schwelle": "Einsätze (SID) du plan sur la Baustelle/Los dans le Zeitraum du Nachtrag et LN freigegeben correspondants",
@@ -2642,7 +2642,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "prestation au-delà du LV constatée sur place",
-    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:73",
+    "erkannt": "src/modules/projekte/components/MehrleistungMelden.jsx:74",
     "brancher": "nachtragErkennen (nachtrag.js:54) sur l'Ist du projet pour proposer la déclaration"
    },
    "schritte": [
@@ -2756,7 +2756,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "projekte.ablauf.nachtragEntscheidungGF",
-     "wie": "automatisch src/modules/projekte/repository.js:751 (sendeAlle de la cloche eingereicht)",
+     "wie": "automatisch src/modules/projekte/repository.js:752 (sendeAlle de la cloche eingereicht)",
      "brancher": ""
     }
    ],
@@ -2802,7 +2802,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
-    "beleg": "src/modules/projekte/repository.js:732",
+    "beleg": "src/modules/projekte/repository.js:733",
     "soll": ""
    }
   },
@@ -2823,12 +2823,12 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.ln.nachtragAbrechnen",
-     "wie": "automatisch src/modules/projekte/repository.js:747 (cloche nachtrag_abrechenbar au lnb, vue ln)",
+     "wie": "automatisch src/modules/projekte/repository.js:748 (cloche nachtrag_abrechenbar au lnb, vue ln)",
      "brancher": ""
     },
     {
      "ablauf": "projekte.ablauf.nachtragKreislauf",
-     "wie": "automatisch src/modules/projekte/repository.js:736 (abgelehnt → cloche au projektmanager, reprise abgelehnt → pruefung par clic)",
+     "wie": "automatisch src/modules/projekte/repository.js:737 (abgelehnt → cloche au projektmanager, reprise abgelehnt → pruefung par clic)",
      "brancher": ""
     }
    ],
@@ -2837,7 +2837,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nachtrag_eingereicht (chefin)",
-    "erkannt": "src/modules/projekte/repository.js:732",
+    "erkannt": "src/modules/projekte/repository.js:733",
     "brancher": ""
    },
    "schritte": [
@@ -2850,7 +2850,7 @@
    ],
    "endSignal": {
     "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
-    "beleg": "src/modules/projekte/repository.js:751",
+    "beleg": "src/modules/projekte/repository.js:752",
     "soll": ""
    }
   },
@@ -2883,7 +2883,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_zahlung_erfasst (le statut ne change pas)",
-    "beleg": "src/modules/projekte/repository.js:905",
+    "beleg": "src/modules/projekte/repository.js:906",
     "soll": "état « bezahlt » du Nachtrag quand Σ zahlungen = betrag, avec cloche à la chefin"
    }
   },
@@ -3257,11 +3257,11 @@
   },
   {
    "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
-   "beleg": "src/modules/projekte/repository.js:705-702"
+   "beleg": "src/modules/projekte/repository.js:706-702"
   },
   {
    "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
-   "beleg": "src/modules/projekte/repository.js:709 ; src/modules/projekte/trackerStatus.js:146-158"
+   "beleg": "src/modules/projekte/repository.js:710 ; src/modules/projekte/trackerStatus.js:146-158"
   },
   {
    "was": "Double Nachtrag d'un Los en alarme bloqué tant qu'un Nachtrag lv:<losId> est en cours",
@@ -3301,7 +3301,7 @@
   "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:156-162, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
   "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau.",
   "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1.",
-  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1774).",
+  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1784).",
   "Plafond argent : les gestes Nachtrag entscheiden, Machbarkeit annehmen, Preiskatalog, Zahlung, Nachtrag ändern touchent l'argent — si leurs lignes tombent dans le domaine geld, plafond 3 (20261214120200_autopilot_autonomie.sql:117-124) ; aujourd'hui ils tombent dans « projekte » par l'ancre ^nachtrag (:66-73), plafond 4 : à trancher."
  ]
 }

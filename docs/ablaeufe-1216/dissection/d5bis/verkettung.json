@@ -148,7 +148,7 @@
       "von": "D5.ketten.erneuerungNachweis",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:194",
+      "schreibt": "src/lib/ketten/erneuerung.js:196",
       "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
@@ -156,7 +156,7 @@
       "von": "D5.ketten.erneuerungTuev",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:194",
+      "schreibt": "src/lib/ketten/erneuerung.js:196",
       "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
@@ -164,7 +164,7 @@
       "von": "D5.ketten.erneuerungFuehrerschein",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:194",
+      "schreibt": "src/lib/ketten/erneuerung.js:196",
       "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
@@ -172,7 +172,7 @@
       "von": "D5.ketten.erneuerungMaterial",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:194",
+      "schreibt": "src/lib/ketten/erneuerung.js:196",
       "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
@@ -333,7 +333,7 @@
       "nach": "D5.leitstand.wocheSichernUndLernen",
       "art": "code",
       "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-      "liest": "src/modules/zwillingRegler/leitstand/laden.js:376",
+      "liest": "src/modules/zwillingRegler/leitstand/laden.js:394",
       "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     },
     {

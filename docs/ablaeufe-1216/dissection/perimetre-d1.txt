@@ -41,6 +41,7 @@ src/modules/abwesenheit/rueckzugGlocke.js
 src/modules/abwesenheit/sucheQuellen.js
 src/modules/abwesenheit/urlaubFeiertageQuelle.js
 src/modules/abwesenheit/urlaubGenehmigung.js
+src/modules/abwesenheit/urlaubNachholen1224.js
 src/modules/abwesenheit/useAbwesenheitsPruefer.js
 src/modules/abwesenheit/useBerlinTag.js
 src/modules/abwesenheit/useIstFuerUrlaub.js
@@ -471,6 +472,7 @@ src/modules/maDesign2/stunden/gemeldet.js
 src/modules/maDesign2/stunden/kontoErklaerung.js
 src/modules/maDesign2/stunden/monate.js
 src/modules/maDesign2/stunden/stundenNachFiche.js
+src/modules/maDesign2/stunden/vertragJetzt.js
 src/modules/maHeute/aufgabenQuellen.js
 src/modules/maHeute/autopilotTerrain.js
 src/modules/maHeute/autopilotTerrain/selbst.js
