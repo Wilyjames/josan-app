@@ -1,6 +1,7 @@
 // S2-HANDELN (24.12.2026) — « Diesen Weg nehmen » quand le serveur ne répond pas à l'instant du Ja : pour CHAQUE geste, jamais « erledigt », jamais « nichts geändert ».
 import { describe, it, expect } from "vitest";
 import { handPlan, handAusfuehren, handZurueck } from "../index.js";
+import { gescheitert } from "../form.js"; import { stempelNachziehen, wocheNachher, planSenden } from "../handgriffe/plan.js"; import { urteil } from "../../../../../../lib/assistent/antwortFehlt.js";
 import { falscheWelt, AKTIONEN } from "./_falsch.js";
 
 const LESEN = new Set(["nichtMehrDabei"]);
@@ -27,4 +28,20 @@ describe("hand · sans réponse du serveur", () => {
     expect((await handAusfuehren(eins, { ja: true, porten: w.p })).stand).toBe("ganz"); const r = await handAusfuehren(zwei, { ja: true, porten: w.p });
     expect(r.schritte[0].stand).toBe("veraltet"); expect(w.welt.fz[0].mitarbeiterId).toBe("m2");
   });
+  it("la chaîne rend sa panne sans lever : la porte tombée reste « nicht bestätigt », le refus de l'app reste un refus", () => {
+    expect(urteil(gescheitert({ code: "tor_fehler", text: "plan_woche_schreiben: TypeError: Failed to fetch" })).art).toBe("unklar");
+    expect(urteil(gescheitert({ code: "kein_tag", text: "An dieser Stelle ist kein Arbeitstag erfasst." })).art).toBe("nein"); expect(gescheitert(null).message).toBe("Die App hat das abgelehnt.");
+  });
+  it("le retour déposé sur l'appareil n'est pas « zurückgenommen »", async () => {
+    const w = falscheWelt(), erg = await ja(w, AKTIONEN.fahrzeug), p = { ...w.p, wartet: () => true };
+    const r = await handZurueck(erg, { porten: p }); expect(r.schritte[0].stand).toBe("wartet"); expect(r.satz).toMatch(/wartet auf Netz/); expect(r.stand).not.toBe("zurueck");
+  });
+  it("l'heure du changement suit la case ; une autre Schicht n'est pas touchée", () => {
+    const tag = (sid, am) => ({ blocks: [{ days: [{ sid, ...(am ? { stand: { am, von: null } } : null) }] }] }), w = { block: 0, tag: 0 }, st = (x) => (x.blocks[0].days[0].stand || {}).am;
+    const a = tag("s1", "2026-12-20T08:00:00Z"); expect(stempelNachziehen(a, tag("s1", "2026-12-24T05:00:00Z"), w)).toBe(true); expect(st(a)).toBe("2026-12-24T05:00:00Z");
+    const b = tag("s1"); stempelNachziehen(b, tag("s1"), w, "2026-12-24T06:00:00Z"); expect(st(b)).toBe("2026-12-24T06:00:00Z");
+    const c = tag("s1"); expect(stempelNachziehen(c, tag("s2", "2026-12-24T05:00:00Z"), w)).toBe(false); expect(st(c)).toBeUndefined();
+    const woche = { blocks: [{ days: [{ sid: "s1" }], pers: [{ perDay: [{ gemeldet: "A" }] }] }] }, n = wocheNachher(woche, [{ block: 0, tag: 0, pi: 0, name: "B", id: "b" }], "2026-12-24T06:00:00Z"); expect(st(n)).toBe("2026-12-24T06:00:00Z"); expect(st(woche)).toBeUndefined();
+  });
+  it("personne à prévenir : le pas « Plan senden » est fait, la suite continue", () => { expect(planSenden.schonGut({}, { offen: 0 })).toMatch(/^Nichts zu senden/); expect(planSenden.schonGut({}, { offen: 2 })).toBe(""); expect(planSenden.schonGut({}, null)).toBe(""); });
 });

@@ -4,7 +4,7 @@
 //  Jamais un pas de la paie.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, HandNein, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
+import { txt, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
 import { wocheStellen, wocheNachziehen } from "./plan.js";
 
 const LOHN = /lohn/i, PLAN = "plan_ersetzen", NEU = [["ketten"], ["koordination"]], ZIEL = { ziel: () => ({ view: "lage" }), zielName: "Lage" };
@@ -13,7 +13,7 @@ const finden = async (w, p) => { const m = await p.ketten(), l = await m.liste()
 const wocheVon = (k, p) => { const x = k.kontext || {}; return k.kette === "abwesenheit" && x.weekTag ? p.woche(x.weekTag) : null; };
 const ortVon = (x) => ({ weekTag: x.weekTag, block: Number(x.block), tag: Number(x.tag), pi: Number(x.pi) });
 /** La porte des Ketten rend deux « non » : { refus } et { art: "fehlgeschlagen", fehler }. */
-const sicher = (r) => { neinWenn(r); if (!r || r.art === "fehlgeschlagen" || r.fehler) throw new HandNein(txt(r && r.fehler && r.fehler.text) || "Der Schritt ging nicht. Nichts weiter wurde gemacht."); return r; };
+const sicher = (r) => { neinWenn(r); if (!r || r.art === "fehlgeschlagen" || r.fehler) throw gescheitert(r && r.fehler, "Der Schritt ging nicht. Nichts weiter wurde gemacht."); return r; };
 
 export const ketteSchritt = {
   art: ART.ketteSchritt, titel: "Schritt der Kette", bereich: null, neu: [["plan"], ...NEU], ...ZIEL,
