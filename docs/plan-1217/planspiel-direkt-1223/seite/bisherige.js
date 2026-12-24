@@ -11,7 +11,7 @@ const BISHER = (() => {
     ['steuerpult', 'hand', 'Steuerpult des Zwillings', 'Stopp je Bereich, Stufe und Signal je Ablauf'], ['motor', 'gear', 'Motor und Ketten einstellen', 'Höchste Stufe, Einspruchsfrist, Ketten'],
     ['verdikte', 'check', 'Verdikte dieser Woche', 'Jeder Einsatz mit Grund, dazu die Krise'], ['quartiere', 'city', 'Quartiere', 'Woche, Garage, Gästehäuser, Lager, Rathaus'],
     ['liste', 'menu', 'Alles als Liste', 'Baustellen, Abläufe und Signale, mit Sortieren'], ['kennzahlen', 'info', 'Kennzahlen mit Zähler und Nenner', 'Am Bahnhof Bilanz, auch zwei im Abgleich'],
-    ['vergleich', 'route', 'Vergleich und Strategie', 'Wege nebeneinander, Krise mit drei Plänen'], ['abwaegen', 'route', 'Reihenfolge beim Abwägen', 'Was zuerst gilt, wenn nicht alles geht'], ['ergebnis', 'memo', 'Ergebnis, Beweise, Lektion', 'Was eine Entscheidung bewirkt hat'],
+    ['vergleich', 'route', 'Vergleich und Strategie', 'Wege nebeneinander, Krise mit drei Plänen', 1], ['abwaegen', 'route', 'Reihenfolge beim Abwägen', 'Was zuerst gilt, wenn nicht alles geht'], ['ergebnis', 'memo', 'Ergebnis, Beweise, Lektion', 'Was eine Entscheidung bewirkt hat', 1],
     ['tausch', 'user', 'Tausch und Erinnerungen', 'Vier Stände, was zurückgezogen ist'], ['josan', 'chat', 'Josan zur Woche fragen', 'Acht Fragearten, mit Quelle'],
     ['pruefungen', 'check', 'Rundgang der Prüfungen', 'Sechs Versuche, zwei alte Fälle, 60 Fälle', 1], ['pilot', 'route', 'Pilot der V2', 'Reihenfolge L0 bis L7, Phasen und Ablauf', 1],
     ['stadt', 'city', 'Die ganze bisherige Stadt', 'Mit Wochenwahl, Was läuft?, Was wäre, wenn?'],
