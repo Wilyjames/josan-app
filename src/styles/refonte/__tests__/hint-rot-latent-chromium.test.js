@@ -522,7 +522,7 @@ const RACINES_PAIE = [
 describe("④ PAIE (avenant 30.11) : les racines de paie latentes", () => {
   it("les montages des deux racines de paie (tout src, paie comprise) sont ceux du recensement", () => {
     for (const r of RACINES_PAIE) expect(montagesPaie(r.jeton), `${r.name} : un nouveau montage → l'ajouter ici`).toEqual(r.montages);
-    expect(zeile(ABW, 525)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
+    expect(zeile(ABW, 528)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
     expect(zeile(VB, 3101)).toContain('<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
     expect(vbFn(1741), "VerwaltungBereich.jsx:1741").toBe("UrlaubTab");
   }, 120000);

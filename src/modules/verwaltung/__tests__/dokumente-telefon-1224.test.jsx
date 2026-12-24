@@ -29,10 +29,11 @@ describe("Stundenlöhne au téléphone", () => {
     expect(zellen).toHaveLength(5);
     for (const z of zellen) expect(z).toContain("data-lbl=");
   });
-  it("la grille ne vaut qu'à l'écran et jusqu'à 620 px", () => {
-    const i = CSS.indexOf("24.12 · A6 : Stundenlöhne");
-    expect(i).toBeGreaterThan(0);
-    expect(CSS.slice(i)).toMatch(/^[^@]*@media screen and \(max-width:620px\)\{/);
-    expect(CSS.slice(i)).not.toMatch(/!important/);
+  it("au téléphone, c'est de nouveau la table avec son en-tête (1d647d0e050, comme le 22.12) : aucune mise en cartes", () => {
+    const regeln = CSS.split("}").filter((r) => /\.tbl\.loehne/.test(r.split("{")[0] || ""));
+    for (const r of regeln) expect(r).not.toMatch(/display:(?:grid|block|flex|none)/);
+    expect(CSS).not.toMatch(/attr\(data-lbl\)[^}]*\}[^}]*loehne/);
+    const i = APP.indexOf('className="tbl loehne'); expect(i).toBeGreaterThan(0);
+    expect(APP.slice(i, i + 400)).toContain("<thead>");
   });
 });
