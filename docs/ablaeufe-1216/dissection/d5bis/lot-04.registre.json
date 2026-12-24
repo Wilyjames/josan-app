@@ -76,7 +76,7 @@
     [
      134,
      185,
-     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
+     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 05920ee298f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

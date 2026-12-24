@@ -56,7 +56,7 @@ export async function beantworten({ url, dienst }, { speicher, anrufen = fetch, 
   if (inzwischen != null) return { status: 200, daten: inzwischen, neu: false };
   const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), zeitMs);
   try {
-    const r = await anrufen(url, { headers: { "User-Agent": "josan-adressen/1", Accept: "application/json" }, redirect: "error", signal: ab.signal });
+    const r = await anrufen(url, { headers: { "User-Agent": "adress-abfrage/1", Accept: "application/json" }, redirect: "error", signal: ab.signal });
     if (!r.ok) return { status: r.status, neu: true };   // ein Nein des Dienstes wird nie behalten
     const k = kuerzen(dienst, await r.json()); if (!k) return { status: 502, neu: true };
     try { await speicher.merken(key, k.daten, k.leer); } catch { /* nicht behalten : die Antwort gilt trotzdem */ }
