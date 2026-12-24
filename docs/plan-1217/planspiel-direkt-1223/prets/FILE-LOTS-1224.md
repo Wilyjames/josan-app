@@ -74,6 +74,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 
 - 8d5e6b956cab9f4e837275e1ff0b94df3c77018b (remplace 308c2b829d3, à ne pas poser) | c4/h98-krank-gearbeitet-1224 (réuni avec e6c08ed7f9b) | Krank et Schicht le même jour : « Durchführung » demande ce qui est vrai. Parti malade après 2 h d'une Schicht de 8 h : 2 h payées comme travail, 6 h comme Krank, deux lignes dans la fiche du mois, jamais deux fois le même temps | — | `lohn:krank_tag_antwort_1224` = `an`, avec le lot
 - a8b3d83c40d496f8de2340d960913db9b8d7b53b | c4/ma-initialen-1224 | Mitarbeiter, Plan : les initiales dans le rond violet se lisent mieux en clair, même teinte ; rien d'autre ne bouge | — | —
+- 05436c6244344486dd6086b42e81a57d37430c87 | c4/ein-block-spaeter-1224 (sur fc109d2b8fa, h151) | Rien pour l'instant. Si le bloc unique revient un jour : « Später » garde « Dossier öffnen » et dit « Vertagt bis » avec la date (R38). Pas pressé | — | seite:ein_block_1224, reste éteinte
+- 01c22fbd776c3e03ed35e1c55fbd758f3c6641ce | c4/recette-bancs-app-1224 (sur 8dbe1412619, h128) | Rien de visible : trois bancs du 15.12. (chiffres-einsatz, hotfix-wochenplan, lager-zuordnen) de nouveau verts, 62 sur 62 | — | —
 
 ## En cours de pose
 - 3cf8396b4cab7693e4b3498f3e40bf5c78194c5d | c4/planungsassistent-h124-1224 (sur c2a7bf47348) | Planungsassistent au bureau : quand un jour est ouvert, les onglets « Zu tun, Vorschlag, Vergleich, Einstellungen » ne sont plus écrasés ; la liste défile dessous. Images : bilder-C4-ABNAHME-3. À poser avant ou avec 976dce55d50, qui ouvre tous les jours | — | —
