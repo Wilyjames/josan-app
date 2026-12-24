@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1819,
+ "anzahl": 1820,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -152,6 +152,7 @@
   "src/__tests__/auto-geld-1214/geld-lexoffice-nie-automatisch-pglite.test.js",
   "src/__tests__/auto-plan-1214/autopilot-planung-pglite.test.js",
   "src/__tests__/auto-plan-1214/autopilot-tausch.test.jsx",
+  "src/__tests__/autonomie-einmal-1223/ohne-deckel-einmal-pglite.test.js",
   "src/__tests__/b1/b1-cas-lecture-de-fond-pglite.test.js",
   "src/__tests__/b5-entscheidung/b5-urlaubkuerzung-garde-pglite.test.js",
   "src/__tests__/b51-auto-max/auto-max-pglite.test.js",
