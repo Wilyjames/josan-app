@@ -439,7 +439,8 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
     // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : la Prognose se montre dès le premier jour couru et dit sa base
     // (ordre du Chef, 24.12.2026 ; hier : 14 jours). La couleur et la cloche ne la suivent qu'à partir de WIRTSCHAFT_SIGNAL_TAGE jours. AUS : hier.
-    const tageBasis = zeit && (+zeit.tageRest || 0) > 0 && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER) ? Math.max(0, +zeit.tageGelaufen || 0) : null, zuKurz = tageBasis === 0, ohneSignal = tageBasis != null && tageBasis < WIRTSCHAFT_SIGNAL_TAGE;
+    // E4 (24.12.2026) : die Basis, die der Schirm nennt (« aus N gelaufenen Tagen »), sind die Tage des gewählten Zeitraums : dieselben, mit denen der Takt gerechnet ist.
+    const tageBasis = zeit && (+zeit.tageRest || 0) > 0 && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER) ? Math.max(0, +(zeit.tageImFenster != null ? zeit.tageImFenster : zeit.tageGelaufen) || 0) : null, zuKurz = tageBasis === 0, ohneSignal = tageBasis != null && tageBasis < WIRTSCHAFT_SIGNAL_TAGE;
     const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv && !ohneSignal ? prognose.marge : null,
