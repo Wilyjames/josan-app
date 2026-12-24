@@ -16,5 +16,5 @@ export default function PlanLink({ view }) {
     return () => { w.disconnect(); p.remove(); };
   }, []);
   return <><span ref={ref} hidden />{platz ? createPortal(<Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "center", margin: "1.5rem 0 .75rem" }}>
-    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Leitwerk zeigen")}</ZpAktion></div></Zp>, platz) : null}</>;
+    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Digitalen Zwilling zeigen")}</ZpAktion></div></Zp>, platz) : null}</>;
 }

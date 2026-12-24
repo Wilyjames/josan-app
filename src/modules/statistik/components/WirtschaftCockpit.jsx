@@ -349,7 +349,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
-      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
+      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>

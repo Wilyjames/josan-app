@@ -2,9 +2,10 @@
 // Les pages d'hier (Ziele, Szenarien, Fristen, Vertretung, Verlauf …) restent entières : chargées seulement au clic.
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { reglerAn } from "../../zwillingRegler/etape7/stand.js";
+import { einstellenDarf } from "../../../lib/planspielRecht1223.js";
 import Host from "./Host.jsx";
 const Bisher = faul(() => import("../../zwillingRegler/etape7/ReglerSeite.jsx").then((m) => ({ default: m.ReglerAnsicht })));
 export default function Eingang({ meinsAuf = null }) {
   if (!reglerAn()) return null;   // la même porte qu'hier
-  return <Host meinsAuf={meinsAuf} bisher={<Bisher />} />;
+  return <Host meinsAuf={meinsAuf} bisher={einstellenDarf(true) ? <Bisher /> : null} />;   // Ziele, Fristen, Vertretung : au profil qui peut les régler (planspiel.einstellen)
 }

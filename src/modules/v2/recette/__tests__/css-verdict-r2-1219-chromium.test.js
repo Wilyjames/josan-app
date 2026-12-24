@@ -156,7 +156,7 @@ export function befunde(stand) {
     for (const [art, liste] of Object.entries(MUSTER)) for (const [n, re] of liste) { const x = re.exec(t); if (x) out.push({ wo, art, n, beleg: t.slice(Math.max(0, x.index - 50), x.index + 50).replace(/\s+/g, " ") }); }
     if (zustand === "null") for (const [n, re] of NULL_NULLEN) { const x = re.exec(t); if (x) out.push({ wo, art: "null0", n, beleg: t.slice(Math.max(0, x.index - 50), x.index + 50).replace(/\s+/g, " ") }); }
     if (profil === "MA") {
-      if (/Planspiel/.test(t)) out.push({ wo, art: "ma", n: "Leitwerk", beleg: "" });
+      if (/Planspiel/.test(t)) out.push({ wo, art: "ma", n: "Digitaler Zwilling", beleg: "" });
       const fremd = /Person MA-0[2-6]/.exec(t); if (fremd) out.push({ wo, art: "ma", n: "fremder Name", beleg: t.slice(Math.max(0, fremd.index - 40), fremd.index + 40).replace(/\s+/g, " ") });
       if (/Person MA-01/.test(t)) out.push({ wo, art: "ma", n: "eigener Name statt « Du »", beleg: "" });
     }

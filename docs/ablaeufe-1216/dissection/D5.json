@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94157
+  "lignes": 94252
  },
  "gestes": [
   {
@@ -686,7 +686,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:49",
-    "src/modules/zwillingRegler/leitstand/laden.js:190"
+    "src/modules/zwillingRegler/leitstand/laden.js:204"
    ]
   },
   {
@@ -722,7 +722,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:269"
+    "src/modules/zwillingRegler/leitstand/laden.js:306"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:298"
+    "src/modules/zwillingRegler/leitstand/laden.js:335"
    ]
   },
   {
@@ -1246,7 +1246,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:157"
    ]
   },
   {
@@ -1378,8 +1378,8 @@
     "src/lib/ketten/repository.js:175",
     "src/lib/ketten/repository.js:723",
     "src/lib/ketten/repository.js:746",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
    ]
   },
   {
@@ -1403,7 +1403,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:269"
    ]
   },
   {
@@ -1432,7 +1432,7 @@
    "wo": [
     "src/lib/ketten/repository.js:566",
     "src/lib/ketten/repository.js:804",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
    ]
   },
   {
@@ -1463,7 +1463,7 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:913",
     "src/lib/ketten/repository.js:945",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
    ]
   },
   {
@@ -1640,7 +1640,7 @@
     "src/lib/ketten/repository.js:1013",
     "src/lib/ketten/repository.js:1022",
     "src/lib/ketten/repository.js:1074",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
    ]
   },
   {
@@ -1714,7 +1714,7 @@
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:96",
     "src/lib/ketten/ersatzAbgelehnt.js:120",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
    ]
   },
   {
@@ -4382,7 +4382,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:318",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4400,7 +4400,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:319",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4418,7 +4418,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:190",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:204",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5189,7 +5189,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/zustand.js:151",
+   "recht": "src/modules/zwillingZustand/zustand.js:152",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5197,7 +5197,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:157"
    ]
   },
   {
@@ -6847,7 +6847,7 @@
    "id": "ketten.probe_ziehen",
    "titel": "Audit-Probe ziehen (qm, Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6865,7 +6865,7 @@
    "id": "ketten.luecken_schliessen",
    "titel": "Luecken schliessen (verwaltung)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6883,7 +6883,7 @@
    "id": "ketten.nachweis_paket_erstellen",
    "titel": "Nachweis-Paket erstellen (qm)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6901,7 +6901,7 @@
    "id": "ketten.meldung_vorbereiten",
    "titel": "Meldung vorbereiten (qm, ohne Tuer)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6919,7 +6919,7 @@
    "id": "ketten.stammdaten_anlegen",
    "titel": "Stammdaten anlegen (verwaltung, Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6937,7 +6937,7 @@
    "id": "ketten.pflichtdokumente_einholen",
    "titel": "Pflichtdokumente einholen",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6955,7 +6955,7 @@
    "id": "ketten.unterweisungen_zuweisen",
    "titel": "Unterweisungen zuweisen",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6973,7 +6973,7 @@
    "id": "ketten.konto_einladen",
    "titel": "App-Zugang einladen (master, unumkehrbar)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -6991,7 +6991,7 @@
    "id": "ketten.planbar_pruefen",
    "titel": "Planbarkeit pruefen (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7009,7 +7009,7 @@
    "id": "ketten.ln_abschliessen",
    "titel": "Leistungsnachweise abschliessen (lnb, Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7027,7 +7027,7 @@
    "id": "ketten.material_zuruecknehmen",
    "titel": "Material zuruecknehmen (material)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7045,7 +7045,7 @@
    "id": "ketten.unterkunft_beenden",
    "titel": "Unterkunft beenden (unterkunft)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7063,7 +7063,7 @@
    "id": "ketten.unterlagen_nachfordern",
    "titel": "Unterlagen nachfordern (verwaltung)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7081,7 +7081,7 @@
    "id": "ketten.abschluss_vorbereiten",
    "titel": "Abschluss vorbereiten (teamleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7099,7 +7099,7 @@
    "id": "ketten.lektion_beachten",
    "titel": "Lektion beachten (nur wenn Kontext lektionSchritte traegt)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "teamleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7136,7 +7136,7 @@
    "id": "ketten.fuehrerschein_erneuern",
    "titel": "fuehrerschein_erneuern (Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7154,7 +7154,7 @@
    "id": "ketten.fuehrerschein_einsaetze_sichern",
    "titel": "fuehrerschein_einsaetze_sichern (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7172,7 +7172,7 @@
    "id": "ketten.materialrueckgabe_erneuern",
    "titel": "materialrueckgabe_erneuern (Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7190,7 +7190,7 @@
    "id": "ketten.materialrueckgabe_einsaetze_sichern",
    "titel": "materialrueckgabe_einsaetze_sichern (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7208,7 +7208,7 @@
    "id": "ketten.nachweis_erneuern",
    "titel": "nachweis_erneuern (Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7226,7 +7226,7 @@
    "id": "ketten.nachweis_einsaetze_sichern",
    "titel": "nachweis_einsaetze_sichern (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7244,7 +7244,7 @@
    "id": "ketten.tuev_erneuern",
    "titel": "tuev_erneuern (Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7262,7 +7262,7 @@
    "id": "ketten.tuev_einsaetze_sichern",
    "titel": "tuev_einsaetze_sichern (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7280,7 +7280,7 @@
    "id": "ketten.ersatz_schichten_suchen",
    "titel": "ersatz_schichten_suchen (Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7298,7 +7298,7 @@
    "id": "ketten.ersatz_nachweis_pruefen",
    "titel": "ersatz_nachweis_pruefen (einsatzleiter)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7316,7 +7316,7 @@
    "id": "ketten.unterkunft_fahrt",
    "titel": "Unterkunft und Fahrgemeinschaft fuer den Ersatz pruefen (zwei Aufgaben)",
    "schreibt": "Todos fuer unterkunft und fahrgemeinschaft",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7337,7 +7337,7 @@
    "id": "ketten.kundeninformation",
    "titel": "Kunden ueber den Personalwechsel informieren (Aufgabe beim Teamleiter)",
    "schreibt": "Todo an teamleiter; Versand selbst bleibt dokumentAblage.versenden des Menschen",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1594",
@@ -7357,7 +7357,7 @@
    "id": "ketten.baustelle_anlegen",
    "titel": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7375,7 +7375,7 @@
    "id": "ketten.machbarkeit_entscheiden",
    "titel": "Machbarkeit pruefen und entscheiden (projektmanager)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7393,7 +7393,7 @@
    "id": "ketten.posten_eroeffnen",
    "titel": "Offene Posten je Funktion eroeffnen",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7411,7 +7411,7 @@
    "id": "ketten.material_planen",
    "titel": "Material planen (material)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7429,7 +7429,7 @@
    "id": "ketten.unterkunft_pruefen",
    "titel": "Unterkunft pruefen (unterkunft)",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7447,7 +7447,7 @@
    "id": "ketten.einweisung_vorbereiten",
    "titel": "Einweisung vorbereiten",
    "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
-   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
    "recht": "src/lib/roles.js:1567",
@@ -7671,7 +7671,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:318",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "peutAussi": [
     "master"
    ],
@@ -7681,7 +7681,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:260"
+    "src/modules/zwillingRegler/leitstand/laden.js:297"
    ]
   },
   {
@@ -7691,7 +7691,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:319",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
    "peutAussi": [
     "master"
    ],
@@ -7701,7 +7701,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:288"
+    "src/modules/zwillingRegler/leitstand/laden.js:325"
    ]
   },
   {
@@ -11916,7 +11916,7 @@
     {
      "geste": "ketten.probe_ziehen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Audit-Probe ziehen (qm, Kern)",
      "beleg": "src/lib/ketten/auditProbe.js:50",
@@ -11947,7 +11947,7 @@
     {
      "geste": "ketten.luecken_schliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Luecken schliessen (verwaltung)",
      "beleg": "src/lib/ketten/auditProbe.js:52",
@@ -11978,7 +11978,7 @@
     {
      "geste": "ketten.nachweis_paket_erstellen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Nachweis-Paket erstellen (qm)",
      "beleg": "src/lib/ketten/auditProbe.js:54",
@@ -12009,7 +12009,7 @@
     {
      "geste": "ketten.meldung_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "Meldung vorbereiten (qm, ohne Tuer)",
      "beleg": "src/lib/ketten/auditProbe.js:56",
@@ -12044,10 +12044,10 @@
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "nr": 5,
      "titel_de": "Dossier oeffnen (Luecken der Probe vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -12058,7 +12058,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -12110,7 +12110,7 @@
     {
      "geste": "ketten.stammdaten_anlegen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Stammdaten anlegen (verwaltung, Kern)",
      "beleg": "src/lib/ketten/aufnahme.js:51",
@@ -12141,7 +12141,7 @@
     {
      "geste": "ketten.pflichtdokumente_einholen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Pflichtdokumente einholen",
      "beleg": "src/lib/ketten/aufnahme.js:53",
@@ -12172,7 +12172,7 @@
     {
      "geste": "ketten.unterweisungen_zuweisen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Unterweisungen zuweisen",
      "beleg": "src/lib/ketten/aufnahme.js:55",
@@ -12203,7 +12203,7 @@
     {
      "geste": "ketten.konto_einladen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "App-Zugang einladen (master, unumkehrbar)",
      "beleg": "src/lib/ketten/aufnahme.js:60",
@@ -12234,7 +12234,7 @@
     {
      "geste": "ketten.planbar_pruefen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 5,
      "titel_de": "Planbarkeit pruefen (einsatzleiter)",
      "beleg": "src/lib/ketten/aufnahme.js:63",
@@ -12269,10 +12269,10 @@
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "nr": 6,
      "titel_de": "Dossier oeffnen (Planbarkeit vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -12283,7 +12283,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -12348,7 +12348,7 @@
     {
      "geste": "ketten.ln_abschliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Leistungsnachweise abschliessen (lnb, Kern)",
      "beleg": "src/lib/ketten/baustellenende.js:56",
@@ -12379,7 +12379,7 @@
     {
      "geste": "ketten.material_zuruecknehmen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Material zuruecknehmen (material)",
      "beleg": "src/lib/ketten/baustellenende.js:57",
@@ -12410,7 +12410,7 @@
     {
      "geste": "ketten.unterkunft_beenden",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Unterkunft beenden (unterkunft)",
      "beleg": "src/lib/ketten/baustellenende.js:58",
@@ -12441,7 +12441,7 @@
     {
      "geste": "ketten.unterlagen_nachfordern",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "Unterlagen nachfordern (verwaltung)",
      "beleg": "src/lib/ketten/baustellenende.js:59",
@@ -12472,7 +12472,7 @@
     {
      "geste": "ketten.abschluss_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 5,
      "titel_de": "Abschluss vorbereiten (teamleiter)",
      "beleg": "src/lib/ketten/baustellenende.js:60",
@@ -12503,7 +12503,7 @@
     {
      "geste": "ketten.lektion_beachten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 6,
      "titel_de": "Lektion beachten (nur wenn Kontext lektionSchritte traegt)",
      "beleg": "src/lib/ketten/repository.js:1224",
@@ -12535,13 +12535,13 @@
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "profil_text": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:239",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:250",
      "nr": 7,
      "titel_de": "Dossier der Baustellenende-Kette oeffnen",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister via kettenRepository.vorbereiten",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -12552,7 +12552,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -12570,10 +12570,10 @@
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
      "nr": 8,
      "titel_de": "Ja je Aufgabe (LN-Ruecklaeufe, Material, Unterkunft, Unterlagen, Abschluss)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schreibt": "Aufgaben (todoRepository.todoSpeichern) an zustaendige Stelle",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -12584,7 +12584,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -12684,7 +12684,7 @@
     {
      "geste": "ketten.fuehrerschein_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "fuehrerschein_erneuern (Kern)",
      "beleg": "src/lib/ketten/erneuerung.js:66",
@@ -12715,7 +12715,7 @@
     {
      "geste": "ketten.fuehrerschein_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "fuehrerschein_einsaetze_sichern (einsatzleiter)",
      "beleg": "src/lib/ketten/erneuerung.js:57",
@@ -12796,7 +12796,7 @@
     {
      "geste": "ketten.materialrueckgabe_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "materialrueckgabe_erneuern (Kern)",
      "beleg": "src/lib/ketten/erneuerung.js:68",
@@ -12827,7 +12827,7 @@
     {
      "geste": "ketten.materialrueckgabe_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "materialrueckgabe_einsaetze_sichern (einsatzleiter)",
      "beleg": "src/lib/ketten/erneuerung.js:57",
@@ -12907,7 +12907,7 @@
     {
      "geste": "ketten.nachweis_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "nachweis_erneuern (Kern)",
      "beleg": "src/lib/ketten/erneuerung.js:62",
@@ -12938,7 +12938,7 @@
     {
      "geste": "ketten.nachweis_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "nachweis_einsaetze_sichern (einsatzleiter)",
      "beleg": "src/lib/ketten/erneuerung.js:57",
@@ -12973,7 +12973,7 @@
      "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
      "nr": 3,
      "titel_de": "Erneuerungskette als Dossier vorbereiten",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "auch": [],
      "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57",
@@ -12987,7 +12987,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42",
       "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:51",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -13065,7 +13065,7 @@
     {
      "geste": "ketten.tuev_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "tuev_erneuern (Kern)",
      "beleg": "src/lib/ketten/erneuerung.js:64",
@@ -13096,7 +13096,7 @@
     {
      "geste": "ketten.tuev_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "tuev_einsaetze_sichern (einsatzleiter)",
      "beleg": "src/lib/ketten/erneuerung.js:57",
@@ -13256,7 +13256,7 @@
     {
      "geste": "ketten.ersatz_schichten_suchen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "ersatz_schichten_suchen (Kern)",
      "beleg": "src/lib/ketten/erneuerung.js:73",
@@ -13287,7 +13287,7 @@
     {
      "geste": "ketten.ersatz_nachweis_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "ersatz_nachweis_pruefen (einsatzleiter)",
      "beleg": "src/lib/ketten/erneuerung.js:75",
@@ -13368,7 +13368,7 @@
     {
      "geste": "ketten.plan_ersetzen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Ersatz in die Zelle schreiben (abgerechnet als)",
      "beleg": "src/lib/ketten/repository.js:342",
@@ -13403,7 +13403,7 @@
     {
      "geste": "ketten.bestaetigung_anfordern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Bestaetigung beim Ersatz anfordern",
      "beleg": "src/lib/ketten/repository.js:391",
@@ -13436,7 +13436,7 @@
     {
      "geste": "ketten.informationen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Material, Fahrgemeinschaft und LN-Management informieren",
      "beleg": "src/lib/ketten/repository.js:419",
@@ -13469,7 +13469,7 @@
     {
      "geste": "ketten.dokumente_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "Dokumente der Schicht nachfuehren (neue Version bei gesperrtem Inhalt)",
      "beleg": "src/lib/ketten/repository.js:443",
@@ -13506,7 +13506,7 @@
     {
      "geste": "ketten.unterkunft_fahrt",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 5,
      "titel_de": "Unterkunft und Fahrgemeinschaft fuer den Ersatz pruefen (zwei Aufgaben)",
      "beleg": "src/lib/ketten/repository.js:581",
@@ -13540,7 +13540,7 @@
     {
      "geste": "ketten.kundeninformation",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 6,
      "titel_de": "Kunden ueber den Personalwechsel informieren (Aufgabe beim Teamleiter)",
      "beleg": "src/lib/ketten/repository.js:599",
@@ -13577,10 +13577,10 @@
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
      "nr": 7,
      "titel_de": "Ersatz waehlen und Dossier vorbereiten",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
      "schreibt": "Kettenregister state:ketten via kettenRepository.vorbereiten",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:268",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13591,7 +13591,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
       "4": null,
       "5": null
      },
@@ -13609,10 +13609,10 @@
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
      "nr": 8,
      "titel_de": "Ersatz bestaetigen und Kette starten (Ja fuer einen Schritt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "schreibt": "Kettenregister via kettenRepository.starten",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13623,7 +13623,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
       "4": null,
       "5": null
      },
@@ -13641,10 +13641,10 @@
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
      "nr": 9,
      "titel_de": "Ja fuer einen einzelnen Schritt",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schreibt": "Freigabe im Kettenregister via kettenRepository.freigeben",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13655,7 +13655,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -13673,10 +13673,10 @@
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
      "nr": 10,
      "titel_de": "Freigegebenen Schritt ausfuehren (Plan ersetzen, Bestaetigung anfordern, informieren, Dokumente, Unterkunft/Fahrt, Kundeninfo)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "schreibt": "Wochenplan (planungRepository.writeWeekZusammengefuehrt), Glocken, Aufgaben laut wortlaut.js:248-255",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:261",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:272",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13687,7 +13687,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
       "4": null,
       "5": null
      },
@@ -13705,10 +13705,10 @@
      "ecran": "src/modules/ketten/components/KetteSteuerung.jsx:134",
      "nr": 11,
      "titel_de": "Erledigten umkehrbaren Schritt mit Pflichtgrund zurueckziehen",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:273",
      "schreibt": "Ruecknahme im Kettenregister und am Ziel via kettenRepository.schrittZurueckziehen",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:274",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13719,7 +13719,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:273",
       "4": null,
       "5": null
      },
@@ -13737,10 +13737,10 @@
      "ecran": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
      "nr": 12,
      "titel_de": "Naechsten Ersatz einplanen, wenn der Ersatz abgelehnt hat (Schalter ketten:ersatz_abgelehnt_1130)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
      "schreibt": "Kettenregister/Plan via ersatzAbgelehntWeiter",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -13751,7 +13751,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
       "4": null,
       "5": null
      },
@@ -13894,7 +13894,7 @@
     {
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 1,
      "titel_de": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
      "beleg": "src/lib/ketten/neuerAuftrag.js:56",
@@ -13925,7 +13925,7 @@
     {
      "geste": "ketten.machbarkeit_entscheiden",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 2,
      "titel_de": "Machbarkeit pruefen und entscheiden (projektmanager)",
      "beleg": "src/lib/ketten/neuerAuftrag.js:152",
@@ -13956,7 +13956,7 @@
     {
      "geste": "ketten.posten_eroeffnen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 3,
      "titel_de": "Offene Posten je Funktion eroeffnen",
      "beleg": "src/lib/ketten/neuerAuftrag.js:154",
@@ -13987,7 +13987,7 @@
     {
      "geste": "ketten.material_planen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 4,
      "titel_de": "Material planen (material)",
      "beleg": "src/lib/ketten/neuerAuftrag.js:156",
@@ -14018,7 +14018,7 @@
     {
      "geste": "ketten.unterkunft_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 5,
      "titel_de": "Unterkunft pruefen (unterkunft)",
      "beleg": "src/lib/ketten/neuerAuftrag.js:158",
@@ -14049,7 +14049,7 @@
     {
      "geste": "ketten.einweisung_vorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "nr": 6,
      "titel_de": "Einweisung vorbereiten",
      "beleg": "src/lib/ketten/neuerAuftrag.js:160",
@@ -14084,10 +14084,10 @@
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "nr": 7,
      "titel_de": "Dossier oeffnen (Machbarkeit und Unterkunft vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -14098,7 +14098,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -15065,7 +15065,7 @@
     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49"
    },
    "erkennung": {
-    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:190",
+    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:204",
     "fehlt_de": "Auslösung durch Zeit (Cron) statt durch Öffnen eines Leitstand-/Regelkreis-Schirms"
    },
    "signal": {
@@ -15083,13 +15083,13 @@
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
      "nr": 1,
      "titel_de": "Server meldet Vorwarnungen",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204",
      "schreibt": "RPC zwilling_vorwarnung_melden (Inhalt serverseitig, außerhalb des Lots)",
      "auch": [
       "master",
       "jedes Profil mit Leitstand-Lesung (ProfilZieleVoll)"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:190",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:204",
      "stufen": {
       "1": "Meldet Vorwarnung beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag im Client",
@@ -15098,7 +15098,7 @@
       "5": "Regler ohne Wirkung"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:190",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:204",
       "2": null,
       "3": null,
       "4": null,
@@ -15107,7 +15107,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204"
      },
      "schutz": null
     }
@@ -15136,10 +15136,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:318-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:362-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15157,12 +15157,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 1,
      "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:260",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:297",
      "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:318",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15171,16 +15171,16 @@
       "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:269",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:306",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:269",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:306",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
      },
      "schutz": null
     },
@@ -15190,12 +15190,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 2,
      "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:288",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:325",
      "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:319",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15204,16 +15204,16 @@
       "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:298",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:335",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:298",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:335",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:319"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363"
      },
      "schutz": null
     },
@@ -19539,7 +19539,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:90"
    },
    "endSignal": {
     "name": "keins",
@@ -19567,7 +19567,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:93",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:94",
       "2": null,
       "3": null,
       "4": null,
@@ -20414,7 +20414,7 @@
     "beleg": "src/modules/zwillingZustand/assistenten.js:409"
    },
    "erkennung": {
-    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
+    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:136",
     "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
    },
    "signal": {
@@ -20624,7 +20624,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:318",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:362",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -21175,10 +21175,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:404"
+    "beleg": "src/modules/zwillingMa/kette.js:407"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:588 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -21209,7 +21209,7 @@
       "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingMa/kette.js:585",
+      "1": "src/modules/zwillingMa/kette.js:588",
       "2": null,
       "3": null,
       "4": null,
@@ -21218,7 +21218,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingMa/kette.js:509"
+      "beleg": "src/modules/zwillingMa/kette.js:512"
      },
      "schutz": null
     }
@@ -23322,7 +23322,7 @@
    "text_de": "Eine Frist läuft heute oder morgen ab",
    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49",
    "erkennung": {
-    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:190",
+    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:204",
     "fehlt_de": "Auslösung durch Zeit (Cron) statt durch Öffnen eines Leitstand-/Regelkreis-Schirms"
    },
    "signal": {
@@ -23334,9 +23334,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:318-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:362-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -23957,7 +23957,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:90"
    }
   },
   {
@@ -24092,7 +24092,7 @@
    "text_de": "Ein Assistent oder der Kompass misst eine Abweichung (Unterkunft fehlt, Leerstand, Material unter Minimum, Statistik-Maßnahme fällig, Notation offen, Besetzung weicht ab, Planung Sakra/Funktion offen, Kraftstoff unplausibel, Fahrgemeinschaft).",
    "beleg": "src/modules/zwillingZustand/assistenten.js:409",
    "erkennung": {
-    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
+    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:136",
     "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
    },
    "signal": {
@@ -24216,9 +24216,9 @@
    "ablauf": "D5.zwillingMa.kettenbruchErkennen",
    "art": "db_schreiben",
    "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-   "beleg": "src/modules/zwillingMa/kette.js:404",
+   "beleg": "src/modules/zwillingMa/kette.js:407",
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:588 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -26625,7 +26625,7 @@
    "lot": 3
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:15",
+   "beleg": "src/modules/zwillingMa/quellen.js:16",
    "text_de": "Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt).",
    "marke": "Lohn — D-LOHN",
    "lot": 4
@@ -26649,13 +26649,13 @@
    "lot": 4
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:202",
+   "beleg": "src/modules/zwillingMa/quellen.js:218",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN",
    "lot": 4
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:144",
+   "beleg": "src/modules/zwillingMa/quellen.js:145",
    "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
    "marke": "Lohn — D-LOHN",
    "lot": 4
@@ -26697,13 +26697,13 @@
    "lot": 5
   },
   {
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:114",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:128",
    "text_de": "Lesen von state:ist und state:monatsabschluss (auf Status reduziert)",
    "marke": "Lohn — D-LOHN",
    "lot": 5
   },
   {
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:201",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:218",
    "text_de": "Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)",
    "marke": "Lohn — D-LOHN",
    "lot": 5
@@ -27300,7 +27300,7 @@
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
     "src/modules/planspiel1215/lesen/signale.js:79",
-    "src/modules/zwillingRegler/q2/bandPrognose.js:86",
+    "src/modules/zwillingRegler/q2/bandPrognose.js:87",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
     "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584",
@@ -27398,7 +27398,7 @@
    "lot": 2,
    "belege": [
     "src/modules/autopilotPlanung/tauschAuto.js:54",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
     "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
    ],
    "urteile_der_lots": [

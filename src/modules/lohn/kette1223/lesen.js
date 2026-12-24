@@ -9,14 +9,16 @@ import { planUngeleseneKw, planZeitraumUngelesen } from "../../../lib/planUngele
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
+import { ohneBetraege } from "./ohneBetraege.js";
 
 export { darfLohnKette };
 
 /** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
 const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
+const MEDIZIN_WARTEN_MS = 12000;   // plus long : « nicht geprüft », et la réponse qui arrive fait relire (lohnSicht.js)
 const atem = () => new Promise((r) => setTimeout(r, 0));   // entre deux calculs : l'écran reste vivant
-const PLAN = ["plan:index", "plan:week:*"];
-const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", ...PLAN];
+// les semaines du plan : planUngelesen.js (une semaine, nommée), jamais l'échec d'une de ses copies
+const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", "plan:index"];
 
 /** Les semaines et les Stammdaten avec les Sätze — ou celles que l'app tient déjà (`welt`). */
 async function planUndStamm(welt) {
@@ -34,9 +36,9 @@ async function planUndStamm(welt) {
  */
 export async function lohnKetteLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
   if (!darfLohnKette(profil)) return { darf: false };
-  const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, planbar] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
-    import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../../verwaltung/logic.js")]);
-  const [{ verwaltungRepository }, { sonstigeAntraegeRepository }, { sonderfallRepository }, { kraftstoffRepository }, { fuhrparkAbzugRepository }, { lohnExportRepository }, { lohnRepository, gearbeiteteFunktionen }, azkM, schritte, { monatPlatz }, { inSchritten }, { befundKarte }, { schluesselKarteNormalisieren }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../antraege/repository.js"), import("../sonderfall.js"),
+  const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, sperren, medizin] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
+    import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../lohnSperren1223.js"), import("../../verwaltung/medizinUrteil.js")]);
+  const [{ verwaltungRepository }, { sonstigeAntraegeRepository }, { sonderfallRepository }, { kraftstoffRepository }, { fuhrparkAbzugRepository }, { lohnExportRepository }, { lohnRepository }, azkM, schritte, { monatPlatz }, { inSchritten }, { befundKarte }, { schluesselKarteNormalisieren }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../antraege/repository.js"), import("../sonderfall.js"),
     import("../../kraftstoff/repository.js"), import("../fuhrparkAbzug.js"), import("../../dateien/lohnexport.js"), import("../repository.js"), import("../azkAuszahlungMonat.js"), import("../monatSchritte1223.js"), import("../lohnGeteilt1223.js"), import("../../../lib/inSchritten1223.js"), import("../../zeitbefund/leser.js"), import("../../../lib/format.js")]);
   const oder = (p) => Promise.resolve().then(p).catch((e) => { console.warn("[lohn-kette]", String((e && e.message) || e).slice(0, 160)); return null; });
   const M = rezept.LOHN_MONAT_LAGER;
@@ -44,7 +46,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
     oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen())]);
-  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute);
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []) });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
   const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
@@ -53,12 +55,12 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
     vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
     kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen"), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
-    sperren: null, res: null, zeilen: null, anomalien: null, blocker: null, planFehlt: "", planFrueher: "", pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
+    sperren: null, ungeprueft: null, res: null, zeilen: null, anomalien: null, blocker: null, planFehlt: "", planFrueher: "", pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
   // une semaine du plan pas lue (planUngelesen.js, la même question que l'écran Lohn) : dans le mois, il serait trop petit → rien n'est calculé ; avant, l'AZK et l'Ausgleich peuvent être faux → rien n'est « prêt »
   const ab = new Date(`${m}-01T12:00:00`), bis = new Date(+new Date(`${naechsterMonat(m)}-01T12:00:00`) - 864e5), davor = new Date(+ab - 864e5), anfang = new Date(2000, 0, 1, 12);
   D.planFehlt = planZeitraumUngelesen(weeks, ab, bis) ? planUngeleseneKw(weeks, ab, bis) || "eine Woche des Plans" : "";
   D.planFrueher = planZeitraumUngelesen(weeks, anfang, davor) ? planUngeleseneKw(weeks, anfang, davor) || "eine frühere Woche des Plans" : "";
-  if (D.planFehlt || leseFehlerFuer(RECHNEN) || !verwaltung) return D;   // une source du calcul manque : aucun montant à moitié
+  if (D.planFehlt || leseFehlerFuer(RECHNEN) || !verwaltung) return ohneBetraege(D);   // une source du calcul manque : aucun montant à moitié
   await atem();
   const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs);
   const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
@@ -81,7 +83,11 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const roh = rechne(m);
   await atem();
   D.res = sonst && kraft && fuhr ? L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft, monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd })) : null;
-  D.sperren = new Set((sd.mitarbeiter || []).filter((x) => x && (roh.rows || []).some((r) => r.maId === x.id)).filter((x) => !planbar.maPlanbarFuerEinsaetze((verwaltung.maDokumente || []).filter((d) => d && d.mitarbeiterId === x.id && !d.deletedAt), verwaltung.dokumentTypen, gearbeiteteFunktionen(roh, x.id, x.name), sd, new Date(jetztMs), { maId: x.id }).planbar).map((x) => x.id));   // la même règle que lohnSperren (LohnBereich.jsx)
+  // qui est gesperrt : le jugement même de l'écran Lohn-Monat. Un profil sans le droit médical a sa réponse du serveur : on pose les questions, on l'attend, puis on juge (comme la porte).
+  const urteil = () => sperren.lohnSperrenImMonat({ verwaltung, sd, res: roh, jetzt: new Date(jetztMs) });
+  D.sperren = urteil();
+  if (medizin.medizinVerdeckt()) { await Promise.race([medizin.medizinAbwarten(), new Promise((r) => setTimeout(r, MEDIZIN_WARTEN_MS))]); D.sperren = urteil(); }
+  D.ungeprueft = new Set([...D.sperren].filter(([, x]) => sperren.nurUngeprueft(x)).map(([id]) => id));
   await atem();
   if (D.vorschuesseOffen && D.kraftstoffOffen) {
     D.zeilen = pruef.lohnZeilenAus({ res: roh, vorschuesse: D.vorschuesseOffen, kraftstoff: D.kraftstoffOffen, statusMap, sd });
@@ -101,5 +107,5 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
-  return D;
+  return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
 }

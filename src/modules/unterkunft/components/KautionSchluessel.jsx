@@ -3,7 +3,7 @@
 //  clés (qui, depuis quand, retour, historique), protocole Einzug/Auszug avec photos.
 //  Monté par UnterkunftVertraege.jsx seulement sous read_from["unterkunft:kaution_schluessel"] = "an".
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -17,14 +17,18 @@ const ART_WORT = { gezahlt: "Eingezahlt", zurueck: "Zurückerhalten", einbehalte
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const fotoId = () => "ukprot-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
+const leerK = () => ({ art: "gezahlt", betrag: "", datum: heuteIso(), grund: "", ma: "", lohn: false });
+const leerS = () => ({ bezeichnung: "", inhaber: "", seit: heuteIso() });
+const leerP = () => ({ art: "einzug", datum: heuteIso(), zustand: "", maengel: "", zaehler: "" });
+
 export default function KautionSchluessel({ vertrag: vP = null, akteur = "", drole = "verwaltung", schreibRechte = null, toast, onGeaendert }) {
   const v = vP && typeof vP === "object" ? vP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);
   const rechte = { drole, schreibRechte };
   const [offen, setOffen] = useState(null);            // "kaution" | "schluessel" | "protokoll" | null
-  const [k, setK] = useState({ art: "gezahlt", betrag: "", datum: heuteIso(), grund: "", ma: "", lohn: false });
-  const [s, setS] = useState({ bezeichnung: "", inhaber: "", seit: heuteIso() });
-  const [p, setP] = useState({ art: "einzug", datum: heuteIso(), zustand: "", maengel: "", zaehler: "" });
+  const [k, setK] = useState(leerK);
+  const [s, setS] = useState(leerS);
+  const [p, setP] = useState(leerP);
   const [fotos, setFotos] = useState([]);
   const [historie, setHistorie] = useState(false);
   const saldo = kautionSaldo(v);
@@ -33,18 +37,28 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
   const protokolle = Array.isArray(v.protokolle) ? v.protokolle : [];
   const buchungen = Array.isArray(v.kautionBuchungen) ? v.kautionBuchungen : [];
 
-  const tun = async (f, ok) => {
-    try { await f(); toast && toast(tt(ok)); setOffen(null); onGeaendert && onGeaendert(); }
+  // A6 24.12 : un geste à la fois. Un double clic enregistrait deux fois la Kaution. Après l'enregistrement, les champs sont vides :
+  // le formulaire rouvert portait encore le montant et le motif d'avant.
+  const laeuft = useRef(false);
+  const tun = async (f, ok, leeren) => {
+    if (laeuft.current) return;
+    laeuft.current = true;
+    try { await f(); toast && toast(tt(ok)); if (leeren) { leeren(); setOffen(null); } onGeaendert && onGeaendert(); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { laeuft.current = false; }
   };
-  const kautionSenden = () => tun(() => kautionBuchen(v.id, { art: k.art, betrag: zahlAusDe(k.betrag), datum: k.datum, grund: k.grund,
-    lohnabzug: k.art === "einbehalten" && k.lohn && k.ma ? { maId: k.ma, name: k.ma } : null }, akteur, rechte), "Kaution gebucht ✓");
-  const schluesselSenden = () => tun(() => schluesselAusgeben(v.id, s, akteur, rechte), "Schlüssel ausgegeben ✓");
+  const kautionSenden = () => tun(async () => {
+    if (k.art === "einbehalten" && k.lohn && !k.ma.trim()) throw new Error("Mitarbeiter für den Lohnabzug fehlt.");
+    await kautionBuchen(v.id, { art: k.art, betrag: zahlAusDe(k.betrag), datum: k.datum, grund: k.grund,
+    lohnabzug: k.art === "einbehalten" && k.lohn && k.ma ? { maId: k.ma, name: k.ma } : null }, akteur, rechte);
+  }, "Kaution gebucht ✓", () => setK(leerK()));
+  const schluesselSenden = () => tun(() => schluesselAusgeben(v.id, s, akteur, rechte), "Schlüssel ausgegeben ✓", () => setS(leerS()));
   const protokollSenden = () => tun(async () => {
+    if (!p.zustand.trim()) throw new Error("Zustand ist Pflicht.");   // avant les photos : elles partaient déjà au serveur
     const ids = [];
     for (const f of fotos) { const id = fotoId(); await saveFile(id, f); ids.push(id); }
-    await protokollAnlegen(v.id, { ...p, fotoIds: ids }, akteur, rechte); setFotos([]);
-  }, "Protokoll gespeichert ✓");
+    await protokollAnlegen(v.id, { ...p, fotoIds: ids }, akteur, rechte);
+  }, "Protokoll gespeichert ✓", () => { setP(leerP()); setFotos([]); });
   const fotoOeffnen = async (id) => { try { const f = await getFile(id); if (f && f.data) downloadDataUrl(f.name || "protokoll.jpg", f.data); else toast && toast(tt("Foto nicht gefunden."), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } };
 
   return (

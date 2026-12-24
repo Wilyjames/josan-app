@@ -9,6 +9,8 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const INFO_SCHALTER = "ressourcen:info_1223";
 export function infoAn() { try { return schalterAn(INFO_SCHALTER) === true; } catch { return false; } }
+/** Chef, 23.12, 23:05 : la carte d'aujourd'hui ne bouge pas ; la version riche est rendue sous `unten`, ZwillingBefund la dessine tout en bas de la page, fermée. */
+const unten = (f) => (b, o) => { const reich = f(b, o); return reich === b ? b : { ...b, unten: reich }; };
 
 const tagMs = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
 export const kurzTag = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
@@ -32,7 +34,7 @@ const FZ_TUN = { tuev: "TÜV-Termin machen und das neue Datum eintragen", schade
 const FZ_FOLGE = { fuehrerschein: "ohne gültigen Führerschein", kein_fahrzeug: "ohne Auto", plaetze: "mit zu wenig Plätzen", unbekannt: "ohne erkannte Person", versicherung: "ohne Versicherungsschutz" };
 
 /** `liste` : les besoins (un Fahrer, une semaine) déjà filtrés par la vue ; `nur` : les motifs de la vue ou null. */
-export function fuhrparkInfo(b, { liste = [], nur = null, heute = "", uebernehmen = null, darf = true, fahrtage = null } = {}) {
+export const fuhrparkInfo = unten(function (b, { liste = [], nur = null, heute = "", uebernehmen = null, darf = true, fahrtage = null } = {}) {
   if (!infoAn() || !b || !liste.length || !heute) return b;
   const gruppen = new Map();
   for (const x of liste) {
@@ -79,11 +81,11 @@ export function fuhrparkInfo(b, { liste = [], nur = null, heute = "", uebernehme
   const gesamt = Number.isFinite(fahrtage) && fahrtage >= alleTage.length ? `${alleTage.length} von ${fahrtage} Fahrtagen` : z(alleTage.length, "Fahrtag", "Fahrtage");
   return { ...b, titel: `${gesamt} der nächsten 8 Wochen ${alleTage.length === 1 && !/von/.test(gesamt) ? "ist" : "sind"} nicht gesichert, der erste ${wann(karten[0].erster, heute)}`,
     sub: `${z(karten.length, "Ursache", "Ursachen")}, die nächste Fahrt zuerst.`, zahlen: nur ? kacheln.filter((k) => k.n) : kacheln, zeilen, listeLabel: "Ursachen, die nächste Fahrt zuerst", aktion: null };
-}
+});
 
 // ---------------------------------------------------------------- Fahrgemeinschaft
 /** `probleme` : les cas signalés (fgProblemRepository) ; la raison déjà connue de l'app vient dans la ligne. */
-export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = null, vorschlaege = [], heute = "", bis = "", zuSeg = null } = {}) {
+export const fahrgemeinschaftInfo = unten(function (b, { fahrgemeinschaften = [], probleme = null, vorschlaege = [], heute = "", bis = "", zuSeg = null } = {}) {
   if (!infoAn() || !b || b.ruhig) return b;
   const fgVon = new Map(fahrgemeinschaften.filter(Boolean).map((f) => [f.id, f])), auf = new Map();
   const zeilen = [];
@@ -131,12 +133,12 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
   const mitVorschlag = fertig.some((x) => String(x.key).startsWith("v|"));
   if (problem.size) zahlen.unshift({ n: problem.size, text: "Fahrgemeinschaften können so nicht fahren", ton: "orange", ...nurGleich(problem.size, fahrgemeinschaften.filter((f) => f && problem.has(f.id))) });
   return { ...b, ...(/offenes Problem/.test(b.titel) ? { titel: `${z(problem.size, "Fahrgemeinschaft kann", "Fahrgemeinschaften können")} so nicht fahren, die nächste ${wann(naechste, heute)}` } : {}), sub: "Die nächsten 14 Tage. Was eine Fahrt gefährdet, steht zuerst.", zahlen: zahlen.filter((k) => k.n), zeilen: fertig, aktion: mitVorschlag ? b.aktion : null };
-}
+});
 const berlin = (ts) => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ts)); } catch { return ""; } };
 
 // ---------------------------------------------------------------- Material
 /** `engpass` : materialEngpass (ce que le plan demande et que le Lager n'a pas ; `abTag` : le prochain jour du plan ; null : non calculé) ; `inventar` : lagerInventar. */
-export function materialInfo(b, { inventar = [], rueckgaben = [], engpass = [], heute = "", zuSeg = null } = {}) {
+export const materialInfo = unten(function (b, { inventar = [], rueckgaben = [], engpass = [], heute = "", zuSeg = null } = {}) {
   if (!infoAn() || !b || b.ruhig) return b;
   const art = new Map((inventar || []).map((a) => [a && a.id, a]));
   const knopf = (text, seg) => (typeof zuSeg === "function" ? { liste: [{ text, anker: "zwilling.mat-zeile", los: () => zuSeg(seg) }] } : null);
@@ -163,11 +165,11 @@ export function materialInfo(b, { inventar = [], rueckgaben = [], engpass = [], 
   const liste = (rang) => b.zeilen.filter((x) => x.rang === rang).map((x) => ({ key: x.key, text: x.wer, klein: x.was }));
   const zahlen = (b.zahlen || []).map((k, i) => { const l = liste(i); return l.length === k.n ? { ...k, text: ["Artikel unter dem Mindestbestand", "Artikel in 3 Wochen am Mindestbestand", "Rückgaben überfällig"][i] || k.text, liste: l, title: l.length ? "Zeigt die Artikel." : "Kein Artikel." } : k; });
   return { ...b, zahlen, zeilen, aktion: null };
-}
+});
 
 // ---------------------------------------------------------------- Unterkunft
 /** `kosten(u)` : le loyer du mois (monatsKostenAm, l'autorité du module) ; nuit d'un lit = loyer ÷ Plätze ÷ 30, estimé. */
-export function unterkunftInfo(b, { heute = "", kosten = null, oeffnen = null } = {}) {
+export const unterkunftInfo = unten(function (b, { heute = "", kosten = null, oeffnen = null } = {}) {
   if (!infoAn() || !b || b.ruhig) return b;
   const nacht = (u) => { const k = +kosten(u) || 0; return k > 0 && +u.plaetze > 0 ? k / +u.plaetze / 30 : 0; };
   const gelesen = typeof kosten === "function";   // Mietverträge noch nicht gelesen ≠ Miete fehlt
@@ -193,7 +195,7 @@ export function unterkunftInfo(b, { heute = "", kosten = null, oeffnen = null } 
   const zahlen = (b.zahlen || []).map((k, i) => { const l = gebucht.filter(liste[i]); return { ...k, liste: l.map((x) => ({ key: x.key, text: x.wer, klein: i === 0 ? z(x.info.leer.length, "Nacht", "Nächte") : x.was })), title: l.length ? "Zeigt die Buchungen." : "Keine Buchung betroffen." }; });
   const titel = summe ? `${b.titel}, ${eur(summe)} (geschätzt)` : b.titel;
   return { ...b, titel, sub: `Eine Nacht zählt als genutzt, wenn am selben oder am nächsten Tag eine Schicht ist.${ohnePreis ? ` ${z(ohnePreis, "Nacht", "Nächte")} ohne berechenbaren Preis.` : ""}`, zahlen, zeilen, aktion: null };
-}
+});
 
 /** Les nuits vides d'une même maison sont une ligne : même geste (ouvrir la maison), même effet. */
 function hausZeilen(zeilen, heute) {
@@ -225,7 +227,7 @@ function belegZeile(fehlt, heute) {
 }
 
 /** Le panneau Kraftstoff : les demandes sans trajet calculé deviennent une ligne ; chaque écart répond aux sept questions. */
-export function kraftstoffInfo(b, { anfragen = [], ohnePlan = [], schwelle = 10, belegeFehlen = [], heute = "" } = {}) {
+export const kraftstoffInfo = unten(function (b, { anfragen = [], ohnePlan = [], schwelle = 10, belegeFehlen = [], heute = "" } = {}) {
   if (!infoAn() || !b) return b;
   const von = new Map(anfragen.filter(Boolean).map((a) => [a.id, a])), seit = (a) => (a.createdAt || a.eingereichtAm ? berlin(a.createdAt || a.eingereichtAm) : "");
   const zeilen = (b.zeilen || []).map((zl) => {
@@ -242,4 +244,4 @@ export function kraftstoffInfo(b, { anfragen = [], ohnePlan = [], schwelle = 10,
   }
   if (belegeFehlen.length) zeilen.unshift(belegZeile(belegeFehlen, heute));
   return zeilen.length ? { ...b, ruhig: false, zeilen } : b;
-}
+});

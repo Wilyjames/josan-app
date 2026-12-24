@@ -18,7 +18,7 @@ const text = (v, n) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().sl
 /** Relu champ par champ. → { ok: true, wahl: { ruf, bereich, tun } } | { ok: false, grund } */
 export function stoppWahl(roh) {
   if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "stopp") return nein("Das ist kein Stopp.");
-  if (roh.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
+  if (roh.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = text(roh.ruf, 80); if (!ruf) return nein("Die Anfrage hat keine Kennung.");
   if (roh.bereich === "lohn") return nein("Lohn braucht keinen Stopp: Dort läuft nichts von allein.");
   if (!STOPP_BEREICHE.includes(roh.bereich) || !["stopp", "start"].includes(roh.tun)) return nein("Dieser Bereich ist nicht bekannt. Nichts wurde geöffnet.");

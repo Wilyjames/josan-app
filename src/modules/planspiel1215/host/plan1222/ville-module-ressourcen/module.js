@@ -19,8 +19,8 @@ export const RESSOURCEN = Object.freeze([
     } },
   { id: "fahrgemeinschaft", viertel: V, name: "Fahrgemeinschaft", haus: "prof.fahrgemeinschaft", orte: ["bed.fahrt", "mod.fahrgemeinschaft"], ansicht: "fahrgemeinschaft", rechte: ["fahrgemeinschaft"], personen: true,
     tut: "Rechnet die Gruppen bei jeder Planänderung neu und sucht die wenigsten Kilometer.",
-    quellen: [WOCHEN, ["fahrgemeinschaften", "Gruppen"], ["fgVorschlaege", "Vorschläge"]],
-    rechne: async ({ wochen, fahrgemeinschaften, fgVorschlaege }, { heute }) => (await import("../../../../zwillingRegler/verhalten/fahrgemeinschaftZwilling.js")).fahrgemeinschaftBefund({ weeks: wochen, fahrgemeinschaften, vorschlaege: fgVorschlaege, heute }) },
+    quellen: [WOCHEN, ["fahrgemeinschaften", "Gruppen"], ["fgVorschlaege", "Vorschläge"], ["fuhrpark", "Fahrzeuge", "wahl"]],   // C2 O6 : le TÜV de la voiture ; pas lue, la phrase le dit
+    rechne: async ({ wochen, fahrgemeinschaften, fgVorschlaege, fuhrpark: fp }, { heute }) => (await import("../../../../zwillingRegler/verhalten/fahrgemeinschaftZwilling.js")).fahrgemeinschaftBefund({ weeks: wochen, fahrgemeinschaften, vorschlaege: fgVorschlaege, heute, fahrzeuge: fp && Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : null }) },
   { id: "material", viertel: V, name: "Material", haus: "prof.material", orte: ["bed.material", "mod.material", "mod.matverfolgung"], ansicht: "material", rechte: ["material"],
     tut: "Leitet den Bedarf aus dem Plan ab, sieht den Mindestbestand voraus und holt Rückgaben am Baustellenende.",
     quellen: [WOCHEN, ["material", "Lager"]],

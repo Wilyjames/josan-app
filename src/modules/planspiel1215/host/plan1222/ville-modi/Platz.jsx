@@ -31,7 +31,7 @@ export default function Platz({ b, z, t }) {
     {b.oben.length ? <section data-vm-aufgaben=""><h4>Meine Aufgaben heute</h4>
       {(z.liste ? [...b.oben, ...b.rest] : b.oben).map((a) => <Aktion key={a.key} a={a} offen={z.auswahl === a.key} t={t} />)}
       <div className="vm-reihe">{b.rest.length ? <Wahl aria-pressed={z.liste} data-vm-alle="" onClick={() => t.wahl({ liste: !z.liste })}>{z.liste ? "Nur das Wichtigste" : `Alle anzeigen (${b.oben.length + b.rest.length}${b.restDringend ? `, ${b.restDringend} weitere dringend` : ""})`}</Wahl> : null}
-        {b.fremd ? <Wahl onClick={() => t.meinZwilling()}>{anzahlText(b.fremd, "weiterer Schritt", "weitere Schritte")} in „Mein Zwilling“</Wahl> : null}</div></section> : null}
+        {b.fremd ? <Wahl onClick={() => t.meinZwilling()}>{anzahlText(b.fremd, "weiterer Schritt", "weitere Schritte")} in „Mein Überblick“</Wahl> : null}</div></section> : null}
     {b.blick.length ? <section data-vm-blick=""><h4>Im Blick behalten · {b.blick.length}</h4><p className="vm-leise">Hier handelt jemand anderes.</p>
       {(z.liste ? b.blick : b.blick.slice(0, 3)).map((x) => <div key={x.key} className="vm-zeile"><span><b>{x.baustelle}</b><small>{[x.tag, x.was].filter(Boolean).join(" · ")}</small></span><span className="vm-marke">{x.wer}</span></div>)}
       {!z.liste && b.blick.length > 3 && !b.rest.length ? <Wahl onClick={() => t.wahl({ liste: true })}>Alle anzeigen ({b.blick.length})</Wahl> : null}</section> : null}

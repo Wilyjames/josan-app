@@ -4,13 +4,14 @@
 //  modul-verhalten ① : aucun import de verhalten/ dans App.jsx hors couche arbitrée). Lit les réponses passées (state:conf2) seulement
 //  sous la clé ; n'envoie rien : les boutons d'envoi de l'écran restent les seuls gestes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import ZvhPlatz from "./ZvhPlatz.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { erinnerungsPlan, VORLAUF_H } from "./erinnerungZeitpunkt.js";
+import { erinnerungsPlan, ohnePlan, VORLAUF_H } from "./erinnerungZeitpunkt.js";
 import { ZVH_CSS } from "./stil.js";
+import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const MAX = 8;
@@ -34,7 +35,13 @@ export default function WaErinnerung({ week, eins, statusVon, waState, an = unde
     if (!ein || !week || daten === undefined) return null;
     try { return erinnerungsPlan({ eins, statusVon, conf2: daten || {}, waState, monday: week.monday, jetzt: jetzt ? new Date(jetzt) : new Date() }); } catch { return null; }
   }, [ein, week, eins, statusVon, daten, waState, jetzt]);
-  if (!plan) return null;
+  const ohne = useMemo(() => {
+    if (!plan) return [];
+    try { return ohnePlan({ eins, statusVon, waState, monday: week.monday, jetzt: jetzt ? new Date(jetzt) : new Date() }); } catch { return []; }
+  }, [plan, week, eins, statusVon, waState, jetzt]);
+  if (!plan) return ein && week && daten === undefined && !q.isError ? <ZvhPlatz name="wa" hoehe={187} /> : null;   // la lecture court : la place de la carte est gardée
+  // l'heure d'envoi n'a pas pu être lue : ni « jetzt erinnern » ni « noch nicht bekommen », les deux seraient inventés
+  if (nichtAllesGeladen("state:wa")) return <section className="zvh no-print" data-anker="zwilling.wa-erinnern" aria-label={tt("Zwilling · Wann erinnern?")}><style>{ZVH_CSS}</style><p className="zvh-sub">{tt(LUECKE_TEXT)}</p></section>;
   const sofort = plan.filter((p) => p.jetzt).length;
   const sicht = alle ? plan : plan.slice(0, MAX);
   return (
@@ -43,8 +50,9 @@ export default function WaErinnerung({ week, eins, statusVon, waState, an = unde
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt("Zwilling · Wann erinnern?")}</span>
-          <h3 className="zvh-titel">{plan.length ? (sofort ? `${sofort} ${tt(sofort === 1 ? "Person jetzt erinnern" : "Personen jetzt erinnern")}` : tt("Heute muss niemand erinnert werden")) : tt("Alle offenen Schichten sind beantwortet")}</h3>
+          <h3 className="zvh-titel">{plan.length ? (sofort ? `${sofort} ${tt(sofort === 1 ? "Person jetzt erinnern" : "Personen jetzt erinnern")}` : tt("Heute muss niemand erinnert werden")) : tt(ohne.length ? "Noch niemand zu erinnern" : "Alle offenen Schichten sind beantwortet")}</h3>
           <p className="zvh-sub">{tt("Nach der Antwortgewohnheit der letzten 8 Wochen; ohne Gewohnheit gilt der Standard.")}</p>
+          {ohne.length ? <p className="zvh-sub" data-anker="zwilling.wa-ohne-plan"><b>{`${ohne.length} ${tt(ohne.length === 1 ? "Person hat den Plan noch nicht bekommen" : "Personen haben den Plan noch nicht bekommen")}`}</b>{`: ${ohne.map((p) => p.name).join(", ")}. ${tt("Erst den Plan senden, dann erinnern.")}`}</p> : null}
         </div>
       </div>
       {plan.length ? (

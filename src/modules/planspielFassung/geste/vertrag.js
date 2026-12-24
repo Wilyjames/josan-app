@@ -34,7 +34,7 @@ const person = (p) => (p && typeof p === "object" && text(p.name) ? { name: text
 /** Le message, relu champ par champ : rien d'inconnu ne passe. → { ok: true, wahl } | { ok: false, grund } */
 export function wahlLesen(roh) {
   if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "uebernehmen") return nein("Das ist keine Übernahme.");
-  if (roh.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
+  if (roh.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = text(roh.ruf, 80);
   if (!ruf) return nein("Die Übernahme hat keine Kennung.");
   if (Array.isArray(roh.schichten) && roh.schichten.length > MAX) return nein(`Zu viele Schichten auf einmal (${roh.schichten.length}, höchstens ${MAX}).`);   // jamais une moitié en silence
@@ -52,14 +52,14 @@ export function wahlLesen(roh) {
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, sperrt: z === "x" || (z === "f" && SPERRT.includes(x.profil)) };
   });
   if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Leitwerk", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Digitalen Zwilling", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
   let t; try { t = sp.getItem(ABLAGE); if (t) sp.removeItem(ABLAGE); } catch { return null; }
   if (!t) return null;
-  let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Leitwerk ist nicht lesbar."); }
-  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Leitwerk ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
+  let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Digitalen Zwilling ist nicht lesbar."); }
+  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Digitalen Zwilling ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
   return wahlLesen(o.geste);
 }
 /** Vient-il de NOTRE page, dans un cadre de cette fenêtre ? Même origine, et le chemin de la page. */

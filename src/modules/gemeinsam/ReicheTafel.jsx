@@ -1,10 +1,10 @@
 // ============================================================
-//  INFO-STANDARD (K11, 23.12.2026) — la tafel de tête d'un module : la situation en une phrase, puis trois à cinq choses à faire.
+//  INFO-STANDARD (K11, 23.12.2026) — la tafel d'un module : la situation en une phrase, puis trois à cinq choses à faire.
 //  Une ligne porte Was, Zeit, Folge et UN geste ; « Warum und woher? » ouvre les autres réponses ; le nombre ouvre la liste qui le compose.
 //  Elle ne calcule rien. Punkt : { key, gruppe, ton, was, zeit, folge, fragen:[[frage, antwort]], zahl, liste:{zeilen:[[…]], summe, gehe?:(i)=>void}, listeFehlt, knopf, los }
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import GanzUnten from "./GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; l'écran d'aujourd'hui reste au-dessus
 import "./reicheTafel.css";
 
 const GRUPPEN = [["jetzt", "Passiert gerade"], ["heute", "Heute noch"], ["woche", "Diese Woche"], ["spaeter", "Später"]];
@@ -40,12 +40,12 @@ function Punkt({ p, erst }) {
 export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker }) {
   const [alle, setAlle] = useState(false); const sicht = alle ? punkte : punkte.slice(0, ERST_ZEIGEN);
   return (
-    <section className="sec" data-anker={anker} data-zahl={punkte.length} aria-label={tt(titel)}><div className="sec-b rt">
+    <GanzUnten anker={anker} titel={titel} satz={satz}><div className="rt" data-zahl={punkte.length}>
       <p className="rt-satz">{tt(satz)}</p>
       {hinweis && <p className="rt-hinweis" role="status">{tt(hinweis)}</p>}
       {!punkte.length && leer && <p className="rt-hinweis">{tt(leer)}</p>}
       {GRUPPEN.map(([g, wort]) => { const l = sicht.filter((p) => p.gruppe === g); return l.length ? <div key={g} className="rt-gruppe"><h3>{tt(wort)} <span className="tnum">{punkte.filter((p) => p.gruppe === g).length}</span></h3><ul>{l.map((p) => <Punkt key={p.key} p={p} erst={p === punkte[0]} />)}</ul></div> : null; })}
       {punkte.length > ERST_ZEIGEN && <button type="button" className="linkbtn rt-alle no-print" aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (${punkte.length})`}</button>}
-    </div></section>
+    </div></GanzUnten>
   );
 }

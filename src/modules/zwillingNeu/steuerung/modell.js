@@ -15,8 +15,10 @@ const L = (x) => (Array.isArray(x) ? x : []);
 const kappt = (n) => Math.max(0, Math.min(n, BEREICH_MAX));
 /** Ce que l'Ablauf fait vraiment : son niveau, borné par ses pas. null = pas lu. */
 export const tutVon = (a) => (Number.isInteger(a.wirksam) ? kappt(Math.min(a.wirksam, a.deckel)) : null);
-export const gruppeVon = (pult, id) => L(pult && pult.domaenen).find((g) => g.id === id) || null;
-export const ablaufVon = (pult, id) => { for (const g of L(pult && pult.domaenen)) { const a = g.ablaeufe.find((x) => x.id === id); if (a) return a; } return null; };
+/** Tous les Bereiche, le Lohn compris (le Steuerpult le tient à part). */
+const alleGruppen = (pult) => [...L(pult && pult.domaenen), ...(pult && pult.lohn && L(pult.lohn.ablaeufe).length ? [pult.lohn] : [])];
+export const gruppeVon = (pult, id) => alleGruppen(pult).find((g) => g.id === id) || null;
+export const ablaufVon = (pult, id) => { for (const g of alleGruppen(pult)) { const a = g.ablaeufe.find((x) => x.id === id); if (a) return a; } return null; };
 
 /** Les cas de la semaine d'un Bereich ; null si la semaine n'est pas lue. */
 export function faelleVon(woche, gruppe) {
@@ -144,13 +146,13 @@ export function verlaufSicht(verlauf, pult) {
   return [...verlauf].sort((a, b) => String(b.am).localeCompare(String(a.am))).map((v) => {
     const [art, ...r] = String(v.ziel || "").split(":"), id = r.join(":"), neu = !gesehen.has(v.ziel); gesehen.add(v.ziel);
     const vor = v.vorher || {}, nach = v.nachher || {}, basis = { am: v.am, grund: v.grund || "", ziel: v.ziel, wer: DROLE_LABEL[v.von_profil] || "" };
-    if (art === "stopp") return { ...basis, name: BEREICH_NAME[id] || id, von: vor.gestoppt ? "Angehalten" : "In Betrieb", nach: nach.gestoppt ? "Angehalten" : "In Betrieb", zurueck: neu ? { art: nach.gestoppt ? "start" : "stopp", bereich: id } : null };
+    if (art === "stopp") return { ...basis, fuer: [id], name: BEREICH_NAME[id] || id, von: vor.gestoppt ? "Angehalten" : "In Betrieb", nach: nach.gestoppt ? "Angehalten" : "In Betrieb", zurueck: neu ? { art: nach.gestoppt ? "start" : "stopp", bereich: id } : null };
     const wort = (n) => (n == null ? "wie überall" : satzVon(n)), a = art === "ablauf" ? ablaufVon(pult, id) : null, dom = VON_BEREICH[id];
     const name = art === "bereich" ? (id === "global" ? "Alle Bereiche" : BEREICH_NAME[dom] || BEREICH_NAME[id] || (id === "zentral" ? "Zentrale" : id)) : a ? nameVon(a) : null;
     if (!name) return null;   // une ligne du catalogue sans nom lisible : elle reste dans « Verlauf » des anciennes pages
     let zurueck = null, warum = "";
     if (neu && art === "ablauf") { if (Number.isInteger(vor.stufe)) zurueck = { art: "ablauf", id, titel: name, von: nach.stufe, nach: vor.stufe }; else warum = "Nicht rücknehmbar: vorher galt die Stufe des Bereichs."; }
     if (neu && art === "bereich" && dom && Number.isInteger(nach.stufe)) zurueck = { art: "bereich", domaene: dom, bereich: id, von: nach.stufe, nach: Number.isInteger(vor.stufe) ? vor.stufe : null };
-    return { ...basis, name, von: art === "ablauf" && vor.stufe == null ? "wie der Bereich" : wort(vor.stufe), nach: wort(nach.stufe), zurueck, warum };
+    return { ...basis, fuer: [a ? a.domaene : id === "global" ? id : dom || id], name, von: art === "ablauf" && vor.stufe == null ? "wie der Bereich" : wort(vor.stufe), nach: wort(nach.stufe), zurueck, warum };
   }).filter(Boolean);
 }
