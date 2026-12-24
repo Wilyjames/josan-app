@@ -62,7 +62,7 @@ describe("③ Josan : la rangée des onglets au téléphone", () => {
     });
   }
   it("témoin : sans la feuille de la clé, la rangée défile et « Verlauf » sort du cadre", async () => {
-    const r = await messen(false);
+    const r = await messen(false, 320);   // 24.12.2026 : Wily n'a plus de cadre autour de ses cartes ; à 390 les cinq onglets tiennent même sans la clé, à 320 le défaut se voit encore
     expect(r.scroll).toBeGreaterThan(10);
     expect(r.knoepfe.at(-1).rechts).toBeGreaterThan(r.rechts);
   });
