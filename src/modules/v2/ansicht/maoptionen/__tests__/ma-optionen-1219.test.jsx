@@ -8,7 +8,7 @@
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
-import { COMMITS_APP_1223, FUSIONEN_APP_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
+import { COMMITS_APP_1223, FUSIONEN_APP_1223, FUSIONEN_BEIDE_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
 import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
@@ -203,7 +203,11 @@ describe("concept 10.5 · ④ gardes", () => {
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
-    const maOhne = einmal((rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
+    // 23.12 (e215c3ac999, josan:zwilling_eins_1223, AUS : null) : la carte « Morgen », ses trois morceaux mot pour mot ; un autre mot → l'écart reste.
+    const MA_MORGEN = [["lage = null, abend = null }) {", "lage = null }) {"],
+      ["/* josan:zwilling_eins_1223 : « Morgen » dès 16 h, sous la Schicht ; AUS : null */ const morgenKarte = abend ? abend({ gelesen: !!gelesen && Array.isArray(alle), anzahl: Array.isArray(alle) ? alle.length : null }) : null; const ", "const "],
+      ["stand || morgenKarte ? <>{heldKern}{morgenKarte}{stand}</>", "stand ? <>{heldKern}{stand}</>"]];
+    const maOhne = einmal((rev) => [...MA_MORGEN, ...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
     // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
     // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
     const HIN_UND_ZURUECK = [
@@ -248,7 +252,12 @@ describe("concept 10.5 · ④ gardes", () => {
         // un conflit résolu à la main n'est attribuable que si App.jsx, sans les compléments connus, est le MÊME texte que chez les DEUX parents
         const nurBekannte = () => { try { return konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => ohneBekannt(e) === ohneBekannt(c)); } catch { return false; } };
         if (konfl.length && nurBekannte()) continue;
-        if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
+        const heuteAutomatisch = () => /^[0-9a-f]{40,64}$/.test(baum) && git("diff", "--name-only", baum, c, "--", "src/modules/ma-design/MaHeute.jsx").trim() === "";
+        if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && (eltern.every((e) => maOhne(e) === maOhne(c)) || heuteAutomatisch())) continue;   // nommée ; MaHeute.jsx intact, ou tel que la fusion automatique le rend, à l'octet
+        // 24.12.2026 : conflit tranché sans une ligne écrite à la main — chaque endroit est, à l'octet, celui d'un des deux parents (git --cc n'a rien à montrer) ;
+        // les commits de ces parents sont jugés un par un ci-dessus, et l'état final par les listes fermées
+        if (konfl.length && git("diff-tree", "--cc", "--no-commit-id", c, "--", ...EPINGLES).trim() === "") continue;
+        if (konfl.length && FUSIONEN_BEIDE_1223.includes(c)) continue;   // nommée, relue ligne par ligne ; l'état final est prouvé à l'octet par les listes fermées
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         // nommée : la fusion a retiré à la main une ligne que ses deux parents écrivaient chacun ; App.jsx seul, MaHeute.jsx intact
         if (FUSIONEN_APP_1223.includes(c) && git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim() === "src/legacy/App.jsx" && eltern.every((e) => maOhne(e) === maOhne(c))) continue;

@@ -113,6 +113,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Réunion : LOTS-RESTES, suite (7bcbd484071) — une seule ligne à la main : le titre sans null (un parent) et « zu » (l'autre), les deux gardés
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
   "3c290560f22cd1fef2a9060da543c8ed29a617d4",   // h98 réuni dans h97b (c22b3c0af98)
   "7b5379294bc9a7020cac2b5135d43c4b21dd893b",   // Réunion avec h97c (3fa9753750d) et le lot du bandeau
@@ -157,6 +158,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
   "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
   "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Z2 : Réunion : LOTS-RESTES, suite (7bcbd484071)
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // c4/h98-konto-1223 (425c6f4b61d) sous nos gestes : `offen` d'un côté, `platz` et `unten` de l'autre ; l'envoi du Material garde son refus et sa mise à jour sur la liste du moment
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
   "c2c860cfee6e1b4f39c8939a7a903968b5a35b1b",   // Z2 : Réunion : A5, bancs rouges (3ab48fe6bd9)
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 : Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
@@ -167,4 +169,10 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
   "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
+]);
+
+// 24.12.2026 (P1) : fusions résolues à la main sur App.jsx ET MaHeute.jsx, relues ligne par ligne : chaque ligne écrite à la main réunit les ajouts des deux parents, rien d'autre
+export const FUSIONEN_BEIDE_1223 = Object.freeze([
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // c4/h98-konto-1223 (425c6f4b61d) sous nos gestes : `offen` d'un côté, `platz` et `unten` de l'autre ; l'envoi du Material garde son refus et sa liste du moment
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // c4/h98-konto-1223 (bf239b6ab6f) dans la version d'après : la carte « Morgen » d'un côté, « Antworten nicht geladen » et la place de l'autre
 ]);

@@ -243,7 +243,7 @@ describe("B · le week-end s'ouvre, s'écrit, reste facultatif", () => {
     // Limite déclarée : « la dernière » s'entend hors migrations de paie.
     const alleSql = fs.readdirSync(dir).filter((f) => f.endsWith(".sql"));
     const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
-    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(80);
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(81);   // 81 depuis 20261223520400_verlauf_lohnsaetze_1223, comme dans band-handeln-1213
     const mit = ohneLohn.sort()
       .filter((f) => /create or replace function public\.tagesbericht_tag_schreiben\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     const letzte = fs.readFileSync(path.join(dir, mit.at(-1)), "utf8");
