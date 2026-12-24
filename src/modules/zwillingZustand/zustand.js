@@ -56,6 +56,7 @@ export function faktAlsEintrag(f, erreichbar) {
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
+    ...(f.quelle === "netz" && Array.isArray(d.traeger) ? { traeger: d.traeger.map((x) => String(x || "")).filter(Boolean) } : null),   // JUMEAU-2 24.12 : qui porte ce pas, dit par le fait lui-même (miroir du serveur, 20261224008300)
     zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...(d.quelle_fakt ? { quelleFakt: String(d.quelle_fakt), quelleRegel: String(d.quelle_regel || "") } : null),   // 23.12 : une pré-alerte nomme le fait dont l'échéance approche
   };
 }
