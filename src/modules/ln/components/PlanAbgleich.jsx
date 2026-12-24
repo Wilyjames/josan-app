@@ -45,12 +45,13 @@ export default function PlanAbgleich({ dok, data, bueroProjekte = null, drole = 
     {geaendert && <div data-anker="ln-plan-geaendert" style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)" }}>
       <div style={ZEILE}><span className="kf-chip blau">{tt("Plan seither geändert")}</span><span style={LEISE}>{tt("Leistungsnachweis")}: {a.zeilen} · {tt("Wochenplan")}: {a.planZeilen} {tt("Zeilen")}. {tt("Nichts ändert sich von allein.")}</span></div>
       {a.anders.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-anders">{wer(x)}<span>{tt("hier")} {x.jetzt} · {tt("im Wochenplan")} <b>{x.plan}</b></span>{knopf("zeit", x, "Übernehmen", "Uhrzeit aus dem Wochenplan übernommen", "ln-plan-zeit-nehmen")}</div>)}
+      {a.schicht.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-schicht">{wer(x)}<span>{x.jetzt} · {tt("im Wochenplan jetzt in einer anderen Schicht")}</span>{knopf("schicht", x, "Übernehmen", "Schicht aus dem Wochenplan übernommen", "ln-plan-schicht-nehmen")}</div>)}
       {a.neu.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-neu">{wer(x)}<span>{tt("neu im Wochenplan")}: <b>{x.plan || tt("ohne Uhrzeit")}</b></span>{buero && knopf("zeile", x, "Zeile aufnehmen", "Zeile aus dem Wochenplan aufgenommen", "ln-plan-zeile-nehmen")}</div>)}
       {a.weg.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-weg">{wer(x)}<span style={LEISE}>{x.jetzt && x.jetzt + " · "}{tt("steht nicht mehr im Wochenplan, bleibt hier")}</span></div>)}
     </div>}
     {a.planOhne.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-ohne">{wer(x)}<span style={LEISE}>{x.jetzt} · {tt("Im Wochenplan fehlt diese Uhrzeit noch")}</span>
       {onZumPlan && <button type="button" className="linkbtn" onClick={onZumPlan}>{tt("→ Wochenplan")}</button>}</div>)}
-    {a.genommen.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-genommen">{wer(x)}<span style={LEISE}>{x.jetzt && x.jetzt + " · "}{tt(x.art === "zeile" ? "Zeile aus dem Wochenplan aufgenommen" : "Uhrzeit aus dem Wochenplan übernommen")}</span>
+    {a.genommen.map((x) => <div key={x.key} style={ZEILE} data-anker="ln-plan-genommen">{wer(x)}<span style={LEISE}>{x.jetzt && x.jetzt + " · "}{tt(x.art === "zeile" ? "Zeile aus dem Wochenplan aufgenommen" : x.art === "schicht" ? "Schicht aus dem Wochenplan übernommen" : "Uhrzeit aus dem Wochenplan übernommen")}</span>
       {knopf("zurueck", x, "Rückgängig", "Zurückgenommen", "ln-plan-zurueck")}</div>)}
     {fehltZuletzt && offen}
   </>);
