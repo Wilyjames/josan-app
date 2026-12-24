@@ -916,7 +916,7 @@ function margeDerBaustelle(welt, name) {
 //  mène à SON écran : une leçon de logement ne doit ni manquer parce que le
 //  volet n'aurait lu que les Leistungsnachweise, ni renvoyer au mauvais écran.
 // ------------------------------------------------------------
-const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material" });
+const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material", plan: "plan" });
 
 function lektionenFuer(welt, kontext) {
   if (!hat(welt, "lehren")) return ungelesen("Lektionen", "erfahrung", "quelle_fehlt");

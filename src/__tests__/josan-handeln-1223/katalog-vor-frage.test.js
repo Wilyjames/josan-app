@@ -1,0 +1,45 @@
+// 24.12.2026 — essayé dans la vraie app : 16 ordres du catalogue sur 32 répondaient à côté. Chaque ordre qui ouvre un écran, mot pour mot et dit de trois autres façons, est reconnu avant toute question ;
+// l'écran s'ouvre sans « Ja » et par son nom. Une vraie question reste une question.
+import { it, expect, beforeEach, afterAll } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { katalogOrdre, katalogSchirm, schirmAuf, SCHIRM_NAME } from "../../lib/assistent/katalogOrdre1224.js"; import { alsBefehl } from "../../lib/assistent/hoeflich1224.js";
+import { KATALOG_AUFTRAG_1219 as REGEL } from "../../lib/assistent/auftragKatalog1219.js"; import { SMART_KATALOG } from "../../lib/smart/katalog.js"; import { auftragAusSatz } from "../../lib/assistent/auftragAusSatz.js"; import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
+import { nurFrage } from "../../lib/assistent/wissen/planbar1224.js"; import { bueroBefehl } from "../../modules/assistent/handelnBuero.js"; import { ansichtenVon } from "../../lib/roles.js";
+const AN = { "josan:zwilling_eins_1223": "an", "josan:auftraege_katalog_1219": "an", "josan:voll_handeln_1213": "an" };
+beforeEach(() => schalterLeserSetzen(() => AN)); afterAll(() => schalterLeserSetzen(null));
+/** Pour chaque ordre, trois autres façons de le dire (sans « Kannst du … ? », jugé à part). */
+const ANDERS = {
+  "plan-a3": ["Leg eine Nachtschicht auf dieselbe Zeile", "Bitte die Nachtschicht auf dieselbe Zeile legen", "Lege die Nachtschicht in dieselbe Zeile"],
+  "pers-a2": ["Bereite die Aufnahme eines neuen Mitarbeiters oder einer neuen Person vor", "Bitte die Aufnahme einer neuen Person vorbereiten", "Aufnahme einer neuen Person vorbereiten"],
+  "ln-a2": ["Ordne den Scan der Baustelle zu", "Scan einer Baustelle zuordnen", "Bitte ordne diesen Scan seiner Baustelle zu"], "ln-a6": ["Erstell das Nachweis-Paket für den Auftrag", "Nachweis-Paket für einen Auftrag erstellen", "Bitte das Nachweis-Paket für den Auftrag erstellen"],
+  "lohn-a3": ["Simulier den Abschluss ohne offene Punkte", "Den Abschluss ohne die offenen Punkte simulieren", "Bitte simuliere den Abschluss ohne offene Punkte"], "lohn-a4": ["Nachweise des Monats vorbereiten", "Bereite bitte die Nachweise für den Monat vor", "Bitte die Nachweise vom Monat vorbereiten"],
+  "lohn-a5": ["Trage die fehlenden Stundensätze ein", "Fehlende Stundensätze eintragen", "Bitte die fehlenden Stundensätze eintragen"], "lohn-a6": ["Abschluss des Monats vorbereiten", "Bereite den Abschluss vom Monat vor", "Bitte den Abschluss des Monats vorbereiten"],
+  "fz-a4": ["Fahrten der Woche vorbereiten", "Bereite die Fahrten für die Woche vor", "Bitte die Fahrten der Woche vorbereiten"], "fz-a5": ["Meldung eines Ereignisses an die Versicherung vorbereiten", "Bereite die Meldung an die Versicherung vor", "Bitte die Meldung des Ereignisses an die Versicherung vorbereiten"],
+  "fuel-a2": ["Beleg seiner Fahrt zuordnen", "Ordne den Beleg der Fahrt zu", "Bitte einen Beleg seiner Fahrt zuordnen"], "fuel-a3": ["Schlage eine Einbehaltung vor", "Einbehaltung vorschlagen", "Bitte eine Einbehaltung vorschlagen"],
+  "unt-a3": ["Fahrt gegen Unterkunft für einen Auftrag vergleichen", "Vergleich Fahrt gegen Unterkunft für den Auftrag", "Bitte Fahrt und Unterkunft für einen Auftrag vergleichen"], "unt-a4": ["Prüf die Fälle, die nicht beurteilbar sind", "Nicht beurteilbare Fälle prüfen", "Bitte die nicht beurteilbaren Fälle prüfen"],
+  "fg-a4": ["Prüf die Fahrten nach einem Ersatz", "Fahrten nach dem Ersatz prüfen", "Bitte die Fahrten nach einem Ersatz prüfen"], "wi-a2": ["Offene Kosten zuordnen", "Ordne bitte die offenen Kosten zu", "Bitte die offenen Kosten zuordnen"],
+  "wi-a3": ["Simulier einen Auftrag mit Unterkunft statt Fahrt", "Auftrag mit Unterkunft statt Fahrt simulieren", "Bitte einen Auftrag mit Unterkunft statt Fahrt simulieren"], "wi-a4": ["Monatsbericht für die Geschäftsführung vorbereiten", "Bereite den Monatsbericht vor", "Bitte den Monatsbericht für die Geschäftsführung vorbereiten"],
+  "wi-a5": ["Speicher diese Variante", "Diese Variante speichern", "Bitte speichere diese Variante"], "qm-a3": ["Starte eine Audit-Probe für den Auftrag", "Audit-Probe für einen Auftrag starten", "Bitte die Audit-Probe für den Auftrag starten"], "qm-a4": ["Nachweis-Paket vorbereiten", "Bereite ein Nachweis-Paket vor", "Bitte das Nachweis-Paket vorbereiten"],
+  "qm-a5": ["Schreibe eine Lektion für die Baustelle", "Lektion für eine Baustelle schreiben", "Bitte eine Lektion für die Baustelle schreiben"], "qm-a6": ["Meldung an den Auftraggeber vorbereiten", "Bereite eine Meldung an den Auftraggeber vor", "Bitte die Meldung an den Auftraggeber vorbereiten"],
+  "kom-a2": ["Nachricht mit dem Plan vorbereiten", "Bereite eine Nachricht mit dem Plan vor", "Bitte die Nachricht mit dem Plan vorbereiten"], "kom-a3": ["Übersetze das für eine Person", "Das für eine Person übersetzen", "Bitte übersetz das für eine Person"],
+  "dok-a1": ["Lege einen Scan zu seiner Baustelle ab", "Scan zu seiner Baustelle ablegen", "Bitte den Scan zur Baustelle ablegen"], "dok-a2": ["Erstelle die Dokumentation einer Abteilung für den Monat", "Dokumentation einer Abteilung für einen Monat erstellen", "Bitte die Dokumentation der Abteilung für einen Monat erstellen"],
+  "sys-a2": ["Setze ein Recht für eine Rolle", "Recht für eine Rolle setzen", "Bitte ein Recht für die Rolle setzen"], "sys-a3": ["Spiele eine Sicherung ein", "Sicherung einspielen", "Bitte eine Sicherung einspielen"], "sys-a4": ["Unbekannte Namen eines Imports bereinigen", "Bereinige unbekannte Namen vom Import", "Bitte die unbekannten Namen des Imports bereinigen"],
+};
+const alle = SMART_KATALOG.filter((e) => e.art === "auftrag" && REGEL[e.id] && REGEL[e.id].oeffnen);
+const befehlFuer = (s, kontext) => { const k = katalogOrdre(alsBefehl(s) || s); return k && { k, b: bueroBefehl(k.satz, { welt: {}, kontext }) || vollBefehl(auftragAusSatz(k.satz, { tueren: { gehZu: () => {} } })) }; };
+
+it("chaque ordre du catalogue est reconnu mot pour mot, poli, et dans trois autres tournures", () => {
+  const faux = []; for (const e of SMART_KATALOG.filter((x) => x.art === "auftrag" && x.ansicht && x.id !== "dok-a3")) for (const s of [e.satz, `Bitte ${e.satz[0].toLowerCase()}${e.satz.slice(1)}`, ...(ANDERS[e.id] || [])]) { const k = katalogOrdre(s); if (!k || k.id !== e.id || nurFrage(s)) faux.push([e.id, s, k && k.id]); }
+  expect(faux).toEqual([]);
+});
+it("celui qui n'a pas encore de geste ouvre SON écran, nommé, sans « Ja » ; pas pour un profil qui ne l'a pas", () => {
+  const kontext = { drole: "master", person: { name: "Eva Test" } }; const ohne = [];
+  for (const e of alle) { const { k, b } = befehlFuer(e.satz, kontext); if (b.buero || b.auftrag.schritte[0].porte !== "gehZu") continue; const a = schirmAuf(b, { kontext, kat: k }); if (!a || !a.ziel || a.ziel.view !== REGEL[e.id].oeffnen || !a.f.saetze[0].text.includes(SCHIRM_NAME[a.ziel.view])) ohne.push([e.id, a && a.f.saetze[0].text]); }
+  expect(ohne).toEqual([]); for (const e of alle) if (ansichtenVon("master").includes(e.ansicht)) expect(SCHIRM_NAME[REGEL[e.id].oeffnen]).toBeTruthy();
+  const { k, b } = befehlFuer("Spiel eine Sicherung ein.", { drole: "fuhrpark" }); const z = schirmAuf(b, { kontext: { drole: "fuhrpark" }, kat: k }); expect(z.ziel).toBe(null); expect(z.f.saetze[0].text).toContain("gehört nicht zu deinem Profil");
+});
+it("une vraie question, une autre phrase, la clé éteinte : jamais un ordre du catalogue", () => {
+  for (const s of ["Welche Stundensätze fehlen?", "Wer hat offene Kosten zugeordnet?", "Sind die Fahrten der Woche vorbereitet?", "Wie bereite ich den Abschluss des Monats vor?", "Was passiert ohne die offenen Punkte beim Abschluss?", "Hallo Josan", "Bitte die Einbehaltung nicht vorschlagen", "Plane Max Muster morgen in Hanau ein", "Zeig mir die Fahrten"]) expect([s, katalogOrdre(s)]).toEqual([s, null]);
+  schalterLeserSetzen(() => ({})); expect(katalogOrdre("Trag die fehlenden Stundensätze ein.")).toBe(null); expect(schirmAuf({ auftrag: { id: "oeffnen", schritte: [{ porte: "gehZu", args: { view: "plan" } }] } })).toBe(null);
+});
+it("la carte ne montre plus les mots de la machine", () => { const b = vollBefehl(auftragAusSatz("Schick Max Muster eine Nachricht: Bitte melden", { tueren: { sende: () => {}, gehZu: () => {} } })); expect(JSON.stringify([b.entwurf, b.pruefungen])).not.toMatch(/Aktion im Katalog|Stufe \d/); });
+it("un ordre que rien ne prépare ouvre son écran au lieu de répondre à côté", () => { const k = katalogOrdre("Bereite die Leistungsnachweise einer Woche für einen Kunden vor."); expect(k.regel).toBe(null); const a = schirmAuf(katalogSchirm(k), { kontext: { drole: "lnb" }, kat: k }); expect(a.ziel).toEqual({ view: "ln" }); expect(a.f.saetze[0].text).toBe("Ich öffne „Leistungsnachweise“."); expect(katalogSchirm(null)).toBe(null); });
