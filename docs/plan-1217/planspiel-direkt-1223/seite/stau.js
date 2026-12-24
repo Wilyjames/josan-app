@@ -42,6 +42,7 @@ const STAU = (() => {
     pruefen: ['Wartet auf eine Prüfung', 'fehlt eine Prüfung', 'Ansehen, dann annehmen oder zurückgeben.'],
     beleg: ['Tankbeleg fehlt', 'fehlt ein Tankbeleg', 'An den Tankbeleg erinnern.'],
     rechnung: ['Rechnung fehlt', 'fehlt eine Rechnung', 'Die Rechnung schreiben oder ihre Nummer eintragen.'],
+    defizit: ['Im Minus', 'macht eine Baustelle oder ein Projekt Minus', 'Die Ursache prüfen: Kosten, Rechnungen, Stunden.'],
     zahlung: ['Zahlung offen', 'ist eine Rechnung noch nicht bezahlt', 'Die Rechnung im Rechnungsausgang öffnen und beim Kunden nachfassen.'],
     zuordnung: ['Kosten ohne Baustelle', 'gehören Kosten noch zu keiner Baustelle', 'Den Vorschlag annehmen oder eine Baustelle wählen.'],
     projekt: ['Auftrag oder Projekt fehlt', 'fehlt ein Auftrag oder ein Projekt', 'Die Stunden einem Projekt zuordnen oder einen Nachtrag schreiben.'],
@@ -70,7 +71,9 @@ const STAU = (() => {
   const REGEL = [
     ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
-    ['abweichung', o => /^Abweichung( –|$)/.test(o.n || '')],   // vor „ln“: Eine Abweichung ist auch ein Blatt, hat aber nichts mit einem Leistungsnachweis zu tun
+    ['abweichung', (o, t) => /^Abweichung( –|$)/.test(o.n || '') || /(^|¦ )Nichtkonformität/.test(t)],
+    ['defizit', (o, t) => /Defizit (vermutet|bestätigt)/.test(t)],   // vor „rechnung“: Das Minus hat eigene Wege (FONCTIONS-1, 25.12.)
+    ['zahlung', (o, t) => /überfällig.*Zahlung|Zahlung nachfassen/.test(t)],   // vor „ln“: Eine Abweichung ist auch ein Blatt, hat aber nichts mit einem Leistungsnachweis zu tun
     ['unfall', o => /^Unfall( –|$)/.test(o.n || '')],
     ['stunden', (o, t) => /Ist-(Zeiten|Stunden)/.test(t)],
     ['kenntnis', (o, t) => /als abwesend eingetragen|^Heute nicht da/.test(t) || (o.a === 'mappe' && o.k === 'gemessen')],
@@ -83,7 +86,7 @@ const STAU = (() => {
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
-    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],
+    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür|ist kein Bett/.test(t)],
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
     ['fahrt', (o, t) => /Mitfahrt ist nicht eingetragen|Personen? ohne Fahrt/.test(t)],
     ['abwesend', (o, t) => /Abwesenheit .*nicht geklärt|Abwesenheit ungeklärt/.test(t)],
@@ -92,7 +95,7 @@ const STAU = (() => {
     ['nachricht', (o, t) => /[Nn]och nicht gelesen|geschrieben, das Büro noch nicht/.test(t)],
     ['bericht', (o, t) => o.a === 'mappe' && /Offen am|Tage? offen|früheren Wochen offen/.test(t)],
     ['ln', (o, t) => (o.a === 'blatt' && !/bestätigt|Tankbeleg|nutzbar/.test(t)) || /Leistungsnachweise?( offen|: fehlt| fehlt|: \d+ von|n? nicht)|geschuldeten Tag|^LN fehlt|Nachweis(e)? offen/.test(t)],
-    ['absage', (o, t) => /^(schicht|mensch|helm|bau|signal)$/.test(o.a) && /abgelehnt/.test(t)],
+    ['absage', (o, t) => /^(schicht|mensch|helm|bau|signal)$/.test(o.a) && /abgelehnt|Absage gemeldet|ist abwesend|(^|¦ )[Aa]bwesend/.test(t)],   // wer krank oder abwesend ist, braucht Ersatz (JUMEAU-2, 25.12.: 504 Sachen standen unter „Anderer Grund“)
     ['person', (o, t) => /[Nn]iemand (war )?eingeteilt|es fehlt \d+ ×|Person(en)? fehl|keine Person|niemand da|Schicht steht|können so nicht stattfinden/.test(t)],
     ['doppelt', (o, t) => /gleichzeitig|[Dd]oppelt eingeteilt|¦ doppelt ¦/.test(t)],
     ['sakra', (o, t) => /Sakra eingeteilt|Sakra: nicht/.test(t)],
@@ -107,7 +110,7 @@ const STAU = (() => {
     ['konto', (o, t) => /Kont(o|en)/.test(t)],
     ['bestand', (o, t) => /Unter dem Mindestbestand|^Nur \d+ Stück frei im Lager|^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
     ['defekt', (o, t) => /defekt|noch nicht entschieden|Verlust/.test(t)],
-    ['rueckgabe', (o, t) => /draußen|Die Rückgabe ist|Rückgabetag/.test(t)],
+    ['rueckgabe', (o, t) => /draußen|Die Rückgabe ist|Rückgabetag|Menge ist nicht mehr bei/.test(t)],
     ['material', (o, t) => /^Es fehl(en|t) \S|fehlt das Material|Material ist nicht bereitgestellt/.test(o.g || '')],
     ['lager', (o, t) => /Lager|Baustelle ausgegeben/.test(t)],
     ['uebernahme', (o, t) => /Übernahme (ist )?nicht unterschrieben/.test(t)],   // vor „fahrzeug“: TÜV und Versicherung sind in Ordnung, nur die Unterschrift fehlt (JUMEAU-1, 24.12.)
