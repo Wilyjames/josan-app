@@ -307,7 +307,7 @@ async function faelligeEinmal(ctx, porten) {
   if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
-  let ok = 0; let ko = 0; const angehalten = [];
-  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }); }
-  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}) };   // angehalten : clé Stopp AN seulement
+  let ok = 0; let ko = 0; let weg = 0; const angehalten = [];
+  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; if (r.grund === "fakt_weg") weg += 1; }); }
+  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}), ...(weg ? { fakt_weg: weg } : {}) };   // angehalten : clé Stopp AN seulement · fakt_weg : retenus, leur fait manque (laufTakt1221.js)
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier
