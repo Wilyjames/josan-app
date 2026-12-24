@@ -9,10 +9,11 @@
 //  Après le oui, il montre le compte rendu étape par étape, mot pour mot ; et
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt as ttRoh } from "../../../i18n.js"; import { leichteKarte } from "../../../lib/assistent/leicht1224.js";
 import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
+const leichtTt = (s) => leichteKarte(ttRoh(s));   // MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
 const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.DURCH]: "durchgeführt",
   [SCHRITT_STAND.GESCHEITERT]: "nicht durchgeführt",
@@ -26,7 +27,7 @@ const offenKopf = (l) => { const g = gefallenerSchritt(l && l.bericht); return (
 const GANZ = { maxHeight: "none", overflow: "visible", paddingBottom: 0, WebkitMaskImage: "none", maskImage: "none" };
 /** S2 (23.12) : un long mot à gauche (« Beispielhausen Bf, 14.12. bis 18.12. ») prenait toute la largeur du téléphone, le nom s'écrivait lettre par lettre. */
 const SPALTEN = { gridTemplateColumns: "min(37%, 12rem) minmax(0, 1fr)" };
-function Bericht({ bericht, anker }) {
+function Bericht({ bericht, anker, tt = ttRoh }) {
   return (
     <ol className="jab-bericht" data-anker={anker} style={kontoHandelnAn() ? GANZ : undefined}>
       {bericht.map((b, i) => (
@@ -52,7 +53,7 @@ function Bericht({ bericht, anker }) {
  */
 /** G1 (12.11.2026) — le nombre et les motifs d'un contrôle qui en porte (le
  *  Zwilling) ; rien pour les autres, donc rendu identique quand AUS. */
-function pruefungZahl(p) {
+function pruefungZahl(p, tt = ttRoh) {
   if (!p || typeof p.zahl !== "number") return null;
   const g = Array.isArray(p.gruende) ? p.gruende : [];
   const u = Array.isArray(p.unsicher) ? p.unsicher : [];
@@ -66,7 +67,8 @@ function pruefungZahl(p) {
 }
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
-  onJa = null, onNein = null, onZurueck = null, gegen = null, onGegen = null }) {
+  onJa = null, onNein = null, onZurueck = null, gegen = null, onGegen = null, leicht = false }) {
+  const tt = leicht ? leichtTt : ttRoh;
   if (!befehl) return null;
   const a = befehl.auftrag;
   const retour = lauf && lauf.ok !== undefined ? rueckgaengigPlan(lauf) : [];
@@ -85,10 +87,10 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
               <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
-                <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
+                <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
+                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
               </ul>
             </div>
           ) : null}
@@ -114,7 +116,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       {lauf ? (
         <>
           <p className="jab-sub">{tt(offenKopf(lauf) || (lauf.ok ? "Ausgeführt. Was geschehen ist:" : kontoHandelnAn() && !(lauf.bericht || []).length ? "Nicht ausgeführt." : "Nicht vollständig ausgeführt. Was geschehen ist:"))}</p>
-          <Bericht bericht={lauf.bericht || []} anker="assistent.befehl.bericht" />
+          <Bericht tt={tt} bericht={lauf.bericht || []} anker="assistent.befehl.bericht" />
           {lauf.refus && lauf.refus.text ? <p className="ja-hinweis">{tt(lauf.refus.text)}</p> : lauf.spur === false ? <p className="ja-hinweis">{tt("Die Spur im Verlauf konnte nicht geschrieben werden.")}</p> : null}
         </>
       ) : null}
@@ -130,7 +132,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       {zurueck ? (
         <>
           <p className="jab-sub">{tt(offenKopf(zurueck) || (kontoHandelnAn() && zurueck.ok && !(zurueck.bericht || []).length ? "Zurückgenommen." : zurueck.ok ? "Zurückgenommen. Was geschehen ist:" : "Nicht vollständig zurückgenommen. Was geschehen ist:"))}</p>
-          <Bericht bericht={zurueck.bericht || []} anker="assistent.befehl.zurueck-bericht" />
+          <Bericht tt={tt} bericht={zurueck.bericht || []} anker="assistent.befehl.zurueck-bericht" />
           {(zurueck.vorschlaege || []).length
             ? <p className="ja-hinweis">{tt("Eine Nachricht ist schon unterwegs; sie wird nicht gelöscht.")}</p>
             : null}
