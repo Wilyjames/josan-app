@@ -71,6 +71,11 @@ describe('la réponse de Wily', () => {
     expect(gefragt[0]).toMatchObject({ von: '2026-12-24', bis: '2026-12-24', posten: { funktion: '325' } }); expect(t).toContain('Eingeteilt ist Joris Fernbach.\n1. Kira Vorlage: Ruhezeit eingehalten\nNoch zu bestätigen: kein Nachweis für 325 erfasst\n2. Oda Skizze'); expect(t).not.toMatch(/zulässig|gerettet/)
     for (const r of [null, { gelesen: false }, { gelesen: true, stellen: [] }]) expect(await postenAntwort(frageLesen(FRAGE), async () => r, { heute: '2026-12-23' })).toBe(null)
   })
+  it('ce qui vaut pour plusieurs personnes est dit une seule fois, avec leurs noms ; sous un nom, seulement ce qui n’est qu’à elle (MA-TELEFON, 24.12.)', async () => {
+    const p = (name, offen, tun = true) => ({ name, gut: [], offen, tun }), lang = 'Fahrzeug der ausgefallenen Person übergeben', sag = async (...personen) => text(await postenAntwort(frageLesen('Wer kann am 24.12.2026 die 325 in Testdorf BÜ übernehmen?'), async () => ({ gelesen: true, stellen: [{ ...platz, personen }] }), { heute: HEUTE }))
+    const drei = await sag(p('Kira Vorlage', []), p('Oda Skizze', [lang, 'Entfernung nicht gemessen']), p('Rasmus Entwurf', [lang])); expect(drei.split(lang)).toHaveLength(2); expect(drei).toContain(`Noch zu tun, bei Oda Skizze und Rasmus Entwurf: ${lang}`); expect(drei).toContain('2. Oda Skizze\nNoch zu tun: Entfernung nicht gemessen')
+    expect(await sag(p('Kira Vorlage', [lang]), p('Oda Skizze', [lang]))).toContain(`Noch zu tun, bei jeder Person: ${lang}`); expect((await sag(p('Kira Vorlage', [lang]), p('Oda Skizze', [lang], false))).split(lang)).toHaveLength(3)   // « à faire » et « à confirmer » ne se mélangent pas
+  })
   it('« wenn … ausfällt » : la liste à la place des Wege ; pas lue : les Wege, et c’est dit', async () => {
     const b = { D1: { ma: [{ n: 'Joris Fernbach' }, { n: 'Ida Fantasius' }], o: [], bs: [] }, kern: { f: [], jetzt: 0 } }, o = { off: 0, ger: 900, p: [1], f: [], satz: 'x', wahl: [{ b: 0, bes: [{ p: 1, fn: '325', gr: [], fahrt: null, uk: null }] }] }
     const r = async (f) => (f.art === 'woche' ? { gelesen: true, woche: [] } : { gelesen: true, schichten: [{ bn: 'Testdorf BÜ', wann: 'Do' }], summe: 900, opt: [o] }), q = { art: 'wenn', wer: 'joris fernbach' }

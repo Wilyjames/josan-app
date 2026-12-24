@@ -22,8 +22,8 @@ describe("Der Satz selbst : Gegenstand, Filter, Zeitraum, Maß, Reihenfolge", ()
     ["Welche Baustelle ist die teuerste?", "wi-f15", "Am meisten kostet Gleis Beispiel"],
   ]);
   soll("teamleiter", [
-    ["Wo ist der Treffpunkt morgen in Bahnhof Muster?", "frei-f2", "Treffpunkt: Tor Nord."],
-    ["Welche Schichten sind am Donnerstag offen?", "frei-f2", "1 Posten ohne Person"],
+    ["Wo ist der Treffpunkt morgen in Bahnhof Muster?", "plan-f45", "Treffpunkt Tor Nord."],
+    ["Welche Schichten sind am Donnerstag offen?", "plan-f6", "1 Posten ist ohne Person"],
     ["Wann hatte Max Muster zuletzt frei?", "frei-f1", "zuletzt am Sonntag, 13.12.2026 frei"],
     ["Hat Beispiel Ben am Montag Zeit?", "plan-f17", "abwesend"],
   ]);
@@ -31,7 +31,7 @@ describe("Der Satz selbst : Gegenstand, Filter, Zeitraum, Maß, Reihenfolge", ()
     ["Welche Baustellen haben keinen Treffpunkt?", "frei-f2", "Keine Baustelle ohne Treffpunkt."],
     ["Wo fehlt der Ansprechpartner?", "frei-f2", "2 Baustellen ohne Ansprechpartner"],
     ["Wie viele Sipos brauche ich am Freitag?", "frei-f8", "1 besetzt, 0 offen"],
-    ["Welche Funktion fehlt am Freitag?", "frei-f8", "1 Posten ist offen: 1 ohne Funktion", "Bahnhof Muster, niemand eingeteilt"],
+    ["Welche Funktion fehlt am Freitag?", "frei-f8", "1 Posten ist offen: 1 ohne Funktion", "niemand eingeteilt, Funktion fehlt"],
     ["Was ist für Bahnhof Muster geplant?", "plan-f13", "auf Bahnhof Muster"],
     ["Ist der Plan für nächste Woche fertig?", "plan-f28", "KW 52"],
   ]);
@@ -45,7 +45,7 @@ describe("Der Satz selbst : Gegenstand, Filter, Zeitraum, Maß, Reihenfolge", ()
     ["Welche Projekte haben keinen Plan?", "frei-f5", "2 Projekte ohne Schichten im Plan"],
     ["Welches Projekt hat die meisten Stunden?", "frei-f5", "Muster-Projekt, 127,5 h"],
   ]);
-  soll("lnb", [["Welche LN kann ich abrechnen?", "frei-f3", "1 Leistungsnachweis angenommen"], ["Welche LN sind älter als zwei Wochen?", "frei-f3", "älter als 14 Tage"]]);
+  soll("lnb", [["Welche LN kann ich abrechnen?", "ln-f12", "1 Tag angenommen"], ["Welche LN sind älter als zwei Wochen?", "frei-f3", "älter als 14 Tage"]]);
   soll("unterkunft", [["Wann ist die nächste Übergabe?", "frei-f9", "Freitag, 18.12.2026"], ["Welche Buchung muss ich verlängern?", "frei-f9", "Vertrag bis 22.12.2026"], ["Wer zieht am Freitag aus?", "unt-f8"]]);
   soll("fahrgemeinschaft", [["Ist die Fahrt nach Gleis Beispiel bestätigt?", "frei-f6", "Beispiel Ben nach Gleis Beispiel, Bestätigt"]]);
 });

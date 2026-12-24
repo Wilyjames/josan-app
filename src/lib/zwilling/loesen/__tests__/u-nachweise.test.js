@@ -78,3 +78,8 @@ it("projekt : Ende, Stunden und Vertragswert an Ort und Stelle ; der Nachtrag ge
   const n = await t[NACHWEIS_TUER.NACHTRAG]({ dinge: [d] }, CH); expect((await los(t, n)).nicht).toEqual([]); expect((await projekteRepository.nachtraege()).map((x) => x.status)).toEqual(["storniert"]);
   const k = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "projekt" && l.passt({ id: d, grund })).map((l) => l.id); expect(k("Stunden im Vertrag: nicht eingetragen.")).toEqual(["projekt-stunden"]); expect(k("Gearbeitet: 40 Std., das sind 8 Std. mehr als im Vertrag.")).toEqual(["projekt-nachtrag"]); expect(k("Projektende 3 Tage überschritten")).toEqual(["projekt-ende"]); expect(k("Zeitraum: fehlt.")).toEqual(["projekt-ergaenzen"]);
 });
+it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", async () => {
+  const wahl = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
+  const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
+  const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
+});

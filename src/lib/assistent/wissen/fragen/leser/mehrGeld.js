@@ -138,7 +138,7 @@ const menge = (n) => zahl(n, Number.isInteger(n) ? 0 : 1);
 const posZeile = (k) => ({ text: `${k.nr}${k.kurztext ? ` ${k.kurztext}` : ""}: ${menge(k.verbraucht)} von ${menge(k.soll)} verbraucht${k.stufe === "erschoepft" ? ", nichts mehr übrig" : ""}`, ziel: PRO });
 const lvWort = (s) => [s.voll.length ? `${zahlWort(s.voll.length, "Position ist", "Positionen sind")} aufgebraucht` : "", s.knapp.length ? `${zahlWort(s.knapp.length, "Position wird", "Positionen werden")} knapp` : ""].filter(Boolean).join(", ");
 const prognose = (s) => (s.h.prognose != null ? `Wenn es so weitergeht, sind es am Ende ${zahl(s.h.prognose, 0)} von ${zahl(s.h.soll, 0)} vereinbarten Stunden` : "");
-function lvAntwort(x) {
+export function lvAntwort(x) {
   const { alle, P, name } = projekteDerFrage(x), art = was(x); if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
   if (!P) return rueckfrage(`„${name}“ gehört zu keinem Projekt. Welches meinst du?`, alle.map(projektName));
   const S = P.map((p) => lvStand(x, p)), LN = "Im LV zählt, was auf den eingetragenen Leistungsnachweisen steht. Die Stunden kommen aus dem Wochenplan bis heute.";
@@ -148,7 +148,7 @@ function lvAntwort(x) {
   }
   const s = S[0], n = projektName(s.p), ende = datum(s.p.zeitraum && s.p.zeitraum.bis), positionen = [...s.voll, ...s.knapp].map(posZeile), stunden = s.h.soll == null ? [] : [{ text: sollSatz(s.p, s.h).replace(/\.$/, ""), ziel: PRO }];
   if (art === "budget") {
-    const B = s.g.stand, soll = B.basis > 0 ? B.gesamt : 0, weg = s.g.abgerufen.wert;
+    const B = s.g.stand, soll = +((s.p.budget || {}).gesamt) > 0 ? B.gesamt : 0, weg = s.g.abgerufen.wert;
     if (!(soll > 0)) return satz(`${n}: Es ist kein Budget eingetragen.`, stunden, { ziel: PRO, grenze: stunden.length ? "In Stunden kann ich es sagen, in Euro nicht." : "" });
     if (B.ohnePreis && !s.g.abgerufen.lv) return satz(`${n}: Wie viel vom Budget weg ist, lässt sich nicht sagen. Es fehlen die Preise im Projekt.`, stunden, { ziel: PRO });
     const q = weg / soll * 100, rest = summe([soll, -weg]), prozent = `${zahl(Math.abs(100 - q), 0)} Prozent`;
