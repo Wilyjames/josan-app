@@ -16,6 +16,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, andereAls } from "./dreiPlaeneSicht.js";
+import "./dreiPlaene1224.css";
 import { auftragAus, ZP_TUER } from "./uebernehmen.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
