@@ -2187,7 +2187,7 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false, ma = null }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé   /* T44 · P1 P54 (d2) : `ma` FACULTATIF — sans lui, lun–ven, à l'octet */
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false, ma = null, nachgeholt = false }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé   /* T44 · P1 P54 (d2) : `ma` FACULTATIF — sans lui, lun–ven, à l'octet */
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!urlaubRegelTageAn() && !(urlaubstage(von, bis, ma) > 0)) return { tage: 0, konto: null };   /* M5 ioeq 3b : SOUS AUS, RIEN NE CHANGE, MEME UNE ERREUR — la porte d hier reste a sa place, et rend avant toute lecture du magasin. Sous AN, c est la porte de la ligne `const konto` qui decide, parce qu elle doit avoir LU le compte (5bcw/aaui). Remplacement sur place : 4122 lignes. */
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -2201,7 +2201,7 @@ const kv = {
         : gebucht, ...herkunftFelder(akteur) };
       if (antragId) {
         await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: ohne } });
-        await spure({ aktion: "urlaub_nicht_angerechnet", akteur: akteur || null,
+        await spure({ aktion: "urlaub_nicht_angerechnet", akteur: akteur || null, ...(nachgeholt ? { grund: "Nachgeholt: Beim Genehmigen antwortete der Server nicht" } : {}),
           ref: { mitarbeiterId: maId, antragId, von, bis },
           vorher: String(+konto.genommen || 0), nachher: String(+konto.genommen || 0),
           details: { mitarbeiterId: maId, antragId, von, bis, art: clean(String(art)),
@@ -2240,7 +2240,7 @@ const kv = {
     // 02.09.2026, agents (R04) — « le décompte et le storno déplacent
     // `genommen` sans une ligne au Verlauf » : n°210 demande la trace VISIBLE,
     // pas seulement un champ `zugeordnetVon` dans un objet KV.
-    await spure({ aktion: "urlaub_verbucht", akteur: akteur || null,
+    await spure({ aktion: "urlaub_verbucht", akteur: akteur || null, ...(nachgeholt ? { grund: "Nachgeholt: Beim Genehmigen antwortete der Server nicht" } : {}),
       ref: { mitarbeiterId: maId, antragId: antragId || null, von, bis },
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,

@@ -659,6 +659,9 @@ export const K11_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 24.12 (fix:urlaub_nachholen_1224) : le décompte refait au retour du serveur
+    Object.freeze([" import { useUrlaubNachholen } from \"../modules/abwesenheit/urlaubNachholen1224.js\";", ""]),
+    Object.freeze(["useUrlaubNachholen(data,props.toast);", ""]),
     Object.freeze([" import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\";", ""]),
     Object.freeze(["<BootWache/><StartLetzterPlan konto={account}/>", "<BootWache/>"]),
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
