@@ -1,5 +1,14 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
+**Vitesse, écriture, chaque bouton** · `c4/h98-lohn-entscheidungen-1223` @ a5f4564782c
+- **Blocage vers 13 s (265 à 510 ms), trouvé et retiré** : l'autopilote des documents (`lib/vernetzung/wirkung/verwDokumente.js`) lisait `state:dokumente` en entier (8,3 Mo au banc), sur tous les écrans du bureau. Il lit les têtes, déjà en mémoire ; mêmes faits (test). Plus vu ensuite.
+- **Autres blocages** : le démarrage de l'app. `planFolger` (préparation des LN) calcule jusqu'à 777 ms d'un bloc par Baustelle (`planAbleiten`). Pas touché : il écrit de vraies pièces. À découper par qui tient les LN.
+- Ouverture 360 ×4, 12 fois : décisions en 0,4 à 1,1 s onze fois, 3,2 s une fois (pendant ce démarrage). Lohn 3,1 à 6,4 s.
+- **Écriture par vrais clics** : Lohn freigeben, puis retour : 15 → 14 en 1 s. Un second appareil libère : le bloc ouvert passe de 14 à 13 seul. La fausse base (`pgrest.mjs`) range sans `on_conflict` par la clé primaire, comme la vraie.
+- **Chaque bouton** (Geschäftsführung, Administrator, Einsatzleitung, QM, 360) : l'écran s'ouvre sur la chose (véhicule, Baustelle, personne, ligne du Lohn). Exception : « Vertragsstunden eintragen » ouvre Stundenlöhne en haut, sans la personne. « Diesen Weg nehmen » ouvre la feuille ; pas confirmé ici.
+- **Pannes** (12 sources coupées une à une chez la direction ; le plan et les dossiers aussi chez EL et QM) : aucune phrase « nichts zu entscheiden ». Corrigé : cette phrase dans le Lohn, et une panne sans code sur les dossiers qui se taisait.
+- Tests : 5 439 réussis, 0 rouge. Bancs : `Z3-JEDER-KNOPF-BANK.mjs`, `Z3-PANNE-BANK.mjs`. Production pas essayée.
+
 **Puce « n Mitarbeiter ohne Lohnsatz », vue** · `c4/h98-lohn-entscheidungen-1223` @ 54de0ed86ad
 - Zahlen-Cockpit, monde inventé : « 10 Mitarbeiter ohne Lohnsatz » à 360, 768, 1440 en clair ; même nombre que dans le bloc Lohn. Sombre vu à 360 et 1440 avant la retouche. Corrigé : la puce collait au bord et au trait quand elle passe à la ligne.
 - Le QM la voit aussi, comme il voit déjà Marge et Lohn sur cet écran (un nombre, aucun nom).

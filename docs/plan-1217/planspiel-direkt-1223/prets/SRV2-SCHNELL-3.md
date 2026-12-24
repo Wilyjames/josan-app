@@ -48,7 +48,7 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 
 | Étape | Qui | Comment vérifier |
 |---|---|---|
-| **1. Sauvegarder le stockage.** La sauvegarde de nuit ne prend pas les fichiers du stockage (`docs/sicherung/WIEDERHERSTELLUNG.md`, ligne 91). Il faut une copie du casier `kv-dateien` hors de Supabase, refaite régulièrement | Le Chef choisit l'endroit ; COORD2 la lance avec `scripts/sicherung/speicher-kopie.mjs` (70addb2b2df, écrit, jamais lancé sur les vrais fichiers) | Le même script avec `--pruefen` : autant de fichiers des deux côtés, chaque copie ouverte, même empreinte. Il doit répondre `"ok": true` |
+| **1. Sauvegarder le stockage.** La sauvegarde de nuit ne prend pas les fichiers du stockage (`docs/sicherung/WIEDERHERSTELLUNG.md`, ligne 91). Il faut une copie du casier `kv-dateien` hors de Supabase, refaite régulièrement | Le Chef choisit l'endroit ; COORD2 la lance avec `scripts/sicherung/speicher-kopie.mjs` (4db4ce33b8c, écrit, jamais lancé sur les vrais fichiers) | Le même script avec `--pruefen` : autant de fichiers des deux côtés, chaque copie ouverte, même empreinte. Il doit répondre `"ok": true` |
 | **2. L'app de ce lot sur tous les postes.** Une app plus ancienne n'ouvre pas un fichier sorti | COORD2, au déploiement | L'app se recharge seule : au démarrage, puis toutes les 5 minutes (`versionsWache.js`). Attendre 7 jours après la mise en ligne. Je n'ai trouvé aucune liste des versions par poste : c'est l'attente qui protège |
 
 ### Question au Chef : où ranger la copie des fichiers ?
@@ -60,18 +60,26 @@ Les fichiers (photos, documents) seraient copiés en plus à un autre endroit. S
 | Où | Un rangement en ligne en Union européenne, celui prévu pour la sauvegarde de nuit | Un disque dur branché à un ordinateur du bureau |
 | Prix | 0 € jusqu'à 10 Go. Au-dessus, environ 0,015 $ par Go et par mois | Le prix du disque, une seule fois |
 | Travail | Peut être programmé chaque nuit | Quelqu'un doit le brancher et lancer la copie chaque semaine |
-| Risque | Dépend de Cloudflare. Pour copier chaque nuit, Cloudflare garde aussi une clé qui ouvre toute la base | Oubli, vol, panne ou feu au bureau |
+| Risque | Dépend de Cloudflare. La copie de nuit a un compte qui sait seulement lire les fichiers ; la grande clé de la base n'y va pas | Oubli, vol, panne ou feu au bureau |
 
 **Notre conseil : le choix 1.** Dans les deux cas, la copie est fermée par une clé. Le Chef garde cette clé chez lui : sans elle, personne ne peut ouvrir la copie, lui non plus.
 
-**À savoir :** le script n'efface jamais rien. Un fichier supprimé dans l'app reste donc dans la copie. Il faudra décider combien de temps on le garde.
+### Question au Chef : combien de temps garder la copie d'un fichier supprimé ?
+
+| Aujourd'hui | Après, si oui |
+|---|---|
+| Rien n'est réglé : la copie resterait pour toujours | La copie reste 6 mois après la suppression, puis elle est effacée. Le nombre de mois peut changer |
+
+Si beaucoup de fichiers disparaissent d'un coup, rien n'est effacé et une alerte part : c'est peut-être une panne.
 
 **Pour COORD2 :**
 - La source n'est que lue. La copie est chiffrée, jamais écrasée, et chaque fichier est relu après l'écriture.
 - Ordre : sans option (compter), puis `--oeffentlich <clé> --ja`, puis `--pruefen --privat <clé>`. Staging d'abord.
 - Je n'ai pas vérifié si le rangement Cloudflare `josan-sicherung` existe déjà. La marche à suivre est dans `docs/sicherung/WORKER-EINRICHTUNG.md`.
 - La copie de nuit (`workers/dateien-kopie`, choix 1 seulement) et la remise (`--zurueck`) sont écrites, pas lancées : 70addb2b2df. Marche à suivre : `docs/sicherung/DATEIEN-KOPIE.md`.
-- La copie de nuit demande de confier à Cloudflare la clé `SUPABASE_SERVICE_ROLE_KEY`, qui ouvre toute la base. Le programme ne fait que lire. À dire au Chef avec le choix 1.
+- Sans la grande clé : migration `20261223664000` (4db4ce33b8c), avec inverse. Elle pose une liste de comptes, vide. Un compte inscrit lit le casier `kv-dateien`, aucun autre casier, et n'écrit rien dans le stockage ni dans `app_state`. Étapes : `docs/sicherung/DATEIEN-KOPIE.md`, point 3.
+- Conservation : `AUFBEWAHREN_TAGE`, livré à `0` (rien n'est effacé) ; `183` après le oui du Chef.
+- **Trouvé en passant, pas changé :** au banc, avec les droits de production, tout compte connecté, même sans profil, peut ajouter un fichier neuf dans le casier et une ligne `file:` neuve dans `app_state`. Il ne peut pas changer les fichiers des autres. C'est l'état d'aujourd'hui, pas un effet de 664000.
 - Prix lu le 24.12.2026 : https://developers.cloudflare.com/r2/pricing/. Taille des fichiers dans la base : 148 Mo.
 
 Ensuite seulement : b) terminé et stable quelques jours, clé allumée, script à blanc, puis 20 fichiers, puis le reste.

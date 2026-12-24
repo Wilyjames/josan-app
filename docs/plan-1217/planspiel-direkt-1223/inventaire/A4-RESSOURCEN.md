@@ -409,3 +409,9 @@ Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, über
 - Personnes non lues : « nicht mehr vorhanden », « Mitarbeiter nicht in der Stammliste », « Zugeordnet an — », « Führerschein-Datenbank (0/0) », « Einträge ohne Mitarbeiter », « Keine Kontaktdaten hinterlegt », « Angaben fehlen (11 …) », « Adresse nicht gefunden ». Maintenant : « Name nicht gelesen », ou « Konnte nicht geladen werden » avec « Erneut laden ».
 - Plan non lu : « 0/0 gedeckt », « Niemand hat … „Auto“ », « Jedes geplante Fahrzeug hat … », « 0 Stück pro Tag erwartet », « 7 Fahrgemeinschaften müssen neu zusammengesetzt werden ». Maintenant : ces cartes se taisent, le bandeau du plan le dit.
 - Boutons qui refusent après le clic (Teamleiter et QM, 14 écrans) : 0 trouvé. Fahrgemeinschaft aussi : 0. En cours : Unterkunft, Material, Kraftstoff, Fuhrpark, Verwaltung.
+
+## Lot 18 : personnel non lu, personne n'est « nicht mehr vorhanden » (24.12., b3d3fa799d9)
+
+Tous les écrans du Chef parcourus avec cette seule lecture en panne. **Trouvés 14 · réparés 12 · restants 2** (paie, pour Z4 : Postfach « Keine Mitarbeiter-Akte », Lohn « ohne Satz » 0,00 €).
+- Wochenplan (3 phrases), Bilanz, WhatsApp, Unbestätigt, Anträge, Notation, Josan (2), Verwaltung (2 : le choix de la personne, les Kosten). L'écran dit « Name nicht gelesen ».
+- Une liste vide sans panne déclarée compte aussi comme non lue.
