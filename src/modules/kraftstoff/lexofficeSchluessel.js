@@ -28,10 +28,13 @@ export function berlinZeit(iso) {
     hour: "2-digit", minute: "2-digit" }).format(d);
 }
 
+//  24.12 : la clé peut être sur le serveur (l'Edge la prend d'abord), et ce statut ne lit que celle saisie ICI. « Kein Schlüssel – Testbetrieb » était donc faux.
+export const KEIN_APP_SCHLUESSEL = "Hier ist kein Schlüssel eingetragen. Ein Schlüssel, der auf dem Server liegt, gilt weiter: Er wird zuerst benutzt.";
+
 /** La ligne d'état (allemand) ; null tant que rien n'a été lu. */
 export function schluesselStatusText(z) {
   if (!z || typeof z !== "object") return null;
-  if (!z.gesetzt) return "Kein Schlüssel – Testbetrieb (trocken)";
+  if (!z.gesetzt) return KEIN_APP_SCHLUESSEL;
   const am = berlinZeit(z.geaendert_am);
   return "Schlüssel gesetzt (…" + String(z.endet_auf || "") + ")" + (am ? ", geändert am " + am : "");
 }
