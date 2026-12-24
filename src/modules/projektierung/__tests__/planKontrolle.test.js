@@ -335,4 +335,17 @@ describe("une Schicht passée ne s'affiche jamais en vert plein", () => {
     expect(html).toContain("Planung entspricht dem Sicherungsplan");
     expect(html).toMatch(/class="kf-chip gruen"[^>]*data-anker="projektierung\.kontrolle\.urteil"/);
   });
+
+  it("« Storniert » ou « Ausfallschicht » : pas jugée dans le détail non plus, même sans personne ni matériel", () => {
+    const urteil = (status) => {
+      const w = detailWoche({ z: { sipla: NR }, datum: "2026-03-10", tag: 1, von: "08:00", bis: "16:00", titel: "Musterstadt Gleismessung km 12,5", personen: [], mat: [], status });
+      return schichtKontrolle({ dossier: geprueft(), schicht: w.schicht, weeks: w.weeks, qualis: QUALIS, heute: "2026-03-01", haus: {} });
+    };
+    for (const status of ["Storniert", "Ausfallschicht bezahlt"]) {
+      const k = urteil(status);
+      expect(k.zaehler.abweichungen, status).toBe(0);
+      expect(k.themen.flatMap((t) => t.zeilen.map((z) => z.code)), status).toContain("schicht_entfaellt");
+    }
+    expect(urteil("").themen.flatMap((t) => t.zeilen.map((z) => z.code))).not.toContain("schicht_entfaellt");
+  });
 });

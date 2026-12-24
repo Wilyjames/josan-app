@@ -291,7 +291,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
-  const nichtGelesen = unvollstaendig && !alle.length && !archiv.length;   /* MA-1 24.12 : nicht gelesen ist nicht 0 */ useVerlaufFrisch({ liste: alle, gefallen: unvollstaendig, bereit: !laedt && !liest, neuLesen, mehr: (z) => setAlle((l) => dazu(l, erlaubt ? ohneVerdeckteInEngerSicht(z.filter((e) => erlaubt.has(String(e.domaene || "")))) : z)) }); const drole = (verlaufAkteur() || {}).drole || "";  const lsm = lohnsatzMaskeAn();
+  const nichtGelesen = unvollstaendig && !alle.length && !archiv.length;   /* MA-1 24.12 : nicht gelesen ist nicht 0 */ useVerlaufFrisch({ liste: alle, gefallen: unvollstaendig && !alle.length, bereit: !laedt && !liest, neuLesen, mehr: (z) => setAlle((l) => dazu(l, erlaubt ? ohneVerdeckteInEngerSicht(z.filter((e) => erlaubt.has(String(e.domaene || "")))) : z)) }); const drole = (verlaufAkteur() || {}).drole || "";  const lsm = lohnsatzMaskeAn();
   const quelle = useMemo(() => mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole, lsm)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
     [alle, archiv, mitArchiv, drole, spaeteKorr, lsm]);   // n° 26 : l'interrupteur relu (5 min) refait le masque
 

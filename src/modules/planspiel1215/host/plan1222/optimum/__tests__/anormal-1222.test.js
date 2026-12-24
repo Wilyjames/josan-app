@@ -96,10 +96,18 @@ describe("hors de l'habitude", () => {
     expect(r.signale[0].text).toContain("200 l, üblich sind 100,5 l");
     expect(r.signale[0].schwelle.text).toMatch(/^über 12\d,\d l$/);
   });
-  it("10 % de plus, un historique trop court, une valeur non lue : silence, avec la raison", () => {
+  it("10 % de plus, aucun historique, une valeur non lue : silence, avec la raison", () => {
     expect(reihe(ruhig, 110).stumm[0].grund).toBe("im üblichen Bereich");
-    expect(reihe(ruhig.slice(0, 7), 300).stumm[0].grund).toBe("zu wenige frühere Werte");
+    expect(reihe([], 300).stumm[0].grund).toBe("noch kein früherer Wert");
     expect(reihe(ruhig, null).stumm[0].grund).toBe("aktueller Wert nicht gelesen");
+  });
+  // Ordre du Chef du 24.12.2026 : aucun nombre minimal de cas ; le signal répond et dit sur combien il s'appuie.
+  it("dès la première valeur : le signal répond et dit sur combien il s'appuie", () => {
+    expect(reihe(ruhig.slice(0, 7), 300).signale[0].text).toContain("aus 7 früheren Werten");
+    expect(reihe([100], 300).signale[0].text).toContain("300 l, davor waren es 100 l (bisher nur ein früherer Wert)");
+    expect(reihe([100], 110).signale).toEqual([]);
+    const v = auffaelligkeiten({ verbrauch: [{ fahrzeugId: "f", ist: 13, soll: 10, messungen: 1 }] });
+    expect(v.signale[0].text).toContain("(1 Strecke)"); expect(v.signale[0].schwelle.text).toContain("ab 1 Strecke");
   });
   it("une série plate : un petit écart se tait, un vrai sort", () => {
     const flach = Array(8).fill(40);

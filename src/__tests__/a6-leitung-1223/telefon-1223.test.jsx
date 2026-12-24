@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { rollenUm } from "../../lib/reiterSichtbar.js";
-import { echtzeitAnfang, ECHTZEIT_SCHRITT } from "../../modules/material/echtzeitOrdnung.js";
+import { echtzeitAnfang } from "../../modules/material/echtzeitOrdnung.js";
 import { achsenWort, buchhaltungCsv, prognoseCsv } from "../../modules/unterkunft/buchhaltung.js";
 import { WochenBedarfTafel } from "../../modules/unterkunft/components/UnterkunftBuchhaltung.jsx";
 
@@ -21,9 +21,9 @@ describe("Reiterleiste", () => {
 
 describe("Echtzeit-Übersicht", () => {
   afterEach(() => vi.unstubAllGlobals());
-  it("am Telefon zuerst 10 Karten, am Schreibtisch unverändert", () => {
-    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) }); expect(echtzeitAnfang()).toBe(10);
-    vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) }); expect(echtzeitAnfang()).toBe(ECHTZEIT_SCHRITT);
+  it("am Telefon und am Schreibtisch wieder 200 Zeilen, wie vor dem 23.12.", () => {
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) }); expect(echtzeitAnfang()).toBe(200);   // Z4 24.12., Anordnung des Inhabers : wieder 200 Zeilen, sie rollen in ihrem Rahmen
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) }); expect(echtzeitAnfang()).toBe(200);
   });
 });
 
@@ -39,14 +39,12 @@ describe("Buchhaltung Unterkunft : die Woche heisst überall KW", () => {
   });
 });
 
-describe("Karten am Telefon : jede Zelle nennt ihr Wort", () => {
+describe("Tabellen am Telefon", () => {
   const app = lies("legacy/App.jsx");
-  const tabelle = (von) => { const a = app.indexOf(von); expect(a).toBeGreaterThan(0); return app.slice(app.lastIndexOf("table-scroll", a), app.indexOf("</tbody></table>", a) > 0 ? app.indexOf("</table>", a) : a); };
-  it.each([['<th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th>', 6], ['<th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th>', 10]])("Material %#", (kopf, n) => {
-    const t = tabelle(kopf); expect(t.startsWith("table-scroll tbl-karten")).toBe(true);
-    const worte = [...t.slice(t.indexOf(kopf), t.indexOf("</thead>")).matchAll(/<th[^>]*>\{tt\("([^"]+)"\)\}/g)].map((m) => m[1]);
-    const zellen = [...t.matchAll(/data-l=\{tt\("([^"]+)"\)\}/g)].map((m) => m[1]);
-    expect(zellen).toHaveLength(n); expect(zellen).toEqual(worte);
+  // Z4 24.12., Anordnung des Inhabers : Bestand und Planung sind wieder Tabellen mit Kopfzeile, wie am 22.12. (vom 23.12. bis heute Karten)
+  it.each(['<th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th>', '<th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th>'])("Material %# : Tabelle mit Kopfzeile, keine Karten", (kopf) => {
+    const a = app.indexOf(kopf); expect(a).toBeGreaterThan(0); const t = app.slice(app.lastIndexOf('<div className="table-scroll', a), app.indexOf("</table>", a));
+    expect(t.startsWith('<div className="table-scroll"><table className="tbl">')).toBe(true); expect(t).not.toContain("data-l=");
   });
   it("Bedarf der Woche rendert mit Umschlag", () => {
     expect(renderToStaticMarkup(createElement(WochenBedarfTafel, { kw: "2026-W46" }))).toContain("ukb-buchhaltung");

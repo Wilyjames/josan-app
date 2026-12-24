@@ -15,7 +15,7 @@
 // ============================================================
 import { entscheidungenFuer, entscheidungRang, schirmLaedt, schirmUnterwegs } from "../../../lib/entscheidungen.js";
 import { modulFuer } from "./modulKarte.js"; import { gemeinsamerSimulator } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
-import { REGEL_AUSLOESER } from "./regelAusloeser.js";
+import { REGEL_AUSLOESER } from "./regelAusloeser.js"; import { vorbeiZuletzt } from "../../../lib/ausfallVorbei1224.js";   // A1 24.12 : la Schicht d'hier sans Besetzung n'est plus « Zuerst »
 import { satzStand } from "../verhalten/register.js";   // fix 5 : « geplant » tant que le comportement n'est pas codé
 
 const SCHWERE_RANG = Object.freeze({ rot: 3, orange: 2, gelb: 1, info: 0 });
@@ -81,7 +81,7 @@ export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefine
   if (!m || m.ohneBand) return null;
   let alle;
   try { alle = Array.isArray(faelle) ? faelle : entscheidungenFuer(profil, welt || {}); } catch { alle = []; }
-  const hier = nachEffekt([...(lohn ? [lohn] : []), ...alle.filter((e) => e && e.ziel === view && !(lohn && !lohn.nichtGemessen && e.regel === lohn.regel))], jetzt);   // `lohn` : lohnStand1223.js#lohnFall (clé éteinte : null)
+  const hier = vorbeiZuletzt(nachEffekt([...(lohn ? [lohn] : []), ...alle.filter((e) => e && e.ziel === view && !(lohn && !lohn.nichtGemessen && e.regel === lohn.regel))], jetzt), jetzt);   // `lohn` : lohnStand1223.js#lohnFall (clé éteinte : null)
   const gemessen = hier.filter((e) => !e.nichtGemessen);
   const bekannt = gemessen.map(stundenImSpiel).filter((h) => h != null);
   const schwere = gemessen.reduce((w, e) => ((SCHWERE_RANG[e.schwere] ?? 0) > (SCHWERE_RANG[w] ?? -1) ? e.schwere : w), null);

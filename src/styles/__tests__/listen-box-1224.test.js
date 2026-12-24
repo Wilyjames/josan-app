@@ -11,4 +11,8 @@ describe("listes longues", () => {
     for (const teil of [`.kf-liste:not(${LANG})`, `:is(.table-scroll,.tbl-wrap):not(${LANG_TABELLE})`, `.fin-bst-liste:not(${LANG})`]) expect(r).toContain(teil);
   });
   it("ni l'en-tête, ni le menu, ni la barre ; arrivé au bout, la page reprend", () => { expect(LISTEN_BOX_1224_CSS).not.toMatch(/\.side|\.mainbar|\.mobbar|\.tabbar|!important/); expect(LISTEN_BOX_1224_CSS).not.toMatch(/overscroll-behavior:contain/); });
+  it("A4 24.12 : Kraftstoff, une phase « .ganz » (Belege à Teile) a sa boîte au téléphone, et seulement là", () => {
+    const z = LISTEN_BOX_1224_CSS.split("\n").filter((l) => l.includes("kraftstoff.belege-phase"));
+    expect(z.length).toBe(1); expect(z[0]).toContain("@media screen and (max-width:620px)"); expect(z[0]).toContain(`.kf-liste.ganz${LANG}{max-height:`);
+  });
 });

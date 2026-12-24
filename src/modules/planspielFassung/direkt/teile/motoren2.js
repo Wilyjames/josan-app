@@ -64,7 +64,7 @@ export const teil = {
       return { key, titel, von: de(heute), bis: de(bis), fristen: keine ? null : l.length, jeOrt, liste: l.slice(0, 14).map((x) => ({ ort: x.ort, objekt: x.id, name: x.name, grund: x.grund, frist: de(x.frist), stunden: x.stunden })), ...mehr }
     }
     const pg = PR.prognoseJeGare(MOTLES.kette || null, { heute })
-    const prog = (k) => pg.gares.map((g) => { const h = g.horizonte.find((x) => x.key === k); return h ? { bahnhof: 'g' + g.nr, name: GLIED[g.nr - 1], wert: h.wert, spanne: h.spanne, satz: h.satz, geprueft: h.geprueft, fehler: h.fehler, ersterVergleich: h.ersterVergleich || null } : null }).filter(Boolean)
+    const prog = (k) => pg.gares.map((g) => { const h = g.horizonte.find((x) => x.key === k); return h ? { bahnhof: 'g' + g.nr, name: GLIED[g.nr - 1], wert: h.wert, basis: h.basis, spanne: h.spanne, satz: h.satz, geprueft: h.geprueft, fehler: h.fehler, ersterVergleich: h.ersterVergleich || null } : null }).filter(Boolean)
     const stunden = pg.gelesen ? `Stunden aus ${mehrzahl(pg.wochen, 'gemessenen Woche', 'gemessenen Wochen')}` : `Stunden: ${pg.grund}`, vor = (k) => ({ prognose: prog(k), verlaesslich: verlaesslich(pg.gelesen ? pg.gares : null, k, MOTLES.kette ? 'noch nie gemessen: keine abgeschlossene Woche' : 'nicht gelesen') })
     const rot = liste(HEUTEROT && HEUTEROT.punkte).map((p) => ({ titel: p.titel, text: p.text, ab: p.rotText, handeln: p.handelnText, objekt: bauId(p.engagementIds[0]), stunden: std(p.minuten), geste: p.geste ? p.geste.text : null, schonRot: p.schonRot }))
     const satz = (e) => ({ objekt: bauId(e.engagementId), text: `${e.baustelle}, ${wann(e.segment)}` }), in1h = (m) => m >= jm && m < jm + 60, sicher = { verlaesslich: 'gerechnet, nicht geschätzt' }

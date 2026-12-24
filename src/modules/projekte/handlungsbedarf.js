@@ -25,7 +25,7 @@ export function handlungsbedarf(lz) {
     return { score, zeile1: `${z.nr} ${clean(z.kurztext)}`, badge: p[2], zeile2: teile.join(" · "), nr: z.nr };
   }).filter((k) => k && k.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   const positionen = kandidaten.length ? kandidaten
-    : [{ zeile1: "Keine kritischen Positionen", badge: "OK", zeile2: lz.prognoseVerlauf ? "Alle Positionen über der Warn-Schwelle · keine Prognose: noch zu wenig Verlauf" : "Alle Positionen über der Warn-Schwelle, Prognose gedeckt" }];   // Z1 V394 : « Prognose gedeckt » serait faux sans prognose (AN seulement)
+    : [{ zeile1: "Keine kritischen Positionen", badge: "OK", zeile2: lz.prognoseVerlauf ? "Alle Positionen über der Warn-Schwelle · keine Prognose: noch kein bezahlter LN mit Datum" : "Alle Positionen über der Warn-Schwelle, Prognose gedeckt" }];   // Z1 V394 : « Prognose gedeckt » serait faux sans prognose (AN seulement)
   // 4e ligne : la PREMIÈRE facture « RE offen » (statut LN de tracker.js, E2) dans l'ordre de saisie.
   const offen = (lz.ln || []).filter((x) => x.status === LN_STATUS.RE_OFFEN);
   const hin = rechnungHinweis(lz); let rechnung = offen.length && !(hin && hin.badge === "RE fehlt") ? null : hin; if (rechnung) return { positionen, rechnung };   // 23.12.2026 : ein leeres LV ist nicht « bezahlt »

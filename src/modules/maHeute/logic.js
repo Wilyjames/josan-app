@@ -3,7 +3,7 @@
 // ============================================================
 import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
+import { alsBerlin, dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { heuteHomonymAn } from "./homonymSchalter.js";
@@ -104,7 +104,7 @@ export function schichtPhase(s, jetzt = new Date()) {
   if (v == null) return { phase: "vor", prozent: 0 };
 
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
-  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return d.getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return alsBerlin(d).getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
   if (t >= t1) return { phase: "nach", prozent: 100 };
   return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
 }
@@ -174,7 +174,7 @@ export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
   const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
   const key = maId || clean(name);
   return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
-    && !ich(f.fahrer) && (f.mitfahrer || []).some(ich)   // MA-1 (23.12) : le conducteur n'a aucun « Ich komme » (Plan, Profil) — la question ne partait jamais chez lui
+    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))   // MA-1 24.12 : au conducteur aussi, comme le 22.12. ; il répond maintenant dans son Profil (ProfilMaquette)
     && !(f.empfangen || {})[key]
     && !Object.entries(f.absagen || {}).some(([k]) => k === maId || k === clean(name)))
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));

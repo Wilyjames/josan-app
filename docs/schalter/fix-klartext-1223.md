@@ -17,7 +17,7 @@ Une table, texte exact → phrase qui dit quoi, où, et qui fait quoi maintenant
 
 ## Ce qu'elle ne couvre pas
 - Les écrans du Zwilling : liste avec phrases proposées dans `docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md` (bus).
-- Les phrases composées en dehors de `tt()` (messages d'erreur de `lib/`, par exemple).
+- Les phrases composées en dehors de `tt()`. Depuis le 24.12, les messages d'erreur de `lib/fehlerKlartext.js` y passent ; 44 phrases ajoutées (Konto, Speicher, Meldungen aufs Handy, Lohn, Fuhrpark).
 - « Fassung » d'un document et « Share-ID » restent : le bureau les dit.
 
 ## Standardwerte
