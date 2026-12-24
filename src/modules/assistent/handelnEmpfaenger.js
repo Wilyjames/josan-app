@@ -26,7 +26,7 @@ export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
 /** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
-export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: (((welt && welt.data && welt.data.stammdaten) || {}).mitarbeiter || []).map((m) => m && m.name) }) || {}).satz) || satz;
+export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz) || satz;
 
 // ---- le texte ---------------------------------------------------------------
 /** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */
@@ -71,6 +71,20 @@ export function personenImSatz(satz, mitarbeiter) {
 }
 
 const wochenVon = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
+/**
+ *  Les personnes que ce profil connaît. La liste des Stammdaten quand il la lit ; sinon (QM, Statistik, Material … ne la reçoivent pas)
+ *  les noms du plan qu'il lit, avec leur identifiant. Sans cela, Josan ne reconnaissait aucun nom dans ces profils
+ *  (« Verantwortlich fehlt », « Empfänger unbekannt », « genau zwei Namen »).
+ */
+const LEUTE = new WeakMap();
+export function leuteVon(welt) {
+  const sd = welt && welt.data && welt.data.stammdaten; const l = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [];
+  if (l.some((m) => m && txt(m.name))) return l;
+  const weeks = wochenVon(welt); if (!weeks) return l; if (LEUTE.has(weeks)) return LEUTE.get(weeks);
+  const out = new Map();
+  for (const w of weeks) { let E = []; try { E = weekEinsaetze(w) || []; } catch { E = []; } for (const e of E) { const id = txt(e && e.maId), name = txt(e && e.name); if (id && name && !out.has(id)) out.set(id, { id, name }); } }
+  const r = [...out.values()]; LEUTE.set(weeks, r); return r;
+}
 const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 /** La semaine visée : la KW dite, sinon celle du jour. Deux années possibles : la plus proche d'aujourd'hui. */
 export function wocheFinden(welt, zeit, jetzt = new Date()) {
@@ -146,7 +160,7 @@ function planBefehl(befehl, satz, welt, jetzt) {
   }
   if (was !== "tausche") return befehl;
   const sd = welt && welt.data && welt.data.stammdaten;
-  const { personen, mehrdeutig } = personenImSatz(satz, sd && sd.mitarbeiter);
+  const { personen, mehrdeutig } = personenImSatz(satz, leuteVon(welt));
   const titel = "Im Plan tauschen"; const iso = tagIso(befehl.lesart && befehl.lesart.zeit, welt, jetzt);
   const fehlt = [...(personen.length !== 2 || mehrdeutig.length ? ["tausch_namen"] : []), ...(!iso ? ["zeit"] : [])];
   if (fehlt.length) return { ...befehl, auftrag: null, titel, fehlt };
@@ -219,7 +233,7 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
     if (!t.length) return halt("An diesem Tag ist dort niemand eingeplant.", zeilen);
     leute = t;
   } else {
-    const r = personenImSatz(g.satz, welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.mitarbeiter);
+    const r = personenImSatz(g.satz, leuteVon(welt));
     leute = r.personen; mehr.push(...r.mehrdeutig);
     if (!leute.length && !mehr.length && txt(l.person)) leute = [{ name: txt(l.person), maId: "" }];
   }
