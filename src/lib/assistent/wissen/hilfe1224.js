@@ -11,7 +11,7 @@ const JE_PROFIL = Object.freeze({
   fahrgemeinschaft: ["zwilling_mein_offen", "fahrgemeinschaft", "fuhrpark_fahrzeuge", "abwesenheit", "schichten_unbesetzt"],
   projektmanager: ["zwilling_mein_offen", "kf_projekte", "kf_nachtraege", "kf_projektierung", "kf_anforderungen"], statistiker: ["zwilling_mein_offen", "kf_kennzahlen", "kf_projekte", "kf_nachtraege", "schichten_unbesetzt"],
 });
-const MITARBEITER = Object.freeze(["Wann ist meine nächste Schicht?", "Was fehlt für meine Schicht?", "Wo ist mein Treffpunkt?", "Ist meine Abwesenheit genehmigt?", "Wie vollständig ist mein Tagesbericht?"]);
+const MITARBEITER = Object.freeze(["Was ist heute meine Schicht?", "Wo ist der Treffpunkt?", "Was fehlt mir noch für morgen?", "Wie viele Stunden habe ich in diesem Monat?", "Wie viel Urlaub habe ich noch?"]);   // die Fragen seines Katalogs (lib/smart/katalog.js, ma-f1 bis ma-f6), Wort für Wort
 const THEMEN = Object.freeze([
   ["Dein Tag", /^(zwilling_mein_offen|meine_|mein_tagesbericht|nachrichten|benachrichtigungen|aufgaben|entscheidungsliste)/], ["Plan", /^(schichten_|bestaetigung|wochenplan|einsatzsteuerung|durchfuehrung|bautagebuch|fahrgemeinschaft)/],
   ["Personal", /^(abwesenheit|antraege_|qualifikationen|pflicht_|dokument|stamm_mitarbeiter|stamm_funktionen|zeit)/], ["Baustellen und Projekte", /^(stamm_|kf_projekt|kf_nachtraege|kf_anforderungen)/],
