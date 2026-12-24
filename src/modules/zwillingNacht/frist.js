@@ -27,7 +27,7 @@ export function schichtBeginn(week, { block, tag } = {}) {
 }
 const f = (ms, o) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", ...o }).format(new Date(ms)), T = { day: "2-digit", month: "2-digit" }, U = { hour: "2-digit", minute: "2-digit" };
 /** « heute um 22:30 Uhr », « am 25.12. um 08:00 Uhr » ; sans heure : « heute », « am 25.12. ». */
-export function wannWort(ms, jetzt = Date.now(), { mitUhr = true, wort = "um" } = {}) {
+export function wannWort(ms, jetzt = Date.now(), { mitUhr = true } = {}) {
   const tag = f(ms, T) === f(jetzt, T) ? "heute" : `am ${f(ms, T)}`;
-  return mitUhr ? `${tag} ${wort} ${f(ms, U)} Uhr` : tag;
+  return mitUhr ? `${tag} um ${f(ms, U)} Uhr` : tag;
 }
