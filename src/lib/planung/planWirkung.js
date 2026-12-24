@@ -98,6 +98,11 @@ function melden() {
 export const planWirkungJetzt = () => stand;
 export function planWirkungAbonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); }; }
 export function planWirkungSchliessen() { if (stand) { stand = null; melden(); } }
+/** L'écran d'une adresse : « /plan/kw52-2026 » → « plan ». */
+export const schirmVon = (pfad) => String(pfad || "").split("/")[1] || "";
+/** P1 24.12 : le bandeau restait ouvert sur Projekte et sur les Leistungsnachweise, par-dessus leurs boutons, quand on quittait le Wochenplan
+ *  sans le fermer. Il part avec l'écran où le geste a été fait. */
+export function planWirkungSchirmPruefen(pfad) { if (stand && stand.schirm !== undefined && stand.schirm !== schirmVon(pfad)) planWirkungSchliessen(); }
 
 /**
  * Appelé par updateWeek après saveWeekDebounced(w). `zurueck` = updateWeek (le même chemin).
@@ -132,7 +137,7 @@ export function planWirkungMerken({ i, alt, neu, zurueck } = {}) {
   } else {
     if (istRueck) rueckErwartet = null;
     stand = { id: ++zaehler, i, tag, monday: neu.monday || alt.monday || null, altWoche: alt, neuWoche: neu,
-      aenderungen: diff, zurueck, rueckgaengig: istRueck, zeit: Date.now() };
+      aenderungen: diff, zurueck, rueckgaengig: istRueck, zeit: Date.now(), schirm: typeof location === "undefined" ? undefined : schirmVon(location.pathname) };
   }
   stand = stand.aenderungen.length ? { ...stand, letzteAlt: alt, vorher } : null;
   bandMontieren();

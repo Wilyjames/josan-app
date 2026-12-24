@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js"; import { ohneFolgen } from "./ohneFolgen.js"; import { PlanWirkungStill } from "./PlanWirkungStill.jsx";
-import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
+import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, planWirkungSchirmPruefen, nochAktuell } from "../../../lib/planung/planWirkung.js";
 import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
 
 const CSS = `
@@ -193,7 +193,13 @@ export function PlanWirkungInhalt({ stand, projekte }) {
 
 function Band() {
   const stand = useStand();
-  const projekte = useProjekte(!!stand);
+  const projekte = useProjekte(!!stand); const offen = !!stand;
+  useEffect(() => {   // P1 24.12 : on quitte le Wochenplan par un clic ou par « zurück » ; l'adresse suit juste après
+    if (!offen) return undefined;
+    let uhr = 0; const pruefen = () => { clearTimeout(uhr); uhr = setTimeout(() => planWirkungSchirmPruefen(window.location.pathname), 300); };
+    document.addEventListener("click", pruefen, true); window.addEventListener("popstate", pruefen);
+    return () => { clearTimeout(uhr); document.removeEventListener("click", pruefen, true); window.removeEventListener("popstate", pruefen); };
+  }, [offen]);
   return <PlanWirkungInhalt stand={stand} projekte={projekte} />;
 }
 
