@@ -1,0 +1,76 @@
+9823b3047bf|CONTENU
+81e6daaf4a0|DÉJÀ AU TRAIN 27/28 (tête 67dd62a79f2)
+8ee584e7568|REMPLACÉ : contenu dans c4/seite-ruhe-1224 (2ae4eea3f7c), à traiter avec elle
+0a910d012b5|DÉJÀ AU TRAIN 27/28 (tête f56714e3e24)
+0c048acf365|PAS FINI : « WIP », aucune livraison déclarée ; MA-3 doit dire « fini » (tête d1c5574e29e, un conflit sur fichenIndex.json)
+98746be6bda|CONTENU
+6713cb899c2|CONTENU : mois fermé dans zug25 ; le reste arrive avec alarm-wahr
+0dea673aa29|DÉJÀ AU TRAIN 27/28 (ae320c9dcde)
+a083637cf09|DÉJÀ AU TRAIN 27/28 (4a23bf4dd9c)
+6db7dbb7e84|CONTENU
+5bda66fbe35|CONTENU
+b48bafd96c4|CONTENU
+e958401b71e|REMPLACÉ par c4/ma-ruhe-mein-b-1224 et par la ville (c4/seite-app-zug20-1224)
+0a144b638fa|CONTENU
+61eb4cf83fa|REMPLACÉ : contenu dans c4/seite-ruhe-1224
+c9a24c8ff12|PAS FINI : page calme à bâtir depuis 2ae4eea3f7c puis à inscrire (LOTS-VILLE)
+f7a89a1c585|REMPLACÉ par la ville c4/stadt-stand-fix-1224 (ca9555ed36f) ; le commit f7a89a1c585 (ZUSATZ.ruhe) n'y est pas : LOTS-VILLE doit dire
+0b78fa7098a|À POSER : dans c4/k7-oublis-1224 (bancs seuls)
+ef314edc8e5|REMPLACÉ par 4ae10ed50b4 (même clé, dans zug25)
+530c362e66f|REMPLACÉ par f122cdf4b2f
+ff55bfa83f3|CONTENU
+67349279a46|CONTENU
+506e683255f|REMPLACÉ par eba394dc2bf et b20366f7d70
+21f295d5154|À POSER : dans c4/k7-oublis-1224 (banc seul)
+462d1d3f5ae|REMPLACÉ par 2c1f32a1cde et 811be327bb2
+e8c52ece94e|CONTENU
+ad9bb4ce833|CONTENU
+3848fdbca5c|CONTENU
+76c8901e6cc|CONTENU (FILE-LOTS : ne pas poser, déjà en production)
+b5b135a01bf|CONTENU
+ff7b273f9fa|CONTENU (déjà en production)
+d8f1d351a1a|CONTENU
+a50d3eeb1c0|ATTEND LE CHEF : change un droit (« Rückgängig ») ; « Laisse les droits tels que c'est »
+4ce353dee39|REMPLACÉ par bf5c96ab8d1
+fec07b705c3|REMPLACÉ par c4/ma-lohn-wege-b-1224
+ea4d7edd5c6|CONTENU
+26f0db0922e|CONTENU
+ac841f1b5c2|CONTENU (réunion d'essai)
+187186bb64e|REMPLACÉ : retiré par son auteur ; fonctions déjà dans 20261220700500
+2da0253ddf4|PAS FINI : « WIP S2 », 15 sources sur 29 ; S2 : ne pas la poser
+0b1b125242b|PAS FINI : épreuves seulement, aucun code d'app
+b4806b14fc5|REMPLACÉ par e0b95d7121d
+0e4eeba537c|PAS FINI : outils d'essai seulement
+43cfedead4b|CONTENU
+65017ad0aad|PAS FINI : outils et relevés seulement
+1589e9bfa6f|REMPLACÉ par bf5c96ab8d1
+9311812ce8e|CONTENU (réunion d'essai)
+9f1c317b3da|CONTENU (ne pas poser zug-07)
+189bc16bd22|ÉCARTÉ EXPRÈS (Z3) : ne sert que si ressourcen:platz_1223 est rallumée
+05436c62443|REMPLACÉ : le bloc unique a été refait, il ne reçoit plus « Später » ; les trois conflits confirment
+0090f6153ba|CONTENU
+488ada20abf|REMPLACÉ par 7403836952b
+24c65c94d01|CONTENU
+e2158bba1a0|ATTEND LE CHEF : droits (20261224003200) ; « les droits restent comme ils sont »
+91dc750c0a2|RETIRÉ (COORD4) : le Chef a demandé que « Deine Schritte nach Profil » parte
+033e6029b6a|REMPLACÉ par la ville c4/stadt-stand-fix-1224
+cc93cfc98b0|CONTENU
+f3540e01d61|CONTENU
+9a21ccce77d|CONTENU (363d8920df5, puis amélioré)
+f0e275c6208|CONTENU (9d3347d18ff)
+09ae299856b|CONTENU
+2ae079d0f8c|CONTENU
+bd22cfb0bdf|CONTENU
+f5ece4c620c|REMPLACÉ : retiré par 85b7a206b38 (tableau avec en-tête)
+be50ae2c882|REMPLACÉ par 7403836952b et ee341c9ac83
+836a27bec7e|À POSER : dans c4/k7-oublis-1224 (7 lignes d'essai, vert)
+6aee033cf92|CONTENU (83d08122181)
+7a2b3c005ba|CONTENU (989cac77b1b)
+e3a244494f6|ATTEND LE CHEF : migration 20261224001700, droits (SRV2)
+109bd6646e1|CONTENU
+0435e57e58a|REMPLACÉ par c4/z1-ville-vorab-1224 (11b1b22df78), voir sous la liste
+192dc9a1199|CONTENU (3cbf5028f3e)
+020280a3279|CONTENU (migrations 001100 à 001600 déjà dedans)
+6dd19e09d4d|CONTENU
+76b6f2d80bf|CONTENU
+576d29c5e80|PAS FINI : brouillon de COORD4, à ne pas poser
