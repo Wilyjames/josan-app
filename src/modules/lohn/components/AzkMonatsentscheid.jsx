@@ -76,7 +76,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
         <div className="hint" data-testid="azk-entscheid-regel">{tt(azkVorschlagText(sd, monat))}</div>
         {monatZu && <div className="hint" data-testid="azk-entscheid-eingefroren">🔒 {tt("Monat geschlossen — der Entscheid ist mit dem Abschluss eingefroren. Monat wieder öffnen, um ihn zu ändern.")}</div>}
         {!darf && !monatZu && <div className="hint" data-testid="azk-entscheid-nur-lesen">{tt("Nur lesen — den AZK-Entscheid ändert nur, wer im Lohn schreiben darf.")}</div>}
-        <div className="table-scroll ts-karten"><table className="tbl tbl-karten" data-testid="azk-entscheid-tabelle"><thead><tr>
+        <div className="table-scroll"><table className="tbl" data-testid="azk-entscheid-tabelle"><thead><tr>
           <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Soll / Ist")}</th>
           <th>{tt("Aufbau")} {monthLabel(vormonat)} → {tt("jetzt")}</th>
           <th>{tt("Abbau aus AZK-Konto")}</th>
