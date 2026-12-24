@@ -2457,7 +2457,7 @@
     [
      1,
      300,
-     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -2627,12 +2627,12 @@
    ]
   },
   "src/modules/projekte/components/AbrufVorschlaege.jsx": {
-   "lignes": 170,
+   "lignes": 169,
    "tranches": [
     [
      1,
-     170,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     169,
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6672,7 +6672,7 @@
     [
      1,
      170,
-     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -6687,7 +6687,7 @@
     [
      1,
      265,
-     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6717,7 +6717,7 @@
     [
      1,
      226,
-     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7082,7 +7082,7 @@
     [
      1,
      300,
-     "Carte « Einstellung testen » (Leitung, clé zwilling:rejeu_reglage_1203) : lecture à l'ouverture de netz_zwilling_verlauf(28) + netz_reglage_versionen (:82) ; brouillons reçus de L/QV-2 par zwillingEntwurf (:93) ; Simulieren en mémoire (Worker, aucun appel :148-222) ; Übernehmen = seul geste qui écrit (:239) : Frist/Träger → netz_reglage_anwenden (:247), Stufe/Eskalation → netz_steuerung_simulation_melden puis netz_steuerung_anwenden (:251/:254) ; Zurücksetzen → netz_reglage_zurueck (:275). Grund obligatoire GRUND_MIN..MAX, aucune cloche, seulement meldung à l'écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Einstellung testen » (Leitung, clé zwilling:rejeu_reglage_1203) : lecture à l'ouverture de netz_zwilling_verlauf(28) + netz_reglage_versionen (:82) ; brouillons reçus de L/QV-2 par zwillingEntwurf (:93) ; Simulieren en mémoire (Worker, aucun appel :148-222) ; Übernehmen = seul geste qui écrit (:239) : Frist/Träger → netz_reglage_anwenden (:247), Stufe/Eskalation → netz_steuerung_simulation_melden puis netz_steuerung_anwenden (:251/:254) ; Zurücksetzen → netz_reglage_zurueck (:275). Grund obligatoire GRUND_MIN..MAX, aucune cloche, seulement meldung à l'écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -7127,12 +7127,12 @@
     [
      1,
      300,
-     "« Steuerung des Netzes » (Leitung, clé zwilling:steuerung_1201) : lit verlauf(28) + netz_steuerung_versionen à l'ouverture (:59) ; brouillon de Stufen 0–3 global/signal/Ablauf-étape/fonction (garde-fou « max. Stufe 1 (Schutz) », « Lohn: Stufe 0 » :261) ; Simulieren (jumeau local ou par tranches, lot P) puis repo.simulationMelden (:140) ; Übernehmen → repo.anwenden avec l'id de simulation (:151) ; Zurücksetzen → repo.zurueck (:164), un retour qui remonte exige zurueckSimulieren (:178-199, simulationMelden :194). Grund obligatoire ; le message rouge du Cockpit tombe après succès (:157). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "« Steuerung des Netzes » (Leitung, clé zwilling:steuerung_1201) : lit verlauf(28) + netz_steuerung_versionen à l'ouverture (:59) ; brouillon de Stufen 0–3 global/signal/Ablauf-étape/fonction (garde-fou « max. Stufe 1 (Schutz) », « Lohn: Stufe 0 » :261) ; Simulieren (jumeau local ou par tranches, lot P) puis repo.simulationMelden (:140) ; Übernehmen → repo.anwenden avec l'id de simulation (:151) ; Zurücksetzen → repo.zurueck (:164), un retour qui remonte exige zurueckSimulieren (:178-199, simulationMelden :194). Grund obligatoire ; le message rouge du Cockpit tombe après succès (:157). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      470,
-     "Rendu : groupes repliés Global/Signale/Abläufe/Funktionen, montage de NetzSchutzEinstufung + NetzSchutzListe (clé netz:schutz_liste_1202, :325) et SchrittSteuerung (clé zwilling:schritt_steuerung_1204, :326), boutons Simulieren/Übernehmen (:333-336), versions avec Zurücksetzen / Zurücksetzen simulieren ; SimulationsBericht « Glocken je Tag × Rolle » (Testmodus / Echtbetrieb keiner/jeder) avec Drucken ; aucune cloche émise, tout reste à l'écran de la Leitung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : groupes repliés Global/Signale/Abläufe/Funktionen, montage de NetzSchutzEinstufung + NetzSchutzListe (clé netz:schutz_liste_1202, :325) et SchrittSteuerung (clé zwilling:schritt_steuerung_1204, :326), boutons Simulieren/Übernehmen (:333-336), versions avec Zurücksetzen / Zurücksetzen simulieren ; SimulationsBericht « Glocken je Tag × Rolle » (Testmodus / Echtbetrieb keiner/jeder) avec Drucken ; aucune cloche émise, tout reste à l'écran de la Leitung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7262,7 +7262,7 @@
     [
      1,
      297,
-     "Carte « Schritt steuern » (Leitung, clé zwilling:schritt_steuerung_1204) dans la Steuerung : lit netz_schritt_steuerung_lesen à l'ouverture (:88) ; arts ordnung/ende (catalogue de conditions de fin)/automatik (Stufen 0–3 par action starten/schliessen/weitergeben/erinnern)/einstufung (frei exige case confirmée) ; Simulieren = repo.pruefen serveur (:122) + Worker 4 semaines + steuerungRepo.simulationMelden (:140) ; Übernehmen → repo.anwenden (:156) ou repo.ende (:158) ou steuerungRepo.anwenden (:159) ; Zurücksetzen → repo.zurueck (:173) ; Grund obligatoire ; affiche « Glocken alt → neu », « Überfällig am Ende ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Schritt steuern » (Leitung, clé zwilling:schritt_steuerung_1204) dans la Steuerung : lit netz_schritt_steuerung_lesen à l'ouverture (:88) ; arts ordnung/ende (catalogue de conditions de fin)/automatik (Stufen 0–3 par action starten/schliessen/weitergeben/erinnern)/einstufung (frei exige case confirmée) ; Simulieren = repo.pruefen serveur (:122) + Worker 4 semaines + steuerungRepo.simulationMelden (:140) ; Übernehmen → repo.anwenden (:156) ou repo.ende (:158) ou steuerungRepo.anwenden (:159) ; Zurücksetzen → repo.zurueck (:173) ; Grund obligatoire ; affiche « Glocken alt → neu », « Überfällig am Ende ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7272,7 +7272,7 @@
     [
      1,
      237,
-     "Carte « Kanal und Ruhezeiten » (Leitung, clé netz:signal_kanal_1204) : lecture à l'ouverture verlauf(28) + netz_signal_kanal_lesen (:57, :63) ; par signal (ou « alle ») canal Glocke/Sammelmeldung/still, heures calmes von–bis, heure du digest, week-end calme ; plafonds affichés jamais réglés (max_glocken_pro_empfaenger_tag/lauf :143) ; Simulieren local (aucun appel) ; Übernehmen → repo.anwenden (:117, netz_signal_kanal_anwenden) ; Zurücksetzen → repo.zurueck (:128) avec Grund automatique ; signale « Sammelmeldung nicht bereit » (:163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Kanal und Ruhezeiten » (Leitung, clé netz:signal_kanal_1204) : lecture à l'ouverture verlauf(28) + netz_signal_kanal_lesen (:57, :63) ; par signal (ou « alle ») canal Glocke/Sammelmeldung/still, heures calmes von–bis, heure du digest, week-end calme ; plafonds affichés jamais réglés (max_glocken_pro_empfaenger_tag/lauf :143) ; Simulieren local (aucun appel) ; Übernehmen → repo.anwenden (:117, netz_signal_kanal_anwenden) ; Zurücksetzen → repo.zurueck (:128) avec Grund automatique ; signale « Sammelmeldung nicht bereit » (:163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7282,7 +7282,7 @@
     [
      1,
      218,
-     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7292,7 +7292,7 @@
     [
      1,
      191,
-     "Partie « Schwelle eines Signals » de la carte Einstellung testen (clé zwilling:signal_schwelle_1204) : lit les Schwellen au montage (:44) ; Wartezeit en heures (0–max) par Glocke/Ereignis des 4 semaines ; brouillon venu de Lernen (Grund « Vorschlag aus der Messung » :69) ; Simulieren local ; Übernehmen → repo.anwenden (:89, netz_signal_schwelle_anwenden) ; Zurücksetzen (:103) ; monte SignalReglerTeil sous sa clé (:173). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Partie « Schwelle eines Signals » de la carte Einstellung testen (clé zwilling:signal_schwelle_1204) : lit les Schwellen au montage (:44) ; Wartezeit en heures (0–max) par Glocke/Ereignis des 4 semaines ; brouillon venu de Lernen (Grund « Vorschlag aus der Messung » :69) ; Simulieren local ; Übernehmen → repo.anwenden (:89, netz_signal_schwelle_anwenden) ; Zurücksetzen (:103) ; monte SignalReglerTeil sous sa clé (:173). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7347,7 +7347,7 @@
     [
      1,
      220,
-     "Carte « Alles auf Stufe 3 außer Lohn und Geld » (Leitung, clé netz:stufe3_vorschlag_1204) : rien avant « Vorschlag laden » (netz_stufe3_vorschlag :64) ; Simulieren = verlauf(28) (:83) + contrôle de version/liste + jumeau rapide + steuerungRepo.simulationMelden (:98) ; Übernehmen → repo.uebernehmen avec l'id de simulation (:110) ; Zurücksetzen avec confirmation → repo.zuruecksetzen (:122) ; listes « Steigt auf Stufe 3 » / « Bleibt » avec raison ; abort au démontage. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Alles auf Stufe 3 außer Lohn und Geld » (Leitung, clé netz:stufe3_vorschlag_1204) : rien avant « Vorschlag laden » (netz_stufe3_vorschlag :64) ; Simulieren = verlauf(28) (:83) + contrôle de version/liste + jumeau rapide + steuerungRepo.simulationMelden (:98) ; Übernehmen → repo.uebernehmen avec l'id de simulation (:110) ; Zurücksetzen avec confirmation → repo.zuruecksetzen (:122) ; listes « Steigt auf Stufe 3 » / « Bleibt » avec raison ; abort au démontage. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7767,7 +7767,7 @@
     [
      1,
      241,
-     "Lot G2 (clé zwilling:eskalation_1204) : chaîne d'escalade 1–4 paliers Erinnerung → Vertretung → Leitung → GF « nach N Werktagen » (1–60 croissants, ketteFehler l.68). Garde-fou : étape non « frei » au juge netz_reglage_schutz → seulement erinnerung/leitung (KETTE_SCHUTZ_ERLAUBT l.27, refus l.116, 22023 au serveur). ketteAenderung (l.104) compare au réglage lu (netz_eskalation_lesen), kettePlanSchritte (l.154) rejoue 4 semaines avant/après, ketteErgebnis compte les « erinnern » par palier (l.178). Fichier pur : rien n'écrit ; le moteur (phase ⓕ 20261204100050) ne fait que sonner, jamais déplacer ni exécuter (l.6-7). Texte : seule la GF change (42501 l.226). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lot G2 (clé zwilling:eskalation_1204) : chaîne d'escalade 1–4 paliers Erinnerung → Vertretung → Leitung → GF « nach N Werktagen » (1–60 croissants, ketteFehler l.68). Garde-fou : étape non « frei » au juge netz_reglage_schutz → seulement erinnerung/leitung (KETTE_SCHUTZ_ERLAUBT l.27, refus l.116, 22023 au serveur). ketteAenderung (l.104) compare au réglage lu (netz_eskalation_lesen), kettePlanSchritte (l.154) rejoue 4 semaines avant/après, ketteErgebnis compte les « erinnern » par palier (l.178). Fichier pur : rien n'écrit ; le moteur (phase ⓕ 20261204100050) ne fait que sonner, jamais déplacer ni exécuter (l.6-7). Texte : seule la GF change (42501 l.226). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7777,7 +7777,7 @@
     [
      1,
      181,
-     "Lot T17 (clé zwilling:eskalation_verantwortung_1204) : fonction responsable par Ablauf pour le palier « Leitung » (3) ; R=F → GF (l.4-6). Liste blanche du serveur seule (erlaubtVon l.57, netz_verantwortung_lesen jugé par netz_reglage_schutz) ; verantwortungAenderung (l.66) signale motorFehlt quand le moteur ne lit pas encore la fonction (l.79, texte « Motor liest … noch nicht » l.34) ; rejeu avant/après (verantwortungPlanSchritte l.92) et comptage des cloches palier 3 par rôle (leitungGlocken l.115). Pur, aucune écriture ; PT409/55000/22023 traduits (l.163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lot T17 (clé zwilling:eskalation_verantwortung_1204) : fonction responsable par Ablauf pour le palier « Leitung » (3) ; R=F → GF (l.4-6). Liste blanche du serveur seule (erlaubtVon l.57, netz_verantwortung_lesen jugé par netz_reglage_schutz) ; verantwortungAenderung (l.66) signale motorFehlt quand le moteur ne lit pas encore la fonction (l.79, texte « Motor liest … noch nicht » l.34) ; rejeu avant/après (verantwortungPlanSchritte l.92) et comptage des cloches palier 3 par rôle (leitungGlocken l.115). Pur, aucune écriture ; PT409/55000/22023 traduits (l.163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8112,21 +8112,21 @@
    ]
   },
   "src/modules/tagesbericht/netzSteuerung.js": {
-   "lignes": 369,
+   "lignes": 368,
    "tranches": [
     [
      1,
-     78,
-     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). · Relu 18.12 (diff depuis 05e4c58f44) : VERNETZUNG V2 — stufenGrenze lit le plafond du lecteur unique (leserAn, netzGrenzeMax) ; stufenGrenzeVernetzt rend le texte. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). · Relu 18.12 (diff depuis 05e4c58f44) : VERNETZUNG V2 — stufenGrenze lit le plafond du lecteur unique (leserAn, netzGrenzeMax) ; stufenGrenzeVernetzt rend le texte. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     79,
-     310,
+     78,
+     309,
      "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). (suite, lignes 79-310 inchangées depuis la lecture)"
     ],
     [
-     311,
-     369,
+     310,
+     368,
      "zurueckZiel (l.289 : une ligne née après la version visée est ramenée à 1, paie à 0 — l.298) ; rapport jours × rôles berichtTabelle (l.311), BERICHT_ECHT_TEXT et berichtAnsichten (l.348 : Testmodus, Echtbetrieb « keiner/jeder angenommen »). Pur, aucune écriture."
     ]
    ]
@@ -8242,16 +8242,16 @@
    ]
   },
   "src/modules/tagesbericht/rejeuReglage.js": {
-   "lignes": 553,
+   "lignes": 552,
    "tranches": [
     [
      1,
-     280,
-     "Lot R pur : un brouillon (Frist, Träger, Stufe, Eskalation) → aenderungAus (l.155). Frist 0–30 (l.169) ; Träger refusé pour Lohn/Geld/Kunde ou toute classe ≠ frei (mots LOHN_WORT/GELD_WORT/KUNDE_WORT l.29-33, l.184 ; serveur rejuge 22023) ; Stufe 0–3 avec grenze : paie 0 tant que « alle » n'est pas décidé, schutz ≤1 (l.207) ; chaîne d'escalade d'une étape → niveau du geste erinnern 1 ou 2 (ketteAus l.133, paie → refus l.142). Seuil de signal : « nicht verfügbar » (l.158) car aucun moteur ne le lit. verlaufMit (l.231), einstellungMit (l.247). Rien n'est écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     279,
+     "Lot R pur : un brouillon (Frist, Träger, Stufe, Eskalation) → aenderungAus (l.155). Frist 0–30 (l.169) ; Träger refusé pour Lohn/Geld/Kunde ou toute classe ≠ frei (mots LOHN_WORT/GELD_WORT/KUNDE_WORT l.29-33, l.184 ; serveur rejuge 22023) ; Stufe 0–3 avec grenze : paie 0 tant que « alle » n'est pas décidé, schutz ≤1 (l.207) ; chaîne d'escalade d'une étape → niveau du geste erinnern 1 ou 2 (ketteAus l.133, paie → refus l.142). Seuil de signal : « nicht verfügbar » (l.158) car aucun moteur ne le lit. verlaufMit (l.231), einstellungMit (l.247). Rien n'est écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     281,
-     553,
+     280,
+     552,
      "Historique avant/après (retards, charge par fonction, plafonné à 5 000 étapes), gestenVergleich (l.302), verlaufAusschnitt (l.323 : un seul Ablauf rejoué, escalade globale > 1 500 lignes « zu groß »), rejeuPlanSchritte (l.365), rejeuErgebnis (l.402). Textes à l'écran ; reglageFehler (l.521 : 42501 « Nur die Geschäftsführung ändert Abläufe », PT409 conflit, 55000 sans simulation), reglageVersionZeilen (l.535 : « Zurücksetzen » seulement sur la dernière version d'un pas), grundVorschlag (l.548 : motif d'office depuis Lernen / Entlastung). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -8342,21 +8342,21 @@
    ]
   },
   "src/modules/tagesbericht/schrittSteuerung.js": {
-   "lignes": 315,
+   "lignes": 314,
    "tranches": [
     [
      1,
-     128,
-     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     127,
+     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     129,
-     300,
+     128,
+     299,
      "schrittAenderung juge le brouillon comme le serveur : Einstufung ne baisse jamais un Schutz (paie/geld, l.154), « frei » exige confirmation (= Stufe 3 sans proposition, l.56/155) ; ordre limité aux pas 1–8 ; fin = condition du catalogue de CE pas ; Automatik : niveau 0–3 par action, plafond paie 0 / protégé 1 / sinon 3 (l.181). Rejeu en mémoire (schrittPlan, schrittErgebnis : gestes changés, cloches, retards, niveaux avant/après via stufeVon)."
     ],
     [
-     301,
-     315,
+     300,
+     314,
      "Textes de changement et historique des versions (Übernommen / Zurückgesetzt, « kannZurueck » si la version gilt) ; pur, aucune écriture."
     ]
    ]
@@ -8367,7 +8367,7 @@
     [
      1,
      140,
-     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
@@ -8382,7 +8382,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8392,7 +8392,7 @@
     [
      1,
      120,
-     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      121,
@@ -8437,17 +8437,17 @@
    ]
   },
   "src/modules/tagesbericht/stufe3Vorschlag.js": {
-   "lignes": 203,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     117,
-     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     116,
+     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     118,
-     203,
-     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     117,
+     202,
+     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8852,7 +8852,7 @@
     [
      1,
      92,
-     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar."
+     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,

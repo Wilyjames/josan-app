@@ -162,12 +162,12 @@
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
      123,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -402,7 +402,7 @@
     [
      1,
      99,
-     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      100,

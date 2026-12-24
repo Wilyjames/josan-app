@@ -534,7 +534,7 @@
     "verwaltung.dokumentErneuern"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:110 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
    "peutAussi": [
     "master",
     "chefin",
@@ -24792,7 +24792,7 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/strecke-holen.js:76"
+    "src/modules/einsatzsteuerung/strecke-holen.js:83"
    ],
    "raison": "fetch GET au routeur OSRM public : lecture réseau, rien n'est écrit (l'écriture est GeoLauf.jsx:213)",
    "teil": "einsatz"
@@ -25130,8 +25130,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
    ],
    "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
    "teil": "einsatz"

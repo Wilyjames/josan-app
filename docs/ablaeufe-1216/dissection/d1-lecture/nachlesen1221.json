@@ -527,12 +527,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx": {
-   "lignes": 84,
+   "lignes": 86,
    "tranches": [
     [
      1,
-     84,
-     "Neu, gelesen 24.12 : affichage sous baustelle:karte_1223 ; projets, prix et plans de sécurité lus seulement avec le droit du profil ; « öffnen » mène au champ du Kasten, au LN, au projet ou au plan ; aucune écriture, aucun envoi."
+     86,
+     "Neu, gelesen 24.12 : affichage sous baustelle:karte_1223 ; projets, prix et plans de sécurité lus seulement avec le droit du profil ; « öffnen » mène au champ du Kasten, au LN, au projet ou au plan ; aucune écriture, aucun envoi. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

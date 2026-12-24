@@ -413,6 +413,7 @@ src/modules/maB3/MaterialBlattPr.jsx
 src/modules/maB3/MaterialBlattUebergabe.jsx
 src/modules/maB3/MaterialMa.jsx
 src/modules/maB3/MaterialMaEinstieg.jsx
+src/modules/maB3/RueckTaste.jsx
 src/modules/maB3/Rueckfall.jsx
 src/modules/maB3/TankBelegAkte.jsx
 src/modules/maB3/TankBlattBeleg.jsx

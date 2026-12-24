@@ -27,21 +27,21 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 314,
+   "lignes": 339,
    "tranches": [
     [
      1,
      125,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
-     257,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     256,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     258,
-     314,
+     257,
+     339,
      "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
     ]
    ]
@@ -4835,17 +4835,17 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:187"
+    "src/modules/verwaltung/medizinUrteil.js:186"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
   },
   {
    "appels": [
     "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:195",
-    "src/modules/verwaltung/medizinUrteil.js:209",
-    "src/modules/verwaltung/medizinUrteil.js:217",
-    "src/modules/verwaltung/medizinUrteil.js:222"
+    "src/modules/verwaltung/medizinUrteil.js:194",
+    "src/modules/verwaltung/medizinUrteil.js:208",
+    "src/modules/verwaltung/medizinUrteil.js:216",
+    "src/modules/verwaltung/medizinUrteil.js:221"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },

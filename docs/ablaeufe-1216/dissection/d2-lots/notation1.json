@@ -107,7 +107,7 @@
     [
      1,
      300,
-     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,

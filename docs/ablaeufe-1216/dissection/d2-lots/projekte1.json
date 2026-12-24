@@ -52,12 +52,12 @@
    ]
   },
   "src/modules/projekte/components/AbrufVorschlaege.jsx": {
-   "lignes": 170,
+   "lignes": 169,
    "tranches": [
     [
      1,
-     170,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     169,
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

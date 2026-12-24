@@ -24571,19 +24571,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Lohn freigeben‘ je Zeile im Lohn-Monat.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:798"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
      "beleg": "src/modules/lohn/repository.js:584"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
      "beleg": "src/modules/lohn/repository.js:627"
     },
     {
@@ -24601,8 +24601,8 @@
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1417",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1402",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
     }
    ],
    "endSignal": {
@@ -24637,13 +24637,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:825",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:810",
      "beleg": "src/modules/lohn/repository.js:668"
     },
     {
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2838"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2823"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2371",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2356",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2026"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2468",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1988"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2453",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1973"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2586",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2571",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2211"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2065"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25194,14 +25194,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1129"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1114"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1129",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:921"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1114",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:906"
     },
     {
      "geste": "lohn.exportSpur",
@@ -25212,7 +25212,7 @@
    ],
    "endSignal": {
     "was": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:925"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:910"
    },
    "weiter": [
     "DL.dateien.lohnExportAblegen"
@@ -25394,14 +25394,14 @@
     {
      "geste": "lohn.vorschauMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:725",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:729"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:710",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:714"
     },
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1319",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1319"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1304",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2776) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25720,13 +25720,13 @@
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1216",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1201",
      "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1217",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1202",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
     },
     {
@@ -28294,7 +28294,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ausgabe-Prozess öffnen | Rückgabe-Prozess öffnen | Ablehnen & korrigieren » — src/modules/material/components/MaterialVorschlaege.jsx:111",
-    "beleg": "src/modules/material/repository.js:2939",
+    "beleg": "src/modules/material/repository.js:2940",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28302,13 +28302,13 @@
      "geste": "material.vorschlagEntscheiden",
      "profil": "material",
      "ecran": "MaterialVorschlaege",
-     "beleg": "src/modules/material/repository.js:2939"
+     "beleg": "src/modules/material/repository.js:2940"
     },
     {
      "geste": "material.bewegungBuchen",
      "profil": "material",
      "ecran": "MaterialAktionSheet | MaterialBaustellen",
-     "beleg": "src/modules/material/repository.js:2903"
+     "beleg": "src/modules/material/repository.js:2904"
     }
    ],
    "endSignal": {
@@ -28336,7 +28336,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:verwaltung.mitarbeiterEntfernt — src/modules/verwaltung/repository.js:1227",
-    "beleg": "src/modules/material/repository.js:2969",
+    "beleg": "src/modules/material/repository.js:2970",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28344,12 +28344,12 @@
      "geste": "material.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "cascade verwaltung",
-     "beleg": "src/modules/material/repository.js:2969"
+     "beleg": "src/modules/material/repository.js:2970"
     }
    ],
    "endSignal": {
     "was": "glocke material_offen_nach_austritt",
-    "beleg": "src/modules/material/repository.js:2866",
+    "beleg": "src/modules/material/repository.js:2867",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28447,7 +28447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/legacy/App.jsx:15548",
-    "beleg": "src/modules/material/repository.js:2900",
+    "beleg": "src/modules/material/repository.js:2901",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28455,19 +28455,19 @@
      "geste": "material.inventarSpeichern",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2900"
+     "beleg": "src/modules/material/repository.js:2901"
     },
     {
      "geste": "material.verbrauchsartSetzen",
      "profil": "material",
      "ecran": "MaterialVerbrauchsart",
-     "beleg": "src/modules/material/repository.js:2921"
+     "beleg": "src/modules/material/repository.js:2922"
     },
     {
      "geste": "material.inventarLoeschen",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2902"
+     "beleg": "src/modules/material/repository.js:2903"
     }
    ],
    "endSignal": {
@@ -28495,8 +28495,8 @@
    "titel_de": "Material zurückgeben und Verlust melden (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:595",
-    "beleg": "src/modules/material/repository.js:2941",
+    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:596",
+    "beleg": "src/modules/material/repository.js:2942",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28504,12 +28504,12 @@
      "geste": "material.rueckgabeEinreichen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2941"
+     "beleg": "src/modules/material/repository.js:2942"
     }
    ],
    "endSignal": {
     "was": "glocke material_rueckgabe_pruefung",
-    "beleg": "src/modules/material/repository.js:1922",
+    "beleg": "src/modules/material/repository.js:1923",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28536,7 +28536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:584",
-    "beleg": "src/modules/material/repository.js:2903",
+    "beleg": "src/modules/material/repository.js:2904",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28544,7 +28544,7 @@
      "geste": "material.mitnehmen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2903"
+     "beleg": "src/modules/material/repository.js:2904"
     }
    ],
    "endSignal": {
@@ -28572,7 +28572,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:348",
-    "beleg": "src/modules/material/repository.js:2925",
+    "beleg": "src/modules/material/repository.js:2926",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28580,7 +28580,7 @@
      "geste": "material.uebergabeBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaterialMaBereich",
-     "beleg": "src/modules/material/repository.js:2925"
+     "beleg": "src/modules/material/repository.js:2926"
     }
    ],
    "endSignal": {
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3369",
+    "beleg": "src/modules/material/repository.js:3370",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3369"
+     "beleg": "src/modules/material/repository.js:3370"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3431"
+     "beleg": "src/modules/material/repository.js:3432"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3498"
+     "beleg": "src/modules/material/repository.js:3499"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3518"
+     "beleg": "src/modules/material/repository.js:3519"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3530",
+    "beleg": "src/modules/material/repository.js:3531",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28697,7 +28697,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:663",
-    "beleg": "src/modules/material/repository.js:2971",
+    "beleg": "src/modules/material/repository.js:2972",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28705,24 +28705,24 @@
      "geste": "material.rueckgabeEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2971"
+     "beleg": "src/modules/material/repository.js:2972"
     },
     {
      "geste": "material.rueckgabeNeuEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2950"
+     "beleg": "src/modules/material/repository.js:2951"
     },
     {
      "geste": "material.defektErledigen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:3161"
+     "beleg": "src/modules/material/repository.js:3162"
     }
    ],
    "endSignal": {
     "was": "verlauf material_defekt_erledigt",
-    "beleg": "src/modules/material/repository.js:3203",
+    "beleg": "src/modules/material/repository.js:3204",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28747,7 +28747,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/legacy/App.jsx:1472",
-    "beleg": "src/modules/material/repository.js:3002",
+    "beleg": "src/modules/material/repository.js:3003",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28755,7 +28755,7 @@
      "geste": "material.demoSaeen",
      "profil": "system",
      "ecran": "App (démo)",
-     "beleg": "src/modules/material/repository.js:3002"
+     "beleg": "src/modules/material/repository.js:3003"
     },
     {
      "geste": "material.bsQrErgaenzen",
@@ -28794,7 +28794,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:757",
-    "beleg": "src/modules/material/repository.js:2960",
+    "beleg": "src/modules/material/repository.js:2961",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28802,12 +28802,12 @@
      "geste": "material.annahmeKorrigieren",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2960"
+     "beleg": "src/modules/material/repository.js:2961"
     }
    ],
    "endSignal": {
     "was": "glocke material_uebergabe_*",
-    "beleg": "src/modules/material/repository.js:2456",
+    "beleg": "src/modules/material/repository.js:2457",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28832,7 +28832,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:565",
-    "beleg": "src/modules/material/repository.js:2923",
+    "beleg": "src/modules/material/repository.js:2924",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28840,7 +28840,7 @@
      "geste": "material.bewegungenLeeren",
      "profil": "chefin",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2923"
+     "beleg": "src/modules/material/repository.js:2924"
     }
    ],
    "endSignal": {
@@ -28868,7 +28868,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15810",
-    "beleg": "src/modules/material/repository.js:2909",
+    "beleg": "src/modules/material/repository.js:2910",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28876,19 +28876,19 @@
      "geste": "material.verbrauchBuchen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2909"
+     "beleg": "src/modules/material/repository.js:2910"
     },
     {
      "geste": "material.verbrauchZuruecknehmen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2910"
+     "beleg": "src/modules/material/repository.js:2911"
     },
     {
      "geste": "material.nichtErhaltenZuruecknehmen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:2917"
+     "beleg": "src/modules/material/repository.js:2918"
     }
    ],
    "endSignal": {
@@ -28913,8 +28913,8 @@
    "titel_de": "Verlust und Schaden buchen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:141",
-    "beleg": "src/modules/material/repository.js:2963",
+    "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:146",
+    "beleg": "src/modules/material/repository.js:2964",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28922,24 +28922,24 @@
      "geste": "material.verlustMaEntscheiden",
      "profil": "material",
      "ecran": "VerlustMaBuero",
-     "beleg": "src/modules/material/repository.js:2963"
+     "beleg": "src/modules/material/repository.js:2964"
     },
     {
      "geste": "material.verlustFeststellen",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2965"
+     "beleg": "src/modules/material/repository.js:2966"
     },
     {
      "geste": "material.verlustNachtraeglichStornieren",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2966"
+     "beleg": "src/modules/material/repository.js:2967"
     }
    ],
    "endSignal": {
     "was": "verlauf material_verlust_storniert",
-    "beleg": "src/modules/material/repository.js:2728",
+    "beleg": "src/modules/material/repository.js:2729",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],

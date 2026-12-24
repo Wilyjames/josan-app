@@ -287,7 +287,7 @@
     [
      1,
      30,
-     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): une Absage reçue passe avant « nicht gesendet » (KannNichtMarke). Affichage seul."
+     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): une Absage reçue passe avant « nicht gesendet » (KannNichtMarke). Affichage seul. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

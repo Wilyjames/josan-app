@@ -646,12 +646,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx": {
-   "lignes": 49,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     49,
-     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     50,
+     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -756,17 +756,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/QmZwilling.jsx": {
-   "lignes": 69,
+   "lignes": 71,
    "tranches": [
     [
      1,
-     59,
-     "Kopf QM und Koordination (Schalter modul_verhalten); NkWirksamkeitPanel (wirksamkeitBefund), MappeUrsachePanel (Ursache in der Kette), faelleAus = entscheidungenFuer(profil, welt), QmRisikoInnen liest Nichtkonformitäten (NK_QK) → kontrollRisikoBefund — Anzeige."
+     61,
+     "Kopf QM und Koordination (Schalter modul_verhalten); NkWirksamkeitPanel (wirksamkeitBefund), MappeUrsachePanel (Ursache in der Kette), faelleAus = entscheidungenFuer(profil, welt), QmRisikoInnen liest Nichtkonformitäten (NK_QK) → kontrollRisikoBefund — Anzeige. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     60,
-     69,
-     "KoordZwillingPanel (Views koord/todosall/ueberwachung, Profil teamleiter Standard): aufgabenReiheBefund, kontrollRisikoBefund mit Sprung zu Abweichungen wenn erreichbar, koordAufgabenBefund mit entscheidungAbgleich — nur Anzeige und Navigation."
+     62,
+     71,
+     "KoordZwillingPanel (Views koord/todosall/ueberwachung, Profil teamleiter Standard): aufgabenReiheBefund, kontrollRisikoBefund mit Sprung zu Abweichungen wenn erreichbar, koordAufgabenBefund mit entscheidungAbgleich — nur Anzeige und Navigation. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1001,12 +1001,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/bandHandlungLn.js": {
-   "lignes": 122,
+   "lignes": 129,
    "tranches": [
     [
      1,
      37,
-     "Kopf erste Bandaktion 'Unterschrift anfordern' (Regel ln_unterschrift_fehlt, Katalogzeile ebf8ef5cfe, art band); Konstanten Regel/Katalog/Glockentyp ln_unterschrift_angefordert; ladeModule lädt unterschriftAnfordern, dokumentEmpfaenger, einsaetzeDesDokuments, notificationsRepository erst beim Aufruf."
+     "Kopf erste Bandaktion 'Unterschrift anfordern' (Regel ln_unterschrift_fehlt, Katalogzeile ebf8ef5cfe, art band); Konstanten Regel/Katalog/Glockentyp ln_unterschrift_angefordert; ladeModule lädt unterschriftAnfordern, dokumentEmpfaenger, einsaetzeDesDokuments, notificationsRepository erst beim Aufruf. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
@@ -1015,8 +1015,8 @@
     ],
     [
      78,
-     122,
-     "LN_FEHLT (Regel ln_fehlt, Katalog ba5bb34441, art band): schreiben ruft e.anfordern() = mgmt.lnAnfordern(box) (lnAnfrageRepository.anfordern, Glocken an Verantwortliche) nur als erste Anforderung (schon_offen sperrt Mahnung); umkehren = lnAnfrageRepository.erledigen({key, grund}) nur wenn erste Anforderung, sonst mahnung_nicht_umkehrbar."
+     129,
+     "LN_FEHLT (Regel ln_fehlt, Katalog ba5bb34441, art band): schreiben ruft e.anfordern() = mgmt.lnAnfordern(box) (lnAnfrageRepository.anfordern, Glocken an Verantwortliche) nur als erste Anforderung (schon_offen sperrt Mahnung); umkehren = lnAnfrageRepository.erledigen({key, grund}) nur wenn erste Anforderung, sonst mahnung_nicht_umkehrbar. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -15800,14 +15800,14 @@
    "appels": [
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:140",
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:159",
-    "src/modules/tagesbericht/schrittSteuerung.js:116",
-    "src/modules/tagesbericht/schrittSteuerung.js:121"
+    "src/modules/tagesbericht/schrittSteuerung.js:115",
+    "src/modules/tagesbericht/schrittSteuerung.js:120"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:156",
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:158",
-    "src/modules/tagesbericht/schrittSteuerung.js:116",
-    "src/modules/tagesbericht/schrittSteuerung.js:121"
+    "src/modules/tagesbericht/schrittSteuerung.js:115",
+    "src/modules/tagesbericht/schrittSteuerung.js:120"
    ],
    "ecrit": [
     {
@@ -15855,7 +15855,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/tagesbericht/schrittSteuerung.js:116",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:115",
      "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     }
@@ -15975,11 +15975,11 @@
    "fichier_ligne": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:106",
    "appels": [
     "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:98",
-    "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:106"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:110",
-    "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:106"
    ],
    "ecrit": [
     {
@@ -16023,7 +16023,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
+     "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:106",
      "quoi": "die Träger der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
      "devrait": true
     }
@@ -16871,11 +16871,11 @@
    "titre_de": "Schritt-Steuerung auf frühere Version zurücksetzen",
    "fichier_ligne": "src/modules/tagesbericht/components/SchrittSteuerung.jsx:169",
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:125"
+    "src/modules/tagesbericht/schrittSteuerung.js:124"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:173",
-    "src/modules/tagesbericht/schrittSteuerung.js:125"
+    "src/modules/tagesbericht/schrittSteuerung.js:124"
    ],
    "ecrit": [
     {
@@ -16901,7 +16901,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/tagesbericht/schrittSteuerung.js:311",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:310",
      "quoi": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
      "devrait": false
     }
@@ -17247,11 +17247,11 @@
    "titre_de": "Stufe-3-Vorschlag zurücksetzen",
    "fichier_ligne": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:118",
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:111"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:122",
-    "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:111"
    ],
    "ecrit": [
     {
@@ -26745,28 +26745,28 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:112"
+    "src/modules/tagesbericht/schrittSteuerung.js:111"
    ],
    "raison": "RPC netz_schritt_steuerung_lesen : lecture des versions, modèles et classes",
    "lot": "tagesbericht4"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:114"
+    "src/modules/tagesbericht/schrittSteuerung.js:113"
    ],
    "raison": "RPC netz_schritt_steuerung_pruefen : simulation serveur, « rien n'est écrit » (commentaire l.113)",
    "lot": "tagesbericht4"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:103"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:102"
    ],
    "raison": "RPC netz_stufe3_vorschlag : lecture de la proposition (liste blanche du serveur)",
    "lot": "tagesbericht4"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:115"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:114"
    ],
    "raison": "RPC netz_paie_schritt_klassen : lecture de la classe par Ablauf/étape",
    "lot": "tagesbericht4"
@@ -28541,7 +28541,7 @@
   {
    "ref": "netz",
    "befund": "Le lot R (rejeuReglage.js:193-211) refait côté client l'échelle 0–3 et ses plafonds (paie 0 / schutz ≤ 1) de la Steuerung : une seconde copie de la règle de netzSteuerung.js:22/64 ; le serveur reste juge (22023).",
-   "beleg": "src/modules/tagesbericht/rejeuReglage.js:207",
+   "beleg": "src/modules/tagesbericht/rejeuReglage.js:206",
    "lot": "tagesbericht3"
   },
   {

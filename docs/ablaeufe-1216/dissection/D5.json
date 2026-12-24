@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94319
+  "lignes": 94339
  },
  "gestes": [
   {
@@ -1137,8 +1137,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109",
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126"
    ]
   },
   {
@@ -3201,7 +3201,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:142",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:143",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3209,10 +3209,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:78",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:88",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:79",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:86",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90"
    ]
   },
   {
@@ -3222,7 +3222,7 @@
    "ecran": "Planspiel › Einstellen (einfach)",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:88",
+   "recht": "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:86",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3230,8 +3230,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:92",
-    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:107"
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:90",
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:105"
    ]
   },
   {
@@ -3282,7 +3282,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:49",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3291,8 +3291,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:49",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:39"
    ]
   },
   {
@@ -4828,7 +4828,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "LN-Management",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4836,7 +4836,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116"
    ]
   },
   {
@@ -4847,7 +4847,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "wie Auslöser",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:117",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:124",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4855,7 +4855,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119"
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126"
    ]
   },
   {
@@ -15483,10 +15483,10 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "LN anfordern (erste Anforderung)",
-     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
      "schreibt": "lnAnfrageRepository.anfordern (LN-Anforderung + Glocken an Verantwortliche der Box) + Verlauf zwilling_band_gehandelt; Rückweg lnAnfrageRepository.erledigen",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111",
      "stufen": {
       "1": "Bande zeigt den Fall, Anforderung bleibt Klick",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1",
@@ -27207,11 +27207,11 @@
    "id": "ln_anforderung",
    "urteil": "ersetzt",
    "durch": "D5.ln.lnAnfordern",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
    "lot": 8,
    "belege": [
     "src/modules/planspiel1215/lesen/signale.js:81",
-    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
     "src/modules/zwillingZustand/uploadsVerbunden1214.js:43",
     "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
     "supabase/migrations/20261203001200_ln_mail.sql:360"

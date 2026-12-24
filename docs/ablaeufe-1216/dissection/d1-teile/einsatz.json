@@ -2142,7 +2142,7 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/strecke-holen.js:76"
+    "src/modules/einsatzsteuerung/strecke-holen.js:83"
    ],
    "raison": "fetch GET au routeur OSRM public : lecture réseau, rien n'est écrit (l'écriture est GeoLauf.jsx:213)"
   },
@@ -2169,8 +2169,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
    ],
    "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS"
   }

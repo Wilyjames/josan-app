@@ -42,21 +42,21 @@
    ]
   },
   "src/modules/tagesbericht/schrittSteuerung.js": {
-   "lignes": 315,
+   "lignes": 314,
    "tranches": [
     [
      1,
-     128,
-     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     127,
+     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     129,
-     300,
+     128,
+     299,
      "schrittAenderung juge le brouillon comme le serveur : Einstufung ne baisse jamais un Schutz (paie/geld, l.154), « frei » exige confirmation (= Stufe 3 sans proposition, l.56/155) ; ordre limité aux pas 1–8 ; fin = condition du catalogue de CE pas ; Automatik : niveau 0–3 par action, plafond paie 0 / protégé 1 / sinon 3 (l.181). Rejeu en mémoire (schrittPlan, schrittErgebnis : gestes changés, cloches, retards, niveaux avant/après via stufeVon)."
     ],
     [
-     301,
-     315,
+     300,
+     314,
      "Textes de changement et historique des versions (Übernommen / Zurückgesetzt, « kannZurueck » si la version gilt) ; pur, aucune écriture."
     ]
    ]
@@ -67,7 +67,7 @@
     [
      1,
      140,
-     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
@@ -82,7 +82,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -92,7 +92,7 @@
     [
      1,
      120,
-     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      121,
@@ -137,17 +137,17 @@
    ]
   },
   "src/modules/tagesbericht/stufe3Vorschlag.js": {
-   "lignes": 203,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     117,
-     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     116,
+     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     118,
-     203,
-     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     117,
+     202,
+     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -512,7 +512,7 @@
     [
      1,
      92,
-     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar."
+     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,
@@ -556,10 +556,10 @@
   {
    "id": "tagesbericht.schrittSteuerungUebernehmen",
    "titre_de": "Schritt steuern: Reihenfolge, Endbedingung, Automatik oder Einstufung übernehmen",
-   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:115",
+   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:114",
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:116",
-    "src/modules/tagesbericht/schrittSteuerung.js:121"
+    "src/modules/tagesbericht/schrittSteuerung.js:115",
+    "src/modules/tagesbericht/schrittSteuerung.js:120"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:156",
@@ -595,7 +595,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/tagesbericht/schrittSteuerung.js:116",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:115",
      "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     }
@@ -614,8 +614,8 @@
      "akteur": "Regler",
      "liest": [
       "src/modules/tagesbericht/schrittSteuerung.js:28 (ENDE_KATALOG)",
-      "src/modules/tagesbericht/schrittSteuerung.js:259 (schrittErgebnis : cloches, überfällig)",
-      "src/modules/tagesbericht/schrittSteuerung.js:114 (pruefen serveur)"
+      "src/modules/tagesbericht/schrittSteuerung.js:258 (schrittErgebnis : cloches, überfällig)",
+      "src/modules/tagesbericht/schrittSteuerung.js:113 (pruefen serveur)"
      ],
      "schwelle": "poser seule la condition de fin cataloguée d'une étape fermée à la main ≥ 5 fois en 4 semaines si le rejeu ne crée aucun retard ; jamais baisser un Schutz (paie/geld, l.154), jamais « frei » sans Ja",
      "sichtbar": "version « vom Zwilling » dans l'historique + cloche Leitung",
@@ -626,7 +626,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung règle l'étape à la main",
-     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:116"
+     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:115"
     },
     "ref": "keiner",
     "regler": "aucun — le geste RÈGLE les niveaux par action d'un pas (Automatik 0–3, plafond paie 0 / protégé 1, l.181) ; lui-même n'est gouverné par aucun niveau"
@@ -635,9 +635,9 @@
   {
    "id": "tagesbericht.schrittSteuerungZuruecksetzen",
    "titre_de": "Schritt-Steuerung auf frühere Version zurücksetzen",
-   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:124",
+   "fichier_ligne": "src/modules/tagesbericht/schrittSteuerung.js:123",
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:125"
+    "src/modules/tagesbericht/schrittSteuerung.js:124"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/SchrittSteuerung.jsx:173"
@@ -660,7 +660,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/tagesbericht/schrittSteuerung.js:311",
+     "ou": "src/modules/tagesbericht/schrittSteuerung.js:310",
      "quoi": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
      "devrait": false
     }
@@ -678,7 +678,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/schrittSteuerung.js:308 (versions, gilt)"
+      "src/modules/tagesbericht/schrittSteuerung.js:307 (versions, gilt)"
      ],
      "schwelle": "retards réels de l'étape en hausse après la version → retour proposé, appliqué si non contredit en 2 jours",
      "sichtbar": "ligne « zurück auf » + cloche Leitung",
@@ -689,7 +689,7 @@
    "stufen": {
     "1": {
      "tut": "retour manuel par la Leitung",
-     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:125"
+     "pfad": "src/modules/tagesbericht/schrittSteuerung.js:124"
     },
     "ref": "keiner",
     "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
@@ -698,9 +698,9 @@
   {
    "id": "tagesbericht.stufe3VorschlagUebernehmen",
    "titre_de": "Vorschlag „Alles auf Stufe 3 außer Lohn und Geld“ übernehmen",
-   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:105",
+   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:104",
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:106"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:110"
@@ -731,7 +731,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
+     "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:106",
      "quoi": "die Träger der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
      "devrait": true
     }
@@ -750,7 +750,7 @@
      "akteur": "Regler",
      "liest": [
       "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:130 (liste serveur)",
-      "src/modules/tagesbericht/stufe3Vorschlag.js:137 (vorschlagLesbar)"
+      "src/modules/tagesbericht/stufe3Vorschlag.js:136 (vorschlagLesbar)"
      ],
      "schwelle": "toute ligne « frei » encore sous 3 depuis ≥ 7 jours et dont le rejeu 4 semaines ne crée aucun retard ; jamais lohn, geld, kunde, neu ni aus",
      "sichtbar": "version « Stufe-3-Vorschlag » + cloche Leitung",
@@ -761,7 +761,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung charge la liste, simule et reprend",
-     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:107"
+     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:106"
     },
     "ref": "keiner",
     "regler": "aucun — le geste ÉLÈVE les niveaux du Netz à 3 (lohn/geld 1) ; lui-même n'est gouverné par aucun niveau"
@@ -770,9 +770,9 @@
   {
    "id": "tagesbericht.stufe3VorschlagZuruecksetzen",
    "titre_de": "Stufe-3-Vorschlag zurücksetzen",
-   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:111",
+   "fichier_ligne": "src/modules/tagesbericht/stufe3Vorschlag.js:110",
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:111"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:122"
@@ -813,7 +813,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/stufe3Vorschlag.js:189 (letzte, gilt)"
+      "src/modules/tagesbericht/stufe3Vorschlag.js:188 (letzte, gilt)"
      ],
      "schwelle": "après reprise, plus de 3 Einsprüche ou une hausse des « überfällig » en 7 jours → descente proposée puis appliquée si non contredite en 2 jours",
      "sichtbar": "version « zurück » + cloche Leitung",
@@ -824,7 +824,7 @@
    "stufen": {
     "1": {
      "tut": "descente manuelle par la Leitung",
-     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:112"
+     "pfad": "src/modules/tagesbericht/stufe3Vorschlag.js:111"
     },
     "ref": "keiner",
     "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
@@ -2275,25 +2275,25 @@
  "lectures": [
   {
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:112"
+    "src/modules/tagesbericht/schrittSteuerung.js:111"
    ],
    "raison": "RPC netz_schritt_steuerung_lesen : lecture des versions, modèles et classes"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/schrittSteuerung.js:114"
+    "src/modules/tagesbericht/schrittSteuerung.js:113"
    ],
    "raison": "RPC netz_schritt_steuerung_pruefen : simulation serveur, « rien n'est écrit » (commentaire l.113)"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:103"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:102"
    ],
    "raison": "RPC netz_stufe3_vorschlag : lecture de la proposition (liste blanche du serveur)"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/stufe3Vorschlag.js:115"
+    "src/modules/tagesbericht/stufe3Vorschlag.js:114"
    ],
    "raison": "RPC netz_paie_schritt_klassen : lecture de la classe par Ablauf/étape"
   },

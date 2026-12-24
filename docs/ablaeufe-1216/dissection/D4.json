@@ -589,7 +589,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
     "src/modules/verwaltung/hooks.js:126",
     "src/legacy/App.jsx:1428",
-    "src/modules/verwaltung/ablaufBestand.js:140",
+    "src/modules/verwaltung/ablaufBestand.js:139",
     "src/legacy/App.jsx:3718",
     "src/modules/verwaltung/repository.js:2644",
     "src/modules/verwaltung/repository.js:2708"
@@ -613,7 +613,7 @@
     "verwaltung.dokumentSpeichern"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (darfSchreiben('meldungen') — roles.js:1748 meldungen ALLE_PROFILE) ; garde serveur glocke_senden",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:110 (darfSchreiben('meldungen') — roles.js:1748 meldungen ALLE_PROFILE) ; garde serveur glocke_senden",
    "peutAussi": [
     "chefin",
     "master"
@@ -29420,7 +29420,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "mesures déclarées faites (nkAlleMassnahmenGemeldet, src/lib/audit/nichtkonformitaeten.js:247) + absence de récidive (NkWirksamkeitPanel, src/modules/zwillingRegler/verhalten/QmZwilling.jsx:17)",
+      "daten": "mesures déclarées faites (nkAlleMassnahmenGemeldet, src/lib/audit/nichtkonformitaeten.js:247) + absence de récidive (NkWirksamkeitPanel, src/modules/zwillingRegler/verhalten/QmZwilling.jsx:19)",
       "schwelle": "toutes les mesures déclarées et aucune récidive sur le chantier pendant N jours",
       "sichtbar": "règle nk_wirksamkeit_offen + cloche nk-wirksam",
       "zurueck": "une nouvelle vérification réécrit ; « Nein » rouvre le cycle (NkRegister.jsx:496)"
@@ -35259,8 +35259,8 @@
    "id": "verwaltung.ablaufDrosselLocal",
    "titre_de": "Drossel der Ablauf-Glockenpasse (localStorage)",
    "appels": [
-    "src/modules/verwaltung/ablaufBestand.js:90",
-    "src/modules/verwaltung/ablaufBestand.js:98"
+    "src/modules/verwaltung/ablaufBestand.js:89",
+    "src/modules/verwaltung/ablaufBestand.js:97"
    ],
    "raison": "clé josan_ablauf_drossel : mémoire de confort de la passe d'échéance (8 dernières signatures) ; removeItem seulement pour les bancs ; jamais une condition métier.",
    "lot": "verwaltungA"
@@ -35977,7 +35977,7 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:187"
+    "src/modules/verwaltung/medizinUrteil.js:186"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
@@ -35985,10 +35985,10 @@
   {
    "appels": [
     "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:195",
-    "src/modules/verwaltung/medizinUrteil.js:209",
-    "src/modules/verwaltung/medizinUrteil.js:217",
-    "src/modules/verwaltung/medizinUrteil.js:222"
+    "src/modules/verwaltung/medizinUrteil.js:194",
+    "src/modules/verwaltung/medizinUrteil.js:208",
+    "src/modules/verwaltung/medizinUrteil.js:216",
+    "src/modules/verwaltung/medizinUrteil.js:221"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"

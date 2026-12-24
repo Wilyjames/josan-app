@@ -547,7 +547,7 @@
    ]
   },
   "src/modules/maDesign2/stil.js": {
-   "lignes": 326,
+   "lignes": 330,
    "tranches": [
     [
      1,
@@ -556,8 +556,8 @@
     ],
     [
      165,
-     326,
-     "Feuille CSS (partie 2) : Stunden vide, Stundenkonto, « Deine Lage », « Weitere Schichten », bande Josan, Zeiterfassung Sakra dans la fiche, Team melden. avKlasse (classe de couleur par personne, doublon de avFarbe de Plan.jsx) et mq2StilEinsetzen (injecte <style id=mq2-stil> une fois dans head, DOM seulement). Aucune écriture persistante."
+     330,
+     "Feuille CSS (partie 2) : Stunden vide, Stundenkonto, « Deine Lage », « Weitere Schichten », bande Josan, Zeiterfassung Sakra dans la fiche, Team melden. avKlasse (classe de couleur par personne, doublon de avFarbe de Plan.jsx) et mq2StilEinsetzen (injecte <style id=mq2-stil> une fois dans head, DOM seulement). Aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

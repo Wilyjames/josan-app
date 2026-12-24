@@ -21,21 +21,21 @@
    "tranches": [
     [
      1,
-     48,
-     "ablaufBestandLesen : UNE lecture notificationsRepository.meldungenVomTyp(['dokument_ablauf']) filtrée dok-ablauf:* ; répartit les ids déjà posés entre le bureau (dispo/verwaltung) et chaque porteur via wirdGeliefert. Lecture seule."
+     47,
+     "ablaufBestandLesen : UNE lecture notificationsRepository.meldungenVomTyp(['dokument_ablauf']) filtrée dok-ablauf:* ; répartit les ids déjà posés entre le bureau (dispo/verwaltung) et chaque porteur via wirdGeliefert. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     49,
-     99,
+     48,
+     98,
      "Signature FNV-1a de l'échéancier + dates des pièces ; drossel par compte+jour+signature, mémoire `gemerkt` + localStorage josan_ablauf_drossel (setItem l.90, removeItem l.98 pour bancs) : confort technique, jamais une condition."
     ],
     [
-     100,
-     127,
+     99,
+     126,
      "ablaufBootErlaubt : la passe d'échéance au démarrage n'est jouée que par une session dispo dont le profil écrit le domaine `meldungen` (roles.js darfSchreiben) ; ablaufEingabeNeu ne relance la passe écran que si la signature (compte, jour, échéancier) change, ou après 60 s si la passe a trébuché."
     ],
     [
-     128,
+     127,
      155,
      "ablaufPasseSpielen : appelle melden (dokumentAblaufMelden), une passe trébuchée n'est pas « jouée » (gestolpertAm) → nouvel essai au prochain rafraîchissement ; ABLAUF_LOT_MAX = 200 cloches par paquet sendeAlle. Aucune écriture propre."
     ]
@@ -507,7 +507,7 @@
     [
      46,
      73,
-     "Lecture : supabase.functions.invoke('admin-accounts', {action:'list'}) l.51 et sGet app:stammdaten ; ne garde que les champs de la règle ; erreur → null. Lecture seule (la liste est un GET métier, pas une écriture). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Lecture : supabase.functions.invoke('admin-accounts', {action:'list'}) l.51 et sGet app:stammdaten ; ne garde que les champs de la règle ; erreur → null. Lecture seule (la liste est un GET métier, pas une écriture). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -552,7 +552,7 @@
     [
      360,
      543,
-     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      544,
@@ -607,7 +607,7 @@
     [
      1560,
      1690,
-     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1691,
@@ -652,12 +652,12 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
@@ -667,7 +667,7 @@
     [
      2559,
      2687,
-     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2688,
@@ -1184,7 +1184,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
     "src/modules/verwaltung/hooks.js:126",
     "src/legacy/App.jsx:1428",
-    "src/modules/verwaltung/ablaufBestand.js:140"
+    "src/modules/verwaltung/ablaufBestand.js:139"
    ],
    "ecrit": [
     {
@@ -1200,7 +1200,7 @@
     "verwaltung.dokumentAnfordernAuto"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (darfSchreiben('meldungen') — roles.js:1748 meldungen ALLE_PROFILE) ; garde serveur glocke_senden",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:110 (darfSchreiben('meldungen') — roles.js:1748 meldungen ALLE_PROFILE) ; garde serveur glocke_senden",
    "peutAussi": [
     "chefin",
     "master"
@@ -4536,8 +4536,8 @@
    "id": "verwaltung.ablaufDrosselLocal",
    "titre_de": "Drossel der Ablauf-Glockenpasse (localStorage)",
    "appels": [
-    "src/modules/verwaltung/ablaufBestand.js:90",
-    "src/modules/verwaltung/ablaufBestand.js:98"
+    "src/modules/verwaltung/ablaufBestand.js:89",
+    "src/modules/verwaltung/ablaufBestand.js:97"
    ],
    "raison": "clé josan_ablauf_drossel : mémoire de confort de la passe d'échéance (8 dernières signatures) ; removeItem seulement pour les bancs ; jamais une condition métier."
   }
