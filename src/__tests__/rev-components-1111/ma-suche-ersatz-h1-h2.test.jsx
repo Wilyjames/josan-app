@@ -17,7 +17,7 @@ let slots = [], iS = 0;
 vi.mock("react", async (orig) => {
   const R = await orig();
   return { ...R, useState: (v) => { const i = iS++; if (!(i in slots)) slots[i] = typeof v === "function" ? v() : v; return [slots[i], (x) => { slots[i] = typeof x === "function" ? x(slots[i]) : x; }]; },
-    useEffect: () => {}, useRef: (v) => ({ current: v }), useMemo: (f) => f() };
+    useEffect: () => {}, useRef: (v) => ({ current: v }), useMemo: (f) => f(), useSyncExternalStore: (_ab, lesen) => lesen() };
 });
 let MATERIAL;
 vi.mock("../../modules/material/hooks.js", () => ({ useMaterial: () => MATERIAL }));

@@ -151,7 +151,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     const tageMitStunden = new Set(schichten
       .filter((s) => s && +s.stunden > 0 && s.datum).map((s) => s.datum));
     const abwesendTage = [...new Set((r.katTage || [])
-      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && !t.krankRest && tageMitStunden.has(t.datum))
+      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && (!t.krankRest || t.krankFrage) && tageMitStunden.has(t.datum))
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name, ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)

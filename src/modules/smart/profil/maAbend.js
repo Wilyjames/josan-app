@@ -48,5 +48,5 @@ export function maGeaendert({ data = null, person = null, jetzt = new Date(), to
   };
   const lesbar = (v) => txt(v).replace(/https?:\/\/\S+/g, "").trim() || "–";   // le lien de carte sort du cadre à 360
   return naechsteSchichtenVon(data, name, txt(person.maId || person.id), jetzt).map((e) => ({ e, st: stand(e) })).filter((x) => x.st)
-    .map(({ e, st }) => ({ was: (st.aenderungen || []).map((a) => ({ feld: txt(a.feld), alt: lesbar(a.alt), neu: lesbar(a.neu) })), id: txt(e.id), tag: isoDay(dayDate(e.monday, e.tag)), baustelle: txt(e.baustelle), uhrzeit: txt(e.uhrzeit), treffpunkt: txt(e.tp) }));
+    .map(({ e, st }) => ({ was: (st.aenderungen || []).map((a) => ({ feld: txt(a.feld), alt: lesbar(a.alt), neu: lesbar(a.neu) })), id: txt(e.id), ziel: { weekTag: (data.weeks[e.wi] || {}).tag ?? null, block: e.block ?? null, tag: e.tag ?? null }, tag: isoDay(dayDate(e.monday, e.tag)), baustelle: txt(e.baustelle), uhrzeit: txt(e.uhrzeit), treffpunkt: txt(e.tp) }));
 }

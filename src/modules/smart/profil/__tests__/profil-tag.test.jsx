@@ -27,6 +27,9 @@ const voll = (p, jetzt = MORGEN, extra = {}) => { const welt = { ...WELT, jetzt:
   return profilTag(p, { ...roh, welt, kompass: lageFuer(p, welt, { jetzt: jetzt.toISOString(), erlaubt: ansichtenVon(p) }).kompass, auftraege: [], ...extra }, { jetzt, erlaubt: ansichtenVon(p) }); };
 const html = (t) => renderToStaticMarkup(createElement(ProfilTagAnsicht, { t, onGehZu: () => {}, onAuftrag: () => {} }));
 
+const knopf = (e) => { if (!e || typeof e !== "object") return null; if (Array.isArray(e)) { for (const x of e) { const k = knopf(x); if (k) return k; } return null; } return e.type === "button" ? e : knopf(e.props && e.props.children); };
+const MaGeaendertAnsichtRoh = (p) => { let r = null; const Fang = () => { r = MaGeaendertAnsicht(p); return null; }; renderToStaticMarkup(createElement(Fang)); return r; };
+
 describe("les seize fiches", () => {
   it("seize profils, et chaque nom qu'elles citent existe", () => {
     expect([...FICHE_PROFILE].sort()).toEqual([...BUERO, "mitarbeiter"].sort());
@@ -157,6 +160,10 @@ describe("lot 2 : ce qui manquait au §5", () => {
     expect(l).toHaveLength(1); expect(l[0].was[0]).toMatchObject({ alt: "08:00-16:00", neu: "06:00-14:00" });
     expect(maGeaendert({ data: roh, person, jetzt: MORGEN, tor: tor("06:00-14:00", "Altdorf") })[0].was).toEqual([{ feld: expect.any(String), alt: "Altdorf", neu: "Musterstadt Nord" }]);
     const h = renderToStaticMarkup(createElement(MaGeaendertAnsicht, { l })); expect(h).toContain("Do 24.12. · 06:00-14:00 · Musterstadt Nord"); expect(h).toContain("<s>08:00-16:00</s> → <b>06:00-14:00</b>");
+    // MA-1 24.12 : la ligne ouvre CETTE Schicht (sa semaine, son bloc, son jour), plus seulement la semaine.
+    expect(roh.weeks.map((w) => w.tag)).toContain(l[0].ziel.weekTag); expect([typeof l[0].ziel.block, l[0].ziel.tag]).toEqual(["number", 3]);
+    const auf = []; const el = MaGeaendertAnsichtRoh({ l, onPlan: () => auf.push("plan"), onSchicht: (z) => auf.push(z) }); knopf(el).props.onClick(); expect(auf).toEqual([l[0].ziel]);
+    knopf(MaGeaendertAnsichtRoh({ l, onPlan: () => auf.push("plan") })).props.onClick(); expect(auf[1]).toBe("plan");
   });
 });
 

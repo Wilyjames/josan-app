@@ -34,8 +34,23 @@ const fertig = (r) => (r && r.fehler ? { ...r, text: ERSATZ_REFUS[String(r.code 
 
 export async function ersatzNachWirkung({ tag, block, tagnr, pi } = {}, { rpc } = {}) {
   if (!tag || !ganz(block) || !ganz(tagnr) || tagnr > 6 || !ganz(pi)) return { fehler: true, code: "22023", text: ERSATZ_REFUS["22023"] };
-  return fertig(await tor("zwilling_ersatz_optionen", { p_tag: String(tag), p_block: block, p_tagnr: tagnr, p_pi: pi }, rpc));
+  const frage = async () => fertig(await tor("zwilling_ersatz_optionen", { p_tag: String(tag), p_block: block, p_tagnr: tagnr, p_pi: pi }, rpc));
+  return rpc ? frage() : einmal(`${tag}|${block}|${tagnr}|${pi}`, frage);   // `rpc` : bancs, sans partage
 }
+
+/** 24.12.2026 — LA MÊME SCHICHT, UNE SEULE DEMANDE : sur « Anträge », dix demandes de congé qui touchent la même Schicht posaient dix fois
+ *  la question. Une demande en route est toujours partagée. Sa réponse ne se garde que tant qu'une liste est à l'écran (`ersatzMerken`), une
+ *  minute au plus ; page quittée : tout est oublié, le plan a pu changer. Un échec ne se garde jamais. */
+export const EINMAL_MS = 60000;
+const EINMAL = new Map(); let OFFEN = 0;
+export function einmal(k, frage, jetzt = Date.now) {
+  const da = EINMAL.get(k); if (da && (da.bis == null || jetzt() < da.bis)) return da.p;
+  const x = { bis: null, p: null }; EINMAL.set(k, x); const weg = () => { if (EINMAL.get(k) === x) EINMAL.delete(k); };
+  x.p = Promise.resolve().then(frage).then((r) => { if (!OFFEN || (r && r.fehler)) weg(); else x.bis = jetzt() + EINMAL_MS; return r; }, (e) => { weg(); throw e; });
+  return x.p;
+}
+/** Une liste s'ouvre ; rend le geste qui la ferme. */
+export function ersatzMerken() { OFFEN += 1; let zu = false; return () => { if (zu) return; zu = true; OFFEN -= 1; if (!OFFEN) EINMAL.clear(); }; }
 
 export async function ersatzFuerAusfall(faktId, { rpc } = {}) {
   if (!faktId) return { fehler: true, code: "22023", text: ERSATZ_REFUS["22023"] };

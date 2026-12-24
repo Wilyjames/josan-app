@@ -21,3 +21,10 @@ it("hors ligne, onglet caché ou demande sans réponse : pas de signal", async (
   fenster.document.visibilityState = "visible"; fenster.storage.aenderungenSeit = () => new Promise(() => {}); await w.tour(); expect(signale).toBe(0);
 });
 it("les autres clés de l'appareil ne comptent pas", () => { m.set("josan:sonst", "[1]"); m.set("fremd:warten:x", "[1]"); expect(wasWartet(lager)).toBe(""); });
+it("J3 (24.12) : la lecture passe, la réponse de l'écriture se perd — le même contenu est réessayé après 1, 2, 4 … puis 15 minutes, et s'arrête une fois parti", async () => {
+  let zeit = 0; const min = 60000; w.ab(); w = netzTraegtWieder({ fenster, lager, takt: 1e9, frist: 50, jetzt: () => zeit });
+  netz = true; m.set("josan:ma:status_wartet", '[{"ref":"a","status":"feierabend"}]'); const wann = [];
+  for (; zeit <= 62 * min; zeit += 15000) { const v = signale; await w.tour(); if (signale > v) wann.push(zeit / min); }
+  expect(wann).toEqual([0, 1, 3, 7, 15, 30, 45, 60]);
+  m.set("josan:ma:status_wartet", "[]"); const v = signale; for (let i = 0; i < 80; i++) { zeit += 15000; await w.tour(); } expect(signale).toBe(v);
+});
