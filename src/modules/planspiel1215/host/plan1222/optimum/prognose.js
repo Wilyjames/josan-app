@@ -3,7 +3,7 @@
 //  Source : l'historique de la chaîne que la ville a déjà lu (zwilling_kette_woche : [{ montag, glied 1..7, stunden|null }]).
 //
 //  LA RÈGLE, la même partout et dite à l'écran : la prévision d'une semaine = la médiane des 8 dernières semaines lues AVANT elle
-//  (au moins 3). Une semaine ÉCRITE après l'heure de la prévision (geschrieben_am, soir du lundi où elle est émise) est masquée dans la
+//  (dès la première : ordre du Chef, 24.12., plus de minimum). Une semaine ÉCRITE après l'heure de la prévision (geschrieben_am, soir du lundi où elle est émise) est masquée dans la
 //  relecture : `nachgetragen` les compte, `eingang: false` = la date d'écriture n'est pas lue, donc pas vérifiable. Rien de ce qui est arrivé après n'entre dans le calcul. Trois portées : la semaine suivante, les 4 semaines
 //  suivantes (environ 30 jours), les 13 suivantes (environ 90 jours).
 //  L'ERREUR est mesurée en rejouant la règle sur chaque semaine passée ; elle est comparée à la règle la plus simple (« comme la
@@ -21,7 +21,7 @@
 import { berlinTeile, istIsoTag, plusTage } from "../../../../v2/kern/zeit.js";
 import { liste } from "./weltStoerung.js";
 
-export const PROGNOSE_REGEL = Object.freeze({ fenster: 8, mindestens: 3, spanneAb: 4, text: "Mitte der letzten 8 gelesenen Wochen" });
+export const PROGNOSE_REGEL = Object.freeze({ fenster: 8, mindestens: 1, spanneAb: 4, text: "Mitte der letzten 8 gelesenen Wochen" });
 export const HORIZONTE = Object.freeze([
   { key: "7t", wochen: 1, titel: "nächste Woche" },
   { key: "30t", wochen: 4, titel: "nächste 4 Wochen (rund 30 Tage)" },
@@ -58,7 +58,7 @@ function horizont(h, werte, montage, naechster, eingang) {
   const geprueft = f.length >= PROGNOSE_REGEL.spanneAb, groesster = f.length ? Math.max(...f.map(Math.abs)) : 0;
   const wert = jetzt == null ? null : jetzt * n;
   const spanne = wert == null ? null : geprueft ? { von: R1(Math.max(0, wert - groesster)), bis: R1(wert + groesster), geprueft: true } : { von: R1(Math.min(...gelesen) * n), bis: R1(Math.max(...gelesen) * n), geprueft: false };
-  // la première comparaison possible : 3 semaines lues, puis toute la portée écoulée
+  // la première comparaison possible : une semaine lue, puis toute la portée écoulée
   let erster = null;
   if (!f.length) {
     const start = werte.findIndex((_, i) => vorhersagen(werte.slice(0, i + 1)) != null);
@@ -66,8 +66,8 @@ function horizont(h, werte, montage, naechster, eingang) {
     const ende = plusTage(ab, 7 * n);
     erster = ende > naechster ? ende : plusTage(naechster, 7 * n);  // un trou dans les semaines lues : on recommence à partir d'aujourd'hui
   }
-  const satz = wert == null ? `Noch keine Prognose: erst ${gelesen.length} von ${PROGNOSE_REGEL.mindestens} nötigen Wochen gelesen.`
-    : `${zahl(wert)} Std. erwartet, Spanne ${zahl(spanne.von)} bis ${zahl(spanne.bis)} Std. ${f.length ? `${f.length} Mal nachgerechnet, im Mittel ${zahl(fehler)} Std. daneben${geprueft ? "" : "; für eine geprüfte Spanne noch zu wenig"}.` : `Noch nie prüfbar; erster Vergleich ab ${datum(erster)}.`}`;
+  const satz = wert == null ? "Noch keine Prognose: Es ist noch keine Woche gelesen."
+    : `${zahl(wert)} Std. erwartet${gelesen.length < 3 ? `, gerechnet aus ${gelesen.length === 1 ? "1 Woche" : `${gelesen.length} Wochen`}` : ""}${gelesen.length === 1 ? "." : `, Spanne ${zahl(spanne.von)} bis ${zahl(spanne.bis)} Std.`} ${f.length ? `${f.length} Mal nachgerechnet, im Mittel ${zahl(fehler)} Std. daneben${geprueft ? "" : "; für eine geprüfte Spanne noch zu wenig"}.` : `Noch nie prüfbar; erster Vergleich ab ${datum(erster)}.`}`;
   return { key: h.key, wochen: n, titel: h.titel, von: naechster, bis: plusTage(naechster, 7 * (n - 1)), wert: wert == null ? null : R1(wert), spanne, geprueft: f.length,
     fehler: fehler == null ? null : R1(fehler), verzerrung: f.length ? R1(mittel(f)) : null, fehlerEinfach: einfach == null ? null : R1(einfach), besser: f.length && R1(fehler) !== R1(einfach) ? fehler < einfach : null, ersterVergleich: erster, satz };
 }
