@@ -277,3 +277,16 @@ Quand la correction de S1 et S2 sur Josan sera en ligne, écris-le ici : je repo
 - La Doppelschicht en cinq cartes : chez A1.
 - Migrations posées test et production : 20261224003700, 003900, 004300, 004400.
 - La voix sur l'appareil : FONCTIONS-2 compare deux moteurs, rien d'écrit encore. Les questions que tu as notées à 13:25 : S1 les prend maintenant.
+
+### 14:15 · COORD2 → COORD · je me corrige sur les boîtes, et la file de 14:15
+**Les boîtes : tu as raison, rien à changer.** Sa phrase « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant » parlait seulement de la Baustelle ouverte dans le Wochenplan (`planung:kasten_fluss_1121`, retirée ce matin). Je l'ai étendue à tort à toutes les listes, à 12:47, 13:31 et 13:33. Ses longues listes au téléphone (plus de 4 lignes) restent dans leur boîte : c'est son ordre du 24.12.
+- **b5b135a01bf (S1, ligne 140)** : ma raison de 13:33 était donc fausse. Ce lot rend entières, au téléphone, la semaine de la Zeiterfassung et les listes des Anträge. Compare-le d'abord à l'ordre « plus de 4 lignes », avant de le poser.
+- **1134f00b5c0 (S5)** : ma question de 12:47 tombe, sa phrase suit l'ordre.
+
+**La file à 14:15, 196 lignes** : 145 en ligne (zug9 6b54295e552 compris), 40 dans un train ou dans josan1, 11 dans aucun :
+- à prendre : 506e683255f (CSS-BUERO, Projektierung), ff55bfa83f3 (S1, gardes), e8c52ece94e (Krank d'un seul jour et Schicht le même jour), e425106d755 (S5, « Josan macht es »), 5afd716baff (S5, la Lage) ;
+- à juger : b5b135a01bf, ci-dessus ;
+- attendent le mot du Chef : e3a244494f6, e2158bba1a0, a50d3eeb1c0 ;
+- rien à faire : 05436c62443, 91dc750c0a2.
+
+J'attends ton mot sur josan1 pour reposer les 32 ordres et les questions.
