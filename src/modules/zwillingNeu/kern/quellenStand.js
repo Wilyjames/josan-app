@@ -16,19 +16,23 @@ export const quellenFertig = (profil) => STAND.wer !== profil || STAND.fertig;
 
 /** Vor dem ersten Bild : ab jetzt wird gewartet (außer es war für dieses Profil schon ganz). */
 export function quellenErwarten(profil) { if (STAND.wer !== profil) STAND = { wer: profil, fertig: false }; }
-/** @returns stopp() ; `melden` einmal, sobald alles da ist. */
-export function quellenBeobachten(profil, cache, melden, { jetzt = Date.now, offen = spaeterOffen, uhr = setTimeout, halt = clearTimeout } = {}) {
-  quellenErwarten(profil); if (STAND.fertig) return () => {};
-  const st = STAND, seit = jetzt(); let t = null;
+/** Ruft `dann` einmal, wenn keine erste Lesung mehr unterwegs ist und die Rechnung ruht (oder nach LAENGSTENS_MS). @returns stopp() */
+export function ruheAbwarten(cache, dann, { jetzt = Date.now, offen = spaeterOffen, uhr = setTimeout, halt = clearTimeout, abStart = false } = {}) {   // abStart : auch der Anfang selbst ist eine Bewegung (ganz am Start fragt noch niemand etwas)
+  const seit = jetzt(); let t = null, zu = false;
   const erste = () => cache.getAll().filter((q) => !OHNE.test(String(q.queryKey[0]))), letzte = (l) => l.reduce((m, q) => Math.max(m, q.state.dataUpdatedAt || 0, q.state.errorUpdatedAt || 0), 0);
-  const stopp = () => { if (t) halt(t); t = null; if (!st.fertig && STAND === st) STAND = { wer: null, fertig: true }; };
   const sieh = () => {
-    if (t) halt(t); t = null; if (st.fertig) return;
-    const l = erste(), warte = l.some((q) => q.state.status === "pending" && q.state.fetchStatus !== "idle"), n = jetzt(), ruht = n - letzte(l);
+    t = null; if (zu) return;
+    const l = erste(), warte = l.some((q) => q.state.status === "pending" && q.state.fetchStatus !== "idle"), n = jetzt(), ruht = n - Math.max(letzte(l), abStart ? seit : 0);
     if (n - seit < LAENGSTENS_MS && (warte || ruht < RUHE_MS || offen())) { t = uhr(sieh, warte ? RUHE_MS : Math.max(50, RUHE_MS - ruht)); return; }
-    st.fertig = true; melden();
+    zu = true; dann();
   };
   sieh();
-  return stopp;
+  return () => { zu = true; if (t) halt(t); t = null; };
+}
+/** @returns stopp() ; `melden` einmal, sobald alles da ist. */
+export function quellenBeobachten(profil, cache, melden, opt) {
+  quellenErwarten(profil); if (STAND.fertig) return () => {};
+  const st = STAND, halt = ruheAbwarten(cache, () => { if (st.fertig) return; st.fertig = true; melden(); }, opt);
+  return () => { halt(); if (!st.fertig && STAND === st) STAND = { wer: null, fertig: true }; };
 }
 export function _quellenVergessen() { STAND = { wer: null, fertig: true }; }
