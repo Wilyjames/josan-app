@@ -305,8 +305,7 @@
   "src/modules/lohn/zeilenLauf1223.js",
   "src/modules/lohn/auszahlung1224.js",
   "src/modules/lohn/tagBezahlt1224.js",
-  "src/modules/lohn/klaerungPerson.js",
-  "src/lib/zelleSid1224.js"
+  "src/modules/lohn/krankTagBoden1224.js"
  ],
  "stufen": [
   {
@@ -341,8 +340,8 @@
    7,
    8
   ],
-  "fichiers": 305,
-  "lignes": 55840
+  "fichiers": 304,
+  "lignes": 55777
  },
  "gestes": [
   {
@@ -3162,7 +3161,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/pruefassistent.js:200"
+    "src/modules/lohn/pruefassistent.js:201"
    ]
   },
   {
@@ -3183,7 +3182,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/pruefassistent.js:590"
+    "src/modules/lohn/pruefassistent.js:597"
    ]
   },
   {
@@ -9242,7 +9241,7 @@
     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
+    "heute": "src/modules/lohn/pruefassistent.js:201 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:193 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
    },
    "signal": {
@@ -9260,7 +9259,7 @@
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 1,
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
-     "beleg": "src/modules/lohn/pruefassistent.js:200",
+     "beleg": "src/modules/lohn/pruefassistent.js:201",
      "schreibt": "nichts (reine Berechnung)",
      "auch": [
       "chefin",
@@ -9269,10 +9268,10 @@
      "rechtZeile": "src/modules/lohn/rechte.js:27",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
-      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
+      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:567.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja; möglich wäre lohnKlaerungRepository-Anlage je Ursache, nach Bestätigung durch lohn.",
       "4": "Regler ohne Wirkung: Schutz paie (katalog.js:154) deckelt auf 1; nichts korrigiert sich selbst – die Regel ‚jamais un chiffre corrigé en douce‘ steht im Kopf.",
-      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:620) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
+      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:627) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
      },
      "ausfuehrung": {
       "1": "src/modules/zwillingZustand/lohnPruefung.js:36",
@@ -9294,7 +9293,7 @@
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 2,
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
-     "beleg": "src/modules/lohn/pruefassistent.js:590",
+     "beleg": "src/modules/lohn/pruefassistent.js:597",
      "schreibt": "nichts (Anzeige)",
      "auch": [
       "einsatzleiter",
@@ -9318,7 +9317,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/pruefassistent.js:590"
+      "beleg": "src/modules/lohn/pruefassistent.js:597"
      },
      "schutz": "S-katalog-paie-ablauf"
     },
@@ -9366,7 +9365,7 @@
     },
     {
      "nach": "D4 antraege.vorschussAbziehen",
-     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:363) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
+     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
     },
     {
      "nach": "Lohn-Klärung (klaerung.js)",
@@ -12758,7 +12757,7 @@
    "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
    "erkennung": {
-    "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
+    "heute": "src/modules/lohn/pruefassistent.js:201 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:193 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
    },
    "signal": {
@@ -14474,7 +14473,7 @@
    "quelle": "D4",
    "eintrag": "antraege.vorschussEntscheiden: Glocke vorschuss_genehmigt an lohnSchreibRollen('lohn_abzuege')",
    "ablauf": "DL.lohn.pruefAnomalien",
-   "beleg": "src/modules/lohn/pruefassistent.js:363",
+   "beleg": "src/modules/lohn/pruefassistent.js:369",
    "lot": 5
   },
   {
@@ -14814,7 +14813,7 @@
     "src/modules/antraege/lohnAuditFix1208.js:21",
     "src/modules/lohn/components/LohnabzuegeTab.jsx:367",
     "src/modules/lohn/logic.js:838",
-    "src/modules/lohn/pruefassistent.js:363",
+    "src/modules/lohn/pruefassistent.js:369",
     "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85",
     "supabase/migrations/20261207070500_netz_profil_teile.sql:104"
    ],

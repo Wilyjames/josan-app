@@ -102,12 +102,12 @@
    ]
   },
   "src/modules/ln/postfachKarte.jsx": {
-   "lignes": 47,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     47,
-     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu."
+     50,
+     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

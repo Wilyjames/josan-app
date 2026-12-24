@@ -302,7 +302,7 @@
     [
      1,
      270,
-     "« Was wäre, wenn? » complet (clé zwilling:was_waere_komplett_1204) : câblage en vigueur drahtKatalog (liens QE sous netz:draht_qe_1202), besetzungPruefer (étape bloquée sans titulaire ni Vertretung, ou qui attend la fin de l'absence), dauerQuelle (délai déclaré ou médiane netz_messung ≥ LERN_MIN_FAELLE), textes des cascades bloquées ; `kapazitaet` par fonction accepté « SANS écran : le lot T7 viendra » (l.18) — la Höchstlast n'est réglable nulle part ici. ereignisKomplett (fait + absence combinés). Pur, aucune écriture."
+     "« Was wäre, wenn? » complet (clé zwilling:was_waere_komplett_1204) : câblage en vigueur drahtKatalog (liens QE sous netz:draht_qe_1202), besetzungPruefer (étape bloquée sans titulaire ni Vertretung, ou qui attend la fin de l'absence), dauerQuelle (délai déclaré ou médiane netz_messung ≥ LERN_MIN_FAELLE), textes des cascades bloquées ; `kapazitaet` par fonction accepté « SANS écran : le lot T7 viendra » (l.18) — la Höchstlast n'est réglable nulle part ici. ereignisKomplett (fait + absence combinés). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      271,
@@ -432,12 +432,12 @@
     [
      1,
      131,
-     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen »."
+     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen ». · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      132,
      255,
-     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture."
+     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,7 +452,7 @@
     [
      251,
      498,
-     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls."
+     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -56,12 +56,12 @@
     [
      1,
      74,
-     "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
      104,
-     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -211,7 +211,7 @@
     [
      1,
      100,
-     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -656,7 +656,7 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/laden.js": {
-   "lignes": 388,
+   "lignes": 403,
    "tranches": [
     [
      1,
@@ -675,8 +675,8 @@
     ],
     [
      282,
-     388,
-     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     403,
+     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

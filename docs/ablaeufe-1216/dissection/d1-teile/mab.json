@@ -394,7 +394,7 @@
     {
       "id": "maDesign2.praesenzMelden",
       "titre_de": "Tagesstatus melden (Unterwegs / Vor Ort / Feierabend)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:111", "src/modules/maDesign2/plan/planGesten.js:113", "src/modules/maDesign2/plan/planGesten.js:118", "src/modules/maDesign2/plan/Plan.jsx:713"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:111", "src/modules/maDesign2/plan/planGesten.js:113", "src/modules/maDesign2/plan/planGesten.js:117", "src/modules/maDesign2/plan/Plan.jsx:713"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, App.jsx:2142)"}, {"art": "rpc", "cible": "ma_status_melden"}],
       "ecran": "Plan · Schichtblatt · « Heute · nur am Tag der Schicht » — src/modules/maDesign2/plan/Plan.jsx:706",
       "bouton": "Vor Ort",
@@ -409,7 +409,7 @@
     {
       "id": "maDesign2.sakraTeamMelden",
       "titre_de": "Sakra: Anwesenheit des Teams melden",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:132", "src/modules/maDesign2/plan/planGesten.js:135", "src/modules/maDesign2/plan/Plan.jsx:728"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:131", "src/modules/maDesign2/plan/planGesten.js:134", "src/modules/maDesign2/plan/Plan.jsx:728"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, von sakra)"}, {"art": "repository", "cible": "durchfuehrungRepository.sakraMeldung"}],
       "ecran": "Plan · Schichtblatt · « Team melden (Sakra) » — src/modules/maDesign2/plan/Plan.jsx:716",
       "bouton": "anwesend",
@@ -424,7 +424,7 @@
     {
       "id": "maDesign2.lnEntfernen",
       "titre_de": "Leistungsnachweis entfernen",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:156", "src/modules/maDesign2/plan/planGesten.js:158", "src/modules/maDesign2/plan/planGesten.js:161", "src/modules/maDesign2/plan/Plan.jsx:759"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:155", "src/modules/maDesign2/plan/planGesten.js:157", "src/modules/maDesign2/plan/planGesten.js:160", "src/modules/maDesign2/plan/Plan.jsx:759"],
       "ecrit": [{"art": "datei", "cible": "dateiEntfernen (fichier LN)"}, {"art": "kv", "cible": "state:ln (setLnState)"}],
       "ecran": "Plan · Schichtblatt · « Nach der Schicht » — src/modules/maDesign2/plan/Plan.jsx:739",
       "bouton": "entfernen",
@@ -433,7 +433,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen) ; mot LÖSCHEN (planGesten.js:124)",
       "peutAussi": [],
-      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:159", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:158", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
       "doutes": "state:ln = Leistungsnachweis (pas la paie)."
     },
     {
@@ -499,7 +499,7 @@
     {
       "id": "maDesign2.fgIchKomme",
       "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:167", "src/modules/maDesign2/plan/Plan.jsx:545"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:166", "src/modules/maDesign2/plan/Plan.jsx:545"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:520",
       "bouton": "✓ Ich komme",
@@ -514,7 +514,7 @@
     {
       "id": "maDesign2.fgMitfahrtAbsagen",
       "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:175", "src/modules/maDesign2/plan/Plan.jsx:546"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:174", "src/modules/maDesign2/plan/Plan.jsx:546"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:520",
       "bouton": "↩ Kann nicht mitfahren",
@@ -529,7 +529,7 @@
     {
       "id": "maDesign2.fgProblemMelden",
       "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:182", "src/modules/maDesign2/plan/Plan.jsx:549"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:181", "src/modules/maDesign2/plan/Plan.jsx:549"],
       "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:520",
       "bouton": "Problem melden",
@@ -544,9 +544,9 @@
     {
       "id": "maDesign2.tagNachmelden",
       "titre_de": "Arbeitstag nachmelden",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:399", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:392", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit NACHMELDUNG)"}],
-      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:396",
+      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:389",
       "bouton": "Tag nachmelden",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],
@@ -559,9 +559,9 @@
     {
       "id": "maDesign2.zeitReklamieren",
       "titre_de": "Zeiten reklamieren / bestreiten",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:400", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:393", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit Reklamation)"}],
-      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:407",
+      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:400",
       "bouton": "Reklamieren",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],

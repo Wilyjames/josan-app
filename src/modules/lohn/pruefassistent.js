@@ -6,7 +6,7 @@
 //  ne montre QUE ceux-là. Chaque trouvaille porte le nom du Mitarbeiter
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
+import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { krankTagAn, krankRestZeile } from "../../lib/krankTagAntwort1224.js";
 import { berlinTag, berlinDatum } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
@@ -151,7 +151,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     const tageMitStunden = new Set(schichten
       .filter((s) => s && +s.stunden > 0 && s.datum).map((s) => s.datum));
     const abwesendTage = [...new Set((r.katTage || [])
-      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && tageMitStunden.has(t.datum))
+      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && !t.krankRest && tageMitStunden.has(t.datum))
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name, ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
@@ -172,6 +172,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // son jour oblige à rechercher, et le §8.2 veut le contraire.
       abwesend: abwesendTage.length > 0,
       abwesendTage,
+      krankOhneMeldung: (r.rows || []).filter((e) => e && e.date && krankRestZeile(e, e.L && e.L.netMin, !!(e.L && e.L.ist)) && !(r.katTage || []).some((t) => t && istAbwesenheit(t.kuerzel) && t.datum === schichtTag(e.date))),   // A6 1224 : krank gegangen, mais aucun Krank accordé ce jour-là (retiré depuis)
       schichten,
       // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
       // PAS (katJe.bezahlt === false) chez un homme SANS Vertragsart. Mesuré au
@@ -336,8 +337,13 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        { view: "abwesenheiten" });
+        krankTagAn() ? { view: "durchfuehrung" } : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat
     }
+
+    // ④ bis (A6 1224) : krank gegangen, die Krankmeldung ist weg — der Rest der Schicht ist mit nichts bezahlt
+    if ((z.krankOhneMeldung || []).length)
+      add(z, "krank_rest_offen", "hoch", `krank gegangen, aber keine genehmigte Krankmeldung: der Rest der Schicht ist nicht bezahlt — ${z.krankOhneMeldung.map((e) => berlinDatum(schichtTag(e.date))).join(", ")}`,
+        wochenZiel("durchfuehrung", z.krankOhneMeldung[0]));
 
     // ⑤ des majorations inhabituelles
     if (+z.brutto > 0 && +z.zuschlaege > 0) {
@@ -514,6 +520,7 @@ export const PRUEF_URSACHE = Object.freeze({
   nicht_bestaetigt: { satz: "Schichten nicht bestätigt", verantwortlich: ["einsatzleiter", "mitarbeiter"] }, abgelehnt_mit_istzeit: { satz: "Schicht abgelehnt, aber Istzeit freigegeben", verantwortlich: ["lohn", "einsatzleiter"] },
   stunden_ohne_durchfuehrung: { satz: "Stunden ohne Durchführung", verantwortlich: ["einsatzleiter", "mitarbeiter"] },
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
+  krank_rest_offen: { satz: "Krank gegangen, Krankmeldung fehlt", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
   stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
   schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },

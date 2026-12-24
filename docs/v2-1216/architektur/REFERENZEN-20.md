@@ -85,7 +85,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
 | S38 | `src/modules/projekte/einsatzProjekt.js` · L29-L54 | vorhanden | an derselben Stelle · 21/21 Ankerzeilen |
-| S39 | `src/modules/projektierung/wochenplanBindung.js` · L313-L390 | vorhanden | heute ~L317-L394 (+4) · 54/56 Ankerzeilen |
+| S39 | `src/modules/projektierung/wochenplanBindung.js` · L313-L390 | vorhanden | heute ~L317-L394 (+4) · 53/56 Ankerzeilen |
 | S40 | `src/modules/projektierung/besetzungVorschlag.js` · L112-L159 | vorhanden | an derselben Stelle · 38/38 Ankerzeilen |
 | S41 | `src/modules/durchfuehrung/differenz.js` · L151-L187 | vorhanden | an derselben Stelle · 30/30 Ankerzeilen |
 | S42 | `src/modules/ln/erloesSchicht.js` · L1-L35 | vorhanden | an derselben Stelle · 28/28 Ankerzeilen |

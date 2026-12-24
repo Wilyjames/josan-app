@@ -5,7 +5,9 @@ import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/log
 import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
 import { darfZeitMeldungEntscheiden, REKLAMATION } from "../../../../../modules/zeitMeldung/logic.js";
 import { hatRecht } from "../../../../rechte.js";
-import { rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal } from "../werkzeug.js";
+import { rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
+import { istBuero } from "../../../../einsatzbereich.js";
+import { gleicherName } from "../../../../format.js";
 
 /** Die Regel des Bildschirms (LohnBetragHinweis.jsx) : Beträge je Person nur für Lohn, Geschäftsführung und Administrator. Das QM öffnet den Lohn-Monat, aber ohne Beträge. */
 export const darfLohnGeld = (drole) => !!drole && ["lohn.betraege_lesen", "lohn.select"].every((r) => hatRecht(r, drole, ["master", "chefin", "lohn"]));
@@ -67,6 +69,15 @@ export const LOHN_GELD = {
         const l = jetzt.zeilen.filter((z) => !z.ohneSatz).sort((a, b) => (x.f.wenig ? a.auszahlung - b.auszahlung : b.auszahlung - a.auszahlung) || a.name.localeCompare(b.name)), ohne = jetzt.zeilen.length - l.length; if (!l.length) return satz(`${wort}: Das lässt sich nicht sagen, es fehlen Stundensätze.`, [], { ziel: MONAT });
         const vorn = l.filter((z) => z.auszahlung === l[0].auszahlung).map((z) => z.name);
         return satz(`${wort}:${bisher} die ${x.f.wenig ? "niedrigste" : "höchste"} Auszahlung ${vorn.length > 3 ? `haben ${vorn.length} Personen gleich` : vorn.length > 1 ? `haben ${vorn.slice(0, -1).join(", ")} und ${vorn.at(-1)} gleich` : `hat ${vorn[0]}`}, ${euro(l[0].auszahlung)}.`, l.slice(vorn.length > 3 ? 0 : vorn.length, vorn.length + 5).map((z) => ({ text: `${z.name}: ${euro(z.auszahlung)}`, ziel: MONAT })), { ziel: MONAT, grenze: [ohne ? `${zahlWort(ohne, "Person zählt", "Personen zählen")} hier nicht mit, der Stundensatz fehlt.` : "", frueher(x), grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben.", BUERO].filter(Boolean).join(" ") });
+      }
+      if (/^(?:nichts|durchschnitt)\b/.test(x.f.text) && !x.f.person && jetzt.zeilen.length) {
+        const gut = jetzt.zeilen.filter((z) => !z.ohneSatz), offen = jetzt.zeilen.length - gut.length, luecke = offen ? ` Bei ${zahlWort(offen, "Person", "Personen")} fehlt ein Stundensatz, sie ${offen === 1 ? "zählt" : "zählen"} nicht mit.` : "";
+        if (/^nichts/.test(x.f.text)) {
+          const ohneZeile = aktive(x).filter((m) => !istBuero(m) && !jetzt.zeilen.some((z) => (z.maId ? z.maId === txt(m.id) : gleicherName(z.name, m.name)))).map((m) => ({ n: txt(m.name), w: "keine Abrechnung" })), l = [...gut.filter((z) => !(z.auszahlung > 0)).map((z) => ({ n: z.name, w: "Auszahlung 0 €" })), ...ohneZeile].sort((a, b) => a.n.localeCompare(b.n));
+          return satz(`${wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"}${bisher} keine Auszahlung.`, l.map((e) => ({ text: `${e.n}: ${e.w}`, ziel: MONAT })), { ziel: MONAT, max: 30, grenze: `${BUERO}${luecke}` });
+        }
+        if (!gut.length) return satz(`${wort}: Das lässt sich nicht sagen, es fehlen Stundensätze.`, [], { ziel: MONAT });
+        return satz(`${wort}:${bisher} im Schnitt ${euro(rund(gut.reduce((s, z) => s + z.auszahlung, 0) / gut.length))} je Person, bei ${zahlWort(gut.length, "Person", "Personen")}.`, [], { ziel: MONAT, grenze: `Auszahlung vor Steuern und Sozialabgaben. ${BUERO}${luecke}` });
       }
       if (!Z.length || (!x.f.person && !jetzt.zeilen.length)) return satz(`${x.f.person || "Niemand"} hat für ${wort} ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
       const A = Z[0], ohne = ohneSatz(x, jetzt, A), wer = x.f.person || `${zahlWort(jetzt.zeilen.length, "Person", "Personen")} der Baustellen`;

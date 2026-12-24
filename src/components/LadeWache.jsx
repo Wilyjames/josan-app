@@ -15,7 +15,9 @@ export default function LadeWache({ children = null, grund = null, ms = LADE_WAC
   }, [ms]);
   if (!abgelaufen) return children;
   const knopf = { padding: "11px 22px", minHeight: 44, borderRadius: 12, fontWeight: 800, cursor: "pointer", fontFamily: "inherit" };
-  return (
+  return (<>
+    {/* 24.12 : dans l'écran de démarrage (.boot, fond foncé), le texte était noir sur bleu nuit */}
+    {kompakt ? <style>{'.boot [data-anker="lade.wache"]{color:#D8DFE9}'}</style> : null}
     <div role="alert" data-anker="lade.wache" data-grund={grund || "zeit"} style={kompakt
       ? { padding: 16, lineHeight: 1.6 }
       : { minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
@@ -28,5 +30,5 @@ export default function LadeWache({ children = null, grund = null, ms = LADE_WAC
         )}
       </div>
     </div>
-  );
+  </>);
 }

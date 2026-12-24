@@ -25,7 +25,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, dauerWort, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
+import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, wartetText, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -84,7 +84,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
-    if (r.wartet) toast && toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+    if (r.wartet) toast && toast(tt(wartetText(r)));
     else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };

@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:713",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -20410,7 +20410,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/SchichtenSerie.jsx:45",
+   "ref": "src/modules/projektierung/components/SchichtenSerie.jsx:46",
    "ablauf": null,
    "gestes": [
     "projektierung.schichtenSerieAnlegen"
@@ -21106,7 +21106,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
    "brancher": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag.",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -29696,7 +29696,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.49",
    "was": "Nachtrag : droit nachtrag (erfassen) / nachtrag_entscheiden (genehmigt/abgelehnt) séparés",
-   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:759",
+   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:760",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29816,7 +29816,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.61",
    "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
-   "beleg": "src/modules/projekte/repository.js:705-702",
+   "beleg": "src/modules/projekte/repository.js:706-702",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29826,7 +29826,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.62",
    "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
-   "beleg": "src/modules/projekte/repository.js:709 ; src/modules/projekte/trackerStatus.js:146-158",
+   "beleg": "src/modules/projekte/repository.js:710 ; src/modules/projekte/trackerStatus.js:146-158",
    "art": "stufe",
    "standard": 0,
    "paie": false,
@@ -40008,7 +40008,7 @@
   {
    "ablauf": "DL.lohn.pruefAnomalien",
    "nr": 2,
-   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:363) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",
@@ -41616,6 +41616,7 @@
    "id": "strafzettel",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/gesprochenMehr.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

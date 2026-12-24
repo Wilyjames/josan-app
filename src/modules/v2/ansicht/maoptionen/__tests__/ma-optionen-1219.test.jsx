@@ -11,7 +11,7 @@ import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-
 import { COMMITS_APP_1223, FUSIONEN_APP_1223, FUSIONEN_MAHEUTE_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
 import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
-import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
+import { MA1_HEUTE_PAARE, MA1_REIHE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process"; import { createHash } from "node:crypto";
@@ -212,7 +212,7 @@ describe("concept 10.5 · ④ gardes", () => {
       [" platz={platz} unten={standUnten} /> : null;", " /> : null;"], ["bestaetigung: MA_BESTAETIGUNG, platz });", "bestaetigung: MA_BESTAETIGUNG });"],
       ["  const leiseKern = ((onAbweichung || q)", "  const leise = ((onAbweichung || q)"],
       ['</div> : null, leise = platz ? <><div ref={setStandUnten} data-anker="heute.stand-unten" />{leiseKern}</> : leiseKern;', "</div> : null;"]];
-    const maOhne = einmal((rev) => [...MA_PLATZ, ...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
+    const maOhne = einmal((rev) => [...MA1_REIHE_PAARE, ...MA_PLATZ, ...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
     // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
     // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
     const HIN_UND_ZURUECK = [

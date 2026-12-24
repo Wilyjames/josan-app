@@ -72,12 +72,12 @@
    ]
   },
   "src/modules/zeitbefund/maTagesBoden.js": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     29,
-     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture."
+     30,
+     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,7 +262,7 @@
     [
      1,
      84,
-     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture."
+     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -562,7 +562,7 @@
     [
      216,
      357,
-     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
@@ -592,7 +592,7 @@
     [
      888,
      1074,
-     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
+     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1075,

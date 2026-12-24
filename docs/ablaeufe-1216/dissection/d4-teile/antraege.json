@@ -157,17 +157,17 @@
    ]
   },
   "src/modules/antraege/checkinStatus.js": {
-   "lignes": 123,
+   "lignes": 145,
    "tranches": [
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     123,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     145,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -377,7 +377,7 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -742,12 +742,12 @@
    ]
   },
   "src/modules/zeitMeldung/components/FolgeWaechter.jsx": {
-   "lignes": 43,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     43,
-     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert."
+     54,
+     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1853,7 +1853,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:392)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -1886,7 +1886,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:393)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -1947,7 +1947,7 @@
    "id": "zeitMeldung.folgeErledigen",
    "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
     "src/modules/zeitMeldung/folge.js:135",
     "src/modules/zeitMeldung/folge.js:137",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
@@ -2979,7 +2979,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -3216,7 +3216,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:392"
    },
    "erkennung": {
     "heute": null,
@@ -3284,7 +3284,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:393"
    },
    "erkennung": {
     "heute": null,
@@ -3334,7 +3334,7 @@
     "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
-    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50 (minuterie 5 min, écran Dispo ouvert)",
     "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
    },
    "domaene": "plan",
@@ -3545,7 +3545,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:101",
+    "src/modules/antraege/checkinStatus.js:123",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"
@@ -3578,7 +3578,7 @@
   },
   {
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:43"
    ],
    "raison": "lecture de state:zeitbefunde"
   }
@@ -3609,7 +3609,7 @@
    "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
   },
   {
-   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50",
    "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert."
   }
  ],

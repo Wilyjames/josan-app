@@ -217,6 +217,7 @@ src/modules/projekte/akteVerbundenWelt.js
 src/modules/projekte/akteVerlaufAbfrage.js
 src/modules/projekte/aktenAbfrage.js
 src/modules/projekte/alarmZentrale.js
+src/modules/projekte/auftragssumme1224.js
 src/modules/projekte/behinderungKandidaten.js
 src/modules/projekte/components/AbrufRechnungVorschlag.jsx
 src/modules/projekte/components/AbrufVorschlaege.jsx
@@ -232,6 +233,7 @@ src/modules/projekte/components/LvDbPanel.jsx
 src/modules/projekte/components/LvLosePanel.jsx
 src/modules/projekte/components/LvWaechter.jsx
 src/modules/projekte/components/MachbarkeitPanel.jsx
+src/modules/projekte/components/MargeAusRechnungen.jsx
 src/modules/projekte/components/MehrleistungMelden.jsx
 src/modules/projekte/components/MehrleistungenListe.jsx
 src/modules/projekte/components/NachtragModellPanel.jsx
@@ -263,6 +265,7 @@ src/modules/projekte/components/TrackerMengeGenehmigt.jsx
 src/modules/projekte/components/TrackerParameter.jsx
 src/modules/projekte/components/TrackerRegister.jsx
 src/modules/projekte/components/trackerStil.js
+src/modules/projekte/ehrlichToast1224.js
 src/modules/projekte/eingabe.js
 src/modules/projekte/einsatzProjekt.js
 src/modules/projekte/export.js
@@ -314,6 +317,7 @@ src/modules/projekte/nachtragPremium1213.js
 src/modules/projekte/nachtragTerrain.js
 src/modules/projekte/nachtragTerrainRepository.js
 src/modules/projekte/ntAntrag.js
+src/modules/projekte/nurBekannt1224.js
 src/modules/projekte/ohneLvPosition1213.js
 src/modules/projekte/pjBereiche.js
 src/modules/projekte/pjKopf.js
@@ -533,7 +537,9 @@ src/modules/projektierung/verbindung.js
 src/modules/projektierung/vorschlagKontext.js
 src/modules/projektierung/weichen.js
 src/modules/projektierung/weitereProjektierungen.js
+src/modules/projektierung/werktag1224.js
 src/modules/projektierung/wochenplan.js
+src/modules/projektierung/wochenplanAntwort1224.js
 src/modules/projektierung/wochenplanBindung.js
 src/modules/projektierung/zentraleKm.js
 src/modules/projektierung/zwischenablage.js
@@ -729,6 +735,7 @@ src/modules/tagesbericht/verteilungDienst.js
 src/modules/tagesbericht/verteilungStil.jsx
 src/modules/tagesbericht/vorrat.js
 src/modules/tagesbericht/vorratDemo.js
+src/modules/tagesbericht/vorratKurz1224.js
 src/modules/tagesbericht/vorratRuhe.js
 src/modules/tagesbericht/vorschlag.js
 src/modules/tagesbericht/vorschlagEindeutig.js

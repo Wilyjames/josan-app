@@ -190,11 +190,13 @@ src/modules/durchfuehrung/abschluss.js
 src/modules/durchfuehrung/bestaetigenPruefung.js
 src/modules/durchfuehrung/checkinAbgleich.js
 src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx
+src/modules/durchfuehrung/components/KrankAmTag.jsx
 src/modules/durchfuehrung/components/LageZuerst.jsx
 src/modules/durchfuehrung/components/PraesenzKontrolle.jsx
 src/modules/durchfuehrung/differenz.js
 src/modules/durchfuehrung/hooks.js
 src/modules/durchfuehrung/kontrolle.js
+src/modules/durchfuehrung/krankTag1224.js
 src/modules/durchfuehrung/krankZurueck.js
 src/modules/durchfuehrung/lageZuerst.js
 src/modules/durchfuehrung/logic.js
@@ -472,6 +474,7 @@ src/modules/maDesign2/stunden/gemeldet.js
 src/modules/maDesign2/stunden/kontoErklaerung.js
 src/modules/maDesign2/stunden/monate.js
 src/modules/maDesign2/stunden/stundenNachFiche.js
+src/modules/maDesign2/stunden/vertragJetzt.js
 src/modules/maHeute/aufgabenQuellen.js
 src/modules/maHeute/autopilotTerrain.js
 src/modules/maHeute/autopilotTerrain/selbst.js

@@ -5,8 +5,9 @@ import { createRequire } from "node:module";
 import { sucheVon } from "../zeigen.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright"), CODE = fs.readFileSync(new URL("../zeigen.js", import.meta.url), "utf8");
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((x) => x && fs.existsSync(x));   // 24.12 : le Chromium de la machine d'abord
 let b, ctx, p; const fehler = [];
-beforeAll(async () => { b = await chromium.launch(); ctx = await b.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true });
+beforeAll(async () => { b = await chromium.launch(PFAD ? { executablePath: PFAD } : {}); ctx = await b.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true });
   await ctx.route("**/*", (r) => r.fulfill(r.request().url().endsWith("/zeigen.js") ? { contentType: "text/javascript", body: CODE } : { contentType: "text/html", body: "<!doctype html><body></body>" })); }, 60000);
 afterAll(async () => { if (b) await b.close(); expect(fehler).toEqual([]); });
 const warte = (ms) => p.waitForTimeout(ms), y = () => p.evaluate(() => Math.round(scrollY)), oben = (id) => p.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id);

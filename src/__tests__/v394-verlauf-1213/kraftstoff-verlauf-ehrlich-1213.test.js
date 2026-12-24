@@ -7,7 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { fuelPrognose } from "../../modules/kraftstoff/logic.js";
-import { fuelPrognoseEhrlich, anomalieBasisReicht, KRAFTSTOFF_MINDEST_WOCHEN } from "../../modules/kraftstoff/prognoseVerlauf.js";
+import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../../modules/kraftstoff/prognoseVerlauf.js";
 import { VERLAUF_EHRLICH_SCHALTER } from "../../lib/zwilling/verlaufEhrlichText.js";
 
 const an = () => schalterLeserSetzen(() => ({ [VERLAUF_EHRLICH_SCHALTER]: "an" }));
@@ -27,17 +27,9 @@ describe("V394 · Kraftstoff · clé AUS = hier", () => {
 });
 
 describe("V394 · Kraftstoff · clé AN", () => {
-  it("seuil 3 semaines", () => { expect(KRAFTSTOFF_MINDEST_WOCHEN).toBe(3); });
-  it("aucune semaine : l'objet d'hier (l'écran dit déjà « Noch keine berechnete Woche »)", () => { an(); const p = pg(0); expect(fuelPrognoseEhrlich(p)).toBe(p); });
-  it("1 semaine : aucun chiffre, la base est dite", () => {
-    an(); const x = fuelPrognoseEhrlich(pg(1));
-    expect(x.prognoseEur).toBe(null); expect(x.prognoseL).toBe(null);
-    expect(x.verlauf.text).toBe("Noch zu wenig Verlauf: 1 berechnete Woche – Prognose ab 3. Berechne unten weitere Wochen.");
+  it("ordre du Chef, 24.12.2026 : la Prognose dès la première semaine, avec sa base ; aucune semaine : aucun chiffre", () => {
+    an(); for (const n of [0, 1, 2, 3]) { const p = pg(n), x = fuelPrognoseEhrlich(p); expect(x).toBe(p); expect(x.basisWochen).toBe(n); expect(x.verlauf).toBeUndefined(); expect(x.prognoseEur == null).toBe(n === 0); expect(anomalieBasisReicht(n)).toBe(true); }
   });
-  it("2 semaines : idem, au pluriel ; pas d'« Anomalie » sur deux semaines", () => {
-    an(); expect(fuelPrognoseEhrlich(pg(2)).verlauf.text).toContain("2 berechnete Wochen"); expect(anomalieBasisReicht(2)).toBe(false);
-  });
-  it("3 semaines : la Prognose d'hier, et la puce", () => { an(); const p = pg(3); expect(fuelPrognoseEhrlich(p)).toBe(p); expect(anomalieBasisReicht(3)).toBe(true); });
   it("l'écran : quatre lignes modifiées, la phrase d'hier quand la liste ne porte pas `verlauf`", () => {
     const s = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(s).toContain("const pg=fuelPrognoseEhrlich(fuelPrognose(data,fuelwk,week&&week.tag));");

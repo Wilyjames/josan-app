@@ -8606,7 +8606,7 @@
     "anker": [
      "kasten.mehrleistung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
    },
    "nach": [
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
@@ -8708,7 +8708,7 @@
     "anker": [
      "kasten.mehrleistung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungMelden#kontrolle",
@@ -14630,7 +14630,7 @@
     "anker": [
      "kasten.mehrleistung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungMelden#kontrolle",

@@ -36,7 +36,7 @@
     [
      1,
      60,
-     "Schalter lohn:austritt_abwesenheit_1223 (AUS): im letzten Monat zählen Urlaub, Krank und Feiertag einer ausgetretenen Person bis zum Austrittstag wie mit Fiche. Rein, liefert die Personalliste des Monats; schreibt nichts."
+     "Schalter lohn:austritt_abwesenheit_1223 (AUS): im letzten Monat zählen Urlaub, Krank und Feiertag einer ausgetretenen Person bis zum Austrittstag wie mit Fiche. Rein, liefert die Personalliste des Monats; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -311,7 +311,7 @@
     [
      1,
      94,
-     "Schichten mit anderen Ist-Zeiten als der Plan, nach Gruppen; vorgeschlagene Minuten = heute schon bezahlte; Fälle, die den Lohn ändern würden, tragen einzeln. Rein."
+     "Schichten mit anderen Ist-Zeiten als der Plan, nach Gruppen; vorgeschlagene Minuten = heute schon bezahlte; Fälle, die den Lohn ändern würden, tragen einzeln. Rein. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -321,7 +321,7 @@
     [
      1,
      56,
-     "Rechnet gewählte Schichten eine nach der anderen ab, durch das heutige Tor (abrechnungSetzen, bei geschlossenem Monat abrechnungNachtragen): Ist vorher neu gelesen, eine Ablehnung hält die anderen nicht auf, eine Glocke je Empfänger. Keine neuen Rechte."
+     "Rechnet gewählte Schichten eine nach der anderen ab, durch das heutige Tor (abrechnungSetzen, bei geschlossenem Monat abrechnungNachtragen): Ist vorher neu gelesen, eine Ablehnung hält die anderen nicht auf, eine Glocke je Empfänger. Keine neuen Rechte. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -355,26 +355,6 @@
     ]
    ]
   },
-  "src/modules/lohn/klaerungPerson.js": {
-   "lignes": 44,
-   "tranches": [
-    [
-     1,
-     44,
-     "Wessen Klärungsfall: neue Fälle tragen die maId einer bekannten Person. Verglichen wird über sie nur mit lohn:gruppe_maid_1122 und zwei echten Nummern, sonst über den Namen (im Zweifel hält der Fall). Auswahl und Text für gleiche Namen. Rein, schreibt nichts (MA-2 24.12)."
-    ]
-   ]
-  },
-  "src/lib/zelleSid1224.js": {
-   "lignes": 30,
-   "tranches": [
-    [
-     1,
-     30,
-     "Schalter zeitbefund:abrechnung_folgt_schicht_1224 (AUS): die Abrechnung wird über die sid der Schicht gefunden, nicht über den Platz des Kastens; eine doppelte sid zählt nicht, dann entscheidet der Platz. Rein, schreibt nichts."
-    ]
-   ]
-  },
   "src/modules/lohn/zeilenLauf1223.js": {
    "lignes": 41,
    "tranches": [
@@ -382,6 +362,16 @@
      1,
      41,
      "Merkt die Nachweis-Zeilen eines Monats während eines Rechenlaufs und vergisst sie danach; gibt Kopien. Nur Tempo."
+    ]
+   ]
+  },
+  "src/modules/lohn/krankTagBoden1224.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "krankTagBoden: wie viele Minuten das Tagesminimum hinzugefügt hätte, wäre der Tag ganz gearbeitet worden; fragt mindestJeTag, denselben Richter wie der Lohn. Schalter lohn:krank_tag_antwort_1224 (AUS). Rein, schreibt nichts."
     ]
    ]
   }

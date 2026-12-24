@@ -25,10 +25,12 @@ export const vorabAn = () => [BUENDEL_SCHALTER, "josan:zwilling_eins_1223", "zwi
 
 /** Ist das Lesefenster schon offen, holt es selbst : sonst nähme es seine eigene Anfrage für die des Tors und wartete auf sich. */
 export const FENSTER = { holen: null };
+/** S5 24.12 : der Posten, den das Tor zuletzt gelesen hat ; für eine Lesung, die vor dem Bildschirm losgeht (leitstand/vorab1224.js). Nie ein Recht. */
+export const TOR = { drole: "" };
 let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
 export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigZeilen()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
-  const l = (LAUF = { seit: 0, rufe: null, p: null });
+  TOR.drole = (profil && profil.drole) || ""; const l = (LAUF = { seit: 0, rufe: null, p: null });
   try {
     if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;
     await karte(); if (an() !== true) return false;

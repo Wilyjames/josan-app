@@ -75,7 +75,7 @@ describe("① l'union", () => {
 
 describe("② la pose sur des lignes existantes", () => {
   it("des scénarios plan_baustelle et ereignis existent : 700000, 730300, 730400 se posent sans casser", async () => {
-    const db = await weltAufbauen({ ohne: [F2B, T7, WEI] });
+    const db = await weltAufbauen({ ohne: [F2B, T7, WEI, "20261221900000_planspiel_eingestellt_real.sql"] });   // 20261221900000 greffe sur F2B, elle sort avec elle
     try {
       const H = helfer(db);
       for (const a of ["frist", "vertretung", "baustelle_stopp", "ausfall_personal", "plan_baustelle", "ereignis"]) await H.einfuegen(a);

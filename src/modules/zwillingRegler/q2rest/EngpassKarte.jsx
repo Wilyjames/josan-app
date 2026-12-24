@@ -19,7 +19,7 @@ const CSS = `
 .n3ep-rang{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;font-size:var(--fs-sm);font-weight:750;font-variant-numeric:tabular-nums;background:var(--st-warn-fl);color:var(--st-warn)}
 .n3ep-rang[data-ton=gefahr]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .n3ep-werte{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);color:var(--tx-body)}
-.n3ep-werte li{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.n3ep-werte li{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;max-width:100%;min-width:0;overflow-wrap:break-word}
 .n3ep-werte b{font-size:var(--fs-md);font-weight:750;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .n3ep-werte b[data-ton=gefahr]{color:var(--st-gefahr)}
 .n3ep-alt{margin:6px 0 0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted);overflow-wrap:anywhere}

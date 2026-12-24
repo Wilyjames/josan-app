@@ -4,7 +4,7 @@
 //  ne la montre pas (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer : évaluer ou traiter). Le fait reste, donc le nombre ; son titre, son lieu, la
 //  personne et la cause sortent. Un préavis (« Frist morgen: … ») porte le titre du fait qu'il annonce : pareil. PUR, sauf la carte des droits.
 // ============================================================
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurWerKann } from "./werKann1224.js";
 
 const SATZ = Object.freeze({
   nk_bewertung_offen: "Eine Abweichung ist noch nicht bewertet",
@@ -21,5 +21,5 @@ function ohneTitel(f) {
   for (const k of ["ic", "ziel", "anker", "anzahl", "stand", "quelle_fakt", "quelle_regel"]) if (d[k] != null) daten[k] = d[k];
   return { ...f, titel: satz, daten, ...("objekt_ref" in f ? { objekt_art: null, objekt_ref: null } : {}) };
 }
-/** Les faits tels que ce profil (ou l'un des profils du compte) a le droit de les lire. Personne ne perd un fait. */
-export const faktenFuer = (profile, fakten) => (!Array.isArray(fakten) || [].concat(profile).some(siehtAbweichungen) || !fakten.some(nkRegel) ? fakten : fakten.map(ohneTitel));
+/** Les faits tels que ce profil (ou l'un des profils du compte) a le droit de les lire. Personne ne perd un fait, sauf une règle à qui il manque le droit d'y répondre (werKann1224.js, sa clé). */
+export const faktenFuer = (profile, roh) => { const fakten = nurWerKann(profile, roh); return !Array.isArray(fakten) || [].concat(profile).some(siehtAbweichungen) || !fakten.some(nkRegel) ? fakten : fakten.map(ohneTitel); };

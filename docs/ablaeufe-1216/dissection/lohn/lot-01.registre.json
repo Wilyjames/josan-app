@@ -331,7 +331,7 @@
     [
      38,
      61,
-     "Durchführungs-Modulzustand: setDurchfuehrung (state:durchfuehrung, meldet einsatzWelt), durchfuehrungStatus je Woche/Name/Block/Tag/Person, NICHT_DURCHGEFUEHRT-Wirkung (kein Lohn); reine Speicherung im Modul, kein DB-Schreiben."
+     "Durchführungs-Modulzustand: setDurchfuehrung (state:durchfuehrung, meldet einsatzWelt), durchfuehrungStatus je Woche/Name/Block/Tag/Person, NICHT_DURCHGEFUEHRT-Wirkung (kein Lohn); reine Speicherung im Modul, kein DB-Schreiben. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      62,

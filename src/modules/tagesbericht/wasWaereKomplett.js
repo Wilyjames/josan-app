@@ -156,8 +156,8 @@ export function dauerQuelle({ modus = "frist", messung = undefined } = {}) {
     if (!gemessenModus) return "Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP).";
     if (!lesbar) return `Dauer: Messung ${WAS_WAERE_TEXT.nicht_gelesen} — jeder Schritt so lange wie seine Frist.`;
     const g = nachMessung.size; const f = nachFrist.size;
-    if (!g) return `Dauer: für diese Schritte gibt es noch keine Messung (ab ${LERN_MIN_FAELLE} Fällen) — jeder Schritt so lange wie seine Frist.`;
-    return `Dauer: ${mehrzahl(g, "Schritt", "Schritte")} wie gemessen (Median, ab ${LERN_MIN_FAELLE} Fällen)`
+    if (!g) return `Dauer: für diese Schritte gibt es noch keine Messung — jeder Schritt so lange wie seine Frist.`;
+    return `Dauer: ${mehrzahl(g, "Schritt", "Schritte")} wie gemessen (Median)`
       + (f ? `, ${f} nach Frist (keine Messung).` : ".");
   };
   return { dauer, text: satz, modus: gemessenModus ? "gemessen" : "frist", gelesen: !gemessenModus || lesbar,
