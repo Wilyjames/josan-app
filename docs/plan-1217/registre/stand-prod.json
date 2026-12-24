@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T23:24:30.518Z",
- "paket": "index-DCoadeaD.js",
+ "am": "2026-12-23T23:40:16.192Z",
+ "paket": "index-B48zJkZa.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -4278,11 +4278,6 @@
  },
  "funktionen": [
   {
-   "name": "push-dispatch",
-   "version": 16,
-   "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
    "name": "assistent-ki",
    "version": 7,
    "am": "2026-11-11T17:02:03.910Z"
@@ -4331,6 +4326,11 @@
    "name": "lexoffice-tankbeleg",
    "version": 10,
    "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 16,
+   "am": "2026-12-23T12:37:10.716Z"
   }
  ]
 }

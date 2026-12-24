@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T23:24:31.713Z",
- "paket": "index-DCoadeaD.js",
+ "am": "2026-12-23T23:40:17.577Z",
+ "paket": "index-B48zJkZa.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -4306,46 +4306,6 @@
  },
  "funktionen": [
   {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
-  },
-  {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
-  },
-  {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 7,
-   "am": "2026-12-23T19:38:24.404Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 6,
-   "am": "2026-12-23T12:35:11.492Z"
-  },
-  {
-   "name": "konfig",
-   "version": 17,
-   "am": "2026-12-23T12:35:15.103Z"
-  },
-  {
-   "name": "notify",
-   "version": 17,
-   "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
    "name": "tagesbericht-anhang-loeschen",
    "version": 4,
    "am": "2026-11-28T14:56:00.999Z"
@@ -4354,6 +4314,46 @@
    "name": "lexoffice-tankbeleg",
    "version": 9,
    "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 6,
+   "am": "2026-12-23T12:35:11.492Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
+  },
+  {
+   "name": "notify",
+   "version": 17,
+   "am": "2026-12-23T12:35:19.981Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "konfig",
+   "version": 17,
+   "am": "2026-12-23T12:35:15.103Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:24.404Z"
   },
   {
    "name": "admin-accounts",
