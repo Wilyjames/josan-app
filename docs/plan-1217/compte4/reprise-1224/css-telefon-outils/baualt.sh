@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/706526713377/scratchpad; T=$1; O=$2; sed "s#$S/gem#$T#g" $S/dg3.vite.mjs > $O.vite.mjs
+cd $T; NODE_ENV=production VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_ANON_KEY=bidon npx vite build --config $O.vite.mjs --outDir $O --emptyOutDir 2>&1 | tail -3
