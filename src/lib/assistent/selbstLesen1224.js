@@ -15,8 +15,8 @@ export const PAUSE_MS = 700, FRIST_MS = 9000;
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 const mitFrist = (p, ms) => { let u; return Promise.race([p, new Promise((_, nein) => { u = setTimeout(() => nein(new Error("Frist")), ms); })]).finally(() => clearTimeout(u)); };
 
-/** Der dritte Versuch kommt später : ein Funkloch dauert oft zwei, drei Sekunden. Hält die Lese-Bremse die Quelle zu, geht es weiter, sobald sie wieder antwortet (MA-1). */
-const bisWiederDa = (pause) => { if (!leseBremseAn()) return warten(pause * 3); let ab = () => {}; return Promise.race([warten(pause * 7), new Promise((r) => { ab = aufLeseWiederDa(() => r()); })]).finally(() => ab()); };
+/** Der dritte Versuch kommt später : ein Funkloch dauert oft zwei, drei Sekunden. Hält die Lese-Bremse die Quelle zu, geht es weiter, sobald eine Quelle wieder antwortet, höchstens `ms` (MA-1). */
+const bisWiederDa = (pause, ms) => { if (!leseBremseAn()) return warten(pause * 3); let ab = () => {}; return Promise.race([warten(ms), new Promise((r) => { ab = aufLeseWiederDa(() => r()); })]).finally(() => ab()); };
 
 /**
  * Eine Quelle lesen und beim ersten Fehlschlag von selbst noch einmal.
@@ -24,8 +24,9 @@ const bisWiederDa = (pause) => { if (!leseBremseAn()) return warten(pause * 3); 
  * @returns { da: true, wert } | { da: false, wert: null }
  */
 export async function selbstLesen(lesen, { versuche = 3, pause = PAUSE_MS, frist = FRIST_MS, gut = (v) => v !== null && v !== undefined, dazwischen = gefallenesNeuLesen } = {}) {
-  for (let i = 0; i < versuche; i++) {
-    if (i) { await (i === 1 ? warten(pause) : bisWiederDa(pause)); await dazwischen(); }
+  const bis = Date.now() + pause * 12;   // Lese-Bremse : das erste « wieder da » kann von einer anderen Quelle kommen, dann wird weiter gewartet
+  for (let i = 0; i < versuche || (versuche > 2 && leseBremseAn() && Date.now() < bis); i++) {
+    if (i) { await (i === 1 ? warten(pause) : bisWiederDa(pause, Math.max(0, bis - Date.now()))); await dazwischen(); }
     try { const wert = await mitFrist(Promise.resolve().then(() => lesen(i)), frist); if (gut(wert)) return { da: true, wert }; } catch (e) { if (i === versuche - 1 && typeof console !== "undefined") console.warn("[josan] zweimal nicht gelesen:", e && e.message); }
   }
   return { da: false, wert: null };
