@@ -21,4 +21,4 @@ Preuve : `src/__tests__/c2-einstellen-1223/stufe-loesen-pglite.test.js`.
 
 La page a son propre « Rückgängig » (dernier geste et « Zuletzt umgestellt »). Il réécrivait encore l'ancienne valeur comme Stufe propre, tout en disant
 « Es gilt wieder der Stand von vorher ». Clé AN, il passe par la même fonction du serveur ; sous « Zuletzt umgestellt », une Stufe qui venait du Bereich
-se reprend maintenant aussi. Le Steuerpult (`PultRegler`) suit la même règle. Aucune migration de plus. Preuve : `src/modules/zwillingNeu/steuerung/__tests__/stufe-rueck-1224.test.js`.
+se reprend maintenant aussi. Le Steuerpult (`PultRegler`) suit la même règle. Demande la migration `20261224004100` : le serveur accepte l’Administrator (il refusait le seul profil qui règle). Preuve : `src/modules/zwillingNeu/steuerung/__tests__/stufe-rueck-1224.test.js`.

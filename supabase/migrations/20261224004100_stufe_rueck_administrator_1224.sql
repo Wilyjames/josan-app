@@ -1,12 +1,12 @@
 -- =============================================================================
--- 20261224004000 · A4, 24.12.2026 — « Rückgängig » d'une Stufe : le même droit que pour la poser
+-- 20261224004100 · A4, 24.12.2026 — « Rückgängig » d'une Stufe : le même droit que pour la poser
 -- LE DÉFAUT : 20261223661000 (« Wer darf was im Planspiel ») a donné les Stufen à l'Administrator. Deux fonctions du même geste n'étaient pas
 --   dans sa liste : zwilling_stufe_loesen (20261223150800) et zwilling_autonomie_folgt_bereich (20261222180700). Clé planspiel:rechte_1223 AN, elles
 --   refusaient l'Administrator, qui règle, et acceptaient la Geschäftsführung, qui ne règle plus : « Rückgängig » ne pouvait réussir pour personne.
 -- CORRECTIF : la garde et le contrôle de leurs voisines (zwilling_ablauf_stufe_setzen), et le vrai profil au Verlauf.
 -- SANS LA CLÉ planspiel:rechte_1223 : elles jugent comme hier (planspiel_tief_zu rend le contrôle d'avant). Aucune clé neuve, aucune donnée touchée.
 -- Le texte est remplacé à des endroits nommés ; un autre texte qu'attendu arrête la migration sans rien changer. Rejouable.
--- INVERSE : supabase/rollback/20261224004000_stufe_rueck_administrator_1224_inverse.sql
+-- INVERSE : supabase/rollback/20261224004100_stufe_rueck_administrator_1224_inverse.sql
 -- =============================================================================
 do $do$
 declare

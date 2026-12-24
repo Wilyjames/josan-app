@@ -111,7 +111,7 @@ describe("Rückgängig bei einer Stufe, die dem Bereich folgt", () => {
     expect(await code("chefin", { ...p, p_ziel: "ablauf:gibt_es_nicht" })).toBe("22023");
     await schalter(false); expect(await code("chefin")).toBe("55000");
   }, 120000);
-  it("Rechte des Planspiels an: der Administrator löst, die Geschäftsführung nicht mehr (20261224004000)", async () => {
+  it("Rechte des Planspiels an: der Administrator löst, die Geschäftsführung nicht mehr (20261224004100)", async () => {
     await schalter(true); const rechte = (an) => W.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [J({ "planspiel:rechte_1223": an ? "an" : "aus" })]);
     const id = ids[1].slice(7), wer = async (d, n, a) => { WER = d; try { await S.rpc(n, a); return "ok"; } catch (e) { return e.code; } finally { WER = "chefin"; } };
     const zurueck = (d) => wer(d, "zwilling_stufe_loesen", { p_ziel: `ablauf:${id}`, p_grund: "Rückgängig: Prüfung" }), folgt = (d) => wer(d, "zwilling_autonomie_folgt_bereich", { p_id: zeile.slice(10), p_grund: "Prüfung" });

@@ -1,4 +1,4 @@
--- Inverse de 20261224004000 : les deux fonctions reprennent leur texte d'avant. Aucune donnée touchée. Rejouable.
+-- Inverse de 20261224004100 : les deux fonctions reprennent leur texte d'avant. Aucune donnée touchée. Rejouable.
 do $do$
 declare
   n text;
