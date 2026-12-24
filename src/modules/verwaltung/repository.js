@@ -2659,7 +2659,7 @@ const kv = {
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
-      if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
+      if (!schonDa.has(id)) {                  // diese Stufe hat noch nicht gesprochen
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
