@@ -91,3 +91,11 @@ describe("der Schirm", () => {
   it("ein Brief ist ein Brief, was auch darin steht", () => { schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })); expect(briefKopf("Schick Beispiel Ben eine Nachricht: Für heute kommt niemand in Frage; niemand ist frei.")).toBe("Schick Beispiel Ben eine Nachricht"); expect(briefKopf("Wer ist frei?")).toBe(null); schalterLeserSetzen(() => ({})); expect(briefKopf("Schick Ben eine Nachricht: Hallo")).toBe(null); });
   it("die Zeit in Worten", () => { const z = (t) => zeitText(zeitLesen(t, jetzt), "2026-12-16", "am Wochenende"); expect(["heute", "am Donnerstag", "nächste Woche", "im Dezember", "am Wochenende", "Wer arbeitet?"].map(z)).toEqual(["heute", "am 17.12.2026", "in KW 52", "im Dezember 2026", "am Wochenende", ""]); });
 });
+
+describe("« auf der Baustelle » ohne Baustelle davor (MA-1)", () => {
+  it("rien n'a été nommé : la question reste entière ; une Baustelle nommée : elle est reprise", () => {
+    const ohne = nach("Wo ist der Leistungsnachweis?", sagt("2 Dokumente passen."));
+    expect(folgeLesen("Wer ist heute auf der Baustelle?", ohne, O)).toBeNull();
+    expect(satz("wer fehlt auf der Baustelle?")).toBe("wer fehlt am 17.12.2026 bei Gleis Beispiel?");
+  });
+});
