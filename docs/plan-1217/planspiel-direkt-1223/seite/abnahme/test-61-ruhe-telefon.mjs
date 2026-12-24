@@ -1,7 +1,6 @@
 // Die ruhige Seite am Telefon (Schalter zwilling:ruhe_1224, ruhe-telefon.js, blatt.js). Ordre du Chef, 24.12.2026, 14:32.
 //   PS_NUR=390|360 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-61-ruhe-telefon.mjs
-import { probe } from './lib.mjs';
-const MARKE = 'josan-planspiel-ruhe-an';
+import { mitD3, probe } from './lib.mjs';
 /* Was das Auge beim Öffnen bekommt: Knöpfe und Wörter, die wirklich zu sehen sind (nicht verdeckt, nicht nur für die Stimme) */
 const ZAEHLE = () => {
   const da = e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), farbig = q => { const s = getComputedStyle(q); return s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none'; };
@@ -13,12 +12,12 @@ const ZAEHLE = () => {
 };
 const ok = await probe('test-61-ruhe-telefon', null, async T => {
   if (!T.klein) return;
-  const { p, js, pruefe, klick } = T, sicht = s => js(s => { const e = document.querySelector(s); return !!e && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().height > 1; }, s), hoehe = () => js(() => document.getElementById('rahmen').dataset.blatt);
+  delete mitD3.ruhe; const { p, js, pruefe, klick } = T, sicht = s => js(s => { const e = document.querySelector(s); return !!e && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().height > 1; }, s), hoehe = () => js(() => document.getElementById('rahmen').dataset.blatt);
   pruefe('ohne Schalter: keine ruhige Seite', !(await js(() => document.documentElement.classList.contains('ruhe'))) && !(await sicht('#ruheSuche')) && !(await js(() => !!document.getElementById('ruheMehr'))));
   const alt = await js(ZAEHLE), menue = await js(() => [...document.querySelectorAll('#ebAn button')].map(b => b.dataset.do));
   /* ein Mikrofon, das sagt, was in window.top.SAGE steht */
   await p.addInitScript(() => { window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { setTimeout(() => { const t = window.top.SAGE; if (t) this.onresult({ results: [[{ transcript: t }]] }); this.onend(); }, 60); } abort() {} }; });
-  await p.addInitScript(m => { try { sessionStorage.setItem(m, '1'); } catch (e) { /* ohne Ablage */ } }, MARKE); await p.reload(); await p.waitForTimeout(1500);
+  mitD3.ruhe = true; await p.reload(); await p.waitForTimeout(1500);
   const neu = await js(ZAEHLE);
   pruefe('höchstens 20 Knöpfe beim Öffnen', neu.k <= 20, `${alt.k} → ${neu.k}`); pruefe('höchstens 50 Wörter beim Öffnen', neu.w <= 50, `${alt.w} → ${neu.w}`); pruefe('die Stadt hat mindestens 45 % des Bildschirms', neu.stadt >= .449, neu.stadt.toFixed(3)); pruefe('jeder Knopf misst mindestens 44 mal 44', !neu.klein.length, JSON.stringify(neu.klein));
   pruefe('keine Blase und keine Zahl auf der Stadt', !(await sicht('#meldung')) && !(await sicht('#rgEin')) && !(await sicht('#folgK')) && !(await sicht('#werte')) && !(await sicht('#zeit')));
@@ -37,9 +36,9 @@ const ok = await probe('test-61-ruhe-telefon', null, async T => {
   await klick('.rsuch'); await tippe('Fuhrpark'); await p.waitForTimeout(150); let e = await erste(); pruefe('ein Name: zuerst die Orte, Josan am Ende', !e.erst && e.letzt, JSON.stringify(e)); await tippe('Was brennt?'); await p.waitForTimeout(150); e = await erste(); pruefe('eine Frage: Josan zuerst', e.erst, JSON.stringify(e)); await T.bild('suche');
   await tippe('<b>x</b>?'); await p.waitForTimeout(150); pruefe('was jemand tippt, bleibt Text', !(await js(() => !!document.querySelector('.rfrag small b')))); await js(() => document.getElementById('fenster').close());
   /* das Mikrofon */
-  const sag = async t => { await js(t => { window.top.SAGE = t; }, t); await klick("#ruheSuche .rmik", 300); await p.waitForTimeout(1200); };
-  await sag('Zeig mir den Fuhrpark'); pruefe('„Zeig mir den Fuhrpark“ öffnet den Fuhrpark', await js(() => /Fuhrpark/.test(document.getElementById('tafelR').innerText) && !document.getElementById('fenster').open));
-  await sag('Was brennt?'); pruefe('eine gesprochene Frage geht an Josan', !T.gefragt || (await T.gefragt('josan-frage')) + (await T.gefragt('josan-hier')) > 0 || (await js(() => !!document.querySelector('#fenster [data-jo]')))); await js(() => { const f = document.getElementById('fenster'); if (f.open) f.close(); });
-  await sag(''); pruefe('nichts gehört: Die Seite sagt es', /nichts gehört/.test(await T.text('#ruheHoert')));
+  const sag = async t => { await js(t => { window.top.SAGE = t; }, t); await klick('#ruheSuche .rmik', 300); }, bis = (f, ms = 12000) => p.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false);   /* auf das Ergebnis warten, nicht auf die Uhr */
+  await sag('Zeig mir den Fuhrpark'); pruefe('„Zeig mir den Fuhrpark“ öffnet den Fuhrpark', await bis(() => /Fuhrpark/.test(document.getElementById('tafelR').innerText) && !document.getElementById('fenster').open));
+  await sag('Was brennt?'); await p.waitForTimeout(600); pruefe('eine gesprochene Frage geht an Josan', !T.gefragt || (await T.gefragt('josan-frage')) + (await T.gefragt('josan-hier')) > 0 || (await bis(() => !!document.querySelector('#fenster [data-jo]')))); await js(() => { const f = document.getElementById('fenster'); if (f.open) f.close(); });
+  await sag(''); pruefe('nichts gehört: Die Seite sagt es', await bis(() => /nichts gehört/.test((document.getElementById('ruheHoert') || {}).textContent || '')));
 });
 process.exit(ok ? 0 : 1);

@@ -14,16 +14,16 @@ if (a[0] === '--vergleich') {
 const aus = a[0], TIEF = +(process.env.LISTE_TIEFE || 2), JEDER = new Set(['modus', 'seite', 'mehr', 'menue', 'ebenen', 'ansicht']);
 process.argv[2] = 'muster.html'; const { probe } = await import('./lib.mjs');
 await probe('liste-do', 'muster.html', async T => {
-  // sichtbar = hat Fläche und ist nicht versteckt ; auch was man erst durch Rollen sieht. Titel, die auf- und zuklappen (summary, aria-expanded ohne data-do), sind Wege, keine Handgriffe.
+  // sichtbar = hat Fläche und ist nicht versteckt ; auch was man erst durch Rollen sieht. Titel, die auf- und zuklappen, und Knöpfe ohne data-do sind Wege, keine Handgriffe.
   const sieht = () => T.p.evaluate(() => {
     const ok = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && (!e.checkVisibility || e.checkVisibility({ visibilityProperty: true, opacityProperty: true })); };
     const name = e => (e.getAttribute('aria-label') || e.innerText || e.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
     const o = []; for (const e of document.querySelectorAll('[data-do]')) if (ok(e)) o.push([e.dataset.do, name(e)]);
-    const klapp = [...document.querySelectorAll('summary,button[aria-expanded="false"]:not([data-do])')].filter(ok).map((e, i) => ['§' + i, name(e)]); return [...o, ...klapp];
+    const klapp = [...document.querySelectorAll('summary,button:not([data-do])')].filter(ok).map((e, i) => ['§' + i, name(e)]); return [...o, ...klapp];
   });
   const klick = d => T.p.evaluate(d => {
     const ok = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; };
-    const e = d[0] === '§' ? [...document.querySelectorAll('summary,button[aria-expanded="false"]:not([data-do])')].filter(e => ok(e) && (!e.checkVisibility || e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))[+d.slice(1)] : [...document.querySelectorAll('[data-do]')].find(e => e.dataset.do === d && ok(e));
+    const e = d[0] === '§' ? [...document.querySelectorAll('summary,button:not([data-do])')].filter(e => ok(e) && (!e.checkVisibility || e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))[+d.slice(1)] : [...document.querySelectorAll('[data-do]')].find(e => e.dataset.do === d && ok(e));
     if (!e) return false; e.click(); return true;
   }, d);
   const wort = d => (d[0] === '§' ? d : d.split(':')[0]), griffe = {}, geklickt = new Set(); let frisch = true, wege = 0, daneben = 0;
