@@ -11589,7 +11589,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.340) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:349"
+    "quelle": "src/modules/ln/managementRepository.js:340"
    },
    "lesen": [
     {
@@ -11662,7 +11662,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, marquer reçu le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_erhalten porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.925) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:939"
+    "quelle": "src/modules/ln/managementRepository.js:925"
    },
    "lesen": [
     {
@@ -11742,7 +11742,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.680) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:689"
+    "quelle": "src/modules/ln/managementRepository.js:680"
    },
    "lesen": [
     {
@@ -11823,7 +11823,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, attribuer à la main la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_manuell porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.705) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:714"
+    "quelle": "src/modules/ln/managementRepository.js:705"
    },
    "lesen": [
     {
@@ -11909,7 +11909,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet (art box) porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.832) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:845"
+    "quelle": "src/modules/ln/managementRepository.js:832"
    },
    "lesen": [
     {
@@ -11987,7 +11987,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, téléverser le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_hochgeladen porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.906) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:920"
+    "quelle": "src/modules/ln/managementRepository.js:906"
    },
    "lesen": [
     {
@@ -12064,7 +12064,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.652) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:661"
+    "quelle": "src/modules/ln/managementRepository.js:652"
    },
    "lesen": [
     {
@@ -12356,7 +12356,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, poser une période de novembre sur tous les chantiers PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_alle porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.738) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:751"
+    "quelle": "src/modules/ln/managementRepository.js:738"
    },
    "lesen": [
     {
@@ -14537,7 +14537,7 @@
     "anker": [
      "projekte.mehrleistung-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:64 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
    }
   },
   {
@@ -14610,7 +14610,7 @@
     "anker": [
      "kasten.mehrleistung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungMelden.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungMelden : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › Mehrleistung melden »"
    },
    "nach": [
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
@@ -14683,7 +14683,7 @@
     "anker": [
      "projekte.nachtrag-terrain-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:77 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.nachtragNachweisErgaenzen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › carte du Nachtrag › 📎 LN / Nachweis beifügen › Nachweis speichern »"
    },
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
@@ -19466,7 +19466,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, refuser (motif donné) le LN d'un Kasten de novembre PASSE, sans refus de la porte. Le FAIT à mesurer : la ligne de Verlauf ln_abgelehnt porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.542) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:551"
+    "quelle": "src/modules/ln/managementRepository.js:542"
    },
    "lesen": [
     {
@@ -19547,7 +19547,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, reprendre l'acceptation d'un LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptanz_zurueckgenommen porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.399) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:408"
+    "quelle": "src/modules/ln/managementRepository.js:399"
    },
    "lesen": [
     {
@@ -19617,7 +19617,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, lever l'attribution de la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_aufgehoben porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.783) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:796"
+    "quelle": "src/modules/ln/managementRepository.js:783"
    },
    "lesen": [
     {
@@ -19698,7 +19698,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, détacher le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_entkoppelt porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.464) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:473"
+    "quelle": "src/modules/ln/managementRepository.js:464"
    },
    "lesen": [
     {

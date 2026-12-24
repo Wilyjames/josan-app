@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94470
+  "lignes": 94503
  },
  "gestes": [
   {
@@ -4382,7 +4382,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4400,7 +4400,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:377",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4671,7 +4671,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129"
+    "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:130"
    ]
   },
   {
@@ -7671,7 +7671,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [
     "master"
    ],
@@ -7691,7 +7691,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:377",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [
     "master"
    ],
@@ -12666,10 +12666,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -12749,7 +12749,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:194",
+     "schreibt": "src/lib/ketten/erneuerung.js:196",
      "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
@@ -12778,10 +12778,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -12861,7 +12861,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:194",
+     "schreibt": "src/lib/ketten/erneuerung.js:196",
      "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
@@ -12889,10 +12889,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -13010,7 +13010,7 @@
      "signal": "state:ketten Dossier kette erneuerung_nachweis → Fakt kette:erneuerung_nachweis → S17 startet nachweis_ablauf (src/lib/zwilling/drahtVorschlaege.js:47), Schalter netz:kette_start_d2_1204"
     },
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:194",
+     "schreibt": "src/lib/ketten/erneuerung.js:196",
      "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
@@ -13047,10 +13047,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -13130,7 +13130,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/lib/ketten/erneuerung.js:194",
+     "schreibt": "src/lib/ketten/erneuerung.js:196",
      "liest": "src/lib/ketten/erneuerung.js:73",
      "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     }
@@ -13238,15 +13238,15 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
     "name": "kette:ersatz_schichten",
-    "beleg": "src/lib/ketten/erneuerung.js:194"
+    "beleg": "src/lib/ketten/erneuerung.js:196"
    },
    "endSignal": {
     "name": "keins (dossierAbschluss nur gelesen)",
@@ -15136,10 +15136,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:376-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15162,7 +15162,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:376",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15180,7 +15180,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
      },
      "schutz": null
     },
@@ -15195,7 +15195,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:377",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15213,7 +15213,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:377"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
      },
      "schutz": null
     },
@@ -20624,7 +20624,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:376",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -22016,7 +22016,7 @@
    },
    "signal": {
     "name": "Vorschlagsliste schwellenVorschlaege",
-    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:104"
+    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:105"
    },
    "endSignal": {
     "name": "Meldung „Übernommen — der neue Wert gilt ab jetzt“",
@@ -22029,7 +22029,7 @@
      "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
      "nr": 1,
      "titel_de": "Vorgeschlagene Frist bzw. Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
      "schreibt": "RPC zwilling_frist_setzen bzw. zwilling_regler_soll_setzen + Verlauf",
      "auch": [
       "master"
@@ -23068,9 +23068,9 @@
    "ablauf": "D5.ketten.erneuerungFuehrerschein",
    "art": "frist_cron",
    "text_de": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:169",
+   "beleg": "src/lib/ketten/erneuerung.js:171",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23082,9 +23082,9 @@
    "ablauf": "D5.ketten.erneuerungMaterial",
    "art": "frist_cron",
    "text_de": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:169",
+   "beleg": "src/lib/ketten/erneuerung.js:171",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23096,9 +23096,9 @@
    "ablauf": "D5.ketten.erneuerungNachweis",
    "art": "frist_cron",
    "text_de": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:169",
+   "beleg": "src/lib/ketten/erneuerung.js:171",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23110,9 +23110,9 @@
    "ablauf": "D5.ketten.erneuerungTuev",
    "art": "frist_cron",
    "text_de": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:169",
+   "beleg": "src/lib/ketten/erneuerung.js:171",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
@@ -23138,14 +23138,14 @@
    "ablauf": "D5.ketten.ersatzSchichten",
    "art": "frist_cron",
    "text_de": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-   "beleg": "src/lib/ketten/erneuerung.js:169",
+   "beleg": "src/lib/ketten/erneuerung.js:171",
    "erkennung": {
-    "heute": "src/lib/ketten/erneuerung.js:169 (rein, beim Anzeigen; kein Cron)",
+    "heute": "src/lib/ketten/erneuerung.js:171 (rein, beim Anzeigen; kein Cron)",
     "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
    },
    "signal": {
     "name": "kette:ersatz_schichten",
-    "beleg": "src/lib/ketten/erneuerung.js:194"
+    "beleg": "src/lib/ketten/erneuerung.js:196"
    }
   },
   {
@@ -23334,9 +23334,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:376-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -24349,7 +24349,7 @@
    },
    "signal": {
     "name": "Vorschlagsliste schwellenVorschlaege",
-    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:104"
+    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:105"
    }
   },
   {
@@ -25008,7 +25008,7 @@
    "id": "ROW.schwellenStufe5",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
    "anschluss_de": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag.",
    "lot": 7
   },

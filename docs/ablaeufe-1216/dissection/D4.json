@@ -9231,7 +9231,7 @@
      "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "PDF herunterladen / PDF erzeugen / Drucken / Per WhatsApp",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1122 (bouton présent si l'hôte câble le fil) ; hôte src/modules/phasec/PhaseCSchirme.jsx:105",
@@ -9268,7 +9268,7 @@
      "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1914) : cloches aux destinataires + umlauf app_gesendet"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "In der App senden",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1594 (dokument-senden, tous sauf qm) ; src/modules/dateien/components/DokumentAnsicht.jsx:1138 darfSenden",
@@ -9297,7 +9297,7 @@
      "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794) : fichier rangé, document « zurück erhalten »"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Unterschriebene Datei hinterlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1734 (darfSchreiben && !eingefroren) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9336,7 +9336,7 @@
      "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1731) + Verlauf du document"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Als gesendet markieren / Als unterschrieben anerkennen / Ablehnung erfassen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1155 (darfSchreiben) ; uebergangPruefen src/modules/dateien/components/DokumentAnsicht.jsx:936 ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9364,7 +9364,7 @@
      "cible": "onNeueVersion → nouvelle version chaînée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Neue Version anlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1168 (darfSchreiben && (eingefroren || abgelehnt)) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236",
@@ -9388,7 +9388,7 @@
      "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1769)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Archivieren",
    "profil": "chefin",
    "droit": "src/lib/roles.js:1620 (dokument_archivieren : master, chefin) ; src/modules/dateien/components/DokumentAnsicht.jsx:1130 darfArchivieren",
@@ -9415,7 +9415,7 @@
      "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bearbeiten (LnwBearbeiten)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) › Bearbeiten (LnwBearbeiten)",
    "bouton": "Bearbeiten",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:587 (darfSchreiben ou sakraPruefen) ; korrekturPruefen ; src/lib/roles.js:1159 (ln)",
@@ -9442,7 +9442,7 @@
      "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005) : décision rangée avec le PDF contrôlé"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Zur Unterschrift freigeben / Zur Unterschrift senden",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:633 (onFreigeben && darfSchreiben && istLnw) ; src/lib/roles.js:1159",
@@ -9471,7 +9471,7 @@
      "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2156) ; dernière zone → retour automatique au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) (chez le Sakra : MaDokument)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) (chez le Sakra : MaDokument)",
    "bouton": "In der App unterschreiben / Unterschrift speichern",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:495 unterschriftPruefen (zone de sa personne, darfZoneUnterschreiben chez l'hôte) ; src/components/MaDokument.jsx:494",
@@ -9497,7 +9497,7 @@
      "cible": "kundenDirekt.oeffnen/unterschreiben → session client + signature datée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bauüberwacher-Pad",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539) › Bauüberwacher-Pad",
    "bouton": "Bauüberwacher unterschreiben lassen / Fertig",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:500 (zone client, modus) ; src/components/MaDokument.jsx:494 (sakraFaeden)",
@@ -9528,7 +9528,7 @@
      "cible": "onZurueckAnManager → PDF signé rangé + cloche aux profils LN (gemeldet)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "An den LN-Manager zurück",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:611 (onZurueckAnManager && istLnw) ; refus sans signature src/modules/dateien/components/DokumentAnsicht.jsx:612",
@@ -9554,7 +9554,7 @@
      "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132) : tâche au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
    "bouton": "Angaben stimmen nicht",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1110 (onKorrekturAnfordern && istLnw) ; src/components/MaDokument.jsx:494",
@@ -10807,7 +10807,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:392)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -10841,7 +10841,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:393)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -10867,7 +10867,7 @@
    "appels": [
     "src/modules/zeitMeldung/folge.js:119",
     "src/modules/zeitMeldung/folge.js:120",
-    "src/modules/abwesenheit/wirkung.js:315"
+    "src/modules/abwesenheit/wirkung.js:323"
    ],
    "ecrit": [
     {
@@ -10882,7 +10882,7 @@
     "zeitMeldung.folgeErledigen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/abwesenheit/wirkung.js:315 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "droit": "src/modules/abwesenheit/wirkung.js:323 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -26728,7 +26728,7 @@
     {
      "geste": "dateien.dokPdfAusgeben",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -26760,7 +26760,7 @@
     {
      "geste": "dateien.dokRueckgabeAblegen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26787,7 +26787,7 @@
     {
      "geste": "dateien.dokZustandSetzen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26867,7 +26867,7 @@
     {
      "geste": "dateien.dokNeueVersion",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26928,7 +26928,7 @@
     {
      "geste": "dateien.dokArchivieren",
      "profil": "chefin",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -26994,7 +26994,7 @@
     {
      "geste": "dateien.dokKorrigieren",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -27021,7 +27021,7 @@
     {
      "geste": "dateien.dokFreigeben",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -27086,7 +27086,7 @@
     {
      "geste": "dateien.dokUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -27118,7 +27118,7 @@
     {
      "geste": "dateien.dokBauueberwacherUnterschrift",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -27145,7 +27145,7 @@
     {
      "geste": "dateien.dokZurueckAnManager",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:539)",
      "auto": "automatisch",
      "auto_beleg": "src/lib/dokument/ablage.js:2156 (unterschreiben : retour automatique à la dernière signature)",
      "regel": {
@@ -28708,7 +28708,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:392"
    },
    "erkennung": {
     "heute": null,
@@ -28777,7 +28777,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:393"
    },
    "erkennung": {
     "heute": null,
@@ -28825,7 +28825,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "ou": "src/modules/abwesenheit/wirkung.js:315"
+    "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
     "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
@@ -29014,7 +29014,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1678)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29074,7 +29074,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -29107,7 +29107,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1650 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -29167,7 +29167,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1668) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1678) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -29178,7 +29178,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

@@ -141,12 +141,12 @@
      "geste": "abwesenheit.entscheidMaBenachrichtigen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:270"
+     "beleg": "src/modules/abwesenheit/wirkung.js:278"
     }
    ],
    "endSignal": {
     "was": "nachricht Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:270",
+    "beleg": "src/modules/abwesenheit/wirkung.js:278",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3633,7 +3633,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_eingereicht à la GF",
-    "beleg": "src/modules/projekte/repository.js:732",
+    "beleg": "src/modules/projekte/repository.js:733",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3669,7 +3669,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
-    "beleg": "src/modules/projekte/repository.js:736",
+    "beleg": "src/modules/projekte/repository.js:737",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5272,7 +5272,7 @@
    "titel_de": "Sakra meldet das Team vom Handy",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
+    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:134 — hors part",
     "beleg": "src/modules/durchfuehrung/repository.js:218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6950,8 +6950,8 @@
    "titel_de": "Zeiten nachmelden oder reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:396",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399",
+    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:389",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6959,12 +6959,12 @@
      "geste": "maDesign2.tagNachmelden",
      "profil": "mitarbeiter",
      "ecran": "Stunden",
-     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:antraege (submit NACHMELDUNG) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7027,7 +7027,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:520",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:166",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7035,7 +7035,7 @@
      "geste": "maDesign2.fgIchKomme",
      "profil": "mitarbeiter",
      "ecran": "Plan · Meine Fahrgemeinschaft",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:167"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:166"
     }
    ],
    "endSignal": {
@@ -8148,7 +8148,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:747"
+    "beleg": "src/modules/projekte/repository.js:748"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8980,7 +8980,7 @@
    "ereignis": {
     "art": "signal",
     "was": "verdict abweichung / nicht_besetzt (fehlt > 0)",
-    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:45"
+    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:46"
    },
    "schritte": [
     {
@@ -8992,7 +8992,7 @@
    ],
    "endSignal": {
     "was": "lignes ouvertes posées (Verlauf plan schicht_geaendert)",
-    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:61"
+    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:64"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9162,7 +9162,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:446"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:448"
    },
    "schritte": [
     {
@@ -9223,7 +9223,7 @@
    ],
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:574"
    },
    "weiter": [
     "D2.projektierung.wochenplan"
@@ -9250,7 +9250,7 @@
    "ereignis": {
     "art": "signal",
     "was": "dossier geprueft sans Schicht au Wochenplan (keine_schicht_im_wochenplan)",
-    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:53"
+    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:54"
    },
    "schritte": [
     {
@@ -9262,7 +9262,7 @@
    ],
    "endSignal": {
     "was": "Kasten angelegt (Verlauf plan kasten_angelegt)",
-    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:71"
+    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:74"
    },
    "weiter": [
     "D2.projektierung.besetzung"
@@ -9348,7 +9348,7 @@
    ],
    "endSignal": {
     "was": "Kästen créés au Wochenplan (Verlauf kasten_angelegt quelle projektierung)",
-    "beleg": "src/modules/projektierung/components/SchichtenSerie.jsx:70"
+    "beleg": "src/modules/projektierung/components/SchichtenSerie.jsx:73"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1650 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1678)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:315"
+    "beleg": "src/modules/abwesenheit/wirkung.js:323"
    },
    "schritte": [
     {
@@ -18586,7 +18586,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA a travaillé un jour absent du plan",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392"
    },
    "schritte": [
     {
@@ -18625,7 +18625,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA conteste une ligne de ses heures",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:400"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:393"
    },
    "schritte": [
     {
@@ -20032,7 +20032,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "schritte": [
     {
@@ -20074,7 +20074,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "schritte": [
     {
@@ -20116,7 +20116,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "schritte": [
     {
@@ -20166,7 +20166,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "schritte": [
     {
@@ -20243,7 +20243,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:169"
+    "beleg": "src/lib/ketten/erneuerung.js:171"
    },
    "schritte": [
     {
@@ -20889,7 +20889,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
    },
    "schritte": [
     {
@@ -23534,7 +23534,7 @@
      "geste": "regler.schwelleUebernehmen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126"
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127"
     }
    ],
    "endSignal": {
@@ -29509,7 +29509,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "prestation au-delà du LV constatée sur place",
-    "beleg": "src/modules/projekte/components/MehrleistungMelden.jsx:73"
+    "beleg": "src/modules/projekte/components/MehrleistungMelden.jsx:74"
    },
    "schritte": [
     {
@@ -29585,7 +29585,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche abrechenbar / Rechnung bezahlt (rechnreg)",
-    "beleg": "src/modules/projekte/repository.js:749"
+    "beleg": "src/modules/projekte/repository.js:750"
    },
    "schritte": [
     {
@@ -29597,7 +29597,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert (zahlung)",
-    "beleg": "src/modules/projekte/repository.js:821"
+    "beleg": "src/modules/projekte/repository.js:822"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29716,7 +29716,7 @@
    ],
    "endSignal": {
     "was": "statut eingereicht : Verlauf nachtrag_eingereicht + cloche NACHTRAG_EINGEREICHT_EMPFAENGER [chefin, statistiker]",
-    "beleg": "src/modules/projekte/repository.js:735"
+    "beleg": "src/modules/projekte/repository.js:736"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheiden"
@@ -29765,7 +29765,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_genehmigt/abgelehnt ; cloche dispo:projektmanager ; genehmigt → NACHTRAG_ABRECHENBAR_EMPFAENGER [lnb, projektmanager]",
-    "beleg": "src/modules/projekte/repository.js:741"
+    "beleg": "src/modules/projekte/repository.js:742"
    },
    "weiter": [
     "projekte.ablauf.nachtragAbrechnen",
@@ -29791,7 +29791,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nachtrag_eingereicht (chefin)",
-    "beleg": "src/modules/projekte/repository.js:732"
+    "beleg": "src/modules/projekte/repository.js:733"
    },
    "schritte": [
     {
@@ -29803,7 +29803,7 @@
    ],
    "endSignal": {
     "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
-    "beleg": "src/modules/projekte/repository.js:751"
+    "beleg": "src/modules/projekte/repository.js:752"
    },
    "weiter": [
     "D2.ln.nachtragAbrechnen",
@@ -29866,7 +29866,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
-    "beleg": "src/modules/projekte/repository.js:732"
+    "beleg": "src/modules/projekte/repository.js:733"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheidungGF"
@@ -29906,7 +29906,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert",
-    "beleg": "src/modules/projekte/repository.js:821"
+    "beleg": "src/modules/projekte/repository.js:822"
    },
    "weiter": [
     "projekte.ablauf.mehrleistungBestaetigen"
@@ -32668,6 +32668,7 @@
    "durch": [],
    "spuren": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/gesprochenMehr.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -33589,6 +33590,7 @@
    "id": "strafzettel",
    "dateien": [
     "src/lib/altWeg1217.gen.json",
+    "src/lib/assistent/gesprochenMehr.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

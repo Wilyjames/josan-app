@@ -367,7 +367,7 @@
     [
      235,
      343,
-     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      344,
