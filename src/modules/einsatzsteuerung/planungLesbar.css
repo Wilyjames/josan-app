@@ -43,35 +43,8 @@
       Déjà peint en prod (la sonde ne le comptait pas, le pied débordait) ; --st-warn sombre = #D9A05B. */
 [data-theme="dark"] .wm .wm-linien .wm-card .wm-foot .wm-warn { color: var(--st-warn); }
 
-/* 23.12.2026 — LE KASTEN AU TÉLÉPHONE : QUI, QUAND, OÙ D'ABORD. L'équipe commençait à 1 768 px (deux écrans et demi), sous
-   les boutons de suppression. L'ordre à l'écran change seul : même DOM, mêmes boutons, mêmes étiquettes, rien de caché.
-   ① nom et « Zuklappen » ② jours ③ le jour, l'heure, le client, l'équipe ④ les gestes du jour ⑤ le chantier ⑥ ses boutons. */
+/* 24.12.2026 — LE KASTEN AU TÉLÉPHONE : l'ordre du 22.12. est de nouveau là (ordre du Chef : les écrans comme avant).
+   Reste une seule ligne : l'adresse et la Rechnungs-Nr. se partageaient deux colonnes, la seconde sortait de l'écran. */
 @media (max-width:600px){
-  .k2-detail .bcard.k2{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp-2);row-gap:var(--sp-2)}
-  .k2-detail .bcard.k2>*{flex:1 1 100%;min-width:0;order:9}
-  .k2-detail .k2>.k2-head,.k2-detail .k2-head>.k2-hbtns{display:contents}
-  .k2-detail .k2-head>.k2-rail{display:none}
-  .k2-detail .k2-head>*{order:7;margin-left:var(--sp-3)}
-  .k2-detail .k2-head>.k2-name-edit{order:1;flex:1 1 50%;margin-top:var(--sp-3)}
-  .k2-detail .k2-hbtns>.k2-close{order:2;flex:0 0 auto;margin:var(--sp-3) var(--sp-3) 0 0}
-  .k2-detail .k2>.k2-days{order:3}
-  .k2-detail .k2>.k2-nurtag{order:4;margin:0 var(--sp-3)}
-  .k2-detail .k2>.k2-empty{order:4}
-  .k2-detail .k2>.k2-day{order:5}
-  .k2-detail .k2>.k2-werkzeug{order:6}
-  .k2-detail .k2>.k2-strip{order:6}
-  .k2-detail .k2-head>.k2-eigentum{order:8;padding-left:0;margin-right:var(--sp-3)}
-  .k2-detail .k2-hbtns>.k2-mini{order:8;margin:0 0 var(--sp-2) var(--sp-3)}
-  .k2-detail .k2-hbtns>.hint{order:7;margin-left:var(--sp-3)}
-  .k2-detail .k2-day{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-  .k2-detail .k2-day>*{flex:1 1 100%;min-width:0;order:9}
-  .k2-detail .k2-day>.k2-luecken{order:1}
-  .k2-detail .k2-day>.k2-dayh{display:contents}
-  .k2-detail .k2-dayh>*{order:2}
-  .k2-detail .k2-dayh>.k2-feld{order:3;flex:1 1 calc(50% - 8px)}
-  .k2-detail .k2-dayh>.k2-feld-gross{order:4;flex-basis:100%}
-  .k2-detail .k2-day>.k2-teamwrap:not([data-anker="wochenplan.material"]){order:5}
-  .k2-detail .k2-dayh>.linkbtn,.k2-detail .k2-dayh>button{order:6}
-  /* L'adresse et la Rechnungs-Nr. se partageaient deux colonnes : la seconde sortait de l'écran. Une ligne chacune. */
   .k2-detail .k2>.k2-strip>.k2-paar{grid-column:1/-1;min-width:0;max-width:100%}
 }

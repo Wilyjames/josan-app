@@ -559,7 +559,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
 
       <StatusHeute mitarbeiter={mitarbeiter} drole={drole} /><AltTauschVorschuss drole={drole} />
 
-      <SecFalte
+      <SecFalte falte={false}
         kopf={<><span className="sec-n">{secIkone("🟢")}</span>
           <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({saGefallen && !checkins.length ? "—" : checkins.length})</span></>}>
         <div className="sec-b">

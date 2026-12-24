@@ -6,7 +6,7 @@ import { BEREICH_VON } from "../../planspiel1215/host/pupitre/regeln.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { selbstVon } from "./beginn.js";
 import { satzVon } from "./namen.js";
-import { gruppeVon, ablaufVon, faelleVon, nameVon } from "./modell.js";
+import { gruppeVon, ablaufVon, faelleVon, nameVon, verlaufSicht } from "./modell.js";
 import { wann } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -39,10 +39,11 @@ export function werVon(zustaendig, ids) {
 export const faelleAblauf = (woche, id) => { const l = faelleVon(woche, { ablaeufe: [{ id }] }); return l ? summe(l) : null; };
 
 /** Depuis quand le réglage vaut : la dernière ligne du Verlauf qui le touche. */
-export function seitWann(verlauf, ziele, jetzt, was = "diesen Bereich") {
+export function seitWann(verlauf, ziele, jetzt, was = "diesen Bereich", gezeigt = null) {
   if (!Array.isArray(verlauf)) return { am: null, text: "Nicht gelesen." };
+  const n = Array.isArray(gezeigt) ? gezeigt.length : verlauf.length;   // le même nombre que « Zuletzt umgestellt (n) » en bas de la page
   const z = verlauf.filter((v) => v && ziele.includes(v.ziel)).sort((a, b) => String(b.am).localeCompare(String(a.am)))[0];
-  if (!z) return { am: null, text: verlauf.length ? `Nicht bekannt: Unter den letzten ${verlauf.length} Umstellungen ist keine für ${was}.` : "Nicht bekannt: Im Verlauf steht noch keine Umstellung." };
+  if (!z) return { am: null, text: n ? `Nicht bekannt: Unter den letzten ${n} Umstellungen ist keine für ${was}.` : "Nicht bekannt: Im Verlauf steht noch keine Umstellung." };
   const vor = z.vorher && z.vorher.stufe, wer = DROLE_LABEL[z.von_profil];
   return { am: z.am, text: [`Seit ${wann(z.am, jetzt)} Uhr`, wer ? `, umgestellt von: ${wer}` : "", ".", Number.isInteger(vor) ? ` Vorher: „${satzVon(vor)}“.` : "", z.grund ? ` Grund: ${satz(z.grund)}` : ""].join("") };
 }
@@ -76,7 +77,7 @@ function ohneIhn({ faelle, wer, steht, einzeln = false }) {
 /** Les réponses d'un Bereich : [{ id, frage, zeilen }], dans l'ordre de l'écran. */
 export function bereichAuskunft(d, b, jetzt) {
   const g = gruppeVon(d.pult, b.id), aus = b.zustand === "aus", steht = b.zustand === "gestoppt"; if (!g) return [];
-  const faelle = faelleVon(d.woche, g), seit = b.stufe == null && !steht ? null : seitWann(d.verlauf, bereichZiele(b.id), jetzt);
+  const faelle = faelleVon(d.woche, g), seit = b.stufe == null && !steht ? null : seitWann(d.verlauf, bereichZiele(b.id), jetzt, undefined, verlaufSicht(d.verlauf, d.pult));
   const zeile = (id, frage, ...z) => ({ id, frage, zeilen: z.filter(Boolean) });
   if (aus) return [zeile("was", "Was er tut", "Er meldet hier nur. Kein Schalter auf dieser Seite ändert das."), zeile("ohne", "Wer es macht", (() => { const w = werVon(d.zustaendig, g.ablaeufe.map((a) => a.id)); return w ? `${aufzaehlen(w, 4)}.` : "Nicht gelesen."; })())];
   const alle = g.ablaeufe.map((a) => ({ a, n: selbstVon(a, d.pult.schluessel, false), f: faelleAblauf(d.woche, a.id) || 0 }));
@@ -95,7 +96,7 @@ export function bereichAuskunft(d, b, jetzt) {
 export function ablaufAuskunft(d, id, selbst, jetzt) {
   const a = ablaufVon(d.pult, id); if (!a) return [];
   const wer = werVon(d.zustaendig, [id]), faelle = faelleVon(d.woche, { ablaeufe: [{ id }] }), eigen = a.quelle && !["domaene", "standard"].includes(a.quelle);
-  const rueck = a.schritte.some((s) => s.deckel >= 4 && s.rueckweg), b = seitWann(d.verlauf, eigen ? [`ablauf:${id}`] : bereichZiele(a.domaene), jetzt, eigen ? "diesen Ablauf" : "seinen Bereich");
+  const rueck = a.schritte.some((s) => s.deckel >= 4 && s.rueckweg), b = seitWann(d.verlauf, eigen ? [`ablauf:${id}`] : bereichZiele(a.domaene), jetzt, eigen ? "diesen Ablauf" : "seinen Bereich", verlaufSicht(d.verlauf, d.pult));
   const melden = a.signal ? aufzaehlen([...a.signal.an, a.signal.mitarbeiter ? "die Mitarbeiter, die es betrifft" : ""], 4) : "";
   return [
     { id: "wen", frage: "Für wen", zeilen: [wer ? (wer.length ? `Zuständig: ${aufzaehlen(wer, 4)}.` : "Wer zuständig ist, ist nicht eingetragen.") : "Wer zuständig ist, ist nicht gelesen.", melden ? `Nachricht bekommt: ${melden}.` : ""].filter(Boolean) },

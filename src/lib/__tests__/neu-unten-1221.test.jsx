@@ -90,4 +90,7 @@ describe("⑤ la feuille V2 (Mein Zwilling n'a pas de fil d'Ariane)", () => {
     karte = { [NEU_UNTEN]: "aus" }; expect(seitenDazu()).toBe(aus);
     karte = { [NEU_UNTEN]: "an" }; expect(seitenDazu()).toBe(aus + neuUntenCss());
   });
+  it("Anträge (24.12.) : la carte du Tausch qui attend reste en haut, après la règle générale", () => {
+    const css = neuUntenCss(), oben = css.indexOf('.content>[data-anker="zwilling.antr"]{order:0}'); expect(oben).toBeGreaterThan(css.indexOf("){order:1}"));
+  });
 });

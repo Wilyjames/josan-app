@@ -12,6 +12,7 @@ import { ABRUF_DOK_QK, dokumenteLesen } from "../abrufDokumente.js";
 import { PROJEKT_ZUSTAND } from "../../ln/lnProjektPostfach.js";
 import { istBueroProjekt, lnProjektBueroAn } from "../../ln/projektBuero.js";
 import { lnDesProjekts } from "../lnDesProjekts.js";
+import SchrittZumPlan from "./SchrittZumPlan.jsx";
 
 const CSS = `
 .pjln{list-style:none;margin:0;padding:0;min-width:0}
@@ -61,6 +62,7 @@ export default function ProjektLnListe({ projekt, weeks }) {
         {tot && <div className="fns pj-warn" role="status">{dokumente ? tt("Leistungsnachweise nicht neu gelesen, die Liste kann älter sein.") : tt("Leistungsnachweise nicht gelesen. Ob welche vorbereitet sind, ist gerade nicht bekannt.")}</div>}
         {!dokumente && !tot && <div className="fns" role="status">{tt("Leistungsnachweise werden geladen …")}</div>}
         {dokumente && !tot && !vorbereitet.length && <div className="fns">{tt("Zurzeit ist für dieses Projekt kein Leistungsnachweis vorbereitet.")}</div>}
+        {dokumente && !tot && !vorbereitet.length && buero && !uebrige.length && !archiv.length && <SchrittZumPlan projekt={projekt}>{tt("Der Leistungsnachweis entsteht daraus von selbst und steht dann hier.")}</SchrittZumPlan>}
         {vorbereitet.length > 0 && <ul className="pjln">{vorbereitet.map(zeile)}</ul>}
         {uebrige.length > 0 && <details className="pjln-mehr"><summary>{tt("Versendet, unterschrieben, entschieden")} ({uebrige.length})</summary><ul className="pjln">{uebrige.map(zeile)}</ul></details>}
         {archiv.length > 0 && <details className="pjln-mehr"><summary>{tt("Archiviert")} ({archiv.length})</summary><ul className="pjln">{archiv.map(zeile)}</ul></details>}

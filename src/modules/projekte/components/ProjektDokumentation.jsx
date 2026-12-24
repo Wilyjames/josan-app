@@ -16,7 +16,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import SchrittZumPlan from "./SchrittZumPlan.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LOGO, LOGO_GOLD } from "../../../lib/export/brand.js";
 import {
   baustellenDesProjekts, dokuInhalt, dokuAnsicht, dokuStand, dokuGabarit, dokuDokument, zonenNorm, zoneDazu, zustandWort,
@@ -177,7 +177,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     return (
       <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
         {kopf}
-        <div className="sec-b pd-b"><div className="pd-leerkarte"><LinienIcon name="baustelle" size={28} /><p>{tt("Für dieses Projekt ist noch keine Baustelle im Plan zugeordnet.")}</p></div></div>
+        <div className="sec-b pd-b"><div className="pd-leerkarte"><LinienIcon name="baustelle" size={28} /><p>{tt("Für dieses Projekt ist noch keine Baustelle im Plan zugeordnet.")}</p>{projektWahl && <SchrittZumPlan projekt={projekt} />}</div></div>
       </section>
     );
   }

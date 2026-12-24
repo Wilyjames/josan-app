@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../push.js";
 import { pushAbdeckungLesen, abdeckungSatz } from "../pushAbdeckung.js";   // 06.11. rappels-push P4
+import PushAufsHandy from "./PushAufsHandy.jsx";   // 24.12. FONCTIONS-2 : « Aufs Handy holen » an seinem Platz
 import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast, NICHT_STOEREN_AUSNAHMEN } from "../nichtStoeren.js";   // 07.11. ma-checkin-ns (g)
 
 const HINWEIS = {
@@ -109,15 +110,20 @@ function PushOptInKern({ toast }) {
 // DIE VERWALTUNG. Der Server (push_abdeckung, 20261106150350) gibt die Zahlen
 // aller aktiven Konten nur administrator und geschaeftsfuehrung (config.write) ;
 // alle anderen bekommen `alle: null` und sehen hier nichts. Nur Zahlen.
+//  24.12.2026 (FONCTIONS-2) — dieselbe Antwort des Servers trägt auch « Aufs Handy holen » (P3) : am PC, solange
+//  das Konto kein Handy mit Push hat. Die Karte hatte seit dem 06.11. keinen Schirm mehr ; hier ist ihr Platz.
 function PushAbdeckungZeile() {
   const [satz, setSatz] = useState(null);
+  const [antwort, setAntwort] = useState(null);
   useEffect(() => {
     let lebt = true;
-    pushAbdeckungLesen().then((a) => { if (lebt) setSatz(abdeckungSatz(a && a.alle)); }, () => {});
+    pushAbdeckungLesen().then((a) => { if (lebt) { setAntwort(a); setSatz(abdeckungSatz(a && a.alle)); } }, () => {});
     return () => { lebt = false; };
   }, []);
-  if (!satz) return null;
-  return <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {tt(satz)}</div>;
+  return (<>
+    {antwort ? <div className="push-handy-platz" style={{ marginTop: "var(--sp-3)", maxWidth: "80ch", fontSize: "var(--t-klein)" }}><PushAufsHandy fest vorab={antwort} /></div> : null}
+    {satz ? <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {tt(satz)}</div> : null}
+  </>);
 }
 
 // 07.11.2026 · Lot ma-checkin-ns (g) — « Nicht stören außerhalb meiner

@@ -32,7 +32,7 @@ const PROD = "42dc6dfa54";
 const KLAR = "fix:projekte_kein_falsches_gruen_1219";
 const LV = "src/modules/projekte/components/LvLosePanel.jsx";
 const DOKU = "src/modules/projekte/components/ProjektDokumentation.jsx";
-const P1 = /zoneDazu|zoneOhneFunktion|!dq\.isLoading && !dq\.isError|betreffAnzeige/;   // DOKU seulement
+const P1 = /zoneDazu|zoneOhneFunktion|!dq\.isLoading && !dq\.isError|betreffAnzeige|SchrittZumPlan/;   // DOKU seulement
 const B = basisOrdner(WURZEL);
 const tmp = (d) => path.join(path.dirname(d), "." + path.basename(d, ".jsx") + "-prod-1219.tmp.jsx");
 const ausProd = (d) => execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
@@ -127,6 +127,6 @@ describe("④ ligne à ligne contre 42dc6dfa54", () => {
     expect(n.length).toBe(a.length);
     const anders = n.map((l, i) => [i + 1, l, a[i]]).filter(([, l, x]) => l !== x);
     expect(anders.length).toBeGreaterThan(0);
-    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l) || (d === DOKU && P1.test(l)) || C2_LV_ERFASSEN.includes(l), `${d}:${k}`).toBe(true);
+    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l) || (d === DOKU && P1.test(l)) || C2_LV_ERFASSEN.includes(l) || (d === LV && l.includes("nicht als LV gelesen")), `${d}:${k}`).toBe(true);
   });
 });
