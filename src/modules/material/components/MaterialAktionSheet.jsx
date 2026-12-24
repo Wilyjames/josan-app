@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
-/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js";
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { heuteIso as folgenHeute } from "../../../lib/dates.js";   /* T2 24.12 : la ligne du Zwilling avant la sortie ; clé éteinte : rien */
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
@@ -382,7 +382,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e)=>setFoto(e.target.files && e.target.files[0])}/></label>}
               {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
               {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
-              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}
+              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}{baustelleGueltig && mengeNum > 0 && <FolgenTor geste="material_ausgabe" daten={{ artikelId: artikel.id, menge: mengeNum, baustelle, datum: geplantFuer || folgenHeute() }} />}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>

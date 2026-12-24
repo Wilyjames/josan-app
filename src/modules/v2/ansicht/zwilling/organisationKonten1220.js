@@ -17,6 +17,7 @@
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { appSupabase } from "../../kern/appTor.js";
 import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";
+import { kontenJeProfil } from "../../arbeit/organisation.js";
 
 export const ORGANISATION_1220_SCHALTER = "fix:planspiel_innen_organisation_1220";
 
@@ -40,7 +41,7 @@ export async function bueroAntwortLesen({ client = undefined } = {}) {
 
 /**
  * Le nombre de comptes de chaque profil, d'après la réponse de zwilling_buero_offen_lesen (`profile: [{ profil, konten: [{ id }] }]`).
- * → { [profil]: { stand: "gelesen", konten: n, personen: null, mehrfach: null, besetzt: null } } pour les profils de `profile` ;
+ * → { [profil]: { stand: "gelesen", konten: n, personen: n | null, mehrfach: n | null, besetzt: null } } pour les profils de `profile` ;
  * réponse illisible ou sans liste de profils → null (l'écran garde « nicht gelesen »). Un profil ABSENT de la réponse n'est pas
  * compté (la RPC exclut « lohn » et ne liste que zwilling_buero_profile()) : il garde « nicht gelesen », jamais 0.
  */
@@ -52,8 +53,13 @@ export function kontenAusBuero(antwort, profile) {
     const ids = new Set((Array.isArray(p.konten) ? p.konten : []).map((k) => (istObj(k) ? txt(k.id) : "")).filter(Boolean));
     je.set(txt(p.profil), ids.size);
   }
+  // JUMEAU-3 24.12 (migration 20261224012900) : le serveur dit à qui appartient chaque compte (« person », clé interne jamais montrée).
+  // Quand TOUS les comptes la portent : personnes distinctes et « mit mehreren Funktionen » sont comptées (kontenJeProfil, la règle du
+  // concept l. 859). Sinon (serveur d'avant) : « nicht gelesen », comme hier. Les absences ne sont toujours pas lues : besetzt reste null.
+  const flach = antwort.profile.flatMap((p) => (istObj(p) && txt(p.profil) && Array.isArray(p.konten) ? p.konten.filter((k) => istObj(k) && txt(k.id)).map((k) => ({ konto: txt(k.id), profil: txt(p.profil), person: txt(k.person) })) : []));
+  const mitPerson = flach.length > 0 && flach.every((k) => k.person) ? kontenJeProfil(flach, null, [...je.keys()]) : null;
   const out = {};
-  for (const p of Array.isArray(profile) ? profile : []) if (je.has(p)) out[p] = { stand: "gelesen", konten: je.get(p), personen: null, mehrfach: null, besetzt: null };
+  for (const p of Array.isArray(profile) ? profile : []) if (je.has(p)) out[p] = { stand: "gelesen", konten: je.get(p), personen: mitPerson ? mitPerson[p].personen : null, mehrfach: mitPerson ? mitPerson[p].mehrfach : null, besetzt: null };
   return out;
 }
 

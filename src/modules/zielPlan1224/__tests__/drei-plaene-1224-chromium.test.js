@@ -23,7 +23,7 @@ window.__mitTueren = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const lager = { weeks: W.wochen.map((w) => JSON.parse(JSON.stringify(wocheEntpacken(w)))), schreibungen: 0 };
   window.__lager = lager;
-  const zeichnen = () => window.__root.render(h(DreiPlaene, { stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung" }));
+  const zeichnen = () => window.__root.render(h(DreiPlaene, { stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
   const repo = async () => ({
     readWeek: async (tag) => JSON.parse(JSON.stringify(lager.weeks.find((w) => w.tag === tag))),
     writeWeekZusammengefuehrt: async (tag, _, { ausServer }) => { const i = lager.weeks.findIndex((w) => w.tag === tag); const x = ausServer(JSON.parse(JSON.stringify(lager.weeks[i]))); if (!x) return { gespeichert: false };
@@ -107,6 +107,9 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       expect(m.voll, "aucun bouton plein avant le choix").toBe(0);
       expect(m.kosten, "chefin : la ligne Kosten sur chaque plan").toBe(3);
       expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]* km in der Woche · weiteste \d+ km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
+      const anders = await page.evaluate(() => [...document.querySelectorAll("[data-unterschied]")].filter((e) => e.getClientRects().length).map((e) => e.textContent));
+      expect(anders.length, "chaque plan dit SA différence").toBe(3); expect(new Set(anders).size).toBe(3);
+      expect(anders.slice(1).every((x) => /^Anders als Plan [AB]: /.test(x)), anders.join(" / ")).toBe(true); expect(anders.join(" ")).not.toMatch(/€/);
       await bild(page, `drei-plaene-${breite}-${dunkel ? "dunkel" : "hell"}`);
       //  un choix : un seul bouton plein, et il remet le plan choisi
       await page.click('[data-plan-wahl="B"]');
@@ -157,6 +160,20 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       await ctx.close();
     }, 240000);
   }
+
+  for (const breite of [1440, 390]) it(`avant le oui, lits et trajets se préparent, puis se lisent · ${breite}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel: false, karte: {}, dsf: ZIEL ? 2 : 1 });
+    await page.evaluate(() => { window.__betten = (a) => new Promise((f) => { window.__fertig = () => f({ ...a, zeilen: [...a.zeilen, ["Unterkunft", "Haus Eins (2 Personen, 30.11. bis 04.12.)"], ["Fahrten", "5 Vorschläge, noch nicht bestätigt"]], offen: ["Die Personen erfahren es erst mit „Plan senden“. Die Fahrten bestätigst du in der Fahrgemeinschaft."] }); }); });
+    await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z), [AN, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
+    await page.click('[data-plan-wahl="B"]'); await page.click("[data-plan-uebernehmen]");
+    expect(await page.evaluate(() => [document.querySelector("[data-plan-uebernehmen]").disabled, document.querySelectorAll("[data-ja]").length]), "pendant la préparation : pas de deuxième clic, pas encore de oui").toEqual([true, 0]);
+    await page.evaluate(() => window.__fertig()); await page.waitForSelector("[data-ja]");
+    expect(await page.textContent("[data-vor] dl")).toMatch(/UnterkunftHaus Eins \(2 Personen.*Fahrten5 Vorschläge, noch nicht bestätigt/);
+    expect(await page.evaluate(() => [window.__lager.schreibungen, document.documentElement.scrollWidth - document.documentElement.clientWidth])).toEqual([0, 0]); expect(fehler).toEqual([]);
+    await bild(page, `ja-${breite}-hell-1-mit-betten-und-fahrten`); await ctx.close();
+  }, 120000);
 
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
     if (!c.browser) return t.skip(c.grund);

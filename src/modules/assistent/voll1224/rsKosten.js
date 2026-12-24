@@ -10,7 +10,7 @@ import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT } from "./rsLesen
 
 export const KO_TUER = Object.freeze({ PREIS: "artikelPreisSetzen", KOSTEN: "fahrzeugKostenEintragen", POLICE: "versicherungEintragen" });
 const matRepo = async () => (await import("../../material/repository.js")).materialRepository, fuRepo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository;
-const FRAGE_JE = "Schreib einfach die Zahl.", ohnePunkt = (s) => txt(s).replace(/(?<!\d)[\s.,!]+$/u, "");
+const FRAGE_JE = "Schreib einfach die Zahl.", ohnePunkt = (s) => txt(s).replace(/(^|\D)[\s.,!]+$/u, "$1");
 /** Wily fragt nach, was fehlt ; `weiter` : der Anfang, an den die Antwort kommt. */
 const nachfragen = (kopf, frage, weiter, chips = []) => ({ zeilen: [], weiter: { sprache: "de", art: "praezisierung", kurz: true, saetze: [{ text: kopf, kopf: true }, { text: frage }], gesten: [], ...(chips.length ? { vorschlaege: chips } : { weiter }) } });
 const EINE = "Du hast mehrere Beträge genannt. Sag bitte nur einen.";
@@ -44,7 +44,7 @@ export async function preisLesen(o0, h) {
 }
 
 // ---- Fuhrpark : Kosten eines Fahrzeugs ---------------------------------------------------------------
-const G = (s) => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, "iu");
+const G = (s) => new RegExp(`(?:^|[^\\p{L}])(?:${s})(?!\\p{L})`, "iu");
 const ARTEN = Object.freeze([["kfz_steuer", G("(?:kfz-?)?steuern?"), "Kfz-Steuer"], ["leasing", G("leasing\\p{L}*"), "Leasing"],
   ["reparatur", G("\\p{L}*reparatur\\p{L}*|werkstatt\\p{L}*|inspektion|ölwechsel|bremsen?"), "Reparatur"], ["sonstiges", G("reifen\\p{L}*|tüv|hauptuntersuchung|wäsche|waschen|maut|parken|parkgebühr\\p{L}*|zubehör|sonstige[sn]?"), "Sonstiges"]]);
 export const KOSTEN_WORT = new RegExp(`${ARTEN.map(([, re]) => re.source).join("|")}|${G("kosten").source}`, "iu"), POLICE_WORT = G("versicherung(?:en|s\\p{L}*)?|police");
