@@ -41,6 +41,7 @@ const TEILE = [t(1, "material", "erledigt"), t(2, "material", "zugewiesen", 1, "
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {}, lesetuer: LESETUER_STAGING })).db;
   await q("update public.app_config set value = value || jsonb_build_object('zwilling:ein_zustand_1213', 'an') where key = 'read_from'");
+  await her("20261224004900_netz_spiegeln_ein_gang_1224");   // l'écriture groupée se retire avant tout
   await her(); await hin(N6);
 }, 900000);
 afterAll(async () => { await db?.close(); });
