@@ -1,7 +1,7 @@
 // S6-PLANEN (23.12.2026, clé josan:zwilling_eins_1223, AUS) — LA LISTE FERMÉE de mes compléments dans App.jsx, figé à l'octet par d'autres bancs.
 // Paires exactes [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois (vorParcours, src/__tests__/c2-parcours-1222/_komplemente.js). Aucune ligne ajoutée.
 export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
-  ["planenSmartAn } from \"../modules/planenSmart/schalter.js\"; import { planHinweiseMelden } from \"../modules/planenSmart/planung/planHinweise.js\"; import { UnklarGruppen, IstLuecken } from \"../modules/planenSmart/planung/Luecken.jsx\"; /* S6-PLANEN */ import { ", ""],   // l.281
+  ["planenSmartAn } from \"../modules/planenSmart/schalter.js\"; import { wochenHinweiseMelden } from \"../modules/planenSmart/planung/planHinweise.js\"; import { UnklarGruppen, IstLuecken } from \"../modules/planenSmart/planung/Luecken.jsx\"; /* S6-PLANEN */ import { ", ""],   // l.281
   [" kontoId={(props.account&&props.account.id)||null}", ""],   // l.5891
   [" machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||\"\"},onBett:oeffneZiel?()=>oeffneZiel({view:\"unterkunft\"}):null}:null}", ""],   // l.10512
   ["(werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */", "monatSperrt(werte.d))return false;"],   // l.11337
@@ -11,7 +11,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
   ["{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
   ["istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen(\"state:ist\")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},", ""],   // A1 SMART 24.12 : « Fordere die Ist-Zeiten an », les mêmes données que le bandeau Plan / Ist
-  ["if(view===\"plan\")planHinweiseMelden(week,planSaetze,menueWelt.fahrtNachPlanaenderung);", ""],   // A1 SMART 24.12 : les phrases du plan arrivent en tête de « Zu tun »
+  ["if(view===\"plan\")wochenHinweiseMelden(week,planSaetze,menueWelt.fahrtNachPlanaenderung);", ""],   // A1 SMART 24.12 : les phrases du plan arrivent en tête de « Zu tun »
   ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; ", ""],   // A1 24.12 : Tagesübersicht, une ligne par fait avec ses jours (lib/cockpitWarnungen1224.js)
   ["${doppelOrte(d)}`,tag:d.tag,nach:doppelOrte(d),c:C.amber", "`,c:C.amber"],
   ["tag:e.tag,nach:\"— aber\",", ""],

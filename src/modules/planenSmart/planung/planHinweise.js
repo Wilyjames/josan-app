@@ -10,7 +10,7 @@ import { SPERRE } from "../../einsatzsteuerung/logic.js";
 
 let STAND = Object.freeze({ tag: null, saetze: undefined, fahrten: undefined }); const HOERER = new Set();
 /** Appelé par la coque à son rendu : même contenu, rien ; autre contenu, les lecteurs sont prévenus après le rendu. */
-export function planHinweiseMelden(week, saetze, fahrten) {
+export function wochenHinweiseMelden(week, saetze, fahrten) {
   const tag = week ? week.tag : null; if (STAND.tag === tag && STAND.saetze === saetze && STAND.fahrten === fahrten) return;
   STAND = Object.freeze({ tag, saetze, fahrten }); if (HOERER.size) queueMicrotask(() => HOERER.forEach((f) => f()));
 }

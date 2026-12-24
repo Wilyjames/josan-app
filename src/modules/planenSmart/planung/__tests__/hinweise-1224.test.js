@@ -1,6 +1,6 @@
 // A1 SMART (24.12.2026, V5 §7.4.7) — « Im Plan aufgefallen » : les phrases du plan, une par personne ou Baustelle, sans répéter « Zu tun ».
 import { describe, it, expect, vi } from "vitest";
-import { hinweisZeilen, planHinweiseMelden, planHinweiseStand, planHinweiseHoeren } from "../planHinweise.js";
+import { hinweisZeilen, wochenHinweiseMelden, planHinweiseStand, planHinweiseHoeren } from "../planHinweise.js";
 import { PLAN_REGEL, PLAN_TEXT, kastenAnker } from "../../../../lib/smart/beifahrerPlan.js";
 import { spaeter, aufschuebeLesen } from "../../../../lib/smart/aufschub.js";
 
@@ -34,7 +34,7 @@ describe("Im Plan aufgefallen", () => {
     expect(lies({ saetze: s.map((x) => ({ ...x, schwere: "rot" })), aufschuebe: aufschuebeLesen(sp) })).toHaveLength(1);
   });
   it("le dépôt : même contenu, personne n'est réveillé ; rien de lu, rien d'inventé", async () => {
-    const f = vi.fn(), weg = planHinweiseHoeren(f), S = []; planHinweiseMelden(W, S, undefined); planHinweiseMelden(W, S, undefined); await Promise.resolve();
-    expect(f).toHaveBeenCalledTimes(1); expect(planHinweiseStand().tag).toBe("KW 32"); weg(); planHinweiseMelden(null, undefined, undefined); expect(lies({})).toEqual([]);
+    const f = vi.fn(), weg = planHinweiseHoeren(f), S = []; wochenHinweiseMelden(W, S, undefined); wochenHinweiseMelden(W, S, undefined); await Promise.resolve();
+    expect(f).toHaveBeenCalledTimes(1); expect(planHinweiseStand().tag).toBe("KW 32"); weg(); wochenHinweiseMelden(null, undefined, undefined); expect(lies({})).toEqual([]);
   });
 });
