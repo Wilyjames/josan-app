@@ -3,8 +3,8 @@
 //  Clé AN (et seulement « an ») : le relais du Wochenplan (planHost#PlanZwilling, rendu par App.jsx JUSTE AVANT la racine du
 //  planning `.dispo-plan[data-anker="plan"]`) ne rend plus la pile V2 au-dessus ; il pose un repère invisible et monte UNE
 //  section « Analyse der Woche » (portail React) dans un conteneur placé juste APRÈS la racine du planning — App.jsx et
-//  PlanEdit ne sont pas touchés (épinglés). Section fermée par défaut : RIEN n'est monté, donc rien n'est lu ni calculé.
-//  Ouverte : chaque bloc est replié (titre + compteur) et n'est monté, donc calculé, qu'à son ouverture. Les composants sont
+//  PlanEdit ne sont pas touchés (épinglés). Chaque bloc est une ligne fermée, visible sous le planning : fermé, RIEN n'est
+//  monté, donc rien n'est lu ni calculé ; un clic l'ouvre et son compteur paraît. Les composants sont
 //  ceux d'hier, inchangés (aucun calcul changé, rien supprimé). Sans planning trouvé : la section reste à sa place, fermée.
 //  Clé absente ou ≠ « an » : planHost rend exactement l'élément d'hier.
 // ============================================================
@@ -25,6 +25,13 @@ const bloeckeFuer = (hinweise) => [
   { k: "hinweise", titel: "Hinweise und Nach Tag aufteilen", el: hinweise, zaehlen: "[data-anker] > summary, .zw-befund, li" },
 ];
 
+/** Ouvert, un bloc se montre en entier : la feuille commune borne à 480 px (.dispo-falte-koerper), la table des verdicts y restait coupée. */
+const GANZ = { maxHeight: "none", overflowY: "visible", WebkitMaskImage: "none", maskImage: "none" };
+/** « Heute auf den Baustellen » ne s'affiche qu'au téléphone (V2TerrainLeitung, < 48rem) : au bureau, sa ligne serait un tiroir vide. */
+const NUR_TELEFON = "@media (min-width:48rem){.wp-analyse [data-block=heute]{display:none}}";
+/** Un bloc ouvert grandit de plusieurs écrans : sans ceci, l'ancrage du navigateur sautait à sa fin et la ligne touchée partait hors de vue. */
+const BLEIBT = "html:has(.wp-analyse [aria-expanded=true]){overflow-anchor:none}";
+
 /** Un bloc : `titel`, `el()` (le composant d'hier, appelé seulement à l'ouverture), `zaehlen` (sélecteur du compteur). */
 function Block({ b }) {
   const [auf, setAuf] = useState(() => b.k === "verdikt" && planFallDa());
@@ -38,28 +45,26 @@ function Block({ b }) {
     if (mo) mo.observe(koerper.current, { childList: true, subtree: true });
     return () => { if (mo) mo.disconnect(); };
   }, [auf, b.zaehlen]);
+  // pas de « 0 » : pendant le chargement, le bloc est vide sans que rien soit à zéro
   return (
     <div className="dispo-falte" data-anker="wochenplan.analyse.block" data-block={b.k}>
       <button type="button" className="dispo-falte-kopf" aria-expanded={auf} onClick={() => setAuf((x) => !x)} data-anker="wochenplan.analyse.block.kopf"
-        style={{ width: "100%", display: "flex", alignItems: "center", gap: ".5rem", background: "none", border: 0, padding: ".625rem 0", textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit" }}>
-        <span className="dispo-falte-titel" style={{ flex: "1 1 auto" }}>{tt(b.titel)}</span>
-        <span className="dispo-falte-zahl" data-anker="wochenplan.analyse.block.zahl">{zahl == null ? tt("nicht berechnet") : zahl}</span>
+        style={{ width: "100%", display: "flex", alignItems: "center", gap: ".5rem", background: "none", border: 0, padding: ".625rem var(--sp-4, 1rem)", flexWrap: "nowrap", textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit" }}>
+        <span className="dispo-falte-titel" style={{ flex: "1 1 0", minWidth: 0 }}>{tt(b.titel)}</span>
+        {!zahl ? null : <span className="dispo-falte-zahl" data-anker="wochenplan.analyse.block.zahl">{zahl}</span>}
         <span className="dispo-falte-pfeil" aria-hidden="true">{auf ? "▾" : "›"}</span>
       </button>
-      {auf ? <div ref={koerper} className="dispo-falte-koerper" data-anker="wochenplan.analyse.block.koerper">{b.el()}</div> : null}
+      {auf ? <div ref={koerper} className="dispo-falte-koerper" data-anker="wochenplan.analyse.block.koerper" style={GANZ}>{b.el()}</div> : null}
     </div>
   );
 }
 
+/** Les trois lignes sont tout de suite sous le planning : UN clic ouvre le bloc (24.12.2026 ; avant, un bouton « Analyse der Woche öffnen » les cachait). */
 function Analyse({ bloecke }) {
-  const [offen, setOffen] = useState(() => planFallDa());
   return (
     <section className="wp-analyse no-print" data-anker="wochenplan.analyse" aria-label={tt("Analyse der Woche")} style={{ margin: "var(--sp-4, 1rem) 0" }}>
-      <button type="button" className="btn-ghost" aria-expanded={offen} onClick={() => setOffen((o) => !o)} data-anker="wochenplan.analyse.knopf"
-        style={{ width: "100%", fontSize: "var(--fs-sm, .875rem)" }}>
-        {offen ? tt("Analyse der Woche schließen") : tt("Analyse der Woche öffnen")}
-      </button>
-      {offen ? <div className="dispo-falten" data-anker="wochenplan.analyse.bloecke">{bloecke.map((b) => <Block key={b.k} b={b} />)}</div> : null}
+      <style>{NUR_TELEFON + BLEIBT}</style>
+      <div className="dispo-falten" data-anker="wochenplan.analyse.bloecke">{bloecke.map((b) => <Block key={b.k} b={b} />)}</div>
     </section>
   );
 }
