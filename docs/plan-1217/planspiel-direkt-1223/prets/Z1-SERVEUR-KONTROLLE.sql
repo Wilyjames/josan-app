@@ -98,3 +98,13 @@ select position('dok_eskalation_sagen_1224(v_erst, v_esk)' in pg_get_functiondef
        (select count(*) from public.signal_namen_1223() where typ like '%dokument_ablauf_liste') as noms;
 -- ce que le 31.12. aurait sonné : rappels ouverts de papiers, par jour et étape
 select naechste_am::date as jour, stufe, count(*) as rappels, count(distinct ref_id) as papiers from public.erinnerungen where aktiv and typ = 'dokument_ablauf' group by 1, 2 order by 1, 2 limit 10;
+
+-- Z1 · 20261224015200 et 20261224015300 : attendu « true » ; puis par compte : einzeln 0 (ou 1), kopien 0, listen 0 ou 1 (2 seulement si une liste du jour, d'autres papiers, est arrivée entre-temps).
+select position('dok_eskalation_sagen_1224(v_erst, v_esk)' in pg_get_functiondef('public.erinnerungen_verarbeiten()'::regprocedure)) > 0 as escalade;
+select row_number() over (order by count(*) desc) as compte, count(*) filter (where typ = 'dokument_ablauf' and quelle_id like 'dok-ablauf:%') as einzeln, count(*) filter (where typ = 'dokument_ablauf' and quelle_id like '%:sv2:%') as kopien,
+       count(*) filter (where typ = 'dokument_ablauf_liste') as listen
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste') and an not like 'ma:%' and zurueckgezogen_am is null and gelesen_am is null group by empfaenger_id;
+-- Z1 · quels corps de production ont des fins de ligne Windows (des noms de fonctions seulement) : une ancre de plusieurs lignes n'y prend pas.
+select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and position(E'\r' in p.prosrc) > 0 order by 1;
+-- Z1 · 20261224013400 : attendu « true »
+select position('app_state_eigen_da_1224' in pg_get_functiondef('public.planspiel_lese_sicht_1223(text[],text[])'::regprocedure)) > 0 as z1_013400;
