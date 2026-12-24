@@ -12390,7 +12390,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
         (S04, 05.09 — même piège, trois mille lignes plus haut). */}
     {showSec("06")&&(()=>{const matAktiv=week.blocks.flatMap(b=>b.mat.filter(m=>{
       const D=b.days&&b.days[m.tag??0];return !keinMaterialAusgang(D&&D.status);}));
-      return<SecZu n="06" t="MATERIAL IM EINSATZ" falte>{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
+      return<SecZu n="06" t="MATERIAL IM EINSATZ" falte={false}>{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</SecZu>;})()}
