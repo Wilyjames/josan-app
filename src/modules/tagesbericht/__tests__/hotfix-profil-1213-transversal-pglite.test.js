@@ -59,6 +59,11 @@ const DROLES_ERLAUBT = {
   rollen_von: "FIX-PROFILS lot 6 (C7 17.12, B2, clé fix:vertretung_recht_1217) : corps de 20261031123730 (c14) à l'octet, les droits de l'union ; + droits temporaires du suppléant sous la clé ; aucune distribution",
   smart_relais_meine_profile: "N1 696200 (A6) : branche AUS = corps de 20261113432290 (drole + droles, comme hier) ; AN (netz:eskalation_katalog_1213 + catalogue + eine_verteilung) : zwilling_verteil_profile + Vertretung, la règle unique",
 };
+// revue P1 (24.12, ROUGES-C4) : des DÉFINITIONS précises (fichier · nom), relues une à une ; aucune ne distribue
+const DROLES_DATEI = {
+  "20261223207000_zwilling_schirm_fuer_dich.sql · zwilling_schirm_rechte_stand": "empreinte md5 des droits du compte (la vue relit quand ils changent) ; rend un haché, aucun profil ni destinataire",
+  "20261223661100_planspiel_freigabe_1223.sql · planspiel_freigabe_lesen": "l'écran des Freigaben : COMBIEN de comptes portent chaque profil (count), réservé au master ; aucune distribution",
+};
 const N3_APPELANT = ["n3_prognose_ist_darf", "n3_traeger_ohne_recht", "n3_engpass_traeger", "n3_ereignis_starts_lesen"];
 const DROLE_GLEICH_ERLAUBT = {
   ...DROLES_ERLAUBT,
@@ -72,6 +77,32 @@ const DROLE_GLEICH_ERLAUBT = {
   // ne fait que RETIRER une copie en double, et seulement si un AUTRE compte de ce même ensemble résolu porte le profil en principal
   // (jamais de signal perdu, jamais de compte ajouté) — témoin ci-dessous
   signale_v2_vor_einfuegen: "SIGNALE v2 (300000) : dédoublonnage dans l'ensemble résolu par glocke_empfaenger, retire une copie, n'en ajoute aucune",
+};
+const DROLE_GLEICH_DATEI = {
+  ...DROLES_DATEI,
+  "20261223207000_zwilling_schirm_fuer_dich.sql · zwilling_schirm_getan_heute": "l'appelant seulement (p.id = ich) : « für dich » ramené à son profil principal, comme zwilling:mein_fokus_1208 ; affichage de ce qui est FAIT",
+};
+// P1 (24.12) : zwilling_konto_profile lu par les écrans du 23.12, relu un à un. « ich » = le compte connecté, montré à lui-même
+// (jsonb 'ich' → 'profile') ; « Garde » = un droit ; aucune de ces fonctions n'adresse un travail ni une cloche.
+const ICH = "« ich » : les profils du compte connecté, rendus à lui-même ; aucune distribution";
+const KONTO_PROFILE_GEPRUEFT = {
+  "20261222188100_planspiel_prognose_datiert_1223.sql · planspiel_prognose_datiert_darf": "Garde : le compte connecté a-t-il un profil du bureau",
+  "20261223201000_zwilling_schirm_mein.sql · zwilling_schirm_mein_lesen": ICH,
+  "20261223202000_zwilling_schirm_steuerung.sql · zwilling_schirm_steuerung_lesen": ICH,
+  "20261223203000_zwilling_schirm_entscheidungen.sql · zwilling_schirm_entscheidungen_lesen": ICH,
+  "20261223204000_zwilling_schirm_ablaeufe.sql · zwilling_schirm_ablaeufe_lesen": ICH,
+  "20261223207000_zwilling_schirm_fuer_dich.sql · zwilling_schirm_mein_lesen": ICH,
+  "20261223207000_zwilling_schirm_fuer_dich.sql · zwilling_schirm_getan_heute": "« für dich » : marque les gestes déjà faits qui touchent un profil du compte connecté ; affichage",
+  "20261223208000_zwilling_schirm_pult.sql · zwilling_schirm_objekte": "Garde : le nom d'une personne n'est rendu que si l'Ablauf touche un profil du compte connecté (ou la Leitung)",
+  "20261223208000_zwilling_schirm_pult.sql · zwilling_schirm_steuerung_lesen": ICH,
+  "20261223210000_zwilling_schirm_ablaeufe_mehr.sql · zwilling_schirm_ablaeufe_lesen": ICH,
+  "20261223212000_zwilling_schirm_lage.sql · zwilling_schirm_lage_lesen": ICH,
+  "20261223361000_josan_band_messung_1223.sql · josan_band_zaehlen": "Garde : compter une mesure demande un profil du bureau",
+  "20261223661000_planspiel_rechte_1223.sql · planspiel_darf_fuer": "Garde : les quatre droits du Planspiel (oui / non)",
+  "20261223661000_planspiel_rechte_1223.sql · planspiel_wer": "la trace : sous quel profil le compte a agi, seulement après la garde planspiel_darf_fuer",
+  "20261223661100_planspiel_freigabe_1223.sql · planspiel_freigabe_garde": "Garde : master seulement",
+  "20261223661100_planspiel_freigabe_1223.sql · planspiel_schalter_wache": "Garde : master seulement",
+  "20261223662000_zwilling_ja_nur_zustaendige_1223.sql · zwilling_ja_darf_fuer": "Garde : ce compte peut-il dire Ja à cette étape (oui / non)",
 };
 // les profils d'un compte, seulement en GARDE DE DROIT (« a-t-il un profil du bureau », « est-il chefin / Leitung »)
 const GARDE = [
@@ -153,6 +184,23 @@ const CLIENT_DROLES = [
   "src/modules/v2/dossier/speicher.js",   // garde F50/A63 : session MA → refus ; un profil du compte dans la liste du bureau (zwillingBuero)
   "src/modules/v2/pilot/branche.js",   // ichKontexte : « sieht / nicht » — un écran visible si UN profil du compte le voit (population lue, non sommée)
   "src/modules/v2/pilot/profilTor.js",   // porte Pilot (F33) : vrai si UN profil du compte passe
+  // revue P1 (24.12, ROUGES-C4) — 15 fichiers arrivés entre le 19 et le 23.12, relus un à un : session, visibilité, prédiction d'un
+  // refus ou affichage ; aucun n'adresse un travail ni une cloche
+  "src/lib/vernetzung/wirkung/projekteHinweise1223.js",   // « droles » = la liste des profils de la maison passée à offeneLeser (qui n'a pas encore lu l'Aushang), la même que MsgsView
+  "src/modules/assistent/wissen/fragen-quellen/system.js",   // la liste des comptes, par la porte adminTuer (le serveur juge) ; « nicht gelesen » si refus
+  "src/modules/notifications/andereProfile.js",   // les autres profils de la personne connectée, pour lire SES cloches (glocke:alle_profile_1223)
+  "src/modules/notifications/components/NotificationBell.jsx",   // passe les profils de la session à andereProfile.js
+  "src/modules/notifications/glockeWeg.js",   // où s'ouvre une cloche : l'autre profil de la personne connectée qui a l'écran
+  "src/modules/planspielFassung/direkt/lesesicht.js",   // lecture du Planspiel : l'acteur de la session dans le Worker (planspiel:alles_lesen_1223) ; le serveur juge
+  "src/modules/planspielFassung/direkt/teile/funk.js",   // l'écran « Funktionen » : qui porte un profil, affichage
+  "src/modules/planspielFassung/direkt/teile/kurz.js",   // le même écran, depuis la lecture groupée
+  "src/modules/planspielFassung/direkt/teile/profil.js",   // personenVon : titulaire principal et autres porteurs, affichage
+  "src/modules/smart/lageErste.js",   // première lecture : un profil du bureau dans le compte mémorisé (visibilité)
+  "src/modules/statistik/lohnkosten.js",   // prédire le 403 du serveur (serverSagtNein, la même règle) ; inconnu → l'appel part
+  "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js",   // le premier profil du compte connecté qui a le droit ; sinon rien n'est lu
+  "src/modules/v2/teamUnterkunft1219/namen.js",   // qui voit les noms : bureau ou Mitarbeiter (DROIT, resserre l'affichage)
+  "src/modules/v2/teamUnterkunft1219/teamZeitraum.js",   // commentaire seulement : la forme de l'acteur passé à namen.js
+  "src/modules/zwillingNeu/kern/teile.js",   // standFuer : la file d'un profil que le compte connecté a vraiment, mesurée avec ses droits
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -172,13 +220,14 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
   it("lire `droles` : seulement les fonctions revues, et elles suivent la clé", () => {
     const fehler = [];
     for (const f of F.filter((x) => /\bdroles\b/.test(x.body))) {
+      if (DROLES_DATEI[`${f.datei} · ${f.name}`]) continue;
       if (!DROLES_ERLAUBT[f.name]) fehler.push(`${f.datei} · ${f.name} lit droles (distribution neuve ? elle doit suivre zwilling_hp_traeger)`);
       else if (["zwilling_profil_konten", "glocke_empfaenger", "eigene_meldungs_kanaele"].includes(f.name) && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
     }
     expect(fehler).toEqual([]);
   });
   it("lire `.drole =` d'un profil (le principal SANS le Träger choisi) : seulement les fonctions revues", () => {
-    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name]).map((f) => `${f.datei} · ${f.name}`);
+    const fehler = F.filter((x) => /\.drole\s*(=|\bin\b|\bis\b)/.test(x.body) && !DROLE_GLEICH_ERLAUBT[x.name] && !DROLE_GLEICH_DATEI[`${x.datei} · ${x.name}`]).map((f) => `${f.datei} · ${f.name}`);
     expect(fehler, "un profil → ses comptes passe par zwilling_hp_konten / zwilling_profil_konten / glocke_empfaenger").toEqual([]);
   });
   // le témoin : chaque `X.drole =` doit suivre `X.id = auth.uid()` (ou `X.id = ich`, ich := auth.uid()) dans LA MÊME requête —
@@ -237,6 +286,7 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
       const rest = GARDE.reduce((s, g) => s.replace(g, ""), f.body);
       if (!rest.includes("zwilling_konto_profile(")) continue;
       if (KONTO_PROFILE_DATEI[`${f.datei} · ${f.name}`]) { fehler.push(...filtreC14Zeuge(f.body).map((x) => `${f.datei} · ${f.name} : ${x}`)); continue; }
+      if (KONTO_PROFILE_GEPRUEFT[`${f.datei} · ${f.name}`]) continue;
       if (!KONTO_PROFILE_ERLAUBT[f.name] && !["zwilling_traeger_lesen", "zwilling_profil_traeger_setzen"].includes(f.name)) fehler.push(`${f.datei} · ${f.name}`);
       else if (KONTO_PROFILE_ERLAUBT[f.name] && !MIT_SCHALTER.test(f.body)) fehler.push(`${f.datei} · ${f.name} sans la clé`);
     }
