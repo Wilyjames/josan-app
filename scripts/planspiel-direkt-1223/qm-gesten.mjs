@@ -51,7 +51,8 @@ for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) 
       await bild("y-kontrolle-fall"); await (await stadtFinden(p, 20000)).locator('#fenster [data-do^="qmK:"]').click(); const vor = '[data-anker="kontrolle.vorbereiten"], .kvb'; await p.waitForSelector(vor, { timeout: 30000 }).catch(() => 0); await warte(2500);
       const b1 = await p.evaluate(() => { const e = document.querySelector(".kvb"); return e ? e.innerText : ""; }); ok(N + "Kontrolle: der Bogen dieser Baustelle ist offen", f3[1][2] ? b1.toLowerCase().includes(f3[0].toLowerCase()) : b1.length > 50, b1.slice(0, 260)); await bild("y-kontrolle-bogen");
       ok(N + "Kontrolle: bis hier nichts geschrieben", !s.schreiben.slice(n0).some((x) => /dokument|app_state(?!_lesbar)/.test(x.pfad) && !/lesen|stand/.test(x.pfad)), s.schreiben.slice(n0).map((x) => x.pfad).slice(0, 12).join(" "));
-      await p.locator(f3[1][2] ? '[data-testid="kvb-beginnen"]' : '[data-testid="kvb-vorbereiten"]').click({ timeout: 40000 }).catch((x) => console.log("     ", String(x).slice(0, 600)));
+      /* la même Baustelle a pu être commencée à la largeur d'avant : le Bogen est alors déjà ouvert */
+      const kvb = p.locator(f3[1][2] ? '[data-testid="kvb-beginnen"]' : '[data-testid="kvb-vorbereiten"]'); await kvb.waitFor({ timeout: 15000 }).catch(() => 0); if (await kvb.count()) await kvb.click({ timeout: 40000 }).catch((x) => console.log("     ", String(x).slice(0, 600)));
       await p.waitForSelector('[data-testid="kvb-erfassung"]', { timeout: 30000 }).catch(() => 0); await warte(1500);
       const b2 = await p.evaluate(() => { const e = document.querySelector('[data-testid="kvb-erfassung"]'); return e ? [document.querySelector('[data-testid="kvb-erfassung-app"]').getAttribute("aria-pressed"), !!document.querySelector('[data-testid="kvb-bewertung_3-in_ordnung"]'), /Mängel/.test(e.innerText)] : null; });
       ok(N + "Kontrolle: Bewertung und Mängel stehen bereit" + (f3[1][2] ? ", gleich in der App" : ""), !!b2 && (!f3[1][2] || (b2[0] === "true" && b2[1] && b2[2])), JSON.stringify(b2)); const e = p.locator('[data-testid="kvb-erfassung"]'); await bild("y-kontrolle-app");
@@ -65,6 +66,16 @@ for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) 
     ok(N + "keine Abweichung und keine Erinnerung geschrieben", !s.schreiben.slice(n0).some((x) => /nichtkonform|nachfass|app_state(?!_lesbar)/.test(x.pfad)), s.schreiben.slice(n0).filter((x) => /nichtkonform|nachfass|app_state(?!_lesbar)/.test(x.pfad)).map((x) => JSON.stringify(x).slice(0, 400)).slice(0, 4).join(" ## "));
     ok(N + "keine Fehler der Seite", !s.konsole.some((x) => /pageerror/.test(x)), s.konsole.filter((x) => /pageerror/.test(x)).slice(0, 2).join(" | "));
   } catch (e) { ok(N + "Ablauf ganz", false, String((e && e.stack) || e).slice(0, 900)); await bild("panne").catch(() => {}); }
+  await s.zu();
+}
+// 24.12. : la semaine d'avant à côté. Des cas déjà clos, cette semaine et la semaine d'avant (à la moitié du temps écoulé depuis lundi), à l'heure ou trop tard ; inventés.
+for (const [k, wo, n, spaet] of [["jetzt", 0, 4, 1], ["davor", 7, 6, 5]]) for (let i = 0; i < n; i++) await db.query(`with t as (select now() at time zone 'Europe/Berlin' j, date_trunc('week', now() at time zone 'Europe/Berlin') m), z as (select m + (j - m) / 2 - make_interval(days => $2) z, m from t)
+  insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, frist, inhaber, offen, ende, erste_am, geschlossen_am) select $1, 'kompass', 'probe_alt', 'rechnung_fehlt', 'Übung', case when $3 then z::date - 1 else z::date end, '{qm}', false, 'geschlossen', (m - interval '20 days') at time zone 'Europe/Berlin', z at time zone 'Europe/Berlin' from z`, [`alt:${k}-${i}`, wo, i < spaet]);
+// le même écran dans l'app, la QM-Übersicht ; après la ville : l'écran mesure et ajoute des cas du monde d'essai
+for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) {
+  const s = await bank.sitzung({ drole: "qm", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page, N = breite + " · "; await p.setViewportSize({ width: breite, height: breite < 700 ? 780 : 900 });
+  await s.geh("/qmcockpit"); const wz = p.locator('[data-anker="qm.teil.woche"]'); await wz.waitFor({ state: "attached", timeout: 90000 }).catch(() => 0); if (!(await wz.count())) console.log("   ", p.url(), (await p.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 900), s.konsole.slice(-6).join(" | ").slice(0, 900));
+  if (ok(N + "QM-Übersicht: Diese und letzte Woche", await wz.count() > 0)) { await p.evaluate(() => { for (let e = document.querySelector('[data-anker="qm.teil.woche"]'); e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true; }); await wz.scrollIntoViewIfNeeded(); await warte(500); const x = (await wz.innerText()).replace(/\s+/g, " "); ok(N + "QM-Übersicht: dieselben Zahlen", /\d+ Frist(en)? verpasst, letzte Woche 5/.test(x) && /Rechnung fehlt \d+ verpasst, letzte Woche 5 · 4 erledigt, letzte Woche 6/.test(x), x.slice(0, 500)); if (arg("bilder")) await p.screenshot({ path: path.join(arg("bilder"), `qm-${breite}-f-app.jpg`), type: "jpeg", quality: 78 }); }
   await s.zu();
 }
 await bank.zu(); console.log(rot ? `ROT: ${rot}` : "ALLES GRÜN"); process.exit(rot ? 1 : 0);

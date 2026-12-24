@@ -12,9 +12,10 @@ export const berichtWoche = (heute) => { const m = new Date(`${montagVon(heute)}
 
 /**
  * @param leitwerk  ce que rend qmLeitwerk ; @param weitere  les parties 4, 6 et 7 ; @param stand  « 14:05 »
+ * @param vergleich  qmVergleich, ou null = pas mesuré
  * @param laedt  des cas arrivent encore : le rapport le dit en tête, il n'affirme pas être complet
  */
-export function qmBericht({ leitwerk: q, weitere = [], heute, stand = "", laedt = false }) {
+export function qmBericht({ leitwerk: q, weitere = [], vergleich: v = null, heute, stand = "", laedt = false }) {
   const w = berichtWoche(heute), alle = [...L(q && q.teile), ...L(weitere)].sort((a, b) => (a.teil || 9) - (b.teil || 9)), teile = alle.filter((t) => t.teil !== 7), woche = alle.find((t) => t.teil === 7);
   const fehlt = [...teile.filter((t) => !t.gelesen).map((t) => t.name), ...(!woche || !woche.gelesen ? ["Diese Woche in Zahlen"] : [])], b = [];
   b.push(textBlock(`Läuft alles so, wie es soll? ${q.satz}`));
@@ -22,6 +23,13 @@ export function qmBericht({ leitwerk: q, weitere = [], heute, stand = "", laedt 
   b.push(kpiBlock([{ label: "Offene Fälle", wert: q.n == null ? NG : zahl(q.n) }, { label: "Davon überfällig", wert: q.ue == null ? NG : zahl(q.ue) }]));
   b.push(abschnittBlock({ titel: "Diese Woche in Zahlen" }));
   b.push(woche && woche.gelesen ? tabelleBlock({ kopf: ["Was", "Diese Woche", "Letzte Woche", "Einheit"], ausrichtung: ["l", "r", "r", "l"], zeilen: L(woche.zahlen).map((z) => [z.name, z.wert == null ? "–" : zahl(z.wert), z.vorwoche == null ? "–" : zahl(z.vorwoche), z.wert == null ? z.leer || NG : z.einheit]) }) : textBlock(`${NG}.`.replace(/^n/, "N")));
+  b.push(abschnittBlock({ titel: "Wo vom Ablauf abgewichen wird" }));
+  if (!v) b.push(textBlock("Diese und letzte Woche: noch nicht gemessen."));
+  else {
+    b.push(textBlock(v.davorDa ? "Das Schwächste zuerst. In Klammern die letzte Woche bis zum selben Tag und zur selben Uhrzeit." : "Das Schwächste zuerst. Die letzte Woche wurde noch nicht ganz gemessen."));
+    const w = (z, k) => `${zahl(z.jetzt[k])}${v.davorDa ? ` (${zahl(z.davor[k])})` : ""}`;
+    b.push(tabelleBlock({ kopf: ["Was", "Frist verpasst", "Erledigt", "Neu", "Offen"], ausrichtung: ["l", "r", "r", "r", "r"], zeilen: v.zeilen.slice(0, ZEILEN).map((z) => [z.name, w(z, "verpasst"), w(z, "erledigt"), w(z, "neu"), w(z, "offen")]), summe: ["Zusammen", w(v, "verpasst"), w(v, "erledigt"), w(v, "neu"), w(v, "offen")] }));
+  }
   b.push(abschnittBlock({ titel: "Was offen ist" }));
   b.push(tabelleBlock({ kopf: ["Teil", "Offen", "Überfällig"], ausrichtung: ["l", "r", "r"], zeilen: teile.map((t) => [t.name, t.gelesen ? zahl(t.zahl) : NG, t.gelesen ? zahl(t.ue) : "–"]) }));
   for (const t of teile.filter((x) => x.gelesen && x.zahl)) {
