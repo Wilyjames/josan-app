@@ -10,6 +10,8 @@ Qui : une personne avec un décompte et une absence (en cours ou reprise) le mê
 ## Règle
 Le décompte du Lohn-Manager vaut pour la paie. L'entrée laissée par une absence n'a pas de case du plan : elle ne passe plus devant celle de l'Einsatz. Rien n'est réécrit, seule la lecture change. Demande `zeitbefund:abrechnung_ohne_sid` allumée (elle l'est).
 
+Un décompte posé sur le JOUR reste payé quand la Schicht n'en a jamais eu. À allumer AVEC `zeitbefund:abrechnung_folgt_schicht_1224` : seule, après un échange de deux Kästen, elle retrouve le décompte à la place et non à la Schicht.
+
 ## Avant et après (personne inventée, plan 07:00-15:00, décompte 600 min, absence posée puis reprise)
 | | Écran | Paie |
 |---|---|---|
