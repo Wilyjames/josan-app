@@ -4,7 +4,7 @@
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
-const FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
+const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
@@ -107,6 +107,24 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B(`wer fährt${ZEIT} (?:am|die) (?:meisten|wenigsten|häufigsten|öftesten)(?: fahrten| touren)?${ZEIT}`, Z("fg-f8", "$1$2")),
   B(`(?:passen|kommen|gehen) (?:alle|wir alle|die leute)(?: (?:nach|auf|in|zu) (.+?))?${ZEIT} in ein(?:en|em)? (?:auto|wagen|bus)${ZEIT}`, Z("fg-f9", "〔$1〕$2$3")),
   B(`(?:wer|hat jemand)(?: hat)?(?: für)?${ZEIT}(?: schon)? (?:abgesagt|abgelehnt)`, Z("plan-f4", "$1 abgesagt")),
+  // LN-Management
+  B(`(?:wie viele|welche[rs]?) ${NACHWEIS} (?:sind|ist|kamen|kam|haben wir)${ZEIT}(?: neu)?(?: gekommen| reingekommen| eingegangen| rein| angekommen| bekommen)${ZEIT}`, Z("ln-f7", "eingegangen$1$2")),
+  B(`(?:wie viele|zeig(?: mir)? alle) ${NACHWEIS}(?: gibt es| haben wir| brauchen wir| sind es)?${ZEIT}(?: gibt es| haben wir| insgesamt)?`, Z("ln-f11", "$1")),
+  B(`(?:welche[rs]?|wie viele|ist der|sind die) ${NACHWEIS} (?:ist|sind)?${ZEIT}(?: schon)? ?(?:unterschrieben|unterzeichnet)`, Z("ln-f9", "da$1")),
+  B(`(?:was|welche[rsn]? ${NACHWEIS}|wo) (?:hat|haben)(?: der| die) kunden?${ZEIT}(?: noch)? nicht (?:unterschrieben|unterzeichnet)`, Z("ln-f9", "$1")),
+  B(`(?:wie lange|seit wann) (?:warte ich|warten wir)(?: schon| jetzt)* auf (?:den kunden|die unterschrift|die kunden|eine unterschrift|die unterschriften)(?: vom kunden)?`, Z("ln-f9")),
+  B(`(?:wo|bei welche[mnr] (?:baustelle|ln)) fehlt(?: noch)?(?: die| eine)? unterschrift(?: vom kunden| des kunden)?`, Z("ln-f9")),
+  B("(?:was|welche ln|welche leistungsnachweise) (?:muss|soll|kann|darf) ich(?: heute| jetzt| noch)* (?:schicken|verschicken|senden|rausschicken|abschicken)", "Was fehlt den Entwürfen der Leistungsnachweise", ["lnb"]),
+  P(`hat (.+?)${ZEIT}(?: schon| alle| noch)?(?: seinen| ihren| den| seine| ihre| die| alle| einen)? ?${NACHWEIS}${ZEIT}(?: schon)? (?:abgegeben|geschickt|hochgeladen|eingereicht|geliefert)`, Z("ln-f10", "〔$1〕$2$3"), 1),
+  P(`(?:welche|wie viele) ${NACHWEIS} (?:fehlen|fehlt)${ZEIT}(?: noch)? von (.+?)${ZEIT}`, Z("ln-f10", "〔$2〕$1$3"), 2),
+  B(`(?:wem|wen) (?:muss|soll) ich${ZEIT}(?: noch)? (?:hinterherlaufen|nachlaufen|hinterhertelefonieren|anrufen wegen (?:der |dem )?ln)`, Z("ln-f10", "$1"), ["lnb"]),
+  B(`wer schuldet(?: mir| uns)?(?: noch)?(?: einen| den| die)? ?${NACHWEIS}`, Z("ln-f10")),
+  B(`wer (?:liefert|gibt|schickt|bringt)(?: die| den| seine| seinen)? ?${NACHWEIS}?(?: immer| oft| meistens)* (?:zu spät|spät|verspätet)(?: ab)?`, Z("ln-f10", "dauer")),
+  B(`welche[rs]? ${NACHWEIS} (?:hat|haben) (?:falsche|verkehrte) (?:stunden|zeiten)`, Z("koo-f7", "lnstunden")),
+  B("welche[rs]? scans? (?:ist|sind) (?:unklar|nicht klar|unbekannt|falsch|nicht zugeordnet)", "Welche Scans sind keiner Baustelle zugeordnet"),
+  B(`(?:kann|darf|soll) ich${ZEIT}(?: jetzt| schon)?(?: die| eine)? ?rechnung(?:en)?(?: für (.+?))? (?:schreiben|stellen|machen|rausschicken)`, Z("ln-f12", "$2$1"), ["lnb", "chefin", "master"]),
+  B(`welche ${NACHWEIS} (?:ohne|haben keine|hat keine) a-?nummer|(?:welche[rs]? ${NACHWEIS}|welche baustelle|wo) (?:hat|fehlt)(?: noch)?(?: keine| die) a-?nummer`, Z("ln-f13")),
+  B(`(?:ist|sind) (?:der|die) ${NACHWEIS} (?:für|von|auf) (?:der baustelle )?(?!heute|morgen|gestern|dies|letzte)(.+?)${ZEIT}(?: schon)? (?:da|fertig|angekommen|abgegeben)`, "Wo steht der Leistungsnachweis von $1$2"),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
