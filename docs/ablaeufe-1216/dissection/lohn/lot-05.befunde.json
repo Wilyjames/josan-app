@@ -120,7 +120,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick ‚Lohn freigeben‘ je Zeile im Lohn-Monat.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:797"
    },
    "erkennung": {
     "heute": null,
@@ -143,7 +143,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:27",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:797",
      "stufen": {
       "1": "Indirekt: der Prüfassistent-Sinn meldet blockierende Ursachen (ohne_stundensatz, Klärung nicht) des Monats; die Freigabe-Sperren selbst werden nicht gemeldet.",
       "2": "Regler ohne Wirkung: die Sammel-Vorschau sammelPruefen (src/modules/lohn/sammelfreigabe.js:151) könnte als Vorschlag ‚diese N sind frei‘ dienen, wird aber nur vom Schirm gerufen.",
@@ -177,7 +177,7 @@
       "master"
      ],
      "rechtZeile": "supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql:104",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:797",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis ‚freigabebereit‘ je Mitarbeiter; anzuschließen an ohneSatzSperre/klaerungSperre/dokumentSperre (src/modules/lohn/repository.js:524-579), wenn alle null liefern.",
       "2": "Regler ohne Wirkung: kein Vorschlag; anzuschließen an lohnSammelRepository.sammelPruefen (src/modules/lohn/sammelfreigabe.js:151), Liste ‚frei‘ als Vorschlag.",
@@ -365,7 +365,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:809"
    },
    "erkennung": {
     "heute": null,
@@ -388,7 +388,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:655",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:825",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:809",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, wenn eine Freigabe durch Brutto-Änderung veraltet.",
       "2": "Regler ohne Wirkung: kein Vorschlag zur Rücknahme.",
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2025"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2041",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2025",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2210"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2226",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2210",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",

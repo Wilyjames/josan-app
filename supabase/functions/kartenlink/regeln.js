@@ -84,7 +84,7 @@ export async function kurzLinkAufloesen(url, { fetchFn = fetch, zeitMs = ZEIT_MS
       if (p) return { punkt: p };
       if (i === MAX_SPRUENGE) return { punkt: null, grund: "zu_viele_spruenge" };
       const r = await fetchFn(jetzt, { method: "GET", redirect: "manual", signal: ab.signal,
-        headers: { "User-Agent": "josan-kartenlink/1" } });
+        headers: { "User-Agent": "adress-abfrage/1" } });
       const ort = r && r.headers && typeof r.headers.get === "function" ? r.headers.get("location") : null;
       if (r && r.body && typeof r.body.cancel === "function") { try { await r.body.cancel(); } catch { /* leer */ } }
       if (!ort || !(r.status >= 300 && r.status < 400)) return { punkt: null, grund: "kein_ziel" };

@@ -124,10 +124,10 @@ describe("Zwilling-Steuerung : les gestes et leur retour", () => {
     const a = await uebernehmen(planFuer(daten(), { bereich: "plan" }, 4), s); await zurueck(a.zurueck, s); expect(s.rufe.map((x) => x[1].stufe)).toEqual([4, null]);
   });
   it("la valeur a bougé entre-temps : rien n'est écrit", async () => { const p = planFuer(daten(), { bereich: "plan" }, 4), s = server({ bereiche: { ...ROH().bereiche, plan: 1 } }); expect(await uebernehmen(p, s)).toEqual({ ok: false, text: GEAENDERT }); expect(s.rufe).toEqual([]); });
-  it("un Ablauf garde sa raison ; sans raison, le serveur n'est pas appelé", async () => {
-    const s = server(), p = planFuer(daten(), { ablauf: pas("plan", 0, 4).ablauf }, 1);
-    expect((await uebernehmen(p, { ...s, grund: "" })).ok).toBe(false); expect(s.rufe).toEqual([]);
-    expect((await uebernehmen(p, { ...s, grund: "Probezeit" })).ok).toBe(true); expect(s.rufe[0][1].grund).toBe("Probezeit");
+  it("un Ablauf garde sa raison ; la raison est facultative : sans elle, le Verlauf dit « Ohne Grund »", async () => {
+    const p = planFuer(daten(), { ablauf: pas("plan", 0, 4).ablauf }, 1), mit = server(), ohne = server();
+    expect((await uebernehmen(p, { ...mit, grund: "Probezeit" })).ok).toBe(true); expect(mit.rufe[0][1].grund).toBe("Probezeit");
+    expect((await uebernehmen(p, { ...ohne, grund: "" })).ok).toBe(true); expect(ohne.rufe[0][1].grund).toBe("Ohne Grund");
   });
   it("sortir d'un Stopp vers un autre niveau : d'abord le niveau, puis la reprise", async () => {
     const stopp = { an: true, darf: true, gestoppt: { plan: { seit: JETZT, grund: "" } } }, s = server({ stopp: structuredClone(stopp) });

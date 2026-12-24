@@ -13,15 +13,25 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".zp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
+.wis-falte>summary{display:flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
+.wis-falte>summary>.wis-h3{margin:0}
+.wis-falte>summary::before{content:"▸";margin-right:var(--sp-2);color:var(--tx-muted)}
+.wis-falte[open]>summary::before{content:"▾"}
+.wis-falte>summary::-webkit-details-marker{display:none}
 @media screen{
  .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
  .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
  .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
+ /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
+ .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste)${LANG}{${BOX}}
+ .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
+/* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
 `;

@@ -39,8 +39,9 @@ const LOHN = "schritt|abwesenheit_ersatz#1|alle|";
 const FOTO = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecdef d, coalesce(p.proconfig::text, '') c,
   coalesce(p.proacl::text, '') a from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace order by 1`;
 
+// P1 (24.12) : + 20261223661000 (Rechte des Planspiels), qui greffe sa garde dans netz_steuerung_zurueck ; l'inverse de ce lot rend le corps d'avant elle
 const welt = async ({ alles }) => {
-  const db = await weltAufbauen({ ohne: [NEU, "20261205101100_netz_steuerung_zurueck_garde_bis.sql"] });   // M40-NZ (05.12) lot 29-bis : 101100 repose la fonction après 100700 — le monde du lot 29 est aussi sans elle (ajout à la liste)
+  const db = await weltAufbauen({ ohne: [NEU, "20261223661000_planspiel_rechte_1223.sql", "20261205101100_netz_steuerung_zurueck_garde_bis.sql"] });   // M40-NZ (05.12) lot 29-bis : 101100 repose la fonction après 100700 — le monde du lot 29 est aussi sans elle (ajout à la liste)
   const q = async (s, p) => (await db.query(s, p)).rows;
   const eins = async (s, p) => (await q(s, p))[0];
   const als = async (k, sql, p) => {

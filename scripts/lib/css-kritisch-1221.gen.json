@@ -58,7 +58,7 @@
  "regeln_zahl": 1704,
  "behalten": 1964,
  "css_zeichen": 243195,
- "voll_zeichen": 3370601,
+ "voll_zeichen": 3371715,
  "dateien": [
   "src/modules/tagesbericht/konstanten.js",
   "src/modules/tagesbericht/schrift.js",
@@ -137,7 +137,7 @@
   "src/styles/wochenplan.js",
   "src/styles/zentraleV2.js"
  ],
- "hash": "7a264b430f13b1c4f64a5e14098ad222",
+ "hash": "25d3afc7ff1c162ce7684b96e2407013",
  "jetons": [
   "C",
   "FONT_MONO",

@@ -59,7 +59,7 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // ST-12 (41)
+import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js"; import { LUECKE_TEXT, nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // ST-12 (41)
 import { rechteGeladen, rechteAbonnieren, liveRollen, serverSagtNein } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js"; import { tt } from "../../i18n.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
@@ -219,7 +219,8 @@ export const _ablageVersuchtLeeren = () => { ABLAGE_VERSUCHT.clear(); ABLAGE_ABG
 // simultanés du même agrégat (l'effet repart quand `roh.res` change d'identité) écrivaient donc deux fois
 // (2 × sSet + 2 × Verlauf). Le second attend le premier et reçoit sa réponse.
 const ABLAGE_IM_FLUG = new Map();
-export function lohnkostenAblegen(periodeKey, agregat) {
+export function lohnkostenAblegen(periodeKey, agregat) {   // A4 24.12 : une semaine non lue donnait une période trop basse, déposée pour tous
+  if (nichtAllesGeladen()) return Promise.resolve({ geschrieben: false, grund: null, fehler: LUECKE_TEXT });
   const p = clean(periodeKey), h = ablageHash(agregat), fl = p && ABLAGE_IM_FLUG.get(p);
   if (fl && fl.h === h) return fl.lauf;
   const lauf = lohnkostenAblegenEinmal(p, h, periodeKey, agregat);

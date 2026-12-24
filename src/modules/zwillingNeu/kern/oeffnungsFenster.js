@@ -13,6 +13,7 @@
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { kontoAktuell } from "../../../lib/storage.js"; import { geraetTeile } from "../../../lib/geraetTeile1224.js";
 import { AUS_SCHALTER, buendelNeu } from "../../planspielFassung/direkt/arbeiter/buendel.js";
 import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
@@ -86,7 +87,7 @@ const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null
 export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schreibtNie = false } = {}) {
   const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, leihgabe: () => null, nehmen() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
   // K7 (23.12.2026) : die kleinen Lesungen, die fast gleichzeitig hinausgehen, in einer Anfrage (20261222180710). Der Client des Workers tut das schon selbst.
-  const vorher = rest.fetch, echt = schreibtNie ? vorher : buendelNeu({ hole: (u, o) => vorher.call(rest, u, o), an: () => !schalterAn(AUS_SCHALTER), sammelMs: SAMMEL_MS }).fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
+  const vorher = rest.fetch, echt = schreibtNie ? vorher : buendelNeu({ hole: (u, o) => vorher.call(rest, u, o), an: () => !schalterAn(AUS_SCHALTER), sammelMs: SAMMEL_MS, geraet: geraetTeile(kontoAktuell) }).fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
   // Geliehen : [Name, gelesen um, Wert]. Was schon da und jünger ist, bleibt.
   const nehmen = (l) => { for (const [n, seit, w] of l || []) { const e = merk.get(n); if (!zu && (!e || e.seit < seit)) merk.set(n, { seit, fertig: { w }, p: Promise.resolve(n.startsWith("= ") ? w : new Map([[schluesselAus(n), w]])) }); } };
   const leihgabe = () => { const l = []; for (const [n, e] of merk) { if (!e.fertig || jetzt() - e.seit > FENSTER_MS) continue; const w = "w" in e.fertig ? e.fertig.w : n.startsWith("= ") ? e.fertig.a : e.fertig.m.get(schluesselAus(n)); if (w !== undefined) l.push([n, e.seit, w]); } return l; };

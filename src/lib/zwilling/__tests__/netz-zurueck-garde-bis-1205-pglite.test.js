@@ -46,7 +46,7 @@ const ALT_TEXT = (v) => `Zurücksetzen auf Version ${v} verweigert: Es würde Lo
 const corps = (text) => /create or replace function public\.netz_steuerung_zurueck\([\s\S]*?\nas \$\$([\s\S]*?)\$\$;/.exec(text)[1];
 
 const welt = async ({ alles }) => {
-  const db = await weltAufbauen({ ohne: [NEU] })   // 20261205100700 posée, 101100 non;
+  const db = await weltAufbauen({ ohne: [NEU, "20261223661000_planspiel_rechte_1223.sql"] })   // P1 (24.12) : + 661000, qui greffe sa garde dans netz_steuerung_zurueck   // 20261205100700 posée, 101100 non;
   const q = async (s, p) => (await db.query(s, p)).rows;
   const eins = async (s, p) => (await q(s, p))[0];
   const als = async (k, sql, p) => {

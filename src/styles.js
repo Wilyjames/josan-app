@@ -21437,5 +21437,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 ${CSS_RESPONSIVE_GESAMT}
-`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS+LISTEN_BOX_1224_CSS;   // MOBIL-A (30.11.2026) : le téléphone, en tout dernier (styles/mobilA.js)
-import { MOBIL_A_CSS } from "./styles/mobilA.js"; import { LISTEN_BOX_1224_CSS } from "./styles/listenBox1224.js";
+`+TABLET_CSS+QUALITAET_CSS+MOBIL_A_CSS;   // MOBIL-A (30.11.2026) : le téléphone, en tout dernier (styles/mobilA.js)
+import { MOBIL_A_CSS } from "./styles/mobilA.js";

@@ -80,7 +80,7 @@ const ohneZusatz = (b) => b
   .replace("\n             ) w), '[]'::jsonb)", ") w), '[]'::jsonb)");
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261223149100_planspiel_alles_lesen_1_1223.sql"] });   // P1 (24.12) : 149100 (alles lesen) greffe une ligne dans tagesbericht_stand et _team ; le retour de 110000 rend le corps d'avant, sans elle
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, droles, name, aktiv) values ($1, $2, 'disposition', $3, $4, $5, true)",
