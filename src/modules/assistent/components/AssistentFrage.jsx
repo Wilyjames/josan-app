@@ -375,8 +375,7 @@ export default function AssistentFrage({
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
-  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole));   // MA-1 24.12 : wer wenig Deutsch kann, liest und hört die kurze Antwort in einfachen Worten
-  const maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
+  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se

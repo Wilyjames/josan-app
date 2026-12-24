@@ -39,7 +39,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "<p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>"]),
   Object.freeze(["{f.nachfrage ? \"ja-btn ja-btn-stark\" : \"ja-chip\"}",
     "\"ja-chip\""]),
-  Object.freeze(["  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole));   // MA-1 24.12 : wer wenig Deutsch kann, liest und hört die kurze Antwort in einfachen Worten\n",
+  Object.freeze(["zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), ",
     ""]),
   Object.freeze(["fragen = useFragen(kontext); const weltJetzt = () => fragen.welt(weltBasis()); const weltBasis",
     "weltJetzt"]),
