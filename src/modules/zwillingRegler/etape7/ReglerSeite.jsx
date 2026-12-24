@@ -278,7 +278,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
       <ul className="zrg-kacheln" aria-label={tt("Ziel")}>
         <li className="zrg-kachel" data-kachel="ist"><strong>{z.ist && z.ist.quote != null ? `${zahl(z.ist.quote)} %` : "–"}</strong><span>{tt("Ist")}</span><small>{z.ist && z.ist.anzahl ? `${z.ist.spaet} ${tt("von")} ${z.ist.anzahl} ${tt("zu spät")}` : tt("Keine Messung")}</small></li>
         <li className="zrg-kachel" data-kachel="soll"><strong>{sollWert != null ? `${zahl(sollWert)} %` : kachelOhneSoll1219(tt)}</strong><span>{tt("Soll")}</span><small>{tt(HERKUNFT[z.soll && z.soll.herkunft] || "")}</small></li>
-        <li className="zrg-kachel" data-kachel="erreichbar"><strong>{z.erreichbar != null ? `${zahl(z.erreichbar)} %` : "–"}</strong><span>{tt("Erreichbar")}</span><small>{tt(z.erreichbar != null ? "Mittel der 4 besten Wochen" : "Zu wenig Verlauf")}</small></li>
+        <li className="zrg-kachel" data-kachel="erreichbar"><strong>{z.erreichbar != null ? `${zahl(z.erreichbar)} %` : "–"}</strong><span>{tt("Erreichbar")}</span><small>{tt(z.erreichbar == null ? "Zu wenig Verlauf" : z.erreichbar_aus >= 2 && z.erreichbar_aus < 4 ? `aus ${z.erreichbar_aus} Wochen` : "Mittel der 4 besten Wochen")}</small></li>
         <li className="zrg-kachel" data-kachel="schritte"><strong>{(z.parameter || []).length}</strong><span>{tt("Stellschrauben")}</span><small>{tt("Fristen der Schritte")}</small></li>
       </ul>
       {(z.wochen || []).length ? (

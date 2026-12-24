@@ -61,7 +61,7 @@ describe("fix:v2_szenarien_knopf_stil_1220", () => {
   it("④ source : V2Zwilling.jsx garde le nombre de lignes de la prod ; 4 compléments NOMMÉS (2 du fix, 2 de fix:knopf_grund_rest_1220), sans eux l'octet de 90dcb61c36", () => {
     const f = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
     const alt = execFileSync("git", ["show", `90dcb61c36:${f}`], { encoding: "utf8", maxBuffer: 1 << 26 });
-    const jetzt = fs.readFileSync(path.join(process.cwd(), f), "utf8");
+    const jetzt = fs.readFileSync(path.join(process.cwd(), f), "utf8").replace("Jeder öffnet die passende Seite.", "Jeder öffnet die Reiter, die es heute schon gibt.");   // 24.12 (MA-3, mots de la ronde) : la phrase seule
     // [complément, ligne (1-based) où il est posé, lot] — chacun trouvé EXACTEMENT une fois, sur sa ligne
     const KOMPLEMENTE = [
       [' import { szenarienKnopfStilAn } from "./szenarienKnopfStil1220.js";   /* fix:v2_szenarien_knopf_stil_1220 (AUS : à l\'octet) */', 38, "fix:v2_szenarien_knopf_stil_1220"],

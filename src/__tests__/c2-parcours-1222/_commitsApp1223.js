@@ -3,6 +3,19 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+
+  "91a74750a06f8e58f6ec0aefa19b3e561865970b",   // lu le 24.12 (Z3) : T2 lot 4 : la question « Was löst eine Absage aus? » sous le statut du Kasten, l.266 et 11069
+  "012f4bd4db94eca2e1529673a7539f0c801b3342",   // lu le 24.12 (Z3) : une Absage après un Ja n'est plus comptée bestätigt, l.431, 4351, 6267, 6320
+  "40951644295c408ef4821a96c13d7e259e4cd83d",   // lu le 24.12 (Z3) : « Rechnung fehlt » ouvre la semaine de la carte, l.4690
+  "c95715797775660cb34414c4e465649e8a5b3059",   // lu le 24.12 (Z3) : l'assistant s'appelle Wily (ordre du Chef), l.3440, 6140, 11170, 11214
+  "2986081cec58d70e00add0222d7ee703c95e7aba",   // lu le 24.12 (Z3) : « Was wäre, wenn … » depuis un nombre du Cockpit, l.80 et 6361
+  "224bae19d21ceab8bc8477ea4236757d9d66a328",   // lu le 24.12 (Z3) : MitBedingungen autour d'une carte, l.4590
+  "38b31810384de14b9bc71a6a942c6dde143533c0",   // N6 « nicht gelesen » (24.12, Z3) : la source de l'Ist-Zeit et les semaines de Kraftstoff, l.6430 et 17027
+  "c1fc1d9d8c5cf22ae0cdf50357d126d9bc317e59",   // lu le 24.12 (Z3) : Krank und Schicht im geschlossenen Monat, le chemin vers le Monatsabschluss, l.5770
+  "d91e0d1d5022d79500141ef85824b066b43b6a47",   // lu le 24.12 (Z3) : la ligne « Lizenzen » de Konto, l.18127
+  "4e7ef92ba20deae2c66ccd907659844050fc5873",   // lu le 24.12 (Z3) : un seul Ja dans Wily, l.6958, 8301, 11339 ; ses 6 lignes de plus remises sur les lignes existantes
+  "ebcff833120dcaad716ba56464685c4fb514aa91",   // Z3 (24.12) : les 6 lignes de 4e7ef92ba20 remises sur les lignes existantes ; App.jsx de nouveau à 22521 lignes
+  "543fa3d424b08b7ac9907e527cc0b4c5041071b8",   // Statistik-Gegenprobe (24.12.2026) : la paie prise dans la photo du mois se dit ; l.584, 17527, 17538, liste fermée ZUG25_APP
   "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // lu le 24.12 (Z5) : Wochenplan, les Hinweise lisent planSaetze seulement sur le Plan
   "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // lu le 24.12 (Z5) : Wochenplan, même appel derrière view===plan
   "6db332ade97b81999e03275e5e98195fc2130ef7",   // lu le 24.12 (Z5) : planHinweiseMelden renommé wochenHinweiseMelden
