@@ -63,10 +63,10 @@ describe("③ la feuille", () => {
   it("sous 64rem : page et bloc premium en colonne flex ; rien d'autre", () => {
     const m = /@media not all and \(min-width:64rem\)\{\n([\s\S]*?)\n\}/.exec(ORDRE_MOBIL_CSS);
     expect(m).not.toBe(null);
-    for (const z of m[1].split("\n")) expect(z).toMatch(/^\[data-anker="lage\.schirm"\][^{]*\{display:flex;flex-direction:column\}$/);
+    for (const z of m[1].split("\n")) expect(z).toMatch(/^:is\(\[data-anker="lage\.schirm"\],\[data-anker="lage\.rest"\]\)[^{]*\{display:flex;flex-direction:column\}$/);
   });
   it("ciblée, sans px hors 1px, sans overflow, sans select", () => {
-    for (const z of ORDRE_MOBIL_CSS.split("\n").filter((x) => x.includes("{") && !x.startsWith("@"))) for (const s of z.slice(0, z.indexOf("{")).split(/,(?![^(]*\))/)) expect(s.trim().startsWith('[data-anker="lage.schirm"]')).toBe(true);
+    for (const z of ORDRE_MOBIL_CSS.split("\n").filter((x) => x.includes("{") && !x.startsWith("@"))) for (const s of z.slice(0, z.indexOf("{")).split(/,(?![^(]*\))/)) expect(s.trim().startsWith(':is([data-anker="lage.schirm"],[data-anker="lage.rest"])')).toBe(true);
     expect((ORDRE_MOBIL_CSS.match(/\d*\.?\d+px/g) || []).filter((x) => x !== "1px")).toEqual([]);
     expect(ORDRE_MOBIL_CSS).not.toMatch(/overflow|select/);
   });

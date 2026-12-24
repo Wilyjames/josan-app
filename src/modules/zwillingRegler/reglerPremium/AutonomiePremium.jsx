@@ -12,7 +12,7 @@ import { STUFEN, refusText } from "../etape7/stand.js";
 import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { useNetzStufen, NETZ_TEXT, QUELLE_TEXT } from "../leitstand/NetzStufe.jsx";   // fix2 : une seule échelle (zwilling:leitstand_voll_1213 ; AUS : null)
-import { naechsteStufe, stufenVerteilung } from "./modell.js";
+import { naechsteStufe, stufenVerteilung } from "./modell.js"; import SchwellenZahlen from "../selbst/SchwellenZahlen.jsx";   // zwilling:schwellen_admin_1224 (AUS : rien)
 import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js"; import { chiffresReglerAn, verlaufNichtGemessen, autonomieHeld, stufe5LegendeKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import NurAnsehen from "../NurAnsehen.jsx";   // hotfix:chiffres_regler_1215 (AUS : rien) ; Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
 
 const SEITE = 30;
@@ -92,6 +92,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
           ))}
         </ul>
       </section>
+      <SchwellenZahlen rpc={(P && P.schwellenRpc) || undefined} nurLesen={!!(P && P.uebung)} melden={melden} nachher={holen} />
       <section className="zpl-karte" aria-label={tt("Zeilen")}>
         <Teil auge="Katalog" titel={tt("Jede Zeile und was ihr zur nächsten Stufe fehlt")} rechts={<span className="zpl-leise">{gefiltert.length} {tt("von")} {zeilen.length}</span>} />
         <Suche wert={suche} setzen={(x) => { setSuche(x); setAnzahl(SEITE); }} platzhalter="Suchen: Eintrag, Bildschirm, Modul …" />

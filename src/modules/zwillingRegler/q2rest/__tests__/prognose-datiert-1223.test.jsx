@@ -24,10 +24,12 @@ describe("das Rechnen", () => {
     expect(aus).not.toContain("Festgehaltene Prognosen"); expect(an).toContain("Festgehaltene Prognosen"); expect(an.startsWith(aus)).toBe(true);   // la carte s'ajoute dessous, rien d'autre ne bouge
   });
   it("offen, nicht gemessen, verglichen, keine Prognose: vier Lagen, nie ein falscher 0", () => {
-    const h7 = datiertAuswerten(R([Z("2026-12-21"), Z("2026-12-07", { faellig: true }), Z("2026-11-30", { faellig: true, gemessen: 1, ist: 0 }), Z("2026-11-23", { stunden: null, spanne_von: null, spanne_bis: null, annahmen: { basis: [["2026-11-16", 5]], gelesen: 1, mindestens: 3, fehlend: [] } })])).horizonte[0], z = h7.aufnahmen.map((a) => a.zeilen[0]);
+    const h7 = datiertAuswerten(R([Z("2026-12-21"), Z("2026-12-07", { faellig: true }), Z("2026-11-30", { faellig: true, gemessen: 1, ist: 0 }), Z("2026-11-23", { stunden: null, spanne_von: null, spanne_bis: null, annahmen: { basis: [], gelesen: 0, mindestens: 1, fehlend: [] } })])).horizonte[0], z = h7.aufnahmen.map((a) => a.zeilen[0]);
     expect(z.map((x) => x.stand)).toEqual(["offen", "nicht_gemessen", "verglichen", "keine_prognose"]); expect(z.map((x) => x.ist)).toEqual([null, null, 0, null]); expect(z.map((x) => x.abw)).toEqual([null, null, -600, null]);
-    expect(z[0].satz).toBe("Vergleich ab 04.01.2027"); expect(z[1].satz).toBe("Ergebnis unvollständig: 0 von 1 Woche gemessen"); expect(z[3].satz).toBe("Keine Vorhersage möglich: 1 Woche gemessen, mindestens 3 nötig.");
-    expect(h7.guete).toBeNull(); expect(h7.satz).toBe(`Erst 1 von ${MIN_VERGLEICHE} nötigen Vergleichen: noch keine Aussage, wie gut die Vorhersage ist.`);
+    expect(z[0].satz).toBe("Vergleich ab 04.01.2027"); expect(z[1].satz).toBe("Ergebnis unvollständig: 0 von 1 Woche gemessen"); expect(z[3].satz).toBe("Keine Vorhersage möglich: Es ist noch keine Woche gemessen.");
+    expect(MIN_VERGLEICHE).toBe(1);   // 24.12.2026, ordre du Chef : la qualité se dit dès la première comparaison, avec leur nombre
+    expect(h7.guete).toMatchObject({ daneben: 100, von: 1 }); expect(h7.satz).toMatch(/^1 Vorhersage verglichen: im Mittel 100 % daneben .*, 0 von 1 Werten in der Spanne\.$/);
+    const leer = datiertAuswerten(R([Z("2026-12-21")])).horizonte[0]; expect(leer.guete).toBeNull(); expect(leer.satz).toBe("Noch kein Ergebnis zum Vergleichen. Erster Vergleich ab 04.01.2027.");
   });
   it("ab fünf Vergleichen: Abweichung in Prozent, daneben die einfache Regel", () => {
     const l = [660, 540, 630, 700, 600].map((ist, i) => Z(plus("2026-10-05", 7 * i), { faellig: true, gemessen: 1, ist })), g = datiertAuswerten(R(l)).horizonte[0];
@@ -49,6 +51,11 @@ describe("die Karte", () => {
     for (const w of ["Festgehalten am 22.12.2026", "gilt für 28.12.2026 bis 03.01.2027", "40 Std. mehr als vorhergesagt", "Was dabei angenommen wurde", "Vorhergesagt ist gerechnet, nicht passiert."]) expect(t).toContain(w);
     expect(k.match(/<details/g).length).toBe(2); expect(k.match(/<details[^>]* open=""/g).length).toBe(1); expect(k).not.toMatch(/<select|undefined|NaN|null/);
     const k90 = text(zeigen(r, "90")); expect(k90).toContain("7.800 Std."); expect(k90).toContain("Vergleich ab 29.03.2027");
+  });
+  it("eine einzige Woche: Vorhersage mit ihrer Grundlage, ohne Spanne, nie „0 bis 0“ und nie „außerhalb der Spanne“", () => {
+    const x = { spanne_von: null, spanne_bis: null, annahmen: { basis: [["2026-12-14", 600]], gelesen: 1, mindestens: 1, fehlend: [] } }, l = R([Z("2026-12-21", x), Z("2026-11-30", { ...x, faellig: true, gemessen: 1, ist: 640 })]), t = text(zeigen(l));
+    expect(t).toContain("noch ohne Spanne"); expect(t).toContain("gestützt auf 1 Woche"); expect(t).toContain("verglichen, ohne Spanne"); expect(t).not.toMatch(/außerhalb der Spanne|0 bis 0|undefined|null/); expect(text(zeigen(r))).toMatch(/gestützt auf 3\s+Wochen/);
+    const g = datiertAuswerten(R([0, 1, 2, 3, 4].map((i) => Z(plus("2026-10-05", 7 * i), { ...x, faellig: true, gemessen: 1, ist: 600 })))).horizonte[0]; expect(g.guete).toMatchObject({ inSpanne: 0, von: 0 }); expect(g.satz).toBe("5 Vorhersagen verglichen: im Mittel 0 % daneben (einfach „wie die letzte Woche“: 20 %).");
   });
   it("in Lesung, Fehler und leer sind dreierlei", () => {
     expect(text(zeigen(undefined))).toContain("Wird gelesen"); expect(text(zeigen({ fehler: true }, "7", () => {}))).toMatch(/nicht gelesen.*Erneut laden/); expect(text(zeigen(R([])))).toContain("Noch keine Vorhersage festgehalten.");

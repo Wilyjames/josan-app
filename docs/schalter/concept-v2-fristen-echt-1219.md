@@ -22,6 +22,7 @@ importée (banc : graphe d'import parcouru, aucun fichier de paie atteint). Les 
 
 - Un SELECT direct est impossible : `revoke all on table public.zwilling_fakten from public, anon, authenticated` (RLS sans politique).
   La RPC n'est pas un SELECT pur (elle pose `zwilling_fakt_klingel`) : le lecteur ne l'appelle donc pas, il lit ce que l'app a reçu.
+- **24.12.2026 (JUMEAU-3, ordre du Chef : rien d'anonymisé)** : le titre (`titel`) et les lieux (`daten.objekte`) d'une décision non protégée se lisent à l'écran, comme dans « Mein Überblick » pour ce même profil. Les lignes ci-dessous valent encore pour `objekt_ref`, l'id et le reste des `daten`.
 - Ne sortent PAS : le titre libre (`titel`), l'objet référencé (`objekt_ref`), `daten`, l'id. À l'écran : sorte d'objet, source,
   gravité, « Entscheidung bis » = la Frist (TT.MM.JJJJ), « Restzeit » en jours.
 - « Losgehen » : la file ne porte ni Abfahrt ni Vorlauf → « nicht gelesen ». Bruchpunkte (schwächster Punkt) : « nicht gelesen ».

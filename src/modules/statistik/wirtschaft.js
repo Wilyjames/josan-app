@@ -17,7 +17,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { ohneText } from "./quellenGelesen1224.js"; import { KAT_LABEL } from "./kostenKategorien.js"; import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
-import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
+import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_SIGNAL_TAGE, WIRTSCHAFT_OHNE_TAG, wirtschaftBasisText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -417,15 +417,15 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const qualitaet = datenQualitaet({ fehlend: hol(fehlendBy, k, z.baustelle) || [] });
     // La Prognose ne compte comme signal que si elle a une vraie base
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
-    // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : un rythme couru sur moins de WIRTSCHAFT_MINDEST_TAGE jours n'est pas
-    // projeté — ni chiffre, ni signal rouge/orange tiré de lui ; la ligne porte `prognoseVerlauf` (la base réelle). AUS : hier.
-    const zuKurz = !!zeit && (+zeit.tageRest || 0) > 0 && (+zeit.tageGelaufen || 0) < WIRTSCHAFT_MINDEST_TAGE && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER);
+    // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : la Prognose se montre dès le premier jour couru et dit sa base
+    // (ordre du Chef, 24.12.2026 ; hier : 14 jours). La couleur et la cloche ne la suivent qu'à partir de WIRTSCHAFT_SIGNAL_TAGE jours. AUS : hier.
+    const tageBasis = zeit && (+zeit.tageRest || 0) > 0 && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER) ? Math.max(0, +zeit.tageGelaufen || 0) : null, zuKurz = tageBasis === 0, ohneSignal = tageBasis != null && tageBasis < WIRTSCHAFT_SIGNAL_TAGE;
     const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
-      prognoseMarge: prognoseAktiv ? prognose.marge : null,
+      prognoseMarge: prognoseAktiv && !ohneSignal ? prognose.marge : null,
       datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0), ohne: ohneText(z) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
-    return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: +zeit.tageGelaufen || 0, mindest: WIRTSCHAFT_MINDEST_TAGE, text: wirtschaftVerlaufText(+zeit.tageGelaufen || 0) } } : {}),
+    return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: 0, text: WIRTSCHAFT_OHNE_TAG } } : tageBasis ? { prognoseBasis: { tage: tageBasis, text: wirtschaftBasisText(tageBasis), ...(ohneSignal ? { ohneSignal: true } : {}) } } : {}),
       erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
@@ -466,7 +466,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
   const R = wirtschaftRegelnMitStandard(regeln);
   const alarme = [];
   for (const r of rows || []) {
-    if (r.prognose && r.prognose.marge != null && r.prognose.marge < R.margeOrange
+    if (r.prognose && !(r.prognoseBasis && r.prognoseBasis.ohneSignal) && r.prognose.marge != null && r.prognose.marge < R.margeOrange
       && r.marge != null && r.marge >= R.margeOrange)
       alarme.push({ typ: "prognose_rot", baustelle: r.baustelle, prio: "wichtig",
         text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.${r.ohne ? ` (${ohneText(r)})` : ""}` });
