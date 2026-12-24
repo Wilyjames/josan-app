@@ -9,7 +9,7 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
-import { endeInsBild } from "./insBild.js"; import { schickDas } from "./voll1224/schickDas.js";
+import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz } from "./voll1224/schickDas.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
@@ -220,12 +220,20 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
-  if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt); if (sd) return sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
+  if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || planTag(q, z); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
+}
+// Z0 24.12 : « Öffne den 22.12. im Plan » ouvre le plan sur la semaine de ce jour. Un jour dit sans année est le plus proche d'aujourd'hui (le 22.12. dit le 24.12. est avant-hier, pas l'an prochain).
+const PLAN_TAG = new RegExp(`^(?:bitte\\s+)?(?:öffne|zeig\\S*|geh\\S*)\\s+(?:mir\\s+)?(?:(?:(?:den|zum|auf\\s+den)\\s+)?(${TAGWORT})\\s+im\\s+(?:wochen)?plan|(?:den\\s+)?(?:wochen)?plan\\s+(?:am|vom|für\\s+den|für)\\s+(${TAGWORT}))[.!]*$`, "iu");
+function planTag(q, z) {
+  const m = PLAN_TAG.exec(q); if (!m || !istSichtbar("plan", z.kontext)) return null; const wort = m[1] || m[2], d = /^(\d{1,2})\.(\d{1,2})\.$/u.exec(wort), heute = berlinTag(z.jetzt); let iso = d ? null : tagLesen(wort, z.jetzt);
+  if (d) { const j = Number(heute.slice(0, 4)), k = [j - 1, j, j + 1].map((y) => `${y}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`), ab = (x) => Math.abs(Date.parse(`${x}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`)); iso = k.filter((x) => !Number.isNaN(Date.parse(`${x}T12:00:00Z`))).sort((a, b) => ab(a) - ab(b))[0] || null; }
+  if (!iso) return null; const w = (((z.welt && z.welt.data && z.welt.data.weeks) || []).find((x) => { const mo = x && x.monday ? berlinTag(new Date(x.monday)) : null; return mo && iso >= mo && iso <= berlinTagPlus(mo, 6); })) || null;
+  return w ? { oeffne: { view: "plan", weekTag: w.tag } } : { f: F(`Die Woche mit dem ${anzeigeTag(iso)} ist im Plan nicht angelegt.`, { gesten: nurSichtbar([zuPlan()], z.kontext) }) };
 }
 /** La phrase réécrite nomme-t-elle quelqu'un ou quelque chose de plus (« warnbaken » → « Warnbake rot ») ? Sinon les mots de la personne valent mieux. */
 const nenntMehr = (neu, alt) => { const da = txt(alt).toLowerCase(); return txt(neu).split(" ").slice(1).some((w) => /^[\p{Lu}\d]/u.test(w) && !da.includes(w.toLowerCase().replace(/[^\p{L}\d]+$/u, ""))); };

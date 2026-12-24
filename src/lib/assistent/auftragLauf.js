@@ -35,7 +35,7 @@ import { TUER } from "./auftragKatalog.js";
 import { ausgangVon, ausgangZurueck } from "./auftragWahl.js"; import { urteil, urteilRefus, ausstandBild, bleibtImAusstand, WARTET_AUF_NETZ } from "./antwortFehlt.js"; import { spurJetzt } from "../antwortSpur.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
-import { PERSONAL_WIDERRUF } from "./widerruf1224/personal.js";
+import { PERSONAL_WIDERRUF } from "./widerruf1224/personal.js"; import { SELBST_WIDERRUF } from "./widerruf1224/selbst.js";
 
 /** Les refus de ce module, en allemand ; l'écran les traduit. */
 export const LAUF_REFUS = Object.freeze({
@@ -283,7 +283,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
 /** Ce qu'on peut défaire, par porte. Une porte absente de cette table ne se
  *  défait pas : on le DIT, on ne l'invente pas. */
 const WIDERRUF = Object.freeze({
-  ...PERSONAL_WIDERRUF,
+  ...PERSONAL_WIDERRUF, ...SELBST_WIDERRUF,
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },

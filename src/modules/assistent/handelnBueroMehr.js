@@ -27,7 +27,9 @@ const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und
 function typIm(satz, typen) {
   const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
   const ganz = da.filter((t) => s.includes(n(t))).sort((a, b) => b.name.length - a.name.length)[0]; if (ganz) return ganz;
-  const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); return l.length === 1 ? l[0] : null;
+  const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); if (l.length === 1) return l[0];
+  // Z0 24.12 : « Cleos Ausweis » : le mot court qui finit le nom d'UN seul type (« Ausweis » → « Personalausweis ») ; deux types possibles : rien n'est deviné.
+  const kurz = s.trim().split(" ").filter((w) => w.length >= 6).map((w) => da.filter((t) => n(t).trim().split(" ").some((x) => x !== w && x.endsWith(w)))).filter((x) => x.length === 1).map((x) => x[0]); return new Set(kurz).size === 1 ? kurz[0] : null;
 }
 async function dokumentLesen(o) {
   const v = wissen(o, "r_verwaltung"); if (!v || !Array.isArray(v.maDokumente) || !Array.isArray(v.dokumentTypen)) return { halt: "Die Dokumente sind nicht gelesen. Es wird nichts gesendet." };

@@ -44,3 +44,19 @@ describe("« Plan » au milieu d'une phrase allemande est le nom, pas l'ordre", 
     expect(lesen("Plan Hanau am Montag von 7 bis 15 Uhr").verb).toBe("plane"); expect(lesen("Plane Linus am Montag ein").verb).toBe("plane");
   });
 });
+
+describe("« Öffne den 22.12. im Plan »", () => {
+  it("ouvre le plan sur la semaine de ce jour, le plus proche d'aujourd'hui ; semaine absente : dit", async () => {
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js"); schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })); const { unterwegs } = await import("../../modules/assistent/unterwegs.js");
+    const W = { data: { stammdaten: { mitarbeiter: [] }, weeks: [{ tag: "KW52", monday: "2026-12-21", blocks: [] }, { tag: "KW53", monday: "2026-12-28", blocks: [] }] } }, o = (drole) => ({ welt: W, kontext: { drole, person: { name: "E" } }, faden: [], jetzt: new Date("2026-12-24T10:00:00Z") });
+    expect(unterwegs("Öffne den 22.12. im Plan", o("einsatzleiter"))).toEqual({ oeffne: { view: "plan", weekTag: "KW52" } }); expect(unterwegs("Zeig mir den Plan am 29.12.", o("einsatzleiter"))).toEqual({ oeffne: { view: "plan", weekTag: "KW53" } });
+    expect(JSON.stringify(unterwegs("Öffne den 02.03. im Plan", o("einsatzleiter")).f)).toContain("nicht angelegt"); schalterLeserSetzen(null);
+  });
+});
+describe("ce qui était refusé après le Ja se dit avant", () => {
+  it("le mot court qui finit le nom d'un seul type de document : « Ausweis » → « Personalausweis »", async () => {
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js"); schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })); const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js");
+    const W = { wissen: { r_verwaltung: { dokumentTypen: [{ id: "t1", name: "Personalausweis" }, { id: "t2", name: "Führerschein" }], maDokumente: [] } }, data: { stammdaten: { mitarbeiter: [{ id: "m3", name: "Cleo Abendroth" }] }, weeks: [] } }, kontext = { drole: "verwaltung", person: { name: "E" } }, JETZT = new Date("2026-12-24T10:00:00Z");
+    const b = bueroBefehl("Fordere Cleos Ausweis an.", { welt: W, kontext, jetzt: JETZT }); expect(b && b.buero.id).toBe("dokument"); const k = await bueroLesen(b, { welt: W, kontext, jetzt: JETZT }); expect(k.entwurf.zeilen.slice(0, 2)).toEqual([["An", "Cleo Abendroth"], ["Dokument", "Personalausweis"]]); schalterLeserSetzen(null);
+  });
+});
