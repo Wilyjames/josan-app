@@ -33,6 +33,8 @@ export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   B(`(?:wer|wie viele ${LEUTE}|welche ${LEUTE}) (?:hat|haben|ist|sind)(?: sich)?${ZEIT}(?: neu| alles)? (?:krank ?gemeldet|krank ?geschrieben|abgemeldet)${ZEIT}`, Z("plan-f8", "$1$2 jetzt")),
   B(`wie viele (?:${LEUTE} )?(?:sind|fehlen|haben)(?: denn)?${ZEIT}(?: alle| gerade)? (?:krank|krankgemeldet|krankgeschrieben|wegen krankheit)${ZEIT}`, Z("plan-f8", "$1$2 jetzt")),
   P(`(?:wie viele?|welche) ${KRANKTAGE} (?:hat|hatte) (.+?)${ZEIT}${JAHR}(?: gehabt)?`, Z("koo-f7", "krankheit"), 1),
+  P(`(?:warum|weshalb|wieso|weswegen) (?:ist|war) (.+?)${ZEIT}${JAHR} (?:krank|krankgeschrieben|krank geschrieben|krankgemeldet)(?: gewesen)?`, Z("koo-f7", "krankgrund"), 1),
+  P(`(?:was hat (.+?) für eine krankheit|welche krankheit hat (.+?))`, Z("koo-f7", "krankgrund"), 1),
   P(`(?:wie oft|wie viele tage) (?:war|ist) (.+?)${ZEIT}${JAHR} krank(?: gewesen)?`, Z("koo-f7", "krankheit"), 1),
   P(`wer (?:vertritt|ist die vertretung von|ist die vertretung für|macht die vertretung für) (.+?)(?: (?:im|während dem|in seinem|in ihrem) urlaub|${ZEIT})?`, Z("koo-f7", "vertretung"), 1),
   // Verträge
