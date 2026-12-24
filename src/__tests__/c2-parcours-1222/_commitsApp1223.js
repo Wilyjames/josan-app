@@ -237,6 +237,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0f5c20c243fd85621c0adce8751570fc9a3c09a1",   // K7 24.12 (zug25) : Keine falschen Alarme bei den Personen: ausgetreten, abwesend, storniert, vorbei
   "b404ffe3a1c34686238828ac890be7d8fab6f302",   // K7 24.12 (zug25) : Josan im Handy : Vorschuss, Schichttausch, Nachricht an die Disposition, « ich komme späte
   "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
+  "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
+  "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
