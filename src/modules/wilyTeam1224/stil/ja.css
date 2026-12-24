@@ -1,0 +1,84 @@
+/* « FRAG WILY » · LA DÉCISION — une carte de NUIT au bord d'or (AuftragKarte, section.jab). L'ordre de lecture : « Wartet auf dein Ja », ce qui partira
+   (en grand : c'est le titre), à qui, ce qui se passe après le « Ja » en petit, puis « Ja » en or plein et en premier, « Nein » en verre. C'est le seul
+   endroit où l'or plein porte un bouton. Les rôles des lignes (data-rolle, data-zustand) viennent de zeichen.js ; le texte d'AuftragKarte reste entier. */
+#wily-faden .ja-wechsel section.jab{position:relative;isolation:isolate;align-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .75rem;margin:0 .875rem 0 0;padding:1.25rem;overflow:hidden;border:0;border-radius:.625rem 1.625rem 1.625rem 1.625rem;background:linear-gradient(180deg,#0a1628e6 0%,#0a1628cc 50%,#0a1628f7 100%),var(--wtm-stadt) 40% 62%/180% auto no-repeat var(--wtm-nacht-karte);box-shadow:0 1.1rem 1.75rem -1.25rem #0b1626b3;color:var(--wtm-nacht-text)}
+#wily-faden .ja-wechsel section.jab::after{padding:.08rem;background:linear-gradient(140deg,#f0dca4 0%,#a88847 28%,#3f4d63 55%,#9b8149 80%,#e8cc85 100%)}
+#wily-faden section.jab>*{grid-column:1/-1;min-width:0}
+#wily-faden section.jab :is(dl,ul,ol,p,dt,dd,li,span,em){color:var(--wtm-nacht-leise);font-size:var(--wtm-14);line-height:1.45}
+#wily-faden section.jab :is(dl,ul,ol,dd,dt,p){margin:0;padding:0;border:0;background:none}
+
+/* le titre : le message lui-même quand il y en a un ; sinon le nom de l'ordre (« Krankmeldung ») */
+#wily-faden section.jab .jab-t{order:-2;margin:.75rem 0 0;font-size:var(--wtm-20);font-weight:600;line-height:1.32;letter-spacing:-.028em;color:#fbf8ef;font-variant-numeric:lining-nums;text-wrap:balance}
+#wily-faden section.jab[data-wort] .jab-t{order:-3;grid-column:2;grid-row:1;align-self:center;justify-self:end;margin:0;overflow:hidden;font-size:var(--wtm-12);font-weight:400;line-height:1.4;letter-spacing:0;color:#9fadc0;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+
+/* « Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. » : une phrase longue, elle prend la ligne entière */
+#wily-faden section.jab[data-wort][data-breit] .jab-t{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+#wily-faden section.jab[data-zustand="fertig"] [data-pruefung]::before{background:#8492a6}
+
+/* le mot d'état, avec son point */
+#wily-faden section.jab [data-anker="assistent.befehl.entwurf"]{display:contents}
+#wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>*{grid-column:1/-1}
+#wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub{order:-4;grid-column:1;grid-row:1;display:flex;align-items:center;font-size:0;line-height:0}
+#wily-faden section.jab:is(:not([data-wort]),[data-breit]) [data-anker="assistent.befehl.entwurf"]>.jab-sub{grid-column:1/-1}
+#wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub::before{content:"";flex:none;width:.4375rem;height:.4375rem;margin:0 .75rem 0 .25rem;border-radius:50%;background:#8492a6}
+#wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{content:attr(data-wort);font-size:var(--wtm-13);font-weight:600;line-height:1.4;color:var(--wtm-nacht-leise);white-space:nowrap}
+#wily-faden section.jab[data-breit] [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{min-width:0;white-space:normal;text-wrap:balance}
+#wily-faden section.jab[data-zustand="wartet"] [data-anker="assistent.befehl.entwurf"]>.jab-sub::before{background:#f0d78f;box-shadow:0 0 0 .25rem #f0d78f2e}
+#wily-faden section.jab[data-zustand="wartet"] [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{color:var(--wtm-nacht-gold)}
+
+/* les lignes : le message en grand, le destinataire en une ligne discrète, le reste « mot · valeur » */
+#wily-faden section.jab dl{display:block;margin-top:.75rem}
+#wily-faden section.jab dl>div{display:flex;gap:.75rem;margin:0;padding:.4375rem 0;border:0}
+#wily-faden section.jab dl>div>dt{flex:0 0 min(37%,7rem);font-weight:400;color:#9fadc0;overflow-wrap:break-word}
+#wily-faden section.jab dl>div>dd{flex:1 1 0;min-width:0;font-weight:500;color:var(--wtm-nacht-text);overflow-wrap:anywhere}
+#wily-faden section.jab dl>div[data-rolle="wort"]{display:block;padding:0 0 .75rem}
+#wily-faden section.jab dl>div[data-rolle="wort"]>dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wily-faden section.jab dl>div[data-rolle="wort"]>dd{font-size:var(--wtm-20);font-weight:600;line-height:1.32;letter-spacing:-.028em;color:#fbf8ef;font-variant-numeric:lining-nums;text-wrap:balance}
+#wily-faden section.jab dl>div[data-rolle="wort"]>dd[data-weit]{font-size:var(--wtm-18)}
+#wily-faden section.jab dl>div[data-rolle="wort"]>dd[data-weit="2"]{font-size:var(--wtm-16)}
+#wily-faden section.jab dl>div[data-rolle="an"]{position:relative;display:block;padding:.0625rem 0 0 1.8125rem}
+#wily-faden section.jab dl>div[data-rolle="an"]::before{content:"";position:absolute;left:0;top:.0625rem;width:1.25rem;height:1.25rem;background:var(--wtm-nacht-gold);-webkit-mask:var(--wtm-z-chat) center/contain no-repeat;mask:var(--wtm-z-chat) center/contain no-repeat}
+#wily-faden section.jab dl>div[data-rolle="an"]>*{display:inline;font-weight:400;color:#c3cddb}
+#wily-faden section.jab dl>div[data-rolle="an"]>dt{font-size:0}
+#wily-faden section.jab dl>div[data-rolle="an"]>dt::after{content:"An: ";font-size:var(--wtm-14)}
+
+/* les contrôles d'avant le « Ja » (rien à dire : rien) */
+#wily-faden section.jab [data-anker="assistent.befehl.pruefungen"]{display:block;margin-top:.625rem;list-style:none}
+#wily-faden section.jab [data-anker="assistent.befehl.pruefungen"]:empty{display:none}
+#wily-faden section.jab [data-pruefung]{position:relative;padding:.125rem 0 .125rem 1.125rem}
+#wily-faden section.jab [data-pruefung]::before{content:"";position:absolute;left:.1875rem;top:.625rem;width:.4375rem;height:.4375rem;border-radius:50%;background:#8492a6}
+#wily-faden section.jab [data-pruefung][data-stand="ok"]::before{background:#7fcf9f}
+#wily-faden section.jab [data-pruefung]:is([data-stand="warn"],[data-stand="offen"])::before{background:#f0b95c}
+#wily-faden section.jab [data-pruefung]:is([data-stand="verweigert"],[data-stand="gefahr"],[data-stand="blockiert"])::before{background:#ff9b8a}
+
+/* « Das passiert nach deinem Ja » : replié sur deux lignes ; un toucher l'ouvre en entier, étape par étape */
+#wily-faden section.jab>.jab-sub{margin:1rem 0 .25rem;font-size:var(--wtm-13);font-weight:600;letter-spacing:0;text-transform:none;color:var(--wtm-nacht-gold)}
+#wily-faden section.jab>.jab-sub:has(+[data-anker="assistent.befehl.vorschau"]){margin:.875rem 0 0;padding-top:.8125rem;border-top:1px solid #ffffff1f;font-size:var(--wtm-12);font-weight:600;color:#9fadc0}
+#wily-faden section.jab .jab-vorschau{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;list-style:none;font-size:var(--wtm-12);cursor:pointer}
+#wily-faden section.jab .jab-vorschau>li{display:inline;font-size:inherit;color:#b7c3d3}
+#wily-faden section.jab .jab-vorschau>li+li::before{content:" · "}
+#wily-faden section.jab .jab-vorschau[data-auf]{display:block;overflow:visible}
+#wily-faden section.jab .jab-vorschau[data-auf]>li{display:block;position:relative;padding:.125rem 0 .125rem .875rem}
+#wily-faden section.jab .jab-vorschau[data-auf]>li::before{content:"";position:absolute;left:.125rem;top:.625rem;width:.25rem;height:.25rem;border-radius:50%;background:var(--wtm-nacht-gold)}
+
+/* les deux gestes */
+#wily-faden section.jab .ja-gesten{display:grid;grid-template-columns:1.6fr 1fr;gap:.625rem;margin:1.125rem 0 0;padding:0;border:0}
+#wily-faden section.jab .ja-gesten>.ja-btn:only-child{grid-column:1/-1}
+#wily-faden section.jab .ja-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;margin:0;padding:.5rem .75rem;border:1px solid #ffffff2b;border-radius:1rem;background:#ffffff14;box-shadow:none;font:inherit;font-size:var(--wtm-16);font-weight:600;line-height:1.2;letter-spacing:-.012em;color:#f4f1e8}
+#wily-faden section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border:0;background:var(--wtm-goldknopf);box-shadow:inset 0 1px 0 #ffffff99,0 .875rem 1.6rem -.875rem #d4ae5599;font-weight:650;color:var(--wtm-goldknopf-text)}
+#wily-faden section.jab .ja-btn:disabled{opacity:.6}
+
+/* après : ce qui s'est passé, étape par étape, et le retour */
+#wily-faden section.jab .jab-bericht{display:flex;flex-direction:column;gap:.5rem;max-height:none;margin-top:.375rem;padding:0;overflow:visible;list-style:none;-webkit-mask:none;mask:none}
+#wily-faden section.jab .jab-schritt{position:relative;display:block;padding:0 0 0 2.125rem}
+#wily-faden section.jab .jab-schritt::before{content:"";position:absolute;left:0;top:-.0625rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#ffffff1f}
+#wily-faden section.jab .jab-schritt.jab-durch::before{background:var(--wtm-goldknopf)}
+#wily-faden section.jab .jab-schritt.jab-durch::after{content:"";position:absolute;left:.3125rem;top:.25rem;width:.875rem;height:.875rem;background:var(--wtm-goldknopf-text);-webkit-mask:var(--wtm-z-haken) center/contain no-repeat;mask:var(--wtm-z-haken) center/contain no-repeat}
+#wily-faden section.jab .jab-schritt>span:first-child{font-size:var(--wtm-15);font-weight:500;color:var(--wtm-nacht-text)}
+#wily-faden section.jab .jab-schritt>.jab-stand{display:block;font-size:var(--wtm-12);font-weight:400;color:#9fadc0}
+#wily-faden section.jab .jab-schritt.jab-gescheitert>.jab-stand{color:#ffb4a6}
+#wily-faden section.jab .jab-schritt>.jab-grund{display:block;font-size:var(--wtm-13)}
+#wily-faden section.jab .jab-zurueck{display:flex;flex-direction:column;gap:.375rem;margin-top:1rem;padding-top:.875rem;border-top:1px solid #ffffff1f}
+#wily-faden section.jab .jab-zurueck>.jab-sub{font-size:var(--wtm-12);font-weight:600;color:#9fadc0}
+#wily-faden section.jab .jab-zurueck>.ja-btn{margin-top:.5rem;min-height:3rem;font-size:var(--wtm-15)}
+#wily-faden section.jab :is(.ja-hinweis,.ja-stumm){margin-top:.75rem;font-size:var(--wtm-14);color:var(--wtm-nacht-leise)}
