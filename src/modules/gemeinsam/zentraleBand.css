@@ -47,3 +47,6 @@
    La ville prend tout l'écran ; la ligne des trois onglets, la même, se pose alors en haut et la ville commence dessous
    (planspielFassung/host/band.js pose data-oben et la hauteur d'une barre « Kein Netz » éventuelle). Fermée, rien ne reste. */
 .shell .content .zentrale.zentrale[data-oben]{position:fixed;inset:var(--zwl-oben,0rem) 0 auto 0;z-index:9700;width:auto;max-width:none;margin:0;padding-top:calc(.5rem + env(safe-area-inset-top,0rem));padding-bottom:.5rem}
+/* 24.12., Chef: « Quand le Zwilling est ouvert, l'entête doit se cacher tout seul, en plein écran ou pas. » Solange die Stadt offen ist (data-oben),
+   ist die Zeile mit den drei Reitern weg und die Stadt beginnt ganz oben (band.js misst dann 0). Zurück führt « ‹ JOSAN » in der Stadt: Mein Überblick, mit der Zeile. */
+.shell .content .zentrale.zentrale[data-oben]{display:none}
