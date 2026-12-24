@@ -7,7 +7,7 @@ Module : `src/lib/assistent/wissen/fragen/loesung1224.js`. Demande `josan:zwilli
 
 ## Ce que la clé AN change
 
-- Une réponse de Wily qui montre un problème (« Was jetzt? », `folgen.js`) finit par une question et un bouton « Ja, … ». Toucher, « Ja » ou « Mach das » pose la carte de l'ordre ; elle attend son propre « Ja ».
+- Une réponse de Wily qui montre un problème (« Was jetzt? », `folgen.js`) finit par une question et un bouton « Ja, … ». Une tâche, une demande à un service, un rappel : un appui suffit, la carte dit ensuite ce qui est fait et se laisse reprendre. Un rappel n'écrit qu'aux personnes montrées dans la réponse ; s'il ne peut pas s'y tenir, la carte se montre d'abord. Plan, argent, lit, congé : la carte attend son « Ja ».
 - L'ordre qui résout, quand le profil a l'écran et le droit : alle erinnern, offene Posten füllen, Ersatz suchen, Leistungsnachweise anmahnen, Ist-Zeiten, Tankbelege, Protokolle anfordern, Rückgaben anmahnen, Unterkunft buchen, Autos zusammenstellen, Fahrten anpassen.
 - Sinon, quand un autre service est dran : la tâche part chez lui (jour : morgen, visible sur la carte) ; à la Geschäftsführung, et depuis le QM, une question. Le texte ne porte aucun nom ni montant.
 - Sinon c'est à la personne : « Ja, Schicht öffnen » (Fahrzeug, Rechnung, Stundensatz …) ouvre l'écran à la première ligne concernée ; rien n'est écrit. Paie : toujours ainsi, jamais un geste d'argent.

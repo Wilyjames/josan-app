@@ -4,8 +4,7 @@
 import { schalterAn } from "../schalterKarte.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../roles.js";
 import { verlaufAkteur } from "../verlauf.js";
-import { meinKonto, lehreMeine } from "./lehreKonto1224.js";
-export { meinKonto, lehreMeine };   // reines Modul: der Worker der drei Pläne braucht sie ohne die Datenbank
+import { meinKonto, lehreMeine } from "./lehreMeine1224.js"; export { meinKonto, lehreMeine };
 
 export const LEHREN_EIGENE_SCHALTER = "erfahrung:lehren_eigene_1224";
 export const lehrenEigeneAn = () => { try { return schalterAn(LEHREN_EIGENE_SCHALTER) === true; } catch { return false; } };

@@ -4,6 +4,7 @@
 //   · un Mitarbeiter qui demande pour un collègue : Josan le dit, et ne montre pas à la place les chiffres de celui qui demande ;
 //   · la place du nom est lue dans la phrase (« Hat … einen Vorschuss? », « Stunden von … ») : un mot du métier, un lieu ou un mois n'est jamais un nom.
 // ============================================================
+import { nurName } from "../../bueroVerstehen1224.js";
 import { flach, teile, ideen, istAuftrag } from "./erkennen.js";
 import { monatVon } from "../../lesehilfe.js";
 import { fastGleich } from "../../grammatik.js";
@@ -104,7 +105,7 @@ export function fremdeFrage(text, selbst, gefunden, woerter = {}) {
 export function unbekannteFrage(text, woerter, person = null, erkannt = !!person) {
   if (String(text).startsWith("⇢")) { const b = (/〔([^〕]*)〕/.exec(text) || [])[1]; return b && person && !kenntPerson([person], b.replace(TITEL, "")) ? b : null; }   // « Karl Muster » n'est pas « Max Muster »
   if (istAuftrag(text)) return null;
-  const name = nameImSatz(text, woerter.personen) || ersatzName(text); if (!name) return null;
+  const roh = nameImSatz(text, woerter.personen) || ersatzName(text), name = roh && !kenntPerson(woerter.personen, roh) ? nurName(roh) : roh; if (!name) return null;   // MA-1 24.12 : « gern », « quatsch », « allen » sind keine Personen
   if (kenntOrt(woerter, name)) return null;
   return kenntPerson(woerter.personen, name) && (erkannt || teile(name).some((w) => inNamen(w, woerter.personen))) ? null : name;   // « fernbch » ressemble à quelqu'un, mais personne n'a été reconnu : le nom possible se propose
 }

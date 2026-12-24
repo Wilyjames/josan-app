@@ -135,7 +135,7 @@ const REGELN = [
   ["URLAUB/FREI", "GEARB WILL BRAUCH ZEIG CHEF URLAUB FREI VIEL", (x, z) => { const u = x.da.has("URLAUB"); if (x.monate.length && x.zahlen.length >= 2 && x.zahlen.slice(-2).every((n) => Number(n) <= 31 && Number(n) > 0)) { const [a, b] = x.zahlen.slice(-2); return `Ich möchte Urlaub vom ${a}.${x.monate[0]}. bis ${b}.${x.monate.at(-1)}.`; } if (x.daten.length === 2) return `Ich möchte Urlaub vom ${x.daten[0]} bis ${x.daten[1]}`; if (u && x.frage && !x.da.has("WILL") && !x.da.has("BRAUCH") && !x.zahlen.length) return "Ist mein Urlaub genehmigt?"; if (u && x.zahlen.length === 2 && x.zahlen.every((n) => Number(n) <= 31)) return `Ich möchte Urlaub vom ${x.zahlen[0]}. bis ${x.zahlen[1]}.`; if (x.monat && u) return `Ich möchte Urlaub im ${x.monat}`; if (!(x.da.has("WILL") || x.da.has("BRAUCH") || x.da.has("GEARB"))) return null; if (/^am /u.test(z)) return `Ich möchte Urlaub ${z}`; return u || (x.da.has("WILL") && !z) ? "Ich möchte Urlaub beantragen" : null; }, melden, true],
   ["JA", "SCHICHT KOMM OK ARBEIT", (x, z) => `Bestätige meine Schicht${am(TAG(z))}`, melden], ["JA SCHICHT", "KOMM OK ARBEIT", (x, z) => `Bestätige meine Schicht${am(TAG(z))}`, melden], ["SCHICHT/KOMM OK", "KOMM SCHICHT JA LAUF ARBEIT WILL", (x, z) => (x.frage || (!x.da.has("SCHICHT") && !z) ? null : `Bestätige meine Schicht${am(TAG(z))}`), melden],
   ["ORT", "PSA AUTO BAU KOMM SCHICHT OK ANFANG CHEF", (x, z) => (HEUTE(z) && !x.frage ? "Ich bin vor Ort" : null), melden], ["UNTERWEGS", "KOMM BAU ARBEIT FAHREN LOS AUTO OK", (x, z) => (HEUTE(z) ? "Ich bin unterwegs" : null), melden],
-  ["FERTIG", "ARBEIT SCHICHT BAU FAHREN LAUF OK DANKE", (x, z) => (HEUTE(z) && !x.frage ? "Ich mache Feierabend" : null), melden],
+  ["FERTIG", "ARBEIT SCHICHT BAU FAHREN LAUF OK DANKE", (x, z) => (HEUTE(z) && !x.frage && !/\b(?:company|firm\w*|job|euch|entreprise|boite|sirket\w*|with you)\b/u.test(x.roh || "") ? "Ich mache Feierabend" : null), melden],
   ["WC", "KAPUTT MAT FEHLT WO BAU ZEIG NAECHST WILL", () => "Wo ist die Toilette?", frage],
   ["AUTO KAPUTT", "BAU LAUF FAHREN BRAUCH WEITER WAS", () => "Das Auto ist kaputt", melden],
   ["PSA KAPUTT/FEHLT/NEU", "BRAUCH WILL NEU KAPUTT FEHLT ZEIG AUTO MAT NIMM KRIEG BEKOMM", (x) => stueck(x), melden],
@@ -199,12 +199,18 @@ const WIE_GEHT = /^(?:wie (?!viel|lang|weit|hoch)|how (?:do|can|to)|comment |nas
 /** « Krankenschein gilt bis 30.12. », « chory do piątku », « hastayım cumaya kadar » : das Ende geht mit, der Anfang ist heute. */
 const BIS_WORT = /\b(?:bis|till|til|until|jusqu\S*|kadar|pana|do)\b/u, KRANKTAG = /\b(?:bis|till|til|until|do|pana (?:pe|la|in)|jusqu\S*(?: au)?)\s+(?:zum |einschl\S* |inkl\S* |the )?(\d{1,2})\.?\s/u;
 /** Z0 24.12 (Prüfung, Durchgang 2) : « bis dreißig dezember », « bis zum dritten januar ». Das Ende ging verloren, die Karte nahm nur heute. */
-const ORDNUNG = { ersten: 1, dritten: 3, siebten: 7, siebenten: 7, achten: 8 };
-const tagesZahl = (w0) => { const w = w0.replace("dreisig", "dreissig"), n = ORDNUNG[w] ?? zahlWort(w) ?? zahlWort(w.replace(/s?ten?$/u, "")); return n >= 1 && n <= 31 ? n : null; };
+const ORDNUNG_BIS = { ersten: 1, dritten: 3, siebten: 7, siebenten: 7, achten: 8 };
+const tagesZahl = (w0) => { const w = w0.replace("dreisig", "dreissig"), n = ORDNUNG_BIS[w] ?? zahlWort(w) ?? zahlWort(w.replace(/s?ten?$/u, "")); return n >= 1 && n <= 31 ? n : null; };
 const inZiffern = (f) => f.replace(/\b(bis (?:zum |einschl\S* |inkl\S* )?)([a-z]{3,})(?=\s)/gu, (ganz, vor, w) => { const n = tagesZahl(w); return n ? `${vor}${n}` : ganz; });
+/** « dreißigsten », « zweiten », « 30ten » → 30. , 2. , 30. */
+const ZAHLW = ["", "ein", "zwei", "drei", "vier", "funf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwolf", "dreizehn", "vierzehn", "funfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"], ORDNUNG = new Map([["ersten", 1], ["dritten", 3], ["siebten", 7], ["achten", 8], ...ZAHLW.map((w, i) => [`${w}${i > 19 ? "sten" : "ten"}`, i]).slice(2)]);
+[["zwanzig", 20], ["dreissig", 30], ["dreisig", 30]].forEach(([z, n]) => { ORDNUNG.set(`${z}sten`, n); for (let i = 1; i < 10 && n + i < 32; i += 1) ORDNUNG.set(`${ZAHLW[i]}und${z}sten`, n + i); });
+const ordnung = (f) => f.replace(/\b(\d{1,2})(?:ten|sten|ter|te)\b/gu, "$1").replace(/[a-z]+ten\b/gu, (w) => (ORDNUNG.has(w) ? String(ORDNUNG.get(w)) : w));
+/** Nur der Tag ist gesagt : der nächste, der noch kommt. */
+const naechster = (tag, h = new Date()) => { const m = h.getMonth() + (tag >= h.getDate() ? 0 : 1); return `${tag}.${(m % 12) + 1}.`; };
 const krankBis = (roh, x) => {
-  const f = inZiffern(`${flach(roh)} `); if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
-  const m = KRANKTAG.exec(f); if (m && x.monate.length === 1 && Number(m[1]) >= 1 && Number(m[1]) <= 31) return `${Number(m[1])}.${x.monate[0]}.`;
+  const f = inZiffern(`${ordnung(flach(roh))} `); if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
+  const m = KRANKTAG.exec(f) || KRANKTAG.exec(`${ordnung(x.w.join(" "))} `); if (m && !x.monate.length && Number(m[1]) >= 1 && Number(m[1]) <= 31 && !/^\s*(?:uhr|tag|woche|std|stund|min)/u.test(f.slice(m.index + m[0].length))) return naechster(Number(m[1])); if (m && x.monate.length === 1 && Number(m[1]) >= 1 && Number(m[1]) <= 31) return `${Number(m[1])}.${x.monate[0]}.`;
   const tag = x.zeit.filter((t) => /^(?:am |übermorgen|morgen)/u.test(t)); return tag.length && tag.length < 3 && !x.monate.length ? tag.map((s) => s.replace(/^am /u, "")).join("|") : null;
 };
 
