@@ -85,7 +85,7 @@ export const vernetzungLaufAm = () => fertigAm;
  */
 async function bekannteOrdres(faelle, porten) {
   const keys = [...new Set(faelle.map((f) => txt(f.schluessel)))];
-  if (keys.length < 2 || typeof porten.bekannt !== "function") return new Map();
+  if (!keys.length || typeof porten.bekannt !== "function") return new Map();
   const teile = []; for (let i = 0; i < keys.length; i += 1000) teile.push(keys.slice(i, i + 1000));
   const da = new Map();
   for (const p_schluessel of teile) { const l = await porten.bekannt({ p_schluessel }); if (Array.isArray(l)) for (const z of l) if (z && z.schluessel) da.set(z.schluessel, z); }
