@@ -77,3 +77,10 @@ Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 
 3. **Vérifié** : 224 essais verts dans planspielFassung/josan et smart/profil ; chaque phrase y est comprise avec le droit du profil. **Pas vérifié** : la grande série (1012 fichiers, lancée, aucun résultat), l'écran à 1440 et 390, une exécution « Ja » jusqu'à Rückgängig. Donc pas encore dans la file « À poser ».
 4. **Reste** : voir l'écran ; « Warum? » juste après la liste ; un vrai geste pour les 25 sortes de `OEFFNET` (S2 écrit « unterschrift », à brancher sur `ln_unterschrift_fehlt`) ; Schichttausch : le fait ne porte pas le nom.
 5. **Fichiers** : neufs `planspielFassung/josan/warum1224.js`, `warumFrage1224.js`, `__tests__/warum1224.test.js` ; changés `smart/profil/auftrag.js` (sorte → phrase, le seul endroit à compléter), `josan/kopf.js`, `josan/liegt.js`, `assistent/components/AssistentFrage.jsx`, `lib/assistent/lesart.js`.
+
+## N3 · Unterkunft et Fahrgemeinschaft (MA-2, 24.12., 16:55, pour A5)
+1. **Fait par MA-2 : rien** dans les lecteurs. La fenêtre est restée sur les phrases libres (`c4/josan-sprache-1224`), qui ne touchent pas les lecteurs.
+2. **Déjà là** : la relecture automatique de S1 (un lecteur qui rend `gemessen: false` est relu une fois).
+3. **Reste, Unterkunft** : `leerImFeld` et `recht: true` ne sont encore dans aucun lecteur. Endroits « nicht gelesen » : `unterkunft.js` lignes 55, 102, 107, 141, 172 ; `mehrUnterkunft.js` lignes 12, 23 (Wochenplan absent → `ohnePlan`).
+4. **Reste, Fahrgemeinschaft** : `fahrt.js` ligne 67 (date absente) et ligne 95 : « Freie Plätze nicht gelesen » alors que les places ne sont pas **eingetragen**, donc `leerImFeld`.
+5. **Fichiers** : `src/lib/assistent/wissen/fragen/leser/` unterkunft.js, mehrUnterkunft.js, fahrt.js ; numéros de ligne pris sur zug25-stand-1620.
