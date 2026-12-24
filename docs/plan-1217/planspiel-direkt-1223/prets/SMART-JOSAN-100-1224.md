@@ -120,6 +120,44 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 <!-- S2-ENDE -->
 
 <!-- S1-ANFANG -->
+## Part de S1 : tout Smart, demandé à Josan par une phrase (ordre du Chef, 24.12., 14:15)
+Lot 20964a5244a (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
+Sur les 138 phrases de départ : 72 n'étaient pas comprises ou répondaient à côté avant ce lot ; il en reste 7 (lignes « non » ci-dessous). Rien n'est ajouté en haut de l'écran, ni menu, ni navigation, ni droit.
+
+« Comprise » = Josan reconnaît la phrase. « Josan le fait » = il répond ou agit lui-même ; « dit où » = il ne le fait pas encore par une phrase, il dit où cela se fait et donne le bouton.
+
+| Smart sait faire | Phrase | Comprise | Josan le fait | Ce qui reste |
+|---|---|---|---|---|
+| Lage : ce qui est à moi | « Was liegt bei mir? », « Zeig mir die Lage », « Wie sieht mein Tag aus? » | oui | oui, même liste et même nombre que la Lage | |
+| Bande « Josan denkt mit » | « Was fällt dir auf? », « Woran denkst du gerade mit? », « Was schlägst du vor? » | oui (neuf) | oui, par la Lage et ses gestes | |
+| Remettre à plus tard | « Verschieb die erste Sache auf morgen » | oui (neuf) | **non**, dit où (bouton « Später » de la Lage) | le geste par phrase |
+| Ce qui attend demain | « Was wartet auf morgen? » | oui (neuf) | oui, par la Lage | pas de liste à part des choses remises |
+| Ce qui a été fait aujourd'hui | « Was ist heute erledigt worden? », « Welche Aufträge warten auf mein Ja? » | oui (neuf) | oui : les ordres donnés à Josan, faits et en attente | ce que les autres ont fait reste dans le Verlauf |
+| Radar (Compliance-Radar) et Audit-Probe | « Zeig mir den Radar », « Welche Audit-Proben gibt es? », « Mach eine Audit-Probe für … » | oui | oui ; la Probe se fait après le « Ja » | « Öffne die Audit-Probe » est pris pour un ordre |
+| Ce qui menace, la semaine prochaine | « Was droht diese Woche? », « Welche Risiken siehst du? », « Was kommt nächste Woche auf mich zu? » | oui (les deux dernières sont neuves) | oui | |
+| Vorschau « Was wäre wenn » | « Was passiert, wenn … ausfällt? », « Was ändert sich, wenn wir einen Auftrag annehmen? » | oui | oui | |
+| Dossiers : la liste | « Welche Dossiers sind offen? », « Öffne die Dossiers », « Wie viele Dossiers sind erledigt? » | oui (neuf) | oui, seulement ceux que le profil voit | |
+| Dossier : ouvrir, décider, passer | « Leg ein Dossier zur Baustelle … an » | oui (neuf) | **non**, dit où (dans la Lage) | le geste par phrase |
+| Verbunden | « Zeig mir alles zu … », « Was hängt mit … zusammen? », « Was ist mit … verbunden? » | oui (neuf) | en partie : Baustelle ou personne dans le plan des 14 jours (client, A-Nummer, jours, personnes, prochaine Schicht) | véhicule, Unterkunft, Material, documents : dit, avec le chemin |
+| Herkunft d'un chiffre | « Woher kommt die Zahl der offenen Posten? », « Warum ist diese Zahl so hoch? » | oui | oui pour un chiffre nommé (« Warum? », « Zur Quelle ») ; « diese Zahl » : il demande laquelle | l'appui long reste à l'écran |
+| Wörterbuch : lire | « Welche Wörter kennst du? », « Öffne das Wörterbuch », « Was bedeutet Sakra? » | oui (neuf) | oui | « Was bedeutet Betra? » répond à côté (mot absent du glossaire) |
+| Wörterbuch : ajouter un mot | « Merk dir das Wort … für … » | oui (neuf) | **non**, dit où (l'Administration, en bas de l'écran) | le geste par phrase |
+| Bilanz | « Was hat Josan diese Woche verhindert? », « Hilft Josan wirklich? », « Öffne die Bilanz » | oui (les deux dernières sont neuves) | oui ; sans le droit, il dit qui la voit | |
+| Gedächtnis : lire | « Was habe ich dich zuletzt gefragt? », « Was hast du dir gemerkt? » | oui (neuf) | oui | |
+| Gedächtnis : retenir, effacer | « Merk dir diese Frage », « Vergiss alles » | oui (neuf) | **non**, dit où (étoile, « Verlauf leeren ») | le geste par phrase |
+| Staffelstab : lire | « Wer ist gerade dran? », « Welche Anfragen sind bei mir? », « Was hat die Verwaltung geantwortet? » | oui (neuf) | oui | |
+| Staffelstab : demander à un autre métier | « Frag die Verwaltung nach … » | oui | oui, après le « Ja » (lot de S2, dans zug28) | « Übergib die Sache an … » : dit où |
+| Daueraufträge : lire | « Welche Daueraufträge laufen? » | oui (neuf) | oui | |
+| Daueraufträge : poser, finir | « Sag mir jeden Montag die offenen Posten », « Lösch den Dauerauftrag » | **non** pour poser (pris pour une Nachricht) ; oui pour finir | **non** : finir, il dit où | à S2 : la phrase sans heure |
+| KI | « Ist die KI an? », « Schalte die KI aus » | oui (neuf) | lire oui ; allumer ou éteindre **non**, dit où | le geste par phrase |
+| Ziele | « Wie stehen unsere Ziele? », « Welche Ziele sind unter Soll? » | oui (la seconde est neuve) | oui | |
+| Ketten | « Welche Ketten laufen gerade? » | oui | oui | |
+| Aide | « Was kann ich dich fragen? », « Wobei kannst du mir helfen? » | oui (neuf) | oui | |
+| Le meilleur plan | « Was ist der beste Plan für diese Woche? » | **non** au banc | non | le lot de A1 est dans zug28 sous sa clé, éteinte au banc |
+| Téléphone du Mitarbeiter | « Welche Daueraufträge laufen? », « Was habe ich zuletzt gefragt? », « Ist die KI an? », « Was kann ich dich fragen? » | oui (neuf) | oui | « Sag mir jeden Abend, wo ich morgen arbeite » et « Frag das Büro nach meinem Vertrag » : mal compris ; « Warum steht das da? » : pas compris |
+
+Phrases libres (507, banc de calcul) : 413 répondent, 29 disent ce que l'app ne tient pas, 20 disent qui peut voir, 37 ne sont pas comprises (détail plus bas).
+
 
 ## Part de FONCTIONS-2 : la reconnaissance de la voix sur l'appareil
 
