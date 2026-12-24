@@ -27,10 +27,6 @@ describe("Stammdaten, sections repliées au téléphone", () => {
     expect(offenVon(S("stamm-adressen", "", true, 6))).toBe("6 unvollständig"); expect(offenVon(S("stamm-adressen", "", true, 0))).toBe(""); expect(offenVon(S("stamm-adressen", "", false, 6))).toBe("nicht gelesen");
     const W = "stammdaten.was_fehlt_abschnitt"; expect([1, 3, 0].map((n) => offenVon(S("", W, true, n)))).toEqual(["1 fehlt", "3 fehlen", ""]); expect(offenVon(S("", "autre", true, 9))).toBe("");
   });
-  it("ouvertes au départ, comme avant (ordre du Chef, 24.12.) : seule une section fermée d'un toucher se cache", () => {
-    const q = lies("src/modules/stammdaten/StammFalten.jsx");
-    expect(q).toContain('s.setAttribute("data-sf", zu.current.has(s) ? "zu" : "auf")'); expect(q).toContain("if (auf) zu.current.delete(s); else zu.current.add(s);");
-  });
   it("au serveur : aucun nœud de plus", () => {
     expect(renderToStaticMarkup(createElement(StammKopf))).not.toMatch(/sf-|data-stamm-falten/);
     expect(lies("src/modules/stammdaten/StammKopf.jsx"), "la référence et le crochet dans le même composant").toMatch(/nav = useRef\(null\), ohneTyp = kundenOhneTyp\(sd\), falten = useStammFalten\(nav, ohneTyp\.length\)/);

@@ -33,8 +33,8 @@ export function funktionSatz(funktion) {
   const n = String(funktionsName(funktionsCode(f)) || "").replace(/^\d+\s+/, "");
   return n ? `${tt("Du bist")} ${n} (${f})` : f;
 }
-/** Les numéros de la feuille : un numéro absent ne montre pas « — » ; au Sakra, qui en a besoin pour le Leistungsnachweis, il est dit. */
-export const nummern = (m, binSakra = false) => [["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || (binSakra && l !== "A-Nr."));
+/** Les numéros de la feuille : SAP-Nr. et Share-ID ont leur place chez tout le monde, comme avant le 23.12. ; il en manque un : « fehlt noch ». */
+export const nummern = (m) => [["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || l !== "A-Nr.");
 
 /** Unter den Nummern : fehlt eine, wer sie einträgt (Wochenplan : die Einsatzleitung) und was hilft, wenn es eilt ; sonst null. `nummern` = [[Name, Wert]]. */
 export const nummernSatz = (nummern) => { const n = (nummern || []).filter(([, v]) => !v).length;
