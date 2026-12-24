@@ -86,13 +86,15 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     return laeuft;
   } catch { return false; }
 }
-/** Un écran qui montre le plan s'abonne ICI (24.12., Leitwerk vide) : l'abonnement fait aussi lire la semaine. Avant, la lecture partait par hasard du
+/** Un écran qui montre le plan s'abonne ICI (24.12., Leitwerk vide) : l'abonnement fait aussi lire la semaine, puis ses
+ *  ressources (véhicules, lits, matériel : sans elles, « fehlt … » et les Ausfallpunkte manquent ; une fois en 5 minutes, zusatz.js). Avant, la lecture partait par hasard du
  *  panneau « Josan denkt mit » ; josan:zwilling_eins_1223 l'a remplacé par une ligne, et « Dienste », « Ausfallpunkte », « Optionen » restaient « nicht geladen ».
  *  Droits pas encore lus à l'ouverture : quelques essais de plus, puis toutes les 5 minutes. Clé AUS : l'abonnement seul. */
 export const VERSUCHE_MS = Object.freeze([2000, 6000, 15000]);
-export function appStandLesend(f, { stoss = wocheSelbstAnstossen, an = wocheSelbstAn } = {}) {
+const dazuLesen = () => { const laden = appTorTeil("v2Zufuhr"); return typeof laden !== "function" ? null : Promise.resolve().then(() => laden()).then((m) => (m && m.v2ZusatzLaden ? m.v2ZusatzLaden({ an: v2EchteDatenAn }) : null)).catch(() => null); };
+export function appStandLesend(f, { stoss = wocheSelbstAnstossen, dazu = dazuLesen, an = wocheSelbstAn } = {}) {
   const ab = appStandAbonnieren(f); if (!an()) return ab;
-  const lies = () => { stoss({ abstand: 60000 }); }; lies();
+  const lies = () => { Promise.resolve(stoss({ abstand: 60000 })).then(() => { if (appStand()) dazu(); }, () => {}); }; lies();
   const uhren = VERSUCHE_MS.map((ms) => setTimeout(() => { if (!appStand()) lies(); }, ms)), takt = setInterval(lies, NEU_LESEN_MS);
   return () => { ab(); uhren.forEach(clearTimeout); clearInterval(takt); };
 }

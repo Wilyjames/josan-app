@@ -14,7 +14,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
+import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx"; import ModulKnopf from "./ModulKnopf.jsx"; import { fallZielId } from "../warum/adresse.js"; import { warumAn } from "../warum/schalter.js";   // pose l : la porte unique filtrée (sicht.js), jamais echt.js en direct ; Lot C·B (concept:v2_warum_1218, AUS : rien)
 import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
@@ -104,7 +104,7 @@ const hinScrollen = (anker) => { try { const e = document.querySelector(`[data-a
 export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt = null, gemeinsamQuelle = null, erneut = null }) {
   const gq = gemeinsamQuelle || {};
   useSyncExternalStore(gq.abonnieren || OHNE, gq.version || NULL_VERSION, gq.version || NULL_VERSION);
-  const stand = useSyncExternalStore(appStandLesend, appStand, appStand);
+  const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
   const echtAn = v2EchteDatenAn();
   const [runde, setRunde] = useState(0);
   const d = typeof daten === "function" ? (() => { try { return daten(); } catch { return null; } })() : daten;

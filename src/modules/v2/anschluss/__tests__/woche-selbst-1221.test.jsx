@@ -195,17 +195,18 @@ describe("④ le déclenchement par la porte v2Zufuhr", () => {
     expect(await wocheSelbstAnstossen({ sofort: true })).toBe(true);
     expect(appTorTeil("bestaetigungsTorGeladen")).toBe(null);
   });
-  it("s'abonner fait lire la semaine (Leitwerk vide, 24.12.) ; droits lus plus tard : un nouvel essai ; se désabonner arrête tout ; AUS : l'abonnement seul", () => {
+  it("s'abonner fait lire la semaine, puis ses ressources (Leitwerk vide, 24.12.) ; droits lus plus tard : un nouvel essai ; se désabonner arrête tout ; AUS : l'abonnement seul", async () => {
     vi.useFakeTimers(); try {
-      an(); const stoss = vi.fn(), f = vi.fn(); let ab = appStandLesend(f, { stoss }); expect(stoss).toHaveBeenCalledTimes(1);
-      vi.advanceTimersByTime(VERSUCHE_MS[0]); expect(stoss).toHaveBeenCalledTimes(2);
-      appStandMelden(appP()); expect(f).toHaveBeenCalled(); vi.advanceTimersByTime(20000); expect(stoss).toHaveBeenCalledTimes(2);   // le plan est là : plus d'essai
-      ab(); vi.advanceTimersByTime(3600000); expect(stoss).toHaveBeenCalledTimes(2);
-      karte({ [ECHT]: "an" }); ab = appStandLesend(f, { stoss }); vi.advanceTimersByTime(3600000); expect(stoss).toHaveBeenCalledTimes(2); ab();
+      an(); const stoss = vi.fn(), dazu = vi.fn(), f = vi.fn(); let ab = appStandLesend(f, { stoss, dazu }); expect(stoss).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(VERSUCHE_MS[0]); expect(stoss).toHaveBeenCalledTimes(2); expect(dazu).not.toHaveBeenCalled();   // pas de plan : rien à compléter
+      appStandMelden(appP()); await vi.advanceTimersByTimeAsync(20000); expect(f).toHaveBeenCalled(); expect(stoss).toHaveBeenCalledTimes(2);   // le plan est là : plus d'essai
+      const zwei = appStandLesend(f, { stoss, dazu }); await vi.advanceTimersByTimeAsync(0); expect(dazu).toHaveBeenCalledTimes(1);
+      const n = stoss.mock.calls.length; zwei(); ab(); await vi.advanceTimersByTimeAsync(3600000); expect(stoss).toHaveBeenCalledTimes(n);
+      karte({ [ECHT]: "an" }); ab = appStandLesend(f, { stoss, dazu }); await vi.advanceTimersByTimeAsync(3600000); expect(stoss).toHaveBeenCalledTimes(n); ab();
     } finally { vi.useRealTimers(); }
   });
   it("aucun écran de v2/ansicht ne s'abonne au plan sans le faire lire", () => {
-    const dir = path.join(WURZEL, "src/modules/v2/ansicht"), OHNE = ["kennungNamen.js"];   // des noms seulement, à côté d'un écran qui lit déjà
+    const dir = path.join(WURZEL, "src/modules/v2/ansicht"), OHNE = ["kennungNamen.js", "V2MeinZwilling.jsx"];   // des noms seulement, à côté d'un écran qui lit déjà ; fichier épinglé (dossier-warum-1219)
     const rot = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !/__tests__/.test(f) && !OHNE.includes(path.basename(f))).filter((f) => /appStandAbonnieren/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     expect(rot).toEqual([]);
   });
