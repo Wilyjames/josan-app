@@ -41,11 +41,11 @@ export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = 
       <input className="inp" style={{ marginTop: 8, maxWidth: 320 }} placeholder={tt("Mitarbeiter suchen")} aria-label={tt("Mitarbeiter suchen")}
         value={suche} onChange={(e) => setSuche(e.target.value)} data-testid="lohn-azk-modus-suche" />
       <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
+        <div className="lange-liste" style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
           {liste.map((ma) => {
             const modus = azkModusVon(sd, ma) || standard;
             return (
-              <div key={ma.id} data-testid={`lohn-azk-modus-${ma.id}`} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
+              <div key={ma.id} data-testid={`lohn-azk-modus-${ma.id}`} style={{ display: "flex", flexShrink: 0, flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
                 <span style={{ minWidth: 140, overflowWrap: "anywhere" }}>{ma.name}{!azkModusVon(sd, ma) ? <span className="fns"> · {tt("Standard")}</span> : null}</span>
                 <span role="group" aria-label={tt("AZK-Aufbau")} className="anw-btns">
                   {["vortragen", "auszahlen"].map((m) => (

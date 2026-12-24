@@ -1,8 +1,8 @@
 // S5 (24.12.2026) — « 298 offene Entscheidungen » : une ligne par mois, une ligne dès le sixième cas pareil ; aucun cas perdu.
 import { describe, expect, it } from "vitest";
-import { kompassZahl, lohnMinuten, zeilenVon, LOHN_SATZ } from "../entscheidungZeilen.js";
-import { kompassFuerProfil, ohneVertagte } from "../kompass.js";
-import { josanZahl } from "../smart/beifahrer.js";
+import { faelleZahl, kompassFaelle, kompassZahl, lohnMinuten, zeilenVon, LOHN_SATZ } from "../entscheidungZeilen.js";
+import { kompassFuerProfil, ohneVertagte } from "../kompass.js"; import { zaehlerFuerMenue } from "../entscheidungen.js";
+import { josanZahl } from "../smart/beifahrer.js"; import { zeilenFaelle, zeilenStunden } from "../../components/zeilenWorte.js";
 import { radarSicht } from "../../modules/koordination/sichten.js";
 import { wasLiegtBei } from "../../modules/zwillingNeu/kern/liste.js"; import { zahlenVon } from "../../modules/zwillingNeu/kern/bestand.js";
 
@@ -17,14 +17,16 @@ describe("eine Zeile je Monat", () => {
     expect(z.map((x) => [x.monat || null, x.gruppe ? x.anzahl : 1]).sort()).toEqual([["2026-10", 10], ["2026-11", 3], [null, 1]].sort());
     expect(z.find((x) => x.monat).text).toBe(LOHN_SATZ);
   });
-  it("les heures en plus et en moins ; un cas sans mesure : pas de total", () => {
-    expect(z.find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 240, weniger: 120 });
+  it("les heures en plus et en moins ; un cas sans mesure : le total dit combien il en a lu", () => {
+    expect(z.find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 240, weniger: 120, von: 10 });
     expect(zeilenVon(f, null).find((x) => x.monat === "2026-10").stunden).toBe(null);
-    expect(zeilenVon(f, lohnMinuten({ lohnIstAbweichung: welt.lohnIstAbweichung.slice(1) })).find((x) => x.monat === "2026-10").stunden).toBe(null);
+    expect(zeilenVon(f, lohnMinuten({ lohnIstAbweichung: welt.lohnIstAbweichung.slice(1) })).find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 210, weniger: 120, von: 9 });
+    expect(lohnMinuten({ lohnStunden: welt.lohnIstAbweichung })).toEqual(lohnMinuten(welt)); expect(lohnMinuten({})).toBe(null);
+    const o = z.find((x) => x.monat === "2026-10"); expect(zeilenStunden(o)).toBe("Mehr: 4 Std. · Weniger: 2 Std."); expect(zeilenStunden({ ...o, stunden: { ...o.stunden, von: 9 } })).toContain("(Stunden für 9 von 10 gelesen)"); expect(zeilenStunden({ ...o, stunden: null })).toBe("Stunden: nicht gelesen");
   });
   it("deux personnes sur la même Schicht : un cas, leurs heures ajoutées", () => {
     const w = { lohnIstAbweichung: [{ sid: "a", tag: "2026-10-01", minuten: 30 }, { sid: "a", tag: "2026-10-01", minuten: 60 }, { sid: "b", tag: "2026-10-02", minuten: -30 }] };
-    expect(zeilenVon(radarSicht("lohn", w).fakten, lohnMinuten(w)).find((x) => x.monat).stunden).toEqual({ mehr: 90, weniger: 30 });
+    expect(zeilenVon(radarSicht("lohn", w).fakten, lohnMinuten(w)).find((x) => x.monat).stunden).toEqual({ mehr: 90, weniger: 30, von: 2 });
   });
   it("aucun cas ne se perd", () => expect(alleIds(z)).toEqual(f.map((e) => e.id).sort()));
 });
@@ -44,13 +46,16 @@ describe("plus de cinq cas pareils", () => {
 });
 
 describe("le même nombre partout", () => {
-  it("Kompass, bouton de Josan et Radar disent les mêmes lignes ; pas lu : null", () => {
+  it("Kompass, bouton de Josan et Radar : les mêmes lignes et les mêmes cas, ceux de la pastille du menu ; pas lu : null", () => {
     for (const p of ["chefin", "lohn"]) {
       const n = kompassZahl(kompassFuerProfil(p, welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] }));
-      expect(n).toBe(3); expect(josanZahl(p, welt, { jetzt: "2026-12-24T08:00:00Z" }).zahl).toBe(n);
+      expect(n).toBe(3); expect(josanZahl(p, welt, { jetzt: "2026-12-24T08:00:00Z" })).toMatchObject({ zahl: 14, zeilen: n });
+      expect(Object.values(zaehlerFuerMenue(p, welt)).reduce((a, b) => a + (b || 0), 0)).toBe(14); expect(kompassFaelle(kompassFuerProfil(p, welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] }))).toBe(14);
       expect(zeilenVon(radarSicht(p, welt).fakten).length).toBe(n);
     }
-    expect(kompassZahl(kompassFuerProfil("chefin", null))).toBe(null);
+    expect(kompassZahl(kompassFuerProfil("chefin", null))).toBe(null); expect(kompassFaelle(kompassFuerProfil("chefin", null))).toBe(null);
+    expect(faelleZahl([{ id: "a", anzahl: 7 }, { id: "b" }, { id: "c", nichtGemessen: true }])).toBe(8);   // Wortlaut 294 : une source qui rend « 7 » fait sept cas
+    expect([zeilenFaelle(5, 298), zeilenFaelle(1, 1), zeilenFaelle(0, 0)]).toEqual(["5 Zeilen · 298 Fälle", "1 Zeile · 1 Fall", "0"]);
   });
   it("ce qui est vertagt sort des deux de la même façon", () => {
     const f = radarSicht("chefin", welt).fakten, a = [{ id: f[0].id, art: "vertagt", grund: "nächste Woche", bis: "2027-01-05", zeit: "2026-12-23T08:00:00Z", wer: "x" }], jetzt = "2026-12-24T08:00:00Z";
@@ -67,7 +72,7 @@ describe("« Mein Überblick » und die Lage", () => {
   });
   it("die Liste selbst sagt dasselbe wie der Kompass", () => {
     const f = radarSicht("chefin", welt).fakten, l = wasLiegtBei({ profil: "chefin", jetzt: Date.parse("2026-12-24T08:00:00Z"), teile: { FILES: { chefin: { faelle: f, abgeglichen: true } } } });
-    expect(zahlenVon(l).offen).toBe(kompassZahl(kompassFuerProfil("chefin", welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] })));
+    expect(zahlenVon(l)).toMatchObject({ offen: kompassZahl(kompassFuerProfil("chefin", welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] })), faelle: 14 });
   });
   it("ohne Datei des Kompass : wie gestern, jede Sache zählt", () => expect(zahlenVon({ eintraege: [{ id: "1", dringend: true }, { id: "2" }] })).toEqual({ offen: 2, rot: 1 }));
 });

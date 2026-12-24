@@ -15,6 +15,7 @@ import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { maByName } from "../../lib/lohn.js";
+import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { txt, klein, nurZeichen, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
@@ -244,6 +245,7 @@ export function mitBueroTueren(tueren) {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });
       const hinweis = [r.schon.length ? `Heute schon gefragt: ${r.schon.join(", ")}` : "", r.ohneKonto.length ? `Ohne Konto in der App, nicht erreicht: ${r.ohneKonto.join(", ")}` : "", r.fehler.length ? `Nicht gesendet: ${r.fehler.map((f) => f.name).join(", ")} (${[...new Set(r.fehler.map((f) => f.text))].join(", ")})` : ""].filter(Boolean).join(" · ") || null;
+      if (r.unklar.length) return { ...nein(ANTWORT_FEHLT.code, `${[r.gesendet.length ? `Gesendet: ${r.gesendet.join(", ")}` : "", `Nicht bestätigt: ${r.unklar.join(", ")}`, hinweis || ""].filter(Boolean).join(" · ")}. ${ANTWORT_FEHLT.text}`), ids: neu, teil: neu.length > 0 };
       return r.gesendet.length || (r.schon.length && !r.fehler.length) ? { ok: true, ids: neu, hinweis } : nein("nicht_gesendet", hinweis || "Es wurde nichts gesendet.");
     },
     bittenZurueck: async ({ ergebnis } = {}) => {
@@ -252,8 +254,9 @@ export function mitBueroTueren(tueren) {
       return offen ? nein("teilweise", `${offen} von ${ids.length} Anfragen ließen sich nicht zurückziehen.`) : { ok: true };
     },
     [BUERO_TUER.LN]: async ({ boxen = [], von: wer = null } = {}) => {
-      const repo = await lnR(); const vorher = new Set((await repo.list()).filter((a) => a && a.status === "offen").map((a) => a.key)); const neu = []; const weg = []; let grund = null;
-      for (const { von, ...b } of boxen) { try { await repo.anfordern({ ...b, von, wer, clientRequestId: `josan:${b.key}:${berlinTag(new Date())}` }); if (!vorher.has(b.key)) neu.push(b.key); } catch (e) { weg.push(b.titel); grund = txt(e && e.message) || null; } }
+      const repo = await lnR(); const vorher = new Set((await repo.list()).filter((a) => a && a.status === "offen").map((a) => a.key)); const neu = []; const weg = []; const offen = []; let grund = null;
+      for (const { von, ...b } of boxen) { const ab = spurJetzt(); try { await repo.anfordern({ ...b, von, wer, clientRequestId: `josan:${b.key}:${berlinTag(new Date())}` }); if (!vorher.has(b.key)) neu.push(b.key); } catch (e) { if (urteil(e, ab).art !== "nein") { offen.push(b.titel); continue; } weg.push(b.titel); grund = txt(e && e.message) || null; } }
+      if (offen.length) return { ...nein(ANTWORT_FEHLT.code, `Nicht bestätigt: ${offen.join(", ")}${weg.length ? ` · Nicht gesendet: ${weg.join(", ")}` : ""}. ${ANTWORT_FEHLT.text}`), keys: neu, teil: neu.length > 0 };
       if (weg.length === boxen.length) return nein("nicht_gesendet", grund || "Es wurde nichts gesendet.");
       const erinnert = boxen.filter((b) => vorher.has(b.key) && !weg.includes(b.titel)).map((b) => b.titel);
       return { ok: true, keys: neu, hinweis: [erinnert.length ? `War schon angefordert, jetzt erinnert: ${erinnert.join(", ")}` : "", weg.length ? `Nicht gesendet: ${weg.join(", ")}` : ""].filter(Boolean).join(" · ") || null };

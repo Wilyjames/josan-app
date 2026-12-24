@@ -5,6 +5,7 @@
 //  Type du serveur « erinnerung » : il ne coche rien à la place de la personne, elle répond dans son écran habituel.
 //  La même demande, le même jour, a la même id : un double clic ne demande pas deux fois.
 // ============================================================
+import { antwortFehlt, mitZweiterFrage } from "../../../lib/assistent/antwortFehlt.js";
 import { schichtSegment, berlinTeile, berlinMinuten, plusTage } from "../../v2/kern/zeit.js";
 
 export const BITTE = Object.freeze({
@@ -34,15 +35,15 @@ export function bittenBauen({ art, personen = [], jetztMs }) {
   return { bitten, ohneAkte, frist };
 }
 
-/** Envoie l'une après l'autre ; ce qui échoue est nommé. → { gesendet:[name], schon:[name], ohneKonto:[name], fehler:[{name, text}] } */
+/** Envoie l'une après l'autre ; ce qui échoue est nommé. → { gesendet:[name], schon:[name], ohneKonto:[name], fehler:[{name, text}], unklar:[name] : keine Antwort vom Server } */
 export async function bittenSenden(bitten, stellen) {
-  const r = { gesendet: [], schon: [], ohneKonto: [], fehler: [] };
+  const r = { gesendet: [], schon: [], ohneKonto: [], fehler: [], unklar: [] };
   for (const { name, ...a } of bitten) {
     try {
-      const x = await stellen(a);
+      const x = await mitZweiterFrage(() => stellen(a));   // même id : le serveur ne demande pas deux fois
       if (x && Array.isArray(x.ohne_konto) && x.ohne_konto.length) r.ohneKonto.push(name);
       else (x && x.neu === false ? r.schon : r.gesendet).push(name);
-    } catch (e) { const t = rein(e && e.message); if (/Kein Empfänger mit Konto/.test(t)) r.ohneKonto.push(name); else r.fehler.push({ name, text: t || "Nicht gesendet" }); }
+    } catch (e) { const t = rein(e && e.message); if (antwortFehlt(e)) r.unklar.push(name); else if (/Kein Empfänger mit Konto/.test(t)) r.ohneKonto.push(name); else r.fehler.push({ name, text: t || "Nicht gesendet" }); }
   }
   return r;
 }

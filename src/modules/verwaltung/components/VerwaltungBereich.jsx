@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { oderLuecke, zahlOderStrich, wochenGelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { oderLuecke, zahlOderStrich, wochenGelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -433,7 +433,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   </div>
                 )
                 : (
-                  <div className={vorschau.dossiers.length > 4 ? "kf-liste" : "kf-liste ganz"}>{/* CSS-TELEFON 24.12 (Chef : « scrolling, pas trop encombrant ») : une longue liste défile dans la boîte commune, une courte se lit en entier */}
+                  <div className="kf-liste ganz">
                     {vorschau.dossiers.map((d) => (
                       <div key={d.id} className={"kf-item "
                         + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
@@ -605,8 +605,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
         <span className="sec-t">{tt("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten.")}</div>
-        <div className="table-scroll" style={{ marginTop: 8 }}>
-          <table className="tbl"><thead><tr>
+        <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+          <table className="tbl tbl-karten vw-tbl"><thead><tr>
             <th>{tt("Mitarbeiter")}</th>
             {vw.dokumentTypen.map((t) => <th key={t.id} title={t.name}>{istMedizinisch(t.kategorie) ? "🔒 " : ""}{t.name}</th>)}
           </tr></thead><tbody>
@@ -631,10 +631,10 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                 title={tt("Unterlagenkasten öffnen")}>
                 {/* 04.09 (22 h 40), Proprietaire : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
-                <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
+                <td className="b" data-lbl={tt("Mitarbeiter")}><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
-                    && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}</td>
-                {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
+                    && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}<div className="kf-item-g" data-testid="uebersicht-vorhanden">{vw.dokumentTypen.filter((t) => jeTyp.has(t.id)).length} {tt("von")} {vw.dokumentTypen.length} {tt("Dokumenten vorhanden")}</div></td>
+                {vw.dokumentTypen.map((t) => <td key={t.id} className={jeTyp.has(t.id) ? undefined : "abw-md"} data-lbl={(istMedizinisch(t.kategorie) ? "🔒 " : "") + t.name}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns"><LeereListeStattZahl quelle="app:stammdaten" leer>{tt("Keine Mitarbeiter.")}</LeereListeStattZahl></td></tr>}
           </tbody></table>
@@ -743,14 +743,14 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   };
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="verwaltung.dokumenttypen">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂️")}</span>
         <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
+          onClick={(e) => { hinMelden(e.currentTarget); setForm({ name: "", kategorie: "schein", pflicht: false,
             voraussetzungFuerFunktionen: [],
-            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
+            warnungTage: warnungTageText(null) }); }}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schreibwache-refus">🔒 {wacheFehler}</div>}
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}

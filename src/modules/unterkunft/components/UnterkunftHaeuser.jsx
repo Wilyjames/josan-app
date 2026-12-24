@@ -432,7 +432,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             <span className="grow">🏠 {fokusTreffer[0].name}</span>
             {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
           </div>}
-        {gezeigt.map((u) => {
+        <div className="lange-liste">{gezeigt.map((u) => {
           const belegt = belegungAm(u, heute());
           // AUDIT G05 : meme source de verite que la carte du dessous.
           const quote = auslastungAm(u, heute(), zuordnungen);
@@ -837,7 +837,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   </div>
                 </div>}
             </div>);
-        })}
+        })}</div>
         {/* 05.09.2026, ronde PREMIUM (langue de design §7) — L'ETAT VIDE A UNE
             FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
             n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le

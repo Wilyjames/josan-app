@@ -43,7 +43,7 @@ const DOK = { da: () => typeof document === "undefined" || !document.hidden, hoe
 export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, weg = null, nebenan = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
   const da = MERK.wer === wer && MERK.wert;
   let lebt = true, D = null, H = null, abRuhe = null, abSicht = null, uhr = null, S = da ? { ...da.stand, frisch: false, rechnet: true } : { ...LEER, rechnet: true };
-  let wach = true, offen = null, gelaufen = false, ganz = da ? da.ganz : false;   // `offen` : ce qui a changé et attend un regard ; `ganz` : rien ne manquait au dernier résultat
+  let wach = true, offen = null, gelaufen = false, begonnen = -Infinity, gebeten = -Infinity, ganz = da ? da.ganz : false;   // `offen` : ce qui a changé et attend un regard ; `ganz` : rien ne manquait au dernier résultat
   const hoerer = new Set(), setz = (neu) => { if (!lebt) return; S = { ...S, ...neu }; if (S.gelesen != null) MERK = { wer, wert: { ganz, stand: { FAELLE: S.FAELLE, DRAN: S.DRAN, gelesen: S.gelesen } } }; for (const f of [...hoerer]) { try { f(); } catch (e) { console.error(e); } } };
   const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); if (weg) weg(); };
   const fertig = (r) => {
@@ -61,7 +61,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
   /** Refaire ce qui attend, si quelqu'un regarde. */
   const weiter = () => {
     if (!lebt || !D || !offen || !wach || !sicht.da()) return; if (!gilt()) { halt(); return; }
-    const o = offen; offen = null; clearTimeout(uhr);
+    const o = offen; offen = null; begonnen = jetzt(); clearTimeout(uhr);
     if (gelaufen && !o.has("*")) { D.geaendert(o); return; }
     gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start(S.gelesen != null)).catch(gefallen);
   };
@@ -84,6 +84,8 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
   abSicht = sicht.hoeren(() => weiter()); abRuhe = ruhe(() => { if (lebt) los(); });
   return {
     stand: () => S, abonnieren(f) { hoerer.add(f); return () => hoerer.delete(f); }, halt, lebt: () => lebt, /** le Worker de la liste, pour un calcul de plus ; null : il ne tourne pas */ nebenan: () => (lebt && nebenan ? nebenan() : null),
+    /** Quelque chose a été décidé à `ms` : un résultat lu avant n'est plus frais, même de deux minutes ; il est refait tout de suite, une seule fois par décision. */
+    nach(ms) { if (!lebt || !(ms > gebeten) || S.gelesen == null || ms <= S.gelesen || (S.rechnet && begonnen >= ms)) return; gebeten = ms; noetig(["*"]); },
     /** false : plus personne ne regarde ; les changements sont notés, rien n'est calculé. true : ce qui attend est refait, et tout après 5 minutes. */
     regard(an) { wach = an; if (an) { if (gelaufen && S.gelesen != null && jetzt() - S.gelesen >= FRISCH_MS) noetig(["*"]); else weiter(); } },
   };
@@ -98,7 +100,7 @@ export function berechnetGeteilt(porten, { nach = FRISCH_MS } = {}) {
   clearTimeout(g.weg); if (++g.n === 1) g.B.regard(true);
   const mein = new Set(); let zu = false;
   return {
-    stand: g.B.stand, nebenan: g.B.nebenan, abonnieren(f) { const ab = g.B.abonnieren(f); mein.add(ab); return () => { mein.delete(ab); ab(); }; },
+    stand: g.B.stand, nebenan: g.B.nebenan, nach: g.B.nach, abonnieren(f) { const ab = g.B.abonnieren(f); mein.add(ab); return () => { mein.delete(ab); ab(); }; },
     halt() { if (zu) return; zu = true; for (const ab of mein) ab(); if (--g.n) return; g.B.regard(false); g.weg = setTimeout(g.aus, nach); },
   };
 }

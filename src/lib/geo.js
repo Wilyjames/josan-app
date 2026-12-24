@@ -295,7 +295,7 @@ export async function geoCacheVorladen(adressen){
 //  remplacement du texte tape est un geste de l ecran, jamais le sien.
 // ============================================================
 export const ADRESSE_QUELLE = Object.freeze({ NOMINATIM: "nominatim", PHOTON: "photon", CACHE: "cache" });
-const ADRESSE_CACHE = {};
+const ADRESSE_CACHE = {}; export const adressenGefunden = () => Object.values(ADRESSE_CACHE).filter(Boolean).map((a) => a.anzeige);   // ce que cette page vient de trouver
 
 /** Ville d une reponse d adresse : la premiere case renseignee, du plus precis au plus large. */
 function ortAusAntwort(a){

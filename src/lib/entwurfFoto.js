@@ -27,7 +27,9 @@ export function fotoLager({ konto, haltbar, jetzt = Date.now, tor = dateiWarteId
     ohne: (form, feld, platz, anzahl) => reihe(async () => { const key = form + TREN + feld, e = await tor.get(key); if (!e) return;
       if (e.dateien.length !== anzahl || anzahl < 2) await tor.del(key); else await tor.set(key, { ...e, dateien: e.dateien.filter((_, i) => i !== platz) }); }),
     weg: (form, feld) => reihe(() => (feld === undefined ? alle(form, tor.del) : tor.del(form + TREN + feld))),
-    /** Au démarrage : ce qui est trop vieux ou d'un autre compte part. */
-    kehren: () => reihe(async () => { for (const k of await tor.keys()) if (!gilt(await tor.get(k))) await tor.del(k); }),
+    /** Le ménage : trop vieux, d'un autre compte que `k` (vide : personne n'est connecté, rien n'est à un autre), ou plus nommé par le brouillon. */
+    kehren: (k, genannt) => reihe(async () => { for (const key of await tor.keys()) { const e = await tor.get(key); if (!e || jetzt() - e.t >= haltbar || (k && e.konto !== k) || !genannt(...String(key).split(TREN))) await tor.del(key); } }),
+    /** « Abmelden » : tout part, après ce qui était encore en train de s'écrire. */
+    alles: () => reihe(async () => { for (const key of await tor.keys()) await tor.del(key); }),
   };
 }

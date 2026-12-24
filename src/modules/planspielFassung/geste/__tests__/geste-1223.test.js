@@ -38,6 +38,7 @@ describe("Vertrag", () => {
     leg(1000); expect(ablageNehmen(sp, 2000).ok).toBe(true); expect(ablageNehmen(sp, 2000)).toBe(null);
     leg(1000); expect(ablageNehmen(sp, 1000 + 11 * 60000)).toMatchObject({ ok: false }); expect(m.size).toBe(0);
     m.set(ABLAGE, "{"); expect(ablageNehmen(sp).ok).toBe(false);
+    for (const [zurueck, soll] of [["/entscheidungen", "/entscheidungen"], ["//boese.example", undefined], ["https://boese.example", undefined], [undefined, undefined]]) { m.set(ABLAGE, JSON.stringify({ am: 1000, geste: M({ schichten: [S()] }), zurueck })); expect(ablageNehmen(sp, 2000).zurueck).toBe(soll); }
   });
   it("nur aus unserem Rahmen, gleiche Herkunft, richtiger Pfad", () => {
     const s = { location: { pathname: "/planspiel-fassung/" } }, f = { location: { pathname: "/anders/" } }, w = { location: { origin: "https://a" }, document: { querySelectorAll: () => [{ contentWindow: s }, { contentWindow: f }] } };
@@ -113,6 +114,20 @@ describe("Vom Weg zum Schritt", () => {
     x.welt.fz[0].tuevBis = "2026-01-01"; const r = await los(); expect(arten(r)).toEqual(["plan.ersatz", "fahrzeug.zuordnen", "plan.senden"]); expect(r.fehlt[0]).toContain("kann nicht übergeben werden");
     x.welt.fz[0].tuevBis = ""; x.welt.fz[0].status = "werkstatt"; const y = await los(); expect(arten(y)).toContain("plan.senden");
     const plan = await handPlan(y.aktionen, { porten: x.p }); expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen")).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Achtung: Fahrzeug in der Werkstatt") });
+  });
+  it("die Person, die der Fall nennt, geht vor einer anderen Kranken derselben Schicht", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"], ["Cora Probe", "150"]] } }]), los = async (faelltAus) => (await uebersetzen(lies(M({ schichten: [S()], faelltAus })), x.p)).aktionen[0];
+    expect(await los([])).toMatchObject({ art: "plan.ersatz", werte: { abwesender: "Anton Beispiel" } });   // sans nom dans le cas : la personne malade
+    expect(await los([{ name: "Cora Probe", von: "2026-12-22", bis: "2026-12-22" }])).toMatchObject({ art: "plan.besetzen", werte: { pi: 1, statt: "Cora Probe", name: "Berta Muster" } });
+  });
+  it("Fahrzeug ohne TÜV: der Fahrer gibt es zuerst zurück, dann bekommt er das neue ; eines in Ordnung bleibt bei ihm", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [] } }]); x.welt.fz.push({ id: "f9", kennzeichen: "B-XX 9", name: "Bus 9", mitarbeiterId: "m2", tuevBis: "2026-01-01" }); x.welt.fzWer.f9 = "Berta Muster"; x.welt.fz[0].mitarbeiterId = null;
+    const los = () => uebersetzen(lies(M({ schichten: [S({ personen: [], fahrzeug: { name: "B-XX 1", fahrer: "Berta Muster" } })] })), x.p), porten = { ...x.p, accord: true };
+    const r = await los(); expect(r.aktionen.map((a) => [a.werte.fahrzeugId, a.werte.mitarbeiterId])).toEqual([["f9", ""], ["f1", "m2"]]);
+    const plan = await handPlan(r.aktionen, { porten }); expect(plan.schritte.map((q) => [q.stand, q.zurueck.moeglich])).toEqual([["bereit", false], ["bereit", true]]);
+    const erg = await handAusfuehren(plan, { ja: true, porten, accord: true }); expect(erg.stand).toBe("ganz"); expect(x.welt.fz.map((f) => f.mitarbeiterId).slice(-1)).toEqual([null]); expect(x.welt.fz[0].mitarbeiterId).toBe("m2");
+    x.welt.fz[0].mitarbeiterId = null; Object.assign(x.welt.fz[x.welt.fz.length - 1], { mitarbeiterId: "m2", tuevBis: "2030-01-01" }); const y = await los(); expect(y.aktionen).toHaveLength(1);
+    expect((await handPlan(y.aktionen, { porten })).schritte[0].grund).toContain("fährt bereits B-XX 9");
   });
   it("die Aufgabe nennt Baustelle, Tag und Sache ; zwei Schichten haben nie denselben Titel", async () => {
     const x = welt([{ titel: ["", "Halle", "Halle", "", "", "", ""], z: { 1: [["Anton Beispiel", "150"]], 2: [["Anton Beispiel", "150"]] } }]), O = (id, mehr) => ({ profil: "unterkunft", name: "Unterkunft", z: "w", titel: "Bett: Bedarf nicht geprüft (Berta Muster → Baustelle)", text: "Die Entfernung ist nicht gelesen.", ids: [id], ...mehr });
