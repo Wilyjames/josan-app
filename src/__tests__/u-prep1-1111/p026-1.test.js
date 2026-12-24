@@ -30,8 +30,8 @@ describe("A.u-prep1 · 026-1 — la fin de la Nachtschicht arrive à la porte", 
     expect(zellenTuer(1, 4).bis).toBe("2026-11-09+5");
   });
   it("la Bereitschaft (l'écran) passe la même fin", () => {
-    const i = zeileNr("nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,");
-    expect(APP[i + 1].trim()).toBe("clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d));");
+    const i = zeileNr("nichtPlanbar:(()=>{const u=nurSicher(tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,");   // 24.12 : seuls les motifs sûrs s'affichent (nurSicher)
+    expect(APP[i + 1].trim()).toBe("clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d)));");
   });
 });
 describe("A.u-prep1 · 026-1 — témoins", () => {

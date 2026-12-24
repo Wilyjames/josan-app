@@ -7,7 +7,7 @@ import { tagVon, werktageZwischen } from "../../planspiel1215/host/plan1222/abla
 import { ablaufName, katalogLesbar } from "../../planspielFassung/direkt/ablaufNamen.js";
 import { weitergabePruefen, weitergebenText } from "../../tagesbericht/ablauf.js";
 import { rollenVon } from "../../tagesbericht/profilEmpfang.js";
-import { anlassText } from "../../tagesbericht/ablaufSicht.js";
+import { anlassText } from "../../tagesbericht/ablaufSicht.js"; import { anlassKlar } from "../../tagesbericht/anlassName.js";
 import { gesteFuer } from "./gesten.js";
 import { textOhne } from "../entscheidung/privat.js";
 import { tagKurz } from "../entscheidung/worte.js";
@@ -113,13 +113,15 @@ function eintrag(p, kontext, heute, drole, hand, leser) {
   return { ...e, antworten, geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
 }
 
+/** Pour quel chantier, quel client : le texte écrit, ou le nom retrouvé d'un événement (M5) ; pas encore lu : sa sorte en clair. */
+const anlassVon = (kette, quellen) => anlassKlar(kette.kontext && kette.kontext.anlass, quellen && quellen.anlassNamen) || anlassText(kette);
 /** Pas lu reste pas lu (null) ; l'occasion passe la même règle que dans la liste. */
 const fertigOhne = (q, heute, leser) => { const l = fertigHeute(q, heute); return l && l.map((x) => ({ ...x, anlass: textOhne(x.anlass, leser) })); };
 /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
  *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
 export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
   const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf, jaHaengt: true });
-  const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
+  const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassVon(e.kette, quellen)]));
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
@@ -132,7 +134,7 @@ export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, han
 export function fertigHeute(quellen, heute) {
   const D = quellen && quellen.dossiers; if (!D || !Array.isArray(D.ketten) || quellen.fertigGelesen === false) return null;
   return D.ketten.filter((d) => d && d.kette && !d.kette.abgebrochen && L(d.lage).length && d.lage.every((z) => z && z.stand === "erledigt"))
-    .map((d) => ({ id: String(d.kette.id), name: ablaufName(((((d.kette.kontext || {}).folge || {}).modell || {}).name) || "Ablauf ohne Namen"), anlass: anlassText(d.kette), schritte: d.lage.length,
+    .map((d) => ({ id: String(d.kette.id), name: ablaufName(((((d.kette.kontext || {}).folge || {}).modell || {}).name) || "Ablauf ohne Namen"), anlass: anlassVon(d.kette, quellen), schritte: d.lage.length,
       am: d.lage.flatMap((z) => [z.aufgabe, ...L(z.teile).map((x) => x && x.aufgabe)]).map((a) => tagVon(a && a.erledigtAm)).filter(Boolean).sort().pop() || null }))
     .filter((x) => x.am === heute);
 }

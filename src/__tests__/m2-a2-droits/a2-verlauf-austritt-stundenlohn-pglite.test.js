@@ -59,7 +59,7 @@ const form = () => q(`select p.oid::regprocedure::text f, p.prosecdef, p.provola
                               coalesce(p.proacl::text, '') acl from pg_proc p where p.oid = any($1::regprocedure[]) order by 1`, [FUNKS]);
 beforeAll(async () => {
   expect(MIG.length, "la migration du lot est dans la chaîne").toBe(1);
-  db = await r32Base({ ohne: MIG });   // la chaîne d'aujourd'hui (prod 36) : l'instantané VOR
+  db = await r32Base({ ohne: [...MIG] });   // la chaîne d'aujourd'hui (prod 36) : l'instantané VOR
   for (const [i, r] of ROLLEN.entries()) {
     await q("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.a2e@test`]);
     await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', $3) on conflict (id) do nothing",

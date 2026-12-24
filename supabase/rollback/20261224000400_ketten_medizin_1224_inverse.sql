@@ -3,6 +3,14 @@
 --   select public.ketten_medizin_zuruecksetzen(true);   nach dieser Datei zurück. Hat die Kopie Zeilen, bleiben Kopie, Zurücksetzen und Löschlauf stehen (30 Tage) ;
 --   danach diese Datei noch einmal spielen : sie nimmt den Rest weg.
 drop trigger if exists trg_12_ketten_medizin on public.app_state;
+-- Die Probe (dokumente_wache_probe) folgt den BEFORE-UPDATE-Auslösern von app_state, wie nach 20261113432980.
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;
 do $do$
 begin
   if to_regclass('public.planung_kv_eintraege') is not null then drop trigger if exists trg_12_ketten_medizin on public.planung_kv_eintraege; end if;

@@ -7,6 +7,7 @@
 //    (team_fuer_dich_lesen, team_anforderung_antworten — le serveur juge).
 //  - Erklärungen : nichtkonformitaetenRepository.liste + erklaerungenFuer
 //    (lecture ; la réponse se donne dans MaNkErklaerungen, onglet Anträge).
+//  - Material à rendre (P106) : materialRepository.uebersicht, seulement dans le fil Material.
 //  Sans lecture (démo, hors ligne, refus) : rien n'est montré, rien inventé.
 //  nurLesen (= viewAs) : aucune carte — les lectures sont celles du compte connecté.
 //  onVorlage : met un début de message dans le champ du fil (« Bitte abholen ») ;
@@ -16,7 +17,7 @@ import { useEffect, useState } from "react";
 import { tt as ttStd } from "../../../i18n.js"; import { glockeFrischAn, useFrischeLesung } from "../../../lib/glockeFrisch.js";   // Lot 1061-b
 import { anforderungenRepository } from "../../anforderungen/index.js";
 import { nichtkonformitaetenRepository, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js";
-import { anforderungKarte, erklaerungKarte, kartenFuerFaden, checklisteKnopf } from "./todoKarten.js";
+import { anforderungKarte, erklaerungKarte, kartenFuerFaden, checklisteKnopf } from "./todoKarten.js"; import { materialKartenLesen } from "./materialKarten.js";   // P106 : le matériel à rendre
 
 const STIL_ID = "ma-todo-karten-stil";
 const CSS = `
@@ -50,10 +51,11 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
   const [nachlauf, setNachlauf] = useState(0); const [frisch] = useState(glockeFrischAn);   // Lot 1061-b : après les états d'hier
   const meId = (me && me.id) || null;
   const meName = (me && me.name) || name || "";
-  const fq = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "todo-karten", meId || "", meName], nachlauf, lesen: () => {   // Lot 1061-b : AN = useQuery (geste, focus, 30 s), même lecture que l'effet
+  const matLesen = () => materialKartenLesen({ abteilung, name: meName, id: meId });
+  const fq = useFrischeLesung({ an: frisch, aktiv: !nurLesen, schluessel: ["anforderungen", "todo-karten", meId || "", meName, ...(abteilung === "material" ? ["material"] : [])], nachlauf, lesen: () => {   // Lot 1061-b : AN = useQuery (geste, focus, 30 s), même lecture que l'effet
     const a = Promise.resolve().then(() => repo.fuerDich()).then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
     const n = Promise.resolve().then(() => nkRepo.liste()).then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
-    return Promise.all([a, n]).then(([x, y]) => [...x, ...y].filter(Boolean)); } });
+    return Promise.all([a, n, matLesen()]).then(([x, y, z]) => [...x, ...y, ...z].filter(Boolean)); } });
 
   useEffect(() => {
     stilEinsetzen();
@@ -63,9 +65,10 @@ export default function MaTodoKarten({ konvId = null, abteilung = null, me = nul
       .then((l) => (Array.isArray(l && l.offen) ? l.offen.map(anforderungKarte) : []), () => []);
     const n = Promise.resolve().then(() => nkRepo.liste())
       .then((alle) => (erklaerungenFuer(alle, { name: meName, maId: meId || "" }) || []).map(erklaerungKarte), () => []);
-    Promise.all([a, n]).then(([x, y]) => { if (!tot) setKarten([...x, ...y].filter(Boolean)); });
+    Promise.all([a, n, matLesen()]).then(([x, y, z]) => { if (!tot) setKarten([...x, ...y, ...z].filter(Boolean)); });
     return () => { tot = true; };
-  }, [repo, nkRepo, meId, meName, nachlauf, nurLesen, frisch]); const karten = frisch ? (fq.data !== undefined ? fq.data : anfang) : kartenS;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repo, nkRepo, abteilung, meId, meName, nachlauf, nurLesen, frisch]); const karten = frisch ? (fq.data !== undefined ? fq.data : anfang) : kartenS;
 
   const hier = kartenFuerFaden(karten, { konvId, abteilung });
   // Nur-Ansicht (= viewAs) : team_fuer_dich_lesen lit le compte CONNECTÉ, pas le

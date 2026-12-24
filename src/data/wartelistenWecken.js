@@ -15,6 +15,8 @@ export const LISTEN = [
   ["josan:chat:reaktion:warten:", () => import("../modules/chat/reaktionWarten.js")],
   ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],
   ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
+  // MA-2 (23.12) : le Bautagebuch n'était renvoyé que si sa Schicht était rouverte dans le Plan. Sa liste vide s'écrit « [] » : rien à charger.
+  ["bautagebuch:ausstehend", () => (globalThis.localStorage?.getItem("bautagebuch:ausstehend") === "[]" ? null : import("../modules/bautagebuch/repository.js").then((m) => { m.wacheStarten(); return m; }))],
 ];
 /** Charge le module de chaque liste qui a une ligne sur l'appareil. Rend les préfixes réveillés. */
 export async function wartelistenWecken({ lager = localStorage, listen = LISTEN } = {}) {

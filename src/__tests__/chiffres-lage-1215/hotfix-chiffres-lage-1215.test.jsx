@@ -20,7 +20,7 @@ import { ohneBilanzRem, ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";  
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import crypto from "node:crypto"; import { kvlStilDamals } from "../c4-gardes-1223/_kvlStil.js";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
@@ -31,7 +31,7 @@ const K = "hotfix:chiffres_lage_1215";
 const KARTE_PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/karte-prod-1215.json"), "utf8")).karte;
 const DIENSTAG = "2026-12-15";
 const JETZT = "2026-12-15T15:20:00.000Z";
-const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
+const md5 = (s) => crypto.createHash("md5").update(kvlStilDamals(s)).digest("hex");
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
 async function lade(karte) {

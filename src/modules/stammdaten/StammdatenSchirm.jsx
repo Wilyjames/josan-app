@@ -57,14 +57,14 @@ import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js"; import { austrittPlanMelden, planBleibtSatz } from "./austrittPlan1223.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
-import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
+import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js"; import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
 import { stammVorladen } from "./stammVorladen.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
 import { supabase } from "../../supabase.js";
 import { tempPasswort } from "../../lib/bugs947/zufall.js";
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
-import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammLage } from "../verwaltung/components/PersonalLage.jsx"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammLage } from "../verwaltung/components/PersonalLage.jsx"; import { abwesenheitenNachlesen } from "./austrittNachlesen1223.js"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
@@ -130,7 +130,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   const werKlassiert=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"Verwaltung";
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
-  const darfRegelnAendern=darfBetriebsregeln(drole);const darfRechteRegeln=darfRechteAendern(drole);const rechteZu=stammSchalterAn("stamm:rechte_zu");const[rechteOffen,setRechteOffen]=useState(()=>!rechteZu);const rechteSb=useMemo(()=>(rechteZu?rechteKatalogEinmal(supabase):supabase),[rechteZu]);const rechteKnopf=<button type="button" className="linkbtn" data-anker="stammdaten.rechte_oeffnen" onClick={()=>setRechteOffen(true)}>{tt("Rechte anzeigen")}</button>;   /* PR-gf-l-04 · interrupteur read_from["stamm:rechte_zu"] (AUS, fiche docs/schalter/stamm-rechte-zu.md) : EIN = les trois matrices de droits repliées jusqu au clic, et UNE lecture de rechte_katalog partagée ; AUS = comme avant */   // 27.10.2026 : règles d'exploitation = `sonder.betriebsregeln` ; changer les DROITS = `rechte.write`, Administrator seul (Inhaber)
+  const darfRegelnAendern=darfBetriebsregeln(drole);const darfRechteRegeln=darfRechteAendern(drole);const rechteZu=stammSchalterAn("stamm:rechte_zu");const[rechteOffen,setRechteOffen]=useState(()=>!rechteZu);useEffect(()=>falteAnmelden({enthaelt:(a)=>a==="stammdaten.alle_rechte",oeffnen:()=>setRechteOffen(true)}),[]);const rechteSb=useMemo(()=>(rechteZu?rechteKatalogEinmal(supabase):supabase),[rechteZu]);const rechteKnopf=<button type="button" className="linkbtn" data-anker="stammdaten.rechte_oeffnen" onClick={()=>setRechteOffen(true)}>{tt("Rechte anzeigen")}</button>;   /* PR-gf-l-04 · interrupteur read_from["stamm:rechte_zu"] (AUS, fiche docs/schalter/stamm-rechte-zu.md) : EIN = les trois matrices de droits repliées jusqu au clic, et UNE lecture de rechte_katalog partagée ; AUS = comme avant */   // 27.10.2026 : règles d'exploitation = `sonder.betriebsregeln` ; changer les DROITS = `rechte.write`, Administrator seul (Inhaber)
   // S35 (04.09.2026) — LA SPERRREGEL A SON PROPRE DROIT, LU À LA PORTE.
   // Il ajoute la Verwaltung au cercle (c'est son métier, et le scénario
   // l'envoie basculer le régime) sans toucher au droit de régler la matrice.
@@ -448,7 +448,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // garde n'est pas élargi — c'est le commentaire qui remonte au-dessus de la
     // boîte, là où il ne s'interpose plus entre une question et sa conséquence.
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
-      details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
+      details:tt("Der Eintrag und sein Stundenlohn verschwinden. Seine Dokumente, Nachweise und Abwesenheiten werden archiviert (im Verlauf nachlesbar). Geleistete Schichten, Leistungsnachweise und der Verlauf bleiben.")
         +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planFolgen.entfernen.length&&!planDarf?" — "+tt(planBleibtSatz(planDarf)):"")
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
@@ -527,7 +527,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       // l exige. Ici la cause est le depart lui-meme.
       if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")
         .then(()=>sGet("state:qualis",null))
-        .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
+        .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);abwesenheitenNachlesen();})
         .catch((e)=>{console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message);if(stammSchalterAn(FIX_GROS1))toast(tt(kaskadeFehlerText(e)),"err");});}};   // gros-1 n°2 : AN = l échec de la cascade se DIT
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
@@ -1058,7 +1058,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         return <div className="hint" style={{marginTop:4}}>
           {tt("Vollständig")}: {F.vollstaendig} · {tt("Offen")}: {F.offen}
           {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
-          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
+          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion==="ohne_funktion"?tt("ohne Funktion"):e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
         </div>;})()}</Sec>}
     {/* 01.10.2026 · S2 — L'HORIZON DE LA VORSCHAU, réglable et non caché.
         Trente jours est le DÉFAUT proposé, pas un nombre écrit dans le code :

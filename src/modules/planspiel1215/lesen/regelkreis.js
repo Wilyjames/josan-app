@@ -42,6 +42,7 @@ import { drahtKatalogT15bis, t15bisSchalter } from "../../../lib/zwilling/drahtT
 import { drahtKatalogLnOffenbach, lnOffenbachSchalter } from "../../../lib/zwilling/drahtLnOffenbach1208.js";
 import { drahtKatalogNkVerw, nkVerwSchalter } from "../../../lib/zwilling/drahtNkVerw1214.js";
 import { drahtKatalogResPsa, resPsaSchalter } from "../../../lib/zwilling/drahtResPsa1214.js";
+import { EINSTELLEN_PROFILE, rechteInKarte, satzAus, tiefProfil } from "../../../lib/planspielRechtRein1223.js";
 import D1 from "../../../lib/zwilling/draht-entscheidungen-20261128.json";
 import { eingestelltAn, zielOhneEinstellung, HERKUNFT, prozentText } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
 
@@ -140,7 +141,7 @@ function regelkreisTeil(q, ctx, out) {
   const q1An = an(q.schalter, Q1_SCHALTER);
   const bedingungAn = an(q.schalter, "fix:soll_bedingung_1222") || an(q.karte, "fix:soll_bedingung_1222");
   const darfServer = sollGelesen ? q.soll.darf_regeln === true : null;
-  const darf = ctx.darfProfil && darfServer === true;
+  const darf = (rechteInKarte(q.schalter) || ctx.darfProfil) && darfServer === true;
   const zeilen = Array.isArray(q.ketteWoche) ? q.ketteWoche : null;
   const kette = istObj(q.kette) && Array.isArray(q.kette.glieder) ? q.kette : null;
   const glied = (n) => (kette ? kette.glieder.find((g) => Number(g.nr) === n) || null : null);
@@ -242,14 +243,14 @@ function selbstTeil(q, ctx, out) {
   const s = istObj(q.selbst) && !q.selbst.fehler && zahl(q.selbst.global) != null ? q.selbst : null;
   const quelle = "RPC zwilling_selbststaendigkeit_lesen";
   const namen = istObj(q.selbstBereiche) ? q.selbstBereiche : {};
-  const darf = ctx.profil === "chefin" && !!s && s.darf === true;   // le serveur : Geschäftsführung seule
+  const darf = tiefProfil(q.schalter, ctx.profil) && !!s && s.darf === true;   // le serveur : Geschäftsführung seule
   if (!s) {
     out.nichtGemessen.push({ id: "selbst.global", text: `Selbstständigkeit: ${NICHT_GEMESSEN}`, grund: istObj(q.selbst) && q.selbst.fehler ? `Server: ${txt(q.selbst.code) || "Fehler"}` : "zwilling_selbststaendigkeit_lesen nicht geliefert" });
     out.eintraege.push({ id: "selbst.global", bereich: "selbst", titel: "Selbstständigkeit", wert: NICHT_GEMESSEN, gemessen: false, quelle, darfEinstellen: false, text: `Selbstständigkeit: ${NICHT_GEMESSEN}.` });
   } else {
     const g = zahl(s.global);
     out.eintraege.push({ id: "selbst.global", bereich: "selbst", titel: "Selbstständigkeit · überall", wert: `Stufe ${g}`, gemessen: true, quelle, darfEinstellen: darf,
-      text: `Stufe ${g}: ${SELBST_STUFE_SATZ[g] || ""}.${ctx.profil === "chefin" ? "" : " Nur die Geschäftsführung stellt das ein."}` });
+      text: `Stufe ${g}: ${SELBST_STUFE_SATZ[g] || ""}.${tiefProfil(q.schalter, ctx.profil) ? "" : ` ${satzAus(q.schalter, "Nur die Geschäftsführung stellt das ein.")}`}` });
     for (const b of liste(s.bereiche)) {
       const w = zahl(b.wirksam); const eigen = zahl(b.stufe) != null; const name = txt(namen[b.bereich]) || txt(b.bereich);
       const n = zahl(b.aktionen);
@@ -334,7 +335,7 @@ function eskalationTeil(q, ctx, out) {
   const a = istObj(q.eskalation) && !q.eskalation.fehler ? q.eskalation : null;
   const schalterAn = an(q.schalter, ESKALATION_SCHALTER);
   const quelle = "RPC netz_eskalation_lesen";
-  const darf = ctx.profil === "chefin";   // « Nur die Geschäftsführung ändert Eskalationsketten. » (le serveur, 42501)
+  const darf = tiefProfil(q.schalter, ctx.profil);   // « Nur die Geschäftsführung ändert Eskalationsketten. » (le serveur, 42501)
   const std = a ? standardKette(a.standard) : null;
   out.eintraege.push({ id: "esk.standard", bereich: "eskalation", titel: "Eskalation · Standard", wert: std ? ketteWorte(std) : NICHT_GEMESSEN, gemessen: !!std, quelle, darfEinstellen: false,
     stufen: std ? std.map((x, i) => ({ stufe: PALIER_REIHE.indexOf(x.palier) + 1 || i + 1, palier: x.palier, name: KETTE_PALIER_TEXT[x.palier], nachWerktagen: x.nach_werktagen })) : null,
@@ -351,7 +352,7 @@ function eskalationTeil(q, ctx, out) {
     zahlen: { schritte: je.length, geschuetzt: geschuetzt.length, eigeneKette: eigen.length },
     text: leer ? "Keine geschützten Schritte gelesen: die Antwort nennt keinen Schritt." : `${geschuetzt.length} von ${je.length} Schritten sind geschützt (Lohn, Geld, Kunde oder nicht freigegeben): dort nur Erinnerung und Leitung — Stufe 2 (Vertretung) und Stufe 4 (Geschäftsführung) sind zu. Ein Mensch entscheidet.` });
   out.eintraege.push({ id: "esk.eigen", bereich: "eskalation", titel: "Eskalation · eigene Ketten", wert: leer ? "keine eigenen Ketten gelesen" : `${eigen.length} ${eigen.length === 1 ? "Schritt" : "Schritte"}`, gemessen: true, quelle, darfEinstellen: darf && schalterAn,
-    text: `${leer ? "Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt." : `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.`}${darf ? "" : " Nur die Geschäftsführung ändert Eskalationsketten."}` });
+    text: `${leer ? "Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt." : `${eigen.length} ${eigen.length === 1 ? "Schritt hat" : "Schritte haben"} eine eigene Kette; die anderen folgen dem Standard.`}${darf ? "" : ` ${satzAus(q.schalter, "Nur die Geschäftsführung ändert Eskalationsketten.")}`}` });
   for (const s of je) {
     out.eintraege.push({ id: `esk.schritt.${s.ablauf}.${s.nr}`, bereich: "eskalation", titel: `Eskalation · ${s.ablauf.replace(/_/g, " ")} · Schritt ${s.nr}`, wert: s.kette ? ketteWorte(s.kette) : NICHT_GEMESSEN,
       gemessen: !!s.kette, quelle, darfEinstellen: darf && schalterAn, ablauf: s.ablauf, nr: s.nr, geschuetzt: s.schutz !== null, herkunft: s.herkunft,
@@ -442,7 +443,7 @@ const QUELLEN = ["schalter", "soll", "ketteWoche", "kette", "bedingungen", "selb
  */
 export function lesenRegelkreis(quellen, { profil = null, heute = null } = {}) {
   const q = istObj(quellen) ? quellen : {};
-  const ctx = { profil: txt(profil) || null, heute, darfProfil: darfProfil(profil) };
+  const ctx = { profil: txt(profil) || null, heute, darfProfil: rechteInKarte(q.schalter) ? EINSTELLEN_PROFILE.includes(txt(profil)) : darfProfil(profil) };
   const out = { eintraege: [], nichtGemessen: [] };
   regelkreisTeil(q, ctx, out);
   selbstTeil(q, ctx, out);

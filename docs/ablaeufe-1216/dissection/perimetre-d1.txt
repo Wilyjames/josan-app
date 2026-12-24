@@ -214,6 +214,7 @@ src/modules/einsatzsteuerung/components/BaremEditor.jsx
 src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx
 src/modules/einsatzsteuerung/components/BaustelleKarte.jsx
 src/modules/einsatzsteuerung/components/DispoFalten.jsx
+src/modules/einsatzsteuerung/components/DispoInsBlock.jsx
 src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx
 src/modules/einsatzsteuerung/components/ErsatzListe.jsx
 src/modules/einsatzsteuerung/components/GeoLauf.jsx
@@ -312,6 +313,7 @@ src/modules/koordination/glockeVerdikt.js
 src/modules/koordination/hooks.js
 src/modules/koordination/index.js
 src/modules/koordination/kachelKennzahlen.js
+src/modules/koordination/kennzahlWorte.js
 src/modules/koordination/kostenAbteilung.js
 src/modules/koordination/logic.js
 src/modules/koordination/quelleLabel.js
@@ -333,6 +335,8 @@ src/modules/ma-design/MaLage.jsx
 src/modules/ma-design/MaWeitereSchichten.jsx
 src/modules/ma-design/NichtGeladen.jsx
 src/modules/ma-design/PlanFehlt.jsx
+src/modules/ma-design/PlatzZu.jsx
+src/modules/ma-design/PraesenzFehlt.jsx
 src/modules/ma-design/WeitereSchichten.jsx
 src/modules/ma-design/deineLageQuelle.js
 src/modules/ma-design/heuteAntraege.js
@@ -450,6 +454,7 @@ src/modules/maDesign2/paletteVersen.js
 src/modules/maDesign2/plan/EntzogeneSchichten.jsx
 src/modules/maDesign2/plan/Plan.jsx
 src/modules/maDesign2/plan/andereWochen.js
+src/modules/maDesign2/plan/infoZeilen.js
 src/modules/maDesign2/plan/istOffen.js
 src/modules/maDesign2/plan/lnDigitalAn.js
 src/modules/maDesign2/plan/planGesten.js
@@ -491,6 +496,7 @@ src/modules/maHeute/maKette.js
 src/modules/maHeute/nurIch1219.js
 src/modules/maHeute/ohneAbwesenheit.js
 src/modules/maHeute/planPastilleN1.js
+src/modules/maHeute/praesenzUngelesen.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
 src/modules/maHeute/tagWechsel.js

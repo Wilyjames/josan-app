@@ -66,7 +66,7 @@ describe("① les tables recopiées sont celles de la prod", () => {
     // Limite déclarée : « le dernier corps » s'entend hors migrations de paie.
     const alleSql = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).filter((f) => f.endsWith(".sql"));
     const dateien = alleSql.filter((f) => !/lohn/i.test(f)).sort();
-    expect(alleSql.length - dateien.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(81);   // 81 depuis 20261223638000_dossier_lohn_einmal_1223 (24.12) ; 80 depuis 20261223460000_lohn_feiertag_namen_1223 (P7, 23.12)
+    expect(alleSql.length - dateien.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(81);   // + 1 : 20261223638000_dossier_lohn_einmal_1223 (SRV2) : elle crée netz_teile_lohn_schritt_1223 et rien de ce que cet essai cherche   // 81 depuis 20261223520400_verlauf_lohnsaetze_1223, qui ne touche pas zwilling_ereignis_profile ; 80 depuis 20261223460000_lohn_feiertag_namen_1223 (P7, 23.12) (24.12 : 520400 sort de la tête, ordre du Chef)
     const letzte = dateien.filter((f) => /function public\.zwilling_ereignis_profile\(/.test(lies(`supabase/migrations/${f}`))).pop();
     expect(letzte).toBe("20261219503600_v2_chat_ereignis.sql");   // F55 (compte 2) : redéfinit profile — corps d'hier + le bras chat_problem
     const sql = lies(`supabase/migrations/${letzte}`);

@@ -61,7 +61,7 @@ export function releve(schluessel, Wochenplan = EchtWochenplan) {
 // Le code d'avant, CALCULÉ, posé à côté de l'original (mêmes imports relatifs), importé puis effacé.
 const gesetzt = [];
 async function vorherLaden(text, name) {
-  const datei = path.join(WURZEL, path.dirname(ECHT_DATEI), `EchtAnsicht.vorher-${name}-${process.pid}.jsx`);
+  const datei = path.join(WURZEL, path.dirname(ECHT_DATEI), `.EchtAnsicht.vorher-${name}-${process.pid}.jsx`);
   writeFileSync(datei, text); gesetzt.push(datei);
   try { return (await import(/* @vite-ignore */ pathToFileURL(datei).href)).EchtWochenplan; } finally { rmSync(datei, { force: true }); }
 }
@@ -72,7 +72,7 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le 
   beforeAll(async () => {
     // remarque A6 : tout reste d'une passe interrompue est effacé AVANT (motif exact, dossier de l'hôte seulement ; aussi dans .gitignore)
     const dossier = path.join(WURZEL, path.dirname(ECHT_DATEI));
-    for (const f of readdirSync(dossier)) if (/^EchtAnsicht\.vorher-[a-z]+-\d+\.jsx$/.test(f)) rmSync(path.join(dossier, f), { force: true });
+    for (const f of readdirSync(dossier)) if (/^\.EchtAnsicht\.vorher-[a-z]+-\d+\.jsx$/.test(f)) rmSync(path.join(dossier, f), { force: true });
     const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
     const d = essaiDiff(WURZEL, ECHT_DATEI);
     if (d === null) throw new Error(`NON PROUVÉ : ${ESSAI_REF} absente`);

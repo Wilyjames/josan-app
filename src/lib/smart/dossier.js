@@ -107,6 +107,7 @@ function ursprungVon(e) {
     herkunft: r ? txt(r.herkunft) || null : null,
     quellen: r && Array.isArray(r.quellen) ? [...r.quellen] : [],
     gelesen_quelle: txt(beleg.quelle) || null,
+    zustaendig: (r && txt(r.besitzer)) || null,   // le métier chez qui la chose se règle : « Quelle: Fuhrpark, … »
     schicht: txt(beleg.schicht) || null,
     autor: txt(beleg.autor) || null,
     zeit: txt(beleg.zeit) || null,

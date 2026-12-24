@@ -286,7 +286,7 @@
         [
           1,
           66,
-          "Karte am Wochenplan 'Heute automatisch erledigt: n' unter autopilot:plan_1214 + zwilling:autopilot_1214: autopilotHeuteLesen ruft RPC autopilot_planung_heute (Disposition, 42501 sonst -> nichts), zeigt Anzahl und letzte 5 Gesten mit Uhrzeit/Grund; react-query alle 5 min; AUS: kein Hook, kein Rendern. Nur Lesen, keine Schreibwirkung."
+          "Karte am Wochenplan 'Heute automatisch erledigt: n' unter autopilot:plan_1214 + zwilling:autopilot_1214: autopilotHeuteLesen ruft RPC autopilot_planung_heute (Disposition, 42501 sonst -> nichts), zeigt Anzahl und letzte 5 Gesten mit Uhrzeit/Grund; react-query alle 5 min; AUS: kein Hook, kein Rendern. Nur Lesen, keine Schreibwirkung. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },

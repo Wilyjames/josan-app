@@ -105,5 +105,11 @@ describe("Auf der Seite (Chromium)", () => {
     await p.evaluate(() => window.oeffnen("tief")); expect(await wo(p)).toMatchObject({ offen: 1, block: true }); await p.close();
     for (const w of ["an=1", ""]) { const q = await seite(w); expect(await wo(q)).toMatchObject({ drin: [], da: 1 }); await q.close(); }
   }, 240000);
+  it("Planungsqualität warnt : offen unter « Was wartet », jede Ursache zählt, keine geschlossene Zeile (K7, 24.12.)", async () => {
+    const p = await seite("an=1&info=1&warnt=1"), r = await lesen(p); expect(r.block.kopf).toMatch(/^4 Punkte warten hier/);
+    expect(await p.evaluate(() => { const x = document.querySelector('[data-testid="warnt"]'); return { wartet: !!x.closest('[data-teil="wartet"]'), zeile: !!x.closest(".eb-mehr") }; })).toEqual({ wartet: true, zeile: false });
+    expect(await p.textContent(".eb-warnt")).toBe("5 TÜV · 3 Krank"); expect(await p.isVisible('[data-testid="warnt"]')).toBe(false);
+    await p.click(".eb-warnt"); expect(await p.isVisible('[data-testid="warnt"]')).toBe(true); expect((await lesen(p)).quer).toBe(390); await p.close();
+  }, 240000);
   it("ohne Schlüssel gibt es nirgends einen Block", () => { expect(einBlockFuer("ln")).toBe(false); });
 });

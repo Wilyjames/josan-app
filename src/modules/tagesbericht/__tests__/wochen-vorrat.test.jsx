@@ -351,7 +351,7 @@ describe("⑤ le câblage : docs/tagesbericht/C-APP-PATCH.md (une ligne remplac�
     expect(app.split("\n")[6126]).toBe(her[0].nachher);
     expect(sig[0].nachher.replace(sig[0].extrait.nach, sig[0].extrait.vor)).toBe(B[0].nachher);
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-  });
+  }, 120000);   // 23.12 : plus de 20 s dès qu’une autre série tourne à côté ; le délai, pas la mesure
   it("l'« après » ne change que l'élément MeinTagesbericht : trois props de plus, rien d'autre", () => {
     const alt = "<MeinTagesbericht profil={null} nurLesen={false}/>";
     const neu = "<MeinTagesbericht profil={null} nurLesen={false} vorratWelt={menueWelt} drole={drole} planMontag={week&&week.monday?isoDay(revDate(week.monday)):null}/>";

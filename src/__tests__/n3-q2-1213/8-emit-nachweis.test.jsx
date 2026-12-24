@@ -39,6 +39,13 @@ describe("nachweis_ablauf depuis la Vorschau des Nachweise", () => {
     await rendern(VORSCHAU);
     expect(rpc).toHaveBeenCalledTimes(2);
   });
+  it("A4 24.12 : une lecture tombée : rien ne part ; relue depuis 5 s, les pièces partent, une fois", async () => {
+    const { leseFehlerMelden, leseFehlerFrei } = await import("../../lib/leseFehler.js"); karte(AN); vi.useFakeTimers();
+    leseFehlerMelden("state:verwaltung", new Error("503")); useNachweisEreignisse({ dossiers: [{ ...VORSCHAU.dossiers[0], id: "ma:c3|dok:neu" }] }); const weg = EFFEKTE.splice(0).map((f) => f());
+    await vi.advanceTimersByTimeAsync(9000); expect(rpc).not.toHaveBeenCalled();
+    leseFehlerFrei("state:verwaltung"); await vi.advanceTimersByTimeAsync(4000); expect(rpc).not.toHaveBeenCalled(); await vi.advanceTimersByTimeAsync(2000); expect(rpc).toHaveBeenCalledTimes(1);
+    weg.forEach((f) => f && f()); vi.useRealTimers();
+  });
   it("l'écran appelle le crochet sur sa Vorschau, sans ligne ajoutée (le 1:1 de l'écran tient)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/verwaltung/components/VerwaltungBereich.jsx"), "utf8");
     expect(src).toMatch(/\[weeks, qualis, vw\.maDokumente, vw\.dokumentTypen, vw\.maFunktionen, einstellungen\]\); useNachweisEreignisse\(vorschau\);/);
