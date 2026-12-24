@@ -1,0 +1,30 @@
+/* 24.12.2026 · CSS-BUERO : « Wie schnell kommen sie zurück? » — trois nombres en ligne séparés par des traits, puis une table calme par semaine.
+   Pas de boîte dans la carte, pas de barre de couleur, pas de puces. */
+.lnr.zpl-karte { border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); }
+.lnr.zpl-karte::before { content: none; }
+.lnr :is(p, ul, h3) { margin: 0; }
+.lnr-kopf > span { display: block; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
+.lnr-kopf > h3 { font-size: .9375rem; font-weight: 650; line-height: 1.25rem; color: var(--tinte); }
+.lnr-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; }
+.lnr-zahlen > li { display: grid; gap: 2px; align-content: start; min-width: 0; padding: 0 16px; border-inline-start: 1px solid var(--linie-weich); }
+.lnr-zahlen > li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.lnr-zahlen span, .lnr-zahlen small { font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
+.lnr-zahlen b { font-size: 1.375rem; font-weight: 650; line-height: 1.75rem; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.lnr > details { margin: 16px 0 0; border-top: 1px solid var(--linie-weich); }
+.lnr > details > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; list-style: none; cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.3125rem; color: var(--tinte); }
+.lnr > details > summary::-webkit-details-marker { display: none; }
+.lnr > details > summary::before { content: none; }
+.lnr > details > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-inline-end: 4px; border: solid var(--tx-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.lnr > details[open] > summary::after { transform: rotate(225deg); }
+.lnr-wochen { padding: 0; list-style: none; }
+.lnr-wochen > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--linie-weich); font-size: .875rem; line-height: 1.3125rem; color: var(--tx-body); font-variant-numeric: tabular-nums; }
+.lnr-wochen > li > b { font-weight: 600; color: var(--tinte); }
+.lnr > .lnr-fuss { margin-top: 12px; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
+@media (max-width: 620px) {
+  .lnr-zahlen { grid-template-columns: minmax(0, 1fr); }
+  .lnr-zahlen > li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-inline-start: 0; border-top: 1px solid var(--linie-weich); }
+  .lnr-zahlen > li:first-child { border-top: 0; }
+  .lnr-zahlen span { font-size: .875rem; line-height: 1.3125rem; color: var(--tinte); }
+  .lnr-zahlen b { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .lnr-wochen > li { grid-template-columns: minmax(0, 1fr); }
+}
