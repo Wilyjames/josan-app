@@ -425,10 +425,10 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
 import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { istSakraRolle } from "../lib/sakraMaId.js"; import { lnSchichtBeendet } from "../modules/ln/logic.js"; import { sakraAushangMaIdAn } from "../modules/maHeute/sakraAushangMaId.js";   /* n°1038 (M3.w5) : les Aushänge jugent le Sakra au maId sous ma:sakra_aushang_maid_1122, AUS = istSakra(data,name) ; fiche docs/schalter/ma-sakra-aushang-maid-1122.md */ import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
-import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
+import { reTageDesBlocks, boxKey, lnManagementListe } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
-import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { medizinStand, nurSicher } from "../modules/verwaltung/medizinUrteil.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
+import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { usePersonenLageMelden } from "../modules/abwesenheit/usePersonenLage1224.js"; import { personenLage } from "../modules/abwesenheit/trittAn1224.js"; import { medizinStand, nurSicher } from "../modules/verwaltung/medizinUrteil.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
@@ -508,7 +508,7 @@ import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
 // besoin que de la FORME que la file unique sait lire.
 import { entscheidungsQuelleAbrechnung,
-  wochenMitAbrechnung, istAbweichungFuerLohn } from "../modules/zeitbefund/abrechnung.js";
+  wochenMitAbrechnung, istAbweichungFuerLohn } from "../modules/zeitbefund/abrechnung.js";import { useOhneGeschlosseneMonate } from "../modules/zeitbefund/ohneGeschlossen1224.js";
 import { zeitbefundAus, antraegeMaTeil } from "../modules/zeitbefund/adapter.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
@@ -2550,8 +2550,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       if(!w)return null;yield;
       befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
         week:w,zusatz:zeitbefunde}));}
-    return entscheidungsQuelleAbrechnung(befunde);
-  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)});
+    return entscheidungsQuelleAbrechnung(befunde,{rolle:session&&session.drole});
+  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2,session&&session.drole],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)});
   // ============================================================
   //  02.10.2026 · SMART v1 §5 — LA LIGNE DU COMPAS DU LOHN. « Écart d heures
   //  réel à examiner lorsqu il existe, avec ses justificatifs. » La règle de
@@ -2561,7 +2561,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  ([[tout-en-fonction-de-la-ram]]). Le sidecar des décomptes non lu rend
   //  `null` : sans lui on ne sait pas si le Lohn a déjà décompté.
   // ============================================================
-  const lohnIstAbweichung=useSpaeter(function*(){
+  const lohnIstRoh=useSpaeter(function*(){
     if(ist==null||zeitbefunde==null)return null;
     const wochen=(data&&data.weeks)||null;
     if(wochen==null)return null;
@@ -2571,7 +2571,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
         week:w,zusatz:zeitbefunde}));}
     return istAbweichungFuerLohn(befunde,{toleranz:(t=>(t===""||t==null||isNaN(+t))?15:+t)(data&&data.stammdaten&&data.stammdaten.istToleranz)});
-  },[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)});
+  },[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)});const lohnIstAbweichung=useOhneGeschlosseneMonate(lohnIstRoh);   // Z4 24.12 : ein abgeschlossener Monat meldet keine Abweichung mehr
   // ============================================================
   //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
   //
@@ -4336,19 +4336,19 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
   // jours Storniert (508/509 : un jour storniert n'exige aucun Nachweis).
-  const lnOffen=(()=>{if(!week)return 0;let n=0;
-    week.blocks.forEach((b,bi)=>{
-      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];
-      for(let d=0;d<7;d++){const D=b.days[d];
-      if(!(tagGeplant(D)))continue;
-      if(clean(D.status)==="Storniert")continue;
-      if(isX(D.ln))continue;
-      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;
-      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);
-      if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
+  //  24.12.2026 — UNE SEULE RÈGLE. Ce compteur refaisait la sienne et se
+  //  trompait : il disait « LN fehlt » pour un jour déjà couvert par le
+  //  Leistungsnachweis d'un autre jour (Zeitraum), et pour un Kasten où
+  //  personne n'est posé. Il lit maintenant la liste du LN-Management :
+  //  `lnStand` « fehlt » = la Schicht est finie et rien n'est là, ou le
+  //  Nachweis est refusé. Le menu, la Lage et le module disent le même
+  //  nombre. `minuteTick` : une Schicht qui finit entre au compte sans
+  //  attendre que l'écran change pour une autre raison.
+  //  Banc : src/__tests__/alarm-wahr-personen-1224/
+  const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand==="fehlt").length:0,[week,props.lnState,minuteTick]);
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
   // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
-  const ub=useUnbestaetigt(week,{waState:props.waState});
+  usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter});const ub=useUnbestaetigt(week,{waState:props.waState});
   const ubBadge=allow.includes("unbest")?ub.badge:0;useEffect(()=>{if(!allow.includes("fuel"))return undefined;return imLeerlauf(()=>kraftstoffLeitstandVorladen(),4000);},[allow.includes("fuel")]);   // R3.5.5 EXT-27 H7 : le Leitstand Kraftstoff (chunk) au repos, après le premier rendu, pour qui a `fuel`
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
@@ -4490,7 +4490,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
   const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useUrlaubNachholen(data,props.toast);useVorausNachholen({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwSchale},view!=="lage"&&!!prognoseArt(view)&&allow.includes("lage")&&zwillingVorausblickAn());useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
-  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useSpaeter(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis,medizinStand()],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks],{wer:drole});   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
+  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useSpaeter(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis,medizinStand(),personenLage()],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks,personenLage()],{wer:drole});   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
@@ -4553,7 +4553,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       const tagVon=(e)=>{const d=dayDate(week.monday,e.tag);return d?isoDay(d):"";};
       return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&abwesenheitUnentschieden(a.status)&&!a.deletedAt&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
-          return E.some(e=>e&&(nachId&&clean(e.maId)&&clean(a.maId||a.mitarbeiterId)?clean(e.maId)===clean(a.maId||a.mitarbeiterId):nm(e.name)===nm(a.name))&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
+          return E.some(e=>e&&(nachId&&clean(e.maId)&&clean(a.maId||a.mitarbeiterId)?clean(e.maId)===clean(a.maId||a.mitarbeiterId):nm(e.name)===nm(a.name))&&tagVon(e)>=von&&tagVon(e)<=bis&&geplanteSchicht(e));}).length;})():undefined,
     ...lnMenue,
     ...nkMenue,...qmMenue,
     ...matMenue,pflichtVorEinsatz:pflichtMenue,...radarMenue,
