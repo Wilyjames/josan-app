@@ -66,8 +66,9 @@ export async function uebersetzen(wahl, p) {
       if (z.some((x) => gleich(x.wer, wer.name))) { steht.set(s.weekTag, [...(steht.get(s.weekTag) || []), wer.name]); continue; }   // déjà au plan, par exemple par quelqu'un d'autre entre-temps ; l'envoi, lui, manque peut-être encore (plus bas)
       const frei = z.filter((x) => !weg.has(x.pi) && gleicheFunktion(q.funktion, x.funktion) && !springt.has(klein(x.wer)));
       const krank = (x) => abwesendGemeldet(Array.isArray(f.antraege) ? f.antraege : [], x.wer, tag);
+      // `genau` (« Der Zwilling löst ») : seulement elle, ou une place vide ; un Antrag encore ouvert d'une autre personne ne la fait pas remplacer
       // d'abord la personne que le cas nomme : une autre, malade le même jour dans la même Schicht, n'est pas celle que ce choix remplace
-      const x = frei.find((y) => y.wer && fehlt(y.wer)) || frei.find((y) => y.wer && krank(y)) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
+      const x = frei.find((y) => y.wer && fehlt(y.wer)) || (wahl.genau ? null : frei.find((y) => y.wer && krank(y))) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
       // T2 (24.12) : la ligne de ce poste vient d'être supprimée en entier : elle revient libre au bout du Kasten, avec le même Ja (hand/handgriffe/besetzen.js#zeileZurueck)
       const neu = x ? -1 : wegF.findIndex((fkt) => gleicheFunktion(q.funktion, fkt));
       if (neu >= 0) {
