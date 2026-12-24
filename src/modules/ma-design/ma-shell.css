@@ -233,6 +233,8 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
    Un chat ouvert (.mx-comp, la ligne où l'on écrit) : pareil, l'avis couvrait le champ et « Senden » */
 @media (max-width:1023px){.app-bg:has(.maapp :is(.mx-sheet.on,.mx-comp))>.toasts{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}
 .maapp:has(:is(.mx-sheet.on,.mx-comp)) .mx-toast.mx-toast{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}}
+/* MA-TELEFON 24.12 : hors réseau, la barre « Kein Netz » tient le haut et cachait la première ligne de l'avis ; il passe dessous */
+@media (max-width:1023px){.app-bg:has(.maapp):has(.off-leiste):has(.mx-sheet.on,.mx-comp,.modal)>.toasts{top:calc(var(--sp-7) + var(--sp-1) + env(safe-area-inset-top))}}
 /* téléphone couché : l'en-tête collé et la barre du bas ne laissaient que la moitié de l'écran ; l'en-tête défile avec la page */
 @media (max-height:27rem) and (max-width:1023px) and (orientation:landscape){.maapp.maapp.maapp .mx-top{position:static}}
 /* feuille à plusieurs rangées de boutons sur un écran bas (couché, clavier) : il restait 14 px à lire ; toute la feuille défile */

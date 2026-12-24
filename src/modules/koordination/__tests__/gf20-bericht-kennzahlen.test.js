@@ -72,7 +72,9 @@ describe("GF-20 · K23.13b — les chiffres de la tuile dans le Bericht", () => 
   });
 
   it("le band dit ce qui part, ou qu'il ne part rien", () => {
-    expect(berichtKennzahlenText({ fahrzeuge: 2 })).toContain("fahrzeuge 2");
+    expect(berichtKennzahlenText({ fahrzeuge: 2 })).toContain("Fahrzeuge: 2");
+    const vw = berichtKennzahlenText({ kosten: 12, nichtPlanbar: 3, dokLaeuftAb: 6 }, "verwaltung");
+    expect(vw).toContain("Kosten: 12,00 € · Personen nicht planbar: 3 · Dokumente laufen ab oder sind abgelaufen: 6"); expect(vw).not.toMatch(/nichtPlanbar|dokLaeuftAb/);
     expect(berichtKennzahlenText(null)).toContain("es geht keine mit");
   });
 

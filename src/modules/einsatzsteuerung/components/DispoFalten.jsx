@@ -15,14 +15,14 @@
 //  saisie groupée) garde sa place, devant la rangée.
 // ============================================================
 import { Children, isValidElement } from "react";
-import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js"; import { entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx"; import { tt } from "../../../i18n.js";   // hotfix:entlasten_1215 (AUS : rien appelé)
+import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js"; import { entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx"; import { tt } from "../../../i18n.js"; import DispoInsBlock from "./DispoInsBlock.jsx";   // hotfix:entlasten_1215 (AUS : rien appelé)
 
 /** Un panneau de la Dispo. Au bureau : ses enfants, tels quels. Au téléphone :
  *  un dépliant d'une ligne, fermé ; son corps borné défile à l'intérieur. Un
  *  panneau qui ne rend rien ne laisse pas de ligne vide (la feuille cache le
  *  dépliant dont le corps est vide). `offen` : un mode actif (le Zwilling
  *  allumé) se montre ouvert, il ne se cache pas derrière une ligne. */
-export function DispoFalte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {
+export function DispoFalte(p) { return <DispoInsBlock {...p}>{falte(p)}</DispoInsBlock>; } function falte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {   // seite:ein_block_1224 (AUS : le panneau tel quel)
   if (entlastenAn()) return <EntlastenFalte id={"plan." + k + "." + String(titel || "").replace(/[^a-zA-Z0-9äöüÄÖÜß]+/g, "-").toLowerCase()} titel={titel} standardOffen={offen} ohneKurz={k === "kosten"}>{children}</EntlastenFalte>;   /* hotfix:entlasten_1215 : au bureau aussi, une ligne repliée (Kosten : le titre seul, aucun chiffre de paie relu) */ if (!telefon) return <>{children}</>;
   if (children == null || children === false) return null;
   return (

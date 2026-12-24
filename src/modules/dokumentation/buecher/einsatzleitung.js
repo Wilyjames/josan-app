@@ -38,7 +38,7 @@ import {
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
   vonN, jaNein, schwelle, dez,
-} from "./_gemeinsam.js";
+} from "./_gemeinsam.js"; import { verlaufWertText } from "./feldWorte.js";
 import { fuerAuftraggeber, wetterText, behinderungLabel } from "../../bautagebuch/logic.js";   // T48 : le Bautagebuch du chantier (derrière read_from doku:bautagebuch — sans entrées, rien ne change)
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
@@ -141,9 +141,9 @@ const bsSchluessel = (x) => clean(x).toLowerCase();
 
 function umplanungen(verlauf, spanne, aktionName) {
   const je = new Map();  // `${weekTag}|${tag}|${baustelle}` → [phrases] ; tag vide = semaine entière
-  const flach = (v) => (v == null || v === "" ? "" : typeof v === "object"
-    ? Object.entries(v).filter(([, x]) => x != null && x !== "").map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join(" · ")
-    : String(v));
+  // 24.12.2026 : les noms de champs du code devenaient du texte imprimé
+  // (« weekTag: 21.12-27.12.26 ») ; le mot de chaque champ vit dans feldWorte.js.
+  const flach = (v) => verlaufWertText(v);
   for (const e of verlauf || []) {
     if (!e || !["plan", "planung", "einsatzsteuerung"].includes(e.domaene)) continue;
     if (!imZeitraum(e.ts, spanne)) continue;

@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : PERSONEN UND VERWALTUNG (pers-f1 … pers-f8). Les calculs sont ceux de la Verwaltung (verwaltung/logic.js, abwesenheit/resturlaub.js).
-// SANTÉ : aucune pièce médicale n'est nommée ; un blocage médical se dit « ein weiterer Nachweis », jamais lequel.
-import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js"; import { nachweiseOffenText, nurGeurteilt } from "../../../../../modules/verwaltung/medizinUrteil.js";
+// SANTÉ : aucune pièce médicale n'est nommée ; un blocage médical ne porte son nom que pour qui a dokumente.medizinisch.select ; pour les autres « Pflichtnachweis ».
+import { laeuftAbListe, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js"; import { nachweiseOffenText } from "../../../../../modules/verwaltung/medizinUrteil.js";
 import { resturlaubJeName } from "../../../../../modules/abwesenheit/resturlaub.js";
 import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
 import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG_TYP } from "../../../../../modules/antraege/logic.js";
@@ -12,6 +12,7 @@ import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js";
 import { gleicherName } from "../../../../format.js";
+import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js";
 
 const DOK = { view: "dokumente" }, SCHULUNG = { view: "schulungen" };
 const tageWort = (t) => (t == null ? "" : t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
@@ -22,13 +23,10 @@ function frist(x) {
   if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.wort }; }
   return { von: x.heute, bis: plusTage(x.heute, 30), wort: "in den nächsten 30 Tagen" };
 }
-const sperren = (x) => { const v = x.q.verwaltung; return nurGeurteilt(nichtPlanbar(aktive(x), v.maDokumente, v.dokumentTypen, v.maFunktionen, x.jetzt, x.sd.einstellungen || null)); };
+const sperren = (x) => gesperrte(x.q.verwaltung, aktive(x), x.jetzt, x.sd.einstellungen || null);
 const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
-const gruendeOhneGesundheit = (x, gruende) => {
-  const gesund = new Set(liste(x.q.verwaltung.dokumentTypen).filter((t) => istMedizinisch(t.kategorie)).map((t) => txt(t.id)));
-  const l = liste(gruende).filter((g) => !gesund.has(txt(g.typId))), rest = liste(gruende).length - l.length;
-  return [...einmal(l.map((g) => sperrGrundText(g).split(" — ")[0])), ...(rest ? ["ein weiterer Nachweis"] : [])];
-};
+/** Les motifs que CE profil peut lire : la pièce médicale par son nom seulement avec le droit, sinon « Pflichtnachweis » (wissen/planbar1224.js). */
+const gruende = (x, l) => gruendeFuer(x.drole, x.q.verwaltung, l);
 
 export const PERSONEN = {
   "pers-f1": {
@@ -58,7 +56,7 @@ export const PERSONEN = {
       const { liste: l, offen } = sperren(x);
       if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
       return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
-        l.map((p) => ({ text: `${p.name}${p.alleFunktionen ? "" : p.gesperrteFunktionen.length ? `, nicht als ${p.gesperrteFunktionen.map((c) => funktionsLabel(c)).join(", ")}` : ""}: ${gruendeOhneGesundheit(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
+        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
     },
   },
   "pers-f3": {
@@ -72,8 +70,8 @@ export const PERSONEN = {
         const v = x.q.verwaltung, typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)), weg = laeuftAbListe(liste(v.maDokumente).filter((d) => typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).filter((d) => d.tage < 0 && istPerson(x, d.maName, d.mitarbeiterId));
         return satz(`${x.f.person} ist planbar, es fehlt kein Pflicht-Nachweis${weg.length ? `. ${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} aber abgelaufen` : ""}.`, weg.map((d) => ({ text: `${d.typName}: abgelaufen am ${datum(d.ablaufAm)}`, ziel: DOK })), { ziel: DOK });
       }
-      const g = gruendeOhneGesundheit(x, p.gruende);
-      return satz(`${p.name} fehlt noch: ${g.join(", ")}.`, p.alleFunktionen ? [{ text: "Bis dahin für keine Funktion planbar.", ziel: DOK }] : liste(p.gesperrteFunktionen).map((c) => ({ text: `Nicht planbar als ${funktionsLabel(c)}`, ziel: DOK })), { ziel: DOK });
+      const g = gruende(x, p.gruende);
+      return satz(`${p.name} fehlt noch: ${g.join(", ")}.`, !nurAls(p) ? [{ text: "Bis dahin für keine Funktion planbar.", ziel: DOK }] : liste(p.gesperrteFunktionen).map((c) => ({ text: `Nicht planbar als ${funktionsLabel(c)}`, ziel: DOK })), { ziel: DOK });
     },
   },
   "pers-f4": {

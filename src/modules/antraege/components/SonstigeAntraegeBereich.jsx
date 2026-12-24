@@ -15,7 +15,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
 import { dossierAuditGefallen } from "../../../lib/dossierAudit1219.js"; import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
-import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
+import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo, dauerWort,
   antragOffen,
@@ -171,7 +171,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
         {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
-        <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+        <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span><WartetAufNetz schluessel="state:sonstige_antraege" liste="antraege" id={a.id} klasse="kf-chip orange" wort="noch nicht beim Server" />
       </div>
       <div className="kf-item-z">
         <span>➜ {tt("zuständig")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</span>

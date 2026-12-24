@@ -12161,7 +12161,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ],
    "trous": [
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:315"
+    "beleg": "src/modules/abwesenheit/wirkung.js:320"
    },
    "schritte": [
     {
@@ -25424,7 +25424,7 @@
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254",
      "beleg": null
     }
    ],
@@ -25521,7 +25521,7 @@
     {
      "art": "eingabe",
      "was": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
+     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:442",
      "von": "D4.abschluss.monatOeffnen"
     }
    ],

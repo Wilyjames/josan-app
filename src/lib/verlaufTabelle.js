@@ -140,7 +140,7 @@ export async function tabelleAnhaengen(eintraege) { if (verlaufGanzAus()) return
   const supabase = await sb();
   const { data, error, status } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
   LESEN_IM_FLUG.clear(); LARGE_IM_FLUG.clear();   // W1 : les lectures larges en vol aussi
-  if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error, ...(Number(status) >= 500 ? { serverWeg: true } : {}) });   // A6 23.12 : le serveur ne répond pas (5xx), ce n'est pas un refus
+  if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error, ...(status ? { status } : {}) });   // 24.12 : le statut dit « serveur en panne » (5xx) ou « refus » (4xx)
   for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
   if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
   return data || { neu: 0, bereits: 0 };

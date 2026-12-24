@@ -14,7 +14,7 @@ import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
-import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js";   // MA-TELEFON 24.12 : « Gesendet » n'est vrai que parti
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9)
 import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast · n°189 (AUS) : mitVorbehalt
 
@@ -51,7 +51,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       const d = ids();
       for (let i = 0; i < fotos.length; i++) await saveFile(d[i], fotos[i]);
       await einreichen({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, motiv, getanktAm, dateiIds: d, clientRequestId: "ks-notfall:" + d[0] });
-      toast && toast(tt("Gesendet — der Kraftstoff-Manager prüft die Tankung."));
+      toast && toast(tt(wortOderWartet("Gesendet — der Kraftstoff-Manager prüft die Tankung.", "state:fuelreq")));
       idsRef.current = null;
       onFertig && onFertig();
       onClose && onClose();

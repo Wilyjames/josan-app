@@ -538,7 +538,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
-    const VIDE_PAR_DESSEIN = [ "statistik/Ohne", /* 24.12 : la note « ohne … » sous un chiffre ; sans donnée, rien ne manque : `return null`, voulu */ "einsatzsteuerung/BaustelleKarte", /* A1 (23.12, baustelle:karte_1223, AUS) : sans Baustelle gelesen, `return null` ; peinte nourrie dans einsatzsteuerung/__tests__/baustelle-karte-1223 */
+    const VIDE_PAR_DESSEIN = [ "statistik/Ohne", /* 24.12 : la note « ohne … » sous un chiffre ; sans donnée, rien ne manque : `return null`, voulu */ "einsatzsteuerung/DispoInsBlock", /* A1 (24.12, seite:ein_block_1224, AUS) : une enveloppe, elle rend ce qu on lui donne ; sans panneau, rien */ "einsatzsteuerung/BaustelleKarte", /* A1 (23.12, baustelle:karte_1223, AUS) : sans Baustelle gelesen, `return null` ; peinte nourrie dans einsatzsteuerung/__tests__/baustelle-karte-1223 */
   "antraege/StatusOffen",   // MA-1 23.12. : rien qui attende, rien de refusé → null ; peint nourri : __tests__/ma1-arbeit-1223/ma1-feierabend-netz-1223
 
   "koordination/HauptZahl",   // MA-3 23.12. : ohne Inhalt nichts ; sie setzt nur eine Zahl aus einer gelesenen Quelle

@@ -439,7 +439,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const fgKomme = async (f) => {
     if (nurLesen) return sperrHinweis();
-    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
+    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }   // REV 1111 : double tap = un envoi
     catch (e) { toast(tt(fehlerKlartext(e) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
   };
   const fgZurueck = async (f) => {
@@ -457,7 +457,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a.ok) return;
-    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }
     catch (e) { toast(tt(fehlerKlartext(e)), "err"); }
   };
 

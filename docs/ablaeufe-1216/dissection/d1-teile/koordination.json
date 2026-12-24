@@ -1882,7 +1882,7 @@
           "devrait": false
         }
       ],
-      "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF)."
+      "doutes": "Derrière koordination:befund_wiederkehr (AUS). Appelée depuis le 23.12 par wiederkehrMelden1223.js (koordination:wiederkehr_melden_1223, AUS) ; depuis le 24.12 une seule Aufgabe groupée, que la porte ferme elle-même, signée « Automatisch » (sammelGesehen)."
     },
     {
       "id": "koordination.aufgabeEskalationMelden",

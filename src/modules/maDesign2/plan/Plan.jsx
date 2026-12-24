@@ -456,7 +456,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
               {vorbei && e.wirk.zaehlt && (istRec || bst.st !== "entzogen") && (   /* HF 20.11 (M3 rv3q) : ligne « verlassen » (AN) sans Ist saisi → pas de « Ist-Zeit fehlt » ; un Ist déjà saisi garde sa pastille */
                 <>
                   <span className={`mx-pc ${istRec ? (istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o") : "o"}`}>
-                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : istPrueft(istRec)) : tt("Ist-Zeit fehlt")}
+                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : <WartetAufNetz schluessel="state:ist" id={e.id} klasse="">{istPrueft(istRec)}</WartetAufNetz>) : tt("Ist-Zeit fehlt")}
                   </span>
                 </>
               )}
@@ -721,7 +721,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                   const st2 = a2 && (typeof a2 === "object" ? a2.st : a2);
                   return (
                     <div key={k2.id} className="mx-sd-r">
-                      <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b></span>
+                      <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b><WartetAufNetz schluessel="state:anwesen" id={k2.id} klasse="mx-hint2" /></span>
                       <span className="mx-pres">
                         {[["anwesend", <Emo z="🟢" />], ["abwesend", <Emo z="🔴" />]].map(([s, z]) => (
                           <button key={s} aria-pressed={st2 === s} disabled={nurLesen} title={lesenGrund(nurLesen)}
@@ -740,7 +740,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <h4>{UHR}{tt("Nach der Schicht")}</h4>
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
-              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : istPrueft(istRec)}</span> : null}
+              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : <WartetAufNetz schluessel="state:ist" id={e.id} klasse="">{istPrueft(istRec)}</WartetAufNetz>}</span> : null}
               {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(istLage.lesen || MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
             </div>{ablehnGrund(istRec) ? <div className="mx-sd-r" data-anker="ma-ist-abgelehnt-grund"><span><small>{tt("Grund")}</small><b>{ablehnGrund(istRec)}</b></span></div> : null}{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
             {istAuf && !(istLage && istLage.geprueft) && (

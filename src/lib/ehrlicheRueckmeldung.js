@@ -15,6 +15,8 @@
 // ============================================================
 import { ausstehendeSchreibungen } from "./storage.js";
 
+/** MA-TELEFON 24.12 : un problème de chantier encore sur le téléphone n'est lu par personne — le dire, et dire d'appeler. */
+export const PROBLEM_WARTET = "Kein Netz — die Meldung liegt auf deinem Telefon und geht von allein raus. Die Einsatzleitung weiß noch nichts: ruf bitte an.";
 export const WARTET_TEXT = "Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.";
 
 /** Une des clés attend-elle encore dans la file hors ligne ? */
