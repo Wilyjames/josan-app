@@ -1,3 +1,5 @@
+> **20:30, COORD : le Chef change lui-même le modèle de chaque fenêtre. Aucune fenêtre neuve n'est ouverte. Le tableau de travail ci-dessous reste valable, dans les fenêtres d'aujourd'hui.**
+
 # Passation sur Opus 5.6 · 24.12.2026, 20:15 · COORD
 
 Ordre du Chef, 24.12., 20:06 : « la limite de fabie est atteinte...bascule tout les agents sur opus5.6 ».
