@@ -18399,7 +18399,7 @@
      "gesteId": "ln.lnAkzeptieren",
      "geste": "src/modules/ln/hooks.js:334",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:98",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18414,7 +18414,7 @@
        "art": "verlauf",
        "typ": "ln_akzeptiert",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:346"
+       "beleg": "src/modules/ln/managementRepository.js:355"
       },
       {
        "art": "cloche",
@@ -18446,9 +18446,9 @@
       "chefin"
      ],
      "gesteId": "ln.lnAlsErhalten",
-     "geste": "src/modules/ln/hooks.js:843",
+     "geste": "src/modules/ln/hooks.js:848",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:115",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18463,7 +18463,7 @@
        "art": "verlauf",
        "typ": "ln_erhalten",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:937"
+       "beleg": "src/modules/ln/managementRepository.js:951"
       }
      ],
      "quelle": "D2"
@@ -18485,7 +18485,7 @@
      "gesteId": "ln.lnNeuZuordnen",
      "geste": "src/modules/ln/hooks.js:429",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:476",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18494,7 +18494,7 @@
        "art": "verlauf",
        "typ": "ln_neu_zugeordnet (vonKey, zielKey, zielErsetzt)",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:662"
+       "beleg": "src/modules/ln/managementRepository.js:671"
       },
       {
        "art": "cloche",
@@ -18526,9 +18526,9 @@
       "lohn"
      ],
      "gesteId": "ln.dateiLoeschen",
-     "geste": "src/modules/ln/hooks.js:924",
+     "geste": "src/modules/ln/hooks.js:929",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:227",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -18537,7 +18537,7 @@
        "art": "verlauf",
        "typ": "datei_geloescht avec motif",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:994"
+       "beleg": "src/modules/ln/managementRepository.js:1008"
       },
       {
        "art": "cloche",
@@ -18563,9 +18563,9 @@
       "chefin"
      ],
      "gesteId": "ln.dateiWiederherstellen",
-     "geste": "src/modules/ln/hooks.js:602",
+     "geste": "src/modules/ln/hooks.js:607",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:916",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18574,7 +18574,7 @@
        "art": "verlauf",
        "typ": "datei_wiederhergestellt",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1021"
+       "beleg": "src/modules/ln/managementRepository.js:1035"
       }
      ],
      "quelle": "D2"
@@ -18596,7 +18596,7 @@
      "gesteId": "ln.lnAkzeptanzZuruecknehmen",
      "geste": "src/modules/ln/hooks.js:366",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:171",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18605,13 +18605,13 @@
        "art": "cloche",
        "typ": "« Entscheidung zurückgenommen » à ma:<id>, wichtig",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:410"
+       "beleg": "src/modules/ln/managementRepository.js:419"
       },
       {
        "art": "verlauf",
        "typ": "ln_akzeptanz_zurueckgenommen avec motif",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:403"
+       "beleg": "src/modules/ln/managementRepository.js:412"
       }
      ],
      "quelle": "D2"
@@ -18633,7 +18633,7 @@
      "gesteId": "ln.lnEntkoppeln",
      "geste": "src/modules/ln/hooks.js:387",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:190",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18642,13 +18642,13 @@
        "art": "cloche",
        "typ": "« Baustelle entfallen — Nachweis wird neu zugeordnet » à ma:<id>, normal",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:476"
+       "beleg": "src/modules/ln/managementRepository.js:485"
       },
       {
        "art": "verlauf",
        "typ": "ln_entkoppelt",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:468"
+       "beleg": "src/modules/ln/managementRepository.js:477"
       }
      ],
      "quelle": "D2"
@@ -18688,9 +18688,9 @@
       "chefin"
      ],
      "gesteId": "ln.boxAkzeptieren",
-     "geste": "src/modules/ln/hooks.js:465",
+     "geste": "src/modules/ln/hooks.js:466",
      "schirm": "src/modules/ln/components/BoxKarte.jsx:143",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18699,13 +18699,13 @@
        "art": "verlauf",
        "typ": "ln_zeitraum_akzeptiert",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:691"
+       "beleg": "src/modules/ln/managementRepository.js:700"
       },
       {
        "art": "toast",
        "typ": "« LN-Zeitraum akzeptiert »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:477"
+       "beleg": "src/modules/ln/hooks.js:479"
       }
      ],
      "quelle": "D2"
@@ -18731,9 +18731,9 @@
       "lohn"
      ],
      "gesteId": "ln.boxManuellZuordnen",
-     "geste": "src/modules/ln/hooks.js:495",
+     "geste": "src/modules/ln/hooks.js:497",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:498",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -18742,7 +18742,7 @@
        "art": "verlauf",
        "typ": "ln_zeitraum_manuell",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:716"
+       "beleg": "src/modules/ln/managementRepository.js:725"
       }
      ],
      "quelle": "D2"
@@ -18762,9 +18762,9 @@
       "chefin"
      ],
      "gesteId": "ln.zeitraumAlleZuordnen",
-     "geste": "src/modules/ln/hooks.js:554",
+     "geste": "src/modules/ln/hooks.js:557",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:507",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18773,7 +18773,7 @@
        "art": "verlauf",
        "typ": "ln_zeitraum_alle / ln_anr_zugeordnet",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:747"
+       "beleg": "src/modules/ln/managementRepository.js:760"
       }
      ],
      "quelle": "D2"
@@ -18793,9 +18793,9 @@
       "chefin"
      ],
      "gesteId": "ln.boxNeuZuordnen",
-     "geste": "src/modules/ln/hooks.js:619",
+     "geste": "src/modules/ln/hooks.js:624",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:534",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18804,7 +18804,7 @@
        "art": "verlauf",
        "typ": "ln_neu_zugeordnet art box",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:843"
+       "beleg": "src/modules/ln/managementRepository.js:857"
       }
      ],
      "quelle": "D2"
@@ -18824,9 +18824,9 @@
       "chefin"
      ],
      "gesteId": "ln.boxZuordnungAufheben",
-     "geste": "src/modules/ln/hooks.js:587",
+     "geste": "src/modules/ln/hooks.js:592",
      "schirm": "src/modules/ln/components/BoxKarte.jsx:326",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -18835,7 +18835,7 @@
        "art": "verlauf",
        "typ": "ln_zeitraum_aufgehoben",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:792"
+       "beleg": "src/modules/ln/managementRepository.js:805"
       },
       {
        "art": "cloche",
@@ -18879,9 +18879,9 @@
       "chefin"
      ],
      "gesteId": "ln.lnArtWaehlen",
-     "geste": "src/modules/ln/managementRepository.js:1688",
+     "geste": "src/modules/ln/managementRepository.js:1702",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:159",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1680",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1694",
      "ausloeser": {
       "art": "klick"
      },
@@ -18890,7 +18890,7 @@
        "art": "verlauf",
        "typ": "ln_art_gewaehlt",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1689"
+       "beleg": "src/modules/ln/managementRepository.js:1703"
       }
      ],
      "quelle": "D2"
@@ -18916,9 +18916,9 @@
       "lohn"
      ],
      "gesteId": "ln.lnSelbstHochladen",
-     "geste": "src/modules/ln/hooks.js:804",
+     "geste": "src/modules/ln/hooks.js:809",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:545",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -18927,13 +18927,13 @@
        "art": "verlauf",
        "typ": "ln_hochgeladen (ersetzt si remplacement)",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:915"
+       "beleg": "src/modules/ln/managementRepository.js:929"
       },
       {
        "art": "toast",
        "typ": "« LN hochgeladen — jetzt Zeitraum zuordnen »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:834"
+       "beleg": "src/modules/ln/hooks.js:839"
       }
      ],
      "quelle": "D2"
@@ -18959,9 +18959,9 @@
       "lohn"
      ],
      "gesteId": "ln.lnAusDatencenterZuordnen",
-     "geste": "src/modules/ln/hooks.js:769",
+     "geste": "src/modules/ln/hooks.js:774",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1014",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -18970,13 +18970,13 @@
        "art": "verlauf",
        "typ": "ln_hochgeladen quelle ln_manager",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:915"
+       "beleg": "src/modules/ln/managementRepository.js:929"
       },
       {
        "art": "toast",
        "typ": "« LN aus dem Datencenter zugeordnet »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:789"
+       "beleg": "src/modules/ln/hooks.js:794"
       }
      ],
      "quelle": "D2"
@@ -19049,9 +19049,9 @@
       "chefin"
      ],
      "gesteId": "ln.sakraAnschreiben",
-     "geste": "src/modules/ln/hooks.js:883",
+     "geste": "src/modules/ln/hooks.js:888",
      "schirm": "src/modules/ln/components/BoxKarte.jsx:119",
-     "rechtZeile": "src/modules/ln/hooks.js:878",
+     "rechtZeile": "src/modules/ln/hooks.js:883",
      "ausloeser": {
       "art": "klick"
      },
@@ -19060,7 +19060,7 @@
        "art": "verlauf",
        "typ": "sakra_angeschrieben (empfaenger)",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:883"
+       "beleg": "src/modules/ln/hooks.js:888"
       }
      ],
      "quelle": "D2"
@@ -19080,7 +19080,7 @@
       "chefin"
      ],
      "gesteId": "ln.anmahnen",
-     "geste": "src/modules/ln/hooks.js:913",
+     "geste": "src/modules/ln/hooks.js:918",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:657",
      "ausloeser": {
       "art": "klick"
@@ -19090,7 +19090,7 @@
        "art": "verlauf",
        "typ": "sakra_angeschrieben sammel",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:913"
+       "beleg": "src/modules/ln/hooks.js:918"
       }
      ],
      "quelle": "D2"
@@ -19127,9 +19127,9 @@
       "chefin"
      ],
      "gesteId": "ln.reSetzen",
-     "geste": "src/modules/ln/hooks.js:868",
+     "geste": "src/modules/ln/hooks.js:873",
      "schirm": "src/modules/ln/components/EintragKarte.jsx:147",
-     "rechtZeile": "src/modules/ln/hooks.js:861",
+     "rechtZeile": "src/modules/ln/hooks.js:866",
      "ausloeser": {
       "art": "klick"
      },
@@ -19138,7 +19138,7 @@
        "art": "verlauf",
        "typ": "re_gesetzt",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:868"
+       "beleg": "src/modules/ln/hooks.js:873"
       }
      ],
      "quelle": "D2"
@@ -19158,7 +19158,7 @@
       "chefin"
      ],
      "gesteId": "ln.rechnungZeitraumZuordnen",
-     "geste": "src/modules/ln/hooks.js:1253",
+     "geste": "src/modules/ln/hooks.js:1258",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:164",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
@@ -19169,13 +19169,13 @@
        "art": "toast",
        "typ": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1274"
+       "beleg": "src/modules/ln/hooks.js:1279"
       },
       {
        "art": "toast",
        "typ": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1274"
+       "beleg": "src/modules/ln/hooks.js:1279"
       }
      ],
      "quelle": "D2"
@@ -19195,9 +19195,9 @@
       "chefin"
      ],
      "gesteId": "ln.rechnungVorschlagAblehnen",
-     "geste": "src/modules/ln/hooks.js:1172",
+     "geste": "src/modules/ln/hooks.js:1177",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:412",
-     "rechtZeile": "src/modules/ln/hooks.js:1161",
+     "rechtZeile": "src/modules/ln/hooks.js:1166",
      "ausloeser": {
       "art": "klick"
      },
@@ -19206,13 +19206,13 @@
        "art": "toast",
        "typ": "« Vorschlag abgelehnt — nichts zugeordnet »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1178"
+       "beleg": "src/modules/ln/hooks.js:1183"
       },
       {
        "art": "toast",
        "typ": "« Vorschlag abgelehnt — nichts zugeordnet »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1178"
+       "beleg": "src/modules/ln/hooks.js:1183"
       }
      ],
      "quelle": "D2"
@@ -19232,7 +19232,7 @@
       "chefin"
      ],
      "gesteId": "ln.rechnungVorschlagWiederherstellen",
-     "geste": "src/modules/ln/hooks.js:1182",
+     "geste": "src/modules/ln/hooks.js:1187",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:464",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
@@ -19243,13 +19243,13 @@
        "art": "toast",
        "typ": "« Vorschlag wiederhergestellt »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1186"
+       "beleg": "src/modules/ln/hooks.js:1191"
       },
       {
        "art": "toast",
        "typ": "« Vorschlag wiederhergestellt »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1186"
+       "beleg": "src/modules/ln/hooks.js:1191"
       }
      ],
      "quelle": "D2"
@@ -19275,9 +19275,9 @@
       "lohn"
      ],
      "gesteId": "ln.rechnungAufheben",
-     "geste": "src/modules/ln/hooks.js:1231",
+     "geste": "src/modules/ln/hooks.js:1236",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:489",
-     "rechtZeile": "src/modules/ln/hooks.js:1216",
+     "rechtZeile": "src/modules/ln/hooks.js:1221",
      "ausloeser": {
       "art": "klick"
      },
@@ -19286,7 +19286,7 @@
        "art": "toast",
        "typ": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1239"
+       "beleg": "src/modules/ln/hooks.js:1244"
       },
       {
        "art": "cloche",
@@ -19298,7 +19298,7 @@
        "art": "toast",
        "typ": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1239"
+       "beleg": "src/modules/ln/hooks.js:1244"
       },
       {
        "art": "cloche",
@@ -19342,9 +19342,9 @@
       "chefin"
      ],
      "gesteId": "ln.tankbelegZuordnungFreigeben",
-     "geste": "src/modules/ln/hooks.js:1014",
+     "geste": "src/modules/ln/hooks.js:1019",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1242",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -19353,13 +19353,13 @@
        "art": "cloche",
        "typ": "« Tankbeleg-Zuordnung freigegeben » à dispo:kraftstoff",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1144"
+       "beleg": "src/modules/ln/managementRepository.js:1158"
       },
       {
        "art": "verlauf",
        "typ": "tankbeleg_zuordnung_freigegeben",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1135"
+       "beleg": "src/modules/ln/managementRepository.js:1149"
       }
      ],
      "quelle": "D2"
@@ -19379,9 +19379,9 @@
       "chefin"
      ],
      "gesteId": "ln.tankbelegZuordnungVerwerfen",
-     "geste": "src/modules/ln/hooks.js:1031",
+     "geste": "src/modules/ln/hooks.js:1036",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1244",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -19390,7 +19390,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_zuordnung_verworfen",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1169"
+       "beleg": "src/modules/ln/managementRepository.js:1183"
       }
      ],
      "quelle": "D2"
@@ -19411,9 +19411,9 @@
       "kraftstoff"
      ],
      "gesteId": "ln.tankbelegZuordnen",
-     "geste": "src/modules/ln/hooks.js:958",
+     "geste": "src/modules/ln/hooks.js:963",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1079",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -19422,7 +19422,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_zugeordnet vorher/nachher/ersetzt",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1215"
+       "beleg": "src/modules/ln/managementRepository.js:1229"
       },
       {
        "art": "cloche",
@@ -19454,9 +19454,9 @@
       "lohn"
      ],
      "gesteId": "ln.tankbelegMehrfachZuordnen",
-     "geste": "src/modules/ln/hooks.js:1045",
+     "geste": "src/modules/ln/hooks.js:1050",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1082",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -19465,7 +19465,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_zeitraum_zugeordnet / tankbeleg_anr_zugeordnet",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1246"
+       "beleg": "src/modules/ln/managementRepository.js:1260"
       }
      ],
      "quelle": "D2"
@@ -19491,9 +19491,9 @@
       "lohn"
      ],
      "gesteId": "ln.tankbelegAufheben",
-     "geste": "src/modules/ln/hooks.js:992",
+     "geste": "src/modules/ln/hooks.js:997",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:1191",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -19502,7 +19502,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_aufgehoben avec motif",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1267"
+       "beleg": "src/modules/ln/managementRepository.js:1281"
       }
      ],
      "quelle": "D2"
@@ -19528,9 +19528,9 @@
       "lohn"
      ],
      "gesteId": "ln.tankbelegDateiLoeschen",
-     "geste": "src/modules/ln/hooks.js:946",
+     "geste": "src/modules/ln/hooks.js:951",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:934",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1297",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -19539,7 +19539,7 @@
        "art": "verlauf",
        "typ": "datei_geloescht art tankbeleg",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1100"
+       "beleg": "src/modules/ln/managementRepository.js:1114"
       },
       {
        "art": "cloche",
@@ -19565,9 +19565,9 @@
       "chefin"
      ],
      "gesteId": "ln.tankbelegDateiWiederherstellen",
-     "geste": "src/modules/ln/hooks.js:952",
+     "geste": "src/modules/ln/hooks.js:957",
      "schirm": "src/modules/ln/components/LnManagementView.jsx:936",
-     "rechtZeile": "src/modules/ln/managementRepository.js:1296",
+     "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
      },
@@ -19576,7 +19576,7 @@
        "art": "verlauf",
        "typ": "datei_wiederhergestellt art tankbeleg",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1111"
+       "beleg": "src/modules/ln/managementRepository.js:1125"
       }
      ],
      "quelle": "D2"
@@ -19615,7 +19615,7 @@
       "mitarbeiter"
      ],
      "gesteId": "ln.kanalSenden",
-     "geste": "src/modules/ln/hooks.js:1407",
+     "geste": "src/modules/ln/hooks.js:1412",
      "schirm": "src/modules/ln/components/SakraKanal.jsx:37",
      "rechtZeile": "src/modules/ln/kanalRepository.js:209",
      "ausloeser": {
@@ -19655,7 +19655,7 @@
       "mitarbeiter"
      ],
      "gesteId": "ln.kanalZuruecknehmen",
-     "geste": "src/modules/ln/hooks.js:1414",
+     "geste": "src/modules/ln/hooks.js:1419",
      "schirm": "src/modules/ln/components/SakraKanal.jsx:37",
      "rechtZeile": "src/modules/ln/kanalRepository.js:209",
      "ausloeser": {
@@ -19756,7 +19756,7 @@
        "art": "toast",
        "typ": "« Rechnung bestätigt … RE auf der Baustelle gesetzt ✓ »",
        "an": [],
-       "beleg": "src/modules/ln/hooks.js:1130"
+       "beleg": "src/modules/ln/hooks.js:1135"
       }
      ],
      "quelle": "D2"
@@ -27077,7 +27077,7 @@
      ],
      "gesteId": "kraftstoff.belegTeilHinzufuegen",
      "geste": "src/modules/kraftstoff/repository.js:3140",
-     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:142",
+     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:144",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -27732,7 +27732,7 @@
      ],
      "gesteId": "kraftstoff.belegTeilPruefen",
      "geste": "src/modules/kraftstoff/repository.js:3140",
-     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:220",
+     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:221",
      "rechtZeile": "src/lib/roles.js:1255",
      "ausloeser": {
       "art": "klick"
@@ -27769,7 +27769,7 @@
      ],
      "gesteId": "kraftstoff.belegTeilAblehnen",
      "geste": "src/modules/kraftstoff/repository.js:3140",
-     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:189",
+     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:191",
      "rechtZeile": "src/lib/roles.js:1255",
      "ausloeser": {
       "art": "klick"
@@ -27812,7 +27812,7 @@
      ],
      "gesteId": "kraftstoff.belegAbschliessen",
      "geste": "src/modules/kraftstoff/repository.js:3140",
-     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:266",
+     "schirm": "src/modules/kraftstoff/components/Teilbelege.jsx:272",
      "rechtZeile": "src/lib/roles.js:1255",
      "ausloeser": {
       "art": "klick"
@@ -28396,7 +28396,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektAnlegen",
      "geste": "src/modules/kraftstoff/repository.js:2927",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:661",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -28453,7 +28453,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektLoeschen",
      "geste": "src/modules/kraftstoff/repository.js:2928",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1494",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -28569,7 +28569,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:186",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28592,7 +28592,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeVorschauSenden",
      "geste": "src/modules/kraftstoff/lexofficeVorschau1214.js:145",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28615,7 +28615,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeDochSenden",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:494",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28692,7 +28692,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErneutFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:202",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28715,7 +28715,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeBearbeiten",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:218",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28757,7 +28757,7 @@
       "master"
      ],
      "gesteId": "kraftstoff.lexofficeSchluesselSetzen",
-     "geste": "src/modules/kraftstoff/lexofficeSchluessel.js:54",
+     "geste": "src/modules/kraftstoff/lexofficeSchluessel.js:57",
      "schirm": "src/modules/kraftstoff/components/LexofficeSchluessel.jsx:74",
      "rechtZeile": "supabase/migrations/20261202000700_lexoffice_schluessel_app.sql:58",
      "ausloeser": {
@@ -28779,7 +28779,7 @@
       "master"
      ],
      "gesteId": "kraftstoff.lexofficeSchluesselLoeschen",
-     "geste": "src/modules/kraftstoff/lexofficeSchluessel.js:55",
+     "geste": "src/modules/kraftstoff/lexofficeSchluessel.js:58",
      "schirm": "src/modules/kraftstoff/components/LexofficeSchluessel.jsx:82",
      "rechtZeile": "supabase/migrations/20261202000700_lexoffice_schluessel_app.sql:58",
      "ausloeser": {
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:350",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:641",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:351",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:644",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:718",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:716",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:724",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:722",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:745",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:738",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:751",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:744",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -42636,8 +42636,8 @@
       "master"
      ],
      "gesteId": "dateien.lnHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:395",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:388",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:549",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:85",
      "ausloeser": {
       "art": "klick"
@@ -42647,7 +42647,7 @@
        "art": "glocke",
        "typ": "LN eingegangen (au LN-Prüfer)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:402",
        "soll": true
       }
      ],
@@ -42669,8 +42669,8 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:436",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:429",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:549",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:86",
      "ausloeser": {
       "art": "klick"
@@ -42705,9 +42705,9 @@
       "master"
      ],
      "gesteId": "dateien.lnEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1092",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1382",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1401",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1085",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1375",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1394",
      "ausloeser": {
       "art": "klick"
      },
@@ -42729,9 +42729,9 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnungEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1130",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1433",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1468",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1123",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1426",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1461",
      "ausloeser": {
       "art": "klick"
      },
@@ -42740,7 +42740,7 @@
        "art": "verlauf",
        "typ": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155"
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1148"
       }
      ],
      "quelle": "D4"
@@ -42773,8 +42773,8 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:498",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:491",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:549",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:87",
      "ausloeser": {
       "art": "klick"
@@ -42798,9 +42798,9 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1196",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1473",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1189",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1466",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -42833,8 +42833,8 @@
       "master"
      ],
      "gesteId": "dateien.fotoHinzufuegen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:535",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:528",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:549",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:93",
      "ausloeser": {
       "art": "klick"
@@ -42871,9 +42871,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoVerschieben",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1062",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1055",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1548",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1548",
      "ausloeser": {
       "art": "klick"
      },
@@ -42909,9 +42909,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoLoeschen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:976",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1538",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1552",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:969",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1531",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1545",
      "ausloeser": {
       "art": "klick"
      },
@@ -43002,9 +43002,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoWiederherstellen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1027",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1587",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1597",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1020",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1580",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1590",
      "ausloeser": {
       "art": "klick"
      },
@@ -51315,9 +51315,9 @@
       "master"
      ],
      "gesteId": "leitstand.vorwocheSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:297",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:311",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:376",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51337,9 +51337,9 @@
       "master"
      ],
      "gesteId": "leitstand.prognoseSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:325",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:339",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:377",
      "ausloeser": {
       "art": "ereignis"
      },

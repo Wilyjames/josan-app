@@ -140,9 +140,6 @@ const PAARE = {
     ["kennzahl={{ wert: lt.gelesen === false ? \"—\" : offen", "kennzahl={{ wert: offen"],
     ["zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}", "zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }}"],
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
-    // A4 23.12 (COORD4) : sous ressourcen:info_1223 la bande « Tankbelege fehlen » ne répète plus les noms — ces paires, et seulement elles.
-    [' import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */', ""],
-    ['infoAn() ? tt(ohneBeleg.length === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen") : ', ""], ["{infoAn() ? null : personen", "{personen"], ["{!infoAn() && personen", "{personen"],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
     // A4 (23.12) : « Tatsächlicher Verbrauch » dit ses litres estimés, le prix et la période — quatre compléments nommés.
@@ -164,6 +161,12 @@ const PAARE = {
     ["    {!onLexoffice && lexofficeStatusAn() && lexofficeSchonDaAn()", "    {lexofficeStatusAn() && lexofficeSchonDaAn()"],
   ] },
   "../components/LexofficeStatus.jsx": { md5: "d4882953315ff0bd0ea38d88dcc4056d", paare: [
+    // A4 24.12 (COORD4) : le refus du serveur, avec sa raison, reste écrit dans la feuille d'envoi — cinq compléments nommés, le contrôle strict inchangé.
+    ["strengGesperrt, STRENG_OHNE_GRUND, STRENG_NICHT_MOEGLICH }", "strengGesperrt }"],
+    ["setBusy(true); if (vs) setAblehnung(null);   // 24.12 : le refus écrit dans la feuille tient jusqu'à cet essai-ci", "setBusy(true);"],
+    [', grund: p.grund || (p.text === STRENG_NICHT_MOEGLICH ? STRENG_OHNE_GRUND : "") });', " });"],
+    ['      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: String((e && e.message) || "") });   // 24.12 : écrit dans la feuille\n', ""],
+    [" abgelehnt={ablehnung && (ablehnung.teil || null) === (zeilen[blatt.i].teil_id || null) ? ablehnung : null}", ""],
     // 24.12 (le Chef : rogner jusqu'à l'envoi) : le bouton du rognage dans le formulaire et la feuille d'envoi, retiré d'abord.
     ['import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx";', 'import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";'],
     ["<LexofficeVorschauBlatt key={blatt.i} toast={toast}", "<LexofficeVorschauBlatt key={blatt.i}"],
