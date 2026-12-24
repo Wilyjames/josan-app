@@ -7,6 +7,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
   "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'en
   "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "d1852dab0332c3caab50aed1445391134468e77b",   // Baustelle : la carte est tout en bas du Kasten, fermée sur une ligne
   "88c1e629e9b9b7f3352923bf608051c8c7b23c6f",   // Téléphone : « Zurück » ferme la feuille d'une demande
   "ab42774d9074f9942e384742ac5a36346de830ba",   // Z5 : Anträge, « was heute und morgen Ersatz braucht » (antraege:ersatz_oben_1223)
   "30c584fd4193d351f1ea204288c186f3b40a3ccf",   // Z5 : « Krank gemeldet » dans Heute (ma:krank_heute_1223)
