@@ -84,3 +84,18 @@ Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 
 3. **Reste, Unterkunft** : `leerImFeld` et `recht: true` ne sont encore dans aucun lecteur. Endroits « nicht gelesen » : `unterkunft.js` lignes 55, 102, 107, 141, 172 ; `mehrUnterkunft.js` lignes 12, 23 (Wochenplan absent → `ohnePlan`).
 4. **Reste, Fahrgemeinschaft** : `fahrt.js` ligne 67 (date absente) et ligne 95 : « Freie Plätze nicht gelesen » alors que les places ne sont pas **eingetragen**, donc `leerImFeld`.
 5. **Fichiers** : `src/lib/assistent/wissen/fragen/leser/` unterkunft.js, mehrUnterkunft.js, fahrt.js ; numéros de ligne pris sur zug25-stand-1620.
+
+## N3 · Fuhrpark, Kraftstoff, Material (A4, 24.12.) : fait, c4/n3-ressourcen-1224 @ 767d87c1531 (zug28-stand-1708 et S2 réunis)
+**Les trois nombres : 18 données vraiment lues maintenant · 3 champs lus et vides · 0 phrase seulement changée.**
+| Où vit la donnée | Pourquoi Josan ne la lisait pas | Branché |
+|---|---|---|
+| `state:fuhrpark` | seulement si une question ou un écran l'avait déjà chargée | Fahrzeug zuweisen, wegnehmen, Panne, wieder da (4 ordres) |
+| `state:fuelreq` | pareil | Belege anfordern, Anfrage zeigen, freigeben ou ablehnen, Einbehaltung, Beleg zuordnen (5) |
+| `state:material` | pareil | Rückgabe anmahnen, annehmen ou buchen, Ausgabe zeigen, ausgeben, nicht erhalten, Schaden ou Verlust, nachbestellen (7) |
+| table `kraftstoff_lexoffice_belege` | jamais demandée | « Welche Belege sind noch nicht in Lexoffice? » : la liste vraie, égale à la base du banc (rien ne part vers Lexoffice) |
+| `verbrauch` du véhicule | la question tombait sur la liste des véhicules | « Wie hoch ist der Verbrauch der Fahrzeuge? » |
+- **Lus et vides** : Verbrauch, Liter, Liter avec Betrag. Ils disaient « nicht gelesen » ou étaient relus pour rien ; ils disent ce qui n'est pas eingetragen.
+- **Panne** : deux essais, puis « antwortet gerade nicht » avec « Nochmal lesen », qui repose la phrase entière.
+- **Défaut réparé en passant** (`siebenOrdre1224.js`, `unterwegs.js`, venu du train) : la phrase courte était réécrite même quand elle était déjà complète. La raison d'une Freigabe disparaissait, et « Nochmal lesen » perdait celle d'un refus.
+- **App montée** (monde inventé, sur ce commit) : 23 questions, 0 « nicht gelesen » ; 6 ordres en Fuhrpark, Material, Kraftstoff, 1440 et 390, clair et sombre, lecture coupée au départ : 6 exécutés dans la donnée, 6 repris. Bancs : `n3-ressourcen.mjs`, `n3-lexoffice-stand.mjs`.
+- **Reprendre une Freigabe** la met à 0 € ; reprendre une Rückgabe acceptée la marque « abgelehnt ». La carte le dit avant.
