@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/512323973016/scratchpad/voll
+env NODE_ENV=production VITE_PERF_MA_LEICHT_1223=$1 VITE_PERF_CSS_ENTFALTEN_1223=$1 VITE_PERF_VENDOR_EXPORT_1216=$1 VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_ANON_KEY=bidon npx vite build --outDir /tmp/claude-0/s/512323973016/scratchpad/dist-q-$1 --emptyOutDir

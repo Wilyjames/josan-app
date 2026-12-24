@@ -1,0 +1,3 @@
+const t=await h.neu({uhr:new Date("2026-12-24T09:15:00Z"),breite:360,skala:3});const q=t.page;await t.geh("/ma/plan");await q.waitForTimeout(3000);
+await q.evaluate(()=>{const b=document.querySelector(".maapp .mx-avs");const v=b.querySelector(".mx-av");b.innerHTML="";for(let k=0;k<5;k++){const c=v.cloneNode(true);c.className=v.className.replace(/mx-q-av\d/,"mx-q-av"+k);c.textContent="AB";b.append(c)}});
+await q.locator(".maapp .mx-avs").first().screenshot({path:"/tmp/av.png"});log(await q.evaluate(()=>[...document.querySelector(".maapp .mx-avs").children].map(e=>getComputedStyle(e).backgroundColor+" "+getComputedStyle(e).color+" "+e.className)));
