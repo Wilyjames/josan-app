@@ -14,9 +14,9 @@ export function werMacht(g, selbst = null) {
 export const NUR_FRAGEN = Object.freeze(["qm"]);
 const fragSatz = (d, auftrag) => `Frag ${NENNT[d].replace(/^der /u, "den ")}: Könnt ihr das bitte übernehmen? ${auftrag}`;
 /** « Dein Profil weist keine Aufgaben zu » : la question toute prête, au lieu d'une impasse. */
-export function fragenStatt(an, auftrag) {
+export function fragenStatt(an, auftrag, bis = null) {
   if (!NENNT[an] || !auftrag) return null; const wen = NENNT[an].replace(/^der /u, "den ");
-  return antwortBauen("Dein Profil weist keine Aufgaben zu", { mehr: [`Soll ich ${wen} fragen?`], chips: [{ text: `Ja, ${wen} fragen`, frage: fragSatz(an, String(auftrag).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ")) }] });
+  return antwortBauen("Dein Profil weist keine Aufgaben zu", { mehr: [`Soll ich ${wen} fragen?`], chips: [{ text: `Ja, ${wen} fragen`, frage: fragSatz(an, String(auftrag).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ") + (bis ? `, bis ${anzeigeTag(bis)}` : "")) }] });
 }
 export function weitergeben(g, { satz, kontext, jetzt }) {
   const l = werMacht(g, kontext && kontext.drole); if (!l.length) return null; const nennt = l.map((d) => NENNT[d]), wer = nennt.length > 1 ? `${nennt.slice(0, -1).join(", ")} oder ${nennt.at(-1)}` : nennt[0]; const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = String(satz).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ");

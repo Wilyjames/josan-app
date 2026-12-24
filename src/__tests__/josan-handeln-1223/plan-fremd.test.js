@@ -31,7 +31,14 @@ describe("les ordres du plan, profil par profil", () => {
   });
   it("QM schlägt vor, es weist nicht zu : die Frage an die Abteilung statt einer Sackgasse", async () => {
     const { NUR_VORSCHLAG_ROLLEN } = await import("../../modules/koordination/logic.js"), { NUR_FRAGEN } = await import("../../modules/assistent/voll1224/werMacht.js"); expect([...NUR_FRAGEN]).toEqual([...NUR_VORSCHLAG_ROLLEN]);
-    const a = await karte("Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis 12.01.2099", "qm"), f = a.antwort.vorschlaege[0].frage; expect(f).toBe("Frag die Verwaltung: Könnt ihr das bitte übernehmen? Vertrag prüfen"); expect(bueroBefehl(f, { welt, kontext: { drole: "qm" }, jetzt }).buero.id).toBe("fragen");
+    const a = await karte("Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis 12.01.2099", "qm"), f = a.antwort.vorschlaege[0].frage; expect(f).toBe("Frag die Verwaltung: Könnt ihr das bitte übernehmen? Vertrag prüfen, bis 12.01.2099"); expect(bueroBefehl(f, { welt, kontext: { drole: "qm" }, jetzt }).buero.id).toBe("fragen");
     const b = await karte("Lade Max Muster zur App ein", "qm"); expect(JSON.stringify(b.antwort)).toContain("Frag die "); expect(JSON.stringify(b.antwort)).not.toContain("Weise ");
+  });
+  it("Krankmeldung : wer die Anträge nicht schreibt, gibt sie weiter, statt nach dem Ja vom Server abgelehnt zu werden", async () => {
+    const { darfAbwesenheitErfassen } = await import("../../modules/abwesenheit/ohneSchirm1224.js"); for (const d of ["unterkunft", "fahrgemeinschaft", "fuhrpark", "qm"]) expect(darfAbwesenheitErfassen(d), d).toBe(false); for (const d of ["master", "chefin", "einsatzleiter", "verwaltung", "lohn"]) expect(darfAbwesenheitErfassen(d), d).toBe(true);
+  });
+  it("ein Schaden liegt immer in der Vergangenheit : « Panne am 22.12. » braucht kein Jahr", async () => {
+    const { tagAuchVorbei } = await import("../../modules/assistent/voll1224/haus-hilfe.js"), j = new Date("2026-12-24T10:00:00Z"); expect(tagAuchVorbei("Panne am 22.12.", j, { vorbei: true })).toEqual({ tag: "2026-12-22" }); expect(tagAuchVorbei("Panne am 30.12.", j, { vorbei: true })).toEqual({ tag: "2025-12-30" });
+    expect(tagAuchVorbei("am 22.12.", j)).toEqual({ tag: "2026-12-22" }); expect(tagAuchVorbei("am 05.01.", j)).toEqual({ tag: "2027-01-05" }); expect(tagAuchVorbei("am 01.08.", j)).toEqual({ unklar: true });
   });
 });
