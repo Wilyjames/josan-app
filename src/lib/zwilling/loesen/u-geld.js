@@ -22,7 +22,7 @@ const RECHNUNG = { recht: ["ln"], passt: (d) => nurArt("ergebnis", "bau", "baust
 
 export const LOESUNGEN = Object.freeze([
   // --- Rechnung fehlt
-  { ...RECHNUNG, id: "rechnung-loesen", ursache: "rechnung", haupt: true, einzeln: true, porte: GELD_TUER.LOESEN,
+  { ...RECHNUNG, id: "rechnung-loesen", kurz: "Rechnung klären", ursache: "rechnung", haupt: true, einzeln: true, porte: GELD_TUER.LOESEN,
     knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
@@ -30,14 +30,14 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
   // --- Zahlung offen
-  { ...ZAHLUNG, recht: null, passt: (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfällig|überschritten/u.test(d.grund)), id: "zahlung-nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
+  { ...ZAHLUNG, recht: null, passt: (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfällig|überschritten/u.test(d.grund)), id: "zahlung-nachfassen", kurz: "Nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
     knopf: (n) => n1(n, "Beim Kunden nachfassen", (z) => `Bei ${z} Rechnungen nachfassen`), wirkung: () => "Die Verwaltung bekommt eine Aufgabe bis morgen: beim Kunden nach jeder überfälligen Zahlung fragen. An den Kunden geht von hier nichts.",
     args: (dinge) => ({ dinge: ids(dinge), an: "verwaltung", art: "zahlung" }) },
-  { ...ZAHLUNG, id: "zahlung-bezahlt", ursache: "zahlung", haupt: false, einzeln: true, porte: GELD_TUER.BEZAHLT, eingabe: { art: "tag", wort: "Bezahlt am", vor: "heute" },
+  { ...ZAHLUNG, id: "zahlung-bezahlt", kurz: "Bezahlt", ursache: "zahlung", haupt: false, einzeln: true, porte: GELD_TUER.BEZAHLT, eingabe: { art: "tag", wort: "Bezahlt am", vor: "heute" },
     knopf: (n) => n1(n, "Als bezahlt eintragen", (z) => `${z} Rechnungen als bezahlt eintragen`), wirkung: () => "Trägt den Zahlungseingang mit diesem Tag ein.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), datum: txt(eingabe) }) },
   // --- Kosten ohne Baustelle
-  { ...KOSTEN, id: "zuordnung-annehmen", ursache: "zuordnung", haupt: true, einzeln: true, porte: GELD_TUER.KOSTEN,
+  { ...KOSTEN, id: "zuordnung-annehmen", kurz: "Annehmen", ursache: "zuordnung", haupt: true, einzeln: true, porte: GELD_TUER.KOSTEN,
     knopf: (n, dinge) => n1(kostenZahl(n, dinge), "Vorschlag annehmen", (z) => `Alle ${z} Vorschläge annehmen`), wirkung: () => "Die Kosten gehen dorthin, wo der Vorschlag sie sieht. Kosten ohne gefundene Baustelle bleiben offen.",
     args: (dinge) => ({ dinge: ids(dinge), auch: mitglieder(dinge), status: "bestaetigt" }) },
   { ...KOSTEN, id: "zuordnung-ort", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN_ORT, eingabe: { art: "wahl", wort: "Baustelle", quelle: GELD_TUER.ORTE },
@@ -47,7 +47,7 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Auf alle Baustellen verteilen", wirkung: () => "Die Kosten gehören zu keiner einzelnen Baustelle und werden auf alle verteilt.",
     args: (dinge) => ({ dinge: ids(dinge), auch: mitglieder(dinge), status: "abgelehnt" }) },
   // --- Im Minus
-  { ...DEFIZIT, id: "defizit-pruefen", haupt: true, aufgabe: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
+  { ...DEFIZIT, id: "defizit-pruefen", kurz: "Prüfen lassen", haupt: true, aufgabe: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
   { ...DEFIZIT, id: "defizit-nachtrag", haupt: false, knopf: () => "Nachtrag prüfen lassen", wirkung: () => "Die Projektleitung bekommt eine Aufgabe: Nachtrag prüfen und beim Kunden anmelden. An den Kunden geht von hier nichts.", args: (dinge) => ({ dinge: ids(dinge), an: "projektmanager", art: "nachtrag" }) },
   { ...DEFIZIT, id: "defizit-rechnung", haupt: false, knopf: () => "Rechnung schreiben lassen", wirkung: () => "Das LN-Management bekommt eine Aufgabe: fehlende Rechnung schreiben.", args: (dinge) => ({ dinge: ids(dinge), an: "lnb", art: "rechnung" }) },
 ].map(Object.freeze));
