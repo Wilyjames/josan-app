@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6351 |
+| fichiers lus | 6370 |
 | fonctions qui écrivent | 753 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 299 |
@@ -346,10 +346,10 @@
 |  ablage Roh | 13. Freigeben | `src/lib/dokument/ablage.js:1003` | `src/modules/ln/components/LnPostfach.jsx:676` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
 |  ablage Roh | 14. Akzeptieren | `src/lib/dokument/ablage.js:1625` | `src/modules/ln/components/LnPostfach.jsx:689` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
 |  ablage Roh | 15. Archivieren | `src/lib/dokument/ablage.js:1767` | `src/modules/ln/components/LnPostfach.jsx:501` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
-|  ketten Roh | 1. Starten | `src/lib/ketten/repository.js:835` | `src/modules/ketten/components/ErsatzKetteHost.jsx:269` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
-|  ketten Roh | 2. Schritt Wiederholen | `src/lib/ketten/repository.js:968` | `src/modules/ketten/components/ErsatzKetteHost.jsx:259` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
-|  ketten Roh | 3. Abbrechen | `src/lib/ketten/repository.js:1087` | `src/modules/ketten/components/ErsatzKetteHost.jsx:256` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
-|  ketten Roh | 4. Freigeben | `src/lib/ketten/repository.js:772` | `src/modules/ketten/components/ErsatzKetteHost.jsx:270` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
+|  ketten Roh | 1. Starten | `src/lib/ketten/repository.js:836` | `src/modules/ketten/components/ErsatzKetteHost.jsx:269` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
+|  ketten Roh | 2. Schritt Wiederholen | `src/lib/ketten/repository.js:969` | `src/modules/ketten/components/ErsatzKetteHost.jsx:259` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
+|  ketten Roh | 3. Abbrechen | `src/lib/ketten/repository.js:1088` | `src/modules/ketten/components/ErsatzKetteHost.jsx:256` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
+|  ketten Roh | 4. Freigeben | `src/lib/ketten/repository.js:773` | `src/modules/ketten/components/ErsatzKetteHost.jsx:270` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
 |  lehren Roh | 1. Lehre Schliessen | `src/lib/erfahrung/repository.js:182` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
 |  lehren Roh | 2. Lehre Wiederoeffnen | `src/lib/erfahrung/repository.js:212` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
 |  nk Roh | 1. Liste | `src/lib/audit/nichtkonformitaeten.js:519` | `src/modules/audit/components/AuditKennzahlen.jsx:56` | qm | teamleiter | nichtkonformitaet (fichier, `src/lib/audit/nichtkonformitaeten.js:391`) |
@@ -645,7 +645,7 @@
 |  funktionen Repository Roh | 1. Funktionen Bestaetigen | `src/modules/verwaltung/funktionenRepository.js:103` | `src/modules/stammdaten/StammdatenSchirm.jsx:1273` | verwaltung | — | verwaltung (appelant, `src/modules/stammdaten/StammdatenSchirm.jsx:1272`) |
 |  funktionen Repository Roh | 2. Funktionen Zuruecknehmen | `src/modules/verwaltung/funktionenRepository.js:178` | `src/modules/stammdaten/StammdatenSchirm.jsx:1275` | verwaltung | — | verwaltung (appelant, `src/modules/stammdaten/StammdatenSchirm.jsx:1272`) |
 | Kv | 1. Personalakte Trennen | `src/modules/verwaltung/repository.js:539` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:252` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 2. Dokument Typ Speichern | `src/modules/verwaltung/repository.js:563` | `src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 2. Dokument Typ Speichern | `src/modules/verwaltung/repository.js:563` | `src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Kv | 3. Dokument Typ Loeschen | `src/modules/verwaltung/repository.js:676` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:740` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Kv | 4. Dokument Typ Wiederherstellen | `src/modules/verwaltung/repository.js:718` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:936` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Kv | 5. Dokument Typ Endgueltig Loeschen | `src/modules/verwaltung/repository.js:751` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:945` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |

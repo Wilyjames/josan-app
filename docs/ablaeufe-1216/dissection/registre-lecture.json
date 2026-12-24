@@ -927,12 +927,12 @@
     [
      1,
      31,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture."
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
      31,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1002,7 +1002,7 @@
     [
      1,
      300,
-     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -1012,7 +1012,7 @@
     [
      601,
      900,
-     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -1677,17 +1677,17 @@
    ]
   },
   "src/modules/ln/lnLage1223.js": {
-   "lignes": 68,
+   "lignes": 69,
    "tranches": [
     [
      1,
-     68,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture."
+     69,
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
-     68,
-     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
+     69,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1882,7 +1882,7 @@
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -6402,7 +6402,7 @@
     [
      1,
      194,
-     "Le code générique funktion_folge pour le moteur src/lib/ketten : folgeDefinition (sous tagesbericht:modul ET tagesbericht:ablauf), folgeAufgabenKette, folgeVorgaengerLesen (lit todoRepository.uebersicht l. 73 — lecture), empfaengerLesen/profilEmpfangLesen/dossierModellLesen (RPC lues via ablaufRepository), folgeAusfuehren = l'EXÉCUTANT d'une étape appelé par src/lib/ketten/repository.js:920 : relit les todos (l. 138), ne réécrit jamais une tâche posée, sinon todoRepository.todoSpeichern (l. 155) chez le porteur du jour ou le profil ; teileAusfuehren pose une tâche par partie (l. 181) après avoir lu tous les destinataires. Aucune cloche propre : celle de koordination ne part que pour besitzerRolle."
+     "Le code générique funktion_folge pour le moteur src/lib/ketten : folgeDefinition (sous tagesbericht:modul ET tagesbericht:ablauf), folgeAufgabenKette, folgeVorgaengerLesen (lit todoRepository.uebersicht l. 73 — lecture), empfaengerLesen/profilEmpfangLesen/dossierModellLesen (RPC lues via ablaufRepository), folgeAusfuehren = l'EXÉCUTANT d'une étape appelé par src/lib/ketten/repository.js:921 : relit les todos (l. 138), ne réécrit jamais une tâche posée, sinon todoRepository.todoSpeichern (l. 155) chez le porteur du jour ou le profil ; teileAusfuehren pose une tâche par partie (l. 181) après avoir lu tous les destinataires. Aucune cloche propre : celle de koordination ne part que pour besitzerRolle."
     ]
    ]
   },
@@ -7417,7 +7417,7 @@
     [
      1,
      23,
-     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture."
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7767,12 +7767,12 @@
    ]
   },
   "src/modules/tagesbericht/entwurfAblage.js": {
-   "lignes": 146,
+   "lignes": 149,
    "tranches": [
     [
      1,
-     146,
-     "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal."
+     149,
+     "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

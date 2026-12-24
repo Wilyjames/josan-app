@@ -22,12 +22,12 @@
    ]
   },
   "src/modules/tagesbericht/entwurfAblage.js": {
-   "lignes": 146,
+   "lignes": 149,
    "tranches": [
     [
      1,
-     146,
-     "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal."
+     149,
+     "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2828,7 +2828,7 @@
   {
    "id": "tagesbericht.tech.entwurfAblage",
    "appels": [],
-   "raison": "Brouillons de saisie du Tagesbericht en localStorage (entwurfSchreiben src/modules/tagesbericht/entwurfAblage.js:70, purges :81 :114, garde de session :129) : commodité d'appareil, jamais une vérité ; le geste métier est tagSchreiben (repository)."
+   "raison": "Brouillons de saisie du Tagesbericht en localStorage (entwurfSchreiben src/modules/tagesbericht/entwurfAblage.js:72, purges :81 :114, garde de session :129) : commodité d'appareil, jamais une vérité ; le geste métier est tagSchreiben (repository)."
   },
   {
    "id": "tagesbericht.tech.stammPorte",

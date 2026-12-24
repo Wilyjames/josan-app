@@ -6,12 +6,12 @@
     [
      1,
      97,
-     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,
      151,
-     "Zeitrechnung rein: werktageZwischen, montag, plus; fristFuer liest zwilling_frist-Zeilen art objektiv mit Vorrang profil > projekt > firma; schwelleFuer mischt Konzept-Schwelle und Leitungswert; istSpaet entscheidet spaet/unbekannt, Fall ohne Datum zaehlt vorsichtig als spaet. Kein Schreiben, kein Stufenbezug."
+     "Zeitrechnung rein: werktageZwischen, montag, plus; fristFuer liest zwilling_frist-Zeilen art objektiv mit Vorrang profil > projekt > firma; schwelleFuer mischt Konzept-Schwelle und Leitungswert; istSpaet entscheidet spaet/unbekannt, Fall ohne Datum zaehlt vorsichtig als spaet. Kein Schreiben, kein Stufenbezug. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      152,
@@ -256,17 +256,17 @@
    ]
   },
   "src/modules/zwillingRegler/premium/BandPremium.jsx": {
-   "lignes": 91,
+   "lignes": 58,
    "tranches": [
     [
      1,
-     38,
-     "Kopf BandPremium (zwilling:premium_ueberall_1213), Importe, tagKurz, Schwere/Kette-Woerter; ZpWarum zeigt warumKette (Ursachenkette inkl. Schutz) aufklappbar. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     21,
+     "Kopf BandPremium (zwilling:premium_ueberall_1213), Importe, tagKurz, Schwere/Kette-Woerter; ZpWarum zeigt warumKette (Ursachenkette inkl. Schutz) aufklappbar. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     39,
-     91,
-     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     22,
+     58,
+     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -306,12 +306,12 @@
     [
      1,
      50,
-     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
      105,
-     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

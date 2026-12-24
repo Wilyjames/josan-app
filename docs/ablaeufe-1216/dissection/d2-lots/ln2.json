@@ -447,7 +447,7 @@
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,

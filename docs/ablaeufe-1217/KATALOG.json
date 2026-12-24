@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über den Josan-Assistenten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7275,7 +7275,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Privat schreiben » — Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
-    "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:135",
+    "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:136",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7283,7 +7283,7 @@
      "geste": "maTeamB1.privatChatOeffnen",
      "profil": "mitarbeiter",
      "ecran": "Team · Fil",
-     "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:135"
+     "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:136"
     },
     {
      "geste": "maTeamB1.nachrichtSenden",
@@ -9403,7 +9403,7 @@
    ],
    "endSignal": {
     "was": "tâche de la première étape posée chez le porteur de la fonction (state:koordination)",
-    "beleg": "src/lib/ketten/repository.js:920"
+    "beleg": "src/lib/ketten/repository.js:921"
    },
    "weiter": [
     "D2.tagesbericht.ablaufSchritt"
@@ -11559,8 +11559,8 @@
     }
    ],
    "endSignal": {
-    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:246)",
-    "beleg": "src/lib/assistent/auftragLauf.js:246"
+    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:253)",
+    "beleg": "src/lib/assistent/auftragLauf.js:253"
    },
    "weiter": [
     "D4.assistent.szenario"
@@ -11591,7 +11591,7 @@
    "ereignis": {
     "art": "frist",
     "was": "ordre « Wartet auf dein Ja » non confirmé depuis la veille",
-    "beleg": "src/modules/assistent/components/AuftraegeListe.jsx:63"
+    "beleg": "src/modules/assistent/components/AuftraegeListe.jsx:65"
    },
    "schritte": [
     {
@@ -11778,7 +11778,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question « Was wäre wenn <Profil> ausfällt » (réponse de domaine)",
-    "beleg": "src/modules/assistent/vollHandelnTueren.js:118"
+    "beleg": "src/modules/assistent/vollHandelnTueren.js:121"
    },
    "schritte": [
     {
@@ -11789,8 +11789,8 @@
     }
    ],
    "endSignal": {
-    "was": "scénario enregistré (id rendu, src/modules/assistent/vollHandelnTueren.js:76)",
-    "beleg": "src/modules/assistent/vollHandelnTueren.js:76"
+    "was": "scénario enregistré (id rendu, src/modules/assistent/vollHandelnTueren.js:79)",
+    "beleg": "src/modules/assistent/vollHandelnTueren.js:79"
    },
    "weiter": [],
    "suite_hors": [
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142\",\"src/modules/assistent/vollHandelnTueren.js:69 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -16982,7 +16982,7 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:97)",
      "beleg": null
     },
     {
@@ -18315,7 +18315,7 @@
    ],
    "suite_hors": [
     "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
-    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:161)"
+    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "trous": [
     "La reprise d'un décompte ne prévient ni les trois regards ni le MA"
@@ -19984,7 +19984,7 @@
      "geste": "ketten.lektion_beachten",
      "profil": "teamleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:1224"
+     "beleg": "src/lib/ketten/repository.js:1225"
     },
     {
      "geste": "ketten.vorbereiten",
@@ -20032,25 +20032,25 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "schritte": [
     {
      "geste": "ketten.fuehrerschein_erneuern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:66"
+     "beleg": "src/lib/ketten/erneuerung.js:68"
     },
     {
      "geste": "ketten.fuehrerschein_einsaetze_sichern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:57"
+     "beleg": "src/lib/ketten/erneuerung.js:59"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : KV state:koordination via todoRepository.todoSpeichern (+ state:ketten) (aucun signal de fin)",
-    "beleg": "src/lib/ketten/erneuerung.js:57",
+    "beleg": "src/lib/ketten/erneuerung.js:59",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20074,25 +20074,25 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "schritte": [
     {
      "geste": "ketten.materialrueckgabe_erneuern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:68"
+     "beleg": "src/lib/ketten/erneuerung.js:70"
     },
     {
      "geste": "ketten.materialrueckgabe_einsaetze_sichern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:57"
+     "beleg": "src/lib/ketten/erneuerung.js:59"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : KV state:koordination via todoRepository.todoSpeichern (+ state:ketten) (aucun signal de fin)",
-    "beleg": "src/lib/ketten/erneuerung.js:57",
+    "beleg": "src/lib/ketten/erneuerung.js:59",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20116,20 +20116,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "schritte": [
     {
      "geste": "ketten.nachweis_erneuern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:62"
+     "beleg": "src/lib/ketten/erneuerung.js:64"
     },
     {
      "geste": "ketten.nachweis_einsaetze_sichern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:57"
+     "beleg": "src/lib/ketten/erneuerung.js:59"
     },
     {
      "geste": "ketten.vorbereiten",
@@ -20166,25 +20166,25 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "schritte": [
     {
      "geste": "ketten.tuev_erneuern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:64"
+     "beleg": "src/lib/ketten/erneuerung.js:66"
     },
     {
      "geste": "ketten.tuev_einsaetze_sichern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:57"
+     "beleg": "src/lib/ketten/erneuerung.js:59"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : KV state:koordination via todoRepository.todoSpeichern (+ state:ketten) (aucun signal de fin)",
-    "beleg": "src/lib/ketten/erneuerung.js:57",
+    "beleg": "src/lib/ketten/erneuerung.js:59",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20220,7 +20220,7 @@
    ],
    "endSignal": {
     "was": "kette_eroeffnet/kette_kontext_geaendert (Verlauf)",
-    "beleg": "src/lib/ketten/repository.js:726"
+    "beleg": "src/lib/ketten/repository.js:727"
    },
    "weiter": [
     "D5.ketten.ersatzVorbereiten"
@@ -20243,25 +20243,25 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:143"
+    "beleg": "src/lib/ketten/erneuerung.js:168"
    },
    "schritte": [
     {
      "geste": "ketten.ersatz_schichten_suchen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:73"
+     "beleg": "src/lib/ketten/erneuerung.js:75"
     },
     {
      "geste": "ketten.ersatz_nachweis_pruefen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/erneuerung.js:75"
+     "beleg": "src/lib/ketten/erneuerung.js:77"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : KV state:koordination via todoRepository.todoSpeichern (+ state:ketten) (aucun signal de fin)",
-    "beleg": "src/lib/ketten/erneuerung.js:75",
+    "beleg": "src/lib/ketten/erneuerung.js:77",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20296,37 +20296,37 @@
      "geste": "ketten.plan_ersetzen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:342"
+     "beleg": "src/lib/ketten/repository.js:343"
     },
     {
      "geste": "ketten.bestaetigung_anfordern",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:391"
+     "beleg": "src/lib/ketten/repository.js:392"
     },
     {
      "geste": "ketten.informationen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:419"
+     "beleg": "src/lib/ketten/repository.js:420"
     },
     {
      "geste": "ketten.dokumente_pruefen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:443"
+     "beleg": "src/lib/ketten/repository.js:444"
     },
     {
      "geste": "ketten.unterkunft_fahrt",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:581"
+     "beleg": "src/lib/ketten/repository.js:582"
     },
     {
      "geste": "ketten.kundeninformation",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
-     "beleg": "src/lib/ketten/repository.js:599"
+     "beleg": "src/lib/ketten/repository.js:600"
     },
     {
      "geste": "ketten.vorbereiten",

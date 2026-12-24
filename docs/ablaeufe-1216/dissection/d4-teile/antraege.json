@@ -12,7 +12,7 @@
     [
      46,
      68,
-     "Porte client : helper rpc() (l.47-52, supabase.rpc, erreur → « Nicht gespeichert ») et anforderungenRepository : stellen → team_anforderung_stellen (l.57), lesen → team_anforderungen_lesen (ou monde démo kommWelt, l.59), erinnern → team_anforderung_erinnern (l.61), zurueckziehen → team_anforderung_zurueckziehen (l.63), antworten → team_anforderung_antworten (l.65), fuerDich → team_fuer_dich_lesen dédoublonné par geteiltLesen (l.67). Aucune garde de droit côté client : le serveur (team_dispo_konto / team_ma_konto) décide."
+     "Porte client : helper rpc() (l.47-52, supabase.rpc, erreur → « Nicht gespeichert ») et anforderungenRepository : stellen → team_anforderung_stellen (l.57), lesen → team_anforderungen_lesen (ou monde démo kommWelt, l.59), erinnern → team_anforderung_erinnern (l.61), zurueckziehen → team_anforderung_zurueckziehen (l.63), antworten → team_anforderung_antworten (l.65), fuerDich → team_fuer_dich_lesen dédoublonné par geteiltLesen (l.67). Aucune garde de droit côté client : le serveur (team_dispo_konto / team_ma_konto) décide. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,

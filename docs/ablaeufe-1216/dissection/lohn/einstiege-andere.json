@@ -82,7 +82,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.istSetzen",
-  "text": "type=glocke | ou=src/modules/zeitbefund/maLohnSicht.js:152 | quoi=retrait ma-ist-lohn:<case>"
+  "text": "type=glocke | ou=src/modules/zeitbefund/maLohnSicht.js:160 | quoi=retrait ma-ist-lohn:<case>"
  },
  {
   "quelle": "D4",

@@ -292,7 +292,7 @@
     [
      1,
      18,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -347,12 +347,12 @@
    ]
   },
   "src/modules/ma-design/nichtGeladenStand.js": {
-   "lignes": 26,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     26,
-     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     29,
+     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -562,7 +562,7 @@
     [
      1,
      19,
-     "Neuf, lu en entier le 24.12 : la carte « Plan nicht geladen » avec le dernier plan connu et son heure, et la phrase des réponses pas lues ; affichage et relecture, aucune écriture."
+     "Neuf, lu en entier le 24.12 : la carte « Plan nicht geladen » avec le dernier plan connu et son heure, et la phrase des réponses pas lues ; affichage et relecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -592,7 +592,7 @@
     [
      1,
      52,
-     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

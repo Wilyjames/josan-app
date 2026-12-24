@@ -394,8 +394,8 @@
    "id": "verwaltung.plansperreZelleSetzen",
    "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
    "appels": [
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:141"
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:143"
    ],
    "ecrit": [
     {
@@ -408,7 +408,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
    "peutAussi": [
     "chefin",
     "master"
@@ -416,7 +416,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
      "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
@@ -915,7 +915,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
     "src/modules/verwaltung/hooks.js:76",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -6996,13 +6996,13 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:169",
      "quoi": "ma_ist_lohn_korrigiert → ma:<maId> (clé zeitbefund:ma_lohn_glocke_1130 AUS)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:152",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:160",
      "quoi": "retrait ma-ist-lohn:<case>",
      "devrait": false
     },
@@ -7457,7 +7457,7 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:169",
      "quoi": "ma_zeit_abgerechnet → ma:<maId> (clé AUS)",
      "devrait": false
     }
@@ -12677,7 +12677,7 @@
      "cible": "livre des ordres : ligne Entwurf → VERWORFEN « Nein gesagt. »"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:104)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:107)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12704,7 +12704,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:263",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -12720,7 +12720,7 @@
     "src/modules/assistent/components/AssistentFrage.jsx:538",
     "src/modules/assistent/components/AssistentFrage.jsx:540",
     "src/modules/assistent/handeln.js:281",
-    "src/lib/assistent/auftragLauf.js:213"
+    "src/lib/assistent/auftragLauf.js:219"
    ],
    "ecrit": [
     {
@@ -12732,7 +12732,7 @@
      "cible": "logEreignis → Verlauf assistent_anfrage_gesendet (auftragLauf.js:255)"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:101)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:104)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12761,10 +12761,10 @@
    "id": "assistent.jaMessen",
    "titre_de": "Ja für die Selbstständigkeit messen",
    "appels": [
-    "src/modules/assistent/vollHandelnTueren.js:40",
-    "src/modules/assistent/vollHandelnTueren.js:62",
-    "src/modules/assistent/vollHandelnTueren.js:86",
-    "src/lib/assistent/auftragLauf.js:267"
+    "src/modules/assistent/vollHandelnTueren.js:41",
+    "src/modules/assistent/vollHandelnTueren.js:63",
+    "src/modules/assistent/vollHandelnTueren.js:89",
+    "src/lib/assistent/auftragLauf.js:274"
    ],
    "ecrit": [
     {
@@ -12775,7 +12775,7 @@
    "ecran": "arrière-plan du livre des ordres (aucun écran)",
    "declencheur": "geste:assistent.auftragAusfuehren",
    "profil": "einsatzleiter",
-   "droit": "supabase/migrations/20261213153000_josan_voll_messung_baustelle.sql:90 (SECURITY DEFINER, connecté, droit jugé au serveur) ; porte seulement sous josan:voll_handeln_1213 (src/modules/assistent/vollHandelnTueren.js:69)",
+   "droit": "supabase/migrations/20261213153000_josan_voll_messung_baustelle.sql:90 (SECURITY DEFINER, connecté, droit jugé au serveur) ; porte seulement sous josan:voll_handeln_1213 (src/modules/assistent/vollHandelnTueren.js:72)",
    "doutes": "Mesure seulement : ne monte AUCUN niveau (vollHandelnTueren.js:16-17).",
    "lot": "assistent"
   },
@@ -12799,7 +12799,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:353",
+     "ou": "src/lib/assistent/auftragLauf.js:361",
      "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
@@ -12810,8 +12810,8 @@
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:550",
-    "src/modules/assistent/vollHandelnTueren.js:82",
-    "src/lib/assistent/auftragLauf.js:316"
+    "src/modules/assistent/vollHandelnTueren.js:85",
+    "src/lib/assistent/auftragLauf.js:323"
    ],
    "ecrit": [
     {
@@ -12819,7 +12819,7 @@
      "cible": "rueckgaengigAusfuehren : portes de retour (planZuruecknehmen, veilleZuruecknehmen, ketteAbbrechen, szenarioVerwerfen)"
     }
    ],
-   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:123)",
+   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:126)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12836,8 +12836,8 @@
    "id": "assistent.szenarioSpeichern",
    "titre_de": "Antwort als Szenario im Regler speichern",
    "appels": [
-    "src/modules/assistent/vollHandelnTueren.js:74",
-    "src/modules/assistent/vollHandelnTueren.js:91",
+    "src/modules/assistent/vollHandelnTueren.js:77",
+    "src/modules/assistent/vollHandelnTueren.js:94",
     "src/modules/assistent/components/AssistentFrage.jsx:680"
    ],
    "ecrit": [
@@ -12849,7 +12849,7 @@
    "ecran": "Josan-Assistent › réponse de domaine, geste « auftrag » puis AuftragKarte",
    "declencheur": "clic",
    "profil": "chefin",
-   "droit": "src/modules/assistent/vollHandelnTueren.js:95 (Entwurf pour chefin/master, sinon Übung) ; darfSzenario src/lib/assistent/wissen/szenario.js ; serveur zwilling_szenario_speichern juge le droit (vollHandelnTueren.js:9)",
+   "droit": "src/modules/assistent/vollHandelnTueren.js:98 (Entwurf pour chefin/master, sinon Übung) ; darfSzenario src/lib/assistent/wissen/szenario.js ; serveur zwilling_szenario_speichern juge le droit (vollHandelnTueren.js:9)",
    "doutes": "Les autres profils de bureau ne sauvent qu'une Übung qui ne change rien (l.99).",
    "lot": "assistent"
   },
@@ -12879,7 +12879,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:263",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -17132,11 +17132,11 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:97)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:72)",
       "schwelle": "neuGesperrt.length > 0 → question obligatoire",
       "sichtbar": "« Sperre verschärfen? » + toast",
       "zurueck": "remettre la case (même écran)"
@@ -17149,7 +17149,7 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:126",
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:128",
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
@@ -19254,7 +19254,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -24576,7 +24576,7 @@
    ],
    "weiter_extern": [
     "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
-    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:161)"
+    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "ereignis": {
     "art": "signal",
@@ -30715,8 +30715,8 @@
       "akteur": "autopilot",
       "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
-      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:256) + ligne Aufträge",
-      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:316"
+      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:263) + ligne Aufträge",
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:323"
      },
      "stufen": {
       "1": "Informer : ligne dans Aufträge, rien ne part",
@@ -30726,7 +30726,7 @@
       "5": "Monter/descendre la ligne d'après les mesures zwilling_autonomie_messung"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AuftraegeListe.jsx:77",
+      "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:159",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:538",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
@@ -30740,7 +30740,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:292) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:299) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
       "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
       "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
       "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"
@@ -30753,8 +30753,8 @@
       "5": "Apprendre des retours (korrigiert) pour baisser la ligne"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AuftragKarte.jsx:118",
-      "2": "src/modules/assistent/components/AuftragKarte.jsx:120",
+      "1": "src/modules/assistent/components/AuftragKarte.jsx:121",
+      "2": "src/modules/assistent/components/AuftragKarte.jsx:123",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:550",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
@@ -30781,23 +30781,23 @@
     {
      "art": "verlauf",
      "typ": "assistent_anfrage_gesendet",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:263",
      "soll": false
     },
     {
      "art": "rpc",
      "typ": "zwilling_josan_ja_messen",
-     "ou": "src/modules/assistent/vollHandelnTueren.js:62",
+     "ou": "src/modules/assistent/vollHandelnTueren.js:63",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "meldung de la porte sende",
-     "ou": "src/lib/assistent/auftragLauf.js:213",
+     "ou": "src/lib/assistent/auftragLauf.js:219",
      "soll": false
     }
    ],
-   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:246)",
+   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:253)",
    "domaene": "plan",
    "regler": {
     "wo": [
@@ -30805,7 +30805,7 @@
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, Chefin)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
      "src/modules/assistent/handeln.js:63 (josan.handeln)",
-     "src/modules/assistent/vollHandelnTueren.js:69 (josan:voll_handeln_1213)"
+     "src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)"
     ],
     "granularite": "ablauf"
    },
@@ -30841,10 +30841,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "réponse « Was wäre wenn » avec szenario.eingaben (src/modules/assistent/vollHandelnTueren.js:118, lecture zwilling_szenario_vorschau)",
+      "daten": "réponse « Was wäre wenn » avec szenario.eingaben (src/modules/assistent/vollHandelnTueren.js:121, lecture zwilling_szenario_vorschau)",
       "schwelle": "une Vertretung lue comme manquante pour un profil → sauver une Übung ; Entwurf seulement par la Leitung",
       "sichtbar": "scénario visible dans le Regler (étape 7) + compte rendu AuftragKarte",
-      "zurueck": "szenarioVerwerfen src/modules/assistent/vollHandelnTueren.js:82"
+      "zurueck": "szenarioVerwerfen src/modules/assistent/vollHandelnTueren.js:85"
      },
      "stufen": {
       "1": "Dire le scénario dans la réponse",
@@ -30854,9 +30854,9 @@
       "5": "Proposer les scénarios déjà utiles"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/vollHandelnTueren.js:124",
-      "2": "src/modules/assistent/vollHandelnTueren.js:113",
-      "3": "src/modules/assistent/vollHandelnTueren.js:74",
+      "1": "src/modules/assistent/vollHandelnTueren.js:127",
+      "2": "src/modules/assistent/vollHandelnTueren.js:116",
+      "3": "src/modules/assistent/vollHandelnTueren.js:77",
       "4": "Regler ohne Wirkung — aucun appel hors du Ja (seul auftragAusfuehren appelle la porte)",
       "5": "Regler ohne Wirkung — rien ne lit les scénarios sauvés pour proposer"
      }
@@ -30869,33 +30869,33 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question « Was wäre wenn <Profil> ausfällt » (réponse de domaine)",
-    "ou": "src/modules/assistent/vollHandelnTueren.js:118"
+    "ou": "src/modules/assistent/vollHandelnTueren.js:121"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/vollHandelnTueren.js:118 (szenarioNachrechnen à la question)",
+    "heute": "src/modules/assistent/vollHandelnTueren.js:121 (szenarioNachrechnen à la question)",
     "brancher": "Détecter une Vertretung manquante (zwilling_katalog_stand) et calculer le scénario sans question"
    },
    "signal_aus": [
     {
      "art": "rpc",
      "typ": "zwilling_szenario_speichern",
-     "ou": "src/modules/assistent/vollHandelnTueren.js:74",
+     "ou": "src/modules/assistent/vollHandelnTueren.js:77",
      "soll": false
     }
    ],
-   "endSignal": "scénario enregistré (id rendu, src/modules/assistent/vollHandelnTueren.js:76)",
+   "endSignal": "scénario enregistré (id rendu, src/modules/assistent/vollHandelnTueren.js:79)",
    "domaene": "verw",
    "regler": {
     "wo": [
      "src/lib/assistent/wissen/vollHandeln.js:142",
-     "src/modules/assistent/vollHandelnTueren.js:69 (josan:voll_handeln_1213)"
+     "src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)"
     ],
     "granularite": "ablauf"
    },
    "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)",
    "schutz": [
     {
-     "ou": "src/modules/assistent/vollHandelnTueren.js:95",
+     "ou": "src/modules/assistent/vollHandelnTueren.js:98",
      "plafond": "Übung hors Leitung",
      "quoi": "un profil de bureau ne sauve qu'une Übung, Baustellen-Stopp toujours Übung"
     }
@@ -31087,8 +31087,8 @@
       "5": "Apprendre ce qui est toujours accepté"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AuftraegeListe.jsx:63",
-      "2": "src/modules/assistent/components/AuftraegeListe.jsx:96",
+      "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
+      "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:699",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
@@ -31102,10 +31102,10 @@
    "ereignis": {
     "art": "frist",
     "quoi": "ordre « Wartet auf dein Ja » non confirmé depuis la veille",
-    "ou": "src/modules/assistent/components/AuftraegeListe.jsx:63"
+    "ou": "src/modules/assistent/components/AuftraegeListe.jsx:65"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AuftraegeListe.jsx:63 (à l'ouverture de l'onglet seulement)",
+    "heute": "src/modules/assistent/components/AuftraegeListe.jsx:65 (à l'ouverture de l'onglet seulement)",
     "brancher": "cron/cloche quand wartetSeitGestern n'est pas vide"
    },
    "signal_aus": [],
@@ -36483,7 +36483,7 @@
   },
   {
    "appels": [
-    "src/modules/assistent/vollHandelnTueren.js:61"
+    "src/modules/assistent/vollHandelnTueren.js:62"
    ],
    "raison": "Map.delete en mémoire (GEMESSEN, borne 200).",
    "lot": "assistent"
@@ -37264,12 +37264,12 @@
    "lot": "zeitbefund"
   },
   {
-   "ort": "src/modules/zeitbefund/maLohnSicht.js:152",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:160",
    "raison": "repo.zurueckziehen non vu par le grep",
    "lot": "zeitbefund"
   },
   {
-   "ort": "src/modules/zeitbefund/maLohnSicht.js:161",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:169",
    "raison": "repo.sende (cloche au MA) non vu par le grep",
    "lot": "zeitbefund"
   },

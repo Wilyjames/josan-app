@@ -132,7 +132,7 @@
       "von": "D5.ketten.aufnahme",
       "nach": "D5.zwilling.netzVorschlagRechnen",
       "art": "code",
-      "schreibt": "src/lib/ketten/repository.js:746",
+      "schreibt": "src/lib/ketten/repository.js:747",
       "liest": "supabase/migrations/20261204200210_netz_kette_start_d2.sql:70",
       "signal": "state:ketten Dossier kette aufnahme → Fakt kette:aufnahme → S12 startet neueinstellung (src/lib/zwilling/drahtVorschlaege.js:42), Schalter netz:kette_start_d2_1204"
     },
@@ -140,7 +140,7 @@
       "von": "D5.ketten.erneuerungNachweis",
       "nach": "D5.zwilling.netzVorschlagRechnen",
       "art": "code",
-      "schreibt": "src/lib/ketten/repository.js:746",
+      "schreibt": "src/lib/ketten/repository.js:747",
       "liest": "supabase/migrations/20261204200210_netz_kette_start_d2.sql:70",
       "signal": "state:ketten Dossier kette erneuerung_nachweis → Fakt kette:erneuerung_nachweis → S17 startet nachweis_ablauf (src/lib/zwilling/drahtVorschlaege.js:47), Schalter netz:kette_start_d2_1204"
     },
@@ -148,32 +148,32 @@
       "von": "D5.ketten.erneuerungNachweis",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:168",
-      "liest": "src/lib/ketten/erneuerung.js:71",
+      "schreibt": "src/lib/ketten/erneuerung.js:193",
+      "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
     {
       "von": "D5.ketten.erneuerungTuev",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:168",
-      "liest": "src/lib/ketten/erneuerung.js:71",
+      "schreibt": "src/lib/ketten/erneuerung.js:193",
+      "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
     {
       "von": "D5.ketten.erneuerungFuehrerschein",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:168",
-      "liest": "src/lib/ketten/erneuerung.js:71",
+      "schreibt": "src/lib/ketten/erneuerung.js:193",
+      "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
     {
       "von": "D5.ketten.erneuerungMaterial",
       "nach": "D5.ketten.ersatzSchichten",
       "art": "code",
-      "schreibt": "src/lib/ketten/erneuerung.js:168",
-      "liest": "src/lib/ketten/erneuerung.js:71",
+      "schreibt": "src/lib/ketten/erneuerung.js:193",
+      "liest": "src/lib/ketten/erneuerung.js:73",
       "signal": "erneuerungVorschlaege: Frist mit betroffenen Schichten → zweiter Vorschlag kette ersatz_schichten (Aufgabe ersatz_schichten_suchen, einsatzleiter)"
     },
     {

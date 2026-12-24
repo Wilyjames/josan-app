@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -988,7 +988,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:263",
      "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
      "devrait": false
     }
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:126",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -16809,7 +16809,7 @@
      "cible": "ma_status_melden"
     }
    ],
-   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:139",
+   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:140",
    "bouton": "Ich bin da",
    "declencheur": "clic",
    "suivants": [
@@ -18004,7 +18004,7 @@
    "id": "maTeamB1.privatChatOeffnen",
    "titre_de": "Privat schreiben (Direkt-Chat öffnen)",
    "appels": [
-    "src/modules/maTeamB1/TeamMaB1.jsx:135"
+    "src/modules/maTeamB1/TeamMaB1.jsx:136"
    ],
    "ecrit": [
     {
@@ -24031,7 +24031,7 @@
   {
    "id": "dispoteam.kopfZu",
    "appels": [
-    "src/modules/dispoteam/komm/kommAnsicht.js:55"
+    "src/modules/dispoteam/komm/kommAnsicht.js:56"
    ],
    "raison": "Préférence d'affichage : bloc du haut replié (localStorage).",
    "teil": "dispoteam"
@@ -24260,7 +24260,7 @@
     "src/modules/maTeamB1/DispoFaden.jsx:48",
     "src/modules/maTeamB1/dispoFaden.js:105",
     "src/modules/maTeamB1/maChatGlocke.js:37",
-    "src/modules/maTeamB1/TeamMaB1.jsx:185"
+    "src/modules/maTeamB1/TeamMaB1.jsx:186"
    ],
    "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu",
    "teil": "mab"
@@ -25086,7 +25086,7 @@
     "src/modules/maHeute/components/NeuInTeamQuellen.jsx:25",
     "src/modules/maTeamB1/useTeamMaChats.js:35",
     "src/modules/maTeamB1/teamLeser.js:36",
-    "src/modules/maTeamB1/TeamMaB1.jsx:120"
+    "src/modules/maTeamB1/TeamMaB1.jsx:121"
    ],
    "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)",
    "teil": "mab"
@@ -27073,7 +27073,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maTeamB1/TeamMaB1.jsx:138 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé."
+   "text": "src/modules/maTeamB1/TeamMaB1.jsx:139 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé."
   },
   {
    "lot": "mab2",

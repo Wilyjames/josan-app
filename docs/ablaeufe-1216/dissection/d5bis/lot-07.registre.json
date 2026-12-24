@@ -956,12 +956,12 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx": {
-   "lignes": 119,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     119,
-     "Reiter Fristen: fristenZeilen aus daten.fristen, Formular Sorte/Element/Reichweite (Firma/Projekt/Profil)/Wert/Einheit ohne Select, Schutz zielOhneHebelGrund, FristRejeu (q2) und FristDurchspielen vor dem Speichern; setzen schreibt P.fristSetzen (RPC zwilling_frist_setzen plus Verlauf) bzw. null für Standard; nur wenn darf_regeln; Frist wirkt laut Text sofort in Abläufen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     121,
+     "Reiter Fristen: fristenZeilen aus daten.fristen, Formular Sorte/Element/Reichweite (Firma/Projekt/Profil)/Wert/Einheit ohne Select, Schutz zielOhneHebelGrund, FristRejeu (q2) und FristDurchspielen vor dem Speichern; setzen schreibt P.fristSetzen (RPC zwilling_frist_setzen plus Verlauf) bzw. null für Standard; nur wenn darf_regeln; Frist wirkt laut Text sofort in Abläufen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

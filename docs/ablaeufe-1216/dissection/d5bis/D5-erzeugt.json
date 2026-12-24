@@ -131,7 +131,7 @@
     "src/modules/zwillingRegler/etape7/stand.js:44",
     "src/modules/zwillingRegler/etape7/stand.js:60",
     "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:76",
-    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78",
+    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:79",
     "src/modules/zwillingRegler/etape7/stand.js:62"
    ]
   },
@@ -1335,8 +1335,8 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/repository.js:175",
-    "src/lib/ketten/repository.js:723",
-    "src/lib/ketten/repository.js:746",
+    "src/lib/ketten/repository.js:724",
+    "src/lib/ketten/repository.js:747",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
    ]
@@ -1383,14 +1383,14 @@
     "ketten.freigeben"
    ],
    "signale": [
-    "src/lib/ketten/repository.js:556 cloche « Freigabe für einen Ketten-Schritt nötig » aux profils du bereich"
+    "src/lib/ketten/repository.js:557 cloche « Freigabe für einen Ketten-Schritt nötig » aux profils du bereich"
    ],
    "fuer": "profils du bereich de l'étape (schreibRollen)",
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:566",
-    "src/lib/ketten/repository.js:804",
+    "src/lib/ketten/repository.js:567",
+    "src/lib/ketten/repository.js:805",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
    ]
   },
@@ -1420,8 +1420,8 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/eineHand.js:104",
-    "src/lib/ketten/repository.js:913",
-    "src/lib/ketten/repository.js:945",
+    "src/lib/ketten/repository.js:914",
+    "src/lib/ketten/repository.js:946",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
    ]
   },
@@ -1443,7 +1443,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:351"
+    "src/lib/ketten/repository.js:352"
    ]
   },
   {
@@ -1476,7 +1476,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:399"
+    "src/lib/ketten/repository.js:400"
    ]
   },
   {
@@ -1509,7 +1509,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:438"
+    "src/lib/ketten/repository.js:439"
    ]
   },
   {
@@ -1536,7 +1536,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:465"
+    "src/lib/ketten/repository.js:466"
    ]
   },
   {
@@ -1571,7 +1571,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:511"
+    "src/lib/ketten/repository.js:512"
    ]
   },
   {
@@ -1594,11 +1594,11 @@
    "aktiv": true,
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:115",
-    "src/lib/ketten/repository.js:1001",
-    "src/lib/ketten/repository.js:1005",
-    "src/lib/ketten/repository.js:1013",
-    "src/lib/ketten/repository.js:1022",
-    "src/lib/ketten/repository.js:1074",
+    "src/lib/ketten/repository.js:1002",
+    "src/lib/ketten/repository.js:1006",
+    "src/lib/ketten/repository.js:1014",
+    "src/lib/ketten/repository.js:1023",
+    "src/lib/ketten/repository.js:1075",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
    ]
   },
@@ -1621,7 +1621,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/repository.js:1106",
+    "src/lib/ketten/repository.js:1107",
     "src/modules/ketten/steuerung.js:57",
     "src/modules/ketten/steuerung.js:62"
    ]
