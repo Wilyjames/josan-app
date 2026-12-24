@@ -2,11 +2,11 @@
 //  DER ZWILLING LÖST · PLAN, DIE TÜREN (A1, 24.12.2026) — jede führt zu einer Tür, die es schon gibt : Erinnerung und Rückmeldung (Bestätigungen), « Plan senden »,
 //  und der Plan-Auftrag von Wily (planOrdre1224.js : geprüft, vom Server bestätigt, genau zurücknehmbar).
 //  Eine Tür handelt auf GENAU die gezeigten Dinge, liest vorher frisch und sagt für jedes, was nicht ging.
-//  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, namen?, zurueck: { porte, args } | null } ; die Listen → [{ id, text, grund }]
-//  wer = { drole, name, schreibRechte, haus } ; haus : { welt, tueren } der App (oder eine Funktion, die sie frisch gibt), dieselben, die Wily bekommt.
+//  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, namen?, zurueck: { porte, args } | null } ; die Listen → { wahl: [[Wert, Wort, Grund]] }
+//  wer = { drole, name, schreibRechte } ; der Plan und seine Türen kommen aus haus.js (Bänke : wer.haus).
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoDay, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js"; import { funktionsCode } from "../../funktionen.js";
-import { PLAN_LOESEN, planDing } from "./u-plan.js";
+import { PLAN_LOESEN, planDing } from "./u-plan.js"; import { hausJetzt } from "./haus.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`;
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", uhrVon = (d) => new Date(d).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -34,7 +34,6 @@ export const PLAN_HAUS = Object.freeze({
   async planLage(tag, nur) { return (await import("../../../modules/assistent/voll1224/geldPlan.js")).planLage(tag, nur); },
   async planSenden(a) { const { planTueren, PLAN_TUER } = await import("../../../modules/assistent/voll1224/geldPlan.js"); return planTueren()[PLAN_TUER.SENDEN](a); },
   async ersatz(o) { return (await import("../../../modules/assistent/handelnErsatz.js")).ersatzLesen(o); },
-  async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 /** Der Haken der ganzen Woche folgt den einzelnen Antworten, wie im Schirm « Unbestätigt ». */
 async function wochenHaken(week, name, gruen) {
@@ -43,7 +42,7 @@ async function wochenHaken(week, name, gruen) {
 }
 
 // ---------- gemeinsame Teile ----------
-const hausVon = (wer) => { const h = typeof wer.haus === "function" ? wer.haus() : wer.haus || {}; return { tueren: h.tueren || {}, welt: typeof h.welt === "function" ? h.welt() : h.welt || {} }; };
+const hausVon = (wer) => { const h = (typeof wer.haus === "function" ? wer.haus() : wer.haus || hausJetzt()) || {}; return { tueren: h.tueren || {}, welt: typeof h.welt === "function" ? h.welt() : h.welt || {} }; };
 const wochenVon = (wer) => { const w = ((hausVon(wer).welt || {}).data || {}).weeks; return Array.isArray(w) ? w : null; };
 const montagVon = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 /** Die Schicht hinter einem Ding, so wie der Plan sie jetzt hat ; oder der Grund, warum sie es nicht mehr ist. */
@@ -112,10 +111,10 @@ const wahl = (o) => JSON.stringify(o), gewaehlt = (s) => { try { const o = JSON.
 const karte = (wer, H) => ({ welt: hausVon(wer).welt, kontext: { drole: wer.drole, person: { name: wer.name }, schreibRechte: wer.schreibRechte || null }, jetzt: H.jetzt(), lesen: { ersatz: H.ersatz } });
 const gutWort = (p) => [...L(p.gut).slice(0, 2), ...L(p.offen).slice(0, 1).map((t) => `Vorher klären: ${t}`)].join(" · ");
 async function ersatzListe(a, wer, H) {
-  if (!darf("plan", wer)) return []; const r = await ohneZusage(a, wer, H, { vergangen: false }), [id] = L(a.dinge), raus = [], o = karte(wer, H); let l = r ? r.je.get(id) || [] : [];
+  if (!darf("plan", wer)) return { wahl: [] }; const r = await ohneZusage(a, wer, H, { vergangen: false }), [id] = L(a.dinge), raus = [], o = karte(wer, H); let l = r ? r.je.get(id) || [] : [];
   if (r && !l.length) l = L(((await ohneZusage(a, wer, H, { vergangen: true })) || { je: new Map() }).je.get(id)).filter((x) => isoDay(dayDate(x.week.monday, x.e.tag)) >= berlinTag(H.jetzt()));   // Plan noch nicht gesendet : ein Ersatz geht trotzdem
-  for (const x of l.slice(0, 3)) { const iso = isoDay(dayDate(x.week.monday, x.e.tag)), e = await H.ersatz({ welt: o.welt, person: x.e.name, von: iso, bis: iso, jetzt: o.jetzt }), s = e && e.gelesen ? e.stellen.find((y) => klein(y.baustelle) === klein(x.e.baustelle)) || null : null; for (const p of L(s && s.personen).slice(0, 4)) raus.push({ id: wahl({ aus: x.e.name, neu: p.name, iso, ort: x.e.baustelle }), text: l.length > 1 ? `${p.name} für ${x.e.name}` : p.name, grund: gutWort(p) }); }
-  return raus;
+  for (const x of l.slice(0, 3)) { const iso = isoDay(dayDate(x.week.monday, x.e.tag)), e = await H.ersatz({ welt: o.welt, person: x.e.name, von: iso, bis: iso, jetzt: o.jetzt }), s = e && e.gelesen ? e.stellen.find((y) => klein(y.baustelle) === klein(x.e.baustelle)) || null : null; for (const p of L(s && s.personen).slice(0, 4)) raus.push([wahl({ aus: x.e.name, neu: p.name, iso, ort: x.e.baustelle }), l.length > 1 ? `${p.name} für ${x.e.name}` : p.name, gutWort(p)]); }
+  return { wahl: raus };
 }
 async function ersatz(a, wer, H) {
   if (!darf("plan", wer)) return nichts(a.dinge, KEIN_RECHT); const id = L(a.dinge).slice(0, 1), w = gewaehlt(a.eingabe); if (!w || !w.aus || !w.neu) return nichts(id, "Bitte wähle, wer einspringt.");
@@ -175,7 +174,7 @@ async function sakraVorschlaege(id, a, wer, H, { max = 6, ohne = new Set() } = {
   for (const y of zeilen) { const n = txt(y.z.abgerechnet || y.z.gemeldet); if (!n || wahlen.length >= max) continue; const g = { was: "ordre", art: "funktion", person: n, iso: [x.iso], ort: x.ort, bi: x.bi, funktion: fn }, v = ordreVorbereiten({ weeks, args: g, stammdaten: sd, darf: richter }); if (v.ok) wahlen.push({ person: n, team: true, args: { ...g, stand: v.stand }, grund: `Ist schon im Team, bisher als ${txt(y.z.funktion)}. Dieser Posten ist danach frei.` }); }
   return wahlen.length ? { x, wahlen } : { x, grund: !e || !e.gelesen ? "Wer frei ist, ist gerade nicht gelesen. Versuch es gleich noch einmal." : warum || txt(s && s.keiner) || "An diesem Tag ist keine Person mit Sakra frei." };
 }
-async function sakraListe(a, wer, H) { if (!darf("plan", wer)) return []; const r = await sakraVorschlaege(L(a.dinge)[0], a, wer, H); return L(r.wahlen).map((w) => ({ id: w.person, text: w.team ? `${w.person}, aus dem Team` : w.person, grund: w.grund })); }
+async function sakraListe(a, wer, H) { if (!darf("plan", wer)) return { wahl: [] }; const r = await sakraVorschlaege(L(a.dinge)[0], a, wer, H); return { wahl: L(r.wahlen).map((w) => [w.person, w.team ? `${w.person}, aus dem Team` : w.person, w.grund]) }; }
 async function sakra(a, wer, H) {
   if (!darf("plan", wer)) return nichts(a.dinge, KEIN_RECHT); const dinge = txt(a.eingabe) ? L(a.dinge).slice(0, 1) : a.dinge, erg = [], leute = [], text = [], ohne = new Set();
   const r = await einzeln(dinge, async (id) => {
@@ -185,23 +184,13 @@ async function sakra(a, wer, H) {
   return fertig(r.getan, r.nicht, `${text.length === 1 ? `Sakra eingeteilt: ${text[0]}` : `${text.length} Sakra eingeteilt`}, ${uhrVon(H.jetzt())}. Der Plan ist noch zu senden.`, { namen: [...new Set(leute)], zeilen: text, zurueck: planZurueck(erg, r.getan) });
 }
 
-// ---------- zurück, und die Aufgabe ----------
+// ---------- zurück ----------
 async function zurueck({ ergebnisse, dinge }, wer, H) {
   if (!darf("plan", wer)) return nichts(dinge, KEIN_RECHT); const f = hausVon(wer).tueren.planZuruecknehmen; if (typeof f !== "function") return nichts(dinge, UNGELESEN); let n = 0;
   try { for (const e of [...L(ergebnisse)].reverse()) { const r = await f({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
 }
-const WAS = { zusage: "Nach der fehlenden Zusage fragen", plan: "Plan prüfen und senden", uhrzeit: "Beginn und Ende im Wochenplan eintragen", sakra: "Eine Person mit Sakra einteilen" };
-async function aufgabe({ dinge, namen = {}, art }, wer, H) {
-  const weeks = wochenVon(wer) || [], heute = berlinTag(H.jetzt()), sd = L((((hausVon(wer).welt || {}).data || {}).stammdaten || {}).mitarbeiter), l = L(dinge).map((id) => { const t = planDing(id) || {}; if (t.maId) return txt((sd.find((m) => m.id === t.maId) || {}).name || namen[id]); const x = schichtVon(id, weeks, heute, namen[id]); return x.grund ? txt(namen[id]) : wo(x); }).filter(Boolean); if (!l.length || !WAS[art]) return nichts(dinge, "Diese Einträge stehen nicht mehr so im Plan.");
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel: `${WAS[art]}: ${l.slice(0, 12).join("; ")}${l.length > 12 ? ` und ${l.length - 12} weitere` : ""}`, besitzerRolle: "einsatzleiter", deadline: berlinTagPlus(heute, 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: L(dinge), nicht: [], text: `Aufgabe an die Einsatzleitung, ${uhrVon(H.jetzt())}.${t && t.glockeFehler ? " Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: PLAN_LOESEN.AUFGABE_ZURUECK, args: { id: t.id, dinge } } : null };
-}
-async function aufgabeZurueck({ id, dinge }, wer, H) {
-  try { const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, "Gerade nicht gelesen. Es wurde nichts geändert."); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
-}
-
-const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck, [T.AUFGABE]: aufgabe, [T.AUFGABE_ZURUECK]: aufgabeZurueck };
+const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (a, wer) => f(a || {}, wer || {}, H)]));
+export const TUEREN = Object.freeze(planLoesenTueren());
