@@ -3,10 +3,10 @@
    Hin  : parent.postMessage({ art: 'gelernt-oeffnen' })   → die App öffnet Wily mit „Was hast du gelernt?“ im Feld (derselbe Weg wie „Frage an Wily“).
    Her  : { art: 'gelernt-antwort', ok }. Ohne Antwort in 3 Sekunden sagt die Seite es. Nichts wird von hier aus gesendet oder ausgeführt. */
 var GELERNTEINS = (() => {
-  let WART = 0;
+  let WART = 0, SAGT = '';   /* die Meldung überlebt das Neuzeichnen der Tafel */
   const feld = () => { const g = typeof ZUSATZ !== 'undefined' && ZUSATZ ? ZUSATZ.gelerntEins : null; return g && g.an === true && Number.isInteger(g.n) && g.n >= 0 ? g : null; };
-  const sagt = t => { const e = document.getElementById('gelerntEinsSagt'); if (e) e.textContent = t; else toast(t); };
-  function zeile() { const g = feld(); if (!g) return ''; return `<p class="geins" data-gelernt-eins="${g.n}"><span>${g.n === 1 ? '1 Sache gelernt.' : g.n + ' Sachen gelernt.'}</span>${g.n ? ` <button class="mini" data-do="gelerntApp">Ansehen${ico('next')}</button>` : ''}<small id="gelerntEinsSagt" role="status"></small></p>`; }
+  const sagt = t => { SAGT = t; const e = document.getElementById('gelerntEinsSagt'); if (e) e.textContent = t; else if (t) toast(t); };
+  function zeile() { const g = feld(); if (!g) return ''; return `<p class="geins" data-gelernt-eins="${g.n}"><span>${g.n === 1 ? '1 Sache gelernt.' : g.n + ' Sachen gelernt.'}</span>${g.n ? ` <button class="mini" data-do="gelerntApp">Ansehen${ico('next')}</button>` : ''}<small id="gelerntEinsSagt" role="status">${SAGT}</small></p>`; }
   function oeffnen() {
     if (!feld()) return;
     if (parent === window) return sagt('Wily antwortet in der App. Diese Seite ist ohne die App geöffnet.');
