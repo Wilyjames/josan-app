@@ -67,7 +67,8 @@ describe("S1-FRAGEN · Einbau", () => {
     an(); const f = formulieren(frageStellen("Lohnzettel und Zuschläge?", chefin, welt()), "de");
     const nah = formulieren(frageStellen("Nachweise irgendwas Baustelle offen", chefin, welt()), "de");
     for (const x of [f, nah]) if (x.art === "praezisierung") { expect(x.vorschlaege.length).toBeLessThanOrEqual(3); expect(x.vorschlaege.every((v) => v.ersetzen)).toBe(true); }
-    for (const t of ["Wer ist Bundeskanzler?", "Wer hat Hunger?", "Wie groß ist Berlin?", "Hat jemand Geburtstag?"]) expect([t, (frageStellen(t, chefin, welt()).refus || {}).code]).toEqual([t, "nicht_erkannt"]);
+    for (const t of ["Wer ist Bundeskanzler?", "Wer hat Hunger?", "Wie groß ist Berlin?", "Hat jemand Durst?"]) expect([t, (frageStellen(t, chefin, welt()).refus || {}).code]).toEqual([t, "nicht_erkannt"]);
+    expect(frageStellen("Hat jemand Geburtstag?", chefin, welt()).frage).toBe("wissen:frage_pers-f16");   // MA-1 24.12 : das weiß die App
   });
 });
 describe("S1-FRAGEN · die Antwort des Zwillings", () => {
