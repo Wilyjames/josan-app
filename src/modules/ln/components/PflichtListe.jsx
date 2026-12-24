@@ -52,7 +52,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
         {vorbereitet.map((d) => (
           <div key={d.id} className="kf-item" data-anker="ln-projekt-vorbereitet" data-dokument={d.id}>
             <div className="kf-item-h"><b className="kf-item-t">{d.baustelle}</b>{d.kunde && <span className="kf-chip grau">{d.kunde}</span>}
-              <span className="grow" /><span className="kf-chip">{tt(PROJEKT_ZUSTAND[d.zustand].label)}</span></div>
+              <span className="grow" /><span className={"kf-chip " + PROJEKT_ZUSTAND[d.zustand].ton}>{tt(PROJEKT_ZUSTAND[d.zustand].label)}</span></div>
             <div className="kf-item-z" style={{ flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
               {d.nummer && <b>{d.nummer}</b>}{zeitraumText(d.zeitraum) && <span>{zeitraumText(d.zeitraum)}</span>}{d.projekt && d.projekt !== d.baustelle && <span style={LEISE}>{d.projekt}</span>}
               {d.version > 1 && <span className="kf-chip grau">v{d.version}</span>}
@@ -60,7 +60,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
             </div>
             {d.pflicht.map((p, i) => { const geste = pflichtGeste(p.art), ziel = zumZiel(geste, d.baustelle, d.zeitraum && d.zeitraum.von); return (
               <div key={p.feld + i} data-anker="ln-projekt-fehlt" data-art={p.art} style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--sp-2)" }}>
-                <span className="kf-chip" title={p.grund || undefined}>{tt("Fehlt")}: {p.label}</span><span style={LEISE}>{tt(geste.text)}</span>
+                <span className="kf-chip orange" title={p.grund || undefined}>{tt("Fehlt")}: {p.label}</span><span style={LEISE}>{tt(geste.text)}</span>
                 {ziel && <button type="button" className="linkbtn" onClick={ziel}>{tt(geste.ziel === "kunde" ? "→ Kundenstammdaten" : "→ Wochenplan")}</button>}</div>); })}
             {d.offen.length > 0 && <div style={LEISE} data-anker="ln-projekt-offen">{tt("Noch leer (hält nichts auf)")}: {d.offen.join(" · ")}</div>}
           </div>))}

@@ -21,7 +21,7 @@ import { zustandStand, zustandAbonnieren } from "../../zwillingZustand/zustand.j
 import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
-import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
+import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl, NICHT_DU } from "./auftraege.js";
 import { lohnSatz, monatWort, useLohnStand } from "../../zwillingZustand/lohnStand1223.js";
@@ -185,7 +185,7 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     if (!an()) return <Alt {...props} />;
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
-    if (props && props.eingebettet) return <><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /><Alt {...props} /></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) revient sous la carte
+    if (props && props.eingebettet) return <><Alt {...props} /><GanzUnten hier anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
     return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
   };
 }
