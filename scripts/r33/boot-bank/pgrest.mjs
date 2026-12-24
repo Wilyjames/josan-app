@@ -48,6 +48,10 @@ function filterSql(params, werte, praefix = "") {
   const where = [];
   for (const [k, roh] of params) {
     if (["select", "order", "limit", "offset", "on_conflict", "columns"].includes(k)) continue;
+    if (k === "or" || k === "and") {   // Z3 24.12 : or=(a.gt.x,b.is.null), ohne Verschachtelung
+      const teile = spaltenTeilen(roh.replace(/^\(|\)$/g, "")).map((t) => { const p = t.indexOf("."); return filterSql([[t.slice(0, p), t.slice(p + 1)]], werte, praefix).replace(/^ where /, ""); });
+      where.push(`(${teile.join(` ${k} `)})`); continue;
+    }
     let v = roh; let nicht = false;
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
@@ -85,6 +89,10 @@ function selectSql(sel, kinder = null) {
     if (kind) return `coalesce((select json_agg(json_build_object(${m[2].split(",").map((x) => `'${ident(x.trim())}', k.${ident(x.trim())}`).join(", ")})) from public.${ident(m[1])} k where k.${ident(kind.spalte)} = ${kind.eltern}.id), '[]'::json) as ${ident(m[1])}`;
     if (/\(/.test(c)) throw new Error("Einbettung nicht unterstützt: " + c);
     const [name, alias] = c.includes(":") ? c.split(":").reverse() : [c, null];
+    if (name.includes("->")) {   // Z3 24.12 : daten->>akte, wie bei PostgREST (Spalte heißt wie der letzte Schlüssel)
+      const [spalte, ...weg] = name.split(/(->>|->)/); let aus = `(${ident(spalte)})::jsonb`; for (let i = 0; i < weg.length; i += 2) aus += `${weg[i]}'${ident(weg[i + 1]).slice(1, -1)}'`;
+      return `${aus} as ${ident(alias || weg[weg.length - 1])}`;
+    }
     return alias ? `${ident(name)} as ${ident(alias)}` : ident(name);
   }).join(", ");
 }
