@@ -24,7 +24,7 @@ describe("Josan, das Gespräch", () => {
     const G = { satz: "Wo schläft Max Muster?", stand: { id: "unt-f3", person: "Max Muster", zeit: { genannt: null }, text: "" }, kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
     expect(folgeLesen("Schick ihm die Adresse", G, {}).satz).toBe("Schick Max Muster die Adresse seiner Unterkunft"); expect(folgeLesen("Verlängere seine Unterkunft bis Ende Januar", G, {}).satz).toBe("Verlängere Unterkunft von Max Muster bis Ende Januar");
     expect(folgeLesen("Bis wann?", G, {}).satz).toBe("Wann zieht Max Muster aus?"); expect(folgeLesen("Leg ihn in Bett 2", G, {}).satz).toBe("Leg Max Muster in Bett 2");
-    expect(folgeLesen("Schick ihm das", G, {}).satz).toMatch(/^Schick Max Muster eine Nachricht: /); expect(folgeLesen("Schick ihm die Adresse", G, { auftragOffen: true })).toBeNull();
+    expect(folgeLesen("Schick ihm das", G, {}).satz).toMatch(/^Schick Max Muster eine Nachricht: /); expect(folgeLesen("Schick ihm die Adresse", G, { auftragOffen: true })).toBeNull(); expect(folgeLesen("Und Max Muster auch", G, { auftragOffen: true, woerter: { personen: ["Max Muster"] } })).toBeNull();
   });
   it("« Und in Haus Rose? », « … dort … » : das Haus der letzten Antwort", () => {
     const W = { woerter: { personen: ["Max Muster"], haeuser: ["Pension Linde", "Haus Rose"], unterkuenfte: ["Pension Linde", "Haus Rose"] } };

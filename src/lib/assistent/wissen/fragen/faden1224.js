@@ -114,6 +114,7 @@ export function folgeLesen(roh, G, o = {}) {
   const mitUnd = /^(?:und|aber)(?=[\s,])/iu.test(q), k = q.replace(VORN, "").trim() || q, z = { woerter: o.woerter || {}, jetzt: o.jetzt || new Date(), drole: o.drole || null }, heute = berlinTag(z.jetzt);
 
   if (DANKE.test(q)) return { f: F("Gern.") };
+  if (o.auftragOffen && /\s(?:auch|ebenfalls|genauso)$/iu.test(q)) return null;   // « Und Gesa Platzhalter auch » : das gehört zum Auftrag, der auf sein « Ja » wartet (korrektur1224.js)
   const gruss = grussAntwort(q, z.jetzt); if (gruss) return { f: gruss };   // « Guten Morgen », « Hallo Josan », « Wie geht's? », « Tschüss » (A5, 24.12.)
   const w = flach(q), wahl = L(o.wahl).filter((v) => flach(v.text) === w), teil = wahl.length ? wahl : L(o.wahl).filter((v) => teile(q).length <= 3 && teile(q).every((x) => teile(v.text).includes(x))); if (teil.length === 1) return { satz: teil[0].frage };   // Josan a demandé « Wen meinst du? » : le nom suffit
   const nochNicht = () => ({ f: F("Die Antwort davor lese ich gerade noch. Frag bitte gleich noch einmal.") }), nichts = { f: F("Davor hast du mich noch nichts gefragt.", { mehr: ["Stell mir zuerst eine Frage, zum Beispiel: Wer arbeitet morgen?"] }) }, leer = G && G.wartet, fehlt = G && G.rueck ? { f: F("Dafür fehlt mir noch deine Antwort.", { mehr: [G.kopf] }) } : null;
