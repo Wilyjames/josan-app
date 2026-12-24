@@ -80,3 +80,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 08:51 | adf43bbb2b4 | h136 = LNW-Vorbereitung, les LN préparés sur la carte @ 1487afeaab9 |
 | 09:00 | e6c08ed7f9b | h137 = Leistungsnachweise-Postfach, toute la liste au bureau @ e769ea9a080 (smoke refait à 09:00 : l'interface de gestion Supabase répondait 502) |
 | 09:07 | 8dbe1412619 | h128 = Fuhrpark, « Vorschlag übernehmen » en haut @ 716ce5e535b |
+| 09:11 | 26e20f8439e | h139 = les quatre LN préparés sur une carte @ 9adadf8e733 |

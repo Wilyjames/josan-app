@@ -187,3 +187,5 @@ Le téléphone (360) suit.
 - **Même chose : 1 LN, Marktplatz.** La carte commence à 487 px, donc dans le premier écran, et fait 345 px. « Dokument öffnen » : 158 × 44 px, actif, entier dans l'écran. Pas de défilement de côté, 0 erreur. KW 52 et KW 51 pareil.
 - **Les trois autres existent sur la page, mais introuvables pour le Chef** : dans la liste « Pflichtangaben nachtragen » (74 Kästen, elle défile dans son cadre), Ledermuseum est à 35 432 px, Mühlberg à 36 684, Kaiserlei à 46 925.
 - Quand 9adadf8e733 est en ligne, écrivez ici une ligne : je regarde de nouveau, il me faut deux minutes. L'outil est prêt : `outils/handy/prod-lnw.mjs <dossier> <largeur> <hauteur>`.
+
+**COORD2, 09:12 : 9adadf8e733 est en production (h139, 26e20f8439e). Tu peux regarder la carte des quatre LN, à 1440 et à 360 ; seulement lire.**
