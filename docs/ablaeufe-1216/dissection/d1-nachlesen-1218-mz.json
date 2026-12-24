@@ -963,7 +963,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 834,
+   "lignes": 836,
    "tranches": [
     [
      1,
@@ -997,8 +997,8 @@
     ],
     [
      675,
-     834,
-     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     836,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : « Was ist optimierbar » ouvre les réparations de la semaine (la même liste que « Prüfen »), LehrenDerWoche dans « Zu tun », istDaten et stammdaten passés aux réponses et à la comparaison ; aucune écriture neuve ici."
     ]
    ]
   },

@@ -7,7 +7,7 @@
 //   ② AN : Hauptträger et Vertretung d'une fonction portée par un Ablauf actif, dont le rôle PRINCIPAL n'a pas le droit
 //      de l'écran de l'étape → un fait (nom, fonction, art, droit, libellé, Abläufe) ; le reste se tait : droit présent,
 //      Zuordnung échue, Ablauf archivé, fonction hors liste (paie), compte inactif ;
-//   ③ profil PRINCIPAL : un `droles` secondaire qui porte le droit ne couvre pas ; un droit ajouté à role_permissions
+//   ③ TOUS les profils du compte (20261224004500, le Chef 24.12. : la cloche change de profil et ouvre la chose) : un `droles` secondaire qui porte le droit couvre ; un droit ajouté à role_permissions
 //      fait disparaître le fait (les droits réels du serveur) ;
 //   ④ appelants : Administrator et GF (profil principal) ; tout autre → 42501 (MA, bureau, un master seulement en droles) ;
 //   ⑤ forme : SECURITY DEFINER, search_path vide, lecture seule ; la liste fermée = WO_FUNKTION de ablaufSicht.js ;
@@ -122,8 +122,8 @@ describe("② AN : le titulaire et la Vertretung sans le droit de l'écran", () 
   });
 });
 
-describe("③ profil PRINCIPAL et droits réels", () => {
-  it("un droles secondaire (verwaltung) ne couvre pas ; un droit posé dans role_permissions fait disparaître le fait", async () => {
+describe("③ tous les profils du compte et droits réels", () => {
+  it("un droles secondaire (verwaltung) couvre ; un droit posé dans role_permissions fait disparaître le fait", async () => {
     const r = await probe(async () => {
       await welt(); await schalten("an");
       await q("update public.profiles set droles = array['verwaltung'] where id = $1", [sub("statistiker")]);
@@ -133,10 +133,10 @@ describe("③ profil PRINCIPAL et droits réels", () => {
       const nach = await als("master", lesen);
       return { vor: vor.zeilen.map((x) => `${x.profil}:${x.funktion_id}`), nach: nach.zeilen.map((x) => `${x.profil}:${x.funktion_id}`) };
     });
-    expect(r.vor).toContain("statistiker:verwaltung");
+    expect(r.vor).not.toContain("statistiker:verwaltung");
     expect(r.vor).toContain("einsatzleiter:verwaltung");
     expect(r.nach).not.toContain("einsatzleiter:verwaltung");
-    expect(r.nach).toContain("statistiker:verwaltung");
+    expect(r.nach).not.toContain("statistiker:verwaltung");
   });
 });
 

@@ -27,6 +27,7 @@ export function echtePorten() {
     plan: async () => { const [m, k, c, x] = await Promise.all([import("../../../../../lib/ketten/planErsatz.js"), import("../../../../../lib/ketten/repository.js"), import("../../../../../lib/schichtKern.js"), import("../../../../../lib/ketten/kontext.js")]);
       return { lage: m.planLage, einsetzen: m.ersatzEinsetzen, zurueck: m.ersatzZurueck, zelle: (w, o) => { const z = m.zelleVon(w, o) || {}; return String((z.abgerechnet ? z.abMaId : z.maId) || ""); }, uebernehmen: m.ersatzZelleUebernehmen, kontext: x.ersatzKontext, ketten: k.kettenRepository, einsaetze: c.weekEinsaetzeOhnePaie }; },
     einplanen: () => import("./planPorten.js"),
+    nachweise: async (frage) => (await import("../../../../verwaltung/medizinUrteil.js")).medizinVorab(frage),   // attend la réponse du serveur sur les Nachweise
     ablauf: () => import("./ablaufPorten.js"),
     ketten: () => import("./kettePorten.js"),
     tagebuch: async () => (await import("./tagebuchLesen.js")).tagebuchLesen(),
