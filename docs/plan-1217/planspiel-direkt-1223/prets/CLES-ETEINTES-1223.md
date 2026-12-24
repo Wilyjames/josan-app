@@ -3,7 +3,7 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
-## 0 a. Ce qui reste éteint, et pourquoi (K7, 24.12., 01:20)
+## 0 a. Ce qui reste éteint, et pourquoi (K7, 24.12., 01:06)
 Clés : dernière carte de la production, lue à 00:24 ; COORD2 n'en a pas publié de plus neuve. App en production : a969fa5e268 (00:39). Tête suivante : 7b6a26c8463 (COORD4, 01:06). Allumées de mes listes : 35 sur 36, paie et congés 11 sur 11. Les autres :
 
 **1. À allumer maintenant, le code est en production (COORD2 : une par une, après son module)**
