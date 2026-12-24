@@ -23,6 +23,14 @@ comment on table public.zwilling_nacht_probe is 'T3 (24.12.2026) : le résultat 
 alter table public.zwilling_nacht_probe enable row level security;
 revoke all on table public.zwilling_nacht_probe from public, anon, authenticated;
 
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+    ('zwilling_nacht_probe', 'system', 'T3 (24.12.2026) : Ergebnis der Probe des Zwillings je Tag (Zahlen und Abdrücke, ohne Namen), neu gerechnet beim nächsten Öffnen.', null, 0)
+  on conflict (tabelle) do nothing;
+end $kl$;
+
 create or replace function public.zwilling_nacht_teilen_an()
 returns boolean language sql stable security definer set search_path = '' as $$
   select coalesce((select (c.value ->> 'zwilling:nacht_probe_1224') = 'an' and (c.value ->> 'zwilling:nacht_teilen_1224') = 'an'

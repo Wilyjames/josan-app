@@ -80,7 +80,9 @@ describe("20261224008800 · le partage de la répétition", () => {
     const def = (await q("select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig::text c from pg_proc p where p.proname like 'zwilling_nacht_%' order by 1"));
     expect(def.map((x) => x.s)).toEqual(["zwilling_nacht_probe_lesen(date)", "zwilling_nacht_probe_schreiben(date,jsonb)", "zwilling_nacht_teilen_an()"]);
     expect(def.every((x) => x.d === true && /search_path=/.test(x.c) && !/search_path=.*public/.test(x.c))).toBe(true);   // SECURITY DEFINER, chemin de recherche vide
+    expect((await q("select klasse from public.tabellen_klassen where tabelle = 'zwilling_nacht_probe'")).map((x) => x.klasse)).toEqual(["system"]);
     await db.exec(INV); await db.exec(INV);
+    expect((await q("select count(*)::int n from public.tabellen_klassen where tabelle = 'zwilling_nacht_probe'"))[0].n).toBe(0);
     expect((await q("select to_regclass('public.zwilling_nacht_probe') t, (select count(*)::int from pg_proc where proname like 'zwilling_nacht_%') n"))[0]).toEqual({ t: null, n: 0 });
     await db.exec(MIG); expect(await als("einsatzleiter", () => lesen(morgen))).toEqual({ an: true, tag: morgen, merk: null });
   });

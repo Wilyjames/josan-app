@@ -4,3 +4,7 @@ drop function if exists public.zwilling_nacht_probe_schreiben(date, jsonb);
 drop function if exists public.zwilling_nacht_probe_lesen(date);
 drop function if exists public.zwilling_nacht_teilen_an();
 drop table if exists public.zwilling_nacht_probe;
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle = 'zwilling_nacht_probe'; end if;
+end $kl$;
