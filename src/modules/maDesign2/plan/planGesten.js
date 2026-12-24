@@ -20,7 +20,7 @@ import { maMeldungSenden } from "../../notifications/maMeldung.js"; import { abs
 import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
-import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
+import { statusMelden as statusMeldenEcht, wartetText } from "../../antraege/checkinStatus.js";
 import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 GROS-3 n°2
 import { dateiEntfernen } from "../../../lib/files.js"; import { anwesenGehoertZu } from "../../zeitbefund/adapter.js";   // AUDIT A1 : la présence suit la personne (lecture seule)
@@ -120,7 +120,7 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
   // MA-1 (23.12) : « Vor Ort » est déjà à l'écran (le Sakra l'a posé), le serveur n'a pas le sien : dire le geste qui manque.
   // D20 (MA-RECETTE) : l'arrivée notée par l'équipe part avec « Feierabend », à son heure ; un geste refusé reste sur le téléphone et se dit.
-  if (r && r.wartet) return toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+  if (r && r.wartet) return toast(tt(wartetText(r)));
   if (r && r.vorOrtAm) return toast(`${tt("Feierabend gemeldet. Vor Ort laut Team seit")} ${statusUhr(r.vorOrtAm)}.`);
   if (r && r.bleibt) return toast(`${tt("Dein Feierabend ist noch nicht angekommen und bleibt auf deinem Telefon.")} ${tt(r.fehler || "")}`.trim(), "warn");
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler === ERST_VOR_ORT && s === "feierabend" && anw && anw.st === "vorort" ? "„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“." : r.fehler || "Status nicht gespeichert"), "warn"); }
