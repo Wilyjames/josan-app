@@ -98,6 +98,7 @@ export const LEHRE_REFUS = Object.freeze({
   ohne_quelle: "Eine Lehre ohne Erfahrung ist eine Meinung: mindestens eine Quelle aus dem Verlauf oder ein Dokument angeben.",
   ohne_grund: "Grund ist Pflicht.",
   unbekannte_lehre: "Diese Lehre gibt es nicht.",
+  nicht_eigene: "Nur eigene Lehren: diese hat jemand anderes festgehalten.",
   schon_geschlossen: "Diese Lehre ist schon geschlossen.",
   nicht_geschlossen: "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
   // S061-5 (BUGS-947) : une lecture TOMBEE n est pas un magasin vide. Sans ce
@@ -242,7 +243,7 @@ export function normLehre(l) {
     aktion: aktion && Object.prototype.hasOwnProperty.call(LEHRE_AKTIONEN, aktion) ? aktion : null,
     quelle: normQuelle(l.quelle),
     autor: txt(l.autor) || null,
-    autorRolle: txt(l.autorRolle) || null,
+    autorRolle: txt(l.autorRolle) || null, ...(txt(l.autorKonto) ? { autorKonto: txt(l.autorKonto) } : {}),
     am: txt(l.am) || null,
     ereignisse: ereignisseVon(l),
   };
