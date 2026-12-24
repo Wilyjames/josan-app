@@ -270,6 +270,15 @@ export const COMMITS_APP_1223 = Object.freeze([
   "879f81db2cbbe58cc822903bedbfb0268945fd1c",   // Wily : le reste de la journée du Mitarbeiter se dit, le Krankenschein « bis » n'est plus u
   "caf06887aff82d578fd3eb7ea1eab79a638eb6c2",   // Statistik : Kostenmodell, Kosten-Inventar et les phrases du Zwilling sur l'argent ouvrent 
   "e272619228419b4b0999a41d36324e0dd6f16cf2",   // Scheine, die bald enden: eine Zeile oben (Lage, Tagesübersicht, Mein Überblick), neue anfo
+  "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // T2 lot 21b: Einsatzleitung schlägt nie vor, zwei Baustellen zur selben Zeit zu bestätigen;
+  "8925b9b8d0c7bcdc7d4ab042a6e2cf3e93117f7b",   // Lohn : ein genehmigter Krank- oder Urlaubstag zählt sofort nicht mehr als Arbeit, auch ohn
+  "9ceadd1260128b5a7988ab027d30a6f893454564",   // Wily : Zahl der Rentabilität, Bänke und gleiche Schriftgröße der Teile
+  "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // T2 lot 21: dieselbe Person zur selben Zeit auf zwei Baustellen ist ein Konflikt, mit Lösun
+  "ea9c6634591b594ab9783588bb3ae4b1a8544f53",   // Wily : « Woraus besteht die Zahl? », « Zeig mir die Rechnungen dahinter », « Warum im Minu
+  "3225eda4b31fe0ea8671b6e6551fa0f1129719d5",   // Start als erste Seite: die Teamleiste reserviert beim Öffnen keine leere Seite mehr über d
+  "4af22fab74c0e0c8f08a4a872578b07a7189015b",   // Wily : eine Plattform am Schreibtisch (Start, Gespräch, Smart), und « Start » als Startsei
+  "177be5c1880e506e4f9f766e7fa416f1bf24407d",   // « Frag Wily » : ein Chat im Team des Mitarbeiters (team:wily_faden_1224, aus)
+  "473375db4c477ca61756b51bd094f5ba58266fe0",   // Wily au micro : vor Ort, Feierabend, Team, Bautagebuch, et les heures en mots
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -348,6 +357,8 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
   "7ad661038a2ccd3cff8215a9a1de16dd8dc60625",   // K7 24.12 (zug25) : lignes combinées 1, morceaux absents des deux parents 0
+  "9baefc13d634b456c0b520a1cba5e394b987eff5",   // Kosten & Erlöse, Monat & Statistik, Wochenbilanz : chaque nombre ouvre ses parts (réunion 
+  "3fe5fad18be51260820242d4d3f85dbd21f27c03",   // zug36-stand-2125 réuni ; die Welt und die Türen von Wily stehen einmal, Wort für Wort wie 
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([

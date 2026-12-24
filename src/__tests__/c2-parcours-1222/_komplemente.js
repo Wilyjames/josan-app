@@ -1034,6 +1034,9 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Zug 41b : zielImFeld, Ausfall vor Ort
+  Object.freeze(["zielImFeld(z);", ""]),
+  Object.freeze(["/* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ /* 24.12 : « War vor Ort » d'un Ausfall payé (lohn:ausfall_vor_ort_1224), jamais dans un mois clos */ const ausfallOrtSetzen=async(bi,d,je)=>{if(monatSperrt(d)||nurLesen)return;const vorher=week.blocks[bi]&&week.blocks[bi].days[d];const {ortSchreiben,ortVerlauf}=await import(\"../modules/einsatzsteuerung/ausfallOrtSchreiben.js\");mut(w=>{const X=w.blocks[bi]&&w.blocks[bi].days[d];if(X)ortSchreiben(X,je);});logEreignis({...ortVerlauf({week,bi,d,vorher,je}),aktion:\"ausfall_vor_ort\"}).catch(err=>console.warn(\"[plan] Verlauf\",err));}; const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,\"info:\"+k));}});}; ", ""]),
   // Zug 40/41 (24.12.2026) : Kontrollkarten im Kasten (K7), War vor Ort und Kurzarbeit/Schlechtwetter (lohn:ausfall_*_1224), Antwort « beides gespeichert »
   Object.freeze([", beidesGespeichertSatz, konflikteImKasten", ""]),
   Object.freeze(["AusfallVorOrt=faul(()=>import(\"../modules/einsatzsteuerung/components/AusfallVorOrt.jsx\"),{still:true}); const ", ""]),

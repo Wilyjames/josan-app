@@ -66,3 +66,9 @@ it("wie man spricht : Mangel, behoben, wieder da ; dieselbe Karte", async () => 
   for (const [x, k] of [["Maßnahme Zaun aufbauen in Hanau erledigt", Q], ["In Hanau fehlt ein Schild, schreib das auf", C]]) expect(unterwegs(x, { welt: WELT, kontext: k, faden: [], ordre: ordre(k), kennt: () => false, jetzt: JETZT }), x).toBe(null);
   await neu("Kassel", "Helm fehlt"); const f = await karte("Frag Max Muster, warum der Zaun in Hanau gefehlt hat"); expect(zeilen(f).Abweichung).toContain("Hanau"); expect(f.blockiert).toBe(false);
 });
+it("Frist einer Maßnahme : um eine Woche, bis zu einem Tag, mit Rückgängig ; die alte Frist bleibt im Vorgang", async () => {
+  const a = await neu("Hanau", "Zaun fehlt"); await fehlt("Verlängere die Frist der Maßnahme in Hanau um eine Woche", "nk-frist", "keine Maßnahme"); await tu(`Lege eine Maßnahme zu Hanau an: Zaun aufbauen, Max Muster, bis ${de(T(9))}`, "massnahme"); const f = async () => (await eins(a.id)).massnahmen[0];
+  await fehlt("Verlängere die Frist der Maßnahme in Hanau", "nk-frist", "Bis wann"); const { b, l } = await tu("Verlängere die Frist der Maßnahme in Hanau um eine Woche: Material kommt später", "nk-frist"); expect(zeilen(b)["Neu bis"]).toBe(de(T(16))); expect(await f()).toMatchObject({ frist: T(16), fristen: [{ frist: T(9), grund: "Material kommt später" }] });
+  expect((await zurueck(l)).ok).toBe(true); expect((await f()).frist).toBe(T(9)); await tu(`Verschieb die Maßnahme in Hanau auf den ${de(T(20))}`, "nk-frist"); expect((await f()).frist).toBe(T(20)); await tu(`Setz die Frist der Maßnahme Zaun aufbauen in Hanau auf den ${de(T(12))}`, "nk-frist"); expect((await f()).frist).toBe(T(12));
+  await fehlt(`Verlängere die Frist der Maßnahme in Hanau bis ${de(T(-3))}`, "nk-frist", "vorbei"); await tu("Melde die Maßnahme in Hanau erledigt", "nk-erledigt"); await fehlt("Verlängere die Maßnahme in Hanau um zwei Wochen", "nk-frist", "keine Maßnahme");
+});

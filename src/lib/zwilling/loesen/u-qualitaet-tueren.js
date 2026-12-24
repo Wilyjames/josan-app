@@ -58,6 +58,12 @@ const massnahmeTat = (id) => ({ id, recht: "nichtkonformitaet_massnahme",
 
 export const ABWEICHUNG = Object.freeze([
   massnahmeTat("nk-massnahme"), massnahmeTat("nk-massnahme-eigene"),
+  { id: "nk-frist", recht: "nichtkonformitaet_massnahme",
+    fertig: (n) => `${zahl(n, "Frist", "Fristen")} verlängert`,
+    async tun(dinge, k = {}) { const heute = k.heute || berlinTag(new Date()); return dossiers(dinge, k, async (n, R) => {
+      const m = lebend(n).filter((x) => !x.gemeldetAm).sort((a, b) => txt(a.frist).localeCompare(txt(b.frist)))[0]; if (!m) return { nein: "Hier steht keine offene Maßnahme. Leg zuerst eine fest" };
+      const alt = txt(m.frist), frist = berlinTagPlus(alt > heute ? alt : heute, 7), r = await R.fristSetzen({ id: n.id, massnahmeId: m.id, frist, ...wer(k) }); return r.refus ? r : { text: `${nenn(n)}: jetzt bis ${anzeigeTag(frist)}`, zurueck: { id: n.id, massnahmeId: m.id, frist: alt } }; }); },
+    async zurueck(getan, k = {}) { const R = k.nk || await nkRepo(); const r = await jede(getan, async (g) => { const x = await R.fristSetzen({ ...g.zurueck, grund: "Rückgängig gemacht", ...wer(k) }); return x.refus ? { nein: x.refus.text } : x; }); await neu("nichtkonformitaeten"); return r; } },
   { id: "nk-stellungnahme", recht: "nichtkonformitaet",
     fertig: (n) => `${zahl(n, "Stellungnahme", "Stellungnahmen")} angefordert`,
     async tun(dinge, k = {}) { return dossiers(dinge, k, async (n, R) => {
