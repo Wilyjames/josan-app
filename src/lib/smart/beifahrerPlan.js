@@ -53,7 +53,7 @@ import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonName, maIdAusDocs } from "../../modules/verwaltung/medizinUrteil.js";
 import { wocheLuecken } from "../schichtVollstaendig.js";
 import { fahrzeugFuerMitarbeiterAm, letztesProtokoll } from "../../modules/fuhrpark/logic.js";
-import { DIMENSION } from "./dimensionen.js";
+import { DIMENSION } from "./dimensionen.js"; import { zweiOrteInListe, ZWEI_ORTE_TEXT } from "../planung/zweiOrte1224.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -227,9 +227,10 @@ export function beifahrerPlan(e = {}) {
   for (const dp of computeWeek(week).doppel || []) {
     if (!offen(dp.tag)) continue;
     const zweite = dp.list[1] || dp.list[0];
-    saetze.push(satz({ regel: PLAN_REGEL.DOPPELSCHICHT, text: PLAN_TEXT.doppelschicht, week, bi: zweite.block, d: dp.tag,
+    const zugleich = zweiOrteInListe(dp.list);   // clé wochenplan:zwei_orte_1224 : à la même heure, ce n'est plus une Doppelschicht à assumer
+    saetze.push(satz({ regel: PLAN_REGEL.DOPPELSCHICHT, text: zugleich ? ZWEI_ORTE_TEXT : PLAN_TEXT.doppelschicht, week, bi: zweite.block, d: dp.tag,
       person: dp.name, anzahl: dp.list.length,
-      extra: { baustellen: [...new Set(dp.list.map((s) => txt(s.baustelle)))] } }));
+      extra: { baustellen: [...new Set(dp.list.map((s) => txt(s.baustelle)))], ...(zugleich ? { zweiOrte: true, schwere: "rot", ursache: "Niemand kann an zwei Orten zugleich arbeiten. Eine der beiden Schichten braucht jemand anderen." } : {}) } }));
   }
 
   // ④ La Schicht incomplète : une phrase par Kasten, ses jours comptés,

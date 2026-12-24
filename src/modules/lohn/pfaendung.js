@@ -1,11 +1,12 @@
 // ============================================================
 //  24.12.2026 · PFÄNDUNG, LA PORTE (clé AUS `lohn:pfaendung_1224`). Règle : pfaendungRegel.js.
-//  Rangée dans `state:lohnpfaendung` : comme toute clé « state:lohn… », le serveur ne la rend qu'à qui a le droit Lohn
-//  (lohn.select) et ne la laisse écrire qu'à lohn.write (migration 20261224012000 : la ligne de la matrice).
+//  Rangée dans `state:lohnpfaendung` : le serveur ne la rend qu'à la Lohnbuchhaltung, la Geschäftsführung et l'Administrator
+//  (migration 20261224015600) ; un autre profil qui voit le Lohn-Monat lit la retenue sans créancier ni numéro. Il ne la laisse écrire qu'à lohn.write (migration 20261224012000 : la ligne de la matrice).
 //  Seul le profil Lohnbuchhaltung saisit et voit créancier et numéro. Le Verlauf dit le geste, jamais la personne, le
 //  créancier ni le montant : le Verlauf a d'autres lecteurs. Un mois clos ne change pas. AUS : rien n'est lu.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { DEMO, istGlobalDemo, istTeamModus, sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, rund2 } from "../../lib/format.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -30,14 +31,23 @@ export const lohnartenBelegt = (sd) => [1000, 1010, 1011, 2000, 2001, ...Object.
   ...((((sd && sd.zuschlaege) || {}).regeln) || []).map((r, i) => (r && r.lohnart) || 8100 + i), ...(sd && sd.vma && sd.vma.lohnart ? [sd.vma.lohnart] : [])];
 
 const lesen = async () => pfaendungNorm(await sGet(PFAENDUNG_KEY, null));
+/** Qui lit l'entrée entière au serveur (20261224015600). Sans session connue (banc, démo) : le magasin. */
+const VOLL = new Set(["lohn", "chefin", "master"]);
+const liestVoll = () => { const a = verlaufAkteur(); return DEMO || istGlobalDemo() || !istTeamModus() || !a || !a.drole || kontoProfile(a.drole).some((d) => VOLL.has(d)); };
+/** Personne, montants et mois, sans créancier ni numéro : l'Auszahlung reste juste. La porte manque encore (migration pas posée) : le magasin, comme hier. */
+export async function neutralLesen(rpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name)) {
+  const { data, error } = await rpc("lohn_weitere_abzuege_lesen");
+  if (error) { if (["PGRST202", "42883"].includes(String(error.code))) return lesen(); throw new Error("Weitere Abzüge nicht gelesen"); }
+  return pfaendungNorm(data);
+}
 const zahl = (x) => (x == null || x === "" ? null : rund2(+x));
 const recht = (drole) => { if (!pfaendungAn()) throw new Error("Pfändungen sind noch nicht eingeschaltet"); if (!darfPfaendung(drole)) throw new Error("Nur die Lohnbuchhaltung trägt Pfändungen ein"); };
 async function offen(monat) { if (await abschlussRepository.istGeschlossen(monat)) throw new Error("Dieser Monat ist abgeschlossen. Bitte einen offenen Monat wählen."); }
-const spur = (aktion, id, details) => logEreignis({ domaene: "lohn", aktion, ref: id, details }).catch((e) => console.warn("[lohn] Pfändung Verlauf", e));
+const still = (p) => p.catch((e) => console.warn("[lohn] Pfändung Verlauf", e));
 
 const _roh = {
   /** L'état pour la paie, `null` sous AUS (aucune lecture). */
-  async stand() { return pfaendungAn() ? lesen() : null; },
+  async stand() { return pfaendungAn() ? (liestVoll() ? lesen() : neutralLesen()) : null; },
 
   async anlegen({ maId, maName, glaeubiger, aktenzeichen, betrag, restschuld, von, bis, drole, akteur }) {
     recht(drole);
@@ -47,7 +57,7 @@ const _roh = {
     const p = { id: `pf-${crypto.randomUUID()}`, maId: clean(maId), maName: clean(maName), glaeubiger: clean(glaeubiger), aktenzeichen: clean(aktenzeichen),
       stufen: [{ ab: von, betrag: zahl(betrag) }], restschuld: zahl(restschuld), von, bis: bis || null, monate: {}, gebucht: {}, erfasstVon: akteur || null, erfasstAm: new Date().toISOString() };
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: [...S.pfaendungen, p] });
-    await spur("lohnpfaendung_angelegt", p.id, { ab: von });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_angelegt", ref: p.id, details: { ab: von } }));
     return p;
   },
 
@@ -61,7 +71,7 @@ const _roh = {
     const neu = { ...p, glaeubiger: clean(glaeubiger), aktenzeichen: clean(aktenzeichen), bis: bis || null, restschuld: zahl(restschuld),
       stufen: [...p.stufen.filter((s) => s.ab < ab), { ab, betrag: zahl(betrag) }], geaendertVon: akteur || null, geaendertAm: new Date().toISOString() };
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: S.pfaendungen.map((x) => (x.id === id ? neu : x)) });
-    await spur("lohnpfaendung_geaendert", id, { ab });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: id, details: { ab } }));
     return neu;
   },
 
@@ -73,7 +83,7 @@ const _roh = {
     await offen(monat);
     const monate = { ...p.monate }; if (betrag == null || betrag === "") delete monate[monat]; else monate[monat] = zahl(betrag);
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: S.pfaendungen.map((x) => (x.id === id ? { ...p, monate } : x)) });
-    await spur("lohnpfaendung_geaendert", id, { monat });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: id, details: { monat } }));
   },
 
   async lohnartSetzen({ lohnart, sd = null, drole }) {
@@ -81,7 +91,7 @@ const _roh = {
     if (!(Number.isInteger(+lohnart) && +lohnart > 0)) throw new Error("Lohnart muss eine ganze Zahl sein");
     if (lohnartBelegt(lohnart, lohnartenBelegt(sd))) throw new Error("Diese Lohnart ist schon vergeben");
     await sSet(PFAENDUNG_KEY, { ...(await lesen()), lohnart: +lohnart });
-    await spur("lohnpfaendung_geaendert", "lohnart", { lohnart: +lohnart });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: "lohnart", details: { lohnart: +lohnart } }));
   },
 
   /** À l'Abschluss : ce que le mois a vraiment retenu, par Pfändung. Le reste dû compte avec ce montant. */

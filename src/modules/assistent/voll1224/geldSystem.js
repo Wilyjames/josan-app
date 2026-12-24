@@ -3,6 +3,7 @@
 import { txt, nein, rufNeu } from "../handelnBueroHilfe.js";
 import { wer } from "./geldHilfe.js";
 import { berlinZeit } from "../../../lib/dates.js";
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 
 export const SYSTEM_TUER = Object.freeze({ SICHERUNG: "sicherungEinspielen" });
 const wann = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? `${berlinZeit(d)} Uhr` : "Zeit unbekannt"; };
@@ -15,7 +16,7 @@ async function sicherungen() {
 }
 const zeitVon = (b) => txt(b && (b.erstelltAm || b.am || b.zeit));
 async function sicherungLesen(o) {
-  const { rechtOderStandard } = await import("../../../lib/rechteSpeicher.js"); if (!rechtOderStandard("sonder.werksreset", o.kontext.drole, ["master"])) return { halt: "Eine Sicherung einspielen darf nur der Administrator." };
+  if (!rechtOderStandard("sonder.werksreset", o.kontext.drole, ["master"])) return { halt: "Eine Sicherung einspielen darf nur der Administrator." };
   const s = await (o.lesen.sicherungen || sicherungen)(); if (!s) return { halt: "Die Sicherungen sind nicht gelesen. Es wird nichts eingespielt." }; const da = Object.keys(ARTEN).filter((k) => s[k]); const zeilen = Object.entries(ARTEN).map(([k, a]) => [`Sicherung ${a.wort}`, s[k] ? wann(zeitVon(s[k])) : "gibt es nicht"]);
   const datei = "Eine Datei, die du selbst gespeichert hast, wählst du unter Diagnose aus. Wily kann sie nicht öffnen."; if (!da.length) return { zeilen, halt: `Die App hat selbst keine Sicherung aufgehoben. ${datei}` };
   const satz = (k) => `Spiel die Sicherung ${ARTEN[k].wort} ein, WIEDERHERSTELLEN`; const gesagt = ["letzte", "monat", "reset"].filter((k) => ARTEN[k].re.test(o.satz)); const k = gesagt.length === 1 ? gesagt[0] : null;
@@ -26,7 +27,7 @@ async function sicherungLesen(o) {
 }
 
 export const SYSTEM_GESTEN = Object.freeze([
-  { id: "sicherung", titel: "Sicherung einspielen", auftrag: "aufgabe-zuweisen", ansichten: ["diagnose", "speicher"], re: /^(?:bitte\s+)?(?:spiele?\b.*\bsicherung\b.*\bein\b|stelle?\b.*\bsicherung\b.*\bwieder\s*her\b)/iu, lesen: sicherungLesen },
+  { id: "sicherung", titel: "Sicherung einspielen", auftrag: "aufgabe-zuweisen", ansichten: ["diagnose", "speicher"], wer: (d) => rechtOderStandard("sonder.werksreset", d, ["master"]), re: /^(?:bitte\s+)?(?:spiele?\b.*\bsicherung\b.*\bein\b|stelle?\b.*\bsicherung\b.*\bwieder\s*her\b)/iu, lesen: sicherungLesen },
 ]);
 /** Les cartes déjà exécutées : un second « Ja » photographierait l'état remis par-dessus celui d'avant, et le chemin du retour serait perdu. */
 const GETAN = new Set();
