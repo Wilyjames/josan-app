@@ -20,8 +20,12 @@
     k.innerHTML = `<span>${offen ? 'Nur die dringendsten zeigen' : 'Alle ' + n + ' Fälle'}</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${offen ? 'M5 15L12 8 19 15' : 'M9 5L16 12 9 19'}"></path></svg>`;
     teil.appendChild(k);
   };
+  /* Eine Zeile der Liste sagt zuerst, WAS fehlt, dann WO : « Auto fehlt bis 25.12. · Beispielhausen Bf – … » statt vier Zeilen Ortsname vor dem Problem. Der ganze Satz steht im Titel. */
+  const zuerstWas = () => { if (RUHE.tel()) return; document.querySelectorAll('#tafelR .uebf strong:not([data-ruhe-was])').forEach(g => { g.dataset.ruheWas = ''; const t = [...g.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (!t) return;
+    const q = t.data.trim(), i = q.lastIndexOf(': '); if (i < 12 || i > q.length - 5) return; const wo = q.slice(0, i), was = q.slice(i + 2), w = document.createElement('span'), o = document.createElement('span'); w.className = 'ruhe-was'; o.className = 'ruhe-wo'; w.textContent = was; o.textContent = wo;
+    t.replaceWith(w, ' ', o); const k = g.closest('button'); if (k && !k.title) k.title = q; }); };
   document.addEventListener('click', e => { const k = e.target && e.target.closest ? e.target.closest('[data-ruhe-alle]') : null; if (!k) return; if (B.dataset.ruheListe === 'alle') delete B.dataset.ruheListe; else B.dataset.ruheListe = 'alle'; k.remove(); alleKnopf(); setzen(); });
-  let wartet = false; const nach = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; alleKnopf(); setzen(); }); };
+  let wartet = false; const nach = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; zuerstWas(); alleKnopf(); setzen(); }); };
   new MutationObserver(nach).observe(document.getElementById('rahmen') || B, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-m'] });
   nach();
   RUHE.setzen = setzen;
@@ -55,7 +59,10 @@
      Die vier Zahlen unter dem Satz (dieselben Stunden in anderer Schreibweise) ruhen hinter « Zahlen im Einzelnen ». */
   const vergleich = () => { if (RUHE.tel() || S.live || S.modus !== 2 || S.sim !== 3 || !R.woche()) return; const k = KOMB()[S.wert] || KOMB()[0]; if (!k) return; const W = document.getElementById('werte'), d = (W.firstElementChild || { dataset: {} }).dataset.do || 'bahnhoefe';
     W.innerHTML = [['Heute', std(k.std + k.of), C.ink, 'offen'], ['Probe', std(k.of), k.of > .04 ? C.gelb : C.mint, 'offen']].map(([n, v, c, e]) => `<button class="wert" data-do="${d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c}">${v}</b> <em>${e}</em></button>`).join(''); if (typeof zahlenPassen === 'function') zahlenPassen(); };
-  { const alt = werte; werte = (...a) => { const o = alt(...a); try { vergleich(); } catch (e) { console.warn('ruhe', e); } return o; }; }
+  /* Links oben steht nur, was etwas sagt : « Vorschlag keiner » steht schon rechts, und im Verlauf eines Tages ohne Änderung bleibt der Tag allein stehen, ohne drei Nullen. */
+  const stummes = () => { const W = document.getElementById('werte'); if (!W || RUHE.tel()) return; const l = [...W.children], leer = x => /^(0|keiner)$/.test(((x.querySelector('b') || {}).textContent || '').trim()); l.forEach(x => x.classList.remove('ruhe-stumm'));
+    if (S.modus === 2 && l.length === 1 && leer(l[0])) l[0].classList.add('ruhe-stumm'); else if (S.modus === 1 && l.length > 1 && l.slice(1).every(leer)) l.slice(1).forEach(x => x.classList.add('ruhe-stumm')); };
+  { const alt = werte; werte = (...a) => { const o = alt(...a); try { vergleich(); stummes(); } catch (e) { console.warn('ruhe', e); } return o; }; }
   const zahlenKnopf = () => { if (RUHE.tel()) return; document.querySelectorAll('#tafelR .a5st').forEach(st => { if (!st.querySelector('.kz4') || st.querySelector('.ruhe-zk')) return; const offen = B.dataset.ruheZahlen === 'alle';
     st.querySelector('.kz4').insertAdjacentHTML('afterend', `<button type="button" class="ruhe-alle ruhe-zk" data-ruhe-zahlen aria-expanded="${offen}"><span>${offen ? 'Zahlen ausblenden' : 'Zahlen im Einzelnen'}</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${offen ? 'M5 15L12 8 19 15' : 'M9 5L16 12 9 19'}"></path></svg></button>`); }); };
   document.addEventListener('click', e => { const k = e.target && e.target.closest ? e.target.closest('[data-ruhe-zahlen]') : null; if (!k) return; if (B.dataset.ruheZahlen === 'alle') delete B.dataset.ruheZahlen; else B.dataset.ruheZahlen = 'alle'; document.querySelectorAll('.ruhe-zk').forEach(x => x.remove()); zahlenKnopf(); });

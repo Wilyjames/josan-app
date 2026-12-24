@@ -38,7 +38,7 @@ const ANFAHRT = window.ANFAHRT = (() => {
   const stand = () => AN.kmh + '|' + JSON.stringify(AN.geld.km) + '|' + JSON.stringify(AN.geld.min);
   /* woher die Fahrzeit kommt, in Worten */
   const ausKm = w => KOSTEN.kmT(w.km) + ' mit ' + AN.kmh + ' km/h' + (w.art === 'annahme' ? ' (deine Entfernung)' : w.art === 'eigen' ? ' (Entfernung aus eigener Tankanfrage)' : w.art === 'gemessen' ? ' (Strecke im Wochenplan gemessen)' : ' (Entfernung nach ' + (w.n > 1 ? w.n + ' Fahrten' : '1 Fahrt') + ' der Kollegen)');
-  const quelle = r => (r.art === 'angabe' ? (r.min ? 'Fahrzeit ' + dauer(r.min) + ', deine Angabe' : 'schon vor Ort, deine Angabe') : r.art === 'gelesen' ? 'Fahrzeit ' + dauer(r.min) + ', von der App gelesen' : r.art === 'geschaetzt' ? 'Fahrzeit ' + dauer(r.min) + ', geschätzt: ' + ausKm(r.w) : r.w.km == null ? 'Fahrzeit nicht gelesen: Für diese Person und diese Baustelle kennt die App keine Entfernung' : 'Fahrzeit nicht gelesen: Das Tempo der App fehlt');
+  const quelle = r => (r.art === 'angabe' ? (r.min ? 'Fahrzeit ' + dauer(r.min) + ', deine Angabe' : 'schon vor Ort, deine Angabe') : r.art === 'gelesen' ? 'Fahrzeit ' + dauer(r.min) + ', von der App gelesen' : r.art === 'geschaetzt' ? 'Fahrzeit ' + dauer(r.min) + ', geschätzt: ' + ausKm(r.w) : r.w.km == null ? (KOSTEN.kmGelesen() ? 'Fahrzeit fehlt: Für diese Person und diese Baustelle ist keine Entfernung eingetragen' : 'Fahrzeit nicht gelesen: Für diese Person und diese Baustelle kennt die App keine Entfernung') : 'Fahrzeit nicht gelesen: Das Tempo der App fehlt');
   const wort = r => ({ angabe: 'deine Angabe', gelesen: 'gelesen', geschaetzt: 'geschätzt', fehlt: 'fehlt' }[r.art]);
   /* Bis wann zu entscheiden ist: spätestens zur Abfahrt der ersten Person (Beginn − Fahrzeit − Puffer), nicht erst zum Schichtbeginn. s.spaet = Frist des Kerns, ohne Fahrzeit */
   const bis = s => Math.min(s.spaet == null ? s.beginn : s.spaet, ...L(s.bes).filter(q => q.p >= 0).map(q => person(q, s).ab).filter(t => t != null));
@@ -47,7 +47,7 @@ const ANFAHRT = window.ANFAHRT = (() => {
   const feld = (p, b) => { const r = KOSTEN.reise(p, b), a = AN.geld.min[p + '|' + b]; return `<label class="feld anff">Fahrzeit (Probe)<input type="number" inputmode="numeric" min="0" max="2880" step="5" data-geld="min:${p}|${b}" value="${a == null ? '' : a}" placeholder="${r.min == null ? 'fehlt' : r.min}"><span>Min.</span></label>`; };
   /* eine Zeile der Tabelle: eine Person in einer Schicht */
   function zeile(q, s, mitFeld) {
-    const an = q.an == null ? 'Fahrzeit nicht gelesen' : q.an >= s.bis ? 'erst ' + uhr(q.an) + ' Uhr, nach dem Ende' : uhr(q.an) + ' Uhr', mach = q.mach == null ? 'wartet auf die Fahrzeit' : q.mach ? dauer(q.mach) : '0 Std.';
+    const an = q.an == null ? KOSTEN.fzWort() : q.an >= s.bis ? 'erst ' + uhr(q.an) + ' Uhr, nach dem Ende' : uhr(q.an) + ' Uhr', mach = q.mach == null ? 'wartet auf die Fahrzeit' : q.mach ? dauer(q.mach) : '0 Std.';
     return `<div class="anfz" data-anf="${q.p}|${s.id}" data-zeit="${q.frei}" data-an="${q.an == null ? '' : uhr(q.an)}" data-mach="${q.mach == null ? 'wartet' : q.mach}" data-quelle="${q.r.art}"><p><b>${NM(q.p)}</b><small>${s.bn || 'Baustelle'} · ${zeitW(s.von, s.bis)}</small></p><dl><div><dt>Zeit bis Schichtende</dt><dd>${dauer(q.frei)}</dd></div><div class="${q.an == null ? 'ge' : ''}"><dt>Ankunft${q.an != null && q.r.art === 'geschaetzt' ? ', geschätzt' : ''}</dt><dd>${an}</dd></div><div class="${q.mach == null ? 'ge' : q.mach ? 'gr' : 'ro'}"><dt>Machbar</dt><dd>${mach}</dd></div></dl><small class="anfq">${quelle(q.r)}${q.mach != null && q.mach && s.bis - q.an > 360 ? '. Die Pause ist abgezogen' : ''}.</small>${mitFeld ? feld(q.p, s.b) : ''}</div>`;
   }
   /* Die Tabelle: zuerst nur, wo die Zeit knapp ist (die Schicht läuft schon, der Ersatz käme zu spät, oder die Fahrzeit fehlt). Der Rest in einem Satz. */
@@ -71,7 +71,7 @@ const ANFAHRT = window.ANFAHRT = (() => {
   /* Die Zeilen der Karte auf der ersten Seite. Nie Stunden, von denen die Anfahrt noch abgeht: Läuft die Schicht schon, stehen die machbaren Stunden und die Ankunft da ; fehlt die Fahrzeit, nur „bis zu“. */
   function kartenZeilen(o, n, alle) {
     const A = o.anf || { verl: 0, wartet: 0, nWeg: 0 }, h = komma(o.std) + ' Std.', da = (A.l ? A.l.length : n) - (A.nWeg || 0), wie = alle > 1 && n ? ` (${da} von ${alle} Schichten)` : '', sicher = o.std - o.si <= .04, wort = sicher ? 'gerettet' : 'zu retten', z = [];
-    z.push([A.wartet ? `bis zu ${h}${wie}: Fahrzeit nicht gelesen` : `${h} ${wort}${A.verl ? ', Anfahrt abgezogen' : ''}${wie}`, A.wartet ? 'w' : 'ok']);
+    z.push([A.wartet ? `bis zu ${h}${wie}: ${KOSTEN.fzWort()}` : `${h} ${wort}${A.verl ? ', Anfahrt abgezogen' : ''}${wie}`, A.wartet ? 'w' : 'ok']);
     if (A.erst) z.push([`${n > 1 ? 'erste Ankunft' : 'Ankunft'} gegen ${uhr(A.erst.an)} Uhr${A.gesch ? ', geschätzt' : ''}`, 'w']); else if (A.wartet && A.l.some(q => q.laeuft && q.wartet)) z.push(['Die Schicht läuft schon: Ankunft offen', 'w']);
     if (A.nWeg) z.push([`${zahl(A.nWeg, 'Schicht ist', 'Schichten sind')} nicht mehr zu erreichen`, 'x']); return z;
   }
