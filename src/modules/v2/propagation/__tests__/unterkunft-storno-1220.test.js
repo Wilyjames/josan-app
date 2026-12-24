@@ -230,6 +230,7 @@ describe("besoin SQL (banc statique : pas de PGlite, ordre n°46)", () => {
   it("supabase/ : la seule migration de ce nom est celle posée depuis (R22), pas une de plus", () => {
     expect(fs.existsSync(new URL("../../../../../supabase/migrations/", import.meta.url))).toBe(true);
     const neu = fs.readdirSync(new URL("../../../../../supabase/migrations/", import.meta.url)).filter((n) => /unterkunft_storno/.test(n));
+    // 23.12.2026 : posée depuis par SRV2 (le 404 de « Meine Signale »), le même SQL avec la classe de sa table en plus ; ce seul fichier, par son nom
     expect(neu).toEqual(["20261223635000_unterkunft_storno_rest_1223.sql"]);
   });
 });

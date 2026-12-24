@@ -65,7 +65,7 @@ export function FgSzenarioUebernehmen({ erg, eingabeBauen, regeln = {}, porten =
     <div className="hint no-print" data-anker="fg.szenario-uebernehmen" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 }}>
       <span>{tt("Ein Szenario als Vorschläge übernehmen")}: </span>
       {erg.hin.szenarien.map((s) => (
-        <button key={s.id} type="button" className="btn-ghost sm" data-geste="fg-szenario-uebernehmen" disabled={laeuft || darf === null} onClick={() => fragen(s)}>{tt("Szenario")} {s.id} …</button>
+        <button key={s.id} type="button" className="btn-ghost sm" data-geste="fg-szenario-uebernehmen" disabled={laeuft || darf === null} title={darf === null ? tt("Rechte werden gelesen …") : laeuft ? tt("Wird gespeichert …") : ""} onClick={() => fragen(s)}>{tt("Szenario")} {s.id} …</button>
       ))}
       {rueck && rueck.id ? (
         <div className="warnrow" role="alertdialog" aria-label={tt("Rückfrage")} data-anker="fg.szenario-rueckfrage" style={{ flexBasis: "100%", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 }}>
