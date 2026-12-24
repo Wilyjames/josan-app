@@ -277,4 +277,6 @@ export const REFONTE_KOORDINATION_CSS = `
 .content .start-seite>[data-anker="zwilling.leitstand"]:has(.zpl-skelett),.content .rf-komm-df[aria-busy="true"]>.fsearch,.content>.aufg:has(>.aufg-leer){margin-bottom:100vh;margin-bottom:100svh}
 .content .mat-mod>.skel-lade:not(:has(+.skel-lade)){margin-bottom:125px}
 .content>[data-anker="assistent.tor"]{min-height:100vh;min-height:100svh}}
+/* CSS-BUERO 24.12. : un montant ne se coupe plus en deux (« 73.117,38 » puis « € ») ; la carte garde la place de son montant, sinon elle passe à la ligne */
+@media screen and (min-width:621px){.shell .content .ko-schirm.ko-schirm .koo-betraege>.kf-lt-b.kf-lt-b{min-width:auto}.ko-schirm .koo-betraege>.kf-lt-b>b{white-space:nowrap}}
 `;
