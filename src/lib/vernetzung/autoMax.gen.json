@@ -3123,7 +3123,7 @@
   },
   "kraftstoff.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": false
   },
@@ -3235,7 +3235,7 @@
   },
   "material.ablauf.katalog": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -3325,7 +3325,7 @@
   },
   "unterkunft.ablauf.belegung": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 6,
    "paie": false
   },

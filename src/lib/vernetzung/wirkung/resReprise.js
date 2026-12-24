@@ -68,6 +68,19 @@ const feldMitRueck = (vorher, schreiben) => ({ entwurf: feld,
     await schreiben(e, { [e.feld]: erg.vorher }, ctx);
   } });
 const ausListe = (repo) => async (e) => (await repo.liste()).find((x) => x && txt(x.id) === e.id) || null;
+/** Lot 2 (24.12.2026) — DES PORTES QUI SONT LEUR PROPRE RETOUR. L'état d'avant est lu par le lecteur du module juste avant d'écrire. */
+export const OHNE_STAND = "Vorher war nichts eingestellt (Standard der Firma): die Porte kann keinen Wert wegnehmen — nichts zurückgenommen.";
+const nurMit = (erg, ...felder) => { if (!erg || felder.some((f) => !(f in erg))) throw new Error(OHNE_VORWERT); return erg; };
+/** Une règle du Kraftstoff (Schwelle, Weg-Toleranz) : `am` dit si elle a été réglée un jour ; jamais réglée → le retour le dit, rien n'est écrit. */
+const kraftRegel = (name, am, speichern) => ({ entwurf: (c) => ({ [name]: txt(c[name]), rolle: r0(c) }),
+  ausfuehren: async (e, ctx) => { const alt = await kraftstoffRepository.verbrauchRegeln(); await speichern({ [name]: zahl(e[name]), akteur: wer(ctx), rolle: e.rolle });
+    return { [name]: e[name], gesetzt: !!(alt && alt[am]), ...(alt && alt[am] ? { vorher: alt[name] } : {}) }; },
+  rueckgaengig: async (e, ctx, erg) => { nurMit(erg, "gesetzt"); if (!erg.gesetzt) throw new Error(OHNE_STAND); await speichern({ [name]: erg.vorher, akteur: wer(ctx), rolle: e.rolle }); } });
+const belegungVon = async (id, belegungId) => { const u = (await unterkunftRepository.liste()).find((x) => x && txt(x.id) === id); return (u && (u.belegungen || []).find((b) => b && txt(b.id) === belegungId)) || null; };
+/** Le terme d'un séjour revient : vide avant → « Auszug zurücknehmen » (la porte qui rouvre, motif obligatoire) ; daté avant → la date d'avant. */
+const bisZurueck = async (e, ctx, vorher) => (txt(vorher)
+  ? unterkunftRepository.belegungAendern(e.id, e.belegungId, { bis: vorher }, wer(ctx))
+  : unterkunftRepository.belegungWiederOeffnen(e.id, e.belegungId, RUECK, wer(ctx)));
 
 export const RES_REPRISE = Object.freeze({
   // ================= Fahrgemeinschaft =================
@@ -129,10 +142,8 @@ export const RES_REPRISE = Object.freeze({
     async (e, ctx) => { await fuhrparkAbzugTuer.abzugZurueckziehen({ ereignisId: e.ereignisId, grund: grundVon(ctx), bearbeiter: wer(ctx), rolle: e.rolle }); return { ereignisId: e.ereignisId }; }),
   "rs.fuhrpark.ablauf.start.demoSaeen": nur(G.DEMO),
   // ================= Kraftstoff =================
-  "rs.kraftstoff.ablauf.einstellungen.verbrauchRegelnSpeichern": drei((c) => ({ schwelleProzent: txt(c.schwelleProzent), rolle: r0(c) }),
-    async (e, ctx) => { await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: zahl(e.schwelleProzent), akteur: wer(ctx), rolle: e.rolle }); return { schwelleProzent: e.schwelleProzent }; }),
-  "rs.kraftstoff.ablauf.einstellungen.wegToleranzSpeichern": drei((c) => ({ wegToleranzProzent: txt(c.wegToleranzProzent), rolle: r0(c) }),
-    async (e, ctx) => { await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: zahl(e.wegToleranzProzent), akteur: wer(ctx), rolle: e.rolle }); return { wegToleranzProzent: e.wegToleranzProzent }; }),
+  "rs.kraftstoff.ablauf.einstellungen.verbrauchRegelnSpeichern": kraftRegel("schwelleProzent", "gesetztAm", (a) => kraftstoffRepository.verbrauchRegelnSpeichern(a)),
+  "rs.kraftstoff.ablauf.einstellungen.wegToleranzSpeichern": kraftRegel("wegToleranzProzent", "wegToleranzAm", (a) => kraftstoffRepository.wegToleranzSpeichern(a)),
   "rs.kraftstoff.ablauf.einstellungen.wochenBegruendungSpeichern": nur(G.INHALT, 2),
   "rs.kraftstoff.ablauf.einstellungen.wocheArchivieren": nur(G.OBJEKT, 2),
   "rs.kraftstoff.ablauf.leitstandBelegverfolgung.erinnern": drei((c) => ({ belegId: txt(c.belegId) }), async (e) => { await kraftstoffRepository.erinnern({ belegId: e.belegId }); return { belegId: e.belegId }; }),
@@ -184,7 +195,10 @@ export const RES_REPRISE = Object.freeze({
   "rs.material.ablauf.baustellen_qr.baustellenQrEntziehen": drei((c) => ({ baustelle: txt(c.baustelle), erwartet: txt(c.erwartet) || null, rolle: r0(c) }),
     async (e, ctx) => { await baustellenQrRepository.baustellenQrEntziehen({ baustelle: e.baustelle, erwartet: e.erwartet, wer: wer(ctx), rolle: e.rolle }); return { baustelle: e.baustelle }; }),
   "rs.material.ablauf.katalog.inventarSpeichern": nur(G.OBJEKT, 2),
-  "rs.material.ablauf.katalog.verbrauchsartSetzen": drei((c) => ({ id: txt(c.id), art: txt(c.art) }), async (e) => { await materialRepository.verbrauchsartSetzen(e.id, e.art); return { id: e.id, art: e.art }; }),
+  "rs.material.ablauf.katalog.verbrauchsartSetzen": { entwurf: (c) => ({ id: txt(c.id), art: txt(c.art), rolle: r0(c) }),   // la porte est son propre retour (@rueckweg) : elle remet l'autre valeur, ou le vide
+    ausfuehren: async (e, ctx) => { const a = ((await materialRepository.uebersicht()).inventar || []).find((x) => x && txt(x.id) === e.id); if (!a) throw new Error("Artikel nicht gefunden");
+      const vorher = a.verbrauchsart == null ? null : a.verbrauchsart; await materialRepository.verbrauchsartSetzen(e.id, e.art, { wer: wer(ctx), rolle: e.rolle }); return { id: e.id, art: e.art, vorher }; },
+    rueckgaengig: async (e, ctx, erg) => { nurMit(erg, "vorher"); await materialRepository.verbrauchsartSetzen(e.id, erg.vorher, { wer: wer(ctx), rolle: e.rolle, grund: RUECK }); } },
   "rs.material.ablauf.katalog.inventarLoeschen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await materialRepository.inventarLoeschen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
   "rs.material.ablauf.miete.mieteSpeichern": nur(G.OBJEKT, 2),
   "rs.material.ablauf.miete.mieteRueckgabeBestaetigen": nur(G.VOR_ORT),
@@ -212,12 +226,16 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.belegung.befehle.unterkunftZuordnen": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.belegung.belegen": drei((c) => ({ id: txt(c.id), maId: txt(c.maId), name: txt(c.name), von: txt(c.von), bis: txt(c.bis), bett: txt(c.bett) }),
     async (e, ctx) => { await unterkunftRepository.belegen(e.id, { maId: e.maId, name: e.name, von: e.von, bis: e.bis, bett: e.bett, grund: grundVon(ctx) }, wer(ctx)); return { id: e.id }; }),
-  "rs.unterkunft.ablauf.belegung.belegungAendern": drei((c) => ({ ...feld(c), belegungId: txt(c.belegungId) }),
-    async (e, ctx) => { await unterkunftRepository.belegungAendern(e.id, e.belegungId, patch(e), wer(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.belegung.belegungAendern": { entwurf: (c) => ({ ...feld(c), belegungId: txt(c.belegungId) }),
+    ausfuehren: async (e, ctx) => { const p = patch(e), alt = await belegungVon(e.id, e.belegungId), da = !!alt && (EINFACH(alt[e.feld]) || alt[e.feld] === undefined);
+      await unterkunftRepository.belegungAendern(e.id, e.belegungId, p, wer(ctx)); return { id: e.id, feld: e.feld, vorherDa: da, ...(da ? { vorher: alt[e.feld] == null ? "" : alt[e.feld] } : {}) }; },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || erg.vorherDa !== true || erg.feld !== e.feld) throw new Error(OHNE_VORWERT);
+      if (e.feld === "bis") await bisZurueck(e, ctx, erg.vorher); else await unterkunftRepository.belegungAendern(e.id, e.belegungId, { [e.feld]: erg.vorher }, wer(ctx)); } },
   "rs.unterkunft.ablauf.belegung.nachfassBestaetigen": drei((c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), rolle: txt(c.rolle) }),
     async (e, ctx) => { await unterkunftRepository.nachfassBestaetigen(e.id, e.belegungId, { akteur: wer(ctx), rolle: e.rolle }); return { id: e.id }; }),
-  "rs.unterkunft.ablauf.belegung.freigeben": drei((c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), bis: txt(c.bis) }),
-    async (e, ctx) => { await unterkunftRepository.freigeben(e.id, e.belegungId, e.bis, wer(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.belegung.freigeben": { entwurf: (c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), bis: txt(c.bis) }),
+    ausfuehren: async (e, ctx) => { const alt = await belegungVon(e.id, e.belegungId); await unterkunftRepository.freigeben(e.id, e.belegungId, e.bis, wer(ctx)); return { id: e.id, ...(alt ? { vorherBis: txt(alt.bis) } : {}) }; },
+    rueckgaengig: async (e, ctx, erg) => { nurMit(erg, "vorherBis"); await bisZurueck(e, ctx, erg.vorherBis); } },
   "rs.unterkunft.ablauf.demo.demoSeeden": nur(G.DEMO),
   "rs.unterkunft.ablauf.einstellungen.unterkunftRegeln.setzen": feldMitRueck(() => unterkunftRegelnRepository.lesen(), (e, p, ctx) => unterkunftRegelnRepository.setzen(p, wer(ctx))),
   "rs.unterkunft.ablauf.einstellungen.parameterSetzen": feldMitRueck(() => unterkunftEntscheidungRegelnRepository.lesen(), (e, p, ctx) => unterkunftEntscheidungRegelnRepository.parameterSetzen(p, wer(ctx))),
@@ -257,6 +275,10 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.beenden": paar((c) => ({ id: txt(c.id), bis: txt(c.bis) }),
     async (e, ctx) => { await unterkunftZuordnungRepository.beenden(e.id, e.bis, wer(ctx), grundVon(ctx)); return { id: e.id }; },
     async (e, ctx) => { await unterkunftZuordnungRepository.wiederOeffnen(e.id, RUECK, wer(ctx)); }),
-  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.wiederOeffnen": drei((c) => ({ id: txt(c.id) }),
-    async (e, ctx) => { await unterkunftZuordnungRepository.wiederOeffnen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.wiederOeffnen": { entwurf: (c) => ({ id: txt(c.id) }),
+    ausfuehren: async (e, ctx) => { const alt = await ausListe(unterkunftZuordnungRepository)(e); await unterkunftZuordnungRepository.wiederOeffnen(e.id, grundVon(ctx), wer(ctx));
+      return { id: e.id, ...(alt ? { war: alt.beendet === true, bis: txt(alt.bis), davor: txt(alt.beendetVorherBis) } : {}) }; },
+    rueckgaengig: async (e, ctx, erg) => { nurMit(erg, "war", "bis", "davor"); if (!erg.war) return;   // elle était déjà ouverte : le geste n'a rien écrit, le retour non plus
+      if (erg.davor && erg.davor < erg.bis) throw new Error("Das Ende von vorher liegt nach dem alten Ende der Zuordnung: die Porte würde ein anderes Datum schreiben — nichts zurückgenommen.");
+      await unterkunftZuordnungRepository.beenden(e.id, erg.bis, wer(ctx), RUECK); } },
 });
