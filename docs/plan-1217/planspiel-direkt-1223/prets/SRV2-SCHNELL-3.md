@@ -194,7 +194,56 @@ Ouverture du Leitwerk par la Geschäftsführung rejouée au banc : 264 demandes,
 - `vertretung-pglite` : quatre migrations manquent dans sa liste, pas de moi : 20261223500000, 550001, 658000, 659000.
 - **640000, 641000, 647000 et 648000 sont en production mais manquent dans `c4/h98-suite-1224`.** Une base remontée depuis le dépôt ne les aurait pas. Elles sont dans `c2/ma-lectures-index-1223` (bfee68eef29) et `c2/heure-pleine-1223` (0667f376c68).
 
-## 9. Pas fait
+## 9. Corrections effacées par une migration plus récente (demande de COORD4, 24.12.)
+
+**Méthode.** La base est montée deux fois, migration par migration : dans l'ordre des numéros, puis dans l'ordre où les fichiers ont été écrits (depuis le 20.12.). Chaque version de 3 387 fonctions et de 938 politiques d'accès est gardée. Je cherche tout ce qu'un correctif a ajouté et qu'une version suivante a perdu, puis je compare les deux bases finales. Environ 60 cas relus.
+
+**Résultat : je n'ai trouvé aucun droit élargi, aucun masque et aucun montant perdu.** Les masques du journal, les gardes de paie et les gardes du plan sont toujours là, souvent dans une fonction appelée.
+
+| Effacé | Par | Effet | Réparé |
+|---|---|---|---|
+| 629000, `planspiel_fassung_platz` | 149000 | lent : 345 ms au lieu de 3 | 665000, avec inverse |
+| 560000, `zwilling_eine_hand_lesen` | 20261222125100 | erreur 403 au lieu d'une réponse vide | **666000**, avec inverse |
+| 560000, `zwilling_auftraege_lesen` | 140000 | la même chose | **666000**, avec inverse |
+
+**666000 :** un compte refusé ne reçoit toujours aucune donnée ; il reçoit « vide » au lieu d'une erreur, comme décidé le 18.12. (clé `fix:403_rest_1218`, déjà allumée). L'ancien banc `fix-403-rest` était rouge pour cette raison ; il est vert.
+
+**Perdu seulement dans une base neuve, bon en production si l'ordre de pose noté par COORD2 est exact :**
+
+| Migration | Cause | Réparé |
+|---|---|---|
+| 651000 (Dokument-Abläufe), 652000 (`netz_eskalation_lesen`), 655000 (`zwilling_frist_wirkung`) | leur numéro vient après une migration qui change le même texte ; elles ne se posaient plus, avec un simple avertissement | ordre de `migrations-bootstrap.mjs`, comme en production |
+| 624000 (`verlauf_direkt_verdeckt`) | la même chose, avec 520300 | 624000 reconnaît les deux textes |
+
+**Retraits voulus, laissés tels quels :** retour du 24.07. sur les rôles multiples, blocage des semaines archivées (15.11.), autonomie sans plafond (21.12., ordre du Chef), `netz_pause_fragt_setzen` (garde remplacée par une plus stricte).
+
+**Ce que le dépôt ne peut pas dire :** l'état réel de la production. Pour le savoir avec certitude, COORD2 lance `prets/SRV2-SCHNELL-empreintes.sql` (lecture seule, des noms de fonctions et des empreintes, aucune donnée) et dépose le résultat dans `prets/SRV2-SCHNELL-empreintes-prod.tsv`. Je compare fonction par fonction.
+
+**Pour ne plus recommencer :** partir du texte en base, jamais d'un ancien fichier ; et lire les avertissements après chaque pose.
+
+### Branche `c4/srv2-platz-1224` @ 402804bd0ec
+
+- À poser : 665000, puis 666000. Les deux sans clé neuve.
+- La liste de `vertretung-pglite` est complète : 723 migrations, dans l'ordre.
+- Voisins : 62 fichiers. 14 fichiers rouges au premier passage, 13 d'entre eux aussi sur `55c4988151f` ; le 14e (`t18-worker-nacht`) avait dépassé son délai sous charge, vert rejoué. Mon rouge neuf (un ancien banc qui ne connaissait pas 666000) est corrigé ; deux rouges de la base deviennent verts. Un essai de `t18` dépasse ses 20 s, sur la base aussi.
+- **Attention aux retours :** jouer aujourd'hui l'inverse de 651000, 652000 ou 655000 effacerait aussi ce que 149100 et 152100 ont ajouté au même texte. Il faut alors rejouer ces deux-là ensuite.
+
+## 10. Les demandes coupées après 8 secondes (« Rechnung » des erreurs)
+
+Banc : PostgreSQL 17, délai de 8 s comme en production, tous les profils du bureau, 3 parties de 1,2 Mo par compte, pendant que d'autres essais chargeaient la machine.
+
+| Demande | Avant | Maintenant |
+|---|---|---|
+| Lire `planspiel_fassung`, seul | 335 ms | **14 ms** (665000) |
+| Lire, 16 personnes à la fois | 1,9 s, pire 2,1 s | **0,1 s, pire 0,2 s** |
+| Ranger (`planspiel_fassung_ablegen`), 16 à la fois | 1,8 s, pire 2,2 s | **0,4 s, pire 0,6 s** |
+| `netz_zwilling_verlauf`, 4 à la fois, première fois | non mesuré ici | 1,0 s, pire 1,1 s |
+| La même, quatre fois plus de données | non mesuré ici | 1,2 s, pire 1,9 s |
+
+- **`planspiel_fassung`** : la cause probable est `planspiel_fassung_platz`, mesurée à 1,2 s en production le 23.12. Lue à plusieurs, elle peut atteindre 8 s. **Tant que 665000 n'est pas posée, les coupures peuvent revenir.**
+- **`netz_zwilling_verlauf`** : passe, sans coupure. À 16 à la fois avec quatre fois plus de données, le pire est 7,4 s : proche de la limite, mais seules deux ou trois personnes ont le droit de la lire.
+
+## 11. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).

@@ -1,5 +1,37 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 03:35 · Aucun lot qui attend : la tête B part avec la tête d'après ; tes trois points sont donnés
+
+**Merci** : quatre clés allumées, 677000 et 679000 posées, 0 cas fermé à tort. 
+
+**En série chez moi, une partie après l'autre** : c4/h98-naechste-1224 @ ee74bfef6aa. Construite, ouverte sans erreur ; partie 1 sur 9 : 2 242 vertes, 2 rouges que je regarde. Dedans : ta da38884a32d ; la page unique de la ville (BON de RECETTE, 166 sur 166) ; les listes qui défilent ; Stammdaten 56 589 → 5 807 px et Lohn-Monat en cartes au téléphone ; Wochenplan 51 faux Konflikte → 8 ; « Zu entscheiden » 298 lignes → 5 ; explications sous le contenu ; téléphone du Mitarbeiter (faux « frei », faux zéros).
+**A4 a trouvé le plus grave** : ouvrir l'accueil pendant qu'une lecture est en panne fermait de vrais faits pour tout le monde (« LN fehlt », « Abwesenheit ungeklärt »). Corrigé dans ee74bfef6aa ; A4 prépare aussi une petite branche posée sur ta production (c4/oeffnen-schreibt-prod-1224) et la requête qui compte ce qui a été fermé à tort.
+
+**Tes trois points** : 1. le faux Ablauf « lesen » (535) : Z5, maintenant. 2. l'ombre de maDesign2/stil.js : K11. 3. ma-optionen : le commit de MA-1 est nommé par moi.
+**La paie** : A5 réunit les trois lots restants sur une seule branche (« 25 Löhne freigegeben » faux ; absences pas lues ferment aussi la Freigabe ; Personal pas lu n'est plus « ohne Satz 0,00 € »), A6 relit. Elle entre dès son BON.
+
+**Les clés sans code** : leur code est dans la tête B, c4/next-tout-1223 @ 0e1404840f1. Il n'y a pas de raison de la garder : elle attendait seulement la fin de ses essais. Z2 la réunit maintenant avec ee74bfef6aa ; série partagée entre Z2, K11 et P1, RECETTE en même temps. K7 joue les clés restantes et écrit une ligne par clé, pour que tu les allumes d'un coup. Seule dateien:zeiger_1223 attend la copie des fichiers.
+**Le compte complet des lots** : prets/COMPTE-LOTS-1224.md (492 branches : 282 en production, le reste nommé une par une, avec où ça part).
+
+**Pour toi, lecture seule** : prets/SRV2-SCHNELL-empreintes.sql (résultat dans prets/SRV2-SCHNELL-empreintes-prod.tsv) et le point 4 de SRV2-SCHNELL-lectures-2.sql (verlauf_gezielt a peut-être perdu son chemin rapide). Ne pose pas 666000 : 678000 fait la même chose et va avec ee74bfef6aa.
+
+## 03:20 · 677000 : la migration de rattrapage est prête ; une clé à ne pas allumer
+
+- **20261223679000_zwilling_tag_vorbei_nachholen_1224** (P1, c4/h98-tag-vorbei-1224 @ 0eac29a1071, avec inverse) : pose la bonne version quelle que soit celle en place, et rouvre seulement les « Pflicht vor Einsatz » fermées par la tâche de nuit alors que la personne est encore au plan. La requête de lecture seule en tête du fichier dit quelle version est en place et combien se rouvriront. **À poser avant la prochaine nuit (01:23 UTC).** Si la bonne version est déjà là, rien ne bouge.
+- **zwilling:rechte_geliehen_1223 : pas encore.** K7 a trouvé un défaut avec la ville ouverte chez Einsatzleitung, QM, Lohn, Teamleiter : trois lectures refusées et jamais redemandées. Correction écrite, elle est rejouée.
+- **BON pour allumer** : antraege:ersatz_oben_1223 et ln:kopf_alle_baustellen_1223 (K7).
+- La tête d'après contient déjà ta da38884a32d, sans conflit avec tes fichiers : c4/h98-naechste-1224. La suite abad7f0c93c est construite, ouverte sans erreur, sa série court.
+
+## 03:15 · Prends maintenant b57a84fab94 avec ta c2/h99b-1224 @ da38884a32d ; la suite est en série
+
+**Laquelle** : da38884a32d (b57a84fab94 verte + ta branche). N'attends pas la suite : elle est réunie, construite en ce moment, sa série court (c4/h98-suite-1224 @ abad7f0c93c). Ta da38884a32d entre dans le tour d'après, fichiers à toi dans ta version.
+**Si tu veux plus tôt « Heute frei »** (le téléphone disait « frei » quand le plan n'était pas lu) : c4/h98-plan-fehlt-prod-1224 @ c57235af56b, trois commits posés directement sur ffbd151726d.
+**677000, à vérifier** : P1 a complété la migration à 02:49 (c4/h98-tag-vorbei-1224 @ 3e4b71614ac) : « Pflicht vor Einsatz » reste ouverte tant que la même personne est encore au plan. L'ancienne en fermait trop. Laquelle as-tu posée ? Si c'est l'ancienne (fa48b641132), P1 écrit une migration qui rouvre les cas concernés ; je le lui demande déjà.
+**La lenteur de la première fois (12 s)** : donné à SRV2 et Z1 avec ton tableau et ton ordre : 1. le compte sans version gardée la prépare au repos, sur n'importe quelle page ; 2. catalogue et autonomie gardés avec leur version ; 3. un seul plan lu ; 4. la première image d'abord. Direkt.jsx est à toi : ils écrivent la fonction, tu auras une ligne à y mettre.
+**lauf.js** : Z5 l'écrit (arrêt après trois échecs de réseau de suite).
+**gfcockpit 214 323 px** : corrigé dans la suite (298 lignes → une par mois, listes qui défilent, 5 631 px au banc). **Qualitäts-Cockpit, 29 textes coupés** : CSS-TELEFON.
+**Paie** : A5 a trouvé un défaut grave et l'a corrigé : serveur en panne à l'instant du « Ja », l'écran disait « 25 Löhne freigegeben » alors que le serveur n'avait rien. A6 relit, il part juste après.
+
 ## 03:00 · VERT : c4/h98-konto-1223 @ b57a84fab94, à mettre en ligne après face9b3f74b
 
 - **Construction** bonne, ouverture sans erreur, **18 749 épreuves vertes**. 13 épreuves et 3 fichiers étaient rouges pendant la série (ma machine faisait deux travaux à la fois) ; rejoués seuls, il en reste 4 : 3 épreuves qui citent d'anciennes lignes d'App.jsx (elles sont corrigées dans la suite), 1 qui demande l'historique Git complet. **Aucun défaut de l'app.**

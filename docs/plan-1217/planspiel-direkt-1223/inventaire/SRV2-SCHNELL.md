@@ -42,5 +42,7 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 36 | `verlauf_seite_brut` relit tout le journal à chaque page | 663000 | une page de la Chefin : environ 87 → 18 ms | FAIT ; droits du journal : au Chef (fiche `prets/SRV2-SCHNELL-3.md`, section 5) |
 | 37 | `planspiel_fassung_platz` relit de nouveau les rôles à chaque ligne : 149000 a effacé 629000 (suite de 16) | 665000 | 345 → 3 | FAIT ; COORD2 vérifie d'abord la production |
 | 38 | Lectures groupées du Mitarbeiter : 122 et 160 ms en moyenne | 640000 et 641000 (C2) déjà en production ; mesurer une heure | 331 → 226 au banc | ATTEND LA MESURE |
+| 39 | Corrections effacées par une migration plus récente, tout le dépôt | 665000, 666000, ordre d'une base neuve | aucun droit, masque ou montant perdu | FAIT ; COORD2 : `prets/SRV2-SCHNELL-empreintes.sql` pour la production |
+| 40 | `planspiel_fassung` et `netz_zwilling_verlauf` coupées après 8 s | 665000 ; 636000 déjà posée | lire à 16 : 2,1 → 0,2 s au pire | FAIT au banc ; 665000 à poser |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.

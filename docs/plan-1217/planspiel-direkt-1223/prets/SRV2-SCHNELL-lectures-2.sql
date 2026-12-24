@@ -19,3 +19,10 @@ select now() as quand, left(regexp_replace(query, '\s+', ' ', 'g'), 90) as deman
  where query ~ '(app_state_eigen_viele_lesen|app_state_eigen_lesen|verlauf_seite_brut|netz_zwilling_verlauf|zwilling_mein_zwilling_profil_lesen|planspiel_fassung|kv_tabellen_lesen|plan_wochen_lesen|dokumente_koepfe_stand_seit|zwilling_autonomie_lesen)'
    and query !~* 'pg_stat_statements'
  group by 2 order by 4 desc limit 40;
+
+-- 4. verlauf_gezielt passe-t-elle encore par son chemin rapide (633000) ? « non » : verlauf_seite a changé après la pose (sans doute 149100).
+--    La réponse reste juste, seulement lente. Remède : jouer l'inverse de 633000, puis 633000.
+select case when position(md5(s.prosrc) in g.prosrc) > 0 then 'oui' else 'non' end as chemin_rapide
+  from pg_proc s, pg_proc g
+ where s.pronamespace = 'public'::regnamespace and s.proname = 'verlauf_seite'
+   and g.pronamespace = 'public'::regnamespace and g.proname = 'verlauf_gezielt';

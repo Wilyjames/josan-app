@@ -57,3 +57,6 @@ La porte, sous son verrou, rend la perte déjà écrite pour une clef connue. M�
 
 ## 20261223658000 (Compte 2) échoue dans l'ordre des numéros
 Elle change `planspiel_rechte_wache` et `planspiel_freigabe_setzen`, créées par 661000 et 661100. Effet : l'app de test ne se monte plus sur h98 c0149f8d123, et les bancs qui jouent toutes les migrations tombent. Il lui faut un numéro après 661100.
+
+## Relecture de la version finale d'A5 : BON
+`c4/lohn-rouges-1224` @ 9844c5790fa, rejouée dans l'app ; 76fb590614d porte le même code du Lohn. Lecture tombée : Freigabe, « Alle prüfbaren » et export fermés, source nommée ; serveur revenu : tout se rouvre. Mon 140ef68bf8d n'est plus à prendre.

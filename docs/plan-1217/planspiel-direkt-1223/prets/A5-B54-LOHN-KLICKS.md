@@ -24,3 +24,18 @@ Refus vérifiés : DATEV ne sort pas tant qu'un numéro de personnel manque, et 
 - Quand une lecture tombe en panne, l'écran fermait l'export mais laissait la Freigabe ouverte. Décidé par COORD4 le 24.12 et fait (9844c5790fa) : la Freigabe se ferme aussi, un bandeau nomme la source, garde les montants connus avec leur heure et propose « Noch einmal laden » (`freigabe-zu-bei-panne.jpg`).
 
 Captures : `docs/plan-1217/compte4/captures/a5-b54-lohn-1224/`.
+
+## À deux, réseau coupé, mois clos entre-temps (24.12, vrais clics, données inventées)
+
+| Cas | Avant | Après |
+|---|---|---|
+| Deux personnes, « Alle prüfbaren » en même temps | 25 écrites une seule fois ; la deuxième lit « 0 Löhne freigegeben » | « 0 Löhne freigegeben · 25 inzwischen schon von jemand anderem freigegeben » |
+| Le montant change pendant la question (640 → 256 €) | 640 écrit, « Lohn freigegeben », puis la ligne se rouvre sans un mot | rien d'écrit, « Inzwischen geändert: … 640,00 € → 256,00 € » |
+| Serveur en panne pendant le Ja | « 25 Löhne freigegeben », lignes au vert, 0 au serveur | « wird gesendet », hors du DATEV, cloches après l'accord du serveur |
+| Mois clos pendant l'attente | la Freigabe est refusée par le serveur, l'écran la montre au vert (déduit du code, pas rejoué avant la correction) | « nicht angenommen », aucune cloche |
+| Mois clos pendant la question | refus clair (déjà juste) | inchangé |
+| Freigabe reprise pendant la question DATEV | la ligne part dans le fichier | pas de fichier, la personne est nommée |
+| Mois clos pendant la question DATEV | le fichier part sans la mention « geschlossen » | pas de fichier, la phrase le dit ; au second clic, le fichier porte « geschlossen » |
+
+Non rejoué : une vraie coupure du téléphone (le banc garde la page servie) ; la panne est jouée par des réponses 503.
+Captures : `zu-zweit-wird-gesendet.jpg`, `zu-zweit-nicht-angenommen.jpg`.
