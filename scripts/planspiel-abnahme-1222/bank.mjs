@@ -75,10 +75,13 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null, welt = null } = {}) {
+/** quelle : l'adresse d'un serveur « vite » local ; le banc sert alors les fichiers source, sans build (une machine de 15 Go ne finit plus le build, 24.12.). */
+export async function bankStarten({ karte, an = [], ohne = [], dist, quelle = null, bauen = !dist && !quelle, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null, welt = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
-  const DIST = bauen ? appBauen({ dist, zusatz }) : path.resolve(dist);
+  const DIST = bauen ? appBauen({ dist, zusatz }) : quelle ? null : path.resolve(dist);
   const server = http.createServer((req, res) => {
+    if (quelle) { const z = new URL(req.url, quelle); if (z.hostname !== "127.0.0.1") { res.writeHead(502); return res.end(); }
+      return http.get(z, { headers: { accept: req.headers.accept || "*/*", ...(req.headers["sec-fetch-dest"] ? { "sec-fetch-dest": req.headers["sec-fetch-dest"] } : {}) } }, (a) => { res.writeHead(a.statusCode, a.headers); a.pipe(res); }).on("error", () => { res.writeHead(502); res.end(); }); }
     let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
     if (f.startsWith(DIST) && f !== DIST && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");   // /planspiel-fassung/ : sa propre page, comme en ligne
     if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
