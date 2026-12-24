@@ -102,4 +102,4 @@ Version en ligne au moment du regard : `index-DWfD4-dA.js` (à 08:20 le sous-ong
 - Avant votre version, c'était donc le seul chemin, dans la zone Archiv : les LN n'étaient pas partis, ils étaient rangés trop loin.
 - **À vérifier par vous, pas prouvé** : les 2 archivés comptés sous Kaiserlei viennent du site « Offenbach ». Ils ne portent pas `lnProjekt` et ne sont pas dans `state:dokumente` ; c'est la règle du Kasten qui les range là.
 
-L'essai se rejoue avec `outils/prod/handy/prod-ln.mjs` et `prod-ln2.mjs <dossier> <largeur> <hauteur>` : lecture seule, toute écriture reçoit 403. Vous n'avez pas de compte test en production : demandez-moi un regard ici, je le fais.
+L'essai se rejoue avec `outils/handy/prod-ln.mjs` et `prod-ln2.mjs <dossier> <largeur> <hauteur>` : lecture seule, toute écriture reçoit 403. Vous n'avez pas de compte test en production : demandez-moi un regard ici, je le fais.
