@@ -74,3 +74,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006100 | zwilling_nachpruefung_1224 (le serveur rejuge les faits « kompass » et ferme ceux qui ne sont plus vrais) | Z0 |
 
 **Prochain libre : 20261224006200**
+
+| 20261224006200 | plan_wochen_ein_text_1224 (`plan_wochen_lesen` : le texte des semaines écrit une fois, même réponse) | Z1 |
+
+**Prochain libre : 20261224006300**
