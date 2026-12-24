@@ -71,6 +71,20 @@ html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:spa
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
 /* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
 html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk,html.ruhe #werkzeug>[data-do="glocke"]{display:none}
+/* 7 · Simulation : die vier Zahlen ruhen hinter « Zahlen im Einzelnen » (ruhe.js setzt data-ruhe-zahlen="alle" auf body) */
+html.ruhe body:not([data-ruhe-zahlen=alle]) #tafelR .a5st:has(.ruhe-zk) .kz4{display:none}
+html.ruhe #tafelR .a5st .ruhe-zk{margin-top:0}
+/* 8 · « Folgen » steht in der stehenden Gruppe, unter « Ganze Stadt », nicht mehr als schwebender Knopf */
+html.ruhe #rahmen:not(.voll) #folgK{right:var(--a4);top:calc(var(--a4) + 204px);bottom:auto;width:46px;height:44px;box-sizing:border-box;padding:0;justify-content:center;gap:0;font-size:0;border-radius:var(--r2)}
+html.ruhe #rahmen:not(.voll) #folgK .ico{width:18px;height:18px}
+/* 9 · « Dein Platz » : die Krone und der goldene Rand sagen es ; das Wort kommt beim Zeigen und beim Fokus */
+html.ruhe #schilder .s.ich:not(:hover):not(:focus-visible):before{content:none}
+/* 10 · Die Gruppen der Funktionen (« Plan und Schritte » …) : einfache Zeilen wie « Alle n Fälle », kein Kasten */
+html.ruhe #tafelR.modi>.teil.eng.mvf{padding:0;border:0;border-radius:0;background:none}
+html.ruhe #tafelR .mvg+.mvg{border-top:0}
+html.ruhe #tafelR .mvg>summary{min-height:40px;padding:0 var(--a2);border-radius:var(--r1);font-size:13px;font-weight:500;color:var(--txt2)}
+html.ruhe #tafelR .mvg>summary:hover{background:var(--hauch);color:var(--txt)}
+html.ruhe #tafelR .mvg:not([open])>summary small{display:none}
 }
 @media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
