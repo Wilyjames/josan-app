@@ -18,6 +18,7 @@ Chaque étape dit son état, ce qui manque, ce qu'elle attend, qui est dran, qui
 - Le mois en cours ne compte que les jours passés, et le dit : « (bis gestern) ».
 - Une source tombée : « nicht gelesen », jamais 0 ni « Fertig ».
 - Le mois montré : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent (si la maison les fait ici d'habitude), sinon le mois en cours. L'Abschluss attend aussi la Prüfung. Après le 15 (jour du salaire), une étape encore ouverte « hängt ».
+- Les cinq Abläufe sans niveau réglé (`vernetzung:wirkung_lohn_1217` an) : la feuille le dit, et la Geschäftsführung les met à 3 (« nach Ja ») par « Vorbereiten lassen » ; les autres lisent qui le fait. Même porte qu'avant, aucun droit de plus.
 - Rien de la paie n'est gardé sur l'appareil.
 
 Bancs : `src/modules/lohn/kette1223/__tests__/`, `src/modules/zwillingNeu/ablaeufe/__tests__/`.
