@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import { lageZieleVon } from "../lageZiele.js";
 import { zielStatusInfo } from "../../koordination/logic.js";
-import StartIcon from "./StartIcon.jsx";   // design/lage-real : Strich-Icon statt Emoji
+import { zieleOeffnen } from "../fallOeffnen1224.js"; import StartIcon from "./StartIcon.jsx";   // design/lage-real : Strich-Icon statt Emoji
 
 export function LageZieleTafel({ ziele, drole, onGehZu = null, anker }) {
   const offen = lageZieleVon(ziele, drole, anker);
@@ -35,7 +35,7 @@ export function LageZieleTafel({ ziele, drole, onGehZu = null, anker }) {
         })}
       </ul>
       {onGehZu ? <button type="button" className="btn-ghost sm" data-anker="lage.ziele.oeffnen"
-        onClick={() => onGehZu({ view: "todos", anker: null })}>{tt("Alle Ziele öffnen")}</button> : null}
+        onClick={() => zieleOeffnen(onGehZu, drole)}>{tt("Alle Ziele öffnen")}</button> : null}
     </section>
   );
 }
