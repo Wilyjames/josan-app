@@ -1200,7 +1200,7 @@ export const AKTION_LABEL = {
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
   // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
-  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten", unterkunft_wiederhergestellt: "Unterkunft wiederhergestellt",
   unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
   unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et
