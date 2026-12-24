@@ -62,4 +62,4 @@ export function kopfZeile(liste, josan = []) {
 }
 
 /** D'une phrase d'explication, seulement ce qui manque aujourd'hui (« Nicht gelesen: … ») ; le reste dit comment on compte et va sous « Woher kommt das? ». */
-export const luecken = (sub) => String(sub || "").split(/(?<=[.!?])\s+/).filter((s) => /^Nicht (gelesen|gemessen):|ist teilweise gemessen|konnte nicht gelesen|gerade nicht gelesen/.test(s)).join(" ");
+export const luecken = (sub) => String(sub || "").replace(/([.!?])\s+/g, "$1\n").split("\n").filter((s) => /^Nicht (gelesen|gemessen):|ist teilweise gemessen|konnte nicht gelesen|gerade nicht gelesen/.test(s)).join(" ");
