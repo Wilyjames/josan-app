@@ -7,6 +7,10 @@ export const FUEHRT_NICHT = Object.freeze({
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
   bank: ["Bankverbindungen führt die App nicht.", "Sie stehen beim Steuerbüro oder bei der Bank."],
   abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
+  baujahr: ["Baujahr und Erstzulassung führt die App nicht.", "Das älteste Fahrzeug kann ich deshalb nicht nennen. Die Kilometer kenne ich aus den Übergabe-Protokollen."],
+  oel: ["Einen Termin für den Ölwechsel führt die App nicht.", "Termine in der Werkstatt stehen als Wartung mit Datum im Fuhrpark."],
+  reifen: ["Den Zustand der Reifen führt die App nicht.", "Ein Reifenwechsel steht als Wartung mit Datum im Fuhrpark."],
+  leasing: ["Das Ende eines Leasingvertrags führt die App nicht.", "Im Fuhrpark stehen nur die gebuchten Leasingkosten."],
 });
 export const FUEHRT = {
   "koo-f7": {
