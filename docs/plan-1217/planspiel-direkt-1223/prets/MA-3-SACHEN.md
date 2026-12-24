@@ -230,7 +230,7 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 
 **Dix ordres : 4 compris, 6 ratés.** Compris : krank, morgen krank, Tankbeleg, Handschuhe. Ratés, tous à S2 : Urlaub vom … bis …, Vorschuss 200 €, später kommen, Abweichung, Nachricht an die Disposition, Schicht tauschen. S2 les fait dans c4/josan-auftraege-voll-1224.
 
-**Corrigé ici**, `c4/ma3-josan-telefon-1224` @ 02c4fa300c67, sans clé, sans migration :
+**Corrigé ici**, `c4/ma3-josan-telefon-1224` @ bfc7e117d07, sans clé, sans migration :
 - « Melde mich für morgen krank » ouvrait la Krankmeldung à AUJOURD'HUI. Elle s'ouvre au jour dit. Pareil pour lundi, et pour Urlaub.
 - « Ich brauche neue Handschuhe » : le mot est écrit dans le formulaire.
 - Tankbeleg : l'onglet Tank s'ouvre, plus l'ancien Kraftstoff sous Anträge.
