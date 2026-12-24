@@ -1,0 +1,93 @@
+// A5 (24.12.2026) — les ordres du Lohn : libérer, reprendre, rouvrir, Vorschuss, retenue, Lohnabrechnung, DATEV. Chaque ordre après le « Ja », par la vraie porte. Monde inventé.
+import { it, expect, vi, beforeEach } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = {};
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+const rpcs = []; let antwort = () => null;
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, args) => { rpcs.push([name, args]); return { data: antwort(name, args), error: null }; }, auth: { getSession: async () => ({ data: { session: null } }) } } }));
+schalterLeserSetzen(() => KARTE);
+const { MEM, setDemo } = await import("../../lib/storage.js");
+const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
+const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
+
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
+const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
+const mo = (() => { let d = T(7); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
+const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
+const WOCHE = { tag: "KWx", monday: mo, blocks: [{ titles: sieben(() => "Hanau"), days: sieben(() => ({ uhrzeit: "06:00-14:00", anr: "A-1" })), pers: [
+  { perDay: sieben((d) => (d === 1 ? { gemeldet: "Max Muster", maId: "m1", funktion: "150 SA", status: "bestaetigt" } : {})) }, { perDay: sieben((d) => (d === 1 ? { gemeldet: "Erika Beispiel", maId: "m2", funktion: "100 SI", status: "bestaetigt" } : {})) }] }] };
+const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [WOCHE] } };
+const M = { drole: "master", person: { name: "Mia Master" } }; const als = (drole) => ({ drole, person: { name: "Lo Lohn" } });
+const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen }) : Promise.resolve(b); };
+const Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} });
+const ja = (b, k = M) => auftragAusfuehren(b.auftrag, { akteur: { name: k.person.name, rolle: k.drole }, tueren: Tu(), speicher: null, frage: "x" });
+const zurueck = (lauf) => rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur: { name: "Mia Master" } });
+const grund = (b) => (b.pruefungen.at(-1) || {}).text || ""; const wort = (b) => b.pruefungen.map((p) => p.text).join(" ");
+const ist = async (satz, id, opt) => { const b = await karte(satz, opt); expect(b && b.buero && b.buero.id, satz).toBe(id); return b; };
+const ruhig = (saetze) => { for (const s of saetze) expect((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero, s).toBeUndefined(); };
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(false); schalterLeserSetzen(() => KARTE);
+  for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an" });
+  rpcs.length = 0; antwort = () => null; MEM["app:stammdaten"] = { mitarbeiter: MA.map((m) => ({ ...m })), kunden: [] };
+});
+
+const dateien = []; vi.mock("../../lib/dateiAusgabe.js", async (o) => ({ ...(await o()), dateiAusgeben: async (d) => { dateien.push([d.name, d.blob]); return { ok: true }; } }));
+const { packWeek } = await import("../../lib/woche.js");
+const planHin = (w = WOCHE) => { MEM["plan:index"] = [w.tag]; MEM["plan:week:" + w.tag] = packWeek(JSON.parse(JSON.stringify(w))); };
+
+const { queryClient } = await import("../../data/queryClient.js"); const { setBestaetigungsTor } = await import("../../lib/woche.js"); const { monatText } = await import("../../modules/assistent/voll1224/geldHilfe.js"); const { schalterAn } = await import("../../data/backendFlag.js");
+/** Le mois passé, avec deux personnes qui ont travaillé le mardi. */
+const hin = () => {
+  queryClient.clear(); setBestaetigungsTor(null); const h = new Date(); const d = new Date(Date.UTC(h.getUTCFullYear(), h.getUTCMonth() - 1, 8)); while (d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1);
+  const montag = d.toISOString().slice(0, 10); const w = JSON.parse(JSON.stringify(WOCHE)); w.tag = "KWv"; w.monday = montag; planHin(w);
+  MEM["app:stammdaten"] = { mitarbeiter: MA.map((m, i) => ({ ...m, datevPersonalnr: String(100 + i) })), kunden: [] }; MEM["state:lohnsaetze"] = { loehne: { m1: { std: 15 }, m2: { std: 15 } } }; MEM["state:lohnkonfig"] = { nurBestaetigt: false }; dateien.length = 0; return montag.slice(0, 7);
+};
+const L = { drole: "lohn", person: { name: "Lo Lohn" } }; const fr = () => Object.fromEntries(Object.entries(MEM["state:lohnfreigabe"] || {}).map(([k, f]) => [k, f.status])); const rot = (lauf) => JSON.stringify(lauf.bericht);
+
+it("lohn-freigeben : eine Person nach dem Ja, einmal ; das Zurück nimmt sie wieder", async () => {
+  const m = hin(); const b = await ist(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, "lohn-freigeben", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen[0]).toEqual(["Monat", monatText(m)]); expect(b.entwurf.zeilen[1]).toEqual(["Person", "Max Muster"]); expect(b.entwurf.zeilen[2][1]).toMatch(/€$/u); expect(fr()).toEqual({});
+  const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(fr()).toEqual({ [`${m}|m1`]: "freigegeben" }); expect(grund(await karte(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, { kontext: L }))).toContain("schon freigegeben");
+  expect((await ja(b, L)).bericht[0].ergebnis.neu).toEqual([]); expect((await zurueck(lauf)).ok).toBe(true); expect(fr()[`${m}|m1`]).not.toBe("freigegeben"); expect((await zurueck(lauf)).ok).toBe(false);
+});
+it("lohn-freigeben : alle, wer nicht geht, wird genannt ; ein geänderter Betrag : nichts", async () => {
+  const m = hin(); MEM["state:lohnsaetze"].loehne.m2 = {}; const b = await ist(`Gib alle Löhne im ${monatText(m)} frei`, "lohn-freigeben", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("Nicht dabei: Erika Beispiel"); const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(fr()).toEqual({ [`${m}|m1`]: "freigegeben" });
+  hin(); delete MEM["state:lohnfreigabe"]; const c = await karte(`Gib alle Löhne im ${monatText(m)} frei`, { kontext: L }); expect(c.entwurf.zeilen[1]).toEqual(["Personen (2)", "Erika Beispiel, Max Muster"]); MEM["state:lohnsaetze"].loehne.m1.std = 19; queryClient.clear(); const l = await ja(c, L); expect(l.ok).toBe(false); expect(rot(l)).toContain("inzwischen geändert"); expect(fr()).toEqual({});
+  expect(grund(await karte("Gib den Lohn frei", { kontext: L }))).toContain("Für wen?"); expect(grund(await karte("Gib den Lohn von Max Falsch frei", { kontext: L }))).toContain("Falsch"); expect(grund(await karte("Gib alle Löhne frei", { kontext: L, lesen: { lohnMonat: async () => ({ darf: true, jePerson: true, monat: m, planFehlt: "KW 3" }) } }))).toContain("KW 3");
+});
+it("lohn-freigeben : wer den Lohn nicht hat, bekommt keinen Betrag", async () => {
+  hin(); for (const d of ["teamleiter", "verwaltung", "qm", "fuhrpark", "einsatzleiter"]) { const b = await karte("Gib den Lohn von Max Muster frei", { kontext: als(d) }); expect(b.blockiert, d).toBe(true); expect(JSON.stringify([b.entwurf, b.pruefungen]), d).not.toMatch(/€/u); }
+});
+it("lohn-freigabe-weg : mit Grund ; ohne Grund, nicht freigegeben, Monat zu : sagt es ; das Zurück gibt denselben Betrag wieder frei", async () => {
+  const m = hin(); await ja(await karte(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, { kontext: L }), L); expect(grund(await ist("Nimm die Freigabe von Max Muster zurück", "lohn-freigabe-weg", { kontext: L }))).toContain("braucht es einen Grund"); expect(grund(await karte("Nimm die Freigabe von Erika Beispiel zurück: Stunden fehlen", { kontext: L }))).toContain("nicht freigegeben");
+  const b = await ist("Nimm die Freigabe von Max Muster zurück: Stunden fehlen", "lohn-freigabe-weg", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.at(-1)).toEqual(["Grund", "Stunden fehlen"]); const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(MEM["state:lohnfreigabe"][`${m}|m1`].freigabeZurueckGrund).toBe("Stunden fehlen"); expect(fr()[`${m}|m1`]).not.toBe("freigegeben");
+  expect((await zurueck(lauf)).ok).toBe(true); expect(fr()[`${m}|m1`]).toBe("freigegeben"); MEM["state:monatsabschluss"] = { [m]: { monat: m, status: "geschlossen" } }; expect(grund(await karte("Nimm die Freigabe von Max Muster zurück: Stunden fehlen", { kontext: L }))).toContain("ist abgeschlossen");
+  ruhig(["Nimm die Freigabe vom Urlaub zurück", "Nimm die Freigabe der Tankanfrage von Max Muster zurück"]);
+});
+it("lohn-monat-auf : nur ein geschlossener Monat, nur mit Grund ; die Frage nach der Auszahlung", async () => {
+  const m = hin(); const M1 = monatText(m); MEM["state:monatsabschluss"] = { [m]: { monat: m, status: "geschlossen", geschlossenAm: "2026-01-02T10:00:00Z", schnappschuss: { lohn: { rows: [] } } } }; expect(grund(await ist(`Öffne den ${M1} wieder`, "lohn-monat-auf"))).toContain("braucht es einen Grund");
+  KARTE["lohn:schon_ausgezahlt_frage_1224"] = "an"; if (schalterAn("lohn:schon_ausgezahlt_frage_1224")) { expect(grund(await karte(`Öffne den ${M1} wieder: Stunden fehlen`))).toContain("schon ausgezahlt"); expect((await karte(`Öffne den ${M1} wieder: Stunden fehlen, noch nicht ausgezahlt`)).entwurf.zeilen.at(-1)).toEqual(["Schon ausgezahlt", "nein"]); } delete KARTE["lohn:schon_ausgezahlt_frage_1224"];
+  const b = await ist(`Mach den ${M1} wieder auf: Stunden fehlen`, "lohn-monat-auf"); expect(b.blockiert, grund(b)).toBe(false); const lauf = await ja(b); expect(lauf.ok, rot(lauf)).toBe(true); expect(MEM["state:monatsabschluss"][m]).toMatchObject({ status: "offen", wiedergeoeffnetGrund: "Stunden fehlen" }); expect((await ja(b)).bericht[0].ergebnis.hinweis).toContain("schon offen");
+  expect(grund(await karte(`Öffne den ${M1} wieder: Probe`))).toContain("nicht abgeschlossen"); expect(grund(await karte(`Öffne den ${M1} wieder: Probe`, { kontext: als("teamleiter") }))).toContain("nicht zu deinem Bereich"); ruhig(["Öffne den Lohn-Monat", "Ist der November wieder offen?"]);
+});
+const antrag = (x) => ({ id: "v1", typ: "vorschuss", mitarbeiterId: "m1", name: "Max Muster", betrag: 60, status: "beantragt", createdAt: "2026-01-02T10:00:00Z", updatedAt: "2026-01-02T10:00:00Z", ...x }); const V = () => MEM["state:sonstige_antraege"].antraege[0];
+it("vorschuss-ja : genehmigt wird der Antrag der Person, genau dieser Betrag ; das Zurück", async () => {
+  hin(); expect(grund(await ist("Zahl Max Muster 200 Euro Vorschuss", "vorschuss-ja", { kontext: L }))).toContain("wartet kein Vorschuss-Antrag"); MEM["state:sonstige_antraege"] = { antraege: [antrag()] }; expect(grund(await karte("Zahl Max Muster 200 Euro Vorschuss", { kontext: L }))).toContain("Beantragt ist 60,00 €");
+  const b = await karte("Genehmige den Vorschuss von Max Muster", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("überweist kein Geld"); const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(V().status).toBe("genehmigt"); expect((await ja(b, L)).bericht[0].ergebnis.hinweis).toContain("schon genehmigt");
+  const r = await rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur: { name: "Lo Lohn" } }); expect(r.ok, JSON.stringify(r)).toBe(true); expect(V().status).toBe("pruefung"); expect((await karte("Genehmige den Vorschuss von Max Muster", { kontext: als("fuhrpark") })).blockiert).toBe(true); ruhig(["Hat Max Muster einen Vorschuss?", "Welcher Vorschuss ist offen?"]);
+});
+it("vorschuss-abzug : der offene Rest ; ein Teil nur mit Grund ; mehr als der Lohn hergibt : nein ; das Zurück", async () => {
+  const m = hin(); expect(grund(await ist("Zieh Max Muster 50 Euro ab", "vorschuss-abzug", { kontext: L }))).toContain("keinen genehmigten Vorschuss"); MEM["state:sonstige_antraege"] = { antraege: [antrag({ status: "genehmigt", abzugFaellig: `${m}-15` })] };
+  expect(grund(await karte("Zieh Max Muster 50 Euro ab", { kontext: L }))).toContain("nur ein Teil"); expect(grund(await karte("Zieh Max Muster 90 Euro ab", { kontext: L }))).toContain("nur noch 60,00 €"); const b = await karte("Zieh Max Muster 50 Euro ab: in Raten vereinbart", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("Offen bleiben danach 10,00 €");
+  const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(V().abzuege).toMatchObject([{ monat: m, betrag: 50 }]); expect((await ja(b, L)).ok).toBe(false); expect(V().abzuege).toHaveLength(1); const r = await rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur: { name: "Lo Lohn", rolle: "lohn" } }); expect(r.ok, JSON.stringify(r)).toBe(true); expect(V().abzuege).toEqual([]);
+  MEM["state:sonstige_antraege"] = { antraege: [antrag({ status: "genehmigt", betrag: 5000, abzugFaellig: `${m}-15` })] }; expect(grund(await karte("Zieh den Vorschuss von Max Muster vom Lohn ab", { kontext: L }))).toContain("gibt der Lohn dieses Monats nicht her"); ruhig(["Was wird Max Muster abgezogen?", "Wie viel ziehen wir Max Muster ab?"]);
+});
+it("lohnabrechnung-da : nur wenn sie abgelegt ist, und als Nachricht an diese Person", async () => {
+  hin(); expect(grund(await ist("Schick Max Muster seine Lohnabrechnung", "lohnabrechnung-da", { kontext: L }))).toContain("keine Lohnabrechnung"); MEM["state:lohn"] = [{ id: "a1", maId: "m1", name: "Max Muster", monat: "2026-11" }]; const b = await karte("Schick Max Muster seine Lohnabrechnung für November 2026", { kontext: L });
+  expect(b.blockiert, grund(b)).toBe(false); expect(b.auftrag.schritte).toHaveLength(1); expect(b.auftrag.schritte[0]).toMatchObject({ porte: "sende", args: { an: "ma:m1", text: "Deine Lohnabrechnung für November 2026 liegt in der App." } }); expect(grund(await karte("Schick Erika Beispiel ihre Lohnabrechnung", { kontext: L }))).toContain("keine Lohnabrechnung");
+});
+it("datev-datei : nur freigegebene Löhne, dieselbe Datei wie der Knopf ; ohne Freigabe, ohne Nummer, geändert : keine Datei", async () => {
+  const m = hin(); const satz = `Erstelle die DATEV-Datei für ${monatText(m)}`; expect(grund(await ist(satz, "datev-datei", { kontext: L }))).toContain("noch kein Lohn freigegeben"); await ja(await karte(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, { kontext: L }), L);
+  const b = await karte(satz, { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("Ohne Freigabe, nicht in der Datei (1): Erika Beispiel"); const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(dateien).toHaveLength(1); expect(dateien[0][0]).toContain("DATEV"); const inhalt = await dateien[0][1].text(); expect(inhalt).toContain("Max Muster"); expect(inhalt).not.toContain("Erika"); expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts");
+  await ja(await karte(`Gib den Lohn von Erika Beispiel im ${monatText(m)} frei`, { kontext: L }), L); expect((await ja(b, L)).ok).toBe(false); expect(dateien).toHaveLength(1); delete MEM["app:stammdaten"].mitarbeiter[0].datevPersonalnr; queryClient.clear(); expect(grund(await karte(satz, { kontext: L }))).toContain("Personalnummer: Max Muster"); expect((await karte(satz, { kontext: als("teamleiter") })).blockiert).toBe(true); ruhig(["Ist die DATEV-Datei aktuell?", "Wann wurde die DATEV-Datei zuletzt erstellt?"]);
+});
+it("Schließ den November : derselbe Abschluss wie « Schließ den Monat November »", async () => { hin(); for (const s of ["Schließ den November", "Schließ den November ab", "Schließe den November 2026"]) await ist(s, "monat-abschluss"); ruhig(["Ist der November geschlossen?"]); });
