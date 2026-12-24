@@ -196,7 +196,7 @@
     [
      1,
      88,
-     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

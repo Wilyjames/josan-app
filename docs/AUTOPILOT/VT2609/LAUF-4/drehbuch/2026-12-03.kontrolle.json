@@ -229,7 +229,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:335 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:336 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -316,7 +316,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:335 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:336 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -424,7 +424,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:335 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:336 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -2291,7 +2291,7 @@
      "filter": {
       "key": "eq.state:monatsabschluss"
      },
-     "quelle": "src/modules/abschluss/repository.js:361"
+     "quelle": "src/modules/abschluss/repository.js:362"
     }
    },
    "erwartet": {
@@ -2340,7 +2340,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -2435,7 +2435,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:335 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:336 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",
@@ -11420,7 +11420,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:667 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:659 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -12621,7 +12621,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -14749,7 +14749,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:726 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14817,7 +14817,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:749 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14899,7 +14899,7 @@
     "anker": [
      "wirtschaft.befund.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -19362,7 +19362,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1493 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -19941,7 +19941,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -20009,7 +20009,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -24661,7 +24661,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -24831,7 +24831,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -24871,7 +24871,7 @@
      "filter": {
       "key": "eq.state:monatsabschluss"
      },
-     "quelle": "src/modules/abschluss/repository.js:361"
+     "quelle": "src/modules/abschluss/repository.js:362"
     }
    },
    "erwartet": {
@@ -24920,7 +24920,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -24968,7 +24968,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/abschluss/repository.js:361"
+      "clefQuelle": "src/modules/abschluss/repository.js:362"
      },
      {
       "was": "état final",
@@ -25007,7 +25007,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:monatsabschluss",
-      "clefQuelle": "src/modules/abschluss/repository.js:361"
+      "clefQuelle": "src/modules/abschluss/repository.js:362"
      },
      "endzustand": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
     }
@@ -25028,7 +25028,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",

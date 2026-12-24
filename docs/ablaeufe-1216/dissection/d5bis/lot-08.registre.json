@@ -706,22 +706,22 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx": {
-   "lignes": 121,
+   "lignes": 122,
    "tranches": [
     [
      1,
      56,
-     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
      105,
-     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
-     121,
-     "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige."
+     122,
+     "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

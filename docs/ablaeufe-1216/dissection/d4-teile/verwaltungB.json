@@ -657,12 +657,12 @@
     [
      1,
      229,
-     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      230,
      479,
-     "Droits : EINSATZ_FREIGABE_ROLLEN + darfEinsatzFreigabe (domaine einsatz_freigabe sinon einsatzleiter/master/chefin), VERWALTUNG_RUECKWEG_ROLLEN + rueckwegRolleWache (sonder.verwaltung_rueckweg), rueckwegGrundWache (motif obligatoire), monatsWache (mois clos via abschlussRepository.istGeschlossen, jour de Berlin). Clés VERWALTUNG_KEY/PERSONALAKTE_KEY, LEER/norm, catalogue standard (4 pièces de base + Prüfungsscheine), scheinSiglenNachziehen (pur), PRUEFUNGSSCHEIN_FUSIONEN. Aucune écriture."
+     "Droits : EINSATZ_FREIGABE_ROLLEN + darfEinsatzFreigabe (domaine einsatz_freigabe sinon einsatzleiter/master/chefin), VERWALTUNG_RUECKWEG_ROLLEN + rueckwegRolleWache (sonder.verwaltung_rueckweg), rueckwegGrundWache (motif obligatoire), monatsWache (mois clos via abschlussRepository.istGeschlossen, jour de Berlin). Clés VERWALTUNG_KEY/PERSONALAKTE_KEY, LEER/norm, catalogue standard (4 pièces de base + Prüfungsscheine), scheinSiglenNachziehen (pur), PRUEFUNGSSCHEIN_FUSIONEN. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      480,
@@ -707,7 +707,7 @@
     [
      2289,
      2568,
-     "einsatzFreigabeAnfordern : Verlauf + cloche dispo:einsatzleiter einsatz-freigabe:<antrag> l.2297. einsatzFreigabeEntscheiden : garde darfEinsatzFreigabe si drole donné, mois clos, sSet l.2345, Verlauf, cloches dispo:verwaltung l.2355 et ma:<id> l.2361, ménage freigabeGlockenRaeumen. einsatzFreigabeZurueckziehen (rôle, motif, mois clos, retour à offen l.2421, cloches ma:/verwaltung l.2432/2438 et nouvelle saisine EL l.2443). urlaubVorlageSetzen (l.2460), urlaubVorlageEntfernen (rôle+motif, l.2495 + dateiEntfernen l.2496). uebertragVerfallBuchen (marque annuelle l.2515, Verlauf « automatisch »). uebertragVerfallAufheben (rôle, motif, mois clos AD-3, l.2547, cloche l.2552)."
+     "einsatzFreigabeAnfordern : Verlauf + cloche dispo:einsatzleiter einsatz-freigabe:<antrag> l.2297. einsatzFreigabeEntscheiden : garde darfEinsatzFreigabe si drole donné, mois clos, sSet l.2345, Verlauf, cloches dispo:verwaltung l.2355 et ma:<id> l.2361, ménage freigabeGlockenRaeumen. einsatzFreigabeZurueckziehen (rôle, motif, mois clos, retour à offen l.2421, cloches ma:/verwaltung l.2432/2438 et nouvelle saisine EL l.2443). urlaubVorlageSetzen (l.2460), urlaubVorlageEntfernen (rôle+motif, l.2495 + dateiEntfernen l.2496). uebertragVerfallBuchen (marque annuelle l.2515, Verlauf « automatisch »). uebertragVerfallAufheben (rôle, motif, mois clos AD-3, l.2547, cloche l.2552). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2569,
@@ -2247,7 +2247,7 @@
    "id": "verwaltung.uebertragVerfallBuchen",
    "titre_de": "Verfall des Resturlaubs (01.04) dokumentieren",
    "appels": [
-    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
     "src/modules/verwaltung/repository.js:2515"
    ],
@@ -3911,7 +3911,7 @@
      "profil": "verwaltung",
      "ecran": "Sentinelle UebertragVerfallWaechter montée dans l'App (src/legacy/App.jsx:5568) ; onglet Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Verfall des Resturlaubs (01.04) dokumentieren",
       "2": "proposer « Verfall des Resturlaubs (01.04) dokumentieren » pré-rempli, un clic l'accepte",
@@ -3920,10 +3920,10 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Verfall des Resturlaubs (01.04) dokumentieren »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     },
@@ -6022,35 +6022,35 @@
    "schritt": 5,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",

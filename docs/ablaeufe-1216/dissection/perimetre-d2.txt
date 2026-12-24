@@ -47,6 +47,7 @@ src/modules/dokumentation/regeln.js
 src/modules/dokumentation/repository.js
 src/modules/dokumentation/zip.js
 src/modules/ln/abgelehntSchliesst.js
+src/modules/ln/abgelehnteTage.js
 src/modules/ln/abrechenbarGlocke.js
 src/modules/ln/anfordernEinmal.js
 src/modules/ln/anforderungSchliessen.js
@@ -193,6 +194,7 @@ src/modules/ln/unterschriftAnfordern.js
 src/modules/ln/useBueroProjekte.js
 src/modules/ln/useLnDossiers.js
 src/modules/ln/useRechnregEineQuelle1213.js
+src/modules/ln/useVorbereitetZahl.js
 src/modules/ln/vorabUrteil.js
 src/modules/ln/zeitbefundLn1214.js
 src/modules/ln/zeitbefundLnRegel1214.js

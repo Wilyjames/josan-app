@@ -581,7 +581,7 @@
         {
           "art": "datei",
           "ziel": "file:<id> (saveFile)",
-          "fundstelle": "src/modules/kraftstoff/components/Teilbelege.jsx:116"
+          "fundstelle": "src/modules/kraftstoff/components/Teilbelege.jsx:118"
         },
         {
           "art": "kv",
@@ -595,8 +595,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:142",
-        "komponente": "TeilUpload (ouvert par « Weiteren Tankbeleg hochladen » src/modules/kraftstoff/components/Teilbelege.jsx:126, appel src/modules/kraftstoff/components/Teilbelege.jsx:117 via src/modules/kraftstoff/hooks.js:102)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:144",
+        "komponente": "TeilUpload (ouvert par « Weiteren Tankbeleg hochladen » src/modules/kraftstoff/components/Teilbelege.jsx:128, appel src/modules/kraftstoff/components/Teilbelege.jsx:119 via src/modules/kraftstoff/hooks.js:102)",
         "knopf_de": "Beleg senden"
       },
       "ausloeser": "klick",
@@ -649,7 +649,7 @@
         }
       ],
       "fundstellen": [
-        "src/modules/kraftstoff/components/Teilbelege.jsx:116",
+        "src/modules/kraftstoff/components/Teilbelege.jsx:118",
         "src/modules/kraftstoff/repository.js:4160",
         "src/modules/kraftstoff/repository.js:4167",
         "src/modules/kraftstoff/repository.js:212",
@@ -1404,7 +1404,7 @@
       "folgende": [
         "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
         "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
-        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:214)"
+        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:215)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:517",
@@ -1615,13 +1615,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:220",
-        "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:207 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:221",
+        "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:208 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Prüfen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:266)"
+        "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:272)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1667,13 +1667,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:189",
-        "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:227, appel src/modules/kraftstoff/components/Teilbelege.jsx:213 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:191",
+        "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:228, appel src/modules/kraftstoff/components/Teilbelege.jsx:214 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Teilbeleg ablehnen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegTeilHinzufuegen — le MA dépose un Teil de plus (src/modules/kraftstoff/components/Teilbelege.jsx:126)"
+        "kraftstoff.belegTeilHinzufuegen — le MA dépose un Teil de plus (src/modules/kraftstoff/components/Teilbelege.jsx:128)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1731,8 +1731,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:266",
-        "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:245 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:272",
+        "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:251 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Beleg abschließen"
       },
       "ausloeser": "klick",
@@ -2648,17 +2648,17 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
-        "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:498 → 1710/1717)",
+        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
+        "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:490 → 1710/1717)",
         "knopf_de": "Tankbeleg hochladen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1501)",
+        "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1493)",
         "kraftstoff.doppelbelegFreigeben — refus doublon au Leitstand (src/modules/kraftstoff/repository.js:3774)"
       ],
       "profil": "lnb",
-      "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1722)",
+      "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1714)",
       "peutAussi": [
         "master",
         "chefin",
@@ -2719,8 +2719,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
-        "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1221)",
+        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
+        "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1213)",
         "knopf_de": "Tankbeleg entfernen"
       },
       "ausloeser": "klick",
@@ -3006,7 +3006,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
         "knopf_de": "Freigabe bestätigen"
       },
@@ -3037,7 +3037,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
         "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
         "knopf_de": "Freigabe bestätigen"
       },
@@ -3066,7 +3066,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:142)",
         "knopf_de": "Erneute Freigabe bestätigen"
       },
@@ -3095,7 +3095,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:143)",
         "knopf_de": "Korrektur speichern"
       },
@@ -3124,7 +3124,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:140)",
         "knopf_de": "Doch senden bestätigen"
       },
@@ -3205,12 +3205,12 @@
     {
       "id": "kraftstoff.lexofficeSchluesselSetzen",
       "titel_de": "Lexoffice-Schlüssel speichern",
-      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:54",
+      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:57",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "lexoffice_schluessel_setzen (Vault)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:51"
         }
       ],
       "ecran": {
@@ -3229,19 +3229,19 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+        "src/modules/kraftstoff/lexofficeSchluessel.js:51"
       ],
       "zweifel": "Hors SCHREIB_BEREICHE ; profil déduit de sonder.vollzugriff (message « nur Geschäftsführung oder Administrator »)."
     },
     {
       "id": "kraftstoff.lexofficeSchluesselLoeschen",
       "titel_de": "Schlüssel entfernen",
-      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:55",
+      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:58",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "lexoffice_schluessel_loeschen (Vault)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:51"
         }
       ],
       "ecran": {
@@ -3258,7 +3258,7 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+        "src/modules/kraftstoff/lexofficeSchluessel.js:51"
       ]
     },
     {
