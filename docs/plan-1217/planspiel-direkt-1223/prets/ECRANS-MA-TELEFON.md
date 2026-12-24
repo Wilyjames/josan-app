@@ -23,6 +23,6 @@ Comparé : chaque texte, titre et bouton visible, un par un, avec le nombre de f
 | Compte sans fiche, et compte dont la fiche n'existe plus | les 8 adresses | avant : « Kein Mitarbeiter-Datensatz » ; aujourd'hui : « Deine Akte fehlt noch. Bitte melde dich im Büro. », le mot de passe en plus, « Abmelden » toujours là. Rien de cassé. |
 | Mode sombre | les 8 pages | tout se lit ; aucun texte mesuré sous 4,5 pour 1 (les textes posés sur un dégradé sont regardés à l'œil). |
 
-Trouvé en passant, déjà vrai le 22.12. : en clair, les initiales d'un collègue dans Plan (« BP ») n'ont que 3,4 pour 1 (inventaire, ligne 127).
+Trouvé en passant, déjà vrai le 22.12. : en clair, les initiales dans le rond violet de Plan avaient 4,15 pour 1 ; corrigé, 4,75 (c4/ma-initialen-1224).
 **Pas vu** : 1440, un vrai téléphone, Safari. Les 10 Abteilungen seulement à 390, contre le 22.12.
 Captures : `docs/plan-1217/compte4/captures/ma-telefon-ecrans-1224/` (à gauche le 22.12., à droite aujourd'hui).
