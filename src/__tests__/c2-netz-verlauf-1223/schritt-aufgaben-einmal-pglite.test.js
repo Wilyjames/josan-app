@@ -49,7 +49,7 @@ const aufnahme = async () => {
 const alle = async () => (await q("select md5(string_agg(pg_get_functiondef(p.oid) || coalesce(p.proacl::text, '') || p.proowner, '|' order by p.oid)) m from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f'"))[0].m;
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db; await db.exec(INV);
+  db = (await weltBauen({ log: () => {} })).db; await db.exec(lies("supabase/rollback/20261224016400_einmal_rechnen_1225_inverse.sql")); await db.exec(INV);
   await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(PROD)]);   // les clés de la production : la Steuerung est ouverte
   await db.exec("alter table public.app_state disable trigger user; alter table public.tagesbericht_ablaeufe disable trigger user");
   for (const a of KATALOG) await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, JSON.stringify(a.schritte || [])]);
