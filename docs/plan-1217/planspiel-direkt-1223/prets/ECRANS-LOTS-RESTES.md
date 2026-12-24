@@ -11,6 +11,9 @@ Inventaire : profil Chefin à 1440. L'endroit des LN préparés : aussi LN-Manag
 | Abrechnung (RE setzen, Rechnungen, Tankbelege) | là | là ; la Baustelle de la facture est proposée d'elle-même | | |
 | Woche (Präsenz, Vorbereitung, Ausgabe · Rückgabe) | là | là | | |
 | Archiv (8 onglets) | là | là | | |
+| Archiv › Postfach, la liste (Teamleiter et LN-Management, 1440 ; relevé de MA-RECETTE) | entière, page de 6 171 | dans une boîte, page de 1 947 | listenBox1224.js, 24.12. | **c4/h98-ln-liste-ganz-1224 @ e769ea9a080** (sur b57acb64781) : entière au bureau, page de 5 032 ; la boîte reste au téléphone |
+| La même liste, le contenu | 32 lignes | 22 | postfachAdapter.js, S5, 23.12. : un jour refusé marquait toute la semaine comme refusée | rien à remettre : les 10 lignes de moins sont 5 jours acceptés, montrés à tort comme refusés et manquants |
+| Postfach, les filtres au téléphone | visibles | derrière « Filter » | 1fdb5598e05 | déjà fait par C4, 00fa4b61903 |
 | Bande « LN fehlt › » en bas | là | remplacée par une autre phrase de Josan | règle de la Lage, pas du module | |
 | Projekte, la liste | là | là, avec « Lage der Projekte » en plus | | |
 
