@@ -26,7 +26,7 @@ export function resturlaubJeName({ mitarbeiter = [], urlaubKonto = {}, antraege 
   for (const m of mitarbeiter || []) {
     if (!m || !m.name) continue;
     const k = (urlaubKonto || {})[m.id] || {};
-    const belegt = belegteTageAusFakten({ ma: m, antraege, buero, schulungen, feiertage: feiertageFuerKonto(sd, k), einsaetze, ist });
+    const belegt = belegteTageAusFakten({ ma: m, konto: k, antraege, buero, schulungen, feiertage: feiertageFuerKonto(sd, k), einsaetze, ist });
     if (out.has(m.name)) { out.set(m.name, { wert: null, unbekannt: true }); continue; }   // A3-PERSONAL 23.12 : deux personnes du même nom — la liste ne sait pas laquelle ; « — », pas le solde de l'autre
     out.set(m.name, { ...urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt), jahr: Number(k.jahr) || now.getFullYear() });   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
   }

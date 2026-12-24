@@ -1762,7 +1762,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   const istU = useIstFuerUrlaub(); const belegtParMa = useMemo(() => {
     const out = {}; const einsaetze = Array.isArray(weeks) ? allEinsaetze({ weeks }) : null;   // audit 10.11 Urlaub B1 (décision A) : un jour avec une Schicht payée n'est pas un jour de congé pris
     for (const m of mitarbeiter) {
-      out[m.id] = belegteTageAusFakten({ ma: m, antraege, buero: bueroTage,
+      out[m.id] = belegteTageAusFakten({ ma: m, konto: (vw.urlaubKonto || {})[m.id], antraege, buero: bueroTage,
         schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]), einsaetze, ist: istU });
     }
     return out;

@@ -38,7 +38,7 @@ export function useUrlaubVorschau(data, antraege = []) {
     if (buero === BUERO_UNGELESEN) return nichtGelesen(urlaubGenehmigungVorschau({ antrag: a, konto: null }), a);
     const m = maVonAntrag(a, sd);   // rev 1111 TRANCHÉ : `maId` d'abord, le nom sinon — le même que `urlaubGenehmigtWirkung` débitera
     const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
-    const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
+    const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, konto, antraege, buero,
       schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null, ist }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour
     return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubAnspruchStandardFest(m, konto && konto.jahr) : null,   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */
       feiertage: feiertageZeitraum(sd, a.von, a.bis || a.von), belegtDurch });

@@ -523,6 +523,8 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
+  // 24.12 URLAUB : les jours rendus se comptent dans l'unité du compte (clé urlaub:rueckgabe_einheit_1224, AUS : rien ne change)
+  Object.freeze(["belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU", "belegteTageAusFakten({ma,antraege:antraegeU"]),
   // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
   Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
   Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
