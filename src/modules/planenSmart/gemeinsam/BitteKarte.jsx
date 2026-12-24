@@ -8,22 +8,24 @@ import "./gemeinsam.css";
 
 const tuer = async (a) => { const { anforderungenRepository } = await import("../../anforderungen/anforderungen.js"); return anforderungenRepository.stellen(a); };
 
-export default function BitteKarte({ art, personen = [], nurLesen = false, stellen = tuer, jetzt = () => Date.now(), holen = null, klasse = "pa2-btn" }) {
+export default function BitteKarte({ art, personen = [], nurLesen = false, stellen = tuer, jetzt = () => Date.now(), holen = null, nachher = null, klasse = "pa2-btn" }) {
   const [entwurf, setEntwurf] = useState(null), [laeuft, setLaeuft] = useState(false), [bericht, setBericht] = useState(null), [stoerung, setStoerung] = useState(false);
   if (!personen.length || nurLesen) return null;
   // `holen` : die Nummern der Personen, erst beim Klick gelesen (die Bande kennt nur ihre Namen)
-  const zeigen = async () => { if (laeuft) return; if (!holen) { setEntwurf(bittenBauen({ art, personen, jetztMs: jetzt() })); return; } setLaeuft(true); setStoerung(false); try { setEntwurf(bittenBauen({ art, personen: await holen(personen), jetztMs: jetzt() })); } catch { setStoerung(true); } finally { setLaeuft(false); } };
-  const senden = async () => { if (laeuft) return; setLaeuft(true); try { setBericht(await bittenSenden(entwurf.bitten, stellen)); setEntwurf(null); } finally { setLaeuft(false); } };
+  const zeigen = async () => { if (laeuft) return; if (!holen) { setEntwurf(bittenBauen({ art, personen, jetztMs: jetzt() })); return; } setLaeuft(true); setStoerung(false); try { const r = await holen(personen), leute = Array.isArray(r) ? r : r.personen; setEntwurf({ ...bittenBauen({ art, personen: leute, jetztMs: jetzt() }), antworten: Array.isArray(r) ? null : r.antworten }); } catch { setStoerung(true); } finally { setLaeuft(false); } };
+  const senden = async () => { if (laeuft) return; setLaeuft(true); try { const r = await bittenSenden(entwurf.bitten, stellen); if (nachher) nachher(r); setBericht(r); setEntwurf(null); } finally { setLaeuft(false); } };
   return (
     <div className="psg-bitte" data-anker={`josan.bitte-${art}`}>
-      {!entwurf && !bericht ? <button type="button" className={klasse} disabled={laeuft} data-anker="josan.bitte-zeigen" onClick={zeigen}>{tt(BITTE[art].titel)} ({personen.length})</button> : null}
+      {!entwurf && !bericht ? <button type="button" className={klasse} disabled={laeuft} data-anker="josan.bitte-zeigen" onClick={zeigen}>{tt(BITTE[art].titel)}{art === "einspringen" ? null : <> ({personen.length})</>}</button> : null}
       {stoerung ? <p role="status" className="psg-satz psg-offen">{tt("Die Stammdaten sind gerade nicht lesbar. Es wurde nichts gesendet, bitte versuch es gleich noch einmal.")}</p> : null}
       {entwurf ? (<>
-        <p className="psg-satz">{tt(BITTE[art].kopf || "Josan fragt jede Person einzeln, nur nach ihren eigenen Schichten. Frist")}: {entwurf.frist.text}.</p>
+        {(entwurf.antworten || []).map((a) => <p key={a.wort} className="psg-satz" data-anker="josan.bitte-antwort"><b>{tt(a.wort)}</b>: {a.namen}</p>)}
+        {entwurf.antworten && !entwurf.bitten.length ? <p className="psg-satz psg-offen">{tt(entwurf.frist ? "Alle möglichen Personen sind schon gefragt." : "Die Schicht beginnt gleich oder läuft schon. Bitte ruf direkt an.")}</p>
+          : <p className="psg-satz">{tt(BITTE[art].kopf || "Josan fragt jede Person einzeln, nur nach ihren eigenen Schichten. Frist")}: {entwurf.frist.text}.</p>}
         <ul className="psg-liste">{entwurf.bitten.map((b) => <li key={b.id}><b>{b.name}</b>{b.details.dokument ? <span>{b.details.dokument}</span> : null}<span>{b.details.text}</span></li>)}</ul>
         {entwurf.ohneAkte.length ? <p className="psg-satz psg-offen">{tt("Ohne Eintrag in den Stammdaten, bitte selbst ansprechen")}: {entwurf.ohneAkte.join(", ")}</p> : null}
         <div className="psg-akt">
-          <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !entwurf.bitten.length} title={entwurf.bitten.length ? "" : tt("Niemand davon ist in den Stammdaten, es gibt keine Anfrage zu senden.")} data-anker="josan.bitte-senden" onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button>
+          {entwurf.antworten && !entwurf.bitten.length ? null : <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !entwurf.bitten.length} title={entwurf.bitten.length ? "" : tt("Niemand davon ist in den Stammdaten, es gibt keine Anfrage zu senden.")} data-anker="josan.bitte-senden" onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button>}
           <button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setEntwurf(null)}>{tt("Abbrechen")}</button>
         </div>
       </>) : null}

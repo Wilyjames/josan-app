@@ -70,9 +70,9 @@ describe("PERF 05.11 · Dispo : planSaetze seulement sur le plan", () => {
     const a = APP.indexOf("const planSaetze=useMemo(");
     const deps = APP.slice(a, APP.indexOf("]);", a) + 3);
     expect(deps).toMatch(/\[view==="plan",week,vwSchale\.maDokumente,/);
-    // Les trois lecteurs connus, gardés ; une fois ôtés (avec la définition et les commentaires),
+    // Les quatre lecteurs connus, gardés ; une fois ôtés (avec la définition et les commentaires),
     // plus AUCUNE mention de `planSaetze` ne doit rester : un lecteur neuf non gardé ferait rouge.
-    expect([...APP.matchAll(/planSaetze:view==="plan"\?planSaetze:undefined/g)].length).toBe(3);   // S5-LAGE (23.12) : bandNeu, gardé comme les deux autres
+    expect([...APP.matchAll(/planSaetze:view==="plan"\?planSaetze:undefined/g)].length).toBe(4);   // S5-LAGE (23.12) : bandNeu ; A1 (24.12) : « Im Plan aufgefallen » (wochenHinweiseMelden), gardés comme les deux autres
     const rest = APP.replace(/\/\*[\s\S]*?\*\//g, "").replace(/planSaetze:view==="plan"\?planSaetze:undefined/g, "").replace("const planSaetze=", "");
     expect(rest.match(/\bplanSaetze\b/g)).toBeNull();
   });

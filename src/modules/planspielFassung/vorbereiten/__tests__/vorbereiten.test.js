@@ -5,8 +5,8 @@ vi.mock('../../../../supabase.js', () => ({ supabase: null }))
 vi.mock('../../rechte/planspielRechte.js', () => ({ planspielRechte: () => ({}) }))
 const B = vi.hoisted(() => ({ da: false, gibt: [] }))
 vi.mock('../../host/buehne.js', () => ({ sitzungDa: () => B.da, buehneNeu: (o) => { o.antrieb({ gib: (p) => { B.gibt.push(p); B.da = true; o.letzte.ablegen({ gelesen: p.gelesen }) } }); B.o = o; return { stop() {} } } }))
-import { aufgehobenAm, stadtVorbereiten } from '../stadt.js'
-import { listeVorbereiten, stadtTeile, vorbereiten, vorbereitenPlanen, _vergessen } from '../anstoss.js'
+import { aufgehobenAm, stadtVorbereiten, stadtAbwarten } from '../stadt.js'
+import { listeVorbereiten, stadtTeile, vorbereiten, vorbereitenPlanen, _vergessen, ANLAUF_MS, ANLAUF_BEREIT_MS } from '../anstoss.js'
 import { halterNeu } from '../../host/halten.js'
 import { AUFFRISCHEN_MS } from '../../josan/bereit.js'
 
@@ -64,6 +64,18 @@ describe('der Anstoß', () => {
   it('wartet, bis die Seite sichtbar ist, und läuft dann einmal', () => {
     let h = null; const dok = { visibilityState: 'hidden', addEventListener: (_n, f) => { h = f }, removeEventListener: () => { h = null } }, los = vi.fn(async () => {}), ruhe = (f) => { f(); return () => {} }
     vorbereitenPlanen({ los, ruhe, dok }); expect(los).not.toHaveBeenCalled(); dok.visibilityState = 'visible'; h(); expect(los).toHaveBeenCalledTimes(1); expect(h).toBe(null)
+  })
+  it('SRV2 josan:stadt_bereit_1224 AN: zuerst die Stadt, dann die Liste ; fällt die Stadt, kommt die Liste trotzdem', async () => {
+    const folge = [], a = o({ stadtZuerst: () => true, stadt: async () => { await null; folge.push('stadt') }, liste: async () => { folge.push('liste') } }); expect(await vorbereiten(a)).toBe(true); expect(folge).toEqual(['stadt', 'liste']); _vergessen()
+    const leise = vi.spyOn(console, 'warn').mockImplementation(() => {}), b = o({ stadtZuerst: () => true, stadt: async () => { throw new Error('x') } }); await vorbereiten(b); expect(b.liste).toHaveBeenCalledTimes(1); leise.mockRestore()
+  })
+  it('SRV2 stadtAbwarten: der ganze Durchgang, sonst nach der Frist weiter', async () => {
+    const mitlesen = vi.fn(async () => ({ gelesen: 1 })), porten = { wer: () => 'k', mitlesen }; expect(await stadtAbwarten({ profil: 'chefin', maxMs: 9, porten })).toBe(true); expect(mitlesen).toHaveBeenCalledWith({ schluessel: 'k|chefin', maxMs: 9 }); mitlesen.mockResolvedValue(null); expect(await stadtAbwarten({ profil: 'chefin', maxMs: 9, porten })).toBe(false)
+  })
+  it('SRV2 AN: nach 5 Sekunden, sobald die App ruht ; AUS: wie bisher nach 12 ; nie zweimal', async () => {
+    const dok = { visibilityState: 'visible', addEventListener() {}, removeEventListener() {} }, ruhe = (f, { verzoegerung = 0 } = {}) => { const t = setTimeout(f, verzoegerung); return () => clearTimeout(t) }
+    for (const [an, ms] of [[true, ANLAUF_BEREIT_MS], [false, ANLAUF_MS]]) { const los = vi.fn(async () => {}); vorbereitenPlanen({ frueh: () => an, los, ruhe, dok }); await vi.advanceTimersByTimeAsync(ms - 1); expect(los).not.toHaveBeenCalled(); await vi.advanceTimersByTimeAsync(2); expect(los).toHaveBeenCalledTimes(1); await vi.advanceTimersByTimeAsync(60000); expect(los).toHaveBeenCalledTimes(1) }
+    const los = vi.fn(async () => {}), ab = vorbereitenPlanen({ frueh: () => true, los, ruhe, dok }); ab(); await vi.advanceTimersByTimeAsync(60000); expect(los).not.toHaveBeenCalled()
   })
   it('die Liste: schon etwas da, keine Rechnung ; sonst warten, bis sie fertig ist', async () => {
     let s = { rechnet: true }, f = null; const halt = vi.fn(), geteilt = vi.fn(() => ({ stand: () => s, abonnieren: (g) => { f = g; return () => {} }, halt })), mit = (da) => ({ an: () => true, teile: { berechnetPorten: () => ({ ablage: { holen: async () => da } }), berechnetGeteilt: geteilt } })

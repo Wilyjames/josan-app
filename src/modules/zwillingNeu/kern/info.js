@@ -18,7 +18,7 @@ export function punktVon(e, jetzt = Date.now()) {
   const spaet = (b) => (vorbei(b, heute) ? `${b} (überfällig)` : b);
   const wen = [sachen(e) > 1 ? `${sachen(e)} Fälle` : "", s(e.person) || leute, s(e.wo) === s(e.person) ? "" : s(e.wo)].filter(Boolean).join(" · ");
   return { id: e.id, gruppe: la.jetzt ? "jetzt" : gruppe(e, heute), was: e.was, wen: la.wen || wen, seit: la.seit || (e.seit ? deTag(e.seit) : ""), ueberfaellig: !la.seit && !!e.seit && e.seit === e.tag, bis: spaet(la.bis || s(e.bis)), warum: la.warum || s(e.warum), folge: la.folge || [s(e.folge).replace(/\.$/, ""), s(f.stundenText)].filter(Boolean).join(" · "),
-    tun: { text: e.entscheidet ? `Das entscheidet: ${e.entscheidet}` : e.geste, dran: wer ? DROLE_LABEL[wer] || wer : "", ziel: e.ziel }, woher: la.quelle || (quelle ? `${quelle}${seitUm ? `, zuerst gemeldet am ${seitUm}` : ""}` : ""), anzahl: sachen(e), stunden: Number.isFinite(f.stunden) ? f.stunden : undefined };
+    tun: { text: e.entscheidet ? `Das entscheidet: ${e.entscheidet}` : e.geste, dran: wer ? `${DROLE_LABEL[wer] || wer}${e.vertreten ? `, heute vertreten durch ${DROLE_LABEL[e.vertreten] || e.vertreten}` : ""}` : "", ziel: e.ziel }, woher: la.quelle || (quelle ? `${quelle}${seitUm ? `, zuerst gemeldet am ${seitUm}` : ""}` : ""), anzahl: sachen(e), stunden: Number.isFinite(f.stunden) ? f.stunden : undefined };
 }
 
 /** « Mehr dazu » au bureau (réception h98 : 25 fois « nicht eingetragen ») : une réponse que l'app n'a pas ne s'affiche pas ; d'une réponse à moitié connue, la moitié connue. « Sonst » est déjà sur la carte. */

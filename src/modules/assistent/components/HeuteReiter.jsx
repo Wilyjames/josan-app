@@ -5,6 +5,7 @@
 //
 //  Trois parties, chacune avec son état « nicht gemessen » :
 //   ① le matin du poste (`morgenLage`), lecture par lecture ;
+//     clé josan:zwilling_eins_1223 (Z0, 24.12) : la liste commune à sa place (HeuteListe.jsx), avec les gestes de Josan ;
 //   ② le soir (`abendBericht`) : fait aujourd'hui, reste ouvert, attend demain ;
 //   ③ les ordres permanents : ce qui est dû (« Jetzt vorbereiten » pose la
 //     phrase dans la conversation, où l'ordre attend son oui), la liste
@@ -18,7 +19,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import DauerKonto from "./DauerKonto.jsx"; import { dauerKontoAn } from "../handelnKonto.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import DauerKonto from "./DauerKonto.jsx"; import HeuteListe from "./HeuteListe.jsx"; import { lageNeuAn } from "../../smart/lageListe.js"; import { useLageListe } from "../../smart/useLageListe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { dauerKontoAn } from "../handelnKonto.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));
@@ -38,13 +39,16 @@ function Rhythmus({ r }) {
  * @param {Function} p.onNeu       ({ satz, rhythmus }) => refus | null
  * @param {Function} p.onStand     (id, stand) => void
  */
-export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false, person = null, onKonto = null }) {
+export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false, person = null, onKonto = null, liste = null }) {
   const [satz, setSatz] = useState("");
   const [tag, setTag] = useState("4");
   const [uhrzeit, setUhrzeit] = useState("15:00");
   const [fehler, setFehler] = useState(null);
   const ap = assistentPremiumAn();
   const null0 = (z) => (ap && z === 0 ? "" : undefined);
+  // une seule liste pour tout l'onglet : le matin la montre, le soir y compte ce qui attend demain
+  const an = !!liste && lageNeuAn(), eine = useLageListe({ an, drole: liste && liste.profil });
+  const fuerMorgen = an && eine && eine.gelesen ? [...eine.eintraege, ...eine.danach].filter((e) => e.tag === berlinTagPlus(berlinTag(liste.jetzt ? new Date(liste.jetzt) : new Date()), 1)).length : null;
   const l = lage || {};
   const morgen = l.morgen || null;
   const abend = l.abend || { saetze: [] };
@@ -59,10 +63,10 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
   };
 
   return (
-    <div className="jah" data-anker="assistent.heute">
+    <div className={an ? "jah jah-liste-eins" : "jah"} data-anker="assistent.heute">
       <section className="jah-teil" data-anker="assistent.heute.morgen">
         <h4 className="jah-h">{tt("Das Wichtigste für heute")}</h4>
-        {!morgen
+        {an ? <HeuteListe {...liste} liste={eine} /> : !morgen
           ? <p className="ja-stumm">{tt("nicht gemessen")}</p>
           : <ul className="jah-liste">
             {morgen.lesungen.map((x) => (
@@ -77,7 +81,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
       <section className="jah-teil" data-anker="assistent.heute.abend">
         <h4 className="jah-h">{tt("Der Bericht des Abends")}</h4>
         <ul className="jah-liste">
-          {abend.saetze.map((s) => (
+          {abend.saetze.map((s) => (s.id === "morgen" && fuerMorgen !== null ? { ...s, text: "Wartet auf morgen", zahl: fuerMorgen, grenze: undefined } : s)).map((s) => (
             <li key={s.id} className={"jah-zeile" + (s.grenze ? " jah-grenze" : "")}>
               <span>{tt(s.text)}</span>
               {Number.isFinite(s.zahl) ? <span className="ja-zahl" data-null={null0(s.zahl)}>{s.zahl}</span> : null}

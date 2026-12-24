@@ -44,7 +44,10 @@ function tupelRoh(body) {
   return out;
 }
 
-export function auswahlWerte(norm) {
+/** 20261224004200 : « from unnest(array['a', 'b']) t » dit la même chose que « from (values ('a'), ('b')) unnest(t) » ; seules des tables nommées passent. */
+const UNNEST = / from unnest\(array\[((?:'[a-z0-9_]+'(?:, )?)+)\]\) ([a-z]+)(?= where | on conflict |$)/i;
+export function auswahlWerte(roheForm) {
+  const norm = roheForm.replace(UNNEST, (_, l, t) => ` from (values ${l.match(/'[a-z0-9_]+'/gi).map((x) => `(${x})`).join(", ")}) unnest(${t})`);
   const m = FORM.exec(norm);
   if (!m) return null;
   const [, cols, auswahl, values, , aliasCols, wo] = m;

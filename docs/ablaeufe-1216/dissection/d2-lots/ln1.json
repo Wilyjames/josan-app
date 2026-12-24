@@ -152,7 +152,7 @@
    ]
   },
   "src/modules/ln/components/EintragKarte.jsx": {
-   "lignes": 311,
+   "lignes": 308,
    "tranches": [
     [
      1,
@@ -161,8 +161,8 @@
     ],
     [
      161,
-     311,
-     "Panneaux : akzeptanzZurueck et entkoppeln (motif obligatoire, l.171/190), Ablehnen avec ABLEHNUNG_GRUENDE, Neu zuordnen ; fil de Klärung sur la Schicht : « Abschließen » → klaerungRepository.abschliessen(k.id, txt, akteur) l.267 (décision finale, aussi correction d'un fil clos sous darfEntscheidungZurueck), « Fragen » → klaerungRepository.fragen({ref, baustelle, frage, dateien}) l.287 avec toast « die Einsatzleitung ist benachrichtigt » ; KlaerungFristChip (ln:klaerung_frist_1130) ; panneau Sakra anschreiben → schreibenSenden (hook). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     308,
+     "Panneaux : akzeptanzZurueck et entkoppeln (motif obligatoire, l.171/190), Ablehnen avec ABLEHNUNG_GRUENDE, Neu zuordnen ; fil de Klärung sur la Schicht : « Abschließen » → klaerungRepository.abschliessen(k.id, txt, akteur) l.267 (décision finale, aussi correction d'un fil clos sous darfEntscheidungZurueck), « Fragen » → klaerungRepository.fragen({ref, baustelle, frage, dateien}) l.287 avec toast « die Einsatzleitung ist benachrichtigt » ; KlaerungFristChip (ln:klaerung_frist_1130) ; panneau Sakra anschreiben → schreibenSenden (hook). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : accepter et refuser marchent sans avoir ouvert le fichier (ordre du Chef) ; un fichier illisible se dit toujours."
     ]
    ]
   },
@@ -307,7 +307,7 @@
    ]
   },
   "src/modules/ln/components/LnManagementView.jsx": {
-   "lignes": 1282,
+   "lignes": 1279,
    "tranches": [
     [
      1,
@@ -331,8 +331,8 @@
     ],
     [
      1101,
-     1282,
-     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic."
+     1279,
+     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture."
     ]
    ]
   },
@@ -632,7 +632,7 @@
    ]
   },
   "src/modules/ln/dossier.js": {
-   "lignes": 696,
+   "lignes": 690,
    "tranches": [
     [
      1,
@@ -651,18 +651,18 @@
     ],
     [
      600,
-     696,
-     "lnWarteschlange (file triée par gravité puis période), warteschlangeBilanz (inconnu compté à part), klassischNurLesen (Klassisch = lecture seule, lien vers le dossier), sichtenVergleich (file/Postfach/Klassisch doivent dire le même statut et nombre de pièces). Aucune écriture."
+     690,
+     "lnWarteschlange (file triée par gravité puis période), warteschlangeBilanz (inconnu compté à part), klassischNurLesen (Klassisch = lecture seule, lien vers le dossier), sichtenVergleich (file/Postfach/Klassisch doivent dire le même statut et nombre de pièces). Aucune écriture. 24.12 (Z5) : klassischNurLesen ne reçoit plus ungelesen ; une seule phrase pour la lecture seule."
     ]
    ]
   },
   "src/modules/ln/dossierPhase.js": {
-   "lignes": 63,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     63,
-     "Une phase posée sur un dossier part sur TOUS les jours pflichtig (phaseAufAlleTage, le premier d'abord : refus = rien écrit ; refus en route dit combien) ; monatSperreFuerDossier interroge le mois de chaque jour avant le clic ; entscheidungSperre rend la phrase de refus (pas de droit, mois clos, fichiers non ouverts, checklist sperrt). Pur."
+     62,
+     "Une phase posée sur un dossier part sur TOUS les jours pflichtig (phaseAufAlleTage, le premier d'abord : refus = rien écrit ; refus en route dit combien) ; monatSperreFuerDossier interroge le mois de chaque jour avant le clic ; entscheidungSperre rend la phrase de refus (pas de droit, mois clos, fichiers non ouverts, checklist sperrt). Pur. 24.12 (Z5) : entscheidungSperre ne ferme plus la décision pour un fichier non ouvert ; droit, mois et état du dossier la ferment comme avant."
     ]
    ]
   },
@@ -926,9 +926,9 @@
   {
    "id": "ln.klaerungFragen",
    "titre_de": "Klärung an die Einsatzleitung stellen",
-   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:287",
+   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:284",
    "appels": [
-    "src/modules/ln/components/EintragKarte.jsx:287"
+    "src/modules/ln/components/EintragKarte.jsx:284"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -941,7 +941,7 @@
      "cible": "dispo:einsatzleiter ln_klaerung (klaerung.js:108)"
     }
    ],
-   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:278 (LnManagementView.jsx:556)",
+   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:275 (LnManagementView.jsx:556)",
    "bouton": "« Einsatzleitung fragen » dann « Fragen »",
    "declencheur": "clic",
    "suivants": [
@@ -972,7 +972,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "écart entre le LN reçu (Personen/Stunden) et le plan de la Schicht, constaté par lnb ; aujourd'hui : clic « Fragen »",
-    "erkannt": "src/modules/ln/components/EintragKarte.jsx:285 (clic seulement)",
+    "erkannt": "src/modules/ln/components/EintragKarte.jsx:282 (clic seulement)",
     "brancher": "comparateur LN ↔ Plan (nombre de personnes, heures) à l'arrivée d'un LN eingereicht qui ouvre la Klärung avec un texte type"
    },
    "signal_aus": "cloche ln_klaerung à dispo:einsatzleiter (src/modules/ln/klaerung.js:108) + Verlauf klaerung_gefragt (klaerung.js:87)",
@@ -982,7 +982,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/klaerung.js:67 (fragen)",
-      "src/modules/ln/components/EintragKarte.jsx:237 (klaerungenFuer, fil existant)"
+      "src/modules/ln/components/EintragKarte.jsx:234 (klaerungenFuer, fil existant)"
      ],
      "schwelle": "LN eingereicht dont l'effectif ou les heures diffèrent du plan de la Schicht, sans fil ouvert sur la même ref",
      "sichtbar": "la cloche de l'Einsatzleitung et le fil sur la carte (« wartet auf die Einsatzleitung »)",
@@ -1002,9 +1002,9 @@
   {
    "id": "ln.klaerungAbschliessen",
    "titre_de": "Klärung mit finaler Entscheidung abschließen",
-   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:267",
+   "fichier_ligne": "src/modules/ln/components/EintragKarte.jsx:264",
    "appels": [
-    "src/modules/ln/components/EintragKarte.jsx:267"
+    "src/modules/ln/components/EintragKarte.jsx:264"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1017,7 +1017,7 @@
      "cible": "dispo:einsatzleiter ln-klaerung-zu:<id> (klaerung.js:156)"
     }
    ],
-   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:254",
+   "ecran": "eintragKarte src/modules/ln/components/EintragKarte.jsx:251",
    "bouton": "« Abschließen » (aussi « ↩ Korrigieren » d'un fil clos)",
    "declencheur": "clic",
    "suivants": [],
@@ -1055,7 +1055,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/klaerung.js:146",
-      "src/modules/ln/components/EintragKarte.jsx:243 (antwort)"
+      "src/modules/ln/components/EintragKarte.jsx:240 (antwort)"
      ],
      "schwelle": "fil beantwortet depuis plus de 2 jours ouvrés sans clôture : clore avec la réponse comme décision (« übernommen »)",
      "sichtbar": "Verlauf klaerung_abgeschlossen et cloche à l'Einsatzleitung",
@@ -2078,8 +2078,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/dossier.js:315 (dossierStatusMitBox)",
-      "src/modules/ln/dossier.js:179 (uebergangErlaubt)",
+      "src/modules/ln/dossier.js:314 (dossierStatusMitBox)",
+      "src/modules/ln/dossier.js:178 (uebergangErlaubt)",
       "src/modules/ln/dossierRepository.js:120 (mois du jour)"
      ],
      "schwelle": "archiviert : tous les jours pflichtig akzeptiert, Rechnung zugeordnet (rechnungAbgleich stand zugeordnet) et mois clos à venir ; in_korrektur : refus avec motif posé, Frist = règle du Kunde",
@@ -2213,7 +2213,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:749 (lnAnfordern)",
-    "src/modules/ln/components/LnManagementView.jsx:733"
+    "src/modules/ln/components/LnManagementView.jsx:730"
    ],
    "ecrit": [
     {
@@ -2846,7 +2846,7 @@
   },
   {
    "was": "Transition de phase seulement selon la table SCHRITT_STATUS",
-   "beleg": "src/modules/ln/dossier.js:179"
+   "beleg": "src/modules/ln/dossier.js:178"
   }
  ],
  "stufen_befunde": [

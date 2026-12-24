@@ -220,13 +220,13 @@ export function lageMitarbeiter({
     // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
     naechste: (() => {
       const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute || (schichtZeiten(x).ende && new Date(schichtZeiten(x).ende) > now)) : null;   // P001-2 : la Schicht de nuit d'hier qui court encore reste « la » Schicht jusqu'à sa fin
-      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e) } : null;
+      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e), unbestaetigt: !!wartet(e) } : null;
     })(),
     // 03.11.2026 (design/lage-real) : seine Schichten der nächsten sieben Tage,
     // knapp — für « Deine Woche » auf dem Empfang. Nicht gelesen ⇒ null.
     schichten: planGelesen
       ? schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= plusTage(heute, 6); })
-        .map((e) => ({ tag: schichtTag(e), baustelle: txt(e.baustelle) || null, ...schichtZeiten(e) }))
+        .map((e) => ({ tag: schichtTag(e), baustelle: txt(e.baustelle) || null, ...schichtZeiten(e), unbestaetigt: !!wartet(e) }))   // Z3 24.12 : qui a refusé a répondu ; Josan disait encore « Deine Zusage fehlt »
       : null,
   };
 }

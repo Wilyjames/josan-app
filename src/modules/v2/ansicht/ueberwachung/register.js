@@ -32,8 +32,7 @@ export const SERVER_JOBS = Object.freeze([
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen", "zwilling-tag-vorbei",
   // 24.12 : posés en production depuis le 22.12 (avant : une liste à part, pas encore montrée)
   "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
-  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung",
-  "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",   // 24.12 : posés maintenant aussi par une migration (20261220700400, 20261224001300)
+  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 

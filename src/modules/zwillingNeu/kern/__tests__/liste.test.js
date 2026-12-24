@@ -1,4 +1,5 @@
 // La liste commune « Was jetzt bei dir liegt », sur un monde inventé.
+import { punktVon } from "../info.js";
 import { describe, it, expect } from "vitest";
 import { wasLiegtBei, zielVon, zielAusGeste, VORN } from "../liste.js";
 import { BEISPIEL_JETZT as jetzt, BEISPIEL_TEILE as teile } from "../beispiel.js";
@@ -77,7 +78,7 @@ describe("was man trägt und was man nur mitsieht", () => {
   it("ist der Träger nicht gelesen, wird er nicht geraten", () => { for (const d of [null, ""]) expect(lauf("material", d).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen.", folge: "Der Ablauf geht nicht weiter." }); });
   it("sechs fremde Rechnungen nehmen einen Platz, die ganze Liste und die Zahlen bleiben; wer sie trägt, sieht sie einzeln", () => {
     const l = [0, 1, 2, 3, 4, 5].map(re), r = lauf("lohn", "einsatzleiter", l), eigen = lauf("lnb", "einsatzleiter", l);
-    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Stellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
+    expect(r.vorn.length).toBe(1); expect(r.vorn[0]).toMatchObject({ was: "Fehlende Rechnungen: 6", wo: "Musterort 0 und 5 weitere Baustellen", anzahl: 6, meins: false }); expect(r.vorn[0].ids.length).toBe(6);
     expect(r.eintraege.map((e) => e.anzahl)).toEqual([1, 1, 1, 1, 1, 1]); expect(r.eintraege[0].ids.length).toBe(1); expect(r.zahlen.offen).toBe(6);
     expect(eigen.vorn.length).toBeGreaterThan(1); expect(eigen.vorn.every((e) => e.anzahl === 1 && e.meins)).toBe(true);
   });
@@ -200,7 +201,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const fakten = [x(1, "Zoe Muster", "Schein B"), x(2, "Alba Test", "Schein A"), x(3, "Alba Test", "Schein C"), x(4, "Alba Test", "Schein A", "Testdorf"), x(5, "Alba Test", "Schein A", "Musterstadt", "2030-01-10")];
     const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
     expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
-    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
+    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "3 Nachweise fehlen vor dem Einsatz", kurz: "3 Nachweise fehlen", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
     expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Fehlt: Schein A", "Fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
     // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
@@ -211,6 +212,13 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
     const D = { ...teile.DRAN, vertretung: { fuhrpark: "material" } }, r = (p) => wasLiegtBei({ profil: p, teile: { ...teile, FILES: { [p]: { faelle: [] } }, DRAN: D }, jetzt });
     expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff." }] });
+  });
+  it("R36 : TÜV bei Fuhrpark, heute vertreten: Einsatzleitung (sieht die Vertretung nicht) und Direktion lesen dasselbe Profil, die Direktion dazu die Vertretung", () => {
+    const fall = { id: "tuev-r36", sorte: "TÜV läuft ab", titel: "TÜV Probe", zustand: "blockiert", zustaendig: "fuhrpark", fristIso: "2030-01-09", lage: {} };
+    const r = (p, vertretung, verdeckt = []) => wasLiegtBei({ profil: p, teile: { FILES: { [p]: { faelle: [] } }, FAELLE: { faelle: [fall], nichtGelesen: [] }, DRAN: { ...teile.DRAN, vorgaenge: [], vertretung, verdeckt } }, jetzt }).andere;
+    const mit = r("chefin", { fuhrpark: "material" })[0], ohne = r("chefin", {}, ["fuhrpark"])[0];
+    expect([mit.dran, ohne.dran]).toEqual(["fuhrpark", "fuhrpark"]); expect(mit.warumDu).toBe("Zuständig ist Fuhrpark, heute vertreten durch Materialwirtschaft. Noch niemand hat es übernommen."); expect(ohne.warumDu).toBe("Zuständig ist Fuhrpark. Noch niemand hat es übernommen.");
+    expect(punktVon(mit, jetzt).tun.dran).toBe("Fuhrpark, heute vertreten durch Materialwirtschaft"); expect(punktVon(ohne, jetzt).tun.dran).toBe("Fuhrpark");
   });
   it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
   it("eine Regel, zwei Messungen: die Zahl der Woche und die bestätigten Schichten ohne Nachweis heißen nicht gleich", () => {

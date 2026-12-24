@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
    ],
    "ecrit": [
     {
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:344"
    ],
    "ecrit": [
     {

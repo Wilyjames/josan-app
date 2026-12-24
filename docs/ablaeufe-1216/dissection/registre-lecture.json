@@ -787,7 +787,7 @@
    ]
   },
   "src/modules/ln/components/EintragKarte.jsx": {
-   "lignes": 311,
+   "lignes": 308,
    "tranches": [
     [
      1,
@@ -796,8 +796,8 @@
     ],
     [
      161,
-     311,
-     "Panneaux : akzeptanzZurueck et entkoppeln (motif obligatoire, l.171/190), Ablehnen avec ABLEHNUNG_GRUENDE, Neu zuordnen ; fil de Klärung sur la Schicht : « Abschließen » → klaerungRepository.abschliessen(k.id, txt, akteur) l.267 (décision finale, aussi correction d'un fil clos sous darfEntscheidungZurueck), « Fragen » → klaerungRepository.fragen({ref, baustelle, frage, dateien}) l.287 avec toast « die Einsatzleitung ist benachrichtigt » ; KlaerungFristChip (ln:klaerung_frist_1130) ; panneau Sakra anschreiben → schreibenSenden (hook). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     308,
+     "Panneaux : akzeptanzZurueck et entkoppeln (motif obligatoire, l.171/190), Ablehnen avec ABLEHNUNG_GRUENDE, Neu zuordnen ; fil de Klärung sur la Schicht : « Abschließen » → klaerungRepository.abschliessen(k.id, txt, akteur) l.267 (décision finale, aussi correction d'un fil clos sous darfEntscheidungZurueck), « Fragen » → klaerungRepository.fragen({ref, baustelle, frage, dateien}) l.287 avec toast « die Einsatzleitung ist benachrichtigt » ; KlaerungFristChip (ln:klaerung_frist_1130) ; panneau Sakra anschreiben → schreibenSenden (hook). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : accepter et refuser marchent sans avoir ouvert le fichier (ordre du Chef) ; un fichier illisible se dit toujours."
     ]
    ]
   },
@@ -957,7 +957,7 @@
    ]
   },
   "src/modules/ln/components/LnManagementView.jsx": {
-   "lignes": 1282,
+   "lignes": 1279,
    "tranches": [
     [
      1,
@@ -981,8 +981,8 @@
     ],
     [
      1101,
-     1282,
-     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic."
+     1279,
+     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture."
     ]
    ]
   },
@@ -1302,7 +1302,7 @@
    ]
   },
   "src/modules/ln/dossier.js": {
-   "lignes": 696,
+   "lignes": 690,
    "tranches": [
     [
      1,
@@ -1321,18 +1321,18 @@
     ],
     [
      600,
-     696,
-     "lnWarteschlange (file triée par gravité puis période), warteschlangeBilanz (inconnu compté à part), klassischNurLesen (Klassisch = lecture seule, lien vers le dossier), sichtenVergleich (file/Postfach/Klassisch doivent dire le même statut et nombre de pièces). Aucune écriture."
+     690,
+     "lnWarteschlange (file triée par gravité puis période), warteschlangeBilanz (inconnu compté à part), klassischNurLesen (Klassisch = lecture seule, lien vers le dossier), sichtenVergleich (file/Postfach/Klassisch doivent dire le même statut et nombre de pièces). Aucune écriture. 24.12 (Z5) : klassischNurLesen ne reçoit plus ungelesen ; une seule phrase pour la lecture seule."
     ]
    ]
   },
   "src/modules/ln/dossierPhase.js": {
-   "lignes": 63,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     63,
-     "Une phase posée sur un dossier part sur TOUS les jours pflichtig (phaseAufAlleTage, le premier d'abord : refus = rien écrit ; refus en route dit combien) ; monatSperreFuerDossier interroge le mois de chaque jour avant le clic ; entscheidungSperre rend la phrase de refus (pas de droit, mois clos, fichiers non ouverts, checklist sperrt). Pur."
+     62,
+     "Une phase posée sur un dossier part sur TOUS les jours pflichtig (phaseAufAlleTage, le premier d'abord : refus = rien écrit ; refus en route dit combien) ; monatSperreFuerDossier interroge le mois de chaque jour avant le clic ; entscheidungSperre rend la phrase de refus (pas de droit, mois clos, fichiers non ouverts, checklist sperrt). Pur. 24.12 (Z5) : entscheidungSperre ne ferme plus la décision pour un fichier non ouvert ; droit, mois et état du dossier la ferment comme avant."
     ]
    ]
   },
@@ -1827,12 +1827,12 @@
    ]
   },
   "src/modules/ln/lnStruktur.js": {
-   "lignes": 272,
+   "lignes": 279,
    "tranches": [
     [
      1,
-     272,
-     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     279,
+     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : istEntschieden et entscheidungsRec : un jour accepté par la carte entière (durchBox) est tranché ; ses pièces ne reviennent plus par l'Eingang du Postfach. Pur."
     ]
    ]
   },
@@ -1922,7 +1922,7 @@
    ]
   },
   "src/modules/ln/management.js": {
-   "lignes": 1149,
+   "lignes": 1147,
    "tranches": [
     [
      1,
@@ -1951,8 +1951,8 @@
     ],
     [
      906,
-     1149,
-     "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal."
+     1147,
+     "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal. 24.12 (Z5) : durchBox porte la décision de la carte entière sur chaque jour ; entscheidungGesperrt retirée, ungeleseneDateien n'est plus qu'une information."
     ]
    ]
   },

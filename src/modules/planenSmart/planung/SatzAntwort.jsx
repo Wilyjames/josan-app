@@ -10,7 +10,7 @@ import { STRATEGIE_LABEL, STRATEGIE_SATZ } from "../../einsatzsteuerung/logic.js
 import { ART, BEISPIELE, FRAGE, kastenMehrereTage, stellenVon, tauschLauf, tauschGrundText, tauschGeht, TAUSCH_UNGEPRUEFT, entfernung, naechstePersonen, warumZeilen } from "./saetze.js";
 import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
 import { IstLuecken } from "./Luecken.jsx"; import { Gemerkt, VariantenKosten } from "./VergleichSmart.jsx"; import { useGemerkt } from "./useGemerkt.js";
-import { LehreAntwort } from "./LehreAntwort.jsx";
+import { LehreAntwort } from "./LehreAntwort.jsx"; import { UnterkunftAntwort } from "./UnterkunftAntwort.jsx";
 import "./planungSmart.css";
 
 const FEHLT = { baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt", uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion" };
@@ -50,6 +50,7 @@ function Inhalt(p) {
     case ART.STRECKEN: return <Strecken {...p} />;
     case ART.WARUM: return <Warum {...p} />;
     case ART.LEHRE: return <LehreAntwort {...p} />;
+    case ART.UNTERKUNFT: return <UnterkunftAntwort {...p} />;
     case ART.VERGLEICH: return <Vergleich {...p} />;
     case ART.MERKEN: return <Merken {...p} />;
     case ART.GEMERKT: return <GemerkteZeigen {...p} />;

@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
-import { AUFTRAG_PORTEN, auftragAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
+import { AUFTRAG_PORTEN, auftragAusfuehren, fehlerKlaeren, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";
+import { klartext, klartextAn, klartextLaden } from "../../zwillingRegler/vernetzung/auftragKlartext.js";
 import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
@@ -103,6 +104,12 @@ async function mitAufgabe(l, porten) {
 async function mitWorauf(l) {
   return Promise.all(l.map(async (a) => { const g = gesteVon(a.geste); if (!g || !g.worauf) return a; try { const t = await g.worauf(a.entwurf || {}); return t ? { ...a, worauf: t } : a; } catch { return a; } }));
 }
+/** Le vrai nom de ce que l'ordre cite (personne, document, date), comme dans « Aufträge des Zwillings » (zwilling:auftrag_klartext_1223). Rien à nommer, ou lecture tombée : la ligne d'avant. */
+async function mitKlartext(l, porten) {
+  if (!l.length || !klartextAn()) return l;
+  let k; try { k = await (porten.klartext || klartextLaden)(l); } catch { k = null; }
+  return k ? l.map((a) => (a.worauf || !Object.keys(a.entwurf || {}).length ? a : { ...a, worauf: klartext(a.entwurf, k) })) : l;
+}
 /** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
 function ohneUnklare({ auftraege: t, unklar: u }) {
   if (!t || !u) return t;
@@ -140,8 +147,9 @@ function useAuftraege(profil, porten, gelesenAm) {
     if (wie === "erledigt") return { lief: true, text: "Als erledigt gespeichert." };
     const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : x.grund === "stopp" ? { lief: false, grund: "stopp", text: "Wieder freigegeben. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
   }, "", wo);
-  const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
-  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitWorauf(await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste), porten), porten)) : null; } catch { return null; } };
+  // un Vorschlag se prend, un ordre raté se refait ou se retire (zwilling:vorschlag_ja_1223) : les mêmes portes que « Aufträge des Zwillings »
+  const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : art === "vorschlag_ja" ? vorschlagAnnehmen(a, {}, porten.auftraege) : art === "noch_einmal" || art === "verwerfen" ? fehlerKlaeren(a, art, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
+  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitKlartext(await mitWorauf(await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste && !(auf && auf.unklar && a.status === "fehler" && a.ergebnis && a.ergebnis.fehler === "unklar")), porten), porten)), porten) : null; } catch { return null; } };
   const onAlle = (g, l, weiter, wo) => tun(async () => {
     const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
     const n = (x) => (g.status === "vorschlag" ? zahl(x, "Vorschlag", "Vorschläge") : zahl(x, "Auftrag", "Aufträge"));
@@ -150,7 +158,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   }, "", wo);
   const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad, (ziel && ziel.unteransicht) || null);   /* l'onglet du LN-Management */ setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
   return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, onAlle, onZiel: oeffnen,
-    onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
+    onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" || art === "vorschlag_ja" || art === "noch_einmal" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {

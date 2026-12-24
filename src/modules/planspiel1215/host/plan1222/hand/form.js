@@ -39,5 +39,17 @@ export function eingeplantUrteil(f, { name, maId = "", datum: tag, funktion = ""
   if (gleiche.length !== 1 || (txt(maId) && txt(gleiche[0].id) !== txt(maId))) return leer;
   const [j, m, d] = tag.split("-").map(Number), r = f.darf(gleiche[0].name, new Date(j, m - 1, d), txt(funktion));
   if (!r || typeof r.erlaubt !== "boolean") return leer;
-  return { ok: r.erlaubt, text: r.erlaubt ? "" : [...new Set((r.gruende || []).map((g) => (/^(ABWESEND|abwesend)$/.test(txt(g.code)) || /krank|urlaub/i.test(txt(g.text)) ? "abwesend" : txt(g.text))).filter(Boolean))].join(", ") };
+  const offen = !r.erlaubt && (r.gruende || []).length > 0 && r.gruende.every((g) => g && g.nichtMoeglich);
+  return { ok: r.erlaubt, ...(offen ? { offen: true } : {}), text: r.erlaubt ? "" : [...new Set((r.gruende || []).map((g) => (/^(ABWESEND|abwesend)$/.test(txt(g.code)) || /krank|urlaub/i.test(txt(g.text)) ? "abwesend" : txt(g.text))).filter(Boolean))].join(", ") };
 }
+/**
+ * Le même jugement APRÈS la réponse du serveur (Z3, 24.12.2026). L'Einsatzleitung ne lit pas les pièces médicales : l'app demande oui / non au serveur, et
+ * tant qu'il n'a pas répondu la porte dit « nein ». La feuille lisait trop tôt : « geht so nicht: Pflichtnachweis » pour qui avait tout, et jamais corrigé.
+ * `offen` reste vrai si la réponse ne vient pas : la porte reste fermée, mais l'écran dit « noch nicht geprüft », pas un refus.
+ */
+export async function urteilGefragt(p, frage, ms = 8000) {
+  const r = frage(); if (![].concat(r).some((x) => x && x.offen) || typeof p.nachweise !== "function") return r;
+  let t; await Promise.race([Promise.resolve().then(() => p.nachweise(frage)).catch((e) => console.warn("[hand] Nachweise", e && e.message)), new Promise((q) => { t = setTimeout(q, ms); })]); clearTimeout(t);
+  return frage();
+}
+export const NACHWEIS_OFFEN = (name) => `Ob ${name} hier eingeplant werden darf, ist noch nicht geprüft. Der Server hat noch nicht geantwortet.`;

@@ -153,7 +153,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       </Zu>
       <Zu data-anker="zn.vorschlaege" bild="stern" titel={tt("Vorschläge des Zwillings")} zahl={vorschlagZahl(vorschlaege)} wartet={wartetJa(vorschlaege)}>
         <Hinweis>{neben}</Hinweis>
-        {vorschlaege === undefined ? <Laedt /> : vorschlaege === null ? <Fehlt weil={weil && weil.auftraege} /> : <Auftraege vorschlaege={vorschlaege} meldung={meldung} laeuft={laeuft} laden={gruppeLaden} alle={onAlle} einer={onEiner} />}
+        {vorschlaege === undefined ? <Laedt /> : vorschlaege === null ? <Fehlt weil={weil && weil.auftraege} /> : <Auftraege vorschlaege={vorschlaege} meldung={meldung} laeuft={laeuft} laden={gruppeLaden} alle={onAlle} einer={onEiner} onZiel={hin} />}
         {vorschlaege ? null : ["mein", "andere"].some((x) => hier(meldung, x)) ? <Antwort meldung={meldung} /> : null}
       </Zu>
       {lage && !vorne && !offen && lage.stufen.length ? <Zu data-anker="zn.dringlichkeit" bild="alert" titel={tt("Nach Dringlichkeit")} zahl={zahl(lage.stufen.length, "Gruppe", "Gruppen")}><p className="zn-lage-satz">{tt(lage.satz)}</p><Situation lage={lage} stufe={null} waehlen={waehlen} /><ZnKnopf data-geste="zn-suchen" onClick={() => { setAlle(true); ansAnfang(); }}>{tt(karten.length > SUCHE_AB ? "Alle zeigen und suchen" : "Alle nach Dringlichkeit zeigen")} ({karten.length})</ZnKnopf></Zu> : null}

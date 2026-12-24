@@ -14,11 +14,12 @@ import { useProfilQuellen } from "./quellen.js";
 import { tagKurz } from "./rechner.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { listeAusApp } from "../../zwillingNeu/kern/teile.js";
-import { startFrageLegen } from "../../assistent/startFrage.js";
+import { auftragLegen } from "../../assistent/auftragPost.js"; import { auftragFuerZeile } from "./auftrag.js";
 
 const MAX_PUNKTE = 2;
 
-function Zeile({ z, erste, onGehZu }) {
+/** `josan` : ce que Josan sait faire de cette ligne ; son bouton est sous elle, l'appui sur la ligne ouvre toujours l'écran. */
+function Zeile({ z, erste, onGehZu, josan = null }) {
   const geh = onGehZu && z.ziel && z.ziel.view ? () => onGehZu({ view: z.ziel.view, anker: z.ziel.anker || null, ...(z.ziel.unteransicht ? { unteransicht: z.ziel.unteransicht } : {}) }) : null;
   const mehr = z.punkte.length - MAX_PUNKTE;
   const inhalt = (<>
@@ -34,12 +35,13 @@ function Zeile({ z, erste, onGehZu }) {
   return (
     <li data-anker="profil.tag.zeile" data-zeile={z.id} data-art={z.art}>
       {geh ? <button type="button" className={cls} onClick={geh}>{inhalt}</button> : <div className={cls}>{inhalt}</div>}
+      {josan ? <button type="button" className="pt-josan" data-anker="profil.tag.josan" aria-label={`Josan: ${tt(josan.wort)}, ${tt(z.wort)}`} onClick={josan.tun}>Josan: {tt(josan.wort)}</button> : null}
     </li>);
 }
 
 /** Le rendu seul (bancs, Planspiel) : `t` = ce que rend `profilTag`.
  *  `unterListe` (S5-LAGE) : posé sous « Was jetzt bei dir liegt » ; ce qui vient de la file y est déjà, il ne se redit pas ici. */
-export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben = false, unterListe = false }) {
+export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben = false, unterListe = false, profil = null }) {
   useInsertionEffect(() => { profilTagStil(); }, []);
   if (!t0) return null;
   const t = unterListe ? { ...t0, zuerst: null, zeilen: t0.zeilen.filter((z) => !(z.art === "offen" && z.regeln)),
@@ -48,6 +50,7 @@ export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben
   const offen = t.zeilen.filter((z) => z.art === "offen" && !z.stand), stand = t.zeilen.filter((z) => z.art === "offen" && z.stand);
   const gut = t.zeilen.filter((z) => z.art === "gut");
   const e = t.erledigt, z0 = t.zuerst;
+  const josan = (z) => { const a = onAuftrag && profil ? auftragFuerZeile(profil, z) : null; return a ? { wort: a.wort, tun: () => onAuftrag(a) } : null; };
   const getan = e ? [...(e.aufgaben || []), ...(e.auftraege || [])] : [];
   return (
     <section className="pt" data-anker="profil.tag" data-oben={oben ? "" : undefined} data-phase={t.phase} aria-labelledby="pt-t">
@@ -66,7 +69,7 @@ export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben
       {abend && (offen.length || z0) ? <h4>{tt("Für morgen noch offen")}</h4> : null}
       {z0 || offen.length || stand.length ? <ul>
         {z0 ? <Zeile erste onGehZu={onGehZu} z={{ id: "zuerst", art: "offen", wort: z0.was, punkte: [[z0.wo, z0.wann].filter(Boolean).join(" · "), z0.folge].filter(Boolean), zahl: 1, ton: z0.ton, ziel: z0.ziel }} /> : null}
-        {offen.map((z) => <Zeile key={z.id} z={z} erste={!z0 && z.id === t.ersteZeile} onGehZu={onGehZu} />)}
+        {offen.map((z) => <Zeile key={z.id} z={z} erste={!z0 && z.id === t.ersteZeile} onGehZu={onGehZu} josan={josan(z)} />)}
         {stand.map((z) => <Zeile key={z.id} z={{ ...z, ton: "ok" }} onGehZu={onGehZu} />)}
       </ul> : null}
       {!unterListe && !z0 && !offen.length && !t.nichtGelesen.length ? <p data-anker="profil.tag.nichts">{tt(abend ? "Für morgen ist nichts offen." : "Heute wartet nichts auf dich.")}</p> : null}
@@ -77,7 +80,7 @@ export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben
       </details> : null}
       {onAuftrag && t.auftraege.length ? <div data-anker="profil.tag.auftraege">
         <h4>{tt("Josan übernimmt für dich")}</h4>
-        <div className="pt-knoepfe">{t.auftraege.map((a) => <button key={a.id} type="button" data-auftrag={a.id} onClick={() => onAuftrag(a.satz)}>{tt(a.satz)}</button>)}</div>
+        <div className="pt-knoepfe">{t.auftraege.map((a) => <button key={a.id} type="button" data-auftrag={a.id} onClick={() => onAuftrag({ satz: a.satz, ergaenzen: true })}>{tt(a.satz)}</button>)}</div>
       </div> : null}
     </section>
   );
@@ -91,7 +94,7 @@ function listeSicher(profil, jetzt) {
 
 /** Dans la Lage : lit le cache, calcule, montre. `plan` : la porte de la coque qui rend le plan, les Stammdaten et les Anträge
  *  (celle du Vorausblick ; absente : ces lignes disent « nicht gelesen »). Le monde et le Kompass viennent de `lageFuer`. */
-export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu, unterListe = false }) {
+export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu, unterListe = false, onAuftrag = null }) {
   const q = useProfilQuellen({ profil: drole, an: true });
   const { weeks, sd, antraege } = (typeof plan === "function" && plan()) || {};
   const { welt, ketten, varianten, lektionen } = lage.profilWelt || {};
@@ -103,6 +106,6 @@ export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGe
   // la coque refait `kompass`, `ketten`… à chaque rendu : on recalcule quand le monde, le plan ou le nombre de tâches change
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen, Array.isArray(lektionen) ? lektionen.length : -1]);
-  const auftrag = onGehZu && erlaubt.includes("assistent") ? (satz) => { startFrageLegen(satz); onGehZu({ view: "assistent", anker: null }); } : null;
-  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={!unterListe && drole !== "chefin" && drole !== "master"} unterListe={unterListe} />;
+  const auftrag = onAuftrag || (onGehZu && erlaubt.includes("assistent") ? (a) => { auftragLegen(a); onGehZu({ view: "assistent", anker: null }); } : null);
+  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={!unterListe && drole !== "chefin" && drole !== "master"} unterListe={unterListe} profil={drole} />;
 }
