@@ -1,5 +1,6 @@
 /* ---------- Handgriffe: der Bildschirm der App, schon am Ding ----------
    Daten: ZUSATZ.gesten (Bauer `gesten`, app: src/modules/planspielFassung/direkt/gesten/form.js). Fehlt der Block, bleibt die Seite, wie sie ist.
+     k = {p: [Pfad, Name], [Ding]: [Kasten, Tag, heute?]} (der Kontrollbogen einer Schicht) ·
      z = [[Pfad, Name, am Ding? 1/0, [Montag, Kasten, Tag]? | 0, 1?]] (der fünfte Wert: Dieses Profil hat das Fenster nicht im Menü, also kein Knopf) · o[Ding] = Nummern in z je Handgriff · w[Ding] = [Grund, Nummer in z]
    Die Seite öffnet nichts selbst: Sie nennt der App den Ort (postMessage, gleiche Adresse), die App prüft das Recht und öffnet. Gegenstück: direkt/gesten/anschluss.js.
    Vorher merkt sie sich, wo du stehst (nur in diesem Tab): Beim Zurück steht die Stadt wieder im selben Haus, im selben Raum, beim selben Ding. */
@@ -60,12 +61,18 @@ const GESTEN = (() => {
     const g = w ? w[0] : eigen(d);
     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
   }
-  return { da: () => !!Z(), karte, auf, hin, zurueck, offen: offenZ, ziel: (d, i) => { const l = Z() && ziele(d); return l && offenZ(l[i]) ? l[i] : null; }, zu: (d, i) => { const l = Z() && ziele(d); return !!l && l[i] != null && !offenZ(l[i]); }, grund: d => (Z() ? grund(d) : null) };
+  /* Der Kontrollbogen auf der Karte einer Schicht (24.12.2026): für jedes Profil, das ihn vorbereiten darf (QM, Projektmanager, Einsatzleitung). Die App schickt in z.k nur Schichten ab heute, und nur mit dem Recht ;
+     die Marke sagt, dass sie das Ziel „kontrolle“ kennt (anschluss.js). Der Bogen, das Recht und das Schreiben bleiben im Bildschirm der App. */
+  const bogenZ = d => { const k = (Z() || {}).k; let an = false; try { an = netz() && sessionStorage.getItem('josan-planspiel-qm-an') === '1'; } catch (e) { an = false; } return an && k && k.p && Array.isArray(k[d]) ? k[d] : null; };
+  const bogen = d => { const q = bogenZ(d); return q ? `<div class="dinge ohne"><button data-do="gbogen:${d}" style="--t:${C.mint}" title="Öffnet in der App den Kontrollbogen dieser Schicht">${ico('shield')}<b class="gtext">${q[2] ? 'Kontrolle jetzt machen' : 'Kontrolle vorbereiten'}<small>Kontrollbogen dieser Schicht</small></b></button></div>` : ''; };
+  const bogenAuf = d => { const q = bogenZ(d), p = q && Z().k.p; return q && hin([p[0], p[1], 1, 0, 0, { tun: 'kontrolle', kasten: q[0], tag: q[1], jetzt: !!q[2] }]); };
+  return { da: () => !!Z(), karte, bogen, bogenAuf, auf, hin, zurueck, offen: offenZ, ziel: (d, i) => { const l = Z() && ziele(d); return l && offenZ(l[i]) ? l[i] : null; }, zu: (d, i) => { const l = Z() && ziele(d); return !!l && l[i] != null && !offenZ(l[i]); }, grund: d => (Z() ? grund(d) : null) };
 })();
-{ const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (!GESTEN.da() || !OBJ[d]) return h; const k = GESTEN.karte(d); if (k == null) return h; const i = h.lastIndexOf('<h4>Handgriffe</h4>'); return (i < 0 ? h : h.slice(0, i)) + k; }; }
+{ const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (!GESTEN.da() || !OBJ[d]) return h; const k = GESTEN.karte(d), b = GESTEN.bogen(d); if (k == null) return h + b; const i = h.lastIndexOf('<h4>Handgriffe</h4>'); return (i < 0 ? h : h.slice(0, i)) + k + b; }; }
 BEW.push(() => {
   ACT.lageGriff = () => LAGE.oeffnen(F());   /* der Handgriff, den der Fall selbst nennt (lage.js) */
   ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); if (GESTEN.zu(n, +w)) return toast('Dieses Fenster ist für dein Profil nicht offen.'); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
+  ACT.gbogen = n => GESTEN.bogenAuf(n);
   ACT.gschau = n => { const q = GESTEN.grund(n); if (q) GESTEN.auf(q[1]); };
   const warte = () => (window.FERTIG ? GESTEN.zurueck() || VONAPP.nimm() /* von einem Bildschirm der App hierher (von-der-app.js) */ : setTimeout(warte, 60)); setTimeout(warte, 80);
 });
