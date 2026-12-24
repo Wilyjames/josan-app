@@ -34,7 +34,7 @@ import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; impo
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx"; import Wochenprognose from "./Wochenprognose.jsx"; // HOTFIX-FLOTTE K-PROGNOSE : collé, aucune ligne ne bouge
 import { leitstandKopfSatz } from "../leitstandKopf.js"; import KraftstoffDossier from "./KraftstoffDossier.jsx"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (collé)
-import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from "../logic.js"; import { kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
+import { tankbelegeLeitstand, belegFehlt, auszahlungenOhneBeleg } from "../logic.js"; import { faelleHeute } from "../teilRueckforderung1224.js"; import { kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
 // fait ?) et les seuils confirmés par JOSAN. Trois lectures du module
@@ -95,7 +95,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     return !!(rec && rec.status === "nicht_durchgefuehrt");
   };
   // Wortlaut 23.07 (8) : cas de remboursement détectés + offene
-  const rueckFaelle = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach
+  const rueckFaelle = faelleHeute({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach
   const rueckOffen = rueckFaelle.length
     + (lt.rueckzahlungen || []).filter((r) => r.status === "offen").length;
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;

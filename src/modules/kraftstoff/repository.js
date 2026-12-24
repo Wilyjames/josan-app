@@ -49,9 +49,9 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
-import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
-import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT, ablehnenSperrText } from "./geldSperren1224.js"; import { lohnzeileZurueckSperre, lohnzeileNeuSperre, lohnSperrFehler } from "./lohnFreigabeStand1224.js"; import { zuVielGlocke, zuVielListe, abzugErstattenRoh } from "./abzugZuViel1224.js"; import { erstattetSumme, erstattungenIm } from "./erstattung1224.js"; import { teilAn, teilAnfordern, teilFelder, teilForderung, teilOffenerBetrag } from "./teilRueckforderung1224.js";
+import { verbuchtVon, belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
 import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
@@ -211,7 +211,7 @@ function quittiert(geschrieben, wert) { if (typeof geschrieben === "function") {
 async function melde(n) {   /* NUIT 21.11 (n°188 c) : Schalter neuf KS_ANFRAGE_GLOCKE_WEG_SCHALTER, Standard AUS (= hier) — la cloche « Neue Kraftstoff-Anfrage » (ks-anfrage:<id>) part quand le Manager tranche (annehmen / ablehnen), en tâche de fond ; fiche docs/schalter/kraftstoff-anfrage-glocke-weg-1121.md */
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
-}
+} async function zuVielMelden(maId, delta) { const g = delta > 0 && maId ? zuVielGlocke(await fuelreqSicht(), maId) : null; if (g) await melde(g); }   // 24.12.2026 : Beleg nach dem Lohnabzug korrigiert → der Lohn erfährt es (abzugZuViel1224.js), gebucht wird nichts
 
 // ------------------------------------------------------------
 //  04.09.2026 — L'OUTILLAGE COMMUN DES TROIS PORTES DE RETOUR.
@@ -1538,7 +1538,7 @@ const kv = {
       titel: "Tankbeleg nachgereicht — bitte erneut prüfen",
       text: `${dateien.length} Datei(en) · Beleg jetzt ${euro(summe)} (gesendet ${euro(alt.betragGesendet)})`,
       ziel: { view: "fuel" } });
-    if (delta !== 0 && maId)
+    await zuVielMelden(maId, delta); if (delta !== 0 && maId)
       await melde({ an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info",
         titel: "Tankbeleg-Konto angepasst",
         text: `Nachgereichter Beleg: ${euro(summe)} — Konto um ${euro(delta)} angepasst.`,
@@ -1610,7 +1610,7 @@ const kv = {
     // Après le droit et après l'idempotence (K035) : une porte qui juge le
     // magasin avant le droit a déjà ouvert.
     // AUDIT 08.12 (G17) : le mois jugé est celui de l ÉCRITURE (aujourd hui, Berlin), plus celui de la demande — une avance d un mois clos se constate encore.
-    await monatsTor(String(berlinTag(jetzt) || jetzt).slice(0, 7)); const rest = rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
+    await monatsTor(String(berlinTag(jetzt) || jetzt).slice(0, 7)); const teilRest = teilOffenerBetrag(S, tx.anfrageId); const rest = rund2(-rueckforderungBetrag(teilRest != null ? { betragFreigegeben: teilRest } : a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, teilRest != null ? null : S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
     const bewegung = { id: uid(), maId, betrag: rest, grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
@@ -1775,7 +1775,7 @@ const kv = {
     // Ne pas journaliser un no-op (durchfuehrung/repository.js). Le même
     // montant re-signé n'est pas une décision : rien n'est écrit, rien ne sonne.
     if (alt != null && rund2(betrag - alt) === 0) return a; if (stand != null && String(stand) !== freigabeStand(a)) throw new Error(`Kollision: ${FUELREQ_KEY} — die Freigabe wurde inzwischen geändert (gelesen ${stand}, jetzt ${freigabeStand(a)}). Bitte neu laden und erneut korrigieren.`); // 05.11.2026 · LOT 10 (Drehbuch 02.12 cas-sitzung-b) : garde CAS — une lecture périmée est refusée, collision nommée, rien n'est écrasé ; APRÈS le no-op (le double clic déjà écrit reste un no-op) ; sans `stand`, l'ancien comportement
-    const monat = monatDerAnfrage(a);
+    const monat = monatDerAnfrage(a); const zuFk = freigabeSperrText(S, tx, vorschussAbgeschlossen(S, tx)); if (zuFk) throw new Error(zuFk);   // 24.12.2026 : schon zurückgefordert — die Senkung käme als zweite Schuld dazu
     await monatsTor(monat);
     // L'Aufrechnung passée reste : `betrag_freigegeben − versé` la porte.
     const aufrechnung = (alt != null && tx) ? rund2(alt - rund2(tx.betrag)) : 0;
@@ -1939,7 +1939,7 @@ const kv = {
       details: { mitarbeiter: a.maId, betrag: euro(final), gesendet: euro(b.betragGesendet),
         korrektur: delta !== 0 ? euro(delta) : null, ocrUebernommen: !!ocrUebernommen,
         wer: bearbeiter || null } });
-    const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter);
+    const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter); await zuVielMelden(a.maId, delta);
     return { belegId, betragFinal: final, differenz: rund2(final - belegBasis(b)),
       korrektur: delta, zugeordnet };
   },
@@ -2022,7 +2022,7 @@ const kv = {
     //  n'est réécrit : seule la retenue NOUVELLE choisit son mois.
     // ------------------------------------------------------------
     const gewuenscht = String(monat || alt.monat || "").slice(0, 7);
-    const zielMonat = await lohnabzugZielMonat(gewuenscht, alt.maId);
+    const zielMonat = await lohnabzugZielMonat(gewuenscht, alt.maId); const zuLb = await lohnzeileNeuSperre(zielMonat, alt.maId, true); if (zuLb) throw lohnSperrFehler(zuLb);   // 24.12.2026 : eine Freigabe, die nicht gelesen ist, gilt nicht als « offen »
     // 11.11.2026 (P053-1) : le refus nomme le mois SUIVANT, comme la proposition (S52) — une retenue proposée avant la
     // clôture n'oblige plus à rouvrir une paie ; rien n'est écrit dans le mois clos, le verrou reste.
     const weiterMonat = folgeMonat(zielMonat);
@@ -2031,7 +2031,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
     const betrag = rund2(Math.min(alt.betrag, schuld));
-    if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen");
+    if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen"); const restNach = rund2(schuld - betrag);   // 24.12.2026 : die Glocken nennen den wirklichen Rest
     const ausgleich = {
       id: uid(), maId: alt.maId, betrag, grund: "lohnabzug", refId: alt.id,
       notiz: `${alt.grund} — mit Lohn ${zielMonat || alt.monat} verrechnet${verschobenVon ? ` (verschoben von ${verschobenVon}: Lohn dort schon freigegeben)` : ""}`,
@@ -2049,7 +2049,7 @@ const kv = {
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Vom Lohn abgezogen",
-      text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. Dein Kraftstoff-Konto ist wieder ausgeglichen.`,
+      text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. ${restNach ? `Auf deinem Kraftstoff-Konto sind noch ${euro(restNach)} offen.` : "Dein Kraftstoff-Konto ist wieder ausgeglichen."}`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     if (verschobenVon)   // décision Proprietaire 10.11 : le Lohn apprend le report
       await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
@@ -2060,7 +2060,7 @@ const kv = {
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "normal",
       id: "ks-lohnabzug-kf:" + id,
       titel: "Lohnabzug bestätigt",
-      text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — Konto auf 0.`,
+      text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — ${restNach ? `am Konto noch ${euro(restNach)} offen` : "Konto auf 0"}.`,
       ziel: { view: "fuel" } });
     // 03.09.2026 — PROPRIETAIRE TRANCHE (Q7). Les quatre décisions d'argent de ce
     // module étaient MUETTES : la retenue sur salaire se décidait, s'appliquait,
@@ -2160,7 +2160,7 @@ const kv = {
     if (!alt) throw new Error("Lohnabzug nicht gefunden"); if (alt.rueckzahlungId) throw new Error("Dieser Lohnabzug ist eine mit dem Lohn aufgerechnete Rückzahlung — er wird über die Rückzahlung wieder geöffnet (Kraftstoff › Rückzahlungen)");   // 27.10.2026 (Inhaber 1) : un seul chemin de retour
     if (alt.status !== "bestaetigt")
       throw new Error("Nur ein bestätigter Lohnabzug wird storniert (Status " + alt.status + ")");
-    await monatsTor(String(alt.monat || "").slice(0, 7));
+    await monatsTor(String(alt.monat || "").slice(0, 7)); if (erstattetSumme(alt) > 0) throw new Error("Zu diesem Abzug ist schon Geld zurückgegeben. Er bleibt so. Eine neue Differenz läuft wieder über das Kraftstoff-Konto."); const zuLs = await lohnzeileZurueckSperre(alt.monat, alt.maId); if (zuLs) throw new Error(zuLs);   // 24.12.2026 : ein freigegebener Lohn ändert sich nie
     const jetzt = new Date().toISOString();
     const betrag = rund2(alt.betrag);
     const gegen = { id: uid(), maId: alt.maId, betrag: -betrag, grund: "lohnabzug_storno",
@@ -2298,7 +2298,7 @@ const kv = {
     const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
     const maId = (tx && tx.maId) || (a && a.maId) || null;
     const sperre = lohnSperre(S, b, maId);
-    if (sperre) throw new Error(sperre.text);
+    if (sperre) throw new Error(sperre.text); const zuAbl = ablehnenSperrText(vorschussAbgeschlossen(S, tx), verbuchtVon(b)); if (zuAbl) throw new Error(zuAbl);   // 24.12.2026
     await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx && tx.createdAt));   // le compte peut bouger : même verrou que la Prüfung
     const prot = await ablehnungProtokollieren({ belegId, grund, kommentar });
     const jetzt = new Date().toISOString();
@@ -2463,9 +2463,9 @@ const kv = {
       throw new Error("Nur eine erledigte Rückzahlung wird wieder geöffnet (Status " + alt.status + ")");
     if ((S.rueckzahlungen || []).some((r) => r.id !== id && r.anfrageId === alt.anfrageId
       && r.status === "offen"))
-      throw new Error("Rückzahlung bereits angefordert");
+      throw new Error("Rückzahlung bereits angefordert"); if (vorschussAlsSchuld(S, alt.anfrageId)) throw new Error(WIEDER_OEFFNEN_SCHULD_TEXT);   // 24.12.2026 : Schuld am Konto UND offene Forderung wären zweimal dasselbe Geld
     const a = S.anfragen.find((x) => x.id === alt.anfrageId) || null;
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(alt.createdAt)); const lzAlt = alt.lohnabzugId ? (S.lohnabzuege || []).find((l) => l.id === alt.lohnabzugId && l.status === "bestaetigt") || null : null; if (lzAlt) await monatsTor(String(lzAlt.monat || "").slice(0, 7));   // 27.10.2026 (Inhaber 1) : la ligne de paie se reprend avec la quittance
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(alt.createdAt)); const lzAlt = alt.lohnabzugId ? (S.lohnabzuege || []).find((l) => l.id === alt.lohnabzugId && l.status === "bestaetigt") || null : null; if (lzAlt) { await monatsTor(String(lzAlt.monat || "").slice(0, 7)); const zuWo = await lohnzeileZurueckSperre(lzAlt.monat, lzAlt.maId); if (zuWo) throw new Error(zuWo); }   // 27.10.2026 (Inhaber 1) : la ligne de paie se reprend avec la quittance
     const jetzt = new Date().toISOString();
     const revision = { id: uid(), aktion: "rueckzahlung_wieder_geoeffnet", vorher: "erledigt",
       nachher: "offen", grund: clean(grund), akteur: bearbeiter || null,
@@ -2495,7 +2495,7 @@ const kv = {
   async lohnabzuege(monat = null) {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     return (S.lohnabzuege || [])
-      .filter((l) => !monat || l.monat === monat)
+      .filter((l) => !monat || l.monat === monat || erstattungenIm(l, monat).length > 0)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   },
 
@@ -2945,7 +2945,7 @@ const _kraftstoffRepositoryRoh = {
   // Wortlaut 23.07 (8) — cycle Rückzahlung : anfordern (notif kritisch au MA)
   // → erledigt (zurückgezahlt / mit Lohn aufgerechnet, notif au MA).
   async rueckzahlungAnfordern({ anfrageId, maId, maName, betrag, grund, bearbeiter,
-    rolle = null, schreibRechte = null }) {
+    rolle = null, schreibRechte = null, fahrten = null }) {
     // BUGS-947 S152-5 — LE DROIT DEVANT LE MAGASIN, COMME CHEZ `annehmen`.
     // Reclamer de l argent a un salarie est le geste le plus lourd de ce
     // module, et c etait l un des deux seuls de la file de l argent sans
@@ -2954,7 +2954,7 @@ const _kraftstoffRepositoryRoh = {
     const rfRA = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rfRA) throw new Error(rfRA);
     const S = norm(await sGet(FUELREQ_KEY, null)); const rgAn = rueckzahlungNurGenehmigtAn(readFromKarte());   // D4 rueckzahlung-garde (train 39, ex-201000, preuve ACCEPTÉ 54d382bcd) : sous read_from["kraftstoff:rueckzahlung_nur_genehmigt"] = "an" ; AUS (défaut) : rien ne change
-    if ((S.rueckzahlungen || []).some((r) => (rgAn ? (r && r.anfrageId === anfrageId && r.status !== "storniert") : (r.anfrageId === anfrageId && r.status === "offen"))))   // D4 (T2, C1) sous EIN : une Anfrage, UNE Rückforderung tant qu elle n est pas storniert (= écran rueckzahlungsFaelle « schon », = serveur trg_12)
+    const teil = teilAn() && Array.isArray(fahrten); if (!teil && (S.rueckzahlungen || []).some((r) => (rgAn ? (r && r.anfrageId === anfrageId && r.status !== "storniert") : (r.anfrageId === anfrageId && r.status === "offen"))))   // D4 (T2, C1) sous EIN : une Anfrage, UNE Rückforderung tant qu elle n est pas storniert (= écran rueckzahlungsFaelle « schon », = serveur trg_12)
       throw new Error("Rückzahlung bereits angefordert");
     // 17.09.2026 (Gate Sweep ④) — réclamer un remboursement pose un montant
     // dû dans le mois de la demande, et sa suite (`rueckzahlungErledigt`)
@@ -2965,8 +2965,8 @@ const _kraftstoffRepositoryRoh = {
     // a une demande : si elle manque, on ne devine pas son mois, on refuse.
     const aRueck = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
     if (!aRueck) throw new Error("Anfrage nicht gefunden"); if (rgAn && !istGenehmigt(aRueck.status)) throw new Error(RUECKZAHLUNG_NUR_GENEHMIGT_TEXT + " (Status " + (aRueck.status || "–") + ")");   // D4 (e4rr) sous EIN : l écran ne propose que les Anfragen genehmigt ; la porte et le serveur (trg_12) aussi
-    await monatsTor(String(berlinTag(new Date().toISOString()) || "").slice(0, 7));   // AUDIT 08.12 (G17) : le mois de la RÉCLAMATION (aujourd'hui), plus celui de la demande — une Anfrage d'un mois clos se réclame encore
-    const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
+    await monatsTor(String(berlinTag(new Date().toISOString()) || "").slice(0, 7));   // AUDIT 08.12 (G17) : le mois de la RÉCLAMATION (aujourd'hui), plus celui de la demande — une Anfrage d'un mois clos se réclame encore · 24.12.2026 : Teil-Forderung (kraftstoff:teil_rueckforderung_1224, AUS), Zeile darunter
+    if (teil) return teilAnfordern({ S, a: aRueck, args: { fahrten, betrag, grund, maId, maName, bearbeiter }, H: { KEY: FUELREQ_KEY, sSet, uid, clean, melde, logEreignis, alsSchuld: vorschussAlsSchuld, glockenWeg: belegGlockenZurueckziehen } }); const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
       betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
       status: "offen", createdAt: new Date().toISOString(), wer: bearbeiter || null };
     if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
@@ -3009,7 +3009,7 @@ const _kraftstoffRepositoryRoh = {
     // `mitLohn` pose sa ligne dans le PREMIER mois ouvert (`rueckzahlungsLohnzeile`). Les autres quittances (une
     // « Aufrechnung » sans ligne de paie, « fehlendes Geld gebucht ») gardent la garde d'hier : le mois de la demande.
     const zurueckgezahlt = (clean(art) || "zurückgezahlt") === "zurückgezahlt";
-    if (!mitLohn && !zurueckgezahlt) { const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null; await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt)); }
+    const alsFehlend = !mitLohn && vorschussAlsSchuld(S, alt.anfrageId); if (alsFehlend && zurueckgezahlt) throw new Error(SCHULD_STATT_ZAHLUNG_TEXT); if (!mitLohn && !zurueckgezahlt && !alsFehlend) { const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null; await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt)); }   // 24.12.2026 : schon als Schuld gebucht — bar UND vom Lohn wäre doppelt ; die Quittung « fehlendes Geld gebucht » bewegt nichts und braucht keinen offenen Monat
     // 11.11.2026 (M1.c-kraft, M3) : l'avance déjà portée au compte comme « fehlendes Geld » (dette, qui ira à un Lohnabzug)
     // ne se reprend pas une seconde fois sur la paie. La quittance sans paie reste ouverte ; l'autre chemin : défaire
     // d'abord l'écriture (`bewegungStornieren`).
@@ -3036,7 +3036,7 @@ const _kraftstoffRepositoryRoh = {
       ref: neu.id, vorher: alt.status, nachher: neu.status,
       details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
         art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund, lohnabzug: lz ? lz.id : null, lohnMonat: lz ? lz.monat : null } });
-    return neu;
+    return lz ? { ...neu, lohnMonat: lz.monat } : neu;   // 24.12.2026 : der Schirm nennt den Monat der Lohnzeile (nicht gespeichert)
   },
 
   /** @rueckweg freigabeKorrigieren — une Freigabe se CORRIGE (montant, motif Pflicht, ligne de
@@ -3618,7 +3618,7 @@ async function rueckzahlungsLohnzeile(rz, bearbeiter) {
   // `lohnabzugBestaetigen`, pas pour cette sœur : la ligne tombait dans le mois courant même libéré pour cet homme.
   // Même report (`lohnabzugZielMonat`), même alerte au Lohn. Et le mois est celui de BERLIN, plus le mois UTC.
   const gewuenscht = String(berlinTag(jetzt) || jetzt).slice(0, 7);
-  const monat = await ersterOffenerLohnMonat(gewuenscht, rz.maId);   // AUDIT 08.12 (G17) : premier mois ni libéré ni clos
+  const monat = await ersterOffenerLohnMonat(gewuenscht, rz.maId); const zuRl = await lohnzeileNeuSperre(monat, rz.maId); if (zuRl) throw lohnSperrFehler(zuRl);   // AUDIT 08.12 (G17) : premier mois ni libéré ni clos
   await monatsTor(monat);
   return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat, ...(monat !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
     grund: "Rückzahlung Kraftstoff" + (clean(rz.grund) ? " · " + clean(rz.grund) : ""),
@@ -3952,18 +3952,18 @@ export const kraftstoffKorrektur = seriellesRepository(FUELREQ_KEY, { anfrageKor
  *  La troisième sortie de la créance : posée SUR elle (status « ausnahme »), une créance ouverte est REPRISE, pas doublée ;
  *  motif Pflicht ; même serrure de rôle et même verrou de mois que réclamer et solder ; cloche aux témoins et à l'homme
  *  (sur l'id de la créance : elle REMPLACE l'avis kritisch « zurückzahlen ») ; Verlauf par changement. */
-async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGrund = null, bearbeiter, rolle = null, schreibRechte = null } = {}) {
+async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGrund = null, bearbeiter, rolle = null, schreibRechte = null, fahrten = null } = {}) {
   if (!ausnahmeAn()) throw new Error(AUSNAHME_AUS_TEXT);
   const rfAG = entscheidungsRechtFehler(rolle, schreibRechte); if (rfAG) throw new Error(rfAG);
   const gfAG = ausnahmeGrundFehler(grund); if (gfAG) throw new Error(gfAG);
   const S = norm(await sGet(FUELREQ_KEY, null));
   const aAG = (S.anfragen || []).find((x) => x.id === anfrageId) || null;   // sans l'Anfrage, pas de mois : on refuse
-  if (!aAG) throw new Error("Anfrage nicht gefunden");
+  if (!aAG) throw new Error("Anfrage nicht gefunden"); const txAG = S.transaktionen.find((t) => t.anfrageId === anfrageId), belegAG = txAG && S.belege.find((b) => b.transaktionId === txAG.id && !b.geloescht);
   await monatsTor(monatDerAnfrage(aAG));
   const basis = ausnahmeBasis(S.rueckzahlungen, anfrageId); if (ausnahmeNachAbschluss(S.rueckzahlungen, anfrageId)) throw new Error(AUSNAHME_ERLEDIGT_TEXT);   // KS-04 correctif : pas de second terminal
-  const neu = ausnahmeEintrag({ basis, anfrageId, maId: aAG.maId || null, maName: aAG.name || aAG.maName || aAG.maId || null,
-    betrag: aAG.betragFreigegeben != null ? +aAG.betragFreigegeben : betragDerAnfrage(aAG), forderungGrund, grund, wer: bearbeiter || null });
-  if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
+  const teilAG = !basis && teilAn() && Array.isArray(fahrten) ? teilForderung(aAG, belegAG || null, fahrten) : null; const neu = ausnahmeEintrag({ basis, anfrageId, maId: aAG.maId || null, maName: aAG.name || aAG.maName || aAG.maId || null,
+    betrag: teilAG ? teilAG.betrag : rueckforderungBetrag(aAG, belegAG), forderungGrund, grund, wer: bearbeiter || null }); if (teilAG) Object.assign(neu, teilFelder(teilAG));
+  if (!(neu.betrag > 0)) throw new Error(belegAG ? AUSNAHME_NICHTS_OFFEN_TEXT : "Betrag fehlt");   // 24.12.2026 : nur der Rest — die Beleg-Differenz steht schon am Konto (wie rueckzahlungsFaelle)
   await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: ausnahmeSetzen(S.rueckzahlungen, neu, basis) });
   for (const drolle of ausnahmeGlockenZeugen()) {   // un id par destinataire : une cloche partagée se marquerait lue chez les autres   // M9 02.12 : + Einsatzleitung (témoin, sans cible d'écran)
     await melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme:" + anfrageId + ":" + drolle,
@@ -3976,7 +3976,7 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
     grund: neu.ausnahmeGrund, details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag), anfrage: neu.anfrageId || null, forderung: neu.grund, wer: neu.ausnahmeWer } });
   return neu;
 }
-export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh, rueckzahlungAusnahmeZuruecknehmen: (args) => ausnahmeZuruecknehmenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, monatsTor, monatDerAnfrage, entscheidungsRechtFehler, melde, logEreignis }) }, { versuche: 2, wache: torWache("kraftstoff") });   // M9 02.12 : le retour de l'exception (ausnahmeZuruecknehmen.js)
+export const kraftstoffAusnahme = seriellesRepository(FUELREQ_KEY, { rueckzahlungAusnahmeGewaehren: rueckzahlungAusnahmeGewaehrenRoh, rueckzahlungAusnahmeZuruecknehmen: (args) => ausnahmeZuruecknehmenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, monatsTor, monatDerAnfrage, entscheidungsRechtFehler, melde, logEreignis }) }, { versuche: 2, wache: torWache("kraftstoff") }); /** 24.12.2026 : « Zu viel abgezogen: zurückzahlen » (abzugZuViel1224.js, lohn:abzug_erstattung_1224, AUS) */ export const kraftstoffErstattung = seriellesRepository(FUELREQ_KEY, { async zuViel() { return zuVielListe(await fuelreqSicht()); }, abzugErstatten: (args) => abzugErstattenRoh(args, { KEY: FUELREQ_KEY, sGet, sSet, norm, uid, monatsTor, melde, logEreignis, rechtFehler: lohnRevisionRechtFehler, freigabeSperre: lohnzeileNeuSperre, ersterOffenerMonat: ersterOffenerLohnMonat, glockeWeg: glockeZurueckziehen, monatHeute: () => String(berlinTag(new Date().toISOString())).slice(0, 7) }) }, { versuche: 2, nurLesen: ["zuViel"], wache: torWache("lohn_abzuege", { ohneWache: ["zuViel"] }) });   // M9 02.12 : le retour de l'exception (ausnahmeZuruecknehmen.js)
 // ============================================================
 //  M9 (01.12.2026) — HOTFIX « kraftstoff-mehrere-belege » : LES TEILBELEGE (clé read_from["kraftstoff:mehrere_belege_1201"],
 //  AUS = aucun Teil NEUF ; le serveur refuse aussi, migrations 20261201005000 / 005010). En fin de fichier (avant la porte
@@ -4043,10 +4043,10 @@ async function teileSchreiben(S, b, teile, ctx, { bearbeiter, rolle, schreibRech
   const g = teileBuchen(S, b, roh, { tx: ctx.tx, maId: ctx.maId, jetzt: ctx.jetzt, notiz });
   const S1 = { ...S, belege: S.belege.map((x) => (x.id === b.id ? g.beleg : x)), bewegungen: g.bewegungen };
   if (automatischAbschliessbar(g.beleg)) {
-    const abschluss = await kv.belegPruefen({ belegId: b.id, betragFinal: summeGeprueft(g.beleg), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S1 });
+    const abschluss = await kv.belegPruefen({ belegId: b.id, betragFinal: summeGeprueft(g.beleg), bearbeiter, rolle, schreibRechte, [TEILE_ABSCHLUSS]: true, [TEILE_S]: S1 }); await zuVielMelden(ctx.maId, g.delta);
     return { beleg: g.beleg, delta: g.delta, abschluss: { ...abschluss, automatisch: true } };
   }
-  await sSet(FUELREQ_KEY, S1);
+  await sSet(FUELREQ_KEY, S1); await zuVielMelden(ctx.maId, g.delta);
   return { beleg: g.beleg, delta: g.delta, abschluss: null };
 }
 
@@ -4163,7 +4163,7 @@ Object.assign(kv, {
       titel: "Weiterer Tankbeleg eingereicht — bitte prüfen",
       text: `Teilbeleg ${euro(teil.betrag)} (freigegeben ${euro(freigegebenVon(alt))})` + (teil.ueberzogen ? ` — ${UEBERZOGEN_TEXT}` : "") + ".",
       ziel: { view: "fuel" } });
-    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag, g.beleg.id);
+    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag, g.beleg.id); await zuVielMelden(maId, g.delta);
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_eingereicht", akteur: akteur || "Mitarbeiter", ref: alt.id,
       dateien: teil.dateien, details: { mitarbeiter: maId || null, teil: g.beleg.teile.length, betrag: euro(teil.betrag),
         ocrVorschlag: teil.ocrBetrag == null ? null : euro(teil.ocrBetrag), ueberzogen: teil.ueberzogen || null, kontoKorrektur: g.delta ? euro(g.delta) : null } });
