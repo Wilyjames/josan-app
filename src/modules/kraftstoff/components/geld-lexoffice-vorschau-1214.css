@@ -24,10 +24,12 @@
 .glv .glv-anhang{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);padding:var(--sp-2);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief);max-width:100%}
 .glv .glv-bild{display:block;max-width:100%;width:9rem;max-height:12rem;object-fit:contain;border-radius:var(--r-s)}
 .glv .glv-pdf{display:flex;align-items:center;justify-content:center;width:9rem;height:6rem;border:1px dashed var(--linie);border-radius:var(--r-s);color:var(--tx-muted);font-size:var(--fs-sm)}
-.glv .glv-fehler{white-space:normal;margin:0}
+.glv .glv-fehler{white-space:normal;margin:0;text-transform:none;letter-spacing:0;font-size:var(--fs-sm);line-height:1.4}
+/* 24.12 : le pied (refus + boutons) reste en bas de la fenêtre pendant que la feuille défile */
+.glv .glv-fuss{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2) 0;background:var(--flaeche);border-top:1px solid var(--linie-weich);box-shadow:0 1.5rem 0 var(--flaeche)}
 .glv .glv-knoepfe{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
 .glv .glv-senden{margin-top:0}
-@media (max-width:35rem){.glv .glv-knoepfe{flex-direction:column-reverse;align-items:stretch}.glv .glv-knoepfe > *{width:100%}}
+@media (max-width:35rem){.glv .glv-knoepfe{flex-wrap:nowrap}.glv .glv-knoepfe > .glv-senden{flex:1 1 auto}}
 .glv .glv-wahl{position:relative;display:block}
 .glv .glv-wahlknopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);text-align:left;cursor:pointer}
 .glv .glv-wahltext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}

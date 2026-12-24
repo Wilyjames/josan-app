@@ -57,6 +57,7 @@ export const ZNE_CSS = `
 .zne-klappen{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .zne-klappen>details{min-width:0}
 .zne-klappen>details[open]{flex:1 0 100%}
+.zne-bisher{margin-bottom:2rem}
 .zne-mehr>summary{display:flex;align-items:center;min-height:2.75rem;color:var(--akzent-tx);font-weight:650;cursor:pointer}
 .zne-mehr>:not(summary)+*{margin-top:.5rem}
 .zne-mehr>.zne-knopf{display:flex;width:100%}

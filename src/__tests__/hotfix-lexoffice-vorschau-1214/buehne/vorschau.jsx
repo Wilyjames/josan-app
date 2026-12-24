@@ -19,6 +19,7 @@ _readFromFuerBank({
   "kraftstoff:lexoffice_status_1201": "an", "kraftstoff:lexoffice_status_frisch_1208": "an", "kraftstoff:lexoffice_schon_da_1208": "an",
   "lexoffice:schluessel_app_1202": "an", "kraftstoff:design_1211": "an", "kraftstoff:lexoffice_tab_1212": "an",
   ...(q.get("an") === "1" ? { "hotfix:lexoffice_vorschau_1214": "an" } : {}),
+  ...(q.get("schnitt") === "1" ? { "kraftstoff:beleg_zuschneiden_1208": "an" } : {}),   // 24.12 : rogner depuis la feuille d'envoi
   ...(q.get("geld") === "1" ? { "autopilot:geld_1214": "an", "zwilling:autopilot_1214": "an" } : {}),   // incident 14.12 21:49Z : la carte du Geld-Autopilot
 
 });
