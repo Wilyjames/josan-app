@@ -94,7 +94,7 @@ describe("S6-U ① « comparable » est défini, et la définition se montre", (
     expect(s.grenzen.map((g) => g.code)).toContain("leistungsart_nicht_erfasst");
     expect(s.definition.fenster).toBe(FENSTER);
     expect(FENSTER).toBe(6);
-    expect(MINDEST_FAELLE).toBe(3);
+    expect(MINDEST_FAELLE).toBe(1);   // ordre du 24.12 : plus de minimum inventé
   });
 });
 
@@ -145,14 +145,16 @@ describe("S6-U ② 4 sur 6, avec son périmètre", () => {
 });
 
 // ============================================================
-describe("S6-U ③ sous trois cas, l'app compte et ne conclut pas", () => {
-  it("deux dossiers comparables : faelle = 2, aussage = null, motif « zu_wenig_faelle »", () => {
+describe("S6-U ③ dès le premier cas, l'app conclut et dit le compte (ordre du 24.12)", () => {
+  it("deux dossiers comparables : la conclusion sur 2 ; aucun dossier : aussage = null, motif « zu_wenig_faelle »", () => {
     const deux = faelleAusKlassisch({ dossiers: DOSSIERS.slice(0, 2), verlauf: VERLAUF, modellFuer });
     const s = statistik({ faelle: deux, kontext: KONTEXT, quellen: QUELLEN });
     expect(s.faelle).toBe(2);
-    expect(s.aussage).toBeNull();
-    expect(s.grund).toBe("zu_wenig_faelle");
-    expect(KEINE_AUSSAGE_TEXT).toMatch(/Weniger als drei/);
+    expect(s.aussage).toMatchObject({ faelle: 2, motivFaelle: 2 });
+    const leer = statistik({ faelle: [], kontext: KONTEXT, quellen: QUELLEN });
+    expect(leer.aussage).toBeNull();
+    expect(leer.grund).toBe("zu_wenig_faelle");
+    expect(KEINE_AUSSAGE_TEXT).toMatch(/Noch kein vergleichbares Dossier/);
   });
   it("un modèle non réglé chez le client du dossier préparé : aucune comparaison, et le motif le dit", () => {
     const s = statistik({ faelle: faelle(), kontext: { kunde: "Musterbahn", modell: null }, quellen: QUELLEN });

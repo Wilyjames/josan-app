@@ -4,14 +4,13 @@
 //  LA RÈGLE : promis P ; perdu dans les Schichten touchées V (toute l'équipe de la Schicht : c'est elle que la décision devait sauver).
 //  V = 0 → tenu ; V < P → en partie (P − V) ; sinon pas tenu. Une Schicht à venir, une issue inconnue, une vieille ligne sans sa case, une
 //  décision sans heures promises : jamais jugées. Ce n'est pas une preuve de cause : autre chose peut avoir aidé ou gêné.
-//  LA LEÇON : par sorte de geste, à partir de MIN_LEHRE cas jugés, la part des heures promises qui est arrivée. Rien ne se règle tout seul.
+//  LA LEÇON : par sorte de geste, dès le premier cas jugé (le nombre est dit ; ordre du 24.12, plus de minimum), la part des heures promises qui est arrivée. Rien ne se règle tout seul.
 // ============================================================
 import { ausgangAm } from "./fakten.js";
 import { STATIONEN, minutenText, zeitText } from "./modell.js";
 import { TAGEBUCH_AKTIONEN } from "../hand/tagebuch.js";
 import { HANDGRIFFE } from "../hand/katalog.js";
 
-export const MIN_LEHRE = 5;
 const GEMACHT = new Set(["erledigt", "zum_teil", "wartet", "nicht_bestaetigt"]), TITEL = Object.fromEntries(HANDGRIFFE.map((h) => [h.art, h.titel]));
 const SCHICHT = /^(.+\|\d+\|\d+)\|\d+$/, liste = (x) => (Array.isArray(x) ? x : []), wort = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -36,9 +35,9 @@ export function versprechenAus(eintraege, L, T) {
   faelle.sort((a, b) => (b.ts || 0) - (a.ts || 0));   // garde:null-ok tri seulement
   const m = new Map(); for (const f of faelle) if (f.geliefert != null) { if (!m.has(f.art)) m.set(f.art, []); m.get(f.art).push(f); }
   const lehren = [...m].map(([name, l]) => {
-    const versprochen = l.reduce((a, f) => a + f.versprochen, 0), geliefert = l.reduce((a, f) => a + f.geliefert, 0), anteil = Math.round((100 * geliefert) / versprochen), genug = l.length >= MIN_LEHRE;
+    const versprochen = l.reduce((a, f) => a + f.versprochen, 0), geliefert = l.reduce((a, f) => a + f.geliefert, 0), anteil = Math.round((100 * geliefert) / versprochen);
     return { name, faelle: l.length, versprochen, geliefert, anteil, satz: `${name}: ${minutenText(geliefert)} von ${minutenText(versprochen)} kamen an, aus ${wort(l.length, "Fall", "Fällen")}.`,
-      vorschlag: !genug ? `Für eine Regel zu wenig: nötig sind ${MIN_LEHRE} Fälle.` : anteil >= 90 ? "Das Versprechen hält. Es gibt keinen Grund, etwas zu ändern." : `Vorschlag: Bei „${name}“ künftig nur mit ${anteil} von 100 versprochenen Stunden rechnen. Ändern muss das ein Mensch.` };
+      vorschlag: anteil >= 90 ? "Das Versprechen hält. Es gibt keinen Grund, etwas zu ändern." : `Vorschlag: Bei „${name}“ künftig nur mit ${anteil} von 100 versprochenen Stunden rechnen. Ändern muss das ein Mensch.` };
   }).sort((a, b) => b.faelle - a.faelle || a.name.localeCompare(b.name, "de"));
   return { faelle, zurueck: weg.size, lehren, unvollstaendig: !!eintraege.unvollstaendig };
 }
