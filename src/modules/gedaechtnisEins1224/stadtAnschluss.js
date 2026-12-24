@@ -22,7 +22,7 @@ export function gelerntAnschliessen({ rahmen, fenster = window, oeffnen = hausOe
   const hoeren = async (e) => {
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== GELERNT_OEFFNEN) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
-    let ok = false; try { ok = an() && (await oeffnen(fenster)) === true; } catch { ok = false; }
+    const ok = await (async () => { try { return an() && (await oeffnen(fenster)) === true; } catch { return false; } })();
     try { seite.postMessage({ art: GELERNT_ANTWORT, ok }, fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   fenster.addEventListener("message", hoeren);
