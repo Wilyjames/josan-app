@@ -1,7 +1,7 @@
 # Écrans remis par Z2 : Rechnungen, Erlöse, Wirtschaft, Rentabilität, Statistik (24.12.)
 
 AVANT a638160e5ba (22.12., ses clés), APRÈS e693a0bb127 (24.12., ses clés). App montée, mêmes données inventées, chefin, 1440 et 390 : chaque texte visible et sa place, plus les images.
-Branche `c4/z2-ecrans-1224` @ 71add4a75b5. Aucune clé, aucune migration.
+Branche `c4/z2-ecrans-1224` @ 7cc33262f9d, réunie avec la production b57acb64781 et le lot de CSS-BUERO 3f80f62895e. Aucune clé, aucune migration.
 
 | Écran | Avant | Aujourd'hui | Cause | Remis |
 |---|---|---|---|---|
@@ -16,13 +16,23 @@ Branche `c4/z2-ecrans-1224` @ 71add4a75b5. Aucune clé, aucune migration.
 | Rentabilität : notes sous le tableau | au-dessus | après le tableau | ordre du Chef (l'information en bas) | laissé |
 | Cartes « Zwilling · Wirtschaftlichkeit » et « Zwilling · Defizite » | en tête | en bas | même ordre | laissées ; au bureau, un lien « Weiter unten » en tête |
 
+## Tranché (COORD4, 24.12., 06:50 UTC)
+1. Au téléphone, les longues listes restent dans leur boîte ; au bureau, entières.
+2. Les cartes du Zwilling restent en bas, avec leur lien.
+3. Kosten-Zuordnung : « Vorschlag annehmen » et « Ablehnen » reviennent sur le Leerstand. Lot à part, `c4/z2-leerstand-1224`.
+
 ## À trancher par le Chef
-1. Au téléphone, les longues listes restent dans leur boîte qui défile (son ordre du 24.12., 00:51). Les veut-il entières là aussi ?
-2. Kosten-Zuordnung : les lignes « Leerstand » n'ont plus « Vorschlag annehmen » ni « Ablehnen → pauschal ». Elles disent « Gemeinkosten, keine Entscheidung nötig » (choix d'A6 du 23.12.). Remettre les boutons ?
-3. Wirtschaft : sans budget au projet, l'écran dit « kein Budget im Projekt hinterlegt » au lieu de « Budget 0,00 € ». Je le trouve plus juste, je l'ai laissé.
+- Wirtschaft : sans budget au projet, l'écran dit « kein Budget im Projekt hinterlegt » au lieu de « Budget 0,00 € ». Je le trouve plus juste, je l'ai laissé.
 
 ## Vu, chez d'autres
 - La bande « Zwilling · Statistik » (Punkte warten, Stunden im Spiel) et « Josan denkt mit » ont changé au bas de chaque écran : Z0 et S1.
 
-## Pas encore vu
-- Les profils statistiker, teamleiter, projektmanager : en cours. Les Rechnungen des Leistungsnachweise sont chez LOTS-RESTES.
+## Les autres profils, au bureau (1440)
+| Profil | Kosten & Erlöse avant | sans le lot | avec le lot | Rentabilität |
+|---|---|---|---|---|
+| Teamleiter | 11 536 | 2 331 (mesure de MA-RECETTE) | 11 748 | comme la Geschäftsführung |
+| Statistiker | 11 536 | pas mesuré | 11 748 | comme la Geschäftsführung |
+| Projektmanager | pas d'accès | pas d'accès | pas d'accès | là, en entier |
+
+- Projektmanager, adresse de Kosten & Erlöse tapée à la main : il arrive aujourd'hui sur la Lage, avant sur « Meine Aufgaben ». Rien de perdu, son droit n'a pas changé.
+- Ces trois profils n'ont pas été vus au téléphone. Les Rechnungen des Leistungsnachweise sont chez LOTS-RESTES.

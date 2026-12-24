@@ -21,6 +21,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - bbe139722035f9abad0d148a3606155abf181f03 | c4/s2-ln-karte-oben-1224 | Baustellen-Postfach au bureau : la carte des Leistungsnachweise attendus est de nouveau en haut, comme le 22.12. (se réunit sans conflit avec ee341c9ac83 et 01beac38482) | — | —
 - **ORDRE DU CHEF** : 1ffcc6638ed0c45704b902c260a5c14f755428bf | c4/lage-alles-sichtbar-1224 | Lage : Festgestellt / Prognose, Umfang, Offene Schichten, Überfällige, Stornos, Ursache prüfen, Optionen vergleichen, les Einsätze (Liste, Karte), Signale et Vertretung sont de nouveau visibles sans clic, sous le haut qui ne change pas | — | aucune clé neuve ; aucune éteinte
 - 9e66eb150210def875c1d78f41e0e9a26ba235fe | c4/h98-ma-zone-prod-1224 | Mitarbeiter : un téléphone réglé sur Londres ou New York montre la bonne semaine et toutes ses Schichten ; avant 5 h, « Schöne Nacht » partout ; la date d'un changement en TT.MM.JJJJ | — | —
+- 7cc33262f9d2d07452da2712f7a2169812fc6035 | c4/z2-ecrans-1224 (après 3f80f62895e, réuni dedans, et b57acb64781) | Bureau : la liste des chantiers de Kosten & Erlöse et « Erlös je Schicht » de Wirtschaft sont de nouveau entières ; la colonne Potenzial du Pilotage se voit de nouveau ; une ligne en tête mène aux cartes du Zwilling | — | —
+- 9f7b1d06919d194ad61deef5299efa7191d14409 | c4/z2-leerstand-1224 (sur b57acb64781 ; se réunit sans conflit avec 7cc33262f9d) | Kosten-Zuordnung : « Vorschlag annehmen » et « Ablehnen » reviennent sur les lignes Leerstand ; le montant reste une seule fois en Gemeinkosten | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
