@@ -216,6 +216,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "db2ce567bfe65ac48f4ba4ede6c99a2440a9277b",   // h100 : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, App.jsx ligne 35 (un import de plus)
   "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f d'A4, App.jsx ligne 35
   "60ea5136dd5e9eee9c854d3e7cbd5320a50e929c",   // Réunion : c4/h98-suite-1224 @ ff9c5fb8196 dans les lots MA-3 ; App.jsx ligne 35, les deux imports
+  "0af0f86b75b9f23fefd2cb01e4afc9aac8b1ce21",   // MA-3 24.12 : « Antworten » auf eine Rückfrage (Vorschuss, Tausch)
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
   "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
