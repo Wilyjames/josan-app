@@ -5,6 +5,7 @@
 //  Semaine changée entre-temps, mois ou semaine fermés, droit absent, plan pas lu : RIEN n'est écrit, et l'ordre porte une phrase SANS NOM
 //  (NICHT_GESCHRIEBEN) que le compte rendu de la Lage répète. Une réponse perdue du serveur n'est jamais dite « pas écrit ».
 // ============================================================
+import { schichtBeginn } from "./frist.js";
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 /** Les phrases qu'un ordre peut porter quand rien n'a été écrit. Fixes, sans nom : le compte rendu ne répète que celles-ci. */
@@ -15,6 +16,7 @@ export const NICHT_GESCHRIEBEN = Object.freeze({
   nicht_gelesen: "Nichts geschrieben: Der Wochenplan war nicht lesbar.",
   person: "Nichts geschrieben: Eine der beiden Personen steht nicht mehr in den Stammdaten.",
   angabe_fehlt: "Nichts geschrieben: Die Schicht ist im Wochenplan nicht mehr zu finden.",
+  begonnen: "Nichts geschrieben: Die Schicht hatte schon begonnen.",
   sonst: "Nichts geschrieben: Der Ersatz ließ sich in dieser Schicht nicht einsetzen.",
 });
 export const NICHT_GESCHRIEBEN_TEXTE = Object.freeze(Object.values(NICHT_GESCHRIEBEN));
@@ -23,34 +25,36 @@ export function sagbar(code) { const e = new Error(NICHT_GESCHRIEBEN[code] || NI
 
 const leuteDa = (sd) => !!(sd && Array.isArray(sd.mitarbeiter) && sd.mitarbeiter.length);
 /** Les noms de cette minute : ce que l'app prête à la main, sinon l'état commun ; rien de lu (Zwilling-Steuerung ouverte seule) : l'app le lit d'abord. */
-async function teile() {
-  const [H, AS, F] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/hand/fenster.js")]);
+async function teile(weekTag) {
+  const [H, AS, F, LE, P] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/hand/fenster.js"), import("../planspiel1215/host/plan1222/hand/leihe.js"), import("../planspiel1215/host/plan1222/hand/porten.js")]);
+  // lot 6c : la main reçoit la fenêtre de la semaine de l'ordre, prêtée par la coque ; l'écran de la personne ne bouge pas
+  const l = LE.leiheFuer(weekTag); if (l) return { H, stand: { sd: l.stammdaten }, woche: l.week, porten: { ...P.echtePorten(), fenster: () => LE.leiheFuer(weekTag) } };
   const f = F.handFenster(); if (f && leuteDa(f.stammdaten)) return { H, stand: { sd: f.stammdaten } };
   if (!leuteDa((AS.appStand() || {}).sd)) { try { await (await import("../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[ersatz] Stammdaten nicht gelesen", e); } }
   return { H, stand: AS.appStand() };
 }
-/** Lot 6b (24.12., trouvé en jouant le niveau 4 de bout en bout) : l'app ne prête son plan à la main que dans « Mein digitaler Zwilling », et seulement une
- *  fois lu. Avant : l'ordre échu partait à l'ouverture de l'app, sans Stammdaten, et finissait « Nichts geschrieben » pour toujours. → true : il peut partir. */
+/** Lot 6b (24.12., trouvé en jouant le niveau 4 de bout en bout) : l'ordre échu partait à l'ouverture de l'app, sans Stammdaten, et finissait « Nichts
+ *  geschrieben » pour toujours. Lot 6c : la coque du bureau prête le plan dans toute vue (hand/leihe.js), et personne ne tape dans cette semaine. → true : il peut partir. */
 export async function ersatzBereit(e, porten = {}) {
-  const da = await planDa(porten); if (!da) wecken(porten); return da;
+  const da = await planDa(e, porten); if (!da) wecken(e, porten); return da;
 }
 /** Un ordre attend le plan : on regarde sur place (aucune demande au serveur), et dès que le plan est là les ordres échus repartent, sans attendre le passage suivant (5 min). Un seul réveil à la fois. */
 let wecker = null;
 export const WECKER_MS = 2000;
 const losEcht = async () => (await import("../../lib/vernetzung/ausfuehren.js")).faelligeAusfuehren({});
-function wecken({ los = losEcht, ...porten } = {}) {
+function wecken(e, { los = losEcht, ...porten } = {}) {
   if (wecker || typeof window === "undefined" && los === losEcht) return;
   wecker = setInterval(async () => {
-    if (!wecker || !(await planDa(porten).catch(() => false)) || !wecker) return;
+    if (!wecker || !(await planDa(e, porten).catch(() => false)) || !wecker) return;
     clearInterval(wecker); wecker = null; try { await los(); } catch (e) { console.warn("[ersatz] Auftrag nicht ausgeführt", e); }
   }, WECKER_MS);
 }
 /** Banc seulement. */
 export function _bancWeckerLeeren() { if (wecker) clearInterval(wecker); wecker = null; }
-async function planDa({ im = null, fenster = undefined } = {}) {
-  const A = im ? null : await import("../zwillingNeu/entscheidung/anschluss.js"), f = fenster !== undefined ? (typeof fenster === "function" ? fenster() : fenster) : (await import("../planspiel1215/host/plan1222/hand/fenster.js")).handFenster();
-  if (!(im || A.imMeinZwilling)() || !f || !leuteDa(f.stammdaten)) return false;
-  return Array.isArray(f.weeks) && f.weeks.length > 0 && !!f.week && typeof f.updateWeek === "function" && typeof f.darf === "function";
+async function planDa(e, { leihe = null, tippt = null } = {}) {
+  const tag = txt(e && e.weekTag), f = leihe || (await import("../planspiel1215/host/plan1222/hand/leihe.js")).leiheFuer;
+  if (!tag || !f(tag)) return false;
+  return !(await (tippt || (await import("../planspiel1215/host/plan1222/hand/porten.js")).echtePorten().tippt)(tag));
 }
 /** Le brouillon (sans nom) → l'action de la main, avec les noms de CETTE minute ; null : une personne ou la case manque. */
 export function aktionAus(e, stand, ART) {
@@ -62,12 +66,13 @@ export function aktionAus(e, stand, ART) {
 }
 
 /** Exécute. → { ketteId } (ce qu'il faut pour défaire). Lève `sagbar(...)` quand rien n'est écrit ; toute autre erreur reste « unklar » pour l'appelant. */
-export async function ersatzTun(e, { hand = null, stand: st = undefined } = {}) {
-  const t = hand ? { H: hand, stand: st } : await teile(), { H } = t, a = aktionAus(e, t.stand, H.ART);
+export async function ersatzTun(e, { hand = null, stand: st = undefined, woche = null, jetzt = Date.now() } = {}) {
+  const t = hand ? { H: hand, stand: st, woche } : await teile(e && e.weekTag), { H } = t, a = aktionAus(e, t.stand, H.ART), mit = t.porten ? { porten: t.porten } : {};
   if (a.fehlt) throw sagbar(a.fehlt);
-  const plan = await H.handPlan([a.aktion], { titel: "Ersatz einsetzen" }), s = plan.schritte[0];
+  const b = t.woche ? schichtBeginn(t.woche, e) : null; if (b && b.mitUhr && b.ms <= jetzt) throw sagbar("begonnen");   // aucun poste ouvert à temps : jamais après coup
+  const plan = await H.handPlan([a.aktion], { titel: "Ersatz einsetzen", ...mit }), s = plan.schritte[0];
   if (!s || s.stand !== H.STAND.bereit) throw sagbar(s ? s.stand : "sonst");
-  const erg = await H.handAusfuehren(plan, { ja: true }), f = (erg.schritte || [])[0];
+  const erg = await H.handAusfuehren(plan, { ja: true, ...mit }), f = (erg.schritte || [])[0];
   if (f && f.stand === H.STAND.erledigt && f.ergebnis && f.ergebnis.merk && f.ergebnis.merk.ketteId) return { ketteId: txt(f.ergebnis.merk.ketteId) };
   if (f && [H.STAND.unklar, H.STAND.wartet, H.STAND.teil].includes(f.stand)) throw Object.assign(new Error("Nicht bestätigt: Der Server hat nicht geantwortet."), { code: "nicht_bestaetigt" });   // peut-être écrit : jamais « nichts geschrieben »
   throw sagbar(f && f.stand === H.STAND.ausgelassen ? "veraltet" : f ? f.stand : "sonst");
@@ -75,9 +80,9 @@ export async function ersatzTun(e, { hand = null, stand: st = undefined } = {}) 
 
 /** Défait, par la porte de retour de la main. Lève si ce n'est pas revenu. */
 export async function ersatzZurueck(e, ergebnis, { hand = null, stand: st = undefined } = {}) {
-  const t = hand ? { H: hand, stand: st } : await teile(), { H } = t, a = aktionAus(e, t.stand, H.ART), ketteId = txt(ergebnis && ergebnis.ketteId);
+  const t = hand ? { H: hand, stand: st } : await teile(e && e.weekTag), { H } = t, a = aktionAus(e, t.stand, H.ART), ketteId = txt(ergebnis && ergebnis.ketteId);
   if (a.fehlt || !ketteId) throw new Error("Rückgängig nicht möglich: Die Angaben zur Schicht fehlen.");
-  const erg = await H.handZurueck({ id: "erg", stand: "ganz", schritte: [{ id: "ersatz", art: H.ART.ersatz, stand: H.STAND.erledigt, zurueck: { moeglich: true }, aktion: a.aktion, ergebnis: { merk: { ketteId } } }] });
+  const erg = await H.handZurueck({ id: "erg", stand: "ganz", schritte: [{ id: "ersatz", art: H.ART.ersatz, stand: H.STAND.erledigt, zurueck: { moeglich: true }, aktion: a.aktion, ergebnis: { merk: { ketteId } } }] }, t.porten ? { porten: t.porten } : {});
   const f = (erg.schritte || [])[0];
   if (!f || f.stand !== H.STAND.zurueck) throw new Error(txt(f && f.grund) || "Rückgängig ging nicht.");
   return true;

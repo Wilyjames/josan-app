@@ -68,10 +68,12 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   if (!String(schluessel || "").trim()) return { lief: false, grund: "ohne_schluessel", stufe };
   let entwurf;
   try { entwurf = flach(g.entwurf(ctx)); } catch { return { lief: false, grund: "entwurf", stufe }; }
+  let stunden = g.einspruchStunden;
+  if (stufe === 4 && g.einspruchFuer) { try { stunden = g.einspruchFuer(ctx); } catch { stunden = null; } if (!Number.isInteger(stunden) || stunden < 1 || stunden > 168) return { lief: false, grund: "frist_zu_kurz", stufe }; }   // T5 lot 6c : le délai suit le fait ; trop court = une personne décide
   const s5 = stufe === 4 && r.wirksam >= 5 && stufe5An() ? stufe5Pruefen({ r, g, gesteDeckel: gesteDeckel(g, ctx), extraDeckel, ablauf: a, ausgeloestVon, quellen }) : null;   // concept:v2_stufe5_messung_1220 : clé AUS → null, rien ne change
   const vorher = s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null;   // mesure AVANT, lecture seule
   const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
-    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: g.einspruchStunden });
+    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: stunden });
   if (!auftrag || auftrag.fehler) return mitStufe5({ lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe }, s5, vorher, null);
   if (jaVeraltetAn() && auftrag.neu === false && auftrag.status === "wartet_ja" && !entwurfGleich(auftrag.entwurf, entwurf)) return jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund: r.grund });   // fix:v2_ja_veraltet_1220 (AUS : rien)
   return mitStufe5({ lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund }, s5, vorher, s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null);
@@ -168,7 +170,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
-  if (g && g.bereit && !(await bereitFragen(g, auftrag))) return { lief: false, grund: "nicht_bereit", text: "Es läuft, sobald der Wochenplan in „Mein digitaler Zwilling“ geladen ist." };   // T5 lot 6b : l'ordre reste « faellig », jamais « nicht gelungen »
+  if (g && g.bereit && !(await bereitFragen(g, auftrag))) return { lief: false, grund: "nicht_bereit", text: "Es läuft, sobald die App im Büro den Wochenplan geladen hat." };   // T5 lot 6b : l'ordre reste « faellig », jamais « nicht gelungen »
   ctx = mitPerson(auftrag, ctx); const halt4 = vierAugenHalt(g, ctx); if (halt4 && halt4.grund === "andere_person") return halt4;   // Vier Augen : AVANT de réserver, l'ordre attend sa session
   const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
   const halt = haltAn();

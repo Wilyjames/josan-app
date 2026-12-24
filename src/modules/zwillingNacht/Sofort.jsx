@@ -35,7 +35,7 @@ body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 @media (max-width:620px){.zes{left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.zes-tun button{min-height:44px}}`;
 
 /** Ce qui se voit, sans état. `sicht` : sofortSicht(…). */
-export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigung = "", onAbsagen = null, ort = null }) {
+export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigung = "", eilt = "", onAbsagen = null, ort = null }) {
   if (!sicht) return null;
   const k = sicht.karte;
   return (<>
@@ -51,6 +51,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigu
         {k.klaeren.length > 0 ? <><h4>{tt("Noch zu klären")}</h4>{k.klaeren.map((x, i) => <p className="zes-klaeren" key={i}>{tt(x.text)}</p>)}</> : null}
       </> : null}
       {ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-angekuendigt">{tt(ankuendigung)}</p> : null}
+      {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
       <div className="zes-tun">
         {ankuendigung && onAbsagen ? <button type="button" className="btn-ghost" data-geste="ersatzplan-absagen" onClick={onAbsagen}>{tt("Nicht einsetzen")}</button> : null}
@@ -63,7 +64,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigu
 
 /** @param quelle { antrag } (une absence accordée) | { fahrzeugId } (un véhicule tombé) | { hausId, vorher } (une maison quittée ; `vorher` = l'entrée lue AVANT l'écriture) | { panne } (une personne déjà tombée, lot 2c) */
 export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt = null, stufe = null }) {
-  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null);
+  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState("");
   useEffect(() => {
     let lebt = true;
     (async () => {
@@ -84,7 +85,9 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         setLage({ pr, sicht });
         // lot 6 : au niveau 4 réglé par le Chef, le remplaçant est annoncé (clé zwilling:ersatz_stufe_1224 ; éteinte : rien n'est chargé)
         const ST = stufe || (await import("./sofortStufe.js"));
-        if (sicht.kannNehmen && ST.ersatzStufeAn()) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan); if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
+        if (sicht.kannNehmen && ST.ersatzStufeAn()) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
+          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms)); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
+          if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
     })();
     return () => { lebt = false; };
@@ -110,5 +113,5 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
     } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
   };
-  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} onAbsagen={an ? absagen : null} ort={ort} />;
+  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} onAbsagen={an ? absagen : null} ort={ort} />;
 }
