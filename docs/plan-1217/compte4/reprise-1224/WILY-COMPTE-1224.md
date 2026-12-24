@@ -3,7 +3,7 @@
 Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neuves sur 100 comprises au premier passage, dans chaque profil, et zéro réponse fausse.**
 
 ## Comment je compte
-- Chaque ligne garde ses deux nombres (« 93 sur 120 »). Le pour cent s'arrondit toujours **vers le bas**.
+- Chaque ligne garde ses deux nombres (« 93 sur 120 »). Le pour cent des justes s’arrondit toujours **vers le bas**, celui des fausses **vers le haut**.
 - **Neuve** = écrite par quelqu'un qui n'a pas lu le code, et mesurée au premier passage. Après avoir ajouté les mots qui manquaient, la même liste n'est plus neuve : elle ne compte plus pour le but.
 - « Répondu » n'est pas « juste ». Une réponse n'est juste que comparée à la base ou à l'écran.
 - « Demandé » (« Meinst du … oder …? ») n'est ni juste ni faux : colonne à part.
@@ -20,9 +20,9 @@ Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neu
 | Voix, mot pour mot | FONCTIONS-2 | 60 | non établi | 24 justes, soit 40 % (Vosk) | 26, soit 43 % (second écouteur) | sans objet : ici on mesure les mots entendus | FONCTIONS-2-60-PHRASES-DITES.md |
 | Ordres | S2 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
 | L'IA qui comprend | S5 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
-| L'examen, 16 profils × 60 | Z0 | 960 | **oui** | 192 justes, soit 20 % ; 221 pas comprises, 22 demandées, 96 refusées pour le droit | pas encore repassé | **429, soit 44 %** | WILY-EXAMEN-1224.md, IA éteinte au banc |
+| L'examen, 16 profils × 60 | Z0 | 960 | **oui** | 192 justes, soit 20 % ; 221 pas comprises, 22 demandées, 96 refusées pour le droit | pas encore repassé | **429, soit 45 %** | WILY-EXAMEN-1224.md, IA éteinte au banc |
 
-**Où on en est, honnêtement (22:30)** : l'examen de Z0 est la seule mesure neuve sur tous les profils. **20 réponses justes sur 100, 44 fausses sur 100.** Le but est 95 justes et zéro fausse : on en est loin. Les beaux nombres (S1 : 499 justes sur 542, FONCTIONS-2 : 56 sur 60) viennent de phrases déjà vues ou pas déclarées neuves ; ils montrent un progrès, pas le but. S1 a mesuré 111 justes sur 528 questions de l'examen : 21 %, le même ordre de grandeur. Pas encore reçu : S2, S5, et MA-1 après réparation.
+**Où on en est, honnêtement (22:30)** : l'examen de Z0 est la seule mesure neuve sur tous les profils. **20 réponses justes sur 100, 45 fausses sur 100.** Le but est 95 justes et zéro fausse : on en est loin. Les beaux nombres (S1 : 499 justes sur 542, FONCTIONS-2 : 56 sur 60) viennent de phrases déjà vues ou pas déclarées neuves ; ils montrent un progrès, pas le but. S1 a mesuré 111 justes sur 528 questions de l'examen : 21 %, le même ordre de grandeur. Pas encore reçu : S2, S5, et MA-1 après réparation.
 
 MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
 
