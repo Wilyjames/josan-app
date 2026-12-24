@@ -4,7 +4,8 @@ import { describe, it, expect } from "vitest";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 import { wocheEntpacken } from "../../v2/ziel/lesen/wocheEntpacken.js";
 import { dreiPlaene } from "../dreiPlaene.js";
-import { auftragAus, kastenAus, wocheBild, kastenBild, funktionWort, zielPlanTueren, ZP_TUER, ZP_WIDERRUF } from "../uebernehmen.js";
+import { auftragAus, wocheBild, kastenBild, funktionWort, ZP_TUER, ZP_WIDERRUF } from "../uebernehmen.js";
+import { kastenAus, zielPlanTueren } from "../uebernehmenTuer.js";
 
 const W = welt4Wochen({ wochen: 2 });
 const STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };

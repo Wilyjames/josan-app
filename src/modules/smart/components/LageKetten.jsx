@@ -10,7 +10,7 @@
 //  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
 // ============================================================
 import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js";
-import { anzeigeTag } from "../../../lib/dates.js";
+import { anzeigeTag } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 
 const ART_WORT = Object.freeze({
@@ -23,12 +23,13 @@ const ART_WORT = Object.freeze({
  * @param {object}   p.ketten   `{ gelesen, laeuft, wartetAufDich, wartetAufAndere }`
  * @param {string}   [p.ziel]   l'écran des chaînes pour ce profil (ou null)
  * @param {Function} [p.onGehZu] ({view, anker}) => void
+ * @param {Function} [p.oeffner] () => void : l'endroit où les chaînes en cours se lisent (fallOeffnen1224.js) ; absent : `ziel`
  */
-export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
+export default function LageKetten({ ketten, ziel = null, onGehZu = null, oeffner = null }) {
   // MA-3 23.12 : une liste vide dont la lecture est tombée n'est pas « 0 läuft » : elle n'est pas lue.
   const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen(QUELLE.ketten) ? { ...ketten, gelesen: false } : ketten || null;
   if (!k) return null;
-  const oeffnen = onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
+  const oeffnen = oeffner ? oeffner : onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
       <div className="sx-karte-kopf">
@@ -55,7 +56,7 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
           </ul>
         ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich."))}</p>}
       {k.gelesen && k.wartetAufAndere ? (
-        <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</p>
+        <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}{(k.andereWer || []).length ? ` ${k.andereWer.map((x) => `${tt(DROLE_LABEL[x.profil] || x.profil)}: ${x.zahl}`).join(" · ")}` : ""}</p>
       ) : null}
       {oeffnen ? <button type="button" className="sx-alle-knopf" data-anker="lage.ketten.oeffnen" onClick={oeffnen}>{tt("Ketten öffnen")}</button> : null}
     </section>

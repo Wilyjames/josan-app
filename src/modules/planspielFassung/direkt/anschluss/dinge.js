@@ -9,12 +9,27 @@ import { IN_DER_APP, L, NICHT_FREI, O, abstand, berlinAus, isoTag, klein, link, 
 import { WOCHE_NAME, WOCHE_QUELLE, bilanzDing, gruppeDinge, josanDing } from './woche.js'
 import { schichtenZumPlan } from '../../../projektierung/wochenplan.js'
 
-export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', ...BELEGE_NAME, ...WOCHE_NAME })
+export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', geoeffnet: 'Plan geöffnet', ...BELEGE_NAME, ...WOCHE_NAME })
 export { NICHT_FREI, IN_DER_APP }
 const ding = (o) => ({ unter: '', kurz: '', grund: null, verantwortlich: null, frist: null, stunden: null, links: [], bedingungen: [], gesten: [], fuenf: {}, ...o })
 const oeffnen = (name, view) => [{ id: 'oeffnen', name, ziel: link(view) }]
 /** « seit 3 Tagen überfällig » / « noch 2 Tage » */
 export const fristWort = (heute, bis) => { const n = abstand(heute, bis); return n < 0 ? `seit ${mehr(-n, 'Tag', 'Tagen')} überfällig` : n === 0 ? 'heute fällig' : `noch ${mehr(n, 'Tag', 'Tage')}` }
+
+/** JUMEAU-1 24.12. : quand chaque personne a ouvert son plan (ma_plan_geoeffnet, lu par qui voit les Zusagen). Une ligne par personne et par semaine
+ *  d'aujourd'hui ou à venir où elle a une Schicht ; pas de ligne pour une semaine passée. Lu et sans ligne = « noch nicht geöffnet », jamais deviné. */
+function planGeoeffnet(e, S, dazu) {
+  if (!Array.isArray(e.geoeffnet)) return   // « da » sans liste : rien n'est dit, jamais « noch nicht geöffnet » d'une lecture absente
+  const je = new Map(L(e.geoeffnet).map((r) => [`${txt(r && r.tag)}|${txt(r && r.mitarbeiterId)}`, r])), tm = (t) => `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}. um ${t.uhr} Uhr`, fertig = new Set()
+  for (const s of S) {
+    if (!s.woche || plus(s.montag, 6) < e.heute) continue
+    for (const id of s.leute.keys()) {
+      const k = `${s.woche}|${id}`; if (fertig.has(k) || !L(e.mitarbeiter).some((m) => txt(m && m.id) === id)) continue; fertig.add(k)
+      const r = je.get(k), a = r && berlinAus(r.erstAm), z = r && berlinAus(r.zuletztAm), wo = s.montag === e.montag ? 'Diese Woche' : `Woche ab ${s.montag.slice(8, 10)}.${s.montag.slice(5, 7)}.`
+      dazu(`mitarbeiter:${id}`, { k: 'geoeffnet', text: a && z ? `${wo}: ${a.tag === z.tag && a.uhr === z.uhr ? `am ${tm(a)}` : `zuerst am ${tm(a)}, zuletzt am ${tm(z)}`}.` : `${wo}: noch nicht geöffnet.` })
+    }
+  }
+}
 
 /** Les Schichten des semaines lues : id, jour, chantier, personnes. */
 export function schichtenAus(weeks, mitarbeiter) {
@@ -153,7 +168,7 @@ function dringend(e, stell) {
 }
 
 /** Quelle → [ce qu'on dit d'elle, la maison qui le dit]. */
-export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'], ...BELEGE_QUELLE, ...WOCHE_QUELLE })
+export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'], geoeffnet: ['Wann der Plan geöffnet wurde', 'mitarbeiter'], ...BELEGE_QUELLE, ...WOCHE_QUELLE })
 
 /**
  * @param {object} e  weeks, mitarbeiter, heute, montag, profil ; stand: { [Quelle]: 'da' | 'zu' | 'nicht' } ; puis chaque lecture sous son nom
@@ -163,6 +178,7 @@ export function anschlussBauen(e, wort = () => '') {
   const S = schichtenAus(e.weeks, e.mitarbeiter), MA = new Map(L(e.mitarbeiter).map((m) => [txt(m && m.id), txt(m && m.name)])), zeilen = {}, dinge = [], luecken = [], da = (q) => O(e.stand)[q] === 'da'
   const dazu = (id, z) => { (zeilen[id] = zeilen[id] || []).push(z) }, stell = (orte, o) => dinge.push({ orte, o })
   if (da('checkin')) vorOrt(e, S, (id) => MA.get(id), dazu)
+  if (da('geoeffnet')) planGeoeffnet(e, S, dazu)
   if (da('plaene')) sicherungsplaene(e, S, dazu, stell)
   if (da('kontrolle')) kontrolle(e, S, dazu)
   if (da('faelle')) planungsfaelle(e, S, dazu, stell)

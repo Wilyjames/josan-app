@@ -18,9 +18,12 @@ import { voll, KARTE, MO, MI, DO, SUED, materialWerkzeuge } from "../../planspie
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
-import { folgenSicht, kostenSatz, std } from "../sicht.js";
+import { folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
+import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
+import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { mitPersonId, mitSchichtId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
 import FolgenTor from "../FolgenTor.jsx";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -256,5 +259,103 @@ describe("T2 · lot 4 · Schicht absagen (Wochenplan)", () => {
     folgenVorGesteSetzen(true);
     expect(el()).toContain('data-geste="folgen-fragen"');
     expect(el()).not.toContain("zwilling.folgen\"");
+  });
+});
+
+describe("T2 · lot 5 · la chaîne « Genehmigen und Ersatz übernehmen » (kette.js)", () => {
+  const zeit = () => { let t = 0; return { uhr: () => t, warten: async (ms) => { t += ms; } }; };
+  it("le geste arrive dans l'app : la suite s'ouvre, une fois, et son retour est rendu", async () => {
+    let n = 0, auf = 0;
+    const k = await nachGeste({ istDa: () => ++n >= 3, dann: async () => { auf += 1; return true; }, ...zeit() });
+    expect([k, n, auf]).toEqual([{ art: "offen", wert: true }, 3, 1]);
+  });
+  it("le geste n'arrive pas (refusé dans sa boîte) : rien ne s'ouvre après le délai ; écran quitté : rien non plus", async () => {
+    let auf = 0; const dann = async () => { auf += 1; };
+    expect(await nachGeste({ istDa: () => false, dann, bis: 2000, ...zeit() })).toEqual({ art: "nicht", grund: "zeit" });
+    expect(await nachGeste({ istDa: () => true, dann, bleibt: () => false, ...zeit() })).toEqual({ art: "nicht", grund: "weg" });
+    expect(await nachGeste({ istDa: () => { throw new Error("pas lu"); }, dann, bis: 800, ...zeit() })).toEqual({ art: "nicht", grund: "zeit" });
+    expect(auf).toBe(0);
+  });
+  it("une seule chaîne à la fois : la nouvelle arrête l'ancienne", async () => {
+    let auf = 0; const z = zeit();
+    const alt = nachGeste({ istDa: () => false, dann: async () => { auf += 1; }, ...z });
+    const neu = nachGeste({ istDa: () => true, dann: async () => "b", ...z });
+    expect(await alt).toEqual({ art: "nicht", grund: "neu" });
+    expect(await neu).toEqual({ art: "offen", wert: "b" });
+    _ketteHalt(); expect(auf).toBe(0);
+  });
+  it("« accordée » se lit dans l'état de l'app ; le bouton du geste est celui de la même rangée, jamais un bouton éteint", () => {
+    const stand = { antraege: [{ id: "a1", status: "in_pruefung" }, { id: 7, status: "genehmigt" }] };
+    expect([antragGenehmigt(stand, "a1"), antragGenehmigt(stand, "7"), antragGenehmigt(null, "a1"), antragGenehmigt(stand, null)]).toEqual([false, true, false, false]);
+    const knopf = (disabled) => ({ closest: (s) => (s === ".antrag-btns" ? { querySelector: (q) => (q === "button.ok" ? { disabled } : null) } : null) });
+    expect(gesteKnopf(knopf(false))).toEqual({ disabled: false });
+    expect([gesteKnopf(knopf(true)), gesteKnopf(null), gesteKnopf({ closest: () => null })]).toEqual([null, null, null]);
+  });
+  it("la feuille ne redemande pas l'absence que la chaîne vient d'inscrire ; le reste du message est intact", () => {
+    const r = spiel("p3", MI, MI), plan = besterPlanSicht(r, { name: namenAus(voll()), fahrzeug: fahrzeugeAus(voll()) }), g = gesteAus(r, plan, { ruf: "t" });
+    expect(g.offen.some((x) => /^Zuerst die Abwesenheit/.test(x.text))).toBe(true);
+    const k = ohneAbwesenheitSchritt(g);
+    expect(k.offen.some((x) => /^Zuerst die Abwesenheit/.test(x.text))).toBe(false);
+    expect(k.offen.length).toBe(g.offen.length - 1);
+    expect({ ...k, offen: null }).toEqual({ ...g, offen: null });
+    expect(wahlLesen(k).ok).toBe(true);
+    expect(ohneAbwesenheitSchritt(null)).toBeNull();
+  });
+  it("à l'écran : le bouton dit ce qu'il fait", () => {
+    const r = spiel("p3", MI, MI), s = folgenSicht(r);
+    const html = renderToStaticMarkup(h(FolgenZeile, { sicht: s, geste: "urlaub", onNehmen: () => {}, onAuf: () => {}, nehmenText: "Genehmigen und Ersatz übernehmen" }));
+    expect(s.loesung.da).toBe(true);
+    expect(html).toContain(">Genehmigen und Ersatz übernehmen</button>");
+  });
+});
+
+describe("T2 · lot 6 · Rückmeldung : l'Einsatz de l'app, tel que l'écran le tient (weekEinsaetze : week.tag + jour, pas de date)", () => {
+  const e = (tag, mehr = {}) => ({ id: `x_1_${tag}_0`, weekTag: "KW52-2026", tag, name: "Person p3", maId: "p3", block: 1, status: "", ...mehr });
+  it("un événement par jour, désigné par sa semaine et son rang ; la date vient de la semaine chargée, quel que soit son nom", () => {
+    const q = ereignisseAus("bestaetigung", { einsaetze: [e(2), e(3), e(2, { block: 2 })] });
+    expect(q.ereignisse).toEqual([{ art: "ausfall", personId: "p3", zelle: { woche: "KW52-2026", tag: 2 } }, { art: "ausfall", personId: "p3", zelle: { woche: "KW52-2026", tag: 3 } }]);
+    expect(mitSchichtId(q.ereignisse, voll())).toEqual([{ art: "ausfall", personId: "p3", von: MI, bis: MI }, { art: "ausfall", personId: "p3", von: DO, bis: DO }]);
+    const anders = { weeks: [{ tag: "21.12-27.12.26", monday: "2026-12-21T11:00:00.000Z", blocks: [] }] };
+    expect(mitSchichtId(ereignisseAus("bestaetigung", { einsaetze: [e(2, { weekTag: "21.12-27.12.26" })] }).ereignisse, anders)).toEqual([{ art: "ausfall", personId: "p3", von: MI, bis: MI }]);
+    expect(mitSchichtId(q.ereignisse, { weeks: [] })).toEqual([{ art: "ausfall", personId: "p3" }, { art: "ausfall", personId: "p3" }]);   // semaine pas chargée : le moteur refuse, la ligne se tait
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(2, { status: "Storniert" })] })).toBeNull();
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(9)] })).toBeNull();
+  });
+  it("la ligne, de bout en bout sur la semaine inventée : la personne refuse mercredi", () => {
+    const st = voll(), q = ereignisseAus("bestaetigung", { einsaetze: [e(2)] }), s = folgenSicht(R(st, mitSchichtId(q.ereignisse, st)));
+    expect(s.art).toBe("folgen");
+    expect(s.satz).toBe(folgenSicht(spiel("p3", MI, MI)).satz);
+  });
+});
+
+describe("T2 · lot 7 · « Plan senden » : les suites de l'envoi dans la carte du meilleur plan, une seule boîte", () => {
+  const lage = (namen) => ({ zuSenden: namen, einsaetze: [{ name: "Person p1", baustelle: "Nord", uhrzeit: "06:00-14:00" }, { name: "Person p1", baustelle: "Nord", uhrzeit: "06:00-14:00" }, { name: "Person p3", baustelle: "Süd", uhrzeit: "06:00-14:00" }, { name: "Person p9", baustelle: "West", uhrzeit: "06:00-14:00", status: "Storniert" }] });
+  const V = (offen, schichten) => ({ gelesen: true, lage: { danach: { minutenOffen: offen, schichtenOffen: schichten } }, nichtGelesen: [] });
+  it("qui reçoit le plan, ce qui attend une Bestätigung, et les heures que le moteur compte ouvertes ; jamais 0 Std.", () => {
+    const i = planSendenImpakt({ lage: lage(["Person p1", "Person p3"]) });
+    expect(sendenSicht(V(900, 1), i).satz).toBe("2 Personen bekommen den Plan. 3 Schichten warten danach auf Bestätigung. 15 Std. bleiben offen in 1 Schicht.");
+    expect(sendenSicht(V(0, 0), i).satz).toBe("2 Personen bekommen den Plan. 3 Schichten warten danach auf Bestätigung. Alles ist besetzt.");
+    expect(sendenSicht(null, i).satz).toBe("2 Personen bekommen den Plan. 3 Schichten warten danach auf Bestätigung.");   // moteur pas lu : les heures ne sont pas dites
+    expect(sendenSicht(V(900, 1), planSendenImpakt({ lage: lage(["Person p3"]) })).kopf).toBe("1 Person bekommt den Plan. 1 Schicht wartet danach auf Bestätigung.");
+    expect(sendenSicht(V(900, 1), i).wer).toContain("Unterkunft: Betten zum Plan.");
+  });
+  it("personne n'attend son plan : rien", () => {
+    expect(sendenSicht(V(900, 1), planSendenImpakt({ lage: lage([]) }))).toBeNull();
+    expect(sendenSicht(V(900, 1), null)).toBeNull();
+  });
+  it("à l'écran : la phrase est DANS la carte, dans chacun de ses états ; sans elle, la carte d'hier à l'octet", () => {
+    const senden = sendenSicht(V(900, 1), planSendenImpakt({ lage: lage(["Person p1", "Person p3"]) }));
+    const r = rechnen({ stand: voll(), heute: MO }, [{ art: "ausfall", personId: "p3", von: MI, bis: MI }]);
+    const karte = (sicht, mehr = {}) => renderToStaticMarkup(h(BesterPlanZeile, { sicht, onAuf: () => {}, onUm: () => {}, onNehmen: () => {}, ...mehr }));
+    for (const sicht of [null, { art: "bester", satz: "Dein Plan ist der beste, der heute geht." }]) {
+      const html = karte(sicht, { senden });
+      expect(html.match(/data-anker="plan.bester-plan"/g)).toHaveLength(1);
+      expect(html).toContain('data-anker="zwilling.folgen" data-geste="plan_senden"');
+      expect(html).toContain("2 Personen bekommen den Plan.");
+    }
+    expect(karte(null)).toBe("");
+    const bester = { art: "bester", satz: "Dein Plan ist der beste, der heute geht." };
+    expect(karte(bester)).not.toContain("zwilling.folgen");
+    expect(r.gelesen).toBe(true);
   });
 });

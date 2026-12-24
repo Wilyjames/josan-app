@@ -135,7 +135,7 @@ describe("concept 5.5 · Trois états de travail — « Real festgestellt » sur
     karte(K); melden(echt());
     const t = r(h(V2TerrainLeitung));
     expect(t).toContain('data-v2-arbeitsstand="real"');
-    expect(t).toContain("Arbeitsstand: Real festgestellt");
+    expect(t).toContain("Aus dem echten Plan");
     expect(t).toContain(ORT);
     expect(t).not.toContain('data-v2-arbeitsstand="kopie"');
     expect(KOPIE(t)).toBe(0);
@@ -153,7 +153,7 @@ describe("concept 5.5 · Trois états de travail — « Real festgestellt » sur
     _ladephaseSetzen(0); const t = r(h(V2TerrainLeitung));      // démarrage passé : c'est vraiment « nicht gelesen »
     expect(KOPIE(t)).toBe(0);                                   // pas de repli Kopie…
     expect(t).not.toContain('data-v2-arbeitsstand="real"');     // …ni de faux réel
-    expect(t).not.toContain("Real festgestellt");
+    expect(t).not.toMatch(/Real festgestellt|Aus dem echten Plan/);
     expect(t).not.toContain("Heute ist kein Einsatz mit Pflichtteam geplant.");
     expect(t).toContain('data-v2-arbeitsstand="nicht_gelesen"');
     expect(t).toContain("Wochenplan: nicht gelesen");

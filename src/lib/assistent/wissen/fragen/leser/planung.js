@@ -244,9 +244,9 @@ export const PLANUNG = {
     },
   },
   "plan-f10": {
-    titel: "Änderungen im Plan", quelle: "Verlauf (Bereich Einsatzplanung)", braucht: ["verlauf"], auch: ["verlauf"],
+    titel: "Änderungen im Plan", quelle: "Verlauf (Bereich Einsatzplanung)", braucht: ["verlauf"], auch: ["verlauf"], auchFrei: ["einsatzleiter"],   // Chef 24.12., 18:44, Recht 5 : die Einsatzleitung sieht, was sich IM PLAN geändert hat (nur Bereich Einsatzplanung, der Filter unten)
     leser(x) {
-      const z = seitWann(x), ziel = { view: "verlauf" };
+      const z = seitWann(x), ziel = { view: x.drole === "einsatzleiter" ? "plan" : "verlauf" };
       const l = liste(x.q.verlauf).filter((e) => ["plan", "planung"].includes(txt(e.domaene)) && tagVon(e.ts) >= z).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)));
       if (!l.length) return satz(`Seit ${datum(z)} steht im Verlauf keine Änderung am Plan.`, [], { ziel });
       return satz(`Seit ${datum(z)}: ${zahlWort(l.length, "Änderung", "Änderungen")} am Plan.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel });

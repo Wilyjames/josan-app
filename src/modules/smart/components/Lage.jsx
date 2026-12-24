@@ -279,7 +279,7 @@ function Erledigen({ zeilen, onGehZu, ruhig = null }) {
           </>);
           return (
             <li key={z.id} className={"sx-tun-li" + (z.fertig ? " sx-tun-fertig" : "")} data-anker="start.erledigen.zeile" data-id={z.id}>
-              {onGehZu ? <button type="button" className="sx-tun-zeile" onClick={() => onGehZu({ view: z.view, anker: null, ...reiterZu(z.view, "ln_fehlt") })}>{inhalt}</button>
+              {onGehZu ? <button type="button" className="sx-tun-zeile" onClick={() => onGehZu({ view: z.view, anker: z.id === "ersatz" && zwillingEinsAn() ? ERSATZ_STELLE : null, ...reiterZu(z.view, "ln_fehlt") })}>{inhalt}</button>
                 : <div className="sx-tun-zeile">{inhalt}</div>}
             </li>);
         })}
@@ -293,8 +293,8 @@ function MorgenAbend({ ma, onGehZu, warnungen = [], offen = null }) {
   const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
-  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
-  const namen = a ? [a.baustelle, a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
+  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a }) : null;
+  const namen = a ? [a.baustelle, sacheVon(a), a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
   const inhalt = a ? (<>
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
@@ -390,12 +390,12 @@ export default function Lage({
   if (!l) return null;
   const vn = vorname(name);
   const saetze = l.horizonte[horizont] || [];
-  const zeit = jetzt ? new Date(jetzt) : new Date();
+  const zeit = jetzt ? new Date(jetzt) : new Date(); onGehZu = fallTuer(onGehZu, drole, berlinTag(zeit));   // A1 24.12 : une ligne qui nomme un cas ouvre CE cas (semaine, Kasten, personne)
   const k = l.kompass || null;
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);
   const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté
-  const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
+  const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a }) : null;
   const zeilen = Array.isArray(erledigen) ? ersatzZuerst(erledigenEhrlich(erledigen), ersatz) : [];
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
@@ -455,7 +455,7 @@ export default function Lage({
                 const ton = SCHWERE_TON[g.schwere] || "info";
                 const e = g.erste;
                 // AUD-D19-G1-015 (04.11.2026) : le jour en TT.MM.JJJJ, plus « 2026-11-03 ».
-                const namen = [...new Set([e.baustelle, e.tag ? anzeigeTag(e.tag) : "", e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
+                const namen = [...new Set([e.baustelle, sacheVon(e), e.tag ? anzeigeTag(e.tag) : "", e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
                 const inhalt = (<>
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
@@ -491,7 +491,7 @@ export default function Lage({
             {offen !== null ? <Gezaehlt kurz><span className="sm-chip">{zahlOderStrich(offen)}</span></Gezaehlt> : null}
           </summary>
           <div data-anker="lage.kompass">
-            <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : null}
+            <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel), fall: a }) : null}
               onVertagen={onVertagen} />
           </div>
         </details>
@@ -501,7 +501,7 @@ export default function Lage({
       <EntlastenFalte id="lage.vorausblick" titel={tt("Die nächsten 4 Wochen")}><Vorausblick quellen={vorausblick} /></EntlastenFalte>{/* Z1 étape 6 : Vorausblick, même clé — AUS ou sans sources : null */}
 
       <EntlastenFalte id="lage.ketten" titel={tt("Ketten")}>{l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
-        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}</EntlastenFalte>
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} oeffner={kettenOeffner(drole)} /> : null}</EntlastenFalte>
       <EntlastenFalte id="lage.fristketten" titel={tt("Fristen, die eine Kette brauchen")}>{"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}</EntlastenFalte>
 
       <EntlastenFalte id="lage.ziele" titel={tt("Ziele")}><LageZiele drole={drole} onGehZu={onGehZu} /></EntlastenFalte>
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

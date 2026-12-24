@@ -41,7 +41,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S02 | `docs/zwilling/FAEHIGKEITEN-1213.md` | vorhanden |  |
 | S03 | `docs/schalter/zwilling-ein-zustand-1213.md` | vorhanden |  |
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
-| S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | heute ~L289-L327 (+12) · 28/32 Ankerzeilen |
+| S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | heute ~L278-L316 (+1) · 28/32 Ankerzeilen |
 | S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 63/68 Ankerzeilen |
 | S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 27/31 Ankerzeilen |
 | S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |

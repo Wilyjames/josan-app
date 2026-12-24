@@ -392,7 +392,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 // « Impressum » et « App installieren » (liens du pied de l'écran de connexion, même onglet) sont des fichiers
 // HTML à eux : copiés là, ils remplaçaient l'app hors ligne jusqu'au retour du réseau. Liste = les .html de
 // public/ (banc src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js : elle suit le dossier).
-const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html", "/planspiel-fassung", "/planspiel-fassung/", "/planspiel-fassung/index.html", "/planspiel-fassung/direkt.html", "/planspiel-fassung/direkt", "/planspiel-fassung/stadt.html", "/planspiel-fassung/stadt"]);
+const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/lizenzen", "/lizenzen.html", "/download", "/download/", "/download/index.html", "/planspiel-fassung", "/planspiel-fassung/", "/planspiel-fassung/index.html", "/planspiel-fassung/direkt.html", "/planspiel-fassung/direkt", "/planspiel-fassung/stadt.html", "/planspiel-fassung/stadt"]);
 // 23.12.2026 · PLANSPIEL-FASSUNG — la page statique « /planspiel-fassung/ » (public/planspiel-fassung/) ATTEND LE RÉSEAU.
 // Pour toute page, un réseau plus lent que NETZ_FRIST_MS rend la coquille (« /index.html ») : sous cette adresse-ci, la coquille
 // démarrerait l'app à la place de la page (le chemin retombe sur l'accueil), et le paquet de données remis à l'onglet resterait

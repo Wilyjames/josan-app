@@ -16,7 +16,7 @@ import { welt4Wochen } from "src/modules/v2/ziel/__tests__/_welt4wochen.js";
 import { DreiPlaene } from "src/modules/zielPlan1224/DreiPlaene1224.jsx";
 const W = welt4Wochen({ wochen: 2 });
 const STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };
-import { zielPlanTueren } from "src/modules/zielPlan1224/uebernehmen.js";
+import { zielPlanTueren } from "src/modules/zielPlan1224/uebernehmenTuer.js";
 import { wocheEntpacken } from "src/modules/v2/ziel/lesen/wocheEntpacken.js";
 // le plan en mémoire : la porte écrit ici, puis la page reçoit le plan relu (comme l'app après une écriture)
 window.__mitTueren = (karte, rolle, ziel) => {

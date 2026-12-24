@@ -11,7 +11,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
-import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { FUELREQ_KEY as FUELREQ } from "../kraftstoff/repository.js";
 import { selbstLesen } from "../../lib/assistent/selbstLesen1224.js";
 import { anfrageZeitpunkt, echterVerbrauch, istGenehmigt, kmDerAnfrage } from "../kraftstoff/logic.js";
 
@@ -73,8 +73,9 @@ export function mitGelesenem(daten = {}, { fahrzeuge = [], anfragen, fahrgemeins
 const oder = (q) => (q.data && q.data.da ? q.data.wert : undefined);
 /** Die drei Quellen, geteilt mit ihren Schirmen ; `laedt` : noch unterwegs. */
 export function useEffizienzQuellen({ anfragen, anfragenLaedt }) {
+  const weg = !!useLeseFehler(FUELREQ) && !(anfragen || []).length;   // gefallen und kein früherer Stand : nicht gelesen, nicht « nicht eingetragen »
   const qf = useQuery({ queryKey: ["fahrgemeinschaft", "effizienz"], staleTime: 60000, queryFn: () => selbstLesen(async () => { const m = await import("../fahrgemeinschaft/repository.js"), l = await m.fahrgemeinschaftenRepository.liste(); return leseFehlerFuer(m.FAHRGN_KEY) ? null : l; }) });
   const qv = useQuery({ queryKey: ["fuhrpark", "statusverlauf"], staleTime: 60000, queryFn: () => selbstLesen(async () => (await import("../../lib/verlauf.js")).verlaufListeGezielt({ aktionen: [...STATUS_AKTIONEN] }), { gut: (v) => Array.isArray(v) && !v.unvollstaendig }) });
   const fg = oder(qf), vl = oder(qv);
-  return useMemo(() => ({ anfragen: anfragenLaedt ? undefined : anfragen, fahrgemeinschaften: fg, verlauf: vl, laedt: !!anfragenLaedt || qf.isLoading || qv.isLoading }), [anfragen, anfragenLaedt, fg, vl, qf.isLoading, qv.isLoading]);
+  return useMemo(() => ({ anfragen: anfragenLaedt || weg ? undefined : anfragen, fahrgemeinschaften: fg, verlauf: vl, laedt: !!anfragenLaedt || qf.isLoading || qv.isLoading }), [anfragen, anfragenLaedt, weg, fg, vl, qf.isLoading, qv.isLoading]);
 }

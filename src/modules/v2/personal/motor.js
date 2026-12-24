@@ -491,7 +491,7 @@ export function personalPruefen({
     }
     for (const k of n.konflikte.filter((x) => x.engagementIds.includes(b.engagementId))) gruende.push({ code: k.code, text: k.text, quelle: "Wochenplan", ressourceId: k.ressourceId });
     for (const h of hinweise.filter((x) => x.engagementId === b.engagementId)) gruende.push({ code: h.code, text: h.text, quelle: h.quelle });
-    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für dieses Engagement ist keine Funktion angegeben.", quelle: "Bedarf" }); }
+    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für diesen Einsatz ist keine Funktion angegeben.", quelle: "Bedarf" }); }
     if (fehlendeQuellen.length) {
       vorbehalt = true;
       gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));

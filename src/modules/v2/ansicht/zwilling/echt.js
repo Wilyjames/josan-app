@@ -16,6 +16,7 @@ import { strategieVergleich } from "../../ziel/strategie.js";
 import { plusTage } from "../../kern/index.js";
 import { montagVon } from "../../anschluss/echt.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { risikoFrist } from "../../szenario/arbeit11Tor.js";   // JUMEAU-3 24.12 : la correction du chapitre 11 (clé concept:v2_audit11_1219 ; éteinte : null) n'était appelée par aucun écran
 
 // fix:v2_wochen_montag_1218 (fenêtre DOSSIER, 18.12 ; bug réel trouvé par le compte 2, C2-RELECTURE-C2-ECRANS B-I1) : l'app range
 // `monday` à MINUIT DE BERLIN (« 2026-12-13T23:00:00.000Z » en hiver, ou une Date) ; slice(0, 10) lisait le jour UTC (dimanche)
@@ -83,8 +84,14 @@ export function bueroBild(antwort, abwesend = []) {
     ohne.push({ ...zeile, grund: zust.some((p) => txt((profile.get(p) || {}).vertretung)) ? "Vertretung ebenfalls abwesend oder ohne Konto" : "keine Vertretung eingestellt" });
   }
   const ersteFrist = ohne.reduce((m, x) => (x.frist && (m == null || x.frist < m) ? x.frist : m), null);
+  // La première échéance EN DANGER : « ohne Empfänger » OU « Kapazität offen » (la Vertretung existe, mais rien ne dit qu'elle a le temps).
+  // Avant, seule la liste « ohne Empfänger » comptait : une échéance plus proche, confiée à une Vertretung non mesurée, n'était dite nulle part.
+  const alsZahl = (x) => { const t = Date.parse(x.frist || ""); return { id: x.id, frist: Number.isFinite(t) ? t : null }; };
+  const r = risikoFrist({ ohneEmpfaenger: ohne.map(alsZahl), kapazitaet: kapazitaet.map(alsZahl) });
+  const quelle = r ? (r.liste === "kapazitaet" ? kapazitaet : ohne).find((x) => Date.parse(x.frist || "") === r.frist) : null;
+  const risiko = quelle ? { frist: quelle.frist, liste: r.liste, titel: quelle.titel } : null;
   return {
-    faellig, uebernommen, kapazitaet, ohneEmpfaenger: ohne, ersteFrist,
+    faellig, uebernommen, kapazitaet, ohneEmpfaenger: ohne, ersteFrist, ...(risiko ? { risiko } : {}),
     text: `${faellig.length} fällig · ${uebernommen.length} übernommen · ${kapazitaet.length} Kapazität offen · ${ohne.length} ohne Empfänger.`,
     gelesenAm: (antwort && antwort.gelesen_am) || null, kopie: true, schreibt: false,
   };
