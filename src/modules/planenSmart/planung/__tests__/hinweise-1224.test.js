@@ -1,6 +1,6 @@
 // A1 SMART (24.12.2026, V5 §7.4.7) — « Im Plan aufgefallen » : les phrases du plan, une par personne ou Baustelle, sans répéter « Zu tun ».
 import { describe, it, expect, vi } from "vitest";
-import { hinweisZeilen, wochenHinweiseMelden, planHinweiseStand, planHinweiseHoeren } from "../planHinweise.js";
+import { hinweisZeilen, hinweisGruppen, wochenHinweiseMelden, planHinweiseStand, planHinweiseHoeren } from "../planHinweise.js";
 import { PLAN_REGEL, PLAN_TEXT, kastenAnker } from "../../../../lib/smart/beifahrerPlan.js";
 import { spaeter, aufschuebeLesen } from "../../../../lib/smart/aufschub.js";
 
@@ -32,6 +32,10 @@ describe("Im Plan aufgefallen", () => {
     const z = lies({ saetze: s })[0]; spaeter(sp, { aufgabe: { id: z.id, gleiche: z.glieder }, jetzt: JETZT });
     expect(lies({ saetze: s, aufschuebe: aufschuebeLesen(sp) })).toEqual([]); expect(lies({ saetze: s, aufschuebe: aufschuebeLesen(sp), jetzt: "2026-08-05T08:00:00.000Z" })).toHaveLength(1);
     expect(lies({ saetze: s.map((x) => ({ ...x, schwere: "rot" })), aufschuebe: aufschuebeLesen(sp) })).toHaveLength(1);
+  });
+  it("une ligne par sujet, le plus grave d'abord", () => {
+    const r = hinweisGruppen(lies({ saetze: [satz(PLAN_REGEL.UNTERKUNFT, PLAN_TEXT.kein_bett, 0, 0, { person: "Muster B" }), satz(PLAN_REGEL.UNTERKUNFT, PLAN_TEXT.kein_bett, 1, 1, { person: "Muster C" }), satz(PLAN_REGEL.RUHE, PLAN_TEXT.ruhe, 0, 3, { person: "Muster A", schwere: "rot", gemessen: 450 })] }));
+    expect(r.map((g) => [g.text, g.zeilen.length])).toEqual([[PLAN_TEXT.ruhe, 1], [PLAN_TEXT.kein_bett, 2]]);
   });
   it("le dépôt : même contenu, personne n'est réveillé ; rien de lu, rien d'inventé", async () => {
     const f = vi.fn(), weg = planHinweiseHoeren(f), S = []; wochenHinweiseMelden(W, S, undefined); wochenHinweiseMelden(W, S, undefined); await Promise.resolve();

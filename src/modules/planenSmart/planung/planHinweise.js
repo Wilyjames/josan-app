@@ -54,3 +54,9 @@ export function hinweisZeilen({ week, saetze, fahrten, punkte = [], aufschuebe =
   }
   return [...je.values()].map(({ _t, ...z }) => ({ ...z, erster: Math.min(...(_t.size ? _t : [9])), tage: tageKurz([..._t], t) })).sort((a, b) => ((RANG[a.schwere] ?? 2) - (RANG[b.schwere] ?? 2)) || a.erster - b.erster || a.id.localeCompare(b.id));
 }
+
+/** Par sujet, dans l'ordre des lignes : la même phrase ne se lit qu'une fois. */
+export function hinweisGruppen(zeilen) {
+  const je = new Map(); for (const z of zeilen || []) { const g = je.get(z.text); if (g) g.zeilen.push(z); else je.set(z.text, { text: z.text, schwere: z.schwere, ursache: z.ursache, zeilen: [z] }); }
+  return [...je.values()];
+}
