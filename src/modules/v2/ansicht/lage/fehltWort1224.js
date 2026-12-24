@@ -3,16 +3,15 @@
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const SACHE = /^(\d+\s*×\s*)?(Material|Fahrzeug|Unterkunft):\s*/;
 const liste = (l) => (Array.isArray(l) ? l : [l]).map(txt).filter(Boolean);
-const art = (t) => (SACHE.exec(txt(t)) || [])[2] || "";
+const PLATZ = /^(\d+)\s*×\s*Fahrzeug:\s*(?=Fahrer)/;   // « 1 × Fahrzeug: Fahrer » : une personne, pas un véhicule
+const art = (t) => (PLATZ.test(txt(t)) ? "" : (SACHE.exec(txt(t)) || [])[2] || "");
 export const istSache = (t) => !!art(t);
-const PLATZ = /^(\d+)\s*×\s*Fahrzeug:\s*/;   // « 1 × Fahrzeug: Fahrer » : une personne, pas un véhicule
-export const ohneArt = (t) => txt(t).replace(SACHE, "$1").replace(PLATZ, "$1 ");
+export const ohneArt = (t) => txt(t).replace(PLATZ, "$1 ").replace(SACHE, "$1");
 /** « 3 × Handlampe, 1 × SI » */
 export const fehltText = (l) => liste(l).map(ohneArt).join(", ");
 /** Le titre de la ligne : seulement des personnes « Offene Rolle », une seule sorte de chose « Material fehlt », sinon « Es fehlt ». */
 export function fehltTitel(l) {
-  const a = [...new Set(liste(l).map(art))];
-  if (!n && f.length && f.every((x) => PLATZ.test(x))) return "Es fehlt";
+  const f = liste(l), a = [...new Set(f.map(art))]; if (f.length && f.every((x) => PLATZ.test(x))) return "Es fehlt";
   return !a.length || (a.length === 1 && !a[0]) ? "Offene Rolle" : a.length === 1 ? `${a[0]} fehlt` : "Es fehlt";
 }
 /** Il ne manque que des choses : l'écran où on les règle. Une personne manque aussi, ou rien : null (les Schichten). */
