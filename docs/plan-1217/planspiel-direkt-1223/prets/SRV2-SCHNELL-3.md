@@ -323,7 +323,7 @@ Aucun droit ne change, aucune clé neuve, chaque migration a son inverse. Les qu
 - **1 autre, très probablement la même cause** : `netz_eskalation_lesen`.
 - **9 et les 4 déclencheurs : pas expliqués.** `prets/SRV2-SCHNELL-textes.sql` (lecture seule, du code, aucune donnée) me donne leur texte ; résultat dans `prets/SRV2-SCHNELL-textes-prod.txt`.
 - **31 fonctions existent en production et pas dans cette base.** Fichier trouvé : `dokumente_kopf_stand_nachfuehren_1223` (646000), `netz_schutz_karte_1223` (652000), `v2_unterkunft_storno_rest_…` (635000), `v2_pilot_passage_…` (20261220700000, seulement dans l'ancien commit 3420216feaf).
-  **Aucun fichier trouvé**, ni dans les branches récentes ni dans l'historique depuis le 18.12. : `v2_dossier_mehrere_an`, `v2_dossier_phasen_…`, `v2_dossier_statistik_an`, `v2_ja_veraltet_an`, `v2_praeferenz…`, `v2_sicht_audit_…`, `zwilling_auftrag_ja_entwerten` et `_version`, `zwilling_entscheidung_…`, `zwilling_rueck_darf`. Si la base devait être refaite depuis le dépôt, elles manqueraient. COORD2 : d'où viennent-elles ?
+  **Aucun fichier trouvé** (faux, voir la section 16), ni dans les branches récentes ni dans l'historique depuis le 18.12. : `v2_dossier_mehrere_an`, `v2_dossier_phasen_…`, `v2_dossier_statistik_an`, `v2_ja_veraltet_an`, `v2_praeferenz…`, `v2_sicht_audit_…`, `zwilling_auftrag_ja_entwerten` et `_version`, `zwilling_entscheidung_…`, `zwilling_rueck_darf`. Si la base devait être refaite depuis le dépôt, elles manqueraient. COORD2 : d'où viennent-elles ?
 - Droits d'exécution : deux écarts, `med_maske` et `med_stueck_verdeckt`, plus fermées en production que dans le dépôt.
 
 ### Suite du 24.12. : les textes de production sont arrivés
@@ -350,3 +350,33 @@ Le relevé du 23.12. (16:09) cumule 62 jours. Les corrections de cette semaine n
 **20261224001000** : le relais des mails (service seul) ouvrait toutes les fiches à chaque passage pour n'y prendre que les LN. Il lit maintenant les en-têtes déjà rangés, quand ils décrivent exactement la version présente ; sinon le chemin d'hier. Même réponse et même ordre au caractère : 600 fiches inventées, droites et tordues, en-têtes à jour, en retard, absents, en double, valeur cassée. Empreinte de départ égale à celle de production. Aucun droit, aucune clé.
 
 **Demande à COORD2 :** `prets/SRV2-SCHNELL-jour.sql` (lecture seule, aucune donnée). J1 moins le relevé d'hier donne la vraie dernière journée ; J3 donne les tâches de l'horloge ; J4 et J5 l'écoute en direct, la plus grosse dépense du relevé d'hier (72 736 s, devant toutes les fonctions). Sans ce relevé je corrigerais au hasard.
+
+## 16. Une base neuve pareille à la production — `c4/h98-prod-gleich-1224` @ ebbe6444b7e (base `c4/h98-naechste-1224` @ cd722aa4e0a)
+**Correction de la section 14 :** les fonctions « sans fichier » en avaient un. Elles ont été posées depuis `docs/plan-1217/compte3/besoins/`, sans entrer dans `supabase/migrations`. Ma première recherche ne regardait que `supabase/`.
+
+**Résultat :** 4 811 empreintes égales ; plus aucune fonction de production ne manque ; mêmes droits d'exécution. COORD2 n'a pas d'autre texte à lire.
+
+| Lu en production | Dépôt avant | Maintenant |
+|---|---|---|
+| `v2_dossier_phasen_…`, `zwilling_entscheidung_phase(n)_…` | absent | 20261220700100 |
+| `v2_dossier_mehrere_an`, `zwilling_entscheidung_operationen_…` | absent | 20261220700200 |
+| `v2_dossier_statistik_an`, `zwilling_entscheidung_bezu…` | absent | 20261220700300 |
+| `v2_sicht_audit_…` et sa tâche de nuit | absent | 20261220700400 |
+| `v2_praeferenz…` | absent | 20261220700500 |
+| `v2_ja_veraltet_an`, `zwilling_auftrag_ja` et ses deux sœurs | absent ou autre | 20261220700600 |
+| `v2_pilot_passage_…`, garde et déclencheur | absent | 20261220700000 (texte de 3420216feaf) |
+| `v2_erinnerungen_zurueckgezogen` | autres colonnes, autre droit | 20261223030100 |
+| `v2_unterkunft_storno_rest_…` | absent | 20261223635000 (branche c2/h103-1224) |
+| `dokumente_kopf_stand_folgen`, `…_nachfuehren_1223` | autre, absent | 20261223646000 (branche c2/dokumente-schreiben-1223) |
+| `zwilling_auftrag_unklar_klaeren`, `zwilling_ja_garde`, `…_zeile`, `zwilling_rueck_darf` | autre, absent | 20261223662100 et 662200 (étaient dans `prets/`) |
+| `netz_cockpit_teil` | même effet, autre texte | 20261223631100 |
+| `audit_g6_funktionen_aus_spur` | pareil : même date écrite en heure mondiale | rien |
+| quatre déclencheurs `kv_spiegel`, `kv_lese_form` | pareil : mêmes clés, autre ordre | rien |
+| `app_state_ma_projektion` | pareil : deux lignes dans un autre ordre | rien |
+
+**Rien de tout cela n'est à poser en production.** Les huit fichiers écrits ici ne font rien là où la fonction existe. Les textes d'origine ne sont pas changés d'un mot.
+**Restent différents, expliqués :** les fonctions changées depuis la lecture des empreintes (667000 à 671000, 678000, 1224…) ; 294 gardes `konto_gueltig_sperre`, posées par un interrupteur allumé en production ; `med_maske` et `med_stueck_verdeckt`, fermées par `lot_l_med_maske_schalten(true)`, allumé en production ; les gardes des schémas `cron` et `realtime`, absents du banc.
+**À savoir :** `v2_erinnerungen_zurueckgezogen` s'ouvre en production avec `ansicht.plan`, alors que 20261223030000 voulait la Leitung seule. Je reproduis la production, je ne tranche pas.
+**Banc :** `basis-wie-produktion.test.js`, 3/3 : 41 empreintes de production, reposer ne change rien, retour puis repose rend le même état, une saisie arrête le retour. Voisins : 167 fichiers, en cours.
+**Encore à lire (COORD2) :** `prets/SRV2-SCHNELL-empreintes-tables.sql`. Les empreintes couvrent les fonctions, gardes et déclencheurs, pas les colonnes, contraintes et index.
+
