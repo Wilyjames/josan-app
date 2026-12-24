@@ -132,9 +132,11 @@
 .shell .kosten-eintragen header .btn{flex:1 1 auto;justify-content:center}
 }
 /* 24.12. FONCTIONS-1 : eine Zahl öffnet, woraus sie besteht (ZahlAuf.jsx) */
-.shell .zahl-auf{display:inline;margin:0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
+.shell .zahl-auf{display:inline;min-height:0;margin:0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
 .shell .zahl-auf:hover,.shell .zahl-auf[aria-expanded=true]{text-decoration-style:solid}
 .shell .stk table.st-rent tr.zt-zeile>td,.shell table tr.zt-zeile>td{padding:0 0 var(--sp-3);background:transparent;text-align:left;white-space:normal}
+.shell table tr.zt-zeile,.shell table tr.zt-zeile:hover{background:transparent}
+.shell .zvh-teile>.zt{margin-top:var(--sp-2)}
 .shell .ki-teile{padding:0 14px var(--sp-3)}
 .shell .zvh .zahl-auf{padding-block:0}
 .shell .zvh>.zt{align-self:start}
@@ -157,5 +159,6 @@
 .shell .zt{position:static;width:100%;padding:var(--sp-3)}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
 .shell .zahl-auf{min-height:var(--tap)}
-.shell .stk table.st-rent .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
+.shell .stk table.st-rent .zahl-auf,.shell .zvh-z .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
+.shell .table-scroll:not(.ts-karten) tr.zt-zeile .zt{position:sticky;left:0;width:min(100%,calc(100vw - 4.5rem))}
 }
