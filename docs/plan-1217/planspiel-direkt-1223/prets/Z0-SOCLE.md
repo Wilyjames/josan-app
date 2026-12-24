@@ -299,3 +299,9 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Bouton J : il compte des lignes, dans les deux versions. Einsatzleitung 47 cas en 16 lignes (32 cas dans une ligne) ; QM 74 cas en 31 lignes (32 et 13). Chaque cas une seule fois, aucun perdu.
 - À regarder : pendant 40 à 60 s au banc, le bouton J et l'Einsatzleitung disent « 1 offene Entscheidung » avant 16. Un nombre pas fini se montre comme un vrai nombre. Pareil en production.
 - La tête B mesurée (c7af9f9dafa) n'avait ni 083db383495 (Wochenplan, 51 → 8 Konflikte) ni « Neuer Auftrag : neu seit ». Sa version suivante, a16b572d78d, a le premier ; « neu seit » : présent.
+
+## 24.12 · c4/h98-kette-medizin-1224 @ bd5161337a4 : la catégorie décide, pas le mot (remplace faf5ea930de)
+- Serveur et app : la catégorie du type dans les Stammdaten décide (médicale ou vide = caché). Le mot seulement si le type est inconnu. Lichtbild, Bankverbindung, Hochspannung Zulassung gardent nom et Frist ; « Nachweis Stufe 2 », médical, est caché.
+- Script d'ABNAHME-3 rejoué : 14 de ses 20 types ne sont pas dans les Stammdaten du banc, donc le mot y décide encore. Avec ces types ajoutés au catalogue : 5 remplacés, tous médicaux, aucun de trop.
+- COORD2 a compté 0 en production (dit par COORD4) : poser la migration, ne pas lancer le nettoyage.
+- Tests : 7441 verts, 3 rouges déjà rouges sur la base.
