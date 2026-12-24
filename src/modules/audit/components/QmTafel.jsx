@@ -34,7 +34,7 @@ export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false,
   const teile = [...q.teile, ...(spaeter ? spaeter.teile : [])].sort((a, b) => (a.teil || 9) - (b.teil || 9)), vorn = teile.find((t) => t.zahl) || teile[0];
   const teil = (t) => t.teil === 7 ? <Zahlen key={7} t={t} /> : <Teil key={t.teil} t={t} auf={t === vorn} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />;
   return (
-    <GanzUnten anker="qm.ganz-unten" titel="Läuft alles so, wie es soll?" satz={laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz} auf={auf}><Zn data-schirm="qm" data-anker="qm.tafel" data-lage={q.lage}>
+    <GanzUnten anker="qm.ganz-unten" titel="Läuft alles so, wie es soll?" satz={laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz} auf={auf} zahl={q.n || 0} zuerst={vorn && vorn.zahl ? zeilenVon(vorn.faelle, heute, profil, nachfassen)[0].was : ""}><Zn data-schirm="qm" data-anker="qm.tafel" data-lage={q.lage}>
       <p className="zn-satz" role="status" data-anker="qm.antwort"><b>{tt(laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz)}</b>{laedt && q.lage === "rot" ? ` ${tt("Weitere Fälle werden noch gelesen …")}` : ""}</p>
       {teilweise && !laedt && q.n !== null ? <p className="zn-hinweis" data-anker="qm.teilweise">{tt("Nicht alles ist gelesen. Es können mehr Fälle sein.")}</p> : null}
       {meldung ? <p className="zn-hinweis" style={{ position: "sticky", top: "4.5rem", zIndex: 2, background: "var(--zn-flaeche)" }} role={meldung.ok ? "status" : "alert"} data-anker="qm.meldung">{tt(meldung.text)}</p> : null}
