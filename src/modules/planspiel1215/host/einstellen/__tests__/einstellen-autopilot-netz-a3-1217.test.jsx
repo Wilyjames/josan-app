@@ -78,8 +78,8 @@ describe("③ Netz-Stufe d'un signal", () => {
     const zeile = zeilenFuer({ einstellungen: [z] }, "chefin", { netzLeitung: true }, { wert })[0];
     expect(zeile).toMatchObject({ stand: "geste", gesteId: "netz", darf: true, heute: 2 });
     expect(zeilenFuer({ einstellungen: [z] }, "teamleiter", { netzLeitung: true }, { wert })[0]).toMatchObject({ darf: false, warum: TEXT.nurLesen });
-    // ohne Grund : keine Probe
-    expect(await probeMachen(zeile, 3, { grund: "x", porten: { quellen: { netz: { verlauf: VERLAUF } } } })).toMatchObject({ ok: false, satz: TEXT.grund });
+    // Grund zu lang : keine Probe
+    expect(await probeMachen(zeile, 3, { grund: "x".repeat(301), porten: { quellen: { netz: { verlauf: VERLAUF } } } })).toMatchObject({ ok: false, satz: TEXT.grund });
     const pr = await probeMachen(zeile, 3, { grund: "Banc: Signal automatisch", porten: { quellen: { netz: { verlauf: VERLAUF } } } });
     expect(pr).toMatchObject({ ok: true, geschrieben: false, id: "netz" });
     expect(pr.eingabe.entwurf).toEqual({ werte: {}, stufen: { "signal|frei_signal|alle": 3 } });
@@ -91,7 +91,7 @@ describe("③ Netz-Stufe d'un signal", () => {
     expect(a3Eingabe("netz.signal.frei_signal", 3, { grund: "g" }).id).toBe("netz");
     // l'écran : le choix 0–3 et le Grund sont là, « Simulieren » / « Übernehmen »
     const html = r(h(Einstellen, { element: { id: "sig.frei_signal", einstellungen: [z] }, profil: "chefin", rechte: { netzLeitung: true }, porten: { wert }, offen: z.key }));
-    for (const t of ["0 · Aus", "1 · Vorschlagen", "3 · Automatisch", "Grund (nötig", "Simulieren", "Übernehmen", "Heute in der App"]) expect(html, t).toContain(t);
+    for (const t of ["0 · Aus", "1 · Vorschlagen", "3 · Automatisch", "Grund (freiwillig", "Simulieren", "Übernehmen", "Heute in der App"]) expect(html, t).toContain(t);
   });
 });
 

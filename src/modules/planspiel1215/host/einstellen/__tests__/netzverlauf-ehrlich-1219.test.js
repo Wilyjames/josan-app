@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
+import { ohneGrund1224 } from "./_grundFrei1224.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { FIX_PLANSPIEL_NETZVERLAUF_EHRLICH_SCHALTER as K, EHRLICH_TEXT, ehrlichProbe, verlaufGelesen } from "../netzEhrlich1219.js";
 import { FIX_PLANSPIEL_EINSTELLEN_LESBAR_SCHALTER as LESBAR, lesbarStammLesen } from "../lesbar1219.js";
@@ -97,7 +98,7 @@ describe("fix:planspiel_netzverlauf_ehrlich_1219", () => {
 
   it("⑤ source : steuerung.js complétée (lignes gardées, octet d'avant sans les fragments), rien d'inventé, fiche", () => {
     const datei = "src/modules/planspiel1215/host/einstellen/steuerung.js";
-    const jetzt = ohneRechteSteuerung(fs.readFileSync(path.join(WURZEL, datei), "utf8"));
+    const jetzt = ohneGrund1224(ohneRechteSteuerung(fs.readFileSync(path.join(WURZEL, datei), "utf8")));
     const vorher = execFileSync("git", ["show", `${BASIS}:${datei}`], { cwd: WURZEL, encoding: "utf8" });
     expect(jetzt.split("\n").length).toBe(vorher.split("\n").length);
     const FR = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',

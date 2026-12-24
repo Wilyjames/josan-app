@@ -7,8 +7,8 @@
 //               neu?(), nach?(id), fuer?(ort, n), oeffnen?(), verlaufLuecke?() }
 //  Un effet arrivé trop tard (la valeur a changé entre-temps) est jeté. Un enregistrement refusé garde le brouillon et dit pourquoi.
 // ============================================================
-export const GRUND_MIN = 3, GRUND_MAX = 300;
-export const TEXT = Object.freeze({ nicht: "Nicht gespeichert. Bitte noch einmal versuchen.", grund: `Bitte einen Grund angeben (${GRUND_MIN} bis ${GRUND_MAX} Zeichen).` });
+export const GRUND_MAX = 300;
+export const TEXT = Object.freeze({ nicht: "Nicht gespeichert. Bitte noch einmal versuchen." });
 
 export const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const UNGERECHNET = Object.freeze({ berechenbar: false, satz: "Wirkung nicht berechenbar", grund: "", saetze: [], faelle: null, stunden: null, andere: [] });
@@ -84,8 +84,6 @@ export function lageBauen(porten) {
       const liste = (ids || Object.keys(Z.entwurf)).filter((id) => Object.prototype.hasOwnProperty.call(Z.entwurf, id)).map((id) => ({ id, regler: nach(id), wert: Z.entwurf[id] })).filter((x) => x.regler);
       if (!liste.length) return null;
       const grundVon = (r) => (Z.grund[r.id] ?? r.grundVorschlag ?? "").trim();
-      const ohneGrund = liste.filter((x) => x.regler.grundNoetig && grundVon(x.regler).length < GRUND_MIN);
-      if (ohneGrund.length) { setzen({ fehler: { ...Z.fehler, ...Object.fromEntries(ohneGrund.map((x) => [x.id, TEXT.grund])) } }); return null; }
       setzen({ laeuft: true, fehler: {}, letzte: null, meldung: null });
       const getan = [], fehler = {};
       for (const { id, regler, wert } of liste) {

@@ -94,7 +94,7 @@ describe("② Durchspielen, Übernehmen, Verwerfen, Zurücksetzen", () => {
     expect(attr(r, "data-fregler-ergebnis").length).toBe(1);
     expect(r.allesText()).toContain("2 beginnen wegen der Höchstlast später");
     expect(r.allesText()).toContain("Höchstlast von Einsatzleitung: keine Grenze → 2 pro Tag");
-    expect(geste(r, "uebernehmen").props.disabled).toBe(true);   // sans motif
+    expect(geste(r, "uebernehmen").props.disabled).toBe(false);   // motif facultatif (24.12)
     // un 2e Durchspielen : le verlauf n'est pas relu
     await geste(r, "rechnen").props.onClick(); r = await m.neu();
     expect(m.steuerungRepo.verlauf).toHaveBeenCalledTimes(1);

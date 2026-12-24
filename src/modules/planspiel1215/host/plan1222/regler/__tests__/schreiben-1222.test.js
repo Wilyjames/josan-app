@@ -62,9 +62,9 @@ describe("ce qui ne part pas", () => {
     expect(await nichts("frist.objektiv.ln_3t", 900)).toMatch(/von 1 bis 20 Werktage/); expect(await nichts("frist.objektiv.ln_3t", "")).toMatch(/Zahl/); expect(await nichts("frist.objektiv.ln_3t", 5)).toMatch(/gilt schon/);
     expect(await nichts("vertretung.lnb", "lohn")).toMatch(/geht hier nicht/); expect(await nichts("verteilung.z1", [])).toMatch(/Mindestens/); expect(await nichts("schwelle.s5", { min: 40, max: 20 })).toMatch(/kleiner/);
   });
-  it("sans droit, Lohn, raison trop courte", async () => {
+  it("sans droit, Lohn, raison trop longue", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, { profil: "lnb" })).toMatch(/Geschäftsführung/); expect(await nichts("selbst.global", 4, { profil: "master" })).toMatch(/nur die Geschäftsführung/);
-    expect(await nichts("frist.objektiv.vorschuss_2t", 3)).toMatch(/Lohn/); expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x" })).toMatch(/Grund/);
+    expect(await nichts("frist.objektiv.vorschuss_2t", 3)).toMatch(/Lohn/); expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x".repeat(301) })).toMatch(/Grund/);
   });
   it("quelqu'un a changé la valeur entre-temps, le droit a été retiré, ou la lecture tombe : rien n'est écrit", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, {}, (w) => { w.q.regler.fristen[0].wert = 4; })).toMatch(/seitdem geändert/);
