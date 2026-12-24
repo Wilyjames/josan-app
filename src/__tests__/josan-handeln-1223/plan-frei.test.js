@@ -48,3 +48,8 @@ it("déjà ailleurs ce jour-là : c'est un changement ; pas de Schicht là-bas :
   const h = p("Setz Bruno am Montag von 22 bis 6 Uhr in Testdorf als SiPo ein"); expect(h.frage).toContain("von 06:00 bis 14:00 Uhr, nicht von 22:00 bis 06:00"); expect(h.wahl.map((x) => x[1])).toEqual(["Plane Bruno Probst-Probe am 28.12.2026 in Testdorf BÜ als SI ein", "Plane Testdorf BÜ am 28.12.2026 von 22:00 bis 06:00 Uhr mit einem SI"]); expect(p("Setz Bruno am Montag von 6 bis 14 Uhr in Testdorf ein").satz).toContain("von 06:00 bis 14:00");
   expect(p("Setz Bruno am Montag in Testdorf ein").satz).toBe("Plane Bruno Probst-Probe am 28.12.2026 in Testdorf BÜ ein");
 });
+it("wer ersetzt ist, steht nicht mehr da ; sein Ersatz steht da (« abgerechnet als » zuerst, Wortlaut 436)", () => {
+  const w = { data: { stammdaten: { mitarbeiter: L }, weeks: [{ monday: "2026-12-28", blocks: [{ titles: sieben("Testdorf BÜ"), days: sieben({ uhrzeit: "06:00-14:00" }), pers: [{ perDay: sieben({ gemeldet: "Enno Sandmark", maId: "m4", abgerechnet: "Bruno Probst-Probe", abMaId: "m1", funktion: "SA" }) }] }] }] } }, p = (s) => planFrei(s, { welt: w, jetzt });
+  expect(p("Setz Bruno am Montag in Testdorf ein").frage).toContain("schon in Testdorf BÜ"); expect(p("Setz Enno am Montag in Testdorf ein").satz).toBe("Plane Enno Sandmark am 28.12.2026 in Testdorf BÜ ein");
+  expect(p("am Montag Alba statt Bruno").wahl.map((x) => x[0])).toEqual(["Bruno Probst-Probe herausnehmen", "Alba Testmann einsetzen"]); expect(p("am Montag Alba statt Enno").frage).toContain("steht am 28.12.2026 nicht im Plan");
+});

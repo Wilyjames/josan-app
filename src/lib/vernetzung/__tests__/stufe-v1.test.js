@@ -52,6 +52,9 @@ const V2_LESER = ["src/modules/assistent/wissen/fragen-quellen/zwilling.js", "sr
   "src/modules/verwaltung/anforderungSammeln.js" /* JUMEAU-2 24.12. : fasst die Dokument-Bitten eines Laufs je Person in eine Glocke zusammen ; die Aufträge selbst laufen wie bisher */,
   "src/modules/zwillingNacht/ersatzTun.js" /* SMART-3 24.12. : der Ausführer des Schritts « Ersatz über die Ersatzkette einplanen » (nur im Kommentar genannt) */, "src/modules/zwillingNacht/sofortStufe.js" /* SMART-3 24.12. : liest die Stufe und stellt den Auftrag durch stufeHandeln, die gemeinsame Tür */,
   "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/auftraege.js", "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
+  // + 24.12 (JUMEAU-2, S2) : « stoppe, was der Zwilling heute Nacht macht » dit Non par l'exécuteur UNIQUE (neinSagen), après le Ja ; la Steuerung lit la file et le nom d'un geste — gardé ci-dessous
+  "src/modules/assistent/voll1224/zwillingNacht.js", "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js",
+  "src/modules/assistent/voll1224/lnPruefen.js" /* 25.12. (S2) : ich.js seul, le profil de la session, pour la porte du LN — gardé ci-dessous */,
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -100,8 +103,18 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   it("la source « Zwilling » de Wily ne fait que LIRE les ordres (24.12.)", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/assistent/wissen/fragen-quellen/zwilling.js"), "utf8");
-    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen"]);
+    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))].sort()).toEqual(["lesen", "stopp"]);
+    // « stopp » LIT l'état du frein (aucun paramètre, une fonction « …_lesen ») : il n'arrête rien
+    expect(fs.readFileSync(path.join(RACINE, "src/lib/vernetzung/ausfuehren.js"), "utf8")).toContain('stopp: () => rpc("zwilling_bereich_stopp_lesen", {}),');
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
+  });
+  it("Wily « heute Nacht stoppen » dit seulement Non ; la Steuerung lit la file et un nom de geste (24.12.)", () => {
+    const liest = (f) => fs.readFileSync(path.join(RACINE, "src/modules", f), "utf8"), n = liest("assistent/voll1224/zwillingNacht.js"), l = liest("zwillingNeu/steuerung/lesen.js"), m = liest("zwillingNeu/steuerung/modell.js");
+    expect(n).toContain("neinSagen("); expect(n).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|rueckgaengigMachen|AUFTRAG_PORTEN[.[]|\.(insert|update|upsert|delete)\(|\bsSet\(/);
+    expect([...l.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((x) => x[1])).toEqual(["lesen"]);
+    expect([...m.matchAll(/lib\/vernetzung\/([\w.]+)/g)].map((x) => x[1])).toEqual(["gesten.js"]);
+    expect([...liest("assistent/voll1224/lnPruefen.js").matchAll(/lib\/vernetzung\/([\w.]+)/g)].map((x) => x[1])).toEqual(["ich.js"]);
+    for (const t of [l, m]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lesen.js"), "utf8");
