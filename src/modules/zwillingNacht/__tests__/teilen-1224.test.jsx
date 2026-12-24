@@ -37,3 +37,14 @@ describe("lot 4a · le partage", () => {
     expect(rufe).toEqual([["zwilling_nacht_probe_schreiben", { p_tag: MORGEN, p_merk: { tag: MORGEN, zahl: merk().zahl, geprueft: merk().geprueft, plaene: merk().plaene } }]]);
   });
 });
+
+describe("lot 4a · la ligne avec le résultat d'un autre bureau", () => {
+  it("avant le calcul : la phrase gardée, son heure, « wird neu gerechnet » ; sans calcul possible : la phrase et son heure seulement", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server"), { ErsatzplaeneBild } = await import("../ErsatzplaeneZeile.jsx"), { createElement: h } = await import("react");
+    const m = { ...merk(), satz: "Für morgen liegen 4 Ersatzpläne bereit.", um: JETZT - 600000 };
+    const a = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: m, jetzt: JETZT }));
+    expect(a).toContain("Für morgen liegen 4 Ersatzpläne bereit."); expect(a).toContain("Wird gerade neu gerechnet."); expect(a).not.toContain("Ansehen");
+    const b = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: m, jetzt: JETZT, laeuft: false }));
+    expect(b).toContain("Gerechnet heute um"); expect(b).not.toContain("Wird gerade neu gerechnet.");
+  });
+});
