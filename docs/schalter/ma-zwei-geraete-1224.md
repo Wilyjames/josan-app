@@ -26,6 +26,8 @@ Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/
 
 - Ist-Zeit et Anwesenheit : jugées par Schicht, plus sur toute la liste. Avant, un seul téléphone sans réseau suffisait : si un collègue entrait ses heures entre-temps, la saisie restait bloquée pour toujours. Maintenant elle part. La même personne a entré deux fois : la plus récente vaut, l'autre est tracée au Verlauf, et la barre dit « Alles gesendet. Du hattest zweimal eingetragen, es gilt deine neuere Eingabe. » Heures déjà vues par le bureau, Schicht passée à quelqu'un d'autre, semaine renumérotée : comme hier, une personne tranche. Une saisie bloquée avant la pose se libère à l'ouverture suivante.
 
+- Leistungsnachweis : par Schicht, la pièce entière. Avant, celui envoyé sans réseau du premier téléphone remplaçait sans un mot celui du second, pourtant plus récent. Maintenant le plus récent vaut, l'autre est tracé, et la barre dit la même phrase. Accepté par le bureau entre-temps : il reste. Refusé par le bureau : le refus visait l'ancien, le nouveau part. Autre Baustelle sous le même numéro : une personne tranche.
+
 ## Toujours (sans la clé)
 
 - « 1 Änderung wartet — … sie **wird** automatisch gesendet » (hier « werden »). Une saisie qui attend une décision n'est plus promise « automatisch ».

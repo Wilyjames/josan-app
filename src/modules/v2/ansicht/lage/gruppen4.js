@@ -5,7 +5,7 @@
 //  hier `gemessen: false` ; LAGE KLAR 23.12 : le groupe sans mesure n'est pas montré (jamais un 0 inventé). PUR, aucun import.
 // ============================================================
 export const GRUPPEN_FERMETURE = Object.freeze([
-  { key: "blockiert", zustand: "nicht_moeglich", text: "blockiert" },
+  { key: "blockiert", zustand: "nicht_moeglich", text: "nicht möglich" },
   { key: "zu_pruefen", zustand: "zu_bestaetigen", text: "zu prüfen" },
   { key: "fragil", zustand: "bereit", fragil: true, text: "fragil" },
   { key: "bereit", zustand: "bereit", fragil: false, text: "bereit" },

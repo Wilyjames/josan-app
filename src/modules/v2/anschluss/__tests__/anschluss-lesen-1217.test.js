@@ -1,4 +1,5 @@
 // V2-RACCORD · LOT 1 · concept 16.7 : le lecteur unique des données réelles (lecture seule, format du kern).
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { resolve } from "node:path";
 import { anschlussLesen, QUELLEN, pflichtQuellen, mitDatenstand, zustandZeile, fehlendeQuellen, datenWahl, V2_ECHTE_DATEN, fingerabdruck, stabilesJson } from "../index.js";
@@ -113,7 +114,11 @@ describe("16.7 · lecture seule, sans paie", () => {
   for (const f of ["index.js", "lesen.js", "quellen.js", "datenFehlen.js", "schalter.js", "fingerabdruck.js", "neuberechnen.js"]) {
     it(`${f} : aucune chaîne vers la paie, woche.js, supabase, réseau`, () => {
       const r = reinheit(resolve(__dirname, "..", f));
-      expect(r.dateien.filter((x) => PAIE.test(x))).toEqual([]);
+      // 24.12 : lib/lohnKontoProfile.js ne porte aucune donnée de paie (quels profils compte un DROIT) ; elle vient par sperrText → planspielRecht1223.
+      // Admise tant qu'elle n'importe que l'acteur de la session.
+      const recht = (x) => /\/src\/lib\/lohnKontoProfile\.js$/.test(x);
+      for (const x of r.dateien.filter(recht)) expect(readFileSync(x, "utf8").match(/from "[^"]+"/g)).toEqual(['from "./akteurKarte.js"']);
+      expect(r.dateien.filter((x) => PAIE.test(x) && !recht(x))).toEqual([]);
       expect(r.verboten).toEqual([]);
     });
   }

@@ -103,7 +103,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S54 | `src/modules/zwillingRegler/stufe5/stand.js` · L1-L28 | vorhanden | an derselben Stelle · 19/21 Ankerzeilen |
 | S55 | `src/modules/zwillingRegler/q2rest/objektVerlauf.js` · L1-L18 | vorhanden | an derselben Stelle · 16/16 Ankerzeilen |
 | S56 | `src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js` · L1-L24 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |
-| S57 | `src/modules/zwillingRegler/q6/simAbsicht.js` · L1-L32 | vorhanden | an derselben Stelle · 22/22 Ankerzeilen |
+| S57 | `src/modules/zwillingRegler/q6/simAbsicht.js` · L1-L32 | vorhanden | an derselben Stelle · 21/22 Ankerzeilen |
 | S58 | `src/modules/autopilotPlanung/tauschAuto.js` · L1-L21 | vorhanden | an derselben Stelle · 18/18 Ankerzeilen |
 | S59 | `src/modules/autopilotRessourcen/planer.js` · L1-L18 | vorhanden | an derselben Stelle · 13/13 Ankerzeilen |
 | S60 | `src/modules/zwillingRegler/q2/meinZwillingProfil.js` · L1-L19 | vorhanden | an derselben Stelle · 15/15 Ankerzeilen |

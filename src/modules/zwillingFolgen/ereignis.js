@@ -15,6 +15,13 @@ const abwesend = (art, a) => {
   if (!id || !von || !bis || bis < von) return null;
   return { ereignisse: [{ art, personId: id, von, bis }], wer: txt(a.name), ziel: txt(a.name) ? { ausfall: { wie: "person", name: txt(a.name) } } : null };
 };
+/** Une case du Wochenplan : par sa date (l'écran) ou par le nom de sa semaine (le bandeau du plan), son bloc et son jour (0 = lundi). */
+const zelle = ({ datum, woche, block, tag }) => {
+  if (!Number.isInteger(block) || !Number.isInteger(tag) || block < 0 || tag < 0 || tag > 6) return null;
+  return iso(datum) ? { datum: iso(datum), block, tag } : txt(woche) ? { woche: txt(woche), block, tag } : null;
+};
+/** « 7.00 - 15:00 » → { von: "07:00", bis: "15:00" }, ou null : pas une plage d'heures. */
+export const zeitspanne = (t) => { const m = /^\s*(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})\s*$/.exec(txt(t)); if (!m || +m[1] > 23 || +m[3] > 23 || +m[2] > 59 || +m[4] > 59) return null; const z = (h, mi) => `${String(+h).padStart(2, "0")}:${mi}`; return { von: z(m[1], m[2]), bis: z(m[3], m[4]) }; };
 /** L'id de la personne comme l'app la connaît ; sans fiche : « name:… », que le moteur retrouve si le nom est unique. */
 export const personId = ({ maId = "", name = "" } = {}) => txt(maId) || (txt(name) ? `name:${txt(name)}` : "");
 
@@ -44,9 +51,15 @@ export const GESTEN = Object.freeze({
     return { ereignisse: [{ art: "unterkunft_weg", hausId: id }], wer: txt(name), ziel: null };
   },
   /** Wochenplan · eine Schicht absagen (Status « Storniert » ou Ausfallschicht) : la Schicht sort du plan. `block`, `tag` : sa case dans la semaine de `datum`. */
-  schicht_absagen({ datum, block, tag, baustelle = "" } = {}) {
-    const d = iso(datum); if (!d || !Number.isInteger(block) || !Number.isInteger(tag) || block < 0 || tag < 0 || tag > 6) return null;
-    return { ereignisse: [{ art: "plan_aenderung", schicht: { datum: d, block, tag }, faelltAus: true }], wer: txt(baustelle), fall: "Wenn die Schicht ausfällt", ziel: null };
+  schicht_absagen({ datum, woche, block, tag, baustelle = "", vorher = null } = {}) {
+    const c = zelle({ datum, woche, block, tag }); if (!c) return null;
+    return { ereignisse: [{ art: "plan_aenderung", schicht: c, faelltAus: true, ...(vorher ? { vorher } : {}) }], wer: txt(baustelle), fall: vorher ? "Die Schicht ist abgesagt" : "Wenn die Schicht ausfällt", ziel: null };
+  },
+  /** Wochenplan · die Uhrzeit einer Schicht wurde geändert (`alt` → `neu`, « 07:00-15:00 ») : le moteur rejoue le changement sur la Schicht d'avant. */
+  schicht_zeit({ datum, woche, block, tag, alt, neu, baustelle = "" } = {}) {
+    const c = zelle({ datum, woche, block, tag }), a = zeitspanne(alt), n = zeitspanne(neu);
+    if (!c || !a || !n || (a.von === n.von && a.bis === n.bis)) return null;
+    return { ereignisse: [{ art: "plan_aenderung", schicht: c, von: n.von, bis: n.bis, vorher: { uhrzeit: `${a.von}-${a.bis}` } }], wer: txt(baustelle), fall: `Neue Zeit ${n.von}–${n.bis} statt ${a.von}–${a.bis}`, ziel: null };
   },
 });
 export const GESTEN_NAMEN = Object.freeze(Object.keys(GESTEN));
@@ -58,3 +71,20 @@ export function ereignisseAus(geste, daten) {
 }
 /** L'empreinte d'un geste : le même geste ne se recalcule pas à chaque rendu. */
 export const gesteSchluessel = (q) => (q ? JSON.stringify(q.ereignisse) : "");
+
+/**
+ * Le geste que le bandeau du Wochenplan vient d'enregistrer (lib/planung/planWirkung.js : { tag, aenderungen: [{ pfad, alt, neu }] }), pour le moteur.
+ * Seulement ce qu'il sait rejouer, dans UNE case : l'heure d'une Schicht, ou une Schicht passée à « Storniert ». Le reste : null, le bandeau d'hier.
+ * @returns { geste, daten } | null
+ */
+export function ausPlanAenderung(stand) {
+  const l = stand && !stand.rueckgaengig && Array.isArray(stand.aenderungen) ? stand.aenderungen : [], woche = txt(stand && stand.tag);
+  const in1 = l.filter((a) => a && Array.isArray(a.pfad) && a.pfad.length === 5 && a.pfad[0] === "blocks" && a.pfad[2] === "days");
+  if (!woche || !in1.length) return null;
+  const block = Number(in1[0].pfad[1]), tag = Number(in1[0].pfad[3]);
+  if (in1.some((a) => Number(a.pfad[1]) !== block || Number(a.pfad[3]) !== tag)) return null;   // plusieurs cases : un autre geste (copie d'un jour …)
+  const zeit = in1.find((a) => a.pfad[4] === "uhrzeit"), status = in1.find((a) => a.pfad[4] === "status");
+  if (status && txt(status.neu) === "Storniert" && txt(status.alt) !== "Storniert") return { geste: "schicht_absagen", daten: { woche, block, tag, vorher: { status: txt(status.alt) } } };
+  if (zeit && zeitspanne(zeit.alt) && zeitspanne(zeit.neu)) return { geste: "schicht_zeit", daten: { woche, block, tag, alt: txt(zeit.alt), neu: txt(zeit.neu) } };
+  return null;
+}

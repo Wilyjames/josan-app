@@ -16,7 +16,8 @@ export const MITARBEITER_MEHR = {
     leser(x) {
       const o = x.q.maOffen, l = liste(Array.isArray(o) ? o : o.liste), fehlt = Array.isArray(o) ? [] : liste(o.fehlt), grenze = fehlt.length ? `Gerade nicht gelesen: ${fehlt.join(", ")}. Vielleicht kommt noch etwas dazu.` : "", eng = l.filter((z) => z.g === 0).length, sauber = (s) => txt(s).replaceAll(" · ", ", ");
       if (!l.length) return fehlt.length ? nichtGelesen("Was für mich offen ist", grenze, HEUTE) : satz("Für dich ist gerade nichts offen.", [], { ziel: HEUTE });
-      return satz(`Für dich ${l.length === 1 ? "ist noch 1 Sache" : `sind noch ${l.length} Sachen`} offen${eng ? `, ${eng === l.length ? "" : `${eng} davon `}dringend` : ""}.`, l.map((z) => ({ text: `${sauber(z.verb)}${z.zahl ? ` (${z.zahl})` : ""}${z.sub ? `: ${sauber(z.sub)}` : ""}${z.due ? `, ${sauber(z.due)}` : ""}${GRUPPE[z.g] && z.g === 0 ? " (dringend)" : ""}`, ziel: HEUTE })), { ziel: HEUTE, max: 20, ...(grenze ? { grenze } : {}) });
+      return satz(eng && eng < l.length ? `Für dich: ${l.length} Sachen offen, ${eng} davon dringend.` : `Für dich ${l.length === 1 ? "ist noch 1 Sache" : `sind noch ${l.length} Sachen`} offen${eng ? ", dringend" : ""}.`,   // MA-3 : auf der Karte steht die ganze Zahl vor « davon dringend »
+        l.map((z) => ({ text: `${sauber(z.verb)}${z.zahl ? ` (${z.zahl})` : ""}${z.sub ? `: ${sauber(z.sub)}` : ""}${z.due ? `, ${sauber(z.due)}` : ""}${GRUPPE[z.g] && z.g === 0 && !/dringend/i.test(`${z.verb} ${z.sub} ${z.due}`) ? " (dringend)" : ""}`, ziel: HEUTE })), { ziel: HEUTE, max: 20, ...(grenze ? { grenze } : {}) });
     },
   },
   "ma-f25": {   // dieselbe Zeile wie im Plan (« LN: fehlt », « hochgeladen », « geprüft ») : nur für Schichten, deren LN er abgibt

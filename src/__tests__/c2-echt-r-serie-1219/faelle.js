@@ -106,7 +106,7 @@ export const FAELLE = [
       { stand: R41(1), schirme: ["krise"], muss: [/Std\. möglich, wenn bestätigt 0 Std\./, /Teams vollständig 0 von 1/] }],
     fehlt: { stand: ohneWoche(R41(0)), ...WOCHE_FEHLT } },
   { id: "R50", bank: "src/modules/v2/recette/__tests__/rejeu-1218.test.js",
-    echt: [{ stand: R50, schirme: ["lageVoll", "krise"], muss: [/MA-05 \(100: Nachweis für 100 abgelaufen – laut App nicht gesperrt, bitte bestätigen\)/,
+    echt: [{ stand: R50, schirme: ["lageVoll", "krise"], muss: [/MA-05 \(100: Nachweis für 100 abgelaufen, nicht gesperrt\)/,
       /Quelle nicht gelesen: Mitarbeiter-Dokumente/, /Teams vollständig 1 von 1/, /Qualifikationen: gelesen/] }],
     fehlt: { stand: { ...R50, qualis: null }, schirme: ["wochenplan"], muss: [/Qualifikationen: nicht gelesen/] } },
   { id: "R52", bank: "src/modules/v2/ansicht/lage/__tests__/lage-voll-1218.test.jsx",

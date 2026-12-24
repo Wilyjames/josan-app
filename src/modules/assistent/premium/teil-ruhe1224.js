@@ -12,6 +12,11 @@ export const antwort = (P) => `
 ${P} .ja-antwort .ja-satz{padding:var(--sp-2) 0;font-weight:500;line-height:1.45;color:var(--tinte)}
 ${P} .ja-antwort .ja-satz+.ja-satz{border-top:1px solid var(--linie-weich)}
 ${P} .ja-antwort .ja-satz .ja-satz-w{font-weight:400;color:var(--tx-muted)}
+${P} .ja-antwort .ja-satz-tun{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:0}
+${P} .ja-antwort .ja-satz-tun>span{flex:1 1 auto;min-width:0;padding:var(--sp-2) 0}
+${P} .ja-antwort .ja-satz-tun>.ja-tun{flex:0 0 auto;min-height:var(--tap);padding:0 0 0 var(--sp-2);border:0;background:none;box-shadow:none;color:var(--tinte);font:inherit;font-size:var(--fs-sm);font-weight:650;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:.25em;cursor:pointer}
+${P} .ja-antwort .ja-satz-tun>.ja-tun:hover{text-decoration-color:currentColor}
+${P} .ja-antwort .ja-satz-tun>.ja-tun:focus-visible{text-decoration-color:currentColor}
 ${P} .ja-antwort .ja-block:has(>.ja-satz){gap:0}
 ${P} .ja-antwort .ja-block>.ja-satz~.ja-quelle{margin-top:var(--sp-2)}
 ${P} .ja-antwort .ja-block-t,${P} .ja-antwort .ja-hinweise-t,${P} .ja-briefing{font-size:var(--fs-sm);letter-spacing:0;text-transform:none}

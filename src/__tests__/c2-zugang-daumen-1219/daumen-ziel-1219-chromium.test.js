@@ -61,7 +61,7 @@ const ECRANE = [
 const SCHRIFT = "html,body{margin:0;font-family:system-ui,sans-serif;background:#fff}#wurzel{padding:1rem;max-width:90rem;margin:0 auto}";
 
 let c, skript;
-beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/modules/planspiel1215/host/plan1222/ville-uploads/lesen.js"] });   // K4 22.12 : chargé par belegQuelle1222.js sous planspiel:ville_uploads_1222 seulement, clé absente ici
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/modules/planspiel1215/host/plan1222/ville-uploads/lesen.js", "src/modules/zielPlan1224/ZielPlanHost.jsx#ZielPlanHost"] });   // K4 22.12 : chargé par belegQuelle1222.js sous planspiel:ville_uploads_1222 seulement, clé absente ici
   }, 240000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
