@@ -8,6 +8,7 @@
 //  Aucune clé (erreur certaine), aucune migration. PAIE : aucun lien.
 // ============================================================
 import { STRENG_FRIST_MS } from "./lexofficeStatus.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 const FREI = new Set(["wartet", "fehler", "gesendet"]);          // libérée : elle part, ou elle est partie
 const NOCH = new Set(["wartet_freigabe", "trocken", "aufgegeben"]);   // pas libérée
@@ -35,7 +36,7 @@ export function freigabeUrteil(e, status) {
     return { frei: false, text: "Keine Antwort vom Server.", grund: "Ob der Tankbeleg schon freigegeben ist, steht noch nicht fest. Bitte noch einmal senden — er wird nicht doppelt angelegt." };
   }
   if (weg && NOCH.has(status)) return { frei: false, text: "Nicht gesendet.", grund: "Der Server hat nicht geantwortet. Bitte noch einmal senden." };
-  return { frei: false, text: "Nicht gesendet.", grund: String((e && e.message) || "") };
+  return { frei: false, text: "Nicht gesendet.", grund: fehlerKlartext(String((e && e.message) || "")) };
 }
 
 /** L'état de CETTE unité, lu au serveur (jamais le cache) ; undefined si illisible. */

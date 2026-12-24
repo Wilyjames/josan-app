@@ -20,7 +20,7 @@ import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
 import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen, lexofficeVorabPlanen, strengGesperrt, STRENG_OHNE_GRUND, STRENG_NICHT_MOEGLICH } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
-import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js"; import { mitAntwortFrist, freigabeKlaeren } from "../lexofficeFreigabeKlar1224.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
+import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import LexofficeVorschauBlatt from "./LexofficeVorschauBlatt.jsx"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from "../lexofficeVorschau1214.js"; import { mitAntwortFrist, freigabeKlaeren } from "../lexofficeFreigabeKlar1224.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -152,7 +152,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (u) lexofficeVeraltet().catch(() => {});
       if (u && u.frei) { setAblehnung(null); setFrage(-1); setFelder(null); setBlatt(null); if (nachher) nachher(); if (toast) toast("✓ " + tt(u.text)); return; }
       if (toast) toast(u ? tt(u.text) + (u.grund ? " " + tt(u.grund) : "") : tt("Nicht möglich") + " — " + String((e && e.message) || ""));
-      if (vs) setAblehnung({ teil: z.teil_id || null, text: u ? u.text : "Nicht gesendet.", grund: u ? u.grund : String((e && e.message) || "") });   // 24.12 : écrit dans la feuille
+      if (vs) setAblehnung({ teil: z.teil_id || null, text: u ? u.text : "Nicht gesendet.", grund: u ? u.grund : fehlerKlartext(String((e && e.message) || "")) });   // 24.12 : écrit dans la feuille
     } finally { setBusy(false); }
   };
   // M3 08.12 schon-da : « Als erledigt markieren » — rien ne part, la ligne passe au vert
