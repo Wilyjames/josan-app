@@ -62,13 +62,15 @@ describe("F40 S3 · correctif 20261218595200 — une fonction à deux titulaires
   });
   it("non-régression : une fonction sans titulaire reste « Funktion ungedeckt »", async () => {
     await q("insert into public.tagesbericht_funktionen (id, name, geteilt) values ('patch_leer', 'Leere Funktion', false)");
+    await q("insert into public.tagesbericht_ablaeufe (id, name, schritte) values ('patch_leer', 'Probe', $1::jsonb)", [JSON.stringify([{ nr: 1, funktion_id: "patch_leer", titel: "A" }])]);   // 005800 : seule une fonction qu'un Ablauf emploie attend quelqu'un
     await ticken();
     const t = await service("select public.tagesbericht_traeger_am('patch_leer', date '2026-12-16') r");
     const f = await q("select offen, titel from public.zwilling_fakten where id = 'ereignis:verantwortlich_fehlt:funktion:patch_leer'");
     expect(f).toEqual(t.art === "ungedeckt" && !t.konflikt && t.werktag && t.in_kraft
-      ? [{ offen: true, titel: "Funktion ungedeckt — Vertretung oder Übergabe klären" }] : []);
+      ? [{ offen: true, titel: "Funktion ungedeckt: Leere Funktion — Vertretung oder Übergabe klären" }] : []);
   });
   it("inverse : corps de 540300 rendu (le bug revient), puis la migration rejouée ferme le fait au tick suivant", async () => {
+    await W.exec(datei("supabase/migrations/20261218595200_v2_l2_konflikt_gedeckt.sql"));   // le corps a été récrit depuis (005500, 005800) : on juge ici le correctif lui-même
     const mit = await def("v2_befund_l2_ticken");
     await W.exec(datei("supabase/rollback/20261218595200_v2_l2_konflikt_gedeckt_inverse.sql"));
     const ohne = await def("v2_befund_l2_ticken");

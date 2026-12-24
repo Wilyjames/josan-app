@@ -10,6 +10,7 @@
 //   ⑤ l'échec d'une moitié ne retient pas l'autre : il se note.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -115,7 +116,7 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
       // clé d'origine ; aucune restrictive hormis konto_gueltig_sperre.
       const alle = await q("select policyname, permissive, cmd, qual from pg_policies where tablename = $1", [t]);
       const pol = alle.filter((x) => x.permissive === "PERMISSIVE").map(({ cmd, qual }) => ({ cmd, qual }));
-      expect(pol, t).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+      expect(nachSchluesselZeilen(pol), t).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
       expect(alle.filter((x) => x.permissive !== "PERMISSIVE").map((x) => x.policyname).filter((n) => n !== "konto_gueltig_sperre"), t).toEqual([]);
       // écrire : refusé par la RLS (aucune policy d'écriture), même avec les droits de table de Supabase
       await db.exec("set role authenticated");

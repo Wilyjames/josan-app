@@ -26,7 +26,6 @@ const WO = {
   spaeter: ["Eine Sache lege ich per Satz noch nicht auf später.", "In deiner Lage hat jede Sache den Knopf „Später“.",LAGE, "Lage"],
   uebergeben: ["Eine Sache übergebe ich per Satz noch nicht.", "Sag mir: „Frag die Einsatzleitung, ob …“. Dann geht die Frage dorthin und die Antwort kommt zu dir zurück. Ein Dossier gibst du in der Lage weiter.",LAGE, "Lage"],
   herkunft: ["Welche Zahl meinst du?", "Unter jeder Antwort steht „Warum?“ und „Zur Quelle“. Frag mich die Zahl noch einmal, dann zeige ich, woraus sie gerechnet ist.", null],
-  besterplan: ["Den besten Plan rechnet der Wochenplan, nicht dieses Feld.", "Öffne den Wochenplan und wähle „Woche vorschlagen“: Dort stehen die Varianten mit ihren Gründen.", { view: "plan" }, "Wochenplan"],
 };
 
 export const SMART = {

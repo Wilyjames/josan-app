@@ -113,7 +113,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (c.etwas && !c.rest.length && (mitUnd || korrektur || k !== q || teile(n).length <= 4)) return weiter(c, `und ${n}?`, G, z, q);
 
   // « und wer fehlt? » : un nouveau sujet au même endroit, le même jour. « Wer fehlt morgen bei Nord? » : une question entière, rien n'est repris.
-  const dort = DORT.exec(n); if (!FRAGT.test(n) || !(mitUnd || korrektur || dort || FUERWORT.test(n))) return null;
+  const da = DORT.exec(n), dort = da && !ort && /baustelle/iu.test(da[0]) ? null : da; if (!FRAGT.test(n) || !(mitUnd || korrektur || dort || FUERWORT.test(n))) return null;
   let s = n, neu = false; const eine = wer || (L(G.personen).length === 1 ? G.personen[0] : null);
   if (dort) { s = txt(s.replace(DORT, " ")); neu = true; }
   if (!c.person && !c.offen && FUERWORT.test(s) && !VIELE.test(s)) {

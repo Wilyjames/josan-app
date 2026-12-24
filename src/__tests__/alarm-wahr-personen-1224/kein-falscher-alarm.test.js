@@ -12,6 +12,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { ABRECHNUNG_ART, entscheidungsQuelleAbrechnung } from "../../modules/zeitbefund/abrechnung.js";
 import { ohneGeschlosseneMonate } from "../../modules/zeitbefund/ohneGeschlossen1224.js";
 import { auMahnungen } from "../../modules/abwesenheit/logic.js";
+import { autoTodos } from "../../modules/todo/logic.js";
 import { eskalationen } from "../../modules/koordination/logic.js";
 
 const JETZT = new Date("2026-10-13T08:00:00+02:00");   // Dienstag, 08:00 in Berlin
@@ -139,4 +140,10 @@ describe("AU fehlt", () => {
   it("echt : keine AU, eine Mahnung", () => expect(zahl(a)).toBe(1));
   it("die AU liegt an einer anderen Krankmeldung, die alle Tage deckt : keine Mahnung", () => expect(zahl(a, b)).toBe(0));
   it("sie deckt nicht alle Tage, ist abgelehnt oder gehört jemand anderem : die Mahnung bleibt", () => expect([zahl(a, { ...b, bis: "2026-10-05" }), zahl(a, { ...b, status: "abgelehnt" }), zahl(a, { ...b, maId: "m-b" })]).toEqual([1, 1, 1]));
+});
+
+describe("Aufgabe « Dokument abgelaufen »", () => {
+  const eine = (sperrt) => autoTodos({ dokAblauf: [{ refId: "d-1", maName: "A. Muster", typ: "Schein", ablauf: "2026-10-01", abgelaufen: true, sperrt }] }, JETZT)[0];
+  it("echt : die Sperre ist an und schließt die Person", () => expect([eine(true).beschreibung.includes("nicht planbar"), eine(true).prioritaet]).toEqual([true, "kritisch"]));
+  it("ohne Sperre ist niemand gesperrt : kein « nicht planbar », nicht kritisch", () => expect([eine(false).beschreibung, eine(false).prioritaet]).toEqual(["Schein ist abgelaufen. Verlängerung anfordern.", "wichtig"]));
 });

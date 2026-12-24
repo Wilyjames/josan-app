@@ -32,8 +32,26 @@ export function aufzaehlen(namen, max = 2) {
 /** Les métiers qui portent ces Abläufe (zustaendig.gen.json, la table de « Mein digitaler Zwilling »). null = table pas lue. */
 export function werVon(zustaendig, ids) {
   if (!zustaendig) return null;
-  const s = new Set(ids);
-  return Object.entries(zustaendig).map(([p, l]) => [p, L(l).filter((x) => s.has(x)).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([p]) => DROLE_LABEL[p] || p);
+  if (typeof zustaendig !== "object") { const s = new Set(ids); return Object.entries(zustaendig).map(([p, l]) => [p, L(l).filter((x) => s.has(x)).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([p]) => DROLE_LABEL[p] || p); }
+  const je = werJe(zustaendig), profile = Object.keys(zustaendig), n = new Map();
+  for (const id of new Set(ids)) { const e = je.get(id); if (e) for (const [i, k] of e) n.set(i, (n.get(i) || 0) + k); }
+  return [...n].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([i]) => DROLE_LABEL[profile[i]] || profile[i]);   // le plus chargé d'abord ; à égalité, l'ordre de la table
+}
+/** VITESSE (24.12., ordre du Chef) : la table des métiers rangée par Ablauf, une fois par table lue. */
+const WER = new WeakMap();
+function werJe(zustaendig) {
+  let m = WER.get(zustaendig);
+  if (!m) { m = new Map(); Object.values(zustaendig).forEach((l, i) => { for (const x of L(l)) { let e = m.get(x); if (!e) m.set(x, (e = new Map())); e.set(i, (e.get(i) || 0) + 1); } }); WER.set(zustaendig, m); }
+  return m;
+}
+/** Le nombre de « Zuletzt umgestellt (n) », compté une fois par lecture (avant : toute la liste refaite à chaque question). */
+const GEZEIGT = new WeakMap();
+function gezeigtZahl(verlauf, pult) {
+  if (!Array.isArray(verlauf)) return null;
+  if (!pult || typeof pult !== "object") return verlaufSicht(verlauf, pult).length;
+  let m = GEZEIGT.get(verlauf); if (!m) GEZEIGT.set(verlauf, (m = new WeakMap()));
+  if (!m.has(pult)) m.set(pult, verlaufSicht(verlauf, pult).length);
+  return m.get(pult);
 }
 /** Les cas de la semaine d'un Ablauf ; null = semaine pas lue. */
 export const faelleAblauf = (woche, id) => { const l = faelleVon(woche, { ablaeufe: [{ id }] }); return l ? summe(l) : null; };
@@ -41,8 +59,8 @@ export const faelleAblauf = (woche, id) => { const l = faelleVon(woche, { ablaeu
 /** Depuis quand le réglage vaut : la dernière ligne du Verlauf qui le touche. */
 export function seitWann(verlauf, ziele, jetzt, was = "diesen Bereich", gezeigt = null) {
   if (!Array.isArray(verlauf)) return { am: null, text: "Nicht gelesen." };
-  const n = Array.isArray(gezeigt) ? gezeigt.length : verlauf.length;   // le même nombre que « Zuletzt umgestellt (n) » en bas de la page
-  const z = verlauf.filter((v) => v && ziele.includes(v.ziel)).sort((a, b) => String(b.am).localeCompare(String(a.am)))[0];
+  const n = Number.isInteger(gezeigt) ? gezeigt : Array.isArray(gezeigt) ? gezeigt.length : verlauf.length;   // le même nombre que « Zuletzt umgestellt (n) » en bas de la page
+  let z; for (const v of verlauf) if (v && ziele.includes(v.ziel) && (!z || String(v.am).localeCompare(String(z.am)) > 0)) z = v;   // la plus récente ; à égalité, la première de la liste (comme le tri d'avant)
   if (!z) return { am: null, text: n ? `Nicht bekannt: Unter den letzten ${n} Umstellungen ist keine für ${was}.` : "Nicht bekannt: Im Verlauf steht noch keine Umstellung." };
   const vor = z.vorher && z.vorher.stufe, wer = DROLE_LABEL[z.von_profil];
   return { am: z.am, text: [`Seit ${wann(z.am, jetzt)} Uhr`, wer ? `, umgestellt von: ${wer}` : "", ".", Number.isInteger(vor) ? ` Vorher: „${satzVon(vor)}“.` : "", z.grund ? ` Grund: ${satz(z.grund)}` : ""].join("") };
@@ -77,7 +95,7 @@ function ohneIhn({ faelle, wer, steht, einzeln = false }) {
 /** Les réponses d'un Bereich : [{ id, frage, zeilen }], dans l'ordre de l'écran. */
 export function bereichAuskunft(d, b, jetzt) {
   const g = gruppeVon(d.pult, b.id), aus = b.zustand === "aus", steht = b.zustand === "gestoppt"; if (!g) return [];
-  const faelle = faelleVon(d.woche, g), seit = b.stufe == null && !steht ? null : seitWann(d.verlauf, bereichZiele(b.id), jetzt, undefined, verlaufSicht(d.verlauf, d.pult));
+  const faelle = faelleVon(d.woche, g), seit = b.stufe == null && !steht ? null : seitWann(d.verlauf, bereichZiele(b.id), jetzt, undefined, gezeigtZahl(d.verlauf, d.pult));
   const zeile = (id, frage, ...z) => ({ id, frage, zeilen: z.filter(Boolean) });
   if (aus) return [zeile("was", "Was er tut", "Er meldet hier nur. Kein Schalter auf dieser Seite ändert das."), zeile("ohne", "Wer es macht", (() => { const w = werVon(d.zustaendig, g.ablaeufe.map((a) => a.id)); return w ? `${aufzaehlen(w, 4)}.` : "Nicht gelesen."; })())];
   const alle = g.ablaeufe.map((a) => ({ a, n: selbstVon(a, d.pult.schluessel, false), f: faelleAblauf(d.woche, a.id) || 0 }));
@@ -96,7 +114,7 @@ export function bereichAuskunft(d, b, jetzt) {
 export function ablaufAuskunft(d, id, selbst, jetzt) {
   const a = ablaufVon(d.pult, id); if (!a) return [];
   const wer = werVon(d.zustaendig, [id]), faelle = faelleVon(d.woche, { ablaeufe: [{ id }] }), eigen = a.quelle && !["domaene", "standard"].includes(a.quelle);
-  const rueck = a.schritte.some((s) => s.deckel >= 4 && s.rueckweg), b = seitWann(d.verlauf, eigen ? [`ablauf:${id}`] : bereichZiele(a.domaene), jetzt, eigen ? "diesen Ablauf" : "seinen Bereich", verlaufSicht(d.verlauf, d.pult));
+  const rueck = a.schritte.some((s) => s.deckel >= 4 && s.rueckweg), b = seitWann(d.verlauf, eigen ? [`ablauf:${id}`] : bereichZiele(a.domaene), jetzt, eigen ? "diesen Ablauf" : "seinen Bereich", gezeigtZahl(d.verlauf, d.pult));
   const melden = a.signal ? aufzaehlen([...a.signal.an, a.signal.mitarbeiter ? "die Mitarbeiter, die es betrifft" : ""], 4) : "";
   return [
     { id: "wen", frage: "Für wen", zeilen: [wer ? (wer.length ? `Zuständig: ${aufzaehlen(wer, 4)}.` : "Wer zuständig ist, ist nicht eingetragen.") : "Wer zuständig ist, ist nicht gelesen.", melden ? `Nachricht bekommt: ${melden}.` : ""].filter(Boolean) },

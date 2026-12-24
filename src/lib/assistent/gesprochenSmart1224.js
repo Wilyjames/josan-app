@@ -49,7 +49,6 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),
-  B(`was ist der beste plan(?: für)?(?: diese| die| nächste| kommende)?(?: woche)?|wie (?:sieht|sähe) der beste plan(?: für (?:diese|nächste) woche)? aus`, Z("sm-f7", "besterplan")),
   B(`was kann ich(?: dich| hier| josan)?(?: alles)? fragen|was (?:darf|soll) ich dich fragen|wobei (?:kannst|hilfst) du(?: mir)?(?: helfen)?|wozu bist du(?: da| gut)`, "Was kannst du für mich tun"),
 ];
 /** Mitarbeiter : was es auf seinem Telefon von Smart gibt. */

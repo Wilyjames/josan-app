@@ -15,7 +15,7 @@ export const LAGE_APP_WAHR = Object.freeze([
 ]);
 export const LAGE_JSX_WAHR = Object.freeze([
   Object.freeze(["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { reiterFuer } from \"../../../lib/entscheidungen.js\"; import { leerSatz } from \"../../../lib/planUngelesen.js\"; import { absageText } from \"../absageHeute.js\"; import { herkunftVon ", "import { herkunftVon "]),
-  Object.freeze(["const reiterZu = (view, regel) => { const r = view === \"ln\" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = ", "const ZAHL_FMT = "]),
+  Object.freeze(["const reiterZu = (view, regel) => { const r = view === \"ln\" && zwillingEinsAn() ? (regel === \"rechnung_fehlt\" ? \"rechnung\" : reiterFuer(regel)) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = ", "const ZAHL_FMT = "]),
   Object.freeze(["leer\">{tt(leerSatz(\"Heute ist niemand eingeplant.\"))}</p>", "leer\">{tt(\"Heute ist niemand eingeplant.\")}</p>"]),
   Object.freeze(["     {b.absagen ? <span className=\"sx-pille sx-pille-gelb\" data-anker=\"start.heute.absage\" title={tt(\"Als Nachricht gemeldet, im Wochenplan steht die Person noch\")}><i aria-hidden=\"true\" />{tt(absageText(b.absagen))}{b.fehlt ? ` · ${b.fehlt} ${tt(b.fehlt === 1 ? \"Person fehlt\" : \"Personen fehlen\")}` : \"\"}{b.unbestaetigt ? ` · ${b.unbestaetigt} ${tt(\"unbestätigt\")}` : \"\"}</span> : b.fehlt ? ", "     {b.fehlt ? "]),
   Object.freeze([", anker: null, ...reiterZu(z.view, \"ln_fehlt\") })}>{", ", anker: null })}>{"]),
