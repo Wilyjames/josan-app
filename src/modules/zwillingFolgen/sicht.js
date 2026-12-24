@@ -25,6 +25,13 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   if (!L(r.ereignisse).length) return null;
   const minuten = r.summe.minuten, S = L(r.schichten);
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
+  // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
+  if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
+    const frei = new Set(S.flatMap((s) => L(s.personen))).size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
+    const was = "fallen aus dem Auftrag", satz = [frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wen.length ? `Betroffen: ${wen.join(", ")}.` : ""].filter(Boolean).join(" ");
+    return { art: "folgen", zahl: std(minuten), was, loesung: { da: false, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
+      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+  }
   const o = L(r.optionen)[0] || null, vorher = r.lage.vorher.minutenOffen;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : null;
   // le moteur compte l'heure par Schicht : une Schicht déjà ouverte avant le geste n'ouvre aucune heure de plus, mais elle perd une personne. Dit ainsi, jamais « 0 Std. »
