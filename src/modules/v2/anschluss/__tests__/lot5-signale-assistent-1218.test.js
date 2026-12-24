@@ -116,7 +116,7 @@ describe("③ 15.3 — Wily lit le modèle V2", () => {
     expect(a.zeilen.map((z) => z.text)).toEqual(["Nicht möglich: Ost · Mi 16.12., 6–14 Uhr · fehlt 1 × 150", "Zweimal eingeplant: MA-01 · Mo 14.12., 22–6 Uhr (Nord und Süd)",
       "V1 (Machbarkeit): nicht gelesen"]);   // LOT 4f : la réponse V1 à côté (outil wochePruefen non injecté ici)
     expect(a.rahmen).toMatchObject({ ausgefuehrt: false, vollstaendig: true, fehlendeDaten: ["Mitarbeiter-Dokumente nicht gelesen", "Schulungen nicht gelesen"] });   // LOT 4b : Qualifikationen/Abwesenheiten lues par les juges sans paie
-    expect(a.grenze).toMatch(/Josan führt nichts aus.*Nicht gelesen: Mitarbeiter-Dokumente, Schulungen — solange ist kein Verdikt „bereit“/);
+    expect(a.grenze).toMatch(/Wily führt nichts aus.*Nicht gelesen: Mitarbeiter-Dokumente, Schulungen — solange ist kein Verdikt „bereit“/);
     expect(a.ziel).toEqual({ view: "plan" });
   });
   it("une demande d'action : rien exécuté ; investissement : P0/P1 sans coût", () => {

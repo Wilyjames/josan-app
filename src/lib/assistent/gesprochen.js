@@ -181,7 +181,7 @@ const ALLTAG = [
   B("(?:welche|wie viele|bei welchen|gibt es)(?: aktive[n]?)? baustellen? (?:hat|haben|sind|ist|fehlt|fehlen)?(?: noch)? ?(?:keine rechnung|ohne rechnung|die rechnung|eine rechnung)(?: noch)?", Z("wi-f11")),
   B("(?:welche rechnungen fehlen|wo fehlt(?: noch)? (?:die|eine) rechnung|was (?:kann|können|darf|dürfen) (?:ich|wir)(?: .*)? (?:abrechnen|in rechnung stellen|fakturieren)|was ist(?: noch)? nicht (?:abgerechnet|fakturiert))(?: noch)?", Z("wi-f11")),
   B("welche maßnahmen? (?:hat|haben|war|waren|ist|sind)(?: noch)? (?:nicht (?:gewirkt|geholfen|wirksam|gebracht)|nichts (?:gebracht|genützt)|unwirksam|wirkungslos)(?: gewesen)?", Z("qm-f11")),
-  B("was hat(?: uns)? josan(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
+  B("was hat(?: uns)? (?:josan|w[iy]l+(?:[iy]e?|ey))(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
   B(`(?:wie hoch (?:sind|waren)|was sind|was kosten uns|wie viel (?:sind|waren|kosten)) (?:die |unsere )?(fahrt|reise)(?:kosten)?${ZEITEN}(?: insgesamt)?`, Z("wi-f9", "$1 $2")),
   B(`(?:was sind |wie sind |zeig(?: mir)? )?(?:die |unsere |alle )?(fahrt|reise)kosten${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1 $2")),   // « Fahrtkosten im November »
   B(`(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant

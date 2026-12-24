@@ -139,7 +139,7 @@ export const BEGRIFFE = Object.freeze({
   vergleiche: "vergleich compar karsilastir porownaj",
   stundenkunde: "bekommen geleistet erhalten recu livre received delivered =aldi verildi otrzymal primit",
   verhindert: "verhindert vermieden empeche evite prevent avoided onledi engelledi zapobieg uniknal prevenit evitat impiedicat uniknieto =evitat =gebracht",
-  josan: "=josan josans",
+  josan: "=josan josans =wily =wilys =willy =wyli =vily",
   // --- Projekte
   annehmen: "annehmen =nehmen accepter accept =take_on kabul przyjac accepta =schaffen =stemmen",
   fueruns: "=uns =dafur nous =us =bize =bizde =nam =ne",
@@ -422,7 +422,7 @@ export const MUSTER = Object.freeze({
   "wi-f4": ["kosten nicht zugeordnet", "kosten zugeordnet", "kosten zugeordnet baustelle", "kosten nicht baustelle !tank !rechnung", "kosten zugeordnet nicht baustelle"],
   "wi-f5": ["kosten auffaellig !tank"],
   "wi-f6": ["wieviel stunden kunde", "stunden kunde !lohn"],
-  "wi-f7": ["josan verhindert", "wily verhindert", "willy verhindert"],
+  "wi-f7": ["josan verhindert"],
   // Projekte
   "pro-f7": ["meistauftrag", "meistauftrag kunde", "meistauftrag kunde wer", "meistauftrag wer", "meistauftrag kunde auftrag", "meistauftrag auftrag"],
   "pro-f8": ["angebot", "angebot offen", "angebot wartet", "angebot kunde", "angebot wartet kunde", "angebot offen kunde"],

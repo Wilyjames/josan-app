@@ -34,6 +34,7 @@ const LADEPHASE = [
   ["schichten = null, antraege = null }) {\n  const teile = heuteBueroTeile({ schichten, antraege });", "schichten = null, antraege = null, laedt = false }) {\n  const teile = heuteBueroTeile({ schichten, antraege, laedt });"],
   ["const heute = heuteIso();", "const heute = heuteIso(), laedt = useLadephase();"],
   ["antraege={antraege} />;", "antraege={antraege} laedt={laedt} />;"],
+  ["<b>Josan</b>: {teile.map", "<b>Wily</b>: {teile.map"],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
 ];
 
 beforeAll(async () => {

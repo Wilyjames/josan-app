@@ -12,7 +12,7 @@ export const DATEI_BLEIBT = [
 /** L'entreprise ou l'app, reconnue à ses mots voisins. `#` = la place de « Josan ». */
 const FIRMA = [
   /#[- ](Bahnbetrieb|GmbH|Cockpit|Crew|Team|Test|Formular|Maßnahme|Netz|Export|Bestand|Datenbestand|Backup|Baukasten|Kommunikation|Mitarbeiter|Rechnung)/,
-  /#-App(?!-Hülle)/, /[Ww]illkommen bei #/, /nicht (von|bei) „?#/, /Auftrag #$/, /, nicht #/, /ob # oder eine Fremdfirma/, /\(# \/ Fremdfirma/, /mit „#“ gefüllt/, /InfraGO \/ #/,
+  /#-App(?!-Hülle)/, /[Ww]illkommen bei #/, /nicht (von|bei) „?#/, /Auftrag #["'`]?$/, /, nicht #/, /ob # oder eine Fremdfirma/, /\(# \/ Fremdfirma/, /mit „#“ gefüllt/, /InfraGO \/ #/,
   /Eingang bei #/, /Nutzen für #/, /was die V2 # bringt/, /Gesundheit von # selbst/, /Apps › #/, /# folgen/, /# speichert keine Aufnahme/, /# und Bezad/, /#\.invalid/, /von # per E-Mail/, /# stellt eine Verbesserung/,
 ];
 const GRENZE = "A-Za-zÄÖÜäöüß0-9_";

@@ -42,6 +42,8 @@ const sha = (s) => createHash("sha256").update(s).digest("hex");
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const AN = { "concept:vernetzung_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
 const P = pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
+// WILY-1224 (ordre du Chef, 24.12.) : les empreintes de la prod se comparent avec les noms d'avant (la liste est triée par nom) ; le reste au même octet.
+const P_VORHER = pupitreLesen({ gen: JSON.parse(JSON.stringify(GEN).replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replaceAll("Wily", "Josan")), karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
 // relevées sur la prod 173df27d63, AVANT le lot (même scène, mêmes props) ; « true » renouvelées le 24.12 (K7) : motif facultatif, seule différence
 const PROD = {
   "chefin|plan|false": "dea47fd5edab9d6bcb85eb7c084bca81659407c40735ddc4962526c8618e4f60",
@@ -57,7 +59,7 @@ const PROD = {
   "einsatzleiter|lohn|false": "850328cd5f07e40e120ba91b286fa094dd34cced6f42aa279e076f9f39d17497",
   "einsatzleiter|lohn|true": "430b7046f6ea53193f41f96b972feb4d236cb3774842900b66bedf52925a7bda",
 };
-const pupitre = (profil, bereich, alle) => r(h(Pupitre, { start: P, profil, bereich, ...(alle ? { regelnAn: () => true, motorAn: () => true, stoppAn: () => true } : {}) }));
+const pupitre = (profil, bereich, alle, start = P) => r(h(Pupitre, { start, profil, bereich, ...(alle ? { regelnAn: () => true, motorAn: () => true, stoppAn: () => true } : {}) }));
 afterEach(() => schalterLeserSetzen(null));
 // V2_HOSTS / R33 (ordre n°146) : l'app lit rundgang.gen.json ; le banc rejoue avec la V2 VIVANTE et exige l'égalité.
 regelnSetzen(REGELN, ZEIT);
@@ -82,12 +84,12 @@ describe("① la clé", () => {
 
 describe("② AUS = le Steuerpult de la prod, à l'octet", () => {
   it("clé absente : mêmes empreintes que la prod 173df27d63 (12 combinaisons)", () => {
-    for (const k of Object.keys(PROD)) { const [p, b, a] = k.split("|"); expect(sha(pupitre(p, b, a === "true")), k).toBe(PROD[k]); }
+    for (const k of Object.keys(PROD)) { const [p, b, a] = k.split("|"); expect(sha(pupitre(p, b, a === "true", P_VORHER)), k).toBe(PROD[k]); }
   });
   it("clé AN, morceau pas encore chargé : toujours les mêmes octets (le Rundgang n'arrive que par import())", () => {
     schalterLeserSetzen(() => ({ [RUNDGANG_RECETTE_SCHALTER]: "an" }));
     expect(rundgangRecetteAn()).toBe(true);
-    for (const k of Object.keys(PROD)) { const [p, b, a] = k.split("|"); expect(sha(pupitre(p, b, a === "true")), k).toBe(PROD[k]); }
+    for (const k of Object.keys(PROD)) { const [p, b, a] = k.split("|"); expect(sha(pupitre(p, b, a === "true", P_VORHER)), k).toBe(PROD[k]); }
     const src = fs.readFileSync(path.join(HIER, "../Pupitre.jsx"), "utf8");
     expect(src).not.toMatch(/rundgang\/Rundgang/);
     expect(fs.readFileSync(path.join(HIER, "../RundgangPlatz.jsx"), "utf8")).toMatch(/import\("\.\/rundgang\/Rundgang\.jsx"\)/);

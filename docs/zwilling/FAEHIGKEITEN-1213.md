@@ -20,7 +20,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 9. **Handeln** — Führt aus, nach der gewährten Autonomiestufe
 10. **Nachvollziehen** — Nachspielen und belegen: der Faden des Objekts, wer wann was wusste
 11. **Lernen** — Korrigiert Schwellen, bewahrt Lektionen („Erfahrung“)
-12. **Antworten & Üben** — „Frage an Josan“ und Üben auf einer Kopie
+12. **Antworten & Üben** — „Frage an Wily“ und Üben auf einer Kopie
 
 ## Matrix je Bereich
 
@@ -133,7 +133,7 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | `lage` Lage (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `entscheidungen` Kompass (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
-| `assistent` Josan (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
+| `assistent` Wily (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `konto` Mein Konto (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `showroom` Showroom (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `mein_zwilling` Mein Überblick (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |

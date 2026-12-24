@@ -160,7 +160,7 @@ describe("② AN + echte AN : Wily dit d'abord les comptes réels du jour", () =
     // (d) aujourd'hui hors de la semaine lue (lundi suivant)
     vi.setSystemTime(new Date("2026-12-21T09:00:00.000Z")); alsProfil("chefin");
     t = satzText(rendu("chefin"));
-    expect(t).toMatch(/^Josan: Offene Schichten heute nicht gelesen · 2 Anträge warten$/);
+    expect(t).toMatch(/^Wily: Offene Schichten heute nicht gelesen · 2 Anträge warten$/);
     // (e) antraege non relayé (null)
     _appStandLeeren(); vi.setSystemTime(JETZT); appStandMelden({ ...STAND(), antraege: null }, { an: () => true });
     t = satzText(rendu("chefin"));
