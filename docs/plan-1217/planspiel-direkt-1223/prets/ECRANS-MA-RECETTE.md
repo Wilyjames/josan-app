@@ -40,3 +40,18 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 - **Lage du Teamleiter** avec h123 : 6 825 de haut au lieu de 1 180 (7 459 avant). « Deine Schritte nach Profil » et « Abläufe zeigen » n'y sont toujours pas (S5).
 - **À vérifier par COORD2** : `ressourcen:platz_1223` est notée « à allumer avec la tête B » dans COORD2.md et « éteinte en production » dans ECRANS-Z3.md. Allumée, elle raccourcit au téléphone Material (5 143 → 2 487), Kraftstoff (3 726 → 2 415) et Unterkunft (4 209 → 3 694) chez le Teamleiter, dans mon banc ; la cause exacte par écran n'est pas séparée.
 - Stammdaten du Teamleiter : les liens « Zu den Stundenlöhnen » et « Zu den Konditionen » ne sont plus là. Droit ou perte : pas vérifié (ABNAHME-2).
+
+## J1 à J8 : le cas exact (24.12., écrit à 09:30)
+Joué sur cd722aa4e0a et 8e8b22d0e34, téléphone 360, monde inventé. Rejouer : `scripts/ma-recette-1223/abend/tag1.js` et `tagrun.sh` sur c4/ma-recette-1223. Trois pannes : `netz` (plus de réseau, feuilles déjà chargées), `503` (toute requête sauf la connexion rend 503), `verloren` (la base écrit, la réponse se perd).
+
+| Nr. | Personne, gestes | Ce qu'on voit | Attendu | Chez |
+|---|---|---|---|---|
+| J1 | Conducteur, plus de réseau. Tank › Beleg offen › photo du Beleg, 1 € › envoyer | « Beleg erhalten · Dein Beleg wird geprüft. Du musst nichts tun. » ; plus haut, juste : « noch nicht beim Server » | « wartet auf Netz » sur la carte, rien ne dit « erhalten » avant l'arrivée | MA-3 |
+| J2 | Employé passager, plus de réseau. Heute › Fahrgemeinschaft › « Ich fahre nicht mit » | « Du hast abgesagt — Die Einsatzleitung organisiert neu. » | dire que l'absage attend le réseau ; l'Einsatzleitung ne sait encore rien | MA-1 |
+| J3 | Employé, `verloren`. Plan › Schicht d'aujourd'hui › Feierabend, puis la panne s'arrête, le téléphone n'a jamais perdu le réseau | l'heure est en base ; « Feierabend wartet auf Netz » encore là après 4 minutes | relire et enlever la ligne seul, sans attendre un retour de réseau | MA-TELEFON |
+| J4a | Employé ou conducteur, `503`. Plan › Schicht passée › « Zeiten erfassen » › autre heure de fin › enregistrer | « dieses Profil darf eine abgeschlossene Schicht nicht ändern · Grund ist Pflicht … » | dire que le serveur ne répond pas, ou garder et envoyer plus tard | MA-1 |
+| J4b | Employé passager, `503` ou `verloren`. Heute › Fahrgemeinschaft › « Ich fahre nicht mit » | « Monat 2026-12 ist geschlossen — Mitfahrt absagen nicht mehr möglich. Erst den Monatsabschluss öffnen. » | le mois est ouvert, il n'a pas pu être lu : le dire ainsi | MA-1 |
+| J5 | Conducteur, `503`. LN d'une Schicht : photo › envoyer ; Tank : Beleg › envoyer | le texte brut du serveur (« Störung (Bank) »), rien n'est gardé | la pièce attend et part seule | MA-2, fait : à rejouer |
+| J6 | A, sans réseau, envoie un Vorschuss, puis Profil › Abmelden. Le réseau revient, B se connecte | B voit « 1 wartet auf dein OK · Ohne angemeldetes Konto gespeichert · Prüfen & senden » pour une entrée du Verlauf de A ; elle reste quand A revient | B ne voit rien de A ; l'entrée part quand A revient | MA-TELEFON |
+| J7 | App rouverte pendant un long `503` | « Keine Verbindung zum Server » encore là plus d'une minute après le retour | l'app s'ouvre seule (clé `start_wiederholt_1223`, pas jouée) | COORD4 |
+| J8 | Plus de réseau. Conducteur : Anträge › Vorschuss, 1 €. Employé : Anträge › Urlaub, un jour | à côté de « wartet auf Netz » : « Seit heute wartet die Anfrage auf die Geschäftsführung oder die Lohnbuchhaltung. » (Vorschuss), « Von dir heute eingetragen, liegt beim Büro. » (Urlaub) | cette phrase seulement après l'arrivée ; avant : la demande est encore sur le téléphone | MA-3 |
