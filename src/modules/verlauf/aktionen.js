@@ -135,7 +135,7 @@ export const AKTION_LABEL = {
   antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
-  planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
+  uebernahme_begonnen: "Entscheidung übernommen", uebernahme_fertig: "Übernahme abgeschlossen", planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",

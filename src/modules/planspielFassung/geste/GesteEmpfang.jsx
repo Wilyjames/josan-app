@@ -15,6 +15,7 @@ import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
 import FrageHost from "../../../components/FrageHost.jsx";
 import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE, wegFuerVerlauf } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
+import { einmalNeu } from "./einmal.js";
 import { darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
@@ -57,7 +58,7 @@ function Offen({ punkte, haelt, stand }) {
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
-export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null }) {
+export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
@@ -73,24 +74,32 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   // « planspiel.simulieren » : relu juste avant le Ja et avant « Rückgängig » ; retiré pendant que la feuille est ouverte, elle se ferme
   const ergebnis = () => !!ref.current && !!ref.current.querySelector('[data-hand]:not([data-hand="liste"]):not([data-hand="liest"])'), fest = () => laeuft() || ergebnis();
   useRecht("simulieren", onWeg, fest);
-  const tor = async () => { const n = await recht("simulieren"); if (n === ENTZOGEN && onWeg && !ergebnis()) onWeg(n); return n; };
-  const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) onZu(); };
-  const zuGeste = () => { if (!laeuft()) onZu(); };
+  // UN FALL, EINE ENTSCHEIDUNG (einmal.js) : le premier Ja réserve au serveur ; l'autre personne voit lequel, et par qui, dès l'ouverture et tant que la feuille est ouverte
+  const E = useMemo(() => (wahl.fall ? einmal({ fall: wahl.fall, stand: wahl.stand, weg: weg.titel, wer: () => { const w = porten.wer(); return { name: w.name, profil: porten.profilName(w.drole) }; } }) : null), [wahl, weg, porten, einmal]), [sperre, setSperre] = useState(null), zu = useRef(null);
+  const sperren = useCallback((s) => { const vorher = zu.current; zu.current = s; setSperre(s); if (vorher && !s) { setDa(null); setNr((n) => n + 1); } }, []);   // rouvert : l'autre a tout repris ou n'a rien fait, on relit
+  useEffect(() => { if (!E) return undefined; let lebt = true; const seh = () => { if (document.visibilityState === "hidden" || fest()) return; E.lage().then((s) => { if (lebt && !fest()) sperren(s); }, (e) => console.warn("[einmal]", e && e.message)); };
+    let n = 0; seh(); const t = setInterval(() => { n += 1; if (n % 5 === 0 || (zu.current && zu.current.art === "laeuft")) seh(); }, 3000); document.addEventListener("visibilitychange", seh); return () => { lebt = false; clearInterval(t); document.removeEventListener("visibilitychange", seh); }; }, [E, sperren]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const tor = async () => { const n = await recht("simulieren"); if (n === ENTZOGEN && onWeg && !ergebnis()) onWeg(n); if (n || !E) return n; const s = await E.nehmen(); if (s && E.sperre() && !ergebnis()) sperren(E.sperre()); return s; };
+  const rest = () => { E.weiter(); sperren(null); };
+  const gehen = () => { if (sperre) onStand("abgelehnt", `${sperre.titel}: ${sperre.satz}`); onZu(); };
+  const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) gehen(); };
+  const zuGeste = () => { if (!laeuft()) gehen(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »
   const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0, h = da ? da.haelt.length : 0;
     onStand(st === "ganz" && (n || h) ? "teilweise" : st, st === "ganz" && (n || h) ? `Die App hat ihre Schritte gemacht.${n ? ` ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : ""}${h ? " Der Plan ist noch nicht gesendet." : ""}` : erg.satz || ""); };
-  const zuKnopf = <Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>;
+  const zuKnopf = <Gesten><Knopf onClick={gehen}>Schließen</Knopf></Gesten>;
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel={wahl.titel} unter="Aus dem Digitalen Zwilling" onZu={zuGeste} fuss={da && !da.aktionen.length ? zuKnopf : null}>
+        <Blatt titel={wahl.titel} unter="Aus dem Digitalen Zwilling" onZu={zuGeste} fuss={sperre || (da && !da.aktionen.length) ? zuKnopf : null}>
           {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
-          {!da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
+          {sperre ? <Teil titel={sperre.titel}><p className="hd-satz" role="status" data-geste-sperre={sperre.art}>{sperre.satz}</p>{sperre.art === "teilweise" ? <Gesten><Knopf onClick={rest}>Offenen Rest prüfen</Knopf></Gesten> : null}</Teil>
+            : !da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
                 <Offen punkte={da.punkte} haelt={da.haelt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} nachTor={E ? E.fertig : null} />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}
