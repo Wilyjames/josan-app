@@ -148,6 +148,8 @@ const STAU = (() => {
     const m = new Map(), P = new Set(); let p = 0, du = 0; l.forEach(d => { const o = OBJ[d], v = werV(o); if (!v) { if (/[Bb]raucht deine? /.test(o.g || '')) du++; return; } if (v === 'Du') return du++; if (ABT.test(v) || /^(wer die|das ganze)/.test(v)) return m.set(werT(v), (m.get(werT(v)) || 0) + 1); p++; v.split(/, | und /).forEach(x => P.add(x)); });
     const t = [...m].sort((a, b) => b[1] - a[1])[0], arten = m.size + (p ? 1 : 0) + (du ? 1 : 0); if (!arten) return ''; const best = du && du >= p && (!t || du >= t[1]) ? 'du' : t && t[1] >= p ? t[0] : P.size === 1 ? [...P][0] : P.size + ' Personen'; return (arten > 1 ? 'vor allem ' : '') + best;
   }
+  /** Die Personen, die dran sind, jede mit ihrem Namen ; ein Profil, „du“ oder niemand: keine */
+  const namen = d => { const v = werV(OBJ[d] || {}); return !v || v === 'Du' || ABT.test(v) || /^(wer die|das ganze)/i.test(v) ? [] : v.split(/, | und /).filter(Boolean); };
   const malT = n => (n === 1 ? 'einmal' : tsd(n) + '\u00a0Mal'), gross = t => t.charAt(0).toUpperCase() + t.slice(1), sache = (n, k, wort = '') => `${tsd(n)} ${/^(meldung|hinweis)$/.test(k) ? KL[k][n === 1 ? 0 : 1] : (n === 1 ? 'Sache ' : `${wort}Sachen `) + KL[k][n === 1 ? 0 : 1]}`;
   /* „29 verschiedene Sachen stehen still, zusammen 57-mal: 30-mal ist ein Ablauf über der Frist (vor allem Fuhrpark), 24-mal fehlt ein gültiger Nachweis (Verwaltung) und 3-mal etwas anderes.“ */
   function grundT(H, k, max) {
@@ -174,6 +176,6 @@ const STAU = (() => {
   /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
   const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, namen, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)
