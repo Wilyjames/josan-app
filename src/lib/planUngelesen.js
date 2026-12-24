@@ -120,8 +120,12 @@ export const keineWocheText = () => (planWochenFehlen([]) ? "Der Wochenplan ist 
  *  gehört er zu ihr zurück (lib/ladeplan.js#wocheNeuVerankern). */
 export const heuteFehlteImPlan = () => heuteFehlte;
 
+/** planung.js hängt hier storage.js#abwesendVergessen ein : dieses Modul läuft auch im Rechner nebenan (Worker), dort ohne storage.js. */
+let vorNeuLesen = () => {};
+export function planVorNeuLesenSetzen(fn) { vorNeuLesen = typeof fn === "function" ? fn : () => {}; }
 /** « Erneut laden ». */
 export function planNeuLesen() {
+  vorNeuLesen();   // MA-RECETTE 24.12 : nach einem Tipp, während der Server leer antwortete, kam der Plan nie zurück
   const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
   if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
   for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
