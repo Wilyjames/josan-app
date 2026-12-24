@@ -4,6 +4,7 @@ import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
 import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
+import { planGeoeffnetAn } from '../../../ma-design/planGeoeffnet1224.js'
 /** Ce que « alles lesen » n'ouvre pas : sans le droit de la personne, aucune demande, et l'état dit « zu ». */
 const NUR_MIT = { checkin: REGEL.PLAN_SCHREIBEN, berichte: REGEL.TAGESBERICHT_KURZ }
 const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
@@ -22,7 +23,7 @@ async function bilanzLesen(K, sicht, darf) {
 }
 export const teil = {
   name: 'anschluss', braucht: ['IQ'], gern: ['RECHTE'], liefert: ['ANSCHLUSS'],
-  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'smart_vorbereitungen', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung'])],
+  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'ma_plan_geoeffnet', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'smart_vorbereitungen', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung'])],
   schluessel: Object.values(SCHLUESSEL), kopieSelbst: Object.values(SCHLUESSEL),
   async rechne(K) {
     const [{ sGetStand }, R, { sichtVon, LEITUNG }, { anschlussBauen }, { notationFuerMa, notationRegelnMitStandard }, { dossierSichtbar }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../rechte.js'), import('../anschluss/dinge.js'), import('../../../notation/logic.js'), import('../../../../lib/smart/dossierBestand.js')])
@@ -32,8 +33,9 @@ export const teil = {
         if (!SCHIRME[q].some((v) => sicht.includes(v)) || sichtVon(rechte, key) === 'zu') { stand[q] = 'zu'; return }
         try { const r = await sGetStand(key, null); stand[q] = r.gefallen ? 'nicht' : 'da'; wert[q] = r.wert } catch (e) { stand[q] = zustand(e) }
       }),
-      ...[['checkin', 'ma_status_lesen', { p_seit: K.montag }, true], ['berichte', 'planspiel_tagesberichte_kurz_1223', { p_tage: 7 }, LEITUNG.includes(K.profil)], ['team', 'team_alle_lesen', { p_seit: seit }, true], ['gruppe', 'dispo_gruppe_lesen', { p_seit: seit }, sicht.includes('showroom')], ['josan', 'smart_vorbereitungen_lesen', {}, sicht.includes('assistent')]].map(async ([q, rpc, p, darf]) => {
-        if (!darf) { stand[q] = 'zu'; return }
+      ...[['checkin', 'ma_status_lesen', { p_seit: K.montag }, true], ['berichte', 'planspiel_tagesberichte_kurz_1223', { p_tage: 7 }, LEITUNG.includes(K.profil)], ['team', 'team_alle_lesen', { p_seit: seit }, true], ['gruppe', 'dispo_gruppe_lesen', { p_seit: seit }, sicht.includes('showroom')], ['josan', 'smart_vorbereitungen_lesen', {}, sicht.includes('assistent')],
+        ['geoeffnet', 'ma_plan_geoeffnet_lesen', { p_tags: [...new Set((K.IQ.weeks || []).map((w) => w && w.tag).filter(Boolean))] }, planGeoeffnetAn() && sicht.includes('unbest')]].map(async ([q, rpc, p, darf]) => {
+        if (!darf) { stand[q] = q === 'geoeffnet' ? 'aus' : 'zu'; return }   // geoeffnet : clé éteinte ou profil qui ne voit pas les Zusagen → rien n'est demandé, rien n'est dit
         if (q === 'josan' && readFromKarte()['smart.dauerauftrag_server'] !== 'ein') { stand[q] = 'aus'; return }   // die App selbst zeigt es dann nicht
         try { const { data, error } = await (NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
       }),

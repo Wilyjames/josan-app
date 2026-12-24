@@ -4,7 +4,7 @@
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, dayDate } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js"; import { gleicherName, slug } from "../../../lib/format.js";
-import { txt, klein, nein, RUECKNAHME, stand, orteIm, maVon, sdVon, periodeLesen } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, RUECKNAHME, stand, maVon, sdVon, periodeLesen, orteImSatz } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const FG_TUER = Object.freeze({ PLANEN: "fahrtenPlanen", ANPASSEN: "fahrtenAnpassen" });
@@ -71,7 +71,7 @@ function ohneAuto(l) {
   return [...m.values()];
 }
 /** Les jours, chantiers et personnes dits. */
-function rahmen(o) { const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x))); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
+function rahmen(o) { const orte = orteImSatz(o.satz, o.welt); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
 const wochenVon = (o) => { const w = ((o.welt || {}).data || {}).weeks; return Array.isArray(w) ? w : null; };
 async function zieleIm(o, orte, ab, bis) {
   const { baustellenMitBedarf } = await import("../../fahrgemeinschaft/logic.js"); const weeks = wochenVon(o); const da = tageDer(weeks); const l = [];

@@ -52,7 +52,7 @@ describe("② clé AN, règle chargée : les 15 profils du bureau + le Mitarbeit
       karte({ [KENNUNG_SCHALTER]: "an" });
       globalThis.innerWidth = breite;
       const t = html(verdikteMitNamen(VERDIKTE, { profil: p, mitarbeiter: LEUTE, namenRegel }));
-      expect(t).toContain("noch zu bestätigen: Frida Feldmann (300: Nachweis offen)");
+      expect(t).toContain("noch zu bestätigen: Frida Feldmann (Funktion 300: Nachweis offen)");
       expect(t).not.toContain(ID_A);
       expect(t).not.toContain(EINE_PERSON);
     });

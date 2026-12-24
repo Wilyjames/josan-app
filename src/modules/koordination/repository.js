@@ -1765,13 +1765,13 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
     baustelle = null, besitzer = null, ziel = null, text = null }) {
     const kennung = clean(id);
     if (!kennung) throw new Error("Entscheidung nicht gefunden");
-    if (!clean(grund)) throw new Error("Ohne Grund wird nichts geschlossen");
+    // JUMEAU-2 24.12 (COORD 12:40 : personne n'a demandé un motif obligatoire) : le motif est facultatif ; sans motif, l'acte le dit (« ohne Angabe »), il reste daté et signé.
     const S = norm(await sGet(KOORD_KEY, null));
     if (S.entscheidungen.some((x) => x && clean(x.id) === kennung))
       throw new Error("Diese Entscheidung ist bereits geschlossen");
     const akte = {
       id: kennung,
-      grund: clean(grund),
+      grund: clean(grund) || "ohne Angabe",
       wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
       zeit: jetzt(),
       regel: clean(regel) || null,

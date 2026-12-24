@@ -68,11 +68,11 @@ function ZielWahl({ r, setZiel, heute, adresse = null }) {
       <label>{tt("Baustelle")}<input type="text" value={name} data-ziel-baustelle="" onChange={(e) => setName(e.target.value)} onBlur={() => { if (txt(name) && txt(name) !== k.baustelle) setZiel((z) => ({ ...z, baustelle: txt(name) })); }} /></label>
       {adresse === null ? null : <label>{tt("Adresse der Baustelle (für die Anfahrt)")}<input type="text" value={adr} data-ziel-adresse="" onChange={(e) => setAdr(e.target.value)} onBlur={() => { if (txt(adr) !== txt(adresse)) setZiel((z) => ({ ...z, adresse: txt(adr) })); }} /></label>}
       <div className="zp-gruppe"><span>{tt("Woche")}</span><b>{k.woche.text}</b>
-        <span className="v2e-wahl"><button type="button" data-ziel-woche="-" disabled={montag <= isoWoche(heute).montag} onClick={() => woche(-1)}>{tt("eine Woche früher")}</button><button type="button" data-ziel-woche="+" onClick={() => woche(1)}>{tt("eine Woche später")}</button></span></div>
+        <span className="v2e-wahl"><button type="button" data-ziel-woche="-" disabled={montag <= isoWoche(heute).montag} title={montag <= isoWoche(heute).montag ? tt("Vor der laufenden Woche wird nicht geplant.") : undefined} onClick={() => woche(-1)}>{tt("eine Woche früher")}</button><button type="button" data-ziel-woche="+" onClick={() => woche(1)}>{tt("eine Woche später")}</button></span></div>
       <div className="zp-gruppe"><span>{tt("Tage")}</span><span className="v2e-wahl" role="group" aria-label={tt("Tage")}>{TAG_KURZ.map((n, d) => <button key={n} type="button" aria-pressed={da.has(d)} data-ziel-tag={d} onClick={() => tag(d)}>{tt(n)}</button>)}</span></div>
       {k.funktionen.map((f) => (
         <div key={f} className="zp-gruppe" role="group" aria-label={`${tt("Funktion")} ${f}`} data-ziel-funktion={f}><span><b>{zahl(f)}</b> × {f}</span>
-          <span className="v2e-wahl"><button type="button" disabled={zahl(f) < 1} onClick={() => posten(f, -1)}>{tt("eine weniger")}</button><button type="button" onClick={() => posten(f, 1)}>{tt("eine mehr")}</button></span></div>
+          <span className="v2e-wahl"><button type="button" disabled={zahl(f) < 1} title={zahl(f) < 1 ? tt("Niemand mehr zum Abziehen.") : undefined} onClick={() => posten(f, -1)}>{tt("eine weniger")}</button><button type="button" onClick={() => posten(f, 1)}>{tt("eine mehr")}</button></span></div>
       ))}
       {k.annahmen.map((a) => <p key={a.feld} className="v2e-leise" data-annahme={a.feld}>{tt(a.text)}</p>)}
     </div>

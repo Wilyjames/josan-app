@@ -20407,6 +20407,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .jab{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .jab-t{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte)}
 .jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}
+section.jab .jab-sub+dl{margin-top:var(--sp-2)}
 .jab-bericht{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1)}
 .jab-schritt{display:flex;flex-wrap:wrap;gap:2px var(--sp-2);color:var(--tx-body)}
 .jab-stand{font-size:var(--fs-sm);font-weight:var(--fw-stark)}

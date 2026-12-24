@@ -111,7 +111,7 @@ describe("② le Soll déduit", () => {
     expect(b.gehalten).toBe(true);
     expect(b.vorschlag).toBeGreaterThan(0.96);
     expect(b.vorschlag).toBeLessThanOrEqual(0.98);
-    expect(sollBewertung([0.9, 0.92], 0.95)).toMatchObject({ erreichbar: 0.91, wochen: 2, gehalten: false, nieErreicht: false });   // 24.12.2026 (ordre du Chef, COORD 17:38) : la règle parle dès deux semaines
+    expect(sollBewertung([0.9, 0.92], 0.95)).toMatchObject({ erreichbar: 0.91, wochen: 2, gehalten: false, nieErreicht: true });   // 24.12.2026 (ordre du Chef, COORD 17:38) : la règle parle dès deux semaines
     expect(sollBewertung([0.9], 0.95)).toMatchObject({ erreichbar: null, wochen: 1, gehalten: false, nieErreicht: false });
   });
   it("le Soll des profils descend du Soll général ; les poids font 1", () => {

@@ -52,7 +52,7 @@ const tageIn = (set, von, bis) => [...(set || [])].filter((t) => t >= von && t <
 // ------------------------------------------------------------------------------------------------
 //  fzkosten — « Kosten je Fahrzeug, gemessen und vorhergesagt. »
 // ------------------------------------------------------------------------------------------------
-export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = [], anfragen = null, plan = [], heute = "" } = {}) {
+export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = [], anfragen = null, kraftstoffWeg = false, plan = [], heute = "" } = {}) {
   const von = plusTage(heute, -364), morgen = plusTage(heute, 1), ende = plusTage(heute, PROGNOSE_TAGE);
   const tage = fahrzeugTage(plan);
   const gem = new Map(); let flotte = 0;
@@ -75,11 +75,11 @@ export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = []
     if (luecke) { ton = "info"; grund = LUECKE_TEXT; }
     else if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; teuer += 1; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.g > 0 && x.pt === 0) { ton = "orange"; ohnePlan += 1; grund = "Kostet weiter, aber kein Einsatztag in den nächsten 8 Wochen geplant"; }
-    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.g > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten für dieses Fahrzeug erfassen, dann kommt die Prognose"; }
+    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.g > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : kraftstoffWeg ? "Der Kraftstoff ist gerade nicht gelesen — die Prognose kommt danach" : "Noch keine Kosten gebucht — Kosten für dieses Fahrzeug erfassen, dann kommt die Prognose"; }
     else grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} geplante Tage`;
     return {
       key: x.f.id, _w: x.prog || x.g, tag: luecke ? "–" : String(x.pt), klein: x.ab ? `${x.pt === 1 ? "Tag" : "Tage"} ab ${kurz(x.ab)}` : "Tage geplant",
-      wer: x.f.kennzeichen || x.f.name || "Fahrzeug", was: `Kfz-Kosten ${eur0(x.kfz)}${x.kr ? ` · Kraftstoff ${eur0(x.kr)}` : ""} · ${x.prog != null ? `Prognose ${eur0(x.prog)}` : x.g > 0 ? "Prognose braucht einen Einsatztag" : "noch keine Kosten eingetragen"}`,
+      wer: x.f.kennzeichen || x.f.name || "Fahrzeug", was: `Kfz-Kosten ${eur0(x.kfz)}${x.kr ? ` · Kraftstoff ${eur0(x.kr)}` : ""} · ${x.prog != null ? `Prognose ${eur0(x.prog)}` : x.g > 0 ? "Prognose braucht einen Einsatztag" : kraftstoffWeg ? "Kraftstoff nicht gelesen" : "noch keine Kosten eingetragen"}`,
       grund, ton,
       warum: luecke ? [LUECKE_TEXT] : [`Gemessen in 12 Monaten: ${eur0(x.kfz)} Kfz-Kosten und Ereignisse${x.kr ? `, ${eur0(x.kr)} Kraftstoff` : ""} an ${x.mt} Einsatztag${x.mt === 1 ? "" : "en"}.`, `Geplant: ${x.pt} Einsatztag${x.pt === 1 ? "" : "e"} mit diesem Fahrzeug in den nächsten 8 Wochen.`],
     };
@@ -87,15 +87,16 @@ export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = []
   const summe = liste.reduce((s, x) => s + x.g, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
   // A4 23.12 : sans aucun coût mesuré, « 0 € vorhergesagt » était un faux zéro (les lignes disent « nicht gemessen »).
   const geplant = liste.filter((x) => x.pt > 0), mitProg = geplant.filter((x) => x.prog != null).length, ohneProg = geplant.length > 0 && !mitProg;
+  const ohneKraft = kraftstoffWeg ? " ohne Kraftstoff" : "";   // N6 24.12 : eine gefallene Quelle ist keine 0
   const teilProg = mitProg > 0 && mitProg < geplant.length ? ` (${mitProg} von ${geplant.length} Fahrzeugen)` : "";
   return {
-    titel: teuer || ohnePlan ? [teuer ? `${teuer} Fahrzeug${teuer === 1 ? "" : "e"} auffällig teuer` : "", ohnePlan ? `${ohnePlan} ${ohnePlan === 1 ? "kostet" : "kosten"} ohne geplanten Einsatz` : ""].filter(Boolean).join(" · ") : `Kosten je Fahrzeug: ${eur0(summe)} gemessen, ${ohneProg ? "Prognose noch nicht möglich" : `${eur0(prog)} vorhergesagt${teilProg}`}`,
+    titel: teuer || ohnePlan ? [teuer ? `${teuer} Fahrzeug${teuer === 1 ? "" : "e"} auffällig teuer` : "", ohnePlan ? `${ohnePlan} ${ohnePlan === 1 ? "kostet" : "kosten"} ohne geplanten Einsatz` : ""].filter(Boolean).join(" · ") : `Kosten je Fahrzeug: ${eur0(summe)} gemessen${ohneKraft}, ${ohneProg ? "Prognose noch nicht möglich" : `${eur0(prog)} vorhergesagt${teilProg}`}`,
     ruhig: !liste.length,
     ruhigText: "Keine Kfz-Kosten gemessen und kein Fahrzeug im Plan",
-    sub: `Gemessen: Kfz-Kosten, Ereignisse${Array.isArray(anfragen) ? " und Kraftstoff" : ""} der letzten 12 Monate je Fahrzeug. Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${flotte > 0 ? ` ${eur0(flotte)} Flottenkosten ohne Fahrzeug sind nicht verteilt.` : ""}`,
+    sub: `Gemessen: Kfz-Kosten, Ereignisse${Array.isArray(anfragen) ? " und Kraftstoff" : ""} der letzten 12 Monate je Fahrzeug. Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${kraftstoffWeg ? " Der Kraftstoff ist gerade nicht gelesen und fehlt in jedem Betrag; die App liest ihn von allein neu." : ""}${flotte > 0 ? ` ${eur0(flotte)} Flottenkosten ohne Fahrzeug sind nicht verteilt.` : ""}`,
     zahlen: [
-      { n: eur0(summe), text: "gemessen 12 Monate", ton: "info" },
-      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen: noch keine Kosten eingetragen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
+      { n: kraftstoffWeg && !(summe > 0) ? "–" : eur0(summe), text: `gemessen 12 Monate${ohneKraft}`, ton: "info" },
+      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? (kraftstoffWeg ? "Prognose 8 Wochen: erst mit dem Kraftstoff" : "Prognose 8 Wochen: noch keine Kosten eingetragen") : `Prognose 8 Wochen${teilProg}`, ton: "info" },
       { n: ohnePlan, text: "ohne Einsatzplan", ton: ohnePlan ? "orange" : "ok" },
     ],
     zeilen,

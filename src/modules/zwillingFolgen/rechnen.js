@@ -41,6 +41,10 @@ export function mitSchichtId(ereignisse, stand) {
   const wochen = Array.isArray(stand && stand.weeks) ? stand.weeks : [];
   const tagIso = (w, d) => { const t = new Date(w && w.monday).getTime() + d * 864e5; return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)) : ""; };
   return ereignisse.map((e) => {
+    if (e && e.zelle) {   // un jour désigné par sa semaine (week.tag) et son rang : sa date, lue dans la semaine chargée ; pas chargée : pas de date, le moteur refuse
+      const { zelle: z, ...ohne } = e, w = wochen.filter((x) => x && txt(x.tag) === z.woche), d = w.length === 1 ? tagIso(w[0], z.tag) : "";
+      return d ? { ...ohne, von: d, bis: d } : ohne;
+    }
     if (!e || !e.schicht) return e;
     const { schicht: c, ...rest } = e, da = wochen.filter((w) => w && txt(w.tag) && tagIso(w, c.tag) === c.datum && Array.isArray(w.blocks) && w.blocks[c.block]);
     return da.length === 1 ? { ...rest, schichtId: `${txt(da[0].tag)}|${c.block}|${c.tag}` } : rest;

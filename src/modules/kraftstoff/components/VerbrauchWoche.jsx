@@ -24,7 +24,7 @@ import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { schalterAn } from "../../../data/backendFlag.js";
-import { useVerbrauchsWochen } from "../hooks.js";
+import { useVerbrauchsWochen } from "../hooks.js"; import { ksServerLaeuft } from "../ksServerStand.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
   verbrauchAlarme, verbrauchAlarmGlocken, VERBRAUCH_PRUEF_TYP,
@@ -249,9 +249,10 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
     // read_from["kraftstoff:alarm_server"] = "an", la même valeur que lit la RPC), le navigateur
     // se tait : sinon chaque montant changé renvoyait la cloche (glocke_senden réécrit un texte
     // changé) et deux porteurs balayaient le même préfixe. Absent ou autre valeur : comme avant.
-    if (schalterAn(KS_ALARM_SERVER_SCHALTER)) return;
+    // K7 · 24.12 : il ne se tait que si le serveur TOURNE (ksServerStand.js) ; « an » sans exécutant = l'écran pose.
     const g = verbrauchAlarmGlocken(wochen, { tt });
     tor.lauf(sollSignatur(g.lot, g.jeWoche), async () => {
+      if (schalterAn(KS_ALARM_SERVER_SCHALTER) && await ksServerLaeuft()) return;
       if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);
       for (const w of g.jeWoche)
         await notificationsRepository.raeumeAuf({ praefix: w.praefix,

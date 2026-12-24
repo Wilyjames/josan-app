@@ -87,7 +87,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Zwilling-Steuerung")}</p>
         <h2>{tt("Was willst du steuern?")}</h2>
-        <p className="v2e-leise">{tt("Vier Wege. Jeder öffnet die Reiter, die es heute schon gibt.")}</p>
+        <p className="v2e-leise">{tt("Vier Wege. Jeder öffnet die passende Seite.")}</p>
       </div>
       <div className="v2z-wahl">
         {wahl.map((w) => (

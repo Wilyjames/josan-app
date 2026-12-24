@@ -4,7 +4,7 @@ import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; 
 import { spurenAnlegen, spurVon, zeileVon, zeilenBilden, SPUREN } from "../../../lib/schichtSpuren.js"; import { tagGeplant } from "../../../lib/tagMarken.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay, monthKey, monthLabel } from "../../../lib/dates.js"; import { uhrzeitAus } from "../../../lib/assistent/lesehilfe.js";
 import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { personenImSatz, wocheFinden } from "../handelnEmpfaenger.js";
-import { txt, klein, nein, orteIm, maVon, kwIm, kwVon, TAGWORT } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
+import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const PL_TUER = Object.freeze({ SCHICHT: "planSchichtAnlegen", LETZTES: "planLetztesZurueck" });
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert."; const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Frag bitte noch einmal.";
@@ -24,7 +24,7 @@ const linie = (w, bi) => (zeilenBilden(w).find((z) => z.kaesten.some((k) => k.bi
 
 async function schichtLesen(o) {
   const weeks = ((o.welt || {}).data || {}).weeks; if (!Array.isArray(weeks)) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
-  const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x))); const [neu, alt] = arten(o.satz); const { rest } = leuteIm(o.satz, o, orte);
+  const orte = orteImSatz(o.satz, o.welt); const [neu, alt] = arten(o.satz); const { rest } = leuteIm(o.satz, o, orte);
   const fremd = fremdesWort(rest.replace(/\b(?:dieselbe|gleiche|selbe|derselben|gleichen)\b/giu, "").replace(/\bZeile\b|\p{L}*schicht\b/giu, ""), [], { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ im Plan nicht. Schreib die Baustelle bitte so wie im Plan.` };
   const kommend = weeks.filter((w) => w && dayDate(w.monday, 6) && isoDay(dayDate(w.monday, 6)) >= heute); const mitOrt = (w, ort) => ((w && w.blocks) || []).some((b) => ((b && b.titles) || []).some((t) => klein(t) === klein(ort)));
   if (orte.length !== 1) return { halt: orte.length ? "Bitte nur eine Baustelle auf einmal nennen." : `Für welche Baustelle? ${BSP}`, zeilen: orte.length ? [] : [["Baustellen", kurz([...new Set(kommend.flatMap((w) => (w.blocks || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))]) || "keine geplant"]] };

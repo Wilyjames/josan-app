@@ -4,6 +4,8 @@ import { schichtenAusBezug } from "../conceptReste/stundenBezug.js";
 import { bandMitStunden } from "../conceptReste/bandReste.js";
 import { kmImMonat, mitGelesenem, plaetzeImMonat, stillstandImMonat } from "../../fuhrpark/effizienzQuellen.js";
 import { tagImMinus, seitMinus } from "../../statistik/wirtschaftLage.js";
+import { fzKostenBefund } from "../verhalten/fuhrparkGeldZwilling.js";
+import { kennzahlZeile } from "../../audit/parcours.js";
 import { kennzahlenMehr } from "../../audit/components/AuditKennzahlen.jsx";
 const H = "2026-12-24", W = "21.12-27.12.26";
 const s = (id, name, iso, x = {}) => ({ id, name, iso, stunden: 7.5, geplant: true, bestaetigt: true, weekTag: W, block: 0, tag: 3, baustelle: "Übung A", ...x });
@@ -61,5 +63,17 @@ describe("Geld und Qualität", () => {
   it("QM-Kennzahlen : nur der Zeitraum, nur Gelesenes", () => {
     const z = { von: "2026-12-01", bis: "2026-12-24" };
     expect(kennzahlenMehr({ ln: [{ festgestelltAm: "2026-12-05" }, { festgestelltAm: "2026-08-05" }], vorschlaege: null, zeitraum: z })).toEqual({ lnDeckung: [{ festgestelltAm: "2026-12-05" }] });
+  });
+});
+
+describe("die Quelle bleibt gefallen : nie 0, nie « nicht eingetragen »", () => {
+  it("Kosten je Fahrzeug ohne Kraftstoff", () => {
+    const q = { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 1", status: "verfuegbar" }], plan: [{ fahrzeugId: "f1", datum: "2026-12-28" }], heute: H };
+    const weg = JSON.stringify(fzKostenBefund({ ...q, anfragen: null, kraftstoffWeg: true })), leer = JSON.stringify(fzKostenBefund({ ...q, anfragen: [] }));
+    expect(weg).toMatch(/nicht gelesen/); expect(weg).not.toMatch(/noch keine Kosten eingetragen/i); expect(leer).not.toMatch(/nicht gelesen/);
+  });
+  it("QM-Kennzahl : gefallen, unterwegs, nicht auf diesem Schirm", () => {
+    const m = { nichtGemessen: true, fehlendeQuelle: "lnDeckung" };
+    expect([kennzahlZeile(m).wert, kennzahlZeile(m, { gesucht: true }).wert, kennzahlZeile(m, { gesucht: "laedt" }).wert]).toEqual(["nicht gezählt", "nicht gelesen", "wird gelesen …"]);
   });
 });
