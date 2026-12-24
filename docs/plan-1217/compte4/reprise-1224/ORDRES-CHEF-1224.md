@@ -23,3 +23,10 @@ Répondu : pas encore tout. Concept = une seule tête (V5) : Smart réfléchit, 
 
 > « Tout le concept SMART en profondeur doit être programmé et Josan Assistant doit être capable de faire les off-trigger. Tous les off-trigger et tous les gestes, qui doit être capable de faire tout ce qu'il devrait normalement faire parce qu'il y a tellement de choses qu'il doit faire dont c'est écrit nicht gelesen. Ça doit être corrigé urgemment. »
 (« off-trigger » = Aufträge.) → F/NICHT-GELESEN-1224.md, urgent, avant tout le reste.
+
+## 24.12., vers 15:45 (mot pour mot)
+> « Je t'ai demandé depuis quel est le concept. Quel est le concept d'intégration du smart avec le digital zwilling? Donne-moi le concept que je t'ai demandé. »
+Donné dans la fenêtre : Zwilling = copie vivante, Smart = réflexion, Josan = voix et main ; voir, comprendre, prévoir, proposer, décider, exécuter, apprendre ; un seul calcul, une seule liste, un seul chemin pour agir.
+
+> « Quand tu ajoutes un écran, tu dois faire attention au CSS. C'est obligatoire. Ce ne sont que des écrans premium qui doivent être à la production. »
+**Pour toutes les fenêtres** : un lot qui ajoute ou change un écran est livré avec ses images (1440 et 390, clair et sombre, avant et après). CSS-BUERO regarde le bureau, MA-TELEFON le téléphone. Pas premium : refait avant d'être allumé. Les couleurs, tailles, espaces et boîtes de la maison, rien d'inventé ; entête, menu, navigation, droits : pas touchés.

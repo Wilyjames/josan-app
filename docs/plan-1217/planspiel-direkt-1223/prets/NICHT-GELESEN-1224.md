@@ -41,3 +41,6 @@ Dans le Planungsassistent, juste au-dessus de la ligne « Plan senden » (`einsa
 - Elle ne ralentit pas l'ouverture du Wochenplan (calcul à côté, après l'affichage). Visible seulement pour qui a déjà le droit d'envoyer. Bureau et téléphone.
 - Josan le dit aussi : « Was ist der beste Plan für diese Woche? » donne le même résultat et le même « Übernehmen » après « Ja ».
 - Clé `planung:bester_plan_vor_senden_1224`, livrée éteinte, je l'allume à la pose.
+
+## Écrans premium seulement (ordre du Chef, 24.12., 15:45)
+Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 et 390, clair et sombre, données avec la ligne du lot. CSS-BUERO (bureau) et MA-TELEFON (téléphone) les jugent avant que la clé s'allume.
