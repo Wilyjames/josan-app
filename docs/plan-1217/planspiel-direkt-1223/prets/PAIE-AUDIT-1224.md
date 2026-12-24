@@ -144,6 +144,12 @@ Le premier chiffre est la partie : 1 heures, 2 absences et congés, 3 clôture, 
 | MA2-4 | « Zuletzt gelesen » à l'heure de l'appareil | texte | 01479186572 | **non**, lot 1 | — |
 | MA2-5 | Retenue Kraftstoff d'un mois passé absente de la chaîne | personnes avec retenue ouverte | 01479186572 | **non**, lot 1 | — |
 | MA2-6 à 12 | Sept endroits où le nom décidait à la place de la maId (échange, reprise, Prüfassistent, 7e semaine de Krank, Personal, contrats) | homonymes ; Vorschuss compté deux fois | 7358dd1e55a | **non**, lot 1 | — |
+| MA2-13 | Une active et une partie du même nom : congés, jours de travail et AZK partagés | homonymes, une partie | 083a8cbc9ce | **non**, lot 1 | — |
+| MA2-14 | Klärung : le cas de l'une retenait aussi le Lohn de l'autre du même nom ; son propre cas ne pouvait pas être créé | homonymes | 74eaa7db2 (c4/paie-nummer-1224 @ 30ace104fe7) | **non** | — |
+| MA2-15 | Prüfassistent, « Kommt wieder » : un problème chez chacune comptait comme une répétition | homonymes ; texte | eade6c689 (même tête) | **non** | — |
+| MA2-16 | Verlauf : Schichten et retenues d'une partie du même nom chez l'active | homonymes, une partie ; affichage | b63481d4222 (même tête) | **non** | — |
+| MA2-17 | Verlauf de deux homonymes : le Vorschuss (`mitarbeiterId`) manquait, Auszahlung affichée trop haute | homonymes ; affichage | b63481d4222 (même tête) | **non** | — |
+| MA2-18 | Firmenkosten : l'absence payée d'une partie manquait quand une active porte son nom (exemple inventé : 504 au lieu de 888 €) | chiffre de la Statistik | b63481d4222 (même tête) | **non** | — |
 | AB2-1 | Congé au prorata : le mot de la clé n'était pas compris (24 au lieu de 6 jours) | entrées et sorties en cours d'année | 989a5d140cd ; la clé dit maintenant « ein » | oui | `verwaltung:ad4_urlaub_anteilig` = ein |
 | AB2-2 à 4 | Josan : nom perdu, nom inconnu, « dein » oublié | réponses fausses, aucune fuite | 49c43e3909c, d'après son titre ; pas rejoué ici | oui | `josan:zwilling_eins_1223` |
 | S1-1 | Josan : « rien ne bloque » alors que des Stundensätze manquent | texte | 656055295ae | oui | la même |
