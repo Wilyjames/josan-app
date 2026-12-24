@@ -316,3 +316,28 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 - **R32 encore là** : après une Probe, « Jetzt » dit « 0 Std. zu retten, mehr geht nicht ».
 - **R36 (petit)** : le même cas (TÜV de XX-UE 101) dit « dran: Fuhrpark » à l'Einsatzleitung et « dran: Materialwirtschaft » à Chefin. Pas comparé à la production.
 - **Pas vu** : Stopp au téléphone, vrai staging, vrai téléphone, Edge et mails, vitesse ; les huit écrans avec un autre profil que Chefin.
+
+## 24.12., 06:45 à 08:00 : e95490ce4d8 (h105), contre 5252a476ae6 puis contre h104 (e693a0bb127)
+
+**Verdict : BON.** Rien de bloquant. Banc : monde inventé, listes de clés de la production ; contre h104, avec `fix:monat_ungelesen_1224`, `netz:lese_bremse_1224` et `seite:ein_block_1224` allumées au banc.
+
+| Regardé | Résultat |
+|---|---|
+| 186 vues, 360 et 1440 | aucune trop large, aucune perdue ; refus « Stufe zu hoch » 14 → 0 |
+| En-tête et menu, 6 vues (clés du jour) | 0 écart |
+| Paie, 300 mois | 0 centime d'écart, clés neuves éteintes ou allumées |
+| Différence voulue de la Zeiterfassung (motif sous 8 h payées) | lue dans le code, pas rejouée à l'écran ; aucun montant |
+| Huit écrans, Lohn, Teamleiter, Fuhrpark, 360 | mêmes écrans fermés, mêmes mots une fois dépliés |
+| Un seul bloc par page, 57 pages ouvertes (dont des profils sans accès), 9 profils | pages plus courtes, aucune trop large ; les gestes regardés (fzwartung, unbest, antr, plan) sont dans le bloc ; les 57 n'ont pas été relues mot à mot |
+| Stopp, Chefin 390 | question, rien avant le Ja, double clic = un arrêt, relance par l'Administrator |
+| Serveur en panne 38 s (un essai par cas) | lectures 2 511 → 334 (Wochenplan, Chefin), 1 502 → 386 (Bestätigungen, Einsatzleitung) ; retour du plan : pas en 45 s → 14 s |
+
+| Défaut | État |
+|---|---|
+| R30 mois non lu dit « abgeschlossen » | réparé, clé allumée ; « Erneut laden » vérifié |
+| R32 « 0 Std. zu retten » après une Probe | reste |
+| R34 carte Autopilot pendant l'arrêt complet | reste, téléphone aussi |
+| R35 « bis du ihn wieder startest » pour la Chefin | reste |
+| R36 « dran » selon le profil | pas rejoué |
+| **R37** Material : « steht weiter unten in der Materialprüfung », elle est plus haut | nouveau |
+| **R38** bloc unique : « Später » retire aussi « Dossier öffnen », le cas reste compté et rien ne dit que c'est fait | nouveau |
