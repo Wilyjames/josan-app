@@ -34,6 +34,15 @@ create table if not exists public.material_lohnabzuege (
   konto uuid default auth.uid()
 );
 create unique index if not exists material_lohnabzuege_ein_offener on public.material_lohnabzuege (verlust_id) where status = 'vorgeschlagen';
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('material_lohnabzuege', 'betrieb', 'A4 (24.12.) : Vorschläge des Materials an den Lohn, verlorenes Material abzuziehen.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
 alter table public.material_lohnabzuege enable row level security;
 revoke all on table public.material_lohnabzuege from public, anon, authenticated;
 

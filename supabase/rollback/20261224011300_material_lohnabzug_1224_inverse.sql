@@ -16,3 +16,4 @@ drop function if exists public.material_lohnabzug_entscheid(text);
 drop function if exists public.material_lohnabzug_verlust(text);
 drop function if exists public.material_lohnabzug_material();
 drop table if exists public.material_lohnabzuege;
+do $$ begin if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle = 'material_lohnabzuege'; end if; end $$;

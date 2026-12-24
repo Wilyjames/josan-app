@@ -1,6 +1,6 @@
 // A4, 24.12.2026 — unter dem Blatt « Material als verloren melden » : die gebuchten Verluste und, je Verlust, « Lohnabzug vorschlagen »
 // (Schalter material:verlust_lohnabzug_1224 ; aus : nichts). Nur ein Vorschlag, der Lohn entscheidet. Regeln : ../verlustLohnabzug1224.js.
-import { useRef, useState } from "react"; import { useQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react"; import "./verlustLohnabzug.css"; import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { clean, euro } from "../../../lib/format.js"; import { berlinDatum } from "../../../lib/dates.js"; import { frage } from "../../../lib/frage.js"; import { sGet } from "../../../lib/storage.js"; import { klartextBreit } from "../../../lib/klartextBreit.js";
 import { queryClient } from "../../../data/queryClient.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { normName, mengeZahl } from "../logic.js";
 import { verlustLohnabzugAn, darfVorschlagen, gebuchteVerluste, abzugStand, vorschlaegeLesen, vorschlagFehler, motivText, materialAbzugTuer } from "../verlustLohnabzug1224.js";

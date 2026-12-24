@@ -47,6 +47,7 @@
 .shell .fehlt-kosten button:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem;border-radius:var(--r-s,.25rem)}
 @media (max-width:620px){.shell .fehlt-kosten{line-height:1.95}}
 /* A4 24.12.2026 : ce qui s'ouvre sous cette ligne (« 16 Artikel ohne Preis »), un tap par article, sans boîte */
+.shell .fehlt-teil{white-space:nowrap}
 .shell .fehlt-kosten button[aria-expanded=true]{text-decoration-color:currentColor}
 .shell .kfz-fehlt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:0 var(--sp-4);margin:0 0 var(--sp-3);padding:0 0 var(--sp-2);list-style:none;font-size:var(--fs-sm);line-height:1.45;border-bottom:1px solid var(--linie-weich)}
 .shell .kfz-fehlt button{min-height:var(--tap);padding:0;border:0;background:none;box-shadow:none;color:var(--tinte);font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:.25em;cursor:pointer}
