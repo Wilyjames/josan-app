@@ -1774,7 +1774,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:259",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:261",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Anlegen"
    },
@@ -1827,7 +1827,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:212",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Speichern"
    },
@@ -1892,7 +1892,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:475",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:477",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "🗑 → In den Papierkorb legen"
    },
@@ -1952,7 +1952,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:424",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:426",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Einsteigen"
    },
@@ -2003,7 +2003,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:439",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:441",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "↩ <Name des Mitfahrers>"
    },

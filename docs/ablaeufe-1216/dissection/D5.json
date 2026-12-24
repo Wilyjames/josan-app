@@ -255,8 +255,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stundenKetteLaden.js:36",
-    "src/modules/zwillingRegler/stundenKetteLaden.js:41"
+    "src/modules/zwillingRegler/stundenKetteLaden.js:37",
+    "src/modules/zwillingRegler/stundenKetteLaden.js:42"
    ]
   },
   {
@@ -1091,7 +1091,7 @@
    "ecran": "LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln)",
    "ausloeser": "ouverture d'écran (automatique, niveau d'autonomie de la ligne ≥ BAND_HANDELN_STUFE)",
    "profil": "lnb",
-   "recht": "src/modules/ln/postfachFile.js:357 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "recht": "src/modules/ln/postfachFile.js:370 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1432,7 +1432,8 @@
    "wo": [
     "src/lib/ketten/repository.js:567",
     "src/lib/ketten/repository.js:805",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:280"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:243"
    ]
   },
   {
@@ -1463,7 +1464,9 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:914",
     "src/lib/ketten/repository.js:946",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:281"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:244"
    ]
   },
   {
@@ -4626,7 +4629,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Hauptprofil des Tagesberichts",
-   "recht": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:35 (kein eigenes Recht im Code: Profil des Aufrufers)",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4634,7 +4637,7 @@
    "notiz": "D5bis, Lot 6",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34"
+    "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:35"
    ]
   },
   {
@@ -4923,7 +4926,7 @@
    "ausloeser": "lecture",
    "profil": "fuhrpark",
    "profil_text": "Fuhrpark ohne nurLesen",
-   "recht": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+   "recht": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4931,7 +4934,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32"
+    "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33"
    ]
   },
   {
@@ -11030,10 +11033,10 @@
      "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
      "nr": 1,
      "titel_de": "Fahrzeugvorschlag übernehmen (Zuordnung für den Zeitraum)",
-     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
      "schreibt": "Fahrzeugzuordnung (fp.zuordnenPeriode mit akteur, ggf. Grund)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27",
      "stufen": {
       "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
@@ -11044,14 +11047,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27"
      },
      "schutz": null
     }
@@ -22513,6 +22516,13 @@
    "wo": [
     "src/modules/planspiel1215/host/plan1222/wirtschaft/frisch.js:47"
    ]
+  },
+  {
+   "titel": "Ab wie vielen Fällen? (SchwellenZahlen.jsx)",
+   "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
+   "wo": [
+    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
+   ]
   }
  ],
  "synthese": {
@@ -26883,7 +26893,7 @@
    "lot": 8
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:104",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:105",
    "text_de": "Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde",
    "marke": "Lohn — D-LOHN",
    "lot": 8
