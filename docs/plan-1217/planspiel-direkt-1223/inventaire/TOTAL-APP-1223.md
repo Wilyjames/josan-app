@@ -237,3 +237,25 @@ Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 
 - **Avec les clés neuves** : Konflikte 9 → 5 (4 « Schon vorbei ») ; Unterkunft « im Bedarf » 32 → 13 ; Durchführung « Alle offenen » 12 → 10 ; « STEUERUNG » en bas de page se remplit quand on y descend.
 - **Gestes rejoués** : plan envoyé, ligne effacée, mot de passe vidé (clés éteintes) ; Baustelle effacée, serveur non puis oui (clés allumées).
 - **Pas vérifié** : vraie préproduction, fonctions Edge et mails, vitesse, chaque clé seule, Lohn après confirmation clés éteintes, chaque écart LN un par un.
+
+## Nuit du 24.12., 01:45 à 03:00 : les deux têtes, la paie du Zwilling, « Neuer Auftrag »
+Production = ffbd151726d. Clés de production, les dix cartes allumées. Données inventées.
+
+| Quoi | Verdict | À savoir |
+|---|---|---|
+| `c4/h98-essai-1224` @ c0149f8d123 | BON si 6086fdce7ed est pris | sans ce commit, trois phrases reculaient |
+| `c4/h98-essai-1224` @ b57a84fab94 | **BON**, 186 vues, 360 et 1440 | rien de nouveau hors du voulu ; « LN fehlt » du cockpit 13 → 11 |
+| Paie des deux têtes | identique au centime, 300 mois inventés | |
+| Cinq ordres de paie du Zwilling | **BON** à l'exécution | une seule écriture chacun, même en double clic ou à deux fenêtres |
+| `koordination:wiederkehr_melden_1223` (517eb09f714) | **BON** | une seule Aufgabe, elle se met à jour ; sa fermeture seule n'a été vue que par épreuve |
+| `planspiel:neuer_auftrag_1223` | **BON** à la Projektleitung et au Fuhrpark | Einsatzleitung, Material et Unterkunft ne reçoivent pas le fait : droits d'aujourd'hui, gardés |
+| `baustelle:karte_1223` | **BON**, Einsatzleitung 390 et 1440 | fermée en bas du Kasten, aucun montant |
+| `c4/personalkosten-monate-1223` @ ef5bead0580 | lu, 15 épreuves sur 15 | pas vu à l'écran |
+
+- **R24 (réparé)** : 20261223658000 corrigeait des fonctions créées après elle ; une base neuve ne se montait plus. L'ordre est maintenant écrit dans `migrations-bootstrap.mjs`.
+- **R25 (à savoir avant d'allumer la paie du Zwilling)** : `vernetzung:wirkung_lohn_1217` seule ne donne aucun ordre au banc. L'appareil demande 3, le serveur compte 1 sans réglage et refuse (400), rien ne le dit à l'écran. L'Administrator doit régler les cinq Abläufe à 3. Le réglage par l'écran n'est pas éprouvé.
+- **R26 (droits, au Chef)** : dans les réponses du serveur, jamais à l'écran, Teamleiter, Verwaltung et QM reçoivent 1) la ligne « vorschuss_abgezogen » du Verlauf, avec nom et montant ; 2) la fiche du Fuhrpark, avec nom, montant et motif d'une retenue proposée. Les autres profils n'ont pas été regardés.
+- **R27 (petit, ancien)** : Lohn-Monat reste vide, sans « wird geladen », tant que la première lecture dure.
+- **R28 (petit)** : la carte « Neuer Auftrag » montre quatre préparations sur cinq ; la cinquième, le Fuhrpark, seulement après « Alle Folgen ».
+- **Verlust buchen, réponse du serveur perdue** : le stock est juste, avant comme après (30 → 27 → 25). Je n'ai pas réussi à provoquer la double baisse d'avant ; seule l'épreuve la montre.
+- **Pas vu** : Nein et Rückgängig d'un ordre de paie, Abschluss et DATEV préparés, Rückgabe en double, vitesse du démarrage, vrai staging, vrai téléphone.
