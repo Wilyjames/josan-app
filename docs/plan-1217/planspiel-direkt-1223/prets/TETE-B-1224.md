@@ -69,3 +69,11 @@ Essai en PGlite, arbre entier jusqu'à elle, données inventées, schéma compar
 - Entête 87 images sur 87 et bande 68 sur 68 identiques. Page ouverte (Lage chefin 360 et 1440, Einsatzleitung 768, /ma/plan 360) : aucune erreur de l'app, rien ne dépasse.
 - Le menu ne change que par « Leistungsnachweise » (11 en h102, 7 ici, 7 est le vrai nombre).
 - La barre du bas ne change que par la pastille du bouton Josan : QM 37 puis « 99+ », chefin 3 puis 2. Cela vient du lot ce1477f0664 (« 5 Zeilen · 298 Fälle » : les pastilles comptent les cas, plus les lignes). **À savoir pour le Chef** : le QM verra « 99+ ».
+
+## 24.12 : POUR COORD2, les 160 migrations du 23 et du 24.12, aller, retour, aller
+Banc `src/__tests__/c2-migrations-aller-retour-1219/kette-2324-pglite.test.js` (PGlite, arbre entier, données inventées, schéma, droits, réglages et tâches planifiées comparés à l'octet). **Vert.**
+- Chacune seule, puis toutes : retour jusqu'au 22.12., puis de nouveau l'aller. Aucune erreur, et l'état final est le même.
+- 11 retours laissent quelque chose exprès (le plus souvent une table de données). Ils sont nommés avec leur raison dans le banc (`GEWOLLT`).
+- **Un défaut réel, corrigé** : le retour de 20261223140000 remettait `zwilling_auftraege_lesen` sans la correction 403 du 18.12. L'aller avait perdu la même chose, et 20261223678000 l'a déjà remise. Seul le fichier de retour change : rien à poser.
+- Limite : PGlite remplace pg_cron par un décor ; l'ordre joué est celui des numéros, pas celui de tes poses.
+- Bancs restants de B : `sicht-ma-hors-v2` (24 cas) et `p057` (4 cas) verts, rejoués seuls. `simulation-profile` tourne encore.
