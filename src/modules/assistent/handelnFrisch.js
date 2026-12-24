@@ -4,6 +4,7 @@
 //  collègue. Au Ja, Josan relit donc la même chose. Rien n'a bougé : l'ordre montré part, tel quel. Autre chose : rien ne part, la carte
 //  montre le nouvel état et attend un nouveau Ja. Pas relu : rien ne part, et c'est dit.
 // ============================================================
+import { aufGezeigte } from "./sofort1224.js";
 import { bueroLesen } from "./handelnBuero.js";
 import { empfaengerLesen } from "./handelnEmpfaenger.js";
 
@@ -19,6 +20,7 @@ export async function vorJaNeuLesen(befehl, o = {}, { buero = bueroLesen, gruppe
   if (!befehl || !(befehl.buero || befehl.gruppe) || /:vorbereitet$/.test(String((befehl.auftrag && befehl.auftrag.id) || ""))) return null;
   let neu; try { neu = await (befehl.buero ? buero(befehl, o) : gruppe(befehl, o)); } catch { return { refus: NICHT_NEU_GELESEN }; }
   if (!neu) return { refus: NICHT_NEU_GELESEN };
+  if (befehl.nurGezeigt) neu = aufGezeigte(befehl.nurGezeigt, neu, o.welt);   // un rappel réduit aux personnes montrées se relit réduit
   if (bild(neu) === bild(befehl)) return null;
   if (neu.blockiert && (neu.pruefungen || []).some((p) => p && p.stand === "verweigert" && UNGELESEN.test(p.text || ""))) return { refus: NICHT_NEU_GELESEN };
   return { befehl: { ...neu, pruefungen: [GEAENDERT, ...(neu.pruefungen || []).filter((p) => p && p.art !== GEAENDERT.art)] } };
