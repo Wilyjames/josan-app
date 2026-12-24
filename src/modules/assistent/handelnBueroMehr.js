@@ -6,7 +6,7 @@
 //  suites que Josan ne refait pas) : Josan rassemble les faits, les montre, et ouvre l'écran. Il ne dit jamais « genehmigt ».
 // ============================================================
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { STUFE } from "../../lib/assistent/auftraege.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu } from "./handelnRessourcen.js";
+import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } from "./voll1224/rsLesen.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu, tankEntscheidenLesen, nichtErhalten } from "./handelnRessourcen.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -122,27 +122,21 @@ async function krankLesen(o) {
   if (!p.person || !v) return { halt: "Josan braucht die Person und den Zeitraum. Zum Beispiel: Trag eine Krankmeldung für Max Muster ein, von heute bis Freitag", zeilen };
   return { zeilen: [...zeilen, schichtZeile(schichten(o, p.person.name, v.von, v.bis))], schritt: oeffnen("abwesenheiten", "Die Abwesenheiten öffnen; eintragen tust du dort") };
 }
-async function materialLesen(o) {
-  const q = wissen(o, "r_material"); if (!q || !Array.isArray(q.nichtErhalten)) return { halt: "Die Meldungen zum Material sind nicht gelesen." };
-  const { meldungLesen, meldungStand, NICHT_ERHALTEN_STAND } = await import("../material/nichterhalten.js"); const l = q.nichtErhalten.map(meldungLesen).filter((m) => m && meldungStand(m, q.bewegungen, { inventar: q.inventar, now: o.jetzt }) === NICHT_ERHALTEN_STAND.OFFEN).sort((a, b) => txt(a.gemeldetAm).localeCompare(txt(b.gemeldetAm)));
-  if (!l.length) return { halt: "Keine Meldung über nicht erhaltenes Material ist offen." }; const m = l[0];
-  return { zeilen: [["Offen", String(l.length)], ["Älteste", [m.menge ? `${m.menge} ×` : "", txt(m.artikel)].filter(Boolean).join(" ")], ["Für", [txt(m.person), txt(m.baustelle), m.datum ? anzeigeTag(txt(m.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")], ...(m.gemeldetAm ? [["Gemeldet am", anzeigeTag(berlinTag(new Date(m.gemeldetAm)))]] : [])], schritt: oeffnen("material", "Das Material öffnen und die Meldung dort bearbeiten") };
-}
 
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
   ...GESTEN_RESSOURCEN,
-  { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", stufe: STUFE.ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankLesen },
+  { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankEntscheidenLesen },
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
   { id: "dokument", titel: "Dokument anfordern", auftrag: "erinnern", ansichten: ["dokumente"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b/iu,
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && typIm(s, v.dokumentTypen))); }, lesen: dokumentLesen },
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
-  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: tankLesen },
+  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: mitQuelle("r_kraftstoff", tankLesen) },
   { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], re: /^(?:bitte\s+)?bereite\b.*\burlaub/iu, lesen: urlaubLesen },
   { id: "krank", titel: "Krankmeldung vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], re: /^(?:bitte\s+)?(?:trag|erfass)\S*\b.*\bkrankmeldung/iu, lesen: krankLesen },
-  { id: "nichterhalten", titel: "Meldung zum Material vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: materialLesen },
+  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
 export const LESEN_MEHR = Object.freeze({
   fuhrpark: async () => { const { fuhrparkRepository } = await import("../fuhrpark/repository.js"); return fuhrparkRepository.uebersicht(); },
