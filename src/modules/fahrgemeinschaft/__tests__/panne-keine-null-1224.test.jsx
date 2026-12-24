@@ -1,0 +1,19 @@
+// 24.12.2026 · S2 — nicht gelesene Fahrgemeinschaften sind nicht « 0 km · 0 L », nicht gelesene Probleme nicht « 0 offen ».
+import { afterEach, expect, it } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { leseFehlerMelden, _leseFehlerVergessen } from "../../../lib/leseFehler.js";
+import { FAHRGN_KEY, FAHRG_PROBLEM_KEY } from "../repository.js";
+import FgStatistik from "../components/FgStatistik.jsx";
+import FgProbleme from "../components/FgProbleme.jsx";
+const PANNE = Object.assign(new Error("503"), { status: 503 });
+afterEach(() => _leseFehlerVergessen());
+it("Statistik", () => {
+  expect(renderToStaticMarkup(h(FgStatistik, {}))).toContain("0 km · 0 L");
+  leseFehlerMelden(FAHRGN_KEY, PANNE);
+  const t = renderToStaticMarkup(h(FgStatistik, {})); expect(t).not.toContain("0 km · 0 L"); expect(t).toContain("nicht gelesen");
+});
+it("Probleme : nur die eigene Liste zählt", () => {
+  leseFehlerMelden(FAHRGN_KEY, PANNE); expect(renderToStaticMarkup(h(FgProbleme, {}))).toContain("(0 offen)");
+  leseFehlerMelden(FAHRG_PROBLEM_KEY, PANNE); expect(renderToStaticMarkup(h(FgProbleme, {}))).toContain("(– offen)");
+});
