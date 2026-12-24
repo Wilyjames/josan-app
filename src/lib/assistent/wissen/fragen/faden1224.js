@@ -43,6 +43,7 @@ const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis
 function fuerwortImAuftrag(k, name) {
   if (!AUFTRAG_VERB.test(k) || /:/.test(k) || GEGENSTAND.test(k)) return null;
   let s = k.replace(/(^|\s)(?:sein|ihr)(?:e[nmrs]?)?\s+(\p{Lu}[\p{L}-]+)/u, `$1$2 von ${name}`); if (s === k) s = k.replace(/(^|\s)(?:ihm|ihn|ihr)(?=\s|$)/u, `$1${name}`); if (s === k) return null;
+  const v = /^((?:bitte\s+)?verl[aä]nger\p{L}*)\s+/iu.exec(s); if (v && s.slice(v[0].length).startsWith(name)) s = `${v[1]} die Unterkunft von ${s.slice(v[0].length)}`;   // « Verlängere ihn bis zum 15.01. » : seinen Aufenthalt
   return /\b(?:adresse|anschrift)\s*$/iu.test(s) ? `${s} seiner Unterkunft` : s;
 }
 const WARUM_ANDERS = /^(?:warum|wieso|weshalb|woher kommt)(?:\s+(?:ist|sind|war|waren|wurde|wird|hat|bekommt|kommt))?(?:\s+(?:das|es|er|sie|der lohn|die auszahlung|der betrag|der unterschied|denn|jetzt|so|viel|plötzlich|auf einmal))*\s+(?:mehr|weniger|höher|niedriger|gestiegen|gesunken|anders|geändert)(?:\s+(?:geworden|als (?:vorher|davor|im vormonat|letzten monat)))?$/iu;

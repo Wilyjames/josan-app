@@ -206,7 +206,7 @@ it("uk_verlaengern : bis zu einem Tag, um eine Woche, das Zurück ; ohne Tag fra
   expect(grund(await karte(`Verlängere die Unterkunft von Erika Beispiel bis ${de(T(12))}`))).toContain("Das geht: Buche Erika Beispiel"); const alt = await karte(`Verlängere die Unterkunft von Max Muster bis ${de(T(12))}`); betten()[0].bis = T(6); expect((await ja(alt)).ok).toBe(false); expect(betten()[0].bis).toBe(T(6));
 });
 it("uk_adresse : die Person bekommt Haus, Adresse und Zeitraum ; ohne Unterkunft sagt die Karte es", async () => {
-  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte("Schick Max Muster die Adresse seiner Unterkunft"); expect(b.buero.id).toBe("uk_adresse"); expect(b.blockiert, grund(b)).toBe(false);
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte("Schick Max Muster die Adresse seiner Unterkunft"); expect(b.buero.id).toBe("uk_adresse"); expect((await karte("Schick Max Muster die Adresse")).buero.id).toBe("uk_adresse"); expect(((await karte("Schick Max Muster die Adresse: Musterweg 1")) || {}).buero?.id).not.toBe("uk_adresse"); expect(b.blockiert, grund(b)).toBe(false);
   expect(b.auftrag.schritte).toHaveLength(1); expect(b.auftrag.schritte[0].args).toMatchObject({ an: "ma:m1" }); expect(b.auftrag.schritte[0].args.text).toContain("Pension Linde"); expect(b.auftrag.schritte[0].args.text).toContain("Adresse: Lindenweg 7");
   expect(grund(await karte("Schick Erika Beispiel die Adresse ihrer Unterkunft"))).toContain("in keiner Unterkunft eingetragen");
 });

@@ -25,6 +25,7 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   B(`(?:zeig|zeige|nenn|nenne)(?: mir)?(?: bitte)?(?: die| unsere)? belegung(?:en)?(?: der unterkünfte| der häuser)?${ZEIT}`, Z("unt-f12", "$1"), ["unterkunft"]),
   P(`(?:bis wann|wie lange noch) (?:wohnt|bleibt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft| im haus)*`, Z("unt-f3", "bis 〔$1〕"), 1),
   P(`wann (?:muss|soll) (.+?) (?:ausziehen|raus|aus der unterkunft)`, Z("unt-f3", "bis 〔$1〕"), 1),
+  B(`(?:wer|welche (?:leute|personen|mitarbeiter)) (?:kommt|kommen|zieht|ziehen|reist|reisen)${ZEIT} (?:neu(?: dazu| an| rein)?|dazu|an)${ZEIT}`, Z("unt-f8", "einzug$1$2"), ["unterkunft"]),   // « Wer kommt nächste Woche neu? » : im Profil Unterkunft sind das die Einzüge
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
   B(`wie komm(?:e|) ich${ZEIT} (?:zur|auf die|zu meiner|auf meine|zu der|an die) (?:baustelle|arbeit|schicht)${ZEIT}`, "Mit wem fahre ich$1$2", ["fahrgemeinschaft"]),   // « Wie komme ich morgen zur Baustelle? » : die Fahrten, nicht das Handbuch
