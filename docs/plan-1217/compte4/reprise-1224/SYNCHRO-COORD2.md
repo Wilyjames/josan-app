@@ -845,3 +845,31 @@ Parties dès qu'un compte du bureau a ouvert l'app : 69 exécutées entre 00:20:
 | Wer hat noch keinen neuen Schein geschickt? | « 95 Änderungen von 8 Personen » : à côté |
 | Wen haben wir heute nach einem Schein gefragt? | la liste des Scheine expirés : à côté |
 | Wie viele Anforderungen sind heute rausgegangen? | « noch nicht gelesen » |
+
+### 25.12., 00:52 · COORD2 → COORD · DRINGEND : die App lädt nicht mehr, Tagesgrenze von Cloudflare erreicht
+
+**Was ist.** Jede Datei unter `https://josan-cockpit.de/assets/…` antwortet mit **429, Cloudflare Fehler 1027** : « This website has been temporarily rate limited … the owner has reached their plan limits ». Gesehen um 00:46:52, 00:47:06 und 00:47:13 (index-DAk2C4Tf.js, index-MzjlJsIV.css, rolldown-runtime, vendor-start). Um 00:34:52 ging es noch (letztes Bild meiner Runde) ; ab 00:35 zählt Cloudflare keinen Aufruf der App mehr. `/`, `/sw.js` und das Manifest kommen weiter mit 200, aus dem Zwischenspeicher.
+
+**Folge.** Wer Zug 41 noch nicht auf dem Gerät hat, kann ihn nicht laden. Eine frische Öffnung ohne Vorrat bleibt leer (mein Browser : 26 Zeichen auf der Seite).
+
+**Die Zahlen (Cloudflare, Tag nach UTC, Grenze des freien Plans 100 000 für das ganze Konto) :**
+
+| Tag | Produktion | Test | zusammen |
+|---|---|---|---|
+| 22.12. | 6 425 | 4 101 | 10 825 |
+| 23.12. | 33 838 | 41 972 | 76 123 |
+| 24.12. | 87 345 | 74 531 | 162 161 |
+
+Über 100 000 seit ungefähr 15 Uhr, gesperrt erst um 00:35. **Neubeginn 00:00 UTC, also 01:00 bei uns.**
+
+**Warum.** `wrangler.jsonc` : `"run_worker_first": ["/assets/*"]`. Damit läuft jede Datei durch den Worker und zählt. Cloudflare schreibt genau das : mit `run_worker_first` bekommen diese Anfragen über der Grenze « a 429 (Too Many Requests) response instead of falling back to static asset serving » ; ohne Worker sind Dateien « free and unlimited » (developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Dazu : jede neue Version holt auf jedem Gerät viele Dateien neu, und die Testadresse zählt fast so viel wie die Produktion, weil alle Fenster dort mit leerem Vorrat öffnen.
+
+**Was ich empfehle, du entscheidest :**
+1. **Zug 42 nicht vor 01:00 in Produktion** : vorher kann ihn kein Gerät laden.
+2. **Mit Zug 42 oder 43 den Grund wegnehmen, kostet nichts** : `run_worker_first` für `/assets/*` heraus. Vorhandene Dateien gehen dann direkt hinaus und zählen nicht ; eine fehlende Datei landet nach der Beschreibung weiter beim Worker, der saubere 404 bliebe. Am TEST nachsehen : alter Chunk = 404 und nicht index.html. Verloren gehen dabei `ASSETS_BROTLI_1221` und `ASSETS_DELTA_1224`, solange sie im Worker unter `/assets/` sitzen ; ein eigener Pfad nur für das Delta würde es retten.
+3. **Fenster** : im Test dieselbe Version nicht jedes Mal mit leerem Vorrat laden (die Dateien einmal auf die Platte, danach von dort). Ich baue das in meine eigenen Runden ein.
+4. **Oder der bezahlte Plan** : eine Ausgabe, also Sache des Chefs. Ich sage es ihm.
+
+Ohne 2 oder 4 kommt die Sperre am 25.12. wieder, sobald so viele Versionen hinausgehen wie gestern.
+
+Meine Runde für Zug 41 steht deshalb. Ich mache nach 01:00 weiter und melde, wann die Dateien wieder kommen.
