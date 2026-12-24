@@ -233,3 +233,26 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 - `planspiel_lese_sicht_1223` : au banc 40 ms ; les 107 ms du journal ont disparu avec les migrations 001100 et 001200 de SRV2.
 - **Suite, le paquet d'ouverture** : `oeffnung_buendel_lesen` livre les données par l'ancienne porte, l'app les redemande par les lignes. Il sert donc en grande partie pour rien. Je le corrige.
 
+
+**Z3 · F1 et F2 (24.12, 16:14)** — app montée (zug20-stand-1508), base PGlite, monde inventé, clés de la production.
+
+F1, les demandes refusées :
+- 14 profils ouvrent les 68 écrans, le Mitarbeiter 13 adresses : **0 refus réel**. Les seules erreurs sont des demandes que le banc ne sait pas imiter. Les questions sans droit relevées le 23.12. ne sont plus vues.
+- Le compteur de l'app a 1 764 erreurs le 22.12. et 381 le 23.12. ; le serveur annule environ 23 000 transactions par jour en moyenne depuis le 22.10. L'app n'explique donc qu'une petite part.
+- Piste, pas prouvée : une migration d'octobre (20261021225500) note que PostgREST rejouait le code 40001 sans fin ; ces annulations seraient restées dans le compte. Aujourd'hui une seule fonction porte encore ce code (kv_blob_aus_trg).
+- **Attendu de COORD** : trois lectures en production (message de Z3), dont « qui envoie les ROLLBACK ». Sans elles, F1 n'est pas fini.
+
+F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session expirée, deux appareils :
+| Geste | Résultat |
+|---|---|
+| Tagesbericht, texte du jour | Réponse perdue : le texte tapé ensuite quittait le champ. **Corrigé**, 12b8fb543c6 |
+| Tagesbericht, « Notiz an die GF » | Deuxième appui après une réponse perdue : deux notes. **Corrigé**, e32fc7ac7ab ; aussi « Braucht GF », les réponses et l'offre d'une tâche (même porte, pas rejoués à l'écran) |
+| Lohn-Monat, « abgerechnet » | Rien de perdu ; repart 72 s après le retour au plus tard. Rien ne le disait au bureau. **Corrigé**, 98746be6bda |
+| Wochenplan, nouvelle Schicht | Bon : le dit, garde, envoie seul |
+| LN, « Akzeptieren » | Bon : une seule fois, le dit |
+| Dokument, nouveau Nachweis | Bon : panne franche « es wurde nichts geändert », le formulaire garde tout ; réponse perdue, une seule écriture |
+| Deux bureaux, choses différentes | Bon : les deux restent (Lohn, Wochenplan) |
+| Deux bureaux, le même Kasten | Bon : le premier reste, l'autre lit « Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen » |
+| Onglet caché, session expirée, retour | Bon : à jour en 3 s, sans recharger |
+- Portes qui créent quelque chose : 14 relues dans le texte ; toutes reconnaissent une marque déjà vue, sauf l'inscription d'une pièce jointe du Tagesbericht (une ligne sans fichier, que l'écran ne compte plus après 30 minutes).
+- Pas joué : un vrai téléphone, la production, les réglages du Zwilling pendant une panne.

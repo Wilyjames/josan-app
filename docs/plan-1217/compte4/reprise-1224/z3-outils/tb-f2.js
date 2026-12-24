@@ -1,0 +1,5 @@
+const s=await neu("e",{drole:"einsatzleiter"});await s.geh("/tagesbericht");await warte(2500);const f=s.page.locator(".tb-schreib-text").first();
+const T=async(w)=>log(w,[...new Set((await s.t("main")).match(/[^\/]*(espeichert|Offline|Verbindung besteht|Server behalten)[^\/]*/g)||[])].join("|"),"FELD",await f.inputValue(),"DB",(await sql("select version v,geplant g from public.tagesbericht_tage order by datum desc limit 1"))[0]);
+const tippe=async(x)=>{await f.click();await s.page.keyboard.press("Control+End");await s.page.keyboard.type(x,{delay:15});};
+await tippe("Eins.");await warte(4000);await T("normal");s.setz({art:"verloren",nur:"schreiben"});await tippe(" Zwei.");await warte(4000);await T("verloren");s.setz(null);await tippe(" Drei.");await warte(6000);await T("weiter getippt");
+s.setz({art:"verloren",nur:"schreiben"});await tippe(" Vier.");await warte(4000);await tippe(" Fünf.");await warte(4000);await T("zweimal verloren");await s.page.reload();s.setz(null);await warte(9000);await T("neu geladen");log("Weg",s.log.map(x=>x[1]+":"+x[3]).filter(x=>/tag_schreiben/.test(x)));
