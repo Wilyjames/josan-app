@@ -36,9 +36,9 @@ function Zeile({ z }) {
   return (
     <li className="pd-z" data-stand={z.stand} data-glied={z.glied}>
       <div className="pd-n"><b>{tt(z.name)}</b></div>
-      <div className="pd-w" data-label={tt("Vorhergesagt")}>{z.stunden == null ? <span>—</span> : <><b>{std(z.stunden)}</b><small>{tt("Spanne")} {zahl(z.von)} {tt("bis")} {zahl(z.bis)}</small></>}</div>
+      <div className="pd-w" data-label={tt("Vorhergesagt")}>{z.stunden == null ? <span>—</span> : <><b>{std(z.stunden)}</b><small>{z.von == null || z.bis == null ? tt("noch ohne Spanne") : <>{tt("Spanne")} {zahl(z.von)} {tt("bis")} {zahl(z.bis)}</>}</small>{z.basis ? <small>{tt("gestützt auf")} {z.basis === 1 ? tt("1 Woche") : <>{z.basis} {tt("Wochen")}</>}</small> : null}</>}</div>
       <div className="pd-w" data-label={tt("Eingetroffen")}>{z.ist == null ? <span>{tt(z.stand === "nicht_gemessen" ? "nicht gemessen" : "—")}</span> : <><b>{std(z.ist)}</b>{z.berichtigt ? <small>{tt("später berichtigt")}</small> : null}</>}</div>
-      <div className="pd-e">{s ? <ZpStatus stand={s[0]}>{tt(s[1])}</ZpStatus> : <ZpStatus stand={z.inSpanne ? "ok" : "warn"}>{tt(z.inSpanne ? "in der Spanne" : "außerhalb der Spanne")}</ZpStatus>}<small>{tt(z.satz)}</small></div>
+      <div className="pd-e">{s ? <ZpStatus stand={s[0]}>{tt(s[1])}</ZpStatus> : z.inSpanne == null ? <ZpStatus stand="offen">{tt("verglichen, ohne Spanne")}</ZpStatus> : <ZpStatus stand={z.inSpanne ? "ok" : "warn"}>{tt(z.inSpanne ? "in der Spanne" : "außerhalb der Spanne")}</ZpStatus>}<small>{tt(z.satz)}</small></div>
     </li>
   );
 }
