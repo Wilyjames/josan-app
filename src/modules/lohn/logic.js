@@ -48,7 +48,7 @@ import { minijobBaustelleMindest } from "./minijobMindest.js";   // T47 d)
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js"; import { verlaufJahrSummeAn, jahrGeldAusMonaten } from "./verlaufJahrSumme.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { rund2 } from "../../lib/format.js"; import { erstattungenIm } from "../kraftstoff/erstattung1224.js"; import { verlaufJahrSummeAn, jahrGeldAusMonaten } from "./verlaufJahrSumme.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -871,7 +871,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
     }
   }
   for (const l of kraftstoff || []) {
-    if (!l || l.status !== "bestaetigt") continue;
+    if (!l || l.status !== "bestaetigt") continue; for (const e of erstattungenIm(l, m)) zu(l.maName, -e.betrag, l.maId, `Kraftstoff · zu viel abgezogen (Lohn ${l.monat})`);   // 24.12.2026 : die Rückgabe steht in IHREM Monat, der Monat des Abzugs bleibt unverändert
     if (String(l.monat || "").slice(0, 7) !== m) continue;
     // S52 : `lohnabzuege[].grund` — « Rückzahlung Kraftstoff KW37 »,
     // « Tankbeleg-Differenz »… c'est le motif que la Kraftstoff a signé.

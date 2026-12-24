@@ -50,7 +50,7 @@ import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js"; import { 
 import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";   // P022-2
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
-import { zeitbefundAus } from "../adapter.js";
+import { zeitbefundAus } from "../adapter.js"; import { fichenStand } from "../../../lib/fichenBekannt1224.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
   praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
@@ -287,7 +287,7 @@ export default function Zeiterfassung({
     const m = String(monat || "").slice(0, 7);
     return m ? out.filter((z) => String(z.tag || "").slice(0, 7) === m) : out;
   }, [zeitbefunde, wochenListe, anwesenL, istL, durchfuehrungL, antraege, conf,
-    zusatzQ.data, monat]);
+    zusatzQ.data, monat, fichenStand()]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
   const alleZeilen = useAndereMinutenBezahlt(useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
@@ -1223,7 +1223,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
           onAbrechnen={onAbrechnen} onAbrechnungZurueck={onAbrechnungZurueck}
-          onGesehen={onGesehen} nachtrag={nachtrag} details={abrechnungDetailsZeigen(sicht)} />
+          onGesehen={onGesehen} nachtrag={nachtrag} details={abrechnungDetailsZeigen(sicht)} />{z.abrechnungNurFuerEine ? <span className="field-hilfe" data-anker="ze-abr-nur-eine">{tt("Zwei Personen haben diesen Namen. Die Abrechnung gilt nur für eine davon. Für die andere zählt ihre Ist-Zeit, sonst der Plan.")}</span> : null}
       </td>
       {/* LE STATUT SE LIT DANS SA PASTILLE. Le contrôle à côté ne porte aucune
           couleur d'état : charte 4B.6, [[faux-vert-picto-du-bouton]]. */}

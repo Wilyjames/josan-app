@@ -30,9 +30,9 @@ import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import
 // 30.10.2026 · Audit 18 (K2, M3) — les jours d'un congé se comptent avec LA
 // règle du compte (`urlaubstage`, lundi–vendredi) ; l'export écrit ses champs
 // avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
-import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js";
+import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js"; import { maFuerListe } from "../verwaltung/urlaubTage1224.js";
 import { csvFeld } from "../../lib/export/datev.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // P1 P40
-import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 ZF-m1 (AUS = aujourd'hui)
+// (24.12) la garde des homonymes ne dépend plus de zeit:zf_mineurs, voir abwesenheitUeberschneidung
 
 const tag = (x) => String(x || "").slice(0, 10);
 /** QCM ABW.3 — les jours CALENDAIRES de von à bis inclus ; `null` si illisible. */
@@ -82,7 +82,7 @@ export function verfPerioden(tage) {
  *  antraege : les Anträge (seuls les GENEHMIGT comptent — un « eingereicht »
  *  n'agit encore nulle part) ; verf : { maId: { iso: "ja"|"nein" } } ;
  *  mitarbeiter : les Stammdaten (pour nommer les maId de verf). */
-export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], heute, feiertage = null } = {}) {   // audit2 métier A1 (10.11.2026) : `feiertage(von, bis)` → les jours fériés ISO de la période (optionnel)
+export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], heute, feiertage = null, urlaubKonto = null } = {}) {   // 24.12 : `urlaubKonto` (s'il est lu) → les jours dans l'unité du compte · audit2 métier A1 (10.11.2026) : `feiertage(von, bis)` → les jours fériés ISO de la période (optionnel)
   // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — AUJOURD'HUI EST UN JOUR DE BERLIN.
   // `tag()` coupait l'instant reçu aux dix premiers caractères : sur un
   // horodatage ISO (ce que l'écran passait, `new Date().toISOString()`) cela
@@ -98,7 +98,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     quelle: a.quelle === "buero" ? (a.herkunft === "zeiterfassung" || (a.ts && !a.detail) ? "vom Büro erfasst" : "telefonisch erfasst") : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter · P015-F10 : « buero » avec `ts` et sans `detail` = Zeiterfassung (zeitbefund/repository.js#abwesenheitEintragen) ; la saisie téléphonique (App.jsx telErfassen) porte toujours son `detail`
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
-    ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage), ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
+    ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage, maFuerListe(a, mitarbeiter, urlaubKonto)), maId: a.maId || null, ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
     // P1 P40 · QCM ABW.3 (Inhaber, 30.10.2026) : « jours calendaires pour la maladie » — une Krankmeldung compte TOUS les jours de von à bis, week-end compris. Sous abwesenheit:resturlaub_spalte ; AUS = la liste d'aujourd'hui.
     ...(art === "Krank" && luAn(LU_SCHALTER.RESTURLAUB_SPALTE) ? { tage: kalendertage(a.von, a.bis || a.von), tageArt: "kalender" } : {}),
   });
@@ -210,7 +210,7 @@ export function monatsRaster(liste, monat) {
   return { tage, zeilen };
 }
 
-const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; }; function urlaubTageOhneFeiertag(a, feiertage) { const von = tag(a.von), bis = tag(a.bis || a.von); const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tag(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; }   // audit2 métier A1 : lu–ve, moins les jours fériés — la règle de `urlaubVerbuchen`
+const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; }; function urlaubTageOhneFeiertag(a, feiertage, ma) { const von = tag(a.von), bis = tag(a.bis || a.von); const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tag(f)) : []); return urlaubstageListe(von, bis, ma).filter((t) => !frei.has(t)).length; }   // audit2 métier A1 : lu–ve (ou les jours de la personne), moins les jours fériés — la règle de `urlaubVerbuchen`
 /** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageWort = (n) => (Number(n) === 1 ? "Tag" : "Tage");   /* rev 1111 D1 : « 1 Tag », jamais « 1 Tage » */ export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
 /** L'export CSV (séparateur « ; », comme les autres exports de la maison) de
  *  la liste telle qu'elle est filtrée. Les mots restent allemands. */
@@ -672,7 +672,7 @@ export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(st
 /**
  * La premiere absence DU MEME HOMME et DU MEME TYPE dont la periode
  * chevauche celle qu'on veut ecrire.
- *   `neu` : { typ, name, von, bis } — la saisie envisagee ;
+ *   `neu` : { typ, name, maId?, von, bis } — la saisie envisagee ;
  *   `ignoriereId` : la demande qu'on est en train de modifier (jamais son
  *   propre conflit).
  * → { id, typ, status, inKraft, von, bis, konfliktVon, konfliktBis } | null
@@ -689,11 +689,11 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    // T41 P1 P17 · ZF-m1 (sous read_from["zeit:zf_mineurs"]) : la personne se reconnaît par son maId quand
+    // T41 P1 P17 · ZF-m1, sans clé depuis le 24.12.2026 : la personne se reconnaît par son maId quand
     // les deux entrées le portent (deux homonymes ne se bloquent plus, une fiche renommée reste elle-même) ;
-    // sinon, comme aujourd'hui, par le nom aux espaces réduits. AUS : le nom seul, à l'octet.
+    // sinon par le nom aux espaces réduits.
     const neuId = String((neu && neu.maId) || "").trim(), aId = String(a.maId || "").trim();
-    if (zfMineursAn() && neuId && aId) { if (neuId !== aId) continue; }
+    if (neuId && aId) { if (neuId !== aId) continue; }
     else if (namensSchluessel(a.name || "") !== wer) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;

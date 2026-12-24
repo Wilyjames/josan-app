@@ -56,32 +56,32 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/modell.js": {
-   "lignes": 304,
+   "lignes": 302,
    "tranches": [
     [
      1,
-     31,
-     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     30,
+     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
     ],
     [
-     32,
-     91,
+     31,
+     90,
      "ketteZiele: aus ketteBerechnen-Ergebnis je Glied Ist/Soll/Offen/Verlust/Delta in Stunden; Anzeige-Garde: Glied mit 0 h hinter Glied mit Stunden wird nicht_erfasst statt 0 % (nur alte Messung); Engpass, Lücke, ohneVerlust berechnet; pure Funktion ohne Schreiben."
     ],
     [
-     92,
-     155,
+     91,
+     154,
      "ABLAUF_SOLL_START=90 (Ausgangswert des Servers); trendAus (4 gegen 4 Wochen), besterHebel (Frist-Variante mit größtem Rejeu-Gewinn), ablaufZiele (Soll: Leitung > Detail > 90, sortiert nach Gap), ruhigText, gesamtziel (Kette oder Ablauf-Quote) — reine Rechenlogik."
     ],
     [
-     156,
-     231,
+     155,
+     230,
      "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     232,
-     304,
-     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     231,
+     302,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -271,7 +271,7 @@
     [
      1,
      58,
-     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      59,
@@ -286,7 +286,7 @@
     [
      197,
      263,
-     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      264,
@@ -296,22 +296,22 @@
    ]
   },
   "src/modules/zwillingRegler/stundenKetteLaden.js": {
-   "lignes": 149,
+   "lignes": 152,
    "tranches": [
     [
      1,
-     45,
-     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     46,
+     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     46,
-     95,
+     47,
+     96,
      "Datumshilfen montagVon/montageZwischen/tagFuerMontag; wochenImFenster liest planungRepository.listWeeks und wochenLesen nur der Wochen im Fenster (Fallback Gesamtindex); lnStufenLesen = RPC zwilling_messung_ln_stufen (nur Lesen, Fehler → null)."
     ],
     [
-     96,
-     149,
-     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     97,
+     152,
+     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -576,12 +576,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx": {
-   "lignes": 45,
+   "lignes": 46,
    "tranches": [
     [
      1,
-     45,
-     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 350c4e75801) ; le contenu du changement n'est pas relu ici."
+     46,
+     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 350c4e75801) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,7 +906,7 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/appZwilling.js": {
-   "lignes": 335,
+   "lignes": 327,
    "tranches": [
     [
      1,
@@ -920,17 +920,17 @@
     ],
     [
      122,
-     171,
-     "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     163,
+     "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen."
     ],
     [
-     172,
-     260,
+     164,
+     252,
      "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     261,
-     335,
+     253,
+     327,
      "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1086,12 +1086,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js": {
-   "lignes": 70,
+   "lignes": 55,
    "tranches": [
     [
      1,
-     70,
-     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     55,
+     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

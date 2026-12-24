@@ -41,6 +41,7 @@ import {
 import { krankAmAustrittHinweis } from "../krankAmAustritt.js"; import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
 import ArbeitstageKaesten from "./ArbeitstageKaesten.jsx";   /* T44 · P1 P54 (d2) (c) : les cases « jours de travail », M6 rv0j */
 import { ficheFelderMitTagen, arbeitstageText } from "../arbeitstageFeld.js";
+import { urlaubMaKonto } from "../../verwaltung/urlaubMaAnzeige.js";
 import { urlaubRegelTageAn } from "../../../lib/arbeitstage.js";
 
 const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
@@ -53,7 +54,7 @@ const FUNKTIONS_VORSCHLAEGE = ["Lohnbuchhaltung", "Verwaltung", "Disposition", "
 const tag = (iso) => (iso ? berlinDatum(iso) : "—");
 const giltAb = (ab, heute) => (ab && ab !== heute ? ` · ${tt("gilt ab")} ${tag(ab)}` : "");   // K3-FIX-BUERO : ein Satz ab dem ersten offenen Lohnmonat sagt, ab wann
 
-export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null, urlaubKonto = null }) { const droitFest = (m) => urlaubAnspruchAnzeige(((m && urlaubKonto) || {})[m && m.id] || null, urlaubAnspruchStandardFest(m, (((m && urlaubKonto) || {})[m && m.id] || {}).jahr)).wert;   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */   // 12.11 · EIN : le droit de la Verwaltung (compte saisi, puis « Urlaub/J. », jamais le contrat) ; `urlaubKonto` = `uebersicht().urlaubKonto` déjà chargé par le parent
+export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null, urlaubKonto = null }) { const droitFest = (m) => { const k = ((m && urlaubKonto) || {})[m && m.id] || {}, { konto, std } = urlaubMaKonto(k, new Date(), { standard: urlaubAnspruchStandardFest(m, k.jahr), ma: m }); return urlaubAnspruchAnzeige(konto, std).wert; };   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */   // 12.11 · EIN : le droit de la Verwaltung (compte saisi, puis « Urlaub/J. », jamais le contrat) ; `urlaubKonto` = `uebersicht().urlaubKonto` déjà chargé par le parent
   const qc = useQueryClient();
   const sieht = siehtBueroPersonal(drole);
   const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });

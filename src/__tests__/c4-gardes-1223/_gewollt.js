@@ -2,6 +2,32 @@
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
 // mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
 export const GEWOLLT = Object.freeze({
+  // A6 (24.12) : kraftstoff:teil_rueckforderung_1224 (AUS), les cas passent par faelleHeute
+  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": [
+    [["import { tankbelegeLeitstand, belegFehlt, auszahlungenOhneBeleg } from \"../logic.js\"; import { faelleHeute } from \"../teilRueckforderung1224.js\"; import { kfDesignAttr } from \"../kfDesign1211.js\"; import \"../kf-design-1211.css\";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)"],
+      ["import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from \"../logic.js\"; import { kfDesignAttr } from \"../kfDesign1211.js\"; import \"../kf-design-1211.css\";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)"]],
+    [["  const rueckFaelle = faelleHeute({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach"],
+      ["  const rueckFaelle = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach"]],
+  ],
+  // A6 (24.12) : kraftstoff:teil_rueckforderung_1224 (AUS) et le mois exact de la retenue
+  "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx": [
+    [["import { dateLabel, monthLabel } from \"../../../lib/dates.js\";"],
+      ["import { dateLabel } from \"../../../lib/dates.js\";"]],
+    [["import { belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from \"../logic.js\"; import { faelleHeute } from \"../teilRueckforderung1224.js\";"],
+      ["import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from \"../logic.js\";"]],
+    [["    () => faelleHeute({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),"],
+      ["    () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),"]],
+    [["        maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel), ...(f.teil ? { fahrten: f.teil.fahrten } : {}) });"],
+      ["        maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel) });"]],
+    [["    if (busy) return; let stattdessen = false;"],
+      ["    if (busy) return;"]],
+    [["    try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });","      toast && toast(\"✓ \" + (mitLohn ? `${tt(\"Wird vom Lohn abgezogen\")} · ${monthLabel(q && q.lohnMonat)}` : tt(\"Rückzahlung verbucht\")));","    } catch (e) { toast && toast(tt(e.message), \"err\"); if (e.code === \"LOHN_FREIGEGEBEN\" && darfFehlendesGeldBuchen(drole, schreibRechte)) stattdessen = true; }","    finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)"],
+      ["    try { await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });","      toast && toast(\"✓ \" + tt(mitLohn ? \"Im Lohn dieses Monats abgezogen\" : \"Rückzahlung verbucht\"));","    } catch (e) { toast && toast(tt(e.message), \"err\"); }","    finally { gib(r.id); }"]],
+    [["                  <span className=\"kf-chip orange\">{tt(f.grundLabel)}</span>{f.teil && <span className=\"kf-chip grau\">{f.teil.text}</span>}"],
+      ["                  <span className=\"kf-chip orange\">{tt(f.grundLabel)}</span>"]],
+    [["                    onClick={() => anfordern(f)}>↩ {tt(\"Rückzahlung anfordern\")}</button>}{!(f.teil && f.teil.weitere) && <AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} fahrten={f.teil ? f.teil.fahrten : null} />}"],
+      ["                    onClick={() => anfordern(f)}>↩ {tt(\"Rückzahlung anfordern\")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />"]],
+  ],
   // Leitwerk (24.12) : la page demande elle-même la semaine (WocheLesen, sous fix:v2_wochenplan_selbst_1221)
   "src/modules/tagesbericht/components/TagesberichteTeam.jsx": [
     [["import UebersichtLage, { LageAus, StammLage } from \"./DigZwLage.jsx\";   import { V2Modi } from \"../../v2/ansicht/zwilling/V2Zwilling.jsx\"; import { WocheLesen } from \"../ruhigeSignale1223.jsx\";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */"],

@@ -20,9 +20,9 @@ export const lohnMonatZuText = (monat) =>
   `${tt("Der Monat")} ${clean(monat)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`;
 
 /** Le refus que la porte opposera à la Freigabe de CETTE ligne, ou `""`. */
-export function freigabeVorabSperre({ monat, monatZu = false, faelle = [], name = "", ohneSatz = 0 } = {}) {
+export function freigabeVorabSperre({ monat, monatZu = false, faelle = [], name = "", maId = "", ohneSatz = 0 } = {}) {
   if (monatZu) return lohnMonatZuText(monat);
-  const offen = offeneFaelleFuerPerson(faelle || [], monat, name);
+  const offen = offeneFaelleFuerPerson(faelle || [], monat, name, maId);
   if (offen.length) return lohnKlaerungSperrText(offen);
   if (+ohneSatz > 0) return lohnOhneSatzSperrText([clean(name)], +ohneSatz);
   return "";

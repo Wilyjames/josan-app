@@ -211,17 +211,17 @@
    ]
   },
   "src/modules/ketten/components/ErsatzKetteHost.jsx": {
-   "lignes": 289,
+   "lignes": 278,
    "tranches": [
     [
      1,
      140,
-     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
-     289,
-     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     278,
+     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -236,17 +236,17 @@
    ]
   },
   "src/modules/ketten/components/ErsatzVorbereiten.jsx": {
-   "lignes": 349,
+   "lignes": 348,
    "tranches": [
     [
      1,
      180,
-     "Ersatz-vorbereiten-Bildschirm (fuehrt nichts selbst aus): Kopf mit Zaehlerstand, Sichtbarkeit des unbestaetigten Ersatzes mit Quelle, Kandidatenliste mit Verfuegbarkeit, Quelle, nachgereiht und Waehlen-Knopf (onErsatzWaehlen), gesperrte Kandidaten mit Motiv-Zaehlung. Nur Anzeige und Rueckruf an Host. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Ersatz-vorbereiten-Bildschirm (fuehrt nichts selbst aus): Kopf mit Zaehlerstand, Sichtbarkeit des unbestaetigten Ersatzes mit Quelle, Kandidatenliste mit Verfuegbarkeit, Quelle, nachgereiht und Waehlen-Knopf (onErsatzWaehlen), gesperrte Kandidaten mit Motiv-Zaehlung. Nur Anzeige und Rueckruf an Host. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      181,
-     349,
-     "Vorschau der Schritte mit Stand, Wirkung, Tor/Bereich, Recht (darf false -> ohne Recht), Zieltor/OHNE_TUER, Traeger (DROLE_LABEL), Unumkehrbares, Freigabe von/Rolle/Rang, Refus; Knoepfe Ja geben (onJa), Ausfuehren nach Freigabe, Zurueckziehen nur umkehrbar+erledigt; Sammelblock eigenes Ja zeigt s.hand.grund und Stufe (Z1 fix 4, Zeile 295); Start-Knopf nur mit sichtbaren Schritten (304); Zaehler erledigt/fehlgeschlagen/blockiert/zu_genehmigen; Dossierabschluss mit ungelesen. Stufe 3 Nach Ja sichtbar; Stufe kommt von der Porte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     348,
+     "Vorschau der Schritte mit Stand, Wirkung, Tor/Bereich, Recht (darf false -> ohne Recht), Zieltor/OHNE_TUER, Traeger (DROLE_LABEL), Unumkehrbares, Freigabe von/Rolle/Rang, Refus; Knoepfe Ja geben (onJa), Ausfuehren nach Freigabe, Zurueckziehen nur umkehrbar+erledigt; Sammelblock eigenes Ja zeigt s.hand.grund und Stufe (Z1 fix 4, Zeile 295); Start-Knopf nur mit sichtbaren Schritten (304); Zaehler erledigt/fehlgeschlagen/blockiert/zu_genehmigen; Dossierabschluss mit ungelesen. Stufe 3 Nach Ja sichtbar; Stufe kommt von der Porte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

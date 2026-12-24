@@ -452,6 +452,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
 }
 
 // Audit 18-M3 — la grille du mois : un Mitarbeiter par ligne, un jour par colonne.
+const KEINE_KONTEN = Object.freeze({});
 const ART_KURZ = { Urlaub: "U", Krank: "K", Abwesend: "A", "Nicht verfügbar": "N" };
 function MonatsRaster({ raster }) {
   if (!raster.zeilen.length) return <div className="hint">{tt("Niemand — in diesem Monat keine Einträge.")}</div>;
@@ -486,6 +487,12 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   // c'est l'objet que le Teamleiter écrit dans les Stammdaten.
   const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
   const darfEntscheiden = darfEinsatzFreigabe(drole, schreibRechte);
+  // QCM ABW.1 : la colonne « Resturlaub » — seulement pour qui lit déjà les
+  // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
+  const darfRest = luAn(LU_SCHALTER.RESTURLAUB_SPALTE) && darfResturlaubLesen(drole);   // P1 P40 : sous abwesenheit:resturlaub_spalte ; AUS = rien lu, pas de colonne
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
+  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest }); const istRest = useIstFuerUrlaub(); const abwUngelesen = useLeseFehler("state:antraege"), restUngelesen = useLeseFehler(["state:antraege", "state:buero", "state:verwaltung"]);   // A3-PERSONAL 23.12 : le même reste que Personal › Urlaub (plan et heures compris), et jamais un chiffre tiré d'une lecture tombée   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
+  const kontoUngelesen = useLeseFehler("state:verwaltung"), urlaubKonto = darfRest && vwQ.data && !kontoUngelesen ? vwQ.data.urlaubKonto || KEINE_KONTEN : null;   // 24.12 : die Tage in der Einheit des Kontos
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
@@ -493,7 +500,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
     // coupée à dix caractères aurait été le jour UTC.
     heute: heuteTag || new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
-  }), [antraege, verf, data, heuteTag]);
+    urlaubKonto,
+  }), [antraege, verf, data, heuteTag, urlaubKonto]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
   // Audit 18-M3 : le bandeau « heute » lit la liste entière ; les familles,
   // la grille et l'export lisent la liste filtrée. Un mois choisi montre tout
@@ -503,11 +511,6 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     [liste, filterName, filterMonat]);
   const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);   /* SUCHE-MODULE L5 : la recherche lit la liste ENTIÈRE ; arrivée, elle lève les filtres pour que la ligne existe. */ const suchQuellen = useMemo(() => abwesenheitSuchQuellen({ liste, oeffnen: (k) => zuSchirm("abwesenheiten", k, { aktuelleView: "abwesenheiten" }) }), [liste]); const suchKopf = <SucheKopf modulId="abwesenheiten" quellen={suchQuellen} views={["abwesenheiten"]} view="abwesenheiten" beimZiel={() => { setNurAktuelle(false); setFilterName(""); setFilterMonat(""); }} label={tt("Abwesenheiten durchsuchen")} platzhalter={tt("Mitarbeiter, Datum oder Quelle suchen")} kurz={tt("Abwesenheiten durchsuchen")} />;
   const nurAkt = nurAktuelle && !filterMonat;
-  // QCM ABW.1 : la colonne « Resturlaub » — seulement pour qui lit déjà les
-  // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
-  const darfRest = luAn(LU_SCHALTER.RESTURLAUB_SPALTE) && darfResturlaubLesen(drole);   // P1 P40 : sous abwesenheit:resturlaub_spalte ; AUS = rien lu, pas de colonne
-  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
-  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest }); const istRest = useIstFuerUrlaub(); const abwUngelesen = useLeseFehler("state:antraege"), restUngelesen = useLeseFehler(["state:antraege", "state:buero", "state:verwaltung"]);   // A3-PERSONAL 23.12 : le même reste que Personal › Urlaub (plan et heures compris), et jamais un chiffre tiré d'une lecture tombée   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
   const rest = useMemo(() => (darfRest && vwQ.data && !restUngelesen ? resturlaubJeName({ einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null, ist: istRest,
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
     urlaubKonto: vwQ.data.urlaubKonto || {}, antraege: antraege || [],

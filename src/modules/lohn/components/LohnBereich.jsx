@@ -998,12 +998,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r", "r", "r"], miAn, "r"),
             zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, exStundenDez(stundenDez(A) * 60),
               exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(A.katBetrag || 0), exEuro(brutto(A)),
-              A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)], miAn, exEuro(A.mindest || 0))),
+              A.abzuege ? (A.abzuege < 0 ? "+" : "−") + exEuro(Math.abs(A.abzuege)) : "–", exEuro(A.auszahlung)], miAn, exEuro(A.mindest || 0))),
             summe: mitAufstockung([tt("Summe"), S.count, exStundenDez(stundenDezSumme(A0.rows) * 60),
               exEuro(S.grund), exEuro(S.zuschlagSum),
               exEuro(S.katBetrag || 0),
               exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto),
-              S.abzuege ? "−" + exEuro(S.abzuege) : "–",
+              S.abzuege ? (S.abzuege < 0 ? "+" : "−") + exEuro(Math.abs(S.abzuege)) : "–",
               exEuro(S.auszahlung)], miAn, exEuro(aufstockungSumme(A0.rows))),
           }, A0.rows, { kopf: geldKopf, fmt: exEuro, meta: { ausrichtung: "r" } })),
           textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
@@ -1223,7 +1223,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}: {tt("Abschluss-Stand")} {euro(abwZu.damals)} → {tt("aktuell")} {euro(abwZu.jetzt)} ({abwZu.differenz > 0 ? "+" : ""}{euro(abwZu.differenz)}). {tt(nurNachtrag(abschlussSatz) ? "Maßgeblich bleibt der Abschluss; der Folgemonat gleicht den Unterschied aus." : "Maßgeblich bleibt der Abschluss; Änderungen nur per Nachtrag. Bitte erklären oder Monat neu abschließen.")}
           </div>}
           {!res.rows.length && <div className="hint lohn-leer">{tt(leerSatz("Keine Einsätze in diesem Monat."))}</div>}{!!res.rows.length && <SammelFreigabeKnopf vorher={async () => !abzugGesperrt() && planTor("Lohn-Freigabe für alle")} monat={mk} zeilen={gezeigteZeilen} sd={sd} lohnRes={res} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast}
-            gesperrt={(A) => !!sperrGruende(A.name, A) || offeneFaelleFuerPerson(offeneKlaerungen, mk, A.name).length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} zu={abzugSperre && abzugSperre.art === "fehler" ? tt(abzugSperre.text) : ""} frisch={monatFrisch} geaendert={(ids) => betragAnders(resA.rows.filter((A) => ids.includes(zeileId(A))))} />}{!!res.rows.length && <SammelRuecknahmeKnopf monat={mk} zeilen={gezeigteZeilen} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
+            gesperrt={(A) => !!sperrGruende(A.name, A) || offeneFaelleFuerPerson(offeneKlaerungen, mk, A.name, A.maId || lohnZeileFreigabeId(sd, A.name, A)).length > 0 || +A.ohneSatz > 0} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} zu={abzugSperre && abzugSperre.art === "fehler" ? tt(abzugSperre.text) : ""} frisch={monatFrisch} geaendert={(ids) => betragAnders(resA.rows.filter((A) => ids.includes(zeileId(A))))} />}{!!res.rows.length && <SammelRuecknahmeKnopf monat={mk} zeilen={gezeigteZeilen} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} />}{/* AUD-D16-G5-009 (04.11.2026) : le compte dit les prüfbaren — une Klärung ouverte du mois bloque tout le mois (sammelfreigabe.js#klaerungFuer) */}
           {!!res.rows.length && (
             /* 05.09.2026 — PREMIUM §9.2 : sous 620 px le mois devient des CARTES
                nommées (`tbl-karten` + `data-lbl` sur chaque cellule). Rien n'est
