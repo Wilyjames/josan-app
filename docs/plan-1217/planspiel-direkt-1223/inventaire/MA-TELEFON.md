@@ -138,3 +138,10 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 **Lohnabrechnungen non lues montrées comme « noch keine »** : déjà corrigé chez P7 et MA-3 (`c4/ma-sachen-1223b`), pas refait ici.
 **Poids à l'ouverture**, ancien et nouveau : 26 demandes au serveur dans les deux, 0,1 % de code en plus.
 **Ouverture en 4G, processeur 4 fois plus lent** (6 essais chacun, ordre alterné) : 17,8 s sur l'ancien, 17,2 s sur le nouveau ; passer de Heute à Plan : 1,9 s contre 1,7 s. Mon travail ne ralentit rien. Les secondes elles-mêmes sont trop hautes : le banc sert du code non compressé. La vitesse d'ouverture est chez Z4.
+
+**Reprise du 24.12., après-midi**
+
+| N° | Quoi | État |
+|---|---|---|
+| 128 | J3 : un geste dont la réponse s'est perdue restait bloqué ; il est réessayé après 1, 2, 4, 8 puis 15 minutes | fait, dffd2504fa7 |
+| 129 | J6 : une ligne de Verlauf en attente était vue par la personne connectée ensuite ; elle porte maintenant son compte et attend son retour | fait, dffd2504fa7 |
