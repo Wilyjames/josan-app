@@ -17,7 +17,6 @@
 
 ## Ce qu'elle ne fait pas encore
 - Une autre semaine que celle en cours (le Zwilling ne calcule que celle-ci).
-- La question à Josan « Was ist der beste Plan für diese Woche? » : lot suivant.
 
 **Empfehlung: an**, après un regard sur l'écran réel.
 
