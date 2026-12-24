@@ -8,7 +8,9 @@
 //   ③ balayage pg_proc : toute fonction exécutable par authenticated qui lit ces tables appelle une garde du bureau
 //  Données inventées. Lecture seule des migrations ; rien n'est appliqué hors PGlite.
 // ============================================================
+import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
 const J = (x) => JSON.stringify(x);
@@ -77,9 +79,13 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     expect(f.length).toBeGreaterThan(5);
     // une seule exception : « Nein » lit le statut AVANT la garde, mais le garde est dans vernetzung_auftrag_schritt (appelé
     // ensuite, non exécutable par authenticated) : l'exception 42501 annule tout, rien n'est rendu (④ le prouve)
-    // « Ja » : depuis 20261220700600 (texte de la production) la même forme : il lit d'abord si le Ja est tombé (ja_ungueltig_am), puis la garde
-    // de vernetzung_auftrag_schritt refuse (⑤). RESTE CONNU : pour un ordre dont le Ja est tombé, un compte sans droit reçoit PT409 au lieu de 42501.
-    expect(ohne).toEqual(["zwilling_auftrag_ja(uuid)", "zwilling_auftrag_nein(uuid,text)"]);
+    // Les chiffres du Planspiel ont leur propre garde, en premier : zwilling_darf_regeln, ou planspiel_alles_lesen (149100) ; sinon 42501.
+    const planspiel = ["planspiel_gedaechtnis_zahlen(date)", "planspiel_regler_zahlen()"];
+    expect(ohne).toEqual([...planspiel, "zwilling_auftrag_nein(uuid,text)"]);
+    for (const x of f.filter((y) => planspiel.includes(y.sig))) {
+      expect(x.src, x.sig).toMatch(/begin\s+if ich is null or not \(public\.zwilling_darf_regeln\(ich\) or public\.planspiel_alles_lesen\(\)\)[^\n]*then\s+raise exception '[^']*' using errcode = '42501'/);
+      for (const wer of ["ma", "ma2", "anon"]) expect(await als(wer, `select public.${x.sig.replace("date", "null")} r`), `${wer} ${x.sig}`).toBe("42501");
+    }
     const h = (await q("select prosrc s from pg_proc where proname = 'vernetzung_auftrag_schritt'"))[0].s;
     expect(h).toMatch(/zwilling_regler_garde\(\)[\s\S]*from public\.zwilling_auftraege/);
     expect((await q("select has_function_privilege('authenticated', 'public.vernetzung_auftrag_schritt(uuid,text[],text,text,jsonb)', 'execute') r"))[0].r).toBe(false);
@@ -92,9 +98,19 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     }
     expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
   });
-  it("⑤ « Ja » par un MA : 42501 pour un ordre existant comme inconnu, rien changé", async () => {
-    const vorher = await q("select id, status from public.zwilling_auftraege order by id");
-    for (const wer of ["ma", "ma2"]) for (const id of [vorher[0].id, "00000000-0000-4000-8000-0000000000ff"]) expect(await als(wer, "select public.zwilling_auftrag_ja($1) r", [id])).toBe("42501");
-    expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
+  it("⑤ « Ja » par un MA : 42501 pour un ordre existant, inconnu ou dont le Ja est tombé (20261224001700), rien changé ; le bureau reçoit la même réponse qu'avant", async () => {
+    const lies = (p) => __anwenden(() => fs.readFileSync(p, "utf8")), N = "20261224001700_ja_recht_zuerst_1224", vorher = await q("select * from public.zwilling_auftraege order by id"), id = vorher[0].id, JA = "select public.zwilling_auftrag_ja($1) r", FREMD = "00000000-0000-4000-8000-0000000000ff";
+    const def = async () => (await q("select md5(pg_get_functiondef(oid)) d, proacl::text a from pg_proc where proname = 'zwilling_auftrag_ja'"))[0];
+    const runde = async () => { const o = {}; for (const wer of ["chefin", "ma", "ma2", "anon"]) o[wer] = [await als(wer, JA, [id]), await als(wer, JA, [FREMD])]; return o; };
+    const nein = { ma: ["42501", "42501"], ma2: ["42501", "42501"], anon: ["42501", "42501"] };
+    const neu = await def(); expect(await runde()).toEqual({ chefin: ["22023", "22023"], ...nein });
+    await schalter("fix:v2_ja_veraltet_1220", "an"); await q("update public.zwilling_auftraege set ja_ungueltig_am = now() where id = $1", [id]);
+    expect(await runde()).toEqual({ chefin: ["PT409", "22023"], ...nein });
+    // ROUGE avant : un compte sans droit apprenait que le Ja était tombé
+    await db.exec(lies(`supabase/rollback/${N}_inverse.sql`)); const alt = await def(); expect(alt.d).not.toBe(neu.d); expect(alt.a).toBe(neu.a);
+    expect(await runde()).toEqual({ chefin: ["PT409", "22023"], ma: ["PT409", "42501"], ma2: ["PT409", "42501"], anon: ["42501", "42501"] });
+    for (let i = 0; i < 2; i++) { await db.exec(lies(`supabase/migrations/${N}.sql`)); expect(await def()).toEqual(neu); }
+    await q("update public.zwilling_auftraege set ja_ungueltig_am = null where id = $1", [id]); await schalter("fix:v2_ja_veraltet_1220", "aus");
+    expect(await q("select * from public.zwilling_auftraege order by id")).toEqual(vorher);
   });
 });
