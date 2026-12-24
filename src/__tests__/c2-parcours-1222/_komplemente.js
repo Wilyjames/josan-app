@@ -536,6 +536,16 @@ export const A6_APP = Object.freeze([
   // 24.12 URLAUB : en janvier, le téléphone lit le droit de l'année montrée, comme la Verwaltung (affichage)
   Object.freeze(["const stdKonto=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)", "const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)"]),
   Object.freeze(["const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});", "const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});"]),
+  // paie-textes (24.12) : une règle de Zuschlag ne change pas un mois clos (modules/lohn/zuschlagMonatSchutz.js)
+  Object.freeze([" import { useZuschlagMonatSchutz, regelSpurWartet } from \"../modules/lohn/zuschlagMonatSchutz.js\";", ""]),
+  Object.freeze(["const regelSchutz=useZuschlagMonatSchutz({sd,setStammdaten,toast});", ""]),
+  Object.freeze(["if(regelSpurWartet(aktion,()=>journal(aktion,ref,vorher,nachher)))return;", ""]),
+  Object.freeze(["    regelSchutz.schreiben({...sd,zuschlaege:{...Z,regeln}});};", "    setStammdaten({...sd,zuschlaege:{...Z,regeln}});};"]),
+  Object.freeze(["    regelSchutz.schreiben(mitLnMarkeNachLoeschen({", "    setStammdaten(mitLnMarkeNachLoeschen({"]),
+  Object.freeze(["<tbody key={regelSchutz.runde}>", "<tbody>"]),
+  // paie-textes (24.12) : le dépôt d'une Abrechnung propose le mois passé tant qu'il en manque (modules/lohn/abrechnungMonat.js)
+  Object.freeze([" import { abrechnungMonat } from \"../modules/lohn/abrechnungMonat.js\";", ""]),
+  Object.freeze(["useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));", "useState(ft3Monat(ft3()));"]),
   // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
   Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
   Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),

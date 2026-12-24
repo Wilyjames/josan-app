@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import BetragLive, { standGemalt } from "../betragLive.jsx"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, freigabeAbgelehntSatz, FREIGABE_KONFLIKT_TEXT, schonFreigegebenVon } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { satzUngelesen, SATZ_QUELLEN, SATZ_UNGELESEN, NICHT_GELESEN } from "../satzUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../zuschlagMonatSchutz.js"; import { useVerlaufTor } from "../verlaufTor.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -783,7 +783,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ja = await frage({
       titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
       text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
-      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht.")}</>,
+      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}</>,
       gefahr: true,
       okLabel: tt("Lohn freigeben"),
     });
@@ -1483,7 +1483,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
 //  2) MITARBEITER-VERLAUF (base d'export §24)
 // ============================================================
 const verlaufCsvFilet = { an: false };   // gros-1 n°5 : la marque du rappel intérieur (synchrone)
-function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null, sonderfaelle = undefined, drole = null }) {
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null, sonderfaelle = undefined, drole = null, alleWochen = null }) {
   // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
   // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
   // recherche exclut le nom choisi, le premier de la liste filtrée prend.
@@ -1617,7 +1617,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const freigabenQ = useQuery({ queryKey: LOHN_FREIGABE_QK,
     queryFn: () => lohnRepository.freigaben() });
   const istFreiMonat = (monat) => istFreigegeben(freigabenQ.data || {}, monat, lohnVerlaufFreigabeId(sd, verlaufWahl), monatsZeile(monat) || null);   // 23.12 : avec la ligne du mois, comme les trois autres portes — une Freigabe dont le Brutto a changé ne sort plus « freigegeben »
-
+  const tor = useVerlaufTor({ abzuege: [vq, { isError: !!kfz.fehler, error: kfz.fehler, isLoading: !!kfz.laedt }, bussgeldAbzugAn() ? fpAbzQ : null], grundlagen: [antraegeQ, vwQ, azkEinstQ, azkKetteQ], wochen: alleWochen, name, toast });   // 24.12 : le verrou du Lohn-Monat, ici aussi
   const csv = () => {
     if (imFilet(verlaufCsvFilet, schalterAn(FIX_GROS1), () => csv(), verlaufExportFehler)) return;   // gros-1 n°5 : AN = le filet de S165-6 aussi ici
     // « Deux mois du même homme sortent sous un seul nom de fichier »
@@ -1810,9 +1810,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
               {verlaufOptionen.map((o) => <option key={o.wert} value={o.wert}>{o.name}</option>)}
             </JosanWahl>
             {schalterAn(FIX_GROS1) && !darfLohn("lohn_export", drole || "", (sd && sd.schreibrechte) || null) ? <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span> : <>{/* gros-1 n°4 : AN = la même garde lohn_export qu'au Lohn-Monat */}
-            <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
-            <button className="btn-ghost" onClick={pdfUebersicht} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
-            <button className="btn" onClick={csv}>{tt("CSV")}</button></>}
+            <button className="btn" onClick={() => tor("PDF-Export", pdf)} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
+            <button className="btn-ghost" onClick={() => tor("PDF-Export", pdfUebersicht)} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
+            <button className="btn" onClick={() => tor("CSV-Export", csv)}>{tt("CSV")}</button></>}
           </div>
         </div>
         <div className="sec-b">
@@ -1969,7 +1969,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const journal = (aktion, ref, vorher, nachher) => {
     const a = vorher == null || vorher === "" ? "—" : String(vorher);
     const b = nachher == null || nachher === "" ? "—" : String(nachher);
-    if (a === b) return;
+    if (a === b) return; if (regelSpurWartet(aktion, () => journal(aktion, ref, vorher, nachher))) return;
     try { logEreignis({ domaene: "lohn", aktion, ref, vorher: a, nachher: b }); } catch { /* le journal ne bloque jamais une saisie */ }
   };
   const spur = (k, aktion, ref) => ({
@@ -1985,14 +1985,14 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // changé le 3 changeait aussi le mois d'avant pour qui le rejouait. Le
   // Schreibpfad est retiré ; les taux se changent sous « Stundenlöhne »
   // (vue `loehne`), avec « gültig ab » (KonditionenGueltigAb). Ici : lecture.
-  const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || [];
+  const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || []; const regelSchutz = useZuschlagMonatSchutz({ sd, setStammdaten, toast });   // 24.12 : une règle ne change pas un mois clos
   const fixK = schalterAn(FIX_GROS1); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
   // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
   // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
   // désactiver, supprimer ou réordonner ne déplace plus personne.
   const setRegel = (i, patch) => {
     const arr = mitFestenLohnarten(regeln).map((r, j) => (j === i ? { ...r, ...patch } : r));
-    return setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });   // gros-1 n°7
+    return regelSchutz.schreiben({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });   // gros-1 n°7
   };
   const kollisionen = lohnartKollisionen(regeln);
   // Décision 30 (05.09) : le jeton se pose sur les RÈGLES en litige, pas sur
@@ -2141,7 +2141,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     const standard = { nz: 25, sz: 50, fz: 125 }[k];
     const regeln = (Z.regeln || []).map((r) => (ziel && r.id === ziel.id
       ? { ...r, proz: v === "" ? standard : +v } : r));
-    setStammdaten({ ...sd, zuschlaege: { ...Z, regeln } });
+    regelSchutz.schreiben({ ...sd, zuschlaege: { ...Z, regeln } });
   };
   const satzWert = (k) => {
     if (k === "uez") return (sd.nachweisSaetze || {}).uez ?? "";
