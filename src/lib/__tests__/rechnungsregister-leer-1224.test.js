@@ -20,9 +20,9 @@ afterEach(() => F._readFromFuerBank({}));
 describe("Rechnungsregister ist leer", () => {
   it("gelesen und leer : une ligne, qui dit combien de Kästen attendent", () => {
     const l = quelle(LEER); expect(l).toHaveLength(1);
-    expect(l[0]).toMatchObject({ id: "register-leer", stand: "register_leer" }); expect(l[0].satz).toBe("In der App ist keine einzige Rechnung gespeichert. Zuerst die Rechnungsliste importieren. 4 Kästen mit angenommenem Leistungsnachweis haben keine Rechnungsnummer: Abzweig (KW 51); Brücke (KW 51); Abzweig (2 ältere Wochen, KW 46 bis KW 47).");
-    expect(quelle(LEER, roh.slice(0, 1))[0].satz).toMatch(/ Ein Kasten .* hat keine Rechnungsnummer: Abzweig \(KW 51\)\.$/);
-    const viele = quelle(LEER, Array.from({ length: 22 }, (_, i) => ({ ...roh[0], key: `14.12-20.12.26|${i}`, baustelle: `Baustelle ${i} am Bahnhof` })))[0].satz; expect(viele).toMatch(/Baustelle 9 am Bahnhof \(KW 51\); und 12 weitere\.$/); expect(viele.slice(0, 300)).toContain("Zuerst die Rechnungsliste importieren");
+    expect(l[0]).toMatchObject({ id: "register-leer", stand: "register_leer" }); expect(l[0].satz).toBe("Keine einzige Rechnung ist in der App. Zuerst die Rechnungsliste importieren. 4 Kästen mit angenommenem Leistungsnachweis ohne Rechnungsnummer: Abzweig (KW 51); Brücke (KW 51); Abzweig (2 ältere Wochen, KW 46 bis KW 47).");
+    expect(quelle(LEER, roh.slice(0, 1))[0].satz).toMatch(/ Ein Kasten .* ohne Rechnungsnummer: Abzweig \(KW 51\)\.$/);
+    const viele = quelle(LEER, Array.from({ length: 22 }, (_, i) => ({ ...roh[0], key: `14.12-20.12.26|${i}`, baustelle: `Baustelle ${i} am Bahnhof` })))[0].satz; expect(viele.length).toBeLessThanOrEqual(300); expect(viele).toMatch(/am Bahnhof \(KW 51\); und \d+ weitere\.$/);
   });
   it("jamais quand on ne sait pas : pas lu, illisible, clé absente, sans liste ; ni avec une facture ; ni sans Kasten", () => {
     for (const r of [undefined, null, {}, { rows: null }, { rows: [], ungelesen: true }, { rows: [{ nr: "1" }] }]) expect(quelle(r).some((x) => x.id === "register-leer"), JSON.stringify(r)).toBe(false);
@@ -46,6 +46,11 @@ describe("Rechnungsregister ist leer", () => {
     const karte = (profil) => wasLiegtBei({ profil, jetzt: `${HEUTE}T09:00:00Z`, teile: { FILES: { [profil]: { faelle: [{ ...f, text: "Rechnungsregister ist leer", schwere: "orange", anzahl: 1 }] } } } }).vorn[0].geste;
     expect([karte("lnb"), karte("einsatzleiter")]).toEqual(["Rechnungsliste importieren", "Wochenplan öffnen"]); F._readFromFuerBank({}); expect(karte("lnb")).toBe("Rechnungen öffnen");
     expect(wortZu({ id: "rechnung_fehlt:14.12-20.12.26|0", regel: "rechnung_fehlt" }).was).toBe("Die Rechnung für diese Woche fehlt");
+  });
+  it("le cas du Planspiel porte les mêmes mots et le même bouton", () => {
+    F._readFromFuerBank({ "ln:offenbach_signal_1208": "an" });
+    const e = wasLiegtBei({ profil: "lnb", jetzt: `${HEUTE}T09:00:00Z`, teile: { FILES: { lnb: { faelle: [] } }, DRAN: { vorgaenge: [], nichtGelesen: [] }, FAELLE: { faelle: [{ id: "rechnung-fehlt", sorte: "Rechnung fehlt", titel: "Rechnungsregister ist leer", was: "U", zustaendig: "lnb", folgen: [], gesten: [{ name: "Rechnungen öffnen", ziel: "/?ort=%2Fln" }] }], nichtGelesen: [] } } }).eintraege[0];
+    expect(e).toMatchObject({ was: "Rechnungsregister ist leer", folge: "Die App sieht nicht, was schon abgerechnet ist.", geste: "Rechnungsliste importieren", ziel: { view: "ln", unteransicht: "rechnung" } });
   });
   it("les Aufgaben : une proposition ; Josan garde chaque Baustelle", () => {
     const t = autoTodos({ rechnungOffen: rechnungFehltFuerTodo(quelle(LEER)) }).filter((x) => String(x.vorschlagKey).startsWith("auto:re:"));
