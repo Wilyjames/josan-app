@@ -16135,7 +16135,7 @@ function printEinsatzplan(week,sagen,wochen=null){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
+import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch } from "../modules/lohn/monatWunsch1223.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
@@ -16287,7 +16287,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  ne bouge pas : il se decide sur les mois qui portent des donnees.
   const lohnMonateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
-  const[mk,setMk]=useState(()=>{const c=ft3Monat(ft3());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
+  const[mk,setMk]=useState(()=>{const c=lohnMonatWunsch()||ft3Monat(ft3());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);const lohnMonatZu=useZentraleMonatssperre(mk);const lohnMonatSperrMotiv=zentralesMonatsUrteil(mk,lohnMonatZu);const lohnMonatZentralZu=!!lohnMonatSperrMotiv;
   // ============================================================
   //  29.09.2026 · Z4 — LES SEMAINES QUI TOUCHENT LE MOIS AFFICHÉ.
