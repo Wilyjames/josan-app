@@ -81,7 +81,7 @@ ${A}:not(#kfd) .mx-chat .mx-comp.mx-wa-comp>.mx-team-thema{flex:1 1 100%;max-wid
 ${A} .mx-sheet .mx-sh-h.mx-sh-h>span>small{font-size:min(${13 * f}px,5vw)}
 /* les cinq étapes de la demande restent côte à côte et se lisent */
 ${A} .kfs .kfs-dot.kfs-dot :is(span,small){font-size:max(12px,min(${12 * f}px,3.4vw))}
-${A} .kfs .kfs-dot.kfs-dot>i{font-size:14px}
+${A} .kfs .kfs-dot.kfs-dot>i{font-size:min(14px,5vw)}
 ${A} .mx-sd-hero>.mx-stc{position:static;white-space:normal}
 }
 /* clavier ouvert dans un chat : le titre sur une ligne, pour que la ligne où l'on écrit reste visible */
