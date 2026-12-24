@@ -7,5 +7,5 @@ import { hostDarf, hostGeh } from "../../smart/verbundenHost.js";
 
 export default function SchrittZumPlan({ projekt, children = null }) {
   return <div className="fns" data-testid="projekt-schritt-plan">{schrittText(projekt)} {children}
-    {hostDarf("plan") && <button type="button" className="btn-ghost sm no-print" onClick={() => hostGeh({ view: "plan" })}>{tt("→ Wochenplan")}</button>}</div>;
+    {hostDarf("plan") && <button type="button" className="btn-ghost sm no-print" style={{ marginTop: "var(--sp-1)" }} onClick={() => hostGeh({ view: "plan" })}>{tt("→ Wochenplan")}</button>}</div>;
 }
