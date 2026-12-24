@@ -16,6 +16,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, andereAls } from "./dreiPlaeneSicht.js";
+import { auftragAus, ZP_TUER } from "./uebernehmen.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -73,7 +74,7 @@ function ZielWahl({ r, setZiel, heute }) {
   );
 }
 
-function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden }) {
+function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer }) {
   const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
   const marke = useMemo(() => ({}), [stand, heute, ziel, rolle]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -82,14 +83,35 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden }) {
   const r = erg.marke === marke ? erg.r : null, wahl = gew.marke === marke ? gew.b : null;
   const setWahl = (f) => setGew((g) => ({ marke, b: f(g.marke === marke ? g.b : null) }));
   const namen = useMemo(() => namenAus(stand && stand.sd), [stand]);
+  //  le oui et le retour : `vor` = ce qui sera écrit, montré avant le oui ; `getan` = ce qui a été écrit (il survit à la relecture du plan)
+  const [vorS, setVor] = useState({ marke: null, a: null });
+  const [getan, setGetan] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState("");
+  const vor = vorS.marke === marke ? vorS.a : null, eingetragen = !!getan && getan.status === "eingetragen";
+  const ja = async () => {
+    if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
+    let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
+    setLaeuft(false);
+    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
+    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x });
+  };
+  const zurueck = async () => {
+    if (!getan || laeuft) return; setLaeuft(true); setFehler("");
+    let x; try { x = await tueren[ZP_TUER.ZURUECK]({ weekTag: getan.args.weekTag, baustelle: getan.args.baustelle, ergebnis: getan.ergebnis, von: wer }); } catch { x = { ok: false, refus: { text: "Es wurde nichts zurückgenommen." } }; }
+    setLaeuft(false);
+    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Es wurde nichts zurückgenommen."); return; }
+    setGetan({ ...getan, status: "zurueck" });
+  };
   //  un plan par tour : le premier affichage n'attend pas la recherche, et un but changé arrête le calcul d'avant
   useEffect(() => {
+    if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
     let lebt = true, uhr = null;
     const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle });
     const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; setErg({ marke, r: x.value }); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
     uhr = setTimeout(schritt, 0);
     return () => { lebt = false; if (uhr) clearTimeout(uhr); };
-  }, [stand, heute, ziel, rolle, marke]);
+  }, [stand, heute, ziel, rolle, marke, eingetragen]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
@@ -99,7 +121,19 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden }) {
       <div className="v2e-karte" aria-busy={!r || !r.fertig}>
         <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
         <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
-        {!r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>
+        {getan ? (
+          <div className="zp-getan" data-getan={getan.status} role="status">
+            <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt("steht nicht mehr im Wochenplan.")}`}</p>
+            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+            {getan.status === "eingetragen" && getan.ergebnis.hinweis ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
+            {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
+            <div className="zp-fuss">
+              <p>{getan.status === "eingetragen" ? tt("Die Personen erfahren es erst mit „Plan senden“.") : tt("Der Wochenplan ist wieder wie vorher.")}</p>
+              {getan.status === "eingetragen" ? <button type="button" className="v2e-knopf" data-zurueck="" disabled={laeuft} onClick={zurueck}>{laeuft ? tt("Wird zurückgenommen …") : tt("Rückgängig")}</button>
+                : <button type="button" className="v2e-knopf" data-neu-rechnen="" onClick={() => { setGetan(null); setFehler(""); }}>{tt("Neu rechnen")}</button>}
+            </div>
+          </div>
+        ) : !r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>
           : !r.gelesen ? (
             <div className="zp-fuss" data-nicht-geladen=""><p>{r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
               {onWocheLaden && r.fehlt ? <button type="button" className="v2e-knopf" data-haupt="" data-woche-laden="" onClick={() => onWocheLaden(r.fehlt[0])}>{tt("Woche laden")}</button> : null}</div>
@@ -112,10 +146,21 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden }) {
                   {!r.fertig ? <div className="zp-wartet" data-wartet="" role="status">{`${tt("Plan")} ${["A", "B", "C"][plaene.length]} ${tt("wird gerechnet …")}`}</div> : null}
                 </div>
               ) : null}
-              {gewaehlt ? (
+              {gewaehlt && vor ? (
+                <div className="zp-vor" data-vor="" role="group" aria-label={tt("Vor dem Eintragen")}>
+                  <p><b>{vor.ok ? tt(vor.text) : tt(vor.halt)}</b></p>
+                  {vor.ok ? <dl className="zp-zeilen">{vor.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+                  {vor.ok ? vor.offen.map((o) => <p key={o} className="v2e-leise" data-offen-hinweis="">{tt(o)}</p>) : null}
+                  {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
+                  <div className="zp-fuss"><p>{vor.ok ? tt("Es wird erst mit deinem Ja eingetragen.") : ""}</p>
+                    <span className="zp-knoepfe"><button type="button" className="v2e-knopf" data-nein="" disabled={laeuft} onClick={() => { setVor({ marke, a: null }); setFehler(""); }}>{tt("Abbrechen")}</button>
+                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={ja}>{laeuft ? tt("Wird eingetragen …") : tt("Ja, eintragen")}</button> : null}</span></div>
+                </div>
+              ) : gewaehlt ? (
                 <div className="zp-fuss" data-gewaehlt-fuss="">
                   <p><b>{`${tt("Plan")} ${gewaehlt.buchstabe} · ${tt(gewaehlt.titel)}`}</b>: {tt(gewaehlt.satz)}</p>
-                  {onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
+                  {tueren ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => { setFehler(""); setVor({ marke, a: auftragAus(gewaehlt, r, stand) }); }}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button>
+                    : onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
                 </div>
               ) : null}
               {k ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl r={r} setZiel={setZiel} heute={heute} /></details> : null}
@@ -137,10 +182,12 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden }) {
 /**
  * La carte. Clé AUS : null (aucun crochet n'est appelé, rien n'est calculé).
  * @param ziel           le but de départ { baustelle, anzahl, kw … } (Wily le remplit depuis la phrase)
- * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » ; absent : pas de bouton
+ * @param tueren         les deux portes de uebernehmen.js (`zielPlanTueren()`) : la carte demande elle-même le « Ja », écrit, puis offre « Rückgängig » ;
+ *                       l'hôte ne les donne qu'à qui a le droit d'écrire le plan. Absent : `onUebernehmen`.
+ * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
  */
-export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, an = dreiPlaeneAn }) {
+export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn }) {
   if (!an()) return null;
-  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} />;
+  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} />;
 }

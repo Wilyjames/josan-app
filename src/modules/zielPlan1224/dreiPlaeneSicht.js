@@ -29,6 +29,8 @@ export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:base
   + ".zp .zp-ziel .v2e-wahl button{min-height:2.75rem;min-width:2.75rem}"
   + ".zp .zp-kopf h3{font-size:var(--fs-lg,1.25rem);line-height:1.25}.zp .v2e-karte>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}"
   + ".zp .v2e-karte>details>summary{font-size:var(--fs-sm);font-weight:600}"
+  + ".zp .zp-vor,.zp .zp-getan{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border:1px solid var(--akzent-tx);border-radius:.875rem;background:var(--flaeche)}.zp .zp-vor>p,.zp .zp-getan>p{margin:0}"
+  + ".zp .zp-vor .zp-zeilen,.zp .zp-getan .zp-zeilen{max-width:34rem}.zp .zp-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}.zp .zp-fehler{color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600}"
   + "@media(prefers-reduced-motion:reduce){.zp .zp-plan{transition:none}}";
 
 /** Les noms de la liste déjà chargée : identifiant → nom. Absent : la fonction seule (« eine Person »). */

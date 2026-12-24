@@ -16,6 +16,24 @@ import { welt4Wochen } from "src/modules/v2/ziel/__tests__/_welt4wochen.js";
 import { DreiPlaene } from "src/modules/zielPlan1224/DreiPlaene1224.jsx";
 const W = welt4Wochen({ wochen: 2 });
 const STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };
+import { zielPlanTueren } from "src/modules/zielPlan1224/uebernehmen.js";
+import { wocheEntpacken } from "src/modules/v2/ziel/lesen/wocheEntpacken.js";
+// le plan en mémoire : la porte écrit ici, puis la page reçoit le plan relu (comme l'app après une écriture)
+window.__mitTueren = (karte, rolle, ziel) => {
+  _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
+  const lager = { weeks: W.wochen.map((w) => JSON.parse(JSON.stringify(wocheEntpacken(w)))), schreibungen: 0 };
+  window.__lager = lager;
+  const zeichnen = () => window.__root.render(h(DreiPlaene, { stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung" }));
+  const repo = async () => ({
+    readWeek: async (tag) => JSON.parse(JSON.stringify(lager.weeks.find((w) => w.tag === tag))),
+    writeWeekZusammengefuehrt: async (tag, _, { ausServer }) => { const i = lager.weeks.findIndex((w) => w.tag === tag); const x = ausServer(JSON.parse(JSON.stringify(lager.weeks[i]))); if (!x) return { gespeichert: false };
+      lager.weeks = lager.weeks.map((w, j) => (j === i ? x : w)); lager.schreibungen += 1; setTimeout(zeichnen, 50); return { gespeichert: true, woche: JSON.parse(JSON.stringify(x)) }; },
+  });
+  const tueren = zielPlanTueren({ repo, verlauf: async () => {}, monatZu: async () => null, nachlesen: () => {} });
+  if (window.__root) window.__root.unmount();
+  window.__root = createRoot(document.getElementById("wurzel"));
+  zeichnen();
+};
 window.__zeigen = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   if (window.__root) window.__root.unmount();
@@ -92,6 +110,56 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       await ctx.close();
     }, 180000);
   }
+
+  for (const [breite, dunkel] of [[1440, false], [390, true]]) {
+    it(`un Ja, un Rückgängig · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
+      if (!c.browser) return t.skip(c.grund);
+      const { page, ctx, fehler } = await seite({ breite, dunkel, dsf: ZIEL ? 2 : 1, karte: {} });
+      await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z), [AN, BUT]);
+      await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
+      const vorher = await page.evaluate(() => JSON.stringify(window.__lager.weeks));
+      await page.click('[data-plan-wahl="B"]');
+      await page.click("[data-plan-uebernehmen]");
+      //  avant le oui : ce qui sera écrit, rien n'est encore écrit, un seul bouton plein
+      await page.waitForSelector("[data-vor]");
+      expect(await page.textContent("[data-vor] b")).toBe("Baustelle X in KW 49 mit dem Team von Plan B in den Wochenplan eintragen");
+      expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(0);
+      expect(await page.evaluate(() => [...document.querySelectorAll(".zp .v2e-knopf[data-haupt]")].filter((b) => b.getClientRects().length).length)).toBe(1);
+      await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-1-vor`);
+      await page.click("[data-ja]");
+      await page.waitForSelector('[data-getan="eingetragen"]');
+      await page.waitForTimeout(300);   // le plan relu arrive : le panneau reste, rien n'est recalculé
+      expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(1);
+      expect(await page.evaluate(() => window.__lager.weeks[1].blocks.at(-1).titles[0])).toBe("Baustelle X");
+      expect(await page.evaluate(() => document.querySelectorAll(".zp-plan").length)).toBe(0);
+      expect(await page.textContent('[data-getan] .v2e-satz')).toBe("Eingetragen: Baustelle X, Plan B.");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+      await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-2-eingetragen`);
+      await page.click("[data-zurueck]");
+      await page.waitForSelector('[data-getan="zurueck"]');
+      expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(2);
+      expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher);
+      await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-3-zurueck`);
+      await page.click("[data-neu-rechnen]");
+      await page.waitForSelector('[data-plan="C"]', { timeout: 60000 });
+      expect(fehler).toEqual([]);
+      await ctx.close();
+    }, 240000);
+  }
+
+  it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx } = await seite({ breite: 1440, dunkel: false, karte: {} });
+    await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z), [AN, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
+    await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]");
+    await page.evaluate(() => { window.__lager.weeks = window.__lager.weeks.map((w, i) => (i === 1 ? { ...w, blocks: w.blocks.map((b, j) => (j === 0 ? { ...b, days: b.days.map((d, n) => (n === 0 ? { ...d, uhrzeit: "07:00-15:00" } : d)) } : b)) } : w)); });
+    await page.click("[data-ja]");
+    await page.waitForSelector("[data-fehler]");
+    expect(await page.textContent("[data-fehler]")).toBe("Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Rechne die Pläne bitte neu.");
+    expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(0);
+    await ctx.close();
+  }, 180000);
 
   it("sans le droit des montants : aucune ligne Kosten", async (t) => {
     if (!c.browser) return t.skip(c.grund);
