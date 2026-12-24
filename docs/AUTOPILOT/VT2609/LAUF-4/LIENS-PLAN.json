@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T00:56:01.960Z",
+ "erzeugtAm": "2026-12-24T01:04:46.247Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -192639,7 +192639,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2055"
+    "src/modules/lohn/components/LohnBereich.jsx:2056"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -192672,7 +192672,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1985"
+    "src/modules/lohn/components/LohnBereich.jsx:1986"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -192710,7 +192710,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1970"
+    "src/modules/lohn/components/LohnBereich.jsx:1971"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -212055,7 +212055,7 @@
    ],
    "orte": [
     "src/lib/storage.js:824",
-    "src/modules/material/repository.js:3231"
+    "src/modules/material/repository.js:3232"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
