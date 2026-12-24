@@ -12,6 +12,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { UeberwachungAnsicht } from "../V2Ueberwachung.jsx";
 import { SERVER_JOBS } from "../register.js";
+import { SERVER_JOBS_1219 } from "../server1219.js";
 
 const K = "fix:v2_ueberwachung_namen_1219";
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -28,7 +29,8 @@ const ROH = {
 };
 // le sha de l'écran sur la prod caa573cb95 SANS le lot (UTC et Europe/Berlin), mesuré avant tout changement
 // 24.12 (677000) : une tâche de nuit de plus dans SERVER_JOBS, « zwilling-tag-vorbei » ; avant elle : b57a975f2410e1a3 et 22915ce82f0753e4
-const AUS_SHA = { lu: "a50e1412cc6c8bad", ohneJobs: "187b434368e0f580" };
+// 24.12 (LOTS-RESTES) : 21 jobs planifiés en production de plus, huit jobs fondus sous leur job commun ; avant : a50e1412cc6c8bad et 187b434368e0f580
+const AUS_SHA = { lu: "c87c25f36ecc3a80", ohneJobs: "e251a78f750eb5bf" };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {
@@ -44,7 +46,7 @@ describe("clé AUS : l'écran à l'octet", () => {
 describe("clé AN : aucun id technique à l'écran", () => {
   it("chaque job du registre a un libellé, et seulement eux", async () => {
     const { JOB_NAMEN } = await import("../namen1219.js");
-    expect(Object.keys(JOB_NAMEN).sort()).toEqual([...SERVER_JOBS].sort());
+    expect(Object.keys(JOB_NAMEN).sort()).toEqual([...SERVER_JOBS, ...SERVER_JOBS_1219].sort());
     for (const [id, t] of Object.entries(JOB_NAMEN)) {
       expect(t, id).toMatch(/^[A-ZÄÖÜ]/);
       expect(t, id).not.toMatch(/\b[a-z0-9]+-[a-z0-9-]+\b|_|\d{4}|\bpx\b|<select/);

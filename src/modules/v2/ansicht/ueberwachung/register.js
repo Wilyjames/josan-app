@@ -1,11 +1,26 @@
 // ============================================================
 //  V2 · ÜBERWACHUNG · register.js (plan 1217, V2-TERRAIN LOT R8, concept 13.3 et 14.7) — CE QUI TOURNE SANS NAVIGATEUR ET
 //  CE QUI N'EXISTE QU'AVEC UN NAVIGATEUR OUVERT. Rien d'inventé :
-//   · SERVER_JOBS : chaque nom posé par `cron.schedule(...)` dans supabase/migrations (le banc vérifie l'égalité exacte) ;
+//   · SERVER_JOBS : chaque nom posé par `cron.schedule(...)` dans supabase/migrations (le banc vérifie l'égalité exacte), plus
+//     SERVER_JOBS_VON_HAND : les jobs que la production a, posés hors des migrations, chacun avec sa preuve ;
 //     le Bereich est lu dans le nom du job (préfixe), dit comme tel à l'écran ;
 //   · BROWSER : les producteurs qui ne tournent QUE dans un navigateur, chacun avec la ligne de code qui le prouve.
 //  Si un job tourne vraiment, et quand : seul le serveur le dit (zwilling_ueberwachung_stand, cron.job_run_details). PUR.
 // ============================================================
+
+/** 24.12 : planifiés en production (cron.job lu par COORD2, 04:34) sans `cron.schedule('nom', …)` littéral dans une migration : posés à la
+ *  main, ou par une fonction qui reçoit le nom d'une table. `beleg` = le fichier du dépôt qui porte la fonction appelée ou la consigne. */
+export const SERVER_JOBS_VON_HAND = Object.freeze({
+  "netz-motor": "docs/schalter/netz-motor-1201.md",
+  "netz-signal-digest": "docs/schalter/netz-signal-kanal-1204.md",
+  "netz-vorschlaege": "supabase/functions/netz-vorschlaege/index.ts",
+  "netz-vorschlaege-folgen": "supabase/migrations/20261202000900_netz_vorschlaege_folgen.sql",
+  "signale-v2-fuhrpark": "supabase/migrations/20261216300000_signale_v2.sql",
+  "signale-v2-ln-woche": "supabase/migrations/20261216300000_signale_v2.sql",
+  "tagesbericht-anhang-loeschen": "supabase/functions/tagesbericht-anhang-loeschen/index.ts",
+  "v2-sicht-audit-purge": "docs/schalter/concept-v2-sicht-audit-1220.md",
+  "zwilling-vertretung-rechte-1223": "supabase/migrations/20261217200500_fix_vertretung_recht.sql",
+});
 
 export const SERVER_JOBS = Object.freeze([
   "au-fehlt-server", "aufbewahrung-inventar", "bestaetigung-ep-erinnern", "dokumente-ablauf", "dokumente-blob-nachzug", "erinnerungen-verarbeiten", "event-log-partitionen", "fuhrpark-adac",
@@ -17,30 +32,34 @@ export const SERVER_JOBS = Object.freeze([
   "push-uhr-kehraus", "s2-aufbewahrung", "s2-profil-austritt", "sicherung-taeglich", "signale-v2-digest", "smart-dauerauftraege",
   "tagesbericht-auto-erinnerung-morgen", "tagesbericht-auto-erinnerung-nachmittag", "team-anforderung-auto-erinnern", "unterkunft-fristen-glocken",
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen", "zwilling-tag-vorbei",
+  // 24.12 : posés en production depuis le 22.12 (avant : une liste à part, pas encore montrée)
+  "abwesenheit-abgleich-server", "josan-wachen", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
+  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung",
+  ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
-
-/** 22.12 : les jobs des migrations 20261222125200, 20261222151000, 20261222188100 (23.12 : 20261223142000 et 20261223303000), écrites au dépôt et pas encore posées. Nommés ici (registre exact), PAS encore
- *  montrés : l'écran dirait « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_1222 = Object.freeze(["josan-wachen", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "v2-lesejournal-purge", "zwilling-stau-waechter", "zwilling-vertretung", "zwilling-fenster-lauf", "abwesenheit-abgleich-server", "stufe4-server-lauf", "signale-faelle-zu", "signale-faelle-zu-2", "zuordnung-suchen"]);
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
 export const DURCH = Object.freeze({
   "dokumente-ablauf": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ①)" }),
   "erinnerungen-verarbeiten": Object.freeze({ job: "waechter-uhr", beleg: "supabase/migrations/20261130194100_material_rueckgabe_server.sql (waechter_uhr_ticken ②)" }),
+  // signale_v2_cron_anwenden a retiré ces huit jobs et les joue l'un après l'autre dans deux jobs communs (production, 24.12)
+  ...Object.fromEntries([["signale-v2-fuhrpark", ["fuhrpark-glocken", "fuhrpark-tuev-60", "n3-fz-tuev-sortie", "fuhrpark-fristen", "fuhrpark-fs-60", "fuhrpark-adac"]],
+    ["signale-v2-ln-woche", ["ln-offenbach-ln-fehlt", "n3-ln-kw-fehlt-alle"]]]
+    .flatMap(([job, alt]) => alt.map((a) => [a, Object.freeze({ job, beleg: "supabase/migrations/20261216300000_signale_v2.sql (signale_v2_cron_fusion)" })]))),
 });
 
 /** Le Bereich d'un job, lu dans son nom (préfixe) ; inconnu → « System ». */
 const BEREICH_NACH_NAME = [
-  [/^(fuhrpark-|n3-fz-)/, "Fuhrpark"],
+  [/^(fuhrpark-|n3-fz-|signale-v2-fuhrpark)/, "Fuhrpark"],
   [/^(material-|psa-|aufbewahrung-inventar)/, "Material"],
   [/^unterkunft-/, "Unterkunft"],
-  [/^(kraftstoff-|geld-)/, "Kraftstoff und Geld"],
-  [/^(ln-|n3-ln-|n3-lv-)/, "Leistungsnachweise"],
+  [/^(kraftstoff-|geld-|zuordnung-)/, "Kraftstoff und Geld"],
+  [/^(ln-|n3-ln-|n3-lv-|signale-v2-ln-)/, "Leistungsnachweise"],
   [/^(ma-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
-  [/^(bestaetigung-|planungsfall-|team-anforderung-|l[123]-)/, "Planung"],
+  [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-|v2-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|zwilling-|signale-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 
