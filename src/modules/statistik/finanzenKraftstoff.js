@@ -89,7 +89,7 @@ export function kraftstoffJeEinsatz(G, st) {
     ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
   const mon = echteKraftstoffMonate((S && (S.alleKosten || S.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return (echter.has(e && e.baustelle) || echter.has(b)) && (!mon || !mon.has(b) || mon.get(b).has(isoDay(e.date).slice(0, 7))); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
-  const fn = (e) => (istEcht(e) ? (echtBy[e.id] || 0) : (fuelBy[e.id] || 0));
+  const fn = (e) => (echtBy[e.id] || 0) + (istEcht(e) ? 0 : (fuelBy[e.id] || 0));   // 24.12.2026 : ein geteiltes Tankgeld zählt auch dort, wo die Schätzung weiterläuft, wie in der Statistik
   fn.ohneEinsatz = ohneEinsatz;
   return fn;
 }

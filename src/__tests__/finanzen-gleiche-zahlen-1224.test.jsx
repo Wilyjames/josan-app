@@ -35,6 +35,11 @@ describe("Kraftstoff am Fahrzeug : dieselbe Aufteilung wie die Statistik", () =>
       expect(summe(s)).toBeCloseTo(r.summe.kraftstoff, 2);
     }
     expect(summe(st([{ ...kp, baustelle: "BS-A" }]))).toBeCloseTo(10, 9);
+    G.fuelBy = { a: 3, b: 4 };   // die Schätzung läuft weiter : beides zählt
+    const amFz = st([{ ...kp, fahrzeugId: "fz-1" }], { echterKraftstoff: new Set(), fahrzeugPlan: { fahrzeuge: [{ id: "fz-1", mitarbeiterId: "m-1" }], zuordnungen: [] } });
+    expect(summe(amFz)).toBeGreaterThan(7);
+    expect(summe(amFz)).toBeCloseTo(rentabilitaetGesamt({ geld: { ...G, lohnBy: {}, erloes: {} }, st: amFz, periode: "monat", anker: "2026-12-15" }).summe.kraftstoff, 2);
+    G.fuelBy = {};
     expect(summe(st([{ ...kp, fahrzeugId: "fz-1" }], { fahrzeugPlan: { fahrzeuge: [{ id: "fz-1", mitarbeiterId: "m-1" }], zuordnungen: [] } })), "am Fahrzeug : geteilt, nicht verloren").toBeGreaterThan(0);
     expect(summe(st([kp], { zuordnungen: { k1: { status: "manuell", baustelle: "BS-B" } } }))).toBeCloseTo(10, 9);
   });
