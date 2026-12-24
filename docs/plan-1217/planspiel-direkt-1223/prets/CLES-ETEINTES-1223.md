@@ -7,6 +7,20 @@ Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.json`). En production : b0fc4a154d0. Tête B : f133cf8e3bd, plus d87ecf7f6e2.
 **52 vraies clés éteintes : 5 à allumer maintenant, 5 avec la tête B, 6 à corriger, compléter ou revoir d'abord, 26 fermées ou refusées par le Chef, 7 qui attendent son mot, 1 qui ne montre rien, 1 arrêt, 1 qui attend la page de la ville.**
 
+**Avec la tête B, toutes ensemble (K7, 24.12., 04:35)** : jouées sur 0e1404840f1, base inventée, 16 profils, 390 et 1440, éteintes puis allumées ensemble. Aucune page plus large que l'écran, aucune erreur nouvelle, le bureau reste le même. **BON à allumer : les six.** À rejouer vite sur le sha vert de Z2 s'il change ces fichiers.
+| Clé | Avis |
+|---|---|
+| `ln:kopf_alle_baustellen_1223` | **BON** |
+| `ma:platz_1223` | **BON** : les cinq pages du téléphone plus courtes (Plan 1775 → 1373, Stunden 4289 → 2922), « Keine Änderung » et « Neue Anfrage » marchent |
+| `ressourcen:platz_1223` | **BON** au téléphone : Kraftstoff 4135 → 2586, Material 7825 → 2463, Fahrgemeinschaft 4515 → 2981 ; une ligne s'ouvre avec ses boutons. Non joué : « Annehmen » jusqu'au bout, une note est obligatoire (comme avant) |
+| `zwilling:rechte_geliehen_1223` | **BON** avec d87ecf7f6e2 (dans la tête B) : 0 refus |
+| `perf:geraete_versetzt_1223` | **BON** |
+| `zwilling:kontingent_einmal_1223` | **BON** : 18 points sur 18 à 360 et à 1440 ; une question, rien sans un Ja, le retour remet tout. Elle est dans « Vorschläge des Zwillings », fermé |
+| `dateien:zeiger_1223` | reste **éteinte** : attend la copie des fichiers |
+
+**Pas encore** : `fix:adressen_server_1224` : **DÉFAUT**, jouée sur 99464d27f90. Dans l'Anfrage Kraftstoff, le texte tapé dans un champ d'adresse part toujours de l'appareil vers photon.komoot.io, clé allumée (`KraftstoffAnfrage.jsx:268`, un `fetch` direct). La fonction n'accepte que `limit=1` ; ce champ demande 5 propositions. `netz:lese_bremse_1224` : le retour après une panne prend 50 s chez le Mitarbeiter (1,6 s sans la clé), attend la correction de MA-3.
+**Allumées par COORD2 depuis** : `baustelle:karte_1223`, `koordination:wiederkehr_melden_1223`, `antraege:ersatz_oben_1223`, `css:info_unten_1223`. `ma:krank_heute_1223` attend MA-RECETTE.
+
 **1. À allumer maintenant : le code est en production (b0fc4a154d0)**
 | Clé | Jouée par |
 |---|---|
