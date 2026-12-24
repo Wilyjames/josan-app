@@ -29,3 +29,10 @@ describe("ce qui porte le sens ne se perd pas", () => {
   it("une liste en Excel n'est pas une nouvelle à écrire", () => { expect(pruefen("ich brauch die umsatzliste als excel", { art: "fehlt", sinn: "Schick die Umsatzliste als Excel-Datei an den Steuerberater." }, J).art).toBe("fehlt"); expect(pruefen("frag die buchhaltung ob rechnungen fehlen", { art: "fehlt", sinn: "Frag die Buchhaltung, ob Rechnungen fehlen." }, J).art).toBe("nimm"); });
   it("« am 21. » et « am 21.12.2026 » : le même jour", () => { expect(tagPasst("pausen am 21. waren kürzer", "Korrigiere die Pausen am 21.12.2026.", J.jetzt)).toBe(true); });
 });
+describe("« führt die App nicht » est meilleur que « noch nicht »", () => {
+  const lauf = async (lese, fehlt) => { const { kiNachdenken } = await import("../../modules/assistent/kiFluss.js"); const n = () => {}, r = { los: 0, gestellt: [], faden: [] };
+    await kiNachdenken({ ki: async () => ({ fehlt }), q: "konto von max wo", w0: {}, kontext: null, sprache: "de", jetzt: new Date(), gross: true, zaehler: { current: 0 }, setFaden: (g) => { r.faden = g(r.faden); }, setText: n, setErgebnis: n, setReiter: n, stellen: (s) => r.gestellt.push(s), handbuchStatt: () => null, hier: { karte: false, fremd: true, fremdAlle: true, los: () => { r.los += 1; }, lese } }); return r; };
+  it("la phrase de l'IA se lit « führt nicht » : Wily donne cette réponse", async () => { const s = "Welche Bankverbindung hat Max Muster?", r = await lauf((x) => (x === s ? "wissen:frage_koo-f7|koo-f7" : null), s); expect(r.gestellt).toEqual([s]); });
+  it("la phrase de la personne le dit déjà : la lecture de Wily", async () => { expect((await lauf(() => "wissen:frage_koo-f7|koo-f7", "X?")).los).toBe(1); });
+  it("rien de tel : « Das kann ich noch nicht »", async () => { const r = await lauf(() => null, "Wie oft war der Wagen in der Waschanlage?"); expect(r.gestellt).toEqual([]); expect(JSON.stringify(r.faden)).toContain("Das kann ich noch nicht."); });
+});
