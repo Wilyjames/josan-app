@@ -268,3 +268,25 @@ it("uk_storno : ein Aufenthalt, der noch nicht begonnen hat, wird entfernt (mit 
   HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const lang = await karte("Storniere die Unterkunft von Max Muster"); expect(zeile(lang, "Neu")).toContain("Auszug heute"); expect(lang.auftrag.schritte[0].porte).toBe("unterkunftAuszug");
   expect(grund(await karte("Storniere die Unterkunft von Erika Beispiel"))).toContain("in keiner Unterkunft eingetragen");
 });
+
+// ---- A5, dritte Reihe : der Mietvertrag ; kein Satz wird vor seinem Auftrag umgeschrieben ----
+const VERTRAG = (extra = {}) => { MEM["state:unterkunft_vertraege"] = { vertraege: [{ id: "v1", unterkunftId: "u1", partner: "Erfundener Vermieter", von: T(-60), bis: T(30), betrag: 900, nebenkosten: 0, kaution: 0, zyklus: "monatlich", kuendigungsfristTage: 14, status: "Aktiv", ...extra }] }; };
+const vertrag = () => MEM["state:unterkunft_vertraege"].vertraege[0];
+it("uk_vertrag_bis : den Mietvertrag verlängern, mit Zurück ; ohne Haus, ohne Tag, ohne Vertrag fragt die Karte", async () => {
+  HAEUSER(); VERTRAG(); const b = await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(90))}`); expect(b.buero.id).toBe("uk_vertrag_bis"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neu bis")).toBe(de(T(90)));
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(vertrag().bis).toBe(T(90)); expect((await zurueck(lauf)).ok).toBe(true); expect(vertrag().bis).toBe(T(30));
+  expect(grund(await karte("Verlängere den Vertrag von Pension Linde"))).toContain("Bis wann?"); expect(grund(await karte(`Verlängere den Vertrag bis ${de(T(90))}`))).toContain("Welche Unterkunft?"); expect(grund(await karte(`Verlängere den Vertrag von Haus Rose bis ${de(T(90))}`))).toContain("kein laufender Vertrag");
+  expect(grund(await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(10))}`))).toContain("Kündige den Vertrag von Pension Linde");
+});
+it("uk_vertrag_ende : den Mietvertrag beenden, mit Grund und Zurück ; die Frist und wer noch dort wohnt stehen auf der Karte", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(20) }]); VERTRAG(); const b = await karte(`Kündige den Vertrag von Pension Linde zum ${de(T(7))}: Baustelle beendet`); expect(b.buero.id).toBe("uk_vertrag_ende"); expect(b.blockiert, grund(b)).toBe(false);
+  expect(zeile(b, "Ende neu")).toBe(de(T(7))); expect(wort(b)).toContain("Kündigungsfrist ist 14 Tage"); expect(wort(b)).toContain("wohnen dort noch: Max Muster");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect([vertrag().status, vertrag().bis]).toEqual(["Beendet", T(7)]); expect((await zurueck(lauf)).ok).toBe(true); expect([vertrag().status, vertrag().bis]).toEqual(["Aktiv", T(30)]);
+  expect(grund(await karte(`Kündige den Vertrag von Pension Linde zum ${de(T(7))}`))).toContain("Es fehlt der Grund"); expect(grund(await karte("Kündige Pension Linde"))).toContain("Zu welchem Tag?");
+  expect(bueroBefehl("Kündige die leere Unterkunft", { welt: WELT, kontext: M, jetzt: JETZT })?.buero?.id).not.toBe("uk_vertrag_ende");
+});
+it("die Aufträge von Unterkunft und Fahrgemeinschaft bleiben, wie sie gesagt sind : siebenOrdre schreibt sie nicht um", async () => {
+  const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js"); const U = { drole: "unterkunft", person: { name: "Uta" } }, F = { drole: "fahrgemeinschaft", person: { name: "Fa" } };
+  for (const s of ["Setz Max Muster morgen in das Auto von Erika Beispiel", "Mach Erika Beispiel morgen zum Fahrer", "Nimm Erika Beispiel morgen aus der Fahrgemeinschaft", "Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr", "Lös die Fahrgemeinschaft von Max Muster morgen auf"]) expect(siebenOrdre(s, { welt: WELT, kontext: F }), s).toBeNull();
+  for (const s of ["Verlängere die Unterkunft von Max Muster bis Ende Januar", "Leg Max Muster ab Montag in Bett 2", "Schick Max Muster die Adresse seiner Unterkunft", "Storniere die Unterkunft von Max Muster", "Verlängere den Vertrag von Pension Linde bis Ende März"]) expect(siebenOrdre(s, { welt: WELT, kontext: U }), s).toBeNull();
+});

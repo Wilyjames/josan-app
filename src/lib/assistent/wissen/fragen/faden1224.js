@@ -37,6 +37,14 @@ const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|alle
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
 const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
+const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend)\p{L}*(?=\s)/iu;
+const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis wann (?:wohnt|bleibt) (?:er|sie)(?: dort| noch)*)$/iu;
+/** Ein Auftrag mit « ihm », « ihn », « seine Unterkunft » : der Name der Person, von der gerade die Rede war. `null` : kein Auftrag, kein Fürwort, oder « das/es » (das schickt schicken()). */
+function fuerwortImAuftrag(k, name) {
+  if (!AUFTRAG_VERB.test(k) || /:/.test(k) || GEGENSTAND.test(k)) return null;
+  let s = k.replace(/(^|\s)(?:sein|ihr)(?:e[nmrs]?)?\s+(\p{Lu}[\p{L}-]+)/u, `$1$2 von ${name}`); if (s === k) s = k.replace(/(^|\s)(?:ihm|ihn|ihr)(?=\s|$)/u, `$1${name}`); if (s === k) return null;
+  return /\b(?:adresse|anschrift)\s*$/iu.test(s) ? `${s} seiner Unterkunft` : s;
+}
 const WARUM_ANDERS = /^(?:warum|wieso|weshalb|woher kommt)(?:\s+(?:ist|sind|war|waren|wurde|wird|hat|bekommt|kommt))?(?:\s+(?:das|es|er|sie|der lohn|die auszahlung|der betrag|der unterschied|denn|jetzt|so|viel|plötzlich|auf einmal))*\s+(?:mehr|weniger|höher|niedriger|gestiegen|gesunken|anders|geändert)(?:\s+(?:geworden|als (?:vorher|davor|im vormonat|letzten monat)))?$/iu;
 const WER_NICHT = /^(?:wer|welche|bei wem)(?:\s+(?:ist|sind|denn|noch))*\s+(?:nicht|schon|bereits)(?:\s+(?:freigegeben|frei))?$/iu;
 const GRUSS = /^(?:(?:hallo|hi|hey|moin(?: moin)?|servus|tach|grüß (?:dich|gott)|guten (?:morgen|tag|abend)|n'?abend)(?:[\s,]+(?:josan|zusammen))?|(?:hallo |hi |hey |na[,]? )?(?:josan[,]? )?(?:wie geht'?s(?: dir)?|wie geht es dir)(?:[\s,]+josan)?)$/iu;
@@ -114,6 +122,9 @@ export function folgeLesen(roh, G, o = {}) {
   if (G && !leer && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && WER_NICHT.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: /nicht/iu.test(k) ? `Wessen Lohn ist${wann ? ` ${wann}` : ""} noch nicht freigegeben?` : `Wer ist${wann ? ` ${wann}` : ""} freigegeben?` }; }
   if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
+  // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
+  if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine) : null; if (s) return { satz: s };
+    if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
   if (!G) return null;
 

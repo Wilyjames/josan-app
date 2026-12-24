@@ -189,10 +189,12 @@ export function siebenFrage(text, woerter, drole, nurVor = false) {
   }
   return klar;
 }
+const HAUS_DAVOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment", "haus", "gasthof", "gasthaus", "monteurzimmer"]);
 /** « ben » → « Beispiel Ben » : un prénom court est aussi un mot d'une autre langue. Seulement si une seule personne le porte, et aucun chantier. */
 function ganzeNamen(satz, w) {
   const leute = (w.personen || []).map(String), orte = new Set((w.baustellen || []).flatMap((n) => flachSatz(n).split(" "))), da = flachSatz(satz).split(" ");
-  return satz.replace(/[\p{L}]+/gu, (wort) => { const k = flachSatz(wort); if (k.length < 3 || orte.has(k)) return wort; const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
+  const voll = ` ${flachSatz(satz)} `, haus = new Set((w.haeuser || []).map((n) => flachSatz(n)).filter((n) => n && voll.includes(` ${n} `)).flatMap((n) => n.split(" "))); let vor = "";   // « Pension Probe » : ein Haus, nicht Herr Probe (A5, 24.12.) ; die Häuser sind vielleicht noch nicht gelesen, darum zählt auch das Wort davor
+  return satz.replace(/[\p{L}]+/gu, (wort) => { const k = flachSatz(wort), v = vor; vor = k; if (k.length < 3 || orte.has(k) || haus.has(k) || HAUS_DAVOR.has(v)) return wort; const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
 }
 /** Le bout de phrase capté, avec ses umlauts : la réponse le cite (« „Funkgerät“ finde ich nicht »). */
 function urwort(satz, flach) { const w = [...satz.matchAll(/[\p{L}\p{N}]+/gu)], z = flach.split(" "); for (let i = 0; i + z.length <= w.length; i += 1) if (z.every((k, j) => flachSatz(w[i + j][0]) === k)) return satz.slice(w[i].index, w[i + z.length - 1].index + w[i + z.length - 1][0].length); return flach; }

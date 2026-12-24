@@ -8,6 +8,8 @@ export const HAUS_WIDERRUF = Object.freeze({
   fahrtAngabenSetzen: { porte: "fahrtAngabenSetzenZurueck", text: "Abfahrt und Treffpunkt wieder so eintragen wie vorher" },
   unterkunftBettSetzen: { porte: "unterkunftBettSetzenZurueck", text: "Das frühere Bett wieder eintragen" },
   unterkunftAufenthaltStornieren: { porte: "unterkunftAufenthaltStornierenZurueck", text: "Den Aufenthalt wieder eintragen" },
+  unterkunftVertragBis: { porte: "unterkunftVertragBisZurueck", text: "Den Vertrag wieder auf das alte Ende setzen" },
+  unterkunftVertragBeenden: { porte: "unterkunftVertragBeendenZurueck", text: "Den Vertrag wieder öffnen" },
   fahrtFahrerSetzen: { porte: "fahrtFahrerSetzenZurueck", text: "Den früheren Fahrer wieder eintragen" },
   fahrtenPlanen: { porte: "fahrtenPlanenZurueck", text: "Die neuen Fahrten und Vorschläge zurücknehmen" },
   fahrtenAnpassen: { porte: "fahrtenAnpassenZurueck", text: "Die Fahrten wieder so eintragen wie vorher" },

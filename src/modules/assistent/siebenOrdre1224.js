@@ -5,6 +5,7 @@
 //  l'impératif écrit en entier. Ici la phrase courte DEVIENT cette phrase ; le geste garde sa carte, son droit, ce qui lui manque et son « Ja ».
 //  RIEN N'EST ÉCRIT ICI. Une question n'est jamais un ordre ; un nom, une date ou une quantité qui n'est pas dit n'est jamais ajouté.
 // ============================================================
+import { istA5HausOrdre } from "./voll1224/haus-a5b.js";
 import { flachSatz, woerterKlar, istSieben, siebenFrage } from "../../lib/assistent/gesprochenSieben1224.js";
 import { fahrzeugeImSatz, fahrzeugRufname } from "../../lib/assistent/fahrzeugImSatz.js";
 import { txt, maVon } from "./handelnBueroHilfe.js";
@@ -139,6 +140,7 @@ const LESER = {
 /** L'ordre court d'un des sept profils, écrit comme son geste le lit ; `null` : ce n'en est pas un, ou il est déjà écrit ainsi. */
 export function siebenOrdre(q, { welt = null, kontext = null } = {}) {
   const drole = kontext && kontext.drole, roh = txt(q); if (!istSieben(drole) || !roh || roh.length > 200 || /\?\s*$/u.test(roh)) return null;
+  if (istA5HausOrdre(roh)) return null;   // « Setz Max morgen in das Auto von Erika » hat seinen eigenen Auftrag (voll1224/haus-a5.js, haus-a5b.js) : der Satz bleibt, wie er gesagt ist (A5, 24.12.)
   const leute0 = maVon(welt).map((m) => txt(m && m.name)), orte = orteVon(welt), klar = woerterKlar(roh, [...leute0, ...orte]).replace(/\s+/g, " "), t = flachSatz(klar).replace(/^(?:lass uns|mal|bitte|so|jo|ok) /, "");
   if (!t || FRAGT.test(t) || /^fährt\b/iu.test(klar) || (/\bdass\b/.test(t) && !(drole === "material" && /\berinner\w*\b.*\bzuruck/.test(t)) && !(drole === "fahrgemeinschaft" && /\b(?:besatzung|mitfahrern|allen|fahrern)\b/.test(t))) || /^(?:schick|schreib|sag)\w*\b(?! auf:).*:\s/iu.test(klar)) return null;
   const sagMal = /^sag mal,?\s+(.+)$/iu.exec(roh); if (sagMal && FRAGT.test(flachSatz(woerterKlar(sagMal[1])))) return `${gross(sagMal[1])}?`;

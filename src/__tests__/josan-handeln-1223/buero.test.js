@@ -146,6 +146,7 @@ describe("nouvelles et plan", () => {
     const welt = { ...WELT, wissen: { r_fahrgemeinschaften: [fg("1", "2026-12-28", "m1", ["m2"]), fg("2", "2026-12-28", "m3", ["m4"]), fg("3", "2026-12-20", "m1", ["m2"])] } };
     const b = await karte("Informiere die Besatzung von Max Muster am Montag", { welt }); expect(b.auftrag.schritte.map((s) => s.args.an)).toEqual(["ma:m1", "ma:m2"]); expect(b.auftrag.schritte[0].args.text).toBe("Deine Fahrt am 28.12.2026 nach Hanau, Abfahrt 05:00, Treffpunkt Tor Nord, Fahrer Max Muster".replace("05:00,", "05:00 Uhr,"));
     expect((await karte("Informiere die Besatzung von Max Muster am Montag: Treffpunkt ist um 5 Uhr", { welt })).entwurf.zeilen).toContainEqual(["Text", "Treffpunkt ist um 5 Uhr"]);
+    expect((await karte("Schreib den Mitfahrern von Max Muster am Montag, dass es um fünf losgeht", { welt })).entwurf.zeilen).toContainEqual(["Text", "Es geht um fünf los"]);   // A5 24.12 : le texte dit derrière « dass » part tel quel
     expect(grund(await karte("Informiere die Besatzung nach Hanau am Montag", { welt }))).toContain("Mehrere Autos passen"); expect(grund(await karte("Informiere die Besatzung eines Autos.", { welt }))).toContain("Nenn eine Person");
     const lauf = await ja(b); expect(gesendet).toHaveLength(2); expect(rueckgaengigPlan(lauf).every((p) => p.art === "gegenmeldung")).toBe(true);
   });

@@ -19,4 +19,10 @@ describe("Josan, das Gespräch", () => {
     expect(folgeLesen("Und wer nicht?", H, {}).satz).toBe("Wessen Lohn ist im November 2026 noch nicht freigegeben?"); expect(folgeLesen("Und wer schon?", H, {}).satz).toBe("Wer ist im November 2026 freigegeben?");
     expect(folgeLesen("Warum?", G, {}).f).toBeTruthy();
   });
+  it("« Schick ihm die Adresse », « Verlängere seine Unterkunft … », « Bis wann? » : die Person der letzten Antwort", () => {
+    const G = { satz: "Wo schläft Max Muster?", stand: { id: "unt-f3", person: "Max Muster", zeit: { genannt: null }, text: "" }, kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
+    expect(folgeLesen("Schick ihm die Adresse", G, {}).satz).toBe("Schick Max Muster die Adresse seiner Unterkunft"); expect(folgeLesen("Verlängere seine Unterkunft bis Ende Januar", G, {}).satz).toBe("Verlängere Unterkunft von Max Muster bis Ende Januar");
+    expect(folgeLesen("Bis wann?", G, {}).satz).toBe("Wann zieht Max Muster aus?"); expect(folgeLesen("Leg ihn in Bett 2", G, {}).satz).toBe("Leg Max Muster in Bett 2");
+    expect(folgeLesen("Schick ihm das", G, {}).satz).toMatch(/^Schick Max Muster eine Nachricht: /); expect(folgeLesen("Schick ihm die Adresse", G, { auftragOffen: true })).toBeNull();
+  });
 });

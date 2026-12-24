@@ -1,11 +1,11 @@
 // JOSAN HANDELN 16 (A5, 24.12.2026) — Unterkunft und Fahrgemeinschaft, zweite Reihe : Treffpunkt und Abfahrt eines Autos ändern, eine Fahrgemeinschaft auflösen,
 // das Bett wechseln, einen Aufenthalt stornieren. Jede Tür ist die des Bildschirms (aendern, statusSetzen, belegungAendern, aufenthaltEntfernen, freigeben) ; nichts geht ohne « Ja ».
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { txt, klein, nein, stand, nachrichten, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN } from "./haus-a5.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
 
 const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO } = A5_INNEN;
-export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren" });
+export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren", VERTRAG_BIS: "unterkunftVertragBis", VERTRAG_ENDE: "unterkunftVertragBeenden" });
 const bildAngabe = (f) => [f.status, txt(f.treffpunkt), txt(f.abfahrtZeit)].join("|");
 
 // ---- Fahrgemeinschaft : Treffpunkt und Abfahrt --------------------------------------------
@@ -81,9 +81,41 @@ async function stornoLesen(o) {
     schritt: { porte: A5B_TUER.STORNO, args: { unterkunftId: u.id, belegungId: b.id, vorher: { maId: b.maId || null, name: txt(b.name), von: b.von, bis: b.bis || "", bett: txt(b.bett) }, ...profil(o) }, text: `Den Aufenthalt von ${p.name} entfernen` } };
 }
 
+// ---- Unterkunft : den Mietvertrag verlängern oder beenden ----------------------------------
+const VERTRAG_KEY = "state:unterkunft_vertraege"; const VT_NICHT = "Die Verträge sind nicht gelesen. Es wird nichts geändert."; const BSP_VT = "Zum Beispiel: Verlängere den Vertrag von Pension Linde bis 31.03.2027"; const BSP_ENDE = "Zum Beispiel: Kündige den Vertrag von Pension Linde zum 31.01.2027: Baustelle beendet";
+const vertraegeLesen = async () => { const x = await stand(VERTRAG_KEY, { vertraege: [] }); return x && !x.gefallen ? (Array.isArray(x.vertraege) ? x.vertraege : []) : null; };
+const laeuft = (v) => v && !v.beendet && !/^(?:beendet|storniert)$/iu.test(txt(v.status));
+async function vertragVon(o, bsp) {
+  const [q, V] = await Promise.all([o.lesen.unterkuenfte(), vertraegeLesen()]); if (!q) return { halt: UK_NICHT }; if (!V) return { halt: VT_NICHT }; const h = hausIm(o.satz, q);
+  if (h.viele) return { halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(h.viele.map((u) => txt(u.name)))]] }; if (!h.haus) return { halt: `Welche Unterkunft? ${bsp}`, zeilen: lebend(q).length ? [["Deine Unterkünfte", kurz(lebend(q).map((u) => txt(u.name)))]] : [] };
+  const l = V.filter((v) => v && v.unterkunftId === h.haus.id && laeuft(v)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))); const zeilen = [["Unterkunft", txt(h.haus.name)]];
+  if (!l.length) return { zeilen, halt: `Für ${txt(h.haus.name)} ist kein laufender Vertrag eingetragen. Einen Vertrag legst du in der Unterkunft an.` };
+  const v = l[0]; return { v, u: h.haus, heute: berlinTag(o.jetzt), zeilen: [...zeilen, ...(txt(v.partner) ? [["Vermieter", txt(v.partner)]] : []), ["Vertrag bisher", spanne({ von: txt(v.von).slice(0, 10), bis: txt(v.bis).slice(0, 10) })]] };
+}
+const wohntNach = (u, tag) => [...new Set((u.belegungen || []).filter((b) => b && txt(b.name) && (!b.bis || txt(b.bis).slice(0, 10) > tag)).map((b) => txt(b.name)))];
+async function vertragBisLesen(o) {
+  const A = await vertragVon(o, BSP_VT); if (!A.v) return A; const { v, u, zeilen } = A; const alt = txt(v.bis).slice(0, 10);
+  if (!alt) return { zeilen, halt: "Dieser Vertrag hat kein Ende eingetragen. Er läuft weiter, es gibt nichts zu verlängern." };
+  const neu = neuesEnde(o.satz, alt, o.jetzt); if (!neu) return { zeilen, halt: `Bis wann? ${BSP_VT.replace("Pension Linde", txt(u.name))}` };
+  if (neu <= alt) return { zeilen, halt: `Der Vertrag geht schon bis ${anzeigeTag(alt)}. Soll er früher enden, sag: Kündige den Vertrag von ${txt(u.name)} zum ${anzeigeTag(neu)}: mit dem Grund` };
+  return { zeilen: [...zeilen, ["Neu bis", anzeigeTag(neu)]], offen: ["Die Miete läuft bis zum neuen Ende weiter, zum selben Betrag.", "Mit dem Vermieter sprichst du selbst: Josan trägt nur das neue Ende ein."],
+    schritt: { porte: A5B_TUER.VERTRAG_BIS, args: { id: v.id, bis: neu, vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `Den Vertrag von ${txt(u.name)} bis ${anzeigeTag(neu)} verlängern` } };
+}
+async function vertragEndeLesen(o) {
+  const i = o.satz.indexOf(":"); const grund = i > 0 ? txt(o.satz.slice(i + 1)).replace(/[.!]+$/u, "") : ""; const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const A = await vertragVon({ ...o, satz: kopf }, BSP_ENDE); if (!A.v) return A; const { v, u, heute, zeilen } = A;
+  const m = new RegExp(`\\b(?:zum|bis(?:\\s+zum)?|am|per|ab)\\s+(${TAGWORT})`, "iu").exec(kopf); const tag = m ? tagLesen(m[1], o.jetzt) : null; const ende = neuesEnde(kopf.replace(/\bzum\s+ende\b/iu, "bis Ende"), "", o.jetzt) || tag;
+  if (!ende) return { zeilen, halt: `Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
+  if (!grund) return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)]], halt: `Es fehlt der Grund. Schreib ihn nach einem Doppelpunkt. ${BSP_ENDE.replace("Pension Linde", txt(u.name)).replace("31.01.2027", anzeigeTag(ende))}` };
+  const frist = Number(v.kuendigungsfristTage) || 0; const fruehestens = frist ? berlinTagPlus(heute, frist) : ""; const noch = wohntNach(u, ende);
+  return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)], ["Dein Grund", grund]], offen: [...(fruehestens && ende < fruehestens ? [`Die Kündigungsfrist ist ${frist} Tage: nach dem Vertrag frühestens zum ${anzeigeTag(fruehestens)}. Josan trägt deinen Tag ein, die Frist klärst du mit dem Vermieter.`] : []), ...(noch.length ? [`Nach diesem Tag wohnen dort noch: ${kurz(noch)}. Ihre Aufenthalte ändert Josan nicht.`] : []), "Die Kündigung an den Vermieter schickst du selbst: Josan trägt nur das Ende ein."],
+    schritt: { porte: A5B_TUER.VERTRAG_ENDE, args: { id: v.id, bis: ende, grund, vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `Den Vertrag von ${txt(u.name)} zum ${anzeigeTag(ende)} beenden` } };
+}
+
 export const A5B_HAUS_GESTEN = Object.freeze([
   { id: "fg_angaben", titel: "Abfahrt oder Treffpunkt ändern", ...FG, re: new RegExp(`^(?:bitte\\s+)?(?:(?:änder|verschieb|verleg|setz|leg|mach|stell)\\S*\\b.*\\b(?:abfahrt|abfahrtszeit|treffpunkt|losfahren|${AUTO})\\b.*|(?:der|die)\\s+(?:treffpunkt|abfahrt)\\b.*\\b(?:ist|wird)\\s+(?:jetzt|neu|ab\\s+jetzt)\\b.*|${AUTO}\\b.*\\b(?:fährt|startet)\\b.*\\b(?:früher|später|schon\\s+um|erst\\s+um)\\b.*)$`, "iu"), passt: (s) => KEINE_FRAGE(s) && (/\b(?:abfahrt|abfahrtszeit|treffpunkt)\b/iu.test(s) || uhrIm(s) != null) && !/\b(?:zum|als|zur)\s+fahrer/iu.test(s) && !/\b(?:in\s+(?:das|den|die)|ins)\s+(?:auto|wagen|bus)\b/iu.test(s), lesen: angabenLesen },
   { id: "fg_aufloesen", titel: "Fahrgemeinschaft auflösen", ...FG, re: /^(?:bitte\s+)?(?:(?:l[oö]s|stornier|streich|beend|lösch)\S*\b.*\b(?:fahrgemeinschaft|fahrt|auto)\b.*|sag\S*\b.*\b(?:fahrgemeinschaft|fahrt)\b.*\bab\s*[.!]*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\baus\s+(?:der|dem)\s+(?:fahrgemeinschaft|auto|wagen|bus|fahrt)\b/iu.test(s) && !/\b(?:fahrten|fahrgemeinschaften|autos)\b/iu.test(s), lesen: aufloesenLesen },
+  { id: "uk_vertrag_bis", titel: "Mietvertrag verlängern", ...UK, re: /^(?:bitte\s+)?verl[aä]nger\S*\b.*\b(?:vertrag|mietvertrag|miete|mietverhältnis)\b.*$/iu, passt: KEINE_FRAGE, lesen: vertragBisLesen },
+  { id: "uk_vertrag_ende", titel: "Mietvertrag beenden", ...UK, re: /^(?:bitte\s+)?(?:(?:kündig|beend)\S*\b.*\b(?:vertrag|mietvertrag|mietverhältnis)\b.*|kündig(?:e|en|t|st)?\s+(?:bitte\s+)?(?:(?:die|das|den|unsere?)\s+)?(?:unterkunft|pension|hotel|wohnung|ferienwohnung|haus|gasthof|monteurzimmer)\b.*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:leere[ns]?|freie[ns]?|ungenutzte[ns]?|unbenutzte[ns]?)\b/iu.test(s), lesen: vertragEndeLesen },
   { id: "uk_bett", titel: "Bett wechseln", ...UK, re: /^(?:bitte\s+)?(?:(?:zieh|verleg)\S*\b.*\b(?:bett|zimmer|um)\b.*|(?:gib|leg|setz|pack)\S*\b.*\b(?:(?:ein\s+)?(?:anderes|neues)\s+(?:bett|zimmer)|(?:in|ins|auf)\s+(?:das\s+)?(?:bett|zimmer)\s*(?:nr\.?\s*)?[\p{L}\d]{1,6})\b.*|\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)*\s+(?:zieht|wechselt|soll|kommt)\s+.*\b(?:in|ins|auf)\s+(?:das\s+|ein\s+)?(?:anderes\s+|neues\s+)?(?:bett|zimmer)\b.*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:auszug|zieht\s+.*\baus)\b/iu.test(s) && !/\b(?:buch|reservier)/iu.test(s), lesen: bettLesen },
   { id: "uk_storno", titel: "Aufenthalt stornieren", ...UK, re: /^(?:bitte\s+)?(?:(?:stornier|streich|lösch|entfern)\S*\b.*\b(?:unterkunft|buchung|aufenthalt|belegung|reservierung|zimmer|bett)\b.*|sag\S*\b.*\b(?:unterkunft|buchung|reservierung|zimmer)\b.*\bab\s*[.!]*)$/iu, passt: (s) => KEINE_FRAGE(s) && /\b(?:von|für)\s+\p{Lu}/u.test(s), lesen: stornoLesen },
 ]);
@@ -91,7 +123,7 @@ export const A5B_HAUS_GESTEN = Object.freeze([
 export function a5bHausTueren() {
   const haeuser = async () => { const { UNTERKUNFT_KEY } = await import("../../unterkunft/repository.js"); const x = await stand(UNTERKUNFT_KEY, { unterkuenfte: [] }); return x && !x.gefallen ? (Array.isArray(x.unterkuenfte) ? x.unterkuenfte : []) : null; };
   const fgs = async () => { const x = await stand("state:fahrgemeinschaften", { fahrgemeinschaften: [] }); return x && !x.gefallen ? x.fahrgemeinschaften || [] : null; }; const R = async () => (await import("../../fahrgemeinschaft/repository.js")).fahrgemeinschaftenRepository;
-  const U = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository; const beleg = (q, uid, bid) => ((q.find((u) => u.id === uid) || {}).belegungen || []).find((x) => x && x.id === bid);
+  const U = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository; const VR = async () => (await import("../../unterkunft/repository.js")).unterkunftVertragRepository; const beleg = (q, uid, bid) => ((q.find((u) => u.id === uid) || {}).belegungen || []).find((x) => x && x.id === bid);
   return {
     [A5B_TUER.ANGABEN]: async ({ id, vorher, patch = {}, von: wer } = {}) => {
       const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id); if (!f) return nein("weg", "Diese Fahrgemeinschaft gibt es nicht mehr.");
@@ -101,6 +133,22 @@ export function a5bHausTueren() {
     fahrtAngabenSetzenZurueck: async ({ id, patch = {}, ergebnis, von: wer } = {}) => {
       if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id);
       if (!f || !Object.keys(patch).every((k) => txt(f[k]) === txt(patch[k]))) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben."); await (await R()).aendern(id, ergebnis.alt, wer); return { ok: true };
+    },
+    [A5B_TUER.VERTRAG_BIS]: async ({ id, bis, vorher = {}, von: wer } = {}) => {
+      const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id); if (!v) return nein("weg", "Diesen Vertrag gibt es nicht mehr."); if (txt(v.bis).slice(0, 10) === bis) return { ok: true, neu: false, hinweis: "Der Vertrag ging schon bis zu diesem Tag." };
+      if (v.von !== vorher.von || (v.bis || "") !== vorher.bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).aendern(id, { bis }, wer); return { ok: true, neu: true };
+    },
+    unterkunftVertragBisZurueck: async ({ id, bis, vorher = {}, ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id);
+      if (!v || txt(v.bis).slice(0, 10) !== bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).aendern(id, { bis: vorher.bis }, wer); return { ok: true };
+    },
+    [A5B_TUER.VERTRAG_ENDE]: async ({ id, bis, grund, vorher = {}, von: wer } = {}) => {
+      const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id); if (!v) return nein("weg", "Diesen Vertrag gibt es nicht mehr."); if (!laeuft(v) && txt(v.bis).slice(0, 10) === bis) return { ok: true, neu: false, hinweis: "Der Vertrag war zu diesem Tag schon beendet." };
+      if (v.von !== vorher.von || (v.bis || "") !== vorher.bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).beenden(id, bis, wer, grund); return { ok: true, neu: true };
+    },
+    unterkunftVertragBeendenZurueck: async ({ id, bis, ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Vertrag war schon beendet."); const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id);
+      if (!v || laeuft(v) || txt(v.bis).slice(0, 10) !== bis) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).wiederOeffnen(id, RUECKNAHME, wer); return { ok: true };
     },
     [A5B_TUER.BETT]: async ({ unterkunftId, belegungId, bett, vorher = {}, von: wer } = {}) => {
       const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const b = beleg(q, unterkunftId, belegungId); if (!b) return nein("weg", "Diesen Aufenthalt gibt es nicht mehr.");
@@ -122,3 +170,6 @@ export function a5bHausTueren() {
     },
   };
 }
+
+/** Ein Satz, den einer dieser Aufträge schon so liest, wie er gesagt ist : niemand schreibt ihn vorher um (siebenOrdre1224.js). */
+export const istA5HausOrdre = (s) => [...A5B_HAUS_GESTEN, ...A5_HAUS_GESTEN].some((g) => g.re.test(s) && (!g.passt || g.passt(s)));
