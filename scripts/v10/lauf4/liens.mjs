@@ -156,7 +156,8 @@ const IDENT = /^[A-Za-z_$][\w$]*$/;
  *  (`name` = "*" pour un espace de noms, "default" pour l'import par défaut). */
 function importeVon(text) {
   const raus = new Map();
-  const re = /import\s+([\s\S]*?)\s+from\s+["']([^"']+)["']/g;
+  // un import commence une ligne ou suit un « ; » : « pas d'import : la paie … » dans un commentaire, ou « import "./x.js"; », avalait tout jusqu'au « from » suivant, et un nom lu en chemin changeait de fichier (437 liens du Kraftstoff perdus, 24.12.2026)
+  const re = /(?:^|[;}]|\*\/)[ \t]*import\s+(?=[\w$*{])([\s\S]*?)\s+from\s+["']([^"']+)["']/gm;
   let m;
   while ((m = re.exec(text))) {
     const kopf = m[1].trim(), quelle = m[2];

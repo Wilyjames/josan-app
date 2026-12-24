@@ -1943,7 +1943,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    }
   },
   {
@@ -2085,7 +2085,7 @@
      "porte": "zeitbefundRepository.abrechnungNachtragen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1147",
+     "zeile": "src/modules/zeitbefund/repository.js:1031",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2115,7 +2115,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2211,7 +2211,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2327,7 +2327,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2491,7 +2491,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -2570,7 +2570,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -2671,7 +2671,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle"
@@ -4744,9 +4744,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptanzZuruecknehmen (src/lib/dokument/ablage.js:1683)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptanzZuruecknehmen (src/lib/dokument/ablage.js:1685)",
    "tor": "dokumentAblage.akzeptanzZuruecknehmen",
-   "torOrt": "src/lib/dokument/ablage.js:1683",
+   "torOrt": "src/lib/dokument/ablage.js:1685",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -4781,7 +4781,7 @@
      "porte": "dokumentAblage.akzeptanzZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4829,9 +4829,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1627)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1625",
+   "torOrt": "src/lib/dokument/ablage.js:1627",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -4866,7 +4866,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4914,9 +4914,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:607)",
    "tor": "dokumentAblage.entwurfAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:606",
+   "torOrt": "src/lib/dokument/ablage.js:607",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -4956,7 +4956,7 @@
      "porte": "dokumentAblage.entwurfAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4995,9 +4995,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1842",
+   "torOrt": "src/lib/dokument/ablage.js:1844",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -5033,7 +5033,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5078,9 +5078,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:1003",
+   "torOrt": "src/lib/dokument/ablage.js:1005",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -5116,7 +5116,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5165,9 +5165,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:1130",
+   "torOrt": "src/lib/dokument/ablage.js:1132",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "manager",
@@ -5204,7 +5204,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1140",
+     "zeile": "src/lib/dokument/ablage.js:1142",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5253,9 +5253,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:792",
+   "torOrt": "src/lib/dokument/ablage.js:793",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -5303,7 +5303,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5355,9 +5355,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:660)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:661)",
    "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:660",
+   "torOrt": "src/lib/dokument/ablage.js:661",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -5406,7 +5406,7 @@
      "porte": "dokumentAblage.nachfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5455,9 +5455,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1525)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1527)",
    "tor": "dokumentAblage.papierLnAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1525",
+   "torOrt": "src/lib/dokument/ablage.js:1527",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW48_scan.pdf",
@@ -5501,7 +5501,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5550,9 +5550,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1792",
+   "torOrt": "src/lib/dokument/ablage.js:1794",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -5593,7 +5593,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5638,9 +5638,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:720)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:721)",
    "tor": "dokumentAblage.speichern",
-   "torOrt": "src/lib/dokument/ablage.js:720",
+   "torOrt": "src/lib/dokument/ablage.js:721",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "LN-Management",
@@ -5667,7 +5667,7 @@
      "porte": "dokumentAblage.speichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5706,9 +5706,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1699)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1701)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1699",
+   "torOrt": "src/lib/dokument/ablage.js:1701",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -5743,7 +5743,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5791,9 +5791,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1434)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1436)",
    "tor": "dokumentAblage.zuordnen",
-   "torOrt": "src/lib/dokument/ablage.js:1434",
+   "torOrt": "src/lib/dokument/ablage.js:1436",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "23.11-29.11.26|0",
@@ -5837,7 +5837,7 @@
      "porte": "dokumentAblage.zuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5887,9 +5887,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1731)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1729",
+   "torOrt": "src/lib/dokument/ablage.js:1731",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -5925,7 +5925,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2401",
+     "zeile": "src/lib/dokument/ablage.js:2403",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6054,9 +6054,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:700)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:709)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:700",
+   "torOrt": "src/modules/ln/managementRepository.js:709",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -6098,7 +6098,7 @@
      "porte": "lnManagementRepository.boxManuellZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6147,9 +6147,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:979)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:965",
+   "torOrt": "src/modules/ln/managementRepository.js:979",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {
@@ -6193,7 +6193,7 @@
      "porte": "lnManagementRepository.dateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6241,9 +6241,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:854)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:868)",
    "tor": "lnManagementRepository.lnHochladen",
-   "torOrt": "src/modules/ln/managementRepository.js:854",
+   "torOrt": "src/modules/ln/managementRepository.js:868",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager",
@@ -6288,7 +6288,7 @@
      "porte": "lnManagementRepository.lnHochladen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6337,9 +6337,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1254)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1268)",
    "tor": "lnManagementRepository.tankbelegAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:1254",
+   "torOrt": "src/modules/ln/managementRepository.js:1268",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "LN-Management",
@@ -6375,7 +6375,7 @@
      "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6424,9 +6424,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1079)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1065",
+   "torOrt": "src/modules/ln/managementRepository.js:1079",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -6462,7 +6462,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6510,9 +6510,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1226)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1240)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1226",
+   "torOrt": "src/modules/ln/managementRepository.js:1240",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-4",
     "ziele": [
@@ -6561,7 +6561,7 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1296",
+     "zeile": "src/modules/ln/managementRepository.js:1310",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7206,9 +7206,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:371)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:370",
+   "torOrt": "src/modules/ln/rechnungRepository.js:371",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "LN-Management",
@@ -7244,7 +7244,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:429",
+     "zeile": "src/modules/ln/rechnungRepository.js:430",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7292,9 +7292,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:247)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:246",
+   "torOrt": "src/modules/ln/rechnungRepository.js:247",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -7340,7 +7340,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:429",
+     "zeile": "src/modules/ln/rechnungRepository.js:430",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -8155,7 +8155,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8255,7 +8255,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1657 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8339,7 +8339,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -8431,7 +8431,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1060 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8515,7 +8515,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -8609,7 +8609,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8700,7 +8700,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8812,7 +8812,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:990 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:991 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8902,7 +8902,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8986,7 +8986,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -9082,7 +9082,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9172,7 +9172,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9260,7 +9260,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1237 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9346,7 +9346,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -10584,7 +10584,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    }
   },
   {
@@ -17369,9 +17369,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1627)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1625",
+   "torOrt": "src/lib/dokument/ablage.js:1627",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -17441,9 +17441,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1769)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1767",
+   "torOrt": "src/lib/dokument/ablage.js:1769",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -17510,9 +17510,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:606)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:607)",
    "tor": "dokumentAblage.entwurfAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:606",
+   "torOrt": "src/lib/dokument/ablage.js:607",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -17570,9 +17570,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1842",
+   "torOrt": "src/lib/dokument/ablage.js:1844",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -17631,9 +17631,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:1003",
+   "torOrt": "src/lib/dokument/ablage.js:1005",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -17696,9 +17696,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1246)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1248)",
    "tor": "dokumentAblage.geoeffnet",
-   "torOrt": "src/lib/dokument/ablage.js:1246",
+   "torOrt": "src/lib/dokument/ablage.js:1248",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Mitarbeiter 1",
@@ -17761,9 +17761,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:2079)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:2077",
+   "torOrt": "src/lib/dokument/ablage.js:2079",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Einsatzleitung",
@@ -17833,9 +17833,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1297)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1299)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1297",
+   "torOrt": "src/lib/dokument/ablage.js:1299",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Einsatzleitung"
@@ -17896,9 +17896,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:1130",
+   "torOrt": "src/lib/dokument/ablage.js:1132",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "manager",
@@ -17971,9 +17971,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:660)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:661)",
    "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:660",
+   "torOrt": "src/lib/dokument/ablage.js:661",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -18050,9 +18050,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1525)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1527)",
    "tor": "dokumentAblage.papierLnAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1525",
+   "torOrt": "src/lib/dokument/ablage.js:1527",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW49_scan.pdf",
@@ -18127,9 +18127,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1792",
+   "torOrt": "src/lib/dokument/ablage.js:1794",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -18193,9 +18193,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:720)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:721)",
    "tor": "dokumentAblage.speichern",
-   "torOrt": "src/lib/dokument/ablage.js:720",
+   "torOrt": "src/lib/dokument/ablage.js:721",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "LN-Management",
@@ -18248,9 +18248,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2156)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:2154",
+   "torOrt": "src/lib/dokument/ablage.js:2156",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -18325,9 +18325,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1912)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1914)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1912",
+   "torOrt": "src/lib/dokument/ablage.js:1914",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -18398,9 +18398,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1699)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1701)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1699",
+   "torOrt": "src/lib/dokument/ablage.js:1701",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -18470,9 +18470,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1434)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1436)",
    "tor": "dokumentAblage.zuordnen",
-   "torOrt": "src/lib/dokument/ablage.js:1434",
+   "torOrt": "src/lib/dokument/ablage.js:1436",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "30.11-06.12.26|0",
@@ -18544,9 +18544,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1731)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1729",
+   "torOrt": "src/lib/dokument/ablage.js:1731",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -18617,9 +18617,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:649)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:648",
+   "torOrt": "src/lib/ketten/repository.js:649",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -19265,7 +19265,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -19336,7 +19336,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -19409,7 +19409,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -19482,7 +19482,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -19630,7 +19630,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -19645,9 +19645,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:873)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:878)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:873",
+   "torOrt": "src/modules/ln/hooks.js:878",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -19698,7 +19698,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:110 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:107 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -20783,9 +20783,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2904)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2903)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2904",
+   "torOrt": "src/modules/material/repository.js:2903",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -20866,9 +20866,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2936)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2935)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2936",
+   "torOrt": "src/modules/material/repository.js:2935",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Materialwirtschaft",
@@ -20938,9 +20938,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2902)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2901)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2902",
+   "torOrt": "src/modules/material/repository.js:2901",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -21004,9 +21004,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2901)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2900)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2901",
+   "torOrt": "src/modules/material/repository.js:2900",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -21082,9 +21082,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2917)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2916)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2917",
+   "torOrt": "src/modules/material/repository.js:2916",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -21159,9 +21159,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2939)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2938)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2939",
+   "torOrt": "src/modules/material/repository.js:2938",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -21231,9 +21231,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2942)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2941)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2942",
+   "torOrt": "src/modules/material/repository.js:2941",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -21310,9 +21310,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2928)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2927)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2928",
+   "torOrt": "src/modules/material/repository.js:2927",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -21389,9 +21389,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2926)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2925)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2926",
+   "torOrt": "src/modules/material/repository.js:2925",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Mitarbeiter 3",
@@ -21463,9 +21463,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2922)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2921)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2922",
+   "torOrt": "src/modules/material/repository.js:2921",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -21532,9 +21532,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2964)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2963)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2964",
+   "torOrt": "src/modules/material/repository.js:2963",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -21612,9 +21612,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2940)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2939)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2940",
+   "torOrt": "src/modules/material/repository.js:2939",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -26584,7 +26584,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -26664,7 +26664,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1281 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -26735,7 +26735,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -29661,9 +29661,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1351)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1353)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1351",
+   "torOrt": "src/lib/dokument/ablage.js:1353",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -29726,9 +29726,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:792",
+   "torOrt": "src/lib/dokument/ablage.js:793",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -29815,9 +29815,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -29888,9 +29888,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -30234,9 +30234,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:979)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:965",
+   "torOrt": "src/modules/ln/managementRepository.js:979",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -30307,9 +30307,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1079)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1065",
+   "torOrt": "src/modules/ln/managementRepository.js:1079",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "dateiId": "datei-tankbeleg-anfrage-nr-22",
@@ -30372,9 +30372,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1172)",
    "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
-   "torOrt": "src/modules/ln/managementRepository.js:1158",
+   "torOrt": "src/modules/ln/managementRepository.js:1172",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "LN-Management",
@@ -30689,9 +30689,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelZuruecknehmen (src/modules/lohn/sammelfreigabe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelZuruecknehmen (src/modules/lohn/sammelfreigabe.js:259)",
    "tor": "lohnSammelRepository.sammelZuruecknehmen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:257",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:259",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -30773,9 +30773,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2918)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2917)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2918",
+   "torOrt": "src/modules/material/repository.js:2917",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -32566,7 +32566,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -32838,9 +32838,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptanzZuruecknehmen (src/lib/dokument/ablage.js:1683)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptanzZuruecknehmen (src/lib/dokument/ablage.js:1685)",
    "tor": "dokumentAblage.akzeptanzZuruecknehmen",
-   "torOrt": "src/lib/dokument/ablage.js:1683",
+   "torOrt": "src/lib/dokument/ablage.js:1685",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "LN-Management",
@@ -32910,9 +32910,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:773)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:772",
+   "torOrt": "src/lib/ketten/repository.js:773",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -32982,9 +32982,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:1003)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:1017)",
    "tor": "lnManagementRepository.dateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1003",
+   "torOrt": "src/modules/ln/managementRepository.js:1017",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -33062,9 +33062,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1111)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1125)",
    "tor": "lnManagementRepository.tankbelegDateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1111",
+   "torOrt": "src/modules/ln/managementRepository.js:1125",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "akteur": "LN-Management",
@@ -33421,9 +33421,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -33571,9 +33571,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -33704,9 +33704,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -35378,7 +35378,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -35546,7 +35546,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -35632,7 +35632,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -35737,7 +35737,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",

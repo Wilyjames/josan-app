@@ -2,7 +2,7 @@
 // « Melde mich für morgen krank » : le brouillon disait 25.12., la Krankmeldung s'ouvrait au jour même ; « neue Handschuhe » ouvrait un formulaire vide.
 // La porte (`antragTuer`) pose ici le jour et le mot juste avant d'ouvrir ; le formulaire les prend à sa naissance. Rien n'est envoyé : la personne
 // relit, corrige, envoie. Même délai court que « Änderung melden » (ma/profilHilfen.js) : un formulaire ouvert à la main ensuite part comme toujours.
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { antragVorlageSetzen } from "../../ma/profilHilfen.js";
 
 const FRIST_MS = 5000;
 let vorgabe = null;
@@ -30,9 +30,10 @@ export function tagAusZeit(zeit, jetzt = new Date()) {
 /** `args` = ceux de la porte `antragVorbereiten` : { art, zeit, zeitBis, vorlage, betrag }. */
 export function vorgabeSetzen(art, args = {}, jetzt = Date.now()) {
   const wort = String((args && args.vorlage) || "").trim(), von = tagAusZeit(args && args.zeit, new Date(jetzt)), bis = tagAusZeit(args && args.zeitBis, new Date(jetzt));
-  vorgabe = { art, von, bis: von && bis >= von ? bis : "", text: wort ? wort[0].toUpperCase() + wort.slice(1) : "", betrag: +(args && args.betrag) > 0 ? String(+args.betrag) : "", frist: jetzt + FRIST_MS };
+  const text = wort ? wort[0].toUpperCase() + wort.slice(1) : ""; if (art === "sonstige" && text) antragVorlageSetzen(text, jetzt);   // le même relais que « Änderung melden »
+  vorgabe = { art, von, bis: von && bis >= von ? bis : "", betrag: +(args && args.betrag) > 0 ? String(+args.betrag) : "", frist: jetzt + FRIST_MS };
 }
 
-const LEER = Object.freeze({ von: "", bis: "", text: "", betrag: "" });
+const LEER = Object.freeze({ von: "", bis: "", betrag: "" });
 /** Lu deux fois sous StrictMode : il expire, il ne se vide pas. Un autre formulaire ne reçoit rien. */
 export function vorgabeFuer(art, jetzt = Date.now()) { return vorgabe && vorgabe.art === art && jetzt < vorgabe.frist ? vorgabe : LEER; }

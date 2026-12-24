@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js"; import { ficheAktiv } from "../stammdaten/ficheLuecken.js";   // FAUTE-A2-partiels-30 (13.11)
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js"; import { einspringenFrage } from "./fuerDichAnsicht.js"; import { ficheAktiv } from "../stammdaten/ficheLuecken.js";   // FAUTE-A2-partiels-30 (13.11)
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([
@@ -49,7 +49,7 @@ export function anforderungZeile(a) {
     darfErinnern: !zurueck(a) && offen > 0,
     darfZurueckziehen: !zurueck(a) && !!a.meine,
     empfaenger: (Array.isArray(a.empfaenger) ? a.empfaenger : []).map((e) => ({
-      profil: e.profil, name: e.name || "", status: e.status || "offen", erinnert: zahl(e.erinnert_zahl),
+      profil: e.profil, name: e.name || "", status: e.status || "offen", erinnert: zahl(e.erinnert_zahl), ...(einspringenFrage(a) && e.antwort && typeof e.antwort.ja === "boolean" ? { kann: e.antwort.ja } : {}),   // 24.12 : « erledigt » sagte nicht, ob die Person kann
     })),
   };
 }

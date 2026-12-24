@@ -2,7 +2,7 @@
 // Les calculs sont ceux de ses écrans (Heute, Stunden, Mein Urlaub, Meine Unterkunft, Meine Fahrgemeinschaft, Zur Unterschrift). Heures : des heures, jamais un montant.
 import { nextShifts, allEinsaetze, weekEinsaetze, bestaetigungsStand } from "../../../../woche.js";
 import { schichtModell, kontaktText } from "../../../../planNachricht.js";
-import { treffpunktTeile } from "../../../../treffpunkt.js";
+import { treffpunktTeile as teileRoh, treffpunktOhneWort } from "../../../../treffpunkt.js";
 import { isoDay, dayDate, berlinTageDiff } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js";
 import { FUNKTIONS_KATALOG, funktionsCode, funktionsLabel } from "../../../../funktionen.js";
@@ -24,6 +24,8 @@ import { funktionIm } from "./einsatz.js";
 import { istNachtEinsatz } from "./planung.js";
 import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen } from "../werkzeug.js";
 
+/** « Treffpunkt: Treffpunkt Bahnhof » : das Wort steht schon davor. */
+const treffpunktTeile = (tp) => { const t = teileRoh(tp); return t.text ? { ...t, text: treffpunktOhneWort(t.text) } : t; };
 const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" }, TANK = { tab: "tank" }, ANTRAEGE = { tab: "chat" };
 const maId = (x) => txt(x.person.maId), name = (x) => txt(x.person.name);
 const ohneAkte = (x, titel, ziel) => (nurIchAn() && !maId(x) ? nichtGelesen(titel, "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", ziel) : null);
@@ -117,8 +119,26 @@ export function meineNummern(x) {
   const zu = ohneAkte(x, "Meine Nummern", PLAN); if (zu) return zu;
   const { e } = dieSchicht(x), m = e && karte(x, e), q = x.q.maNummern, chef = txt(q.chef), sakra = m && m.sakra && !m.sakra.du ? txt(q.sakraTel(m.sakra.name)) : "", ziel = e ? zielTag(e) : PLAN, ap = m && [txt(m.ap), ...liste(m.kontakte).map((k) => kontaktText(k))].filter((t) => /\d{5}/.test(t.replace(/[\s/()-]/g, "")))[0];
   const l = [...(sakra ? [{ text: `Sakra ${txt(m.sakra.name)}, ${wann(x, e.iso)}: ${sakra}`, ziel }] : []), ...(ap ? [{ text: `Ansprechpartner, ${txt(e.baustelle)}: ${ap}`, ziel }] : []), ...(chef ? [{ text: `Geschäftsführung: ${chef}`, ziel: PLAN }] : [])];
+  const apName = m ? [txt(m.ap), ...liste(m.kontakte).map((k) => kontaktText(k))].filter(Boolean)[0] || "" : "";
   const leitung = /einsatzleit|disposition|\bdispo\b/i.test(txt(x.f.roh)) ? "Eine eigene Nummer der Einsatzleitung steht nicht in deiner App." : "";
-  return satz(l.length ? `${leitung ? `${leitung} ` : ""}${l.length === 1 ? "Diese Nummer hast du" : `Diese ${l.length} Nummern hast du`}:` : `${leitung || "In deiner App steht gerade keine Nummer."}`, l, { ziel, grenze: "Du kannst auch im Chat schreiben. Im Notfall zuerst 112." });
+  return satz(l.length ? `${leitung ? `${leitung} ` : ""}${l.length === 1 ? "Diese Nummer hast du" : `Diese ${l.length} Nummern hast du`}:` : `${leitung || apName ? `${wann(x, e.iso)}, ${txt(e.baustelle)}: Dein Ansprechpartner ist ${apName}, eine Nummer ist nicht eingetragen.` : "In deiner App steht gerade keine Nummer."}`, l, { ziel, grenze: "Du kannst auch im Chat deiner Schicht schreiben. Im Notfall zuerst 112." });
+}
+
+/** « Mit welchem Auto fahre ich? », « Wann muss ich losfahren? » : genau das im ersten Satz, für die nächste Fahrt, die noch nicht weg ist. */
+function fahrtFrage(x, F, z, art, ich) {
+  const jetzt = wand(x.jetzt).slice(11), ab = (f) => txt(f.abfahrtZeit || f.uhrzeit), l = F.filter((f) => z || f.datum > x.heute || !ab(f) || ab(f) > jetzt), f = l[0], { e } = dieSchicht(x);
+  const V = x.q.maFahrzeug && x.q.maFahrzeug.fahrzeug, eigen = V ? `${txt(V.kennzeichen) || "ein Auto ohne Kennzeichen"}` : "", gesperrt = (w) => (w && w.kurz ? ` Es darf an diesem Tag aber nicht fahren: ${w.kurz}. Sag es der Einsatzleitung.` : "");
+  if (!f) {
+    const tag = z ? z.von : e ? e.iso : null; if (!e) return satz(tag ? `${wann(x, tag)} hast du keine Schicht im Plan.` : "Du hast keine kommende Schicht im Plan.", [], { ziel: PLAN });
+    const m = karte(x, e), K = m && m.fahrzeug, mit = K ? einmal(liste(K.mit).map((p) => p.name)) : [], w = V ? wagenDerFahrt({ bestand: { fahrzeuge: [V] }, fahrer: { id: maId(x), name: name(x) }, datum: e.iso }) : null, wer = K && K.du ? "Du fährst selbst" : mit.length ? `Mit Auto ${mit.length === 1 ? "ist" : "sind"} ${mit.join(", ")} eingetragen` : "";
+    const zeile = [{ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) }], von = txt(e.von) ? `Die Schicht beginnt um ${e.von} Uhr in ${txt(e.baustelle)}.` : "Auch der Beginn der Schicht ist noch nicht eingetragen.";
+    if (art === "abfahrt") return satz(`${wann(x, e.iso)}: Eine Abfahrt ist noch nicht eingetragen. ${von}`, [...zeile, ...(wer ? [{ text: wer, ziel: zielTag(e) }] : [])], { ziel: zielTag(e) });
+    return satz(eigen ? `${wann(x, e.iso)}: Dir ist das Auto ${eigen} zugeordnet.${gesperrt(w)}` : `${wann(x, e.iso)}: Für dich ist noch kein Auto eingetragen.${wer ? ` ${wer}.` : ""}`, [...zeile, ...(eigen && wer ? [{ text: wer, ziel: zielTag(e) }] : [])], { ziel: eigen ? PROFIL : zielTag(e) });
+  }
+  const du = f.art === "hand" ? !!f.binFahrer : ich(f.fahrer), tp = treffpunktTeile(f.treffpunkt).text, kz = txt(f.kennzeichen) || txt(f.wagen && f.wagen.kennzeichen) || (du ? eigen : ""), privat = !!(f.wagen && f.wagen.privat), wer = du ? "du fährst selbst" : txt((f.fahrer || {}).name) ? `${txt(f.fahrer.name)} fährt` : "", tag = wann(x, f.datum);
+  const zeilen = l.slice(0, 5).map((y) => ({ text: `${tagWort(y.datum)}: ${ab(y) ? `Abfahrt ${ab(y)}` : "Abfahrt nicht eingetragen"}${txt(y.baustelle) ? `, ${txt(y.baustelle)}` : ""}${txt(y.kennzeichen) ? `, ${txt(y.kennzeichen)}` : ""}`, ziel: PROFIL }));
+  if (art === "abfahrt") return satz(ab(f) ? `${tag} ist Abfahrt um ${ab(f)} Uhr${tp ? `, Einstieg: ${tp}` : ""}${wer ? `, ${wer}` : ""}.` : `${tag}: Die Abfahrt ist noch nicht eingetragen.${e && e.iso === f.datum && txt(e.von) ? ` Die Schicht beginnt um ${e.von} Uhr.` : ""}`, zeilen, { ziel: PROFIL });
+  return satz(kz || privat ? `${tag} fährst du mit ${kz ? `dem Auto ${kz}` : "einem privaten Auto"}${wer ? `, ${wer}` : ""}.${gesperrt(f.wagen)}` : `${tag}: Das Auto ist noch nicht eingetragen.${wer ? ` ${wer.charAt(0).toUpperCase()}${wer.slice(1)}.` : ""}`, zeilen, { ziel: PROFIL });
 }
 
 export const MITARBEITER = {
@@ -163,7 +183,7 @@ export const MITARBEITER = {
       const m = karte(x, e); if (!m) return nichtGelesen(this.titel, "Deine Schicht konnte gerade nicht gelesen werden.", PLAN);
       const tp = treffpunktTeile(e.tp).text, ziel = zielTag(e), K = liste(m.kontakte).map((k) => kontaktText(k)).filter(Boolean), kein = "In deinem Plan steht kein Ansprechpartner.";
       const wer = [txt(m.ap), ...K].filter(Boolean), ort = txt(m.addr);
-      if (/ansprechpartner|wen rufe/i.test(x.f.text) && !/wo ist/i.test(x.f.text)) return satz(wer.length ? `${wann(x, e.iso)}, ${txt(e.baustelle)}: Dein Ansprechpartner ist ${wer[0]}.` : `${wann(x, e.iso)}, ${txt(e.baustelle)}: ${kein}`, wer.slice(1).map((text) => ({ text, ziel })), { ziel, ...(wer.length ? {} : { grenze: "Frag im Chat deiner Schicht nach." }) });
+      if (/ansprechpartner|wen rufe/i.test(x.f.text) && !/wo ist/i.test(x.f.text)) return satz(wer.length ? `${wann(x, e.iso)}, ${txt(e.baustelle)}: Dein Ansprechpartner ist ${wer[0]}.` : `${wann(x, e.iso)}, ${txt(e.baustelle)}: ${kein}`, [...wer.slice(1).map((text) => ({ text, ziel })), ...(m.sakra ? [{ text: m.sakra.du ? "Sakra auf dieser Schicht bist du" : `Sakra auf dieser Schicht: ${txt(m.sakra.name)}`, ziel }] : [])], { ziel, ...(wer.length ? {} : { grenze: "Frag im Chat deiner Schicht nach." }) });
       return satz(`${wann(x, e.iso)} ist deine Baustelle ${txt(e.baustelle)}${ort ? `, ${ort}` : ""}.`, [...(ort ? [] : [{ text: "Adresse: steht nicht in deinem Plan", ziel }]), ...(tp ? [{ text: `Treffpunkt: ${tp}`, ziel }] : []), { text: wer.length ? `Ansprechpartner: ${wer.join(", ")}` : kein, ziel }], { ziel });
     },
   },
@@ -335,11 +355,12 @@ export const MITARBEITER = {
     },
   },
   "ma-f8": {
-    titel: "Meine Fahrgemeinschaft", quelle: "Meine Fahrgemeinschaft", braucht: ["maFahrten"], gern: ["plan"],
+    titel: "Meine Fahrgemeinschaft", quelle: "Meine Fahrgemeinschaft", braucht: ["maFahrten"], gern: ["plan", "maFahrzeug"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
       const ich = (p) => !!p && ((maId(x) && txt(p.maId) === maId(x)) || (!nurIchAn() && gleicherName(p.name, name(x)))), z = beide(x) || (x.f.zeit.genannt ? zeitraum(x.f) : null), { fahrten, hand } = x.q.maFahrten;
       const F = ort(x, [...liste(fahrten).map((f) => ({ ...f, art: "fg" })), ...liste(hand).map((f) => ({ ...f, art: "hand" }))].filter((f) => f.datum >= x.heute && (!z || (f.datum >= z.von && f.datum <= z.bis)))).sort((a, b) => a.datum.localeCompare(b.datum) || a.art.localeCompare(b.art));
+      const art = (/^(auto|abfahrt)\b/.exec(txt(x.f.text).toLowerCase()) || [])[1]; if (art) return fahrtFrage(x, F, z, art, ich);
       if (!F.length) {   // keine bestätigte Fahrt : ce que sa carte du plan dit de la voiture (planNachricht.js)
         const tag = z ? z : kommende(x)[0] ? { von: kommende(x)[0].iso, bis: kommende(x)[0].iso } : null;
         const auto = (tag ? ort(x, amTag(x, tag)) : []).map((e) => { try { const v = schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }).fahrzeug, n = liste(v && v.mit).map((m) => m.name).filter(Boolean); return v && v.du ? { e, w: "du fährst selbst" } : n.length ? { e, w: `mit Auto ${n.length === 1 ? "ist" : "sind"} ${n.join(", ")} eingetragen` } : null; } catch { return null; } }).filter(Boolean);

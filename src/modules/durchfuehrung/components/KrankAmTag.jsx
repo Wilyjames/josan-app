@@ -49,7 +49,7 @@ export function krankTagFolge({ antwort, istGilt, unbezahlt, unbestaetigt = fals
   return "Die Schicht ist mit 0 Stunden abgerechnet: bezahlt wird Krank.";
 }
 
-export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText }) {
+export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText, bestaetigtMit = false }) {
   if (!z || !frageStand) return null;
   const { antwort, beide, urteil, folgetag } = frageStand;
   if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{urteil.weg && !urteil.wartet && !frageStand.unbezahlt ? "" : "⚠ "}{tt(folgetag && antwort === "gearbeitet" ? "Die Schicht war früher zu Ende." : ANTWORT[antwort])} {tt(krankTagFolge(frageStand))}</span></div>;
@@ -59,6 +59,7 @@ export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileTex
     await setze(z, "nicht_durchgefuehrt", { grundId: "krank" });
   };
   const ja = (tagAntwort) => setze(z, "durchgefuehrt", { tagAntwort });
+  const auch = bestaetigtMit ? <span className="fns" data-testid="krank-tag-bestaetigt-mit">{tt("Die Schicht ist noch nicht bestätigt. Mit „gearbeitet“ oder „krank gegangen“ bestätigst du sie auch.")}</span> : null;
   if (folgetag) return <div className="kf-lt-form no-print" data-testid="krank-tag-frage" role="group" aria-label={tt("Nachtschicht, ab dem nächsten Tag krank")}>
     <b>⚠ {tt("Die Schicht endete früher als geplant, ab dem nächsten Tag gibt es eine Krankmeldung. Was stimmt?")}</b>
     <span className="fns">{tt("Bis zur Antwort zählen im Lohn nur die geleisteten Stunden. Ist krank gegangen: der Rest der Schicht wird als Krank bezahlt.")}</span>
@@ -66,6 +67,7 @@ export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileTex
       <button className="bst-ok" data-anker="df.krank-gearbeitet" disabled={busy} onClick={() => setze(z, "durchgefuehrt", { tagAntwort: "gearbeitet", tagOhneGlocke: true })}>{tt("Schicht war früher zu Ende")}</button>
       <button className="btn-ghost sm" data-anker="df.krank-gegangen" disabled={busy} onClick={() => ja("frueher_weg")}>{tt("Ist krank gegangen")}</button>
     </div>
+    {auch}
   </div>;
   return <div className="kf-lt-form no-print" data-testid="krank-tag-frage" role="group" aria-label={tt("Krankmeldung und Schicht am selben Tag")}>
     <b>⚠ {tt("Krankmeldung und Schicht am selben Tag. Was stimmt?")}</b>
@@ -76,5 +78,6 @@ export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileTex
       <button className="btn-ghost sm" data-anker="df.krank-gegangen" disabled={busy} onClick={() => ja("frueher_weg")}>{tt("Ist krank gegangen")}</button>
     </div>
     <span className="fns">{tt("Hat gearbeitet: bezahlt wird die Schicht. Hat nicht gearbeitet: bezahlt wird Krank. Ist krank gegangen: bezahlt werden die geleisteten Stunden als Arbeit und der Rest der Schicht als Krank, dafür die Ist-Zeit eintragen.")}</span>
+    {auch}
   </div>;
 }

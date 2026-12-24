@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6484 |
+| fichiers lus | 6539 |
 | fonctions qui écrivent | 756 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 302 |
@@ -304,9 +304,9 @@
 | Lexoffice Status | 3. Lexoffice Bearbeiten | `src/modules/kraftstoff/lexofficeStatus.js:218` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:143` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Lexoffice Vorschau1214 | 1. Lexoffice Vorschau Senden | `src/modules/kraftstoff/lexofficeVorschau1214.js:146` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:141` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kraftstoff | 1. Vor | `src/modules/kraftstoff/repository.js:3210` | `src/legacy/App.jsx:14614` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 1. Anfrage Korrigieren | `src/modules/kraftstoff/maNachtraeglich.js:110` | `src/modules/maB3/TankNachtraeglich.jsx:115` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 2. Anfrage Zurueckziehen | `src/modules/kraftstoff/maNachtraeglich.js:141` | `src/modules/maB3/TankNachtraeglich.jsx:122` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 3. Beleg Verlust Melden | `src/modules/kraftstoff/maNachtraeglich.js:157` | `src/modules/maB3/TankNachtraeglich.jsx:128` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 1. Anfrage Korrigieren | `src/modules/kraftstoff/maNachtraeglich.js:112` | `src/modules/maB3/TankNachtraeglich.jsx:122` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 2. Anfrage Zurueckziehen | `src/modules/kraftstoff/maNachtraeglich.js:143` | `src/modules/maB3/TankNachtraeglich.jsx:129` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 3. Beleg Verlust Melden | `src/modules/kraftstoff/maNachtraeglich.js:159` | `src/modules/maB3/TankNachtraeglich.jsx:135` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 
 ## Module legacy
 
@@ -395,12 +395,12 @@
 |  roh | 4. Antworten | `src/modules/ln/klaerung.js:117` | `src/legacy/App.jsx:11705` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 5. Ln Drehen | `src/modules/ln/lnDrehen.js:74` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 6. Entfernen | `src/modules/ln/erloesSchichtRepository.js:49` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  roh | 7. Abschliessen | `src/modules/ln/klaerung.js:146` | `src/modules/ln/components/EintragKarte.jsx:267` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  roh | 7. Abschliessen | `src/modules/ln/klaerung.js:146` | `src/modules/ln/components/EintragKarte.jsx:264` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Klaerung | 1. Vor | `src/modules/ln/klaerung.js:187` | `src/legacy/App.jsx:14614` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Kv | 1. Einreichen | `src/modules/ln/repository.js:71` | `src/legacy/App.jsx:21432` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Kv | 2. Entfernen | `src/modules/ln/repository.js:190` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-| Management | 1. T | `src/modules/ln/managementRepository.js:1511` | `src/modules/ln/components/LnManagementView.jsx:539` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-| Management | 2. Ln Art Setzen | `src/modules/ln/managementRepository.js:1692` | `src/modules/ln/components/EintragKarte.jsx:159` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+| Management | 1. T | `src/modules/ln/managementRepository.js:1511` | `src/modules/ln/components/LnManagementView.jsx:536` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+| Management | 2. Ln Art Setzen | `src/modules/ln/managementRepository.js:1692` | `src/modules/ln/components/EintragKarte.jsx:156` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Ln | 1. Spiegle Ln Rec | `src/modules/ln/repository.js:436` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Ln | 2. Tag Von | `src/modules/ln/repository.js:500` | `src/legacy/App.jsx:4556` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 
@@ -415,18 +415,18 @@
 | Kv | 5. Inventar Speichern | `src/modules/material/repository.js:776` | `src/legacy/App.jsx:15548` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 6. Inventar Loeschen | `src/modules/material/repository.js:869` | `src/legacy/App.jsx:15579` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 7. Bewegung Buchen | `src/modules/material/repository.js:923` | `src/modules/material/components/MaterialMaBereich.jsx:584` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 8. Bewegung Loeschen | `src/modules/material/repository.js:1177` | `src/modules/material/components/MaterialVerfolgung.jsx:543` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 9. Bewegungen Leeren | `src/modules/material/repository.js:1210` | `src/modules/material/components/MaterialVerfolgung.jsx:565` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 8. Bewegung Loeschen | `src/modules/material/repository.js:1177` | `src/modules/material/components/MaterialVerfolgung.jsx:544` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 9. Bewegungen Leeren | `src/modules/material/repository.js:1210` | `src/modules/material/components/MaterialVerfolgung.jsx:566` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 10. Uebergabe Bestaetigen | `src/modules/material/repository.js:1256` | `src/modules/material/components/MaterialMaBereich.jsx:348` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 11. Fehlschlag Verbuchen | `src/modules/material/repository.js:1412` | `src/modules/material/components/MaterialVerfolgung.jsx:179` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 12. Fehlschlag Aufheben | `src/modules/material/repository.js:1534` | `src/modules/material/components/MaterialVerfolgung.jsx:1500` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 13. Ausgabe Stornieren | `src/modules/material/repository.js:1758` | `src/modules/material/components/MaterialVerfolgung.jsx:507` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 14. Qr Einzel Kategorie Setzen | `src/modules/material/repository.js:1823` | `src/modules/material/components/MaterialVerfolgung.jsx:1747` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 12. Fehlschlag Aufheben | `src/modules/material/repository.js:1534` | `src/modules/material/components/MaterialVerfolgung.jsx:1501` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 13. Ausgabe Stornieren | `src/modules/material/repository.js:1758` | `src/modules/material/components/MaterialVerfolgung.jsx:508` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 14. Qr Einzel Kategorie Setzen | `src/modules/material/repository.js:1823` | `src/modules/material/components/MaterialVerfolgung.jsx:1748` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 15. Rueckgabe Einreichen | `src/modules/material/repository.js:1876` | `src/modules/material/components/MaterialMaBereich.jsx:596` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 16. Rueckgabe Entscheiden | `src/modules/material/repository.js:1928` | `src/modules/material/components/MaterialVerfolgung.jsx:663` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 17. Rueckgabe Neu Entscheiden | `src/modules/material/repository.js:2058` | `src/modules/material/components/MaterialVerfolgung.jsx:686` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 18. Bewegung Menge Korrigieren | `src/modules/material/repository.js:2185` | `src/modules/material/components/MaterialVerfolgung.jsx:728` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 19. Storno Aufheben | `src/modules/material/repository.js:2470` | `src/modules/material/components/MaterialVerfolgung.jsx:767` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 16. Rueckgabe Entscheiden | `src/modules/material/repository.js:1928` | `src/modules/material/components/MaterialVerfolgung.jsx:664` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 17. Rueckgabe Neu Entscheiden | `src/modules/material/repository.js:2058` | `src/modules/material/components/MaterialVerfolgung.jsx:687` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 18. Bewegung Menge Korrigieren | `src/modules/material/repository.js:2185` | `src/modules/material/components/MaterialVerfolgung.jsx:729` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 19. Storno Aufheben | `src/modules/material/repository.js:2470` | `src/modules/material/components/MaterialVerfolgung.jsx:768` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2655` | `src/modules/material/components/VerlustMelden.jsx:76` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2708` | `src/modules/material/components/VerlustMelden.jsx:95` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Material | 1. S Set | `src/modules/material/repository.js:3231` | `src/legacy/App.jsx:1509` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |

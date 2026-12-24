@@ -13,6 +13,8 @@ export const quellen = () => ({
     { id: "f1", status: "Bestätigt", datum: "2026-12-16", baustelle: "Bahnhof Muster", fahrer: { maId: "m2", name: "Beispiel Ben" }, mitfahrer: [{ maId: "m1", name: "Max Muster" }], abfahrtZeit: "05:00", treffpunkt: "Parkplatz Süd", kennzeichen: "MU-ST 1", absagen: {}, empfangZurueckgezogen: {} },
     { id: "f2", status: "Problem", datum: "2026-12-17", baustelle: "Bahnhof Muster", fahrer: { maId: "m1", name: "Max Muster" }, mitfahrer: [{ maId: "m2", name: "Beispiel Ben" }, { maId: "m3", name: "Anna Musterfrau" }], abfahrtZeit: "05:15", treffpunkt: "", kennzeichen: "MU-ST 1", absagen: { m3: { maId: "m3", name: "Anna Musterfrau" } }, empfangZurueckgezogen: {} },
   ] },
+  maOffen: [{ id: "psa-1", g: 0, verb: "PSA & Kleidung bestätigen", sub: "8 Punkte · SAKRA", due: "vor 22:00", zahl: null }, { id: "fg", g: 1, verb: "Fahrgemeinschaft: Ich komme?", sub: "Do., 17.12. · Du fährst", due: "heute", zahl: 2 }],
+  maLn: { "KW50|0|0": { st: "geprueft" }, "KW50|0|1": { st: "abgelehnt" }, "KW51|0|0": { st: "hochgeladen" } },
   maBelege: [
     { id: "t1", datum: "2026-12-14", ort: "Bahnhof Muster", besonderheit: false, fehlt: true, moeglich: true },
     { id: "t2", datum: "2026-12-17", ort: "Gleis Beispiel", besonderheit: false, fehlt: false, moeglich: true },

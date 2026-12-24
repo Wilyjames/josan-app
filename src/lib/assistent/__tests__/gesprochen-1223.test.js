@@ -16,7 +16,7 @@ describe("gesprochen → geschrieben", () => {
     expect(s("wieviel stunden ham wir diese woche")).toBe("wie viele stunden haben wir diese woche");
     expect(s("wer is grad krank")).toBe("wer ist gerade krank");
     expect(s("wie viele leute hab ich heute draussen?")).toBe("Wer arbeitet heute?");
-    expect(s("was steht morgen an")).toBe("Wer arbeitet morgen?");
+    expect(s("was steht morgen an")).toBe("⇢ma-f1 morgen"); expect(schriftlich("was steht morgen an", null, "chefin")).toBe("Wer arbeitet morgen?");   // ohne Büro-Profil : seine eigene Schicht (S1, 24.12.)
     expect(s("was kann ich diese woche abrechnen")).toBe("Welche Baustellen haben noch keine Rechnung?"); expect(s("wer hat noch nich bezahlt")).toBe("Welche Rechnungen sind überfällig?");
   });
   it("ein abgekürzter Ort wird nur ganz, wenn es genau einer sein kann", () => {

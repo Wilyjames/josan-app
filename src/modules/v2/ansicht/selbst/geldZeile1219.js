@@ -16,3 +16,9 @@ export const GELD_NAME = "Geld";
 export const GELD_HINWEIS = "Lexoffice: Kraftstoff-Belege gehen nur nach deinem Ja an Lexoffice, auf jeder Stufe. Fälle: keine eigene Spur — nicht gemessen.";
 /** Sa place : après Abläufe & Netz, avant Projekte (ordre de la page Selbstständigkeit). */
 export const GELD_NACH = "ablaeufe";
+
+/** 24.12.2026 — la ligne disait « Stufe 4 · allein, du kannst widersprechen » alors que l'autopilote de l'argent est éteint : rien ne part seul. Elle dit maintenant ce qui se
+ *  passe vraiment. Les deux clés que lit modules/kraftstoff/geldAutopilot1214.js ; allumées : la phrase des autres Bereiche. Rien n'est réglé ici. */
+const GELD_ALLEIN = Object.freeze(["autopilot:geld_1214", "zwilling:autopilot_1214"]);
+export const geldAlleinAn = () => { try { return GELD_ALLEIN.every((k) => schalterAn(k) === true); } catch { return false; } };
+export const GELD_NICHT_ALLEIN = "Geld-Autopilot ist aus, ein Mensch gibt frei";

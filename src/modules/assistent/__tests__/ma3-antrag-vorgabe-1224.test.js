@@ -1,6 +1,7 @@
 // MA-3 24.12.2026 — « Melde mich für morgen krank » ouvre la Krankmeldung à demain, pas à aujourd'hui.
 import { describe, it, expect } from "vitest";
 import { tagAusZeit, vorgabeSetzen, vorgabeFuer } from "../antragVorgabe.js";
+import { antragVorlageNehmen } from "../../../ma/profilHilfen.js";
 import { antragTuer } from "../handelnTueren.js";
 const DO = new Date(2026, 11, 24, 13, 0);
 
@@ -26,7 +27,7 @@ describe("la porte", () => {
     const t = antragTuer({ oeffne: (art) => { gesehen = vorgabeFuer(art); }, nurLesen: false }, karte);
     await t.antragVorbereiten({ art: "krank", zeit: { iso: "2026-12-25" } });
     expect(gesehen.von).toBe("2026-12-25"); expect(vorgabeFuer("urlaub").von).toBe("");
-    await t.antragVorbereiten({ art: "sonstige", vorlage: "handschuhe" }); expect(gesehen.text).toBe("Handschuhe");
+    await t.antragVorbereiten({ art: "sonstige", vorlage: "handschuhe" }); expect(antragVorlageNehmen()).toBe("Handschuhe");
     await t.antragVorbereiten({ art: "vorschuss", betrag: 200 }); expect(gesehen.betrag).toBe("200");
   });
   it("expire : un formulaire ouvert à la main plus tard part comme toujours ; une fin avant le début est ignorée", () => {

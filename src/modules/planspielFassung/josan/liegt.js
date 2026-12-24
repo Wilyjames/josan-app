@@ -19,7 +19,7 @@ const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `${bi
 
 /** Le nom d'un Nachweis peut être une visite médicale : sans le droit de les lire, Josan dit la chose, jamais son nom (la garde de zwillingNeu/kern/liste.js, tenue ici une seconde fois pour chaque chemin vers la réponse). */
 const NACHWEIS = /nachweis|pflicht|planbar|dokument|zertifikat|unterlage|schulung/i, darfMedizin = (profil) => rechtOderStandard('dokumente.medizinisch.select', profil, ['master', 'chefin', 'verwaltung'])
-const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && /^[^:]+: \d+$/.test(e.was || '') ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' ? e.wo : null })
+const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && (e.gruppe || /^(?:[^:]+: \d+|\d+ Nachweise [^:]+)$/.test(e.was || '')) ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' || (e.gruppe && e.woArt === 'baustelle') ? e.wo : null })
 export const ohneMedizin = (l, profil) => (!l || darfMedizin(profil) ? l : { ...l, ...Object.fromEntries(['eintraege', 'danach', 'vorn', 'vertagt', 'andere', 'karten'].filter((k) => Array.isArray(l[k])).map((k) => [k, l[k].map(ohneName)])) })
 
 const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) })

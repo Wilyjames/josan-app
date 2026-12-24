@@ -31,7 +31,7 @@ Où : « Durchführung », sur la ligne de la personne. L'alerte « Abwesend und
 - Si la Krankmeldung est retirée après la réponse, le Prüfassistent le dit : le reste de la Schicht n'est pas payé, et le mois ne se clôt pas.
 - Un Krank d'un seul jour, sans autre absence dans le mois : l'alerte reste aussi, et le mois ne se clôt pas avant la réponse.
 - Une Schicht répondue « Hat gearbeitet » ou « Ist krank gegangen » reste confirmée et payée : ouvrir le Wochenplan ne la remet plus sur « noch unsicher » et ne crée plus de Planungs-Fall. Si les réponses ne se lisent pas, rien n'est touché. Le serveur ne touche que les Schichten pas encore commencées.
-- L'ordre inverse : la Schicht est déjà « noch unsicher » quand la réponse arrive. Elle n'est pas payée tant que l'Einsatzleitung ne la confirme pas ; la ligne le dit (« Wird bezahlt, sobald die Einsatzleitung die Schicht bestätigt. Bis dahin zählt Krank. »). Une fois confirmée, elle le reste.
+- L'ordre inverse : la Schicht est déjà « noch unsicher » quand la réponse arrive. Qui a le droit « Bestätigungen (stellvertretend) » la confirme avec sa réponse, par la même porte et la même trace que dans « Bestätigungen » (motif, source, nom) ; l'écran le dit avant. Sans ce droit, elle n'est pas payée tant que l'Einsatzleitung ne la confirme pas ; la ligne le dit (« Wird bezahlt, sobald die Einsatzleitung die Schicht bestätigt. Bis dahin zählt Krank. »). Une Schicht refusée par la personne garde « Ablehnung korrigieren ».
 - Un mois clos ne change pas.
 
 ## Zuschläge et week-end : ce que l'app paie aujourd'hui (mesuré, rien changé)
@@ -52,7 +52,7 @@ Nombre de cas réels depuis le 01.11. : à demander à COORD2, en lecture seule,
 Ces montants peuvent être dus (§ 4 EFZG, à confirmer par le Lohnbüro). Décision du Chef.
 
 ## Droits
-Ceux du constat, rien de plus.
+Ceux du constat, rien de plus. La confirmation qui suit demande le droit « Bestätigungen (stellvertretend) », celui d'aujourd'hui.
 
 ## Banc
 `src/modules/durchfuehrung/__tests__/krank-tag-1224.test.jsx`, `src/modules/bestaetigung/__tests__/krank-antwort-bleibt-1224.test.js`.

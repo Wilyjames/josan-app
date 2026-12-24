@@ -42,7 +42,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
   kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null,
   // A6 (23.12) : la clôture telle que l'écran la compte (`abschlussPruefung`) et ses listes nommées, par mois (`abschluss/offen.js`).
-  pruefung = null, offenIm = null,
+  pruefung = null, offenIm = null, belege = null, gruende = null, nachweise = null,   // Z2 24.12 : les Tankbelege manquants, le motif d'une Schicht, la préparation des Nachweise ; null = pas lu
   profil = "", relais = null, darf = false, sperre = null, satzWeg = false }) { const luecke = sperre && sperre.art === "fehler" ? sperre : null;   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   // C2-ROLLEN16 (23.12) : une ligne ne s'ouvre que vers un écran du menu (le Teamleiter lisait « Stundenlöhne … nicht freigegeben »).
   const hin = (z) => !!onZiel && (!z.view || !drole || lageSichtErlaubt(drole, z.view));
@@ -126,8 +126,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   const welt = useMemo(() => {
     if (!smart) return null;
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
-    return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
-  }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
+    return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, belege, gruende, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
+  }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, belege, gruende, zeilen, punkte, kopf, res, monat]);
   const nichtVoll = !luecke && nichtAllesGeladen(QUELLE.lohn) && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
 
   return (
@@ -161,7 +161,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 </span>))}
             </span>}
         </div>
-        {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} pruefung={pruefung} offen={offen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} /></> : null}
+        {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} pruefung={pruefung} offen={offen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} nachweise={nachweise} /></> : null}
         {sperre && sperre.art === "frage" && <div className="hint orange" role="alert" data-testid="lohn-pruef-frueher">⚠ {tt(sperre.text)}</div>}<div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et

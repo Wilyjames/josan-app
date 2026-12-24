@@ -72,6 +72,20 @@ export const DOKUMENTE = {
       return satz(l.length === 1 ? `${l[0].name} liegt im Datencenter unter « ${kat(l[0])} ».` : `${l.length} Dokumente passen, sie liegen im Datencenter unter ${einmal(l.map(kat)).map((k) => `« ${k} »`).join(", ")}.`, l.map(zeile), { ziel: DC, grenze });
     },
   },
+  "dok-f6": {   // ein Dokument ohne Bezug : keine Person, keine Baustelle, kein Fahrzeug steht dabei
+    titel: "Dateien ohne Zuordnung", quelle: "Datencenter", ansicht: "datencenter", braucht: ["dokArchiv"],
+    leser(x) {
+      const l = liste(x.q.dokArchiv.docs).filter((d) => !txt(d.bezug) || /^(ohne |unbekannt|nicht zugeordnet|–|—|-$)/i.test(txt(d.bezug))).sort((a, b) => txt(b.datum).localeCompare(txt(a.datum)));
+      return satz(l.length ? `${zahlWort(l.length, "Datei ist", "Dateien sind")} im Datencenter nicht zugeordnet.` : "Alle Dateien im Datencenter sind zugeordnet.", l.map((d) => ({ text: `${txt(d.name)}: ${katMeta(d.kategorie).label}${datum(d.datum) ? `, vom ${datum(d.datum)}` : ""}`, ziel: DC })), { ziel: DC, max: 20, grenze: [tot(x), OHNE, "Scans von Leistungsnachweisen ohne Baustelle zeigt das Postfach."].filter(Boolean).join(" ") });
+    },
+  },
+  "dok-f7": {
+    titel: "Neue Dateien", quelle: "Datencenter", ansicht: "datencenter", braucht: ["dokArchiv"],
+    leser(x) {
+      const z = zeitraum(x.f, "tag"), l = liste(x.q.dokArchiv.docs).filter((d) => inZeit(tagVon(d.datum), z)).sort((a, b) => txt(b.datum).localeCompare(txt(a.datum))), ohne = liste(x.q.dokArchiv.docs).filter((d) => !tagVon(d.datum)).length;
+      return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Datei ist", "Dateien sind") : "Keine Datei ist"} dazugekommen.`, l.map((d) => ({ text: `${txt(d.name)}: ${katMeta(d.kategorie).label}${txt(d.bezug) ? `, ${txt(d.bezug)}` : ""}${txt(d.wer) ? `, von ${txt(d.wer)}` : ""}`, ziel: DC })), { ziel: DC, max: 20, grenze: [ohne ? `Bei ${zahlWort(ohne, "Datei", "Dateien")} fehlt das Datum.` : "", tot(x), OHNE].filter(Boolean).join(" ") });
+    },
+  },
   "dok-f3": {
     titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"],
     leser(x) {

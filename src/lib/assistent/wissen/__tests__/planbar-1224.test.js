@@ -27,7 +27,7 @@ describe("eine Frage ist kein Auftrag", () => {
     const t = "Warum ist Max Muster nicht planbar?"; expect(auftragAusSatz(t, { woerter: { personen: ["Max Muster"], baustellen: [], kunden: [] }, jetzt: "2026-12-24T10:00:00Z" })).toBeTruthy();
     expect(nurFrage(t)).toBe(true); karte = PROD; expect(nurFrage(t)).toBe(false); karte = { ...PROD, "josan:zwilling_eins_1223": "an" }; expect(nurFrage(t)).toBe(true);
   });
-  it("der Schirm fragt nurFrage, bevor er einen Auftrag baut", () => { expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain("const befehl = befehlStatt || nurFrage(qs) ? befehlStatt : ("); });
+  it("der Schirm fragt nurFrage, bevor er einen Auftrag baut", () => { expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain("befehl = befehlStatt || nurFrage(qs) ? befehlStatt : "); });
 });
 
 describe("die wahre Ursache", () => {

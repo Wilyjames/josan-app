@@ -486,7 +486,7 @@
    ]
   },
   "src/modules/statistik/lohnPforte.js": {
-   "lignes": 53,
+   "lignes": 59,
    "tranches": [
     [
      1,
@@ -495,8 +495,8 @@
     ],
     [
      31,
-     53,
-     "lohnQuellenLesen (außerhalb React): liest state:ist, anwesen, durchfuehrung, antraege, conf, conf2, Zeitbefunde und lohnRepository.konfig, baut befund und lohnZaehlt (Ist gilt bestätigt unter lohn:ist_gilt_bestaetigt_1117); Lesefehler → null – nur Lesung."
+     59,
+     "lohnQuellenLesen (außerhalb React): liest state:ist, anwesen, durchfuehrung, antraege, conf, conf2, Zeitbefunde und lohnRepository.konfig, baut befund und lohnZaehlt (Ist gilt bestätigt unter lohn:ist_gilt_bestaetigt_1117); Lesefehler → null – nur Lesung. 24.12 (Z5) : la Pforte reçoit les absences (useAbwesende1224 : Anträge et urlaubFreigaben) et porte ohneAbwesende : qui est absent et payé comme absent ne compte pas comme Einsatz ; absences pas lues : le calcul d'avant. Hors React, state:verwaltung est lu en plus. Lecture seule."
     ]
    ]
   },

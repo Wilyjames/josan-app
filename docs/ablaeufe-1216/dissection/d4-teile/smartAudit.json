@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:321)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -3586,7 +3586,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
-    "ou": "src/modules/smart/components/JosanBand.jsx:97"
+    "ou": "src/modules/smart/components/JosanBand.jsx:98"
    },
    "erkennung": {
     "heute": "src/legacy/App.jsx:4902 (anlegen au clic, sur une entscheidung déjà dans la file)",

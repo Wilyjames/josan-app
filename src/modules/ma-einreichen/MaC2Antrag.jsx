@@ -30,7 +30,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   //  Le relais est valable quelques secondes et se lit DEUX fois (initialiseur de
   //  `useState` sous StrictMode) : il n'est donc pas vidé à la lecture, il expire.
   //  AUS, ou tout autre type que « sonstige » : chaîne vide, le formulaire part blanc.
-  const [textAnfang] = useState(() => (typ === "sonstige" ? vorgabeFuer(typ).text || (p57aAn() ? antragVorlageNehmen() : "") : "")); const [vorgabe] = useState(() => vorgabeFuer(typ));   // MA-3 24.12 : ce que Josan a compris
+  const [textAnfang] = useState(() => (typ === "sonstige" && p57aAn() ? antragVorlageNehmen() : "")); const [vorgabe] = useState(() => vorgabeFuer(typ));   // MA-3 24.12 : ce que Josan a compris
   const sendetRef = useRef(false);
   const [busy, setBusy] = useState(false);
   // G2 : une pièce FACULTATIVE refusée (trop grande, illisible) ne bloque plus la demande — « Ohne Anhang senden » la renvoie sans elle.

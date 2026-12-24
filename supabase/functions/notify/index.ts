@@ -34,6 +34,45 @@
 // maison. Les deux portes qui ecrivent passent par le meme plafond de 300.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+const KOERPER_MAX = 256 * 1024;
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
@@ -82,7 +121,7 @@ const json = (obj: unknown, status = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const UPSERT_PARALLEL = 10;   // S-EDGE-05 : destinataires écrits ensemble, par vagues
-const FUNKTION_VERSION = "notify v13 (2026-11-12, T24)";
+const FUNKTION_VERSION = "notify v14 (2026-12-24, S2-F3)";
 const PRIOS = ["info", "wichtig", "kritisch"];
 // n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
 // site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
@@ -280,7 +319,7 @@ const behandeln = async (req: Request): Promise<Response> => {
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
+    const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
 
     // ---- Auth : n'importe quel profil actif (parité cloche KV) ----
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
@@ -291,7 +330,9 @@ const behandeln = async (req: Request): Promise<Response> => {
       .select("id,aktiv,role,mitarbeiter_id").eq("id", u.user.id).maybeSingle();
     if (!absender || absender.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
 
-    const b = await req.json().catch(() => null);
+    const gelesen = await koerperLesen(req, KOERPER_MAX);
+    if (gelesen.zuGross) return json({ error: "Anfrage zu groß.", grund: "zu_gross" }, 413);
+    const b = gelesen.wert ?? null;
 
     // ---- Le debit d un auteur. Il passe AVANT le retrait : les deux portes
     // qui suivent ecrivent dans `notifications`, et une boucle folle ne doit

@@ -157,7 +157,8 @@ const JE = {
   abschluss(D, { monat }) {
     if (!D.abschluss) return { offen: null };
     const zu = geschlossen(D.abschluss, monat);
-    return { offen: zu ? 0 : 1, grund: zu ? [] : ["Der Monat ist noch offen"], personen: [], geste: LOHN("monat", "Monat abschließen", "lohn-abschluss-schliessen") };
+    const b = !zu && D.pruefung && D.pruefung.punkte.find((p) => p.id === "belege" && p.offen > 0);   // Z2 24.12 : ce que le Monatsabschluss compte aussi
+    return { offen: zu ? 0 : 1, grund: zu ? [] : ["Der Monat ist noch offen", ...(b ? [punktText(b)] : [])], personen: [], geste: LOHN("monat", "Monat abschließen", "lohn-abschluss-schliessen") };
   },
   datev(D, { monat }) {
     if (!liste(D.exporte)) return { offen: null };

@@ -18,12 +18,16 @@ const VOLL = { jetzt: JETZT, weeks: WEEKS, stammdaten: SD, dokumentTypen: TYPEN,
 const alles = () => true;
 const g = (r, id) => r.gruppen.find((x) => x.id === id);
 const OBJ = { person: { art: "person", name: "Anna Muster" }, baustelle: { art: "baustelle", name: "Musterbau Nord" }, schicht: { art: "schicht", sid: "s2" }, ln: { art: "ln", baustelle: "Musterbau Nord", weekTag: "KW52" },
-  fahrzeug: { art: "fahrzeug", id: "fz1" }, monat: { art: "monat", monat: "2026-12" }, dossier: { art: "dossier", id: "x" }, dokument: { art: "dokument", id: "d1" } };
+  fahrzeug: { art: "fahrzeug", id: "fz1" }, monat: { art: "monat", monat: "2026-12" }, dossier: { art: "dossier", id: "x" }, dokument: { art: "dokument", id: "d1" },
+  haus: { art: "haus", id: "u1" }, fahrt: { art: "fahrt", datum: "2026-12-24", baustelle: "Musterbau Nord", fahrzeugId: "fz1", leute: ["Ben Probe", "Cem Fremd"] }, projekt: { art: "projekt", id: "p1" }, artikel: { art: "artikel", id: "a1", name: "Warnleuchte" } };
+const VIER = { ...VOLL, unterkuenfte: [{ id: "u1", name: "Haus Probe", baustelle: "Musterbau Nord", belegungen: [{ id: "b1", name: "Anna Muster", von: "2026-12-01", bis: "2026-12-30", bett: "B1" }, { id: "b2", name: "Cem Fremd", von: "2026-12-01", bis: "" }, { id: "b3", name: "Ben Probe", von: "2026-12-28", bis: "" }] }],
+  projekte: [{ id: "p1", titel: "Probeprojekt", baustellen: ["Musterbau Nord"] }],
+  materialVerlauf: [{ tag: "KW52", bi: 0, dtag: 1, baustelle: "Musterbau Nord", name: "Warnleuchte", artikelId: "a1", menge: "4", einheit: "Stück", status: "auf Baustelle", dateIso: "2026-12-22" }, { tag: "KW52", bi: 0, dtag: 3, baustelle: "Musterbau Süd", name: "Warnleuchte", artikelId: "a1", menge: 2, einheit: "Stück", status: "geplant", dateIso: "2026-12-24" }, { tag: "KW52", bi: 0, dtag: 3, baustelle: "Musterbau Süd", name: "Kegel", artikelId: "a2", menge: 9, status: "auf Baustelle", dateIso: "2026-12-24" }] };
 
-describe("les huit objets", () => {
-  it("les huit sont là, et chacun nomme ses sources", () => {
+describe("les douze objets", () => {
+  it("ils sont tous là, et chacun nomme ses sources", () => {
     expect([...EINS_ARTEN].sort()).toEqual(Object.keys(OBJ).sort());
-    for (const a of EINS_ARTEN) expect(quellenFuer(a).length).toBeGreaterThan(1);
+    for (const a of EINS_ARTEN) expect([a, quellenFuer(a).length > (a === "artikel" ? 0 : 1)]).toEqual([a, true]);   // un article ne lit que le matériel du plan
   });
   it("un monde vide : aucun groupe ne se dit « vide », tout est « pas lu »", () => {
     for (const o of Object.values(OBJ)) for (const x of verbundenEins(o, {}, { profil: "master", darf: alles }).gruppen)
@@ -31,7 +35,7 @@ describe("les huit objets", () => {
   });
   it("un objet illisible ne rend aucun groupe", () => { expect(verbundenEins({ art: "person" }, VOLL).gruppen).toEqual([]); });
   it("aucun groupe ne casse sur un monde complet", () => {
-    for (const o of Object.values(OBJ)) { const r = verbundenEins(o, VOLL, { profil: "master", darf: alles }); for (const x of r.gruppen) for (const e of x.eintraege) { expect(typeof e.text).toBe("string"); expect(e.text).not.toMatch(/undefined|Muster/); } }
+    for (const o of Object.values(OBJ)) { const r = verbundenEins(o, VIER, { profil: "master", darf: alles }); for (const x of r.gruppen) for (const e of x.eintraege) { expect(typeof e.text).toBe("string"); expect(e.text).not.toMatch(/undefined|Muster/); } }
   });
 });
 
@@ -73,6 +77,30 @@ describe("Baustelle, Fahrzeug, Dokument, Monat", () => {
   it("Monat : ce qui sperre, tiré de la vérification de l'écran", () => {
     const r = verbundenEins(OBJ.monat, { ...VOLL, abschluss: { status: "offen" }, pruefung: { punkte: [{ id: "belege", label: "x", offen: 3 }, { id: "ln", label: "y", offen: 0 }] } }, { darf: alles });
     expect(g(r, "abschluss").eintraege.map((e) => [e.text, e.zahl])).toEqual([["Der Monat ist offen", null], ["Tankbelege fehlen", 3]]);
+  });
+});
+
+describe("Unterkunft, Fahrt, Projekt, Artikel (24.12.)", () => {
+  const v = (o, w = VIER) => verbundenEins(o, w, { profil: "master", darf: alles }), kurz = (r, id) => g(r, id).eintraege.map((e) => [e.text, e.haupt, e.wann, e.zahl]);
+  it("Unterkunft : qui y habite, qui arrive, qui part, qui n'a pas de Schicht ; jamais au-delà du plan lu", () => {
+    const r = v(OBJ.haus);
+    expect(kurz(r, "bewohner")).toEqual([["wohnt hier", "Anna Muster", "", null], ["wohnt hier", "Cem Fremd", "", null], ["zieht ein", "Ben Probe", "2026-12-28", null]]);
+    expect(kurz(r, "auszug")).toEqual([["zieht aus", "Anna Muster", "2026-12-30", null]]); expect(kurz(r, "schichten").map((x) => x[1])).toEqual(["Anna Muster", "Anna Muster"]);
+    expect(kurz(r, "ohne")).toEqual([["nicht eingeplant bis", "Cem Fremd", "2026-12-27", null]]);   // le plan lu s'arrête à ce dimanche
+    expect(g(r, "baustelle").eintraege[0].ziel).toEqual({ akte: "KW52|0" }); expect(g(v(OBJ.haus, { ...VIER, jetzt: "2027-03-01" }), "ohne").stand).toBe("fehlt");
+  });
+  it("Fahrt : chacun est-il prévu ce jour-là, sur ce chantier ; un jour hors du plan lu n'accuse personne ; TÜV au jour de la Fahrt", () => {
+    const r = v(OBJ.fahrt); expect(g(r, "leute").eintraege.map((e) => [e.haupt, e.text, e.ton])).toEqual([["Ben Probe", "eingeplant", "ok"], ["Cem Fremd", "an diesem Tag nicht eingeplant", "rot"]]);
+    expect(kurz(r, "schicht")).toEqual([["eingeplant", "Musterbau Nord", "2026-12-24", 2]]); expect(kurz(r, "fahrzeug")).toEqual([["TÜV dann abgelaufen", "XX-AB 1", "2026-12-01", null]]);
+    expect(g(v({ ...OBJ.fahrt, datum: "2027-01-20" }), "leute").stand).toBe("fehlt"); expect(kurz(r, "unterkunft")[0][1]).toBe("Haus Probe");
+  });
+  it("Projekt : ses Schichten, ses personnes, ses Baustellen ; un projet introuvable n'est pas « vide »", () => {
+    const r = v(OBJ.projekt); expect(kurz(r, "schichten").map((x) => [x[2], x[3]])).toEqual([["2026-12-23", 1], ["2026-12-24", 2]]); expect(kurz(r, "personen")).toEqual([["Tage geplant", "Anna Muster", "", 2], ["Tage geplant", "Ben Probe", "", 1]]);
+    expect(g(r, "baustellen").eintraege.map((e) => e.ziel)).toEqual([{ akte: "KW52|0" }]); expect(g(v({ art: "projekt", id: "weg" }), "schichten").stand).toBe("fehlt");
+  });
+  it("Artikel : où il est, où il va, le Kasten au clic", () => {
+    const r = v(OBJ.artikel); expect(kurz(r, "draussen")).toEqual([["draußen", "Musterbau Nord", "2026-12-22", 4]]); expect(kurz(r, "geplant")).toEqual([["eingeplant", "Musterbau Süd", "2026-12-24", 2]]);
+    expect(g(r, "geplant").eintraege[0].ziel).toEqual({ view: "plan", weekTag: "KW52", bi: 0 });
   });
 });
 

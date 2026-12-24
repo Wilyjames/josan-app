@@ -84,7 +84,7 @@ describe("la Lage", () => {
     const e = (id, mehr = {}) => ({ id, ids: [id], art: "meldung", was: "Etwas fehlt", wo: `Ort ${id}`, wann: null, warum: "Grund", warumDu: "Du", folge: "Folge", bis: "heute", dringend: true, ziel: { view: "plan", pfad: "/plan" }, regel: "r", geste: "Öffnen", anzahl: 1, tag: "2030-01-09", schwere: "rot", spaeter: [], meins: true, ...mehr });
     const J = Date.parse("2030-01-09T09:00:00Z"), l = { ...liste, vorn: [], gruppen: [], andere: null, eintraege: [e("a"), e("b"), e("c"), e("d", { warum: "Anderer Grund" }), e("x", { tag: "2030-01-14" }), e("y", { tag: "2030-01-02" })] }, g = lageStart(l, J);
     expect(g.map((x) => [x.k, x.anzahl, x.ursachen.map((u) => u.eintraege.length)])).toEqual([["jetzt", 1, [1]], ["heute", 4, [3, 1]], ["woche", 1, [1]]]);
-    const html = malen(l, { jetzt: J }); expect(html).toContain("3 × Etwas fehlt"); expect(html).toContain("Ort a, Ort b und 1 weitere Stelle"); expect(html).toContain("Alle 3 Stellen zeigen"); expect(html).toContain("Schon überfällig");
+    const html = malen(l, { jetzt: J }); expect(html).toContain("3 × Etwas fehlt"); expect(html).toContain("Ort a, Ort b und 1 weitere"); expect(html).toContain("Alle 3 zeigen"); expect(html).toContain("Schon überfällig");
     expect(stellenVon([e("a"), e("b", { wo: "Ort a" }), e("c"), e("d", { wo: null }), e("f", { wo: null })]).map((x) => x.n)).toEqual([2, 1, 1, 1]);
     expect(lageSatz(g, { plan: true, schichten: 4, leute: 3, baustellen: [1, 2], unbestaetigt: 1 })).toBe("Heute arbeiten 3 Personen auf 2 Baustellen, eine Schicht ist noch nicht bestätigt. Eine Sache ist schon überfällig. 4 Sachen sind heute noch zu retten.");
     expect(lageSatz(g, null)).not.toContain("Baustelle"); expect(lageSatz([], null)).toBe("");

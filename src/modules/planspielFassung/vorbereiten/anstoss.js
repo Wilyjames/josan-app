@@ -6,11 +6,13 @@
 import { schalterAn } from "../../../data/backendFlag.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { leerlaufNach } from "../../../lib/leerlauf.js";
-import { stadtBereitAn, AUFFRISCHEN_MS } from "../josan/bereit.js";
+import { stadtBereitAn, josanAbwarten, AUFFRISCHEN_MS } from "../josan/bereit.js";
 
 export const VORBEREITEN_SCHALTER = "planspiel:vorbereiten_1224";
 /** Der Start der App geht vor. */
 export const ANLAUF_MS = 12000, LISTE_MAX_MS = 90000;
+/** SRV2 24.12 (josan:stadt_bereit_1224) : la ville passe devant « Mein Überblick », et part plus tôt ; la liste attend qu'elle ait fini, au plus STADT_MAX_MS. Toujours au repos et app visible. */
+export const ANLAUF_BEREIT_MS = 5000, STADT_MAX_MS = 25000;
 export const vorbereitenAn = () => { try { return schalterAn(VORBEREITEN_SCHALTER) === true; } catch { return false; } };
 
 const GETAN = new Set();
@@ -33,22 +35,28 @@ export async function stadtTeile(profil, { offen = async (p) => (await import(".
 }
 async function stadt(profil) {
   if (!(await stadtTeile(profil))) return false;
-  const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"), gelesen = await aufgehobenAm();
-  // SRV2 24.12 (josan:stadt_bereit_1224) : eine alte Lesung wird im Ruhen erneuert ; Josan und die Stadt antworten dann mit der von eben
-  return gelesen === null ? stadtVorbereiten({ profil }) : gelesen && stadtBereitAn() ? stadtVorbereiten({ profil, gelesen, alt: AUFFRISCHEN_MS }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
+  if (stadtBereitAn()) await josanAbwarten();   // Josan liest gerade selbst: danach
+  const { aufgehobenAm, stadtVorbereiten, stadtAbwarten } = await import("./stadt.js"), gelesen = await aufgehobenAm(), frueh = stadtBereitAn();
+  // SRV2 24.12 (josan:stadt_bereit_1224) : eine alte Lesung wird im Ruhen erneuert ; Josan und die Stadt antworten dann mit der von eben. Nicht gelesen: nicht geraten, beim nächsten Start.
+  const los = gelesen === null ? await stadtVorbereiten({ profil }) : gelesen && frueh ? await stadtVorbereiten({ profil, gelesen, alt: AUFFRISCHEN_MS }) : false;
+  if (los && frueh) await stadtAbwarten({ profil, maxMs: STADT_MAX_MS });   // danach erst die Liste: nie beide zugleich
+  return los;
 }
-const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
+const ausDerApp = { stadtZuerst: stadtBereitAn, an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
 
 /** Ein Lauf. Ein Fehler kostet nichts: das Öffnen rechnet dann wie bisher. */
 export async function vorbereiten(o = ausDerApp) {
   const wer = o.wer(), profil = o.profil(), k = `${wer}|${profil}`; if (!o.an() || !wer || !profil || GETAN.has(k)) return false;
   GETAN.add(k); if (!(await o.darf(profil))) return false;
-  for (const f of [o.liste, o.stadt]) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
+  for (const f of o.stadtZuerst && o.stadtZuerst() ? [o.stadt, o.liste] : [o.liste, o.stadt]) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
   return true;
 }
 /** Aus der Hülle der App. Rückgabe: abbrechen. */
-export function vorbereitenPlanen({ los = vorbereiten, ruhe = leerlaufNach, dok = typeof document === "undefined" ? null : document } = {}) {
-  let ab = null, weg = false; const hin = () => { if (!weg && dok && dok.visibilityState === "visible") { dok.removeEventListener("visibilitychange", hin); los().catch(() => {}); } };
-  ab = ruhe(() => { if (weg || !dok) return; dok.addEventListener("visibilitychange", hin); hin(); }, { verzoegerung: ANLAUF_MS });
-  return () => { weg = true; if (ab) ab(); if (dok) dok.removeEventListener("visibilitychange", hin); };
+export function vorbereitenPlanen({ frueh = stadtBereitAn, los = vorbereiten, ruhe = leerlaufNach, dok = typeof document === "undefined" ? null : document } = {}) {
+  let ab = null, weg = false, dran = false; const hin = () => { if (!weg && dok && dok.visibilityState === "visible") { dok.removeEventListener("visibilitychange", hin); los().catch(() => {}); } };
+  const ruht = () => { if (weg || dran || !dok) return; dran = true; dok.addEventListener("visibilitychange", hin); hin(); };
+  ab = ruhe(ruht, { verzoegerung: ANLAUF_MS });
+  // die Karte der Schlüssel ist beim ersten Bild noch nicht gelesen: darum erst hier gefragt
+  const uhr = setTimeout(() => { if (!weg && !dran && frueh()) { if (ab) ab(); ab = ruhe(ruht); } }, ANLAUF_BEREIT_MS);
+  return () => { weg = true; clearTimeout(uhr); if (ab) ab(); if (dok) dok.removeEventListener("visibilitychange", hin); };
 }

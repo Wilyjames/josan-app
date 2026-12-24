@@ -33,6 +33,7 @@ function urteilen(h, w, lage, p) {
   if (!u) return { stand: STAND.bereit, grund: "" };
   if (typeof u === "string") return { stand: STAND.gesperrt, grund: u };
   if (u.veraltet) return { stand: STAND.veraltet, grund: u.veraltet };
+  if (u.nichtGelesen) return { stand: STAND.nichtGelesen, grund: u.nichtGelesen };
   if (u.schirm) return { stand: STAND.schirm, grund: u.schirm };
   if (u.fehlt) return { stand: STAND.fehlt, grund: u.fehlt };
   return { stand: STAND.ohneRecht, grund: u.ohneRecht || "Dein Profil darf das nicht." };
@@ -82,6 +83,9 @@ const zaehlen = (plan) => {
 export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", weg = null, erwartetStunden = null, schonFertig = false, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
   const porten = { ...p1, ...(accord ? { accord: true } : null), ...(schonFertig ? { schonFertig: true } : null) }, liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
   const schritte = await pasListe(liste, porten);
+  // 24.12 (Z3) : la personne n'a pas pu être vérifiée ou lue → la suite (« Plan senden », tâches) attend avec elle, jamais seule
+  const ab = schritte.findIndex((s) => [ART.besetzen, ART.ersatz].includes(s.art) && s.stand === STAND.nichtGelesen);
+  if (ab >= 0) for (const s of schritte.slice(ab + 1)) if (s.stand === STAND.bereit) { s.stand = STAND.nichtGelesen; s.grund = "Wartet auf den Schritt davor."; }
   const plan = { id: kennung("plan"), titel: txt(titel), erwartetStunden, simuliertAm, gelesenAm: porten.jetzt().toISOString(), schritte };
   if (schonFertig) plan.schonFertig = true;
   if (weg) plan.weg = { titel: txt(weg.titel), grund: txt(weg.grund) };   // le chemin choisi et sa raison : le Verlauf les garde (absent : la trace d'hier)

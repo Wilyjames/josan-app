@@ -16,7 +16,7 @@
 //  Le Mitarbeiter ne lit jamais « Aufgabe » (v23).
 // ============================================================
 import { ANFORDERUNG_TYP } from "../../anforderungen/index.js";
-import { FLUSS_ZIEL, antwortVorOrtAn } from "../../anforderungen/fuerDichAnsicht.js";   // FAUTE-A2-partiels-09 : antwortVorOrtAn
+import { FLUSS_ZIEL, antwortVorOrtAn, einspringenFrage, EINSPRINGEN_WORTE } from "../../anforderungen/fuerDichAnsicht.js";   // FAUTE-A2-partiels-09 : antwortVorOrtAn
 
 const s = (x) => (typeof x === "string" ? x.trim() : "");
 
@@ -64,6 +64,7 @@ export function anforderungKarte(a) {
   const tab = Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null;
   let knoepfe = [];
   if (a.typ === "schicht_bestaetigen") knoepfe = [antwort(KARTEN_TEXT.bestaetigen, { ja: true }, true), antwort(KARTEN_TEXT.ablehnen, { ja: false }, false)];
+  else if (einspringenFrage(a)) knoepfe = [antwort(EINSPRINGEN_WORTE[0], { ja: true }, true), antwort(EINSPRINGEN_WORTE[1], { ja: false }, false)];   // 24.12
   else if (a.typ === "tankbeleg_anfordern") knoepfe = [ziel(KARTEN_TEXT.beleg, "tank")];
   else if (a.typ === "ln_anfordern") knoepfe = [ziel(KARTEN_TEXT.ln, "plan")];
   else if (a.typ === "aushang_lesebestaetigung") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gelesen, { ja: true }, true), ziel(KARTEN_TEXT.aushangOeffnen, "chat")] : [ziel(KARTEN_TEXT.gelesen, "chat")];   // FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, « Gelesen & verstanden » répond sur place ; le lien reste à côté
@@ -71,7 +72,7 @@ export function anforderungKarte(a) {
   else if (a.typ !== "checkliste" && tab) knoepfe = [ziel(t.ma, tab)];
   return {
     id: a.id, quelle: "anforderung", art: a.typ,
-    titel: t.ma,
+    titel: einspringenFrage(a) ? "Kannst du einspringen?" : t.ma,
     zeilen: [von ? "Von " + von : "Von der Disposition", s(d.dokument) && "Dokument: " + s(d.dokument), s(d.text)].filter(Boolean),
     frist: s(f.etikett), dringend: f.gruppe === "dringend" || !!f.ueberfaellig,
     erinnert: Number(a.erinnert_zahl) > 0,

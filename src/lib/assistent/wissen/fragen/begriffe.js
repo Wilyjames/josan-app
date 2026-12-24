@@ -469,6 +469,7 @@ export const MUSTER = Object.freeze({
   "sys-f5": ["doppelt system", "doppelt system wasda", "doppelt person", "doppelt daten", "doppelt"],
   // Mitarbeiter
   "ma-f1": ["morgen arbeitet !wer !wieviel", "heute arbeitet !wer !wieviel", "nacht meine !wer", "nacht schicht !wer", "losgehen wann", "losgehen morgen", "losgehen wann morgen", "schicht meine heute", "schicht !bestaetigt !fehlt !nacht", "meine heute arbeitet", "meine arbeitet", "meine morgen arbeitet", "wann meine arbeitet", "wann meine anfang", "wo meine morgen !haus !wohnt !bett", "wo meine heute !haus !wohnt !bett", "wo arbeitet", "heute morgen meine !braucht"],
+  "ma-f24": ["meine offen !lohn !vorschuss !beleg !bestaetigt"],
   "ma-f2": ["treffpunkt", "treffpunkt meine morgen", "treffpunkt wo meine morgen"],
   "ma-f3": ["mitnehmen", "mitnehmen meine", "mitnehmen wasist", "mitnehmen wasist meine", "mitnehmen morgen", "mitnehmen meine morgen", "fehlt morgen !unterschreiben !beleg !tank", "fehlt meine !unterschreiben !beleg !tank", "fehlt schicht", "braucht morgen", "komplett morgen", "meine morgen fehlt"],
   "ma-f11": ["bestaetigt meine !wiemache", "nicht bestaetigt !wiemache", "schicht bestaetigt !wiemache", "bestaetigt offen !wiemache", "bestaetigt braucht !wiemache"],
