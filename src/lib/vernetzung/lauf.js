@@ -90,10 +90,13 @@ async function bekannteOrdres(faelle, porten) {
   for (const p_schluessel of teile) { const l = await porten.bekannt({ p_schluessel }); if (Array.isArray(l)) for (const z of l) if (z && z.schluessel) da.set(z.schluessel, z); }
   return da;
 }
+/** 24.12.2026 (production : 101 demandes tombées d'affilée, une par ordre restant) — après autant d'échecs de RÉSEAU de suite, le passage s'arrête ; le reste
+ *  part au passage suivant, qui relit d'abord ce qui existe déjà. Un refus du serveur (il a un code) n'arrête rien. */
+export const NETZ_WEG_MAX = 3;
 /**
  * Un passage : pour chaque déclencheur d'un domaine allumé, ses faits → stufeHandeln. Jamais d'exception ; un seul passage
  * à la fois (un second appel pendant le premier rend le même résultat).
- * → { gelesen, faelle, ergebnisse: { [effekt]: n }, fehler, neu? }   neu : les ordres vraiment demandés au serveur (absent : aucun)
+ * → { gelesen, faelle, ergebnisse: { [effekt]: n }, fehler, neu?, netzWeg? }   neu : les ordres vraiment demandés au serveur (absent : aucun) ; netzWeg : réseau tombé, faits laissés au passage suivant
  */
 export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
   if (laeuft) return laeuft;
@@ -110,10 +113,11 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
       out.gelesen += 1;
       for (const f of Array.isArray(faelle) ? faelle : []) if (f && txt(f.schluessel)) alle.push({ a, f, schluessel: f.schluessel });
     }
-    const da = await bekannteOrdres(alle, porten);
-    const tueren = { ...porten, anlegen: (x) => { const z = da.get(txt(x && x.p_schluessel)); if (z) return Promise.resolve({ ...z, neu: false }); out.neu = (out.neu || 0) + 1; return porten.anlegen(x); } };
+    const da = await bekannteOrdres(alle, porten); let weg = 0;   // weg : échecs de réseau de suite
+    const tueren = { ...porten, anlegen: (x) => { const z = da.get(txt(x && x.p_schluessel)); if (z) return Promise.resolve({ ...z, neu: false }); out.neu = (out.neu || 0) + 1; return Promise.resolve(porten.anlegen(x)).then((z) => { weg = !z || (z.fehler && !z.code) ? weg + 1 : 0; return z; }); } };
     const heben = [];
     for (const { a, f } of alle) {
+      if (weg >= NETZ_WEG_MAX) { out.netzWeg = alle.length - out.faelle; return out; }
       out.faelle += 1;
       const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, tueren);
       if (r.stufe === 4 && r.auftrag && r.auftrag.status === "wartet_ja" && Object.hasOwn(HEBUNGEN, a.geste)) heben.push(f.schluessel);
