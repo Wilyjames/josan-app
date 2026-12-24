@@ -1,15 +1,15 @@
 // SecFalte (24.12.2026) : « une page ne fait pas plus de huit écrans au téléphone ».
-//  Une section qui règle ou qui informe est fermée sur son titre et son nombre au téléphone ;
-//  un toucher l'ouvre. Au bureau : la section de toujours. Rien n'est retiré.
+//  Une section qui règle ou qui informe se ferme d'un toucher sur son titre au téléphone ; elle est OUVERTE d'elle-même
+//  (Chef, 24.12. : « tu me les remets » : aucun écran ne commence fermé). Au bureau : la section de toujours. Rien n'est retiré.
 //  `kopf`  : icône, titre, nombre.        `akt`  : le bouton de l'en-tête ; fermé, il attend dans le corps.
 //  `zahl`  : le nombre, quand le titre ne le porte pas ; dit seulement sur la section fermée.
-//  `offen` : ouverte d'elle-même (un état à voir tout de suite).
+//  `offen` : faux pour qu'elle commence fermée ; seulement sur demande du Chef.
 //  Le style : styles/listenBox1224.js (.sec-falte).
 import React, { useState } from "react"; import { ttSatz } from "../../i18n.js"; import { secIkone } from "./SecIkone.jsx";
 
 export const telefonBreit = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width:620px)").matches;
 
-export default function SecFalte({ falte = true, offen = false, kopf, zahl = null, akt = null, children, ...rest }) {
+export default function SecFalte({ falte = true, offen = true, kopf, zahl = null, akt = null, children, ...rest }) {
   const [tel] = useState(() => falte && telefonBreit());
   if (tel) return (
     <details className="sec sec-falte" open={offen || undefined} {...rest}>
