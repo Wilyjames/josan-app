@@ -93,6 +93,15 @@ describe("„Übernehmen“: das Blatt der App, nichts geht vorher hinaus", () =
     expect(g.schichten[0].personen).toHaveLength(1);
     expect(wahlLesen(g)).toBeTruthy();
   });
+  it("die Abwesenheit ist schon eingetragen: „Zuerst die Abwesenheit eintragen“ steht weder in der Karte noch als Aufgabe im Blatt", () => {
+    const pr = planPruefenMitErgebnis({ stand, heute: DI }, { art: "person", id: "p1", tag: DI });
+    const mit = sofortSicht(pr, namen), ohne = sofortSicht(pr, { ...namen, abwesenheitDa: true });
+    expect(JSON.stringify(mit.karte.klaeren)).toMatch(/Zuerst die Abwesenheit/);
+    expect(JSON.stringify(ohne.karte.klaeren)).not.toMatch(/Abwesenheit/);
+    expect(JSON.stringify(sofortGeste(pr, mit, { ruf: "a" }).offen)).toMatch(/Abwesenheit eintragen/);
+    expect(JSON.stringify(sofortGeste(pr, ohne, { ruf: "b" }))).not.toMatch(/Abwesenheit eintragen/);
+    expect(pr.ergebnis.optionen[0].handarbeit.some((h) => /Abwesenheit eintragen/.test(h.text))).toBe(true);   // l'ERGEBNIS du moteur n'est pas modifié
+  });
   it("mit Fahrzeug: der Fahrer wechselt mit", () => {
     const pr = planPruefenMitErgebnis({ stand, heute: DI }, { art: "person", id: "p3", tag: MI }), s = sofortSicht(pr, namen), g = sofortGeste(pr, s, { ruf: "r" });
     expect(g.schichten.map((x) => x.id)).toEqual([SUED]);

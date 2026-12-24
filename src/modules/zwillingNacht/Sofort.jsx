@@ -68,7 +68,7 @@ export function Sofort({ antrag, onZu, pruefen = null, uebergeben = null, jetzt 
         if (!panne) { if (lebt) onZu(); return; }
         const pr = await (pruefen || R.planNeuPruefen)(panne, { jetzt: ms }), a = verlaufAkteur() || {};
         const gemerkt = gemerktFuer(merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag), panne), stand = (pr && pr.stand) || e.stand;
-        const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) });
+        const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), abwesenheitDa: true });
         if (!lebt) return;
         if (!sicht) onZu(); else setLage({ pr, sicht });
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
