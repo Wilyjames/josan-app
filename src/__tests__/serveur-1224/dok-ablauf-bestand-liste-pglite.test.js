@@ -91,4 +91,23 @@ describe("die Glocken von gestern : eine Liste je Konto", () => {
     const nach = await glocken(); await db.exec(M3); expect(await glocken()).toEqual(nach); await q("select public.dok_glocken_geregelt_1224()"); expect(await listen()).toHaveLength(3);
     await db.exec(I3); expect(await bild()).toEqual(vor); await db.exec(I3); expect(await bild()).toEqual(vor); await db.exec(M3); expect(await listen()).toHaveLength(3);
   }, 300000);
+  it("④ 20261224015500 : die Glocken von früher, die ihr Papier in ref_id tragen ; ohne Dokumentenrecht nur die Zahl ; der Rückweg gibt alles zurück", async () => {
+    const M3 = lies("supabase/migrations/20261224015300_dok_ablauf_bestand_rest_1224.sql"), M5 = lies("supabase/migrations/20261224015500_dok_ablauf_bestand_ref_1224.sql"), I5 = lies("supabase/rollback/20261224015500_dok_ablauf_bestand_ref_1224_inverse.sql");
+    await db.exec(INV); await welt(VIER); const H = u(5, 7), KEY = "dok-ablauf-liste:bestand-1224";
+    const alt = (e, i, mehr = {}) => q("insert into public.notifications (id, empfaenger_id, an, typ, prioritaet, titel, text, ref_tabelle, ref_id, quelle_id, created_at) values (gen_random_uuid(), $1, $2, 'dokument_ablauf', 'wichtig', 'Dokument läuft ab', $3, 'ma_dokumente', $4, gen_random_uuid()::text, timestamptz '2026-12-24 00:00+01')", [e, `konto:${e}`, mehr.text || "Ein Nachweis läuft in 7 Tagen ab.", docs[i].uuid]);
+    await frei(async () => {
+      await q("update public.ma_dokumente set ablauf_am = '2026-12-31'"); await q("update public.ma_dokumente set ablauf_am = '2027-12-31' where source_key = 'd5'"); docs = docs.map((x) => ({ ...x, d: "2026-12-31" }));
+      await q("insert into public.profiles (id, email, rolle, role, drole, aktiv) values ($1, 'z1-el@bank.test', 'einsatzleiter', 'disposition', 'einsatzleiter', true) on conflict (id) do nothing", [H]);
+      for (let i = 0; i < 3; i++) await einzeln(E[0], i); await db.exec("update public.notifications set created_at = timestamptz '2026-12-24 00:00+01'");
+      for (let i = 0; i < 6; i++) { await alt(H, i); await alt(E[0], i); } await alt(E[1], 0, { text: "Etwas anderes." });
+    });
+    await db.exec(MIG); await db.exec(M3); const listen = async () => Object.fromEntries((await glocken()).filter((x) => x.typ === "dokument_ablauf_liste" && !x.z).map((x) => [x.e, x])), einzelne = async () => (await glocken()).filter((x) => x.typ === "dokument_ablauf" && !x.z).length, vor = await bild();
+    expect(Object.keys(await listen())).toEqual([E[0]]); expect(await einzelne()).toBe(13);
+    const recht = (await q("select public.hat_recht_fuer($1, 'ansicht.dokumente') and public.hat_recht_fuer($1, 'dokumente.select') r", [H]))[0].r;
+    await db.exec(M5); const l = await listen(); expect(await einzelne()).toBe(0); expect(l[E[0]].titel).toBe("5 Dokumente laufen ab"); expect(l[E[0]].text).toContain("Anna Probe (3), Bert Muster (2)");   // d5 : neues Datum, geregelt
+    expect(l[H]).toMatchObject({ titel: "5 Dokumente laufen ab", an: `konto:${H}`, qid: KEY, p: "nur_glocke" }); if (recht) expect(l[H].text).toContain("Anna Probe"); else expect(l[H].text).toBe("Nachweise der Mitarbeiter laufen ab.");
+    expect(l[E[1]].titel).toBe("1 Dokument läuft ab");
+    const nach = await glocken(); await db.exec(M5); expect(await glocken()).toEqual(nach); await db.exec(I5); expect(await bild()).toEqual(vor); await db.exec(I5); expect(await bild()).toEqual(vor);
+    await frei(() => q("delete from public.role_permissions where permission in ('ansicht.dokumente', 'dokumente.select')")); await db.exec(M5); expect((await listen())[H]).toMatchObject({ titel: "5 Dokumente laufen ab", text: "Nachweise der Mitarbeiter laufen ab." });
+  }, 300000);
 });

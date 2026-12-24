@@ -57,7 +57,7 @@ const tuerVon = (sub, key, zl) => alsKonto(sub, async () => {
   try { return (await roh(tuerSql[key], [key, JSON.stringify(alsText(zl))]))[0].r; }
   catch (e) { return { fehler: String(e.message || e) }; }
 });
-const lesungen = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
+const lesungen = () => G.protokoll.filter((p) => ["kv_zeilen_lesen", "kv_zeilen_neu_lesen"].includes(p.rpc));   // Z1 24.12 : la porte « seulement ce qui est neuf » (20261224006600) d'abord
 const blobLesungen = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op === "select" && (!key || p.key === key))
   || ["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen"].includes(p.rpc));
 const ganzVomClient = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op !== "select" && (!p.key || p.key === key))
