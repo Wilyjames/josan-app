@@ -1,4 +1,4 @@
-# MA-1 · état du 24.12., 12:50 (reprise ; l'ancienne page est dessous)
+# MA-1 · état du 24.12., 12:27 (reprise ; l'ancienne page est dessous)
 
 | Point | Résultat |
 |---|---|
