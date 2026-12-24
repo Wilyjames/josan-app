@@ -20,7 +20,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { grundlohnAm } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
-import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
+import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js"; import { abbauVorschlagAn } from "../azkMonatsentscheidRegel.js";
 import { vertragsWochenstunden } from "../vertragsWochen.js";
 import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag, monthLabel } from "../../../lib/dates.js";   // n°211 Lohn
 
@@ -140,6 +140,9 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
             {wahlFeld("uebertragMonat")}{wahlFeld("uebertragJahr")}{wahlFeld("ueberstunden")}
           </div>
+          {abbauVorschlagAn() && <><div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("AZK-Abbau")}</div>
+            <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>{wahlFeld("abbauVorschlag")}</div>
+            <div className="hint">{tt("Gilt ab diesem Monat")}: <b data-testid="azk-abbau-vorschlag">{tt(WAHL_TEXT[eff.werte.abbauVorschlag || "sofort"])}</b>. {tt("Ist ein Monat unter dem Soll, schlägt die App vor, die fehlenden Stunden aus dem AZK zu nehmen. Hier steht, wann. Der Entscheid von Hand gilt immer.")}</div></>}
           <div className="hint">{tt("Weitere Regeln (Kappung, Verfall zum Jahresende, Auszahlung mit Faktor) folgen nach Entscheidung des Inhabers.")}</div>
 
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 10 }}>

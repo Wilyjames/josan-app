@@ -97,7 +97,7 @@ describe("② Unterweisungen : validité enregistrée contre la date de la Schic
     expect(b.zeilen[0].warum[0]).toContain("Gesperrt ist die Person dadurch nicht");
     expect(b.zeilen[1]).toMatchObject({ wer: "Clara Probe", ton: "orange" });
     expect(b.zahlen.map((z) => z.n)).toEqual([1, 1, 1]);
-    expect(b.sub).toMatch(/Liste der Pflicht-Themen ist in der App nicht eingetragen/);
+    expect(b.sub).toMatch(/Noch kein Thema ist als Pflicht markiert/);
     expect(b.zeilen[1].warum[1]).toMatch(/^Kollegen mit .+ haben: Sicherheitsunterweisung \(erfunden\) \(2 von 2\)\.$/);   // N6 24.12 : gelesen aus den Akten der Kollegen
   });
   it("une Gruppenunterweisung sans fin vaut pour chacun → calme", () => {

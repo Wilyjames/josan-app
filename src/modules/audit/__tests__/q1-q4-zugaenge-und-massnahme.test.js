@@ -149,7 +149,7 @@ describe("Q4 · traiter un écart revient à qui commande le chantier", () => {
     expect(NK_LIB).toContain(`darfSchreiben("${NK_BEREICH.massnahme}"`);
   });
 
-  it("l'écran donne au nouveau domaine EXACTEMENT les trois gestes d'exécution", () => {
+  it("l'écran donne au nouveau domaine EXACTEMENT ses gestes d'exécution", () => {
     // Ni plus, ni moins : poser la mesure immédiate, poser la mesure avec son
     // responsable et son délai, déclarer la correction faite.
     const gestes = [...REGISTER.matchAll(
@@ -160,8 +160,9 @@ describe("Q4 · traiter un écart revient à qui commande le chantier", () => {
     // `massnahmeZurueckziehen` le garde sous ce domaine depuis le train 4
     // (18.10, « le Rückweg vit sous le droit de son aller ») ; le bouton
     // demandait encore `nichtkonformitaet` et restait ferme a l Einsatzleitung.
+    // N6 (24.12) : plus le RÉSULTAT vu après la mesure, sous le même droit que « Erledigt melden ».
     expect(parDomaine("massnahme")).toEqual(
-      ["nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
+      ["nk.geste.ergebnis", "nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
     // L'évaluation, les causes et l'efficacité restent au Qualitätsmanagement.
     expect(parDomaine("bearbeiten")).toEqual(
       expect.arrayContaining(["nk.geste.bewerten", "nk.geste.ursache", "nk.geste.wirksamkeit"]));

@@ -35,6 +35,16 @@ describe("20261224013100 · der Server füllt den Papierkorb", () => {
     const s = await jetzt(); expect(erg).toBe("ok"); expect(s.versicherungen).toEqual([]);
     expect(s.papierkorb).toEqual([ALT, satz("v1", "versicherung", WERT().versicherungen[0])]);
   });
+  it("drei löschen nacheinander — Einsatzleitung, Fuhrpark (liest alles), wieder Einsatzleitung : alle Zeilen bleiben, in dieser Reihenfolge", async () => {
+    await setze(WERT());
+    expect(await schreibe((w) => ({ ...w, versicherungen: [], papierkorb: [satz("v1", "versicherung", w.versicherungen[0])] }))).toBe("ok");
+    const voll = await als(db, "fuhrpark", async () => { const r = (await q(`select value::text v, version from public.app_state where key = 'state:fuhrpark'`))[0], w = JSON.parse(r.v);
+      expect(w.papierkorb.map((x) => x.id)).toEqual(["k9", "v1"]);   // sie sieht die Zeile der ersten, mit dem echten Beitrag
+      return (await q(`update public.app_state set value = $1, version = version + 1 where key = 'state:fuhrpark' and version = $2 returning version`, [JSON.stringify({ ...w, kfzKosten: [], papierkorb: [...w.papierkorb, satz("k1", "kosten", w.kfzKosten[0])] }), r.version])).length; });
+    expect(voll).toBe(1);
+    expect(await schreibe((w) => ({ ...w, dokumente: [], papierkorb: [satz("d1", "dokument", w.dokumente[0])] }))).toBe("ok");
+    const W = WERT(); expect((await jetzt()).papierkorb.map((x) => x.eintrag)).toEqual([ALT.eintrag, W.versicherungen[0], W.kfzKosten[0], W.dokumente[0]]);
+  });
   it("das Fahrzeug nimmt genau das mit, was wirklich verschwindet", async () => {
     await setze(WERT());
     const erg = await schreibe((w) => ({ ...w, fahrzeuge: w.fahrzeuge.filter((f) => f.id !== "f1"), zuordnungen: w.zuordnungen.filter((z) => z.fahrzeugId !== "f1"), ereignisse: w.ereignisse.filter((e) => e.id !== "e2"), dokumente: [],

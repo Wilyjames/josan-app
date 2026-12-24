@@ -37,7 +37,7 @@ const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese ant
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
-const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr))*$/iu;
+const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:[\s,]+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr|und|tschüss|tschüß|ciao|bis\s+(?:morgen|dann|bald|später)))*$|^(?:tschüss|tschüß|ciao|bis\s+(?:dann|bald))(?:[\s,]+w[iy]l+(?:[iy]e?|ey))?$/iu;
 const FRAGT = /^(?:wer|wen|wem|was|wie|wo|wohin|woher|wann|welche[rsnm]?|gibt|hat|haben|ist|sind|kann|können|fehlt|fehlen|arbeitet|arbeiten|braucht|brauchen|kommt|kommen|fährt|schläft|warum|wieso)(?![\p{L}])/iu;
 const DORT = ganz(String.raw`(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:der|dieser) baustelle|bei (?:der|dieser) baustelle)`, "iu");
 const FUERWORT = ganz(String.raw`(?:er|ihn|ihm|sie)`, "u"), SIE_KEINE = ganz(String.raw`sie`, "u");

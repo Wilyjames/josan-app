@@ -91,7 +91,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`welche (?:e-?mails?|mails?) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "maillauf")),
 ];
 export const freiMa = ({ B: b, Z, ZEIT }, B = ganz(b)) => [
-  B(`(?:wie (?:ist|lautet)|was ist|wo finde ich)(?: die)? (?:adresse|anschrift)(?: (?:der|von der|meiner|unserer) baustelle)?${ZEIT}`, Z("ma-f20", "$1")),
+  B(`(?:wie (?:ist|lautet)|was ist|wo finde ich)${ZEIT}(?: die)? (?:adresse|anschrift)(?: (?:der|von der|meiner|unserer) baustelle)?${ZEIT}`, Z("ma-f20", "$1$2")),
   B(`wie (?:komme|fahre|finde) ich${ZEIT} (?:zur|zu meiner|auf die|zu der|die) baustelle${ZEIT}(?: hin)?`, Z("ma-f20", "$1$2")),
   B(`wer ist${ZEIT} (?:mein|unser|der) (?:sakra|sas|aufsicht|sicherungsaufsicht|teamleiter|schichtführer)${ZEIT}`, Z("ma-f20", "$1$2 ansprechpartner")),
   B(`(?:was ist|welche ist) meine funktion${ZEIT}|(?:als was|in welcher funktion) arbeite ich${ZEIT}|welche funktion habe ich${ZEIT}`, Z("ma-f1", "$1$2$3")),

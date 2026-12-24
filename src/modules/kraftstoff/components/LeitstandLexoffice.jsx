@@ -44,7 +44,7 @@ function Zeile({ e, fokus, drole, schreibRechte, toast, nachher }) {
       </div>
       {details.length > 0 && <dl className="kflx-z-info">
         {details.map((d) => <div key={d.k} className="kflx-z-feld" data-art={d.art || undefined}>
-          <dt>{tt(d.k)}</dt><dd title={d.art === "mono" ? d.v : undefined} data-anker={"kraftstoff.lexoffice-tab-" + d.k.toLowerCase().replace(/[^a-z]+/g, "-")}>{d.art === "mono" ? d.v : tt(d.v)}</dd>
+          <dt>{tt(d.k)}</dt><dd title={d.art === "mono" ? d.v : d.code ? tt("Für den Support") + ": " + d.code : undefined} data-anker={"kraftstoff.lexoffice-tab-" + d.k.toLowerCase().replace(/[^a-z]+/g, "-")}>{d.art === "mono" ? d.v : tt(d.v)}</dd>
         </div>)}
       </dl>}
       {hinweise.length > 0 && <ul className="kflx-z-hinweise" role="note">{hinweise.map((h) => <li key={h}><LinienIcon name="alert" size={14} /> {tt(h)}</li>)}</ul>}

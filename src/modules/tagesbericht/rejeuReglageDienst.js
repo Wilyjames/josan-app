@@ -11,7 +11,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { istProfil, istAdmin } from "../../lib/roles.js";
 import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn } from "./schalter.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./fehlerAus.js";
 
 export const REJEU_REGLAGE_SCHALTER = "zwilling:rejeu_reglage_1203";
 /** Vrai seulement si `tagesbericht:netz` ET `zwilling:rejeu_reglage_1203` disent « an » ; toute erreur = AUS. */

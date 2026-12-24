@@ -82,7 +82,7 @@ describe("V6.verw.1a · ② gestes et plafonds", () => {
     karte(ALLE); await wirkungLaden();
     const d = (id, ctx) => gesteDeckel(gesteVon(id), ctx);
     expect([d("nk.schliessen", { schwere: "gering", wesentlich: false }), d("nk.schliessen", { schwere: "hoch" }), d("nk.wiedereroeffnen", {})]).toEqual([4, 3, 3]);
-    expect([d("nk.bewerten", { schwere: "mittel" }), d("nk.bewerten", {}), d("nk.ursache", {}), d("nk.sofortmassnahme", {}), d("nk.korrektur", {}), d("nk.wirksamkeit", {})]).toEqual([3, 2, 2, 2, 2, 2]);
+    expect([d("nk.bewerten", { schwere: "mittel" }), d("nk.bewerten", {}), d("nk.ursache", {}), d("nk.sofortmassnahme", {}), d("nk.korrektur", {}), d("nk.wirksamkeit", {})]).toEqual([4, 2, 2, 2, 2, 2]);   // 24.12 : Rückgängig gebaut, 3 → 4
     expect([d("nk.massnahme", { vorlage: "A", vorlageMassnahme: "M" }), d("nk.massnahme", {})]).toEqual([4, 2]);
     expect([d("nk.erfassen", {}), d("nk.erklaerung", {}), d("nk.melden", {})]).toEqual([1, 1, 1]);
     expect(gesteGrenzeText(gesteVon("nk.erklaerung"))).toBe("Die Erklärung ist die Aussage des Mitarbeiters: höchstens Stufe 1");
