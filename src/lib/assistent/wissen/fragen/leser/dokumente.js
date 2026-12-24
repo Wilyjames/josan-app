@@ -41,6 +41,12 @@ function dokuAbteilung(text) {
   return ABTEILUNGEN.find((a) => a.id === id) || null;
 }
 
+/** Recht 6 : der Bereich der Verwaltung im Verlauf, nach dem Bereich des Eintrags ; alles, was Lohn oder Gesundheit nennt, bleibt draußen. */
+const VW_BEREICH = new Set(["verwaltung", "personal", "personalakte", "dokumente", "dateien", "stammdaten", "antraege", "schulungen", "urlaub", "psa", "kosten", "unterkunft", "quartiere"]);
+const ZU_VW = /lohn|gehalt|entgelt|medizin|gesund|krank|arzt|attest|tauglich|vorsorge|untersuch|diagnos/i;
+export const imBereichVerwaltung = (e) => VW_BEREICH.has(txt(e && e.domaene)) && !ZU_VW.test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.ref)}`);
+const betrifft = (e, person) => txt(person).toLowerCase().split(/\s+/).filter((w) => w.length >= 3).every((w) => txt(e.ref).toLowerCase().includes(w));
+
 export const DOKUMENTE = {
   "dok-f1": {
     titel: "Fehlende Dokumente", quelle: "Audit-Mappe (Nachweise je Baustelle)", braucht: ["dokMappe", "plan"], auch: ["auditmappe"],
@@ -87,10 +93,15 @@ export const DOKUMENTE = {
     },
   },
   "dok-f3": {
-    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"],
+    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
-      const ziel = { view: "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) };
-      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) };
+      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(e, x.f.person)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      if (vw) {
+        const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
+        if (!l.length) return satz(`${z.wort}: In deinem Bereich steht keine Änderung${x.f.person ? ` zu ${x.f.person}` : ""} im Verlauf.`, [], { ziel, grenze });
+        return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} in deinem Bereich${x.f.person ? ` zu ${x.f.person}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze });
+      }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
       return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
     },
