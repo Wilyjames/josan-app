@@ -108,3 +108,8 @@ select row_number() over (order by count(*) desc) as compte, count(*) filter (wh
 select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and position(E'\r' in p.prosrc) > 0 order by 1;
 -- Z1 · 20261224013400 : attendu « true »
 select position('app_state_eigen_da_1224' in pg_get_functiondef('public.planspiel_lese_sicht_1223(text[],text[])'::regprocedure)) > 0 as z1_013400;
+
+-- Z1 · 20261224015500 : attendu 0 partout dans « einzeln » ; sinon la forme de ce qui reste, sans texte ni nom.
+select case when quelle_id is null then 'ohne' when quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}$' then 'uuid' when quelle_id like 'dok-ablauf:%' then 'dok-ablauf' when quelle_id like '%:sv2:%' then 'sv2' else 'andere' end as form,
+       ref_id is not null as mit_ref, text ~ 'läuft in \d{1,4} Tagen ab' as mit_tagen, split_part(an, ':', 1) as an, count(*) as einzeln, count(distinct empfaenger_id) as comptes, min(created_at)::date as von, max(created_at)::date as bis
+  from public.notifications where typ = 'dokument_ablauf' and an not like 'ma:%' and zurueckgezogen_am is null and gelesen_am is null group by 1, 2, 3, 4 order by 5 desc;
