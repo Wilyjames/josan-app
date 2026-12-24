@@ -2,6 +2,17 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:55 · LEXOFFICE, lu en production : la clé du Chef est là, l'écran dit faux ; la file s'arrête avant l'envoi
+
+**1. La clé n'est pas perdue.** Le secret `LEXOFFICE_API_KEY` est sur le serveur (Edge) depuis le 02.12. à 07:20. `vault.secrets` n'a pas de ligne `lexoffice_api_schluessel` : elle n'a jamais été saisie dans l'app (une suppression laisserait une ligne vide). `lexoffice_tankbeleg_schluessel` y est (02.12.).
+**Le défaut** : `lexoffice_schluessel_status()` ne regarde que le coffre, donc l'écran dit « Kein Schlüssel – Testbetrieb (trocken) » alors que l'envoi est réel. À corriger : si le coffre est vide, demander à l'Edge si sa clé existe (oui ou non, jamais la valeur) et dire « Schlüssel gesetzt (auf dem Server) ».
+**2. Clés de l'app** : les six sont « an ».
+**3. `kraftstoff_lexoffice_belege`** : 15 `wartet_freigabe` (toutes avec leur fichier, dernière du 13.12.), 12 `bereits_in_lexoffice`, 5 `gesendet` (dernier envoi 08.12., 11:30), 1 `verworfen`. **Aucune erreur, aucune ligne `wartet` ou `fehler`** : rien n'est bloqué dans l'envoi.
+**4. La tâche** tourne toutes les 5 minutes, toujours réussie ; elle répond « nichts » puisque personne n'a libéré. Dernier appel de l'Edge : 08.12., 13:30. Edge `lexoffice-tankbeleg` : version 10, 14.12., 17:20. **Aucun appel de `kraftstoff_lexoffice_freigeben` ces trois jours**, seulement sept lectures de la liste (21.12.).
+**5. Ce qui s'est arrêté avant** : le dernier Beleg `geprueft` date du **14.12.** 22 demandes sont `eingereicht`, avec 19 pièces pas encore contrôlées. C'est donc au contrôle, là où on rogne, que la chaîne s'arrête. Regarde en premier : est-ce que « Zuschneiden » empêche « Geprüft » ?
+
+Dès que ton lot est prêt : une petite branche sur la production (h104 y sera dans deux minutes), je pose tout de suite, seul.
+
 ## 06:50 · ORDRE DU CHEF, à l'instant : plus jamais deux grandes versions réunies. Un lot prêt part tout de suite, seul
 
 Ses mots : « Pourquoi est-ce que tu as mixé ? Pourquoi est-ce que tu n'as pas posé l'un après l'autre ? … Tu vas le faire maintenant, c'est acceptable, mais que ce soit la dernière fois. **Dès qu'un lot est prêt, ça doit aller en production, ça ne doit pas attendre.** »
