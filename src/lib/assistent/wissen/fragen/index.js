@@ -63,7 +63,8 @@ export function darfFrage(id, kontext) {
   const L = LESER[id], k = KATALOG.get(id); if (!L || (L.darf && !L.darf(kontext && kontext.drole))) return false;
   if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
-  return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
+  // Chef 24.12., 18:44 (ORDRES-CHEF-1224.md, Rechte 5 bis 8) : `auchFrei` nennt die Profile, denen die zweite Ansicht für GENAU DIESE Frage erlassen ist ; die erste bleibt Pflicht, der Leser hält die Grenze (nur der eigene Bereich).
+  return [].concat(ansicht || []).some((a) => menu.includes(a)) && ([].concat(L.auch || []).every((a) => menu.includes(a)) || [].concat(L.auchFrei || []).includes(kontext && kontext.drole));
 }
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
 export const frageAnsicht = (id) => [].concat((LESER[id] || {}).auch || [])[0] || [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
