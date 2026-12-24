@@ -14,6 +14,10 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 | 12:46 à 13:05 | 2c6dc1646e3 (zug5) | r00 à r04, dossiers jamais joués | 11620 | 7, lot h125 (essais), réparés |
 | 13:17 | 2c6dc1646e3 (zug5) | r05, r06 | 6571 | 0 (3 rouges des registres et 1 limite de temps, réparés) |
 | 13:31 | 2c6dc1646e3 (zug5) | r07, r08 | 5519 | cloche krank_tag_gearbeitet (d515571c0e4) et bancs du jumeau (683a9f62337), réparés |
+| 13:49 | 33ae5dd7ead (sur zug12) | s00 | 2737 | 4 (tausch-verlauf, plan_da, Unterkunft, a4-karten), réparés dans 69194e95388 |
+| 13:53 | 33ae5dd7ead | s01 | 2309 | 0 |
+| 13:57 | 33ae5dd7ead | s02 | 2106 | 1, l'essai de 9844c5790fa (Lohn-Freigabe) écrit à l'heure de l'appareil ; l'app est juste ; réparé dans d1cc70da9a5 |
+| 14:01 | 33ae5dd7ead | s03 | 2217 | 0 |
 
 - **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 471011292e7 (`c4/zug-h125-1224`), cinq fichiers d'essais et le jeu d'essai heuteSeed.js. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
 - Avant une série : rapporter les branches que des essais lisent (`coord/train-ecrans-5` et autres), sinon faux rouges.
