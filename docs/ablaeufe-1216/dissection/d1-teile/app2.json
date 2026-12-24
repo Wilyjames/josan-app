@@ -2173,13 +2173,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1078",
+     "ou": "src/modules/bestaetigung/repository.js:1081",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1060",
+     "ou": "src/modules/bestaetigung/repository.js:1063",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }

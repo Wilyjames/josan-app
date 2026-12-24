@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { standSatz } from "../../smart/lageStand.js";
-import { auftragFuer } from "../../smart/profil/auftrag.js";
+import { auftragFuer } from "../../smart/profil/auftrag.js"; import { tatVon } from "../../smart/josanTat.js";
 import ProfilTag from "../../smart/profil/ProfilTag.jsx";
 import { useRadarLage } from "../../smart/radarRepository.js";
 import { lageFuer, lageQuellenAus } from "../../../lib/smart/lage.js";
@@ -26,10 +26,10 @@ import { Zn, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwil
 const THEMEN = 4;
 /** La mesure du §12 (bandMessung.js) : vue ici, ouverte ou confiée à Josan d'ici, puis réglée. Des comptes, sans nom ni profil. */
 const ORT = "assistent", gezaehlt = (profil, e) => { try { bandMessung().geste(profil, ORT, satzAus(e), "geoeffnet"); } catch { /* la mesure n'empêche aucun geste */ } };
-/** Josan sait le faire : son geste est le bouton de la ligne, « Öffnen » reste dans la feuille. */
+/** Josan sait le faire : son geste est le bouton de la ligne, « Öffnen » reste dans la feuille. La chose d'un autre métier : « Schick das an … » est déjà dans la feuille (JosanTat.jsx). */
 // eslint-disable-next-line react-refresh/only-export-components
 export function mitGeste(e, profil, onAuftrag, opt) {
-  const a = onAuftrag ? auftragFuer(profil, e, opt) : null;
+  const t = tatVon(e, profil), a = onAuftrag && !(t && t.art === "relais") ? auftragFuer(profil, e, opt) : null;
   return a ? { ...e, geste: a.wort, entscheidet: undefined, tun: () => { gezaehlt(profil, e); onAuftrag(a); }, auch: e.entscheidet ? undefined : [{ ...e }] } : e;
 }
 

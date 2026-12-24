@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { auftragFuer } from "../profil/auftrag.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
@@ -62,8 +62,8 @@ function Dringend({ g, erste, oeffnen, jetzt }) {
 
 // une chose que ce profil ne peut pas ouvrir ailleurs : la liste dit « Zur Lage » ; ici on y est déjà, le bouton ouvre le dossier
 const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur Lage" ? { ...x, geste: "Ansehen" } : x);
-/** Ce que Josan sait faire de cette chose : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
-const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Josan: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
+/** Ce que Josan sait faire de cette chose, quand « Josan macht es » (JosanTat.jsx) n'y a pas déjà sa touche : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
+const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Josan: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
 const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
 /** Une chose en une ligne : toute la ligne est le bouton. */
 function Reihe({ e, oeffnen }) {
@@ -166,10 +166,10 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
-    oeffnen: () => { if (ziel === "lage.liegt") { setAuf(true); return; } if (!/^(zwilling|start|v2)\./.test(ziel)) setMehr(true); setZahlen(true); zeigen([], { stelle: ziel }); },
+    oeffnen: () => { if (ziel === "lage.liegt") { setAuf(true); return; } if (!/^((zwilling|start|v2)\.|lage\.(denkt|horizonte|dimensionen|auftraege)$)/.test(ziel)) setMehr(true); setZahlen(true); zeigen([], { stelle: ziel }); },
   }); }, []);
   // Ordre du Chef, 24.12. : rien de replié. Son ordre de 19:40 reste (en haut la Kette, les tuiles et « Bei dir », l'information en bas) ; tout le reste est de nouveau visible dessous, sans clic.
-  // Dessiné juste après le haut : le téléphone montre d'abord la Kette. Le neuf (« Mehr zur Lage ») n'est qu'information : il reste fermé, tout en bas.
+  // Dessiné juste après le haut : le téléphone montre d'abord la Kette. Le neuf (« Mehr zur Lage ») n'est qu'information : il reste fermé, sous le reste ; dessous, « Josan denkt mit » se lit sans clic.
   useEffect(() => { const t = setTimeout(() => setZahlen(true), ALLES_MS); return () => clearTimeout(t); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
@@ -183,8 +183,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
       </Block>
       {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? alt("rest") : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
-        <div className="lgn-raster">
-          <div className="lgn-spalte">
+        <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">
               {satz ? <p className="lgn-satz" data-anker="lage.satz">{tt(satz)}</p> : null}
               {start.map((g) => <Dringend key={g.k} g={g} erste={null} oeffnen={oeffnen} jetzt={jetzt} />)}
@@ -198,15 +197,14 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
             {!nochNicht && l.vertagt.length ? <p className="zn-satz">{tt("Auf später gelegt")}: {l.vertagt.length}</p> : null}
             {nochNicht ? null : <ZnZeit stand={l.stand} />}
             {l && !nochNicht ? <ZnUngelesen nichtGelesen={l.nichtGelesen} laedt={l.laedt} /> : null}
-          </div>
-          <div className="lgn-spalte">
-            {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-            {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
-            <Auftraege auftraege={auftraege} onAssistent={onAssistent} />
-            {messung}
-          </div>
         </div>
       </Block>
+      {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
+      {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
+        {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
+      </div> : null}
     </Zn>
   );
 }

@@ -197,10 +197,11 @@ describe("④ gardes", () => {
     const TOR = "src/modules/planspiel1215/host/PlanspielTor.jsx", ohneTor = (t) => TOR_HEUTE.reduce((x, [neu, alt]) => x.split(neu).join(alt), t);
     expect(dateien).toContain(TOR);
     expect(ohneTor(vorModul1224(TOR, lies(TOR)))).toBe(ohneTor(execFileSync("git", ["show", `${gemeinsam}:${TOR}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 })));
+    const BLICK_TAG = [['{b.baustelle}{b.tag ? ` · ${b.tag}` : ""}</b>', "{b.baustelle}</b>"]];   // a98a955695b (JUMEAU-2, 24.12) : « Im Blick behalten » nomme le jour de la Schicht
     for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== APP && x !== TOR)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, [...(MA3_QUELLE[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, [...(MA3_QUELLE[f] || []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f.endsWith("/mz/V2MeinZwilling.jsx") ? BLICK_TAG : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

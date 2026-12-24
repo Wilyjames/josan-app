@@ -56,8 +56,8 @@ const monatZuText = (m) =>
 /** Die Klärungs-Fälle, die DIESE Person halten. Mit 15-H2 (`offeneFaelleFuerPerson`)
  *  nur ihre eigenen und die ohne Person ; ohne 15-H2 der ganze Monat — wie die
  *  Einzel-Freigabe auf demselben Stand. */
-const klaerungFuer = (liste, monat, name) => (typeof klaerung.offeneFaelleFuerPerson === "function"
-  ? klaerung.offeneFaelleFuerPerson(liste, monat, name)
+const klaerungFuer = (liste, monat, name, maId = "") => (typeof klaerung.offeneFaelleFuerPerson === "function"
+  ? klaerung.offeneFaelleFuerPerson(liste, monat, name, maId)
   : klaerung.offeneFaelleImMonat(liste, monat));
 
 /** `repository.js#dokumentSperre`, für viele Personen über EINE Lesung. */
@@ -132,7 +132,7 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
     const ma = mitarbeiter.find((x) => x && (x.id === id || x.maId === id));
     const ds = dokumentGrund({ ma, name, vw, sd, lohnRes, jetzt: t });
     if (ds) { draussen.push({ ...z, grund: ds }); continue; }
-    const offen = klaerungFuer(faelle, m, name);
+    const offen = klaerungFuer(faelle, m, name, id);
     if (offen.length) { draussen.push({ ...z, grund: lohnKlaerungSperrText(offen) }); continue; }
     const os = ohneSatzGrund({ lohnRes, mitarbeiterId: id, name });
     if (os) { draussen.push({ ...z, grund: os }); continue; }

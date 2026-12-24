@@ -1271,7 +1271,7 @@
     "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
-    "src/lib/befehle.metier.js:331",
+    "src/lib/befehle.metier.js:333",
     "src/modules/statistik/entscheidungen.js:123",
     "src/modules/statistik/entscheidungen.js:165"
    ],
@@ -1292,7 +1292,7 @@
     "statistik.entscheidungWirkungErfassen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:334 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
+   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:336 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
    "peutAussi": [
     "chefin",
     "master"
@@ -2301,7 +2301,7 @@
    "kette": "rien ne le démarre côté statistiker : aucune cloche ne revient au proposant quand la décision avance ou est mesurée",
    "schutz": [
     {
-     "ou": "src/lib/befehle.metier.js:339",
+     "ou": "src/lib/befehle.metier.js:341",
      "plafond": "Wirkung jamais posée par statut",
      "quoi": "entscheidungUmsetzen refuse Wirkung bestätigt / Ohne Wirkung"
     },
@@ -3153,7 +3153,7 @@
    "quoi": "plafond d'une ligne geld du catalogue"
   },
   {
-   "ou": "src/lib/befehle.metier.js:339",
+   "ou": "src/lib/befehle.metier.js:341",
    "plafond": "Wirkung mesurée, jamais posée",
    "quoi": "entscheidungUmsetzen"
   }

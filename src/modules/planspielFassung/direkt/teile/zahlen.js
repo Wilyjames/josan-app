@@ -1,5 +1,6 @@
 // Les chiffres de l'app, recomptés dans leur source au même instant que la page (contrat 1223, ligne 38). Pas de script d'origine : c'est l'épreuve.
 // Livre ZAHLEN = { gelesen, werte, plan } ; `pruefung/zahlen.js#vergleichen` le met en face de D1, D2 et de la Lage de la page.
+import { standOhneAbwesende } from '../../../../lib/abwesendGedeckt1224.js'
 import { magasin } from '../schluessel.js'
 import { schichtenAus, zahlenApp, lageGegenPlan, geldAus } from '../pruefung/zahlen.js'
 
@@ -20,7 +21,7 @@ export const teil = {
     if (!woche) { if (wochen.length) { einsaetze = []; durch = bestaetigt = () => null; belegt = () => null } else nicht.push('Wochenplan') }
     else {
       einsaetze = W.weekEinsaetze(woche)
-      if (W.bestaetigungsTorLesen()) bestaetigt = (e) => W.bestaetigungsStand({ ...e, monday: woche.monday }); else nicht.push('Zusagen')
+      if (W.bestaetigungsTorLesen()) bestaetigt = (e) => standOhneAbwesende(e, () => W.bestaetigungsStand({ ...e, monday: woche.monday })); else nicht.push('Zusagen')
       if (L0.wahr && L0.wahr.durch) durch = durchAus(L0.wahr.durch, await import('../../../durchfuehrung/logic.js')); else nicht.push('Durchführung')
       if (L0.lnState) { const { lnStand } = await import('../../../planspiel1215/lesen/innen/modell1222/lnStand.js'); belegt = (b, t) => BELEGT.has(lnStand(L0.lnState[`${woche.tag}|${b}|${t}`])) } else nicht.push('Leistungsnachweise')
     }

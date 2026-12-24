@@ -103,6 +103,28 @@ function* sitzung({ stand, matrix, jetzt, week }) {
     return { id: pid, von, bis };
   };
 
+  // MA-2, 24.12 : qui passe sur une AUTRE Baustelle au même moment (un échange) ne dort plus dans la maison de celle-ci : son lit y est libre ces
+  // nuits-là, dès que la Belegung est réécrite. Une maison sans Baustelle, ou un séjour sans fin écrite : rien ne dit qu'il part.
+  const gleich = (a, b) => clean(a).toLowerCase() === clean(b).toLowerCase();
+  function bettenNachWechsel(e, pid) {
+    const n = naechte(e), gehtWeg = (id) => { const dort = zuteilungen.filter((z) => z.ressourceId === id && z.engagementId !== e.engagementId).map((z) => eVon.get(z.engagementId)).filter((x) => x && naechte(x).some((t) => n.includes(t)));
+      return dort.length > 0 && dort.every((x) => clean(x.baustelle) && !gleich(x.baustelle, e.baustelle)); };
+    const weg = new Set((fehlt.get(e.engagementId) || []).filter((id) => id !== pid && gehtWeg(id))), wessen = new Map();
+    if (!weg.size || !welt.betten || !Array.isArray(welt.betten.unterkuenfte)) return { betten: welt.betten, wessen };
+    const unterkuenfte = welt.betten.unterkuenfte.map((u) => {
+      if (!u || !clean(u.baustelle) || !gleich(u.baustelle, e.baustelle)) return u;
+      const belegungen = liste(u.belegungen).flatMap((b) => {
+        const von = String((b && b.von) || "").slice(0, 10), bis = String((b && b.bis) || "").slice(0, 10), id = String((b && b.maId) || "");
+        if (!weg.has(id) || !von || !bis || !n.every((t) => von <= t && t <= bis)) return [b];
+        wessen.set(u.id, id);
+        const teile = [[von, plusTage(n[0], -1)], ...n.slice(1).map((t, i) => [plusTage(n[i], 1), plusTage(t, -1)]), [plusTage(n[n.length - 1], 1), bis]];
+        return teile.filter(([x, y]) => x <= y).map(([x, y]) => ({ ...b, von: x, bis: y }));
+      });
+      return { ...u, belegungen };
+    });
+    return { betten: { ...welt.betten, unterkuenfte }, wessen };
+  }
+
   /** Ce qui s'organise encore se note, et on redemande au moteur sans cette exigence : le verdict suivant dit aussi le lit et les km. */
   function pruefen(posten, name) {
     const id = engId(posten), noch = schichtNoch.has(id) ? [schichtNoch.get(id)] : [], ohneX = new Set(noch.map((n) => n.code));   // « Fahrzeug fehlt » vaut pour toute la Schicht : demandé une fois
@@ -136,7 +158,8 @@ function* sitzung({ stand, matrix, jetzt, week }) {
     const eng = { ...e, posten: [...zahl].map(([funktion, anzahl]) => ({ funktion, anzahl })), teilbar: false,
       ...(e.fahrzeug ? { fahrzeug: !mitFz ? null : { ...e.fahrzeug, fahrer: [...nur].map((pid) => ({ personId: pid, fuehrerschein: fuehrerscheine(pid) })) } } : {}) };
     const um = nahe(e), umIds = new Set(um.map((x) => x.engagementId));
-    const w = { ...welt, ...(ohneX.has("MATERIAL") ? { material: null } : {}), engagements: um.map((x) => (x === e ? eng : x)),
+    const { betten, wessen } = bettenNachWechsel(e, id);
+    const w = { ...welt, betten, ...(ohneX.has("MATERIAL") ? { material: null } : {}), engagements: um.map((x) => (x === e ? eng : x)),
       personal: { ...welt.personal, ...(ohneX.has("RUHE") ? { regeln: { ...(welt.personal.regeln || {}), ruheMinuten: 0 } } : {}), ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => drin(z) && (nur.has(z.ressourceId) || umIds.has(z.engagementId))) },
       fahrzeug: welt.fahrzeug ? { ...welt.fahrzeug, belegt: belegt.filter((z) => z && z.segment && z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) } : welt.fahrzeug };
     const weggegangen = [...(fehlt.get(e.engagementId) || []), ...raus].filter((pid) => pid !== id).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
@@ -166,7 +189,8 @@ function* sitzung({ stand, matrix, jetzt, week }) {
       if (mitFz) return noch("FAHRZEUG", fahrer ? NOCH.FAHRER : NOCH.FAHRZEUG);
       return nein(HINDERNIS.PERSONAL, (u && u.text) || "geht in dieser Schicht nicht");
     }
-    const unterkunft = b.unterkunft ? { art: b.unterkunft.art, text: b.unterkunft.text } : null;
+    const wer = b.unterkunft && b.unterkunft.art === "frei" ? wessen.get(b.unterkunft.hausId) : null, wechselt = wer ? liste(stand.sd && stand.sd.mitarbeiter).find((m) => m && String(m.id) === wer) || {} : null;
+    const unterkunft = b.unterkunft ? { art: b.unterkunft.art, text: wechselt ? `Bett von ${wechselt.name || "der Person, die wechselt,"} wird frei: Belegung noch umschreiben` : b.unterkunft.text } : null;
     const bettFehlt = !!unterkunft && unterkunft.art === "suchen";
     const fahrzeug = wahl.fahrzeug ? { art: wahl.fahrzeug.art, id: wahl.fahrzeug.fahrzeugId, fahrerId: wahl.fahrzeug.fahrerId, sicher: wahl.fahrzeug.sicher, text: wahl.fahrzeug.text } : null;
     const gruende = [];

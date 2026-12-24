@@ -393,11 +393,16 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // 24.12.2026 · Z0 (même clé) : « Heute » de Josan montre le même « Dein Tag » que la Lage. Les leçons déjà lues par la coque (le cache de
       // la Lage), par les deux mêmes fonctions PURES. Affichage, aucune lecture de plus, aucune écriture ; condition vérifiée juste dessous.
       "modules/assistent/components/HeuteListe.jsx",
+      // 24.12.2026 · A1 SMART (V5 §7.4.7) : « Merke dir für … » au Wochenplan monte la MÊME carte et la même porte d'écriture (domaine `erfahrung`).
+      // Écran seulement : aucune porte de plan, de paie ou de droits ne lit la leçon ; condition vérifiée juste dessous.
+      "modules/planenSmart/planung/LehreAntwort.jsx", "modules/planenSmart/planung/LehrenDerWoche.jsx",
     ]);
     const heute = readFileSync(join(SRC, "modules", "assistent", "components", "HeuteListe.jsx"), "utf8");
     expect([...heute.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "« Heute » n'a que les fonctions pures de la Lage et le nom de son cache")
       .toEqual(["lektionenFuerLage", "baustellenDerWoche", "LEHREN_QK"]);
     expect(heute).not.toMatch(/lehrenRepository/);
+    const lehreAntwort = readFileSync(join(SRC, "modules", "planenSmart", "planung", "LehreAntwort.jsx"), "utf8");
+    expect(lehreAntwort).not.toMatch(/onUebernehmen|setP\(|darfEingeplantWerden|lehrenRepository/);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
     const appImporte = [...app.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]

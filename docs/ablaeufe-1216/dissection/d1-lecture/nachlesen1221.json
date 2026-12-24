@@ -760,6 +760,26 @@
      "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
+  },
+  "src/modules/abwesenheit/ketteAbwesend1224.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "abwesendeLesen (state:antraege et urlaubFreigaben ; lecture tombée = null) et wochenMitAbwesenden : pose abwesendGedeckt sur une copie de chaque semaine, règle de deckung.js, seulement les Anträge qui touchent la semaine. Lecture seule, rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+    ]
+   ]
   }
  },
  "manques": [],

@@ -9,7 +9,7 @@
 //  Pur, aucune lecture, aucune écriture, aucune paie.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
-import { berlinTag, berlinTagPlus, berlinInstant, revDate } from "./dates.js";
+import { berlinTag, berlinTagPlus, berlinInstant, berlinTeile, revDate } from "./dates.js";
 
 export const ZEIT_BERLIN_MA = "fix:zeit_berlin_ma_1218";
 export const zeitBerlinMaAn = () => { try { return schalterAn(ZEIT_BERLIN_MA) === true; } catch { return false; } };
@@ -86,4 +86,14 @@ export function schichtTagBerlin(monday, tag) {
   const m0 = montagBerlin(monday);
   const t = Number(tag);
   return m0 && Number.isFinite(t) ? berlinTagPlus(m0, t) : "";
+}
+
+/** MA-TELEFON 24.12.2026 — l'instant rendu comme une Date LOCALE qui porte le jour ET l'heure de Berlin : une Schicht de nuit se juge à l'heure de Berlin,
+ *  même sur un téléphone réglé ailleurs. Téléphone à l'heure de Berlin, clé AUS ou instant illisible : le même objet. */
+export function berlinWand(jetzt) {
+  const d = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  if (!zeitBerlinMaAn() || isNaN(d)) return d;
+  const b = berlinTeile(d);
+  if (!b || (b.jahr === d.getFullYear() && b.monat === d.getMonth() + 1 && b.tag === d.getDate() && b.stunde === d.getHours() && b.minute === d.getMinutes())) return d;
+  return new Date(b.jahr, b.monat - 1, b.tag, b.stunde, b.minute, b.sekunde);
 }

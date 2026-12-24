@@ -37,7 +37,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { standProPerson, STAND_WORT, farbeFuer } from "../logic.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
+import { standProPerson, STAND_WORT, farbeFuer } from "../logic.js"; import { gruppenSchluessel } from "../rueckMaId.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
 
 /** L'ordre des états dans une ligne : ce qui bloque d'abord, ce qui est fait
  *  ensuite. Un homme se lit par ce qui lui reste, pas par ce qu'il a déjà
@@ -57,7 +57,7 @@ function Stand({ week, statusMap = null, anfangsFilter = "alle", abwesend = null
   anker = "best-stand" }) {
   const [filter, setFilter] = useState(anfangsFilter);
   const personen = useMemo(
-    () => standProPerson(week, statusMap || new Map(), abwesend), [week, statusMap, abwesend]);
+    () => standProPerson(week, statusMap || new Map(), abwesend, gruppenSchluessel), [week, statusMap, abwesend]);
 
   // Le tri est une lecture, pas une règle : ceux à qui il reste quelque chose
   // d'abord, puis l'alphabet. Deux hommes dans le même état se suivent donc

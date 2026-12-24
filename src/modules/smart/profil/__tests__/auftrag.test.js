@@ -58,3 +58,11 @@ describe("les silences", () => {
     expect(auftragFuerZeile("einsatzleiter", { id: "posten", art: "gut" })).toBeNull();
   });
 });
+
+describe("une seule touche de Josan par chose (JosanTat.jsx, S5)", () => {
+  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Josan", async () => {
+    const { mitGeste } = await import("../../../assistent/components/HeuteListe.jsx"), auf = () => {};
+    const fremd = { id: "a", regel: "fahrzeug_tuev_laeuft_ab", was: "TÜV", bei: "fuhrpark", meins: false }, eigen = { id: "b", regel: "schicht_unbestaetigt", was: "Nicht bestätigt", bei: "einsatzleiter", meins: true };
+    expect(mitGeste(fremd, "einsatzleiter", auf)).toBe(fremd); expect(mitGeste(eigen, "einsatzleiter", auf).tun).toBeTypeOf("function");
+  });
+});

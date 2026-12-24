@@ -2379,7 +2379,7 @@ export function fristPflichtFuerAuftrag(t) {
 //  AUS (défaut, carte vide) : `befundWiederkehrAn()` rend false. La porte `faktenGesehen` n'écrit
 //  aucun journal et ne pose aucune Aufgabe ; l'écran n'affiche pas la marque. L'app d'aujourd'hui,
 //  octet pour octet.
-//  EIN : le troisième jour DISTINCT dans la fenêtre, une Aufgabe « wichtig » naît pour le
+//  EIN : le deuxième jour DISTINCT (24.12 ; hier le troisième) dans la fenêtre, une Aufgabe « wichtig » naît pour le
 //  Teamleiter — puis le compteur de ce fait repart à zéro, sinon la condition resterait vraie des
 //  semaines et la tâche renaîtrait le lendemain de sa clôture.
 //
@@ -2394,7 +2394,7 @@ export function befundWiederkehrAn() { return schalterAn(BEFUND_WIEDERKEHR_SCHAL
 export const WIEDERKEHR_REF_TABELLE = "koordination_wiederkehr";
 /** Combien de fois, et dans quelle fenêtre — les deux nombres de l'entscheid, nommés UNE fois pour
  *  la porte, l'écran et le banc. Personne ne recopie le seuil. */
-export const WIEDERKEHR_MAL = 3;
+export const WIEDERKEHR_MAL = 2;   // 24.12.2026 (ordre du Chef, tranché par COORD) : « qui revient » = la deuxième fois, donc dès le deuxième jour distinct (hier : 3)
 export const WIEDERKEHR_TAGE = 28;   // quatre semaines
 
 /** Les jours (ISO) d'un fait qui tombent dans la fenêtre, dédoublés et triés. */
@@ -2403,7 +2403,7 @@ export function wiederkehrTage(tage, { jetzt = new Date(), fenster = WIEDERKEHR_
   return [...new Set((Array.isArray(tage) ? tage : []).map((t) => clean(t)).filter((t) => t && t >= ab))].sort();
 }
 
-/** K23.7 — ce fait est-il WIEDERKEHREND ? Trois jours DISTINCTS dans les quatre dernières semaines.
+/** K23.7 — ce fait est-il WIEDERKEHREND ? Deux jours DISTINCTS (24.12 ; hier trois) dans les quatre dernières semaines.
  *  Deux passages le même matin ne font pas deux occurrences. */
 export function istWiederkehrend(tage, opts = {}) {
   return wiederkehrTage(tage, opts).length >= (opts.mal || WIEDERKEHR_MAL);

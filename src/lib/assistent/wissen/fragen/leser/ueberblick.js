@@ -1,0 +1,106 @@
+// JOSAN · Fragen über das Ganze (S1, 24.12.2026, « Fragen ohne Grenze ») : alles bereit, genug Leute, wer zu viel arbeitet, wo die Probleme liegen.
+// Jede Zahl kommt von dem Leser oder der Regel, die der Bildschirm schon benutzt ; was nicht gelesen ist, steht in der Grenze und zählt nie als null. PUR.
+import { PLANUNG } from "./planung.js";
+import { MATERIAL } from "./material.js";
+import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
+import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
+import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
+import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
+import { istBuero } from "../../../../einsatzbereich.js";
+import { wocheLuecken } from "../../../../schichtVollstaendig.js";
+import { ruheVerstoesse } from "../../../../woche.js";
+import { istStorniert } from "../../../../istStorniert.js";
+import { statusWirkung } from "../../../../lohn.js";
+import { gleicherName } from "../../../../format.js";
+import { isoDay, dayDate } from "../../../../dates.js";
+import { register } from "./qualitaet.js";
+import { funktionIm } from "./einsatz.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, stunden, txt, liste, lebt, einmal, aktive, plusTage, nichtGelesen } from "../werkzeug.js";
+
+const PLAN = { view: "plan" };
+const ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
+/** Der Zeitraum ohne die Tage, die vorbei sind ; ganz vorbei : unverändert. */
+const kommend = (x, z) => (z.von >= x.heute || z.bis < x.heute ? z : { ...z, von: x.heute, wort: z.von === z.bis ? z.wort : `${z.wort}, ab heute` });
+const mitZeit = (x, z) => ({ ...x, f: { ...x.f, zeit: { ...x.f.zeit, genannt: "spanne", spanne: { von: z.von, bis: z.bis, wort: z.wort } } } });
+const tageVon = (z) => { const l = []; for (let t = z.von; t <= z.bis && l.length < 62; t = plusTage(t, 1)) l.push(t); return l; };
+const dieselbe = (e, m) => (txt(e.maId) && txt(m.id) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name));
+const offenAm = (x, z) => wochenIn(x, z).flatMap((w) => offenePosten(w) || []).filter((p) => inZeit(p.iso, z));
+const weggeher = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); return [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z)); };
+const istWeg = (weg, m, t) => weg.some((a) => beruehrt(a.von, a.bis, { von: t, bis: t }) && ((txt(a.maId) && txt(a.maId) === txt(m.id)) || gleicherName(a.name, m.name)));
+
+export const UEBERBLICK = {
+  "plan-f28": {   // dieselben Leser wie plan-f6, plan-f7, plan-f4, plan-f5 und mat-f3 : hier nur zusammengezählt
+    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material"],
+    leser(x) {
+      const z = kommend(x, zeitraum(x.f)); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
+      const S = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), offen = offenAm(x, z).filter((p) => istOrt(x, p.baustelle));
+      if (!S.length && !offen.length) return satz(`${z.wort}${ortWort(x)}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
+      const y = mitZeit(x, z), nicht = [], T = [];
+      const frage = (id, L, was) => { const a = L[id].leser(y); if (a.gemessen === false) { nicht.push(was); return []; } return liste(a.zeilen); };
+      const n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0); if (n) T.push([zahlWort(n, "Posten ohne Person", "Posten ohne Person"), offen.map((p) => ({ text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}: ${p.offen.map((o) => `${o.anzahl} × ${funktionsLabel(o.code)}`).join(", ")} ohne Person`, ziel: PLAN }))]);
+      const luecken = frage("plan-f7", PLANUNG, "Angaben"); if (luecken.length) T.push([zahlWort(luecken.length, "Schicht mit fehlenden Angaben", "Schichten mit fehlenden Angaben"), luecken]);
+      const zusage = frage("plan-f4", PLANUNG, "Zusagen"); if (zusage.length) T.push([zahlWort(zusage.length, "Schicht ohne Zusage", "Schichten ohne Zusage"), zusage]);
+      const ruhe = frage("plan-f5", PLANUNG, "Ruhezeit"); if (ruhe.length) T.push([`${ruhe.length}-mal zu wenig Ruhezeit`, ruhe]);
+      if (Array.isArray(x.q.antraege)) {
+        const weg = weggeher(x, z), l = S.filter((e) => istWeg(weg, { id: e.maId, name: e.name }, e.iso)); if (l.length) T.push([zahlWort(l.length, "Schicht mit einer abwesenden Person", "Schichten mit einer abwesenden Person"), l.map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${txt(e.baustelle)}, an diesem Tag nicht da`, ziel: PLAN }))]);
+      } else nicht.push("Abwesenheiten");
+      if (x.q.material) { const mat = frage("mat-f3", MATERIAL, "Material"); if (mat.length) T.push([zahlWort(mat.length, "Artikel fehlt", "Artikel fehlen"), mat]); } else nicht.push("Material");
+      const grenze = `${nicht.length ? `Nicht gelesen: ${nicht.join(", ")}. Das zähle ich nicht als bereit. ` : ""}Fahrzeuge und Unterkunft prüfe ich hier nicht.`, orte = einmal([...S.map((e) => e.baustelle), ...offen.map((p) => p.baustelle)]).length;
+      const wie = `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(orte, "Baustelle", "Baustellen")}`;
+      if (!T.length) return satz(`${z.wort}${ortWort(x)}: ${nicht.length ? "Bis jetzt sehe ich nichts, was fehlt" : "Ja, alles ist bereit"}, ${wie}.`, [], { ziel: PLAN, grenze });
+      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([, l]) => l), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
+    },
+  },
+  "plan-f29": {
+    titel: "Genug Leute", quelle: "Wochenplan (offene Posten), Funktionen und Abwesenheiten", ansicht: "plan", braucht: ["plan", "stammdaten", "antraege"], gern: ["verwaltung", "maVerfuegbar"],
+    leser(x) {
+      const roh = zeitraum(x.f, "woche"), z = kommend(x, roh); if (roh.bis < x.heute) return satz(`${roh.wort} ist vorbei.`, [], { ziel: PLAN });
+      const code = funktionIm(x.f.text), wort = code ? funktionsLabel(code) : "", zu = x.q.verwaltung && x.q.verwaltung.maFunktionen, hat = (m) => !code || (zu ? bestaetigteFunktionen(m, zu).codes : liste(m.funktionen)).some((f) => funktionsCode(f) === code);
+      const leute = aktive(x).filter((m) => !istBuero(m) && hat(m)), auftrag = /auftrag|baustelle|projekt|annehmen/i.test(x.f.text), mitWoche = wochenIn(x, z).length > 0;
+      if (!leute.length) return satz(code ? `Bei niemandem ist ${wort} als Funktion eingetragen.` : "In den Stammdaten steht niemand für den Einsatz.", [], { ziel: PLAN });
+      const S = schichtenIn(x, z), P = offenAm(x, z), weg = weggeher(x, z);
+      const tag = tageVon(z).map((t) => { const im = S.filter((e) => e.iso === t), frei = leute.filter((m) => !istWeg(weg, m, t) && !im.some((e) => dieselbe(e, m))), offen = P.filter((p) => p.iso === t).reduce((s, p) => s + p.offen.filter((o) => !code || funktionsCode(o.code) === code).reduce((k, o) => k + o.anzahl, 0), 0); return { t, frei: frei.length, offen, rest: frei.length - offen, da: leute.filter((m) => !istWeg(weg, m, t)).length }; });
+      const eng = [...tag].sort((a, b) => a.rest - b.rest || a.t.localeCompare(b.t))[0], fehlt = tag.filter((k) => k.rest < 0), wer = code ? ` mit ${wort}` : "";
+      const kopf = fehlt.length ? `Nein, es reicht nicht. Am ${tagWort(eng.t)} ${-eng.rest === 1 ? "fehlt" : "fehlen"} ${zahlWort(-eng.rest, "Person", "Personen")}${wer}.`
+        : z.von === z.bis ? `${eng.rest ? "Ja" : "Knapp"}, ${eng.rest ? `${zahlWort(eng.rest, "Person", "Personen")}${wer} ${eng.rest === 1 ? "ist" : "sind"}` : `niemand${wer} ist`} noch frei${eng.offen ? `, die offenen Posten schon abgezogen` : ""}.`
+          : `${eng.rest ? "Ja" : "Knapp"}, ${eng.rest ? `an jedem Tag ${eng.rest === 1 ? "ist" : "sind"} mindestens ${zahlWort(eng.rest, "Person", "Personen")}` : `am ${tagWort(eng.t)} ist niemand`}${wer} noch frei${P.length ? ", die offenen Posten schon abgezogen" : ""}.`;
+      return satz(`${z.wort}: ${mitWoche ? "" : "Es gibt noch keinen Wochenplan. "}${kopf}`, tag.map((k) => ({ text: `${tagWort(k.t)}: ${k.frei} frei von ${leute.length}${k.offen ? `, ${zahlWort(k.offen, "Posten ist", "Posten sind")} noch ohne Person` : ""}`, ziel: PLAN })), { ziel: PLAN, max: 14,
+        grenze: `${auftrag ? "Wie viele Leute der neue Auftrag braucht, sagst du mir: Funktion, Tag und Uhrzeit. " : ""}Frei heißt: keine Schicht und keine Abwesenheit. Ruhezeit und Nachweise prüfst du beim Einplanen.${x.q.maVerfuegbar ? "" : " Selbst gemeldete freie Tage: nicht gelesen."}` });
+    },
+  },
+  "plan-f30": {   // die drei Grenzen des Arbeitszeitgesetzes : 48 Stunden je Woche, 10 Stunden je Schicht, 11 Stunden Ruhe
+    titel: "Wer arbeitet zu viel", quelle: "Wochenplan (geplante Stunden ohne Pause, Arbeitszeitgesetz)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f, "woche"), W = wochenIn(x, z); if (!W.length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
+      const S = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), je = new Map(), fall = (n) => { if (!je.has(n)) je.set(n, { gruende: [], schwer: 0 }); return je.get(n); };
+      if (!S.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat keine Schicht im Plan.` : "Es ist keine Schicht im Plan."}`, [], { ziel: PLAN });
+      const wo = new Map(); for (const e of S) { const k = `${e.name}|${isoDay(dayDate(e.week.monday, 0))}`, g = wo.get(k) || { m: 0, tage: new Set() }; g.m += e.net || 0; g.tage.add(e.iso); wo.set(k, g); if (e.net > 600) { const f = fall(e.name); f.gruende.push(`${stunden(e.net)} am ${datum(e.iso)}`); f.schwer += e.net - 600; } }
+      for (const [k, g] of wo) { const [n, mo] = k.split("|"); if (g.m > 2880 || g.tage.size === 7) { const f = fall(n); f.gruende.unshift(`${stunden(g.m)} an ${zahlWort(g.tage.size, "Tag", "Tagen")}${z.art === "woche" ? "" : ` in der Woche ab ${datum(mo)}`}`); f.schwer += Math.max(g.m - 2880, 1); } }
+      for (const r of ruheVerstoesse({ weeks: wochenUm(x, z.von, z.bis) }, new Date(`${z.von}T00:00:00`), new Date(`${z.bis}T23:59:59`)).filter((r) => istPerson(x, r.name, r.zuE && r.zuE.maId) && istOrt(x, r.zuE && r.zuE.baustelle))) { const f = fall(r.name); f.gruende.push(r.ueberschneidung ? "zwei Schichten überschneiden sich" : `nur ${String(Math.round(r.gap * 10) / 10).replace(".", ",")} Stunden Ruhe vor dem ${datum(isoDay(dayDate(r.zuE.monday, r.zuE.tag)))}`); f.schwer += 60; }
+      const l = [...je].sort((a, b) => b[1].schwer - a[1].schwer || a[0].localeCompare(b[0])), ohne = S.filter((e) => !(e.net > 0)).length, grenze = `Zu viel heißt hier: mehr als 48 Stunden oder sieben Tage in der Woche, mehr als 10 Stunden je Schicht, weniger als 11 Stunden Ruhe. Geplant, ohne Pause.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keine Uhrzeit und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}`;
+      if (l.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} ist` : zahlWort(l.length, "Person ist", "Personen sind")} zu viel eingeplant.`, l.map(([n, f]) => ({ text: `${n}: ${einmal(f.gruende).join(", ")}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze });
+      const meiste = [...wo].sort((a, b) => b[1].m - a[1].m)[0];
+      return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} ist nicht` : "Niemand ist"} zu viel eingeplant.${meiste[1].m ? ` ${x.f.person ? "Es sind" : `Am meisten hat ${meiste[0].split("|")[0]},`} ${stunden(meiste[1].m)}${z.art === "woche" ? "" : " in einer Woche"}.` : ""}`, [], { ziel: PLAN, grenze });
+    },
+  },
+  "plan-f31": {
+    titel: "Wo die Probleme liegen", quelle: "Wochenplan (offene Posten, fehlende Angaben, Ausfälle) und Register der Abweichungen", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const jeKunde = /kunde|auftraggeber|client|cliente|klient|musteri|زبون|عميل/i.test(txt(x.f.roh || x.f.text)), z = x.f.zeit.genannt ? zeitraum(x.f) : { art: "spanne", von: plusTage(x.heute, -14), bis: plusTage(x.heute, 14), wort: `${spanne(plusTage(x.heute, -14), plusTage(x.heute, 14))}` }, W = wochenIn(x, z);
+      if (!W.length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
+      const kunde = new Map(), alle = schichtenIn(x, z, { alle: true }), je = new Map();
+      for (const w of x.weeks) for (const b of liste(w && w.blocks)) liste(b.days).forEach((D, i) => { const o = txt((b.titles || [])[i]); if (o && D && txt(D.kunde)) kunde.set(o.toLowerCase(), txt(D.kunde)); });
+      const ohneKunde = new Set(), dazu = (ort, was, n = 1) => { const o = txt(ort) || "ohne Baustelle"; let k = o; if (jeKunde) { k = kunde.get(o.toLowerCase()); if (!k) { ohneKunde.add(o); return; } } if (!je.has(k)) je.set(k, new Map()); const m = je.get(k); m.set(was, (m.get(was) || 0) + n); };
+      for (const p of offenAm(x, z)) if (p.iso >= x.heute) dazu(p.baustelle, "offen", p.offen.reduce((s, o) => s + o.anzahl, 0));
+      for (const w of W) for (const e of wocheLuecken(w) || []) { const iso = isoDay(dayDate(w.monday, e.d)); if (inZeit(iso, z)) { const T = (w.blocks[e.bi] || {}).titles || []; dazu(txt(T[e.d]) || txt(T.find(Boolean)), "angaben"); } }
+      for (const k of einmal(alle.filter((e) => istStorniert(e.status) || /^Ausfall/.test(statusWirkung(e.status).label)).map((e) => `${txt(e.baustelle)}|${e.iso}`))) dazu(k.split("|")[0], "ausfall");
+      const R = register(x); if (R) for (const k of R.offen) dazu(k.ort, "abweichung");
+      const WORT = { offen: ["Posten ohne Person", "Posten ohne Person"], angaben: ["Schicht mit fehlenden Angaben", "Schichten mit fehlenden Angaben"], ausfall: ["ausgefallener Tag", "ausgefallene Tage"], abweichung: ["offene Abweichung", "offene Abweichungen"] };
+      const l = [...je].map(([k, m]) => ({ k, m, a: m.get("angaben") || 0, n: [...m].reduce((s, [w, v]) => s + (w === "angaben" ? 0 : v), 0) })).sort((a, b) => b.n - a.n || b.a - a.a || a.k.localeCompare(b.k)), was = (m) => Object.keys(WORT).filter((w) => m.has(w)).map((w) => zahlWort(m.get(w), ...WORT[w])).join(", ");
+      const grenze = `${R ? "" : "Die Abweichungen sind nicht gelesen. "}${ohneKunde.size ? `Bei ${zahlWort(ohneKunde.size, "Baustelle", "Baustellen")} steht kein Kunde im Plan. ` : ""}Leistungsnachweise und Rechnungen zähle ich hier nicht mit: frag mich « Welche Leistungsnachweise fehlen? » oder « Welche Rechnungen sind offen? »`;
+      if (!l.length) return satz(`${z.wort}: Ich sehe bei ${jeKunde ? "keinem Kunden" : "keiner Baustelle"} ein Problem im Plan.`, [], { ziel: PLAN, grenze });
+      const vorn = l.filter((e) => e.n === l[0].n && (l[0].n || e.a === l[0].a));   // fehlende Angaben zählen erst, wenn sonst nichts ist : ein leeres Feld ist kein Ausfall
+      return satz(`${z.wort}: ${vorn.length > 1 ? `${vorn.slice(0, 3).map((e) => e.k).join(" und ")} ${vorn.length > 3 ? `und ${vorn.length - 3} weitere ` : ""}haben die meisten Probleme, je ${l[0].n || l[0].a}` : `${l[0].k} hat die meisten Probleme: ${was(l[0].m)}`}.`, l.map((e) => ({ text: `${e.k}: ${was(e.m)}`, ziel: PLAN })), { ziel: PLAN, max: 15, grenze });
+    },
+  },
+};
