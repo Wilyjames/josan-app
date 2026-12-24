@@ -32,3 +32,7 @@ it("un profil qui ne reçoit pas la liste du personnel (QM, Statistik) : les nom
   expect(personenImSatz("Fordere den Ausweis von Max Muster an", leuteVon(w)).personen).toEqual([{ name: "Max Muster", maId: "m1" }]);
   expect(sendet(await karte("Sag allen in Hanau am Donnerstag Bescheid: Start um 5 Uhr", { drole: "qm", w })).map((x) => x[0])).toEqual(["ma:m1", "ma:m2"]);
 });
+it("QM : « Lege den Bedarf … an » finirait par une tâche attribuée : la carte le dit avant le Ja", async () => {
+  const b = await karte("Lege den Bedarf für Hanau an: 5 Absperrgitter bis 30.12.", { drole: "qm" }); expect(b.blockiert).toBe(true); expect(halt(b)).toBe("Dein Profil schlägt Aufgaben vor, es weist keine zu.");
+  const e = await karte("Lege den Bedarf für Hanau an: 5 Absperrgitter bis 30.12."); expect(e.blockiert).toBe(false); expect(e.auftrag.schritte[0].porte).toBe("aufgabeAnlegen");
+});
