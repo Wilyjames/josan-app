@@ -38,6 +38,16 @@ function vergleichAntwort(x) {
   if (!gut.length) return satz(`${neu}: Der Vergleich mit ${alt} geht bei keiner Person.`, [], { ziel: MONAT, grenze });
   return satz(`${neu}: ${l.length ? zahlWort(l.length, "Person bekommt", "Personen bekommen") : "Niemand bekommt"} ${wort} als im ${alt}.`, l.map((e) => ({ text: `${e.name}: ${euro(Math.abs(e.d))} ${wort} (${euro(e.n)}, davor ${euro(e.a)})`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
 }
+/** « Ist der Lohn überwiesen? » : la confirmation « Lohn bezahlt » (auszahlung1224.js), sans montant. Le serveur sans cette porte : l'app ne le sait pas, et le dit. */
+function bezahltAntwort(x) {
+  const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), B = x.q.lohnBezahlt; if (B && B.da === false) return satz("Ob ein Lohn überwiesen ist, steht nicht in der App.", [], { ziel: MONAT, grenze: "Ich kann dir sagen, wessen Lohn freigegeben ist." });
+  if (!B) return { gemessen: false, kopf: `Ob der Lohn für ${wort} bezahlt ist: nicht gelesen.`, zeilen: [], grenze: "Das heißt nicht, dass er offen ist.", ziel: MONAT };
+  const da = new Map(B.liste.filter((e) => e.monat === mk && !e.zurueck).map((e) => [e.person, e])), Z = x.f.person ? zeileVon(x, jetzt) : jetzt.zeilen, am = (z) => da.get(z.maId || (x.leute.find((m) => gleicherName(m.name, z.name)) || {}).id), grenze = "„Bezahlt“ trägt die Administration nach der Überweisung ein. Die App überweist nichts.";
+  if (!Z.length) return satz(`${wort}: ${x.f.person || "Niemand"} hat ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
+  if (x.f.person) { const e = am(Z[0]); return satz(e ? `Der Lohn von ${x.f.person} für ${wort} ist als bezahlt eingetragen${datum(e.bezahltAm) ? `, am ${datum(e.bezahltAm)}` : ""}.` : `Der Lohn von ${x.f.person} für ${wort} ist noch nicht als bezahlt eingetragen.`, e ? [] : [{ text: Z[0].frei ? "Er ist freigegeben" : "Er ist auch noch nicht freigegeben", ziel: MONAT }], { ziel: MONAT, grenze }); }
+  const offen = Z.filter((z) => !am(z)).map((z) => `${z.name}${z.frei ? "" : ", noch nicht freigegeben"}`).sort((a, b) => a.localeCompare(b));
+  return satz(offen.length ? `${wort}: Bei ${offen.length} von ${zahlWort(Z.length, "Person", "Personen")} ist der Lohn noch nicht als bezahlt eingetragen.` : `${wort}: Der Lohn ist bei allen ${Z.length} Personen als bezahlt eingetragen.`, offen.map((text) => ({ text, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: `${grenze} ${BUERO}` });
+}
 const ARTEN = [["Kraftstoff", /kraftstoff|sprit|benzin|diesel/], ["Vorschuss", /vorsch/], ["Fuhrpark", /schaden|schäden|fuhrpark/]];
 /** Trois listes du mois pour toute la maison : les colonnes de l'écran, jamais un taux ; une absence payée ne dit pas son motif. */
 const LOHN_LISTEN = {
@@ -136,8 +146,9 @@ export const LOHN_GELD = {
     },
   },
   "lohn-f16": {   // la règle de l'écran : une Freigabe dont le Brutto a changé ne vaut plus
-    titel: "Lohn noch nicht freigegeben", quelle: "Lohn-Monat (Freigaben)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    titel: "Lohn noch nicht freigegeben", quelle: "Lohn-Monat (Freigaben)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G, gern: ["lohnBezahlt"],
     leser(x) {
+      if (/^bezahlt\b/.test(x.f.text)) return bezahltAntwort(x);
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), Z = x.f.person ? zeileVon(x, jetzt) : jetzt.zeilen, offen = Z.filter((z) => !z.frei).map((z) => z.name).sort((a, b) => a.localeCompare(b));
       if (!Z.length) return satz(`${wort}: ${x.f.person || "Niemand"} hat ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
       if (x.f.person) return satz(`${wort}: Der Lohn von ${x.f.person} ist ${offen.length ? "noch nicht" : "schon"} freigegeben.`, [], { ziel: MONAT });

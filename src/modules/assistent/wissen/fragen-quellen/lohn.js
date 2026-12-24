@@ -33,6 +33,11 @@ export const QUELLEN = {
     if (!Array.isArray(l) || leseFehlerFuer(LOHNEXPORT_KEY) || !frischGelesen(LOHNEXPORT_KEY)) return null;
     return l.filter((e) => e.status !== "archiviert").map((e) => ({ typ: e.typ || "", monat: e.monat || "", mitarbeiter: e.mitarbeiter || "", personen: e.personen ?? null, ohneFreigabe: e.ohneFreigabe ?? null, kanal: exportKanalVon(e), ts: e.ts || "" }));
   },
+  /** « Lohn bezahlt », tel que confirmé : mois, personne, jour. Aucun montant. `da: false` : ce serveur n'a pas cette porte. */
+  async lohnBezahlt(ctx) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const l = await (await import("../../../lohn/auszahlung1224.js")).auszahlungenLesen(); return l === undefined ? { da: false } : l && { da: true, liste: l.map((e) => ({ monat: e.monat, person: e.person, bezahltAm: e.bezahltAm, zurueck: !!e.zurueck })) };
+  },
   /** Deux mois du Lohn-Monat, calculés par le livre Lohn (la recette de l'écran, retenues comprises). Une lecture tombée : null, jamais un montant à moitié. */
   async lohnGeld(ctx, f) {
     const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;

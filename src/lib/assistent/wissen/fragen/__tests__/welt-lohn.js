@@ -15,6 +15,7 @@ export const quellen = () => ({
     { typ: "Nachweis", monat: "2026-12", mitarbeiter: "Max Muster", personen: null, ohneFreigabe: null, kanal: "baustelle", ts: "2026-12-09T12:00:00Z" },
   ],
   // erfundene Beträge
+  lohnBezahlt: { da: true, liste: [{ monat: "2026-11", person: "m1", bezahltAm: "2026-12-10", zurueck: false }] },
   lohnGeld: { mk: "2026-11", vor: "2026-10",
     jetzt: { nichtGelesen: [], summe: { count: 30, netMin: 13500, grund: 3000, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 3100, abzuege: 150, auszahlung: 2950, rundung: 0, ohneSatz: 0 }, zeilen: [
       { name: "Max Muster", maId: "m1", count: 18, netMin: 8100, grund: 1800, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1900, abzuege: 150, auszahlung: 1750, rundung: 0, ohneSatz: 0, frei: true },

@@ -43,7 +43,10 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:verdient|bekommt|kriegt|hat)${M}(?: viel| deutlich| plötzlich)? (mehr|weniger)(?: geld| lohn)?(?: bekommen| verdient)?${M}(?: als (?:im |den |der |in )?(?:letzten|vorigen|vergangenen|vor)-?(?: monat|monat)(?: davor)?| als davor| als sonst| als vorher)`, Z("lohn-f13", "vergleich $2 $1$3")),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:verdient|bekommt|kriegt|bekam|hat)${M} zu (viel|wenig)(?: geld| lohn)?(?: bekommen| gekriegt)?${M}`, Z("lohn-f13", "vergleich zu $2 $1$3"), LOHN),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)|wem fehlt|für wen (?:fehlt|gibt es)) ?(?:hat|haben|fehlt)?${NOCH}(?: keine| die| eine| seine)* (?:lohn-?)?(?:abrechnung|lohnabrechnung|lohnzettel)${M}${NOCH}(?: bekommen| erhalten| gekriegt)?`, Z("lohn-f20", "$1")),
-    B(`(?:ist|sind|wurde|wurden|haben wir)(?: der| die| das| den)? ?(?:lohn|löhne|gehalt|gehälter|geld)(?: von .+?| für .+?)?${M}${NOCH} (?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|auf dem konto|raus)(?: worden)?`, Z("koo-f7", "ueberwiesen"), LOHN),
-    B(`(?:wann|bis wann) (?:wird|werden|wurde|wurden|kommt|kommen)(?: der| die| das)? (?:lohn|löhne|gehalt|gehälter|geld)(?: von .+?)?${M}(?: überwiesen| ausgezahlt| bezahlt)?`, Z("koo-f7", "ueberwiesen"), LOHN),
+    person(`(?:ist|wurde|haben wir)(?: der| das| den)? ?(?:lohn|gehalt|geld) (?:von|für|an) (.+?)${M}${NOCH} (?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|auf dem konto|raus)(?: worden)?`, Z("lohn-f16", "bezahlt 〔$1〕$2"), 1, LOHN),
+    person(`(?:hat|haben) (.+?)${M}${NOCH} (?:seinen |ihren |den )?(?:lohn|gehalt|geld)${NOCH} (?:bekommen|erhalten|gekriegt)`, Z("lohn-f16", "bezahlt 〔$1〕$2"), 1, LOHN),
+    B(`(?:ist|sind|wurde|wurden|haben wir)(?: der| die| das| den| alle)* ?(?:lohn|löhne|gehalt|gehälter|geld)${M}(?: alle)?${NOCH} (?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|auf dem konto|raus)(?: worden)?`, Z("lohn-f16", "bezahlt $1"), LOHN),
+    B(`(?:wessen (?:lohn|gehalt) ist|welche löhne sind|wem fehlt)${M}${NOCH} ?(?:nicht|un|sein|ihr|der)? ?(?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|geld|lohn)`, Z("lohn-f16", "bezahlt $1"), LOHN),
+    B(`(?:wann|bis wann) (?:wird|werden|wurde|wurden|kommt|kommen)(?: der| die| das)? (?:lohn|löhne|gehalt|gehälter|geld)${M}(?: überwiesen| ausgezahlt| bezahlt)?`, Z("lohn-f16", "bezahlt $1"), LOHN),
   ];
 };

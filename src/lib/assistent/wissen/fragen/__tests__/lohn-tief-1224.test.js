@@ -24,7 +24,9 @@ const FAELLE = [
   ["Wer verdient mehr als im letzten Monat?", "lohn-f13", "Niemand bekommt mehr als im Oktober 2026"],
   ["Wer bekommt weniger als im letzten Monat?", "lohn-f13", "1 Person bekommt weniger als im Oktober 2026"],
   ["wer kriegt zu viel", "lohn-f13", "Niemand bekommt mehr als im Oktober 2026"],
-  ["Wurde der Lohn von Max Muster schon überwiesen?", "koo-f7", "führt die App nicht"],
+  ["Wurde der Lohn von Max Muster schon überwiesen?", "lohn-f16", "für November 2026 ist als bezahlt eingetragen, am 10.12.2026"],
+  ["Hat Beispiel Ben seinen Lohn schon bekommen?", "lohn-f16", "ist noch nicht als bezahlt eingetragen"],
+  ["Sind die Löhne im November schon überwiesen?", "lohn-f16", "Bei 1 von 2 Personen ist der Lohn noch nicht als bezahlt eingetragen"],
   ["Was muss ich heute im Lohn machen?", "lohn-f2", "4 Punkte halten den Abschluss auf"],
   ["Wie viel Kraftstoff wird im November vom Lohn abgezogen?", "lohn-f14", "kein Abzug für Kraftstoff"],
   ["Welche Abzüge gibt es im November?", "lohn-f14", "150,00 € Abzüge bei 1 Person"],
@@ -50,6 +52,10 @@ describe("Lohn, die Listen", () => {
     expect(t).toContain("240,00 € für bezahlte Abwesenheit bei 1 Person"); expect(t).toContain("Max Muster: 240,00 €"); expect(t).not.toMatch(/krank/i);
   });
   it("Überstunden : die des Lohn-Monats, je Person", () => expect(text(frag("lohn", "Wer hat im November Überstunden gemacht?", geld((z) => { z[0].uezStd = 6.5; })))).toMatch(/1 Person hat bezahlte Überstunden, zusammen 6,5 h\.\nMax Muster: 6,5 h/));
+  it("Lohn bezahlt : ohne diese Tür steht es nicht in der App, ungelesen ist kein Nein", () => {
+    expect(text(frag("lohn", "Wurde der Lohn von Max Muster schon überwiesen?", mit("lohnBezahlt", { da: false })))).toContain("steht nicht in der App"); expect(frag("lohn", "Sind die Löhne schon bezahlt?", mit("lohnBezahlt", null)).antwort.gemessen).toBe(false);
+    expect(text(frag("lohn", "Sind die Löhne schon bezahlt?", mit("lohnBezahlt", { da: true, liste: [{ monat: "2026-11", person: "m1", bezahltAm: "2026-12-10", zurueck: true }] })))).toContain("Bei 2 von 2 Personen");
+  });
   it("mehr als im Monat davor : ohne Stundensatz wird niemand verglichen", () => {
     const t = text(frag("lohn", "Wer verdient mehr als im letzten Monat?", geld((z) => { z[0].auszahlung = 2300; })));
     expect(t).toContain("Max Muster: 300,00 € mehr (2.300,00 €, davor 2.000,00 €)"); expect(t).toContain("1 Person ist nicht verglichen"); expect(t).toContain("Dezember 2026 läuft noch");
