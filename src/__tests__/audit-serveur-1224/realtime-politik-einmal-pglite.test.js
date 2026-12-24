@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT-SERVEUR V6 (24.12.2026, compte 4, SRV2) · 20261224006100_realtime_politik_einmal_1224 (PGlite, arbre entier ; le banc n'a pas realtime.messages :
+//  AUDIT-SERVEUR V6 (24.12.2026, compte 4, SRV2) · 20261224006500_realtime_politik_einmal_1224 (PGlite, arbre entier ; le banc n'a pas realtime.messages :
 //   une table et un realtime.topic() de même forme sont posés ici, puis les règles des quatre migrations d'origine).
 //   ① chaque compte (tous les profils, inconnu, sans compte), sur chaque canal : mêmes lignes lues et mêmes envois acceptés, avant et après ;
 //   ② la fonction du canal n'est appelée qu'une fois ; ③ pose, rejeu, inverse au caractère ; règle inattendue : arrêt.   DONNÉES INVENTÉES.
@@ -11,8 +11,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
-const MIG = lies("supabase/migrations/20261224006100_realtime_politik_einmal_1224.sql");
-const INV = lies("supabase/rollback/20261224006100_realtime_politik_einmal_1224_inverse.sql");
+const MIG = lies("supabase/migrations/20261224006500_realtime_politik_einmal_1224.sql");
+const INV = lies("supabase/rollback/20261224006500_realtime_politik_einmal_1224_inverse.sql");
 const ALT = ["20261103140000_dispo_praesenz_kanal", "20261106150100_dispoteam_gruppe", "20261213730500_zwilling_echtzeit", "20261030040000_ext04_realtime_kanaele"]
   .flatMap((f) => [...lies(`supabase/migrations/${f}.sql`).matchAll(/execute \$p\$(create policy [\s\S]*?)\$p\$/g)].map((m) => m[1]).filter((x) => /on realtime\.messages/.test(x)));
 const KONV = "11111111-1111-4111-8111-1111111111aa";
@@ -48,7 +48,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { await db?.close(); });
 
-describe("20261224006100 : le direct demande le compte une fois", () => {
+describe("20261224006500 : le direct demande le compte une fois", () => {
   it("① mêmes lignes et mêmes envois, pour chaque compte et chaque canal", async () => {
     expect(ALT.length).toBe(6);
     const vor = await sehen(); await db.exec(MIG); const nach = await sehen(); await db.exec(INV);

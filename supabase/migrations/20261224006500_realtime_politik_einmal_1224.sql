@@ -1,12 +1,12 @@
 -- =============================================================================
--- 20261224006100 · SRV2 (24.12.2026, compte 4), audit V6 — LES RÈGLES DU DIRECT (realtime.messages) DEMANDENT LE COMPTE UNE FOIS PAR LECTURE.
+-- 20261224006500 · SRV2 (24.12.2026, compte 4), audit V6 — LES RÈGLES DU DIRECT (realtime.messages) DEMANDENT LE COMPTE UNE FOIS PAR LECTURE.
 -- ÉCRITE SEULEMENT : COORD la pose. AUCUN DROIT NE CHANGE.
 --
 -- CONSTAT : six règles de realtime.messages appellent leur fonction (compte, droit sur le canal) pour chaque ligne lue, alors que la réponse ne dépend que
 --   du compte et du canal, donc jamais de la ligne.
 -- CORRECTIF : la même fonction, demandée une fois par lecture. Canal, sorte de message et droit restent ceux d'hier.
 -- GARDE : si une règle n'est pas celle attendue, la migration s'arrête et rien ne change. Une règle ou une table absente est passée. Rejouable.
--- INVERSE : supabase/rollback/20261224006100_realtime_politik_einmal_1224_inverse.sql
+-- INVERSE : supabase/rollback/20261224006500_realtime_politik_einmal_1224_inverse.sql
 -- BANC : src/__tests__/audit-serveur-1224/realtime-politik-einmal-pglite.test.js
 -- =============================================================================
 do $do$
@@ -38,7 +38,7 @@ begin
       from pg_catalog.pg_policy p where p.polrelid = to_regclass('realtime.messages') and p.polname = r.n and p.polpermissive;
     if v_ist is null or v_ist = r.fertig then continue; end if;   -- absente, ou déjà posée
     if v_ist <> r.alt then
-      raise exception '20261224006100 : die Regel % von realtime.messages ist nicht die erwartete (%), nichts geändert', r.n, v_ist;
+      raise exception '20261224006500 : die Regel % von realtime.messages ist nicht die erwartete (%), nichts geändert', r.n, v_ist;
     end if;
     execute format('alter policy %I on realtime.messages %s (%s)', r.n, r.art, r.neu);
   end loop;

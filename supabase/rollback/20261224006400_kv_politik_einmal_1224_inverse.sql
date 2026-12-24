@@ -1,4 +1,4 @@
--- INVERSE de 20261224006000_kv_politik_einmal_1224 : chaque règle redevient « app_state_lesbar(quelle) ». Rejouable.
+-- INVERSE de 20261224006400_kv_politik_einmal_1224 : chaque règle redevient « app_state_lesbar(quelle) ». Rejouable.
 do $do$
 declare
   r record; v_ist text; v_soll text; v_name text;
@@ -30,7 +30,7 @@ begin
     ('rest_kv_eintraege', '{app:ui,state:abschluss,state:admin_reset_audit,state:baustelle_delete_audit,state:erloeszuordnung,state:showroom,state:woerterbuch}'),
     ('sentinelle_kv_eintraege', '{state:sentinelle}')
   ) w(t, k) loop
-    if to_regclass('public.' || r.t) is null then raise notice '20261224006000 : % fehlt, nichts zu tun', r.t; continue; end if;
+    if to_regclass('public.' || r.t) is null then raise notice '20261224006400 : % fehlt, nichts zu tun', r.t; continue; end if;
     v_name := r.t || '_lesen';
     select pg_get_expr(p.polqual, p.polrelid) into v_ist from pg_catalog.pg_policy p
      where p.polrelid = to_regclass('public.' || r.t) and p.polname = v_name and p.polcmd = 'r' and p.polpermissive;
@@ -70,7 +70,7 @@ begin
     ('v2_los_stand', 'v2_los_stand_setzen', $q$(konzept_auftrag_daten_an() AND konzept_los_entscheider())$q$,
      $q$(select public.konzept_auftrag_daten_an() and public.konzept_los_entscheider())$q$)
   ) w(t, n, alt, neu) loop
-    if to_regclass('public.' || r.t) is null then raise notice '20261224006000 : % fehlt, nichts zu tun', r.t; continue; end if;
+    if to_regclass('public.' || r.t) is null then raise notice '20261224006400 : % fehlt, nichts zu tun', r.t; continue; end if;
     select replace(pg_get_expr(p.polqual, p.polrelid), 'public.', '') into v_ist from pg_catalog.pg_policy p where p.polrelid = to_regclass('public.' || r.t) and p.polname = r.n and p.polpermissive;
     if v_ist is null or v_ist = r.alt then continue; end if;
     execute format('alter policy %I on public.%I using (%s)', r.n, r.t, r.alt);

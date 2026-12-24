@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT-SERVEUR V6 (24.12.2026, compte 4, SRV2) · 20261224006000_kv_politik_einmal_1224 (PGlite, arbre entier, monde de banc).
+//  AUDIT-SERVEUR V6 (24.12.2026, compte 4, SRV2) · 20261224006400_kv_politik_einmal_1224 (PGlite, arbre entier, monde de banc).
 //   ① LE DROIT NE CHANGE PAS : dans chaque table touchée, des lignes inventées pour chaque clé connue, une clé démo, un fil de discussion et une
 //      clé inconnue ; chaque compte du monde (tous les profils, inconnu, sans compte) voit exactement les mêmes lignes avant et après, et peut en
 //      effacer exactement autant ; ② la question du droit n'est posée qu'une fois par clé, plus une fois par ligne ;
@@ -13,8 +13,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
-const MIG = lies("supabase/migrations/20261224006000_kv_politik_einmal_1224.sql");
-const INV = lies("supabase/rollback/20261224006000_kv_politik_einmal_1224_inverse.sql");
+const MIG = lies("supabase/migrations/20261224006400_kv_politik_einmal_1224.sql");
+const INV = lies("supabase/rollback/20261224006400_kv_politik_einmal_1224_inverse.sql");
 const KV = Object.fromEntries([...MIG.matchAll(/\('(\w+)', '\{([^}]*)\}'\)/g)].map((m) => [m[1], m[2].split(",")]));
 const REST = [...new Set([...MIG.matchAll(/\('(\w+)', '\w+', \$q\$/g)].map((m) => m[1]))];
 let db; const ICH = KONTEN.map((k) => k.id);
@@ -62,7 +62,7 @@ const pol = async () => q("select polrelid::regclass::text t, polname n, polcmd 
 beforeAll(async () => { db = (await weltBauen({ log: () => {} })).db; await db.exec(INV); }, 300000);
 afterAll(async () => { await db?.close(); });
 
-describe("20261224006000 : le droit demandé une fois par lecture", () => {
+describe("20261224006400 : le droit demandé une fois par lecture", () => {
   it("① chaque compte voit, et peut effacer, exactement les mêmes lignes", async () => {
     expect(Object.keys(KV).length).toBe(25); expect(REST.length).toBe(9);
     const reihen = (k) => [...k, ...k, `demo:${k[0]}`, "chat:konv:probe-1", "state:gibt_es_nicht"].map((x) => ({ quelle: `'${x}'` }));

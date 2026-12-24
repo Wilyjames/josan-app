@@ -1,4 +1,4 @@
--- INVERSE de 20261224006100 : les règles de realtime.messages comme avant (SRV2, 24.12.2026).
+-- INVERSE de 20261224006500 : les règles de realtime.messages comme avant (SRV2, 24.12.2026).
 do $do$
 declare
   r record; v_ist text;
@@ -28,7 +28,7 @@ begin
       from pg_catalog.pg_policy p where p.polrelid = to_regclass('realtime.messages') and p.polname = r.n and p.polpermissive;
     if v_ist is null or v_ist = r.fertig then continue; end if;   -- absente, ou déjà posée
     if v_ist <> r.alt then
-      raise exception '20261224006100 : die Regel % von realtime.messages ist nicht die erwartete (%), nichts geändert', r.n, v_ist;
+      raise exception '20261224006500 : die Regel % von realtime.messages ist nicht die erwartete (%), nichts geändert', r.n, v_ist;
     end if;
     execute format('alter policy %I on realtime.messages %s (%s)', r.n, r.art, r.neu);
   end loop;
