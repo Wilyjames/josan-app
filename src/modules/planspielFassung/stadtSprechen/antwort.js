@@ -10,10 +10,11 @@ import { gefahrVon, summe, sonntagVon, uhr, fkt } from '../josan/gefahr.js'
 import { fallVon, faelleVon, PN } from '../josan/stadt.js'
 import { wegTitel, std, NUR_GERECHNET } from '../josan/antwort.js'
 import { plusTage } from '../josan/frage.js'
+import { gefahrMerken } from './frage.js'
 
 const L = (x) => (Array.isArray(x) ? x : [])
 const WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }, wt = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay()
-const zahl = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, gross = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1)
+const zahl = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, gross = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1), klein = (t) => String(t).charAt(0).toLowerCase() + String(t).slice(1)
 const ende = (t) => String(t || '').trim().replace(/[.\s]+$/, '') + '.'
 const satz = (text) => ({ text, kopf: true }), grenze = (text) => ({ text, grenze: true })
 export const BLOCK = 'zwilling_faelle', MAX = 3
@@ -82,7 +83,10 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
   const ohneFaelle = !(b.D2 && Array.isArray(b.D2.f)), sicht = faelleVon(b) || []
   const haus = { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Digitalen Zwilling öffnen: Wochenplan' }
   if (!l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(`${wann} ist keine Schicht in Gefahr.`), ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : [])], gesten: [haus], zeig: q.zeig ? haus.ziel : null }
-  const h = summe(l), zeig = l.slice(0, MAX), s = [], gesten = [], da = new Set(); let tun = null
+  // « Mach weiter » (q.ab) : la Schicht suivante de la même liste, une seule carte ; la liste finie se dit
+  const ab = q.ab || 0; gefahrMerken({ tag: q.tag, zeig: q.zeig, ab: Math.min(ab, l.length) })
+  if (ab >= l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(l.length === 1 ? `Das war die einzige Schicht in Gefahr, ${klein(wann)}.` : `Das waren alle ${l.length} Schichten in Gefahr, ${klein(wann)}.`)], gesten: [haus], zeig: null, vorschlaege: [] }
+  const h = summe(l), zeig = l.slice(ab, ab + (ab ? 1 : MAX)), s = [], gesten = [], da = new Set(); let tun = null
   for (const x of zeig) {
     const f0 = x.fall ? fallVon(b.D2, x.fall) : null, f = f0 && sicht.includes(f0) ? f0 : null   // un cas que ce profil ne voit pas : la Schicht se dit, le cas non
     const weg = f ? await besterWeg(f, b, rechne) : null; if (!tun) { const t = tunVon(x, f, weg, b.D1); if (t) tun = { ...t, satz: x === zeig[0] ? t.dort : t.satz } }   // la première Schicht qui a un Weg : la phrase nomme le jour et le lieu
@@ -94,14 +98,15 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     ? `${wann}: ${zahl(l.length, 'Schicht ist', 'Schichten sind')} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.`
     : `${wann}: ${std(h)} Arbeit ${ohneFaelle ? 'mindestens ' : ''}in Gefahr, ${zahl(l.length, 'Schicht', 'Schichten')}.`
   return { sprache: 'de', art: 'antwort', saetze: [
-    satz(`${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
-    ...(l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
+    satz(ab ? `Die nächste Schicht in Gefahr: ${erste.bn}, ${T(erste.tag)}, ${uhr(erste.von)} Uhr.` : `${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
+    ...(ab ? [{ text: `Das ist Schicht ${ab + 1} von ${l.length}.` }] : []),
+    ...(!ab && l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
     ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
     ...(tun ? [{ text: tun.satz }] : []),   // la question finit la phrase : dite à voix haute, le micro se rouvre (unterwegs.js#fragtZurueck) et « Mach das » ou « Ja » suffit ; « dort » = la Schicht nommée dans « Zuerst »
-    grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.'), grenze(NUR_GERECHNET),
+    ...(ab ? [] : [grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')]), grenze(NUR_GERECHNET),
   ], gesten, zeig: q.zeig ? gesten[0].ziel : null,
     // « Mach das », « Ja », « ok » : unterwegs.js#antwortDarauf prend la première proposition qui commence par « Ja » d'une réponse `kurz`
     ...(tun ? { kurz: true } : {}),
-    vorschlaege: [...(tun ? [{ text: tun.text, frage: tun.frage }] : []), ...(ohneFaelle && q.roh ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }] }
+    vorschlaege: [...(tun ? [{ text: tun.text, frage: tun.frage }] : []), ...(ohneFaelle && q.roh ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }, ...(l.length > ab + 1 ? [{ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] : [])] }
 }
 

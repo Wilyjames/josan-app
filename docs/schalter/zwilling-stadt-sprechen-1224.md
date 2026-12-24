@@ -17,6 +17,8 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 
 - « Zeig mir … » dit dans l'assistant de l'app : quand la réponse est là, la ville s'ouvre d'elle-même sur le cas et sa chaîne (but `{ fall, zeig: true }` ; cas non lus : la maison « Hier hakt es »). Sans « zeig mir » : le bouton de la réponse, comme avant.
 
+- « Mach weiter » (aussi « Weiter », « Und dann? », « Die nächste Schicht ») dans les dix minutes après la réponse : la Schicht en danger suivante de la même question, une seule carte, « Das ist Schicht 2 von 3. », sa proposition ; avec « zeig mir », la ville va à ce cas. La liste finie : « Das waren alle 3 Schichten in Gefahr … ». Sans réponse avant, ou pour une phrase que Josan lisait déjà : rien ne change.
+
 ## Ce que la clé ne change pas
 
 Les droits (seul qui ouvre la ville reçoit ces réponses ; un cas qu'un profil ne voit pas n'est pas dit), la paie, l'entête, le menu, la navigation. Rien n'est écrit : « Gerechnet, nicht ausgeführt. » Une lecture qui manque se dit, jamais 0. Demande `josan:zwilling_eins_1223` allumée.
