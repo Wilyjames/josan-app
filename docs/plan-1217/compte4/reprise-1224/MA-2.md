@@ -63,4 +63,4 @@ Règles : monde inventé, droits et paie inchangés hors défaut prouvé, aucun 
 - En cours : AUDIT-SERVEUR-1224.md, S2 et F3, les 12 fonctions Edge.
 
 ## 15:20
-Audit S2 et F3 rendu : c4/edge-audit-1224 @ 45b1f569c03, migration 20261224005000. Résultats dans AUDIT-SERVEUR-1224.md. Reste : poser et déployer (COORD).
+Audit S2 et F3 rendu : c4/edge-audit-1224 @ 5116cda595c, migration 20261224005000. Résultats dans AUDIT-SERVEUR-1224.md. Reste : poser et déployer (COORD).
