@@ -78,7 +78,17 @@ export const QUELLEN = {
     const { id } = wer(ctx); if (!id) return null;
     const [{ kraftstoffRepository, FUELREQ_KEY }, { belegFehlt, belegEinreichbar }] = await Promise.all([import("../../../kraftstoff/repository.js"), import("../../../kraftstoff/logic.js")]);
     const d = await kraftstoffRepository.uebersicht(id), jetzt = new Date(); if (!d || !Array.isArray(d.anfragen) || !gelesen(FUELREQ_KEY)) return null;
-    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, status: txt(a.status), gestellt: txt(a.eingegangenAm || a.createdAt).slice(0, 10), fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+  },
+  /** Ses propres Anträge (Urlaub, Krankmeldung, Gespräch …) : genre, dates, état. Jamais le motif (MA-1, 24.12). */
+  async maAntraege(ctx) {
+    const [{ antragGehoertZu }, sd, l] = await Promise.all([import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", [])]); if (!sd || !Array.isArray(l)) return null;
+    const ma = akte(sd, wer(ctx)); return !ma ? [] : l.filter((a) => a && !a.deletedAt && antragGehoertZu(a, ma)).map((a) => ({ id: a.id, typ: txt(a.typ), status: txt(a.status), von: txt(a.von).slice(0, 10), bis: txt(a.bis).slice(0, 10), erstellt: txt(a.erstellt || a.createdAt) }));
+  },
+  /** Ses propres Schulungen, comme la Verwaltung les tient ; sans coût ni note (MA-1, 24.12). */
+  async maSchulungen(ctx) {
+    const { id } = wer(ctx); if (!id) return null; const { verwaltungRepository } = await import("../../../verwaltung/repository.js"), v = await verwaltungRepository.uebersicht(); if (!v || !Array.isArray(v.schulungen) || leseFehlerFuer("state:verwaltung")) return null;
+    return v.schulungen.filter((s) => s && !s.deletedAt && txt(s.mitarbeiterId) === id).map((s) => ({ id: s.id, thema: txt(s.thema), ort: txt(s.ort), von: txt(s.von || s.datum).slice(0, 10), bis: txt(s.bis || s.bisDatum).slice(0, 10) }));
   },
   /** Ses Lohnabrechnungen par la porte étroite du serveur (celle de son Profil) : quel mois, fichier là ou non. Jamais le contenu, jamais un montant.
    *  La porte rend celles du compte CONNECTÉ : dans la vue empruntée d'un Mitarbeiter (le bureau regarde, sans compte dans le contexte), rien n'est lu. */

@@ -14,13 +14,15 @@ const kopf = (q, o) => { const r = u(q, o); return r && r.f ? r.f.saetze[0].text
 beforeEach(() => { an.wert = true; });
 
 const SAGT = {
-  "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.": ["Es hat einen Unfall gegeben", "Der Kollege ist verletzt", "Unfall!", "wir hatten einen arbeitsunfall"],
+  "Einen Vorschuss beantragst du im Bereich Team.": ["Wie bekomme ich einen Vorschuss?", "Wo beantrage ich einen Vorschuss?"], "Deine Nachrichten stehen im Bereich Team.": ["Habe ich neue Nachrichten?", "Was hat mir das Büro geschrieben?"],
+  "Deinen Lohn rechne ich hier nicht aus.": ["Wie viel Geld bekomme ich diesen Monat?", "Wie hoch ist mein Stundenlohn?", "Was verdiene ich?"],
+  "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.": ["Es hat einen Unfall gegeben", "Der Kollege ist verletzt", "Unfall!", "wir hatten einen arbeitsunfall", "Was mache ich bei einem Unfall?", "Wie melde ich einen Unfall?"],
   "Krank melden kann sich jeder nur selbst, in seiner App.": ["Meld den Müller krank", "Melde bitte Max Muster ab morgen krank", "trag den Bruno krank ein"],
   "Verstanden, du kommst heute nicht.": ["Ich komm heute nicht", "Ich kann heute nicht arbeiten", "Kann heute nicht kommen", "ich schaff es heute nicht", "Ich bin heute nicht da", "Ich falle heute aus"],
   "Verstanden, du kommst nicht.": ["Ich komme morgen nicht zur Arbeit", "Ich kann übermorgen nicht"],
   "Verstanden, du kommst später.": ["Ich komm eine halbe Stunde später", "Wir stehen im Stau", "Hab verschlafen", "Komme zu spät", "bin im stau"],
   "Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.": ["Bin fertig, Feierabend", "Wir sind fertig um vier", "Feierabend", "Schicht vorbei", "sind fertig", "Schluss für heute"],
-  "Das meldest du dem Fuhrpark.": ["Das Auto ist kaputt", "Das Auto springt nicht an", "Der Bus hat einen Platten", "Batterie vom Transporter defekt"],
+  "Das meldest du dem Fuhrpark.": ["Wie melde ich eine Panne?", "Wie melde ich einen Schaden am Auto?", "Das Auto ist kaputt", "Das Auto springt nicht an", "Der Bus hat einen Platten", "Batterie vom Transporter defekt"],
   "Geld zum Tanken beantragst du im Bereich Tank.": ["Ich muss tanken", "Wir brauchen Diesel", "Der Tank ist leer", "brauch sprit"],
   "Leute teilt die Einsatzleitung ein.": ["Ich brauche noch zwei Leute morgen", "Uns fehlt ein Kollege", "Wir sind zu wenig Leute", "Wir brauchen noch einen Sipo"],
   "Das meldest du der Materialwirtschaft.": ["Die Schienenzange fehlt", "Das Funkgerät ist kaputt", "die warnbake ist weg", "Mir fehlt eine Weste", "Zwei Lampen sind defekt"],
@@ -37,7 +39,7 @@ const SAGT = {
 const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
   "Wo schlafe ich heute?", "Welche Papiere fehlen mir?", "Was fehlt für meine Schicht?", "Wann ist meine nächste Schicht?", "Urlaub beantragen", "Was kommt diese Woche?", "Muss ich am 25.12. arbeiten?", "wer holt mich ab", "um wie viel uhr ist abfahrt",
   "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "wie viel überstunden hab ich", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Je travaille demain ?", "yarın çalışıyor muyum", "czy jutro pracuję", "Wann habe ich wieder frei?",
-  "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Wie melde ich eine Panne?", "Was mache ich bei einem Unfall?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
+  "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
   "Mit wem arbeite ich heute?", "Wen kann ich anrufen?", "Wann kommt mein Geld?", "Muss ich am Wochenende arbeiten?", "Muss ich morgen arbeiten?"];
 
 describe("Josan dans l'app du Mitarbeiter", () => {
