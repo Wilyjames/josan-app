@@ -35,9 +35,9 @@ const kvFrage = (url, body) => {
   return b.p_keys.map((k, i) => [k, m[1] && b.p_versionen && b.p_versionen[i] != null ? Number(b.p_versionen[i]) : null])
 }
 
-export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now() }) {
+export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now(), geraet = null }) {
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
-  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS }), netz = B.fetch
+  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS, geraet }), netz = B.fetch
   const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), sammeln: null, vorab: false })
   // ——— ① une demande quelconque
   const lesbar = (u) => { try { return decodeURIComponent(u) } catch { return u } }
