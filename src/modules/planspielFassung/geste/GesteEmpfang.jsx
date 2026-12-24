@@ -80,7 +80,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   useEffect(() => { if (!E) return undefined; let lebt = true; const seh = () => { if (document.visibilityState === "hidden" || fest()) return; E.lage().then((s) => { if (lebt && !fest()) sperren(s); }, (e) => console.warn("[einmal]", e && e.message)); };
     let n = 0; seh(); const t = setInterval(() => { n += 1; if (n % 5 === 0 || (zu.current && zu.current.art === "laeuft")) seh(); }, 3000); document.addEventListener("visibilitychange", seh); return () => { lebt = false; clearInterval(t); document.removeEventListener("visibilitychange", seh); }; }, [E, sperren]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tor = async () => { const n = await recht("simulieren"); if (n === ENTZOGEN && onWeg && !ergebnis()) onWeg(n); if (n || !E) return n; const s = await E.nehmen(); if (s && E.sperre() && !ergebnis()) sperren(E.sperre()); return s; };
-  const rest = () => { E.weiter(); sperren(null); };
+  const rest = () => { Promise.resolve(porten.neuLesen([["plan"], ["whatsapp"], ["koordination"], ["fuhrpark"]])).catch(() => {}).then(() => { E.weiter(); sperren(null); }); };   // ce que l'autre a fait : relu avant de nommer le reste
   const gehen = () => { if (sperre) onStand("abgelehnt", `${sperre.titel}: ${sperre.satz}`); onZu(); };
   const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) gehen(); };
   const zuGeste = () => { if (!laeuft()) gehen(); };
@@ -99,7 +99,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
                 <Offen punkte={da.punkte} fehlt={da.fehlt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} nachTor={E ? E.fertig : null} />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} nachTor={E ? E.fertig : null} schonFertig />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}

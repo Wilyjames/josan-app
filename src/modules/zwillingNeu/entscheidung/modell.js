@@ -144,10 +144,12 @@ export function entscheidungen({ FAELLE, jetzt, profil = null, dran = null, minu
 /** Ce qui a été décidé, dans le Planspiel ou ici : la même liste (ENTSCHIEDEN.wahlen), avec l'issue observée ensuite. null = nicht gelesen. */
 export function entschieden(E, { zeit = (x) => x } = {}) {
   if (!E || !Array.isArray(E.wahlen)) return null;
+  // nach einer Panne : wer den Rest später fertig macht, schließt auch die Zeile davor ; « Offen: Plan senden » stünde sonst noch da, wenn alles gesendet ist
+  const danach = (w) => E.wahlen.some((x) => x !== w && !x.zurueck && txt(x.stand) === "übernommen" && txt(x.titel) && txt(x.titel) === txt(w.titel) && Date.parse(x.um) > Date.parse(w.um));
   return E.wahlen.map((w) => {
     const g = w.grund, zu = w.zurueck;
     return { id: txt(w.id), ms: Date.parse(w.um) || 0, um: zeit(w.um), titel: txt(w.titel), wo: [txt(w.person), txt(w.baustelle)].filter(Boolean).join(", "), von: PROFIL_NAME[txt(w.von)] || "", grund: g ? (g.t || `Grund geschützt (${g.zu})`) : "",
-      schritte: txt(w.schritte), stand: zu ? `zurückgenommen${zu.um ? `, ${zeit(zu.um)}` : ""}` : txt(w.stand), zurueck: !!zu, noch: L(w.offen).length ? L(w.offen).map(txt).join("; ") : typeof w.offen === "string" ? txt(w.offen) : "",
+      schritte: txt(w.schritte), stand: zu ? `zurückgenommen${zu.um ? `, ${zeit(zu.um)}` : ""}` : txt(w.stand), zurueck: !!zu, noch: !zu && txt(w.stand) === "nur teilweise" && danach(w) ? "Der Rest ist danach erledigt worden." : L(w.offen).length ? L(w.offen).map(txt).join("; ") : typeof w.offen === "string" ? txt(w.offen) : "",
       ausgang: txt(w.wirkung) || "noch nicht gemessen" };
   });
 }

@@ -53,6 +53,7 @@ export const besetzen = {
     const achtung = l ? await ruheVorher(p, w, w.name, l.abwesender ? "abgerechnet" : "gemeldet") : "";
     return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)), ...(achtung ? { achtung } : {}) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
   },
+  schonDa: (w, l) => (l.datum && gleich(l.person, w.name) ? `${w.name} steht schon in dieser Schicht.` : ""),
   pruefen(w, l, p) {
     if (!l.datum) return { schirm: "Diese Zeile gibt es im Wochenplan nicht. Neue Zeilen legst du dort an." };
     if (l.person && !txt(w.statt)) return { veraltet: `In dieser Schicht steht schon ${l.person}.` };

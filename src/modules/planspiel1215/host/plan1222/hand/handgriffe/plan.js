@@ -62,6 +62,7 @@ export const ersatz = {
     const achtung = l ? await ruheVorher(p, w, w.ersatz, "abgerechnet") : "";
     return l ? { ...l, datum: tagIso(woche.monday, w.tag), ...(achtung ? { achtung } : {}) } : { abwesender: "", funktion: "", datum: "" };
   },
+  schonDa: (w, l) => (gleich(l.abwesender, w.ersatz) ? `${w.ersatz} steht schon in dieser Schicht.` : ""),
   pruefen(w, l, p) {
     if (!l.abwesender) return "Diese Schicht steht nicht mehr im Wochenplan.";
     if (!gleich(l.abwesender, w.abwesender)) return { veraltet: `In dieser Schicht steht jetzt ${l.abwesender}.` };
