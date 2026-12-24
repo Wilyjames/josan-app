@@ -58,4 +58,4 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Cartes courtes : l’essentiel et un bouton en haut, le reste fermé | `c4/s2-karte-1223`, `test-56-karte-kurz` |
 | « Der Zwilling » : chaque cas nomme son profil ; Tankbeleg bien rangé ; une seule question pour le Wochenkontingent ; Vertretung couverte muette | `c4/s2-zwilling-zustaendig-1223`, `c4/s2-tankbeleg-1223`, `20261223307000`, `motor-zustaendig-1223`, `kontingent-alle-1223`, `vertretung-gedeckt-pglite`, `test-57-tankbeleg` |
 | Panneaux et fenêtres du Leitwerk courts au téléphone | `c4/s2-tafeln-1223`, `test-58-kurz` |
-| 22 : Page unique essayée dans l'app, trois profils, trois largeurs, clair et sombre | FAIT |
+| La page unique essayée dans l'app : trois profils, trois largeurs, clair et sombre | `c4/s2-seite-app-1223` @ 587e22c7b08, `seite-ganz-live.mjs`, `test-58-kurz`, `test-48-vier-funde` |
