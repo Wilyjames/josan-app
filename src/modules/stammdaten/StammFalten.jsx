@@ -40,8 +40,9 @@ const OFFEN_BLEIBT = "stamm-mitarbeiter", BUERO = "lohn.buero-personal";   // le
 /** Les sections du premier rang de l'écran : pas une section dans une autre, pas la liste des Mitarbeiter ; le Büro-Personal en plus. */
 export const abschnitte = (wurzel) => [...wurzel.querySelectorAll(".sec")].filter((s) => s.id !== OFFEN_BLEIBT && s.querySelector(":scope>.sec-h") && (s.getAttribute("data-anker") === BUERO || !(s.parentElement && s.parentElement.closest(".sec"))));
 
-export default function StammFalten() {
-  const marke = useRef(null), offen = useRef(new WeakSet());
+/** `marke` : la référence d'un élément de l'écran (la barre de sauts) ; ce composant n'ajoute aucun nœud à sa place. */
+export default function StammFalten({ marke }) {
+  const offen = useRef(new WeakSet());
   const [koepfe, setKoepfe] = useState([]);
   const [, neu] = useState(0);
   const setzen = (s, auf) => { if (auf) offen.current.add(s); else offen.current.delete(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
@@ -81,7 +82,7 @@ export default function StammFalten() {
     return () => { wurzel.removeEventListener(HIN, hin); ab(); };
   }, []);
 
-  return <><span ref={marke} hidden />{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k }) => {
+  return <>{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k }) => {
     const auf = s.getAttribute("data-sf") === "auf"; const t = s.querySelector(":scope>.sec-h>.sec-t");
     return createPortal(<button type="button" className="sf-knopf" data-anker="stamm.falte" aria-expanded={auf} aria-label={`${(t && t.textContent) || tt("Abschnitt")} — ${tt(auf ? "Weniger" : "Mehr anzeigen")}`} onClick={() => setzen(s, !auf)}><i aria-hidden="true" /></button>, ort, k);
   })}</>;

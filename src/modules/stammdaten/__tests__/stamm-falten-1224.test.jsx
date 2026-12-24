@@ -20,8 +20,8 @@ describe("Stammdaten, sections repliées au téléphone", () => {
     expect(rest).toContain(".sec[data-sf=zu]>:not(.sec-h){display:none}");
     expect(rest).not.toMatch(/\d+px/);
   });
-  it("au serveur : une marque cachée, aucun bouton", () => {
-    expect(renderToStaticMarkup(createElement(StammFalten))).toBe('<span hidden=""></span>');
+  it("au serveur : aucun nœud de plus", () => {
+    expect(renderToStaticMarkup(createElement(StammFalten, { marke: { current: null } }))).toBe("");
   });
   it("un saut le dit avant de partir : l'événement remonte ; sans élément, rien ne casse", () => {
     const el = { dispatchEvent: vi.fn() }; hinMelden(el); hinMelden(null);
