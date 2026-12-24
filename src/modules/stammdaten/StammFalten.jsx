@@ -1,7 +1,7 @@
 // ============================================================
 //  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE LIGNE PAR SECTION, UN TOUCHER L'OUVRE (ordre du Chef, transmis par COORD4 :
 //  au plus huit écrans ; la page en faisait plus de deux cent cinquante). « Alle öffnen » les ouvre toutes d'un coup.
-//  Ailleurs (`nur` : Dokumente), elles sont OUVERTES d'elles-mêmes, comme le 22.12., et un toucher les ferme.
+//  Avec `nur` (un autre écran), elles sont ouvertes d’elles-mêmes, et un toucher les ferme. Dokumente ne se replie plus du tout (Z5).
 //
 //  La liste des Mitarbeiter reste ouverte, en haut. Les autres sections montrent leur titre ; leur contenu reste monté
 //  (une saisie commencée, une lecture, une ancre : tout est encore là), seulement non affiché. Au-dessus de 620 px et à
