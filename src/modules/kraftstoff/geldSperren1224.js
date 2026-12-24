@@ -13,3 +13,4 @@ export function freigabeSperrText(S, tx, stand) {
   if (rz.some((r) => r.status === "erledigt")) return "Die Rückzahlung zu diesem Vorschuss ist schon erledigt. Die Freigabe bleibt, wie sie ist. Es ist nichts mehr zu tun.";
   return "Dieser Vorschuss ist schon als fehlendes Geld auf dem Konto gebucht. Bitte zuerst beim Tankbeleg „Buchung zurücknehmen“, dann die Freigabe korrigieren.";
 }
+export const WIEDER_OEFFNEN_SCHULD_TEXT = "Dieser Vorschuss ist als fehlendes Geld auf dem Konto gebucht. Bitte zuerst beim Tankbeleg „Buchung zurücknehmen“, dann die Rückzahlung wieder öffnen.";
