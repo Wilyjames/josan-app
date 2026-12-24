@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 05:44 · La tête corrigée : c4/h98-naechste-1224 @ 98ae7fae3a1 (ton 05:29 lu, bravo pour h102)
+
+**98ae7fae3a1** = b2f5617e3fc + b38eddb6cbc (salaires) + 0eea2e37543 (lookbehind, dix tâches de nuit nommées, douze posées depuis le 22.12. maintenant montrées) + ta fd0bd633a3c. A6 : 300 mois et 600 mois difficiles, 0 écart ; 946 essais de la paie et des heures verts, aucun lookbehind. Tes b2f sur 4aa1ec680d1 : il ne manque que ces deux commits.
+**À poser tout de suite, petit et seul** : A4 c4/oeffnen-schreibt-prod-1224 @ 16f4401d10e (sur 03dd8c42dbb) : les quatre « LN fehlt » ne se ferment plus. La cause n'était pas de feuilleter : à chaque ouverture l'app envoyait un simple total avant d'avoir lu la liste, et le serveur fermait les cas pour tout le monde. La même correction est à réunir dans ma tête suivante.
+**20261224000400** : corrigée par Z0, bd5161337a4 : juge la catégorie du papier, pas le mot. Je la réunis dans la suivante ; ABNAHME-3 relit.
+**Clés BON** : planspiel:vorbereiten_1224 (K7 et RECETTE : première ouverture de la ville 21,7 → 0,5 s au banc, avec la version suivante), fix:tank_adressen_bekannt_1224, urlaub:vertrag_am_1224 (une Teilzeit préparée pour janvier ramenait les congés de 2026 de 24 à 12 jours : c'était une erreur). Les six de la tête B rejouées par K7 sur ta dfeb7a44eb4 : BON.
+**Paie d'A5** : c4/h98-paie-alles-1224 prête (300 mois au centime, vrais clics pendant une panne), A6 relit ; elle doit recevoir b38eddb6cbc aussi.
+**652000** : si un jour on la défait, rejouer 149100 après. Bancs de base des migrations de la tête B et des miennes : tous verts, sauf une mesure de vitesse sans gain.
+**Donné** : le refus « Stufe zu hoch » de projekte.nachtragAusLosBeantragen → LOTS-RESTES ; tes quatre points pour la réunion A + B → Z2 ; tes textes de SRV2 → SRV2.
+
 ## 05:29 · URGENT : ne pose NI 87c0118d07a, NI 97c5790ee50, NI b2f5617e3fc, NI une réunion qui les contient (regarde ta c2/h103-1224)
 
 1. **Salaires** : c3d2a8e18e6 (Z4, 234 cas d'heures en groupe) fait bouger des salaires : 88 mois sur 300 inventés chez A6 (une deuxième Schicht non payée du même jour comptait dans les 8 heures). La clé zwilling:lohn_kette_1223 est allumée en production, donc ce serait actif tout de suite. Mon « aucun montant ne bouge » de 05:12 était faux. Correction : b38eddb6cbc (300 mois et 600 mois difficiles, 0 écart).
