@@ -9,10 +9,6 @@ import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigati
 import { lnKey } from '../../../ln/logic.js'
 import { phaseCOeffnen } from '../../../../lib/phasec.js'
 import { QM_AN_MARKE, berichtLegen, berichtWeg, kontrolleZiel, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
-import { bogenAndereLegen } from '../../../../lib/dokument/kontrolleVorbereitenTuer.js'
-/** 24.12. : la ville ne montre « Kontrolle jetzt machen » que si ce profil peut poser le Kontrollbogen ('0' = non ; sans mot : comme avant). */
-export const QM_BOGEN_MARKE = 'josan-planspiel-qm-bogen'
-const bogenWort = () => { try { return bogenAndereLegen() ? '0' : '1' } catch { return '1' } }
 import { handFenster } from '../../../planspiel1215/host/plan1222/hand/fenster.js'
 
 import { lohnSegmentMerken } from '../../../lohn/lohnSegmentMerken.js'
@@ -62,7 +58,6 @@ export function gestenAnschliessen({ rahmen, fenster = window, oeffnen = gesteOe
   }
   fenster.addEventListener('message', hoeren)
   try { if (qmInfoAn()) fenster.sessionStorage.setItem(QM_AN_MARKE, '1'); else fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* sans mémoire : la ville garde ses boutons cachés */ }
-  try { fenster.sessionStorage.setItem(QM_BOGEN_MARKE, bogenWort()) } catch { /* sans mémoire : comme avant */ }
   try { if (bisherAn()) fenster.sessionStorage.setItem(BISHER_MARKE, '1'); else fenster.sessionStorage.removeItem(BISHER_MARKE) } catch { /* idem */ }
-  return () => { fenster.removeEventListener('message', hoeren); try { fenster.sessionStorage.removeItem(QM_AN_MARKE); fenster.sessionStorage.removeItem(BISHER_MARKE); fenster.sessionStorage.removeItem(QM_BOGEN_MARKE) } catch { /* rien à ôter */ } }
+  return () => { fenster.removeEventListener('message', hoeren); try { fenster.sessionStorage.removeItem(QM_AN_MARKE); fenster.sessionStorage.removeItem(BISHER_MARKE) } catch { /* rien à ôter */ } }
 }
