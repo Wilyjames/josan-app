@@ -77,6 +77,7 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     for (const o of [{ poste: () => "" }, { ort: () => ORT(linkAdresse("/plan/kw52-2026")) }, { ort: () => ORT("/plan/kw52-2026") }, { ort: () => ORT("/?mat=x") }, { karte: async () => { throw new Error("hors ligne"); } }]) {
       v = VORAB(o); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled();
     }
+    { let ort = ORT(linkAdresse("/plan")); v = VORAB({ ort: () => ort, karte: vi.fn(async () => { ort = ORT("/"); }) }); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled(); }   // l'app a déjà retiré le lien quand les clés arrivent
     for (const a of ["/assistent", linkAdresse("/assistent"), "/?notif=n1"]) { v = VORAB({ ort: () => ORT(a) }); expect(await wilyStartVorab(null, v.opt), a).toBe(true); }
   });
 

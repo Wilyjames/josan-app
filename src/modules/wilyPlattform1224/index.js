@@ -55,12 +55,14 @@ export function WilyTor({ Feld, ...props }) {
 /** « Start » est la première page de l'app (josan:wily_startseite_1224) : le cadre et le champ partent dès que la personne et les clés sont
  *  lues, pendant que l'app attend encore ses données. Un compte sans profil de bureau, un lien vers une autre page, une clé éteinte : rien. */
 export function wilyStartVorab(Feld, { karte = () => import("../../data/backendFlag.js").then((m) => m.appConfigAbwarten()), poste = () => TOR.drole, akteur = aufAkteur, ort = () => location, los = () => bereiten(Feld) } = {}) {
+  // l'app retire `?ort=`, `?mat=`, `?fz=` de l'adresse dès qu'elle les a lus, souvent avant les clés : le lien se retient ici, tout de suite (un chemin seul n'en est pas un)
+  const alsLink = (() => { try { const o = ort(); return /[?&](?:ort|mat|fz)=/.test(o.search || "") && anderswo(o); } catch { return false; } })();
   let getan = false;
   const pruefen = async (drole) => {
     if (!drole || getan) return false;
     try {
       await karte();
-      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || anderswo(ort())) return false;
+      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || alsLink || anderswo(ort())) return false;
       getan = true; await los(); return true;
     } catch { return false; }
   };
