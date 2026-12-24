@@ -38,6 +38,11 @@ describe("Rechnungen eines Kunden, der nicht in den Stammdaten steht", () => {
   });
 });
 
+describe("offene Rechnungen ohne Namen ; leerer Rechnungsausgang", () => {
+  it("alle offenen", () => { for (const t of ["Welche Rechnungen sind noch offen?", "Gibt es noch offene Rechnungen?", "Wie viele offene Rechnungen haben wir?"]) expect(g(t), t).toContain("wi-f10: 3 Rechnungen sind noch nicht bezahlt, 1 davon überfällig."); });
+  it("nichts eingetragen : der Satz, nie 0 und nie « alles bezahlt »", () => { for (const t of ["Welche Rechnungen sind noch offen?", "Welche Rechnungen sind überfällig?", "Welche Rechnungen sind noch nicht bezahlt?", "Hat Kunde Eins schon bezahlt?", "Wie viel haben wir im Dezember in Rechnung gestellt?", "Wie hoch war die letzte Rechnung?"]) expect(g(t, mitR([])), t).toContain("Es ist noch keine Rechnung im Rechnungsausgang eingetragen."); });
+});
+
 describe("Ist die Woche abgerechnet?", () => {
   const F = { rechnungFehlt: [{ id: "a", baustelle: "Bahnhof Muster", tag: "2026-12-11" }] };
   it("eine Baustelle", () => {

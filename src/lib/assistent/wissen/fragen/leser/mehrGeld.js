@@ -18,6 +18,8 @@ import { OHNE_LOHN } from "./wirtschaft.js";
 const PRO = { view: "projekte" }, KOSTEN = { view: "statkosten" };
 const klein = (s) => txt(s).toLowerCase(), eng = (s) => teile(s).join(" "), summe = (l) => Math.round(l.reduce((s, n) => s + n, 0) * 100) / 100;
 const was = (x) => (/^([a-z]+)/.exec(txt(x.f.text)) || [])[1] || "", gesagt = (x) => txt((/〔([^〕]*)〕/.exec(txt(x.f.text)) || [])[1]);
+/** Ein leerer Rechnungsausgang ist keine Null offener Rechnungen : es ist nichts eingetragen. */
+export const KEINE_RECHNUNG = (ziel) => satz("Es ist noch keine Rechnung im Rechnungsausgang eingetragen.", [], { ziel, grenze: "Ob etwas offen ist, kann ich deshalb nicht sagen." });
 const OHNE_BETRAG = "Beträge stehen im Rechnungsausgang.";
 /** Der Name aus der Frage, gesucht in den eigenen Daten : genau gleich, sonst der eine, der ihn enthält. */
 function finden(name, namen) {
@@ -67,6 +69,7 @@ function wocheAbgerechnet(x, R, ziel) {
 function rechnungAntwort(x) {
   const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, R = liste(x.q.rechnungen).filter((r) => r.stufe !== "abgeschlossen"), art = was(x);
   if (art === "woche") return wocheAbgerechnet(x, R, ziel);
+  if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);
   const { name, l, fehlt } = rechnungenVon(x, R), wo = name ? `${name}: ` : "", zeile = (r) => rechnungZeile(x, r, ziel);
   if (fehlt) return satz(`Zu ${name} steht keine Rechnung im Rechnungsausgang.`, [], { ziel });
   if (art === "neueste") {

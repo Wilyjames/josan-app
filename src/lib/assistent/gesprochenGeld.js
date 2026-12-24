@@ -12,7 +12,8 @@ const FREMD = (name, { leute, ist }) => !ist(name, leute);
 /** « Rechnungen von diesem Monat », « von einem Kunden » : das ist kein Name. */
 const NAME = "(?!(?:dies|letzt|nächst|vorig|vergangen|welch|jede|heute|gestern|morgen|kw ?\\d|einem |einer |eines |ein |ich |wir |ihr |uns |mir |jemand|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter|kunden$))";
 export const geldFragen = ({ B: B0, Z, ZEIT }) => { const B = (quelle, neu, nur, wer) => (wer ? [...B0(quelle, neu, nur), wer] : B0(quelle, neu, nur)); return [
-  // Rechnungen : ein Kunde oder eine Baustelle
+  // Rechnungen : alle offenen (wi-f10, wie bisher), dann ein Kunde oder eine Baustelle
+  B("(?:welche|wie viele|gibt es|haben wir|zeig(?: mir)?)(?: noch| die| alle)* (?:rechnungen (?:sind|haben wir)(?: denn| jetzt| gerade)?(?: noch)? (?:offen|unbezahlt)|(?:offenen?|unbezahlten?) rechnungen(?: gibt es| haben wir| sind da)?(?: noch)?)", Z("wi-f10", "offen"), GELD),
   B(`(?:welche|wie viele|gibt es|haben wir|sind)(?: noch)?(?: offene| unbezahlte)? rechnungen (?:von|vom|für|an|bei) ${DEN}${NAME}(.+?)(?: (?:sind|haben wir|gibt es))?(?: noch)? (?:nicht bezahlt|unbezahlt|offen|noch offen)`, Z("wi-f14", "offen 〔$1〕"), GELD),
   B(`(?:welche|wie viele|gibt es|haben wir)(?: noch)? (?:offene|unbezahlte)n? rechnungen(?: haben wir| gibt es)?(?: noch)? (?:von|vom|für|an|bei) ${DEN}${NAME}(.+)`, Z("wi-f14", "offen 〔$1〕"), GELD),
   B(`(?:welche|wie viele)(?: offenen?)? rechnungen (?:sind|haben wir)(?: noch)? (?:bei|von|für|an) ${DEN}${NAME}(.+?)(?: noch)? (?:nicht bezahlt|unbezahlt|offen)`, Z("wi-f14", "offen 〔$1〕"), GELD),
