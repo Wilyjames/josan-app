@@ -93,6 +93,9 @@ const KANN_ZEIT = { zuletzt: new Set(["qm-f14", "qm-f13", "koo-f7", "mat-f12", "
 const KANN_WENIG = new Set(["wi-f12", "wi-f13", "fg-f8", "plan-f25", "mat-f15", "fz-f15", "fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
 /** Les noms possibles, à toucher : la même question avec le nom entier. */
 const vorschlagNamen = (name, personen, roh) => (name ? aehnliche(name, personen).map((p) => ({ text: p, ersetzen: mitName(roh, teile(name), p) })) : []);
+/** « Wer wohnt im Haus Muster? », ein Haus, das es nicht gibt : es wird ein Haus gesucht, keine Person ; die eingetragenen Häuser stehen zum Antippen da, sobald sie gelesen sind. */
+const HAUSWORT = /^(haus|pension|hotel|wohnung|ferienwohnung|apartment|appartement|monteurzimmer|unterkunft|gasthof|gästehaus|hostel)\b/i;
+const hausAntwort = (name, haeuser, roh) => ({ kopf: `„${name}“: Diese Unterkunft finde ich nicht.${haeuser.length ? " Meinst du eine davon?" : ""}`, zeilen: haeuser.slice(0, 8).map((h) => ({ text: h, ersetzen: mitName(roh, teile(name), h) })) });
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text } = {}) {
@@ -100,6 +103,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
   const f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   const statt = ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
+  const hausName = !ma && statt ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
   if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste/.test(r); f.roh = roh; f.personen = woerter.personen; }
   if (!ma && f && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
@@ -146,6 +150,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   }
   if (fehlt.length) return { ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: fehlt.map((name) => ({ name, schluessel: quellenSchluessel(name, f) })), frageGelesen: f };
   if (tot.length) return huelle({ gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Die Daten dazu konnten gerade nicht gelesen werden. Das heißt nicht, dass es nichts gibt.", ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) });
+  if (f.unbekannt && !L.nenntSelbst && HAUSWORT.test(f.unbekannt)) return huelle({ gemessen: true, rueckfrage: true, ...hausAntwort(f.unbekannt, liste(woerterVon(welt).haeuser).filter(Boolean), f.roh || f.text) });
   if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: MIT_PERSON.has(f.id) && namensForm(f.unbekannt) ? ((f.personen || []).length ? nichtGefunden(f.unbekannt) : LISTE_FEHLT(f.unbekannt)) : `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: MIT_PERSON.has(f.id) ? vorschlagNamen(f.unbekannt, f.personen, f.roh || f.text) : [] });   // jamais la réponse de tout le monde à la place d'une personne
   const sd = (welt.data && welt.data.stammdaten) || {};
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
