@@ -125,3 +125,8 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007600 | ereignis_ausgang_1224 (Aufnahme, Neuer Auftrag, Baustellenende, Nachweis läuft ab se ferment quand c'est réglé ; cloches des Abläufe effacés ; Panne sans liste de véhicules ; « Dokument ») | Z2 |
 
 **Prochain libre : 20261224007700**
+
+| 20261224007700 | auftraege_stapel_1224 (`zwilling_auftrag_weiter_1224` : clore un ordre et réserver le suivant en un appel ; `zwilling_auftraege_anlegen_1224` : créer plusieurs ordres en un appel) | SRV2 |
+| 20261224007800 | autonomie_stufen_mengen_1224 (`zwilling_autonomie_stufen_1222` : les niveaux du catalogue en une passe, mêmes niveaux) | SRV2 |
+
+**Prochain libre : 20261224007900**
