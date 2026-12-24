@@ -67,7 +67,8 @@ const FAELLE = [
 // balise au rendu de la production h96k : ces mots seuls changent, aucun montant, aucune heure.
 // S5, 24.12.2026 : comparé balise par balise à f58db7130e7 : le « W » de Wily à la place du « J » dans le bouton, et le Prüfassistent refait (8a539089799, ordre du Chef : phrase, liste alignée, pied de carte). Aucun montant, aucune heure, aucun mot en moins.
 // Réunion du train 33 (24.12.2026) : comparé balise par balise au train 32 : le seul écart est le bloc « Arbeitgeberanteile » de Z2 dans Konditionen (deux rendus sur six) ; aucun montant, aucune heure.
-const ECRAN_MD5_AUS = "4e7002ddcc12562ed637d8fb20095aba";
+// Réunion du train 34 (24.12.2026) : comparé balise par balise au train 33 : seule l'aide de la pastille « Abrechnung Baustelle » change (Z4 : « auf dem AZK-Konto » au lieu de « im Folgemonat ausgezahlt ») ; aucun montant, aucune heure.
+const ECRAN_MD5_AUS = "f4bb0c1164424b6b714150144d23df53";
 
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {

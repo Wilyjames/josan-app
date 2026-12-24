@@ -44,7 +44,7 @@ export function leichteAntwort(f) {
   const rest = f.saetze.filter((s) => s && s !== kopf), letzte = f.saetze.at(-1), frage = letzte !== kopf && /\?$/u.test(String(letzte.text || "")) ? letzte : null, fakten = rest.filter((s) => s !== frage && !s.grenze), woche = fakten.length <= 7 && fakten.every((s) => WOCHE.test(String(s.text || "")));
   const geld = rest.some((s) => s.grenze && GELD.test(String(s.text || ""))), wichtig = rest.filter((s) => s.grenze && WICHTIG.test(String(s.text || "")));
   const zeig = (s) => ({ ...s, text: leichtText(s.text), quelleText: "", ...(s.kopf || s.karte ? {} : { block: "leicht", grenze: false }) });
-  return { ...f, herkunft: null, saetze: [geld ? { ...zeig(kopf), text: `Wann dein Geld kommt, steht nicht in der App. ${leichtText(kopf.text)}` } : zeig(kopf), ...(geld ? fakten.filter((s) => /Büro|Lohnbuchhaltung/u.test(String(s.text || ""))) : woche ? fakten : fakten.slice(0, 3)).map(zeig), ...wichtig.map(zeig), ...(frage ? [zeig(frage)] : [])] };
+  return { ...f, herkunft: null, saetze: [geld ? { ...zeig(kopf), text: `Wann dein Geld kommt, steht nicht in der App. ${leichtText(kopf.text)}` } : zeig(kopf), ...(geld ? fakten.filter((s) => /Büro|Lohnbuchhaltung/u.test(String(s.text || ""))) : woche || /brauchst du \d+ Sachen/u.test(kopf.text) ? fakten : fakten.slice(0, 3)).map(zeig), ...wichtig.map(zeig), ...(frage ? [zeig(frage)] : [])] };
 }
 const T0 = (f) => String(((f.saetze || []).find((s) => s && s.kopf) || (f.saetze || [])[0] || {}).text || "");
 /** Niemand in der App des Mitarbeiters braucht « Bekannt sind neun Fragen … KW » : drei Fragen zum Antippen. */

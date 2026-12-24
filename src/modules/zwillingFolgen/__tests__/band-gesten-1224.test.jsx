@@ -65,3 +65,22 @@ describe("T2 · lot 14 · jour copié", () => {
     expect(kopieSicht({ gelesen: true, woche: [x("b", 0)] }, { gelesen: true, woche: [x("a", 0), x("b", 450)] }, ["a"]).satz).toBe("7,5 Std. offen in 1 anderen Schicht.");
   });
 });
+
+describe("T2 · lot 15 · Schicht abgesagt : l'équipe libérée", () => {
+  // mercredi, Nord a une Schicht sans personne ; Süd mercredi est annulée
+  const welt = () => { const st = voll(), w = klon(st.weeks[0]), b = w.blocks[0]; b.titles[2] = b.titles[0]; b.days[2] = klon(b.days[0]); for (const z of b.pers) z.perDay[2] = { ...klon(z.perDay[0]), gemeldet: "", maId: "", abgerechnet: "" }; return { ...st, weeks: [w, ...st.weeks.slice(1)] }; };
+  const absage = async (st) => folgenRechnen([{ art: "plan_aenderung", schicht: { woche: st.weeks[0].tag, block: 1, tag: 2 }, faelltAus: true }], { standVon: () => st, jetzt: J });
+  it("une autre Schicht est ouverte et l'équipe libérée peut la tenir : dit, avec ce qui reste ouvert après", async () => {
+    const e = await absage(welt()), s = folgenSicht(e.r);
+    expect(e.r.optionen[0].schritte.map((q) => q.personId).sort()).toEqual(["p3", "p4"]);   // les deux personnes de la Schicht annulée
+    expect(s.loesung.da).toBe(true);
+    expect(s.satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Beste Lösung für andere offene Schichten: 2 Personen springen ein. Danach ist alles besetzt.");
+  });
+  it("l'option n'emploie personne de l'équipe libérée : pas présentée comme sa suite", async () => {
+    const e = await absage(welt()), r = { ...e.r, optionen: e.r.optionen.map((o) => ({ ...o, schritte: o.schritte.map((q) => ({ ...q, personId: "fremd" })) })) };
+    expect(folgenSicht(r).loesung.da).toBe(false); expect(folgenSicht(r).satz).toMatch(/^15 Std\. fallen aus dem Auftrag\. 2 Personen werden frei\. Betroffen: /);
+  });
+  it("rien d'autre d'ouvert : la phrase d'avant", async () => {
+    const e = await absage(voll()); expect(folgenSicht(e.r).satz).toMatch(/^15 Std\. fallen aus dem Auftrag\. 2 Personen werden frei\. Betroffen: /);
+  });
+});

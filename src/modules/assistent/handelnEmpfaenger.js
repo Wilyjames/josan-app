@@ -194,7 +194,7 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   if (g.art === GRUPPE.TAUSCH) {
     // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
     const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
-    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    if (!darfPlan) { const { weitergeben, PLAN_GESTE } = await import("./voll1224/werMacht.js"), satz = txt((befehl.lesart && befehl.lesart.roh) || g.satz), antwort = satz ? weitergeben(PLAN_GESTE, { satz, kontext, jetzt }) : null; return { ...befehl, blockiert: true, ...(antwort ? { antwort } : {}), entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] }; }
     return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
   }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");

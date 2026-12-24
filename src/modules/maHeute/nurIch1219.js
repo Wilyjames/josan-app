@@ -17,7 +17,7 @@
 //  Pur, sans lecture ; aucune paie.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { gleicherName } from "../../lib/format.js"; import { ohneStille } from "../unterkunft/stilleBetten.js";
+import { gleicherName } from "../../lib/format.js"; import { ohneStille } from "../unterkunft/stilleSicht.js";
 
 export const NUR_ICH_SCHALTER = "ma:sicht_nur_ich_1219";
 export function nurIchAn() {
