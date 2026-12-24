@@ -51,6 +51,8 @@ describe("Karten am Telefon : jede Zelle nennt ihr Wort", () => {
   it("Bedarf der Woche rendert mit Umschlag", () => {
     expect(renderToStaticMarkup(createElement(WochenBedarfTafel, { kw: "2026-W46" }))).toContain("ukb-buchhaltung");
     expect(lies("modules/unterkunft/components/UnterkunftBuchhaltung.jsx").match(/<table/g)).toHaveLength(3);
-    expect(lies("modules/unterkunft/components/UnterkunftBuchhaltung.jsx").match(/table-scroll tbl-karten tk-dicht/g)).toHaveLength(3);
+    // Chef 24.12. : am Telefon wieder Tabellen mit ihrer Kopfzeile, wie am 22.12.
+    expect(lies("modules/unterkunft/components/UnterkunftBuchhaltung.jsx")).not.toContain("tbl-karten");
+    expect(lies("modules/unterkunft/components/UnterkunftBuchhaltung.jsx").match(/<table className="tbl"><thead>/g)).toHaveLength(3);
   });
 });
