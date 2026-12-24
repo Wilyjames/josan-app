@@ -4,3 +4,9 @@
 
 ## 24.12., 14:36 : audit et correction du serveur en profondeur
 Mot pour mot : « Tu dois faire un audit du serveur. Je ne sais pas si ça a déjà été fait, mais le serveur doit être corrigé en profondeur. La rapidité, la flexibilité, la sécurité, tout doit être corrigé en profondeur. En ce qui concerne le serveur. »
+
+## 24.12., 14:38 : personne sans travail
+« Partager ce boulot entre tes fenêtres. Quand une fenêtre a fini, tu lui donnes le nouveau boulot. Une fenêtre ne doit pas rester sans boulot. Tu dois te synchroniser avec toutes tes fenêtres au moins chaque 5 minutes et leur donner la prochaine marche à suivre s'il n'y a plus de travail ou s'il y a une question. Chaque 5 ou 10 minutes selon toi. »
+
+## 24.12., 14:43 : regarder la production, corriger les erreurs
+« Corrige ca.. également accès au compte test à la production. Tu dois savoir de temps en temps comment la production se comporte. Tu ne peux pas laisser les erreurs comme ça filer. C'est pas normal. Corrige toutes les erreurs. » (avec une capture de l'écran de démarrage ; « C'est pas bloqué. C'est le texte là que je veux que tu lises. »)

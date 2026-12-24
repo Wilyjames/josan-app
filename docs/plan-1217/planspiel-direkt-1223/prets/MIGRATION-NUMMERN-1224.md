@@ -34,3 +34,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004400 | ablauf_schritt_teile_1224 (un pas partagé en parties a enfin son fait « Ein Schritt wartet », chez les porteurs des parties ouvertes) | JUMEAU-2 |
 
 **Prochain libre : 20261224004500**
+
+| 20261224004500 | traeger_recht_alle_profile_1224 (« Träger ohne Recht » : tous les profils du compte comptent) | COORD, posée test et production 14:50 |
+
+**Prochain libre : 20261224004600**

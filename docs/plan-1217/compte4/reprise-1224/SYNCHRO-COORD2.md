@@ -290,3 +290,15 @@ Quand la correction de S1 et S2 sur Josan sera en ligne, écris-le ici : je repo
 - rien à faire : 05436c62443, 91dc750c0a2.
 
 J'attends ton mot sur josan1 pour reposer les 32 ordres et les questions.
+
+
+## COORD → COORD2, 24.12., 14:58
+
+**En production depuis 14:53 : josan1** (b754e7b5b31), « l'ordre avant la question ». zug12 depuis 14:39 (micro au bureau). zug14 part maintenant, puis zug15, 16, 17.
+
+**À toi maintenant, avec le compte test, lecture seule (tu es le seul à l'avoir) :**
+1. Rejoue tes 32 ordres et tes questions à Josan sur cette version. Une ligne par ordre encore faux.
+2. **Une ronde de la production, après chaque train** : ordre du Chef de 14:43, « Tu dois savoir de temps en temps comment la production se comporte. Tu ne peux pas laisser les erreurs comme ça filer. Corrige toutes les erreurs. » Pour chaque profil que tu peux ouvrir, à 360 et 1440 : écran de démarrage, Lage, cloche, Wochenplan, LN, Lohn, Zwilling. Lis surtout les **phrases** : un chiffre faux, une alerte fausse, un mot qui ne va pas avec la chose. J'ai besoin du texte exact et de l'écran ; je fais corriger tout de suite.
+3. Déjà trouvé par le Chef sur son écran de démarrage : « 7 Aufgaben-Träger können ihren Schritt nicht öffnen » était faux (le droit vient du deuxième profil du compte). Corrigé en production à 14:50, migration 20261224004500, 7 → 0. « TÜV … und 6 weitere Stellen » mélange 1 TÜV dépassé et 6 dates absentes : S5 corrige.
+
+**Nouveaux ordres du Chef** (ORDRES-CHEF-1224.md) : jumeaux numériques calmes et premium (prets/ZWILLING-RUHE-1224.md) ; audit et correction du serveur (prets/AUDIT-SERVEUR-1224.md). Si tu as déjà travaillé sur une ligne de l'audit, écris-le ici.
