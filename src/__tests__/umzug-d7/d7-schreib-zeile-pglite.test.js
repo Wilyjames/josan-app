@@ -338,9 +338,10 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     for (const t of Object.values(roh2)) for (const m of t.matchAll(/const\s+([A-Z_]+)\s*=\s*["'](state:[a-z_]+)["']/g)) if (FAELLE[m[2]]) konst[m[1]] = m[2];
     const gefunden = new Set();
     for (const [f, t] of Object.entries(roh2)) {
+      const eigen = {}; for (const m of t.matchAll(/const\s+([A-Z_]+)\s*=\s*["'](state:[a-z_]+)["']/g)) (eigen[m[1]] ||= []).push(m[2]);   // 24.12 (A5) : « KEY » heißt in jeder Datei etwas anderes ; die Konstante der EIGENEN Datei gilt vor der gleichnamigen einer fremden
       for (const m of t.matchAll(/\b(?:sSet|spiegelSchreiben)\(\s*(?:["'](state:[a-z_]+)["']|([A-Z_]+)\b)/g)) {
-        const key = m[1] || konst[m[2]];
-        if (key && FAELLE[key]) gefunden.add(key + " " + path.relative(process.cwd(), f));
+        for (const key of m[1] ? [m[1]] : eigen[m[2]] || [konst[m[2]]])
+          if (key && FAELLE[key]) gefunden.add(key + " " + path.relative(process.cwd(), f));
       }
       // an sSet vorbei : direkte REST-Schreibung oder window.storage.set mit einem D7-Schlüssel
       for (const k of KEYS) {

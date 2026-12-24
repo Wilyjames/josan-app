@@ -12,6 +12,7 @@
 //  Hors navigateur (rendu serveur des bancs), rien n'est injecté.
 // ============================================================
 import { css as APP_CSS } from "../styles.js";
+import { appStilStellen } from "../lib/feuillenPlatz1223.js";
 
 export const APP_STIL_ID = "josan-app-stil";
 let EINGESETZT = null; // le texte posé, pour ne réécrire que s'il change (HMR)
@@ -25,7 +26,7 @@ export function appStilEinsetzen(text = APP_CSS) {
   if (!el) {
     el = document.createElement("style");
     el.id = APP_STIL_ID;
-    document.head.appendChild(el);
+    appStilStellen(document.head, el);
   }
   if (el.textContent !== text) { el.textContent = text; SCHREIBUNGEN += 1; }
   EINGESETZT = text;

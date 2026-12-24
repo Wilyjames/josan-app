@@ -5,7 +5,7 @@
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
+import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
@@ -33,7 +33,7 @@ import {
 import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import { tauschPruefungAn, tauschPruefen, genehmigenFehler } from "../tauschPruefung1213.js"; import { TauschPruefungKarte } from "./TauschPruefung1213.jsx"; import { useTauschPruefungDaten } from "../useTauschPruefung1213.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import EinreichenImpakt from "./EinreichenImpakt1213.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213   // N3 Q2 6.T2 (13.12) : EinreichenImpakt, l'impact calculé au bureau, clé n3:q2_reste_1213 (AUS : jamais monté, rien lu)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—"); const zeitLbl = (iso) => (iso ? berlinZeit(iso) : "—");   // A3 23.12 : un check-in est une HEURE (de Berlin), pas un jour
-const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
+const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || (id && namenUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : id) || "—";
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
 export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {

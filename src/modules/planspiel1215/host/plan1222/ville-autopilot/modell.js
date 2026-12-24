@@ -59,7 +59,7 @@ function stufeObjekt(x, regler) {
     fragen: [
       { frage: hoch ? "Was ändert sich?" : runter ? "Warum eine Stufe tiefer?" : "Was fehlt noch?", antwort: hoch ? [`Bisher: ${wort(x.stufe)}.`, `Künftig: ${wort(x.ziel)}.`] : runter ? [`Der Verlauf trägt Stufe ${x.stufe} nicht: ${verlaufText(v)}.`, `Künftig: ${wort(x.ziel)}.`] : fehlt.map((b) => `${b.name}: ${b.text}.`) },
       { frage: "Was zeigt der Verlauf?", antwort: [`${verlaufText(v)}.`] },
-      { frage: "Wer hat die Stufe zuletzt geändert?", antwort: alt == null ? ["nicht gelesen"] : alt.length ? alt.slice(0, 3).map((a) => `${datumDe(a.am)}: Stufe ${a.von ?? "?"} → ${a.nach ?? "wie der Bereich"}${a.wieBereich ? ", wie der Bereich" : a.ausgesetzt ? ", ausgesetzt" : ""}${a.grund ? ` (${a.grund})` : ""}`) : [x.gesetzt ? "Einzeln eingestellt. Der Tag steht nicht unter den letzten 40 Änderungen." : "Niemand einzeln: Sie folgt dem Bereich."] },
+      { frage: "Wer hat die Stufe zuletzt geändert?", antwort: alt == null ? ["nicht gelesen"] : alt.length ? alt.slice(0, 3).map((a) => `${datumDe(a.am)}: Stufe ${a.von ?? "?"} → ${a.nach ?? "wie der Bereich"}${a.wieBereich ? ", wie der Bereich" : ""}${a.grund ? ` (${a.grund})` : ""}`) : [x.gesetzt ? "Einzeln eingestellt. Der Tag steht nicht unter den letzten 40 Änderungen." : "Niemand einzeln: Sie folgt dem Bereich."] },
       ...(x.ort ? [{ frage: "Wo in der App?", antwort: [x.ort] }] : []),
     ],
     gesten: [{ id: "regler", name: "Alle Stufen ansehen", ziel: linkAdresse("/zwilling_regler") }] };
@@ -94,7 +94,7 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = nu
   const anderswo = bereich && !hier.some((s) => s.art === "offen") ? (spurenVon(q, { jetzt }).spuren || []).filter((s) => s.art === "offen").length : 0;
   const raeume = anderswo ? RAEUME.map((r) => (r.id === "vorschlag" ? { ...r, leer: `Hier kein Vorschlag offen, in anderen Bereichen ${anderswo}` } : r)) : RAEUME;
   const stufen = raeume.map((r) => (r.id !== "stufe" ? (!S.spuren || teil ? { ...r, leer: S.spuren ? "nur zum Teil gelesen" : "nicht gelesen" } : r) : !A.gelesen ? { ...r, leer: "nicht gelesen" } : bereich === "geld" ? { ...r, leer: "Stufen bleiben fest" } : r));
-  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm, ausgesetzt: A.ausgesetzt, darfStufe: A.darf, seitUnklar: q.seit === null && A.darf }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
+  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
     lauf, tage: jeTag(S.spuren, jetzt), teil, zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
     ort: { schluessel: `autopilot:${ort.ort}`, titel, von: { titel: "Vorschläge", ziel: "org.vorschlag" }, nach: { titel: "Gedächtnis", ziel: "org.gedaechtnis" } } } };
 }

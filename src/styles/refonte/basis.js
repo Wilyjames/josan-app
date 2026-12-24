@@ -111,9 +111,10 @@ export const REFONTE_BASIS_CSS = `
    texte, coupé à deux lignes : la phrase disparaissait. La rangée passe à la ligne : le texte garde
    sa largeur, la pastille et la flèche vont dessous. L app MA (hors .shell) n est pas touchée. */
 @media (max-width:620px){
- .shell .content .jd-band-zeile .jd-zeile-knopf{flex-wrap:wrap;row-gap:4px}
- .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-text{flex:1 1 calc(100% - 40px)}
- .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-art{margin-left:calc(18px + var(--sp-2));max-width:calc(100% - 64px);white-space:normal}
+ .shell .content .jd-band-zeile .jd-zeile-knopf{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:2px var(--sp-2)}
+ .shell .content .jd-band-zeile .jd-zeile-knopf>*{grid-row:1}
+ .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-text{grid-column:2;min-width:0;-webkit-line-clamp:3;line-clamp:3}
+ .shell .content .jd-band-zeile .jd-zeile-knopf .jd-zeile-art{grid-row:2;grid-column:2/-1;justify-self:start;max-width:100%;padding:0;border:0;border-radius:0;white-space:normal}
 }
 /* ---- fin ANKER-css-seite-josan-zeile ---- */
 /* == ANKER-css-seite-karten-titel == RÈGLE COMMUNE. Sous 620 px, la première colonne d un tableau

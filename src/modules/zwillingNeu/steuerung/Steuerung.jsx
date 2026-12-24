@@ -101,12 +101,12 @@ function Einzelne({ d, bereich, steht, zeit, ...rest }) {
 }
 
 /** Le Bereich en trois mots : ce qu'il fait de lui-même ici. Pas lu : dit. */
-const kurzVon = (b) => {
+const kurzVon = (b, eng) => {
   if (b.zustand === "gestoppt") return tt("steht still");
   if (b.zustand !== "aus" && b.satz === "nicht gelesen") return tt("nicht gelesen");
   const n = b.zustand === "aus" ? 0 : [4, 3, 2].find((x) => b.selbst[x]);
   // le point peut être plus loin que ce qu'il fait : la ligne dit alors les deux, sans se contredire
-  return n ? `${zahl(b.selbst[n], tt("Ablauf"), tt("Abläufe"))} ${tt(TUT_KURZ[n])}` : tt(b.zustand === "laeuft" && b.stufe >= 2 ? "meldet bisher nur, darf mehr" : "meldet nur");
+  return n ? `${zahl(b.selbst[n], tt("Ablauf"), tt("Abläufe"))} ${tt(TUT_KURZ[n])}` : tt(b.zustand === "laeuft" && !eng && b.stufe >= 2 ? "meldet bisher nur, darf mehr" : "meldet nur");
 };
 /** L'arrêt où se tient le point : le réglage du Bereich ; sans réglage propre, ou pour un profil qui ne voit que ses Abläufe, le plus loin qu'ils aillent ; null = pas lu. */
 const haltVon = (b, eng) => (b.zustand === "gestoppt" ? 0 : b.zustand === "aus" ? 1 : b.stufe != null && !eng ? Math.min(b.stufe, 4) : b.satz === "nicht gelesen" ? null : [4, 3, 2].find((n) => b.selbst[n]) || 1);
@@ -117,9 +117,9 @@ function Bereich({ b, d, jetzt, reihe, eng, ...rest }) {
     <li className="zst-bereich" data-auf={auf ? "" : undefined}>
       <button type="button" className="zst-zeile" aria-expanded={auf} data-bereich={b.id} data-steht={steht ? "" : undefined} onClick={() => setAuf(!auf)}>
         <LinienIcon name={BEREICH_BILD[b.id] || "punkt"} size={18} strich={1.5} />
-        <span className="zst-text"><b>{tt(b.name)}</b><small>{kurzVon(b)}</small></span>
+        <span className="zst-text"><b>{tt(b.name)}</b><small>{kurzVon(b, eng)}</small></span>
         <Strecke n={haltVon(b, eng)} steht={steht} fest={!b.einstellbar && !steht} reihe={reihe} />
-        <span className="zst-tun">{tt(auf ? "Schließen" : tief ? "Einstellen" : "Ansehen")}</span>
+        <span className="zst-tun">{tt(auf ? "Schließen" : rest.darf && tief ? "Einstellen" : tief ? "Öffnen" : "Ansehen")}</span>
       </button>
       {auf ? (
         <div className="zst-auf">

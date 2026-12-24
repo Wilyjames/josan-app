@@ -230,6 +230,13 @@ export class PgRest {
     return aus;
   }
 
+  /** Die Spalten des Primärschlüssels (einmal nachgeschlagen). */
+  async schluesselVon(tab) {
+    this.pkArt = this.pkArt || new Map();
+    if (!this.pkArt.has(tab)) { const r = await this.seriell(() => this.db.query("select a.attname spalte from pg_index i join unnest(i.indkey) with ordinality k(nr, platz) on true join pg_attribute a on a.attrelid = i.indrelid and a.attnum = k.nr where i.indisprimary and i.indrelid = $1::regclass order by k.platz", ["public." + ident(tab)])); this.pkArt.set(tab, r.rows.map((x) => x.spalte)); }
+    return this.pkArt.get(tab);
+  }
+
   async tabelle(method, tab, u, sub, headers, body) {
     const t = "public." + ident(tab);
     const p = [...u.searchParams.entries()];
@@ -253,8 +260,9 @@ export class PgRest {
       const konflikt = u.searchParams.get("on_conflict");
       satz = `insert into ${t} (${spalten.map(ident).join(", ")}) select ${spalten.map(ident).join(", ")} from json_populate_recordset(null::${t}, $1::json)`;
       if (upsert || ignore) {
-        const ziel = konflikt ? konflikt.split(",").map(ident).join(", ") : null;
-        if (!ziel) throw new Error("upsert ohne on_conflict nicht unterstützt");
+        // ohne on_conflict nimmt PostgREST den Primärschlüssel
+        const ziel = konflikt ? konflikt.split(",").map(ident).join(", ") : (await this.schluesselVon(tab)).map(ident).join(", ");
+        if (!ziel) throw new Error("upsert: Tabelle ohne Primärschlüssel");
         satz += ignore ? ` on conflict (${ziel}) do nothing` : ` on conflict (${ziel}) do update set ${spalten.map((c) => `${ident(c)} = excluded.${ident(c)}`).join(", ")}`;
       }
       satz += " returning " + selectSql(sel);
