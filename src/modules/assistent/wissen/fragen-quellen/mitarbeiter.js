@@ -12,6 +12,9 @@ const wer = (ctx) => ({ id: txt(ctx.person && ctx.person.maId), name: txt(ctx.pe
 const istIch = (p, { id, name }) => !!p && ((!!id && txt(p.maId) === id) || (!nurIchAn() && !!name && gleicherName(p.name, name)));
 const akte = (sd, { id, name }) => { const M = (sd && sd.mitarbeiter) || []; return (id && M.find((m) => m && txt(m.id) === id)) || (nurIchAn() ? null : M.find((m) => m && gleicherName(m.name, name))) || null; };
 
+/** Ce dont « Noch offen » de Heute se sert, et son mot : tombé, il manque peut-être une ligne. */
+const OFFEN_AUS = [["state:fuhrpark", "Fahrzeug"], ["state:unterkunft", "Unterkunft"], ["state:material", "Material"], ["state:fahrgemeinschaft", "Fahrt"], ["state:antraege", "Anträge"], ["state:ist", "Zeiten"], ["state:ln", "Leistungsnachweise"], ["state:fuelreq", "Tanken"], ["state:personalakte", "Dokumente"]];
+
 /** Les heures de la feuille « Stunden », avec ses propres fonctions (S = maDesign2/stunden/Stunden.jsx), pour une période au lieu d'un mois affiché. Minutes nettes. */
 export function stundenRechner({ S, W, T, Sp, B, N, D, G, L, karte, sd }) {
   return ({ weeks, name, maId, jetzt, von, bis }) => {
@@ -31,7 +34,12 @@ export async function stundenModule() {
 
 export const QUELLEN = {
   /** « Noch offen » de son écran Heute, déjà calculé là (offenMerken1224.js) ; pas encore lu : null. */
-  async maOffen(ctx) { const { offenLesen } = await import("../../../maHeute/offenMerken1224.js"); for (let i = 0; i < 20; i++) { const l = offenLesen(wer(ctx).id); if (l) return l; await new Promise((r) => setTimeout(r, 150)); } return null; },
+  async maOffen(ctx) {
+    const [{ offenLesen }, { gefallenesNeuLesen }] = await Promise.all([import("../../../maHeute/offenMerken1224.js"), import("../../../../lib/assistent/selbstLesen1224.js")]), fehlt = () => OFFEN_AUS.filter(([k]) => leseFehlerFuer(k)).map(([, w]) => w);
+    if (fehlt().length) { await gefallenesNeuLesen(); await new Promise((r) => setTimeout(r, 400)); }   // MA-1 24.12 : une lecture de Heute est tombée, la liste serait trop courte ; on la relit d'abord
+    for (let i = 0; i < 20; i++) { const l = offenLesen(wer(ctx).id), f = fehlt(); if (l) return f.length ? { liste: l, fehlt: f } : l; await new Promise((r) => setTimeout(r, 150)); }
+    return null;
+  },
   /** L'état des LN, case par case (semaine|bloc|jour) : seulement l'état. Le lecteur ne regarde que les Schichten de la personne. */
   async maLn() { const l = await kv("state:ln", {}); if (!l || typeof l !== "object" || Array.isArray(l)) return null; const { lnRecMitInhalt } = await import("../../../ln/logic.js"); return Object.fromEntries(Object.entries(l).map(([k, r]) => [k, lnRecMitInhalt(r)]).filter(([, r]) => r).map(([k, r]) => [k, { st: txt(r.st) }])); },
   async maZeiten() {
@@ -110,7 +118,7 @@ export const QUELLEN = {
     const { id } = wer(ctx); if (!id) return null;
     const [{ qualisVon }, { nachweisPruefung }, { fuhrparkRepository, FUHRPARK_KEY }, { verwaltungRepository }, qualis] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../ma-profil/nachweisStand.js"), import("../../../fuhrpark/repository.js"), import("../../../verwaltung/repository.js"), kv("state:qualis", [])]);
     const l = qualisVon(qualis, id); if (!l) return null;
-    const still = (p) => p.catch(() => null), [fp, vw] = await Promise.all([still(fuhrparkRepository.uebersicht()), still(verwaltungRepository.uebersicht())]);
+    const { selbstLesen } = await import("../../../../lib/assistent/selbstLesen1224.js"), still = (f, k) => selbstLesen(async () => { const d = await f(); return d && gelesen(k) ? d : null; }, { versuche: 2 }).then((r) => r.wert), [fp, vw] = await Promise.all([still(() => fuhrparkRepository.uebersicht(), FUHRPARK_KEY), still(() => verwaltungRepository.uebersicht(), "state:verwaltung")]);
     const verw = vw && gelesen("state:verwaltung") ? vw : null, fs = fp && gelesen(FUHRPARK_KEY) ? (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null : undefined;
     return { liste: l.map((q) => ({ id: q.id, name: txt(q.name), ablauf: txt(q.ablauf).slice(0, 10), pruefung: (nachweisPruefung(q, verw) || {}).status || null })), fuehrerschein: fs ? { nummer: fs.nummer ? "x" : "", gueltigBis: txt(fs.gueltigBis).slice(0, 10) } : fs };
   },

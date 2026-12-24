@@ -9,19 +9,23 @@
 // ============================================================
 import { leseFehlerFuer, leseFehlerOhneKopie, zustandNeuLesen, leseFehlerErneut } from "../leseFehler.js";
 import { planNeuLesen } from "../planUngelesen.js";
+import { leseBremseAn, aufLeseWiederDa } from "../../data/leseBremse.js";
 
 export const PAUSE_MS = 700, FRIST_MS = 9000;
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 const mitFrist = (p, ms) => { let u; return Promise.race([p, new Promise((_, nein) => { u = setTimeout(() => nein(new Error("Frist")), ms); })]).finally(() => clearTimeout(u)); };
+
+/** Der dritte Versuch kommt später : ein Funkloch dauert oft zwei, drei Sekunden. Hält die Lese-Bremse die Quelle zu, geht es weiter, sobald sie wieder antwortet (MA-1). */
+const bisWiederDa = (pause) => { if (!leseBremseAn()) return warten(pause * 3); let ab = () => {}; return Promise.race([warten(pause * 7), new Promise((r) => { ab = aufLeseWiederDa(() => r()); })]).finally(() => ab()); };
 
 /**
  * Eine Quelle lesen und beim ersten Fehlschlag von selbst noch einmal.
  * @param lesen () => Promise<Wert> ; null, undefined, eine Ausnahme oder die Frist heißen « nicht da »
  * @returns { da: true, wert } | { da: false, wert: null }
  */
-export async function selbstLesen(lesen, { versuche = 2, pause = PAUSE_MS, frist = FRIST_MS, gut = (v) => v !== null && v !== undefined, dazwischen = gefallenesNeuLesen } = {}) {
+export async function selbstLesen(lesen, { versuche = 3, pause = PAUSE_MS, frist = FRIST_MS, gut = (v) => v !== null && v !== undefined, dazwischen = gefallenesNeuLesen } = {}) {
   for (let i = 0; i < versuche; i++) {
-    if (i) { await warten(pause); await dazwischen(); }
+    if (i) { await (i === 1 ? warten(pause) : bisWiederDa(pause)); await dazwischen(); }
     try { const wert = await mitFrist(Promise.resolve().then(() => lesen(i)), frist); if (gut(wert)) return { da: true, wert }; } catch (e) { if (i === versuche - 1 && typeof console !== "undefined") console.warn("[josan] zweimal nicht gelesen:", e && e.message); }
   }
   return { da: false, wert: null };
@@ -55,4 +59,4 @@ export const nichtEingetragen = (was, { ziel = null, namen = [], hinweis = "", m
 export const keinRecht = (kopf, grenze = "", ziel = null) => ({ gemessen: false, recht: true, kopf, zeilen: [], ...(grenze ? { grenze } : {}), ...(ziel ? { ziel } : {}) });
 /** Zweimal versucht, der Server antwortet nicht. `nochmal` : die Frage, die der Knopf neu stellt. */
 export const NOCHMAL = "Nochmal lesen";
-export const panne = (a, nochmal = "") => ({ ...a, gemessen: false, panne: true, zeilen: a.zeilen || [], grenze: "Ich habe es zweimal versucht, der Server antwortet gerade nicht. Das heißt nicht, dass es nichts gibt.", ...(nochmal ? { nochmal } : {}) });
+export const panne = (a, nochmal = "") => ({ ...a, gemessen: false, panne: true, zeilen: a.zeilen || [], grenze: "Ich habe es mehrmals versucht, der Server antwortet gerade nicht. Das heißt nicht, dass es nichts gibt.", ...(nochmal ? { nochmal } : {}) });

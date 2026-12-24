@@ -33,6 +33,8 @@ const SAGT = {
   "→ Wen kann ich anrufen?": ["Wer ist der Teamleiter?", "Gib mir die Nummer vom Teamleiter", "Wer ist mein Chef?"],
   "→ Wann kommt mein Geld?": ["Wann krieg ich mein Geld?"], "→ Muss ich am Wochenende arbeiten?": ["Hab ich am Wochenende frei?"], "→ Muss ich morgen arbeiten?": ["Habe ich morgen frei?"],
   "→ Urlaub beantragen": ["Ich will nächste Woche Urlaub", "ich brauch am Montag frei"],
+  "Deine Dokumente stehen im Profil.": ["Wo finde ich meine Dokumente?", "Wo sind meine Papiere?"], "Die App gibt es nur auf Deutsch.": ["Wie ändere ich meine Sprache?", "Wie stelle ich die Sprache um?"],
+  "Das änderst du im Profil, unter „Meine Daten“.": ["Wie ändere ich meine Adresse?", "Wo ändere ich meine Telefonnummer?", "Wie ändere ich meine Bankverbindung?"],
   "Der Leistungsnachweis von heute ist gerade nicht gelesen.": ["Wo ist der Leistungsnachweis?", "Der Kunde will unterschreiben", "Der Leistungsnachweis fehlt"],
 };
 // Ce que Josan sait déjà : la phrase passe sans être touchée.
