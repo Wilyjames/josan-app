@@ -327,10 +327,10 @@ Les six se fondent ensemble sur zug33 (9819ec171f8) sans conflit ; c'est ce bât
 | Tankbeleg, Krank, Urlaub | arrive une fois | oui | une seule ligne |
 | Leistungsnachweis | arrive une fois | oui | le plus récent reste |
 | PSA bestätigt | arrive une fois | oui | une seule reste |
-| Schaden avec photo | arrive une fois, photo attachée | oui | non joué |
+| Schaden avec photo | arrive une fois, photo attachée | oui | deux Meldungen, chacune une fois |
 | Photo dans le chat | arrive une fois | oui | deux messages restent deux |
 | Material : retour, Verlust, Übergabe | arrive une fois | retour : oui | total juste ; Übergabe acceptée ici et refusée là : la première réponse reste, l'autre téléphone le lit (lot 21) |
-| Kontrollbogen, signature | arrive une fois | non joué | non joué |
+| Kontrollbogen, signature | arrive une fois, avec l'heure du geste | oui | une seule signature |
 | Checkliste, signature | arrive une fois, avec l'heure du geste | oui | une seule signature |
 
 ## Journée à 360 sur zug33
