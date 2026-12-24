@@ -13,3 +13,9 @@
 /* La réponse à une phrase, et les exemples à toucher. */
 .ps-antwort { display: grid; gap: var(--sp-3); overflow-wrap: anywhere; }
 .ps-antwort .ps-luecke, .ps-antwort .pa2-wer { min-width: 0; }
+/* A1 24.12. : « Im Plan aufgefallen », en tête de « Zu tun ». */
+.ps-hinweise { display: grid; gap: var(--sp-1); padding-block-end: var(--sp-2); overflow-wrap: anywhere; }
+.ps-hinweis { min-width: 0; padding: 0 var(--sp-3); border-radius: var(--r-s); background: var(--st-warn-fl); font-size: var(--fs-md); line-height: 1.5; color: var(--tinte); }
+.ps-hinweis-rot { background: var(--st-gefahr-fl); }
+.ps-hinweis > summary { min-height: var(--tap); padding-block: var(--sp-2); cursor: pointer; }
+.ps-hinweis-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-3); padding-block: var(--sp-1); }

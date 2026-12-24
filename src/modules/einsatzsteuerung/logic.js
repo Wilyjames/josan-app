@@ -4115,6 +4115,7 @@ export const STRATEGIE = {
   FREIWILLIGE: "freiwillige",
   ERFAHRUNG: "erfahrung",
   LAST_TEILEN: "last_teilen",
+  KURZE_WEGE: "kurze_wege",   // A1 SMART 24.12.2026, V5 §7.4.3 : « Bevorzuge diese Woche kurze Wege »
   BENUTZERDEFINIERT: "benutzerdefiniert",
 };
 
@@ -4150,6 +4151,7 @@ export const STRATEGIE_LABEL = {
   [STRATEGIE.FREIWILLIGE]: "Zuerst, wer sich gemeldet hat",
   [STRATEGIE.ERFAHRUNG]: "Zuerst die erfahrensten Leute",
   [STRATEGIE.LAST_TEILEN]: "Die Arbeit gleichmäßig verteilen",
+  [STRATEGIE.KURZE_WEGE]: "Zuerst die kürzesten Wege",
   [STRATEGIE.BENUTZERDEFINIERT]: "Eigene Gewichtung",
 };
 
@@ -4172,6 +4174,8 @@ export const STRATEGIE_SATZ = {
     "Die Leistungsbewertung wiegt dreimal so schwer. Bei gleicher Bereitschaft geht der erfahrenere Mensch vor.",
   [STRATEGIE.LAST_TEILEN]:
     "Schon geleistete Stunden des Monats und der Woche wiegen dreimal so schwer. Wer viel gearbeitet hat, rückt nach hinten, damit sich die Arbeit verteilt.",
+  [STRATEGIE.KURZE_WEGE]:
+    "Die Nähe zur Baustelle wiegt dreimal so schwer. Wer höchstens 15 km entfernt wohnt, steht dann auch vor einer Meldung „ich will arbeiten“ aus mehr als 50 km. Ohne berechnete Strecke zählt die Postleitzahl.",
   [STRATEGIE.BENUTZERDEFINIERT]:
     "Die Gewichte werden von Hand gesetzt. Nur für den Fall, dass keine der Vorgaben passt.",
 };
@@ -4186,6 +4190,7 @@ export const STRATEGIE_REIHENFOLGE = [
   STRATEGIE.FREIWILLIGE,
   STRATEGIE.ERFAHRUNG,
   STRATEGIE.GUENSTIG,
+  STRATEGIE.KURZE_WEGE,
   STRATEGIE.LAST_TEILEN,
   STRATEGIE.WENIGSTE_AENDERUNGEN,
 ];
@@ -4196,6 +4201,7 @@ export const GEWICHT_SCHLUESSEL = [
   "willArbeiten", "note", "satz", "monatsLast", "zertifikatExpiriert",
   "arbzgWarnung", "wochenLastMax", "wochenLast",
   "bereitsGeplant",   // U7.1 : neuf, ZERO par defaut
+  "naehe",   // A1 24.12 : combien de fois compte la proximité (NAEHE_BONUS) ; UN par défaut, donc le classement d'hier
 ];
 
 /** Le jeu de base : EXACTEMENT les poids d'aujourd'hui, plus le nouveau à
@@ -4214,7 +4220,7 @@ export const GEWICHT_SCHLUESSEL = [
  *  et je l'ai réintroduite trois étapes plus tard. Une évaluation
  *  paresseuse ne coûte rien ; une évaluation au chargement coûte un cycle
  *  d'imports. */
-export const gewichteBasis = () => ({ ...GEWICHT, bereitsGeplant: 0 });
+export const gewichteBasis = () => ({ ...GEWICHT, bereitsGeplant: 0, naehe: 1 });
 
 export const strategieGewichte = () => ({
   [STRATEGIE.AUSGEWOGEN]: gewichteBasis(),
@@ -4255,6 +4261,7 @@ export const strategieGewichte = () => ({
     wochenLast: Math.round(GEWICHT.wochenLast * 3 * 1000) / 1000,
     wochenLastMax: Math.round(GEWICHT.wochenLastMax * 3 * 1000) / 1000,
   },
+  [STRATEGIE.KURZE_WEGE]: { ...gewichteBasis(), naehe: 3 },
 });
 
 /** Les poids d'une stratégie. `Benutzerdefiniert` part de la base et
@@ -4322,7 +4329,7 @@ export const STRATEGIE_UNANTASTBAR = [
 export function baremId(gewichte) {
   const g = gewichte || {};
   const teile = GEWICHT_SCHLUESSEL
-    .filter((k) => typeof g[k] === "number" && Number.isFinite(g[k]))
+    .filter((k) => typeof g[k] === "number" && Number.isFinite(g[k]) && !(k === "naehe" && g[k] === 1))   // A1 24.12 : la proximité au poids d'hier ne change pas l'empreinte des barèmes déjà écrits
     .map((k) => `${k}=${g[k]}`);
   if (!teile.length) return "";
   // Somme de controle simple et STABLE — pas un hachage cryptographique :
@@ -4556,6 +4563,7 @@ export const GEWICHT_LABEL = {
   wochenLastMax: "Wochenstunden überschritten",
   wochenLast: "Stunden in der Woche",
   bereitsGeplant: "Schon eingeplant",
+  naehe: "Nähe zur Baustelle",
 };
 
 /** Ce qu'un poids est devenu, en un mot de métier : il pèse PLUS, MOINS, il
