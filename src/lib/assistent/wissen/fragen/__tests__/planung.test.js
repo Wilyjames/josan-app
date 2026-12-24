@@ -33,7 +33,7 @@ describe("S1-FRAGEN · Planung", () => {
   });
   it("plan-f6: offene Posten der genannten Woche", () => {
     const e = frag("Welche Posten sind in KW 51 offen?");
-    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 1 Posten ist ohne Person.");
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Posten sind ohne Person.");
     expect(frag("Welche Posten sind in KW 52 offen?").antwort.kopf).toContain("Alle geplanten Posten sind besetzt");
     expect(frag("Welche Posten sind in KW 40 offen?").antwort.kopf).toContain("noch keinen Wochenplan");
   });
