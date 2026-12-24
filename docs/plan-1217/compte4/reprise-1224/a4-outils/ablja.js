@@ -1,0 +1,9 @@
+const o2=async()=>{let o=await kv("state:fuelreq"); while(typeof o==="string")o=JSON.parse(o); return o;};
+const s=await neu("j","kraftstoff",390),p=s.page; await s.geh("/fuel"); await warte(2500); await p.evaluate(()=>{const b=[...document.querySelectorAll("button")].filter(e=>e.offsetParent&&/^\W*Belege & Geld/.test(e.innerText.trim()))[0]; b&&b.click();}); await warte(2500);
+for (const [id,re,anker,tag] of [["t-b-foto",/Beleg ablehnen/,"kraftstoff.beleg-ablehnen-dialog","abl"],["t-b-zwei",/Teilweise annehmen/,"kraftstoff.beleg-teilannahme-dialog","teil"]]) {
+ const k=p.locator(`[data-anker="kraftstoff.teilbelege-pruefung"][data-beleg="${id}"]`); await k.scrollIntoViewIfNeeded(); await k.getByRole("button",{name:re}).click(); const d=p.locator(`[data-anker="${anker}"]`); await d.waitFor();
+ await p.setViewportSize({width:390,height:420}); const los=d.locator(".btn-prim").last(); await los.click(); await warte(400); log(tag,"leer:",(await d.locator("[role=alert]").allInnerTexts()).join(" / ")); await bild(p,tag+"-leer-tastatur");
+ await d.locator("input[type=radio]").first().check(); for(const t of await d.locator("textarea").all()) await t.fill("Betrag auf dem Foto nicht lesbar"); for(const i of await d.locator("input:not([type=radio]):not([type=checkbox])").all()){ log("  Feld",await i.getAttribute("placeholder"),await i.inputValue()); if(!await i.inputValue()) await i.fill("30,00"); }
+ await los.click(); await warte(2500); log(tag,"Blatt noch da",await d.count(), await d.count()?(await d.locator("[role=alert]").allInnerTexts()).join("/"):"", "Toast",(await p.locator(".toast").allInnerTexts()).join()); await p.setViewportSize({width:390,height:844});
+ const o=await o2(), b=o.belege.find(x=>x.id===id); log("  Beleg",b.status,JSON.stringify({ablehnung:b.ablehnungen||b.ablehnung,teil:b.teilannahme,betrag:b.betragGeprueft}).slice(0,400),"Anfrage",o.anfragen.find(x=>x.id===id.replace("t-b","t-a")).status); }
+await s.zu(); delete S.j;

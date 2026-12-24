@@ -46,3 +46,16 @@ Rouges aussi sur la production seule : aud-d11-kraftstoff-leitstand, audit-knopf
 ## De « Akzeptiert » à « RE gesetzt » (24.12., 12:10, 1440 et 390)
 - Un LN accepté par document sort de « Fehlend », entre dans « Abrechnung › RE setzen », et « RE setzen ✓ » le range sous « Erledigt ». Mon doute de 12:00 (le 15.12. annoncé manquant) venait de mon LN inventé, qui portait de faux numéros de Schicht : pas un défaut de l'app.
 - Vrai défaut trouvé en le vérifiant : « Zeile aufnehmen » ne rangeait pas la Schicht de la ligne. Réparé, b553a9053b0 ; « Rückgängig » la retire. 2963 essais verts.
+
+## Tout le module LN, 22.12. contre maintenant (24.12., 12:20)
+Avant : a638160e5ba avec CLES-AVANT-1222-CORRIGE. Maintenant : h176 plus nos trois lots, clés de production. 15 onglets. À 1440 : Chefin, LN-Management, Qualitätsmanagement, Teamleiter. À 390 : Chefin, LN-Management, Teamleiter. Einsatzleiter, Projektmanager et Verwaltung n'ont pas le module dans le banc, avant non plus. Compté : titres, boutons et champs visibles, boutons hors de l'écran, boîtes neuves.
+| Écart | Cause | Suite |
+|---|---|---|
+| « Akzeptieren » d'une carte entière gris tant que chaque fichier n'a pas été ouvert | clé `ln:box_datei_zuerst_1223`, A2, 23.12., tranchée par COORD4, pas une règle du Chef | éteindre la clé ; prouvé : un clic suffit, le jour refusé reste refusé (515bb0c4c38 ne dépend pas de la clé) |
+| Archiv › Postfach à 390 : filtres derrière « Filter » | 1fdb5598e05 | chez CSS-TELEFON (488ada20abf refait) |
+| Longues listes dans une boîte à 390 | ordre du Chef, 24.12. | rien |
+| Rechnungen à 1440 : une table dans une boîte neuve de 558 px (`table-scroll ts-karten`) | listes du bureau | chez CSS-BUERO (« bureau sans boîtes ») |
+| Qualitätsmanagement : « LN anfordern », « Aus Datencenter zuordnen » partis | 75d1e1b860a : le serveur les refusait | rien, droits inchangés |
+| « LN anfordern » devenu « Erneut erinnern » ; une carte déjà vérifiée passée sous « Erledigt » | état juste | rien |
+| LNW-Vorbereitung : puces « Alle, Sakra, Funktionscode » absentes | dans l'essai, les seuls LN incomplets sont ceux des projets, maintenant dans leur carte | rien |
+Aucun bouton hors de l'écran, aucune page trop large.

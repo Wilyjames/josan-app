@@ -1,0 +1,2 @@
+await reset(); const s=await auf("a","kraftstoff",390),p=s.page; await s.blatt(0); await p.locator("[data-feld=leistung_datum] input").first().fill("2026-12-22"); await p.keyboard.press("Tab"); await warte(500); log((await p.locator("[data-feld=leistung_datum]").innerText()).replace(/\n+/g," | ")," || ",(await p.locator("[data-feld=person]").innerText()).replace(/\n+/g," | ")); await bild(p,"leist");
+await s.sende(); await warte(2500); log(JSON.stringify(await s.stand())); await sim.lauf(); await zeig("Lauf"); log(JSON.stringify(sim.belege)); await s.zu(); delete S.a;

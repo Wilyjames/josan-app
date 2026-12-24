@@ -1,0 +1,4 @@
+await reset(); const [a,b]=await Promise.all([auf("a","kraftstoff",390),auf("b","chefin",1440)]); if(VOR) await VOR(a,b);
+const na=await a.blatt(0), nb=await b.blatt(0); await a.sende(); await warte(2000); log(na,nb,"a:",JSON.stringify(await a.stand())); await b.sende(); await warte(2500); log("b:",JSON.stringify(await b.stand())); await bild(b.page,TAG+"-zwei-b"); await zeig("zwei Personen");
+// 3 · der Dienst schweigt: die Freigabe bekommt nie eine Antwort
+let offen=0; await a.page.context().route(/kraftstoff_lexoffice_vorschau_senden/,()=>{offen++;}); await a.blatt(0); await a.sende(); const t=Date.now(); for(const s of [5,12,20,32]){ await warte(Math.max(0,s*1000-(Date.now()-t))); const st=await a.stand(); log("stumm",s+"s",JSON.stringify(st)); if(!/Wird gesendet/.test(st.knopf.join())) break; } await bild(a.page,TAG+"-stumm"); await zeig("stumm"); await a.zu(); await b.zu(); delete S.a; delete S.b;
