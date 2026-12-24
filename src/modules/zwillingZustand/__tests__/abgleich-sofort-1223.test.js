@@ -7,7 +7,8 @@ import { nachMelden } from "../laden.js";
 import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
 
-const m = (n, regeln = ["ln_fehlt"]) => ({ gemessen: regeln, fakten: Array.from({ length: n }, (_, i) => ({ id: `${regeln[0]}:f${i}`, regel: regeln[0], titel: `P-${i}`, frist: null, schwere: "rot", daten: {} })) });
+// sans titulaire, seulement par le catalogue : ce poste ne sait pas si le fait lui revient, il attend la réponse
+const m = (n, regeln = ["ln_fehlt"], mehr = {}) => ({ gemessen: regeln, fakten: Array.from({ length: n }, (_, i) => ({ id: `${regeln[0]}:f${i}`, regel: regeln[0], titel: `P-${i}`, frist: null, schwere: "rot", daten: {}, katalog_id: "k", ...mehr })) });
 let gemeldet, server, lesen;
 const lauf = (ms) => vi.advanceTimersByTimeAsync(ms), liste = () => { const jetzt = Date.now(); return wasLiegtBei({ profil: "chefin", jetzt, teile: teileAusApp("chefin", { jetzt, speicher: null, dazu: { SPAETER: [] } }) }); };
 beforeEach(() => {
@@ -22,6 +23,11 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
     const t0 = Date.now(); zustandBeobachten(m(2)); await lauf(1000); zustandBeobachten(m(40)); await lauf(1000); zustandBeobachten(m(99));
     expect(abgleichStand()).toBe("laeuft"); expect(liste().nichtGelesen).toContain("Abgleich mit dem Wochenplan"); expect(liste().laedt).toContain("Abgleich mit dem Wochenplan");
     await lauf(2500); expect(gemeldet.map((x) => [x[0] - t0, x[1]])).toEqual([[4000, 99]]); expect(abgleichStand()).toBe(null); expect(liste().nichtGelesen).not.toContain("Abgleich mit dem Wochenplan");
+  });
+  it("23.12 : ce qui revient sûrement à ce profil est dans la liste tout de suite, entier, avant la publication ; la relecture n'y change rien", async () => {
+    const f = m(7, ["ln_fehlt"], { inhaber: ["chefin"] }); zustandBeobachten(f); expect(abgleichStand()).toBe("laeuft"); expect(gemeldet).toHaveLength(0);
+    const vorher = liste(); expect(vorher.nichtGelesen).not.toContain("Abgleich mit dem Wochenplan"); expect(vorher.zahlen.offen).toBeGreaterThan(0);
+    await lauf(3000); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); expect(liste().zahlen).toEqual(vorher.zahlen);
   });
   it("des mesures sans pause ne repoussent pas l'envoi au-delà de cinq secondes ; un second lot part cinq secondes après le premier, pas une minute", async () => {
     const t0 = Date.now(); for (let i = 1; i <= 8; i++) { zustandBeobachten(m(i)); await lauf(1000); }
