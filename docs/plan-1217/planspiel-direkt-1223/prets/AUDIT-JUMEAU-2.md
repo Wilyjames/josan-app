@@ -37,7 +37,23 @@ Pour chaque clé : où l'écran se tait, qui porte la chose au serveur, est-ce q
 
 ## 2. Les Abläufe, version 1 et version 2
 
-**Ouvert** : pas commencé.
+Ce que j'entends par là : version 2 = l'écran « Entscheidungen & Abläufe » du Leitwerk d'après le Planspiel (clé `zwilling:nach_planspiel_1223`, allumée en production) ; version 1 = l'écran d'avant, qui revient si la clé s'éteint. Banc : mêmes réglages que la section 3.
+
+| Point | Ce qu'on voit aujourd'hui | Défaut | Corrigé par | En production |
+|---|---|---|---|---|
+| V2 › « Laufend (8) » : les huit fiches ouvertes une à une | chaque fiche dit Jetzt, Bei, Seit, Warum, Bis, Sonst, Woher, « Fertig, wenn », et tous les pas avec leur porteur | rien à dire | — | — |
+| V2 › « Hängt : Austritt eines Mitarbeiters » › « Weitergeben » | la question « Materialwirtschaft bekommt jetzt die Aufgabe … » ; « Ja, weitergeben » crée l'Aufgabe, l'Ablauf passe de « Hängt » à « Läuft », Frist 29.12. | va au bout | — | — |
+| V2 › « In Verzug : Leistungsnachweis » › « Öffnen » | mène à l'écran Leistungsnachweise | va au bout | — | — |
+| **Qui reçoit le pas** : Mein digitaler Zwilling du porteur | l'Einsatzleitung porte deux pas (« Fahrzeugausfall in der Einsatzplanung berücksichtigen », Frist heute ; « Betroffene Schichten bis zur Erneuerung absichern ») : aucun des deux dans son Zwilling. Le Fuhrpark et la Verwaltung, eux, les voient | le fait « Ein Schritt wartet » part avec la ligne de catalogue de l'Ablauf entier et sans titulaire : il va aux profils de cette ligne, jamais au porteur du pas s'il n'y est pas (serveur : `zwilling_netz_spiegeln`) | f716cfd26f8 (migration 20261224004300) | à poser |
+| Un Ablauf du déclencheur à la fin : « Krankmeldung oder Absage » (4 pas) | avec le lot ci-dessus : la Verwaltung ouvre son pas depuis son Zwilling, « Erledigt und weitergeben » ; l'Einsatzleitung reçoit le pas 3, le fait ; la Lohnbuchhaltung fait le pas 4 ; « Dieser Ablauf läuft nicht mehr », et chez la direction « Heute erledigt (1) ✓ » | va au bout | — | — |
+| La feuille qui s'ouvre sur un pas (« Schritt öffnen ») | chez le porteur lui-même : « Sonst: Der Ablauf geht nicht weiter. » et « Wer dran ist: nicht gelesen. » | l'écran ne lit pas qui porte le pas (pour un préavis « Frist morgen: … », l'identifiant ne commence pas par `netz:`, la recherche échoue). Fichier `zwillingNeu/kern/liste.js` (`schrittVon`), ouvert par une fenêtre Z : **dit à COORD** | — | **ouvert chez l'autre fenêtre** |
+| Un pas partagé en parties (`teile`) | le serveur ne pose aucun fait pour lui (la tâche s'appelle `…:folge_n:teil_k`, il cherche `…:folge_n`) | à vérifier : les porteurs des parties le voient-ils dans leur Zwilling ? | — | **ouvert** |
+| V2 › « Katalog » : les 700 Abläufe (705 avec la clé) passés au peigne | aucun nom vide, aucun mot de machine, aucun pas sans titre ni porteur, aucun « Danach startet » vers un Ablauf inconnu | deux noms en double dans « Ressourcen » : « Übung starten » trois fois, « Übergabe nachbearbeiten (Lager) » deux fois (le nom vient de `plan1222/heute/worteTitel1223.js`) : on ne sait pas lequel on ouvre. **Dit à COORD** | — | **ouvert chez l'autre fenêtre** |
+| V2 › les six autres Abläufe en cours, joués jusqu'à la fin | pas encore | **ouvert** | | |
+| V2 › « + Neu » (le formulaire), « Vorschläge », « Ablauf abbrechen » | formulaire vu, pas encore joué | **ouvert** | | |
+| V2 › « Lohn-Monat » | lu (11 pas, deux « Hängt ») ; ses gestes mènent à la paie : fenêtre Z4, pas joué | — | — | — |
+| V1 (clé éteinte) : mêmes dossiers, même état | pas commencé | **ouvert** | | |
+| Essai déjà rouge sur la production | `planspiel1215/lesen/__tests__/signale.test.js` attend 81 migrations « lohn », il y en a 82 | pas de moi, dit à COORD | — | — |
 
 ## 3. Les signaux
 
@@ -66,5 +82,5 @@ Banc : app de production construite ici, monde inventé (`welt-faelle`), clés d
 | Même Kette, après « Ja geben » | le pas dit encore « noch zu genehmigen » à côté de « Freigegeben von: … », avec le bouton « Ausführen » ; le résumé compte « noch zu genehmigen 1 » | le mot ment : le Ja est donné, il reste à exécuter. Le mot vient de `src/modules/ketten/wortlaut.js` (`STAND_WORT.zu_genehmigen`), rendu dans `ketten/components/ErsatzVorbereiten.jsx` (lignes 197 et 321). Ce fichier a été ouvert le 23.12. (commits 127e0e8d719, dbd41b9b2b8 : Ersatzkette) : **dit à COORD pour la fenêtre qui l'a ouvert** | — | **ouvert chez l'autre fenêtre** |
 | Leitwerk › « Optionen, die bald verfallen » | plus de cent lignes identiques ; « (nachweis_laeuft_ab) » écrit en code | déjà corrigé par le lot prêt de Z1 (af59a75ea23, h140, dans la file) | Z1 | dans la file |
 | Leitwerk › « Offener Punkt ohne Katalogzeile » | ligne sans nom | vient du serveur (`zwilling_buero_offen_lesen`) pour un fait sans `katalog_id` ; dans le banc ce sont des faits inventés sans catalogue. À vérifier en production (lecture seule, par COORD) s'il en existe | — | **ouvert** |
-| Leitwerk › « Einzelne Ausfallpunkte » | des identifiants à la place des noms (« pa-fz-1 », un identifiant de personne) | repli sur l'identifiant quand le nom n'est pas lu ; à suivre jusqu'à la lecture | — | **ouvert** |
+| Leitwerk › « Einzelne Ausfallpunkte » | des identifiants à la place des noms (« pa-fz-1 », un identifiant de personne) | suivi jusqu'à la lecture (`zwilling/reel.js`) : le nom est le Kennzeichen du véhicule, ou le nom de la personne ; le repli sur l'identifiant ne sert que pour un véhicule sans Kennzeichen ou une personne qui n'existe que dans le plan. Le monde du banc en contient, la production non | aucun | — |
 | Regelkreis | pas encore joué | **ouvert** | | |
