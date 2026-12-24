@@ -31,6 +31,16 @@ export const GESTEN = Object.freeze({
     if (!id || !tage.length) return null;
     return { ereignisse: tage.map((t) => ({ art: "ausfall", personId: id, von: t, bis: t })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
   },
+  /** Fuhrpark · ein Fahrzeug geht in die Werkstatt oder wird stillgelegt : il manque à partir d'aujourd'hui (ou de `von`), comme une panne. */
+  fahrzeug_aus({ fahrzeugId, kennzeichen = "", von = "", bis = "" } = {}) {
+    const id = txt(fahrzeugId); if (!id) return null;
+    return { ereignisse: [{ art: "panne", fahrzeugId: id, ...(iso(von) ? { von: iso(von) } : {}), ...(iso(bis) ? { bis: iso(bis) } : {}) }], wer: txt(kennzeichen), ziel: txt(kennzeichen) ? { ausfall: { wie: "fahrzeug", name: txt(kennzeichen) } } : null };
+  },
+  /** Unterkunft · Vertrag beenden : la maison n'est plus là pour l'équipe qui y dort. */
+  unterkunft_ende({ hausId, name = "" } = {}) {
+    const id = txt(hausId); if (!id) return null;
+    return { ereignisse: [{ art: "unterkunft_weg", hausId: id }], wer: txt(name), ziel: null };
+  },
 });
 export const GESTEN_NAMEN = Object.freeze(Object.keys(GESTEN));
 
