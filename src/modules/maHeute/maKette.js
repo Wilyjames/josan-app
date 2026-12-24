@@ -32,7 +32,7 @@ const GUT = new Set(["ok", "info"]);
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
- * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt }] }
+ * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
@@ -108,7 +108,7 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
     const tage = (a.schichtTage || []).filter(Boolean).sort();
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
-    const folge = !tage.length ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
+    const folge = !tage.length ? "" : a.sperrt === undefined ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
     teile.push(`${a.name} ${vorbei ? `ist am ${datumVoll(a.bis)} abgelaufen` : `läuft am ${datumVoll(a.bis)} ab`}${folge}`);
     dStand = a.sperrt === true && (tage.length || vorbei) ? "gefahr" : "warn";   // 23.12. : sans Sperre activée, un rappel
     const rest = teile[0].slice(a.name.length + 1);

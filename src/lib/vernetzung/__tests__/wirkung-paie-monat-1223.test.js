@@ -11,6 +11,7 @@ import { vernetzungLeserKarteSetzen } from "../leser.js";
 import { jaSagen } from "../ausfuehren.js";
 import { registrieren } from "../wirkung/paie.js";
 import { LOHN_FAELLE, LOHN_TEXT, _bancLohnMonat, lohnMonatVergessen } from "../wirkung/paieMonat1223.js";
+import { lohnAuftraegeLesen } from "../../../modules/zwillingNeu/ablaeufe/lohnAuftraege.js";
 import { inhaltVon } from "../../../modules/zwillingNeu/mein/auftraege.js";
 import * as V from "../../../modules/lohn/kette1223/vorbereiten.js";
 
@@ -55,6 +56,19 @@ describe("was der Lauf vorbereitet", () => {
     for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g))).toBeLessThanOrEqual(3);
     for (const drole of ["einsatzleiter", "qm", "teamleiter", "fuhrpark"]) { lohnMonatVergessen(); gelesen = 0; angelegt.length = 0; R.ich = { ...LOHN, drole }; await vernetzungLauf(p); expect([gelesen, angelegt.length], drole).toEqual([0, 0]); }
   });
+});
+
+describe("was die Person im Lohn-Monat sieht", () => {
+  const lesen = (l) => lohnAuftraegeLesen("2026-11", { lesen: async () => l });
+  it("je Auftrag Schritt, Person und Betrag ; Erledigtes, andere Monate und fremde Aufträge nicht", async () => {
+    const l = [auftrag("kraftstoff"), auftrag("vorschuss"), auftrag("freigabe"), { ...auftrag("kraftstoff"), entwurf: { id: "weg", monat: "2026-11" } }, { ...auftrag("fuhrpark"), entwurf: { id: "f1", monat: "2026-10" } }, { geste: "pl.x", entwurf: {} }];
+    const r = await lesen(l); expect(r.map((x) => x.schritt)).toEqual(["abzuege", "vorschuss", "freigabe"]); expect(r[1].worauf).toContain("Cem Probe");
+  });
+  it("nicht gelesen ist null ; ohne Lohn-Bereich oder ohne Schalter wird nicht gefragt", async () => {
+    expect(await lesen(null)).toBe(null); let n = 0; const p = { lesen: async () => { n += 1; return []; } };
+    R.ich = { ...LOHN, drole: "qm" }; expect(await lohnAuftraegeLesen("2026-11", p)).toEqual([]); R.ich = LOHN; karte({}); expect(await lohnAuftraegeLesen("2026-11", p)).toEqual([]); expect(n).toBe(0);
+  });
+  it("kein Betrag heißt alles, was offen ist, nicht null Euro", () => expect(auftrag("vorschuss").entwurf.betrag).toBe(null));
 });
 
 describe("das Ja", () => {

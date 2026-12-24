@@ -43,7 +43,7 @@ describe("parcours du nouveau Mitarbeiter : la porte et la chaîne", () => {
   });
   it("la pièce qui expire nomme le jour de la Schicht, jamais « am  weg »", () => {
     const w = maKette({ schicht: null, dokumente: { ablauf: [{ name: "Schein", bis: "2027-01-01", schichtTage: ["2027-01-04", "2027-01-05"], sperrt: true }] }, heute: "2026-12-24" });
-    expect(JSON.stringify(maKette({ schicht: null, dokumente: { ablauf: [{ name: "Schein", bis: "2027-01-01", schichtTage: ["2027-01-04"] }] }, heute: "2026-12-24" }))).toContain("deine Schicht bleibt geplant");   // ohne Sperre (Chef, 23.12.): nur eine Erinnerung
+    expect(JSON.stringify(maKette({ schicht: null, dokumente: { ablauf: [{ name: "Schein", bis: "2027-01-01", schichtTage: ["2027-01-04"], sperrt: false }] }, heute: "2026-12-24" }))).toContain("deine Schicht bleibt geplant");   // ohne Sperre (Chef, 23.12.): nur eine Erinnerung
     expect(JSON.stringify(w)).toContain("sonst fällt deine Schicht am Mo 04.01. weg (und 1 weitere Schicht)");
     expect(lies("modules/maHeute/components/DeinStand.jsx")).toContain("? x.tag : x.datum instanceof Date ? isoDay(x.datum)");
   });

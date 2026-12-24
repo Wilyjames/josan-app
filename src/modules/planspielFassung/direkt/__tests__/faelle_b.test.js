@@ -48,9 +48,9 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     try {
       schalterLeserSetzen(() => ({})); expect(von(await bau(neu([ref])), 'Neuer Auftrag')).toBeUndefined()
       schalterLeserSetzen(() => ({ 'planspiel:neuer_auftrag_1223': 'an' })); expect(von(await bau(neu([])), 'Neuer Auftrag')).toBeUndefined()
-      const f = von(await bau(neu([ref])), 'Neuer Auftrag'); expect(f).toMatchObject({ zustaendig: 'projektmanager', ort: 'projektmanager', objekt: 'projekt:P-1', titel: 'Übungsheim: neuer Auftrag, die Baustelle ist nicht vorbereitet' })
+      const f = von(await bau(neu([ref])), 'Neuer Auftrag'); expect(f).toMatchObject({ zustaendig: 'projektmanager', ort: 'projektmanager', objekt: 'projekt:P-1', titel: 'Übungsheim: neuer Auftrag, Baustelle vorbereiten' })
       expect(f.folgen.map((x) => x.ort)).toEqual(['projektmanager', 'einsatzleitung', 'material', 'unterkunft', 'fuhrpark'])
-      const zwei = von(await bau(neu([ref, '0123456789abcdef'])), 'Neuer Auftrag'); expect(zwei.titel).toBe('2 neue Aufträge sind nicht vorbereitet'); expect(zwei.eintraege.map((x) => x.name).sort()).toEqual(['Projekt nicht gelesen', 'Übungsheim'])
+      const zwei = von(await bau(neu([ref, '0123456789abcdef'])), 'Neuer Auftrag'); expect(zwei.titel).toBe('2 neue Aufträge: Baustellen vorbereiten'); expect(zwei.eintraege.map((x) => x.name).sort()).toEqual(['Projekt nicht gelesen', 'Übungsheim'])
       expect(JSON.stringify(zwei)).not.toMatch(/undefined|NaN|0123456789abcdef/)
     } finally { schalterLeserSetzen(null) }
   })

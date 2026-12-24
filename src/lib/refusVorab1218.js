@@ -59,6 +59,9 @@ const ECHT = Object.freeze({ an: () => readFromKarte()[REFUS_VORAB_SCHALTER] ===
 const quellen = () => quellenBanc || ECHT;
 
 const profileVon = (a) => [a.drole, ...(Array.isArray(a.droles) ? a.droles : [])].map((x) => (x == null ? "" : String(x))).filter(Boolean);
+/** « Alles lesen » (planspielFassung/direkt/lesesicht.js) : le moteur lit comme la Geschäftsführung, `selbst` garde la personne. Ce que le serveur n'ouvre
+ *  PAS par ce droit (20261223149100) se juge sur elle ; ailleurs l'acteur n'a pas de `selbst` et rien ne change. */
+const alsPerson = (q) => ({ ...q, akteur: () => { const a = q.akteur(); return a && a.selbst ? { ...a, ...a.selbst } : a; } });
 const maSitzung = (a) => !!a && (a.drole === "mitarbeiter" || a.rolle === "mitarbeiter");
 
 /** Un droit de la table vivante porté par un profil du compte : true / false ; null = on ne sait pas. */
@@ -79,6 +82,9 @@ function karteAus(q, k) {
 /** Les droits que lit planbar_medizinisch_berechtigt() : la liste du serveur, mot pour mot. */
 export const PLANBAR_MEDIZIN_RECHTE = Object.freeze(["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", "dokumente.medizinisch.select"]);
 
+/** UN de ces droits suffit ; un seul inconnu et aucun oui → on ne sait pas. */
+const eins = (q, namen) => { const l = namen.map((r) => recht(q, r)); return l.includes(true) ? true : l.includes(null) ? null : false; };
+
 /** Les règles (même nom que la garde serveur). Chacune rend true / false / null (inconnu). */
 export const REGEL = Object.freeze({
   LEITUNG: (q) => recht(q, "sonder.vollzugriff"),
@@ -87,20 +93,28 @@ export const REGEL = Object.freeze({
     if (typeof q.bautagebuch === "function") return q.bautagebuch();
     const k = q.karte();
     if (k && typeof k === "object" && Object.keys(k).length && k[BAUTAGEBUCH_KARTE] !== "an") return false;   // carte lue, module éteint
-    return recht(q, "baustellen.write");
+    return recht(alsPerson(q), "baustellen.write");
   },
   MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) : null; },
   // SRV1 : verbandbuch_lesen = arbeitsunfall_an ET hat_recht_fuer(ich, 'lesen.verbandbuch') (20261113432240)
-  VERBANDBUCH: (q) => (karteAus(q, UNFALL_KARTE) ? false : recht(q, "lesen.verbandbuch")),
+  VERBANDBUCH: (q) => (karteAus(q, UNFALL_KARTE) ? false : recht(alsPerson(q), "lesen.verbandbuch")),
   // SRV1 : arbeitsunfaelle_eigene = arbeitsunfall_ich : arbeitsunfall_an ET team_ma_konto (20261113432240)
   UNFALL_EIGEN: (q) => (karteAus(q, UNFALL_KARTE) ? false : REGEL.MA_KONTO(q)),
   // SRV1 : zwilling_regler_garde / zwilling_leitstand_garde = zwilling_konto_profile non vide (bueroKonto, leserRpc.js)
   BUERO: (q) => (typeof q.buero === "function" ? q.buero() : null),
   // C2-PROFILE13 (23.12.2026) : planbar_medizinisch_berechtigt() (20261106120500) — UN de ces droits suffit
-  PLANBAR_MEDIZIN: (q) => { const l = PLANBAR_MEDIZIN_RECHTE.map((r) => recht(q, r)); return l.includes(true) ? true : l.includes(null) ? null : false; },
+  PLANBAR_MEDIZIN: (q) => eins(q, PLANBAR_MEDIZIN_RECHTE),
+  // 23.12.2026 : ma_status_lesen = hat_recht_fuer(ich, 'schreiben.plan') (20261108208100)
+  PLAN_SCHREIBEN: (q) => recht(alsPerson(q), "schreiben.plan"),
+  // planspiel_tagesberichte_kurz_1223 = tagesbericht_konto() « leitung » (20261223154000), sans l'ouverture « alles lesen »
+  TAGESBERICHT_KURZ: (q) => recht(alsPerson(q), "sonder.vollzugriff"),
+  // lohnkosten_je_baustelle = personalkosten.select OU lohn.select (20261113433299)
+  LOHNKOSTEN: (q) => eins(alsPerson(q), ["personalkosten.select", "lohn.select"]),
+  // admin-accounts « list » = kontoTor (supabase/functions/admin-accounts/index.ts)
+  KONTEN_LISTE: (q) => eins(alsPerson(q), ["sonder.vollzugriff", "sonder.mitarbeiter_einladen", "ansicht.diagnose"]),
 });
 /** Les règles qui jugent un DROIT de la table : seules celles-là regardent la suppléance du jour. */
-const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH, REGEL.PLANBAR_MEDIZIN]);
+const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH, REGEL.PLANBAR_MEDIZIN, REGEL.PLAN_SCHREIBEN, REGEL.TAGESBERICHT_KURZ, REGEL.LOHNKOSTEN, REGEL.KONTEN_LISTE]);
 
 const vorabFehler = () => Object.assign(new Error(VORAB_TEXT), { code: "42501", vorab: true });
 
@@ -130,11 +144,18 @@ async function vertretungDarf(q, regel) {
   const profile = await VERTRETUNG.get(k);
   if (!profile) { VERTRETUNG.delete(k); return true; }   // pas lisible : le serveur juge
   if (!profile.length) return false;
-  const a = q.akteur() || {};
-  return urteil({ ...q, akteur: () => ({ ...a, droles: [...(Array.isArray(a.droles) ? a.droles : []), ...profile] }) }, regel) !== false;
+  const a = q.akteur() || {}, plus = (x) => ({ ...x, droles: [...(Array.isArray(x.droles) ? x.droles : []), ...profile] });
+  return urteil({ ...q, akteur: () => ({ ...plus(a), ...(a.selbst ? { selbst: plus(a.selbst) } : {}) }) }, regel) !== false;
 }
 const vertretungFragen = (q, regel) => RECHT_REGELN.has(regel) && typeof q.vertretung === "function" && typeof q.karte === "function"
   && (q.karte() || {})[VERTRETUNG_RECHT_KARTE] === "an" && !maSitzung(q.akteur());
+
+/** Une demande faite D'AVANCE (planspielFassung, vorratTor.js) : part-elle ? Clé AUS → oui, comme hier. Droits pas encore lus → `sonst`. Aucune lecture. */
+export function vorabOffen(regel, sonst = true) {
+  const q = quellen();
+  try { if (q.an() !== true) return true; } catch { return true; }
+  const u = urteil(q, regel); return u === null ? sonst : u;
+}
 
 /** Avant l'appel. → false : clé AUS (l'appel d'hier part au même tour) ; true : demander ; une promesse : demander après elle.
  *  Lève le refus si la règle dit non (ou qu'un refus est retenu). */
