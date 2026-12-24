@@ -478,3 +478,8 @@ Déjà relevé le 23.12. (section 3 ici, section 4 de `SRV2-SCHNELL-2.md`) ; la 
 - « eine Hand » (durée) : `perf:zwilling_stufe5_1222`, allumée en production, manquait au banc. Avec elle : 37 → 9 ms au banc ; sur la grande base inventée, 120 → 7 ms, même réponse.
 - W4 (ordre 3.1 / 3.2) : la politique Pilot-Passage était posée avant la 3.2 dans le banc, après elle en production.
 - `c2-cles-2bis-1219` n'était pas rouge : son rapport manquait dans mon arbre d'essai.
+
+## 31. Un stockage de fichiers muet — `c4/lot-stockage-muet-1224` @ 8d08fe237da
+Si le stockage ne répond pas du tout, la lecture attendait 30 s puis échouait, sans relire la base ; l'enregistrement, fait dans la base, était annoncé comme échoué (aussi en `dual`, la production d'aujourd'hui). Maintenant : la base prend le relais après 5 à 6 s de silence, puis tout de suite pendant une minute ; l'enregistrement attend 10 s au plus.
+Essais : 7 neufs. Voisins : 47 fichiers, 694 verts ; 7 rouges, dont 5 de ce lot, corrigés et rejoués. Restent deux bancs m02, qui comparent les migrations à un relevé ancien de la production ; le lot ne touche aucune migration.
+Protocole pour la base de test : `SRV2-SCHNELL-DATEIEN-TEST.md`.
