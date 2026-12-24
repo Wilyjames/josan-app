@@ -29,6 +29,10 @@ const CSS = `.bpvs-liste{margin:0 0 8px;padding:10px 14px;border:1px solid var(-
 .bpvs .linkbtn{min-height:28px}
 @media (max-width:620px){.bpvs .linkbtn{min-height:44px;padding:0 10px}.bpvs-liste label{min-height:44px;align-items:center}.bpvs-liste input{width:20px;height:20px;margin-top:0}}`;
 
+/** LA PLACE (FONCTIONS-1). Au téléphone le Wochenplan range ses dépliants sous la grille (styles/wochenplan.js ⑥, order:1) : la carte les suit,
+ *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
+const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort{order:1;margin-top:var(--sp-3,12px);min-width:0}`;
+
 /** Le lundi (JJJJ-MM-TT) du jour de Berlin. */
 export function montagHeute(jetzt = Date.now()) {
   const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(jetzt));
@@ -100,5 +104,6 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
   const um = (nr) => setAus((a) => { const n = new Set(a); if (n.has(nr)) n.delete(nr); else n.add(nr); return n; });
   // un geste de « noch zu klären » ouvre l'écran de l'app où il se fait ; l'app juge le droit (suche/ziel.js)
   const geste = async (view) => { try { (await import("../../suche/ziel.js")).zuSchirm(view, ""); } catch (e) { toast(e && e.message ? e.message : String(e), "err"); } };
-  return <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} />;
+  return (<div className="bpvs-ort no-print" data-anker="plan.bester-plan-ort"><style>{ORT_CSS}</style>
+    <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} /></div>);
 }
