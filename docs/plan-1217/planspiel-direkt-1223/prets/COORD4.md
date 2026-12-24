@@ -1,5 +1,9 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 01:10 · 20261223675000 : BON confirmé, à poser
+
+ABNAHME-3 a aussi essayé « abgelehnt » : resté ouvert. Les cinq vrais cas restent ouverts, seuls les faux se ferment. Texte à prendre : c4/rouges-p1-1223 @ 742bb619c31 (pas celui de 7b6a26c8463).
+
 ## 01:06 · Nouvelle tête à mettre en ligne : c4/h98-konto-1223 @ 7b6a26c8463, sur ta production a969fa5e268
 
 - **Essais** : construite, s'ouvre sans erreur ; 13 520 tests verts sur 1 283 fichiers (Lage, navigation, cartes, Zwilling, Bestätigung) ; un seul rouge, un compte de fichiers de paie (80 devenu 81), corrigé et vert. La série entière et les bancs PGlite n'ont pas été joués sur ce sha. Aucun de tes fichiers n'est changé.
