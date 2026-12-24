@@ -587,7 +587,7 @@ export const K11_APP = Object.freeze([
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
-const MA3_QUELLE = Object.freeze({
+export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
     Object.freeze(["u,q", "u"]),
@@ -613,6 +613,14 @@ const MA3_QUELLE = Object.freeze({
     Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
     Object.freeze(["oderLuecke(tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\"),QUELLE.rechnungen", "tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
     Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
+  ]),
+  "src/modules/datencenter/components/DatencenterView.jsx": Object.freeze([
+    Object.freeze([" import { zahlOderStrich } from \"../../../lib/planUngelesen.js\";", ""]),
+    Object.freeze(["OderStrich(zahl)", ""]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"]),
   ]),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
     Object.freeze([" import { leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\";", ""]),
