@@ -71,6 +71,16 @@ describe("zwei Hörer, ein Satz", () => {
   it("der Anfang der Frage : wie viel, wie ändere ich, wo muss ich", () => {
     for (const [a, b] of [["die vier urlaub habe ich noch", "wie viel urlaub habe ich noch"], ["die ändere ich meine adresse", "wie ändere ich meine adresse"], ["du muss ich morgen hin", "wo muss ich morgen hin"], ["das kannst du", "was kannst du"], ["die vier monteure sind krank", "die vier monteure sind krank"]]) expect(zusammen(satz(a), satz(a), l).worte.join(" ")).toBe(b);
   });
+  it("zwei Aufträge in einem Satz stehen in der Liste, die Namen behalten ihre Sätze", () => {
+    const s = hausListe(HAUS, () => true).saetze; for (const x of ["und schreib ihm dass er", "und such mir einen ersatz für ihn", "und sag mir wer", "dafür ein"]) expect(s).toContain(x);
+    expect(s.join(" ")).not.toMatch(/[{}]/);
+  });
+  it("was frei gehört wurde und selbst in einem Satz des Hauses steht, bleibt (« frei haben » wurde « feierabend »)", () => {
+    const w = (l) => l.map(([word, conf, start]) => ({ word, conf, start, end: start + 0.3 }));
+    const e = w([["kann", 1, 0], ["ich", 1, 0.4], ["am", 1, 0.8], ["montag", 1, 1.2], ["frei", 0.86, 1.6], ["haben", 0.86, 2], ["und", 1, 2.4], ["wer", 1, 2.8]]);
+    const z = w([["kann", 1, 0], ["ich", 1, 0.4], ["am", 1, 0.8], ["montag", 1, 1.2], ["feierabend", 1, 1.6], ["und", 1, 2.4], ["wer", 1, 2.8]]);
+    expect(zusammen(e, z, { ...l, folge: () => true }).worte.join(" ")).toBe("kann ich am montag frei haben und wer");
+  });
   it("nichts gehört : nichts erfunden", () => { expect(zusammen([], satz("wer ist krank"), l).worte).toEqual([]); expect(zusammen(satz("ja"), [], l).worte).toEqual(["ja"]); });
   it("das Komma der Nachricht", () => {
     expect(mitKomma("Schreibe Joris Fernbach dass er morgen kommt")).toBe("Schreibe Joris Fernbach, dass er morgen kommt");
