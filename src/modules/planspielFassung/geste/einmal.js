@@ -30,7 +30,7 @@ const uhr = (ms) => (Number.isFinite(ms) ? new Date(ms).toLocaleString("de-DE", 
 /** Qui a la main, si ce n'est pas moi → { art: "laeuft"|"entschieden"|"teilweise", titel, satz } ; null : libre. `basis` : jusqu'où ma liste a lu (ms). PUR. */
 export function sperreVon(s, { marke, basis, jetzt, eigen = "" }) {
   if (!s || s.marke === marke) return null;
-  const name = s.von.includes("@") ? "" : s.von, wer = name ? `${name}${s.profil && s.profil !== name ? ` (${s.profil})` : ""}` : s.profil || "jemand anderem", weg = s.weg ? `„${s.weg}“, ` : "", dazu = `${eigen && s.gleich ? (eigen === s.gleich ? "Das ist derselbe Weg wie deiner. " : "Das ist ein anderer Weg als deiner. ") : ""}Hier wurde nichts geändert.`;
+  const name = s.von.includes("@") ? "" : s.von, wer = name ? `${name}${s.profil && s.profil !== name ? ` (${s.profil})` : ""}` : s.profil || "jemand anderem", weg = s.weg ? `„${s.weg}“, ` : "", dazu = `${eigen && eigen === s.gleich ? "Das ist derselbe Weg wie deiner. " : ""}Hier wurde nichts geändert.`;   // nur das Sichere: die Seite und « Entscheidungen » können denselben Weg anders nennen
   if (!s.stand) return jetzt - s.seit < ABLAUF_MS ? { art: "laeuft", nr: s.nr, titel: "Wird gerade übernommen", satz: `${weg}von ${wer}, seit ${uhr(s.seit)} Uhr. ${dazu}` } : null;
   if (!["ganz", "teilweise"].includes(s.stand) || !(s.um > basis)) return null;
   const rest = s.alle ? `${s.fertig} von ${n1(s.alle)} ${s.fertig === 1 ? "ist" : "sind"} erledigt` : "";

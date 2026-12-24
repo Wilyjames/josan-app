@@ -44,7 +44,7 @@ describe("ein Fall, eine Entscheidung", () => {
   });
   it("der andere liest, ob es sein Weg ist ; der rohe Titel steht nicht im Verlauf", async () => {
     const S = server(); await S.person("Anna", { weg: "die Person springt ein", wegRoh: "Muster springt ein" }).nehmen();
-    expect((await S.person("Ben", { wegRoh: "Muster springt ein" }).lage()).satz).toContain("Das ist derselbe Weg wie deiner."); expect((await S.person("Ben", { wegRoh: "Probe springt ein" }).lage()).satz).toContain("Das ist ein anderer Weg als deiner.");
+    expect((await S.person("Ben", { wegRoh: "Muster springt ein" }).lage()).satz).toContain("Das ist derselbe Weg wie deiner."); expect((await S.person("Ben", { wegRoh: "Probe springt ein" }).lage()).satz).not.toContain("derselbe Weg");
     expect(JSON.stringify(S.zeilen)).not.toContain("Muster springt");
   });
   it("nichts geschehen, oder zurückgenommen: der Fall ist wieder offen", async () => {
