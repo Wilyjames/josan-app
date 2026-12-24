@@ -39,6 +39,12 @@ describe("ligne 76", () => {
       expect(p.stundenSetzen).not.toHaveBeenCalled();
     }
   });
+  it("A4 24.12 : le plan pas entièrement lu : aucune heure ne part ; lu, elles partent", async () => {
+    const A = await lade({ [KEY]: "an" }), { wocheUngelesenMelden, wocheGelesen } = await import("../../../../lib/planUngelesen.js"); A._abgleichZuruecksetzen();
+    const p = { stundenSetzen: vi.fn(async () => ({ gespeichert: 2 })) }; wocheUngelesenMelden("14.12-20.12.26");
+    expect(await A.stundenAbgleichen(FAKTEN, SCH, { porten: p, heute: "2026-12-13" })).toBe(null); expect(p.stundenSetzen).not.toHaveBeenCalled();
+    wocheGelesen("14.12-20.12.26"); expect(await A.stundenAbgleichen(FAKTEN, SCH, { porten: p, heute: "2026-12-13" })).toEqual({ gespeichert: 2 });
+  });
   it("AN : un dépôt, puis rien avant une minute ; ensuite seulement ce qui a changé ; un refus se réessaie", async () => {
     const A = await lade({ [KEY]: "an" });
     A._abgleichZuruecksetzen();
