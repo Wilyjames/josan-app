@@ -48,3 +48,9 @@
   .lohn-pruef .kf-item > .psp-geste { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
   .lohn-pruef .kf-item:has(> .psp-geste :is(details[open], .psp-antwort)) > .psp-geste { grid-column: 1 / -1; grid-row: auto; }
 }
+
+/* A5 (24.12.2026, ABNAHME-3) — zwischen 621 und 1439 px war « Freigabe zurücknehmen » am rechten Rand abgeschnitten : die Spalte mit den Knöpfen
+   bleibt stehen, die Zahlen rollen darunter durch. */
+@media screen and (min-width: 621px) and (max-width: 1439px) {
+  .lohn-tbl :is(tr.lm-row, thead tr) > :last-child { position: sticky; right: 0; z-index: 1; background: var(--flaeche); box-shadow: -1px 0 0 var(--linie); }
+}
