@@ -136,7 +136,7 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 .shell .content [data-anker="unterkunft.buchhaltung"].kf-card>.row{margin:var(--sp-2) 0 var(--sp-3)}
 @media screen and (max-width:40rem){.shell .content [data-anker="unterkunft.buchhaltung"].kf-card>.tbl,.shell .content [data-anker="unterkunft.wochenbedarf"].kf-card .tbl{display:block;max-width:100%;overflow-x:auto}}
 /* CSS-TELEFON 24.12.2026 — les listes d'Unterkunft et des Fahrten défilent dans leur boîte (jusqu'à 120 000 px au téléphone avec soixante logements) ; une carte y fait deux écrans, donc dès la deuxième au téléphone */
-@media screen{.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte:nth-of-type(6)),.sec-b:has(>div:nth-child(12))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen and (max-width:620px){.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte:nth-of-type(6)),.sec-b:has(>div:nth-child(12))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 @media screen and (max-width:40rem){.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte~.uk-karte~.uk-karte),.lange-liste.lange-liste:has(>:nth-child(2))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
  /* la semaine d'un logement : sept jours sur une rangée, plus sept lignes */
  .uk-wochen-haus .tbl.tbl-karten>tbody>tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
