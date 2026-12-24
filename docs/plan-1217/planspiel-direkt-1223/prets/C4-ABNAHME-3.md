@@ -917,3 +917,26 @@ Neuf lignes vraiment écrites par l'app d'avant, données inventées.
 - Un cas fermé à la main et un fermé par l'app, tous deux avec une personne au plan : restent fermés. Aucune cloche de plus. Sa requête avait annoncé 4, puis 0. Rejouée : rien ne bouge. Nuit suivante : rien. La Verwaltung ouvre l'app : les 4 restent ouverts.
 - Six des huit cas sont des copies inventées d'un vrai cas de l'app. Retour (inverse) : non essayé par moi ; il ne fait rien, c'est voulu et écrit dedans.
 - Ma remarque sur 677000 (cas fermé après le premier jour) est donc réglée.
+
+## 24.12.2026 · correction de ma ligne sur le Wochenplan
+J'avais écrit « aucun mot Bahnarzt / Psycho dans les réponses du serveur ». **C'est faux.** Mon outil n'écoutait qu'après l'ouverture de l'app. Écouté dès le début (Einsatzleitung, Teamleiter, QM) : le serveur envoie la **liste des types** de documents avec leurs vrais noms, à ces profils aussi. Aucune personne n'est à côté. C'était déjà ainsi, Z0 n'y a rien changé. L'écran, lui, ne montre aucun de ces mots. Le verdict BON reste.
+
+## 24.12.2026 · Fristen (c4/h98-fristen-1224 @ e652e6ff471) : écran BON, un défaut plus ancien dans les données
+- Une ligne par personne, véhicule ou matériel ; « 17 Zeilen · 71 Fristen » dans mon monde. Lignes de 52 à 53 px à 360, 47 à 48 à 1440. Rien ne déborde.
+- Pièce médicale chez l'Einsatzleitung : le serveur ne l'envoie pas, elle n'est donc pas dans sa liste (35 Fristen au lieu de 71). Une pièce au nom médical rangée dans une autre catégorie s'écrit « Pflichtnachweis » (15 lignes sur 15). Recherche « Bahnarzt » : « Nichts gefunden ».
+- **DÉFAUT (déjà en production)** : la Geschäftsführung prépare la chaîne « Erneuerung » d'une pièce médicale, et `state:ketten` garde le vrai nom de la pièce avec le nom de la personne. Le serveur envoie les deux à l'Einsatzleitung. Source : `src/lib/ketten/erneuerung.js`, `kontextBasis.name` ; `objektId` porte aussi l'identifiant du type. À compter en production, lecture seule : `ABNAHME-3-ketten-medizin-zaehlen.sql` (essayée : 3 cas posés, 3 / 1 / 2 trouvés).
+- Reste, hors de cette liste : ailleurs sur la Lage, l'Einsatzleitung lit le nom d'une pièce au nom médical (« G25-Untersuchung ») si elle est rangée dans « Prüfung ». La règle du serveur suit la catégorie. À voir seulement si un tel type existe en production.
+
+## 24.12.2026 · Rentabilität @ 2d0b4152b45 (dans c4/h98-naechste-1224 @ d50031850de) : BON
+- Projektmanager, 360 et 1440 : « nicht gelesen » et « nicht alles gelesen », jamais 0. Geschäftsführung : page identique à avant.
+- Lecture du carburant tombée chez la Geschäftsführung, puis revenue : les vrais montants reviennent seuls en 60 s, les mentions partent. Aucun bouton « Erneut laden » sur la page.
+- Non essayé : PDF, Excel, CSV.
+
+## 24.12.2026 · les autres écrans de Z0 (naechste @ d50031850de)
+- **Radar « Wer ist nicht planbar » : BON.** QM et Geschäftsführung : les 3 mêmes personnes ; le QM lit « Pflichtnachweis (abgelaufen) », aucun mot médical.
+- **« gesperrt für » : BON.** Mêmes 3 personnes, mêmes fonctions, sans le nom médical chez le QM.
+- **Frage an Josan : le changement de Z0 n'est pas atteint** avec les clés de production ; avant et après, une autre réponse sort. Deux défauts plus anciens :
+  1. « Warum ist (Person) nicht planbar? » est compris comme un ordre : Josan prépare « Im Plan schreiben », en Entwurf (rien n'est écrit sans Ja). Vu chez QM, Geschäftsführung, Teamleiter, Projektmanager.
+  2. « Wer ist nicht planbar? » (QM, Geschäftsführung) : pour la personne bloquée par la pièce médicale, Josan donne « Erste Hilfe abgelaufen » et dit « deshalb nicht planbar ». La cause est fausse : ce papier ne la bloque pas.
+- **Tuile Koordination : non jugée.** Le nombre changé ne sert que dans le formulaire de Bericht de la Verwaltung, que mon outil n'a pas su ouvrir. Ce profil a le droit de lire les pièces.
+- Cas « sans réponse du serveur » sur ces écrans : non jugé ; les profils essayés ont eu leur réponse ou n'ont pas la page.
