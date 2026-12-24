@@ -50,6 +50,9 @@ const KOMPLEMENTE = Object.freeze({
     // JUMEAU-3 24.12 (zwilling:neue_baustelle_termin_1224, AUS : la carte rend null) : le moteur terminSuche branché, sur deux lignes existantes
     [' import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";', ""],
     ["<NeueBaustelleTermin stand={stand} heute={heute} />", ""],
+    // ZWILLING-SMART-4 24.12 (zwilling:ziel_drei_plaene_1224, AUS : la carte rend null) : « Ein Ziel, drei Pläne » sous « Ziel suchen », sur deux lignes existantes
+    [' import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";', ""],
+    ["<ZielPlanHost />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
     ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
     [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],
