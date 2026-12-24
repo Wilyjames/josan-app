@@ -13,6 +13,10 @@
 //   · une famille déjà tombée par une porte n'est pas essayée en masse par la porte de secours : la première demande part seule ;
 //   · une personne qui touche l'écran (« Erneut laden », un onglet) n'attend pas la fin de l'attente : un essai part, un seul par 2 s ;
 //   · l'essai a réussi : la source s'ouvre pour tous, et `aufLeseWiederDa` le dit (lib/leseWiederDa.js relit ce qui manquait).
+//  LE RÉSEAU REVIENT (tunnel, ascenseur) : une vingtaine d'écrans et de listes écoutent « online » et relisaient tout à la même seconde,
+//  pendant que la saisie gardée essayait de partir. Pendant RUECK_MS, les écritures passent tout de suite ; les lectures font la queue,
+//  dans l'ordre, SCHUB par TAKT_MS, une seule tant qu'une écriture est en route, après un court repos au hasard (tous les téléphones
+//  du même train ne demandent pas ensemble). Ce que la personne ouvre du doigt passe devant.
 //  Jamais freinés : une écriture, une porte inconnue, un refus (401, 403, 404 : le serveur a répondu), le téléphone sans réseau.
 //  Ce fichier n'importe rien (cycle : backendFlag.js le lit). L'interrupteur est POSÉ par data/backendFlag.js, la règle de nom des
 //  portes de lecture (lib/frische.js#istLeseRpc) par src/supabase.js.
@@ -22,6 +26,8 @@
 export const LESE_BREMSE_SCHALTER = "netz:lese_bremse_1224";
 export const STUFEN_MS = Object.freeze([2000, 5000, 15000, 30000]);
 export const GESTE_MS = 1500, GESTE_PAUSE_MS = 2000;
+
+export const RUECK_MS = 10000, SCHUB = 4, TAKT_MS = 200, RUECK_RUHE_MS = Object.freeze([300, 700]);   // repos : 300 ms, plus 0 à 700 au hasard
 
 let schalterLesen = () => false;
 export function leseBremseSchalterSetzen(f) { schalterLesen = typeof f === "function" ? f : () => false; }
@@ -73,9 +79,19 @@ function horchen() {
   if (horcht || typeof window === "undefined" || typeof window.addEventListener !== "function") return; horcht = true;
   window.addEventListener("click", () => { geste = Date.now(); }, { capture: true, passive: true });
   const weiter = () => { if (!offline() && !versteckt()) for (const t of [...TORE.values()]) if (t.ruht) { t.ruht = false; planen(t, 0); } };
-  window.addEventListener("online", weiter);
+  window.addEventListener("online", () => { rueckkehr(); weiter(); });
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", weiter);
 }
+const RUECK = { bis: 0, reihe: [], uhr: null, schreibt: 0 };
+function rueckkehr() { if (!leseBremseAn()) return; RUECK.bis = Date.now() + RUECK_MS; if (!RUECK.uhr) takten(RUECK_RUHE_MS[0] + Math.floor(Math.random() * RUECK_RUHE_MS[1])); }
+function takten(ms) { RUECK.uhr = setTimeout(() => { RUECK.uhr = null; const n = RUECK.schreibt > 0 ? 1 : SCHUB; for (const los of RUECK.reihe.splice(0, n)) los(); if (RUECK.reihe.length || Date.now() < RUECK.bis) takten(TAKT_MS); }, ms); }
+/** Une lecture pendant le retour du réseau : elle prend place dans la queue. Un lecteur qui abandonne libère la sienne. */
+const anstellen = (signal) => new Promise((ja, nein) => {
+  const los = () => { if (signal) signal.removeEventListener("abort", ab); ja(); };
+  const ab = () => { RUECK.reihe = RUECK.reihe.filter((x) => x !== los); nein(signal.reason || Object.assign(new Error("aborted"), { name: "AbortError" })); };
+  if (signal) { if (signal.aborted) { ab(); return; } signal.addEventListener("abort", ab, { once: true }); }
+  RUECK.reihe.push(los);
+});
 const neu = (q, fragen) => { let fertig; const warte = new Promise((r) => { fertig = r; }); return { n: 0, seit: 0, bis: 0, tot: null, warte, fertig, uhr: null, laeuft: false, ruht: false, fragen, q, wartend: 0 }; };
 const ende = (t, ok) => { const f = t.fertig; t.warte = new Promise((r) => { t.fertig = r; }); f(ok); };
 function planen(t, ms = Math.max(0, t.bis - Date.now())) { clearTimeout(t.uhr); t.uhr = setTimeout(() => { t.uhr = null; probe(t); }, ms); if (t.uhr && typeof t.uhr.unref === "function") t.uhr.unref(); }
@@ -154,11 +170,18 @@ const warten = (t, signal) => new Promise((ja, nein) => {
 
 /** Enveloppe le `fetch` du client PostgREST (src/supabase.js), tout en dehors des reprises. */
 export function leseBremse(f) {
+  horchen();
   const lesen = (u, o) => {
     if (!leseBremseAn() || offline()) return f(u, o);
     const url = u && typeof u === "object" && "url" in u ? u.url : String(u), q = quelleVon(url, o && o.method, o && o.body);
-    if (!q) return f(u, o);
-    horchen();
+    if (!q) {
+      if (!RUECK.uhr || !url.includes("/rest/v1/") || /^(GET|HEAD|OPTIONS)$/i.test((o && o.method) || "GET")) return f(u, o);
+      RUECK.schreibt += 1; const p = f(u, o), ab = () => { RUECK.schreibt -= 1; }; Promise.resolve(p).then(ab, ab); return p;
+    }
+    if (RUECK.uhr && Date.now() - geste >= GESTE_MS) return anstellen(o && o.signal).then(() => lesenJetzt(u, o, q));
+    return lesenJetzt(u, o, q);
+  };
+  const lesenJetzt = (u, o, q) => {
     const t = TORE.get("q:" + q.name) || TORE.get("id:" + q.name + " " + q.id);
     if (!t) {
       if (!q.fam || ![...TORE.values()].some((x) => x.q.fam === q.fam)) return gehen(f, u, o, q, null);
@@ -174,7 +197,8 @@ export function leseBremse(f) {
   return lesen;
 }
 /** Changement de compte : rien d'une session ne ferme la suivante. */
-export function leseBremseVergessen() { zeit += 1; for (const t of TORE.values()) { clearTimeout(t.uhr); t.fertig(true); } TORE.clear(); FALSCH.clear(); }
+export function leseBremseVergessen() { zeit += 1; for (const t of TORE.values()) { clearTimeout(t.uhr); t.fertig(true); } TORE.clear(); FALSCH.clear(); RUECK.bis = 0; for (const los of RUECK.reihe.splice(0)) los(); clearTimeout(RUECK.uhr); RUECK.uhr = null; }
 /** Bancs. */
 export const _leseBremseStand = () => [...TORE].map(([k, t]) => ({ k, n: t.n, bis: t.bis }));
-export function _leseBremseGeste() { geste = Date.now(); }
+export const _leseBremseOnline = () => rueckkehr();
+export function _leseBremseGeste(am = Date.now()) { geste = am; }
