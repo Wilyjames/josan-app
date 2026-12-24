@@ -1,0 +1,3 @@
+let o=await kv("state:fuelreq"); while(typeof o==="string")o=JSON.parse(o); for(const b of o.belege) if(["t-b-foto","t-b-zwei","t-b-pdf"].includes(b.id)) b.teile=b.dateien.map((d,i)=>({id:b.id+"-"+i,dateien:[d],dateienSha256:[],betrag:b.dateien.length>1?31.2:62.4,ocrBetrag:62.4,ocrTickets:[],ocrNichtGelesen:[],status:"eingereicht",createdAt:"2026-12-20T07:00:00.000Z"}));
+await sql(`update public.app_state set value=$1 where key='state:fuelreq'`,[JSON.stringify(o)]);
+await sql(`select public.kv_spiegel_angleichen('fuelreq',true)`); await sql(`update public.app_config set value=value||'{"fuelreq":"an"}'::jsonb where key='kv_spiegel'`);
