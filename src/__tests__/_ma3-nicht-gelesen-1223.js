@@ -15,6 +15,10 @@ export const vorMa3Tafel = (z) => MA3_TAFEL.reduce((t, x) => t.replace(x, () => 
 
 /** MA-3 lot 10 — la Lage en panne : paires [neu, alt] par fichier, mot pour mot ; un texte sans ces ajouts reste tel quel. */
 export const MA3_ZEILEN = {
+  "MaHeute.jsx": [
+    [" import { naechsteDa } from \"./naechsteDa1224.js\";", ""],   // MA-1 24.12 : malade, « Nächste Schicht » saute ces jours
+    ["naechste={naechsteDa(naechste, { daten, name, meId, abs: absH, jetzt: zeit })}", "naechste={naechste}"],
+  ],
   "Lage.jsx": [
     [" import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\";", ""],   // 24.12 : leerSatz, zahlOderStrich et LUECKE_TEXT restent à leur ligne (GELESEN_3 de _platz.js)
     ["l\">{zahlOderStrich(offen)", "l\">{offen"],

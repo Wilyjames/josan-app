@@ -53,6 +53,12 @@ export function lohnabzugPositionen(abzuege, positionen = [], kfzKosten = [], ma
   });
 }
 
+/** Dasselbe je Vorgang, für den Klick auf die Zahl (kostenTeile1224.js). `kp` : die Zeile des Lohnabzugs, ihr `quelleId` führt zum Eintrag. */
+export function lohnabzugPosten(positionen = [], quelle = LOHNABZUG_QUELLE) {
+  const je = new Map(); for (const p of (positionen || []).filter((x) => x && x.quelle === quelle)) { const x = je.get(p.quelleId) || { kp: p, b: 0, e: 0 }; x.b = cent(p.brutto); x.e -= cent(p.betrag); je.set(p.quelleId, x); }
+  return [...je.values()].map(({ kp, b, e }) => ({ kp, brutto: b / 100, einbehalten: e / 100, netto: (b - e) / 100 }));
+}
+
 /** Brutto, vom Lohn einbehalten, netto — sur toutes les positions d'une source ; rien de retenu : null. */
 export function lohnabzugSumme(positionen = [], quelle = LOHNABZUG_QUELLE) {
   const ab = (positionen || []).filter((p) => p && p.quelle === quelle); if (!ab.length) return null;

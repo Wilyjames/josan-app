@@ -858,7 +858,7 @@ export const AKTION_LABEL = {
   // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
   // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
   // se lit par des profils qui n'ont pas à voir qui était là).
-  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert",
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert", ausfall_vor_ort: "Ausfallschicht: war vor Ort", lohnpfaendung_angelegt: "Pfändung angelegt", lohnpfaendung_geaendert: "Pfändung geändert", lohnpfaendung_beendet: "Pfändung beendet",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
@@ -1200,7 +1200,7 @@ export const AKTION_LABEL = {
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
   // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
-  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten", unterkunft_wiederhergestellt: "Unterkunft wiederhergestellt",
   unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
   unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et

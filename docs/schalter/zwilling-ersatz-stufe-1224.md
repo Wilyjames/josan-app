@@ -11,6 +11,10 @@
 - Le geste « Ersatz über die Ersatzkette einplanen » reçoit son exécuteur et son Rückgängig : il peut aller jusqu'au niveau 4. L'écriture est celle du « Ja » de la feuille « Übernehmen » (la main de l'app) : elle relit le plan, vérifie le droit, la semaine, la personne.
 - Niveau réglé sous 4 : rien ne change, la carte propose et attend « Ja ».
 - Niveau réglé à 4 : quand la panne arrive et que le plan B tient, le remplaçant est annoncé sur la carte (« Angekündigt: Wily setzt den Ersatz heute um … Uhr ein, wenn niemand widerspricht. »), avec « Nicht einsetzen ». Après le délai d'Einspruch l'app l'inscrit, et la ligne « Das hat der Zwilling heute allein erledigt » le dit, avec Rückgängig dans la Zwilling-Steuerung.
+- Lot 6b et 6c (24.12.) : l'ordre échu attend que l'app ait lu le plan ; **n'importe quel écran du bureau ouvert suffit** (la coque prête le plan, `hand/leihe.js`), l'écran de la personne ne change pas. Une seule exécution, même avec trois postes ouverts : la réservation du serveur est obligatoire pour ce geste. Personne ne doit être en train de taper dans cette semaine. Aucun bureau ouvert : l'ordre attend ; après le début de la Schicht il n'écrit plus (« Nichts geschrieben: Die Schicht hatte schon begonnen. »).
+- **Délai d'Einspruch (COORD, 20:15)** : 24 h ; sinon il finit au plus tard 2 h avant le début de la Schicht (heures entières, 1 h au minimum). S'il ne reste pas une heure : aucun ordre pour tout ce plan ; « Übernehmen » reste, la Lage montre la carte « Ersatz jetzt entscheiden » devant « Bei dir » (avec `zwilling:schon_ausgefallen_1224`), et l'Einsatzleitung reçoit une cloche par Schicht, sans nom.
+- **Lot 6d (COORD, 21:59)** : l'heure dite est l'heure exacte (« um … Uhr »). Le serveur regarde les délais finis chaque minute (migration 20261224013500 ; rien de fini : il sort aussitôt), et l'app se réveille juste après cette minute. Sans la migration : le passage d'avant, toutes les 5 min côté app, 15 min côté serveur ; la phrase dirait alors une heure trop tôt, donc poser la migration avant ou avec le train.
+- **La cloche « Ersatz jetzt entscheiden » se retire seule** quand la personne absente ne tient plus la case (ou que la Schicht n'est plus au plan) : un poste du bureau ouvert le voit dans le plan qu'il tient déjà, en 30 s au plus. Aucun bureau ouvert : elle reste jusqu'au prochain.
 - Semaine changée entre-temps, semaine ou mois fermés, droit absent, plan pas lu : rien n'est écrit, et le compte rendu le dit par une phrase fixe (« Nichts geschrieben: … »).
 - Le reste du plan (lit, trajet, « Plan senden ») reste à la personne.
 
@@ -21,4 +25,5 @@
 
 **Empfehlung: an**, après la pose de la migration 20261224011100 et le contrôle du niveau enregistré.
 
-Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (29 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (46 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+De bout en bout dans l'app montée, monde inventé : `scripts/zwilling-nacht-1224/stufe.mjs` (annonce, délai, exécution, Rückgängig ; `NEIN=1` : « Nicht einsetzen » ; `EILT=1` : trop tard pour un délai ; trois postes ouverts, un seul écrit).

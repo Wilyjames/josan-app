@@ -1,0 +1,127 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : Anträge, Abwesenheiten et tout Personal au bureau.
+   Une demande est une ligne, l'état est un mot, ce que le geste provoque est une suite de lignes : ni pastille étirée, ni boîte dans la boîte, ni tableau vide. */
+@media screen and (min-width: 641px) {
+  /* rien à montrer : la phrase suffit, sans grande image ni en-tête d'un tableau sans ligne */
+  .shell .content .empty > .empty-ic:not(:has(svg)) { display: none; }
+  .shell .content .empty:has(+ .table-scroll), .shell .content .empty:has(> .empty-ic) { font-size: 14px; line-height: 21px; color: var(--tx-muted); }
+  .shell .content .empty + .table-scroll:has(thead):not(:has(tbody tr)) { display: none; }
+
+  /* qui est en ligne : une bande, pas une affiche */
+  .shell .content .dt-leiste.dt-leiste { gap: 8px; padding: 12px 16px; border-radius: 12px; box-shadow: none; }
+  .shell .content .dt-leiste .dt-ueber { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .dt-leiste .dt-leiste-t { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .dt-leiste .dt-leiste-alle { min-height: 36px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--tinte); }
+  .shell .content .dt-leiste .dt-leiste-leer { min-height: 0; padding: 0; font-size: 12.5px; line-height: 18px; }
+  .shell .content .dt-leiste .dt-leiste-leer > .dt-leer-ring { display: none; }
+  .shell .content .dt-leiste .dt-leiste-leer > span { max-width: none; }
+
+  /* Anträge : les personnes à remplacer sont des lignes entières ; une demande décidée dit son état à droite, ses retours dessous */
+  .shell .content .rf-komm-antr [data-anker="antr.ersatz-oben"] > div > div { padding: 6px 0; margin: 0 !important; border-top: 1px solid var(--linie-weich); }
+  .shell .content .rf-komm-antr [data-anker="antr.ersatz-oben"] > div > b + div { margin-top: 4px !important; }
+  .shell .content .rf-komm-antr [data-anker="antr.ersatz-oben"] .btn-ghost.sm { justify-content: center; min-height: 36px; min-width: 144px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .shell .content .rf-komm-antr .antrag-ic { filter: saturate(.7); }
+  .shell .content .rf-komm-antr .antrag-body .linkbtn { color: var(--tx-body); text-align: start; }
+  .shell .content .rf-komm-antr .antrag-body .linkbtn:hover { color: var(--tinte); text-decoration: underline; text-underline-offset: 3px; }
+  .shell .content .rf-komm-antr .antrag-body b { font-weight: 600; }
+  .shell .content .rf-komm-antr .antrag-row > .antrag-btns > .stpill { grid-column: 3 / -1; grid-row: 1; justify-self: end; align-self: start; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; text-transform: none; }
+  .shell .content .rf-komm-antr .antrag-row > .antrag-btns > .stpill + span { gap: 16px !important; }
+  .shell .content .rf-komm-antr .antrag-row > .antrag-btns > .stpill + span > .linkbtn { min-height: 28px; font-size: 14px; line-height: 21px; font-weight: 500; }
+
+  /* Schicht-Tausch et Vorschüsse : toute la largeur, l'un sous l'autre */
+  .shell .content .antrag-dispo-split.antrag-dispo-split { grid-template-columns: minmax(0, 1fr); }
+  .shell .content .antrag-dispo-split.antrag-dispo-split > .sec { grid-column: 1; }
+  .shell .content .antrag-einzeln .kf-liste.kf-liste > .kf-item { gap: 8px; padding: 16px 0; }
+  .shell .content .antrag-einzeln .antrag-timeline { gap: 4px 0; }
+  .shell .content .antrag-einzeln .antrag-tl-schritt.antrag-tl-schritt { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+  .shell .content .antrag-einzeln .antrag-tl-schritt.antrag-tl-schritt + .antrag-tl-schritt::before { content: "›"; position: static; display: inline; margin: 0 8px; border: 0; background: none; color: var(--tx-muted); font-weight: 450; }
+  .shell .content .antrag-einzeln .antrag-tl-schritt.antrag-tl-schritt::after { content: none; }
+  .shell .content .antrag-einzeln .antrag-tl-schritt.tl-aktuell { color: var(--tinte); font-weight: 600; }
+  .shell .content .antrag-einzeln .kf-lt-akt { gap: 8px; }
+  .shell .content .antrag-einzeln .kf-lt-akt .inp.ta { min-height: 60px; height: 60px; border-radius: 8px; }
+  .shell .content .antrag-einzeln .kf-lt-akt .lbl { flex: 1 1 100%; font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .antrag-einzeln .kf-lt-akt .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt.zp-impakt { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt > summary { padding: 8px 0; min-height: 36px; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt-k { padding: 0 0 8px; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-marke { font-size: 12.5px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-st { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 21px; font-weight: 450; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-impakt-auf { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt h3 { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-liste { border: 0; border-radius: 0; background: none; }
+
+  /* la prüfung du remplaçant et la suite pour le plan : un point, une phrase, un mot */
+  .shell .content :is(.tpr, .eim) { margin: 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content :is(.tpr, .eim)::before { content: none; }
+  .shell .content :is(.tpr-kopf, .eim-kopf) { gap: 8px; padding: 12px 0 4px; background: none; }
+  .shell .content :is(.tpr-ikon, .eim-ikon) { width: 8px; height: 8px; overflow: hidden; font-size: 0; }
+  .shell .content :is(.tpr-ikon, .eim-ikon) > * { display: none; }
+  .shell .content :is(.tpr-satz, .eim-satz) { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content :is(.tpr-pille, .eim-pille) { min-height: 0; padding: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; }
+  .shell .content :is(.tpr-meta, .eim-meta) { gap: 4px 16px; padding: 0 0 4px 16px; }
+  .shell .content :is(.tpr-chip, .eim-chip) { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content :is(.tpr-chip, .eim-chip) small { font-size: 12.5px; font-weight: 450; }
+  .shell .content :is(.tpr-l, .eim-teil) { padding: 0 0 4px 16px; }
+  .shell .content :is(.tpr-p, .eim-p) { font-size: 12.5px; line-height: 18px; }
+  .shell .content .tpr-p i { display: none; }
+  .shell .content .eim-fuss { padding: 0 0 4px 16px; font-size: 12.5px; line-height: 18px; }
+
+  /* Abwesenheiten : les noms du jour en texte, la preuve manquante sur une ligne, son geste à droite */
+  .shell .content .abw-heute { gap: 4px 16px; font-size: 14px; }
+  .shell .content .abw-heute > b { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .abw-heute > .abw-chip { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 21px; font-weight: 500; }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .sec-b > .kf-item.kf-item { position: relative; margin: 0 !important; padding: 16px 180px 16px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: 14px; line-height: 21px; }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .sec-b > .hint + .kf-item.kf-item { margin-top: 12px !important; }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item b { font-weight: 600; }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item > .wchip { padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item > .kf-item-z { position: absolute; inset-inline-end: 0; inset-block-start: 8px; margin: 0 !important; }
+  .shell .content [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item .filebtn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+
+  /* Personal : une seule taille de bouton ; les sommes sont des colonnes, pas une boîte de plus */
+  .shell .content .rf-personal-root .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .rf-personal-root .linkbtn { min-height: 28px; font-size: 14px; line-height: 21px; font-weight: 500; color: var(--tx-body); }
+  .shell .content .rf-personal-root .linkbtn:hover { color: var(--tinte); text-decoration: underline; text-underline-offset: 3px; }
+  .shell .content .rf-personal-root .kf-lt-betraege { gap: 12px 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .rf-personal-root .kf-lt-betraege > .kf-lt-b { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .rf-personal-root .kf-lt-betraege > .kf-lt-b:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .rf-personal-root .kf-lt-betraege .lbl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .rf-personal-root .tbl td.b { font-weight: 600; }
+  .shell .content .rf-personal-root .tbl td :is(small, em, i, .fns) { font-style: normal; }
+  .shell .content [data-anker="verwaltung.uebersicht"] .tbl td .kf-chip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content [data-anker="verwaltung.uebersicht"] .tbl td .kf-chip:is(.rot, .orange) { font-weight: 600; }
+
+  /* Urlaub : le dossier d'une personne suit la page, sans cadre autour */
+  .shell .content .rf-personal-root .ln-panel.ln-panel { padding: 16px 0; border: 0; border-block: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .rf-personal-root .ln-panel .ln-panel-t { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .rf-personal-root .ln-panel .ln-panel-t > .jw { flex: 0 1 360px; }
+  .shell .content .rf-personal-root .ln-panel > .fns { gap: 4px 24px !important; font-size: 14px; line-height: 21px; }
+  .shell .content .rf-personal-root .ln-panel > .fns b { font-weight: 600; }
+  .shell .content .rf-personal-root .ln-panel > .kf-item.kf-item { margin: 12px 0 0 !important; padding: 12px 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .rf-personal-root .ln-panel .kf-item .fns { font-size: 12.5px; line-height: 18px; }
+  .shell .content .rf-personal-root .sec-b > .kf-item-z { align-items: center; gap: 8px 12px; font-size: 12.5px; line-height: 18px; }
+  .shell .content .rf-personal-root .sec-b > .kf-item-z > b { height: auto; font-weight: 600; }
+  .shell .content .rf-personal-root .sec-b > .kf-item-z > .fns { height: auto; min-height: 0; flex: 1 1 auto; font-size: 12.5px; }
+  .shell .content .rf-komm-antr > .hint.hint.hint.hint[data-anker="antr.ersatz-oben"] { max-width: none; padding: 16px 18px !important; border: 1px solid var(--linie-weich) !important; border-radius: 12px; background: var(--flaeche) !important; color: var(--tinte); font-size: 14px; line-height: 21px; }
+  .shell .content .rf-komm-antr .antrag-row .antrag-btns > :is(.ok, .no) { min-height: 36px; height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-impakt-k { background: none; }
+  .shell .content [data-anker="verwaltung.uebersicht"] .tbl td .kf-item-g { font-style: normal; font-weight: 450; }
+  .shell .content [data-anker="verwaltung.uebersicht"] .tbl td > span:only-child:not(.ma-dok-name) { padding: 0; border: 0; background: none; box-shadow: none; }
+  .shell .content .kos-bereich .kos-vpf-n { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .kos-bereich .kf-item-h .fns { font-size: 12.5px; line-height: 18px; }
+  .shell .content :is(.antrag-einzeln, .antrag-row) .zp-impakt .zp-chips { gap: 4px 16px; }
+  .shell .content .antrag-row .zae.zae { margin: 0; padding: 12px 0 0; border: 0; border-radius: 0; background: none; }
+  .shell .content .antrag-row .zae h4 { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .antrag-row .zae :is(p, li, div, span) { font-size: 12.5px; line-height: 18px; }
+  .shell .content .antrag-row .zae b { font-weight: 600; }
+  .shell .content .rf-personal-root .aktionen-unten > .btn-ghost { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+}
+/* place large : les lignes sous le nom ont toute la largeur, les boutons restent en haut à droite */
+@media screen and (min-width: 1201px) {
+  .shell .content .rf-komm-antr .antrag-row > .antrag-body { grid-column: 2 / -1; }
+  .shell .content .rf-komm-antr .antrag-row:has(.antrag-btns > button) :is(.antrag-t, .antrag-d) { padding-inline-end: 350px; }
+  .shell .content .rf-komm-antr .antrag-row:has(.antrag-btns > .fns) :is(.antrag-t, .antrag-d) { padding-inline-end: 460px; }
+  .shell .content .rf-komm-antr .antrag-btns > .no { grid-column: 6; }
+  .shell .content .rf-komm-antr .antrag-btns > .ok { grid-column: 5; }
+  .shell .content .rf-komm-antr .antrag-btns > .btn-ghost.sm { grid-column: 4; }
+  .shell .content .rf-komm-antr .antrag-btns > .fns { grid-column: 3; justify-self: end; }
+  .shell .content .rf-komm-antr .antrag-row > .antrag-btns > :is(button, .fns, .stpill) { position: relative; z-index: 1; }
+}

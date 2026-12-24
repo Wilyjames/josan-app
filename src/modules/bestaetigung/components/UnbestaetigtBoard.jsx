@@ -15,7 +15,7 @@
 import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import { boardStilEinsetzen } from "../boardStil.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import PlanGeoeffnetZeile from "./PlanGeoeffnetZeile.jsx";
 import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maVon, gehoertPerson, gruppenSchluessel, werZeile } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
@@ -629,7 +629,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {z.gesendetAm
                 ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Frist")}{" "}
                     {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
-                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
+                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}<PlanGeoeffnetZeile tag={week && week.tag} wochen={data && data.weeks} maId={z.maId} gesendetAm={z.gesendetAm} geantwortet={!!hatGeantwortet(z)} /></>
                 : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}

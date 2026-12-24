@@ -32,13 +32,20 @@ describe("T5 · un seul compte, celui de la ville", () => {
   it("un pas fait après un « Ja » n'est jamais compté « allein »", () => {
     const q = { auftraege: [{ id: "j", ablauf: "D1.abwesenheit.auMahnung", stufe: 3, status: "ausgefuehrt", ausgefuehrt_am: vor(3), erstellt_am: vor(30) }] }, x = berichtVon(q, { jetzt: JETZT });
     expect(x.allein).toEqual([]); expect(x.nachJa.length).toBe(1);
-    expect(berichtSatz(x)).toBe("Der Zwilling hat heute noch nichts allein erledigt. 1 weiterer nach einem Ja.");
+    expect(berichtSatz(x)).toBe("Wily hat heute noch nichts allein erledigt. 1 weiterer nach einem Ja.");
   });
   it("hier n'est pas aujourd'hui ; une annonce d'hier encore ouverte reste annoncée", () => {
     const q = { auftraege: [{ id: "g", ablauf: "D1.abwesenheit.auMahnung", stufe: 4, status: "ausgefuehrt", ausgefuehrt_am: vor(3 * 1440), erstellt_am: vor(3 * 1440) },
       { id: "w", ablauf: "D1.abwesenheit.auMahnung", stufe: 4, status: "einspruch_frist", einspruch_bis: in_(30), erstellt_am: vor(2 * 1440) }] }, x = berichtVon(q, { jetzt: JETZT });
     expect(x.allein).toEqual([]); expect(x.angekuendigt.length).toBe(1); expect(x.angekuendigt[0].bis).toMatch(/^\d\d:\d\d Uhr$/);
-    expect(berichtSatz(x)).toBe("Der Zwilling hat heute noch nichts allein erledigt. 1 ist angekündigt, Einspruch ist noch möglich.");
+    expect(berichtSatz(x)).toBe("Wily hat heute noch nichts allein erledigt. 1 ist angekündigt, Einspruch ist noch möglich.");
+  });
+  it("la fin de l'Einspruch un autre jour porte sa date ; les lignes égales n'en font qu'une, la phrase compte chaque pas", () => {
+    const w = (id, bis) => ({ id, ablauf: "D1.abwesenheit.auMahnung", stufe: 4, status: "einspruch_frist", einspruch_bis: bis, erstellt_am: vor(5) });
+    const x = berichtVon({ auftraege: [w("a", in_(2880)), w("b", in_(2880)), w("c", in_(1))] }, { jetzt: JETZT }), g = berichtSicht(x).gruppen[0];
+    expect(x.angekuendigt.length).toBe(3); expect(berichtSatz(x)).toContain("3 sind angekündigt");
+    expect(g.zeilen.map((z) => z.mal).sort()).toEqual([1, 2]); expect(g.zeilen.find((z) => z.mal === 2).bis).toMatch(/^\d\d\.\d\d\., \d\d:\d\d Uhr$/);
+    expect(renderToStaticMarkup(<BerichtBild sicht={berichtSicht(x)} auf />)).toContain("(2-mal)");
   });
   it("Lohn n'est jamais nommé, ni un contenu libre d'un ordre (noms, montants)", () => {
     const s = JSON.stringify(b()); expect(s).not.toMatch(/GEHEIM|lohn_pruefung|azkKorrektur/);
@@ -47,12 +54,12 @@ describe("T5 · un seul compte, celui de la ville", () => {
   it("rien lu : pas de phrase, jamais 0 ; une seule source lue : l'autre est dite", () => {
     const leer = berichtVon({}, { jetzt: JETZT }); expect(leer.gelesen).toBe(false); expect(berichtSatz(leer)).toBe(null); expect(berichtSicht(leer)).toBe(null);
     const nur = berichtSicht(berichtVon({ auftraege: [] }, { jetzt: JETZT }));
-    expect(nur.satz).toBe("Der Zwilling hat heute noch nichts allein erledigt."); expect(nur.fuss).toBe("Nicht gelesen: Verlauf des Netzes (liest nur die Leitung).");
+    expect(nur.satz).toBe("Wily hat heute noch nichts allein erledigt."); expect(nur.fuss).toBe("Die Schritte in den Abläufen fehlen hier: Dafür braucht man den Vollzugriff.");
   });
   it("la phrase : singulier, pluriel, et ce qui n'a pas réussi", () => {
     const z = (id) => ({ id }), x = { gelesen: true, allein: [z(1)], nachJa: [], angekuendigt: [z(2), z(3)], zurueck: [z(4)], fehler: [z(5), z(6)] };
-    expect(berichtSatz(x)).toBe("Der Zwilling hat heute 1 Schritt allein erledigt. 2 sind angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 2 sind nicht gelungen.");
-    expect(berichtSatz({ ...x, allein: [z(1), z(7)], angekuendigt: [], zurueck: [], fehler: [] })).toBe("Der Zwilling hat heute 2 Schritte allein erledigt.");
+    expect(berichtSatz(x)).toBe("Wily hat heute 1 Schritt allein erledigt. 2 sind angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 2 sind nicht gelungen.");
+    expect(berichtSatz({ ...x, allein: [z(1), z(7)], angekuendigt: [], zurueck: [], fehler: [] })).toBe("Wily hat heute 2 Schritte allein erledigt.");
   });
 });
 
@@ -66,7 +73,7 @@ describe("T5 · les lectures : les portes de la ville, par profil", () => {
   });
   it("sans la Leitung : le Verlauf du Netz n'est pas demandé, et c'est dit", async () => {
     rufe.length = 0; const x = await berichtLesen({ profil: "dispo", jetzt: JETZT, leser, leitung: false });
-    expect(rufe).toEqual(["auftraege"]); expect(x.nichtGelesen).toEqual(["Verlauf des Netzes (liest nur die Leitung)"]); expect(x.allein.every((z) => z.von === "auftrag")).toBe(true);
+    expect(rufe).toEqual(["auftraege"]); expect(x.nichtGelesen).toEqual(["Verlauf des Netzes (liest nur die Leitung)"]); expect(berichtSicht(x).fuss).toContain("Vollzugriff"); const weg = await berichtLesen({ jetzt: JETZT, leitung: true, leser: { ...leser, netzVerlauf: async () => null } }); expect(berichtSicht(weg).fuss).toContain("Sie waren gerade nicht lesbar."); expect(x.allein.every((z) => z.von === "auftrag")).toBe(true);
   });
   it("une porte qui tombe ou qui refuse : nicht gelesen, pas d'erreur", async () => {
     const x = await berichtLesen({ jetzt: JETZT, leitung: true, leser: { netzVerlauf: async () => { throw new Error("x"); }, auftraege: async () => ({ fehler: true, code: "FREIGABE" }) } });

@@ -1,0 +1,109 @@
+/* DIE PLATTFORM « SMART + WILY » · « AUFTRÄGE » (24.12.2026) — une phrase, des lignes sous des filets ; à droite, derrière un filet, les ordres permanents,
+   les rappels et ce qui est chez d'autres. Les marges, les titres et les lignes de « Heute » (listen.css) : rien ne saute quand on change d'onglet.
+   Référence : analyse/fein-auftraege-*.png. Rendu : AuftraegeReiter.jsx, AuftraegeNeben.jsx. L'or est pour ce qui attend le « Ja ».
+   La place du champ sur cet onglet : eingabe.css. `:not(#_)` : voir feld.css. Pas de :has(). */
+.wpl:not(#_) .wpl-f2{display:grid;grid-template-columns:minmax(0,1fr) 15.75rem;align-content:start;gap:0 2.5rem;min-width:0;margin:0 .625rem;padding:0 0 2.5rem}
+.wpl:not(#_) .wpl-f2,.wpl:not(#_) .wpl-f2 :is(*,.x){box-sizing:border-box}
+.wpl:not(#_) .wpl-f2>.wpl-f2-haupt{min-width:0;margin:0;padding:0 3.25rem 0 0;border:0;border-inline-end:1px solid var(--linie);border-radius:0;background:none;box-shadow:none}
+.wpl:not(#_) .wpl-f2>.wpl-f2-neben{min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.wpl:not(#_) .wpl-f2 .linien-icon{flex:none;display:block;width:.9375rem;height:.9375rem;transition:transform .17s}
+
+/* ---------- la phrase, les titres ---------- */
+.wpl:not(#_) .wpl-f2 .wpl-f-satz{margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-5xl)*.9333);font-weight:600;line-height:1.24;letter-spacing:-.034em;text-transform:none;text-wrap:balance;overflow-wrap:break-word}
+.wpl:not(#_) .wpl-f2 .wpl-f-titel{margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-lg)*1.0667);font-weight:620;line-height:1.35;letter-spacing:-.024em;text-transform:none}
+.wpl:not(#_) .wpl-f2 .wpl-f2-haupt>.wpl-f-titel{margin-top:2.125rem}
+.wpl:not(#_) .wpl-f2 .wpl-f2-haupt>.wpl-f-zeilen+.wpl-f-titel{margin-top:2.5rem}
+
+/* ---------- une ligne : ce que c'est, où cela en est, le geste. Les colonnes sont celles de la LISTE (subgrid) : les états s'alignent, et vont au bord quand
+   aucune ligne n'a de geste ---------- */
+.wpl:not(#_) .wpl-f2 .wpl-f-zeilen{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;margin:1.5rem 0 0;padding:0;border:0;border-top:1px solid var(--linie);list-style:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-titel+.wpl-f-zeilen,.wpl:not(#_) .wpl-f2 .wpl-textlink+.wpl-f-zeilen{margin-top:.75rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-zeile{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:0;min-height:4.5rem;margin:0;padding:0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.4}
+.wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen>.wpl-f-zeile{min-height:5rem}   /* ce qui attend la personne */
+.wpl:not(#_) .wpl-f2 .wpl-f-text{display:grid;align-content:center;gap:.1875rem;min-width:0;padding:.75rem 0}
+.wpl:not(#_) .wpl-f2 .wpl-f-text>b{color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word;hyphens:manual}
+.wpl:not(#_) .wpl-f2 .wpl-f-text>span{color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;text-wrap:pretty;overflow-wrap:break-word}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:end;padding-inline-start:1.375rem;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:550;letter-spacing:-.008em;text-align:end}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="gold"]{color:var(--akzent-tx)}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="gut"]{color:var(--st-ok)}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="rot"]{color:var(--st-gefahr)}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.25rem .5rem;min-width:0;padding-inline-start:1.375rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten:empty{padding:0}
+
+/* les gestes : bord fin ; en or, celui qui mène au « Ja » ; « Verwerfen » reste un mot */
+.wpl:not(#_) .wpl-f2 .wpl-knopf{gap:.375rem;min-height:2.25rem;padding:.375rem 1rem;border-radius:.625rem;background:none;font-size:calc(var(--fs-md)*1.0385);line-height:1.35;letter-spacing:-.008em}
+.wpl:not(#_) .wpl-f2 .wpl-knopf:hover:not(:disabled){border-color:color-mix(in srgb,var(--akzent) 70%,var(--linie));background:var(--flaeche)}
+.wpl:not(#_) .wpl-f2 .wpl-knopf.wpl-knopf-gold{min-height:2.5rem;padding-inline:1.125rem;border-color:transparent;border-radius:.6875rem;background:var(--akzent);color:var(--akzent-tinte);font-weight:620}
+.wpl:not(#_) .wpl-f2 .wpl-knopf.wpl-knopf-gold:hover:not(:disabled){border-color:transparent;background:var(--akzent);filter:brightness(1.05)}
+.wpl:not(#_) .wpl-f2 .wpl-knopf.wpl-knopf-voll{border-color:var(--linie-stark,var(--linie));background:none;color:var(--tinte);font-weight:550}
+.wpl:not(#_) .wpl-f2 .wpl-f-still{display:inline-flex;align-items:center;min-height:2.25rem;margin:0;padding:0 .5rem;border:0;border-radius:.375rem;background:none;box-shadow:none;color:var(--tx-body);font:inherit;font-size:calc(var(--fs-md)*1.0385);font-weight:550;line-height:1.35;white-space:nowrap;cursor:pointer;transition:color .17s}
+.wpl:not(#_) .wpl-f2 .wpl-f-still:hover:not(:disabled){color:var(--tinte);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.wpl:not(#_) .wpl-f2 .wpl-f-still:disabled{color:var(--tx-muted);cursor:default}
+.wpl:not(#_) .wpl-f2 .wpl-textlink{gap:.4375rem;min-height:2.125rem;padding:0;border-radius:.25rem;font-size:var(--wpl-fs-text);font-weight:570;letter-spacing:-.01em}
+.wpl:not(#_) .wpl-f2 .wpl-textlink:hover{background:none;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.wpl:not(#_) .wpl-f2 .wpl-f2-haupt>.wpl-textlink{margin-top:.75rem}
+.wpl:not(#_) .wpl-f2 .wpl-textlink[aria-expanded="true"]>.linien-icon{transform:rotate(90deg)}
+.wpl:not(#_) .wpl-f2 .wpl-f-kopf>.wpl-textlink[aria-expanded]>.linien-icon{transform:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-kopf>.wpl-textlink[aria-expanded="true"]>.linien-icon{transform:rotate(45deg)}   /* le signe plus devient une croix : un second appui referme */
+.wpl:not(#_) .wpl-f2 :is(.wpl-f-still,.wpl-f-neben-zeile):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+
+/* sous la ligne : ce qui se passerait, puis le « Ja » (le trait d'or de la carte de Wily) ; ou la réponse, en une phrase */
+.wpl:not(#_) .wpl-f2 .wpl-f-frage{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:1.125rem 1.25rem 1.25rem;border:1px solid color-mix(in srgb,var(--akzent) 78%,var(--linie));border-radius:1.125rem;background:var(--flaeche);box-shadow:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage>p{flex:1 1 100%;margin:0;color:var(--tinte);font-size:var(--fs-lg);font-weight:600;line-height:1.4;letter-spacing:-.014em}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage>ul{flex:1 1 100%;margin:0 0 .5rem;padding:0;border:0;list-style:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage li{margin:0;padding:.5rem 0;border:0;border-bottom:1px solid var(--linie);color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5;overflow-wrap:break-word}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage li:last-child{border-bottom:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-antwort{grid-column:1/-1;margin:0;padding:0 0 .875rem;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
+
+/* ---------- à droite : une partie, son titre, ses lignes ; un appui montre les gestes de la ligne ---------- */
+.wpl:not(#_) .wpl-f2 .wpl-f2-neben>section{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.wpl:not(#_) .wpl-f2 .wpl-f2-neben>section+section{margin-top:2.625rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-kopf{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.125rem;margin:0 0 .5rem;padding:0;border:0;background:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-liste{display:block;margin:0;padding:0;border:0;list-style:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-liste>li{margin:0;padding:0;border:0;border-top:1px solid var(--linie);background:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-zeile{display:grid;justify-items:start;gap:.1875rem;width:100%;min-height:0;margin:0;padding:.875rem 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font:inherit;font-size:var(--fs-md);line-height:1.4;text-align:start;white-space:normal}
+.wpl:not(#_) .wpl-f2 button.wpl-f-neben-zeile{cursor:pointer}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-zeile>b{color:var(--tinte);font-size:calc(var(--fs-lg)*.9667);font-weight:600;line-height:1.4;letter-spacing:-.016em;overflow-wrap:break-word;transition:color .17s}
+.wpl:not(#_) .wpl-f2 button.wpl-f-neben-zeile:hover>b{color:var(--akzent-tx)}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-zeile>p{margin:0;color:var(--tinte);font-size:var(--wpl-fs-text);line-height:1.5;overflow-wrap:break-word}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-zeile>span{font-size:var(--fs-md);font-weight:400;line-height:1.4}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-taten{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0 0 1rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-neben-taten>.wpl-knopf{min-height:2.125rem;padding:.3125rem .8125rem;font-size:var(--fs-md)}
+.wpl:not(#_) .wpl-f2 .wpl-f-leise{margin:0;padding:.875rem 0;border:0;border-top:1px solid var(--linie);background:none;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
+.wpl:not(#_) .wpl-f2 .wpl-f-leise+.wpl-f-leise{padding-top:0;border-top:0}
+
+/* un ordre permanent neuf : les champs de « Heute » */
+.wpl:not(#_) .wpl-f2 .wpl-f-neu{display:grid;justify-items:start;gap:.5rem;margin:0;padding:.875rem 0 1.25rem;border:0;border-top:1px solid var(--linie);border-radius:0;background:none;box-shadow:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>p{margin:0 0 .25rem;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>p[role="alert"]{color:var(--st-gefahr)}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>input.inp,.wpl:not(#_) .wpl-f2 .wpl-f-neu>div{width:100%}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>div>*{width:100%;min-width:0;margin:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu :is(input.inp,.jw-knopf,.zeit-feld){width:100%;min-width:0;height:2.5rem;min-height:0;margin:0;padding:0 .75rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:var(--flaeche);box-shadow:none;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:450;line-height:1.4}
+
+/* ---------- fenêtre étroite : la liste, puis dessous ce qui est à côté ---------- */
+@media (max-width:72rem){
+.wpl:not(#_) .wpl-f2{display:block}
+.wpl:not(#_) .wpl-f2>.wpl-f2-haupt{padding:0;border:0}
+.wpl:not(#_) .wpl-f2>.wpl-f2-neben{margin-top:2.375rem;padding-top:1.625rem;border-top:1px solid var(--linie)}
+}
+/* ---------- téléphone : ce que c'est, puis dessous l'état à gauche et le geste à droite ; 44 px pour le doigt ---------- */
+@media (max-width:40rem){
+.wpl:not(#_) .wpl-f2{margin:0 .5rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-satz{font-size:calc(var(--fs-5xl)*.8);line-height:1.26}
+.wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen{margin-top:1.125rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-zeilen{display:block}
+.wpl:not(#_) .wpl-f2 .wpl-f-zeile{grid-template-columns:minmax(0,1fr) auto;gap:.5rem .875rem;min-height:0;padding:.9375rem 0}
+.wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen>.wpl-f-zeile{min-height:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-text{grid-column:1/-1;padding:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:start;padding:0;text-align:start}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten{padding:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten:empty{display:none}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage{margin:.375rem 0 .25rem;padding:1rem 1.0625rem 1.0625rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-frage>.wpl-knopf{flex:1 1 auto}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu :is(input.inp,.jw-knopf,.zeit-feld){height:var(--tap,2.75rem);font-size:max(1rem,var(--wpl-fs-text))}
+}
+@media (pointer:coarse),(max-width:40rem){
+.wpl:not(#_) .wpl-f2 :is(.wpl-knopf,.wpl-knopf.wpl-knopf-gold,.wpl-f-still,.wpl-textlink,.wpl-f-neben-taten>.wpl-knopf){min-height:var(--tap,2.75rem)}
+}
+@media (prefers-reduced-motion:reduce){.wpl:not(#_) .wpl-f2 :is(button,b,.linien-icon){transition:none}}

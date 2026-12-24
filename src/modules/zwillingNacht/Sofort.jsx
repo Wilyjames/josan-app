@@ -4,13 +4,14 @@
 //  personne et par jour, ce qui reste à régler, UN bouton plein « Übernehmen » → la feuille existante de l'app (Ja, Rückgängig), « Später ».
 //  Rien n'est écrit ni envoyé ici. Seul le profil qui voit le Wochenplan la reçoit.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
-import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste } from "./sofort.js";
+import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe } from "./sofort.js";
 import { haeuserAus } from "./sicht.js";
 import { nachtTeilenAn } from "./schalter.js";
 
@@ -27,19 +28,20 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes-wer{font-weight:650}
 .zes h4{margin:0;padding:10px 0 2px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700}
 .zes-klaeren{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
-.zes-tun{display:flex;gap:8px;margin-top:14px}
-.zes-tun button{flex:1 1 0;min-width:0;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
-.zes-an{margin:12px 0 0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:10px;font-size:var(--fs-md);line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
+.zes-tun{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
+.zes-an{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linie-weich);font-size:.875rem;line-height:1.5;color:var(--tinte);overflow-wrap:anywhere}
+body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 @media (max-width:620px){.zes{left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.zes-tun button{min-height:44px}}`;
 
 /** Ce qui se voit, sans état. `sicht` : sofortSicht(…). */
-export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigung = "", onAbsagen = null }) {
+export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, onAufgabe = null, aufgabe = "", fehler = "", ankuendigung = "", eilt = "", abgesagt = false, onAbsagen = null, ort = null }) {
   if (!sicht) return null;
   const k = sicht.karte;
   return (<>
     <style>{CSS}</style>
-    <section className="zes no-print" role="dialog" aria-label={tt(sicht.titel)} data-anker="zwilling.ersatzplan-sofort" data-zustand={sicht.zustand}>
+    <section ref={ort} className="zes no-print" role="dialog" aria-label={tt(sicht.titel)} data-anker="zwilling.ersatzplan-sofort" data-zustand={sicht.zustand}>
       <div className="zes-kopf"><LinienIcon name="schild" size={20} /><h3>{tt(sicht.titel)}</h3></div>
       <p className="zes-satz" role="status">{tt(sicht.satz)}</p>
       {sicht.weg && !k ? <p className="zes-weg">{tt(sicht.weg)}</p> : null}
@@ -49,9 +51,16 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigu
             <span><span className="zes-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul>
         {k.klaeren.length > 0 ? <><h4>{tt("Noch zu klären")}</h4>{k.klaeren.map((x, i) => <p className="zes-klaeren" key={i}>{tt(x.text)}</p>)}</> : null}
       </> : null}
+      {sicht.betten ? <ul data-anker="zwilling.ersatzplan-betten">{sicht.betten.map((b) => (
+        <li key={b.name}><span className="zes-wer">{b.name}</span><span className="zes-wann">{b.tage.join(", ")}</span><span>{b.ort.join(", ")}</span></li>))}</ul> : null}
+      {aufgabe && aufgabe !== "laeuft" ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-aufgabe">{tt(aufgabe)}</p> : null}
       {ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-angekuendigt">{tt(ankuendigung)}</p> : null}
+      {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
+      {abgesagt && !ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-abgesagt">{tt("Nicht eingesetzt. Wily setzt hier niemanden ein.")}</p> : null}
       <div className="zes-tun">
+        {sicht.betten && onUnterkunft ? <button type="button" className="btn-prim" data-geste="ersatzplan-unterkunft" onClick={onUnterkunft}>{tt("Unterkunft öffnen")}</button> : null}
+        {sicht.betten && onAufgabe && (!aufgabe || aufgabe === "laeuft") ? <button type="button" className="btn-ghost" data-geste="ersatzplan-aufgabe" disabled={aufgabe === "laeuft"} onClick={onAufgabe}>{tt("Aufgabe an Unterkunft")}</button> : null}
         {ankuendigung && onAbsagen ? <button type="button" className="btn-ghost" data-geste="ersatzplan-absagen" onClick={onAbsagen}>{tt("Nicht einsetzen")}</button> : null}
         {sicht.kannNehmen && !ankuendigung ? <button type="button" className="btn-prim" data-geste="ersatzplan-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
         <button type="button" className="btn-ghost" data-geste="ersatzplan-spaeter" onClick={onSpaeter}>{tt(sicht.kannNehmen && !ankuendigung ? "Später" : "Schließen")}</button>
@@ -62,7 +71,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigu
 
 /** @param quelle { antrag } (une absence accordée) | { fahrzeugId } (un véhicule tombé) | { hausId, vorher } (une maison quittée ; `vorher` = l'entrée lue AVANT l'écriture) | { panne } (une personne déjà tombée, lot 2c) */
 export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt = null, stufe = null }) {
-  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null);
+  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState(""), [aufgabe, setAufgabe] = useState(""), [abgesagt, setAbgesagt] = useState(false);
   useEffect(() => {
     let lebt = true;
     (async () => {
@@ -83,15 +92,36 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         setLage({ pr, sicht });
         // lot 6 : au niveau 4 réglé par le Chef, le remplaçant est annoncé (clé zwilling:ersatz_stufe_1224 ; éteinte : rien n'est chargé)
         const ST = stufe || (await import("./sofortStufe.js"));
-        if (sicht.kannNehmen && ST.ersatzStufeAn()) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan); if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
+        if (sicht.kannNehmen && ST.ersatzStufeAn()) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
+          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms)); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
+          if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
     })();
     return () => { lebt = false; };
   }, [quelle, onZu, pruefen, jetzt, stufe]);
+  // les messages passagers de l'app se posent AU-DESSUS de la carte : en bas ils couvraient « Nicht einsetzen » et « Übernehmen » (vu au banc à 390 et 1440)
+  const ort = useRef(null);
+  useEffect(() => {
+    const el = ort.current, w = globalThis.document && document.documentElement; if (!lage || !el || !w) return undefined;
+    const mess = () => w.style.setProperty("--zes-hoch", `${Math.round(el.getBoundingClientRect().height)}px`); mess();
+    const o = typeof ResizeObserver === "function" ? new ResizeObserver(mess) : null; if (o) o.observe(el);
+    return () => { if (o) o.disconnect(); w.style.removeProperty("--zes-hoch"); };
+  }, [lage]);
   if (!lage) return null;
   const absagen = async () => {
-    try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
-    catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setAbgesagt(true); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
+    catch (e) { setFehler(fehlerKlartext(e)); }
+  };
+  // la maison sans lit : l'écran Unterkunft (les autres maisons, leurs places, la demande au loueur), ou l'Aufgabe au profil Unterkunft par la main de l'app
+  const zurUnterkunft = async () => { try { const { gesteOeffnen } = await import("../planspielFassung/direkt/gesten/anschluss.js"); const w = gesteOeffnen({ pfad: "/unterkunft" }, window, () => null); if (w) setFehler(w); else onZu(); } catch (e) { setFehler(e && e.message ? e.message : String(e)); } };
+  const aufgabeGeben = async () => {
+    setAufgabe("laeuft"); setFehler("");
+    try {
+      const H = await import("../planspiel1215/host/plan1222/hand/index.js"), a = bettAufgabe(lage.sicht, heuteBerlin(jetzt == null ? Date.now() : jetzt)), plan = await H.handPlan([a], { titel: a.werte.titel }), s = plan.schritte[0];
+      if (s.stand !== H.STAND.bereit) { setAufgabe(s.stand === H.STAND.erledigt || /schon offen/.test(s.grund || "") ? "Die Aufgabe liegt schon bei der Unterkunft." : ""); if (s.stand !== H.STAND.erledigt && !/schon offen/.test(s.grund || "")) setFehler(s.grund || "Die Aufgabe ist nicht angelegt."); return; }
+      const f = ((await H.handAusfuehren(plan, { ja: true })).schritte || [])[0];
+      if (f && f.stand === H.STAND.erledigt) setAufgabe("Die Aufgabe liegt bei der Unterkunft."); else { setAufgabe(""); setFehler((f && f.grund) || "Die Aufgabe ist nicht bestätigt. Bitte in den Aufgaben prüfen."); }
+    } catch (e) { setAufgabe(""); setFehler(e && e.message ? e.message : String(e)); }
   };
   const nehmen = async () => {
     const geste = sofortGeste(lage.pr, lage.sicht, { ruf: `ersatzplan-${Date.now()}` });
@@ -99,7 +129,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
     try {
       const f = uebergeben || (await import("../zwillingNeu/entscheidung/anschluss.js")).uebergeben;
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(fehlerKlartext(e)); }
   };
-  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} onAbsagen={an ? absagen : null} />;
+  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onUnterkunft={zurUnterkunft} onAufgabe={aufgabeGeben} aufgabe={aufgabe} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} abgesagt={abgesagt} onAbsagen={an ? absagen : null} ort={ort} />;
 }
