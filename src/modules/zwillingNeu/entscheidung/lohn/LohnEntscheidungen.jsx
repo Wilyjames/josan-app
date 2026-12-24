@@ -38,7 +38,7 @@ export default function LohnEntscheidungen({ profil, monate, onZiel = () => {}, 
       {monate === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
         : !l.length ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("Lohn")}</p>
           : faelle.length ? <ol className="zne-liste">{sicht.map((f) => <Zeile key={f.id} f={f} auf={f.id === offenId} onAuf={() => setAuf(f.id === offenId ? null : f.id)} onZiel={onZiel} offen={offen} />)}</ol>
-            : <p className="zne-ruhe">{tt(nicht.length ? "Nichts zu entscheiden, soweit gelesen." : "Im Lohn ist gerade nichts zu entscheiden.")}</p>}
+            : nicht.length ? null : <p className="zne-ruhe">{tt("Im Lohn ist gerade nichts zu entscheiden.")}</p>}
       {faelle.length > sicht.length ? <button type="button" className="zne-knopf" data-art="text" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({faelle.length})</button> : null}
       {nicht.map((m) => <p className="zne-nicht" role="status" key={m.monat} data-anker="zne.lohn-nicht">{tt("nicht gelesen")}: {m.nichtGelesen.map((x) => tt(x)).join(", ")} ({tt(m.name)})</p>)}
     </section>

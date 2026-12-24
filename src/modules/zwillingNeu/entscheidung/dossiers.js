@@ -9,7 +9,7 @@ const ROLLE = { erster: "von dir", zweiter: "du bist die zweite Person" }, STAND
 /** @returns { offen: [{ id, titel, um, wer, optionen }], mehr, gemacht: [même forme que modell.js#entschieden, avec `ms`] } | null | undefined */
 export function dossiersAus(r, { zeit = (x) => x } = {}) {
   if (!r) return undefined;
-  if (r.fehler) return r.weil === "fehler" && r.code && r.code !== "PGRST202" && r.code !== "42883" ? null : undefined;   // la fonction n'est pas encore posée : rien à dire
+  if (r.fehler) return r.weil === "fehler" && r.code !== "PGRST202" && r.code !== "42883" ? null : undefined;   // la fonction n'est pas encore posée : rien à dire
   const luecke = (n) => (L(r.nichtGelesen).find((x) => x.teil === n) || {}).weil, D = r.teile.dossiers;
   if (!Array.isArray(D)) return luecke("dossiers") === "fehler" ? null : undefined;
   const mess = new Map(); for (const m of L(r.teile.messungen)) mess.set(txt(m.entscheidung_id), m);   // rangées par heure : la dernière reste

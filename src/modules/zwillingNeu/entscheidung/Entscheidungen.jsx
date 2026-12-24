@@ -98,7 +98,7 @@ export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers 
         {stand === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
           : stand === null ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("offene Entscheidungen")}</p>
             : offen.length ? <ol className="zne-liste">{sicht.map((e) => <Fall key={e.id} e={e} auf={e.id === offenId} onAuf={() => setAuf(e.id === offenId ? null : e.id)} onNehmen={nehmen} onZiel={onZiel} um={standUm} />)}</ol>
-              : <p className="zne-ruhe">{tt(stand.vorlaeufig ? "Wird gelesen …" : nicht.length ? "Nichts zu entscheiden, soweit gelesen." : "Gerade ist nichts zu entscheiden.")}</p>}
+              : !stand.vorlaeufig && nicht.length ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {nicht.join(", ")}</p> : <p className="zne-ruhe">{tt(stand.vorlaeufig ? "Wird gelesen …" : "Gerade ist nichts zu entscheiden.")}</p>}
         {offen.length > sicht.length ? <Knopf art="text" data-geste="zne-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({offen.length})</Knopf> : null}
       </section>
       <details className="zne-mehr zne-unten" data-anker="zne.unten"><summary>{unten}</summary>
