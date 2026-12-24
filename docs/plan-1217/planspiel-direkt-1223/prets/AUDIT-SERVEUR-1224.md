@@ -274,3 +274,16 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 1. Durée du code : Dashboard → Authentication → Sign In / Providers → Email → « Email OTP Expiration » = **3600** → Save.
    Attention : le même réglage vaut pour les **liens d'invitation et de mot de passe**. Avec 3600, une personne invitée a une heure pour ouvrir son mail ; après, il faut renvoyer l'invitation. L'app n'envoie pas de code de connexion, seulement ces liens : garder la durée actuelle est un choix défendable. Au Chef.
 2. Mots de passe volés : même écran (Email) → « Prevent use of leaked passwords » = activé → Save. Demande le plan Pro. Les mots de passe actuels continuent de marcher ; le contrôle joue quand quelqu'un en choisit un.
+
+**Z1 · V5, le paquet d'ouverture (24.12.)** — `c4/z1-oeffnung-zeilen-1224` @ abceb7776f9. Migration 20261224006900.
+- L'app lit 55 clés d'ouverture par leurs lignes. Le paquet ne les apportait que par l'ancienne porte, et la fenêtre d'ouverture ne connaissait pas celle des lignes. Le paquet arrivait à 0,5 s, puis l'app redemandait près de 1 Mo entre 1 et 1,6 s.
+- Maintenant le paquet livre ces lignes, sans envoyer deux fois la même clé, et le fil de calcul de la page en profite aussi.
+
+| Ouverture au banc, 12 premières secondes | Avant | Après |
+|---|---|---|
+| Direction, tout reçu | 5,3 Mo | 4,3 à 4,5 Mo |
+| Direction, lignes redemandées | 24 demandes, 951 Ko | 16 demandes, 37 Ko |
+| Einsatzleiter, tout reçu | 4,7 Mo | 4,1 Mo |
+| Einsatzleiter, lignes redemandées | 14 demandes, 770 Ko | 6 demandes, 26 Ko |
+
+- Suite : `app_state` par lot redonne aussi des clés inchangées (`state:durchfuehrung`, `state:anwesen`) ; la lecture d'une seule clé a sa garde, pas la lecture par lot.

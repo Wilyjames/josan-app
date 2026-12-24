@@ -29,3 +29,6 @@ select case md5(replace(prosrc, E'\r', '')) when '7dfcd8ee76c25a6a4d0c7b730f3dfe
 select case md5(replace(prosrc, E'\r', '')) when 'b40d70113234e67e8b6e89b32b00fb81' then 'vorher' when 'd2ddfded0bbdd37bc1af2baf80395acf' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.plan_wochen_lesen_1222(text[])');
 -- 006600 : après, « true, true, false »
 select to_regprocedure('public.kv_zeilen_neu_lesen(text[],text[])') is not null da, has_function_privilege('authenticated', 'public.kv_zeilen_neu_lesen(text[],text[])', 'execute') app, has_function_privilege('authenticated', 'public.kv_zeilen_lesestand(text)', 'execute') aide;
+
+-- 006900 : avant « vorher », après « nachher »
+select case md5(replace(prosrc, E'\r', '')) when '51b4715c34a2828a0958f0a8c2791898' then 'vorher' when '016fb42e308f08f537c03faa91308451' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
