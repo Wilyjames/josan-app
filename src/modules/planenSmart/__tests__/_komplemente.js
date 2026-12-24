@@ -11,7 +11,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
   ["{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
   ["istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen(\"state:ist\")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},", ""],   // A1 SMART 24.12 : « Fordere die Ist-Zeiten an », les mêmes données que le bandeau Plan / Ist
-  ["if(view===\"plan\")wochenHinweiseMelden(week,planSaetze,menueWelt.fahrtNachPlanaenderung);", ""],   // A1 SMART 24.12 : les phrases du plan arrivent en tête de « Zu tun »
+  ["if(view===\"plan\")wochenHinweiseMelden(week,view===\"plan\"?planSaetze:undefined,menueWelt.fahrtNachPlanaenderung);", ""],   // A1 SMART 24.12 : les phrases du plan arrivent en tête de « Zu tun »
   ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; ", ""],   // A1 24.12 : Tagesübersicht, une ligne par fait avec ses jours (lib/cockpitWarnungen1224.js)
   ["${doppelOrte(d)}`,tag:d.tag,nach:doppelOrte(d),c:C.amber", "`,c:C.amber"],
   ["tag:e.tag,nach:\"— aber\",", ""],
