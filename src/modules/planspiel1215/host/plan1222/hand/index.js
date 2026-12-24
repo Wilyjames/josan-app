@@ -10,7 +10,7 @@ import { echtePorten } from "./porten.js";
 import { txt, datum, isoVon, HandNein } from "./form.js";
 import { urteil } from "../../../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../../../lib/antwortSpur.js";
 import { messungJetzt, wegMerken } from "./tagebuch.js";
-import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
+import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch, planFrischJetzt } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
 import { villePassationAn } from "../ville-passation/schalter.js"; import { fallVon } from "../ville-passation/fall.js";   // K5 22.12 (planspiel:ville_passation_1222 ; AUS : la ligne du Verlauf d'avant)
 
 export { handAn, handFensterMelden } from "./fenster.js";
@@ -38,6 +38,16 @@ function urteilen(h, w, lage, p) {
   return { stand: STAND.ohneRecht, grund: u.ohneRecht || "Dein Profil darf das nicht." };
 }
 
+/** Ce pas est-il déjà en place (la bonne personne, le bon véhicule, l'Aufgabe ouverte, le plan déjà chez tous) ? La phrase, sinon "". « Plan senden » : seulement si aucun pas d'avant ne change encore le plan. */
+const planDavor = (p) => (p.davor || []).some((a) => a && (a.art === ART.besetzen || a.art === ART.ersatz));
+const schonDa = (h, w, lage, p) => (h.art === ART.planSenden ? (planDavor(p) || !p.frisch ? "" : h.schonGut(w, lage, p)) : h.schonDa ? h.schonDa(w, lage, p) : "");
+/** Les pas d'une liste. Avec `schonFertig`, un pas déjà en place ne compte plus « avant » les suivants : ils sont relus sans lui. */
+async function pasListe(liste, porten) {
+  const l = await Promise.all(liste.map((a, i) => pasBauen(a, i, { ...porten, davor: liste.slice(0, i) })));
+  if (!porten.schonFertig || !l.some((s) => s.stand === STAND.erledigt)) return l;
+  return Promise.all(l.map((s, i) => (s.stand === STAND.erledigt || !l.slice(0, i).some((x) => x.stand === STAND.erledigt) ? s : pasBauen(liste[i], i, { ...porten, davor: liste.slice(0, i).filter((_, j) => l[j].stand !== STAND.erledigt) }))));
+}
+
 async function pasBauen(aktion, i, p0) {
   const a = aktion || {}, id = txt(a.id) || `a${i + 1}`, w = { ...(a.werte || {}) }, h = handgriff(a.art), ruf = kennung("hand"), p = mitHilfe(p0, ruf);
   const pas = { id, art: a.art || "", aktion: { ...a, id, werte: w }, ruf, titel: h ? h.titel : txt(a.titel) || "Unbekannte Aktion", satz: "", betroffen: [], zurueck: { moeglich: false, satz: "" }, stand: STAND.unbekannt, grund: "Diese Aktion kennt die App nicht.", lage: null, schirm: null, basisFehlt: false };
@@ -51,9 +61,11 @@ async function pasBauen(aktion, i, p0) {
   if (fehlt.length) { pas.satz = h.titel; pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
   if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
+  if (p0.schonFertig && h.art === ART.planSenden) p.frisch = await planFrischJetzt(w.weekTag, p);
   const lage = await lesenSicher(h, w, p);
   satzSetzen(lage, lage && h.vorschau ? await h.vorschau(w, lage, p).catch(() => null) : null); pas.lage = lage;
   if (!lage) return setzen(STAND.nichtGelesen, "Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert.");
+  const schon = p0.schonFertig ? schonDa(h, w, lage, p) : ""; if (schon) { pas.zurueck = { moeglich: false, satz: "" }; pas.ergebnis = { merk: null }; return setzen(STAND.erledigt, schon); }   // ce qui est déjà en place compte comme fait, jamais comme « geht so nicht »
   if (a.basis) { const x = abweichung(a.basis, lage); if (x.length && p0.accord) { pas.aenderungen = aenderungenVon(a.art, Object.fromEntries(Object.keys(a.basis).map((k) => [k, a.basis[k]])), lage); pas.accord = accordVon(pas.aenderungen); } else if (x.length) { pas.geaendert = x; return setzen(STAND.veraltet, "Der Stand hat sich seit der Probe geändert."); } } else pas.basisFehlt = true;
   const u = urteilen(h, w, lage, p);
   return setzen(p0.accord && u.stand === STAND.veraltet ? STAND.gesperrt : u.stand, u.grund);   // AN : ce pas vise quelqu'un d'autre ; les autres pas gardent leur accord
@@ -67,10 +79,11 @@ const zaehlen = (plan) => {
 };
 
 /** Lit seulement. `simuliertAm` : l'heure de la probe (absente : geste direct, rien à comparer). */
-export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", weg = null, erwartetStunden = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
-  const porten = accord ? { ...p1, accord: true } : p1, liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
-  const schritte = await Promise.all(liste.map((a, i) => pasBauen(a, i, { ...porten, davor: liste.slice(0, i) })));
+export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", weg = null, erwartetStunden = null, schonFertig = false, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
+  const porten = { ...p1, ...(accord ? { accord: true } : null), ...(schonFertig ? { schonFertig: true } : null) }, liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
+  const schritte = await pasListe(liste, porten);
   const plan = { id: kennung("plan"), titel: txt(titel), erwartetStunden, simuliertAm, gelesenAm: porten.jetzt().toISOString(), schritte };
+  if (schonFertig) plan.schonFertig = true;
   if (weg) plan.weg = { titel: txt(weg.titel), grund: txt(weg.grund) };   // le chemin choisi et sa raison : le Verlauf les garde (absent : la trace d'hier)
   plan.basisFehlt = !!simuliertAm && schritte.some((s) => s.basisFehlt && s.stand === STAND.bereit);
   return zaehlen(plan);
@@ -91,6 +104,9 @@ function ergebnisVon(plan, schritte) {
   return { id: kennung("erg"), planId: plan.id, ...mit, stand, satz, schritte };
 }
 
+/** Une relecture (« Offene Schritte neu prüfen ») où tout ce qui peut être fait l'est déjà → le résultat, sans rien écrire ; null : il reste un Ja à donner. */
+export const handSchonFertig = (plan) => (plan && plan.schonFertig && plan.schritte.some((s) => s.stand === STAND.erledigt) && !plan.schritte.some((s) => [STAND.bereit, STAND.veraltet, STAND.fehlt, STAND.nichtGelesen].includes(s.stand)) ? ergebnisVon(plan, plan.schritte) : null);
+
 /**
  * AN (§14.3) : tout est relu, droits compris. Rien n'a changé (ou un simple libellé) → null, on exécute. Sinon un NOUVEAU plan, à montrer :
  * les pas touchés portent leurs écarts et attendent un nouveau Ja ; les autres gardent le leur. Rien n'est parti.
@@ -98,12 +114,12 @@ function ergebnisVon(plan, schritte) {
 const RECHT_WEG = [{ feld: "recht", name: "Dein Recht", alt: "erlaubt", neu: "nicht mehr erlaubt", zeile: "recht" }];   // sans droit, l'état n'est pas lu : on dit le droit, pas des valeurs « leer »
 async function neuVorlegen(plan, dran, porten) {
   if (typeof porten.rechteNeu === "function") { try { await porten.rechteNeu(); } catch (e) { console.warn("[hand] Rechte", e && e.message); } }
-  const frisch = await Promise.all(dran.map((s, i) => pasBauen({ ...s.aktion, basis: undefined }, i, { ...porten, davor: dran.slice(0, i).map((x) => x.aktion) })));
+  const frisch = await pasListe(dran.map((s) => ({ ...s.aktion, basis: undefined })), plan.schonFertig ? { ...porten, schonFertig: true } : porten);
   let anders = false; const neu = new Map();
   dran.forEach((s, i) => {
     const f = frisch[i], ae = f.stand === STAND.ohneRecht ? RECHT_WEG : f.lage ? aenderungenVon(s.art, s.lage, f.lage) : [], accord = accordVon(ae), weg = f.stand !== STAND.bereit;
     if (weg || accord === "neu") anders = true;
-    neu.set(s.id, { ...f, id: s.id, ruf: s.ruf, aktion: s.aktion, aenderungen: ae, accord: weg ? "neu" : accord });
+    neu.set(s.id, { ...f, id: s.id, ruf: s.ruf, aktion: s.aktion, aenderungen: f.stand === STAND.erledigt ? [] : ae, accord: weg ? "neu" : accord });
   });
   if (!anders) { for (const s of dran) { const f = neu.get(s.id); if (f.aenderungen.length) Object.assign(s, { lage: f.lage, satz: f.satz, aenderungen: f.aenderungen, accord: "gilt" }); } return null; }
   return zaehlen({ ...plan, id: kennung("plan"), runde: (plan.runde || 0) + 1, gelesenAm: porten.jetzt().toISOString(), schritte: plan.schritte.map((s) => neu.get(s.id) || s) });
@@ -117,7 +133,7 @@ async function neuVorlegen(plan, dran, porten) {
 export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zugestimmt = [], onSchritt = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
   const porten = accord ? { ...p1, accord: true } : p1, geht = accord ? wasGeht(plan.schritte, { ohne: ohne0, zugestimmt }) : null;
   const ohne = geht ? (plan.schritte || []).filter((s) => s.stand === STAND.bereit && !geht.ids.has(s.id)).map((s) => s.id) : ohne0;
-  const weg = new Set(ohne), aus = (plan.schritte || []).map((s) => ({ ...s, ergebnis: null }));
+  const weg = new Set(ohne), aus = (plan.schritte || []).map((s) => ({ ...s, ergebnis: s.stand === STAND.erledigt ? s.ergebnis : null }));
   const dran = aus.filter((s) => s.stand === STAND.bereit && !weg.has(s.id));
   for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf „${geht.wartet.get(s.id)}“.` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
   if (ja !== true || !dran.length || aus.some((s) => s.stand === STAND.veraltet)) return ergebnisVon(plan, aus);
