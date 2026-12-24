@@ -68,7 +68,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S24 | `src/lib/zwilling/__tests__/_musterstadt-welt.js` | vorhanden |  |
 | S25 | `src/modules/zwillingRegler/verhalten/unterkunftZwilling.js` · L1-L20 | vorhanden | an derselben Stelle · 15/16 Ankerzeilen |
 | S26 | `src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js` · L1-L18 | vorhanden | an derselben Stelle · 13/14 Ankerzeilen |
-| S27 | `src/modules/zwillingRegler/r36/klassement.js` · L1-L27 | vorhanden | an derselben Stelle · 22/22 Ankerzeilen |
+| S27 | `src/modules/zwillingRegler/r36/klassement.js` · L1-L27 | vorhanden | an derselben Stelle · 21/22 Ankerzeilen |
 | S28 | `src/modules/zwillingRegler/q3/entwurf.js` · L1-L23 | vorhanden | an derselben Stelle · 17/17 Ankerzeilen |
 | S29 | `src/modules/zwillingRegler/q2rest/impaktFolgen.js` · L1-L26 | vorhanden | an derselben Stelle · 23/23 Ankerzeilen |
 | S30 | `src/modules/zwillingRegler/q3/vorausO2.js` · L1-L17 | vorhanden | an derselben Stelle · 12/13 Ankerzeilen |

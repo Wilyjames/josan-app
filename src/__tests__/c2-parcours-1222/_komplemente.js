@@ -6,6 +6,7 @@
 // ============================================================
 import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { ohneFadenApp } from "../../modules/wilyTeam1224/__tests__/_komplementeApp.js";   // « Frag Wily » dans Team (24.12, team:wily_faden_1224, AUS) : sa propre liste fermée
+import { ohnePlattformApp } from "../../modules/wilyPlattform1224/__tests__/_komplementeApp.js";   // la plateforme « Smart + Wily » (24.12, josan:wily_plattform_1224, AUS) : sa propre liste fermée
 import { LAGE_APP_WAHR } from "../smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
@@ -1029,15 +1030,28 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // COORD Zug 38/39 (24.12.2026) : Zwilling Ersatz (Leihe), Cockpit (Absage passée, abwesend), Wily (verf, antraege, dokumente), Wochenplan (keine Zahl solange gelesen wird)
+  Object.freeze(["verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/></div>}", "drole})}/></div>}"]),
+  Object.freeze(["verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/>\n", "drole})}/>\n"]),
+  Object.freeze(["filter(e=>!abwC(e)).", ""]),
+  Object.freeze(["abwC(e)&&<span className=\"wchip amber\">{tt(\"abwesend\")}</span>}{", ""]),
+  // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
+  Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
+  Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),
+  Object.freeze(["anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */if(z.", ""]),
+  Object.freeze(["SCHEINE_WO.includes(view)&&SCHEINE_WER.includes(drole)&&<ScheineEnde weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} drole={drole} onListe={allow.includes(\"dokumente\")?()=>go(\"dokumente\"):null}/>}{", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(['Dieser Schritt ist unwiderruflich."));}', 'Dieser Schritt ist unwiderruflich."));']),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
   // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
   Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
   Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
   Object.freeze(["data-anker=\"kraftstoff.verlauf\" ", ""]),
   // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
   Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\")); const ", ""]),
-  Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
-  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
-  Object.freeze([",maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
+  Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,verf,setVerf,mutiereStammdaten,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
+  Object.freeze([",ma:{weeks:data.weeks,stammdaten:data.stammdaten||null,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,verf,setVerf,mutiereStammdaten,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
   // 24.12 (1cbf138d3e9) : fünf Tage auf einmal entfernt, eine Meldung
   Object.freeze([" import { entferntSammler } from \"../lib/entferntSammeln1224.js\";", ""]),
   Object.freeze(["const entferntMelden=useRef(null);if(!entferntMelden.current)entferntMelden.current=entferntSammler();", ""]),
@@ -1083,6 +1097,16 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["const bauen=(week)=>{const kontext=planungsKontext", "const kontext=planungsKontext"]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["};return Object.assign(bauen(week),{fuer:bauen});   /* T5 lot 6c (24.12.) : le même jugement pour une autre semaine que celle à l écran */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
   Object.freeze(["handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  // Train 37 (24.12), lu (A4) : la corbeille du Material (JUMEAU-3, sous sa clé, en lecture sans le droit) ; Z0 suit l'ancre d'une cible, l'écran déjà permis par go()
+  Object.freeze([" import MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\";", ""]),
+  Object.freeze(["if(z.anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(["zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));}\n    // 17.09.2026 (Gate Sweep ⑤)", "zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));\n    // 17.09.2026 (Gate Sweep ⑤)"]),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
+  Object.freeze([",verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/></div>}", ",drole})}/></div>}"]),   // S5/S2 (ad8840522bd, 24.12.) : Wily liest für das Einplanen auch Verfügbarkeit, Anträge und Nachweise ; Leser, keine Zeile mehr
+  Object.freeze([",verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/>", ",drole})}/>"]),   // dieselbe Tür im Tiroir
+  Object.freeze(["v={heute.filter(e=>!abwC(e)).length}", "v={heute.length}"]),   // Cockpit (06c6707767b, 24.12.) : wer abwesend ist, zählt nicht als Einsatz
+  Object.freeze(["{abwC(e)&&<span className=\"wchip amber\">{tt(\"abwesend\")}</span>}{e.kritisch", "{e.kritisch"]),   // und steht mit « abwesend » in der Zeile
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
@@ -1097,6 +1121,7 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (pfad === "src/legacy/App.jsx") quelle = ohneFadenApp(quelle);   // d'abord les plus récents : « Frag Wily » a déplacé des mots que d'autres paires citent
+  if (pfad === "src/legacy/App.jsx") quelle = ohnePlattformApp(quelle);
   if (pfad === "src/legacy/App.jsx") quelle = ohneAbsageApp(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of ZUG25_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of [...LN_FREI_APP, ...STD_APP]) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
@@ -1147,6 +1172,9 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // Zug 39 (Z3, 24.12) : deux règles sans élément à l'écran perdent leur marque de force ; le plafond de 99 tient
+  Object.freeze(["  .m-dup{display:none}", "  .m-dup{display:none!important}"]),
+  Object.freeze([" .side-foot .role-chip,.side-foot .mode-pill{display:none}", " .side-foot .role-chip,.side-foot .mode-pill{display:none!important}"]),
   // N6 (Z3, 24.12) : le résultat d'une mesure sous sa ligne dans le registre des Abweichungen
   Object.freeze([".nk-m-liste{overflow:hidden;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}", ".nk-m-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}"]),
   Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:break-word;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),

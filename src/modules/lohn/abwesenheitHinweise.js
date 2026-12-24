@@ -21,7 +21,7 @@
 //     B4 1/12). Le Lohn-Monat MONTRE la réduction par personne ; l'inscription
 //     au compte suit après leur fusion (voir le RENDU LOS-B1).
 // ============================================================
-import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js";
+import { abwesenheitInKraft, urlaubUnbezahlt, ausfallMotiv } from "../abwesenheit/regeln.js";
 import { namensSchluessel } from "../../lib/format.js"; import { antragGehoertZu } from "../verwaltung/antragZuordnung.js"; import { schalterAn } from "../../data/backendFlag.js"; import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { feiertageFuerJahr } from "../../lib/lohn.js";
 // 13.11.2026 · HOTFIX B5 — règle du propriétaire (11.11) : « l'app ne réduit rien ». Clé `lohn:urlaub_kuerzung_ausblenden` :
 // AUS (défaut) = la réduction au prorata ② s'affiche comme avant ; AN = le Lohn-Monat ne la montre plus. Rien n'est écrit.
@@ -89,7 +89,7 @@ export function urlaubKuerzungUnbezahlt({ antraege = [], name, maId = null, jahr
   const wj = werktage(jv, jb);
   const gesehen = new Set();
   for (const a of antraege || []) {
-    if (!a || !abwesenheitInKraft(a) || !urlaubUnbezahlt(a) || !seine(a, name, maId)) continue;
+    if (!a || !abwesenheitInKraft(a) || !urlaubUnbezahlt(a) || ausfallMotiv(a) || !seine(a, name, maId)) continue;
     const v = Math.max(tagMs(a.von), jv), b = Math.min(tagMs(a.bis || a.von), jb);
     if (!Number.isFinite(v) || !Number.isFinite(b)) continue;
     for (let d = v; d <= b; d += TAG_MS) if (![0, 6].includes(new Date(d).getUTCDay())) gesehen.add(d);
