@@ -4,6 +4,7 @@
 //    <FolgenTor geste="fahrzeug_aus" daten={{ fahrzeugId, kennzeichen }} />
 // ============================================================
 import { lazy, Suspense } from "react";
+import "./reihen1224.css";
 import { folgenVorGesteAn } from "./schalter.js";
 
 const FolgenVorGeste = lazy(() => import("./FolgenVorGeste.jsx"));
