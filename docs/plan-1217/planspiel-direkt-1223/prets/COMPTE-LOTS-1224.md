@@ -51,7 +51,7 @@ h98-frist-kunde-1224 (§ 2) est en production. fakten-wieder-offen-1224 (684000)
 
 | État | Branches |
 |---|---|
-| **Chez A5** (la paie, COORD4 l'a donnée à A5, A6 relit) | lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5. Les deux sont aussi réunies dans c4/h98-oublies-1224 @ 61a1b0dba1d : elle sert seulement de comparaison |
+| **Dans la prochaine** depuis 9f5733db22f (vérifié par ancêtre git, 06:02) | la paie : lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5, reprises dans h98-paie-alles-1224. **c4/h98-oublies-1224 @ 61a1b0dba1d ne se pose pas** : comparaison seulement ; en cas de conflit, la version de la prochaine vaut |
 | **PRÊT, à prendre** | **c4/h98-frist-kunde-1224 @ 074f23d5682** (sur 99464d27f90) : une Frist pour un client, clé éteinte, 20261224000200 |
 | **PRÊT selon LOTS-VILLE (05:00), à prendre ensemble** | **La page c4/seite-1223 @ c5c1ebc40b7 et l'app c4/seite-app-1223 @ 737af3e7174** (tête B, la page rebâtie, zwilling-lohn-1223 c785c57b130). Vérifié ici : elle contient tête B, seite-eins ba963bcfc7c et la correction 8e71a27816c que `planspiel:neuer_auftrag_1223` attendait (dans la source). Leurs 17 branches « qui ne servent plus » : 9 y sont par ancêtre ou même correctif, les 8 autres sont remplacées (§ 3 ; lots-ville-h97b : lignes comparées par LOTS-VILLE, moi seulement « Ausgesetzt » et des bancs vus). La tête B a avancé depuis (@ f407fe438af) : cette app est à remettre dessus. Détail : LOTS-VILLE-SEITE.md |
 | **Attend la lecture du Chef** | srv2-dateien-zeiger-1223 4db4ce33b8c : 637000 et 664000 ajoutent des règles d'accès aux fichiers |
