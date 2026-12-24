@@ -1,0 +1,20 @@
+# Écrans de P1 : Projekte, Projektierung, Sicherungspläne (24.12.2026)
+
+Avant = a638160e5ba avec la carte CLES-PROD-1222-0816 ; aujourd'hui = e693a0bb127 avec les clés de COMPTE-CLES-1224. App montée, données inventées (7 projets dont 4 Büro, 12 LN, 1 Projektierung), Chefin et Projektmanager (Projekte), Chefin (Projektierung), 1440 et 390.
+
+| Écran | Avant | Aujourd'hui | Cause | Remis |
+|---|---|---|---|---|
+| Fiche d'un projet, 1440 et 390 | aucun LN préparé | pareil | la liste n'existait que dans le LN-Postfach, onglet « Projekte » | **ajouté** : c4/ecran-projekt-ln-1224 @ 8ad0355d9d5 |
+| Projekte, liste, 1440 | les 7 cartes | 4 cartes, puis une boîte qui les coupe | listenBox1224.js, sans clé | c4/ecran-projekte-liste-1224 @ 6f854cd574b |
+| Projekte, liste, 390 | page de 4905 px | la boîte commune des longues listes, 2868 px | ordre du Chef du 24.12., 00:51 (« une liste défile dans sa boîte ») | non, voulu |
+| Projektierung, « Kontrolle des Wochenplans », 1440 et 390 | les 55 Schichten sans Sicherungsplan | 10, puis « Alle anzeigen (55) » | 01cbbaa8fd8, sans clé | c4/ecran-projektierung-1224 @ f936d222440 : les 55, dans une boîte, sans clic |
+| Dossier, « Prüfen und freigeben » et « Alle Funktionen » | « Personen je Schicht aus dem Sicherungsplan » | parti | 01cbbaa8fd8, sans clé | même branche, en bas de la page |
+| Dossier, « Ergebnis » et « Personal » | la même carte tout en haut | en bas, le résultat d'abord | b84813d972c | non : informations en bas, voulu par le Chef |
+| Fiche d'un projet, « Verlauf », 390 | toutes les semaines dans la page | la boîte commune | ordre du Chef du 24.12., 00:51 | non, voulu |
+| Fiche d'un projet, « LV importieren (JSON) » | là | s'appelle « Leistungsverzeichnis einlesen », même endroit | nom plus clair | gardé |
+| Bande « Zwilling · Projekte » | case « Stunden im Spiel : nicht gemessen » | case partie, les points et les boutons sont là | elle ne disait rien | gardé |
+| LN-Versand (E-Mail) | les réglages en premier | « Stand des Versands » par projet d'abord, les réglages dessous | nouveau, dit ce qui manque | gardé |
+
+« Josan denkt mit » : l'ancienne grande carte est une ligne aujourd'hui sur tous les écrans ; elle appartient à S5, pas comparée ici.
+
+**Pas essayé** : « Von Hand erfassen », l'import d'un vrai PDF, les autres profils, 5dbcd8167ea et 14.12.
