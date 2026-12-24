@@ -8,6 +8,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
+import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
@@ -182,6 +183,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
           : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
             : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
       </Block>
+      <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
       {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? alt("rest") : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>

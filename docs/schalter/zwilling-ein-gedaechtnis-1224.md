@@ -19,13 +19,13 @@ Lot 7 : la page calme « Das habe ich gelernt » (`src/modules/gedaechtnisEins12
 
 Lot 6 : prévu → réel, sans table. Le « Ja » de « Ein Ziel, drei Pläne » laisse au Verlauf ce qu'il a prévu (par jour, des identifiants, aucun nom). `zielPlan1224/planIst.js` compare cette trace à la semaine relue : « Baustelle X, KW 2, Plan B: 13 von 15 geplanten Einsätzen blieben wie geplant, 2 wurden umbesetzt oder gestrichen », avec ce qui est abgerechnet. Un jour pas encore passé ne compte pas ; un plan repris par « Rückgängig » est dit. Ces lignes entrent dans la même liste (source « Geplant und wirklich gelaufen »).
 
-Montage (décision COORD 24.12) : une seule page, trois portes, rien en haut. `GelerntTuer.jsx` est une ligne calme (« 12 Sachen gelernt. · Ansehen ») qui ouvre la page sur place ; `GelerntHost.jsx` est la prise légère (clé éteinte : rien n'est chargé). Posée dans la Lage de Smart (`smart/components/Lage.jsx`, après « Deine Aufträge an Wily ») et chez Wily sous les réponses (`assistent/components/AssistentFrage.jsx`, avant la saisie) : une ligne et un import dans chacun.
+Montage (décisions COORD 24.12) : une seule page, trois portes, rien en haut. `GelerntTuer.jsx` est une ligne calme (« 12 Sachen gelernt. · Ansehen ») qui ouvre la page sur place ; `GelerntHost.jsx` est la prise légère (clé éteinte : rien n'est chargé). Posée : dans la Lage de Smart sous « Bei dir » (`smart/components/LageNeu.jsx`) ; chez Wily sous les réponses, avant la saisie (`assistent/components/AssistentFrage.jsx`) ; dans la ville, en tête du bloc de la maison « org.gedaechtnis » (`planspiel1215/host/gedaechtnisOrtAnsicht1221.jsx`, donc là où la clé planspiel:v2_gedaechtnis_ort_1221 monte ce lieu). Chez Wily aussi la question « Was hast du gelernt? » : la réponse porte la même phrase de tête et les mêmes lignes que la page.
 
 Meilleure proposition suivante (décision COORD 24.12 : les hypothèses, jamais un classement de personnes) : `zielPlan1224/gebraucht.js` lit, dans les semaines déjà chargées, ce que le chantier a vraiment demandé la dernière fois (personnes abgerechnet par Schicht, jours, heures). Clé allumée, « Ein Ziel, drei Pläne » part de là quand la personne n'a rien dit, et le dit : « Gelernt: 12 statt 10 Leute je Schicht, wie zuletzt gebraucht (KW 51). » Ce que la personne dit elle-même n'est jamais écrasé (« Du hast 10 gesagt, das gilt. »). Pas encore : trajet et matériel.
 
 ## Ce qui ne change pas
 
-Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La maison de la mémoire dans la ville n'a pas encore la porte (prise demandée à JUMEAU-1).
+Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. Dans la ville, la porte n'existe que là où le lieu « Gedächtnis » V2 est monté (sa propre clé).
 
 ## Essais
 
