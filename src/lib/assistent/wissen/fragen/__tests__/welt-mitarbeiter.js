@@ -18,6 +18,7 @@ export const quellen = () => ({
     { id: "t2", datum: "2026-12-17", ort: "Gleis Beispiel", besonderheit: false, fehlt: false, moeglich: true },
     { id: "t3", datum: "2026-12-01", ort: "Bahnhof Muster", besonderheit: false, fehlt: false, moeglich: false },
   ],
+  maVorschuss: [{ typ: "vorschuss", status: "genehmigt", betrag: 300, createdAt: "2026-11-20T08:00:00Z", entschiedenAm: "2026-11-21T08:00:00Z", abzugFaellig: "2026-12-15", abzuege: [{ monat: "2026-11", betrag: 100 }] }, { typ: "vorschuss", status: "beantragt", betrag: 50, createdAt: "2026-12-15T08:00:00Z", abzuege: [] }],
   maAbrechnungen: [{ id: "l1", monat: "2026-10", ts: "2026-11-12T08:00:00Z", datei: false }, { id: "l2", monat: "2026-11", ts: "2026-12-11T08:00:00Z", datei: true }],
   maNachweise: { liste: [{ id: "n1", name: "Ersthelfer", ablauf: "2026-12-10", pruefung: "geprueft" }, { id: "n2", name: "Tauglichkeit G25", ablauf: "2026-12-30", pruefung: null }, { id: "n3", name: "Sakra-Schein", ablauf: "2027-08-01", pruefung: "ungueltig" }], fuehrerschein: { nummer: "x", gueltigBis: "2030-01-31" } },
   maFahrzeug: { fahrzeug: { kennzeichen: "MU-ST 1" }, fuehrerschein: { nummer: "X", gueltigBis: "2026-12-16" } },

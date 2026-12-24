@@ -93,8 +93,8 @@ export const KOORDINATION = {
       }
       const l = [...je.values()].sort((a, b) => b.spaet - a.spaet || b.offen - a.offen || a.k.localeCompare(b.k)), grenze = "Eine feste Grenze für « zu viele » gibt es nicht. Die Liste beginnt mit den überfälligen Aufgaben.";
       if (!l.length) return satz(`Keine zugewiesene Aufgabe ist offen${wer(x)}.`, [], { ziel });
-      const a = x.f.person ? l[0] : [...l].sort((p, q) => q.offen - p.offen || q.spaet - p.spaet)[0], spaet = a.spaet ? `, ${a.spaet} überfällig` : "";
-      return satz(x.f.person ? `${x.f.person} hat ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.` : `Am meisten hat ${a.k}: ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.`,
+      const a = x.f.person ? l[0] : [...l].sort((p, q) => (x.f.wenig ? p.offen - q.offen : q.offen - p.offen || q.spaet - p.spaet))[0], spaet = a.spaet ? `, ${a.spaet} überfällig` : "";
+      return satz(x.f.person ? `${x.f.person} hat ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.` : `Am ${x.f.wenig ? "wenigsten" : "meisten"} hat ${a.k}: ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.`,
         l.map((y) => ({ text: `${y.k}: ${y.offen} offen${y.spaet ? `, ${y.spaet} überfällig` : ""}`, ziel })), { ziel, grenze });
     },
   },
