@@ -41,7 +41,15 @@ Pour chaque clé : où l'écran se tait, qui porte la chose au serveur, est-ce q
 
 ## 3. Les signaux
 
-**Ouvert** : pas commencé.
+Banc : app de production construite ici, monde inventé (`welt-faelle`), clés de production de `listes/cles.tsv` moins les six éteintes, plus les sept besoins posés à la main. Profil direction d'abord.
+
+| Point | Ce qu'on voit aujourd'hui | Défaut | Corrigé par | En production |
+|---|---|---|---|---|
+| Mein digitaler Zwilling › « Alle Funktionen und Abläufe » › « Im Blick behalten » | 21 lignes ; plusieurs Schichten de la même Baustelle donnent des lignes identiques (« Baustelle Beispielhausen Bf · Bestätigung durch die Einsatzleitung offen », cinq fois) | le même signal semble là cinq fois ; le jour de la Schicht est connu mais pas écrit (les lignes « Meine Aufgaben heute » juste au-dessus le disent) | a98a955695b (`c4/jumeau2-blick-tag-1224`) : chaque ligne dit le jour et l'heure (« · Mo 21.12., 7–15 Uhr »). Images `bilder-JUMEAU-2/blick-vorher-1440.jpg`, `-nachher-1440.jpg`, et `-390` | à poser |
+| Même page › « Signale » : « Frist erreicht, Ergebnis nicht geprüft · Musterstadt Gbf · Mo…Do » | la même ligne trois fois, seule la fin change (« seit Mo 21.12. », « seit Di 22.12. », « seit Mi 23.12. ») ; et une quatrième sans lieu, « seit Mo 21.12., 0 Uhr » | **ouvert** : trois dossiers sur les mêmes Schichten, ou un défaut du monde du banc ; à trancher avant de corriger | | |
+| Mein Überblick › « Fehlende Rechte: 5 · p-rolle-teamleiter und 3 weitere Stellen » | un mot de machine à l'écran | **ouvert** : vient peut-être des noms inventés du banc ; à vérifier | | |
+| Mein Überblick › « Nachweis ungültig · Öffnen », « Abwesenheit ungeklärt · Öffnen » | lignes sans lieu, sans date, sans personne | **ouvert** | | |
+| La cloche, le Leitwerk, la page Entscheidungen, les Vorschläge (13 attendent un Ja) | relevés pris (texte et image), pas encore lus ligne par ligne | **ouvert** | | |
 
 ## 4. Entscheidungen, Leitwerk, Ketten, Regelkreis
 
