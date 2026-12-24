@@ -374,7 +374,5 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 const RUHIG = `
 @media (min-width:768px){.content>[data-anker="auditmappe.tor"]:has(.skel-lade){padding-bottom:100vh;padding-bottom:100svh}
 .amp-leer[data-anker$="laedt"],.pjp .hint[aria-busy="true"]{margin-bottom:100vh;margin-bottom:100svh}}
-/* CSS-TELEFON 24.12.2026 : jusqu'à neuf listes sur la QM-Übersicht ; au téléphone, chacune défile dans une boîte plus basse et la page tient en huit écrans */
-@media screen and (max-width:40rem){.shell .content .qmu :is(.qmu-raum>.qmu-liste,.qmu-rest .qmu-liste){max-height:38vh}.shell .content .qmu .zvh-liste:has(>:nth-child(5)){max-height:50vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 `;
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU + RUHIG;
