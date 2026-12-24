@@ -172,3 +172,8 @@ Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs 
 - Dans l'app : 20261223676000 (la clé lue une fois par instruction, 232 lectures → 8) et 20261223678000 (deux lectures rendent de nouveau la forme vide au lieu d'un refus). Avec leur retour. Aucune posée.
 - `hotfix-profil-1213-transversal` : 17 fonctions et 15 fichiers qui lisent les profils d'un compte, relus un à un. Session, droit, visibilité ou affichage ; aucun ne distribue de travail.
 - Encore ouverts : `b55-bout-en-bout` (à Z4) ; `mehrere-belege` et `netz-eskalation-1204`, coupés par la limite de temps, donc sans résultat.
+
+## A4, part 5/6 d'une traite sur b3d3fa799d9 (24.12.) : 18 208 joués, 18 185 verts, 13 rouges (12 fichiers)
+Réparés dans c4/oeffnen-schreibt-1224 @ 90ed6f06a2f : replis-statique (ordre dans main.jsx), gesten-an, brouillon-et-minute, rev-ma-profil, signale (81), kein-nacktes-lazy (3 chargements par faul()), p069-kunde (bundle du banc).
+Verts rejoués seuls : liens-format, waechter-bank-parameter, monat-zu-conf2, registre-1217 (délais, machine chargée) ; gesten-und-lesungen (déjà réparé dans l'essai du jour).
+En plus, sur la tête b57a84fab94 : 14 gardes d'App.jsx et styles.js rouges pour deux lignes d'autres lots non nommées (l'import {ErsatzOben}, la case du coin des tableaux). Nommées ; vertes.

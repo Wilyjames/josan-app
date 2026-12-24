@@ -107,3 +107,7 @@
 
 - Posé sur h98-essai 9ed1a0987f6, contient le lot 17. Pas de clé, pas de migration ; `App.jsx` : 4 endroits, nommés.
 - Tests voisins : 349 fichiers, 2 rouges déjà là sur la base (`k436` ②, `ma-optionen-1219`). Rejoué au banc avec chefin. Pas joué : la vraie base ; la part 5/6 tourne.
+
+## Lot 19 — PRÊT : c4/oeffnen-schreibt-1224 @ 90ed6f06a2f (contient c4/rouges-drei-1224 @ 88e139d1dc6)
+Base c4/h98-essai-1224 @ b57a84fab94. Ni clé ni migration. Retour : retirer la fusion.
+Essais : 3 736 joués chez les voisins, 1 rouge : mz-1218 « hôte V2TerrainMa », délai de 240 s dépassé, comme sur la base. À rejouer sur une machine libre. Banc réel : voir l'inventaire.
