@@ -108,5 +108,20 @@ describe("Sätze aus dem Konzept V5, die Z0 ohne Antwort fand", () => {
     expect(id(frag("einsatzleiter", "Was blockiert Bahnhof Muster?"))).toBe("sm-f12");
     expect(id(frag("einsatzleiter", "Was fehlt auf Bahnhof Muster?"))).not.toBe("sm-f12");
   });
+  it("Was ist nicht zugeordnet? : Kosten, Scans und Dateien, jeder Teil nach dem Recht des Profils", () => {
+    const e = frag("chefin", "Was ist nicht zugeordnet?"); expect(id(e)).toBe("sm-f13"); expect(text(e)).toContain("Kosten: 1 Kostenposition ist noch nicht zugeordnet");
+    expect(text(frag("lnb", "Was ist noch nicht zugeordnet?"))).toMatch(/Scans: .*Nicht in deinem Profil: .*Kosten/s);
+  });
+  it("Was lief beim letzten Mal schief? : die erfassten Abweichungen der Baustelle, ohne Erfindung", () => {
+    const e = frag("chefin", "Was lief beim letzten Mal in Bahnhof Muster schief?"); expect(id(e)).toBe("sm-f14"); expect(text(e)).toContain("Bahnhof Muster: "); expect(text(e)).toContain("Absperrung fehlt: Korrektur gemeldet, erfasst am 20.11.2026");
+    expect(text(frag("chefin", "Was lief beim letzten Mal schief?"))).toContain("Auf welcher Baustelle?");
+    expect(text(frag("chefin", "Was lief beim letzten Mal in Bahnhof Muster schief?", { ...mitSmart(), abweichungen: null }))).not.toContain("keine Abweichung erfasst");
+  });
+  it("Was fehlt bei den 26 Fällen? : Wily zählt selbst, nach dem, was fehlt", () => {
+    const e = frag("einsatzleiter", "Was fehlt bei den 26 Fällen?"); expect(id(e)).toBe("sm-f15"); expect(text(e)).not.toContain("26");
+    expect(id(frag("unterkunft", "Welche Fälle sind nicht beurteilbar?"))).toBe("sm-f15");
+    expect(text(frag("lohn", "Was fehlt bei den 26 Fällen?"))).not.toMatch(/Fall ist|Fälle sind/);
+  });
+  it("Was war im Oktober anders? : für die Lohnabrechnung die Prüfung des Monats, für die Geschäftsführung die Kosten gegen den Vormonat", () => { expect(id(frag("lohn", "Was war im Oktober anders?"))).toBe("lohn-f1"); expect(text(frag("chefin", "Was war im November anders?"))).toMatch(/^November 2026 kostet .* Oktober 2026/); });
   it("ein Betrag ohne Namen : Wily fragt, welcher", () => expect(text(frag("chefin", "Wie kommt der Betrag zustande?"))).toContain("Welchen Betrag meinst du?"));
 });

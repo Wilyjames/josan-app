@@ -54,6 +54,13 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`was läuft(?: alles| bald| demnächst)*(?: in (?:den )?(?:nächsten |kommenden )?\\d+ tagen)?(?: alles)? ab|was läuft(?: alles)? (?:bald|demnächst|in (?:den )?(?:nächsten |kommenden )?\\d+ tagen) aus`, Z("sm-f11", "")),
   [...B(`was ist(?: noch| alles| gerade)* offen (?:zu|bei|für|auf|in) (?:der baustelle )?(.+)|was (?:blockiert|bremst|behindert|stoppt|hält)(?: gerade| noch)? (?:die baustelle |auf |in |bei )?(.+?)(?: auf)?`, Z("sm-f12", "〔$1$2〕")), istOrt],
   B(`wie kommt (?:der|dieser|ein) betrag zustande|woher kommt (?:der|dieser) betrag|wie (?:ist|wurde) (?:der|dieser) betrag (?:gerechnet|berechnet)`, Z("sm-f7", "betrag")),
+  // Z0 (V5), zweite Hälfte : nicht zugeordnet ; beim letzten Mal ; die Fälle der Unterkunft ohne Urteil ; ein Monat, der anders war
+  B(`was ist(?: noch| alles| gerade)*(?: nicht| keiner baustelle| noch keiner baustelle) zugeordnet|was hat(?: noch)? keine (?:zuordnung|baustelle)`, Z("sm-f13", "")),
+  B(`was (?:lief|ging|war|ist)(?: beim| das)? (?:letzten|letzte|vorigen|vorige) mal (?:in|auf|bei) (.+?) (?:schief|falsch|schlecht|daneben|los)(?: gelaufen| gegangen)?|was (?:lief|ging) (?:in|auf|bei) (.+?)(?: beim letzten mal| zuletzt| letztes mal)? (?:schief|falsch|daneben)`, Z("sm-f14", "〔$1$2〕")),
+  B(`was (?:lief|ging|war)(?: beim| das)? (?:letzten|letzte|vorigen|vorige) mal (?:schief|falsch|schlecht|daneben)`, Z("sm-f14", "")),
+  B(`was fehlt(?: noch)? bei den(?: \\d+)?(?: offenen| unklaren)? fällen|welche fälle sind nicht beurteilbar|warum sind(?: die)?(?: \\d+)? fälle nicht beurteilbar|was fehlt(?: noch)? (?:für|bei) (?:die|der) (?:prüfung|beurteilung) der unterkunft`, Z("sm-f15", "")),
+  B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, "Prüfe den Monat $1 und sag mir, was auffällt", ["lohn"]),
+  B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),

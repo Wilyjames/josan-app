@@ -1,5 +1,5 @@
 // JOSAN · WAS SMART KANN, BEI JOSAN ERFRAGT (S1, 24.12.2026 ; ordre du Chef : « tout Smart dans le Josan-Assistent »). PUR.
-// sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f11 Was abläuft · sm-f12 Offen zu einer Baustelle · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
+// sm-f13 Nicht zugeordnet · sm-f14 Beim letzten Mal · sm-f15 Fälle ohne Urteil (Unterkunft) · sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f11 Was abläuft · sm-f12 Offen zu einer Baustelle · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
 // Jede Liste ist die des Bildschirms (dossierListe, dauerauftraegeLage, …) ; nichts wird hier neu gezählt. Kein Recht : gesagt, mit wem. Nicht eingeschaltet : gesagt. Nie eine Null für « nicht gelesen ».
 import { dossierListe } from "../../../../smart/dossierBestand.js";
 import { WB_STAND, BEDEUTUNG_ART_TEXT } from "../../../../smart/woerterbuch.js";
@@ -7,6 +7,10 @@ import { dauerauftraegeLage } from "../../../dauerauftraege.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { MITARBEITER } from "./mitarbeiter.js";
 import { PERSONEN } from "./personen.js"; import { FUHRPARK } from "./fuhrpark.js"; import { PLANUNG } from "./planung.js"; import { LN } from "./ln.js"; import { QUALITAET } from "./qualitaet.js";
+import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokumente.js";
+import { nkSichtbarFuer, nkStatus, NK_STATUS_WORT } from "../../../../audit/nichtkonformitaeten.js";
+import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
+import { pruefungLauf, faelleAusPlan } from "../../../../../modules/unterkunft/pruefung.js"; import { regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js"; import { FALL_FEHLT, fallLuecken } from "../../../../../modules/unterkunft/fehlt.js";
 import { darfFrage } from "../index.js";   // im Kreis, aber erst beim Aufruf gebraucht
 import { satz, zahlWort, datum, txt, liste, tagVon, zeitpunkt, rueckfrage, nichtGelesen, plusTage, schichtenIn, istOrt, istPerson, einmal, zaehlen, tagWort, uhr, ohnePlan } from "../werkzeug.js";
 
@@ -161,6 +165,42 @@ export const SMART = {
     leser(x) {
       const T = [["pers-f1", PERSONEN, "Nachweise", ["verwaltung"]], ["fz-f3", FUHRPARK, "TÜV", ["fuhrpark"]], ["fz-f4", FUHRPARK, "Führerscheine", ["fuhrpark"]]].map(([id, L, name, q]) => ({ name, ...teil(x, id, L, q) }));
       return zusammen("Das läuft ab, soweit dein Profil es sieht:", T, "Frag einen Teil einzeln für die ganze Liste, zum Beispiel: „Welche Nachweise laufen ab?“");
+    },
+  },
+  "sm-f13": {   // « Was ist nicht zugeordnet? » (Z0, V5) : Kosten, Scans und Dateien ohne Baustelle, jeder Teil mit seinem Leser und seinem Recht
+    titel: "Nicht zugeordnet", quelle: "Kosten, LN-Postfach und Datencenter", ansicht: "assistent", gern: ["plan", "wirtschaftKosten", "lnMagazin", "lnPostfach", "dokArchiv"],
+    leser(x) {
+      const T = [["wi-f4", WIRTSCHAFT, "Kosten", ["wirtschaftKosten"]], ["ln-f3", LN, "Scans", ["plan", "lnMagazin", "lnPostfach"]], ["dok-f6", DOKUMENTE, "Dateien", ["dokArchiv"]]].map(([id, L, name, q]) => ({ name, ...teil(x, id, L, q) }));
+      return zusammen("Das ist keiner Baustelle zugeordnet, soweit dein Profil es sieht:", T, "Frag einen Teil einzeln für die ganze Liste, zum Beispiel: „Welche Kosten sind nicht zugeordnet?“");
+    },
+  },
+  "sm-f14": {   // « Was lief beim letzten Mal in Musterstadt schief? » (Z0, V5 Erfahrung) : die erfassten Abweichungen der Baustelle, auch die erledigten, und die geschriebenen Lehren
+    titel: "Beim letzten Mal", quelle: "Register der Abweichungen und Lehren aus der Erfahrung", ansicht: "assistent", gern: ["plan", "qualitaetLehren"],
+    leser(x) {
+      const ort = x.f.baustelle; if (!ort) return rueckfrage("Auf welcher Baustelle?", einmal(schichtenIn(x, { von: plusTage(x.heute, -28), bis: plusTage(x.heute, 13) }).map((e) => txt(e.baustelle))).slice(0, 6));
+      const R = Array.isArray(x.welt.abweichungen) ? nkSichtbarFuer(x.welt.abweichungen, { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }) : null;
+      const L = darfFrage("qm-f6", x.kontext) ? x.q.qualitaetLehren : undefined, kunde = txt((schichtenIn(x, { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 28) }).find((e) => istOrt(x, e.baustelle)) || {}).kunde);
+      if (!R && !L) return nichtGelesen("Beim letzten Mal", "Weder die Abweichungen noch die Lehren konnten gelesen werden. Das ist keine Null.", LAGE);
+      const abw = liste(R).filter((n) => istOrt(x, txt(n.ziel && n.ziel.bezeichnung))).sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm)));
+      const lehren = L ? liste(lektionenFuerLage(L, { baustellen: [{ name: ort, kunde }] })).filter((l) => l.stand === "treffen") : [];
+      const fehlen = [R ? "" : "Abweichungen", L === null ? "Lehren" : ""].filter(Boolean), grenze = [fehlen.length ? `Gerade nicht gelesen: ${fehlen.join(", ")}. Das ist keine Null.` : "", L === undefined ? "Die Lehren gehören nicht zu deinem Profil." : "", "Wily nennt, was erfasst und aufgeschrieben wurde. Was niemand eingetragen hat, steht hier nicht."].filter(Boolean).join(" ");
+      const kopf = abw.length || lehren.length ? `${ort}: ${[abw.length ? zahlWort(abw.length, "Abweichung", "Abweichungen") : "", lehren.length ? zahlWort(lehren.length, "Lehre", "Lehren") : ""].filter(Boolean).join(" und ")} aus früheren Einsätzen.` : `${ort}: Aus früheren Einsätzen ist keine Abweichung erfasst${L ? " und keine Lehre aufgeschrieben" : ""}.`;
+      return satz(kopf, [...abw.slice(0, 6).map((n) => ({ text: `${txt(n.titel) || "Abweichung"}: ${NK_STATUS_WORT[nkStatus(n)] || "Stand nicht eingetragen"}${n.erfasstAm ? `, erfasst am ${datum(tagVon(n.erfasstAm))}` : ""}`, ziel: { view: "abweichungen" } })), ...lehren.slice(0, 4).map((l) => ({ text: `Lehre: ${txt(l.text)}` }))], { grenze, ...(abw.length ? { ziel: { view: "abweichungen" } } : {}), ...(fehlen.length ? { nochmal: true } : {}) });
+    },
+  },
+  "sm-f15": {   // « Was fehlt bei den 26 Fällen? » (Z0, V5 §8) : die Fälle der Prüfung Unterkunft ohne Urteil, nach dem, was fehlt, mit dem Profil, das es hält. Die Zahl im Satz zählt nicht : Wily zählt selbst.
+    titel: "Fälle ohne Urteil", quelle: "Prüfung Unterkunft (Wochenplan, Adressen, Entfernungen, Regeln)", ansicht: ["unterkunft"], braucht: ["plan", "stammdaten", "unterkunft", "unterkunftPruefung"],
+    leser(x) {
+      const p = x.q.unterkunftPruefung, u = x.q.unterkunft, UK = { view: "unterkunft" }, NAME = { fahrgemeinschaften: "Fahrgemeinschaften", "fg-vorschlaege": "Vorschläge für Fahrgemeinschaften", plan: "Wochenplan", mitarbeiter: "Mitarbeiter", "baustellen-adressen": "Adressen der Baustellen", unterkuenfte: "Unterkünfte", "tank-anfragen": "Tankanfragen", regeln: "Regeln der Unterkunft", "distanz-matrix": "Entfernungen" };
+      const quellen = { weeks: x.weeks, mitarbeiter: x.leute, baustellenAdr: x.sd.baustellenAdr || {}, unterkuenfte: u.liste, zuordnungen: u.zuordnungen || [], kandidaten: p.kandidaten, tankAnfragen: p.tankAnfragen, distanzMatrix: p.distanz, fahrgemeinschaften: p.fahrten, fgVorschlaege: p.vorschlaege, heute: x.heute, jetzt: x.jetzt };
+      const lauf = pruefungLauf({ ...quellen, regeln: p.regeln ? regelMitKraftstoff(p.regeln, p.kraftstoff) : null });
+      if (lauf.praemissen.fehlt.length) return nichtGelesen("Fälle ohne Urteil", `Gerade nicht gelesen: ${lauf.praemissen.fehlt.map((f) => NAME[f] || f).join(", ")}. Wily beurteilt nichts. Das ist keine Null.`, UK);
+      const tage = faelleAusPlan(quellen).map((f) => f.tage || []);
+      const offen = lauf.faelle.map((f, i) => ({ ...f, tage: tage[i] || [] })).filter((f) => f.orientierung === "angaben_fehlen" && f.tage.some((t) => t >= x.heute) && (!x.f.baustelle || istOrt(x, f.baustelle))), wo = x.f.baustelle ? ` für ${x.f.baustelle}` : "";
+      if (!offen.length) return satz(`Ab heute gibt es${wo} keinen Fall, der nicht beurteilbar ist.`, [], { ziel: UK, grenze: "Gezählt sind die Fälle der Prüfung Unterkunft ab heute." });
+      const mit = offen.map((f) => ({ f, l: fallLuecken(f) })), zeilen = Object.keys(FALL_FEHLT).map((art) => ({ art, c: mit.filter(({ l }) => l.includes(art)).map(({ f }) => f) })).filter((g) => g.c.length)
+        .map(({ art, c }) => { const wer = art === "wohnort" ? einmal(c.map((f) => txt(f.mitarbeiterName))) : art === "strecke" ? einmal(c.map((f) => `${txt(f.mitarbeiterName)} nach ${txt(f.baustelle)}`)) : einmal(c.map((f) => txt(f.baustelle))); return { text: `${FALL_FEHLT[art].wort} fehlt bei ${zahlWort(c.length, "Fall", "Fällen")}${art === "regel" ? "" : `: ${wer.slice(0, 5).join(", ")}${wer.length > 5 ? ` und ${wer.length - 5} weitere` : ""}`}. Das hält: ${DROLE_LABEL[FALL_FEHLT[art].an] || FALL_FEHLT[art].an}`, ziel: UK }; });
+      return satz(`${zahlWort(offen.length, "Fall ist", "Fälle sind")}${wo} ab heute nicht beurteilbar.`, zeilen, { ziel: UK, grenze: "Ein Fall kann mehrere Angaben brauchen. Sag „Prüfe die Fälle, die nicht beurteilbar sind“, dann bereitet Wily die Aufgaben für die Profile vor, die die Angaben halten." });
     },
   },
   "sm-f12": {   // « Was ist offen zu Musterstadt? », « Was blockiert Musterstadt? » (Z0, V5 §8.4) : Posten, Leistungsnachweise, Abweichungen und Dossiers einer Baustelle
