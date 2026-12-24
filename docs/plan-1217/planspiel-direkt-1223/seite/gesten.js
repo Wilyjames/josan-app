@@ -23,7 +23,7 @@ const GESTEN = (() => {
     oeffnen(h, Math.min(q.r || 0, HAUS[h].r.length - 1)); const l = HAUS[h].r[S.raum][3], k = q.d ? l.findIndex(d => name(d) === q.d) : -1; if (k >= 0) { S.ding = S.raum + ':' + k; S.seite = Math.floor(k / 60); } else if (q.d) { const d = OBJ.findIndex((o, i) => name(i) === q.d); if (d >= 0) S.karte = d; } S.nah = q.nah || 0; malen({ alles: true }); $('seite').scrollTop = q.y || 0; return true;
   }
   /* ---------- öffnen ---------- */
-  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
+  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Überblick“. Schließe dafür das Planspiel.' };
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
   const auf = i => hin(Z() && Z().z[i]);
   let DANACH = null; const sagt = (ok, grund) => !!(DANACH && DANACH(ok, grund));   /* wer die Antwort selbst sagt (leiste.js), gibt danach(ok, grund) mit und 1 zurück ; grund „still“: keine Antwort, „datei“: ohne die App geöffnet */
@@ -55,7 +55,7 @@ const GESTEN = (() => {
   }
   function karte(d) {
     const o = OBJ[d], z = Z(), l = ziele(d), w = grund(d);
-    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${WIEDER.karte(d)}${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length || WIEDER.hat(d) ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
+    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
     if (o.h.length) return null;
     const g = w ? w[0] : eigen(d);
     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;

@@ -46,7 +46,7 @@ const LOHNHAUS = (() => {
     betraege();
   }
   Object.assign(ACT, {
-    lohnS: n => schrittF(n), lohnA: n => schrittF(n, 1), lohnO: n => { const g = (L(Q() && Q().s)[n] || {}).ge; return g && GESTEN.hin([g.v, g.vn, 0, 0, 0, 0, g.seg || g.an ? { seg: g.seg, anker: g.an } : null]); },
+    lohnS: n => schrittF(n), lohnA: n => schrittF(n, 1), lohnO: n => { const g = (L(Q() && Q().s)[n] || {}).ge; return g && GESTEN.hin([g.v, g.vn, 0, 0, 0, 0, { seg: g.seg, anker: g.an, monat: Q().mo }]); },
     lohnP: (n, v) => { S.lohnP = v === 'alle' ? [] : probe().includes(v) ? probe().filter(x => x !== v) : [...probe(), v]; zuF(); kopf(); malen({ alles: true }); },
     lohnE: n => { const q = FAKT[n]; return q && fenster('Zuletzt passiert', `<dl class="qmd"><div><dt>Was</dt><dd>${VORAUSK.fkt(q.l)}</dd></div><div><dt>Wann</dt><dd>${q.tag} ${q.z} Uhr</dd></div>${q.wer ? `<div><dt>Wer</dt><dd>${q.wer}</dd></div>` : ''}</dl><div class="paar">${kn('zu', 'Schließen', 'check')}</div>`); },
   });

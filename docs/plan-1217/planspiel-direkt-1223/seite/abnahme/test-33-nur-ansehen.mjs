@@ -10,7 +10,7 @@ const { fuerProfil } = await import(APP + '/src/modules/planspielFassung/direkt/
 const aus = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); }, ein = o => zlib.deflateRawSync(Buffer.from(JSON.stringify(o)), { level: 1 }).toString('base64');
 const ROH = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), B = { d1: aus(ROH.d1), d2: aus(ROH.d2), d3: aus(ROH.d3) }, ms = B.d3.kern.jetzt * 6e4;
 function schnitt(profil, recht) {
-  const menue = new Set([...ansichtenVon(profil), 'mein_zwilling']), P = fuerProfil(structuredClone(B), ichVon(profil)); if (recht) P.d3 = { ...P.d3, planspielRechte: recht };
+  const menue = new Set([...ansichtenVon(profil), 'mein_zwilling']), P = fuerProfil(structuredClone(B), ichVon(profil)); delete P.d3.planspielRechte; /* das Recht des Kontos, das die Lesung geholt hat, gilt nicht für die anderen Profile */ if (recht) P.d3 = { ...P.d3, planspielRechte: recht };
   if (P.d3.gesten) P.d3.gesten = { ...P.d3.gesten, z: P.d3.gesten.z.map(q => (menue.has(String(q[0]).replace(/^\//, '').split(/[/?#]/)[0]) ? q : [q[0], q[1], q[2], q[3] || 0, 1])) };
   return { d1: ein(P.d1), d2: ein(P.d2), d3: ein(P.d3) };
 }

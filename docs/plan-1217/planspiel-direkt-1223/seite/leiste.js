@@ -7,7 +7,7 @@ const LEISTE = (() => {
   const HIER = 'mein_zwilling', LANG = 12000;
   /* Zentrale der App (ohne Zentrale: ihr Bildschirm) → [Zeichen, Name, Bildschirm, 1 = steht nur da, wenn das Menü der App es zeigt] */
   const M = {
-    assistenz: ['home', 'Cockpit', 'lage'], koordination: ['users', 'Koordination', 'koord'], tagesberichte_team: ['chart', 'Digitaler Zwilling', 'tagesberichte_team'], mein_zwilling: ['city', 'Mein digitaler Zwilling', HIER],
+    assistenz: ['home', 'Cockpit', 'lage'], koordination: ['users', 'Koordination', 'koord'], tagesberichte_team: ['chart', 'Leitwerk', 'tagesberichte_team'], mein_zwilling: ['city', 'Mein digitaler Zwilling', HIER],
     zwilling_regler: ['gear', 'Zwilling-Steuerung', 'zwilling_regler'], tagesbericht: ['idea', 'Mein Tagesbericht', 'tagesbericht', 1], tagesbericht_stand: ['idea', 'Tagesbericht · Stand', 'tagesbericht_stand', 1],
     planung: ['cal', 'Disposition', 'plan'], kraftstoff: ['fuel', 'Kraftstoff', 'fuel'], kommunikation: ['chat', 'Kommunikation', 'showroom'], lohn: ['lock', 'Lohn & Gehalt', 'lohnauto'],
     projekt: ['flag', 'Projekte', 'projekte'], projektierung: ['route', 'Projektierung', 'projektierung'], leistungsnachweise: ['doc', 'Leistungsnachweise', 'ln'], statistik: ['money', 'Controlling', 'rentab'],

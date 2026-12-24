@@ -413,18 +413,6 @@ const AUTO = (() => {
   return api;
 })();
 window.AUTO = AUTO;
-/* Ausgesetzt (zwilling:aussetzen_1222): Nach zwei Fehlern hintereinander schlägt der Zwilling diese eine Aktion nur noch vor. „Wieder selbst machen lassen“ gibt ihr die Stufe von davor zurück.
-   Die Seite schreibt nichts: Sie nennt der App die Aktion (stopp-app.js), die App liest neu und fragt nach. Nur für die Geschäftsführung, wie der echte Stopp ; ohne eindeutige Aktion gibt es den Knopf nicht. */
-const WIEDER = (() => {
-  const roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
-  function was(d) {
-    const o = OBJ[d]; if (!o || !o.q || !/^Vom Server angehalten/.test(o.q[2] || '') || S.profil !== 'gf') return null;
-    try { if (!STOPPAPP.da()) return null; const l = EINST.Z.kat.filter(x => roh(x[1]) === roh(o.n)); return l.length === 1 ? l[0][0] : null; } catch (e) { return null; }
-  }
-  const karte = d => (was(d) ? `<div class="dinge ohne"><button data-do="apWieder:${d}" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Wieder selbst machen lassen<small>gleich hier, die App fragt nach</small></b></button></div>` : '');
-  ACT.apWieder = d => { const x = was(+d); if (x) STOPPAPP.weiter(x); else toast('Das geht gerade nur in der App, in der Zwilling-Steuerung.'); };
-  return { was, karte, hat: d => !!was(d) };
-})();
 {
   const neu = f => (...a) => { f(...a); tafelR(); };
   ACT.apT = neu(n => { AUTO.st.tab = n; AUTO.st.meld = ''; $('seite').scrollTop = 0; }); ACT.apF = neu((n, v) => { AUTO.st.filter = v || ''; });

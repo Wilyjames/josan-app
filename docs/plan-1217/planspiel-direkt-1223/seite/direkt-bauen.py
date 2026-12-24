@@ -35,7 +35,7 @@ WEICH = [  # (Muster, Ersatz) ; die Seite trägt Uhr, Tag, Woche und Summen selb
 ]
 # (3) Worte: von lang nach kurz ; gilt nur in Texten der Seite
 WORTE = [
- (r"zu alt für den Entwurf\. Bitte öffne die Datei in einem", "zu alt für das Planspiel. Bitte öffne es in einem"), (r"und die Kopie belegt: Diese Wochen", "und die App belegt: Diese Wochen"),
+ (r"zu alt für den Entwurf\. Bitte öffne die Datei in einem", "zu alt für das Planspiel. Bitte öffne ihn in einem"), (r"und die Kopie belegt: Diese Wochen", "und die App belegt: Diese Wochen"),
  (r"Der Entwurf speichert nichts", "Das Planspiel speichert hier nichts"), (r"Schätzung des Entwurfs", "Schätzung des Planspiels"), (r"Wochenplan der Kopie:", "Wochenplan der App:"),
  (r"(?:Der Entwurf|Diese Seite) ist nicht verbunden: Kopie vom (\$\{KOPIE\(\)\})\. In der App steht hier „Live“ nur, wenn die letzte Synchronisierung geprüft ist\.", r"Gelesen aus der App: \1. Neueres erscheint von selbst, sobald du die Wiedergabe beendest."),
  (r"(?:Der Entwurf|Diese Seite) ist nicht verbunden\.", "Es passiert nichts Neues."),
