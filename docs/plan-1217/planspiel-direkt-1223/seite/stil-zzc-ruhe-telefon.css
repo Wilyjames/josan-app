@@ -54,3 +54,4 @@ html.ruhe #fenster .rfeld{display:flex;gap:var(--a2);align-items:center}html.ruh
 html.ruhe #fenster .rfeld .rmik{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}html.ruhe #fenster .rfeld .rmik .ico{width:20px;height:20px}
 html.ruhe #ruheHoert{margin:var(--a2) 0 0;font-size:14px;line-height:20px;color:var(--mint)}html.ruhe #josanSagt:empty{display:none}
 html.ruhe #ruheMehr .ico,html.ruhe .rmik .ico{stroke-linecap:round}html.ruhe #ruheMehr .ico{stroke-width:3}
+html.ruhe #fenster .rmehr .st{flex:none!important;font-size:13px;color:var(--txt2)}html.ruhe #fenster .rmehr .st b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}

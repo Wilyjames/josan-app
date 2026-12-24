@@ -15,7 +15,7 @@ echt.js
 klar.js
 lage.js
 teile/a1-grund.js
-ruhe.js
+ruhe-grund.js
 stand.js
 teile/a2-szene.js
 teile/a3-karte.js

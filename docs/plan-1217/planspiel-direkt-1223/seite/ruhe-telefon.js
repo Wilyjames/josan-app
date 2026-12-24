@@ -1,5 +1,5 @@
 /* ---------- RUHE am Telefon (Chef, 24.12.2026, 14:32: „il ne doit pas être très encombrant … trop d'informations en einmal“) ----------
-   Schalter zwilling:ruhe_1224 (ruhe.js setzt html.ruhe). Ohne ihn ändert diese Datei nichts.
+   Schalter zwilling:ruhe_1224 (ruhe-grund.js setzt html.ruhe). Ohne ihn ändert diese Datei nichts.
    Oben die Stadt, unten ein Blatt mit drei Höhen: Satz · Fall · Alles (blatt.js). Im Blatt oben eine einzige Suche, die auch Josan fragt und zuhört.
    Nichts geht verloren: Was die Stadt nicht mehr verdeckt, steht im Menü „Mehr“ (Kopf) oder in „Ebenen“ (Karte). Aussehen: stil-zzc-ruhe-telefon.css. */
 const RUHET = (() => {
@@ -40,7 +40,10 @@ const RUHET = (() => {
   const EIG = () => ({ tourStadt: ['play', 'Rundgang', '72 Sekunden, was diese Stadt kann'], legende: ['info', 'Legende', 'So liest du die Stadt'], motoren: ['gear', 'Die neun Fragen', 'Jede mit ihrem Ergebnis von jetzt'], ebenen: ['layers', 'Ebenen', 'Was die Karte zeigt: Namen, Wege, Menschen'], zeitAuf: ['undo', 'Zeitleiste', $('rahmen').classList.contains('rzeit') ? 'Ist offen, schließen' : 'Anhalten, zurückgehen, abspielen'], voll: ['expand', 'Vollbild', 'Die Stadt füllt den Bildschirm'], ...($('folgK') && !$('folgK').hidden ? { kamFolgen: ['focus', 'Dem Weg folgen', 'Die Karte geht mit'] } : {}) });
   function mehr() {
     const e = EIG(), da = new Map([...document.querySelectorAll('#ebAn button')].map(b => [b.dataset.do, [b.querySelector('svg') ? b.querySelector('svg').outerHTML : '', b.textContent.trim(), '']])), zeile = k => { const q = e[k] || da.get(k); if (!q) return ''; da.delete(k); return `<button data-do="${k}">${e[k] ? ico(q[0]) : q[0]}<span>${q[1]}${q[2] ? `<small>${q[2]}</small>` : ''}</span></button>`; };
+    /* Die drei Zahlen, die sonst über der Stadt stehen (teile/b2-werte.js), mit demselben Ziel */
+    const zahlen = S.modus || S.live ? '' : [...$('werte').children].map(b => { const t = b.querySelector('small'), w = b.querySelector('b'), m = b.querySelector('em'); return t && w ? `<button data-do="${b.dataset.do}">${ico('chart')}<span>${t.textContent}</span><span class="st"><b style="color:${w.style.color}">${w.textContent}</b>${m && m.textContent.trim() ? ' ' + m.textContent.trim() : ''}</span></button>` : ''; }).join('');
     const teile = GR.map(([n, l]) => [n, l.map(zeile).join('')]); teile[1][1] += [...da.keys()].map(zeile).join('');   /* kommt etwas Neues dazu, steht es unter „Nachsehen“ */
+    if (zahlen) teile.unshift([S.profil === 'gf' ? 'Diese Woche' : 'Deine Zahlen', zahlen]);
     fenster('Mehr', teile.map(([n, h]) => `<h3 class="grp">${n}</h3><div class="pl rmehr">${h}</div>`).join(''), 'menue:ruheMehr');
   }
   const knopf = () => { const r = $('rechts'); $('rahmen').dataset.modus = S.live ? 'live' : S.modus; if (r && !$('ruheMehr')) r.querySelector('.legk').insertAdjacentHTML('afterend', `<button class="rund" id="ruheMehr" data-do="ruheMehr" title="Mehr" aria-label="Mehr: Rundgang, Legende, Zeitleiste, Listen">${ico('mehr')}</button>`); };
