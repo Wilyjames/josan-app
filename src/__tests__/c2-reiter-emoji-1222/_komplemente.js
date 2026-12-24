@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
@@ -202,7 +203,8 @@ export const PERSONEN_APP = Object.freeze([
   ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
   [" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}", ""],   // Krank und Schicht im geschlossenen Monat : der Weg zum Monatsabschluss
 ].map((p) => Object.freeze(p)));
-const ohnePersonen = (t, pfad) => {
+const ohnePersonen = (roh, pfad) => {
+  const t = ohneAbsageApp(roh);
   const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de alarm-wahr-personen-1224 (${n.join(", ")})`);

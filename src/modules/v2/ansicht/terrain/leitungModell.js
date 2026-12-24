@@ -32,14 +32,16 @@ export function tagSegment(iso) {
  * @param verdikte  [{ id, kurz, zustand, baustelle, gruende[], fehlend[], quellen{}, segment?, tag?, team? }]
  * @param heute     jour ISO de Berlin ; un verdict qui porte un segment hors de ce jour n'est pas une carte « du jour ».
  *                  Sans segment (copie de référence) : gardé, la copie le dit.
+ * @param jetzt     minute de maintenant : une Schicht finie n'est plus jugée (24.12). Sans elle : comme avant.
  * → { karten[], zaehlung: { nicht_moeglich, zu_bestaetigen, bereit }, leer }
  */
-export function heuteKarten(verdikte = [], { heute = null } = {}) {
+export function heuteKarten(verdikte = [], { heute = null, jetzt = null } = {}) {
   const tag = tagSegment(heute);
-  const karten = (Array.isArray(verdikte) ? verdikte : [])
+  const amTag = (Array.isArray(verdikte) ? verdikte : [])
     .filter((v) => v && v.id && v.zustand in RANG)
-    .filter((v) => !(tag && v.segment && Number.isFinite(v.segment.von) && !ueberlappt(v.segment, tag)))
-    .map((v) => {
+    .filter((v) => !(tag && v.segment && Number.isFinite(v.segment.von) && !ueberlappt(v.segment, tag)));
+  const laufend = amTag.filter((v) => !(Number.isFinite(jetzt) && v.segment && Number.isFinite(v.segment.bis) && v.segment.bis <= jetzt));
+  const karten = laufend.map((v) => {
       const gruende = (Array.isArray(v.gruende) ? v.gruende : []).map(grundOeffentlich).filter(Boolean);
       const nichtGelesen = Object.entries(v.quellen || {}).filter(([, s]) => s !== "gelesen").map(([k]) => k);
       const satz = gruende[0] || (v.zustand === "bereit" ? "Alle Pflichtquellen gelesen, alle Posten besetzt." : nichtGelesen.length ? `Daten fehlen: ${nichtGelesen.join(", ")}` : "Noch zu klären.");
@@ -53,7 +55,7 @@ export function heuteKarten(verdikte = [], { heute = null } = {}) {
     .sort((a, b) => (RANG[a.zustand] - RANG[b.zustand]) || ((a.von ?? 0) - (b.von ?? 0)) || (a.baustelle < b.baustelle ? -1 : 1));
   const zaehlung = { nicht_moeglich: 0, zu_bestaetigen: 0, bereit: 0 };
   for (const k of karten) zaehlung[k.zustand] += 1;
-  return { karten, zaehlung, leer: karten.length === 0 };
+  return { karten, zaehlung, leer: karten.length === 0, vorbei: amTag.length - laufend.length };
 }
 
 /** « 1 nicht möglich · 1 zu bestätigen » — le plus grave d'abord ; un état absent n'est pas dit. */

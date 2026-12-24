@@ -6,7 +6,7 @@
 //  sait naviguer) et « In der Lage » / « Im Wochenplan » (déplie le même verdict dans la liste V2 de l'hôte, si allumée). Rien n'est écrit ni envoyé.
 //  Visible au téléphone seulement (CSS, < 48rem). Clé concept:v2_ecran_terrain_1217 AUS : `v2TerrainLeitungDazu` rend l'élément tel quel.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
@@ -49,7 +49,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
         {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt(laedt ? "wird geladen …" : "nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
-        {nichtGelesen ? laedt ? null : <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
+        {nichtGelesen ? laedt ? null : <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt(karten.vorbei ? "Alle Einsätze von heute sind zu Ende." : "Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (
               <article key={k.id} className="v2t-vk" data-zustand={k.zustand} data-verdikt-karte={k.id}>
@@ -77,12 +77,19 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
   );
 }
 
+/** La minute de maintenant (même échelle que les segments) : une Schicht qui finit quitte la liste sans autre lecture. */
+function useMinute() {
+  const [m, setM] = useState(() => Math.floor(Date.now() / 60000));
+  useEffect(() => { const id = setInterval(() => setM(Math.floor(Date.now() / 60000)), 60000); return () => clearInterval(id); }, []);
+  return m;
+}
+
 /** `ort` : l'hôte (« lage » ou « plan ») ; le saut n'est proposé que si la liste V2 de cet hôte est allumée. */
 export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
   const { verdikte, stand, wartet } = useVerdikteRuhig(referenzVerdikte);
   const echt = v2EchteDatenAn();
-  const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
-  const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt, kn]);
+  const minute = useMinute(); const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
+  const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null, jetzt: echt ? minute : null }), [verdikte, echt, kn, minute]);
   const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
   const laedt = useLadephase() || wartet;   // 23.12. : au démarrage, et pendant le calcul, « wird geladen »
   const ng = echt && !stand && repliAn();   // I164 §5.5 : rien déposé par le relais = rien lu, jamais « Real festgestellt »
