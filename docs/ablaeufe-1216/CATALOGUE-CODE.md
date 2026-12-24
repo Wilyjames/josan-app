@@ -184,7 +184,7 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:969` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
+|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:965` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
 
 ## Module durchfuehrung
 
