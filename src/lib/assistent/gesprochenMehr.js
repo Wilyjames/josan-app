@@ -3,7 +3,7 @@
 //  Un bloc par métier, lu avant les listes de gesprochen.js. Les outils (B, P, Z, ZEIT …) viennent de là : une seule écriture des mots du temps.
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
-import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js";
+import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js"; import { zwillingSaetze } from "./gesprochenZwilling1224.js";
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
@@ -12,7 +12,7 @@ const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung",
 const VERW = ["verwaltung"], JOURNAL = ["verwaltung", "chefin", "master", "teamleiter", "qm"]; const ZWILLING = "((?: vom| von dem| von der| von| des| beim| bei| im| in| der| für)(?: der| dem| den| die)?(?: digitalen)? .+?)?";
 const TAG = "(heute|morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...zwillingSaetze({ B, Z }), ...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
   // Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag (Plan, Abwesende, Löcher) statt « Diese Frage kenne ich nicht »
   B(`was (?:ist|steht|liegt|läuft|passiert|haben wir|gibt es|geht)(?: denn| so| alles| bei uns)* ${TAG}(?: los| an| geplant| im plan| alles| so| bei uns| denn)*`, Z("plan-f28", "tageslage $1"), GANZ),
   B(`wie (?:sieht|schaut)(?: es| der plan| der tag)?(?: denn)? ${TAG}(?: denn)? aus`, Z("plan-f28", "tageslage $1"), GANZ),
