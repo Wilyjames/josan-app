@@ -14,7 +14,7 @@ describe("Tank ohne Netz", () => {
   });
   it("la liste « Meine Anfragen » et la phrase de la semaine la distinguent aussi", () => {
     const t = fs.readFileSync("src/modules/maB3/TankMa.jsx", "utf8");
-    expect(t).toMatch(/a\.offlineWartend \? "⏳ " \+ WARTET_AUF_NETZ : st\.label/);
+    expect(t).toMatch(/a\.offlineWartend \|\| a\.belegWartet \? "⏳ " \+ WARTET_AUF_NETZ : st\.label/);
     expect(t).toMatch(/x\.status === "eingereicht" && !x\.offlineWartend/);
   });
 });

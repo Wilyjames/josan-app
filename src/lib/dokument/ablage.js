@@ -45,6 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
+import { zeitManquesSchliessen } from "./zeitNachtrag1224.js";
 import { bueroFreigabeRefus } from "../../modules/ln/projektBuero.js"; /* OF-1 (03.12) : la garde de la Freigabe Büro (AUS : jamais) */ import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
 import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
@@ -815,6 +816,7 @@ const _ablageRoh = {
       if (r.refus) return r;
       arbeit = r.dokument;
     }
+    arbeit = zeitManquesSchliessen(arbeit);   // 24.12 : l'heure écrite à la main ferme « Arbeitszeit » (zeitNachtrag1224.js)
     // `feldSetzen(…, null)` pose la valeur `null` : le champ redevient inconnu
     // pour `dokumentFeld` (il ne lit qu'une valeur non vide), et la liste « zu
     // ergänzen » n'invente rien de plus qu'avant le geste.

@@ -9,7 +9,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { heuteIso } from "../../../../lib/dates.js";
-import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
+import { appStand, appStandVersion } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { stammQualitaet, kopfSatz } from "../../stammqualitaet/stammQualitaet.js";
 import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
@@ -35,7 +35,7 @@ function Familie({ f, onGehZu }) {
 }
 
 function Inhalt({ stand, buero, onGehZu, heute }) {
-  const version = useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
+  const version = useSyncExternalStore(appStandLesend, appStandVersion, appStandVersion);
   const s = stand !== undefined ? stand : appStand();
   const tag = heute || heuteIso();
   const r = useMemo(() => stammQualitaet({ sd: s && s.sd, qualis: s && s.qualis, fuhrpark: s && s.fuhrpark, material: s && s.material, heute: tag, namenSichtbar: buero === true }),

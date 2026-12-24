@@ -24,11 +24,22 @@ describe("la clé à part, éteinte", () => {
     for (const p of ALLE) {
       als(p, karte); expect(planspielRechteAn(), p).toBe(false); expect(rechteInKarte(karte)).toBe(false);
       for (const f of [lesenDarf, simulierenDarf, tiefDarf]) for (const x of [true, false]) expect(f(x), p).toBe(x);
-      expect(nurAnsehen("hier")).toBe("hier"); expect(darfRegeln({ darf: true }, p)).toBe(p === "chefin");
+      expect(nurAnsehen("hier")).toBe("hier");
     }
   };
   it("comme en production (rechte_1223 seule allumée) : personne ne gagne ni ne perd rien", () => hierNicht(PROD));
   it("sans rechte_1223, la clé à part ne fait rien", () => hierNicht({ [PLANSPIEL_PULT_SCHALTER]: "an" }));
+});
+
+// 24.12 : seul l'Administrator règle Soll, Abläufe et moteurs (Chef, 23.12, 14:53). Le serveur le faisait déjà ; la page attendait encore « chefin » : personne ne réglait.
+describe("Einstellen, Motor, Ketten : la page montre ce que le serveur accepte, sans la clé de la page entière", () => {
+  const server = (p) => ({ darf: p === "master" });   // zwilling_ablauf_stufen_lesen, rechte_1223 allumée
+  it("comme en production : l'Administrator seul, sur les 16 profils", () => {
+    expect([...ALLE, "mitarbeiter"].filter((p) => { als(p, PROD); return darfRegeln(server(p), p); })).toEqual(["master"]);
+    als("chefin", PROD); expect(pultFehler("42501")).toBe(NUR_ANSEHEN);
+  });
+  it("le serveur dit non, ou n'a pas répondu : aucun bouton, pour personne", () => { for (const p of ALLE) { als(p, PROD); expect(darfRegeln({ darf: false }, p), p).toBe(false); expect(darfRegeln(null, p), p).toBe(false); } });
+  it("rechte_1223 éteinte : la Geschäftsführung, comme avant", () => { for (const p of ALLE) { als(p, {}); expect(darfRegeln({ darf: true }, p), p).toBe(p === "chefin"); } });
 });
 
 describe("l'onglet « Einstellen »", () => {
