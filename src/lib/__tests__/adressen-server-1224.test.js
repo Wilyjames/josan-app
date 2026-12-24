@@ -58,6 +58,12 @@ describe("fix:adressen_server_1224", () => {
       "https://nominatim.openstreetmap.org/reverse?format=json&lat=1&lon=x", "", null]) expect(erlaubt(u), String(u)).toBeNull();
     expect(anfrageLesen(JSON.stringify({ url: N + "x".repeat(1100) }))).toBeNull(); expect(anfrageLesen("{")).toBeNull(); expect(kuerzen("photon", { error: 1 })).toBeNull(); expect(kuerzen("osrm", { message: "?" })).toBeNull();
   });
+  it("⑥ au dehors, un nom neutre : ni entreprise, ni domaine, ni mail (kartenlink aussi)", async () => {
+    let kopf; await beantworten(erlaubt("https://photon.komoot.io/api/?limit=1&lang=de&q=x"), { speicher: speicher(), anrufen: async (u, o) => { kopf = o.headers; return dienst(u); } });
+    expect(kopf).toEqual({ "User-Agent": "adress-abfrage/1", Accept: "application/json" });
+    const { kurzLinkAufloesen } = await import("../../../supabase/functions/kartenlink/regeln.js"); let k2; await kurzLinkAufloesen("https://maps.app.goo.gl/x", { fetchFn: async (u, o) => { k2 = o.headers; return { status: 404, headers: { get: () => null } }; } });
+    expect(k2).toEqual({ "User-Agent": "adress-abfrage/1" });
+  });
   it("⑤ la file : on attend son tour, puis on regarde d'abord si la réponse est venue ; file pleine ou limite : 429, rien ne part", async () => {
     const f = erlaubt("https://photon.komoot.io/api/?limit=1&lang=de&q=x"), S = speicher(), warten = vi.fn(async () => { S.gemerkt = async () => ({ features: [] }); });
     expect(await beantworten(f, { speicher: { ...S, gemerkt: (k) => S.gemerkt(k), reihe: async () => 1100 }, anrufen: dienst, warten })).toMatchObject({ status: 200, neu: false }); expect(warten).toHaveBeenCalledWith(1100);
