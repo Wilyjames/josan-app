@@ -10,7 +10,7 @@
 // ============================================================
 import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
@@ -243,14 +243,16 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht";
   const lauf = laufIdNeu();   // la clé de la cloche : ce brouillon et cette personne
   const schritte = ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.an}`, an: p.an, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text, betreff: text }, text: `Senden an ${p.name}` }));
-  if (g.art === GRUPPE.UNBESTAETIGT && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
+  // La note « erinnert » s'écrit dans les Bestätigungen : seulement pour un profil qui y écrit (sinon la relance part, sans étape refusée après coup).
+  const vermerken = g.art === GRUPPE.UNBESTAETIGT && (() => { try { return darfSchreiben("bestaetigung", kontext && kontext.drole, (kontext && kontext.schreibRechte) || undefined); } catch { return false; } })();
+  if (vermerken && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
   return {
     ...befehl, blockiert: pruefungen.some((p) => p.stand === "verweigert"),
     entwurf: { art: "nachfassen", zeilen: [...zeilen, [ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", text]] },
     pruefungen: [...autonomie, ...pruefungen],
     auftrag: { ...befehl.auftrag, stufe: STUFE.AUSFUEHREN, schritte,
       vorschau: [ziel.length === 1 ? `Eine Nachricht an ${ziel[0].name} senden` : `Je eine Nachricht an ${ziel.length} Personen senden`,
-        ...(g.art === GRUPPE.UNBESTAETIGT ? ["Die Erinnerung bei den Bestätigungen vermerken"] : []), "Den Vorgang im Verlauf eintragen"] },
+        ...(vermerken ? ["Die Erinnerung bei den Bestätigungen vermerken"] : []), "Den Vorgang im Verlauf eintragen"] },
   };
 }
 
