@@ -132,6 +132,13 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     for (const t of ['Mach das', 'mach das bitte', 'Ja', 'ok', 'Ja mach das', 'Ja, mach das.', 'Ja bitte', 'mach', 'ok mach das', 'Ok, mach es bitte!']) expect([t, unterwegs(t, o)]).toEqual([t, { satz: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }])
     const ohne = await frag('Was ist morgen gefährlich?'); expect((unterwegs('Mach das', { ...o, faden: [{ id: 'a1', f: ohne }] }) || {}).satz).toBe(undefined)
   })
+  it('« Besten Weg übernehmen » : premier bouton, seulement pour qui écrit au plan ; « Mach das » et « zeig mir » restent', async () => {
+    const b = { ...welt(), D2: { f: [FAELLE[1]] } }; b.D1.ma = [{ n: 'Ida Beispiel' }, { n: 'Marco Muster' }]; b.kern.faelle = { 'posten-b': { ids: ['w|0|2'] } }
+    const re = async () => ({ gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl: [{ id: '21.12-27.12.26|0|3', bn: 'Musterbau', von: 5, beginn: 5, bes: [{ p: 1, fn: '150 SA' }] }] }] }), q = { art: 'gefahr', tag: MORGEN, zeig: true, roh: 'x' }
+    const mit = await gefahrAntwort(q, b, re, { heute: HEUTE, uebernehmen: true }), ohne = await gefahrAntwort(q, b, re, { heute: HEUTE })
+    expect(mit.gesten[0]).toMatchObject({ id: 'weg_uebernehmen', art: 'zwilling', ziel: { uebernehmen: { fall: 'posten-b', schichten: [{ bau: 'Musterbau', personen: [{ name: 'Marco Muster', funktion: '150 SA' }] }] } } })
+    expect(mit.gesten.slice(1)).toEqual(ohne.gesten); expect(mit.zeig).toEqual(ohne.zeig); expect(mit.vorschlaege).toEqual(ohne.vorschlaege); expect(ohne.gesten.some((g) => g.id === 'weg_uebernehmen')).toBe(false)
+  })
   it('la chaîne et ce qui manque, seuls', () => {
     expect(ketteVon(FAELLE[1]).map((q) => [q.wer, q.std, q.z, q.haus])).toEqual([['Einsatzleitung', 7.5, 'x', 'wochenplan'], ['LN-Management', 7.5, 'w', 'berichte'], ['Kraftstoff', null, 'w', 'kraftstoff']])
     expect(ketteVon(null)).toEqual([])

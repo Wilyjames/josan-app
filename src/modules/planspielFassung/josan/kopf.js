@@ -15,6 +15,7 @@ import { besterPlanVorSendenAn } from '../../einsatzsteuerung/besterPlan/schalte
 import { stadtSprechenAn } from '../stadtSprechen/schalter.js'
 import { lesenMit, hinZeigen, mitFaellen } from '../stadtSprechen/frage.js'
 import { warumFrage } from './warumFrage1224.js'
+import { fassungGesteAn } from '../geste/schalter.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
@@ -83,7 +84,7 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b) => {
-    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste }) : null
+    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste, uebernehmen: fassungGesteAn() && planer(kontext) }) : null
     const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {
