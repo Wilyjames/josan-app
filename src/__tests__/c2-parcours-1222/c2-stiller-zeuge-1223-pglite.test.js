@@ -78,6 +78,7 @@ describe("20261223146000 : ein stiller Zeuge hält keinen erledigten Fall offen"
   });
   it("die Tabelle bleibt zu ; Rückbau und zweite Pose", async () => {
     await db.exec("set role authenticated"); await expect(q("select * from public.zwilling_zeuge")).rejects.toThrow(/permission denied/); await db.exec("reset role");
+    await db.exec(lies("supabase/rollback/20261224004700_fakten_still_1224_inverse.sql"));   // 20261224004700 lit la table des retraits : il se retire d'abord
     await db.exec(INV); await faelle(); await melden("verwaltung", []);
     expect(await offen(1)).toEqual({ offen: true, m: 1 });
     await expect(db.exec(MIG2), "146100 ohne 146000").rejects.toThrow(/zuerst 20261223146000/); await db.exec("rollback").catch(() => {});
