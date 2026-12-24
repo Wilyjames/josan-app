@@ -36,6 +36,17 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 /** Le nom d'un responsable : le libellé du profil, ou « Mitarbeiter ». */
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
 
+/** « Kommt wieder » : dieselbe Ursache in denselben Monaten wird eine Gruppe. PUR. */
+const wiederholtNachUrsache = (liste) => {
+  const m = new Map();
+  for (const w of liste) {
+    const k = `${w.satz}|${w.monate.join("|")}`;
+    if (!m.has(k)) m.set(k, { satz: w.satz, monate: w.monate, wer: [] });
+    m.get(k).wer.push(w);
+  }
+  return [...m.values()];
+};
+
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, drole = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
@@ -339,12 +350,21 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt("nicht gemessen")}</div>
             : gedaechtnis.wiederholt.length
               ? <div className="kf-liste">
-                {gedaechtnis.wiederholt.map((w) => (
-                  <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
-                    <div className="kf-item-h"><b className="kf-item-t">{w.name}</b><span className="grow" />
-                      <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
-                  </div>))}
+                {/* 24.12 (Chef) : dieselbe Ursache bei mehreren Personen ist eine Zeile ; die Namen stehen einen Klick darunter. */}
+                {wiederholtNachUrsache(gedaechtnis.wiederholt).map(({ satz, monate, wer }) => {
+                  const wann = monate.map(monthLabel).join(", ");
+                  return wer.length > 2
+                    ? <details key={satz + wann} className="kf-item pa-gruppe" data-anker="lohn-pruef-wiederholt">
+                      <summary><b className="kf-item-t">{wer.length} {tt("Personen")}: {tt(satz)}</b> <span className="fns">{wann}</span></summary>
+                      <ul>{wer.map((w) => <li key={w.name + (w.maId || "")}>{w.name}</li>)}</ul>
+                    </details>
+                    : wer.map((w) => (
+                      <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
+                        <div className="kf-item-h"><b className="kf-item-t">{w.name}</b><span className="grow" />
+                          <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
+                        <div className="fns">{tt(w.satz)} · {wann}</div>
+                      </div>));
+                })}
               </div>
               : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", QUELLE.lohn))}</div>}
           {smart && welt ? <PruefOrte orte={welt.orte} /> : null}

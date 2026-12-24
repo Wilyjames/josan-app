@@ -22,3 +22,4 @@
 /* 24.12.2026 : la mise en page du panneau est dans pruefRuhig1224.css. */
 .pa-frage,.pa-punkte{display:block;min-width:0}
 .pa-fuss{color:var(--tx-muted)}
+.pa-gruppe{min-width:0}
