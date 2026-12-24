@@ -94,6 +94,7 @@ it("Schulung : personne, thème, jours ; les Schichten de ces jours et les coût
   expect(grund(await karte(satz, { welt: mit({ r_verwaltung: { schulungen: await l() } }) }))).toContain("steht schon"); expect((await zurueck(lauf)).ok).toBe(true); expect(await l()).toHaveLength(0); expect((await zurueck(lauf)).ok).toBe(false);
   for (const q of [`Trag für Max Muster eine Schulung Brandschutz am ${de(DI)} ein`, `Trag eine Schulung Brandschutz für Max Muster am ${de(DI)} ein`]) { const k = await karte(q); expect(k.blockiert, grund(k)).toBe(false); expect(k.entwurf.zeilen[1]).toEqual(["Thema", "Brandschutz"]); }
   expect(grund(await karte(`Trag für Max Muster eine Schulung am ${de(DI)} ein`))).toContain("Wily braucht die Person, das Thema");
+  const monat = await karte("Lege eine Schulung für Max Muster an: Erste Hilfe, am 14. Januar"); expect(monat.blockiert, grund(monat)).toBe(false); expect(monat.entwurf.zeilen.find((z) => z[0] === "Thema")[1]).toBe("Erste Hilfe"); expect(monat.entwurf.zeilen.find((z) => z[0] === "Zeitraum")[1]).toMatch(/14\.01\./);
   expect(grund(await karte(`Lege eine Schulung für Bernd Falsch an: Erste Hilfe, am ${de(DI)}`))).toContain("„Bernd“");
 });
 
