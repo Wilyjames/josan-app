@@ -12,6 +12,7 @@ import { erkennen, flach, teile, zeitLesen, VORBEI } from "./erkennen.js";
 import { mitName } from "./personFrage.js"; import { schriftlich } from "../../gesprochen.js";
 import { datum, tagWort, monatWort, zeitraum } from "./werkzeug.js";
 import { berlinTag, berlinTagPlus } from "../../../dates.js";
+import { ganz } from "../../wortgrenze.js";   // ohne « (?<! » : ältere iPhones
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const L = (l) => (Array.isArray(l) ? l : []);
@@ -19,7 +20,7 @@ const VORN = /^(?:(?:und|aber|ok|okay|ja|gut|also|dann|danke|josan|ach|ach so|bi
 const TAGE = "montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?";
 const MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const EIN = `(?:(?:am|an|im|in|für|ab|vom|zum|seit|bis|zu|auf|der|den|dem|das|die|diese[nrsm]?|nächste[nrsm]?|kommende[nrsm]?|letzte[nrsm]?|vorige[nrsm]?|ganze[nr]?)\\s+)*(?:übermorgen|vorgestern|gestern|heute|morgen|${TAGE}|wochenende|woche|monat|quartal|jahr|kw\\s*\\d{1,2}|\\d{1,2}\\.\\s?\\d{1,2}\\.?(?:\\s?\\d{4}|\\s?\\d{2})?|(?:\\d{1,2}\\.\\s)?(?:${MONATE})(?:\\s\\d{4})?)(?:\\s+(?:früh|vormittag|mittag|nachmittag|abend|nacht))?`;
-const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\p{N}])`, "iu");
+const ZEIT = ganz(`${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*`, "iu", "\\p{L}\\p{N}");
 const TAG_ALLEIN = new RegExp(`^(?:${TAGE}|wochenende|\\d{1,2}\\..*)$`, "iu"), IM = new RegExp(`^(?:monat|jahr|quartal|${MONATE})`, "iu");
 /** « Freitag » → « am Freitag » : le morceau se pose dans une phrase. */
 const mitVor = (z) => (TAG_ALLEIN.test(z) ? `am ${z}` : IM.test(z) ? `im ${z}` : /^kw/iu.test(z) ? `in ${z}` : z);
@@ -31,15 +32,15 @@ const SONDERN = /^nicht\s+.+?[, ]+sondern\s+(.+)$/iu;
 const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
 const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne|mach)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
 const SCHICK = /^(?:kannst du\s+)?(?:schick|schicke|schreib|schreibe|sende|send|sag|sage|leite|teil|teile)\s+(.+)$/iu, SCHICKEN = /^(?:kannst du|bitte)\s+(.+?)\s+(?:schicken|schreiben|senden|sagen|mitteilen|weiterleiten)$/iu;
-const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info|die info|die liste)(?![\p{L}])/iu;
+const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese antwort|diese info|die info|die liste)`, "iu");
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
 const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
 const FRAGT = /^(?:wer|wen|wem|was|wie|wo|wohin|woher|wann|welche[rsnm]?|gibt|hat|haben|ist|sind|kann|können|fehlt|fehlen|arbeitet|arbeiten|braucht|brauchen|kommt|kommen|fährt|schläft|warum|wieso)(?![\p{L}])/iu;
-const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:der|dieser) baustelle|bei (?:der|dieser) baustelle)(?![\p{L}])/iu;
-const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(?![\p{L}])/u;
-const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)\s+sie(?![\p{L}])/iu;
+const DORT = ganz(String.raw`(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:der|dieser) baustelle|bei (?:der|dieser) baustelle)`, "iu");
+const FUERWORT = ganz(String.raw`(?:er|ihn|ihm|sie)`, "u"), SIE_KEINE = ganz(String.raw`sie`, "u");
+const VIELE = ganz(String.raw`(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)\s+sie`, "iu");
 
 const F = (kopf, { mehr = [], frage = "", chips = [], grenze = "", gesten = [] } = {}) => ({ sprache: "de", art: frage ? "praezisierung" : "antwort", folge: true,
   saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: t })), ...(grenze ? [{ text: grenze, grenze: true }] : []), ...(frage ? [{ text: frage }] : [])], gesten, ...(chips.length ? { vorschlaege: chips } : {}) });
@@ -121,7 +122,7 @@ export function folgeLesen(roh, G, o = {}) {
   }
   if (mitUnd || korrektur || dort) {
     const zeit = c.zeit || /^wann(?![\p{L}])/iu.test(s) ? "" : G.stand ? zeitText(G.stand.zeit, heute, G.zeitWort) : txt((ZEIT.exec(txt(G.satz)) || [])[0]);
-    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche baustelle)/iu.test(s) || /(?<![\p{L}])(?:insgesamt|überall|gesamt|alle[nr]? baustellen)(?![\p{L}])/iu.test(s) ? "" : ort ? `bei ${ort}` : "";
+    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche baustelle)/iu.test(s) || ganz(String.raw`(?:insgesamt|überall|gesamt|alle[nr]? baustellen)`, "iu").test(s) ? "" : ort ? `bei ${ort}` : "";
     if (zeit || platz) { s = anhaengen(s, [zeit, platz].filter(Boolean).join(" ")); neu = true; }
   }
   return neu ? { satz: /\?$/.test(s) ? s : `${s}?` } : null;
@@ -162,7 +163,7 @@ function andererOrt(ort, G, o, heute) {
 /** « schick ihm das » : à la personne dont on parle, la réponse de Josan. null : la phrase porte son propre texte, elle va son chemin d'hier. */
 function schicken(rest, G, z, nichtJetzt = null) {
   if (!GEGENSTAND.test(rest) || /:/.test(rest)) return null;
-  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit|als nachricht|per nachricht|eine|an|doch|auch|gleich|jetzt)(?![\p{L}])/giu, " "));
+  const an = txt(rest.replace(GEGENSTAND, " ").replace(ganz(String.raw`(?:bitte|mal|weiter|mit|als nachricht|per nachricht|eine|an|doch|auch|gleich|jetzt)`, "giu"), " "));
   const p = L(G.personen), text = [G.kopf, ...L(G.zeilen).slice(0, 4)].map((t) => txt(t).replace(/[.;,\s]+$/u, "")).filter(Boolean).join("; ").slice(0, 300);
   const satz = (wen) => `Schick ${wen} eine Nachricht: ${text}.`, wahl = (kopf) => ({ f: F(kopf, { frage: "An wen soll ich es schicken?", ...(p.length ? { chips: p.slice(0, 8).map((x) => ({ text: x, frage: satz(x) })) } : {}) }) });
   if (G.refus || /nicht gelesen/u.test(G.kopf || "")) nichtJetzt = { f: F("Da gibt es noch nichts zu schicken.", { mehr: [G.refus ? "Die letzte Antwort durfte ich dir nicht geben." : "Die letzte Antwort konnte ich nicht lesen."] }) };
