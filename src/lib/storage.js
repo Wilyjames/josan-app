@@ -389,16 +389,16 @@ function ausstandWert(key){
 // ============================================================
 /** La version à retenir après une lecture, et si elle apprend quelque chose.
  *  `losAm` : l'instant où la lecture est PARTIE (n°283, même doctrine). */
-function versionAusLesung(key,r,losAm,losZ){
+const GESENDET_AM=new Map();function seitherGesendet(key,losZ){const t=GESENDET_AM.get(key);return t!=null&&losZ!=null&&losZ<t;}function versionAusLesung(key,r,losAm,losZ){   // A5 24.12 : une saisie en file vient de partir (panne finie) ; une lecture commencée AVANT porte l'état d'avant — « Krank gemeldet » disparaissait 13 s de Heute
   const neu={da:!!r,v:r&&r.version!=null?r.version:null};
   const alt=versionen.get(key);
   if(zeileVeraltet(key,losZ))return{stand:alt||null,frisch:false};   // K1-UMZUG-U1 v2c ④ (K2) : partie AVANT notre ligne écrite — elle ne rend rien frais (n°460 ②), sa version n'est pas prise
-  if(!alt)return{stand:neu,frisch:true};            // rien de connu : la lecture fait foi
-  if(!neu.da)return{stand:neu,frisch:true};         // la ligne a disparu : c'est un fait
+  if(!alt)return seitherGesendet(key,losZ)?{stand:null,frisch:false}:{stand:neu,frisch:true};            // rien de connu : la lecture fait foi — sauf partie avant notre envoi réussi (A5 24.12)
+  if(!neu.da)return seitherGesendet(key,losZ)?{stand:alt,frisch:false}:{stand:neu,frisch:true};         // la ligne a disparu : c'est un fait — sauf si nous venons de la créer (A5 24.12)
   // Sans numéro des deux côtés, rien à comparer : on s'en remet à la garde du
   // n°283 — notre propre saisie est-elle partie pendant l'aller-retour ?
   if(alt.v==null||neu.v==null)
-    return seitherGeschrieben(key,losAm)?{stand:alt,frisch:false}:{stand:neu,frisch:true};
+    return seitherGeschrieben(key,losAm)||seitherGesendet(key,losZ)?{stand:alt,frisch:false}:{stand:neu,frisch:true};
   if(neu.v<alt.v)return{stand:alt,frisch:false};    // plus vieux que ce qu'on tient : écho
   return{stand:neu,frisch:true};
 }
@@ -466,7 +466,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
     try{if(ohneNetzJetzt())throw new TypeError("Failed to fetch (offline)");const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb,aus,{fremd:fremdImGeste,nochmal:!!(intern&&intern.nochmal)});   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
-      const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);if(!frisch&&!(intern&&intern.nochmal)&&!zeilenTuerZu(key))return sGet(rohKey,fb,aus,{fremd:fremdImGeste,nochmal:true});   // R24-09 (M1.r24, BLOQUANT) : partie avant notre écriture, revenue après — sa VALEUR est d'avant, la version gardée d'après : on relit UNE fois (la valeur d'avant ne sert ni au geste ni au miroir) — hors clés à porte de ligne : là, la lecture d'avant notre ligne est le contrat K2 (umzug/kern-schreib-zeile-pglite (y)/(k2))
+      const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);if(!frisch&&!(intern&&intern.nochmal)&&(!zeilenTuerZu(key)||seitherGesendet(key,losZ)))return sGet(rohKey,fb,aus,{fremd:fremdImGeste,nochmal:true});   // R24-09 (M1.r24, BLOQUANT) : partie avant notre écriture, revenue après — sa VALEUR est d'avant, la version gardée d'après : on relit UNE fois (la valeur d'avant ne sert ni au geste ni au miroir) — hors clés à porte de ligne : là, la lecture d'avant notre ligne est le contrat K2 (umzug/kern-schreib-zeile-pglite (y)/(k2))
       if(frisch)fichenNachziehen(key,r,stand);const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       if(stand&&!basisWeg)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
@@ -544,7 +544,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
     try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){gesteZurueck(echt,fremde);await einzeln(teil);continue;}sitzungWiederDa();}
     catch(e){if(istSitzungTot(e))sitzungTotMelden();gesteZurueck(echt,fremde);await einzeln(teil);continue;}
     const nachlesen=[];teil.forEach((k,j)=>{const key=echt[j];leseFehlerFrei(key);const z=(r&&r[key])||null;const fremdImGeste=fremde[j];   /* HOTFIX 10.11 (Quelle fehlt) : la lecture groupée passée efface le Lesefehler, comme `sGet` — l'actualisation (leseBuendel) passe par ici */
-      const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);if(!frisch&&!zeilenTuerZu(key)){if(fremdImGeste===null){const g=gesten.get(key);if(g)g.gelesen=false;}nachlesen.push(k);return;}   // R24-09 (sGetViele) : même règle que `sGet` — la clé périmée repart seule
+      const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);if(!frisch&&(!zeilenTuerZu(key)||seitherGesendet(key,losZ))){if(fremdImGeste===null){const g=gesten.get(key);if(g)g.gelesen=false;}nachlesen.push(k);return;}   // R24-09 (sGetViele) : même règle que `sGet` — la clé périmée repart seule
       if(frisch)fichenNachziehen(key,z,stand);const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
       if(frisch&&!basisWeg)nachKollision.delete(key);
       const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
@@ -1368,7 +1368,7 @@ const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);ret
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
-  const n={...o};delete n[key];basisVergessen(key);fileJournal(art,key,o[key]);   // H2-bis · 3 : la sortie au journal
+  const n={...o};delete n[key];if(art==="gesendet")GESENDET_AM.set(key,zeileUhr());basisVergessen(key);fileJournal(art,key,o[key]);   // H2-bis · 3 : la sortie au journal
   ausstandSchreiben(n);
 }
 
