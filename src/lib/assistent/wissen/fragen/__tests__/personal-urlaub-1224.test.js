@@ -4,7 +4,7 @@ import { frag, jede, id, text } from "./hilfe-neu-1224.js";
 import { welt } from "./welt.js";
 import { darfFrage } from "../index.js";
 import { ansichtenVon } from "../../../../roles.js";
-import { BUERO_PROFILE } from "../../szenario.js";
+import { BUERO_PROFILE } from "../../szenario.js"; import { wasJetzt } from "../folgen.js";
 
 /** Die Welt der Bänke, mit Eintritt, Personalnummer, Übertrag und einem abgelehnten Urlaub. */
 const reich = (stand = {}) => {
@@ -45,7 +45,23 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Welche Anträge muss ich entscheiden?", "pers-f6", "2 Anträge warten auf eine Entscheidung."],
   ["Wer vertritt Max Muster im Urlaub?", "koo-f7", "Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht."],
   ["Wer hat Jubiläum?", "pers-f15", "Bei niemandem ist der Eintritt eingetragen."],
+  // was S1 am 24.12. ohne Antwort fand
+  ["Welche PSA wurde bestellt?", "pers-f7", "Im Jahr 2026: 2 Bestellungen für Kleidung und Schutzausrüstung, 1 davon geliefert."],
+  ["Wer hat keine Warnweste bekommen?", "pers-f17", "Warnweste: Bei 2 Personen ist keine Ausgabe eingetragen."],
+  ["Wer hat keine Sicherheitsschuhe bekommen?", "pers-f17", "Sicherheitsschuhe: Es ist bei niemandem eine Ausgabe eingetragen."],
+  ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
+  ["Welche Schulungen gibt es im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen."],
+  ["Wer braucht eine neue Unterweisung?", "pers-f8", "1 Unterweisung oder Schulung muss erneuert werden, sie ist schon abgelaufen."],
+  ["Welche Dokumente wurden abgelehnt?", "pers-f1", "Kein Dokument ist bei der Prüfung als ungültig markiert."],
+  ["Wer hat kein Foto?", "koo-f7", "Ein Foto der Mitarbeiter führt die App nicht."],
+  ["Welche Nationalität hat Max Muster?", "koo-f7", "Die Nationalität führt die App nicht."],
+  ["Wer hat keinen Ausweis abgegeben?", "pers-f12", "„Ausweis“ ist in der Verwaltung nicht als Nachweis angelegt."],
+  ["Welche Personalakte ist unvollständig?", "pers-f15", "Bei 3 Personen von 3 fehlen Pflichtangaben in der Akte."],
+  ["Hat Beispiel Ben einen Vertrag?", "pers-f15", "Beispiel Ben: Vollzeit."],
+  ["Welche Post ist neu?", "ln-f3", "1 Scan ist noch keiner Baustelle"],
+  ["Wie viele Tage Urlaub wurden dieses Jahr genommen?", "pers-f5", "2 Personen haben 2026 zusammen 44 Tage Urlaub genommen."],
 ]));
+describe("Statistiker", () => jede("statistiker", [["Wie viele Tage Urlaub wurden genommen?", "pers-f5", "kein_recht"]]));
 
 describe("mit mehr Angaben", () => {
   it("Personalnummer, Stunden im Vertrag, Jubiläum", () => {
@@ -62,6 +78,9 @@ describe("mit mehr Angaben", () => {
     const w = reich({ antraege: [U({ id: "x3", name: "Max Muster", maId: "m1", von: "2027-01-04", bis: "2027-01-08", status: "abgelehnt", ablehnGrund: "GEHEIMER-GRUND" }), U({ id: "x4", typ: "krank", name: "Max Muster", maId: "m1", von: "2027-02-01", bis: "2027-02-02", status: "abgelehnt" })] });
     const a = text(frag("verwaltung", "Warum wurde der Urlaub von Max Muster abgelehnt?", w)); expect(a).toContain("Von Max Muster ist 1 Urlaubsantrag abgelehnt."); expect(a).toContain("04.01.2027 bis 08.01.2027"); expect(a).not.toMatch(/GEHEIM|02\.2027/);
     expect(text(frag("verwaltung", "Welche Urlaubsanträge wurden abgelehnt?", w))).toContain("1 Urlaubsantrag ist abgelehnt.");
+    // schon entschieden : kein « Zusagen oder ablehnen » ; ein offener Antrag behält seinen nächsten Schritt (ABNAHME-2, 24.12.)
+    expect(wasJetzt("pers-f6", frag("verwaltung", "Warum wurde der Urlaub von Max Muster abgelehnt?", w).antwort)).toEqual([]);
+    expect(JSON.stringify(wasJetzt("pers-f6", frag("verwaltung", "Welche Anträge muss ich entscheiden?", w).antwort))).toContain("Zusagen oder ablehnen.");
   });
   it("Übertrag : nur was noch da ist", () => {
     const w = reich(); const f = w.fragen, v = structuredClone(f.verwaltung.wert); v.urlaubKonto.m1 = { jahr: 2026, anspruch: 24, uebertrag: 3, genommen: 20 }; const w2 = { ...w, jetzt: "2026-02-10T10:00:00", fragen: new Proxy(f, { get: (t, k) => { const e = t[k]; return e && { ...e, stand: "2026-02-10T09:59:50", ...(k === "verwaltung" ? { wert: v } : {}) }; } }) };

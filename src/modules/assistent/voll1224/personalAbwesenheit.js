@@ -7,12 +7,12 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
-import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
-const UNGELESEN = { halt: "Die Anträge sind nicht gelesen. Es wird nichts geändert." };
+const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
 /** Rien d'enregistré n'est pas « pas lu » : le premier Antrag d'une maison neuve doit pouvoir s'écrire. */
-async function antraegeLesen(o) { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }
+const antraegeLesen = async (o) => (await selbstLesen(async () => { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }, { gut: Array.isArray })).wert;
 const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
 const gehZu = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, text });
 const WORT = Object.freeze({ genehmigt: "genehmigen", abgelehnt: "ablehnen", storniert: "stornieren", eingereicht: "wieder öffnen" });
@@ -91,7 +91,7 @@ async function entscheidenLesen(o) {
   if (konto && konto.minus) offenText.push("Achtung: das Urlaubskonto geht ins Minus.");
   if (l.length === 1) {
     const a = l[0], t = tage(a), weg = await auchWeg(roh, [klein(a.name)], t); zeilen.unshift(["Person", txt(a.name)], ["Zeitraum", spanne(t)], ...(konto && konto.zeile(a) ? [["Urlaubskonto", konto.zeile(a)]] : []), schichtZeile(schicht(a)), ...(status === "genehmigt" ? [["Gleichzeitig abwesend", weg.length ? kurz(weg) : "niemand"]] : []));
-    if (status === "genehmigt" && a.typ === "krank") { const kk = await k.istKonflikte(a, o.welt.data).catch(() => null); if (kk === null) offenText.push("Ob an diesen Tagen schon Zeiten stehen, ist nicht gelesen."); else if (kk.length) offenText.push(`An ${kk.length === 1 ? "einem Tag" : `${kk.length} Tagen`} stehen schon Zeiten. Sie gehen zurück auf „offen“, bis die Lohnabteilung entscheidet.`); }
+    if (status === "genehmigt" && a.typ === "krank") { const kk = (await selbstLesen(() => k.istKonflikte(a, o.welt.data))).wert; if (kk === null) offenText.push("Ob an diesen Tagen schon Zeiten stehen, ist nicht gelesen."); else if (kk.length) offenText.push(`An ${kk.length === 1 ? "einem Tag" : `${kk.length} Tagen`} stehen schon Zeiten. Sie gehen zurück auf „offen“, bis die Lohnabteilung entscheidet.`); }
     if (status === "genehmigt" && a.typ === "urlaub" && t.von < heute) offenText.push("Der Urlaub beginnt vor heute. An Tagen mit Arbeit zählt die Arbeit.");
   } else zeilen.unshift([`Anträge (${l.length})`, v ? v.monat || spanne(v) : "alle offenen"], ...l.map((a) => { const n = schicht(a).length, z = konto ? konto.zeile(a) : ""; return [txt(a.name), [spanne(tage(a)), z, n ? `${n} ${n === 1 ? "Schicht" : "Schichten"}` : ""].filter(Boolean).join(" · ")]; }));
   if (status === "genehmigt" && l.some((a) => schicht(a).length)) offenText.push("Die Schichten bleiben im Plan, bis die Einsatzleitung sie freigibt. Sie bekommt eine Nachricht."); else if (status !== "genehmigt") offenText.push(l.length === 1 ? "Die Person bekommt eine Nachricht." : "Jede Person bekommt eine Nachricht.");

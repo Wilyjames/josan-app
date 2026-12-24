@@ -28,6 +28,8 @@ export const FUEHRT_NICHT = Object.freeze({
   vertragsende: ["Das Ende eines befristeten Vertrags führt die App nicht.", "In den Stammdaten stehen die Art des Vertrags, der Eintritt und ein eingetragener Austritt."],
   vertretung: ["Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht.", "Ersatz für eine Schicht suche ich dir. Frag mich zum Beispiel: „Wer kann morgen für Max Muster einspringen?“"],
   krankheit: ["Wie oft eine Person krank war, sage ich nicht.", "Wann jemand fehlt, kann ich dir sagen, ohne den Grund. Die Krankmeldungen stehen unter Abwesenheiten, für alle, die sie dort lesen dürfen."],
+  foto: ["Ein Foto der Mitarbeiter führt die App nicht.", "In den Stammdaten gibt es dafür kein Feld."],
+  nationalitaet: ["Die Nationalität führt die App nicht.", "In den Stammdaten gibt es dafür kein Feld. Welche Nachweise eingetragen sind, sage ich dir."],
   sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
   bewertung: ["Menschen bewerte ich nicht.", "Wer wie viele Stunden arbeitet, kann ich dir sagen. Ein Urteil über eine Person gibt Josan nicht ab."],
   sicherung: ["Wann die letzte Sicherung war, lese ich nicht.", "Sicherungen legst du auf der Seite Speicher an und siehst sie dort."],

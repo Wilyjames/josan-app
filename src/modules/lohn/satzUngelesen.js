@@ -6,6 +6,7 @@ import { leseFehlerFuer } from "../../lib/leseFehler.js";
 export const PERSONAL_QUELLEN = Object.freeze(["app:stammdaten"]);
 export const SATZ_QUELLEN = Object.freeze(["app:stammdaten", "state:lohnsaetze"]);
 export const NICHT_GELESEN = "nicht gelesen";
+export const NICHT_SICHTBAR = "nicht sichtbar";   // das Profil liest keine Sätze : kein Ausfall
 export const PERSONAL_UNGELESEN = "Mitarbeiter nicht gelesen — ob ein Lohn gesperrt ist, steht erst danach hier.";
 export const SATZ_UNGELESEN = "Mitarbeiter oder Stundensätze nicht gelesen — der Betrag steht erst danach hier.";
 

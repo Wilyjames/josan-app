@@ -4,13 +4,14 @@
 //  « Setz den Urlaubsanspruch von … auf 28 ». La carte montre l'ancien et le nouveau ; après le « Ja », la même écriture que l'écran : fiche relue,
 //  un seul champ changé, ligne au Verlauf. Un mois clos reste clos. Entfernen (Austritt) : l'écran demande le mot LÖSCHEN, Josan montre et ouvre.
 // ============================================================
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
 import { stammGruppeDarf, darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../../lib/roles.js"; import { darfLohnsaetzePflegen, stammdatenLesen, stammdatenSchreiben } from "../../../lib/lohnsaetze.js";
 import { VERTRAGSARTEN, vertragsart, vertragWechsel, vertragAm } from "../../../lib/vertrag.js"; import { wochenstundenSetzen, vertragsWochenstunden, wochenstundenEintraege } from "../../../lib/vertragsWochen.js";
 import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { STUFE } from "../../../lib/assistent/auftraege.js";
 import { txt, klein, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js"; import { zeitraumLesen, personenLesen, namen } from "./personalHilfe.js";
 
 export const AKTE_TUER = Object.freeze({ FELD: "personFeldSetzen", VERTRAG: "vertragsartSetzen", STUNDEN: "wochenstundenSetzen", KONTO: "urlaubskontoSetzen" });
-const NICHT = "Die Personen sind nicht gelesen. Es wird nichts geändert.", wort = (v) => (v == null || v === "" ? "leer" : String(v));
+const NICHT = "Diese Person steht gerade nicht in den Stammdaten. Es wird nichts geändert.", PANNE = "Die Personen sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert.", wort = (v) => (v == null || v === "" ? "leer" : String(v));
 const rechte = (o) => (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || schreibRechteAktuell();
 const FELD = Object.freeze({
   tel: { titel: "Telefon", re: /\b(?:telefon\p{L}*|handy\p{L}*|mobil\p{L}*|rufnummer)/iu }, email: { titel: "E-Mail", re: /\b(?:e-?mail|mail)(?:-?adresse)?(?![\p{L}])/iu },
@@ -67,7 +68,7 @@ async function kontoLesen(o) {
   if (!darfSchreiben("urlaubkonto", o.kontext.drole, rechte(o))) return { halt: `Das Urlaubskonto ändert dein Profil nicht. Das macht: ${["verwaltung", "lohn", "chefin"].filter((d) => darfSchreiben("urlaubkonto", d, rechte(o))).slice(0, 2).map((d) => DROLE_LABEL[d]).join(" oder ")}.` };
   const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const feld = /übertrag/iu.test(o.satz) ? "uebertrag" : "anspruch", titel = feld === "uebertrag" ? "Übertrag" : "Urlaubsanspruch", m = /\bauf\s+(\d{1,2}(?:[.,]\d)?)(?![\d.])/iu.exec(o.satz) || /(\d{1,2}(?:[.,]\d)?)\s*(?:urlaubs)?tage?\b/iu.exec(o.satz), x = p.personen[0];
   if (p.personen.length !== 1 || !m) return { halt: `Josan braucht ${[p.personen.length !== 1 && "eine Person", !m && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: Setz den Urlaubsanspruch von Max Muster auf 28 Tage` };
-  const vw = await (o.lesen.verwaltung ? o.lesen.verwaltung() : stand("state:verwaltung")); if (!vw) return { halt: "Die Urlaubskonten sind nicht gelesen. Es wird nichts geändert." }; const k = (vw.urlaubKonto || {})[x.maId]; if (!k) return { halt: `${x.name} hat noch kein Urlaubskonto. Leg es bitte im Schirm „Urlaub“ an.` };
+  const { wert: vw } = await selbstLesen(() => (o.lesen.verwaltung ? o.lesen.verwaltung() : stand("state:verwaltung"))); if (!vw) return { halt: "Die Urlaubskonten sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." }; const k = (vw.urlaubKonto || {})[x.maId]; if (!k) return { halt: `${x.name} hat noch kein Urlaubskonto. Leg es bitte im Schirm „Urlaub“ an.` };
   const j = (/\b(20\d{2})\b/.exec(o.satz) || [])[1], neu = Number(m[1].replace(",", ".")), zeilen = [["Person", x.name], ["Jahr", String(k.jahr)], [`${titel} bisher`, k[feld] == null || k[feld] === "" ? "aus dem Vertrag" : `${k[feld]} Tage`], [`${titel} neu`, `${neu} Tage`]];
   if (j && Number(j) !== Number(k.jahr)) return { halt: `Das Konto steht auf ${k.jahr}. Den Wechsel auf ${j} machst du bitte im Schirm „Urlaub“.`, zeilen }; if (k[feld] !== "" && k[feld] != null && Number(k[feld]) === neu) return { halt: "Das steht schon so da.", zeilen };
   return { zeilen, schritt: { porte: AKTE_TUER.KONTO, args: { maId: x.maId, name: x.name, feld, vorher: k[feld] ?? "", neu, jahr: Number(k.jahr), profil: o.kontext.drole }, text: `${titel} von ${x.name} auf ${neu} Tage setzen` } };
@@ -83,7 +84,7 @@ const zahl = (v) => (v === "" || v == null ? "" : Number(v)), gleich = (a, b) =>
 async function stammAendern(profil, darf, aendern) {
   const [{ sSet, sSeriell }, { normSd }, { zustandNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
   const r = await sSeriell("app:stammdaten", async () => {
-    const s = await stand("app:stammdaten"); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", NICHT); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
+    const { wert: s } = await selbstLesen(() => stand("app:stammdaten")); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", PANNE); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
     const neu = aendern(frisch); if (neu.refus) return neu; const ok = await stammdatenSchreiben(neu, { schreiben: sSet, drole: profil }); return ok === false ? nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt.") : { ok: true };
   }); zustandNeuLesen(["app:stammdaten"]); return r;
 }
@@ -111,7 +112,7 @@ async function stundenSetzen({ faelle, stunden, ab, profil }, grund = null) {
   if (r.ok) for (const f of faelle) await spur({ domaene: "lohn", aktion: "vertragsvolumen_geaendert", ref: { mitarbeiter: f.name }, vorher: f.vorher, nachher: f.neu ?? stunden, ...(grund ? { grund } : {}), details: { mitarbeiter: f.name, einheit: "h/Woche", gueltigAb: anzeigeTag(ab) } }); return r;
 }
 async function kontoSetzen({ maId, feld, vorher, neu, jahr, name }) {
-  const [{ verwaltungRepository }, { verlaufAkteur }, { urlaubOpJeton }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../../lib/verlauf.js"), import("../../verwaltung/urlaubOp.js")]), vw = await stand("state:verwaltung"), k = vw && (vw.urlaubKonto || {})[maId]; if (!k) return nein("nicht_gelesen", "Das Urlaubskonto ist nicht gelesen. Es wird nichts geändert.");
+  const [{ verwaltungRepository }, { verlaufAkteur }, { urlaubOpJeton }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../../lib/verlauf.js"), import("../../verwaltung/urlaubOp.js")]), { wert: vw } = await selbstLesen(() => stand("state:verwaltung")), k = vw && (vw.urlaubKonto || {})[maId]; if (!k) return nein("nicht_gelesen", "Das Urlaubskonto ist nicht gelesen. Es wird nichts geändert.");
   if (Number(k.jahr) !== jahr || !gleich(k[feld], vorher)) return GEAENDERT; const basis = { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", ...(k.urlaubOpsNr != null ? { opsNr: +k.urlaubOpsNr || 0 } : {}) };
   await verwaltungRepository.urlaubSpeichern(maId, { anspruch: basis.anspruch, genommen: basis.genommen === "" ? 0 : basis.genommen, uebertrag: basis.uebertrag === "" ? 0 : basis.uebertrag, jahr, basis, opId: urlaubOpJeton(), [feld]: neu }, (verlaufAkteur() || {}).name || null);
   try { const { queryClient } = await import("../../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* l'écran se relit seul */ } return { ok: true, name };
