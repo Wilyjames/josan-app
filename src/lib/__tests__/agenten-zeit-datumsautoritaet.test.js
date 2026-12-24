@@ -327,8 +327,8 @@ describe("⑥ weekTagFor — un seul contrat pour le champ `monday`", () => {
     expect(weekTagFor(D(2026, 8, 10)), "la Date et sa chaîne donnent le même tag")
       .toBe(weekTagFor(D(2026, 8, 10).toISOString()));
     expect(weekTagFor(KAPUTT), "et l'illisible rend \"\", plus un « - » orphelin").toBe("");
-    expect(SRC).toContain("export function weekTagFor(mon){const m=revDate(mon);if(!m)return\"\";");
-    expect(SRC, "weekLabel, elle, passait déjà par revDate").toContain("export function weekLabel(w){const m=revDate(w.monday)");
+    expect(SRC).toContain("export function weekTagFor(mon){const m=montagLokal(mon);if(!m)return\"\";");
+    expect(SRC, "weekLabel passe par la même porte (montagLokal, qui lit par revDate — MA-TELEFON 24.12)").toContain("export function weekLabel(w){const m=montagLokal(w.monday)");
   });
 });
 
