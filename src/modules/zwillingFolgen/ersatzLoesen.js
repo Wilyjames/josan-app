@@ -85,16 +85,25 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl }) {
   for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && await abwesend(stand, p, s.iso); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); if (nein) ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
   // d'une personne, seules les Schichten où ELLE manque ; d'une Baustelle ou d'une Schicht, tout ce qui y manque
   for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
-  const e = await sucheFuer(stand, { ids: S.map((s) => s.id), ereignisse: ev, anzahl: dinge.length === 1 ? anzahl : 1 }, jetzt); if (!e.r || e.r.gelesen !== true) return null;
-  const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), kein = txt(e.r && e.r.ohneOption && e.r.ohneOption.text).replace(/[.\s]+$/, "");
-  const wege = L(e.r && e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { g: { ...g, faelltAus }, danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
-  for (const d of dinge) {
-    const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Set(), aus = [];
-    if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person ? SCHON : KEINE_SCHICHT }; continue; }
-    if (!fehlt.length) { je[d.id] = { wege: [], grund: SCHON }; continue; }
-    for (const w of wege) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length || gesehen.has(n)) continue; gesehen.add(n); aus.push({ kennung: kennungVon(g), namen, folgen: folgenWort(g), rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: fehlt.length, g }); }
-    je[d.id] = aus.length ? { wege: aus } : { wege: [], grund: kein && !/^\s*$/.test(kein) ? `${KEIN_ERSATZ} ${kein}.` : KEIN_ERSATZ };
-  }
+  // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,
+  // au deuxième passage seulement : la personne vient, et ce qui reste à régler est dit.
+  const suchen = (st, l) => sucheFuer(st, { ids: l, ereignisse: ev, anzahl: dinge.length === 1 ? anzahl : 1 }, jetzt), ohneMaterial = { ...stand, material: null };
+  const eintragen = (e, l, mehr = []) => {
+    const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), wege = L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { g: { ...g, faelltAus }, danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
+    for (const d of l) {
+      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Set(), aus = [];
+      if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person ? SCHON : KEINE_SCHICHT }; continue; }
+      if (!fehlt.length) { if (!mehr.length) je[d.id] = { wege: [], grund: SCHON }; continue; }
+      for (const w of wege) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length || gesehen.has(n)) continue; gesehen.add(n); aus.push({ kennung: kennungVon(g), namen, folgen: [...folgenWort(g), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: fehlt.length, g }); }
+      je[d.id] = aus.length ? { wege: aus } : { wege: [], grund: KEIN_ERSATZ };
+    }
+  };
+  const e = await suchen(ohneMaterial, S.map((s) => s.id)); if (!e.r || e.r.gelesen !== true) return null; eintragen(e, dinge);
+  const leer = dinge.filter((d) => je[d.id].grund === KEIN_ERSATZ);
+  if (leer.length) { const vergeben = new Set(Object.values(je).flatMap((x) => (x.wege[0] ? [x.wege[0]] : [])).flatMap((w) => w.g.schichten.map((s) => s.id))), ids = [...new Set(leer.flatMap((d) => von.get(d.id).l.map((s) => s.id)))].filter((id) => !vergeben.has(id));
+    // qui est déjà promis au premier passage n'est pas promis une deuxième fois
+    for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
+    const z = ids.length ? await suchen({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
   return { je };
 }
 /** « Zur selben Zeit auf zwei Baustellen » : la personne en garde une, l'autre reçoit un Ersatz. Même forme que ersatzWege. */
