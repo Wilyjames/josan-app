@@ -90,7 +90,10 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - 24.12., 20:40 · Wily commence par le premier cas de la page ; « Mach das » partout où UN ordre est proposé, aussi tapé dans la ville ; véhicule seul ; T2 lot 4 (« … genehmige? ») : app @ 1630bc1248f, page @ 301f2225ede.
 - 24.12., 21:15 · « Mach das » après « Was wäre, wenn … ausfällt? » ; « Mach das » sans rien à faire se dit ; plus de « 0 Std. » : app @ 9123c76a810. Reste : véhicule seul et ordre d'un autre domaine à voir dans l'app montée ; voix réelle.
 - 24.12., 22:05 · « Wily löst » : un bouton après chaque réponse qui montre un problème, 252 sur 317 : app @ 53a4be10b82, clé `josan:loesung_knopf_1224` (AUS). La feuille « Übernehmen » est à FONCTIONS-1.
-
+- **23:25, e1e9db455f1 (base zug38-stand-2215)** : 317 réponses à problème sur 317 ont un bouton (avant 252). Vu dans l'app montée, monde inventé, onze profils : Urlaubskonto, Dokumente, Schicht, Leistungsnachweis, Entwurf, Lohn, Stundensatz, Fahrzeug, Führerschein, Panne, Rechnung, Entscheidung, Tankanfrage, Miete, Abweichung, Nachricht, Aufgabe : le bon écran s'ouvre, la ligne sous les yeux. « Ja, ausführen » appuyé jusqu'au bout pour trois ordres : Material nachbestellen, Kosten zuordnen, Frage an das LN-Management.
+- Pas vu, faute de cas dans le monde du banc (tests seulement) : Nachtrag, Projektanfrage, Reklamation, Maßnahme überfällig, Lohn-Klärung, Vorschuss, DATEV, Scan, Unterweisung, Ruhezeit, Material nicht erhalten.
+- Images (captures/stadt-sprechen-1224) : kn-blatt, liste-blatt, o-blatt, stadt-mach-das, einmal-390-langsam.
+- Reste vu en passant : « 1 Vorschuss-Antrag wartet auf Entscheidung » (lohn-f15) n'est pas compté comme problème par folgen.js, donc sans bouton.
 
 ### T2 · ZWILLING-SMART-2
 État des lieux (24.12., 17:05, lu dans `c4/zug25-stand-1620` ; rien lancé encore). Branche `c4/zwilling-smart-2-1224`, clé `zwilling:folgen_vor_geste_1224`.
