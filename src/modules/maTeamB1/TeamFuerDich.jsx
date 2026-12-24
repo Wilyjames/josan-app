@@ -9,7 +9,7 @@ import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import I from "./Ikon.jsx";
 import { P, HAKEN } from "./teamIkonen.js";
-import TeamKopf from "./TeamKopf.jsx"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { TAUSCH_GESPERRT_TEXT } from "./tauschGesperrt.js";   // n°301
+import TeamKopf from "./TeamKopf.jsx"; import { knopfFuerTyp, maKnoepfeAn, themaVonTyp } from "../maHeute/knoepfe1224.js"; import LoesKnopf, { LoesFuss } from "../maHeute/components/LoesKnopf.jsx"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { TAUSCH_GESPERRT_TEXT } from "./tauschGesperrt.js";   // n°301
 const GRUND_SENDET = "Wird gerade gesendet …";
 
 const TIC = { tausch: ["var(--st-info)", "var(--mx-info-fl)"], dringend: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], sonst: ["var(--mx-gold-tief)", "var(--st-warn-fl)"] };
@@ -95,7 +95,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
                 </button>
                 {/* rev-mateam (F24) : une « Erinnerung » n'avait aucun geste (le tap ne faisait rien, elle finissait « überfällig ») → « Gesehen »
                     (team_anforderung_antworten(id, {}), 260100). `k.gesehen` (revue anforderungen) ou, avant elle, le type. */}
-                {!nurLesen && onGesehen && (k.gesehen || k.typ === "erinnerung") && <button type="button" className="mx-btn sm pri" data-anker="ma-team-b1.gesehen" data-v={k.id}
+                {!nurLesen && !k.jaNeinWorte && !k.punkte.length && !k.gesehen && k.typ !== "erinnerung" && maKnoepfeAn() && knopfFuerTyp(k.typ, { tuer: k.ziel ? () => onZiel(k.ziel, k) : null }) && <LoesFuss><LoesKnopf k={knopfFuerTyp(k.typ, { tuer: k.ziel ? () => onZiel(k.ziel, k) : null })} onGetan={onNeu} /></LoesFuss>}{!nurLesen && onGesehen && (k.gesehen || k.typ === "erinnerung") && <button type="button" className="mx-btn sm pri" data-anker="ma-team-b1.gesehen" data-v={k.id}
                   disabled={!!sendet[k.id]} title={sendet[k.id] ? GRUND_SENDET : ""} onClick={() => onGesehen(k)}>{"Gesehen"}</button>}{/* 24.12. : « Kannst du einspringen? », Ja oder Nein gleich hier */}{k.jaNeinWorte && onGesehen && <div className="mx-team-liste"><Antwort id={k.id} sendet={sendet} nurLesen={nurLesen} jaText={k.jaNeinWorte[0]} neinText={k.jaNeinWorte[1]} ja={() => onGesehen(k, { ja: true })} nein={() => onGesehen(k, { ja: false })} /></div>}
                 {k.punkte.length > 0 && auf === k.id && (
                   <div className="mx-team-liste">
@@ -123,7 +123,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
               {/* FIX-TEAM 09.11 (point 7) : la couleur et le pictogramme de la Stelle (table partagée) ; sinon la cloche bleue */}
               {r.stelle ? <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone} /></span>
                 : <span className="mx-cav mx-team-c-info"><I d={P.glocke} /></span>}
-              <span className="mx-tx"><span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen ? "mx-team-neu" : undefined}>{r.zeit}</small></span><span className="mx-l2"><span>{r.vorschau}</span></span></span>
+              <span className="mx-tx"><span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen ? "mx-team-neu" : undefined}>{r.zeit}</small></span><span className="mx-l2"><span>{r.vorschau}</span></span>{!nurLesen && r.ungelesen && maKnoepfeAn() && themaVonTyp(r.typ) ? <LoesFuss innen><LoesKnopf k={knopfFuerTyp(r.typ, { tuer: onHinweis ? () => onHinweis(r) : null })} /></LoesFuss> : null}</span>
             </div>))}
         </section>)}
       </div>
