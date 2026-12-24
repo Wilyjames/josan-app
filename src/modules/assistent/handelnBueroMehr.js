@@ -6,7 +6,7 @@
 //  suites que Josan ne refait pas) : Josan rassemble les faits, les montre, et ouvre l'écran. Il ne dit jamais « genehmigt ».
 // ============================================================
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
-import { STUFE } from "../../lib/assistent/auftraege.js";
+import { STUFE } from "../../lib/assistent/auftraege.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { GESTEN_RESSOURCEN, TANK_ENTSCHEIDEN, tankEntscheiden, werIstNeu } from "./handelnRessourcen.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -63,11 +63,11 @@ async function ablehnenLesen(o) {
 
 // ---- 3. un rendez-vous à l'atelier -----------------------------------------------
 const UHR = /\bum\s+(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?\b/iu;
-function fahrzeugIm(o, fahrzeuge) { const s = nurZeichen(o.satz); const l = (fahrzeuge || []).filter((x) => x && !x.deletedAt && nurZeichen(x.kennzeichen).length >= 4 && s.includes(nurZeichen(x.kennzeichen))); return l.length === 1 ? l[0] : null; }
+function fahrzeugIm(o, fahrzeuge) { const l = fahrzeugeImSatz(o.satz.replace(/:\s[\s\S]*$/u, ""), fahrzeuge); return l.length === 1 ? l[0] : null; }
 async function terminLesen(o) {
   const q = wissen(o, "r_fuhrpark"); if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
   const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const f = fahrzeugIm(o, q.fahrzeuge); const wann = periodeLesen(kopf, o.jetzt); const u = UHR.exec(kopf);
-  if (!f || !wann || wann.von !== wann.bis) return { halt: "Josan braucht ein Kennzeichen und einen Tag. Zum Beispiel: Lege einen Werkstatt-Termin für B-AB 123 am 12.01.2027 um 8 Uhr an: Inspektion", zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
+  if (!f || !wann || wann.von !== wann.bis) return { halt: `Josan braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
   const was = [i > 0 ? txt(o.satz.slice(i + 1)) : /\btüv\b/iu.test(kopf) ? "TÜV-Termin" : "Werkstatt-Termin", u ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : ""].filter(Boolean).join(", ");
   const { ereignisFehler } = await import("../fuhrpark/logic.js"); const zeilen = [["Fahrzeug", f.kennzeichen], ["Tag", anzeigeTag(wann.von)], ["Was", was]]; const e = { fahrzeugId: f.id, typ: "wartung", datum: wann.von, beschreibung: was };
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
@@ -104,8 +104,8 @@ export const schichtZeile = (l) => ["Schichten in dieser Zeit", l.length ? `${l.
 async function tankLesen(o) {
   const q = wissen(o, "r_kraftstoff"); if (!q || !Array.isArray(q.anfragen)) return { halt: "Die Tankanfragen sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
   const name = (a) => txt(a.name || a.maName) || txt((maVon(o.welt).find((m) => txt(m.id) === txt(a.maId)) || {}).name); const l = q.anfragen.filter((a) => a && a.status === "eingereicht" && (!p.person || txt(a.maId) === p.person.maId || klein(name(a)) === klein(p.person.name))).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
-  if (!l.length) return { halt: "Keine Tankanfrage wartet auf eine Entscheidung." }; const a = l[0]; const s = a.schichtInfo || {}; const { euro } = await import("../../lib/format.js");
-  return { zeilen: [["Offen", String(l.length)], ["Älteste von", name(a) || "ohne Namen"], ["Eingereicht am", a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : "nicht gelesen"], ...(s.baustelle ? [["Fahrt zu", [txt(s.baustelle), s.datum ? anzeigeTag(txt(s.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")]] : []), ["Vorschlag", a.betragVorschlag == null ? "ohne Betrag" : euro(a.betragVorschlag)]],
+  if (!p.person && werIstNeu(o.satz)) return { halt: werIstNeu(o.satz) }; if (!l.length) return { halt: p.person ? `Von ${p.person.name} wartet keine Tankanfrage auf eine Entscheidung.` : "Keine Tankanfrage wartet auf eine Entscheidung." }; const grund = txt((/,\s*(?!bitte\b)(?:weil\s+|wegen\s+)?([^,]{3,120})$/iu.exec(o.satz.replace(/[.!]+$/u, "")) || [])[1]); const a = l[0]; const s = a.schichtInfo || {}; const { euro } = await import("../../lib/format.js");
+  return { zeilen: [["Offen", String(l.length)], ["Älteste von", name(a) || "ohne Namen"], ["Eingereicht am", a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : "nicht gelesen"], ...(s.baustelle ? [["Fahrt zu", [txt(s.baustelle), s.datum ? anzeigeTag(txt(s.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")]] : []), ["Vorschlag", a.betragVorschlag == null ? "ohne Betrag" : euro(a.betragVorschlag)], ...(grund ? [["Dein Grund", grund]] : [])],
     schritt: oeffnen("fuel", "Die Tankanfragen öffnen; entscheiden tust du dort") };
 }
 async function urlaubLesen(o) {
@@ -131,11 +131,13 @@ async function materialLesen(o) {
 
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
+  ...GESTEN_RESSOURCEN,
+  { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", stufe: STUFE.ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankLesen },
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
   { id: "dokument", titel: "Dokument anfordern", auftrag: "erinnern", ansichten: ["dokumente"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b/iu,
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && typIm(s, v.dokumentTypen))); }, lesen: dokumentLesen },
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
-  { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
+  { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: tankLesen },
   { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], re: /^(?:bitte\s+)?bereite\b.*\burlaub/iu, lesen: urlaubLesen },

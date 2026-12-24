@@ -12,7 +12,7 @@ import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -157,8 +157,8 @@ function urlaub(q, { welt, kontext, jetzt }) {
 
 function defekt(q, { welt, kontext, jetzt }) {
   if (!DEFEKT.test(q) || FRAGT.test(q)) return null;
-  const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, eng = (s) => klein(s).replace(/[^a-z0-9äöü]+/g, "");
-  const f = (l || []).find((x) => eng(x.kennzeichen).length >= 4 && eng(q).includes(eng(x.kennzeichen))); if (!f && !WAGEN.test(q)) return null;
+  const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, da = fahrzeugeImSatz(q, l || []);
+  const f = da.length === 1 ? da[0] : null; if (!f && !WAGEN.test(q)) return null;
   const was = (k) => `Weise dem Fuhrpark eine Aufgabe zu: ${k} ist ausgefallen, bitte Ersatzfahrzeug für heute stellen, bis ${anzeigeTag(berlinTag(jetzt))}`, gesten = nurSichtbar([zu("fzliste", "Fahrzeuge öffnen")], kontext);
   if (!f) return { f: F(l ? "Verstanden, ein Fahrzeug fällt aus." : "Verstanden. Die Fahrzeuge sind gerade nicht gelesen.", { frage: "Welches Kennzeichen hat es?", weiter: "Kaputt ist das Fahrzeug ", gesten }) };
   const wer = txt(f.mitarbeiterName) || txt((maVon(welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);
@@ -192,7 +192,8 @@ function antwortDarauf(q, faden) {
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext || !o.kontext.drole) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
-  const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  const ordre = ressourcenOrdre(q, z.welt, z.kontext), offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
 function lesen(q, z) {
