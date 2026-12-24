@@ -760,6 +760,16 @@
      "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus."
     ]
    ]
+  },
+  "src/modules/dispoteam/komm/kommReiter1223.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : clé komm:reiter_sichtbar_1223 : pose une marque sur la page tant que Team est en plein écran, la bande des onglets revient au bureau ; ôtée en partant ; éteinte : rien ; aucune écriture."
+    ]
+   ]
   }
  },
  "manques": [],
