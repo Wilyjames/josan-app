@@ -1,0 +1,16 @@
+/* Mein digitaler Zwilling, ruhig (zwilling:ruhe_1224) : nur mit data-ruhe. Gleiche Farben und Größen wie mein.css. */
+/* Lange Listen bleiben in ihrem Rahmen (Chef, 24.12.) : nur die drei ersten Zeilen brauchen keinen */
+.zn[data-ruhe=""] .zn-rolle{max-height:none;overflow:visible;background:none}
+.zn[data-ruhe] [data-anker="zn.sicht"] .zn-liste{max-height:min(26rem,60vh);overflow-y:auto}
+.zn[data-ruhe=""] .zn-rolle .zn-zeile{min-height:3.75rem}
+.zn[data-ruhe] .zn-zu>summary>.zn-symbol{background:none;color:var(--zn-leise)}
+.zn[data-ruhe] .zn-zu>summary:has(>small[data-wartet])>.zn-symbol{background:var(--zn-goldhell);color:var(--zn-gold)}
+.zn[data-ruhe] .zn-zu .zn-zu{padding:0}
+.zn[data-ruhe] .zn-zu>div>.zn-fach{border:0;border-radius:0;box-shadow:none}
+.zn[data-ruhe] .zn-zu .zn-zeile{background:none}
+/* Telefon, zu: nur die erste Zeile trägt ihren Knopf ; die anderen öffnen sich beim Antippen, mit derselben Geste im Blatt */
+@media(max-width:47.99rem){
+.zn[data-ruhe=""] .zn-rolle>.zn-liste>.zn-zeile~.zn-zeile>.zn-knopf{display:none}
+.zn[data-ruhe=""] .zn-rolle>.zn-liste>.zn-zeile~.zn-zeile>.zn-zeile-text{position:relative;padding-inline-end:1.75rem}
+.zn[data-ruhe=""] .zn-rolle>.zn-liste>.zn-zeile~.zn-zeile:has(>.zn-knopf)>.zn-zeile-text::after{content:"";position:absolute;inset-inline-end:.5rem;top:50%;width:.4375rem;height:.4375rem;border:solid var(--zn-leise);border-width:.125rem .125rem 0 0;transform:translateY(-50%) rotate(45deg);pointer-events:none}
+}

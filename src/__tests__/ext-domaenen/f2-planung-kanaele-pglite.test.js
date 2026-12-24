@@ -15,6 +15,7 @@
 //  Ohne die Migrationen : ① ② ③ ④ rot (Tabellen und Register fehlen).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluessel } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -165,7 +166,7 @@ describe("K3-F2-PLANUNG · Plan F2 Planung/Koordination + Kanäle", () => {
     for (const t of TABELLEN) {
       const pol = await q("select policyname, cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]);
       expect(pol.map((p) => [p.policyname, p.cmd]), t).toEqual([[t + "_lesen", "SELECT"]]);
-      expect(pol[0].qual.replace(/\s+/g, ""), t).toBe("app_state_lesbar(quelle)");
+      expect(nachSchluessel(pol[0].qual).replace(/\s+/g, ""), t).toBe("app_state_lesbar(quelle)");
     }
     for (const d of DOM) await kv(FAELLE[d].key, FAELLE[d].a);   // jede Quelle mit mindestens einer Zeile
     let ohne = 0;

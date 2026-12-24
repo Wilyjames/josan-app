@@ -4,6 +4,7 @@
 //  part avant le Ja d'un humain. La page apprend ce qui s'est passé ; la ville le voit par le direct.
 //  <dialog> : passe devant le cadre, même en plein écran, tient le focus, et la ville dessous ne bouge pas.
 // ============================================================
+import { harmlos } from "../host/harmlos.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
@@ -115,15 +116,15 @@ function heim(pfad, w = window) { try { if (!/^\/mein_zwilling(\/|$)/.test(w.loc
 /** Écoute la page ; une seule liste à la fois. */
 export default function GesteEmpfang({ porten = null }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
-  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(antwort(ruf, st, satz), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(harmlos(antwort(ruf, st, satz)), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
   const oeffnen = useCallback((r, an) => { const x = { ...(r.ok ? { wahl: r.wahl } : { nein: r.grund }), an, ruf: r.ok ? r.wahl.ruf : "", zurueck: r.zurueck || null }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Liste ist in der App offen. Noch ist nichts passiert."); }, [melden]);
   useEffect(() => {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "uebernehmen" || !vonDerSeite(e)) return;
-      if (!darfPlanspiel("simulieren")) return void e.source.postMessage(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", NUR_ANSEHEN), window.location.origin);
+      if (!darfPlanspiel("simulieren")) return void e.source.postMessage(harmlos(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", NUR_ANSEHEN)), window.location.origin);
       const r = wahlLesen(e.data), ruf = typeof e.data.ruf === "string" ? e.data.ruf : "";
-      if (offen.current) return void e.source.postMessage(antwort(ruf, "abgelehnt", "In der App ist schon eine Liste offen. Bitte zuerst dort abschließen."), window.location.origin);
-      if (!r.ok) return void e.source.postMessage(antwort(ruf, "abgelehnt", r.grund), window.location.origin);
+      if (offen.current) return void e.source.postMessage(harmlos(antwort(ruf, "abgelehnt", "In der App ist schon eine Liste offen. Bitte zuerst dort abschließen.")), window.location.origin);
+      if (!r.ok) return void e.source.postMessage(harmlos(antwort(ruf, "abgelehnt", r.grund)), window.location.origin);
       oeffnen(r, e.source);
     };
     window.addEventListener("message", hoeren);
