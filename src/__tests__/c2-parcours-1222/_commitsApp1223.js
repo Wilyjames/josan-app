@@ -262,6 +262,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "9251be781fa21a14421b4a3660fd8703c3be2074",   // lu le 24.12 (A4) : train 34 dans les lots d'A1 ; la seule ligne en conflit est celle du train, à l'octet, l'autre côté n'en différait que par des blancs
   "9275d5a523d1ed321792c49737b6e67fed5dc603",   // lu le 24.12 (Z5) : Tagesübersicht (warnungenBuendeln) et Hinweise du Plan, la ligne des imports porte ceux des deux côtés
   "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, MA-TELEFON dans le Lohn : la ligne des imports porte ceux des deux côtés (abwesenheitWuenschen ; abrechnungMonat, zuschlagMonatSchutz)
   "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
