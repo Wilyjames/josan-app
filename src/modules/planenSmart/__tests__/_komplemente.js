@@ -1,6 +1,8 @@
 // S6-PLANEN (23.12.2026, clé josan:zwilling_eins_1223, AUS) — LA LISTE FERMÉE de mes compléments dans App.jsx, figé à l'octet par d'autres bancs.
 // Paires exactes [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois (vorParcours, src/__tests__/c2-parcours-1222/_komplemente.js). Aucune ligne ajoutée.
 export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
+  // A1 24.12 : keine Zahl in der Pille, solange die Antworten gelesen werden
+  ['<div className="conf-pill" style={best.laedt?{visibility:"hidden"}:undefined} title=', '<div className="conf-pill" title='],
   // A1 24.12 : das Satzfeld zum Fragen für Teamleiter (Schlüssel planung:frage_lesen_1224)
   ["sprache={LANG} nurLesen={nurLesen} profil={drole}\n      onUebernehmen", "sprache={LANG} nurLesen={nurLesen}\n      onUebernehmen"],
   // A1 24.12 : Tagesübersicht, seulement ce qui demande une décision (lib/cockpitIst1224.js) ; d'abord, elles touchent des lignes des paires suivantes
@@ -50,4 +52,5 @@ export const PLANEN_COMMITS_APP = Object.freeze([
   "17d52e4e0bd9afe7c381c29cd81c9db02bcf70b7",   // Zug 32 / A1 24.12
   "fdbfa0340b74afd7c7bdf197b5c3753da0e0587a",   // Zug 32 / A1 24.12
   "31cc31af554318715fd28cf785b02028702caa7d",   // A1 24.12 : Teamleiter fragt
+  "018e7ccfdea0384085ec6f659f04e26ce119bb31",   // A1 24.12 : Pille
 ]);
