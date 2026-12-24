@@ -1,3 +1,4 @@
+import { nurOffene } from '../../direkt/arbeiter/vorratTor.js'
 // C2-PLAN-BILD · 23.12.2026 — die Lesungen eines Durchgangs, zusammengelegt: weniger Anfragen, dieselben Antworten, dieselben Fehler.
 import { describe, it, expect, vi } from 'vitest'
 import { vorratNeu, zeilenFrage, ALT_MS } from '../../direkt/arbeiter/vorrat.js'
@@ -92,4 +93,25 @@ describe('die Liste', () => {
     expect(einsetzen(m, '2027-01-02')).toBe('{"von":"2026-12-28","bis":"2027-01-03","t":"2026-12-27","w":"04.01-10.01.27","m":"2026-08"}'); expect(muster('2026-12-09T12:01:00Z', '2026-12-23')).toBe(null); expect(einsetzen('‹P›', '2026-12-23', 'master')).toBe('master')
   })
   it('nur Lesen, keine Kennung, kein festes Datum', () => { expect(RUFE.length).toBeGreaterThan(60); for (const [m, p, b] of RUFE) { expect(istLesen('https://x.supabase.co' + p, m, b), p).toBe(true); if (!/rpc\/planspiel_lese_sicht_1223$/.test(p)) expect(p + b, 'Geld fragt der Motor erst nach den Rechten').not.toMatch(/lohn|gehalt/i); expect(p + b).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}|\d{4}-\d\d-\d\d|\d\d\.\d\d\.\d\d|@/) } })
+})
+
+describe('der Wochenplan, jede Woche einmal', () => {
+  const T = 'https://x.supabase.co/rest/v1/rpc/plan_wochen_lesen', ruf = (V, tags, x = {}) => V.fetch(T, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p_tags: tags }), ...x }).then(async (r) => (r.ok ? r.json() : [r.status, await r.json()]))
+  const mit = ({ faellt = () => false } = {}) => { const rufe = [], hole = async (u, i) => { const { p_tags } = JSON.parse(i.body); rufe.push(p_tags); return faellt(rufe.length) ? new Response('{"code":"57014"}', { status: 500 }) : new Response(JSON.stringify(Object.fromEntries(p_tags.map((k) => [k, { woche: { k }, version: 1 }]))), { status: 200 }) }; return { rufe, V: vorratNeu({ hole }) } }
+  const W = (l) => Object.fromEntries(l.map((k) => [k, { woche: { k }, version: 1 }]))
+  it('dieselben Wochen, zugleich oder später: eine Frage ; danach nur, was fehlt ; der nächste Durchgang liest neu', async () => {
+    const { rufe, V } = mit(); V.beginn(); expect(await Promise.all([ruf(V, ['a', 'b']), ruf(V, ['b', 'c', 'd'])])).toEqual([W(['a', 'b']), W(['b', 'c', 'd'])]); expect(rufe).toEqual([['a', 'b', 'c', 'd']])
+    expect(await ruf(V, ['d', 'a'])).toEqual(W(['d', 'a'])); expect(rufe).toHaveLength(1); expect(await ruf(V, ['a', 'z'])).toEqual(W(['a', 'z'])); expect(rufe[1]).toEqual(['z']); V.ende(); V.beginn(); await ruf(V, ['a']); expect(rufe[2]).toEqual(['a'])
+  })
+  it('fällt die gemeinsame Frage, fragt jeder selbst und bekommt SEINEN Fehler', async () => {
+    const { rufe, V } = mit({ faellt: (n) => n === 1 || n === 3 }); V.beginn(); expect(await Promise.all([ruf(V, ['a']), ruf(V, ['b'])])).toEqual([W(['a']), [500, { code: '57014' }]]); expect(rufe).toEqual([['a', 'b'], ['a'], ['b']])
+  })
+  it('vorab: der Plan geht als erster, in einer Frage', async () => {
+    const { rufe, V } = mit(); await V.vorholen({ rufe: [...Array.from({ length: 30 }, (_, i) => ['POST', '/rest/v1/rpc/plan_wochen_lesen', JSON.stringify({ p_tags: ['w' + i] }), ''])], heute: '2026-12-23', schicken: (p, o) => V.fetch('https://x.supabase.co' + p, o), spuren: 30 }); expect(rufe).toHaveLength(1); expect(rufe[0]).toHaveLength(30)
+  })
+})
+
+it('die Köpfe der Dokumente gehen nicht im Voraus, wenn die App nur nach dem Geänderten fragt', () => {
+  const K = ['POST', '/rest/v1/rpc/dokumente_koepfe_stand_seit', '{}', ''], A = ['GET', '/rest/v1/app_config?select=key', '', '']
+  expect(nurOffene([K, A], (k) => k === 'perf:start_lesen_1223')).toEqual([A]); expect(nurOffene([K, A], () => false)).toEqual([K, A])
 })

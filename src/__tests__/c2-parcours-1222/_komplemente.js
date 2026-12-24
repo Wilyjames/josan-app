@@ -222,6 +222,10 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // A1 24.12 (seite:ein_block_1224, AUS : la ligne de Josan d'hier) : tout le bas de page dans un bloc.
+  Object.freeze([" import EinBlock from \"../modules/gemeinsam/EinBlock.jsx\"; import { einBlockFuer } from \"../modules/gemeinsam/einBlock.js\";", ""]),
+  Object.freeze(["{einBlockFuer(view)?null:<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8", "<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8"]),
+  Object.freeze(["</DispoFalte></div>}<EinBlock view={view} josan={bandUnten?null:josanBeifahrer} onGesehen={bandZahl.onGesehen} onGehZu={(a,s)=>bandOeffnen(a,s)} onSpaeter={(s)=>bandSpaeter(s)} onLage={()=>{go(\"lage\");}} onDossier={(s)=>{setSmartDossier(s&&s.id?s.id:null);}}/>", "</DispoFalte></div>"]),
   Object.freeze(["{konflikteDerWoche(planKonflikte,week.tag).length>0&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={konflikteDerWoche(planKonflikte,week.tag)} woche={week}", "{planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}"]),
   Object.freeze(["aufFehler:(e,k,w)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);const zurueck=planAbgelehnt(e)?abgelehntZurueck({tag:k,abgelehnt:w,gespeichert:planBasis(k),datei:saveT.current,setData}):\"\";if(zurueck)setTimeout(()=>toast(zurueck,\"warn\"),0);", "aufFehler:(e,k)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);"]),
   Object.freeze(["setCc([]);erstNachAntwort(lauf,toast,tt(\"Private Nachricht gesendet\"),\"state:dispomsgs\").then(ok=>{if(!ok)setTxt(x=>x||t);});", "setCc([]);toast&&toast(tt(\"Private Nachricht gesendet\"));"]),
@@ -415,6 +419,9 @@ export const A5_APP = Object.freeze([
 export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
+  // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
+  Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
+  Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),
   // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
@@ -453,6 +460,19 @@ export const A3_APP = Object.freeze([
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
+  // 24.12 : Stundenlöhne au téléphone, chaque champ porte son nom (étiquettes et une classe, aucun chiffre).
+  Object.freeze(["<td key={f} className=\"r\" data-lbl={f}><TarifFeld className=\"inp cell lohn\"", "<td key={f} className=\"r\"><TarifFeld className=\"inp cell lohn\""]),
+  Object.freeze(["<td key={f} className={\"r fns\"+(n?\"\":\" tm-leer\")} data-lbl={f}>{n?`${n}× eigen`", "<td key={f} className=\"r fns\">{n?`${n}× eigen`"]),
+  Object.freeze(["<td key={v.id} className=\"r\" data-lbl={v.label}><TarifFeld", "<td key={v.id} className=\"r\"><TarifFeld"]),
+  Object.freeze(["<td data-lbl={tt(\"Vertrag\")}><JosanWahl className=\"inp cell w-vertrag\"", "<td><JosanWahl className=\"inp cell w-vertrag\""]),
+  Object.freeze(["<td className=\"r\" data-lbl={tt(\"StKl.\")}><JosanWahl className=\"inp cell stkl\"", "<td className=\"r\"><JosanWahl className=\"inp cell stkl\""]),
+  Object.freeze(["<td className=\"r\" data-lbl={tt(\"DATEV-PNr.\")}><DatevPnrFeld className=\"inp cell stkl\"", "<td className=\"r\"><DatevPnrFeld className=\"inp cell stkl\""]),
+  Object.freeze(["<td className=\"r\" data-lbl={tt(\"Std.\")}><StundenlohnFeld maId={m.id} feld=\"std\"", "<td className=\"r\"><StundenlohnFeld maId={m.id} feld=\"std\""]),
+  Object.freeze(["<td key={f} className=\"r\" data-lbl={f}><StundenlohnFeld maId={m.id} feld={f}", "<td key={f} className=\"r\"><StundenlohnFeld maId={m.id} feld={f}"]),
+  Object.freeze(["<td key={f} className=\"r\" data-lbl={\"± \"+f}><StundenlohnFeld maId={m.id} feld={\"zusatz:\"+code}", "<td key={f} className=\"r\"><StundenlohnFeld maId={m.id} feld={\"zusatz:\"+code}"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Std.\")}>{satz}</td>", "<td className=\"r fns\">{satz}</td>"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktionen\")}>{feste?", "<td className=\"r fns\">{feste?"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Zusätze\")}>{zus?", "<td className=\"r fns\">{zus?"]),
   // 24.12 : Lohn-Monat au téléphone, la ligne devient une carte (classes et étiquettes, aucun chiffre).
   Object.freeze(["<div className=\"table-scroll ts-karten\"><table className=\"tbl tbl-karten lohn-tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}", "<div className=\"table-scroll\"><table className=\"tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}"]),
   Object.freeze(["<td className=\"r\" data-lbl={tt(\"Einsätze\")}>{v.count}</td><td className=\"r pet\" data-lbl={tt(\"Netto h\")}>{fmtH(v.net)}</td>\n            <td className=\"r\" data-lbl={tt(\"Grundlohn\")}>{euro(v.grund)}</td><td className=\"r\" data-lbl={tt(\"Zuschläge\")}>{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\" data-lbl={tt(\"Brutto €\")}>{euro(v.brutto)}</td>\n            <td data-lbl={tt(\"abgerechnet\")} onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}", "<td className=\"r\">{v.count}</td><td className=\"r pet\">{fmtH(v.net)}</td>\n            <td className=\"r\">{euro(v.grund)}</td><td className=\"r\">{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\">{euro(v.brutto)}</td>\n            <td onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}"]),

@@ -1,0 +1,36 @@
+# Interrupteur `seite:ein_block_1224` — un seul bloc au bas de chaque page, fermé sur une ligne
+
+24.12.2026, A1 (compte 4). Client seulement, aucune migration. Clé neuve, AUS par défaut. **Empfehlung: an.**
+
+## Constat
+- Sous le contenu d'une page, jusqu'à cinq blocs parlaient des mêmes points : la ligne du Zwilling, « Im Digitalen Zwilling zeigen », la grande carte du module (« Punkte warten »), la ligne de Josan, la carte « Was jetzt zählt » (COORD2, 24.12, 01:59).
+- La grande carte portait une phrase de concept (« LV-Hülle bis zum Ende der Baustelle vorhergesagt … ») qui ne dit rien du jour.
+
+## Ce que fait l'interrupteur
+- AUS (absent, autre valeur, lecture en erreur) : la page d'aujourd'hui.
+- AN : un seul bloc, dernier de la page, fermé sur une ligne : combien de points attendent, le plus urgent, une flèche. Ouvert, dans l'ordre :
+  1. « Was wartet » : chaque point une fois. Un cas de la liste commune que la carte de la page dit déjà (la même Schicht, ou le même compte de la semaine) n'est pas répété ; dans le doute, les deux restent ;
+  2. « Was gut läuft » ;
+  3. « Stand » : ce qui informe sans rien demander ;
+  4. combien de points attendent sur d'autres pages, avec « Lage öffnen » ;
+  5. « Was wäre wenn? », puis « Im Digitalen Zwilling zeigen ».
+- Rien à ajouter : « Keine weiteren Punkte » (la page a sa propre liste au-dessus ; jamais « rien n'attend »).
+- Les phrases de concept des modules ne se lisent plus. Comment un nombre est compté est sous « Woher kommt das? ». Ce qui n'a pas pu être lu reste écrit.
+- « Später » et « Dossier öffnen » de Josan sont sur la ligne du cas.
+- Un lien vers un endroit rangé dans le bloc l'ouvre d'abord.
+
+## Limites
+- Affichage seul : aucune règle, aucun droit, aucune lecture de plus.
+- Pas sur Lage, Mein digitaler Zwilling et Nachrichten : ces pages sont elles-mêmes la liste. Pas dans l'app des Mitarbeiter.
+- Une ligne du Zwilling posée au milieu d'un écran de travail reste à sa place ; Arbeitsunfall et alarme de sécurité ne sont jamais dans une ligne fermée.
+- La bande STEUERUNG de la direction ne change pas.
+
+## Allumer
+```sql
+update public.app_config set value = value || '{"seite:ein_block_1224": "an"}'::jsonb where key = 'read_from';
+```
+
+## Retour
+Retirer l'entrée : la page d'hier revient au prochain chargement.
+
+Banc : `src/modules/gemeinsam/__tests__/ein-block-1224.test.jsx`.

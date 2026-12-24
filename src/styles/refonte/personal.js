@@ -187,6 +187,9 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 /* 23.12 · CSS-BUERO. « Stunden ohne Person » en sombre : la carte lit --bg, que personne ne pose ; elle restait blanche sous un texte clair (1,21). */
 [data-anker="ze-ohne-person-dialog"]{--bg:var(--flaeche)}
 /* CSS-TELEFON 24.12.2026 — Plansperre je Funktion : au téléphone, les douze Funktionen sont une rangée d'onglets qui glisse, plus sept lignes de boutons */
+/* « Nachweise, die vor einer geplanten Schicht ablaufen » : une carte fait un écran de téléphone ; dès la deuxième, la section défile (au bureau, dès la cinquième) */
+@media screen{.shell .content [data-anker="vorschau.verwaltung"]>.sec-b:has(.kf-item:nth-child(5)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen and (max-width:40rem){.shell .content [data-anker="vorschau.verwaltung"]>.sec-b:has(.kf-item:nth-child(2)){max-height:50vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 .psp-funktionen{flex-wrap:wrap;margin-top:var(--sp-2)}
 @media (max-width:40rem){.psp-funktionen{flex-wrap:nowrap;overflow-x:auto;padding-block:var(--sp-1);scrollbar-width:thin}.psp-funktionen>button{flex:none}.psp-funktionen>.fp-typ-on{position:sticky;inset-inline:0;z-index:1}
 /* l'écart des cartes vient de la colonne (gap) : il ne compte plus deux fois ; les boutons d'une carte de liste suivent la carte et ne se collent plus sur son texte */

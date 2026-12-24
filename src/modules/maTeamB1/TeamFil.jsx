@@ -161,7 +161,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
           return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau}
             um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={"chat:konv:" + aktiv.konvId} />;
-        }) : konv.gefallen ? <div className="mx-tempty" data-anker="ma-team-b1.fil-nicht-gelesen"><b>{tt("Nachrichten nicht gelesen.")}</b></div> : /* fix:dossier_audit_1219 · FIX-TEAM 09.11 (Proprietaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
+        }) : konv.gefallen ? <div className="mx-tempty" data-anker="ma-team-b1.fil-nicht-gelesen"><b>{tt("Nachrichten nicht gelesen.")}</b></div> : konv.laedt ? <div className="mx-sysm" role="status">{tt("Wird geladen …")}</div> : /* fix:dossier_audit_1219 · FIX-TEAM 09.11 (Proprietaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
             {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + (/\.$/.test(titel || "") ? "" : ".")}</small>}</div>}
         <span ref={endRef} />

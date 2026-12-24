@@ -21,4 +21,7 @@ export const RECHT = Object.freeze({ verbandbuch_lesen: REGEL.VERBANDBUCH, bauta
   lohnkosten_je_baustelle: REGEL.LOHNKOSTEN, 'admin-accounts': REGEL.KONTEN_LISTE })
 export const nurMitRecht = (rufe, leitung) => rufe.filter(([, pfad]) => { const r = RECHT[pfad.slice(pfad.lastIndexOf('/') + 1)]; return !r || vorabOffen(r, leitung) })
 /** Les demandes d'avance que le serveur ne refusera pas pour une clé éteinte. `an(clé)` : la carte de l'app. */
-export const nurOffene = (rufe, an) => rufe.filter(([, pfad]) => { const m = /\/rpc\/([a-z0-9_]+)$/.exec(pfad); return !m || !TOR[m[1]] || TOR[m[1]].every((k) => an(k)) })
+//  24.12 (Z1) : die Köpfe der Dokumente nicht mehr im Voraus, sobald die App nach dem fragt, was sich seit ihrer Kopie geändert hat (perf:start_lesen_1223, lib/dokument/koepfe.js) :
+//  im Voraus geholt käme die ganze Liste (2 bis 8 MB), und niemand nähme sie. AUS: dieselbe Frage wie immer, sie darf vorausgehen.
+const GANZE_KOEPFE = 'dokumente_koepfe_stand_seit', SEIT_SCHALTER = 'perf:start_lesen_1223'
+export const nurOffene = (rufe, an) => rufe.filter(([, pfad]) => { const m = /\/rpc\/([a-z0-9_]+)$/.exec(pfad); if (m && m[1] === GANZE_KOEPFE) return !an(SEIT_SCHALTER); return !m || !TOR[m[1]] || TOR[m[1]].every((k) => an(k)) })

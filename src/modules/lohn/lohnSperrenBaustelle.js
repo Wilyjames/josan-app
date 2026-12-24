@@ -13,7 +13,7 @@
 import { maPlanbarFuerEinsaetze, sperrGrundText } from "../verwaltung/logic.js";
 import { maByName } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate } from "../../lib/dates.js"; import { personalUngelesen, PERSONAL_UNGELESEN } from "./satzUngelesen.js";
 
 export const LOHNSPERREN_RECHT = "sonder.lohnsperren_baustelle";
 export const OHNE_AKTE_GRUND = "Keine Mitarbeiter-Akte — Lohn nicht freigebbar";
@@ -35,9 +35,9 @@ export function lohnSperrenBaustelle({ einsaetze = [], sd = null, maDokumente = 
     if (!jePerson.has(k)) jePerson.set(k, { m, name: (m && m.name) || e.name, eins: [] });
     if (e.funktion && e.datum) jePerson.get(k).eins.push({ funktion: e.funktion, datum: e.datum });
   }
-  const out = [];
+  const out = [], blind = personalUngelesen(sd);   // Z4 24.12 : ohne gelesene Mitarbeiter-Liste ist « keine Akte » keine Aussage
   for (const { m, name, eins } of jePerson.values()) {
-    if (!m) { out.push({ name, gruende: [OHNE_AKTE_GRUND] }); continue; }
+    if (!m) { out.push({ name, gruende: [blind ? PERSONAL_UNGELESEN : OHNE_AKTE_GRUND] }); continue; }
     const docs = (maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
     const p = maPlanbarFuerEinsaetze(docs, dokumentTypen || [], eins, sd, jetzt, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     if (p && !p.planbar) out.push({ name, gruende: (p.gruende || []).map(sperrGrundText) });
