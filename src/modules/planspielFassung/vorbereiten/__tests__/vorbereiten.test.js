@@ -6,7 +6,7 @@ vi.mock('../../rechte/planspielRechte.js', () => ({ planspielRechte: () => ({}) 
 const B = vi.hoisted(() => ({ da: false, gibt: [] }))
 vi.mock('../../host/buehne.js', () => ({ sitzungDa: () => B.da, buehneNeu: (o) => { o.antrieb({ gib: (p) => { B.gibt.push(p); B.da = true; o.letzte.ablegen({ gelesen: p.gelesen }) } }); B.o = o; return { stop() {} } } }))
 import { aufgehobenAm, stadtVorbereiten } from '../stadt.js'
-import { listeVorbereiten, vorbereiten, vorbereitenPlanen, _vergessen } from '../anstoss.js'
+import { listeVorbereiten, stadtTeile, vorbereiten, vorbereitenPlanen, _vergessen } from '../anstoss.js'
 import { halterNeu } from '../../host/halten.js'
 
 const JETZT = 10_000_000
@@ -52,6 +52,10 @@ describe('der Anstoß', () => {
   it('die Liste fällt: die Stadt kommt trotzdem ; das Konto wechselt: Schluss', async () => {
     const leise = vi.spyOn(console, 'warn').mockImplementation(() => {}), a = o({ liste: async () => { throw new Error('x') } }); await vorbereiten(a); expect(a.stadt).toHaveBeenCalled(); leise.mockRestore()
     let w = 'k'; const b = o({ profil: () => 'qm', wer: () => w, liste: async () => { w = 'z' } }); expect(await vorbereiten(b)).toBe(false); expect(b.stadt).not.toHaveBeenCalled()
+  })
+  it('der Katalog kommt nur für wen die Stadt offen ist, und nicht beim Sparen von Daten', async () => {
+    const katalog = vi.fn(async () => 3), sparen = () => false; expect(await stadtTeile('qm', { offen: async () => false, katalog, sparen })).toBe(false); expect(katalog).not.toHaveBeenCalled()
+    expect(await stadtTeile('chefin', { offen: async () => true, katalog, sparen: () => true })).toBe(true); expect(katalog).not.toHaveBeenCalled(); await stadtTeile('chefin', { offen: async () => true, katalog, sparen }); expect(katalog).toHaveBeenCalledTimes(1)
   })
   it('wartet, bis die Seite sichtbar ist, und läuft dann einmal', () => {
     let h = null; const dok = { visibilityState: 'hidden', addEventListener: (_n, f) => { h = f }, removeEventListener: () => { h = null } }, los = vi.fn(async () => {}), ruhe = (f) => { f(); return () => {} }

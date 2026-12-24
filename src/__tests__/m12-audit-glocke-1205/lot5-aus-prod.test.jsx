@@ -71,7 +71,7 @@ export const INVENTAR = {
   VerbundenKnopf: ["src/modules/assistent/components/AntwortDimensionen.jsx", "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "src/modules/ln/components/LnwTab.jsx", "src/modules/lohn/components/LohnBereich.jsx", "src/modules/smart/components/DossierSchirm.jsx",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
-    "src/modules/zwillingRegler/premium/BandPremium.jsx", "src/modules/ln/components/BoxKarte.jsx", "src/modules/projekte/components/AkteAnsicht.jsx"],   // S4-VERBUNDEN 23.12 : la LN-Karte et l'Akte (clé josan:zwilling_eins_1223 ; AUS : rien)   // Z1 D1 (13.12) : la même bande en premium (clé zwilling:premium_ueberall_1213) monte le même fil « Verbunden »   // Z1 5b (13.12) : la bande Zwilling de l'étape 5 monte le fil « Verbunden » (clé zwilling:modul_band_1213 ; AUS : rien)
+    "src/modules/zwillingRegler/premium/BandFaelle.jsx", "src/modules/ln/components/BoxKarte.jsx", "src/modules/projekte/components/AkteAnsicht.jsx"],   // S4-VERBUNDEN 23.12 : la LN-Karte et l'Akte (clé josan:zwilling_eins_1223 ; AUS : rien)   // A1 24.12 : les lignes de la bande premium vivent dans BandFaelle.jsx   // Z1 D1 (13.12) : la même bande en premium (clé zwilling:premium_ueberall_1213) monte le même fil « Verbunden »   // Z1 5b (13.12) : la bande Zwilling de l'étape 5 monte le fil « Verbunden » (clé zwilling:modul_band_1213 ; AUS : rien)
   ListenFilter: ["src/modules/fuhrpark/components/FuhrparkBereich.jsx"],
   ModulSuche: ["src/modules/fuhrpark/suche/FuhrparkSuche.jsx", "src/modules/suche/SucheKopf.jsx"],
   SucheKopf: ["src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
