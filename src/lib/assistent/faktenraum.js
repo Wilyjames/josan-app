@@ -1328,7 +1328,9 @@ export function frageStellen(text, kontext = null, welt = null) {
     // LE CHANTIER EST UN FILTRE, et il se lit dans la phrase. Rien d'autre ne
     // se demande : une question de qualite sans chantier porte sur toute la
     // maison, et c'est la forme la plus frequente.
-    const ort = ortAus(text);
+    //  Z0 (24.12.2026) : « zu Musterstadt », « auf Musterstadt », « für Musterstadt » : ortAus ne lit que « in / bei ».
+    //  La phrase disait « Baustelle : Musterstadt » en tête et montrait pourtant toute la maison. Le chantier que la grammaire a lu filtre aussi.
+    const ort = ortAus(text) || txt(lesart && lesart.ort) || null;
     return { ...kopf, parameter: { ort: ort || null },
       antwort: abweichungenAntwort({
         ort,
