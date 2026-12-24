@@ -649,7 +649,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <span className="empty-ic" aria-hidden="true">✅</span>
             {tt("Noch nichts entschieden.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
-            {erledigt.map((kp) => (
+            {[...erledigt.filter((x) => !x.nichtUmlegen), ...erledigt.filter((x) => x.nichtUmlegen)].map((kp) => (   /* 24.12. : wie vor dem 23.12. zuerst, was sich zurücksetzen lässt ; der Leerstand danach */
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
             ))}
           </div>
