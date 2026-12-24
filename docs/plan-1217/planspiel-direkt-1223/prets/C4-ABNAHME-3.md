@@ -1137,3 +1137,19 @@ Version h124 (c2a7bf47348), fix:monat_ungelesen_1224 allumée, profil Lohn, 1440
 - Serveur revenu : second envoi « 29 Schichten abrechnen » → 30 au serveur, aucune en double.
 - Petit : 40 s après le retour, l'ancienne liste « 29 nicht » est encore là, jusqu'au second envoi. Elle dit ce qui s'est passé, elle n'est pas fausse.
 - Lots mis dans la file : 82f72c3a898 (QM), c07ba6afb65 (stock de la semaine), 2b6d7cfb330 (lignes du LAUF-4). Trois rouges de tagesbericht existent déjà sur h137 sans moi : app-kopplung, erfassungs-stand ⑤, train11.
+
+## 24.12. — Les clés « essais verts seulement », vues dans l'app
+Version h124, clés du jour, données inventées, 1440.
+
+| Clé | Verdict | Ce que j'ai vu |
+|---|---|---|
+| unterkunft:nachfassen_nach_recht_1223 | BON | « Noch aktuell » : 7 boutons chez Unterkunft, aucun chez Teamleiter et Fahrgemeinschaft, qui lisent quand même les lignes. Un clic : la date est au serveur, 4 fällig → 3 |
+| projekte:abruf_rechnung_vorschlag_1223 | BON | LN sans facture au Los : « Rechnung UE-2 übernehmen » ; un clic, le numéro est au serveur, le bouton part |
+| start_wiederholt_1223 | BON | serveur muet à l'ouverture (15 s), écran « Keine Verbindung zum Server » ; serveur revenu, l'app s'ouvre seule en 3 s |
+| planspiel:prognose_datiert_1223 | BON | 21 prévisions gardées, un second passage n'en ajoute aucune ; modifier ou effacer est refusé ; la carte sur la Lage dit « noch offen, Vergleich ab 04.01.2027 » et « Keine Vorhersage möglich » quand il manque des semaines. Le vrai lancement à 05:17 UTC : pas vu |
+| planspiel:rechte_1223 | BON côté serveur | Geschäftsführung et Einsatzleitung : Soll et moteurs refusés, Fristen et Szenario passent la garde des droits. Statistiker et Mitarbeiter : tout refusé, avec la phrase en clair. L'écran de l'Administrator : pas vu, le banc n'a pas ce compte |
+| stammdaten:liste_einlesen_1223 | BON pour les Fahrzeuge | fichier Excel inventé : rien d'écrit à la lecture ; date passée et Kennung inconnue refusées avec leur raison ; « Ja » écrit 2 valeurs, « Rückgängig » les retire, deux lignes au Verlauf. Les quatre autres feuilles : pas jouées |
+| planspiel:app_ruht_1223 | aucun gain mesuré | 24 changements en 24 s, ville ouverte, deux fois chacune. Travail long de l'app derrière : clé allumée 1,9 s et 2,0 s ; éteinte 1,9 s et 1,4 s. Le banc est trop petit et trop inégal pour juger |
+| planspiel:vorlesen_1223 | pas jugée | la ville s'ouvre avec « gelesen », mais je n'ai pas comparé avec la clé éteinte |
+
+Onglets du Planungsassistent : posés en production à 09:38 par COORD2 (h152, ea76396e8d4). Pas revus par moi sur h152.
