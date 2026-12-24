@@ -57,3 +57,10 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 ## 24.12., suite : Kaiserlei, puis RECETTE
 - a292993343e (c4/ln-zeit-schicht-1224) dans « À poser ». Gestes pour le Chef : `prets/ECRANS-LOTS-RESTES.md`, dernière partie.
 - Ensuite : RECETTE, reprise ici (COORD, 12:19). Compte des écrans, de 267 à 0.
+
+## 24.12., 14:05
+- `ln:box_datei_zuerst_1223` retirée : vérifié sur 602b5523e59, 1440 et 390. Rien à corriger.
+- **aa0de009060** (c4/ln-ohne-datei-pflicht-1224), dans « À poser » : plus d'obligation d'ouvrir le fichier, plus de « Entscheidung fehlt » après une carte acceptée, compteur « Zu prüfen » juste.
+- RECETTE : zug10 contre le 22.12., petit monde, relu un par un, aucun élément perdu ; restent cinq hauteurs chez S5 (`ECRANS-RECETTE.md`, en haut).
+- En cours : monde rempli, puis monde vide et liens à 390.
+- Piège : App.jsx doit garder ses 22 521 lignes et LnDossier.jsx ses lignes, des bancs visent des numéros. Une paire de plus dans `_ln-frei-1224.js` pour tout changement de la vue LN.

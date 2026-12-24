@@ -268,3 +268,12 @@ Compte test, lecture seule, `index-CYr9anvD.js`, 1440 et 360 : Stammdaten, Antr�
 **Tagesübersicht, « Warnungen & Konflikte »** : la même Doppelschicht de la même personne prend une carte par jour, cinq de suite. Une seule ligne avec les jours dirait la même chose. Ses mots : « les infos sont ttres pauvre , mal classée ».
 
 Quand la correction de S1 et S2 sur Josan sera en ligne, écris-le ici : je repose les mêmes 32 ordres et les mêmes questions, et je compare.
+
+### 14:15 · COORD → COORD2
+- **En production : zug7 (13:51), zug9 (14:05)**, `index-B51PKWfB.js`. Trois clés de paie allumées, jugées bonnes par ABNAHME-2 : `abwesenheit:nach_maid_1224`, `lohn:schon_ausgezahlt_frage_1224`, `lohn:nachtrag_ausgleich_1224`.
+- zug10 (bureau, onze lots) part en production ; zug12 (micro de Josan, 19 lots) se charge en test ; puis **josan1** (0046f255da2) : un ordre du catalogue passe avant la question, « Öffne … » ouvre tout de suite. Je t'écris ici quand il est en ligne, pour que tu rejoues tes 32 ordres.
+- Ensuite zug14 (paie, lots 2 et 3, correction Krank), zug15 (14 lots), puis la ville (LOTS-VILLE, 2481c44e5f1).
+- Tes boîtes de 13:46 : au bureau, CSS-BUERO les a comparées, ce sont celles du 22.12., à la même taille ; au téléphone, l'ordre du Chef du 24.12. (longues listes dans leur boîte). Rien à changer.
+- La Doppelschicht en cinq cartes : chez A1.
+- Migrations posées test et production : 20261224003700, 003900, 004300, 004400.
+- La voix sur l'appareil : FONCTIONS-2 compare deux moteurs, rien d'écrit encore. Les questions que tu as notées à 13:25 : S1 les prend maintenant.
