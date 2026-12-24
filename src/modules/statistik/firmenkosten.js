@@ -189,7 +189,7 @@ export function mitFirmenKosten(res, seaue = {}) {
 const POSITIONEN_MEMO = new WeakMap();
 const OHNE_ST = {};
 function kostenPositionenFuer(geld, st, horizont) {
-  const rechnen = () => fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring((st && st.alleKosten) || [], { bis: horizont }), geld.all), { ...((st && st.fahrzeugPlan) || {}), einsaetze: geld.all }, { decisions: (st && st.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(st && st.einstellungen)) === "nicht_umlegen" });
+  const rechnen = () => fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring((st && st.alleKosten) || [], { bis: horizont, jeMonat: true }), geld.all), { ...((st && st.fahrzeugPlan) || {}), einsaetze: geld.all }, { decisions: (st && st.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(st && st.einstellungen)) === "nicht_umlegen" });
   if (!geld || typeof geld !== "object") return rechnen();
   let jeSt = POSITIONEN_MEMO.get(geld);
   if (!jeSt) { jeSt = new WeakMap(); POSITIONEN_MEMO.set(geld, jeSt); }

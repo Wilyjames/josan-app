@@ -208,6 +208,7 @@ function katalogTreffer(text, saetze, ma) {
   const id = index.m.get(satzNorm(text)); return id && id.startsWith("ma-") === !!ma ? id : null;
 }
 /** gesprochen.js a reconnu la tournure : « ⇢pers-f2 Reste » nomme la question, le reste porte les noms et le temps. La bulle garde la phrase de la personne. */
+export const FIRMA = /(?:^|\s)(?:für|von|vom|bei|beim|mit|zu|der|die|den)\s+(?:(?:der|die|den|dem)\s+)?((?:[\p{Lu}\d][\p{L}\d&.-]*\s+){1,3}(?:AG|GmbH|KG|SE|OHG|UG|mbH))(?=\s|$|[?!.,])/u;
 const ZIEL_MARKE = /^⇢([a-z]+-f\d+)\s*([\s\S]*)$/;
 export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null, namen = null } = {}) {
   const marke = ZIEL_MARKE.exec(String(roh == null ? "" : roh)), text = marke ? marke[2] : roh;
@@ -259,6 +260,8 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   if (dinge.length === 1) { f.artikel = dinge[0]; f.verstanden.push({ feld: "artikel", wert: dinge[0], text: genannt[1].trim() }); }
   if (nummer.length === 1) { f.fahrzeug = nummer[0]; f.verstanden.push({ feld: "fahrzeug", wert: nummer[0], text: genannt[1].trim() }); }
   if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
+  // « für Muster AG » : eine Firma, die in den Stammdaten nicht steht. Sie wird genannt, nie die Antwort für alle gegeben (S1, 24.12.).
+  if (!f.kunde && !f.unbekannt && (woerter.kunden || []).length) { const firma = FIRMA.exec(String(text).replace(/[〔〕]/g, " ")); if (firma && !(f.baustelle && firma[1].includes(f.baustelle))) f.unbekannt = firma[1]; }
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
   if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
     const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);

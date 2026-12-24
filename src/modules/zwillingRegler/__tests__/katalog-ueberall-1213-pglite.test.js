@@ -76,7 +76,8 @@ const HF2_Q1_9 = Object.freeze([
   "unterkunft_belegung_beendet",
   "unterkunft_pruefung_kandidat",
 ]);
-// les rattachements glocke / ereignis hors de la liste : exactement 140 (ceux de 110000) ; ceux de la liste : exactement les 37
+// 20261224014800 : quatre lignes neuves (1535 → 1539), deux ancres ereignis (140 → 142) et deux regel (46 → 48)
+// les rattachements glocke / ereignis hors de la liste : exactement 142 (140 de 110000, 2 de 014800) ; ceux de la liste : exactement les 37
 const rattachements = async (H) => {
   const r = (await H.q(`select count(*) filter (where not (art = 'glocke' and element = any($1)))::int alt,
     coalesce(array_agg(element order by element) filter (where art = 'glocke' and element = any($1) and sicher and notiz = 'HF2 Q1 #9'), '{}') hf2,
@@ -84,7 +85,7 @@ const rattachements = async (H) => {
     from public.zwilling_anker where art in ('glocke', 'ereignis')`, [HF2_Q1_9]))[0];
   return { alt: r.alt, hf2: r.hf2, notiz: r.notiz };
 };
-const ERWARTET = { alt: 140, hf2: [...HF2_Q1_9].sort(), notiz: 37 };
+const ERWARTET = { alt: 142, hf2: [...HF2_Q1_9].sort(), notiz: 37 };
 
 const helfer = (db) => {
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -121,12 +122,12 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
   it("140 rattachements neufs ; ceux d'hier intacts ; le catalogue intact ; rejouable", async () => {
     const H = helfer(W);
     const arten = async () => Object.fromEntries((await H.q("select art, count(*)::int n from public.zwilling_anker group by 1")).map((r) => [r.art, r.n]));
-    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
+    expect(await arten()).toMatchObject({ regel: 48, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 9 });
     expect(await rattachements(H)).toEqual(ERWARTET);
     expect((await H.q("select count(*)::int n from public.zwilling_anker where art = 'glocke' and not sicher"))[0].n).toBe(1);
     const kat = async () => (await H.q(`select count(*)::int n, count(*) filter (where herkunft = 'inhaberin')::int i,
       count(*) filter (where profile <> profile_vorschlag or geaendert_am is not null)::int g from public.zwilling_katalog`))[0];
-    expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
+    expect(await kat()).toEqual({ n: 1539, i: 91, g: 0 });
     // Z1 F5b (13.12, migration 20261213740400 accordée par Z1) : l'arbre porte désormais une ligne art='band', que le contrôle
     // de 110000 ne connaît pas. Rejouer 110000 SEULE sur l'arbre entier n'est donc plus un état atteignable ; on rejoue
     // l'arbre DANS L'ORDRE à partir de 110000 : la ligne de bande est mise de côté (banc seulement), 110000 rejouée,
@@ -135,11 +136,11 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
     expect(band).toHaveLength(2);   // 740400 (ln_unterschrift_fehlt) et 740500 (ln_fehlt)
     await H.q("delete from public.zwilling_anker where art = 'band'");
     await W.exec(MIG);
-    expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
+    expect(await arten()).toMatchObject({ regel: 48, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 9 });
     expect(await rattachements(H)).toEqual(ERWARTET);
     for (const f of ["20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]) await W.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
     expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element")).toEqual(band);
-    expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
+    expect(await kat()).toEqual({ n: 1539, i: 91, g: 0 });
   });
   it("TÉMOIN (HF2 Q1 #9) : une 38e ligne — nommée « HF2 Q1 #9 » ou non — casse le compte ; les 37 seules le tiennent", async () => {
     const H = helfer(W);
@@ -299,6 +300,6 @@ describe("⑧ inverse", () => {
     expect((await H.q("select public.zwilling_konto_abwesend($1, (now() at time zone 'Europe/Berlin')::date) r", [sub("lohn")]))[0].r).toBe(false);
     expect((await H.q("select public.zwilling_ereignis_profile('neuer_auftrag') r"))[0].r).toEqual(["projektmanager", "einsatzleiter", "material", "unterkunft"]);
     expect(await rattachements(H)).toEqual(ERWARTET);   // 140 + les 37 nommées de HF2 Q1 #9
-    expect((await H.q("select count(*)::int n from public.zwilling_katalog"))[0].n).toBe(1535);
+    expect((await H.q("select count(*)::int n from public.zwilling_katalog"))[0].n).toBe(1539);
   });
 });

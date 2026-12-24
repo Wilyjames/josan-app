@@ -3,6 +3,8 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "3c4fb23a9decef70fa8634b334f38d3fcf4f14e3",   // T5 lot 6c (24.12, ZWILLING-SMART-3) : la coque prête le plan au Zwilling, l.28, 4510, 4514, 4515
+  "911111362ebc6dcd6d9451a4d72bb979a6eed602",   // T5 lot 6c : le même import, sorti de derrière un commentaire, l.28
 
   "91a74750a06f8e58f6ec0aefa19b3e561865970b",   // lu le 24.12 (Z3) : T2 lot 4 : la question « Was löst eine Absage aus? » sous le statut du Kasten, l.266 et 11069
   "012f4bd4db94eca2e1529673a7539f0c801b3342",   // lu le 24.12 (Z3) : une Absage après un Ja n'est plus comptée bestätigt, l.431, 4351, 6267, 6320
@@ -258,10 +260,12 @@ export const COMMITS_APP_1223 = Object.freeze([
   "1cbf138d3e90651eda65d057c8d557158c98c6b1",   // Wochenplan : une ligne de cinq jours supprimée, un seul message ; véhicule : le changement
   "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
   "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
+  "01cfdea65bd62eb974380945b39149f3bc5d3d5f",   // Material : ein gelöschter Artikel und ein zurückgesetztes Journal liegen im Papierkorb und
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "9251be781fa21a14421b4a3660fd8703c3be2074",   // lu le 24.12 (A4) : train 34 dans les lots d'A1 ; la seule ligne en conflit est celle du train, à l'octet, l'autre côté n'en différait que par des blancs
   "9275d5a523d1ed321792c49737b6e67fed5dc603",   // lu le 24.12 (Z5) : Tagesübersicht (warnungenBuendeln) et Hinweise du Plan, la ligne des imports porte ceux des deux côtés
   "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, MA-TELEFON dans le Lohn : la ligne des imports porte ceux des deux côtés (abwesenheitWuenschen ; abrechnungMonat, zuschlagMonatSchutz)
   "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve

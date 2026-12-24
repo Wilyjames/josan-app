@@ -71,8 +71,8 @@ export function tunVon(s, f, weg, D1) {
  */
 export function mitErsatz(f) {
   const e = f && f.ersatzFuer, s = e && L(e.stellen).find((x) => x && x.iso && x.baustelle && L(x.personen).length); if (!s) return f
-  const wo = `am ${T(s.iso)} in ${s.baustelle}`, i = f.saetze.findIndex((x) => x.grenze), frage = { text: `Soll ich für ${e.wer} ${wo} einen Ersatz suchen?` }
-  return { ...f, saetze: i < 0 ? [...f.saetze, frage] : [...f.saetze.slice(0, i), frage, ...f.saetze.slice(i)], kurz: true, vorschlaege: [{ text: `Ja, Ersatz für ${e.wer} suchen`, frage: `Such einen Ersatz für ${e.wer} ${wo}` }, ...L(f.vorschlaege)] }
+  const wo = `am ${T(s.iso)} in ${s.baustelle}`, i = f.saetze.findIndex((x) => x.grenze), frage = { text: `Soll ich für ${e.wer} ${wo} einen Ersatz suchen?`, block: 'loesung' }
+  return { ...f, saetze: i < 0 ? [...f.saetze, frage] : [...f.saetze.slice(0, i), frage, ...f.saetze.slice(i)], kurz: true, ohneWort: true, vorschlaege: [{ text: `Ja, Ersatz für ${e.wer} suchen`, frage: `Such einen Ersatz für ${e.wer} ${wo}` }, ...L(f.vorschlaege)] }
 }
 
 /** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran. Le meilleur Weg vient en deuxième, sous la cause. */

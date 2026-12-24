@@ -35,8 +35,8 @@ export default function Papierkorb1224({ view, fp, akteur = "", toast, nurLesen 
     <section className="sec no-print"><div className="sec-b"><details data-anker="fuhrpark-papierkorb" data-wert={art}>
       <summary>{tt(titel)} ({liste.length})</summary>
       {liste.map((w) => (
-        <div key={w.art + w.id + w.geloeschtAm} className="drow">
-          <span className="grow">{korbTitel(w)}
+        <div key={w.art + w.id + w.geloeschtAm} className="drow" style={{ flexWrap: "wrap" }}>
+          <span className="grow" style={{ flex: "1 1 220px" }}>{korbTitel(w)}
             <span className="fns drow-sub">{tt("gelöscht am")} {berlinDatum(w.geloeschtAm)} {tt("von")} {w.geloeschtVon || "—"}{w.geloeschtGrund ? ` · ${w.geloeschtGrund}` : ""}</span></span>
           {!nurLesen && <button className="linkbtn no-print" data-anker="fuhrpark-papierkorb-wiederherstellen" data-id={w.id}
             onClick={() => zurueck(w)}>{fzI("↩")}{tt("Wiederherstellen")}</button>}

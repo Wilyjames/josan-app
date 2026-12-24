@@ -12,7 +12,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { kostenVollAn } from "./kostenVoll1224.js"; import { berlinTag } from "../../lib/dates.js"; import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
-import { materialErfassung } from "./fehltInKosten1224.js"; import { kostenAusFinanzen, versicherungSchonGebucht } from "./kostenQuellen1224.js"; import { lohnabzuegeLesen, lohnabzugPositionen } from "./lohnabzugNetto1224.js"; import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
+import { materialErfassung } from "./fehltInKosten1224.js"; import { kostenAusFinanzen, versicherungSchonGebucht } from "./kostenQuellen1224.js"; import { lohnabzuegeLesen, lohnabzugPositionen } from "./lohnabzugNetto1224.js"; import { kostenAenderungen, nachAbschluss } from "./nachAbschluss1224.js"; import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
@@ -171,7 +171,7 @@ export function monatsSpanne(von, bis) {
 export async function statistikDatenLaden() {
   // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
   // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
-  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen, abzuege] = await Promise.all([
+  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen, abzuege, abschluss] = await Promise.all([
     statistikRepository.uebersicht(),
     queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
     queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
@@ -190,7 +190,7 @@ export async function statistikDatenLaden() {
     // contrat ni champ legacy ne chiffre.
     sGet("state:unterkunft_zahlungen", {}),
     sGet("state:finanzen", {}),   // 24.12.2026 (Chef) : ihre « Ausgaben (real) » fehlten hier
-    lohnabzuegeLesen(),   // 24.12.2026 : Bußgeld und Selbstbeteiligung zählen netto (lohnabzugNetto1224.js)
+    lohnabzuegeLesen(), sGet("state:monatsabschluss", {}).catch(() => null),   // 24.12.2026 : Bußgeld und Selbstbeteiligung zählen netto (lohnabzugNetto1224.js)
   ]);
   const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
   const fuhrparkKosten = kostenAusFuhrpark(fp);
@@ -225,7 +225,7 @@ export async function statistikDatenLaden() {
     // Les chantiers dont on connaît le carburant RÉEL : pour eux,
     // l'estimation hebdomadaire doit se taire (sinon double compte).
     echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
-    lagerwert: lagerwert(mat), erfassung: { material: materialErfassung(mat, kostenAusMaterial(mat, { nurMitPreis: false })), abzuegeUngelesen: abzuege === null },   // 24.12.2026 : ce qu'une position ne dit pas (fehltInKosten1224.js)
+    lagerwert: lagerwert(mat), erfassung: { material: materialErfassung(mat, kostenAusMaterial(mat, { nurMitPreis: false })), abzuegeUngelesen: abzuege === null, nachAbschluss: nachAbschluss(kostenAenderungen({ fuhrpark: fp, verwaltung: vw, material: mat, eigene: eigeneKosten, finanzen }), abschluss) },   // 24.12.2026 : ce qu'une position ne dit pas (fehltInKosten1224.js)
     herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
     alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
   };

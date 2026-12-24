@@ -41,7 +41,9 @@ describe("A23 mi-T4 · la garde de waechter_uhr (120510 ③)", () => {
   it("le monde : une seule ligne waechter_uhr, allumée depuis L3 (20261120233000) ; la fonction porte le repère et le texte EL neutre", async () => {
     expect(await aktiv()).toBe(true);   // L3 · 21.11 (M6) : la migration 20261120233000 allume l'horloge ; l'allumage a passé la garde, le repère est donc là
     expect(definition.split(REPERE).length - 1).toBe(1);
-    expect(definition.split(TEXTE_EL).length - 1).toBe(1);
+    // 20261224013700 : le texte EL est dit par dok_ablauf_sagen_1224 (une cloche par passage) ; la fonction ne le porte plus elle-même
+    expect(definition.split(TEXTE_EL).length - 1).toBe(0); expect(definition).toContain("public.dok_ablauf_sagen_1224(v_neu)");
+    expect((await q("select pg_get_functiondef('public.dok_ablauf_sagen_1224(jsonb)'::regprocedure) d"))[0].d.split(TEXTE_EL).length - 1).toBe(1);
   });
   it("① témoin : repère présent → l'allumage passe", async () => {
     expect(await allumer()).toBe("ok");
