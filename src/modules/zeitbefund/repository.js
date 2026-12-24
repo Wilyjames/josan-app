@@ -43,7 +43,7 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { istUngelesen } from "../../lib/monatUngelesen1224.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, namensSchluessel } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
@@ -155,7 +155,7 @@ async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {})
   const monat = monatVon(t);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null; const laufend = heuteIso().slice(0, 7); if (monat > laufend) return null;   // M1.ba-01 (11.11, BLOQUANT TERRAIN « pointer hors ligne ») : un mois FUTUR ne se ferme jamais (abschluss/repository.js Q15 `zukunftFehler`) — rien à lire
   let geschlossen, unlesbar = false, gelesen = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; if (geschlossen) unlesbar = istUngelesen(monat); }
   catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
   if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !(gelesen && monat === laufend && geraetOffline()); if (!geschlossen && !unlesbar) return null;   // M1.ba-01 : le mois EN COURS, appareil HORS LIGNE, dernière valeur connue « pas clos » → la saisie part en file (le Mitarbeiter pointe dans le tunnel) ; mois passé, ou lecture tombée appareil EN LIGNE : H3 inchangé — banc __tests__/ba01-ist-offline-laufender-monat.test.js
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))

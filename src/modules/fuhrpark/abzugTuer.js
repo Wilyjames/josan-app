@@ -13,7 +13,7 @@
 //  Interrupteur : read_from["fuhrpark:bussgeld_abzug"] = "an" ; AUS, les deux
 //  portes refusent.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
@@ -46,7 +46,7 @@ async function monatsWache(monat, was) {
   if (!/^\d{4}-\d{2}$/.test(m)) return;
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return; }
-  if (zu) throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
+  if (zu) throw zuFehler(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
 }
 const naechsterMonatFp = (ym) => { const [y, m] = String(ym).split("-").map(Number); return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); };
 /** AUDIT 08.12 (G1) — le PREMIER mois ouvert à partir du mois demandé (12 au

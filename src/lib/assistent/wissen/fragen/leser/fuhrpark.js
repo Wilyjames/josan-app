@@ -7,9 +7,9 @@ import { effizienzDatenJeFahrzeug } from "../../../../../modules/fuhrpark/effizi
 import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro, naechsteSchicht } from "../werkzeug.js";
 
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
-const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
+export const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
 const istFz = (x, v) => !x.f.fahrzeug || [v.kennzeichen, v.name, [v.marke, v.modell].filter(Boolean).join(" ")].some((n) => gleich(n, x.f.fahrzeug));
-const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v));
+export const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v));
 const mittag = (iso) => new Date(`${iso}T12:00:00`);
 const tageWort = (t) => (t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
 /** « in den nächsten 30 Tagen » ou la période dite ; null = la règle d'alerte du module (60 jours). */

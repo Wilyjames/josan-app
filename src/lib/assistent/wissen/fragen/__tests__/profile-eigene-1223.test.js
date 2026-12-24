@@ -99,8 +99,8 @@ describe("Verwaltung", () => {
     const w = welt(); w.data.stammdaten.mitarbeiter[0].tel = "0000 111"; expect(frag("verwaltung", "Wie ist die Telefonnummer von Max Muster?", w).antwort.kopf).toBe("Max Muster: 0000 111");
     expect(frag("verwaltung", "Wie ist die Telefonnummer von Beispiel Ben?", w).antwort.kopf).toContain("keine Telefonnummer eingetragen"); expect(frag("lohn", "Wie ist die Telefonnummer von Max Muster?", w).refus.code).toBe("kein_recht");
   });
-  it("„Wessen Nachweis läuft ab?“ : kein Profil liest den Namen einer Untersuchung", () => {
-    for (const p of BUERO_PROFILE) for (const q of ["Wessen Nachweis läuft ab?", "Bei wem fehlt ein Nachweis?", "Welche Dokumente muss ich prüfen?", "Wer braucht eine neue Untersuchung?", "Was fehlt Beispiel Ben, um planbar zu sein?"]) expect(`${p}: ${JSON.stringify(frag(p, q))}`).not.toContain("GEHEIME");
+  it("„Wessen Nachweis läuft ab?“ : kein Profil ohne dokumente.medizinisch.select liest den Namen einer Untersuchung", () => {
+    for (const p of BUERO_PROFILE) for (const q of ["Wessen Nachweis läuft ab?", "Bei wem fehlt ein Nachweis?", "Welche Dokumente muss ich prüfen?", "Wer braucht eine neue Untersuchung?", "Was fehlt Beispiel Ben, um planbar zu sein?"]) { const e = frag(p, q), sagt = JSON.stringify(e); if (["master", "chefin", "verwaltung"].includes(p) && ["pers-f2", "pers-f3"].includes(e.frageStand.id)) continue; expect(`${p}: ${sagt}`).not.toContain("GEHEIME"); }   // « nicht planbar » nennt die Ursache nur diesen dreien (planbar1224.js)
     expect(BUERO_PROFILE.length).toBe(15); expect(text(frag("verwaltung", "Wessen Nachweis läuft ab?"))).toContain("Sipo-Schein");
   });
   it("Schulungen, die anstehen", () => { expect(frag("verwaltung", "Welche Schulungen stehen an?").frageStand.id).toBe("pers-f8"); });

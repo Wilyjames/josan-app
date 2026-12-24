@@ -1,6 +1,6 @@
 // 23.12 — « 32 von 35 » : la prévision calculée avant l'arrivée du dossier du personnel. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach } from "vitest";
-import { nachholen, nachholenNoetig, nochOffen, dossierDa } from "../vorausNachholen1223.js";
+import { nachholen, nachholenNoetig, nochOffen, dossierDa, planFehlte } from "../vorausNachholen1223.js";
 import { vorausblickMelden, vorausblickLetzter, _vorausblickZuruecksetzen } from "../bandPrognose.js";
 import { vorausblickRechnen } from "../../etape6/components/Vorausblick.jsx";
 
@@ -18,6 +18,12 @@ describe("la prévision se refait quand le dossier arrive", () => {
     expect(nachholenNoetig({ r: GUT }, true)).toBe(false);
     expect(nochOffen({ abdeckung: { grund: "gesperrt" } })).toBe(false);
     expect([dossierDa({ laedt: true }), dossierDa({ lesefehler: true }), dossierDa(null), dossierDa({ laedt: false })]).toEqual([false, false, false, true]);
+  });
+  it("MA-3 24.12 : calculée sans le Wochenplan, elle se refait quand le plan revient, pas avant", async () => {
+    const OHNE = { abdeckung: { stand: "nicht_gemessen", wochen: [] } };
+    expect([planFehlte(OHNE), planFehlte(LADEN), planFehlte(GUT), planFehlte(null)]).toEqual([true, false, false, false]);
+    expect([nachholenNoetig({ r: OHNE }, true), nachholenNoetig({ r: OHNE }, true, true), nachholenNoetig({ r: GUT }, true, true), nachholenNoetig({ r: OHNE }, false, true)]).toEqual([false, true, false, false]);
+    vorausblickMelden(OHNE); expect(await nachholen(() => ({}), { fabriken: fabriken(GUT) })).toBe(true); expect(vorausblickLetzter().r.abdeckung.stand).toBe("gemessen");
   });
   it("le nombre juste remplace « wird geladen » ; ce que la Lage savait d'autre reste", async () => {
     vorausblickMelden(LADEN);

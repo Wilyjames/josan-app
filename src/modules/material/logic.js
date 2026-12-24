@@ -23,7 +23,7 @@
 //  profil Kraftstoff. Et la Bestellung/gestion des PSA/Kleidung/Warnwesten
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant } from "../../lib/tagMarken.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
 import { revDate, dayDate, isoDay, berlinTeile, berlinInstant, monthKey, monthLabel } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { artikelPreis } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8 (standardwerte:rechnen_1223)
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
@@ -3211,7 +3211,7 @@ export async function materialPlanMonatStopp(weeks, ref, istGeschlossen) {
   const mk = ref ? matMonatVonRef(weeks, ref.wi, ref.bi, ref.mi) : "";
   if (!mk) return "";
   const zu = await ersterGesperrterMonat([mk], istGeschlossen);
-  return zu === mk ? `${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}` : "";
+  return zu === mk ? monatSatz(`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`) : "";
 }
 
 // ============================================================

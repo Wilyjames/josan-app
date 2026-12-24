@@ -25,6 +25,17 @@ const ohneSatz = (x, M, z) => (x.f.person ? z.ohneSatz : M.zeilen.reduce((n, e) 
 const doppelt = (x) => satz(`${x.f.person} steht mehrmals in der Abrechnung. Bitte im Lohn-Monat ansehen.`, [], { ziel: MONAT });
 const G = ["lohnGeld"];
 
+/** « Spesen » : la Verpflegung du Lohn-Monat, la même somme que la ligne « Verpflegung » de l'écran. */
+export function verpflegungAntwort(x) {
+  if (nurEinMonat(x)) return rueckfrage("Ich rechne immer einen Monat. Welchen meinst du?");
+  const M = x.q.lohnGeld.jetzt, mk = x.q.lohnGeld.mk, wort = monatWort(mk), bisher = laeuft(x, mk) ? " bisher" : "", grenze = [frueher(x), "Spesen heißen im Lohn-Monat „Verpflegung“. Andere Auslagen stehen nicht dabei."].filter(Boolean).join(" ");
+  if (!M) return { gemessen: false, kopf: `Verpflegung im ${wort}: nicht gelesen.`, zeilen: [], ziel: MONAT };
+  const Z = zeileVon(x, M); if (x.f.person && Z.length > 1) return doppelt(x);
+  if (x.f.person) return satz(!Z.length ? `${x.f.person} hat für ${wort} keine Abrechnung bei den Baustellen.` : Z[0].vma ? `${x.f.person}, ${wort}:${bisher} ${euro(Z[0].vma)} Verpflegung.` : `${x.f.person}, ${wort}:${bisher} keine Verpflegung.`, [], { ziel: MONAT, grenze });
+  const l = M.zeilen.filter((z) => z.vma).sort((a, b) => (x.f.wenig ? a.vma - b.vma : b.vma - a.vma));
+  return satz(l.length ? `${wort}:${bisher} ${euro(M.summe.vma)} Verpflegung für ${zahlWort(l.length, "Person", "Personen")}.` : `${wort}:${bisher} keine Verpflegung.`, l.map((z) => ({ text: `${z.name}: ${euro(z.vma)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
+}
+
 export const LOHN_GELD = {
   "lohn-f13": {
     titel: "Warum sich ein Betrag geändert hat", quelle: "Lohn-Monat (zwei Monate, mit Abzügen)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
