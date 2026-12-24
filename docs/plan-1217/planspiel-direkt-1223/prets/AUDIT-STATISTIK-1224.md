@@ -3,7 +3,7 @@
 ## Tableau final pour le Chef (FONCTIONS-1, 24.12. 19:10) : chaque coût arrive-t-il dans la Statistik ?
 
 **La preuve.** Un mois inventé (octobre 2026), chaque source posée une fois par sa vraie porte, treize montants tous différents : 2 354,00 € de coûts + 273,75 € de Lohn = **2 627,75 €**. La même somme, au centime, à six endroits : le Ledger de la Statistik, la Rentabilität, Kosten & Erlöse, le GF-Cockpit, Wirtschaft, et Wily (Wily compte sans le Lohn et le dit). Le Lohn est calculé deux fois, par l'écran et par la fonction du serveur de Z2 : même nombre. Un profil sans Lohnsätze lit la même somme. Septembre et novembre : aucun de ces coûts n'y passe.
-Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4/fonctions-1-ein-monat-eine-summe-1224` @ 8c710f93490. **Pas encore en production** : la branche attend le train de COORD.
+Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4/fonctions-1-ein-monat-eine-summe-1224` @ cfc3c81b533. **Pas encore en production** : la branche attend le train de COORD.
 
 « En production aujourd'hui » vient de la lecture jouée par COORD à 18:13 (nombres seulement, aucun nom).
 
