@@ -2,7 +2,11 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
+<<<<<<< HEAD
 Compile le 2026-12-24 20:35.
+=======
+Compile le 2026-12-24 21:02.
+>>>>>>> 2dc26d91df3a3e7961e419976c049fca3a9075a1
 
 ## Le compte
 
