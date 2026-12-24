@@ -28,6 +28,7 @@ export function MassnahmeErgebnis({ m, datum, geste }) {
 export function ErgebnisPanel({ n, massnahmeId, busy, onAbbrechen, onPorte, Rahmen, Feld }) {
   const m = ((n && n.massnahmen) || []).find((x) => x && x.id === massnahmeId) || {}, alt = nkErgebnis(m) || {};
   const [wert, setWert] = useState(alt.wert || ""), [tag, setTag] = useState(alt.beobachtetAm || heuteIso()), [nachweis, setNachweis] = useState(alt.nachweis || "");
+  if (!Rahmen || !Feld) return null;   // der Rahmen kommt vom Register
   return (
     <Rahmen anker="nk.panel.massnahme-ergebnis" titel="Ergebnis der Maßnahme" senden="Ergebnis speichern"
       busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!wert && !!tag && !!nachweis.trim()}
