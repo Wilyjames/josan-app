@@ -256,3 +256,21 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 | Onglet caché, session expirée, retour | Bon : à jour en 3 s, sans recharger |
 - Portes qui créent quelque chose : 14 relues dans le texte ; toutes reconnaissent une marque déjà vue, sauf l'inscription d'une pièce jointe du Tagesbericht (une ligne sans fichier, que l'écran ne compte plus après 30 minutes).
 - Pas joué : un vrai téléphone, la production, les réglages du Zwilling pendant une panne.
+
+**K7 · S3 (24.12)** — `c4/k7-s3-1224` @ 52ba0bb6afb, base `c2/zug20-stand-1508`. Aucune migration. Aucun droit changé.
+- `npm audit`, code livré : jsPDF 4.2.1, DOMPurify 3.5.2, react-router 7.18.5, @capacitor/ios 8.5.1 (e771637080a). Le reste ne sert qu'à bâtir, ou à exceljs côté Node (le corriger ferait redescendre exceljs). Fonctions Edge : rien à monter.
+- Paquet du navigateur : aucune clé secrète, adresse interne, nom réel ni carte des sources. Garde à chaque construction (15f58318da9 puis 52ba0bb6afb) : « ✓ Garde du paquet ». Les noms se contrôlent avec une table hors dépôt (`NAMEN_TABELLE`). `*.localhost` est permis (preuves d'essais dans les registres).
+- Texte d'une personne montré à une autre : ville = 4 écrans le prenaient pour du code → **corrigé** (cfece6fb159). Ensuite 80 lieux ouverts sur un monde piégé, 0 balise. Écrans de l'app, impressions, mails : rien trouvé.
+- Liens et fichiers : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules (208f7017447, 52ba0bb6afb). Le reste était déjà tenu.
+- Essais : ciblés verts (6 fichiers, 53 essais) et construction verte. La série complète tourne encore ; `agenten-app-kraftstoff`, `design.schrift-einheitlich` et `k436-gemeldet` sont rouges aussi sur la base.
+- **Reste, à décider (COORD → Chef)** : l'app du téléphone (APK, iOS) n'a pas de politique CSP, le web en a une. L'ajouter demande un essai sur un vrai téléphone.
+
+**K7 · S4 (24.12)** — `c4/k7-s4-1224` @ a476756b1b6. Migration **20261224007000** + inverse. Pas posée.
+- `search_path` fixé sur 19 des 38 fonctions : celles que PostgreSQL appelle vraiment. Aucun corps, droit ni volatilité changé ; réponses identiques ; rejouable ; l'inverse rend l'état d'avant.
+- Les 19 autres sont intégrées dans la requête : un `set` le leur interdit (historique 0,95 → 3,2 s au banc, `grundschluessel` 45 → 479 ms). Laissées exprès ; aucune n'est SECURITY DEFINER. Le contrôle officiel les signalera encore.
+- 3 vues (`ma_dokumente_meta`, `mitarbeiter_bewertung`, `stats_rentabilitaet_baustelle`) : **gardées**. Lecture seule pour `authenticated`, filtrées par `authorize`, et `stats_…` ne lui est même pas accordée. `security_invoker` changerait les réponses (Einsatzleiter et Teamleiter perdraient leurs documents ; la note deviendrait un refus pour tous).
+
+**Les deux réglages du compte Supabase (geste du Chef, production puis test)**
+1. Durée du code : Dashboard → Authentication → Sign In / Providers → Email → « Email OTP Expiration » = **3600** → Save.
+   Attention : le même réglage vaut pour les **liens d'invitation et de mot de passe**. Avec 3600, une personne invitée a une heure pour ouvrir son mail ; après, il faut renvoyer l'invitation. L'app n'envoie pas de code de connexion, seulement ces liens : garder la durée actuelle est un choix défendable. Au Chef.
+2. Mots de passe volés : même écran (Email) → « Prevent use of leaked passwords » = activé → Save. Demande le plan Pro. Les mots de passe actuels continuent de marcher ; le contrôle joue quand quelqu'un en choisit un.
