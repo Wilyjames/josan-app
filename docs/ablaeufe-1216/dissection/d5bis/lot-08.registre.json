@@ -56,7 +56,7 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/modell.js": {
-   "lignes": 301,
+   "lignes": 302,
    "tranches": [
     [
      1,
@@ -76,12 +76,12 @@
     [
      155,
      230,
-     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix."
+     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      231,
-     301,
-     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
+     302,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -621,12 +621,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/GfKette.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     23,
+     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

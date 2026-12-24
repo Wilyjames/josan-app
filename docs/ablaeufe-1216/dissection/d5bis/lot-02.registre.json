@@ -266,17 +266,17 @@
         [
           1,
           14,
-          "Client-Schluessel zwilling:verlauf_ehrlich_1213 (schalterAn aus data/backendFlag.js, Fehler = AUS); reexportiert Texte und Schwellen aus verlaufEhrlichText; verlaufEhrlichAn() liefert nur den Schalterzustand. Keine Schreibwirkung, keine Ablauflogik."
+          "Client-Schluessel zwilling:verlauf_ehrlich_1213 (schalterAn aus data/backendFlag.js, Fehler = AUS); reexportiert Texte und Schwellen aus verlaufEhrlichText; verlaufEhrlichAn() liefert nur den Schalterzustand. Keine Schreibwirkung, keine Ablauflogik. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
     "src/lib/zwilling/verlaufEhrlichText.js": {
-      "lignes": 62,
+      "lignes": 50,
       "tranches": [
         [
           1,
-          62,
-          "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+          50,
+          "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },

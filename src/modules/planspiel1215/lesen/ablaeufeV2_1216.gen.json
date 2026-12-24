@@ -22861,7 +22861,7 @@
        "art": "cloche",
        "typ": "der Wechsel zu zur_pruefung benachrichtigt den Prüfer erst beim nächsten Lauf des Wächters (Erinnerung « pruefung »), nicht bei der Geste",
        "an": [],
-       "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
+       "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
        "soll": true
       }
      ],
@@ -23054,9 +23054,9 @@
       "chefin"
      ],
      "gesteId": "projektierung.erinnerungenGlocke",
-     "geste": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-     "schirm": "src/modules/projektierung/components/SchichtProjektierung.jsx:262",
-     "rechtZeile": "src/modules/projektierung/components/SchichtProjektierung.jsx:262",
+     "geste": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
+     "schirm": "src/modules/projektierung/components/SchichtProjektierung.jsx:263",
+     "rechtZeile": "src/modules/projektierung/components/SchichtProjektierung.jsx:263",
      "ausloeser": {
       "art": "laden"
      },
@@ -23065,7 +23065,7 @@
        "art": "cloche",
        "typ": "Erinnerungen (pruefung an das genannte Konto, wenn Schalter pruefer_person, sonst an die Profile; Besetzung, wenn abgleich_melden)",
        "an": [],
-       "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
+       "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
       }
      ],
      "quelle": "D2"
@@ -44776,8 +44776,8 @@
       "lohn"
      ],
      "gesteId": "zeitMeldung.folgeErledigen",
-     "geste": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
-     "schirm": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+     "geste": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
+     "schirm": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
      "rechtZeile": "src/modules/abwesenheit/zeitMeldungFolgeTor.js:34",
      "ausloeser": {
       "art": "ereignis"

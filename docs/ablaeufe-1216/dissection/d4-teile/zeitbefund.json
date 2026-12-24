@@ -72,12 +72,12 @@
    ]
   },
   "src/modules/zeitbefund/maTagesBoden.js": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     29,
-     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture."
+     30,
+     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
