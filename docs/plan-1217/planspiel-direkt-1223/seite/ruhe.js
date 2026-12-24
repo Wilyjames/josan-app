@@ -1,7 +1,7 @@
 /* JUMEAU-1 · 24.12.2026 · Die ruhige Stadt (Auftrag des Chefs von 14:32, ZWILLING-RUHE-1224.md).
    Diese Datei ist der einzige Schalter : Ist zwilling:ruhe_1224 an (die App schickt ZUSATZ.ruhe === true), trägt <html> die Klasse « ruhe »
    und <body> die Entfernung data-ruhe = blick | fokus | tiefe. Ohne den Schalter tut sie nichts. Namen mit MA-TELEFON vereinbart :
-   #ruheSuche (die eine Leiste « Suchen oder Josan fragen »), #ruheMehr (das Menü « Mehr »), #tafelR mit data-hoehe am Telefon.
+   #ruheSuche (die eine Leiste « Suchen oder Wily fragen »), #ruheMehr (das Menü « Mehr »), #tafelR mit data-hoehe am Telefon.
    Nichts wird entfernt : Was ruht, bleibt im Dokument und kommt mit einem Klick wieder. */
 (() => {
   if (!RUHE.an) return;   /* ruhe-grund.js */
@@ -41,12 +41,12 @@
     if (document.querySelector('#schilder .s.neb, #schilder .wl')) return; let n = 0;
     document.querySelectorAll('#schilder button.s:not(.h):not(.ich):not(.ruhe-pt):not(.p)').forEach(b => { if (/^g\d$/.test(b.dataset.ort || '')) return; if (b.querySelector('.zs') && n < 5) { n++; return; } b.classList.add('ruhe-pt'); }); };
   { const alt = schilder; schilder = (...a) => { const o = alt(...a); try { ruhen(); } catch (e) { console.warn('ruhe', e); } return o; }; }
-  /* Die eine Leiste « Suchen oder Josan fragen » (Taste « / ») steht rechts in der Zeile der neun Fragen, die jetzt links eng stehen ; die Glocke im Kopf, wo « Geführte Tour » und die Legende standen (beide ruhen in « Mehr »).
+  /* Die eine Leiste « Suchen oder Wily fragen » (Taste « / ») steht rechts in der Zeile der neun Fragen, die jetzt links eng stehen ; die Glocke im Kopf, wo « Geführte Tour » und die Legende standen (beide ruhen in « Mehr »).
      Die Glocke trägt « n Änderungen » : Gibt es Neues, öffnet sie « Was sich geändert hat » (dwas), sonst die Mitteilungen (glocke). */
   const neues = () => { const d = document.querySelector('#zband .dwas'); return d ? (d.textContent.match(/\d+/) || ['•'])[0] : ''; };
   const glocke = () => { const g = document.getElementById('ruheGlocke'); if (!g) return; const n = neues(); if (g.dataset.neu === n) return; g.dataset.neu = n; g.setAttribute('aria-label', n ? (n === '•' ? 'Neues ansehen' : n + ' Änderungen ansehen') : 'Mitteilungen'); g.title = g.getAttribute('aria-label'); g.querySelector('b').textContent = n; };
   const kopfTeil = () => { const r = document.getElementById('rechts'), R = document.getElementById('rahmen'); if (!r || !R) return;
-    if (!document.getElementById('ruheLeiste')) R.insertAdjacentHTML('beforeend', `<div class="ruhe-leiste" id="ruheLeiste" role="search"><button type="button" class="ruhe-such" data-do="suche" aria-keyshortcuts="/" title="Suchen oder Josan fragen (Taste /)">${ico('search')}<span>Suchen oder Josan fragen</span><kbd aria-hidden="true">/</kbd></button></div>`);
+    if (!document.getElementById('ruheLeiste')) R.insertAdjacentHTML('beforeend', `<div class="ruhe-leiste" id="ruheLeiste" role="search"><button type="button" class="ruhe-such" data-do="suche" aria-keyshortcuts="/" title="Suchen oder Wily fragen (Taste /)">${ico('search')}<span>Suchen oder Wily fragen</span><kbd aria-hidden="true">/</kbd></button></div>`);
     if (!document.getElementById('ruheGlocke')) r.insertAdjacentHTML('afterbegin', `<button type="button" class="rund ruhe-gl" id="ruheGlocke" data-do="ruheGlocke" data-neu="">${ico('bell')}<b></b></button>`); glocke(); };
   ACT.ruheGlocke = () => act(document.querySelector('#zband .dwas') ? 'dwas' : 'glocke');
   /* Die Legende wohnt in « Ebenen » : unter den Haken der Karte, mit demselben Befehl wie bisher (legende). */

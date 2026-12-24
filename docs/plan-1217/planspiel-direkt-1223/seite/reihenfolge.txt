@@ -106,6 +106,7 @@ uebergabe.js
 entschieden.js
 ueberblick.js
 josan-antwort.js
+stadt-sprechen.js
 liegt.js
 zuerst.js
 antwort-jetzt.js

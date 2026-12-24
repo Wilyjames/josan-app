@@ -48,7 +48,7 @@ const EMPF = (() => {
   /* ---------- Die vier alten Wege (docs/schalter/zwilling-eine-verteilung-1213.md) ---------- */
   const ALT = [
     ['Kompass', 'Rechnete im Browser mit rund 36 festen Regeln, wer was sieht.', 'Liest die Tabelle „Verteilung nach Katalog“ schon mit. Die festen Regeln laufen daneben weiter.'],
-    ['Josan denkt mit', 'Das Band oben in der App. Es zeigt dieselbe Liste wie der Kompass.', 'Folgt dem Kompass: neu und alt nebeneinander.'],
+    ['Wily denkt mit', 'Das Band oben in der App. Es zeigt dieselbe Liste wie der Kompass.', 'Folgt dem Kompass: neu und alt nebeneinander.'],
     ['Meine Schritte', 'Zeigt jedem die Schritte laufender Abläufe, bei denen er dran ist. Lohn und Geld lässt es weg.', 'Liest die Tabelle schon mit und filtert damit.'],
     ['Motor der Abläufe', 'Verteilt jeden Schritt nach den 17 Funktionen, nicht nach der Tabelle.', 'Liest die Tabelle noch nicht. Hier ist der Ersatz noch nicht angeschlossen.'],
   ], NEU = 'Verteilung nach Katalog: eine Tabelle, die je Aufgabe sagt, welches Profil sie bekommt';
