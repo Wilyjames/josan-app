@@ -27,6 +27,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
 .zfg[data-art=rechnet]{color:var(--tx-muted)}
+.zfg[data-geste=tausch][data-art=folgen]~.eim,.zfg[data-geste=tausch][data-ton=nein]~.eim{display:none}
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
 .zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
@@ -35,7 +36,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-was b{font-weight:650;color:var(--tinte)}
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
-.zfg-hinweis{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--st-gefahr,inherit)}
+.zfg-hinweis{flex:1 1 100%;margin:0;font-size:13px;font-weight:600;color:var(--st-gefahr,inherit)}
 .zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
@@ -49,7 +50,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-auf p.zfg-leise{color:var(--tx-muted)}
 .zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
 .zfg-mehr{margin-top:8px}
-@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-frist{flex:1 1 100%;min-height:44px}.zfg-auf li{flex-direction:column;gap:0}}
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun{min-width:0}.zfg-tun button{flex:1 1 auto;min-width:0;max-width:100%;min-height:44px;padding-inline:10px;white-space:normal}.zfg-tun button.btn-prim{flex-basis:100%}.zfg-frist{flex:1 1 100%;min-height:44px}.zfg-auf li{flex-direction:column;gap:0}}
 .zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
 .zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
 .zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
@@ -87,14 +88,15 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   if (sicht.art === "ruhig") return (<>
     <style>{CSS}</style>
-    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} role="status">
-      <LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span>
+    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
+      <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
+    {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
     {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
@@ -127,7 +129,6 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
         {satz}
         {auf && !blatt ? null : tun}
       </div>
-      {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
       {blatt ? <Blatt kopf={satz} onZu={onAuf}>{detail}</Blatt> : detail}
     </section>
   </>);
@@ -163,6 +164,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     return () => { lebt = false; if (typeof halt === "function") halt(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [schluessel, rechnen, jetzt]);
+  // la note (« Grund angeben ») s'en va dès que la personne écrit
+  useEffect(() => { if (!hinweis) return undefined; const weg = () => setHinweis(""); document.addEventListener("input", weg, { once: true }); return () => document.removeEventListener("input", weg); }, [hinweis]);
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
@@ -215,7 +218,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnung eintragen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
 }
 
@@ -229,6 +232,6 @@ async function gesteIstDa(geste, daten, ids) {
   };
 }
 /** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */
-async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
+export async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
 /** Qui ouvre la ville : la règle de son bouton (josan/oeffnen.js#stadtZeigen). Pas lu : pas de bouton. */
 async function stadtDa(profil) { try { return (await import("../planspielFassung/josan/oeffnen.js")).stadtZeigen(profil) === true; } catch { return false; } }

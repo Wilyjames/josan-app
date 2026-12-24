@@ -39,7 +39,7 @@ import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, wirkungSchalter, ausloeserAlle, _bancLaufLeeren } from "../lauf.js";
 import { gesteVon, gesteDeckel, gesteGrenzeText, _bancGestenLeeren } from "../gesten.js";
 import { autopilotLeserSetzen, autopilotStufenSetzen } from "../../autopilot/autopilot.js";
-import { jaSagen, rueckgaengigMachen } from "../ausfuehren.js";
+import { rueckgaengigMachen } from "../ausfuehren.js"; import { setVerlaufAkteur } from "../../verlauf.js";
 import { VERW_VERWALTUNG_KONTEN_GESTEN, VERW_VERWALTUNG_KONTEN_AUSLOESER } from "../wirkung/verwVerwaltungKonten.js";
 
 const ALLE = [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER, wirkungSchalter("verw")];
@@ -68,14 +68,14 @@ beforeEach(() => { R.stamm = { mitarbeiter: [] }; R.vw = { dokumentTypen: [], ma
 afterEach(() => { vi.useRealTimers(); karte([]); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
 
 describe("V6.verw.3b · ① gestes et plafonds", () => {
-  it("35 gestes sur 9 Abläufe, ids uniques ; 2 déclencheurs ; V6.reprise : 31 à 1, 2 à 3, 2 à 4", async () => {
+  it("35 gestes sur 9 Abläufe, ids uniques ; 2 déclencheurs ; V6.reprise : 31 à 1, 1 à 3, 3 à 4 (24.12)", async () => {
     karte(ALLE); await wirkungLaden();
     expect(VERW_VERWALTUNG_KONTEN_GESTEN.length).toBe(35);
     expect(new Set(VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => g.id)).size).toBe(35);
     expect(new Set(VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => g.ablauf)).size).toBe(9);
     expect(ausloeserAlle().filter((a) => VERW_VERWALTUNG_KONTEN_AUSLOESER.some((b) => b.id === a.id)).length).toBe(2);
     const d = VERW_VERWALTUNG_KONTEN_GESTEN.map((g) => gesteDeckel(gesteVon(g.id), {}));
-    expect([1, 3, 4].map((s) => d.filter((x) => x === s).length)).toEqual([31, 2, 2]);   // V6.reprise : Urlaub-Einheit à 3 (sans rückweg), Schulung à 4
+    expect([1, 3, 4].map((s) => d.filter((x) => x === s).length)).toEqual([31, 1, 3]);   // V6.reprise : Urlaub-Einheit à 3 (sans rückweg), Schulung à 4
     expect(gesteDeckel(gesteVon("vw.psaBestand.psaBestellungSpeichern"), {})).toBe(4);
     expect(gesteGrenzeText(gesteVon("vw.schulung.schulungBezahlt"))).toBe("Eine Zahlung bestätigt nur ein Mensch: höchstens Stufe 1");
     expect(gesteGrenzeText(gesteVon("vw.medizinisch.medDokumentSpeichern"))).toBe("Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1");
@@ -102,7 +102,7 @@ describe("V6.verw.3b · ② les déclencheurs", () => {
 });
 
 describe("V6.verw.3b · niveaux, exécution, Rückgängig ; aucun nom", () => {
-  it("clés AUS : rien ; niveau 4 : Bestellung en Einspruchsfrist, Zurückbuchen attend le Ja ; exécution et Rückgängig", async () => {
+  it("clés AUS : rien ; niveau 4 : Bestellung et Zurückbuchen en Einspruchsfrist ; exécution et Rückgängig", async () => {
     R.storno = true;
     R.vw.psaArtikel = [ART("p1", { ausgabeBuchungen: { z1: { abgebucht: 2 } } })];
     R.zeilen = [{ id: "z1", artikel_ref: "p1", storniert_am: "2026-12-15T09:00:00Z" }];
@@ -112,16 +112,15 @@ describe("V6.verw.3b · niveaux, exécution, Rückgängig ; aucun nom", () => {
     const S = server(); await vernetzungLauf(S);
     const best = [...S.db.values()].find((a) => a.geste === "vw.psaBestand.psaBestellungSpeichern");
     const zur = [...S.db.values()].find((a) => a.geste === "vw.psaAusgabe.psaBestandZurueckbuchen");
-    expect([best.status, zur.status]).toEqual(["einspruch_frist", "wartet_ja"]);
+    expect([best.status, zur.status]).toEqual(["einspruch_frist", "einspruch_frist"]);
     for (const a of S.db.values()) expect(VERBOTEN.test(JSON.stringify(a.entwurf)) || VERBOTEN.test(a.schluessel)).toBe(false);
-    S.tick();
+    S.tick(); setVerlaufAkteur({ name: "Test", drole: "master" });   // le retour au stock relit son fait et demande le droit de la session (plafonds1223.js)
     const { faelligeAusfuehren } = await import("../ausfuehren.js");
-    expect(await faelligeAusfuehren({}, S)).toMatchObject({ ausgefuehrt: 1 });
+    expect(await faelligeAusfuehren({}, S)).toMatchObject({ ausgefuehrt: 2 });
     R.vw.psaBestellungen = [{ id: "b-neu", artikelId: "p1", status: "bestellt" }];
     expect(await rueckgaengigMachen({ ...S.db.get(best.id) }, {}, S)).toMatchObject({ lief: false });   // déjà passée : on n'y touche pas
     R.vw.psaBestellungen = [{ id: "b-neu", artikelId: "p1", status: "offen" }];
     expect(await rueckgaengigMachen({ ...S.db.get(best.id) }, {}, S)).toMatchObject({ lief: true });
-    expect(await jaSagen(zur, {}, S)).toMatchObject({ lief: true, status: "ausgefuehrt" });
-    expect(R.rufe).toEqual([["bestellen", "p1", 8, "offen", "zwilling:vw.psaBestellung:p1:0", null], ["bestellungLoeschen", "b-neu", true], ["zurueck", "z1", "p1", "zurueck"]]);
+    expect(R.rufe).toEqual([["bestellen", "p1", 8, "offen", "zwilling:vw.psaBestellung:p1:0", null], ["zurueck", "z1", "p1", "zurueck"], ["bestellungLoeschen", "b-neu", true]]);
   });
 });

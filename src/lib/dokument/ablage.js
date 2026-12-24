@@ -1766,7 +1766,7 @@ const _ablageRoh = {
    *
    *  Rend `{ refus }` ou `{ dokument }`.
    */
-  async archivieren(id, { grund = "", von = null } = {}) {
+  async archivieren(id, { grund = "", von = null, nurDiese = false } = {}) {
     const nein = wache("archivieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!clean(grund)) return { refus: refus("archiv_ohne_grund", { id: String(id || "").trim() }) };
@@ -1777,7 +1777,7 @@ const _ablageRoh = {
     const person = akteurPerson(von);
     const r = zustandSetzen(alt, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von: person, grund: clean(grund) });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); await ketteArchivieren(setze(liste, r.dokument), alt, { von: person, grund: clean(grund) });   // P75 · QCM D4 ③ (AUS ln:folge_ln : rien)
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); if (!nurDiese) await ketteArchivieren(setze(liste, r.dokument), alt, { von: person, grund: clean(grund) });   // P75 · QCM D4 ③ (AUS ln:folge_ln : rien)
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_archiviert", r.dokument, {
       von: alt.zustand, wer: person, grund: clean(grund), version: alt.version,

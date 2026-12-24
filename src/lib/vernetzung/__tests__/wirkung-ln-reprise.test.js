@@ -8,16 +8,16 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 const { R, porte } = vi.hoisted(() => { const R = { rufe: [] };
-  const porte = (praefix, namen) => Object.fromEntries(namen.map((n) => [n, async (...a) => { R.rufe.push([`${praefix}.${n}`, ...a]); return {}; }]));
+  const porte = (praefix, namen) => Object.fromEntries(namen.map((n) => [n, async (...a) => { if (!/^liste?$/.test(n)) R.rufe.push([`${praefix}.${n}`, ...a]); return n === "list" && praefix === "anf" || n === "liste" ? [] : {}; }]));
   return { R, porte }; });
 vi.mock("../../../modules/ln/postfachRepository.js", async (orig) => ({ ...(await orig()), lnPostfachRepository: porte("pf", ["erwartungBestaetigen", "erwartungZuruecknehmen", "ausnahmeSetzen", "ausnahmeZuruecknehmen", "kwSchliessen", "kwOeffnen"]) }));
-vi.mock("../../../modules/ln/anfrageRepository.js", async (orig) => ({ ...(await orig()), lnAnfrageRepository: porte("anf", ["anfordern", "erledigen"]) }));
+vi.mock("../../../modules/ln/anfrageRepository.js", async (orig) => ({ ...(await orig()), lnAnfrageRepository: porte("anf", ["anfordern", "erledigen", "list"]) }));
 vi.mock("../../../modules/ln/dossierRepository.js", async (orig) => ({ ...(await orig()), lnDossierRepository: porte("dos", ["phaseSetzen", "phaseZuruecknehmen"]) }));
-vi.mock("../../../modules/ln/erloesSchichtRepository.js", async (orig) => ({ ...(await orig()), erloesSchichtRepository: porte("erl", ["entfernen"]) }));
+vi.mock("../../../modules/ln/erloesSchichtRepository.js", async (orig) => ({ ...(await orig()), erloesSchichtRepository: porte("erl", ["entfernen", "list"]) }));
 vi.mock("../../../modules/ln/kanalRepository.js", async (orig) => ({ ...(await orig()), kanalRepository: porte("kanal", ["pinnen"]) }));
-vi.mock("../../../modules/ln/klaerung.js", async (orig) => ({ ...(await orig()), klaerungRepository: porte("kl", ["fragen", "abschliessen"]) }));
+vi.mock("../../../modules/ln/klaerung.js", async (orig) => ({ ...(await orig()), klaerungRepository: porte("kl", ["fragen", "abschliessen", "liste"]) }));
 vi.mock("../../../modules/ln/managementRepository.js", async (orig) => ({ ...(await orig()), lnManagementRepository: porte("mg", ["boxAkzeptieren", "boxZuordnungAufheben"]) }));
-vi.mock("../../../modules/ln/rechnungRepository.js", async (orig) => ({ ...(await orig()), rechnungRepository: porte("re", ["bestaetigen", "aufheben", "zeitraumZuordnen"]) }));
+vi.mock("../../../modules/ln/rechnungRepository.js", async (orig) => ({ ...(await orig()), rechnungRepository: porte("re", ["bestaetigen", "aufheben", "zeitraumZuordnen", "list"]) }));
 vi.mock("../../../modules/projekte/repository.js", async (orig) => ({ ...(await orig()), projekteRepository: porte("pj", ["nachtragAbrechnen"]) }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { registrieren, LN_GESTEN, LN_NACHTRAG_GRUND } from "../wirkung/ln.js";
@@ -44,14 +44,14 @@ describe("V6.reprise · ln · ① paires inverses ≤ 4", () => {
       await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()[0], id).toBe(zurueck);
       expect(gesteDeckel(r.x), id).toBe(4);
     }
-    await lauf("ln.ln.zeitraum.boxAkzeptieren", { tag: "2026-12-14", bi: "2", tage: "5" }); expect(R.rufe.at(-1)[1]).toMatchObject({ bi: 2, tage: 5, akteur: "Zwilling" });
+    await lauf("ln.ln.zeitraum.boxAkzeptieren", { tag: "2026-12-14", bi: "2", vonD: "0", bisD: "4" }); expect(R.rufe.at(-1)[1]).toMatchObject({ bi: 2, tage: [0, 1, 2, 3, 4], akteur: "Zwilling" });
   });
 });
 
 describe("V6.reprise · ln · ② ≤ 3", () => {
   it("champs obligatoires ; listes ; tous les 3 sans Rückgängig", async () => {
     await expect(lauf("ln.ln.klaerung.klaerungFragen", { ref: "r1", frage: "" })).rejects.toThrow(/Frage/);
-    await lauf("ln.ln.anfordern.lnAnfordern", { key: "k1", tag: "2026-12-14", bi: "1", empfaenger: "m1, m2" }); expect(letzter()[1].empfaenger).toEqual(["m1", "m2"]);
+    await lauf("ln.ln.anfordern.lnAnfordern", { key: "k1", tag: "2026-12-14", bi: "1", empfaenger: "m1, m2" }); expect(letzter()[1].empfaenger).toEqual([{ id: "m1" }, { id: "m2" }]);   // 24.12 : la porte ne sonne que chez un destinataire { id }
     await expect(lauf("ln.ln.nachtragAbrechnen.nachtragAbrechnen", { id: "n1" })).rejects.toThrow(/Rechnungsnummer/);
     await lauf("ln.ln.nachtragAbrechnen.nachtragAbrechnen", { id: "n1", rechnungNr: "R-9" }); expect(letzter()).toEqual(["pj.nachtragAbrechnen", "n1", "R-9", "Zwilling"]);
     await expect(lauf("ln.ln.erloes.erloesEntfernen", { keys: "" })).rejects.toThrow(/Keine/);

@@ -85,7 +85,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
         </tr></thead><tbody>
           {zeilen.map((z) => {
             const g = z.grundlohn;
-            const abbauVorschlag = z.defizit > 0 && z.saldoVor > 0 ? "ausgleichen" : "vortragen";
+            const abbauVorschlag = !z.abbauWartet && z.defizit > 0 && z.saldoVor > 0 ? "ausgleichen" : "vortragen";
             const abbauOpt = z.defizit > 0 ? [["ausgleichen", ENTSCHEID_TEXT.ausgleichen], ["vortragen", ENTSCHEID_TEXT.abbauVortragen]] : [["vortragen", ENTSCHEID_TEXT.abbauVortragen]];
             const anders = z.betrag !== z.betragVorschlag || z.neu !== z.neuVorschlag;
             return (
@@ -100,7 +100,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
                 <td data-lbl={tt("Abbau aus AZK-Konto")}>{z.defizit > 0 || z.saldoVor > 0 || z.entscheidAbbau
                   ? <><Wahl id="a" testid={`azk-entscheid-${z.maId}-abbau`} ent={z.entscheidAbbau} vorschlag={abbauVorschlag}
                       optionen={abbauOpt} max={Math.max(0, z.saldoVor)} darf={schreiben} onWahl={(w) => speichern(z, monat, "abbau", w)} />
-                    <span className="fns">{z.defizit > 0 ? `${tt("unter Soll")} ${h(z.defizit)} · ${tt("Vorschlag")} ${h(z.abbauVorschlag)}` : z.nichtGefuehrt ? tt("Monat ohne Erfassung — kein Abbau vorgeschlagen") : tt("Ist ≥ Soll — kein Abbau vorgeschlagen, Saldo wird vorgetragen")} · {tt("Wirkung")}: <b className="tnum">{h(z.abbau)} · {plus(z.abbauEuro)}</b></span></>
+                    <span className="fns">{z.abbauWartet && z.defizit > 0 && !(z.abbau > 0) ? tt("Der Monat läuft noch. Der Vorschlag kommt am Monatsende.") : z.defizit > 0 ? `${tt("unter Soll")} ${h(z.defizit)} · ${tt("Vorschlag")} ${h(z.abbauVorschlag)}` : z.nichtGefuehrt ? tt("Monat ohne Erfassung — kein Abbau vorgeschlagen") : tt("Ist ≥ Soll — kein Abbau vorgeschlagen, Saldo wird vorgetragen")} · {tt("Wirkung")}: <b className="tnum">{h(z.abbau)} · {plus(z.abbauEuro)}</b></span></>
                   : <span className="fns">—</span>}</td>
                 <td data-lbl={`${tt("Aufbau")} ${monthLabel(monat)} → ${monthLabel(folgemonat)}`}>{z.einbehalten > 0 || z.entscheidFolge
                   ? <><Wahl id="f" testid={`azk-entscheid-${z.maId}-aufbau`} ent={z.entscheidFolge} vorschlag={z.folgeVorschlag > 0 ? "auszahlen" : "vortragen"}

@@ -36,6 +36,7 @@ const nur = (id, ablauf, schritt, text, grund) => ({ id, ablauf, schritt, text, 
 export const VERW_REGISTER_GESTEN = Object.freeze([
   { id: "dc.registerNachfuehren", ablauf: A.nach, schritt: "datencenter.registerNachfuehren", text: "Neue Dokumente ins Register eintragen",
     entwurf: (c) => ({ domaene: c.domaene, neu: c.neu }),
+    deckel: 3, deckelGrund: "Das Register spiegelt vorhandene Dokumente: beim nächsten Speichern stünden sie wieder darin, ein Rückgängig hätte keine Wirkung",
     ausfuehren: async (e) => { const r = await nachfuehrungNachholen(e.domaene); return { domaene: r.domaene, neu: r.neu }; } },
   { id: "dc.vorschlaegeAuto", ablauf: A.nach, schritt: "datencenter.vorschlaegeAuto", text: "Zuordnungsvorschläge für neue Dokumente setzen",
     entwurf: () => ({}), deckel: 2, deckelGrund: "Läuft im Eintrags-Wächter (registerNachfuehrung.js), der die Stufe selbst liest; die feste Zuordnung ist „Vorschlag bestätigen“" },

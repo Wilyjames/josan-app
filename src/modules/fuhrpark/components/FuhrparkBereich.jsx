@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { kostenFuerNehmen } from "../kostenFuer1224.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -65,7 +65,7 @@ import { mitGelesenem, useEffizienzQuellen } from "../effizienzQuellen.js"; impo
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
-import { useFuhrpark } from "../hooks.js"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
+import { useFuhrpark } from "../hooks.js"; import { papierkorbAn, KORB_SATZ } from "../papierkorb1224.js"; import Papierkorb1224 from "./Papierkorb1224.jsx"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
 import { darfFuhrparkSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
@@ -453,7 +453,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur, preisEurL = null }) 
     // 17.09 : la voiture emporte ses coûts, ses assurances et ses papiers.
     const antwortFz=await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen+(f.name?" · "+f.name:""),
       details:fahrzeugKaskadeText(umfang, tt)
-        +" "+tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich."),
+        +" "+(papierkorbAn()?tt(KORB_SATZ):tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich.")),
       gefahr:true,okLabel:tt("Ja, Fahrzeug löschen"),
       wort:tt("LÖSCHEN"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
     if(!antwortFz||!antwortFz.ok)return;
@@ -1132,7 +1132,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     const a = await frage({
       titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"),
       text: `${d.titel || d.dateiName || tt("Dokument")} · ${f.kennzeichen}`,
-      details: tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
+      details: papierkorbAn() ? tt(KORB_SATZ) : tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
         + " " + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Dokument entfernen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
@@ -2034,7 +2034,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
       text:`${fz?.kennzeichen||v.kennzeichen||"—"} · ${v.versicherungsnummer||tt("ohne Nummer")}`
         +(summeV>0?" · "+euro(summeV):""),
       details:tt("Der Vertrag und seine Beiträge verschwinden aus der Fuhrpark-Auswertung.")
-        +" "+tt("Dieser Schritt ist unwiderruflich."),
+        +" "+(papierkorbAn()?tt(KORB_SATZ):tt("Dieser Schritt ist unwiderruflich.")),
       gefahr:true,okLabel:tt("Ja, Vertrag löschen"),
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},
     });
@@ -2045,7 +2045,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
-      {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
+      {!form&&<button data-anker="fuhrpark-versicherung-neu" className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
     <div className="sec-b">
       <Erklaerung><div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div></Erklaerung>{rows.length>0&&<ListenFilter lf={lf} label={tt("Versicherungen filtern")} platzhalter={tt("Kennzeichen, Versicherungsnummer …")} einheit={["Versicherung", "Versicherungen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
@@ -2054,7 +2054,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" data-ziel-feld="beitrag" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
         <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
@@ -2105,7 +2105,7 @@ function KfzKostenTab({ fp, toast }) {
       text: `${tt(kfzKostenArtLabel(p.art))} · ${fz ? fz.kennzeichen : (p.kennzeichen || "—")}`
         + ` · ${euro(Number(p.betrag) || 0)}` + (p.datum ? " · " + tagLbl(p.datum) : ""),
       details: tt("Der Betrag zählt danach in keiner Kfz-Kosten-Summe mehr mit.")
-        + " " + tt("Dieser Schritt ist unwiderruflich."),
+        + " " + (papierkorbAn() ? tt(KORB_SATZ) : tt("Dieser Schritt ist unwiderruflich.")),
       gefahr: true, okLabel: tt("Ja, Kostenposition entfernen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
@@ -2128,8 +2128,8 @@ function KfzKostenTab({ fp, toast }) {
             imputait en silence une dépense de flotte à une plaque qui n'avait
             rien demandé, et ce montant remonte tel quel au Statistiker et à la
             Verwaltung. Le vide d'abord, comme la boîte Fahrzeug anfragen. */}
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: heuteTag() })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
+        {!form && <button data-anker="fuhrpark-kfzkosten-neu" className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: kostenFuerNehmen(), bezeichnung: "", betrag: "", datum: heuteTag() })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
       </div>
       <div className="sec-b">
         <Erklaerung><div className="hint">{tt("Kfz-Steuer, Versicherung, Leasing und Reparaturen — fließen in die Statistik (Statistiker) und sind für die Verwaltung sichtbar.")}</div></Erklaerung>
@@ -2156,7 +2156,7 @@ function KfzKostenTab({ fp, toast }) {
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>{/* AUD-D10-308 (04.11.2026) : la Reparatur d'une panne se RELIE à son Ereignis — sinon le même coût comptait deux fois (Ereignisse 5 260 € + Kfz-Kosten 5 503,40 €) */}{fp.ereignisse.some((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0) && <label className="lbl">{tt("Gehört zu Ereignis (Panne/Unfall)")}<JosanWahl className="inp" value={form.ereignisId || ""} onChange={(e) => { const ev = fp.ereignisse.find((x) => x.id === e.target.value); setForm({ ...form, ereignisId: e.target.value || null, ...(ev && !clean(form.betrag) ? { betrag: String(ev.kosten) } : {}) }); }}><option value="">{tt("— keinem Ereignis zugeordnet —")}</option>{fp.ereignisse.filter((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0).map((e) => <option key={e.id} value={e.id}>{tagLbl(e.datum)} · {tt(ereignisTypLabel(e.typ))} · {euro(e.kosten)}</option>)}</JosanWahl><span className="fns">{tt("Zugeordnet: der Betrag zählt nur hier, nicht zusätzlich beim Ereignis.")}</span></label>}
               <label className="lbl">{tt("Betrag (€)")} *
-                <ZahlFeld className="inp" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" data-ziel-feld="betrag" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>
@@ -2259,7 +2259,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
       versicherungSpeichern: (a) => fpRoh.versicherungSpeichern({ ...a, ...recht }),
       versicherungLoeschen: (a) => fpRoh.versicherungLoeschen(mitRecht(a, recht)),
       fahrzeugDokumentAnlegen: (a) => fpRoh.fahrzeugDokumentAnlegen({ ...a, ...recht }),
-      fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)),
+      fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)), wiederherstellen: (a) => fpRoh.wiederherstellen({ ...a, ...recht }),
       fahrzeugAnfrageErledigen: (a) => fpRoh.fahrzeugAnfrageErledigen({ ...a, ...recht }),
       // BUGS-947 S138-2 (16.10.2026) — ET LA ONZIEME. La porte
       // `panneStatusSetzen` demande le droit en parametre depuis le paquet
@@ -2332,7 +2332,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
     case "fzliste":
     default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} preisEurL={+((data && data.stammdaten && data.stammdaten.preis) || 0) || null} />;
     }
-  })()}</>;
+  })()}<Papierkorb1224 view={view} fp={fp} akteur={akteur} toast={toast} nurLesen={nurLesen} /></>;
 
   const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
   return (

@@ -45,3 +45,5 @@
 .zfg.zfg.zfg .zfg-auf :is(li, p) { font-size: 14px; line-height: 21px; }
 .zfg.zfg.zfg .zfg-auf p { padding: 2px 0; }
 @media (max-width: 640px) { .zfg.zfg.zfg .zfg-tun button:not(.zfg-frist button) { min-height: 44px; } }
+/* Rückmeldung erfassen am Telefon : le jour gardait 180 px, le « ✕ » sortait de la carte (MA-TELEFON, 24.12.). */
+@media (max-width: 640px) { .ub-erf.ub-erf .ub-erf-s > span { min-width: 0; } }
