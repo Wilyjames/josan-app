@@ -31,6 +31,8 @@ const BLATT = (() => {
     const nah = HOCH.reduce((a, b) => (Math.abs(mass(b) - ziel) < Math.abs(mass(a) - ziel) ? b : a)), k = HOCH.indexOf(S.bl), n = HOCH.indexOf(nah), d = q.z - q.h; setze(HOCH[d > 40 ? Math.min(2, Math.max(n, k + 1)) : d < -40 ? Math.max(0, Math.min(n, k - 1)) : n]); };
   s.addEventListener('pointerup', ende); s.addEventListener('pointercancel', ende);
   g.addEventListener('click', e => { e.stopPropagation(); setze(S.bl === 'halb' ? 'gross' : 'halb'); });
+  /* RUHE: Der Griff ist schmal. Ein Tipp auf den Satz der Tafel macht das Blatt auch eine Höhe größer */
+  $('tafelR').addEventListener('click', e => { if (RUHET.an() && an() && S.bl !== 'gross' && e.target.closest('h2,.uebeins') && !e.target.closest('button,a')) { e.stopPropagation(); setze(HOCH[HOCH.indexOf(S.bl) + 1]); } });
   g.addEventListener('keydown', e => { const k = HOCH.indexOf(S.bl), n = e.key === 'ArrowUp' ? k + 1 : e.key === 'ArrowDown' ? k - 1 : -1; if (HOCH[n]) { e.preventDefault(); e.stopPropagation(); setze(HOCH[n]); } });
   /* groß und ganz oben: nach unten gezogen wird es wieder halb */
   s.addEventListener('touchstart', e => { if (!an() || S.bl !== 'gross' || s.scrollTop > 0 || e.touches.length !== 1 || e.target.closest('#griff')) return; const z = e.target, x0 = e.touches[0].clientX, y0 = e.touches[0].clientY, los = () => { z.removeEventListener('touchmove', zieh); ['touchend', 'touchcancel'].forEach(n => z.removeEventListener(n, los)); };

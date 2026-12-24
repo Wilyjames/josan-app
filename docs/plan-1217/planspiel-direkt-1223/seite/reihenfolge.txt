@@ -114,6 +114,7 @@ teile/e1-direkt.js
 weg.js
 haus-takt.js
 motoren-wissen.js
+ruhe.js
 motoren-vorn.js
 empfohlen.js
 eine-antwort.js
@@ -138,5 +139,4 @@ drehen.js
 rundgang.js
 wahlknopf.js
 datumfeld.js
-ruhe.js
 ende.js

@@ -39,6 +39,9 @@ html.ruhe #werkzeug .wt{width:36px;padding:0;justify-content:center;font-size:0;
 html.ruhe #werkzeug>*{margin:0}
 html.ruhe #werkzeug>[data-do="suche"],html.ruhe #werkzeug>[data-do="glocke"]{display:none}
 html.ruhe #werkzeug>i{display:none}
+/* Die Einladung « Neu hier? » steht links neben der stehenden Gruppe, nicht darauf */
+html.ruhe #rahmen:not(.voll) #rgEin{right:calc(var(--a4) + 56px);top:var(--a4)}
+html.ruhe #rahmen.voll #rgEin{right:calc(var(--a4) + 56px)}
 /* Kopf : eine Leiste zum Suchen und Fragen, die Glocke, « Mehr ». Tour und Legende ruhen in « Mehr ». « n Änderungen ansehen » steht an der Glocke. */
 html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk{display:none}
 html.ruhe #rahmen>.ruhe-leiste{display:flex;align-items:center;z-index:6}
@@ -66,6 +69,8 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
 html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
+/* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
+html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk,html.ruhe #werkzeug>[data-do="glocke"]{display:none}
 }
 @media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
