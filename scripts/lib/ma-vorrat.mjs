@@ -56,6 +56,7 @@ export const MA_FAUL = [
   "src/modules/chat/components/TeamGruppen.jsx",
   // MA-TELEFON 23.12.2026 : « Zeiterfassung — mein Team » du Sakra (Plan, Schicht du jour ; « Präsenz deines Teams melden » sur Heute).
   "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+  "src/modules/assistent/components/JaWarten1224.jsx",   // 24.12.2026 : une demande à l'assistant qui attend un « Ja » ; sans réseau, elle tombait en erreur
 ];
 
 /** MA-TELEFON 23.12.2026 : deux OUTILS, pas des écrans. Sans jspdf, la photo d'un Leistungsnachweis prise sans réseau était refusée
