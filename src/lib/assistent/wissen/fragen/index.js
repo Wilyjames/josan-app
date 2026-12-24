@@ -15,7 +15,7 @@ import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
-import { LESER } from "./leser/index.js";
+import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
 import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
@@ -121,7 +121,7 @@ const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
 /** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
-export const MIT_PERSON = new Set("plan-f30 pers-f22 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
+export const MIT_PERSON = new Set("frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
 /** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
 function zurPerson(a, wer, nachPerson) {
   const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");
@@ -152,12 +152,20 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   let a, nachPerson = false; const wer = x.drole && f.person;
   if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
   try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
-    if (f.wenig && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
-    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+    if (f.wenig && !f.id.startsWith("frei-") && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
+    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !f.id.startsWith("frei-") && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
   if (teile.length) a = { ...a, grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
+}
+
+/** Keine Frage des Katalogs, keine von gestern : der Satz selbst wird gelesen (leser/frei.js). null : ein Wort bleibt unbekannt, dann rät hier niemand. */
+export function freiStellen(text, kontext = null, welt = null, { roh = text } = {}) {
+  if (!(kontext && kontext.drole)) return null;
+  const satzText = txt(text).replace(/^⇢\S+\s*/, ""), f = erkennen(`⇢frei-f1 ${satzText}`, { woerter: woerterVon(welt || {}), jetzt: welt && welt.jetzt ? new Date(welt.jetzt) : new Date(), saetze: SAETZE });
+  const id = f && freiFinden(satzText, f.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text)));
+  return id ? fragenStellen(`⇢${id} ${satzText}`, kontext, welt, { roh }) : null;
 }
 
 /** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */
