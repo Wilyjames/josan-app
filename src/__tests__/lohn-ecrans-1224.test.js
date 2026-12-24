@@ -6,5 +6,5 @@ it("css:info_unten_1223 ne descend et n'enferme plus rien dans le Lohn", () => {
   const css = infoUntenCss();
   expect(css).not.toMatch(/lohnkosten-ablage|data-anker="lohnmonat"/);
   expect(css).not.toMatch(/lohn-pruef>\.sec-b/);
-  expect(css, "les autres écrans gardent leur ordre").toMatch(/stamm-schirm/);
+  expect(css, "les autres écrans gardent leur ordre").toMatch(/fg-bereich/);
 });
