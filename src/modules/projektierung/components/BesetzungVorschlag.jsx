@@ -19,6 +19,7 @@ import { tt } from "../../../i18n.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { besetzungVorschlag, fehlendePositionen, positionenAnlegen, schichtOrtAus } from "../besetzungVorschlag.js";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
+import { nachAntwort } from "../wochenplanAntwort1224.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 import { Zeichen } from "./Zeichen.jsx";
 
 const mal = (p, n) => `${n} × ${p.funktion}`;
@@ -58,11 +59,12 @@ export default function BesetzungVorschlag({ schicht, weeks = [], ctxFuer = null
     setLaeuft(true);
     updateWeek(r.weekTag, r.mutator);
     const was = r.positionen.filter((p) => p.anlegen > 0).map((p) => mal(p, p.anlegen)).join(", ");
+    nachAntwort(updateWeek, { toast, text: `${r.anzahl} ${tt(r.anzahl === 1 ? "offene Position im Wochenplan angelegt." : "offene Positionen im Wochenplan angelegt.")}`, dann: (art) => {   // P1 24.12 : après la réponse du serveur
+    setLaeuft(false); if (art === "nein") { setMeldung(null); return; }
     logEreignis({ domaene: "plan", aktion: "schicht_geaendert", ref: r.weekTag, vorher: null, nachher: `${tt("Offene Positionen")}: ${was}`,
       details: { woche: r.weekTag, block: r.bi, tag: r.tag, quelle: "projektierung", sipla: schicht.nummer, positionen: r.positionen.filter((p) => p.anlegen > 0).map((p) => ({ funktion: p.funktion, anzahl: p.anlegen })) } }).catch(() => {});
-    setMeldung({ angelegt: r.anzahl });
-    if (toast) toast(`${r.anzahl} ${tt(r.anzahl === 1 ? "offene Position im Wochenplan angelegt." : "offene Positionen im Wochenplan angelegt.")}`);
-    setTimeout(() => setLaeuft(false), 1500);
+    setMeldung(art === "wartet" ? { wartet: true } : { angelegt: r.anzahl });
+    } });
   };
 
   return (
@@ -81,7 +83,7 @@ export default function BesetzungVorschlag({ schicht, weeks = [], ctxFuer = null
         <button type="button" className="pj-knopf wahl" data-anker="projektierung-vorschlag-zeigen" aria-expanded={gezeigt} onClick={() => setGezeigt(!gezeigt)}>{gezeigt ? tt("Vorschlag schließen") : tt("Besetzung vorschlagen")}</button>
       </div>
       {meldung && <div className="pj-vorschlag-meldung" data-anker="projektierung-vorschlag-meldung" data-angelegt={meldung.angelegt ?? 0}>
-        {meldung.fehler
+        {meldung.wartet ? tt(WARTET_TEXT) : meldung.fehler
           ? <><span className="pj-achtung">{tt("Nicht angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.fehler }))}</>
           : <><b>{meldung.angelegt} {tt(meldung.angelegt === 1 ? "offene Position angelegt" : "offene Positionen angelegt")}</b>{". "}{tt("Ohne Namen: Die Personen werden im Wochenplan gesetzt.")}</>}
       </div>}
