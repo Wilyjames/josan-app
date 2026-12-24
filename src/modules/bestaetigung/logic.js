@@ -410,11 +410,11 @@ export function zaehlungVon(week, name, statusMap) {
  *  homme, casse comprise, sont un seul homme), son `{n,m}` et ses états.
  *  Part de `zaehlende(week)` — sans nom, elle rend tout ce qui compte — donc
  *  la règle n'est pas réécrite une fois de plus. */
-export function standProPerson(week, statusMap, ausser = null) {   // A1 23.12 (décision : « krank ne compte plus bestätigt ») : absence accordée → « abwesend », hors du {n,m} ; un refus reste un refus
+export function standProPerson(week, statusMap, ausser = null, gruppe = (e) => namensSchluessel(e.name)) {   // A1 23.12 (décision : « krank ne compte plus bestätigt ») : absence accordée → « abwesend », hors du {n,m} ; un refus reste un refus
   const pro = new Map();
   for (const e of zaehlende(week)) {
     if (!e.name || istKeinName(e.name)) continue; // W3 : une remarque de la Dispo n'a pas de « Stand »
-    const k = namensSchluessel(e.name);
+    const k = gruppe(e);
     if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
     const p = pro.get(k);
     const st = ((statusMap && statusMap.get(e.id)) || { st: "offen" }).st;
