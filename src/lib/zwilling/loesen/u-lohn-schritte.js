@@ -11,7 +11,7 @@ const LOHN = { ursache: "lohn", recht: ["lohn"], haupt: false, einzeln: true }, 
 
 export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz", porte: T.SATZ, passt: bei("pruefung", /Stundensatz/u), kurz: "Stundensatz",
-    knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt für diese Person ab dem Ersten dieses Lohn-Monats. Ihre Schichten sind danach gerechnet.",
+    knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
   { ...LOHN, id: "lohn-abzug-ja", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Bestätigen", bestaetigen: "Alle offenen Abzüge für diesen Lohn-Monat bestätigen? Sie gehen vom Lohn ab.",
     knopf: () => "Offene Abzüge bestätigen", wirkung: () => "Kraftstoff, Schäden und Material, die noch niemand entschieden hat, gehen vom Lohn der Person ab.", args: args({ wahl: "ja" }) },
