@@ -1,0 +1,40 @@
+# Reprise · MA-RECETTE (24.12.2026)
+
+**Mission** : rejouer dans l'app montée les corrections des autres pour l'app du Mitarbeiter (BON ou PAS BON, avec les gestes), tenir le total ; et remettre les écrans perdus du Sakra et du Teamleiter (méthode : `prets/ECRANS-REMETTRE-1224.md`). Monde inventé seulement.
+
+**Branche des épreuves** : `c4/ma-recette-1223` @ 0b1b125242b (épreuves seulement, rien à poser).
+
+## Fini
+Trois lots, dans `FILE-LOTS-1224.md`, sans migration ni clé neuve :
+| Lot | sha | État |
+|---|---|---|
+| `c4/sakra-filter-zurueck-1224` | 8de4f3902e2 | Sakra, trois choix de « Zeiterfassung — mein Team » ; sur h108 |
+| `c4/akte-verbunden-offen-1224` | bd005399450 | Postfach › Akte, « Verbunden » ouvert ; sur h108 |
+| `c4/ma-stunden-offen-1224` | e2c81c747d7 | Stunden sans repli ; sur h137. Pas urgent : sans effet tant que `ma:platz_1223` est éteinte |
+
+Rejoués, BON : 8a9d5909807, e01ed41bd90, 48af4fdcf21, 21aa09a3b16 (le défaut du clavier dans « Disposition » n'a pas été vu, question posée à MA-TELEFON), 9e66eb15021 (G3, G4, fuseau ; contenu dans 5661b96ba88).
+J5, a8a670e55b1 : Leistungsnachweis et Krankmeldung BON, **Tankbeleg PAS BON**.
+
+## À moitié fait
+- Comparaison du Teamleiter avec l'« avant » corrigé (voir Pièges) : écrans et onglets refaits à 390 et 1440 par le nombre de lignes. Les fiches et fenêtres ouvertes n'ont été jouées qu'avec l'ancienne carte fausse : à refaire.
+- Toujours plus court avec l'« avant » corrigé : Material › QR-Verfolgung (60 et 10 lignes sur 162, lot Z4 dans la file), Stammdaten au téléphone (lot S2 dans la file), LN-Archiv (h137 posé, pas relu), Protokoll › Verlauf à 390 (« Diese Eintragung richtigstellen » 6 → 1, cause pas cherchée).
+- App du Mitarbeiter, six personnes à 390 : une seule liste courte, Anträge › Leistungsnachweise ; 8a9d5909807 la rend.
+
+## Prochain pas, dans l'ordre
+1. Rejouer le Tankbeleg après correction : conducteur, serveur en 503, Tank › « Senden » › photo › « Beleg senden ». Aujourd'hui : « Monat 2026-12 ist abgeschlossen — zuerst den Monat wieder öffnen », rien n'est gardé. Script `ecrans/j5a.js` (app ouverte), `j5b.js` (rouverte).
+2. Rejouer J1, J2, J3, J4, J6, J8 dès leur ligne dans la file. Cas exacts : `prets/ECRANS-MA-RECETTE.md`.
+3. J9, à confier : Krankmeldung encore sur le téléphone, Heute dit déjà « Gesendet um … ».
+4. À confier : Heute, « Was sich für dich geändert hat » écrit « Datum 2026-12-27 → 2026-12-25 » (vu sur 5661b96ba88).
+5. Refaire les fiches (`ecrans/fk.sh`, `fd.py`) avec les cartes de clés corrigées.
+6. Avant FINI : D6, D7, D16, J7, un vrai téléphone, les suites de tests.
+
+## Pièges
+- **Clés du 22.12.** : `CLES-PROD-1222-0816` écrit « autre » pour 509 clés ; le banc les éteint. Prendre `ecrans/cles-2212-corrigees.tsv` (« autre » remplacé par la valeur de H96, approximation). Pour aujourd'hui : `ecrans/cles-0921.tsv` (reconstruite, pas une lecture de la production).
+- a638160e5ba n'a pas `scripts/planspiel-abnahme-1222` : le copier avant de construire, et utiliser les bancs de la version neuve.
+- Panne 503 : bloquer toutes les adresses sauf auth, sinon le fichier passe par `app_state`.
+- Couper le réseau : `netz(s,false)` du banc, pas `setOffline` seul.
+- Les scripts portent le chemin de mon dossier de travail : à remplacer. Le banc compare des textes sans les nombres : `kz.py` compte les lignes, `nd.py` non.
+- « Deine Schritte nach Profil » et son bouton « Abläufe zeigen » ne reviennent pas : ordre du Chef.
+
+## J'attends
+MA-3 : J1, J8, « Abbrechen » dans Tank · MA-1 : J2, J4 · MA-TELEFON : J3, J6, et où il voyait le défaut du clavier · MA-2 : Tankbeleg de J5 · COORD4 : J7, et à qui vont J9 et la date.

@@ -39,7 +39,7 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 - **Fiches et fenêtres** ouvertes depuis les écrans du Sakra et du Teamleiter, 390 et 1440 (281 fenêtres avant chez le Teamleiter, 61 chez le Sakra), jouées sur b57acb64781 avec l'ancienne carte : une seule avait perdu son contenu, l'« Akte » (réparée, voir plus haut). Au plus 34 sortes de boutons par écran ; les boutons qui envoient, effacent ou enregistrent n'ont pas été touchés.
 - **Lage du Teamleiter** avec h123 : 6 825 de haut au lieu de 1 180 (7 459 avant). « Deine Schritte nach Profil » reste absent : ordre du Chef.
 - **Réglé** : `ma:platz_1223` et `ressourcen:platz_1223` sont éteintes en production depuis 09:21. Allumée, `ressourcen:platz_1223` raccourcit au téléphone Material (5 143 → 2 487), Kraftstoff (3 726 → 2 415) et Unterkunft (4 209 → 3 694) chez le Teamleiter, dans mon banc ; la cause exacte par écran n'est pas séparée.
-- Stammdaten du Teamleiter : les liens « Zu den Stundenlöhnen » et « Zu den Konditionen » ne sont plus là. Droit ou perte : pas vérifié (ABNAHME-2).
+- Stammdaten du Teamleiter, liens « Zu den Stundenlöhnen » et « Zu den Konditionen » : vus dans l'« avant » faux seulement ; voir la reprise.
 
 ## J1 à J8 : le cas exact (24.12., écrit à 09:30)
 Joué sur cd722aa4e0a et 8e8b22d0e34, téléphone 360, monde inventé. Rejouer : `scripts/ma-recette-1223/abend/tag1.js` et `tagrun.sh` sur c4/ma-recette-1223. Trois pannes : `netz` (plus de réseau, feuilles déjà chargées), `503` (toute requête sauf la connexion rend 503), `verloren` (la base écrit, la réponse se perd).
@@ -59,7 +59,7 @@ Joué sur cd722aa4e0a et 8e8b22d0e34, téléphone 360, monde inventé. Rejouer :
 ## Troisième passage, 24.12. vers 09:50 (production c86d304fe36, h129, `ma:platz_1223` et `ressourcen:platz_1223` éteintes)
 - **App du Mitarbeiter**, six personnes, huit pages et les rubriques d'Anträge, 390 : une seule liste encore raccourcie, Anträge › Leistungsnachweise (10 lignes sur 88 à 112) ; 8a9d5909807 (MA-3) la rend, il attend dans la file. Stunden, Tank, Material, Heute et Plan : tout est là.
 - **Teamleiter**, 390 et 1440 : listes encore raccourcies, Material › QR-Verfolgung (Z4, dans la file) et Stammdaten au téléphone (S2, dans la file). « Alle zeigen (7) » dans Fahrgemeinschaft, « (12) » dans Koordination et « (10) » dans Datencenter sont dans des blocs que je n'ai pas vus avant.
-- **Material, « An das Team des Tages »** chez le Teamleiter : absent, à 390 et 1440. Cause : la clé `material_tagesnachricht_schreibrecht` ; seul un profil qui a le droit d'écrire Material garde le champ. Z4 a joué avec le profil Chef, où il est là.
+- **Material, « An das Team des Tages »** : RIEN DE PERDU, Z4 avait raison. Mon « avant » était faux : `CLES-PROD-1222-0816` écrit « autre » pour 509 clés, le banc les éteignait. Avec la carte corrigée, le Teamleiter ne voyait pas ce champ le 22.12. non plus (clé `material_tagesnachricht_schreibrecht`).
 - **« Abläufe zeigen »** était le bouton du bloc « Deine Schritte nach Profil » : il part avec lui, ordre du Chef. Rien à remettre.
 - **J5**, a8a670e55b1, serveur en 503, app ouverte puis app rouverte : LN et Krankmeldung avec photo BON (gardés, partis seuls, une fois en base, aucun texte brut). **Tankbeleg PAS BON** : « Monat 2026-12 ist abgeschlossen — zuerst den Monat wieder öffnen », faux, et rien n'est gardé.
 - **J9, nouveau** : Krankmeldung encore dans le téléphone (503), Heute dit « Krank gemeldet · Gesendet um 09:33. Die Einsatzleitung bestätigt noch und plant um. » Attendu : pas « Gesendet » avant l'arrivée.
