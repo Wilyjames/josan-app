@@ -6,7 +6,7 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
-- 3fe829516322757f7ff0b1e2c5ff2afbc48a4db7 | c4/lexoffice-zuschneiden-1224 | Tankbeleg : rogner jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
+- cf9c9ac91d8e243a0efb7e142d3904f5902094ba (remplace 3fe82951632, le contient) | c4/lexoffice-pruefung-1224 | Tankbeleg : dans la Prüfung, « ✂ Zuschneiden » est de nouveau à côté de chaque pièce et « Prüfen » se débloque par les deux liens ; rogner reste possible jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
 - 01beac38482b14b2d118b4c419ef6af314ced689 | c4/listen-schatten-1224 | Longues listes : l'ombre du bas ne passe plus par une animation du navigateur, qui figeait un banc Chromium (CSS-BUERO, mesuré à 390 et 1440 : l'app, elle, ne se fige pas ; pas urgent) | — | —
 - 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 - e3a244494f693df9e559d6c1c7fbc135457af06d | c4/lot-ja-recht-1224 | « Ja » à un ordre : le droit se vérifie d'abord, un compte sans droit n'apprend plus rien de l'ordre (rien de visible pour le Chef) | 20261224001700, seule (supabase/migrations) ; attendre « kein warning » | —
@@ -32,4 +32,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 06:57 | e693a0bb127 | h104, réunion (la dernière) |
 | 07:05 | 73884fbbf7f | h105 = c4/h98-naechste-1224 @ e95490ce4d8, avec trois clés à 07:10 |
 | 08:09 | 5377c162bdf | h109 = c4/planungsassistent-oben-1224 @ e23292700f3 ; `seite:ein_block_1224` éteinte en production à 08:10 (test 08:07) ; `planung:kasten_fluss_1121` éteinte à 08:00 |
-| 08:14 | clé seule | `css:info_unten_1223` éteinte (test 08:12, production 08:14) : ordre du Chef, « Remets exactement le plan assistant complet comme c'était avant » ; Optimierbar, Planungsqualität, Matrix, Reihenfolge, Plan / Ist remontent. Ne pas la rallumer. |
+| 08:13 | clé seule | `css:info_unten_1223` éteinte (test 08:12, production 08:13:42) : ordre du Chef, « Remets exactement le plan assistant complet comme c'était avant » ; Optimierbar, Planungsqualität, Matrix, Reihenfolge, Plan / Ist remontent. Ne pas la rallumer. |
