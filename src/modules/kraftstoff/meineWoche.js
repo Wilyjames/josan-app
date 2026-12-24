@@ -9,8 +9,8 @@ import { euro } from "../../lib/format.js";
 
 const zahl = (n) => (Number.isFinite(+n) ? (Math.round(+n * 10) / 10).toString().replace(".", ",") : "0");
 
-/** `[{ key, label, wert, sub, neg }]` — les cinq cases ; `z` null = pas de ligne. */
-export function meineWocheKacheln(z) {
+/** `[{ key, label, wert, sub, neg }]` — les cinq cases ; `z` null = pas de ligne. `ungewiss` : la lecture des demandes est tombée ou en route → un 0 n'est pas un 0 payé. */
+export function meineWocheKacheln(z, { ungewiss = false } = {}) {
   if (!z) return [];
   const s = z.schaetzung || {};
   const schaetzWert = !s.fahrten ? "—" : (!s.vollstaendig && s.offen >= s.fahrten) ? "—" : euro(s.eur);
@@ -18,13 +18,14 @@ export function meineWocheKacheln(z) {
     : (!s.vollstaendig && s.offen >= s.fahrten) ? `${s.offen} × nicht berechnet`
       : `${s.fahrten} ${s.fahrten === 1 ? "Fahrt" : "Fahrten"} mit Auto · ${zahl(s.km)} km` + (s.vollstaendig ? "" : ` · ${s.offen} × nicht berechnet`);
   const ohneBeleg = (z.restOhneBeleg || []).length;
+  const geld = (n) => (ungewiss && !+n ? "–" : euro(n || 0)), nichts = ungewiss ? "nicht gelesen" : "noch nichts ausgezahlt";   // MA-3 24.12 (S9)
   return [
     { key: "schaetz", label: "Schätzung", wert: schaetzWert, sub: schaetzSub, neg: false },
-    { key: "ausg", label: "Ausgezahlt (Schicht)", wert: euro(z.ausgezahlt), sub: +z.ausgezahlt > 0 ? "ausgezahlt" : "noch nichts ausgezahlt", neg: false },
-    { key: "ohne", label: "Ausgezahlt (ohne Auto)", wert: euro(z.ohneAuto || 0), sub: "Schicht ohne „Du fährst“", neg: false },
-    { key: "auss", label: "Außerhalb des Plans", wert: euro((z.ausserhalb && z.ausserhalb.summe) || 0), sub: "Besonderheiten", neg: false },
-    { key: "rest", label: "Rest", wert: z.rest == null ? "—" : euro(z.rest),
-      sub: ohneBeleg ? `${ohneBeleg} × Tankbeleg fehlt` : (+z.ausgezahlt > 0 ? "Ausgezahlt − Tankbeleg" : "noch nichts ausgezahlt"), neg: z.rest != null && z.rest < 0 },
+    { key: "ausg", label: "Ausgezahlt (Schicht)", wert: geld(z.ausgezahlt), sub: +z.ausgezahlt > 0 ? "ausgezahlt" : nichts, neg: false },
+    { key: "ohne", label: "Ausgezahlt (ohne Auto)", wert: geld(z.ohneAuto), sub: "Schicht ohne „Du fährst“", neg: false },
+    { key: "auss", label: "Außerhalb des Plans", wert: geld(z.ausserhalb && z.ausserhalb.summe), sub: "Besonderheiten", neg: false },
+    { key: "rest", label: "Rest", wert: z.rest == null ? "—" : geld(z.rest),
+      sub: ohneBeleg ? `${ohneBeleg} × Tankbeleg fehlt` : (+z.ausgezahlt > 0 ? "Ausgezahlt − Tankbeleg" : nichts), neg: z.rest != null && z.rest < 0 },
   ];
 }
 

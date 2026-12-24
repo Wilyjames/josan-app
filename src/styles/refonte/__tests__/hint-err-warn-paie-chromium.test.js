@@ -331,7 +331,7 @@ describe("⑤ garde statique", () => {
     L(ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'); L(ZS, 62, '<div className="sec-b">');
     L(ZRZ, 78, '<div className="fns zr-uez" data-testid="uez-falsch">');
     L(APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}');
-    L(APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(titelOhneNull(t))}</span>');
+    L(APP, 883, '<div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(');   // le titre lui-même : t, ou titelOhneNull(t) depuis le 23.12.
     L(APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}');
     L(APP, 16018, "return(<div>"); L(APP, 16019, '<Sec n="%" t="ZUSCHLAG-REGELN'); L(APP, 16021, '<div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">');
     L(APP, 16032, '<td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat"'); L(APP, 16032, "<UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole}");
@@ -376,7 +376,7 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db"];
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports)
 const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((x) => c.startsWith(x));
 const ABW_PAARE = [
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
@@ -387,6 +387,8 @@ const ABW_PAARE = [
   [/\(\{zahlOderStrich\(offen\.length, QUELLE\.abwesend\)\}\)/g, "({offen.length})", 2],
   [/ queryClient\.invalidateQueries\(\{ queryKey: \["vertretung"\] \}\);/g, "", 2],
   [/\{resturlaubWort\(rest\.get\(z\.name\), z\)\}/g, '{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}', 1],
+  // 24.12.2026 : ein gewählter Monat sagt nicht « Niemand … », wenn die Abwesenheiten nicht gelesen wurden
+  [/\{raster\.zeilen\.length \|\| !abwUngelesen \? (<MonatsRaster raster=\{raster\} \/>) : <div className="hint" role="status">\{tt\("nicht gelesen — die Abwesenheiten konnten nicht geladen werden"\)\}<\/div>\}/g, "<MonatsRaster raster={raster} />", 1],
 ];
 const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [...x.matchAll(neu)].length; if (da > n) throw new Error(`NON PROUVÉ : ${neu} trouvé ${da} fois`); return x.replace(neu, () => alt); }, t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");

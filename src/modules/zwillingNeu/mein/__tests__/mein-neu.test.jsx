@@ -18,7 +18,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("zeigt die ganze gemeinsame Liste in ihrem Rahmen, die vorderen fünf zuerst, ein Hauptknopf (Chef, 23.12., 22:31)", () => {
     const h = bild(), alle = [...LISTE.vorn, ...LISTE.karten.filter((k) => !LISTE.vorn.some((v) => v.id === k.id))];
     expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual([...alle.filter((e) => e.meins !== false), ...alle.filter((e) => e.meins === false)].map((e) => e.id));
-    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.eintraege.length}</b> offen`);
+    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.zeilen.length}</b> offen`);
     expect(LISTE.vorn.length).toBeLessThanOrEqual(5); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
   it("Reihenfolge: jetzt, getan, danach, dann die Vorschläge", () => {
@@ -33,7 +33,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("ein Thema, das niemand gemessen hat, steht unter « Nach Thema » als nicht gelesen, ohne Zahl und ohne Knopf", () => {
     const h = bild({ liste: { ...LISTE, themenOffen: [{ regel: "rechnung_fehlt", thema: "Fehlende Rechnungen" }] } });
-    expect(h).toContain('data-thema="rechnung_fehlt" data-ungelesen=""><b>–</b><span>Fehlende Rechnungen<small>nicht gelesen</small></span></li>'); expect(bild()).not.toContain("data-ungelesen=\"\"><b>");
+    expect(h).toContain('data-thema="rechnung_fehlt" data-ungelesen=""><b>–</b><span>Fehlende Rechnungen<small>nicht gelesen</small></span></li>'); expect(bild({ liste: { ...LISTE, themenOffen: [] } })).not.toContain("data-ungelesen=\"\"><b>");
   });
   it("sagt, dass die Aufträge die des ganzen Büros sind, und dass 200 nicht alle sind", () => {
     expect(bild()).toContain("im ganzen Büro"); expect(bild()).not.toContain("für dich getan");
@@ -58,7 +58,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toContain(`<b>${l.zeilen.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });

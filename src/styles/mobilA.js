@@ -9,6 +9,8 @@
 //  Bancs : src/__tests__/mobil-a/ (Chromium, l'app vraie en démonstration, au doigt).
 // ============================================================
 
+import { LANG, LANG_TABELLE, LANG_TBL, LISTEN_BOX_1224_CSS } from "./listenBox1224.js";
+
 export const MOBIL_A_CSS = `
 /* ===== MOBIL-A · P2-1 — Anträge : « Ablehnen » coupé à 320 px =====
    La rangée des gestes d'une carte Urlaub/Krank (.antrag-btns) ne passait jamais à la ligne : 315 px de boutons dans
@@ -27,9 +29,11 @@ export const MOBIL_A_CSS = `
    l'ancêtre qui défile VRAIMENT, sichtbarWurzel.js — sans débord, c'est la fenêtre) ; l'en-tête collant d'un
    .table-scroll / .tbl-wrap ne colle plus au téléphone (il collait à l'intérieur de la boîte) — la Corbeille
    (.pk-rahmen), seule liste bâtie pour coller, n'est pas visée. Les fenêtres (modale, feuille, dialogue) gardent
-   leurs boîtes. */
+   leurs boîtes.
+   24.12.2026, ordre du Chef : une LONGUE liste (plus de quatre lignes) défile dans sa boîte ; ce bloc ne vaut plus que pour
+   les courtes (listenBox1224.js). */
 @media (max-width:620px){
- :is(.cock-cols .sec-b,.kf-liste,.table-scroll,.tbl-wrap,.table-scroll.tbl-karten>.tbl,.co-finanzen .fin-bst-liste):not(.modal *,.modal-bg *,[role=dialog] *,.mx-sheet *){max-height:none!important;overflow-y:visible!important}
+ :is(.cock-cols .sec-b:not(${LANG}),.kf-liste:not(${LANG}),:is(.table-scroll,.tbl-wrap):not(${LANG_TABELLE}),.table-scroll.tbl-karten>.tbl:not(${LANG_TBL}),.co-finanzen .fin-bst-liste:not(${LANG})):not(.modal *,.modal-bg *,[role=dialog] *,.mx-sheet *){max-height:none!important;overflow-y:visible!important}
 }
 
 /* ===== MOBIL-A · P2-4 — tableaux très larges : la première colonne colle =====
@@ -88,4 +92,4 @@ export const MOBIL_A_CSS = `
  .rk-plus{display:inline-flex;align-items:center;justify-content:center;opacity:.75;position:relative}
  .rk-plus::after{content:"";position:absolute;left:50%;top:50%;width:var(--tap,44px);height:var(--tap,44px);transform:translate(-50%,-50%)}
 }
-`;
+` + LISTEN_BOX_1224_CSS;

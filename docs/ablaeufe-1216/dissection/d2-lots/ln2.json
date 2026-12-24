@@ -182,12 +182,12 @@
    ]
   },
   "src/modules/ln/klaerungFrist.js": {
-   "lignes": 59,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     59,
-     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur."
+     61,
+     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 23.12 : le format de date de Berlin est construit une seule fois (BERLIN), même résultat."
     ]
    ]
   },

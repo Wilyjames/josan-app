@@ -34,6 +34,7 @@ async function probe(fn) {
 
 beforeAll(async () => {
   W = await welt(); db = W.db;
+  await W.db.exec(fs.readFileSync("supabase/rollback/20261223647000_waisen_nur_neues_1223_inverse.sql", "utf8"));   // ce banc juge le corps d'avant 20261223647000 (c2-waisen-1223) : son retour le remet
   await db.exec(altDef);
   await q("set session_replication_role = replica");
   const datei = (id) => q("insert into public.app_state (key, value, updated_at) values ($1, $2, now() - interval '2 hours')", ["file:" + id, JSON.stringify({ name: "f", data: "d".repeat(500) })]);

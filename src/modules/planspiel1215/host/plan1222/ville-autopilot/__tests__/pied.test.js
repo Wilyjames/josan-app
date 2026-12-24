@@ -16,8 +16,8 @@ describe("K7 · le branchement", () => {
 describe("K7 · lire et écrire", () => {
   it("hors Leitung : rien n'est demandé ; une lecture qui tombe vaut null", async () => {
     const leser = { faelle: vi.fn(async () => { throw new Error("x"); }), regler: vi.fn(async () => ({ verlauf: [] })) };
-    expect(await autopilotLesen({ profil: "einsatzleiter", leitung: false, leser })).toEqual({ faelle: null, regler: null, seite: null, seit: null }); expect(leser.faelle).not.toHaveBeenCalled();
-    expect(await autopilotLesen({ profil: "chefin", leitung: true, leser })).toEqual({ faelle: null, regler: { verlauf: [] }, seite: null, seit: null });
+    expect(await autopilotLesen({ profil: "einsatzleiter", leitung: false, leser })).toEqual({ faelle: null, regler: null, seite: null }); expect(leser.faelle).not.toHaveBeenCalled();
+    expect(await autopilotLesen({ profil: "chefin", leitung: true, leser })).toEqual({ faelle: null, regler: { verlauf: [] }, seite: null });
   });
   it("le geste existant : droit d'abord, raison transmise", async () => {
     const autonomieSetzen = vi.fn(async () => ({ vorher: 2, stufe: 3 }));

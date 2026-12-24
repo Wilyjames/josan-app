@@ -101,6 +101,7 @@ const abgleichHtml = (LA, inv, kannSchreiben) => r(h(LA, { mat: { inventar: inv,
 
 /** 24.12 (A5) — CE QUE LE LAGER-ABGLEICH A CHANGÉ DEPUIS, EXPRÈS ET SANS CETTE CLÉ (c65e2906858, c85b4d3d7e1 : « reicht · danach noch »,
  *  « Artikel noch nicht verbunden » ; abTag : le prochain jour à servir). Liste fermée [base, aujourd'hui] ; tout le reste : à l'octet. */
+const heuteDrin = (f, liste) => liste.filter(([, neu]) => fs.readFileSync(f, "utf8").includes(neu));   // une tête qui n'a pas (encore) reçu un de ces changements : il n'est pas appliqué à la base non plus
 const SEIT_BEDARF = [
   ["    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso;", "    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso; if (v.dateIso && berlinTag(v.dateIso) >= berlinTag(now) && (!g.abTag || berlinTag(v.dateIso) < g.abTag)) g.abTag = berlinTag(v.dateIso);"],
   ["      dateIso: g.dateIso, zeilen: g.zeilen,", "      dateIso: g.dateIso, zeilen: g.zeilen, ...(g.abTag ? { abTag: g.abTag } : {}),"],
@@ -127,7 +128,7 @@ describe("② AUS : à l'octet comme la prod 68cdb3a561", () => {
   it.each(AUS_WERTE)("rattachement, vereinheitlichen, calcul du Lager — %s", async (v) => {
     await lade(karte(v));
     const nameBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/materialName.js`));
-    const bedarfBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/lagerBedarf.js`, [...SEIT_BEDARF, ['from "./materialName.js"', `from "./${path.basename(KOPIEN[KOPIEN.length - 1])}"`]]));
+    const bedarfBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/lagerBedarf.js`, [...heuteDrin(`${MAT}/lagerBedarf.js`, SEIT_BEDARF), ['from "./materialName.js"', `from "./${path.basename(KOPIEN[KOPIEN.length - 1])}"`]]));
     const nameNeu = await import("../../modules/material/materialName.js");
     const bedarfNeu = await import("../../modules/material/lagerBedarf.js");
     const alt = await rechnen(bedarfBasis), neu = await rechnen(bedarfNeu);
@@ -141,7 +142,7 @@ describe("② AUS : à l'octet comme la prod 68cdb3a561", () => {
   });
   it.each(AUS_WERTE)("l'onglet Lager-Abgleich rendu à l'octet — %s", async (v) => {
     await lade(karte(v));
-    const { default: Basis } = await import(/* @vite-ignore */ basisKopie(`${MAT}/components/LagerAbgleich.jsx`, SEIT_ABGLEICH));
+    const { default: Basis } = await import(/* @vite-ignore */ basisKopie(`${MAT}/components/LagerAbgleich.jsx`, heuteDrin(`${MAT}/components/LagerAbgleich.jsx`, SEIT_ABGLEICH)));
     const { default: Neu } = await import("../../modules/material/components/LagerAbgleich.jsx");
     for (const [, inv] of Object.entries(INVENTARE)) for (const k of [true, false]) {
       const a = abgleichHtml(Basis, inv, k), b = abgleichHtml(Neu, inv, k);

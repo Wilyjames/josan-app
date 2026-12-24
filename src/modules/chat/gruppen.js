@@ -6,7 +6,7 @@
 //  règles d'affichage (pures) et le chemin vers le serveur, ou vers le magasin
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel
+import { DEMO } from "../../lib/storage.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel
 import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
@@ -118,7 +118,7 @@ const server = {
   nachweise: () => geteiltLesen(["team", "nachweise"], () => rpc("team_gruppen_meine_nachweise", {}), { frischMs: LESE_FRISCH_MS }),   // LOT M : le retour sur le Profil ne relit pas (30 s ; oubli : bestaetigen, cloche, compte)
   // Z1 F5b (13.12, tableau C l. 104, 20261213730800) : pour le bureau (schreiben.plan), je Mitarbeiter-ID le nombre de Lesebestätigungen
   // d'Unterweisung encore ouvertes — [{ mitarbeiter_id, offen }], rien d'autre (ni texte, ni groupe). Refus / panne : l'erreur monte.
-  unterweisungOffenBuero: () => rpc("team_unterweisung_offen_buero", {}),
+  unterweisungOffenBuero: () => vorabRuf("team_unterweisung_offen_buero", REGEL.PLAN_SCHREIBEN, () => rpc("team_unterweisung_offen_buero", {}), { warten: true }),
 };
 
 // ------------------------------------------------------------

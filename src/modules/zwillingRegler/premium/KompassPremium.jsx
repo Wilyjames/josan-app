@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
+import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -46,9 +47,24 @@ function Aufgabe({ a, erst, onGehZu, onVertagen, onAblehnen }) {
   );
 }
 
+/** S5 (24.12) : la même chose en beaucoup d'exemplaires — une ligne, et ses cas derrière un toucher, chacun avec ses gestes. */
+function Gruppe({ z, erst, onGehZu, onVertagen, onAblehnen }) {
+  return (
+    <ZpZeile erst={erst} data-anker="kompass-gruppe" data-regel={z.regel} data-entscheidung={z.faelle.map((a) => a.id).join(" ")}
+      vorne={<ZpStatus stand={SCHWERE[z.schwere] || "info"} />}
+      titel={`${zeilenTitel(z)}${z.monat ? "" : ` ×${z.anzahl}`}`}
+      meta={[zeilenStunden(z), z.verantwortlichLabel ? tt(z.verantwortlichLabel) : ""].filter(Boolean).join(" · ")}
+      rechts={typeof onGehZu === "function" ? <ZpAktion art={erst ? "prim" : "sek"} data-anker="kompass-gruppe-oeffnen" onClick={() => { zeileVorOeffnen(z); onGehZu(z.aktion.view, z, z.aktion.anker); }}>{tt(zeilenKnopf(z))}</ZpAktion> : null}
+      mehr={<FaelleBox anzahl={z.anzahl} wort={z.monat ? "Schichten zeigen" : "Fälle zeigen"} label={zeilenTitel(z)} anker="kompass-gruppe-faelle">
+        {() => <ZpListe>{z.faelle.map((a) => <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />)}</ZpListe>}
+      </FaelleBox>} />
+  );
+}
+
 export default function KompassPremium({ kompass = null, titel = "Kompass", onGehZu = null, onVertagen = null, onAblehnen = null }) {
   const gelesen = kompass && kompass.gelesen === true;
   const aufgaben = gelesen ? kompass.aufgaben : [];
+  const zeilen = zeilenVon(aufgaben, gelesen ? kompass.lohnMinuten : null), ohneWen = zeilen.filter((a) => a.verantwortlichFehlt).length, ohneFrist = zeilen.filter((a) => a.fristFehlt).length;   // S5 (24.12) : le nombre dit des lignes, le même partout
   const vertagt = gelesen ? kompass.vertagt || [] : [];
   const stumm = gelesen ? kompass.stumm || [] : [];
   const rot = aufgaben.filter((a) => a.schwere === "rot").length;
@@ -56,18 +72,18 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
     <Zp anker="kompass">
       <ZpKarte held ton={rot ? "gefahr" : gelesen && !aufgaben.length ? "ok" : undefined} labelledby="zp-kp-t">
         <ZpKopf marke={tt("Zwilling · Entscheidungen")} titel={tt(titel)} id="zp-kp-t" klein
-          zahl={gelesen ? { wert: String(aufgaben.length), label: tt(aufgaben.length === 1 ? "offene Entscheidung" : "offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
+          zahl={gelesen ? { wert: String(zeilen.length), label: tt(zeilen.length === 1 ? "offene Entscheidung" : "offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
         {!gelesen ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(NICHT_GEMESSEN)} anker="kompass-ungelesen" /> : (
           <>
-            {kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0 ? (
+            {ohneWen > 0 || ohneFrist > 0 ? (
               <ZpZahlen label={tt("Lücken")}>
-                <ZpZahl label={tt(OHNE_VERANTWORTLICHEN)} wert={String(kompass.ohneVerantwortlichen || 0)} ton={kompass.ohneVerantwortlichen ? "warn" : "ok"} anker="kompass-luecken-verantwortlich" />
-                <ZpZahl label={tt(OHNE_FRIST)} wert={String(kompass.ohneFrist || 0)} ton={kompass.ohneFrist ? "warn" : "ok"} anker="kompass-luecken-frist" />
+                <ZpZahl label={tt(OHNE_VERANTWORTLICHEN)} wert={String(ohneWen)} ton={ohneWen ? "warn" : "ok"} anker="kompass-luecken-verantwortlich" />
+                <ZpZahl label={tt(OHNE_FRIST)} wert={String(ohneFrist)} ton={ohneFrist ? "warn" : "ok"} anker="kompass-luecken-frist" />
               </ZpZahlen>
             ) : null}
             {aufgaben.length ? (
               <ZpListe label={tt("Offene Entscheidungen")}>
-                {aufgaben.map((a, i) => <Aufgabe key={a.id} a={a} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />)}
+                {zeilen.map((a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; })}
               </ZpListe>
             ) : <ZpLeer titel={tt("Für diese Rolle steht nichts offen.")} text={tt("Die Warteschlange wurde gelesen.")} anker="kompass-leer" />}
             <ZpRuhig anzahl={vertagt.length} wort={vertagt.length === 1 ? "vertagte Entscheidung" : "vertagte Entscheidungen"} anker="kompass-vertagt-box">

@@ -4,7 +4,7 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
@@ -504,7 +504,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       {!laedt && !anfragen.length &&
         <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
           <span className="empty-ic">⛽</span>
-          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div></LeerOderFehlerSchalter>}
+          {tt(leerSatz("Noch keine Kraftstoff-Anfrage — starte oben deine erste.", QUELLE.kraftstoff))}</div></LeerOderFehlerSchalter>}
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);

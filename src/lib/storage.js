@@ -439,7 +439,7 @@ function abwesendGilt(key){const a=abwesend.get(key);if(!a)return false;let ok;
     ok=Date.now()-a.ab<=ABWESEND_MS&&a.konto===kontoJetzt()&&versionen.get(key)===a.stand&&ausstandWert(key)==null&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key)
       &&!!s&&typeof s.abwesendStillSeit==="function"&&s.abwesendStillSeit(key,a.ab)===true;}catch{ok=false;}
   if(!ok)abwesend.delete(key);return ok;}
-export function _abwesendFuerBank(){return{ABWESEND_MS,n:abwesend.size,hat:(k)=>abwesend.has(k)};}
+/** MA-1 24.12 : « Erneut laden » fragt den Server wirklich — was leer ankam (abgelehnt oder gestört : 200, ohne Zeile), gilt nicht zwei Minuten als « gibt es nicht ». */export function abwesendVergessen(praefix){for(const k of [...abwesend.keys()])if(k.startsWith(praefix))abwesend.delete(k);}export function _abwesendFuerBank(){return{ABWESEND_MS,n:abwesend.size,hat:(k)=>abwesend.has(k)};}
 function versionWertMerken(key,r,stand,ab){
   if(!VERSIONS_GEPRUEFT.has(key))return;   // PERF-0311 ② (03.11) : + `ab` (départ de la lecture) et le compte — la copie sert sans aller-retour tant que la Echtzeit n'a rien dit de la clé (gleicheVersion) ; sans `am` (part du MA, porte des tables) elle ne sert QUE par ce chemin
   if(r&&typeof r.value==="string"&&stand&&stand.da&&stand.v!=null&&stand.v===r.version)geprueftWerte.set(key,{v:stand.v,am:r.am||null,raw:r.value,ab:Number.isFinite(ab)?ab:0,konto:kontoJetzt(),nurFrisch:!r.am});else geprueftWerte.delete(key);}
@@ -1964,7 +1964,7 @@ function mitSchreibFrist(lauf,key){
 export function spiegelVergessen(){
   if(typeof localStorage==="undefined")return 0;
   try{
-    const praefixe=["spiegel:",SPIEGELSTAND("")];
+    const praefixe=["spiegel:",SPIEGELSTAND(""),"josan:ma:letzter_plan"];   /* MA-1 : ses Schichten gardées pour une panne partent avec son compte */
     const weg=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}

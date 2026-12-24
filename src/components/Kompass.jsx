@@ -30,6 +30,7 @@ import {
   NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS,
 } from "../lib/kompass.js";
 import { premiumUeberallAn } from "../modules/zwillingRegler/premium/schalter.js"; import KompassPremium from "../modules/zwillingRegler/premium/KompassPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
+import { zeilenVon } from "../lib/entscheidungZeilen.js"; import FaelleBox from "./FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "./zeilenWorte.js";
 
 /** Une ligne qui NOMME un manque. Elle ne remplace pas une valeur : elle dit
  *  qu'il n'y en a pas, ce qui n'est pas la même chose qu'un vide. */
@@ -126,6 +127,27 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
   );
 }
 
+/** S5 (24.12) : la même chose en beaucoup d'exemplaires — une ligne, et ses cas derrière un toucher, chacun avec ses gestes. */
+function Gruppe({ z, onGehZu, onVertagen, onAblehnen }) {
+  const stunden = zeilenStunden(z);
+  return (
+    <li className={"kp-a kp-" + (z.schwere || "info")} data-anker="kompass-gruppe" data-regel={z.regel} data-entscheidung={z.faelle.map((a) => a.id).join(" ")}>
+      <div className="kp-a-kopf">
+        <span className="kp-ic" aria-hidden="true">{z.ic}</span>
+        <b className="kp-a-text">{zeilenTitel(z)}</b>
+        {z.monat ? null : <span className="sm-chip">{z.anzahl}</span>}
+      </div>
+      <div className="kp-a-namen">{[stunden, z.verantwortlichLabel ? tt(z.verantwortlichLabel) : ""].filter(Boolean).join(" · ")}</div>
+      <FaelleBox anzahl={z.anzahl} wort={z.monat ? "Schichten zeigen" : "Fälle zeigen"} label={zeilenTitel(z)} anker="kompass-gruppe-faelle">
+        {() => <ul className="kp-liste">{z.faelle.map((a) => <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />)}</ul>}
+      </FaelleBox>
+      {typeof onGehZu === "function" ? <div className="aktionen-unten kp-akt">
+        <button className="btn-prim" data-anker="kompass-gruppe-oeffnen" onClick={() => { zeileVorOeffnen(z); onGehZu(z.aktion.view, z, z.aktion.anker); }}>{tt(zeilenKnopf(z))}</button>
+      </div> : null}
+    </li>
+  );
+}
+
 export default function Kompass({
   kompass = null, titel = "Kompass", onGehZu = null,
   onVertagen = null, onAblehnen = null,
@@ -147,27 +169,28 @@ export default function Kompass({
   }
 
   const { aufgaben, vertagt, stumm } = kompass;
+  const zeilen = zeilenVon(aufgaben, kompass.lohnMinuten), ohneWen = zeilen.filter((a) => a.verantwortlichFehlt).length, ohneFrist = zeilen.filter((a) => a.fristFehlt).length;   // S5 (24.12) : des lignes, le même nombre partout
   return (
     <section className="kp" data-anker="kompass">
       <h3 className="kp-h">
         <span>{tt(titel)}</span>
         {aufgaben.length
-          ? <span className="sm-chip" data-anker="kompass-anzahl">{aufgaben.length}</span>
+          ? <span className="sm-chip" data-anker="kompass-anzahl">{zeilen.length}</span>
           : null}
       </h3>
 
       {/* LE §9 VEUT QUE L'ABSENCE SE VOIE. Elle se voit sur chaque ligne ; ce
           bandeau la rend lisible sans faire défiler toute la liste. */}
-      {(kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0)
+      {(ohneWen > 0 || ohneFrist > 0)
         ? <div className="kp-luecken" data-anker="kompass-luecken">
-          {kompass.ohneVerantwortlichen > 0
+          {ohneWen > 0
             ? <span data-anker="kompass-luecken-verantwortlich">
-              <span className="sm-chip">{kompass.ohneVerantwortlichen}</span>
+              <span className="sm-chip">{ohneWen}</span>
               {" "}{tt(OHNE_VERANTWORTLICHEN)}</span>
             : null}
-          {kompass.ohneFrist > 0
+          {ohneFrist > 0
             ? <span data-anker="kompass-luecken-frist">
-              <span className="sm-chip">{kompass.ohneFrist}</span>
+              <span className="sm-chip">{ohneFrist}</span>
               {" "}{tt(OHNE_FRIST)}</span>
             : null}
         </div>
@@ -175,8 +198,9 @@ export default function Kompass({
 
       {aufgaben.length
         ? <ul className="kp-liste" data-anker="kompass-liste">
-          {aufgaben.map((a) => (
-            <Aufgabe key={a.id} a={a} onGehZu={onGehZu}
+          {zeilen.map((a) => (a.gruppe
+            ? <Gruppe key={a.id} z={a} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />
+            : <Aufgabe key={a.id} a={a} onGehZu={onGehZu}
               onVertagen={onVertagen} onAblehnen={onAblehnen} />))}
         </ul>
         : <p className="sm-leer" data-anker="kompass-leer">

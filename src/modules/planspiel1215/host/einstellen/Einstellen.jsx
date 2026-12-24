@@ -5,7 +5,7 @@
 //  La logique est dans steuerung.js (pure) ; ici seulement l'affichage. Crème et or, aucune liste déroulante, aucun champ date ou heure.
 // ============================================================
 import { useState } from "react";
-import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, wertText, schrittWert, TEXT, GRUND_MIN, GRUND_MAX } from "./steuerung.js";
+import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, wertText, schrittWert, TEXT, GRUND_MAX } from "./steuerung.js";
 
 // VISUEL 1219 (PLANSPIEL-3, audit du téléphone) + arbitrage COORD 07:07 : même crème et or ; gris, grauText et or foncé passent
 // AA 4,5:1 sur le fond réel — grau #665e50 : 5,93 crème · 5,43 crème2 · 4,87 grauHell (zeileGrau/aus) ; grauText #6b6252 (ZUGANG-C1,
@@ -136,7 +136,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
     );
   }
 
-  const kannProbe = aktiv && (netz ? String(grund).trim().length >= GRUND_MIN && (!netzWahl(z) || wert != null) : wert != null);
+  const kannProbe = aktiv && (netz ? (!netzWahl(z) || wert != null) : wert != null);
   const kannJa = aktiv && z.darf === true && !!probe && probe.ok;   // « Ja » : le droit serveur, lu et vrai
   const eigene = verlauf.filter((e) => e.key === z.key);
   return (
@@ -156,13 +156,13 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
         <>
           {netz ? (
             <label style={{ display: "grid", gap: "0.3rem" }}>
-              <span>Grund (nötig, {GRUND_MIN} bis {GRUND_MAX} Zeichen)</span>
+              <span>Grund (freiwillig, höchstens {GRUND_MAX} Zeichen)</span>
               <input type="text" maxLength={GRUND_MAX} autoComplete="off" disabled={!aktiv} value={grund} style={aktiv ? S.eingabe : { ...S.eingabe, ...S.aus }}
                 onChange={(ev) => { setGrund(ev.target.value); setProbe(null); setFrage(false); }} />
             </label>
           ) : null}
           <div style={S.reihe}>
-            <button type="button" data-probe disabled={!kannProbe} title={kannProbe ? "" : !aktiv ? "Gerade nicht einstellbar" : netz ? `Erst einen Grund schreiben (mindestens ${GRUND_MIN} Zeichen) und einen Wert wählen` : "Erst einen Wert wählen"} style={knopf(kannProbe)} onClick={probeKlick}>{netz ? "Simulieren" : "Probe"}</button>
+            <button type="button" data-probe disabled={!kannProbe} title={kannProbe ? "" : !aktiv ? "Gerade nicht einstellbar" : "Erst einen Wert wählen"} style={knopf(kannProbe)} onClick={probeKlick}>{netz ? "Simulieren" : "Probe"}</button>
             {frage ? null : (
               <button type="button" data-ja disabled={!kannJa} title={kannJa ? "" : !aktiv ? "Gerade nicht einstellbar" : z.darf !== true ? "Dafür fehlt dein Recht in der App" : netz ? "Erst simulieren" : "Erst die Probe machen"} style={knopf(kannJa, true)} onClick={() => { if (kannJa) setFrage(true); }}>{netz ? "Übernehmen" : "Ja, so einstellen"}</button>
             )}

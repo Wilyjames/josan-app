@@ -89,7 +89,7 @@ import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
 import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";   import { V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */
 import { useCockpitBefund } from "../digzwBefund.js";
 import { DIGZW_CSS } from "../digzwStil.js";
-import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
+import { HEUTE_UNTERWEGS /* keinFalschesGruen */, kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
 import { cockpitDaten } from "./TeamCockpit.jsx";
 import { breitAttr, breitStil } from "../bueroBreite.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
@@ -363,7 +363,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   //  « gesehen » : les Berichte du jour ouverts dans CETTE session (état d'écran ; l'app n'a pas de trace serveur de lecture).
   const heuteAn = designAn();
   const heuteR = teamAus(useTeam(heuteAn ? heute : null, heuteAn ? heute : null));
-  const heuteDaten = useMemo(() => (heuteAn ? heuteListe(heuteR.team, heute, namen) : []), [heuteAn, heuteR.team, heute, namen]);
+  const heuteUnterwegs = heuteR.laden && !heuteR.team && keinFalschesGruenAn(); const heuteDaten = useMemo(() => (heuteAn ? (heuteUnterwegs ? HEUTE_UNTERWEGS : heuteListe(heuteR.team, heute, namen)) : []), [heuteAn, heuteR.team, heuteUnterwegs, heute, namen]);
   const [gesehen, setGesehen] = useState(() => new Set());
   const heuteOeffnen = (profil_id) => {
     setGesehen((alt) => (alt.has(profil_id) ? alt : new Set([...alt, profil_id])));
@@ -438,8 +438,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const premiumPanel = premium ? (
     <div role="tabpanel" data-panel={reiter} data-digzw="premium">
       {reiter === "cockpit" ? <V2Modi /> : null}{reiter === "cockpit" ? <UebersichtLage heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
-      {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
-      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
+      {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, laedt: laden && keinFalschesGruenAn(), ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
+      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...((laden || fehler) && !personen.length && keinFalschesGruenAn() ? { personen: null } : {}), ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}
       {reiter === "auftraege" ? <LageAus lage={auftraegeLage(lagen.auftraege)} /> : null}
       {reiter === "vertretung" ? <LageAus lage={vertretungLage(lagen.vertretung)} /> : null}
@@ -454,12 +454,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => { setSignaleOffen(true); waehlen("stamm"); }} vorratWelt={vorratWelt} drole={drole} /></> : null}
         {reiter === "kalender" ? <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen}
           onMonatWaehlen={(j, m) => { setArt("monat"); setAnker(`${j}-${zwei(m)}-01`); }} /> : null}
-        {reiter === "lesen" ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}{designAn() ? <SchriftWahl /> : null}<PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+        {reiter === "lesen" ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}{designAn() ? <SchriftWahl /> : null}<PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden} fehler={fehler}
           datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })}
           {...(weiter ? { weiter } : {})} onAufgaben={aufgabenOeffnen} /></> : null}
         {reiter === "stamm" ? <>{designAn() && stammFokus
-          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
-          : <StammEditor konten={stammKonten} />}
+          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} nichtGelesen={!Array.isArray(konten)} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
+          : <StammEditor konten={stammKonten} nichtGelesen={!Array.isArray(konten)} />}
           {signaleAn() ? <ZwRuhig n={1} label="Signale aus dem Cockpit zuordnen" start={signaleOffen || breitBild} anker="digzw.signale"><SignaleReferenz heute={heute} /></ZwRuhig> : null}<HinweisAngaben heute={heute} /></> : null}
         {reiter === "stand" ? <ErfassungsStand heute={heute} bandMelden={false} onLage={melden.stand} /> : null}
         {reiter === "auftraege" ? <AuftraegeLeitung heute={heute} onLage={melden.auftraege} /> : null}
@@ -522,14 +522,14 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
             emplacement d'enfant (fragment sous la clé seulement) : clé AUS, l'arbre et les useId d'hier, à l'octet.
             n° 12 (M9) : sous design + dialog et pour l'Administration seule, la ligne « Nur lesen » en tête du fragment. */}
         {reiter === "lesen" && (designAn()
-          ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<SchriftWahl /><PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+          ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<SchriftWahl /><PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden} fehler={fehler}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })}
             {...(weiter ? { weiter } : {})} onAufgaben={aufgabenOeffnen} /></>
-          : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden}
+          : <PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden} fehler={fehler}
             datum={leser.datum} ansicht={leser.ansicht} onWahl={(id) => setLeser({ profil: id || null, datum: null, ansicht: null })} />)}
         {reiter === "stamm" && (designAn() && stammFokus
-          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
-          : <StammEditor konten={stammKonten} />)}
+          ? <StammEditor key={`fokus:${stammFokus.profil_id}`} konten={stammKonten} nichtGelesen={!Array.isArray(konten)} fokus={stammFokus} onZurueck={() => setReiter("lesen")} />
+          : <StammEditor konten={stammKonten} nichtGelesen={!Array.isArray(konten)} />)}
         {reiter === "stamm" && (signaleAn() ? <><SignaleReferenz heute={heute} /><HinweisAngaben heute={heute} /></> : <HinweisAngaben heute={heute} />)}
         {reiter === "stand" && <ErfassungsStand heute={heute} bandMelden={false} />}
         {reiter === "auftraege" && <AuftraegeLeitung heute={heute} />}

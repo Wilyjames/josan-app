@@ -1,7 +1,7 @@
 // MA-3 · 23.12.2026 — EINE Regel für alle Schirme : nicht gelesen ist nicht « 0 » und nicht « keine ».
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { zahlOderStrich, leerSatz, zahlenOhneNull, LUECKE_TEXT } from "../../lib/planUngelesen.js";
+import { zahlOderStrich, leerSatz, zahlenOhneNull, LUECKE_TEXT, QUELLE } from "../../lib/planUngelesen.js";
 import { leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js";
 import KpiKachel from "../../components/KpiKachel.jsx";
 import { berichteLibell } from "../../modules/v2/ansicht/libellen/modell.js";
@@ -34,4 +34,35 @@ describe("eine Lesung ist gefallen", () => {
       .toEqual([{ n: "–", text: "nicht gelesen", ton: "info" }, { n: "–", text: "offen", ton: "info" }, { n: 4, text: "offen", ton: "orange" }]);
     expect(berichteLibell({ erfasst: 0, gesamt: 12 }).zahl).toBe("nicht gemessen");
   });
+});
+it("Unterkunft : ohne gelesenen Plan nie « Buchung beenden? »", async () => {
+  const { default: Panel } = await import("../../modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx");
+  const { QueryClientProvider } = await import("@tanstack/react-query"); const { queryClient } = await import("../queryClient.js");
+  const u = [{ id: "u1", name: "Haus Übung", plaetze: 2, belegung: [{ id: "b1", name: "Elif Übungsberg", maId: "x", von: "2026-12-01", bis: "" }], belegungen: [{ id: "b1", name: "Elif Übungsberg", maId: "x", von: "2026-12-01", bis: "" }] }];
+  const h = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><Panel an unterkuenfte={u} weeks={[]} heute="2026-12-23" /></QueryClientProvider>);
+  expect(h()).toContain("Buchung beenden?"); leseFehlerMelden("plan:index", new Error("503")); expect(h()).toBe("");
+});
+it("Plan nicht gelesen : weder « 0 Einsätze » noch « Keine Woche vorhanden. »", async () => {
+  const { keineWocheText } = await import("../../lib/planUngelesen.js");
+  const T = await import("../../modules/v2/ansicht/tafel/tafelWelt.js"); const fn = T.tafelBild; const umfang = () => JSON.stringify(fn({ verdikte: [], kopie: false }, {}));
+  expect(keineWocheText()).toBe("Keine Woche vorhanden."); expect(umfang()).toContain("0 Einsätze dieser Woche");
+  leseFehlerMelden("plan:index", new Error("503"));
+  expect(keineWocheText()).toBe("Der Wochenplan ist gerade nicht geladen."); expect(umfang()).toContain("Einsätze dieser Woche nicht gelesen"); expect(umfang()).not.toContain("0 Einsätze");
+});
+it("Fenster der Bereiche : jede Leere hängt an ihrer eigenen Lesung ; ein Haken steht nie neben einer Lücke", async () => {
+  const { materialArWorte } = await import("../../modules/material/ausgabeRueckgabe.js");
+  const { leitstandKopfSatz } = await import("../../modules/kraftstoff/leitstandKopf.js");
+  const ar = () => materialArWorte().leerAusgabe, kf = () => leitstandKopfSatz({}, (t) => t);
+  expect(ar()).toBe("In dieser Woche wurde nichts ausgegeben."); expect(kf()).toBe("Alles erledigt.");
+  leseFehlerMelden("state:material", new Error("503"));
+  expect(ar()).toBe(LUECKE_TEXT); expect(kf()).toBe("Alles erledigt.");
+  expect(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.material)).toBe(LUECKE_TEXT);
+  leseFehlerMelden("state:fuelreq", new Error("503")); expect(kf()).toBe(LUECKE_TEXT);
+});
+it("Quartalsbilanz : nichts gelesen ist nicht « Kosten 0 €, kein Erlös » und nicht « 0 Tage geplant »", async () => {
+  const { wirtschaftBefund } = await import("../../modules/zwillingRegler/verhalten/geldZwilling.js");
+  const zeile = () => wirtschaftBefund({ zeilen: [{ baustelle: "Beispielhausen Bf", kosten: 0.48, kostenJeTag: { "": 0.48 }, erloes: 0 }], einsaetze: [], heute: "2026-12-23", von: "2026-10-01", bis: "2026-12-31" }).zeilen[0];
+  expect(zeile()).toMatchObject({ tag: "0", was: expect.stringMatching(/^bis heute: Kosten 0\s€, kein Erlös$/), grund: "Kein Einsatztag geplant" });
+  leseFehlerMelden("plan:index", new Error("503"));
+  expect(zeile()).toMatchObject({ tag: "–", was: "bis heute: noch nicht vollständig gelesen", grund: LUECKE_TEXT, warum: [LUECKE_TEXT] });
 });

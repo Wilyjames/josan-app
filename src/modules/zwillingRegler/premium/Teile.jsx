@@ -5,7 +5,7 @@
 //   couleur) · ZpZeile (ligne de liste) · ZpErst (action principale) · ZpAktion · ZpRuhig (repli) · ZpLeer · ZpFehler.
 //  Règle : un « non mesuré » ne s'affiche JAMAIS comme 0 — ZpZahl/ZpKopf reçoivent `wert == null` → « nicht gemessen ».
 // ============================================================
-import { useInsertionEffect } from "react";
+import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { ZP_CSS } from "./stil.js"; import { einheitText } from "./zahlen.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, ZeilenKnopf } from "./kachelKnopf1214.jsx";
 
@@ -75,8 +75,8 @@ export function ZpHeld({ wert = null, einheit = "", label = "", ton = undefined,
 
 export const ZpZahlen = ({ children, label = undefined }) => <ul className="zp-zahlen" aria-label={label}>{children}</ul>;
 /** Une tuile chiffrée. wert null = « nicht gemessen » en pointillés, jamais 0. */
-export function ZpZahl({ label, wert = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
-  const gemessen = wert != null && wert !== "";
+export function ZpZahl({ label, wert: wertRoh = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
+  const wert = zahlOderStrich(wertRoh) === wertRoh ? wertRoh : null, gemessen = wert != null && wert !== "";
   return (
     <li className="zp-zahl" data-ton={gemessen ? ton : "ungemessen"} data-anker={anker}>
       <span>{label}</span>

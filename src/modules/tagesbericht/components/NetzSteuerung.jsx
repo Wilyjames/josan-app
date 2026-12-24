@@ -10,7 +10,7 @@
 //  Textes en allemand ; JosanWahl, jamais de liste native ; aucun lien ; aucun nom de personne ; classes du module.
 //  Bancs : `start` (verlauf), `startVersionen`, `startOffen` (aucune lecture).
 // ============================================================
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";   // M10 (04.12) lot P : + useRef ; lot P-2 : + useMemo (hier : sans)
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";   // M10 (04.12) lot P : + useRef ; lot P-2 : + useMemo (hier : sans)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
@@ -26,7 +26,7 @@ import SchrittSteuerung from "./SchrittSteuerung.jsx";   // M10-A9 (04.12) lot t
 import { schrittSteuerungAn } from "../schrittSteuerung.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";   // M10-A9 (04.12) lot t8 (hier : sans)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
-  STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
+  STUFE_TEXT, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
 
 //  M9 (02.12) css-feinschliff P3 : le sous-titre h4 sous le h3 du bloc (.tb-ablauf-kopf>h3). Audit M3 : 16 px sous un h3 de 14 px,
 //  sans marge (le reset `.tb-modul :is(h1,h2,h3,h4,p){margin:0}` de tagesbericht.js, non modifiable ici), collé au bloc précédent.
@@ -105,7 +105,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     return () => { if (s.anzeige === f) s.anzeige = null; };
   };
 
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   // M10 (04.12) lot P-2 (q2) : sous la clé zwilling:steuerung_tempo_1204 AN, le brouillon évalué et les éléments ne se recalculent que si
   // leurs entrées changent (hier, et sous AUS : à chaque rendu — le clic « Simulieren », chaque frappe, le résultat). Mêmes valeurs.
   const tempoAn = steuerungTempoAn();
@@ -148,7 +148,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     if (!simAktuell || !grundOk) return;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: grund.trim(), version, simulation: sim.id }); }
+    try { r = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: grundSatz(grund), version, simulation: sim.id }); }
     catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(r)) { await fehler(r); return; }
@@ -161,7 +161,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     setLaeuft(true); setMeldung(null);
     let r;
     const mitSim = sim && sim.zurueck === v && sim.id ? sim.id : null;   // M9 (01.12) netz-steuerung-4 (3) : la simulation de CE retour, s'il remonte
-    try { r = await repo.zurueck(mitSim ? { version: v, grund: grund.trim(), simulation: mitSim } : { version: v, grund: grund.trim() }); } catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
+    try { r = await repo.zurueck(mitSim ? { version: v, grund: grundSatz(grund), simulation: mitSim } : { version: v, grund: grundSatz(grund) }); } catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(r)) {
       if (steuerungFehler(r).zurueckSimulieren) setZurueckNoetig(v);   // M9 (01.12) netz-steuerung-4 (3) (hier : sans)
@@ -304,7 +304,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
       </div>
       {offen ? (
         <div id={listeId}>
-          <p className="tb-hinweis">{tt("Jede Änderung braucht einen Grund, wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.")}</p>
+          <p className="tb-hinweis">{tt("Jede Änderung wird zuerst mit den letzten vier Wochen simuliert und erst dann übernommen. Jede Version lässt sich zurücksetzen.")}</p>
           <div aria-live="polite" aria-atomic="true">
             {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"}>{meldung.text}</p> : null}
           </div>
@@ -325,7 +325,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
               {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} startOffen={einstufungOffen === true} oeffnen={einstufungOeffnen} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
               {schrittSteuerungAn() ? <SchrittSteuerung verlauf={verlauf} modelle={modelle} steuerungRepo={repo} neuLaden={laden} /> : null}{/* M10-A9 (04.12) lot t8 : carte repliée « Schritt steuern », après les blocs d'hier (hier : rien) */}
               <label className="tb-feld">
-                <span>{tt("Grund der Änderung (Pflicht)")}</span>
+                <span>{tt("Grund der Änderung (freiwillig)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />
               </label>
               <p className="tb-hinweis">{tt("Änderungen im Entwurf")}: {auswertung.anzahl}{sim && !simAktuell ? ` · ${tt("Entwurf seit der Simulation geändert — bitte erneut simulieren.")}` : ""}</p>

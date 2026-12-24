@@ -66,7 +66,7 @@ describe("① la carte", () => {
     expect(attr(r, "data-kanal-ergebnis").length).toBe(1);
     expect(r.allesText()).toContain("alle Signale: Glocke sofort · keine Ruhezeit · Sammelmeldung 07:00 → Glocke sofort · Ruhezeit 22:00–06:00 · Sammelmeldung 07:00");
     expect(attr(r, "data-kanal-zeile", "verschoben").length).toBe(1);
-    expect(geste(r, "uebernehmen").props.disabled).toBe(true);   // sans motif : gris
+    expect(geste(r, "uebernehmen").props.disabled).toBe(false);   // motif facultatif (24.12)
     attr(r, "data-kanal-grund")[0].props.onChange({ target: { value: "Nachts Ruhe" } }); r = zeichnen(m.el);
     await geste(r, "uebernehmen").props.onClick(); r = await m.neu();
     expect(p.repo.anwenden).toHaveBeenCalledTimes(1);

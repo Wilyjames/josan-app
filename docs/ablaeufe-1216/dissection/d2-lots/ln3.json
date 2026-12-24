@@ -415,6 +415,56 @@
      "Règle ln_zeitbefund_offen (clé concept:zeitbefund_ln_1214, AUS) : besitzer lnb, impakt geld, « LN erst nach Freigabe versenden », nurWennGefragt ; zielMitZeitbefund ajoute la règle à l'objectif de boucle lnb « ln_3t » (LN der Woche spätestens 3 Werktage danach versendet). Une règle de la file sans action ni cloche propre."
     ]
    ]
+  },
+  "src/modules/ln/erstNachAntwort.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Lu en entier le 23.12 : erstNachAntwort attend rueckmeldung(lauf, clé) avant de parler. Écrit → le texte donné ; hors ligne → « Noch nicht gesendet » ; tombé → erreur dite et false ; refusé → false sans second message. L'appelant remet le texte tapé sur false. Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/ln/rechnungWochen1223.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnLage.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ln/lnLage1223.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
+    ]
+   ]
+  },
+  "src/modules/ln/lnTage1223.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
+    ]
+   ]
   }
  },
  "gestes": [

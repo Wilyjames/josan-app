@@ -741,14 +741,14 @@
     {
      "nr": 1,
      "auch": [],
-     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
+     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
      "schutz": null,
      "geste": "bestaetigung.erinnerungsPlan",
      "titel_de": "Wann erinnern? und 'Vor Montag melden' anzeigen",
-     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
      "schreibt": "nichts",
      "profil": "Bestätigung/WhatsApp-Schirm (Host)",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30",
      "stufen": {
       "1": "Erinnerungszeitpunkt je Person und Risiko anzeigen, nichts senden",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -757,7 +757,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+      "1": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
       "2": null,
       "3": null,
       "4": null,
@@ -766,7 +766,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29"
+      "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30"
      }
     }
    ],

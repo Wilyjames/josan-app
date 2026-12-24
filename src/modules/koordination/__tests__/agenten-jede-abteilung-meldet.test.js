@@ -487,7 +487,7 @@ describe("⑥ Archivieren / Wiederherstellen — le rapport sort des listes et n
   it("les DEUX ecrans portent le bloc « Archiv », replie et compte", () => {
     const GF = lies("src/modules/koordination/components/GfCockpit.jsx");
     for (const [wo, src] of [["GfCockpit", GF], ["TeamleiterBereich", TLBEREICH]]) {
-      expect(src, `${wo} n a pas de bloc Archiv`).toMatch(/\{tt\("ARCHIV"\)\} \(\{archiv\.length\}\)/);
+      expect(src, `${wo} n a pas de bloc Archiv`).toMatch(/\{tt\("ARCHIV"\)\} \((\{archiv\.length\}|<GeleseneZahl n=\{archiv\.length\} quelle=\{KOORD_KEY\} \/>)\)/);   // 24.12.2026 : eine gefallene Lesung zeigt « – »
       expect(src, `${wo} : le bloc Archiv ne se replie pas`)
         .toMatch(/const \[archivOffen, setArchivOffen\] = useState\(false\);/);
       expect(src, `${wo} : l archive n est pas lisible`).toMatch(/tt\("Kein archivierter Bericht\."\)/);

@@ -21,7 +21,7 @@
 // ============================================================
 import { lnZeitraumEinstellung } from "./lnZeitraum.js"; import { lnZeitraumBaustelleAn } from "./lnZeitraumSchalter.js"; // HOTFIX LN-ZEITRAUM 11.11 · P3 P74 (T41) : sous ln:zeitraum_baustelle
 import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
-import { lnwVorbereiten, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js";
+import { lnwVorbereitenSchritte, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js"; import { durchziehen } from "./inSchritten1223.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "./dokument/teilen.js";
 import { zuErgaenzenEintrag } from "./dokument/objekt.js";
@@ -328,13 +328,15 @@ export function lnwPlanVorbereitenArgs(g, kunde) {
  *  relie son LN aux Istzeiten (`lnwMitIstzeiten`) n'est PAS dérivé ici : le
  *  planFolger ne lit pas l'Ist, et sa fassung contredirait celle de l'écran.
  */
-export function lnwPlanFassung(data, gruppe) {
-  const g = lnwPlanGrundlage(data, gruppe);
+export function lnwPlanFassung(data, gruppe) { return durchziehen(lnwPlanFassungSchritte(data, gruppe)); }
+/** Dieselbe Fassung in Schritten : der Bildschirm atmet dazwischen (planFolger.js). */
+export function* lnwPlanFassungSchritte(data, gruppe) {
+  const g = lnwPlanGrundlage(data, gruppe); yield;
   if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
   if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
   const bp = data && Array.isArray(data.bueroProjekte) ? data.bueroProjekte : null;   // OF-1 (ln:projekt_buero_1203) : posée par le planFolger sous AN seulement
   const bpId = bp && String((data && data.bueroProjektId) || "").trim();   // M3 AUDIT C25 : le choix du LN-Manager (le projet posé sur un LN de la grappe), transmis par le planFolger ; absent = la règle déterministe
-  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const r = yield* lnwVorbereitenSchritte(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)

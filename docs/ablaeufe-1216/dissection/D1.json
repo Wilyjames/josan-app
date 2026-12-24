@@ -534,7 +534,7 @@
     "verwaltung.dokumentErneuern"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:112 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
    "peutAussi": [
     "master",
     "chefin",

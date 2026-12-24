@@ -74,7 +74,7 @@ async function zustand(db, n, Z) {   // le MÊME état, posé dans un monde
 
 const STAENDE = [];
 beforeAll(async () => {
-  HIER = await weltAufbauen({ ohne: [MIG, "20261217200000_fix_profile_sicht.sql"] });   // C7 (17.12) : FIX-PROFILS lot 1 repart du corps de 120800 ; HIER = l'arbre sans 120800 ni ce qui s'y pose (clé AUS : même sortie, banc fix-profils ①)
+  HIER = await weltAufbauen({ ohne: [MIG, "20261217200000_fix_profile_sicht.sql", "20261222122000_perf_zwilling_regler_lesen_1222.sql"] });   // P1 (24.12) : 122000 se pose sur le corps de 120800, absent de HIER.  C7 (17.12) : FIX-PROFILS lot 1 repart du corps de 120800 ; HIER = l'arbre sans 120800 ni ce qui s'y pose (clé AUS : même sortie, banc fix-profils ①)
   HEUTE = await weltAufbauen({});
   const dbA = HIER.db || HIER, dbB = HEUTE.db || HEUTE;
   const Z = await zeilenWahl(helfer(dbB).q);
@@ -90,13 +90,17 @@ beforeAll(async () => {
   }
 }, 1800000);
 
+// P1 (24.12) : seule différence, vue champ par champ : « verlauf[].am » des lignes nées des migrations porte l'heure où CHAQUE monde a été
+// construit (deux mondes, deux heures). L'heure devient son rang dans la réponse (la 1re, la 2e …) ; tout le reste reste égal au caractère.
+const ohneBauzeit = (t) => { const r = new Map(); return t.replace(/"am":\s*"(\d{4}-[^"]*)"/g, (_, z) => { if (!r.has(z)) r.set(z, r.size + 1); return `"am":"Zeit ${r.get(z)}"`; }); };
+
 describe("HOTFIX 120800 — la Zwilling-Steuerung, même réponse, en une requête", () => {
   it("① le JSON des deux lectures est égal au caractère, dans les cinq états", () => {
     expect(STAENDE).toHaveLength(5);
     for (const s of STAENDE) {
       expect(s.regler[0].startsWith("FEHLER"), `S${s.n} regler`).toBe(false);
       expect(s.autonomie[0].startsWith("FEHLER"), `S${s.n} autonomie`).toBe(false);
-      expect(s.regler[1], `S${s.n} zwilling_regler_lesen`).toBe(s.regler[0]);
+      expect(ohneBauzeit(s.regler[1]), `S${s.n} zwilling_regler_lesen`).toBe(ohneBauzeit(s.regler[0]));
       expect(s.autonomie[1], `S${s.n} zwilling_autonomie_lesen`).toBe(s.autonomie[0]);
     }
     expect(new Set(STAENDE.map((s) => s.autonomie[1])).size).toBeGreaterThanOrEqual(3);   // les états diffèrent vraiment
