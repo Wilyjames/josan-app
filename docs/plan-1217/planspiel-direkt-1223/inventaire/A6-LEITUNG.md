@@ -151,3 +151,5 @@ FAIT aussi (`prets/A6-TELEFON-1224.md`) : lot « platz » d'A4 relu à 360 ; Ver
 FAIT aussi : les quatre points du téléphone, sans clé (Stammdaten 7,4 écrans, Lohn-Monat en cartes, explications en bas, PSA).
 FAIT aussi : tableaux de Lohn (automatisch), Dokumente et Stundenlöhne en cartes au téléphone (`c4/h98-tabellen-telefon-1224`).
 FAIT aussi : migration 20261223550001 (pas posée) ; Freigabe fermée quand une lecture tombe ; Schaden, Lohnabzug, Tankbeleg et Leistungsnachweis cliqués, justes.
+FAIT aussi : `lohn:vertrag_ab_datum_1223` et `lohn:vorschuss_neue_faelligkeit_1223` rejouées sur 300 mois chacune, justes ; congés lus au contrat de l'an prochain, corrigé sous `urlaub:vertrag_am_1224` éteinte ; montant changé pendant « Lohn freigeben? » dit avant le Ja.
+RESTE : relire la nouvelle tête d'A5 (déconnexion pendant la panne, conflit entre deux personnes).

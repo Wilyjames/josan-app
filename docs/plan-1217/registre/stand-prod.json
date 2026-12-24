@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T03:30:06.138Z",
- "paket": "index-qw4oc1xh.js",
+ "am": "2026-12-24T03:59:11.743Z",
+ "paket": "index-C2ZVrjqQ.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1770,6 +1770,7 @@
   "20261223304000",
   "20261223305000",
   "20261223306000",
+  "20261223307000",
   "20261223360000",
   "20261223361000",
   "20261223410000",
@@ -1785,6 +1786,7 @@
   "20261223520100",
   "20261223520200",
   "20261223520300",
+  "20261223530000",
   "20261223540000",
   "20261223540200",
   "20261223540300",
@@ -1805,6 +1807,7 @@
   "20261223632000",
   "20261223633000",
   "20261223634000",
+  "20261223635000",
   "20261223636000",
   "20261223638000",
   "20261223639000",
@@ -3351,6 +3354,7 @@
   "ma:schichten_nur_versendet": "an",
   "ma:schutz_kontoart": "an",
   "ma:sicht_nur_ich_1219": "an",
+  "ma:start_ohne_akte_1224": "an",
   "ma:startpunkt_meldung": "an",
   "ma:startpunkt_meldung_lesung": "an",
   "ma:startpunkt_meldung_profil": "an",
@@ -4339,34 +4343,9 @@
  },
  "funktionen": [
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
-  },
-  {
-   "name": "notify",
-   "version": 22,
-   "am": "2026-12-23T12:37:06.443Z"
-  },
-  {
    "name": "push-dispatch",
    "version": 16,
    "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
-   "name": "konfig",
-   "version": 20,
-   "am": "2026-12-23T12:37:02.954Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 34,
-   "am": "2026-12-23T15:19:42.688Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
   },
   {
    "name": "netz-vorschlaege",
@@ -4374,9 +4353,9 @@
    "am": "2026-12-14T20:15:57.840Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   },
   {
    "name": "backfill",
@@ -4384,14 +4363,39 @@
    "am": "2026-11-11T23:08:34.320Z"
   },
   {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
+   "name": "admin-accounts",
+   "version": 34,
+   "am": "2026-12-23T15:19:42.688Z"
+  },
+  {
+   "name": "konfig",
+   "version": 20,
+   "am": "2026-12-23T12:37:02.954Z"
   },
   {
    "name": "ln-mail",
    "version": 7,
    "am": "2026-12-23T19:38:42.631Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
+   "name": "notify",
+   "version": 22,
+   "am": "2026-12-23T12:37:06.443Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
   }
  ]
 }

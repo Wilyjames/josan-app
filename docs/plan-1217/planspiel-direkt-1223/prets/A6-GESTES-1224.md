@@ -78,3 +78,13 @@ Rejoué dans l'app montée, janvier 2027 inventé, 20 lignes, deux fenêtres (Lo
 **À faire.** 1. Lire les lignes en attente dans la file elle-même, ou garder le marqueur avec le compte, comme la file. 2. Un troisième mot pour l'entrée garée (« Entscheidung nötig »), avec le chemin vers la décision. Le mieux : deux Freigaben de la même personne au même montant ne sont pas un conflit.
 
 **Montants.** Les 141 fichiers que lit le calcul du mois sont identiques à l'octet à la production (ffbd151726d) : aucun montant ne peut changer. Le chemin de la Freigabe : 300 mois inventés, 1 200 lignes, montant enregistré = montant montré au centime ; un centime de plus est vu, une poussière d'arrondi ne déclenche rien.
+
+## Le montant change pendant la question « Lohn freigeben? » (24.12., 03:50Z), sans clé
+`c4/h98-betrag-frage-1224` @ 778d39ef3d0, posée sur `c4/lohn-rouges-1224` @ 274cb01913b d'A5 (contient son lot, à prendre seulement avec sa suite).
+- **Avant** : la question gardait l'ancien montant, et 45 secondes plus tard l'écran ne savait toujours rien. Le Ja écrivait l'ancien montant ; la ligne redevenait « Lohn freigeben » et manquait dans le CSV.
+- **Après** : la question relit les absences et les retenues, à l'ouverture puis toutes les 10 secondes. Elle dit « Inzwischen geändert: Enno Sandmark: 1.872,00 € → 2.592,00 €. Bitte neu prüfen. » avant le Ja. Un Ja quand même est refusé, rien n'est écrit. Pareil pour une personne et pour « Alle prüfbaren ».
+- Panne complète pendant la question : elle dit ce qui n'est pas lu, le Ja est refusé.
+- Joué dans l'app montée, données inventées : pour vingt personnes, pour une seule, puis redemandé avec le bon montant et accordé. 2 571 essais verts, 2 rouges déjà sur la base.
+- Reste : un taux ou un plan changé pendant la question ne vient que par l'actualisation habituelle de l'app.
+Image : `bilder-A6-LOHN/betrag-geaendert-in-der-frage.jpg`.
+

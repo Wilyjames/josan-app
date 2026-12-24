@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 04:03. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 05:21. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (tête abad7f0c93c, clés neuves éteintes) ; S8 à S12, P1 et P2 sont réparés et revus ; pas FINI : restent K2 et T1 (avant d'allumer leurs clés), D6, D7, D16, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent G3, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -47,10 +47,15 @@
 | P2 | Personne sans Schicht, rouvert hors ligne : rien sur ce qui a été lu en dernier | MA-1 | FAIT, revu sur 8826b5b380a |
 | P3 | App rouverte pendant une panne, avec une copie : 13 à 14 s de « WIRD GELADEN », environ 670 demandes | MA-3 | FAIT, revu sur 2e5df3133d6 : 5 s et 28 demandes avec `netz:lese_bremse_1224` ; clé à voir au bureau avant de l'allumer |
 | K1 | Krank aujourd'hui : « Fahrgemeinschaft: Ich komme? » encore demandé | Z5 | FAIT, revu sur abad7f0c93c |
-| K2 | Krank aujourd'hui : « Weitere Schichten in deiner Mappe » montre la Schicht de l'absence | Z5 | MANQUE ; `ma:krank_heute_1223` reste éteinte |
+| K2 | Krank aujourd'hui : « Weitere Schichten in deiner Mappe » montre la Schicht de l'absence | Z5 | FAIT, revu sur 50f6a85e240 |
+| K3 | Krank pendant une Schicht de nuit : la carte retirait la Schicht en cours et « Feierabend » | Z5 | FAIT, revu sur bc23edd9bd7 et 9e23fe3b6a8 |
+| K4 | La nuit, le texte de la carte « Krank gemeldet » collait au bord gauche | Z5 | FAIT, revu sur 1e532b40440 à 360 |
 | Z | « Zurück » ferme la feuille, la page reste ; une saisie n'est pas jetée sans question | MA-TELEFON | FAIT, 11 feuilles sur 11 sur abad7f0c93c |
-| T1 | Brouillon : après « Abmelden », texte et photo d'une Krankmeldung restent sur l'appareil | MA-TELEFON | MANQUE ; `ma:entwurf_bleibt_1224` reste éteinte |
+| T1 | Brouillon : après « Abmelden », texte et photo d'une Krankmeldung restaient sur l'appareil | MA-TELEFON | FAIT, revu sur 1ff9a5fe8e3 ; « Abmelden » sans réseau pas joué |
+| G1 | Stunden, Team, Dokumente : « 0:00 h », « Gesendet · 0 », « Noch keine Nachrichten » avant une vraie lecture | MA-1 | FAIT, revu sur 155aaa89cd7 |
+| G2 | Maison toute neuve sans plan : « Dein Plan konnte gerade nicht geladen werden » | MA-1 | FAIT, revu sur 155aaa89cd7 ; la migration 20261223561000 doit être posée ; sans elle, l'app dit comme avant |
 | OA | Compte sans fiche : quoi faire, et son mot de passe | ABNAHME-2 | FAIT, revu sur 4e27cdbde20 |
+| G3 | Avant 5 h, Heute dit « Schöne Nacht », Stunden et Team « Guten Abend » à la même minute | MA-1 | MANQUE, pas bloquant |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir

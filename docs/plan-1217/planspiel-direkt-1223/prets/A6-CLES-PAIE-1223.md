@@ -27,3 +27,31 @@ Lohn-Monat et Nachweis disent le même montant. Images : `bilder-A6-LOHN/januar-
 
 ## Trouvé en route, corrigé sans clé : `c4/lohn-korrektur-1223` @ bc98eff5c3c
 Nachweis à l'ordinateur : le tableau des jours s'arrêtait à mi-hauteur et défilait à l'intérieur sans le montrer ; un mois de 15 journées semblait finir le 19. Il montre maintenant tous les jours. Aucun texte ni montant ne change ; 593 essais de cet écran verts.
+
+## `lohn:vertrag_ab_datum_1223` (allumée en production) : JUSTE pour la paie (24.12., 04:00Z)
+300 mois inventés (septembre 2026 à décembre 2028), 1 800 lignes, clés de production, clé éteinte contre allumée. Six personnes par mois : contrat qui ne change pas, changé le mois d'avant, changé en plein mois (deux), changé deux fois dans le mois, changé le mois suivant. Absences, nuits, dimanches et heures au hasard. Chaque Feiertag rejugé à part, sans la fonction de l'app.
+
+**Contrats qui ne changent pas dans le mois (900 lignes) : aucun écart, au centime.** Heures, Grundlohn, Zuschläge et VMA ne bougent jamais. Changé dans le mois (900 lignes) : 710 pareilles, 190 bougent, toutes pour l'une de ces raisons :
+
+| Raison | Lignes | Écart du mois | Exemple inventé |
+|---|---|---|---|
+| Limite Minijob levée : la personne n'était pas encore Minijob le 1er | 137 | + 4,50 à + 832,00 € | 07.2028, Werkstudent jusqu'au 19 puis Minijob 40 h : 602,99 → 739,50 € |
+| Feiertag payé en plus : Vollzeit ce jour-là | 21 | 0 à + 266,50 € (0 : les 8 h vont au compte AZK) | 05.2028, Vollzeit jusqu'au 7 puis Werkstudent, 1er mai : 985 → 1 145 € |
+| Feiertag en moins : pas encore Vollzeit ce jour-là | 24 | − 112 à − 352 € | 05.2028, Teilzeit jusqu'au 21 puis Vollzeit, 1er mai : 2 902,50 → 2 758,50 € |
+| Les deux premières ensemble | 8 | + 6,09 à + 601,70 € | 06.2028, Vollzeit jusqu'au 16 puis Minijob : 602,91 → 1 060,88 € |
+
+L'argent de la limite Minijob n'est pas créé : il sort du compte AZK de la même somme, vérifié sur les 190 lignes.
+
+**Le geste** (300 changements un jour au hasard, réponse laissée vide) : clé allumée, le mois en cours et le mois d'avant sont **exactement** ceux d'une personne dont le contrat ne change pas, 300 fois sur 300. Clé éteinte, 246 fois un autre montant. Le plus grand écart : Vollzeit → Minijob cliqué le 22.03.2028, 602,91 € au lieu de 3 953,25 €.
+
+**Ce que la clé ne règle pas**
+1. Un contrat changé exprès en plein mois juge tout le mois au Soll du nouveau contrat. C'est `lohn:vertrag_anteilig_1223`, éteinte, à allumer pour janvier 2027 (tableau plus haut).
+2. **Faux, trouvé ici et corrigé : les congés.** Le droit annuel lisait déjà le contrat de l'an prochain. Teilzeit préparée le 28.12.2026 pour le 01.01.2027 : 2026 passait de 24 à 12 jours, et le report au changement d'année était faux. Seulement pour une personne sans nombre de jours saisi. Correction derrière une clé neuve, éteinte : `urlaub:vertrag_am_1224`, `c4/h98-urlaub-vertrag-1224` @ ed751c3cdce (base `c4/h98-naechste-1224` @ 802bae9121a), sans migration. À allumer **avant le premier « Jahreswechsel buchen »**. Essais : 5 834 verts ; 36 rouges déjà sur la base ; 1 rouge pendant la série (`entwurf-1219`), vert rejoué.
+
+## `lohn:vorschuss_neue_faelligkeit_1223` (éteinte) : JUSTE, mon avis : oui
+300 suites inventées : accordé, accordé deux fois, repris puis accordé, repris deux fois, retenue annulée puis reprise ; heures autour de minuit à Berlin et du 15.
+- Sans reprise : pareil. Avec reprise : l'échéance suit le dernier accord, 129 fois une autre date. Exemple : 150 €, accordé de nouveau le 28.12.2026 : 15.12.2026 (déjà passé) → 15.01.2027.
+- Le montant retenu reste le même, 300 fois sur 300 ; jamais deux fois ; jamais avant l'échéance.
+
+Limite des deux essais : calcul et dépôt de l'app, pas l'écran ; aucune donnée réelle.
+
