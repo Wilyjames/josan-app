@@ -160,6 +160,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "ccf7fc098e256225b6f96cfe13f89114a673d74f",   // Réunion K11 (f242da73f32), App.jsx relu : lageDaten une fois par dessin, absage et lageGeh de la tête gardés ; rien d'autre
   "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Réunion c4/h98-essai-1224 (b57a84fab94) ; App.jsx relu : l'union des deux côtés (Kosten : nos Ausfälle et « nicht gelesen » d'A4 ; la carte de la Baustelle en bas du Kasten)
   "4034e5230009ec57b7edee1119542988267c0df0",   // MA-3 lot 8 : dans la fusion, chaque nombre du Dashboard lié à ses propres lectures (QUELLE, q) ; App.jsx seul
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
