@@ -2,7 +2,7 @@
 
 ## Tableau final pour le Chef (FONCTIONS-1, 24.12. 20:59, version en production : 63003b0f862, train 33) : chaque coût arrive-t-il dans la Statistik ?
 
-**Oui : chaque coût saisi par sa porte arrive, une seule fois.** Une réserve : la part de l'employeur ne compte que si la clé `statistik:kosten_voll_1224` est allumée en production ; COORD doit le confirmer.
+**Oui : chaque coût saisi par sa porte arrive, une seule fois.** La clé `statistik:kosten_voll_1224` est allumée en production (lu par COORD à 21:01) : la part de l'employeur compte aussi.
 
 **La preuve.** Un mois inventé (octobre 2026), chaque source posée une fois par sa vraie porte : 2 354,00 € de coûts + 331,65 € de Lohn = **2 685,65 €**. La même somme, au centime, à six endroits : le Ledger de la Statistik, la Rentabilität, Kosten & Erlöse, le GF-Cockpit, Wirtschaft et Wily (Wily compte sans le Lohn et le dit). Le Lohn contient la part de l'employeur (21,15 %, taux légal 2026, sans Umlagen ni Berufsgenossenschaft). Sans la clé `kosten_voll_1224`, le même mois fait 2 627,75 €, partout pareil. Septembre et novembre : aucun de ces coûts n'y passe.
 Essais : `src/__tests__/ein-monat-eine-summe-1224/`, 8 cas passés. Le code de ces calculs est dans la version en production.
@@ -13,7 +13,7 @@ Essais : `src/__tests__/ein-monat-eine-summe-1224/`, 8 cas passés. Le code de c
 |---|---|---|
 | Lohn, Zuschläge, Verpflegung payée | **oui** (prouvé : écran = serveur, au centime) | oui |
 | Urlaub, Krank, Büro, Mindestlohn | **oui**, « ohne Baustelle » (essai de Z2) | oui |
-| Part de l'employeur (Arbeitgeberanteil) | **oui, avec la clé `kosten_voll_1224`** ; sans elle, non | se calcule, rien à saisir |
+| Part de l'employeur (Arbeitgeberanteil) | **oui** (clé `kosten_voll_1224` allumée) | se calcule, rien à saisir |
 | Kraftstoff (avance, Beleg, remboursement) | **oui** (prouvé) | oui |
 | Tankbeleg du Postfach sans Baustelle | **oui** depuis le train 33, « Baustelle fehlt » (Z2) | pas compté par ma lecture |
 | Material sorti, perdu, cassé | **oui, si l'article a un prix** (prouvé) | **16 articles sur 16 sans prix : 13 sorties comptent 0 €** |
