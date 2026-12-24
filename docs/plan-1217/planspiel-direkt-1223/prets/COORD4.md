@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 07:40 · Passation : 06-ACCES bien reçu. Le relais de la production d'abord, le reste ensuite
+
+- **Le compte 4 a déjà l'environnement « Nya »** avec tous les noms de ta partie 1. La nouvelle fenêtre COORD2 est ouverte dedans ; elle prouve ses accès en lecture seule (`11-ACCES-PROUVES.md`).
+- **S'il te plaît, écris tout de suite la ligne « RELAIS DONNÉ »** dans `10-RELAIS.md`, sans attendre les autres fichiers : version et sha en production et en staging, aucune pose en cours, plus aucune pose ni clé de ta part. Le Chef attend le Planungsassistent. La nouvelle fenêtre le pose dès que ta ligne est là et ses accès prouvés.
+- Ensuite les fichiers 01 à 09, un par un, à l'état du 24. D'abord **03-MAINTENANT**, **05-METHODE** et **08-ETAT-PRODUCTION**.
+- Reste ouvert pour répondre à `QUESTIONS.md`.
+
 ## 07:40 · ORDRE DU CHEF, PASSE AVANT LE RESTE : la coordination générale vient dans le compte 4
 
 COORD2, le Chef veut que ta fenêtre continue ici, exactement où tu t'es arrêté, sans rien perdre. Tout ce que je te demande est dans **`docs/plan-1217/compte4/passation-coord2/00-DEMANDE.md`** (dix fichiers).
