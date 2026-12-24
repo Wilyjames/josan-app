@@ -3,7 +3,9 @@
 //  qui porte la suite (mesure prod : `state:zeitbefunde` ≈ 408 Ko lu toutes les 5 min chez TOUT profil
 //  Dispo dès qu'une suite était ouverte, et malgré `aktiv=false`).
 //   ① AN, profil sans suite (une Nachmeldung chez le Lohn) : AUCUNE lecture de state:zeitbefunde
-//   ② AN, `aktiv=false` (AbwesenheitWaechter le transmet) : AUCUNE lecture, même chez le bon profil
+//   ② AN, `aktiv=false` (hors de l'écran « Abwesenheiten ») : AUCUNE lecture chez qui porte la suite sans
+//      écrire les Abwesenheiten (Teamleiter) ; ②b (FONCTIONS-1, 24.12) : le profil qui la porte ET écrit
+//      les Abwesenheiten la règle aussi là — sinon la tâche restait ouverte jusqu'à l'ouverture de cet écran
 //   ③ AN, le profil qui porte la suite : une lecture, la suite est réglée (témoin)
 //   ④ AUS : aucune lecture (inchangé)
 //  React sans DOM : useEffect est joué à la main (le dépôt n'a ni jsdom ni testing-library).
@@ -62,9 +64,18 @@ describe("C09 · la sentinelle de la suite ne lit le Zeitbefund que chez le prof
     expect(await monte({ drole: "material" })).toBe(0);
   });
 
-  it("② AN, aktiv=false : aucune lecture, même chez le profil qui porte la suite", async () => {
+  it("② AN, aktiv=false : aucune lecture chez le profil qui porte la suite sans écrire les Abwesenheiten", async () => {
     AN();
-    expect(await monte({ aktiv: false, drole: "einsatzleiter" })).toBe(0);
+    expect(await monte({ aktiv: false, drole: "teamleiter" })).toBe(0);
+    expect(M.store["state:antraege"][0].folge?.erledigtAm).toBeFalsy();
+  });
+
+  it("②b AN, aktiv=false, le profil qui porte la suite et écrit les Abwesenheiten : la suite est réglée sur n'importe quel écran", async () => {
+    AN();
+    expect(await monte({ aktiv: false, drole: "einsatzleiter" })).toBe(1);
+    expect(M.store["state:antraege"][0].folge?.erledigtAm).toBeTruthy();
+    M.gelesen = []; M.effekte = [];
+    expect(await monte({ aktiv: false, drole: "lohn" })).toBe(0);   // une Nachmeldung n'est pas la suite du Lohn
   });
 
   it("③ AN, le profil qui porte la suite : il lit, et la suite est réglée", async () => {

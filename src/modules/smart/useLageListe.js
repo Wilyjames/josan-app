@@ -1,6 +1,6 @@
 // S5-LAGE · 23.12.2026 — la liste commune, vivante, pour la coque (lageQuelle.js). Clé éteinte : null, aucun calcul, aucun abonnement.
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { lageQuelle } from "./lageQuelle.js";
+import { lageQuelle } from "./lageQuelle.js"; import "./StartLage.jsx";
 
 const RUHE = () => () => {}, NICHTS = () => null;
 /** `takt`, `spaeter` : la minute et les « Später » de la coque ; la liste est relue, et l'écran refait seulement si elle a changé. */

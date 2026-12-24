@@ -79,7 +79,9 @@ describe("la marque « copie de l'appareil »", () => {
   });
   it("la boucle de l'écran : une seule demande, et readWeek rend la même semaine que seul", async () => {
     await frisch(); const allein = []; for (const t of TAGS) allein.push(await PL.planungRepository.readWeek(t, { basis: false }).catch(() => null));
+    // Die fünfte Woche ist leer : planung.js fragt daneben einmal plan_da (171c7bcc1c3), ohne darauf zu warten. Diese Frage erst ankommen lassen, sie gehört nicht zur Welle.
+    await vi.waitFor(() => expect(faux.aufrufe.map((a) => a.nom)).toContain("plan_da")); await new Promise((f) => setTimeout(f, 0));
     an(); faux.aufrufe = []; const vor = wochenVorleser(TAGS, { lesen: (l) => PL.wochenLesen(l, { basis: false, werfen: true }) }), r = []; for (const t of TAGS) { await vor(t); r.push(await PL.planungRepository.readWeek(t, { basis: false })); }
-    expect(r).toEqual(allein); expect(faux.aufrufe.map((a) => a.nom)).toEqual(["plan_wochen_lesen"]);
+    expect(r).toEqual(allein); expect(faux.aufrufe.map((a) => a.nom).filter((n) => n !== "plan_da")).toEqual(["plan_wochen_lesen"]);
   });
 });

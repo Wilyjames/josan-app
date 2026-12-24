@@ -19,7 +19,7 @@ export function nurEigenes(s) {
   if (!s || typeof s !== "object") return null;
   const aenderungen = (Array.isArray(s.aenderungen) ? s.aenderungen : [])
     .filter((a) => a && FELDER.includes(a.feld))
-    .map((a) => ({ feld: a.feld, alt: txt(a.alt), neu: txt(a.neu) }));
+    .map((a) => ({ feld: a.feld, alt: tagDe(a.feld, txt(a.alt)), neu: tagDe(a.feld, txt(a.neu)) }));
   return {
     id: txt(s.id), datum: txt(s.datum), uhrzeit: txt(s.uhrzeit), baustelle: txt(s.baustelle),
     status: txt(s.status) || "offen", neueVersion: s.neueVersion === true, aenderungen,
@@ -31,6 +31,8 @@ export function nurEigenes(s) {
 const wann = (s) => [tagText(s.datum), beginnText(s.uhrzeit)].filter(Boolean).join(", ");
 /** « am Mi 16.12., 07:00 » ; jour illisible → « (Datum nicht gelesen) », jamais « am — » (constat V2-TERRAIN 19.12). */
 const amText = (s) => (tagText(s.datum) ? `am ${wann(s)}` : "(Datum nicht gelesen)");
+/** MA-1 24.12 : « Datum 2026-12-27 → 2026-12-25 » se lit « 27.12.2026 → 25.12.2026 » ; les autres champs restent mot pour mot. */
+const tagDe = (feld, x) => (feld === "Datum" ? x.replace(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/, "$3.$2.$1") : x);
 const aenderungText = (a) => (a.alt && a.neu ? `${a.feld} ${a.alt} → ${a.neu}` : a.neu ? `${a.feld}: ${a.neu}` : `${a.feld} geändert`);
 
 /** Une Schicht → sa Meldung (ou null : rien à dire au Mitarbeiter). */

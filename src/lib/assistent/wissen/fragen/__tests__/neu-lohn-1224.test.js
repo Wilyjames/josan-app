@@ -1,0 +1,29 @@
+// S1-FRAGEN · zwanzig neue Fragen für den Lohn (24.12.), wie man spricht : ein Test je Frage. Erfundene Namen und Beträge.
+import { describe, it, expect } from "vitest";
+import { jede, frag, id, text, mit } from "./hilfe-neu-1224.js";
+import { darfFrage } from "../index.js";
+import { welt } from "./welt.js";
+
+const sd = (f) => { const w = welt(); f(w.data.stammdaten); return w; };
+describe("Lohn", () => {
+  jede("lohn", [
+    ["is die abrechnung für dezember fertig", "lohn-f2", "Dezember 2026: 4 Punkte halten den Abschluss auf"], ["Wer bekommt diesen Monat Zuschläge?", "lohn-f21", "100,00 € Zuschläge für 1 Person"], ["wer hat sonntags gearbeitet", "lohn-f22", "Niemand ist an einem Sonntag eingeplant"], ["Wer hat an Feiertagen gearbeitet?", "lohn-f22", "an einem Feiertag eingeplant"],
+    ["Wie viele Stunden hat Max Muster im November gemacht?", "plan-f12", "November 2026"], ["Wessen Stunden sind höher als geplant?", "lohn-f6", "über dem Plan"], ["Wer hat keinen Vertrag?", "pers-f18", "Bei 3 Personen ist keine Vertragsart eingetragen"], ["Welcher Mitarbeiter ist ein Minijobber?", "pers-f18", "nicht gelesen"],
+    ["Wie viele Krankheitstage hatten wir im Dezember?", "pers-f19", "Dezember 2026, bis heute: Kein Krankheitstag"], ["Wer hat unbezahlten Urlaub?", "pers-f20", "Niemand hat unbezahlt frei"], ["Wann muss ich den Lohn abgeben?", "koo-f7", "Einen Abgabetermin für den Lohn führt die App nicht"], ["Wer hat eine Pfändung?", "koo-f7", "Pfändungen einer Person führt die App nicht"],
+    ["Welche Belege fehlen für den Lohn?", "lohn-f7", "Belege fehlen"], ["Wer hat im Dezember nichts verdient?", "lohn-f14", "1 Person hat keine Auszahlung"], ["Hat sich bei jemandem die Bankverbindung geändert?", "koo-f7", "Bankverbindungen führt die App nicht"], ["Was kosten die Zuschläge im Dezember?", "lohn-f21", "Zuschläge"], ["wer ist ausgetreten", "pers-f21", "kein_recht"],
+    ["Combien d'heures en décembre ?", "plan-f11", "Dezember 2026: 127,5 Std. sind geplant"], ["Wer hat zu viele Minusstunden?", "lohn-f8", "lese ich hier nicht"], ["Wie hoch ist der Durchschnittslohn?", "lohn-f14", "im Schnitt 1.750,00 € je Person, bei 1 Person"],
+  ]);
+  it("Zuschläge und Schnitt : nur mit dem Recht auf Beträge, nie ein Satz je Stunde", () => { for (const d of ["qm", "statistiker", "teamleiter", "einsatzleiter", "verwaltung"]) for (const t of ["Wer bekommt diesen Monat Zuschläge?", "Wie hoch ist der Durchschnittslohn?"]) expect(frag(d, t).refus.code, `${d} ${t}`).toBe("kein_recht"); expect(text(frag("lohn", "Wer bekommt Zuschläge?"))).not.toMatch(/je Stunde|Stundenlohn/); });
+  it("Zuschläge einer Person, und ohne Lesung keine Null", () => { expect(frag("lohn", "Welche Zuschläge hat Max Muster?").antwort.kopf).toContain("Max Muster, November 2026: 100,00 € Zuschläge"); expect(frag("lohn", "Wer bekommt Zuschläge?", mit("lohnGeld", null)).antwort.gemessen).toBe(false); });
+  it("Sonntag und Feiertag : der Kalender der Abrechnung", () => { const w = welt(); w.data.weeks[2].blocks[0].days[4] = { uhrzeit: "06:00-14:00" }; w.data.weeks[2].blocks[0].titles[4] = "Bahnhof Muster"; w.data.weeks[2].blocks[0].pers[0].perDay[4] = { gemeldet: "Anna Musterfrau", maId: "m3", funktion: "SIPO" }; const e = frag("lohn", "Wer hat an Feiertagen gearbeitet?", w); expect(text(e)).toContain("Anna Musterfrau: 25.12.2026"); expect(frag("lohn", "Wer hat im November an Feiertagen gearbeitet?").antwort.kopf).toContain("keinen Wochenplan"); });
+  it("Minijob und fehlender Vertrag", () => { const w = () => sd((s) => { s.mitarbeiter[0].vertrag = "geringfuegig_40"; s.mitarbeiter[1].vertrag = "vollzeit_168"; }); expect(text(frag("lohn", "Welcher Mitarbeiter ist ein Minijobber?", w()))).toMatch(/1 Person hat einen Minijob[\s\S]*Max Muster[\s\S]*Bei 1 Person ist keine/); expect(frag("lohn", "Wer hat keinen Vertrag?", w()).antwort.zeilen.map((z) => z.text)).toEqual(["Anna Musterfrau"]); expect(frag("fuhrpark", "Wer hat keinen Vertrag?").refus.code).toBe("kein_recht"); });
+  it("Krankheit : eine Zahl ohne Namen, nur mit dem Recht ; ohne Grund wird es gesagt, nicht gezählt", () => {
+    const w = { ...welt(), antraege: [{ id: "k1", typ: "krank", name: "Beispiel Ben", von: "2026-12-10", bis: "2026-12-18", status: "genehmigt" }, { id: "k2", typ: "abwesend", name: "Max Muster", von: "2026-12-14", bis: "2026-12-14", status: "genehmigt" }] }, e = frag("lohn", "Wie hoch ist der Krankenstand?", w), t = text(e);
+    expect(t).toContain("7 Krankheitstage bei 1 Person"); expect(t).toContain("14,6 Prozent"); expect(t).toContain("Bei 1 Abwesenheit ist kein Grund zu sehen"); expect(t).not.toMatch(/Ben|Max/); for (const d of ["teamleiter", "einsatzleiter", "statistiker", "qm", "unterkunft"]) expect(darfFrage("pers-f19", { drole: d }), d).toBe(false);
+  });
+  it("unbezahlt frei und ausgetreten : was eingetragen ist", () => {
+    const w = { ...welt(), antraege: [{ id: "u", typ: "urlaub", art: "Unbezahlt frei", name: "Beispiel Ben", von: "2026-12-10", bis: "2026-12-11", status: "genehmigt" }] }; expect(text(frag("lohn", "Wer hat unbezahlten Urlaub?", w))).toContain("Beispiel Ben: 10.12.2026 bis 11.12.2026");
+    const a = sd((s) => { s.austritte = { x9: { name: "Erika Beispiel", datum: "2026-11-30" } }; }); expect(text(frag("verwaltung", "Wer ist ausgetreten?", a))).toContain("Erika Beispiel: ausgetreten am Montag, 30.11.2026"); expect(frag("verwaltung", "Wer hat gekündigt?").antwort.kopf).toContain("Es ist kein Austritt eingetragen");
+  });
+  it("mehr gearbeitet als geplant", () => { const w = welt(), P = w.fragen.lohnPruefung.wert, e = frag("lohn", "Wessen Stunden sind höher als geplant?", mit("lohnPruefung", { ...P, ist: { ...P.ist, KW50_0_0_0: { von: "06:00", bis: "16:00", st: "ok", ts: "2026-12-07T17:00:00Z" } } })); expect(text(e)).toMatch(/Max Muster: Montag, 07.12.2026, Bahnhof Muster, \d+ Minuten mehr/); expect(id(e)).toBe("lohn-f6"); });
+});

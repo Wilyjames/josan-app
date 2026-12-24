@@ -24,6 +24,6 @@ describe("G2 · le groupe compte ce que ses lignes visibles comptent", () => {
     expect(gruppeSichtbareAnsichten(["eine-ansicht-ohne-zentrale"], NAV)).toEqual(["eine-ansicht-ohne-zentrale"]);
   });
   it("ROUGE tant que le jeton App.jsx n'est pas posé : l'en-tête passe par gruppeSichtbareAnsichten", () => {
-    expect(app).toContain("const gz=gruppenZaehler(gruppeSichtbareAnsichten(items.map(it=>it[0]),NAV),fileZaehler,altZaehler);");
+    expect(app).toContain("const gz=gruppenZaehler(gruppeSichtbareAnsichten(items.map(it=>it[0]),NAV),menueGanz.f,menueGanz.a);");
   });
 });

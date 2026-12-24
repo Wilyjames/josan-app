@@ -35,10 +35,13 @@ describe("V394 · Projekte · clé AUS = hier", () => {
 });
 
 describe("V394 · Projekte · clé AN", () => {
-  it("2 LN payés : ni Reichweite, ni date, ni NT-Bedarf — le kpi le dit", () => {
-    an(); const T = welt(); const p = pos(L(T, "010"), "P4");
-    expect(p).toMatchObject({ reichweite: null, erschoepftAm: null, erschoepftVorEnde: false, ntBedarf: 0 });
-    expect(L(T, "010").kpi.prognoseVerlauf.text).toBe("Noch zu wenig Verlauf: 2 bezahlte LN – Prognose für Reichweite und Nachtrag-Bedarf ab 3.");
+  it("dès le premier LN payé : la prévision d'hier et sa base (ordre du Chef, 24.12.2026)", () => {
+    const EINS = { "010": { ...LOS["010"], abrufe: LOS["010"].abrufe.slice(0, 1) } };
+    for (const [w, n, text] of [[EINS, 1, "Prognose für Reichweite und Nachtrag-Bedarf aus 1 bezahltem LN."], [{}, 2, "Prognose für Reichweite und Nachtrag-Bedarf aus 2 bezahlten LN."], [DREI, 3, "Prognose für Reichweite und Nachtrag-Bedarf aus 3 bezahlten LN."]]) {
+      aus(); const ref = L(welt(w), "010"); an(); const l = L(welt(w), "010");
+      expect(l.positionen).toEqual(ref.positionen); expect(l.kpi.prognoseVerlauf).toBeUndefined(); expect(l.kpi.prognoseBasis).toEqual({ ln: n, text });
+    }
+    expect(pos(L(welt(), "010"), "P4").erschoepftAm).toBeTruthy();
   });
   it("le NT-Vorschlag du seuil d'alarme (sans historique) reste", () => {
     aus(); const v = pos(L(welt(), "010"), "P1").ntVorschlag;
@@ -47,16 +50,11 @@ describe("V394 · Projekte · clé AN", () => {
   it("aucun LN payé : « Noch kein Verlauf »", () => {
     an(); expect(L(welt(), "012").kpi.prognoseVerlauf.text).toBe("Noch kein Verlauf: kein bezahlter LN mit Datum – keine Prognose für Reichweite und Nachtrag-Bedarf.");
   });
-  it("3 LN payés : la prévision d'hier, sans avertissement", () => {
-    aus(); const ref = JSON.stringify(L(welt(DREI), "010"));
-    an(); const l = L(welt(DREI), "010");
-    expect(JSON.stringify(l)).toBe(ref); expect(l.kpi.prognoseVerlauf).toBeUndefined();
-  });
-  it("Nachtrag-Modell : même règle, le bloc d'alarme porte la base ; plus de « Prognose gedeckt » sans prognose", () => {
+  it("Nachtrag-Modell : même règle, le bloc d'alarme porte la base ; sans aucun LN payé, jamais « Prognose gedeckt »", () => {
     an(); const r = modellLos(LOS["010"], { param: PARAM, heute: "2026-12-31" });
-    expect(r.kpi.prognoseVerlauf.ln).toBe(2); expect(r.alarm.prognoseVerlauf.ln).toBe(2);
-    expect(r.positionen.every((p) => p.erschoepftAm === null && p.ntBedarf === 0)).toBe(true);
-    const leer = handlungsbedarf({ zeilen: [], ln: [], parameter: { firma: "AG" }, prognoseVerlauf: r.kpi.prognoseVerlauf });
+    expect(r.kpi.prognoseBasis.ln).toBe(2); expect(r.alarm.prognoseBasis.ln).toBe(2); expect(r.positionen.some((p) => p.erschoepftAm)).toBe(true);
+    const o = modellLos({ ...LOS["010"], abrufe: [] }, { param: PARAM, heute: "2026-12-31" }); expect(o.kpi.prognoseVerlauf.ln).toBe(0); expect(o.positionen.every((p) => p.erschoepftAm === null && p.ntBedarf === 0)).toBe(true);
+    const leer = handlungsbedarf({ zeilen: [], ln: [], parameter: { firma: "AG" }, prognoseVerlauf: o.kpi.prognoseVerlauf });
     expect(leer.positionen[0].zeile2).not.toMatch(/Prognose gedeckt/);
     aus(); expect(handlungsbedarf({ zeilen: [], ln: [], parameter: { firma: "AG" } }).positionen[0].zeile2).toBe("Alle Positionen über der Warn-Schwelle, Prognose gedeckt");
   });

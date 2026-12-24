@@ -3894,6 +3894,7 @@
     "qm.raum",
     "qm.raum.offen",
     "qm.raum.stumm",
+    "qm.raum.aufgaben",
     "qm.raum.leer",
     "qm.raum.ungelesen",
     "qm.raum.ohne-quelle",

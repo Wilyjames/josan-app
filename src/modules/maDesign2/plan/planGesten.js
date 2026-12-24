@@ -15,12 +15,12 @@ import { wartetInSchlange, wortOderWartet } from "../../../lib/ehrlicheRueckmeld
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { uid } from "../../../lib/format.js";
-import { DAYS, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
+import { DAYS, dateLabel, dayDate, isoDay, monthKey } from "../../../lib/dates.js";
 import { maMeldungSenden } from "../../notifications/maMeldung.js"; import { absageGlockenIds } from "../../notifications/absageZurueck1124.js"; import { DOCH_KOPF } from "../../maHeute/tagesStand.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
-import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
+import { statusMelden as statusMeldenEcht, wartetText } from "../../antraege/checkinStatus.js";
 import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 GROS-3 n°2
 import { dateiEntfernen } from "../../../lib/files.js"; import { anwesenGehoertZu } from "../../zeitbefund/adapter.js";   // AUDIT A1 : la présence suit la personne (lecture seule)
@@ -111,8 +111,7 @@ export async function ablehnen({ e, antworte }) {
 export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden = statusMeldenEcht, anw = null }) { if (UNTERWEGS.has(e.id)) return; UNTERWEGS.add(e.id); try { await praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }); } finally { UNTERWEGS.delete(e.id); } }
 /** HF11 (17.11.2026) : le même statut redonné garde sa première heure (le serveur fait de même : coalesce) ; sous `ma:status_ehrlich`, un Feierabend que le serveur refuse (« erst vor Ort melden ») n'entre plus dans state:anwesen. */ export const STATUS_EHRLICH_SCHALTER = "ma:status_ehrlich"; const UNTERWEGS = new Set(), ERST_VOR_ORT = "Bitte zuerst „vor Ort“ melden."; export const statusUhr = (ts) => { const d = ts ? new Date(ts) : null; return d && !Number.isNaN(d.getTime()) ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : ""; }; const statusEhrlichAn = () => { try { return readFromKarte()[STATUS_EHRLICH_SCHALTER] === "ein"; } catch { return false; } };
 async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }) { const schreibe = () => mutiereAnwesen(e.id, { st: s, ts: (anw && anw.st === s && anw.ts) || jetzt(), name }).catch(() => {}), erstServer = s === "feierabend" && statusEhrlichAn(); if (!erstServer) schreibe();
-  const dd = week && week.monday ? new Date(week.monday) : null;
-  if (dd) dd.setDate(dd.getDate() + e.tag);
+  const dd = week && week.monday ? dayDate(week.monday, e.tag) : null;   // MA-TELEFON 24.12 : le jour de Berlin, sur tout téléphone
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
@@ -120,7 +119,7 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
   // MA-1 (23.12) : « Vor Ort » est déjà à l'écran (le Sakra l'a posé), le serveur n'a pas le sien : dire le geste qui manque.
   // D20 (MA-RECETTE) : l'arrivée notée par l'équipe part avec « Feierabend », à son heure ; un geste refusé reste sur le téléphone et se dit.
-  if (r && r.wartet) return toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+  if (r && r.wartet) return toast(tt(wartetText(r)));
   if (r && r.vorOrtAm) return toast(`${tt("Feierabend gemeldet. Vor Ort laut Team seit")} ${statusUhr(r.vorOrtAm)}.`);
   if (r && r.bleibt) return toast(`${tt("Dein Feierabend ist noch nicht angekommen und bleibt auf deinem Telefon.")} ${tt(r.fehler || "")}`.trim(), "warn");
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler === ERST_VOR_ORT && s === "feierabend" && anw && anw.st === "vorort" ? "„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“." : r.fehler || "Status nicht gespeichert"), "warn"); }
