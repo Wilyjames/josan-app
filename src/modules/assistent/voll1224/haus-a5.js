@@ -2,10 +2,10 @@
 // einen Aufenthalt verlängern, die Adresse der Unterkunft schicken, jemanden in ein Auto setzen oder herausnehmen, den Fahrer wechseln,
 // allen Fahrern oder einer Person die Abfahrt schreiben. Jede Tür ist die des Bildschirms : sie prüft das Recht und den geschlossenen Monat ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { gleicherName } from "../../../lib/format.js";
-import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteIm, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm } from "./haus-unterkunft.js";
 
-export const A5_TUER = Object.freeze({ LAENGER: "unterkunftVerlaengern", MITFAHRER: "fahrtMitfahrerSetzen", FAHRER: "fahrtFahrerSetzen" });
+export const A5_TUER = Object.freeze({ LAENGER: "unterkunftVerlaengern", MITFAHRER: "fahrtMitfahrerSetzen", FAHRER: "fahrtFahrerSetzen", NEU: "unterkunftAnlegen" });
 const UK_NICHT = "Die Unterkünfte sind nicht gelesen. Es wird nichts geändert."; const FG_NICHT = "Die Fahrgemeinschaften sind nicht gelesen. Es wird nichts geändert."; const GRUND = "Von Josan, auf Anweisung";
 const lebend = (l) => l.filter((u) => u && txt(u.name) && !u.deletedAt && !u.archiviert); const tagVon = (x) => txt(x && x.datum).slice(0, 10);
 const gleich = (a, b) => !!a && !!b && (txt(a.maId) && txt(b.maId) ? txt(a.maId) === txt(b.maId) : gleicherName(a.name, b.name));
@@ -54,11 +54,30 @@ async function adresseLesen(o) {
   if (!personen.length) return { halt: "Wem? Zum Beispiel: Schick Max Muster die Adresse seiner Unterkunft" }; const ohne = []; const post = [];
   for (const p of personen) {
     const l = lebend(q).flatMap((u) => (u.belegungen || []).filter((b) => b && gleich(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= heute)).map((b) => ({ u, b }))).sort((x, y) => txt(x.b.von).localeCompare(txt(y.b.von))); if (!l.length) { ohne.push(p.name); continue; }
-    const { u, b } = l[0]; post.push({ name: p.name, maId: p.maId, text: [`Deine Unterkunft: ${txt(u.name)}`, txt(u.adresse) ? `Adresse: ${txt(u.adresse)}` : "", `${txt(b.von).slice(0, 10) > heute ? "Ab" : "Seit"} ${anzeigeTag(txt(b.von).slice(0, 10))}${b.bis ? `, bis ${anzeigeTag(txt(b.bis).slice(0, 10))}` : ""}`, txt(b.bett) ? `Bett ${txt(b.bett)}` : ""].filter(Boolean).join(". ") + ".", ohneAdresse: !txt(u.adresse), haus: txt(u.name) });
+    const { u, b } = l[0]; post.push({ name: p.name, maId: p.maId, text: [`Deine Unterkunft: ${txt(u.name)}`, txt(u.adresse) ? `Adresse: ${txt(u.adresse)}` : "", `${txt(b.von).slice(0, 10) > heute ? "Ab" : "Seit"} ${anzeigeTag(txt(b.von).slice(0, 10))}${b.bis ? `, bis ${anzeigeTag(txt(b.bis).slice(0, 10))}` : ""}`, txt(b.bett) ? (/^bett/iu.test(txt(b.bett)) ? txt(b.bett) : `Bett ${txt(b.bett)}`) : ""].filter(Boolean).join(". ") + ".", ohneAdresse: !txt(u.adresse), haus: txt(u.name) });
   }
   if (!post.length) return { halt: `${ohne.join(", ")}: in keiner Unterkunft eingetragen, die noch läuft. Es gibt keine Adresse zu schicken.` };
   const leer = post.filter((x) => x.ohneAdresse); if (leer.length === post.length) return { halt: `Bei ${kurz([...new Set(leer.map((x) => x.haus))])} ist keine Adresse eingetragen. Trag sie in der Unterkunft ein, dann schicke ich sie.` };
   const r = nachrichten(post.filter((x) => !x.ohneAdresse), { ...o, zeilen: [], mitText: false }); return { ...r, offen: [...(r.offen || []), ...(ohne.length ? [`Ohne Unterkunft, bekommt nichts: ${ohne.join(", ")}`] : []), ...(leer.length ? [`Ohne eingetragene Adresse, bekommt nichts: ${leer.map((x) => x.name).join(", ")}`] : [])] };
+}
+
+// ---- Unterkunft : eine neue anlegen -------------------------------------------------------
+const BSP_NEU = "Zum Beispiel: Lege die Unterkunft Pension Linde an: Lindenweg 7, 12345 Musterstadt, 4 Betten, Baustelle Hanau";
+const HAUS_ART = "(?:unterkunft|pension|hotel|wohnung|ferienwohnung|haus|gasthof|monteurzimmer)";
+async function neuLesen(o) {
+  const q = await o.lesen.unterkuenfte(); if (!q) return { halt: UK_NICHT }; const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const rest = i > 0 ? txt(o.satz.slice(i + 1)) : "";
+  const km = new RegExp(`\\b(?:neue[ns]?\\s+)?(${HAUS_ART})\\s+(.*)$`, "iu").exec(kopf); const roh = km ? txt(` ${km[2]}`.replace(/(?:\s+(?:an|ein|auf|hinzu|neu))+\s*[.!]*$/iu, "").replace(/^\s*(?:namens|mit\s+dem\s+namen)\s+/iu, "").replace(/[„“"»«]/gu, "")) : "";
+  const art = km && /^(?:pension|hotel|gasthof)$/iu.test(km[1]) ? `${km[1][0].toUpperCase()}${km[1].slice(1).toLowerCase()} ` : ""; const name = /^\p{Lu}/u.test(roh) ? `${art}${roh}` : ""; if (!name) return { halt: `Wie heißt die Unterkunft? ${BSP_NEU}` };
+  if (lebend(q).some((u) => klein(u.name) === klein(name))) return { halt: `${name} gibt es schon. Ändern kannst du sie in der Unterkunft.`, zeilen: [["Name", name]] };
+  const orte = orteIm(o.welt); const d = { name, adresse: "", plaetze: "", kostenMonat: "", baustelle: "" }; const adr = [];
+  for (const t of rest.split(/\s*[,;]\s*/u).map((x) => txt(x).replace(/[.!]+$/u, "")).filter(Boolean)) {
+    const b = /^(\d{1,3})\s*(?:betten|bett|plätze|platz|schlafplätze)$/iu.exec(t); const e = /^(?:miete\s+)?(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|euro)(?:\s+(?:miete|im\s+monat|monatlich|pro\s+monat))*$/iu.exec(t); const bs = /^(?:für\s+)?(?:die\s+)?baustelle\s+(.+)$/iu.exec(t); const ort = orte.find((x) => klein(x) === klein(bs ? bs[1] : t));
+    if (b) d.plaetze = Number(b[1]); else if (e) d.kostenMonat = Number(e[1].replace(",", ".")); else if (ort) d.baustelle = ort; else if (bs) return { halt: `Die Baustelle „${txt(bs[1])}“ steht nicht im Plan. Schreib sie bitte so wie in der App.`, zeilen: [["Name", name]] }; else adr.push(t);
+  }
+  d.adresse = adr.join(", "); const fehlt = [!d.adresse && "Adresse", !d.plaetze && "Betten", !d.baustelle && "Baustelle"].filter(Boolean);
+  return { zeilen: [["Name", name], ["Adresse", d.adresse || "nicht genannt"], ["Betten", d.plaetze ? String(d.plaetze) : "nicht genannt"], ["Baustelle", d.baustelle || "nicht genannt"], ...(d.kostenMonat !== "" ? [["Miete im Monat", `${d.kostenMonat.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €`]] : [])],
+    offen: [...(fehlt.length ? [`Nicht genannt: ${fehlt.join(", ")}. Das trägst du in der Unterkunft nach, oder du sagst es gleich dazu. ${BSP_NEU}`] : []), "Vermieter, Vertrag und Kaution trägst du in der Unterkunft ein."],
+    schritt: { porte: A5_TUER.NEU, args: { daten: d, ...profil(o) }, text: `Die Unterkunft ${name} anlegen` } };
 }
 
 // ---- Fahrgemeinschaft ---------------------------------------------------------------------
@@ -126,6 +145,7 @@ const UK = { auftrag: "unterkunft-buchen", ansichten: ["unterkunft"], recht: ["u
 const AUTO = "(?:auto|wagen|bus|fahrgemeinschaft|fahrt)";
 export const A5_HAUS_GESTEN = Object.freeze([
   { id: "uk_verlaengern", titel: "Aufenthalt verlängern", ...UK, re: /^(?:bitte\s+)?verl[aä]nger\S*\b.*\b(?:unterkunft|aufenthalt|belegung|zimmer|bett|buchung)\b|^(?:bitte\s+)?lass\S*\b.*\bl[aä]nger\b.*\b(?:wohnen|unterkunft|bleiben)\b/iu, passt: KEINE_FRAGE, lesen: verlaengernLesen },
+  { id: "uk_neu", titel: "Unterkunft anlegen", ...UK, re: new RegExp(`^(?:bitte\\s+)?(?:leg|erstell|trag|nimm|füg|erfass)\\S*\\s+.*\\b${HAUS_ART}\\b[^?]*$`, "iu"), passt: (s) => KEINE_FRAGE(s) && /\b(?:an|ein|auf|hinzu|neu\p{L}*)\b/iu.test(s.split(":")[0]) && !/\b(?:in\s+(?:die|das|der|den)|auszug|bett\s+\d)\b/iu.test(s.split(":")[0]), lesen: neuLesen },
   { id: "uk_adresse", titel: "Adresse der Unterkunft schicken", auftrag: "nachricht-senden", ansichten: ["unterkunft"], recht: ["unterkunft"], re: /^(?:bitte\s+)?(?:schreib|schick|send|sag|gib|teil)\S*\b[^:]*\b(?:adresse|anschrift)\b[^:]*\b(?:unterkunft|pension|hotel|wohnung|haus|zimmers?)\b[^:]*$|^(?:bitte\s+)?(?:schreib|schick|send|sag|teil)\S*\b[^:]*,?\s*wo\s+(?:er|sie)\b[^:]*\b(?:wohnt|schläft|untergebracht)\b[^:]*$/iu, passt: KEINE_FRAGE, lesen: adresseLesen },
   { id: "fg_dazu", titel: "Mitfahrer eintragen", ...FG, re: new RegExp(`^(?:bitte\\s+)?(?:(?:setz|pack|trag|füg|nimm|steck)\\S*\\b.*\\b(?:in\\s+(?:das|den|die)|ins|zum|zur|im)\\s+${AUTO}\\b(?!.*\\b(?:raus|heraus|aus\\s+de[mr])\\b)|(?:setz|pack|trag)\\S*\\b.*\\b(?:bei|zu)\\s+\\p{Lu}.*\\b(?:mit|dazu|rein)\\s*[.!]*$|\\p{Lu}[\\p{L}'’-]+(?:\\s+\\p{Lu}[\\p{L}'’-]+)*\\s+(?:fährt|soll)\\s+.*\\b(?:bei|mit)\\s+\\p{Lu}.*\\bmit(?:fahren)?\\s*[.!]*$)`, "iu"), passt: KEINE_FRAGE, lesen: dazuLesen },
   { id: "fg_weg", titel: "Mitfahrer herausnehmen", ...FG, re: new RegExp(`^(?:bitte\\s+)?(?:(?:nimm|nehm|streich|entfern|lösch|hol)\\S*\\b.*\\b(?:aus\\s+(?:dem|der)\\s+${AUTO}|aus\\s+dem\\s+${AUTO}\\s+von)\\b|\\p{Lu}[\\p{L}'’-]+(?:\\s+\\p{Lu}[\\p{L}'’-]+)*\\s+fährt\\s+.*\\bnicht\\s+(?:mehr\\s+)?mit\\s*[.!]*$)`, "iu"), passt: KEINE_FRAGE, lesen: wegLesen },
@@ -149,6 +169,14 @@ export function a5HausTueren() {
     unterkunftVerlaengernZurueck: async ({ unterkunftId, belegungId, bis, vorher = {}, ergebnis, von: wer } = {}) => {
       if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const b = ((q.find((u) => u.id === unterkunftId) || {}).belegungen || []).find((x) => x && x.id === belegungId);
       if (!b || b.von !== vorher.von || txt(b.bis).slice(0, 10) !== bis) return nein("geaendert", "Der Aufenthalt wurde inzwischen geändert. Es wird nichts überschrieben."); await (await import("../../unterkunft/repository.js")).unterkunftRepository.belegungAendern(unterkunftId, belegungId, { bis: vorher.bis }, wer); return { ok: true };
+    },
+    [A5_TUER.NEU]: async ({ daten = {}, von: wer } = {}) => {
+      const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); if (lebend(q).some((u) => klein(u.name) === klein(daten.name))) return { ok: true, neu: false, hinweis: "Diese Unterkunft gibt es schon." };
+      const u = await (await import("../../unterkunft/repository.js")).unterkunftRepository.anlegen(daten, wer); return { ok: true, neu: true, id: u.id };
+    },
+    unterkunftAnlegenZurueck: async ({ ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: die Unterkunft gab es schon."); const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const u = q.find((x) => x && x.id === ergebnis.id); if (!u || u.deletedAt) return nein("weg", "Diese Unterkunft gibt es nicht mehr.");
+      if ((u.belegungen || []).length || (u.zahlungen || []).length) return nein("geaendert", "In dieser Unterkunft ist inzwischen etwas eingetragen. Sie bleibt stehen."); await (await import("../../unterkunft/repository.js")).unterkunftRepository.loeschen(u.id, wer, RUECKNAHME); return { ok: true };
     },
     [A5_TUER.MITFAHRER]: async ({ id, vorher, mitfahrer = [], profil: rolle, schreibRechte, von: wer } = {}) => {
       const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id); if (!f) return nein("weg", "Diese Fahrgemeinschaft gibt es nicht mehr."); const ziel = mitfahrer.map(wer1).sort().join("+");

@@ -2,6 +2,7 @@
 export const HAUS_WIDERRUF = Object.freeze({
   unterkunftBelegen: { porte: "unterkunftBelegenZurueck", text: "Die neuen Einträge in der Unterkunft wieder entfernen" },
   unterkunftAuszug: { porte: "unterkunftAuszugZurueck", text: "Den Auszug zurücknehmen" },
+  unterkunftAnlegen: { porte: "unterkunftAnlegenZurueck", text: "Die neue Unterkunft wieder entfernen" },
   unterkunftVerlaengern: { porte: "unterkunftVerlaengernZurueck", text: "Den Aufenthalt wieder auf das alte Ende setzen" },
   fahrtMitfahrerSetzen: { porte: "fahrtMitfahrerSetzenZurueck", text: "Das Auto wieder so besetzen wie vorher" },
   fahrtFahrerSetzen: { porte: "fahrtFahrerSetzenZurueck", text: "Den früheren Fahrer wieder eintragen" },

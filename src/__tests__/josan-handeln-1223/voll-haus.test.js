@@ -231,3 +231,12 @@ it("abteilung-erinnern, Angaben anfordern : eine Abteilung bekommt eine Aufgabe 
   const b = await karte("Erinnere die Verwaltung an die offene Miete"); expect(b.buero.id).toBe("abteilung-erinnern"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Aufgabe")).toBe("Erinnerung: die offene Miete"); expect(zeile(b, "An")).toBe("Verwaltung");
   const U = { drole: "unterkunft", person: { name: "Uta Unterkunft" } }; expect(bueroBefehl("Fordere die fehlenden Angaben an", { welt: WELT, kontext: U, jetzt: JETZT }).buero.id).toBe("uk_pruefen"); expect((bueroBefehl("Fordere die fehlenden Angaben an", { welt: WELT, kontext: L, jetzt: JETZT }) || {}).buero).toBeUndefined();
 });
+it("uk_neu : mit Name, Adresse, Betten und Baustelle ; ohne Namen fragt die Karte ; doppelt geht nicht ; das Zurück", async () => {
+  HAEUSER(); const U = { drole: "unterkunft", person: { name: "Uta Unterkunft" } }; expect(grund(await karte("Lege eine neue Unterkunft an", { kontext: U }))).toContain("Wie heißt die Unterkunft?"); expect(grund(await karte("Lege die Unterkunft Pension Linde an", { kontext: U }))).toContain("gibt es schon");
+  const b = await karte("Lege die Unterkunft Gasthof Eiche an: Eichenweg 3, 63450 Hanau, 6 Betten, Baustelle Hanau, 900 € Miete", { kontext: U }); expect(b.buero.id).toBe("uk_neu"); expect(b.blockiert, grund(b)).toBe(false);
+  expect(b.entwurf.zeilen).toEqual([["Name", "Gasthof Eiche"], ["Adresse", "Eichenweg 3, 63450 Hanau"], ["Betten", "6"], ["Baustelle", "Hanau"], ["Miete im Monat", "900,00 €"]]);
+  const lauf = await ja(b, U); expect(lauf.ok, bericht(lauf)).toBe(true); const neu = MEM["state:unterkunft"].unterkuenfte.find((u) => u.name === "Gasthof Eiche"); expect(neu).toMatchObject({ adresse: "Eichenweg 3, 63450 Hanau", plaetze: 6, baustelle: "Hanau", kostenMonat: 900 });
+  expect((await ja(b, U)).bericht[0].ergebnis.neu).toBe(false); const r = await zurueck(lauf); expect(r.ok, bericht(r)).toBe(true); expect(MEM["state:unterkunft"].unterkuenfte.filter((u) => u.name === "Gasthof Eiche" && !u.deletedAt)).toEqual([]);
+  const k = await karte("Lege die Unterkunft Haus Birke an", { kontext: U }); expect(k.blockiert, grund(k)).toBe(false); expect(wort(k)).toContain("Nicht genannt: Adresse, Betten, Baustelle");
+  for (const s of ["Trag Max Muster in die Pension Linde ein, vom 12.01.2027 bis 15.01.2027", "Welche Unterkunft ist neu?"]) expect(((bueroBefehl(s, { welt: WELT, kontext: U, jetzt: JETZT }) || {}).buero || {}).id, s).not.toBe("uk_neu");
+});
