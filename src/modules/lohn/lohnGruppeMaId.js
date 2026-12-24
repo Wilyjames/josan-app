@@ -252,7 +252,14 @@ export function trenntVonAusgetretenen(sd, ma) {
   if (!lohnGruppeMaIdAn() || !sd || !ma || !ma.id || !ma.name) return null;
   const id = clean(ma.id), aktiv = namenIndex(lebende(sd)).get(namensSchluessel(ma.name));
   if (!aktiv || !aktiv.length) return null;
-  const weg = new Set(Object.entries(reg(sd)).filter(([x, e]) => e && e.datum && e.name && !aktiv.includes(x) && gleicherName(e.name, ma.name)).map(([x]) => x));
+  const weg = new Set(ausgetreteneNeben(sd, ma.name));
   if (weg.has(id)) return (x) => clean(x && x.maId) === id;
   return aktiv.length === 1 && weg.size ? (x) => !weg.has(clean(x && x.maId)) : null;
+}
+
+/** Die Nummern der Ausgetretenen, deren Namen heute eine aktive Person trägt ; ohne aktive Person : keine (dann gilt `fichenMitNamen`). */
+export function ausgetreteneNeben(sd, name) {
+  const aktiv = namenIndex(lebende(sd)).get(namensSchluessel(name));
+  if (!aktiv || !aktiv.length) return [];
+  return Object.entries(reg(sd)).filter(([x, e]) => e && e.datum && e.name && !aktiv.includes(x) && gleicherName(e.name, name)).map(([x]) => x);
 }

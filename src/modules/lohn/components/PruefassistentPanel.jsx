@@ -102,7 +102,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   const blocker = useMemo(() => lohnBlocker(res, anomalien), [res, anomalien]);
   const nullEuro = useMemo(() => ((!satzWeg && res && res.rows) || [])   /* Z4 24.12 : Sätze nicht gelesen → keine « Null-Euro-Schicht » je Person */
     .filter((r) => +r.ohneSatz > 0)
-    .map((r) => ({ name: clean(r.name), n: +r.ohneSatz })), [res, satzWeg]);
+    .map((r) => ({ name: clean(r.name), maId: r.maId || "", n: +r.ohneSatz })), [res, satzWeg]);
   // 07.10.2026 · §7.5 — les causes groupées, la phrase de tête, la mémoire.
   // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
   const punkte = useMemo(() => pruefPunkte(anomalien, satzWeg ? null : res), [anomalien, res, satzWeg]);
@@ -250,7 +250,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 <span>{z.n} {tt("Schicht(en)")} — {tt("Kein Stundensatz hinterlegt")}</span>
               </>;
               return (
-                <div key={"nulleuro:" + z.name} className="kf-item rot">
+                <div key={"nulleuro:" + z.name + "#" + z.maId} className="kf-item rot">
                   <div className="kf-item-h">
                     <b className="kf-item-t">👤 {z.name}</b>
                     <span className="grow" />
@@ -340,7 +340,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             : gedaechtnis.wiederholt.length
               ? <div className="kf-liste">
                 {gedaechtnis.wiederholt.map((w) => (
-                  <div key={w.name + w.typ} className="kf-item" data-anker="lohn-pruef-wiederholt">
+                  <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
                     <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
                       <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
                     <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>

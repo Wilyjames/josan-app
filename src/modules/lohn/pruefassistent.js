@@ -627,15 +627,15 @@ export function abschlussAngabe(ab) {
 export function pruefGedaechtnis(monate = null) {
   if (!Array.isArray(monate)) return { gemessen: false, wiederholt: [] };
   const drei = monate.filter((m) => m && Array.isArray(m.anomalien)).slice(0, 3);
-  const je = new Map();
+  const je = new Map(), nummern = new Map(); for (const m of drei) for (const a of m.anomalien) if (a && a.maId) { const n = clean(a.name); nummern.set(n, (nummern.get(n) || new Set()).add(a.maId)); }   // MA-2 24.12 : zwei Personen mit gleichem Namen — einmal hier, einmal dort ist keine Wiederholung
   for (const m of drei) {
     const gesehen = new Set();
     for (const a of m.anomalien) {
       if (!a) continue;
-      const k = `${clean(a.name)}\u0000${a.typ}`;
+      const nr = a.maId && (nummern.get(clean(a.name)) || new Set()).size > 1 ? a.maId : "", k = `${clean(a.name)}\u0000${a.typ}\u0000${nr}`;
       if (gesehen.has(k)) continue;
       gesehen.add(k);
-      const e = je.get(k) || { name: clean(a.name), typ: a.typ, monate: [] };
+      const e = je.get(k) || { name: clean(a.name), typ: a.typ, ...(nr ? { maId: nr } : {}), monate: [] };
       e.monate.push(clean(m.monat));
       je.set(k, e);
     }

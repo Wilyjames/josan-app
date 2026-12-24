@@ -19,7 +19,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
 import { torWache } from "../../lib/torwache.js"; import { sperrLesen, sperreFailClosedAn } from "../../lib/sperrLesung.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { gleicheFallPerson, fallMaId } from "./klaerungPerson.js"; import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";   // MA-2 24.12 : maId d'abord, le nom sinon
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
 // toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
@@ -185,8 +185,8 @@ export async function klaerungFaelleGelesen() {
   if (!sicher && sperreFailClosedAn()) throw new Error(tt(KLAERUNG_UNLESBAR));
   return Array.isArray(wert) ? wert : [];
 }
-export async function offeneFaelleLesen(monat, name = null) {
-  return offeneFaelleFuerPerson(nummeriert(await klaerungFaelleGelesen()), monat, name);
+export async function offeneFaelleLesen(monat, name = null, maId = "") {
+  return offeneFaelleFuerPerson(nummeriert(await klaerungFaelleGelesen()), monat, name, maId);
 }
 
 /** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */
@@ -304,7 +304,7 @@ export function klaerungsKandidaten(einsaetze = [], monat = null) {
       // Q1 — le mois n'est pas connu : ni filtre de mois, ni date affichable.
       // « — » dit « aucune date » dans les cinq langues sans être une date.
       unlesbar.push({
-        name: e.name, datum: "—", baustelle: e.baustelle || "",
+        name: e.name, maId: clean(e.maId), datum: "—", baustelle: e.baustelle || "",
         grund: GRUND_DATUM_UNLESBAR, datumUnlesbar: true,
       });
       continue;
@@ -313,7 +313,7 @@ export function klaerungsKandidaten(einsaetze = [], monat = null) {
     if (!offen && !e.unbestaetigt) continue;
     if (monat && iso.slice(0, 7) !== monat) continue;
     out.push({
-      name: e.name, datum: iso, baustelle: e.baustelle || "",
+      name: e.name, maId: clean(e.maId), datum: iso, baustelle: e.baustelle || "",
       grund: offen
         ? "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen"
         : "Schicht nicht bestätigt — zählt noch nicht",
@@ -477,11 +477,11 @@ const _roh = {
    *  `frist` (S12, bord 4) : l'échéance de la réponse, « YYYY-MM-DD »,
    *  FACULTATIVE — le cahier en pose une (« délai 05.10 »), un cas ouvert
    *  depuis la liste des candidats n'en a pas, et on n'en invente aucune. */
-  async anlegen({ name, monat, schicht, grund, frist }, akteur) {
+  async anlegen({ name, maId, monat, schicht, grund, frist }, akteur) {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
     { const zu = await monatVerriegelt(klaerungMonatRealAn() ? (clean(monat) || isoDay(new Date()).slice(0, 7)) : monat); if (zu) throw new Error(zu); }   // L08 (M1.ba-03b) : pas de cas neuf dans un mois clos — `fallVerwerfen` refuserait ensuite de l'écarter · T42 (lohn:klaerung_monat_real, AUS) : EIN, sans « monat » le verrou lit le mois réel (nm)
-    const alt = await _roh.liste();
+    const alt = await _roh.liste(); const pid = clean(maId) ? fallMaId(await sGet(STAMMDATEN_KEY, null).catch(() => null), maId) : "";   // MA-2 24.12 : nur die Nummer einer bekannten Person
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME CAS OUVERT DEUX FOIS. La liste des
     // candidats (KlaerungTab) masque un candidat dès qu'un cas porte son
     // `nom|Schicht`, mais seulement APRÈS le rechargement : un second clic sur
@@ -492,11 +492,11 @@ const _roh = {
     // sur le même homme, le même mois et la même Schicht, EST ce cas-là : on
     // le rend, on n'en fabrique pas un second. Un cas libéré ou écarté ne
     // compte pas — rouvrir la même question après coup reste un acte neuf.
-    const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
+    const schon = offeneFaelle(alt).find((x) => gleicheFallPerson(x, { maId: pid, name })
       && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
       && x.grund === clean(grund));
     if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = await fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)]);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
-    const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
+    const f = { id: fallId, name: clean(name), ...(pid ? { maId: pid } : {}), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
       nummer: await nummerVomServer(nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)), lokal, () => fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)])),   // paie E3 + LOT G 3 : le numéro de la RPC E3 s'il est sûr ; sinon `nummer_ziehen` (interrupteur nummern_server) ; sinon — hors ligne, AUS, absent — le numéro du client, à l'octet
@@ -778,10 +778,10 @@ export const lohnKlaerungRepository = seriellesRepository(LOHN_KLAERUNG_KEY, _ro
  *  halten : ihre eigenen, und die ohne Person (die halten den ganzen Monat).
  *  Ohne Person in der Frage hält jeder offene Fall — im Zweifel geht kein
  *  Geld raus. Dieselbe Autorität (`offeneFaelleImMonat`), nur enger gelesen. */
-export const offeneFaelleFuerPerson = (liste, monat, name) => {
+export const offeneFaelleFuerPerson = (liste, monat, name, maId = "") => {
   const offen = offeneFaelleImMonat(liste, monat);
   if (!clean(name)) return offen;
-  return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
+  return offen.filter((f) => !clean(f.name) || gleicheFallPerson(f, { maId, name }));
 };
 
 // ============================================================
