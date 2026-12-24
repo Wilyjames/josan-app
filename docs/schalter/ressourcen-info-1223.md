@@ -10,6 +10,7 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
   Was, Wen, Seit wann bis wann, Warum, Wenn nichts geschieht, Was tun, Woher.
 - Reihenfolge: was zuerst gefahren, gebraucht oder geschlafen wird, steht oben. Bei leeren Betten das teuerste zuerst.
 - Zahlen stehen mit ihrer Gesamtzahl („9 von 24 Fahrtagen“) und öffnen die Namen dahinter.
+- Fahrzeugliste, TÜV & Wartung und Führerschein nennen dieselbe Zahl der Fahrtage, mit dem Grund: „davon 16 wegen des Fahrzeugs, 3 wegen des Fahrers“.
 - Fahrzeugliste: jede Karte sagt den km-Stand, den Tank und die Mängel aus dem letzten Übergabe-Protokoll, oder dass es
   noch keines gibt.
 - Unterkunft, „Eingeplant, noch ohne Unterkunft“: eine Person ist eine Zeile, nicht eine je Woche; die erste Nacht zuerst.
