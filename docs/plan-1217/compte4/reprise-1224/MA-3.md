@@ -28,6 +28,6 @@ Branche **c4/ma3-beleg-sicher-1224** @ 92ea98bc85409c27184d8859e89f4cc634e43002 
 - L'app rouverte en pleine panne montre « Keine Verbindung zum Server » : normal, elle revient seule.
 
 ## J'attends
-- MA-2 : lesquels des trois cas (Unterschrift, Tagesbericht, Unfall) il garde.
+- Rien de MA-2 : il a répondu, les trois cas (Unterschrift, Tagesbericht, Unfall) sont tous à MA-3, ni joués ni commencés. Son a8a670e55b1 garde le fichier en cas de panne, pas les données de la demande ; vu à l'écran pour le LN seulement, Tankbeleg et Krankmeldung par test.
 - MA-RECETTE : verdict sur J1 et J8.
 - « Die Gesamtschleife ist noch nicht gelesen », environ 2 min après une panne : donné à Z2.
