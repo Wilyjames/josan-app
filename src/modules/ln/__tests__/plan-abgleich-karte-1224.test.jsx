@@ -38,6 +38,12 @@ describe("PlanAbgleich sur la carte des LN préparés", () => {
     await k.klick("ln-plan-zeile-nehmen"); expect(geste.ablage.d.tabellen.blatt1.map((r) => r.name || "—")).toEqual(["P-Anna Muster", "P-Bert Muster", "—"]); expect(k.text()).not.toContain("Plan seither geändert");
     await k.klick("ln-plan-zurueck"); expect(k.text()).toContain("Uhrzeit aus dem Wochenplan: 00:00–08:00"); expect(geste.ablage.d.zuErgaenzen).toHaveLength(1);
   }, 60000);
+  it("« Alle übernehmen » : un clic prend l'heure et la ligne ; « Alle rückgängig » rend tout ; une seule ligne : pas de bouton « Alle »", async () => {
+    const k = karte("lnb"); expect(k.text()).toContain("2 Zeilen Alle übernehmen"); await k.klick("ln-plan-alle");
+    expect(geste.rufe).toHaveLength(1); expect(geste.ablage.d.tabellen.blatt1.map((r) => [r.name, r.von])).toEqual([["P-Anna Muster", "00:00"], ["P-Bert Muster", "00:00"], [undefined, undefined]]); expect(k.q("ln-plan-alle")).toBeUndefined();
+    geste.rufe.length = 0; await k.klick("ln-plan-alle-zurueck"); expect(geste.ablage.d.zuErgaenzen).toHaveLength(1); expect(k.q("ln-plan-alle-zurueck")).toBeUndefined();
+    geste.rufe.length = 0; await k.klick("ln-plan-zeit-nehmen"); expect(k.q("ln-plan-alle")).toBeUndefined();
+  }, 60000);
   it("sans droit d'écrire : l'heure est dite, le bouton est fermé et dit pourquoi", () => {
     const b = karte("dispo").q("ln-plan-zeit-nehmen"); expect([b.disabled, b.title]).toEqual([true, "Kein Schreibrecht für Dokumente (dateien)."]);
   }, 60000);
