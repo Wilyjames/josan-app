@@ -69,7 +69,7 @@
   .shell .stk .sec-h [data-anker=statistiker-rentab-export]>.btn.btn,.shell .stk .sec-h [data-anker=statistiker-rentab-export]>label.st-sortl{width:100%;margin:0;min-width:0}.stk [data-anker=statistiker-rentab-export]>.st-sortl,.stk [data-anker=statistiker-rentab-export]>.btn:nth-of-type(n+4){grid-column:1/-1}
   .stk [data-testid=renta-je-kunde] .st-sortl{width:100%}
   /* Verlauf : vier Spalten passen, ohne seitlich zu schieben */
-  .shell .wis table.wis-tabelle{font-size:var(--fs-sm)}.shell .wis table.wis-tabelle :is(th,td){padding:var(--sp-2) .3rem;white-space:normal}.shell .wis table.wis-tabelle :is(th,td):last-child{padding-right:.5rem}.shell .wis table.wis-tabelle th{letter-spacing:0;font-size:10px;vertical-align:bottom}.shell .wis table.wis-tabelle td.num{white-space:nowrap}
+  .shell .wis table.wis-tabelle{font-size:.75rem}.shell .wis table.wis-tabelle :is(th,td){padding:var(--sp-2) .25rem;white-space:normal}.shell .wis table.wis-tabelle :is(th,td):last-child{padding-right:.5rem}.shell .wis table.wis-tabelle th{letter-spacing:0;font-size:10px;vertical-align:bottom}.shell .wis table.wis-tabelle td.num{white-space:nowrap}
   /* die Namen gehören zur Karte darüber */
   .shell .fk-tel:has(+ .kfz-fehlt){margin-bottom:0;border-bottom:0;border-radius:.75rem .75rem 0 0}
   .shell .fk-tel + .kfz-fehlt{padding:0 var(--sp-3) var(--sp-2);background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:0 0 .75rem .75rem}
@@ -157,5 +157,5 @@
 .shell .zt{position:static;width:100%;padding:var(--sp-3)}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
 .shell .zahl-auf{min-height:var(--tap)}
-.shell .stk table.st-rent .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
+.shell .stk table.st-rent .zahl-auf,.shell .wis table.wis-tabelle .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
 }

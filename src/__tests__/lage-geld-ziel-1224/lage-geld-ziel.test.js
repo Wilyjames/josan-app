@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { suchVon, zielVon } from "../../modules/zwillingNeu/kern/liste.js";
 import { dingVon, fallAusZeile } from "../../modules/smart/fallOeffnen1224.js";
-import { lohnPerson } from "../../modules/zwillingNeu/entscheidung/lohnPerson.js";
+import { leererSatz } from "../../modules/lohn/leererSatz1224.js";
 
 describe("Geld-Alarme der Lage", () => {
   it("Rechnung fehlt : die Woche, der Kasten, das Feld ; ohne Kasten kein erfundenes Feld", () => {
@@ -19,10 +19,10 @@ describe("Geld-Alarme der Lage", () => {
     const klick = (regel) => ({ target: { closest: () => (regel ? { getAttribute: () => regel } : null) } });
     expect(fallAusZeile({ view: "plan", anker: null }, faelle, klick("rechnung_fehlt")).id).toBe("b"); expect(fallAusZeile({ view: "todosall" }, faelle, klick("rechnung_fehlt"))).toBeNull(); expect(fallAusZeile({ view: "plan" }, faelle, klick(null))).toBeNull(); expect(fallAusZeile({ view: "plan" }, faelle, null)).toBeNull();
   });
-  it("Stundensatz fehlt : die Person in « Stundenlöhne », der Cursor in ihrem Feld « Std. » ; ohne Kennung nur die Person", () => {
-    const auf = [], felder = [], o = { von: "/x", host: { oeffne: (z) => auf.push(z), allow: ["loehne"] }, zeig: () => {}, feld: (f) => felder.push(f.feld) };
-    expect(lohnPerson({ view: "loehne" }, { name: "Eins, A", id: "m1" }, o)).toBe(true); expect(auf).toEqual([{ view: "loehne", name: "Eins, A" }]); expect(felder).toEqual(['[data-lohnfeld="m1:std"]']);
-    lohnPerson({ view: "loehne" }, { name: "Eins, A" }, o); expect(felder).toHaveLength(1);
-    const mit = (l) => ({ ...o, host: { ...o.host, stammdaten: { mitarbeiter: l } } }), a = { id: "m7", name: "Eins, A" }; lohnPerson({ view: "loehne" }, { name: "Eins, A" }, mit([a])); expect(felder[1]).toContain("m7"); lohnPerson({ view: "loehne" }, { name: "Eins, A" }, mit([a, { ...a, id: "m8" }])); expect(felder).toHaveLength(2);
+  it("Stundensatz fehlt : der Cursor im leeren Feld « Std. » der einen Person ; sonst bleibt es bei der Suche", () => {
+    const feld = (x = {}) => { const f = { value: "", dataset: {}, n: 0, focus: () => { f.n += 1; }, ...x }; return f; }, suche = (...felder) => ({ closest: () => ({ querySelectorAll: () => felder }) });
+    const leer = feld(), s = suche(leer); expect(leererSatz(s)).toBe(leer); expect(leererSatz(s)).toBe(leer); expect(leer.n).toBe(1);   // einmal : wer weitergeht, dem reißt nichts den Cursor weg
+    for (const l of [[], [feld(), feld()], [feld({ value: "19,5" })], [feld({ disabled: true })]]) { const x = suche(...l); expect(leererSatz(x)).toBe(x); expect(l.every((f) => !f.n)).toBe(true); }
+    expect(leererSatz(null)).toBe(null);
   });
 });
