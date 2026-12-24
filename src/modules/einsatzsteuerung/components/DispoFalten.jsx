@@ -15,21 +15,14 @@
 //  saisie groupée) garde sa place, devant la rangée.
 // ============================================================
 import { Children, isValidElement } from "react";
-import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js"; import { entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx"; import { tt } from "../../../i18n.js"; import { InsBlock } from "../../gemeinsam/ImBlock.jsx";   // hotfix:entlasten_1215 (AUS : rien appelé)
-
-/** seite:ein_block_1224, au bureau : ces panneaux vont dans le bloc unique du bas. Pas « Plan senden », ni un mode en cours (`offen`). */
-const INS_BLOCK = new Set(["kosten", "frage", "qualitaet", "matrix", "saat", "reihenfolge", "fahrten", "optimierbar", "unterkunft", "planist", "zwilling"]);
+import { DISPO_FALTEN } from "../../../lib/planung/dispoReihenfolge.js"; import { entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import EntlastenFalte, { EntlastenGruppe } from "../../../components/EntlastenFalte.jsx"; import { tt } from "../../../i18n.js"; import DispoInsBlock from "./DispoInsBlock.jsx";   // hotfix:entlasten_1215 (AUS : rien appelé)
 
 /** Un panneau de la Dispo. Au bureau : ses enfants, tels quels. Au téléphone :
  *  un dépliant d'une ligne, fermé ; son corps borné défile à l'intérieur. Un
  *  panneau qui ne rend rien ne laisse pas de ligne vide (la feuille cache le
  *  dépliant dont le corps est vide). `offen` : un mode actif (le Zwilling
  *  allumé) se montre ouvert, il ne se cache pas derrière une ligne. */
-export function DispoFalte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {
-  if (!telefon && !offen && INS_BLOCK.has(k)) return <InsBlock id={`plan.${k}.${titel}`} titel={titel} zahl={k === "kosten" ? null : zahl} rang={DISPO_FALTEN.indexOf(k)}>{falte({ k, titel, zahl, telefon, offen, children })}</InsBlock>;
-  return falte({ k, titel, zahl, telefon, offen, children });
-}
-function falte({ k, titel, zahl, telefon, offen, children }) {
+export function DispoFalte(p) { return <DispoInsBlock {...p}>{falte(p)}</DispoInsBlock>; } function falte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {   // seite:ein_block_1224 (AUS : le panneau tel quel)
   if (entlastenAn()) return <EntlastenFalte id={"plan." + k + "." + String(titel || "").replace(/[^a-zA-Z0-9äöüÄÖÜß]+/g, "-").toLowerCase()} titel={titel} standardOffen={offen} ohneKurz={k === "kosten"}>{children}</EntlastenFalte>;   /* hotfix:entlasten_1215 : au bureau aussi, une ligne repliée (Kosten : le titre seul, aucun chiffre de paie relu) */ if (!telefon) return <>{children}</>;
   if (children == null || children === false) return null;
   return (
