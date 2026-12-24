@@ -6,7 +6,7 @@
 //   ③ « déjà rogné ? » : métadonnées → en-tête → lecture ; une lecture tombée = MANQUANT (rien ne part sans preuve) ;
 //   ④ le dépôt : id neuve `<id>-zuschnitt`, PDF, `quelle` = l'original ; l'original n'est ni lu ni réécrit ;
 //   ⑤ le PDF : pdf-lib (déjà au paquet) écrit une page par image, au format du ticket ;
-//   ⑥ edge (kern.js) : AUS → `laden` tel quel ; AN → la pièce rognée, sinon l'original ; une erreur de lecture lève.
+//   ⑥ edge (kern.js) : AUS → `laden` tel quel ; AN → la pièce rognée, sinon rien ne part (24.12) ; une erreur de lecture lève.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -165,17 +165,33 @@ describe("⑥ edge lexoffice-tankbeleg (kern.js)", () => {
     expect(K.zuschnittAn('{"kraftstoff:beleg_zuschneiden_1208":"an"}')).toBe(true);
     expect(K.zuschnittAn("pas du json")).toBe(false);
   });
-  it("AUS : laden tel quel (la même fonction) ; AN : la pièce rognée, sinon l'original", async () => {
+  it("AUS : laden tel quel (la même fonction) ; AN : la pièce rognée, sinon le drapeau, jamais l'original", async () => {
     const laden = vi.fn(async (id) => ({ "d-1": ORIG, "d-1-zuschnitt": ROGNE, "d-2": ORIG }[id] || null));
     expect(K.mitZuschnitt(laden, false)).toBe(laden);
     const an = K.mitZuschnitt(laden, true);
     expect(await an("d-1")).toBe(ROGNE);
-    expect(await an("d-2")).toBe(ORIG);
-    expect(laden.mock.calls.map((c) => c[0])).toEqual(["d-1-zuschnitt", "d-2-zuschnitt", "d-2"]);
+    expect(await an("d-2")).toEqual({ ohneZuschnitt: true });
+    expect(laden.mock.calls.map((c) => c[0])).toEqual(["d-1-zuschnitt", "d-2-zuschnitt"]);
   });
   it("AN : une lecture du Zuschnitt qui lève lève (reprise « datei:nicht_lesbar »), jamais l'original à sa place", async () => {
     const laden = async (id) => { if (id.endsWith("-zuschnitt")) throw new Error("netz"); return ORIG; };
     await expect(K.mitZuschnitt(laden, true)("d-1")).rejects.toThrow("netz");
+  });
+  it("24.12, réponse du Chef : un ticket pas rogné n'atteint jamais Lexware, et la ligne le dit", async () => {
+    const fetch = vi.fn(); const auftrag = { id: 1, voucher_nummer: "TB-PROBE0001", betrag: "50.00", beleg_datum: "2026-12-08", kontakt_name: "Probe Fahrer", datei_ids: ["d-1", "d-2"], hochgeladen: {}, versuche: 1 };
+    const laden = async (id) => ({ "d-1": ORIG, "d-1-zuschnitt": ROGNE, "d-2": ORIG }[id] || null);
+    const r = await K.verarbeiten({ env: { LEXOFFICE_API_KEY: "probe" }, fetch, auftrag, laden: K.mitZuschnitt(laden, true) });
+    expect(r).toMatchObject({ ergebnis: "fehler", klasse: "dauerhaft", fehler: "datei:nicht_zugeschnitten" }); expect(fetch).not.toHaveBeenCalled();
+    const { fehlerKlartext, erneutMoeglich } = await import("../lexofficeStatus.js"); expect(fehlerKlartext(r.fehler)).toMatch(/^Beleg ist noch nicht zugeschnitten/); expect(erneutMoeglich(r.fehler)).toBe(true);
+  });
+  it("24.12 : l'envoi réel attend si le rognage ou la recherche de doublon est éteint, ou si la carte est illisible ; TROCKEN : comme hier", async () => {
+    const echt = { LEXOFFICE_API_KEY: "probe" }, z = "kraftstoff:beleg_zuschneiden_1208", d = "kraftstoff:lexoffice_schon_da_1208";
+    expect(K.versandBereit({ [z]: "an", [d]: "an" }, echt)).toEqual({ bereit: true, fehlt: [] });
+    expect(K.versandBereit({ [z]: "an" }, echt)).toEqual({ bereit: false, fehlt: ["schon_da"] });
+    expect(K.versandBereit({ [d]: "an" }, echt)).toEqual({ bereit: false, fehlt: ["zuschnitt"] });
+    expect(K.versandBereit(null, echt).bereit).toBe(false); expect(K.versandBereit(null, {}).bereit).toBe(true);
+    const { readFileSync } = await import("node:fs"), src = readFileSync(new URL("../../../../supabase/functions/lexoffice-tankbeleg/index.ts", import.meta.url), "utf8");
+    const tor = src.indexOf("versandBereit(karte, env)"); expect(tor).toBeGreaterThan(0); expect(tor).toBeLessThan(src.indexOf('sb.rpc("kraftstoff_lexoffice_holen"'));   // avant toute réclamation
   });
   it("index.ts : lit la clé, passe par mitZuschnitt, garde l'import d'hier", async () => {
     const { readFileSync } = await import("node:fs");
