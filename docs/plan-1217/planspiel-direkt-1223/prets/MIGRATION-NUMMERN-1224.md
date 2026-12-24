@@ -42,7 +42,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004600 | msgs_schnell_1224 (messages : lecture et envoi sans appel par ligne) | SRV2 |
 | 20261224004700 | fakten_still_1224 (`zwilling_fakten_melden` : un fait redit sans changement ne se réécrit pas) | SRV2 |
 | 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
-| 20261224004900 | archiv_nur_kette_1224 (`dokument_version_archivieren`) | SRV2 |
+| 20261224004900 | netz_spiegeln_ein_gang_1224 (`zwilling_netz_spiegeln` écrit ses faits en une fois) | SRV2 |
 
 | 20261224005000 | edge_grenzen_1224 (frein des fonctions Edge ln-mail, backfill, lexoffice ; « Erneut senden » une seule fois) | MA-2 |
 | 20261224005100 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
