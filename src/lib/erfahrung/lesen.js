@@ -54,6 +54,11 @@ export const QUELLEN_AKTIONEN = Object.freeze({
     "material_nicht_erhalten_gemeldet", "ausgabe_fehlgeschlagen", "vorschlag_entschieden",
     "material_verbrauch_erfasst", "ausgabe_storniert",
   ]),
+  // A1 SMART (24.12.2026) : ce qui a changé dans le plan de cette Baustelle, jamais une écriture technique.
+  plan: Object.freeze([
+    "schicht_status_geaendert", "schicht_geaendert", "schicht_entfernt", "aus_schicht_entfernt",
+    "tag_deaktiviert", "schicht_geloescht", "personenzeile_geloescht",
+  ]),
 });
 
 /**
@@ -61,12 +66,12 @@ export const QUELLEN_AKTIONEN = Object.freeze({
  *  vaut `null` quand sa source n'a pas répondu. `mitLn` ajoute les deux
  *  sources du LN-Dossier.
  */
-export async function erfahrungsQuellenLesen({ mitLn = false, mitArchiv = true } = {}) {   // r363.8 TEMPO-ARCH : `mitArchiv: false` = nur die Fenster-Hälfte, das Archiv erst auf Klick (Ende der Datei)
+export async function erfahrungsQuellenLesen({ mitLn = false, mitArchiv = true, mitPlan = false } = {}) {   // r363.8 TEMPO-ARCH : `mitArchiv: false` = nur die Fenster-Hälfte, das Archiv erst auf Klick (Ende der Datei)
   let lehren = null, verlauf = null, dokumente = null, lnState = null;
   try { lehren = await lehrenRepository.liste(); }
   catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
   try {
-    const [vive, archiv] = await Promise.all([verlaufListeGezielt(archivBedarf(lehren)), mitArchiv ? verlaufArchivGezielt(archivBedarf(lehren)) : null]);   // AUD-D08-421 (04.11.2026, Lot B) : la fenêtre vive CIBLÉE elle aussi (verlauf_gezielt, une requête) — ses lecteurs n'en prennent que ARCHIV_AKTIONEN et les ids des leçons   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
+    const [vive, archiv] = await Promise.all([verlaufListeGezielt(archivBedarf(lehren, mitPlan)), mitArchiv ? verlaufArchivGezielt(archivBedarf(lehren, mitPlan)) : null]);   // AUD-D08-421 (04.11.2026, Lot B) : la fenêtre vive CIBLÉE elle aussi (verlauf_gezielt, une requête) — ses lecteurs n'en prennent que ARCHIV_AKTIONEN et les ids des leçons   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
     verlauf = mitArchiv ? [...nurListe(vive), ...nurListe(archiv)] : nurListe(vive);
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {
@@ -96,10 +101,11 @@ export const ARCHIV_AKTIONEN = Object.freeze([
   ...QUELLEN_AKTIONEN.unterkunft, ...QUELLEN_AKTIONEN.material,
   "ln_abgelehnt", "ausgangsdokument_korrektur_angefordert",
 ]);
-export function archivBedarf(lehren) {
+/** `mitPlan` (A1 SMART) : les gestes du plan en plus, SEULEMENT pour la carte du Wochenplan ; ils sont nombreux, les autres cartes ne les lisent pas. */
+export function archivBedarf(lehren, mitPlan = false) {
   const ids = [];
   for (const l of nurListe(lehren)) for (const id of nurListe(l && l.quelle && l.quelle.verlaufIds)) ids.push(txt(id));
-  return { aktionen: [...ARCHIV_AKTIONEN], ids: ids.filter(Boolean) };
+  return { aktionen: [...(mitPlan ? QUELLEN_AKTIONEN.plan : ARCHIV_AKTIONEN)], ids: ids.filter(Boolean) };
 }
 
 /** Le modèle de LN réglé chez un Kunde, par la règle de la maison
@@ -182,10 +188,10 @@ export function kontakteFuer({ weeks = null, kaesten = [], ansprech = [] } = {})
 export function verlaufsQuellen(verlauf, bereich, kontext) {
   if (verlauf == null) return null;
   const codes = QUELLEN_AKTIONEN[bereich] || [];
-  const bs = txt(kontext && kontext.baustelle);
+  const bs = txt(kontext && kontext.baustelle), b = txt(bereich);
   if (!bs || !codes.length) return [];
   return nurListe(verlauf)
-    .filter((e) => codes.includes(e.aktion) && e.details && gleich(e.details.baustelle, bs))
+    .filter((e) => codes.includes(e.aktion) && ((e.details && gleich(e.details.baustelle, bs)) || (b === "plan" && e.ref && gleich(e.ref.baustelle, bs))))
     .sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)))
     .slice(0, QUELLEN_MAX)
     .map((e) => ({ verlaufId: txt(e.id), am: txt(e.ts) || null, aktion: txt(e.aktion),

@@ -28,7 +28,7 @@
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
 import { bueroBefehl, bueroLesen, mitBueroTueren } from "../handelnBuero.js"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from "../../smart/relaisRepository.js"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from "../handelnKonto.js"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from "../handelnEmpfaenger.js"; import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js"; import { verwaisteLaeufeSchliessen } from "../../../lib/assistent/auftragLauf.js";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */ import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
-import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { schriftlich } from "../../../lib/assistent/gesprochen.js"; import { nurFrage } from "../../../lib/assistent/wissen/planbar1224.js"; import { alsBefehl } from "../../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm, schirmAuf } from "../../../lib/assistent/katalogOrdre1224.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { schriftlich } from "../../../lib/assistent/gesprochen.js"; import { nurFrage } from "../../../lib/assistent/wissen/planbar1224.js"; import { alsBefehl } from "../../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm, schirmAuf } from "../../../lib/assistent/katalogOrdre1224.js"; import { platzhalterFrageId, beispielSatz } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
@@ -48,7 +48,7 @@ import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
-import { formulieren } from "../../../lib/assistent/formulierung.js";
+import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor } from "../namenDavor.js";
 import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
@@ -451,9 +451,9 @@ export default function AssistentFrage({
   const kannDiktieren = dikatVerfuegbar() === true;
 
   const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0 } = {}) => { if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
-    const q = String(frage == null ? text : frage).trim();
+    const q0 = String(frage == null ? text : frage).trim(), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
     const qB = befehlStatt || wortlaut ? null : alsBefehl(q), qs = qB || q; if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
-    const w0 = weltJetzt(); if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs)) { zuletztZurueck(q); return; }
+    const w0 = weltJetzt(); if (nam && nam.e) { zaehler.current += 1; const xN = { id: `a${zaehler.current}`, text: q, e: nam.e, f: formulieren(nam.e, sprache), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (gross ? [...l, xN] : [xN])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); return; } if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs)) { zuletztZurueck(q); return; }
     // SMART-JA09 — « meine nächste Schicht » et « was kommt » : lus dans le plan de l'hôte, pour cette personne seulement.
     const maArt = maModus && !ersetzt && !befehlStatt ? maFrageArt(q) : null;
     if (maArt) {
@@ -757,7 +757,7 @@ export default function AssistentFrage({
   const listeRoh = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
   const liste = beispieleOrdnen(listeRoh, lernStand);   // SMART JA8 : une famille refusée 3× passe en fin ; sans stand (AUS), la liste elle-même
   const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
-  const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(FRAGEN[phId].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
+  const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(beispielSatz(phId, weltBasis)) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
@@ -946,8 +946,8 @@ export default function AssistentFrage({
         gross ? (
           <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
             {liste.filter((id) => FRAGEN[id]).map((id) => (
-              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
-                {tt(FRAGEN[id].beispiel)}
+              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(beispielSatz(id, weltBasis)))}>
+                {tt(beispielSatz(id, weltBasis))}
               </button>
             ))}
           </div>
@@ -966,7 +966,7 @@ export default function AssistentFrage({
           {tt("Weniger davon, weil du")} {LERNEN_SCHWELLE}× {tt("Nein gesagt hast")}:{" "}
           {wenigerHier.map((id) => (
             <span key={id} data-familie={id}>
-              {tt(FRAGEN[id].beispiel)}{" "}
+              {tt(beispielSatz(id, weltBasis))}{" "}
               <button type="button" className="ja-btn" data-anker="assistent.lernen.rueckgaengig" onClick={() => lernenRueckgaengig(id)}>{tt("Rückgängig")}</button>{" "}
             </span>
           ))}

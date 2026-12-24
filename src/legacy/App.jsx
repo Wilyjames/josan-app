@@ -11343,7 +11343,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
          à l'ouverture, par la même fabrique que « Optimierbar »), la porte de
          navigation et le relais vers le responsable (la porte `sende`). */
       einstellungen={{matrix:distQ.data||null,strategie,
-        onStrategie:nurLesen?null:strategieWaehlen,
+        onStrategie:nurLesen?null:strategieWaehlen,istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen("state:ist")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},
         reparaturen:()=>reparaturenListe(optimierbareSchichten(optimierSchichten()).nichtBewertbar),
         onZiel:oeffneZiel?(ansicht)=>oeffneZiel({view:ansicht}):null,
         relais:nurLesen?null:{profil:drole||null,kontoId:(account&&account.id)||null,

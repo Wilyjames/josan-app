@@ -1,8 +1,9 @@
-// S6-PLANEN (V5 §7.4.5) — sous « Vergleich » : la charge du mois, et les variantes gardées jusqu'à la fermeture de l'app.
+// S6-PLANEN (V5 §7.4.5) — sous « Vergleich » : la charge du mois, le Lohn estimé d'une variante, et les variantes gardées.
 import { tt } from "../../../i18n.js";
 import { stundenText } from "../../../lib/planung/wochenLots.js";
 import { STRATEGIE_LABEL } from "../../einsatzsteuerung/logic.js";
-import { monatsLast, planAbdruck } from "./vergleich.js";
+import { monatsLast, planAbdruck, variantenBleiben } from "./vergleich.js";
+import { variantenKosten, siehtVariantenKosten } from "./variantenKosten.js"; import { euro } from "../../../lib/format.js";
 import "./planungSmart.css";
 
 const monatText = (m) => { const [j, n] = m.split("-"); return `${n}/${j}`; };
@@ -18,6 +19,18 @@ export function MonatsLast({ week, vorschlag, ctxFuer }) {
     </div>
   );
 }
+/** Le Lohn estimé des Schichten proposées, pour qui voit déjà « Lohn ≈ » au Wochenplan ; sinon rien. Ce qui manque se dit, jamais 0. */
+export function VariantenKosten({ week, vorschlag, stammdaten }) {
+  if (!siehtVariantenKosten()) return null;
+  const k = variantenKosten({ week, vorschlag, stammdaten });
+  return (
+    <p className="ps-satz" data-anker="planung.variante-kosten">
+      {tt("Lohn der vorgeschlagenen Schichten")}: {!k || k.euro == null ? tt("nicht berechnet") : `≈ ${euro(k.euro)}`}
+      {k && k.ohneSatz.length ? <span className="ps-offen"> · {tt("Stundensatz fehlt")}: {k.ohneSatz.join(", ")}</span> : null}
+      {` · ${tt("ohne Fahrt und Unterkunft")}`}
+    </p>
+  );
+}
 export function Gemerkt({ week, gemerkt }) {
   if (!gemerkt.liste.length) return null;
   const jetzt = planAbdruck(week);
@@ -26,12 +39,12 @@ export function Gemerkt({ week, gemerkt }) {
       <b>{tt("Gemerkte Varianten")}</b>
       {gemerkt.liste.map((x) => (
         <div key={x.id} className="ps-luecke">
-          <b>{tt(STRATEGIE_LABEL[x.strategie] || x.strategie)} · {new Date(x.um).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" })}</b>
-          <p className="ps-satz">{x.zahlen.besetzt} / {x.zahlen.besetzt + x.zahlen.leer} {tt("Posten besetzt")} · {stundenText(x.zahlen.minuten)}{x.machbar ? ` · ${x.zahlen.km == null ? tt("Kilometer nicht gelesen") : `${x.zahlen.km} km`} · ${x.zahlen.naechte} ${tt("Nächte")}` : ""}</p>
+          <b>{tt(STRATEGIE_LABEL[x.strategie] || x.strategie)} · {new Date(x.um).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" })}</b>
+          <p className="ps-satz">{x.zahlen.besetzt} / {x.zahlen.besetzt + x.zahlen.leer} {tt("Posten besetzt")} · {stundenText(x.zahlen.minuten)}{x.machbar ? ` · ${x.zahlen.km == null ? tt("Kilometer nicht gelesen") : `${x.zahlen.km} km`} · ${x.zahlen.naechte} ${tt(x.zahlen.naechte === 1 ? "Nacht" : "Nächte")}` : ""}</p>
           {x.abdruck !== jetzt ? <p className="ps-satz ps-offen">{tt("Der Plan hat sich seitdem geändert. Bitte neu rechnen.")}</p> : null}
           <button type="button" className="pa2-btn" onClick={() => gemerkt.weg(x.id)}>{tt("Entfernen")}</button>
         </div>))}
-      <p className="ps-satz">{tt("Gemerkt bis zum Schließen der App. Kosten: nicht berechnet, dafür bräuchte es die Löhne.")}</p>
+      <p className="ps-satz">{tt(variantenBleiben(week.tag) ? "Gemerkt für dich auf diesem Gerät. Beträge werden nicht gespeichert." : "Gemerkt bis zum Schließen der App.")}</p>
     </div>
   );
 }
