@@ -24,7 +24,7 @@ const gleiche = (b, p) => (txt(b.maId) && txt(p.maId) ? txt(b.maId) === txt(p.ma
 // ---- unt-a1 : loger ------------------------------------------------------------------
 const BSP_BUCHEN = "Zum Beispiel: Buche Max Muster und Erika Beispiel in die Pension Linde, vom 12.01.2027 bis 15.01.2027";
 /** Ce que la carte a vu : les séjours qui touchent ces nuits. Changé avant le oui → rien ne s'écrit. */
-function bild(haeuser, hausId, leute, v, L, ohne = []) {
+export function bild(haeuser, hausId, leute, v, L, ohne = []) {
   const quer = (b) => b && !ohne.includes(b.clientRequestId) && L.zeitraumUeberlappt(b.von, b.bis, v.von, v.bis || "");
   return haeuser.flatMap((u) => (u.belegungen || []).filter((b) => quer(b) && (u.id === hausId || leute.some((p) => gleiche(b, p)))).map((b) => [u.id, b.id, b.von, b.bis || "", txt(b.bett)].join("|"))).sort().join(";");
 }

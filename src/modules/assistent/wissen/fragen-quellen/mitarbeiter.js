@@ -86,8 +86,10 @@ export const QUELLEN = {
     const { id } = wer(ctx); if (!id) return null;
     const [{ kraftstoffRepository, FUELREQ_KEY }, { belegFehlt, belegEinreichbar }] = await Promise.all([import("../../../kraftstoff/repository.js"), import("../../../kraftstoff/logic.js")]);
     const d = await kraftstoffRepository.uebersicht(id), jetzt = new Date(); if (!d || !Array.isArray(d.anfragen) || !gelesen(FUELREQ_KEY)) return null;
-    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, status: txt(a.status), gestellt: txt(a.eingegangenAm || a.createdAt).slice(0, 10), fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, status: txt(a.status), gestellt: txt(a.eingegangenAm || a.createdAt).slice(0, 10), beleg: a.belegWartet ? "unterwegs" : txt(a.beleg && a.beleg.status), fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
   },
+  /** Les listes de PSA par fonction que la firme a réglées (sinon celles de lib/psa.js), comme sur la carte de la Schicht. Rien d'une personne. */
+  async maPsaSoll() { const sd = await kv("app:stammdaten", null); return sd ? { psa: sd.psa || null } : null; },
   /** Ses propres Anträge (Urlaub, Krankmeldung, Gespräch …) : genre, dates, état. Jamais le motif (MA-1, 24.12). */
   async maAntraege(ctx) {
     const [{ antragGehoertZu }, sd, l] = await Promise.all([import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", [])]); if (!sd || !Array.isArray(l)) return null;

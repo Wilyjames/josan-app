@@ -381,7 +381,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
         brutto: A && A.brutto != null ? r2(A.brutto)
           : (A && A.bruttoGerundet != null ? r2(A.bruttoGerundet) : null),
         abzuege: A && A.abzuege != null ? r2(A.abzuege) : null,
-        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null, ...(A && A.azkAufbauEuro != null ? { azkEinbehalten: r2(A.azkAufbauEuro), azkEinbehaltenStunden: r2(A.azkAufbauStunden) } : {}), ...(A && A.ausgleich ? { ausgleich: r2(A.ausgleich) } : {}),   // LN-ABGLEICH : der einbehaltene AZK-Aufbau und der Ausgleich des Vormonats, wie ausgezahlt
+        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null, ...(A && A.azkAufbauEuro != null ? { azkEinbehalten: r2(A.azkAufbauEuro), azkEinbehaltenStunden: r2(A.azkAufbauStunden) } : {}), ...(A && A.ausgleich ? { ausgleich: r2(A.ausgleich) } : {}), ...(A && A.vma != null ? { vma: r2(A.vma) } : {}),   // LN-ABGLEICH : der einbehaltene AZK-Aufbau und der Ausgleich des Vormonats, wie ausgezahlt
       })),
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
@@ -409,7 +409,10 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
 //     pose déjà pour les retenues quelques lignes plus haut. Un montant
 //     ABSENT, lui, garde le zéro qu'il a toujours eu — ce défaut-là (le brut
 //     à zéro d'un mois jamais calculé) est un autre fait, non tranché ici.
-/** LN-ABGLEICH : der Stand « bereits ausgezahlt » aus einer Photo (vererbt, sonst sie selbst). */ export const bereitsAusgezahltAus = (v) => v.bereitsAusgezahlt || { erstelltAm: v.erstelltAm || null, brutto: v.lohn.brutto != null ? v.lohn.brutto : null, jeMitarbeiter: (v.lohn.jeMitarbeiter || []).map((j) => ({ maId: j.maId || null, name: j.name || "", brutto: j.brutto != null ? j.brutto : null, ausgleich: +j.ausgleich || 0, azkEinbehalten: j.azkEinbehalten != null ? j.azkEinbehalten : null, azkEinbehaltenStunden: j.azkEinbehaltenStunden != null ? j.azkEinbehaltenStunden : null })) }; const r2 = (x) => {
+/** Das VMA einer Photo-Zeile (24.12.2026, lohn:nachtrag_vma_1224) : wie festgehalten ; eine Photo von davor trägt es nur in ihrer Auszahlung
+ *  (Brutto + VMA − Abzüge). Ohne Auszahlung oder ohne Brutto : unbekannt, kein Feld. */
+const photoVma = (j) => { if (j.vma != null) return { vma: +j.vma || 0 }; if (j.auszahlung == null || j.brutto == null) return {}; const v = Math.round(((+j.auszahlung || 0) + (+j.abzuege || 0) - (+j.brutto || 0)) * 100) / 100; return v ? { vma: v } : { vma: 0 }; };
+/** LN-ABGLEICH : der Stand « bereits ausgezahlt » aus einer Photo (vererbt, sonst sie selbst). */ export const bereitsAusgezahltAus = (v) => v.bereitsAusgezahlt || { erstelltAm: v.erstelltAm || null, brutto: v.lohn.brutto != null ? v.lohn.brutto : null, jeMitarbeiter: (v.lohn.jeMitarbeiter || []).map((j) => ({ maId: j.maId || null, name: j.name || "", brutto: j.brutto != null ? j.brutto : null, ausgleich: +j.ausgleich || 0, azkEinbehalten: j.azkEinbehalten != null ? j.azkEinbehalten : null, azkEinbehaltenStunden: j.azkEinbehaltenStunden != null ? j.azkEinbehaltenStunden : null, ...photoVma(j) })) }; const r2 = (x) => {
   if (x == null || x === "") return 0;
   const n = +x;
   if (!Number.isFinite(n)) return null;
@@ -451,6 +454,7 @@ export function abweichungZumSchnappschuss(snap, lohnRes) {
   return {
     damals, jetzt, differenz: diff,
     auszahlungDamals: ausDamals, auszahlungJetzt: ausJetzt, auszahlungDifferenz: ausDiff,
+    ...(snap.lohn.auszahlung != null && Array.isArray(snap.lohn.jeMitarbeiter) ? { vmaDifferenz: r2((lohnRes.summe.vma || 0) - snap.lohn.jeMitarbeiter.reduce((s, j) => s + (photoVma(j || {}).vma || 0), 0)) } : {}),   // lohn:nachtrag_vma_1224
     // Le centime d'arrondi n'intéresse personne ; l'euro, si. Un euro de VERSÉ
     // alerte autant qu'un euro de BRUT — c'est celui-là que l'homme touche.
     auffaellig: Math.abs(diff) >= 1 || (ausDiff != null && Math.abs(ausDiff) >= 1),
