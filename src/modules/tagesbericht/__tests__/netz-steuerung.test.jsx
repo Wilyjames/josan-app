@@ -4,10 +4,10 @@
 //   ① clé AUS : « Vorschläge des Netzes » rend EXACTEMENT l'écran d'hier (aucun bloc, aucun appel) ; AN : un bouton replié ;
 //   ② replié : aucune lecture ; ouvert : verlauf + versionen, une fois ;
 //   ③ garde-fou : « max. Stufe 1 (Schutz) », seules 0/1 offertes ; paie : 0 seulement ;
-//   ④ motif obligatoire ; « Simulieren » : jumeau + annonce au serveur (p_stufen, version) ; la différence s'affiche ;
+//   ④ motif facultatif ; « Simulieren » : jumeau + annonce au serveur (p_stufen, version) ; la différence s'affiche ;
 //      « Übernehmen » seulement après, et plus après une modification du brouillon ;
 //   ⑤ « Übernehmen » : avec l'id de la simulation ; 55000 du serveur dit ;
-//   ⑥ « Zurücksetzen » : motif obligatoire, (version, grund) ; ⑦ 42501 : « Nur die Geschäftsführung … ».
+//   ⑥ « Zurücksetzen » : motif facultatif, (version, grund) ; ⑦ 42501 : « Nur die Geschäftsführung … ».
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -97,14 +97,14 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     expect(optionen(r2, wahl(r2, "funktion-verwaltung"))).toEqual(["— für alle Schritte setzen —", "0 · Aus"]);
   });
 
-  it("④ ⑤ motif obligatoire ; Simulieren → annonce ; Übernehmen seulement pour le brouillon simulé ; 55000 dit", async () => {
+  it("④ ⑤ motif facultatif ; Simulieren → annonce ; Übernehmen seulement pour le brouillon simulé ; 55000 dit", async () => {
     const repo = repoMit({ anwenden: async () => ({ fehler: "Ohne aktuelle Simulation keine Übernahme", code: "55000" }) });
     const { el, r: r0 } = await offen(repo);
     let r = await aufklappen(el, r0, "Abläufe und Schritte");
     expect(geste(r, "simulieren")[0].props.disabled).toBe(true);   // aucune modification
     wahl(r, "stufe-schritt-arbeitsunfall#1").props.onChange({ target: { value: "3" } });
     r = zeichnen(el);
-    expect(geste(r, "simulieren")[0].props.disabled).toBe(true);   // pas de motif
+    expect(geste(r, "simulieren")[0].props.disabled).toBe(false);   // le motif est facultatif (24.12)
     r.finde((k) => k.props["data-steuerung-feld"] === "grund")[0].props.onChange({ target: { value: "Q-A Schritt 1" } });
     r = zeichnen(el);
     expect(geste(r, "simulieren")[0].props.disabled).toBe(false);
@@ -138,13 +138,13 @@ describe("NETZ · Steuerung des Netzes — l'écran", () => {
     expect(live(r)).toMatch(/Ohne aktuelle Simulation keine Übernahme/);
   });
 
-  it("⑥ Zurücksetzen : motif obligatoire, (version, grund) ; succès dit ; ⑦ 42501 : plus rien", async () => {
+  it("⑥ Zurücksetzen : motif facultatif, (version, grund) ; succès dit ; ⑦ 42501 : plus rien", async () => {
     const repo = repoMit();
     const { el, r: r0 } = await offen(repo);
     let r = r0;
     const z = geste(r, "zuruecksetzen");
     expect(z).toHaveLength(1);   // la version en vigueur n'en a pas
-    expect(z[0].props.disabled).toBe(true);
+    expect(z[0].props.disabled).toBe(false);
     r.finde((k) => k.props["data-steuerung-feld"] === "grund")[0].props.onChange({ target: { value: "Zurück zur Ausgangslage" } });
     r = zeichnen(el);
     await geste(r, "zuruecksetzen")[0].props.onClick();

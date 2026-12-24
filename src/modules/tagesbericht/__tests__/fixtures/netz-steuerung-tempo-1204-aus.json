@@ -2,19 +2,19 @@
   "basis": "35e5c3b641",
   "ssr": {
     "zu": "5321a28333aa8748003297b91c4447a6",
-    "offen": "8a617bc6be985d4f5529e4d2fb4b36c2",
-    "offenHinweis": "3ff640893944f6fffbeccb30217540b4",
-    "offenLeer": "6761a45140153c8be06170e337dbe490"
+    "offen": "5a272f2ee2a2cce1af3ca85d3f381534",
+    "offenHinweis": "ea4b5be131fcfb7a2f5cf5a3560be5c5",
+    "offenLeer": "c184ce66d180bcb5ccbc07f4f9f29159"
   },
   "klick": {
-    "offen": "cc679c9084d2364029bf8088ef8b88c7",
-    "bereit": "d4787634fbb9b9b2650ab4715fe7afec",
-    "simuliert": "106faf56b7a2bc651af0e593a1eaea52",
-    "ansicht:test": "106faf56b7a2bc651af0e593a1eaea52",
-    "ansicht:keine": "2a7e782fa61f05bb1d2ec5b27fbbbf41",
-    "ansicht:alle": "2bd25aa789175f70fccd666571c6e2ef",
-    "zurueckVerweigert": "dd5f670ed5ae6b0587894c29e3d7708b",
-    "zurueckSimuliert": "3ac6afe2711b9876d69bf89458e8ab8b",
+    "offen": "3f5219b427a1baeb3982a0e571666082",
+    "bereit": "e235f8df206ecf7a6dbc76a76ccc7d42",
+    "simuliert": "acd3f6fadfa00d2a45affa67be16fa19",
+    "ansicht:test": "acd3f6fadfa00d2a45affa67be16fa19",
+    "ansicht:keine": "1a053d6ebe3ca732d0c306eb6903b382",
+    "ansicht:alle": "c7e50668e3b3639f66bb6e99fc83205a",
+    "zurueckVerweigert": "d9a72c1744d1f0e163abee2b07ee35f1",
+    "zurueckSimuliert": "9165e6f615a588717b776370fbfc39e7",
     "server": "a9b517e944a6a470249308d1fb460f8b"
   }
 }

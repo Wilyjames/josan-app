@@ -294,7 +294,7 @@ export function netzZusatz(elementId, { verlauf = null, an = false } = {}) {
   return [{
     key: `netz.signal.${m[1]}`, name: "Netz-Stufe bei diesem Signal", art: "wahl", einheit: null, start: null,
     optionen: [0, 1, 2, 3].map((n) => ({ w: n, n: NETZ_STUFE_TEXT[n], zu: n > max })),
-    regeln: ["Erst einen Grund schreiben, dann simulieren, dann übernehmen: eine neue Version im Verlauf des Netzes.",
+    regeln: ["Erst simulieren, dann übernehmen; ein Grund ist freiwillig: eine neue Version im Verlauf des Netzes.",
       max < 3 ? `Höchstens Stufe ${max} für dieses Signal (${(s.grenze && s.grenze.text) || "Schutz"}).` : "Ohne Schutz: bis Stufe 3."],
     fenster: "",
   }];

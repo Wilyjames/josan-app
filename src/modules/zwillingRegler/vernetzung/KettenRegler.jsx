@@ -5,7 +5,7 @@
 //  hors paie, sans toucher une ligne « eigen ») ; membre : zwilling_ablauf_stufe_setzen (ligne « eigen »). Geschäftsführung,
 //  Grund obligatoire. Les Abläufe de paie sont montrés, jamais réglables ici (V11). Textes allemands, aucun nom de personne.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
 import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
@@ -14,7 +14,7 @@ import { ketteEinzelnAn, ketteHatProjekte, ketteSetzenGeschuetzt, KETTE_EINZELN_
 
 const FEHLER = {
   "42501": "Nur die Geschäftsführung stellt eine Kette ein.",
-  "22023": "Bitte einen Grund angeben (3 bis 300 Zeichen).",
+  "22023": "Der Grund ist zu lang (höchstens 300 Zeichen).",
   "0A000": "Lohn bleibt beim Menschen.",
   "einzeln": KETTE_EINZELN_TEXT,   // fix:regler_ketten_einzeln_1220 (clé AN seulement : sans la clé, ce code ne vient jamais)
   "55000": "Ketten-Regler ist aus.",
@@ -44,7 +44,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
   if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
   if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(fehlerWort(d.code) || "Nicht geladen — bitte erneut versuchen.")}</p>;
   const stufen = d.stufen || {};
-  const grundOk = grund.trim().length >= 3 && grund.trim().length <= 300;
+  const grundOk = grundFrei(grund);
   const nachher = async (r, text) => {
     if (r && r.fehler) { setMeldung({ fehler: true, text: fehlerWort(r.code) || "Nicht gespeichert — bitte erneut versuchen." }); return; }
     setMeldung({ fehler: false, text });
@@ -58,7 +58,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
     <section aria-label={tt("Ketten")} data-vernetzung="ketten">
       <h3>{tt("Ketten")}</h3>
       <p className="zrg-hinweis">{tt("Eine Kette sind Abläufe, die aufeinander folgen. Die Stufe der Kette gilt für jeden Ablauf darin, außer er hat eine eigene Stufe. Lohn bleibt beim Menschen.")}</p>
-      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={300} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
+      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={300} placeholder={tt("Grund (freiwillig)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
       {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role="status">{tt(meldung.text)}</p> : null}
       <ul className="zrg-liste">
         {liste.map(([id, glieder]) => {
@@ -77,8 +77,8 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
               {d.darf && !nurLohn && gesperrt ? <p className="zrg-hinweis">{tt(KETTE_EINZELN_TEXT)}</p> : null}
               {d.darf && !nurLohn && !gesperrt ? (
                 <ul className="zrg-chips" aria-label={tt("Stufe der Kette")}>
-                  {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk} title={grundOk ? "" : "Erst einen Grund schreiben (3 bis 300 Zeichen)"}
-                    onClick={async () => nachher(await ketteSetzenGeschuetzt(P.kette, id, { p_kette: id, p_stufe: n, p_grund: grund.trim() }, { gate: einzelnGate, ketten }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
+                  {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={st === n} disabled={!grundOk} title={grundOk ? "" : "Der Grund ist zu lang (höchstens 300 Zeichen)"}
+                    onClick={async () => nachher(await ketteSetzenGeschuetzt(P.kette, id, { p_kette: id, p_stufe: n, p_grund: grundSatz(grund) }, { gate: einzelnGate, ketten }), `${kopf.titel}: Stufe ${n}`)}>{n}</button></li>)}
                 </ul>
               ) : null}
               <button type="button" className="zrg-chip" aria-expanded={offen === id} onClick={() => setOffen(offen === id ? null : id)}>{offen === id ? tt("Abläufe ausblenden") : tt("Abläufe zeigen")}</button>
@@ -90,8 +90,8 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
                       <span className="zrg-marke">{g.paie ? tt("Lohn: beim Menschen") : stufen[g.id] ? `${tt("Stufe")} ${stufen[g.id].stufe} · ${stufen[g.id].quelle === "eigen" ? tt("eigene Stufe") : tt("aus der Kette")}` : tt("Standard")}</span>
                       {d.darf && !g.paie ? (
                         <ul className="zrg-chips" aria-label={tt("Eigene Stufe")}>
-                          {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={!!stufen[g.id] && stufen[g.id].quelle === "eigen" && stufen[g.id].stufe === n} disabled={!grundOk} title={grundOk ? "" : "Erst einen Grund schreiben (3 bis 300 Zeichen)"}
-                            onClick={async () => nachher(await P.ablauf({ p_ablauf: g.id, p_stufe: n, p_grund: grund.trim() }), `${g.titel}: eigene Stufe ${n}`)}>{n}</button></li>)}
+                          {STUFEN.map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={!!stufen[g.id] && stufen[g.id].quelle === "eigen" && stufen[g.id].stufe === n} disabled={!grundOk} title={grundOk ? "" : "Der Grund ist zu lang (höchstens 300 Zeichen)"}
+                            onClick={async () => nachher(await P.ablauf({ p_ablauf: g.id, p_stufe: n, p_grund: grundSatz(grund) }), `${g.titel}: eigene Stufe ${n}`)}>{n}</button></li>)}
                         </ul>
                       ) : null}
                     </li>

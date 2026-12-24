@@ -93,9 +93,9 @@ export function ReglerLeiste({ r, gruppe }) {
   return (
     <div className="pp-regeln" data-anker="planspiel-pupitre.regeln" role="group" aria-label={tt("Einstellen")}>
       <h4>{tt("Einstellen")}</h4>
-      <p className="pp-unter">{tt(lohnFrei ? "Jede Änderung braucht einen Grund und lässt sich rückgängig machen." : "Jede Änderung braucht einen Grund und lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
+      <p className="pp-unter">{tt(lohnFrei ? "Jede Änderung lässt sich rückgängig machen." : "Jede Änderung lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
       <div className="pp-zeile2">
-        <input className="pp-grund" type="text" value={r.grund} maxLength={300} onChange={(e) => r.setGrund(e.target.value)} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
+        <input className="pp-grund" type="text" value={r.grund} maxLength={300} onChange={(e) => r.setGrund(e.target.value)} placeholder={tt("Grund (freiwillig, höchstens 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
       <div className="pp-zeile2">
         <button type="button" className="pp-knopf haupt" data-geste="pupitre-alles-maximum" disabled={busy} onClick={() => r.maximumZeigen(null, tt(allesTitel))}>{tt(allesTitel)}</button>
@@ -117,7 +117,7 @@ export function ReglerLeiste({ r, gruppe }) {
               <b>{r.vorschau.titel}</b>
               {r.vorschau.probe ? <ProbeBlick probe={r.vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${planSatz(r.vorschau.plan)}. ${tt(r.ohneProjekte ? "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn und Projekte bleiben manuell." : "Jeder Schritt höchstens bis zu dem, was sein Code erlaubt. Lohn bleibt manuell.")}`}</p>}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt(r.vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-maximum-ja" disabled={busy || !r.ok} title={busy || !r.ok ? tt(busy ? "Läuft gerade" : "Der Grund ist zu lang") : undefined} onClick={r.maximumJa}>{r.ok ? `${tt(r.vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${planGroesse(r.vorschau.plan)})` : tt("Der Grund ist zu lang")}</button>
                 <button type="button" className="pp-knopf" onClick={() => r.setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>
@@ -142,7 +142,7 @@ export function StufenKnoepfe({ r, a }) {
       {wahl.map((n) => (
         <button key={n} type="button" aria-pressed={eigen === n} title={tt(STUFE_NAME[n])} disabled={!!r.laeuft || !r.ok || eigen === n} onClick={() => r.ablauf(a, n)}>{n}</button>
       ))}
-      {!r.ok ? <span>{tt("(erst einen Grund angeben)")}</span> : null}
+      {!r.ok ? <span>{tt("(der Grund ist zu lang)")}</span> : null}
     </div>
   );
 }
