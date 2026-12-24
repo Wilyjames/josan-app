@@ -13,9 +13,11 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 
 - « Zeig mir … » dans la ville : la réponse porte un but (`zeig`) et la page y va d'elle-même : le cas, sa chaîne « Was daran hängt », la réponse de Josan rangée au bord (page : `seite/stadt-sprechen.js`, branche `c4/zwilling-smart-1-seite-1224`).
 - « Was wäre, wenn … fehlt? » dans la ville : la page pose la panne elle-même dans « Was wäre wenn? » (simulation ; rien n'est écrit).
-- « Mach das » (aussi « Ja », « ok ») après la réponse : le meilleur Weg devient une phrase d'ordre que Josan exécute déjà, avec sa carte « Ja » et son Rückgängig : « Plane <Name> am <Datum> in <Baustelle> als <Funktion> » quand une place est libre et qu'une seule personne entre, sinon « Such einen Ersatz am <Datum> in <Baustelle> » (Planungsassistent). Un véhicule seul ou aucun Weg : rien n'est proposé.
+- « Mach das » (aussi « Ja », « ok ») après la réponse, écrit ou dit (la réponse finit par sa question « Soll ich … dort einplanen? », le micro se rouvre avec le lot d'A5) : le meilleur Weg devient une phrase d'ordre que Josan exécute déjà, avec sa carte « Ja » et son Rückgängig : « Plane <Name> am <Datum> in <Baustelle> als <Funktion> » quand une place est libre et qu'une seule personne entre, sinon « Such einen Ersatz am <Datum> in <Baustelle> » (Planungsassistent). Un véhicule seul ou aucun Weg : rien n'est proposé.
 
 - « Zeig mir … » dit dans l'assistant de l'app : quand la réponse est là, la ville s'ouvre d'elle-même sur le cas et sa chaîne (but `{ fall, zeig: true }` ; cas non lus : la maison « Hier hakt es »). Sans « zeig mir » : le bouton de la réponse, comme avant.
+
+- « Mach weiter » (aussi « Weiter », « Und dann? », « Die nächste Schicht ») dans les dix minutes après la réponse : la Schicht en danger suivante de la même question, une seule carte, « Das ist Schicht 2 von 3. », sa proposition ; avec « zeig mir », la ville va à ce cas. La liste finie : « Das waren alle 3 Schichten in Gefahr … ». Sans réponse avant, ou pour une phrase que Josan lisait déjà : rien ne change.
 
 ## Ce que la clé ne change pas
 

@@ -27,3 +27,7 @@ modifié. Aucune donnée écrite, aucun stockage, aucune migration, aucune permi
 Jamais de montant, de motif d'absence, de ville ni de nom : seuls des profils, des ids d'engagement et des nombres sortent.
 
 **Bancs** : `src/modules/v2/szenario/__tests__/arbeit11.test.js` (concept 11, 11.1, 11.2).
+
+## 24.12.2026 (JUMEAU-3) — « Erste Frist in Gefahr » à l'écran « Büro »
+
+La porte `arbeit11Tor.js` n'était appelée par aucun écran. `v2/ansicht/zwilling/echt.js` (`bueroBild`) appelle maintenant `risikoFrist` : la première échéance en danger compte « ohne Empfänger » ET « Kapazität offen » (la Vertretung est là, mais sa capacité n'est pas mesurée). Quand la plus proche vient de « Kapazität offen », `BueroEcht.jsx` écrit sous « Erste Frist ohne Empfänger » : « Erste Frist in Gefahr: … · die Vertretung ist da, ihre Kapazität ist nicht gemessen ». Clé éteinte : le résultat d'hier, sans le champ `risiko`. Rien n'est écrit, aucun droit touché. Essai : `v2/ansicht/zwilling/__tests__/risiko-frist-1224.test.jsx`.

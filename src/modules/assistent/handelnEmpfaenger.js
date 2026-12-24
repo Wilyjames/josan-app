@@ -64,7 +64,8 @@ export function personenImSatz(satz, mitarbeiter) {
     }
   }
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
-    const wer = liste.filter((m) => worte(m.name).includes(w));
+    let wer = liste.filter((m) => worte(m.name).includes(w));
+    if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };

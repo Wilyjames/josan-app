@@ -11,15 +11,16 @@ import { v2WerkzeugeSetzen } from '../v2/anschluss/werkzeugTor.js'
 import { schalterLeserSetzen } from '../../lib/schalterKarte.js'
 import { merkNeu } from '../planspiel1215/host/plan1222/simkern/index.js'
 import { probeRechnen, planPruefenMitErgebnis } from './probe.js'
+import { wocheRechnen } from './woche.js'
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
 self.onmessage = (e) => {
-  const { nr, EIN, karte, werkzeuge, tag, plan } = e.data || {}
+  const { nr, EIN, karte, werkzeuge, tag, plan, woche } = e.data || {}
   try {
     schalterLeserSetzen(() => karte || {})
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
     const t0 = Date.now(), merk = merkNeu()
-    const wert = plan ? planPruefenMitErgebnis(EIN, plan, { merk }) : probeRechnen(EIN, { tag, merk })
+    const wert = plan ? planPruefenMitErgebnis(EIN, plan, { merk }) : woche ? wocheRechnen(EIN, { merk }) : probeRechnen(EIN, { tag, merk })
     self.postMessage({ nr, wert, ms: Date.now() - t0 })
   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
 }

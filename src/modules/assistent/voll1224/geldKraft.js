@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — Kraftstoff : « Ordne einen Beleg seiner Fahrt zu. » et « Schlag eine Einbehaltung vor. », par les portes du Leitstand.
-import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { ausfall } from "./rsLesen.js"; import { txt, klein, orteIm, nein, stand, darf, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { ausfall } from "./rsLesen.js"; import { txt, klein, nein, stand, darf, RUECKNAHME, orteImSatz } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
 
 export const KRAFT_TUER = Object.freeze({ BELEG: "tankbelegZuordnen", ABZUG: "einbehaltungVorschlagen" });
@@ -26,7 +26,7 @@ async function belegLesen(o) {
   const treffer = alle.filter(passt); const offen = treffer.filter((b) => b.status !== "manuell"); const genau = !!(p.person || tag || betrag);
   if (!offen.length) return treffer.length === 1 && genau ? { halt: "Dieser Beleg ist schon zugeordnet. Ändern kannst du das beim Kraftstoff.", zeilen: [["Beleg", nenn(treffer[0])], ["Baustelle", treffer[0].baustelle]] } : { halt: genau ? "Dazu findet Wily keinen offenen Beleg." : "Es gibt keinen Beleg, der noch zugeordnet werden muss." };
   if (offen.length > 1) return { halt: `Welcher Beleg? Nenn bitte die Person und den Tag. ${BSP1}`, zeilen: [["Offene Belege", offen.slice(0, 8).map(nenn).join(" · ") + (offen.length > 8 ? ` · und ${offen.length - 8} weitere` : "")]] };
-  const b = offen[0]; const zeilen = [["Beleg", nenn(b)], ["Fahrt", txt(b.fahrt) || "nicht genannt"]]; const ort = orteIm(o.welt).find((x) => klein(o.satz).includes(klein(x))) || null; let k = null;
+  const b = offen[0]; const zeilen = [["Beleg", nenn(b)], ["Fahrt", txt(b.fahrt) || "nicht genannt"]]; const ort = orteImSatz(o.satz, o.welt)[0] || null; let k = null;
   if (ort) {
     const l2 = kaesten.filter((x) => klein(x.title) === klein(ort)); const wo = (x) => weeks.find((w) => w && w.tag === x.weekTag); const { berlinTag, dayDate } = await import("../../../lib/dates.js");
     const inWoche = l2.filter((x) => { const w = wo(x); return w && tagDes(b) >= berlinTag(dayDate(w.monday, 0)) && tagDes(b) <= berlinTag(dayDate(w.monday, 6)); });

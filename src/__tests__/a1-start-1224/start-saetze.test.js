@@ -13,6 +13,8 @@ it("un matériel qui manque se commande, une personne se remplace", () => {
   expect([fehltTitel(["1 × SI"]), fehltTat(["1 × SI"])]).toEqual(["Offene Rolle", "Ersatz für 1 × SI suchen"]);
   expect([fehltTitel(["1 × SI", "2 × Material: Funkgerät"]), fehltTat(["1 × SI", "2 × Material: Funkgerät"])]).toEqual(["Es fehlt", "Ersatz für 1 × SI suchen und 2 × Funkgerät beschaffen"]);
   expect(fehltTitel([])).toBe("Offene Rolle");
+  expect([fehltTitel(["1 × Fahrzeug: Fahrer"]), fehltText(["1 × Fahrzeug: Fahrer"]), fehltTat(["1 × Fahrzeug: Fahrer"])]).toEqual(["Es fehlt", "1 Fahrer", "Ersatz für 1 Fahrer suchen"]);
+
   expect([fehltZiel(["3 × Material: Handlampe"]), fehltZiel(["1 × Fahrzeug: zulässiges Fahrzeug"]), fehltZiel(["1 × SI", "1 × Unterkunft: Bett"]), fehltZiel([])]).toEqual([{ view: "material", wort: "Material öffnen" }, { view: "fzzuord", wort: "Fuhrpark öffnen" }, null, null]);
   expect([fehltTitel(["1 × Unterkunft: Bett"]), fehltText(["1 × Fahrzeug: zulässiges Fahrzeug", "1 × Unterkunft: Bett"]), fehltTitel(["1 × Fahrzeug: zulässiges Fahrzeug", "1 × Unterkunft: Bett"])]).toEqual(["Unterkunft fehlt", "1 × zulässiges Fahrzeug, 1 × Bett", "Es fehlt"]);
 });

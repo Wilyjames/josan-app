@@ -98,6 +98,13 @@ async function entscheidenLesen(o) {
   return { zeilen, offen: offenText, schritt: { porte: ABWESEND_TUER.ENTSCHEIDEN, args: { status, grund, profil: drole, faelle: l.map((a) => ({ id: a.id, erwartet: a.status, name: txt(a.name), ab: tage(a).von, bis: tage(a).bis })) }, text: l.length === 1 ? `${gross(was([l[0].typ], 1))} von ${txt(l[0].name)} ${WORT[status]}` : `${was([...new Set(l.map((a) => a.typ))], l.length)} ${WORT[status]}` } };
 }
 const gross = (s) => s[0].toUpperCase() + s.slice(1);
+/** « Bereite die Genehmigung eines Urlaubs vor » : la plus ancienne demande qui attend, avec la même carte et le même « Ja » que « Genehmige … ». */
+async function vorbereitenLesen(o) {
+  const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js");
+  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && a.von && antragWartetAufEntscheidung(a.status) && (!p.personen.length || p.personen.some((x) => (txt(a.maId) && x.maId ? txt(a.maId) === x.maId : klein(x.name) === klein(a.name))))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
+  if (!l.length) return { halt: "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0], t = tage(a), r = await entscheidenLesen({ ...o, satz: `Genehmige den Urlaub von ${txt(a.name)} vom ${anzeigeTag(t.von)} bis ${anzeigeTag(t.bis)}` });
+  return { ...r, zeilen: [...(l.length > 1 ? [["Offen", `${l.length} Anträge, das ist der nächste`]] : []), ...(r.zeilen || [])] };
+}
 
 async function eintragenLesen(o) {
   const { kopf, grund } = eintragTrennen(o.satz, o.jetzt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
@@ -159,5 +166,7 @@ export const ABWESENHEIT_GESTEN = Object.freeze([
   g("urlaub_stornieren", "Antrag stornieren", re("stornier\\S*|widerruf\\S*|lösch\\S*|streich\\S*|nimm", DING), entscheidenLesen),
   g("krank_eintragen", "Krankmeldung eintragen", re("(?:trag\\S*|erfass\\S*|meld\\S*|buch\\S*)", "\\b.*\\bkrank"), eintragenLesen, { passt: (s) => passt(s) && !/^(?:bitte\s+)?meld\S*\s+(?:mich|uns)\b/iu.test(s) }),
   g("krank_gesagt", "Krankmeldung eintragen", IST_KRANK, eintragenLesen, { passt: (s, welt) => passt(s) && !personenLesen(grundTrennen(s).kopf, welt).halt && personenLesen(grundTrennen(s).kopf, welt).personen.length > 0 && maVon(welt).length > 0 }),
+  g("urlaub_vorbereiten", "Urlaub genehmigen", re("bereite", "\\b.*\\burlaub"), vorbereitenLesen),
+  g("urlaub_kurz", "Urlaub eintragen", /^(?:bitte\s+)?(?:[\p{L}]*urlaub|krankmeldung)\s+für\s+[^?]*$/iu, eintragenLesen, { passt: (s, welt) => { if (!passt(s)) return false; const { kopf } = grundTrennen(s); return personenLesen(kopf, welt).personen?.length > 0 && !!zeitImSatz(kopf, welt, new Date()); } }),
   g("urlaub_eintragen", "Urlaub eintragen", re("trag\\S*|erfass\\S*|gib|beantrag\\S*|buch\\S*", `\\b.*\\b[\\p{L}]*${URLAUB}`), eintragenLesen),
 ]);

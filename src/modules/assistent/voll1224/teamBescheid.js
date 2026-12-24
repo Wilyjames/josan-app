@@ -6,7 +6,7 @@
 //  ou l'adresse de la Baustelle telle que le plan la porte. Rien n'est deviné : sans Baustelle, sans équipe ou sans adresse,
 //  la carte le dit et rien ne part. Un message par personne, par la porte « sende », après le « Ja ».
 // ============================================================
-import { txt, klein, sdVon, orteIm, TAGWORT, tagLesen, nachrichten } from "../handelnBueroHilfe.js";
+import { txt, klein, sdVon, TAGWORT, tagLesen, nachrichten, orteImSatz } from "../handelnBueroHilfe.js";
 import { teamAmTag } from "../handelnEmpfaenger.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../../lib/dates.js";
 
@@ -24,7 +24,7 @@ const tageVon = (w) => Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.mond
 async function teamLesen(o) {
   const s = o.satz, kopf = kopfVon(s), i = s.search(/:\s/u), eigen = i > 0 ? txt(s.slice(i + 1)).replace(/^["„“»«]+|["“”»«]+$/gu, "") : "";
   const weeks = o.welt && o.welt.data && Array.isArray(o.welt.data.weeks) ? o.welt.data.weeks : null; if (!weeks) return { halt: "Der Plan ist nicht gelesen. Es wird nichts gesendet." };
-  const ort = orteIm(o.welt).find((x) => klein(kopf).includes(klein(x))); if (!ort) return { halt: `Für welche Baustelle? ${BSP}` };
+  const ort = orteImSatz(kopf, o.welt)[0]; if (!ort) return { halt: `Für welche Baustelle? ${BSP}` };
   const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(kopf), heute = berlinTag(o.jetzt); let iso = m ? tagLesen(m[1], o.jetzt) : null;
   if (m && !iso) return { halt: "Dieser Tag ist schon vorbei.", zeilen: [["Baustelle", ort]] };
   // Sans jour dit : le prochain jour où cette Baustelle a une équipe dans le plan, à partir d'aujourd'hui.
