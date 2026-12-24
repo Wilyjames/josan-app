@@ -195,17 +195,17 @@ describe("④ la paie reste grise", () => {
 
 describe("⑤ Netz : Grund → Simulieren → Übernehmen", () => {
   const NETZ = { id: "netz", name: "Netz", einstellungen: [{ key: "netz.steuerung.simulieren", name: "Netz steuern", art: "zahl" }] };
-  it("sans Grund de 3 signes, pas de Simulieren ; sans Simulieren, pas d'Übernehmen", async () => {
+  it("le Grund est facultatif, trop long il est refusé ; sans Simulieren, pas d'Übernehmen", async () => {
     const z = zeilenFuer(NETZ, "chefin", ALLE)[0];
     expect(z.gesteId).toBe("netz");
     expect(z.darf).toBe(true);
-    expect((await probeMachen(z, {}, { grund: "ab", porten: {} })).satz).toBe(TEXT.grund);
+    expect((await probeMachen(z, {}, { grund: "x".repeat(301), porten: {} })).satz).toBe(TEXT.grund);
     expect((await jaMachen(z, null, { profil: "chefin", rechte: ALLE, grund: "Weil es so besser ist", porten: {} })).text).toBe(TEXT.erstSimulieren);
     expect((await jaMachen(z, { ok: true, id: "netz", eingabe: {} }, { profil: "chefin", rechte: ALLE, grund: "x".repeat(301), porten: {} })).text).toBe(TEXT.grund);
   });
   it("rendu : champ Grund, boutons « Simulieren » et « Übernehmen »", () => {
     const html = r(h(Einstellen, { element: NETZ, profil: "chefin", rechte: ALLE, porten: {}, offen: "netz.steuerung.simulieren" }));
-    expect(html).toMatch(/Grund \(nötig, 3 bis 300 Zeichen\)/);
+    expect(html).toMatch(/Grund \(freiwillig, höchstens 300 Zeichen\)/);
     expect(html).toMatch(/>Simulieren</);
     expect(html).toMatch(/>Übernehmen</);
   });

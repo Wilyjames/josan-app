@@ -8,23 +8,22 @@
 //     (décision de la Chefin, Lexoffice), ses Abläufe oui, un par un, par la même porte ;
 //   · un Grund (3 à 300 signes) pour chaque réglage ; arrêt au premier refus du serveur ; Rückgängig remet les valeurs d'avant.
 // ============================================================
-import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js";
+import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js"; import { grundFrei, grundSatz } from "../../../../lib/grundFrei.js";
 
 // domaine du Steuerpult → Bereich de la Selbstständigkeit (le même que gestenBruecke.js AUTOPILOT_BEREICH, sans geld)
 export const BEREICH_VON = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", res: "ressourcen", verw: "konformitaet", komm: "kommunikation" });
 export const BEREICH_MAX = STUFE_HART;
-export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
 
 /** Les messages des refus du serveur (allemand). */
 export const PULT_FEHLER = Object.freeze({
   "42501": "Nur die Geschäftsführung stellt das ein.",
-  "22023": "Bitte einen Grund angeben (3 bis 300 Zeichen).",
+  "22023": "Der Grund ist zu lang (höchstens 300 Zeichen).",
   "0A000": "Lohn bleibt beim Menschen.",
   "55000": "Ketten-Regler ist aus: einzelne Abläufe lassen sich gerade nicht einstellen.",
 });
 
-export const grundOk = (g) => { const t = String(g == null ? "" : g).trim(); return t.length >= GRUND_MIN && t.length <= GRUND_MAX; };
+export const grundOk = grundFrei;   // freiwillig (K7, 24.12) : ohne Grund steht « Ohne Grund » im Verlauf
 /** Régler : la Geschäftsführung seule, et le serveur d'accord. */
 export const darfRegeln = (pult, profil) => profil === "chefin" && !!pult && pult.darf === true;
 
@@ -89,7 +88,7 @@ export const planGroesse = (p) => (p ? p.bereiche.length + p.ablaeufe.length : 0
  * @returns {Promise<{ gemacht: Array, fehler: null|{ code: string, art: string, id: string } }>}
  */
 export async function planAnwenden(plan, grund, porten, schritt = null) {
-  const g = String(grund == null ? "" : grund).trim();
+  const g = grundSatz(grund);
   const gemacht = [];
   if (!grundOk(g)) return { gemacht, fehler: { code: "22023", art: "grund", id: "" } };
   const total = planGroesse(plan);

@@ -18,11 +18,11 @@ pas la marque de l'app (`josan-planspiel-geste-an` dans sessionStorage) : le bou
 4. L'app répond à la page ; la ville montre le résultat avec le passage suivant du direct.
 
 **Jamais deviné** : nom double ou inconnu, autre Baustelle à cette place, place déjà prise, personne tenue ailleurs, véhicule inconnu ou sans
-conducteur → « von Hand », avec la raison et le vrai écran. Tant qu'un tel pas reste ouvert dans la semaine, « Plan senden » n'est pas proposé.
+conducteur → « von Hand », avec la raison et le vrai écran. Un tel pas resté ouvert est dit à côté de « Plan senden », qui reste proposé.
 **Dit avant le Ja** (« Vor deinem Ja noch offen ») : chaque point que la page laisse ouvert (lit et nombre de nuits, trajet, véhicule, qualification,
 matériel, vrai début de la Schicht), et ce que l'app sait elle-même : personne n'a encore zugesagt, Schicht déjà refusée, véhicule à l'atelier.
-Un lit, un trajet ou un véhicule qui manque, ou un véhicule que le Fuhrpark ou le droit du profil refuse, retient « Plan senden » de sa semaine,
-comme une personne non placée. « Noch zu bestätigen » est dit, sans rien retenir. Le matériel ne retient rien.
+Un lit, un trajet ou un véhicule qui manque, un véhicule que le Fuhrpark ou le droit du profil refuse, une personne non placée : la feuille dit
+« Noch offen: … Du kannst den Plan trotzdem senden. » Rien ne retient plus « Plan senden » (K7, 24.12.2026).
 Une Aufgabe sans date : le champ est dans la feuille. « Gesendet an n von m » est relu au serveur.
 Lit, Mitfahrt, matériel : une Aufgabe par profil. La paie n'est ni lue ni envoyée.
 
