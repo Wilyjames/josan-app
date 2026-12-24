@@ -20,4 +20,7 @@ describe("les ordres du plan, profil par profil", () => {
     expect(JSON.stringify(weitergeben({ ansichten: ["fzwartung"], recht: ["fuhrpark"] }, { satz: "Leg einen Termin an", kontext: { drole: "lohn" }, jetzt }))).toContain("An den Fuhrpark");
   });
   it("« Lade … zur App ein » chez qui n'en a pas le droit : qui le fait", async () => { const k = await karte("Lade Max Muster zur App ein", "teamleiter"); expect(k.blockiert).toBe(true); expect(JSON.stringify(k.antwort)).toContain("Das macht "); });
+  it("Schreibrecht, Sicherung : seul l'Administrator ; jamais un service qui ne peut pas", async () => {
+    for (const q of ["Gib der Rolle Fuhrpark das Schreibrecht für Material", "Spiel eine Sicherung ein."]) for (const drole of ["lnb", "teamleiter", "chefin"]) { const t = JSON.stringify((await karte(q, drole)).antwort); expect(t, `${drole} · ${q}`).toContain("Das macht der Administrator."); expect(t).toContain("An den Administrator"); expect(t).toContain("Weise dem Administrator eine Aufgabe zu: "); expect(t).not.toContain("Teamleitung"); }
+  });
 });

@@ -2,12 +2,12 @@
 import { DROLE_LABEL, ansichtenVon } from "../../../lib/roles.js"; import { darf } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 /** Le nom du service au datif, tel que la porte « Weise … eine Aufgabe zu » le lit. */
-const AN = Object.freeze({ lohn: "der Lohnbuchhaltung", verwaltung: "der Verwaltung", einsatzleiter: "der Einsatzleitung", fuhrpark: "dem Fuhrpark", kraftstoff: "der Kraftstoffabteilung", material: "der Materialwirtschaft", lnb: "dem LN-Management", projektmanager: "dem Projektmanagement", unterkunft: "der Unterkunftsabteilung", fahrgemeinschaft: "der Fahrgemeinschaft", qm: "dem Qualitätsmanagement", statistiker: "der Statistik", teamleiter: "der Teamleitung", chefin: "der Geschäftsführung" });
-const NENNT = Object.fromEntries(Object.entries(AN).map(([d, t]) => [d, t.replace(/^der /u, "die ").replace(/^dem Fuhr/u, "der Fuhr").replace(/^dem /u, "das ")]));
+const AN = Object.freeze({ lohn: "der Lohnbuchhaltung", verwaltung: "der Verwaltung", einsatzleiter: "der Einsatzleitung", fuhrpark: "dem Fuhrpark", kraftstoff: "der Kraftstoffabteilung", material: "der Materialwirtschaft", lnb: "dem LN-Management", projektmanager: "dem Projektmanagement", unterkunft: "der Unterkunftsabteilung", fahrgemeinschaft: "der Fahrgemeinschaft", qm: "dem Qualitätsmanagement", statistiker: "der Statistik", teamleiter: "der Teamleitung", chefin: "der Geschäftsführung", master: "dem Administrator" });
+const NENNT = Object.fromEntries(Object.entries(AN).map(([d, t]) => [d, t.replace(/^der /u, "die ").replace(/^dem (?=Fuhr|Admin)/u, "der ").replace(/^dem /u, "das ")]));
 /** Les profils dont l'écran et le droit portent ce geste : le service d'abord, la direction seulement si personne d'autre. */
 export function werMacht(g, selbst = null) {
-  const l = Object.keys(DROLE_LABEL).filter((d) => AN[d] && d !== selbst && (() => { try { return (!g.ansichten || g.ansichten.some((a) => (ansichtenVon(d) || []).includes(a))) && (!g.recht || darf(g.recht, { drole: d })) && (!g.wer || g.wer(d)); } catch { return false; } })());
-  if (g.wer) return l.slice(0, 3);   // `wer` : le geste nomme lui-même qui décide (un Vorschuss : Lohnbuchhaltung ou Geschäftsführung), la direction comprise
+  const l = Object.keys(DROLE_LABEL).filter((d) => AN[d] && d !== "master" && d !== selbst && (() => { try { return (!g.ansichten || g.ansichten.some((a) => (ansichtenVon(d) || []).includes(a))) && (!g.recht || darf(g.recht, { drole: d })) && (!g.wer || g.wer(d)); } catch { return false; } })());
+  if (g.wer) return l.length || !g.wer("master") || selbst === "master" ? l.slice(0, 3) : ["master"];   // `wer` : le geste nomme lui-même qui décide (un Vorschuss : Lohnbuchhaltung ou Geschäftsführung), la direction comprise
   const dienst = l.filter((d) => d !== "chefin"); return dienst.length ? dienst.slice(0, 3) : l;
 }
 export function weitergeben(g, { satz, kontext, jetzt }) {
