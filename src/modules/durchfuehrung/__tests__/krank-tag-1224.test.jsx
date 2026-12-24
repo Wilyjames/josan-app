@@ -9,7 +9,7 @@ import { emptyBlock, setDurchfuehrung, weekEinsaetze } from "../../../lib/woche.
 import { eKey, zeitbefundAus } from "../../zeitbefund/adapter.js";
 import { befundKarte } from "../../zeitbefund/leser.js";
 import { arbeitsliste } from "../logic.js";
-import { kategorienAusDaten, nachweisMonat } from "../../lohn/nachweis.js";
+import { einTagEineKategorie, kategorienAusDaten, nachweisMonat } from "../../lohn/nachweis.js";
 import { berechneLohnMonat } from "../../lohn/logic.js";
 import { lohnAnomalien, lohnZeilenAus } from "../../lohn/pruefassistent.js";
 import { lohnEinsaetzeAus } from "../../lohn/lohnMonatQuelle.js";
@@ -28,7 +28,7 @@ const woche = (status = "") => { const b = emptyBlock(); b.titles[D] = "Probe"; 
   return { tag: TAG, monday: new Date(2026, 10, 16).toISOString(), blocks: [b] }; };
 const krank = { id: "k1", typ: "krank", status: "genehmigt", name: NAME, maId: "m0", von: "2026-11-16", bis: "2026-11-18" };
 const krankTage = ({ ist = {}, status = "", nichtBezahlt = false } = {}) => kategorienAusDaten({ monat: "2026-11", ma: { id: "m0", name: NAME }, antraege: [krank], ist, heute: "2026-12-01",
-  einsaetze: lohnEinsaetzeAus({ weeks: [woche(status)] }).map((e) => (nichtBezahlt ? { ...e, lohnZaehltNicht: true } : e)) }).filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum);
+  einsaetze: lohnEinsaetzeAus({ weeks: [woche(status)] }).map((e) => (nichtBezahlt ? { ...e, lohnZaehltNicht: true } : e)) }).filter((k) => k.kuerzel === "Krank" && !k.krankRest && k.stunden > 0).map((k) => k.datum);
 const ALLE = ["2026-11-16", "2026-11-17", "2026-11-18"], OHNE = ["2026-11-16", "2026-11-18"];
 const antworte = async (mehr) => { const r = await durchfuehrungRepository.setzen({ tag: TAG, name: NAME, maId: "m0", schichtKey: KEY, status: "durchgefuehrt", akteur: "Übung", schichtDatum: "2026-11-17", ...mehr }); setDurchfuehrung(await sGet("state:durchfuehrung", {})); return r; };
 let gesendet, zurueck;
@@ -37,12 +37,12 @@ beforeEach(async () => { _readFromFuerBank({ "zeitbefund:abrechnung_ohne_sid": "
 afterEach(() => { _readFromFuerBank({}); vi.restoreAllMocks(); lohnEntscheidSetzen(KRANK_TAG_SCHALTER, null); setDurchfuehrung({}); });
 
 describe("la paie", () => {
-  it("sans réponse : comme aujourd'hui, Krank reste payé les trois jours", async () => { expect(krankTage()).toEqual(ALLE); await antworte({}); expect(krankTage()).toEqual(ALLE); });
+  it("sans réponse : rien de constaté, Krank est payé les trois jours ; Schicht constatée, elle seule est payée ce jour-là, jamais les deux (décision COORD4, 24.12)", async () => { expect(krankTage()).toEqual(ALLE); await antworte({}); expect(krankTage()).toEqual(OHNE); });
   it("a travaillé : ce jour-là seulement, Krank ne compte plus", async () => { await antworte({ tagAntwort: "gearbeitet" }); expect(krankTage()).toEqual(OHNE); });
   it("clé éteinte : rien ne change, même avec une réponse écrite", async () => { await antworte({ tagAntwort: "gearbeitet" }); lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); expect(krankTage()).toEqual(ALLE); });
   it("Schicht pas payée (pas confirmée, storniert) : Krank reste, jamais zéro des deux", async () => { await antworte({ tagAntwort: "gearbeitet" }); expect(krankTage({ nichtBezahlt: true })).toEqual(ALLE); expect(krankTage({ status: "Storniert" })).toEqual(ALLE); });
-  it("partie malade : seulement avec une Ist-Zeit freigegeben", async () => { await antworte({ tagAntwort: "frueher_weg" });
-    expect(krankTage()).toEqual(ALLE); expect(krankTage({ ist: { [id]: { von: "08:00", bis: "10:30", st: "offen" } } })).toEqual(ALLE); expect(krankTage({ ist: { [id]: { von: "08:00", bis: "10:30", st: "ok" } } })).toEqual(OHNE); });
+  it("partie malade, avec ou sans Ist-Zeit freigegeben : jamais un jour Krank entier en plus", async () => { await antworte({ tagAntwort: "frueher_weg" });
+    expect(krankTage()).toEqual(OHNE); expect(krankTage({ ist: { [id]: { von: "08:00", bis: "10:30", st: "offen" } } })).toEqual(OHNE); expect(krankTage({ ist: { [id]: { von: "08:00", bis: "10:30", st: "ok" } } })).toEqual(OHNE); });
   it("n'a pas travaillé, ou réponse retirée : Krank compte de nouveau, la cloche part", async () => { await antworte({ tagAntwort: "gearbeitet" }); expect(gesendet.filter((n) => n.typ === "krank_tag_gearbeitet")).toHaveLength(1);
     await antworte({ status: "nicht_durchgefuehrt", grundId: "krank" }); expect(krankTage()).toEqual(ALLE); expect(zurueck.some((x) => x.startsWith("krank-tag:"))).toBe(true); });
 });
@@ -54,11 +54,11 @@ describe("le constat", () => {
 });
 describe("le jour entier (relecture Z4)", () => {
   const zwei = () => { const w = woche(), b = woche().blocks[0]; b.days[D] = { ...b.days[D], uhrzeit: "17:00-22:00", sid: "s-kt2" }; w.blocks.push(b); return w; }, id2 = eKey(TAG, 1, D, 0);
-  const kt = ({ ist = {}, week = zwei(), zusatz = {} } = {}) => kategorienAusDaten({ monat: "2026-11", ma: { id: "m0", name: NAME }, antraege: [krank], ist, befund: befundKarte({ ist, zusatz }), heute: "2026-12-01", einsaetze: lohnEinsaetzeAus({ weeks: [week] }) }).filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum);
+  const kt = ({ ist = {}, week = zwei(), zusatz = {} } = {}) => kategorienAusDaten({ monat: "2026-11", ma: { id: "m0", name: NAME }, antraege: [krank], ist, befund: befundKarte({ ist, zusatz }), heute: "2026-12-01", einsaetze: lohnEinsaetzeAus({ weeks: [week] }) }).filter((k) => k.kuerzel === "Krank" && !k.krankRest && k.stunden > 0).map((k) => k.datum);
   const folge = async (n, { ist = {}, zusatz = {}, week = zwei() } = {}) => { const s = await sGet("state:durchfuehrung", {}), l = arbeitsliste(week, s, new Date(2026, 11, 1), weekEinsaetze(week)); return krankTagFolge(krankTagFrage(l.find((x) => x.block === n), { state: s, week, antrag: krank, ist, zusatz, liste: l })); };
-  it("une Schicht « krank gegangen » attend son Ist : le jour reste comme sans réponse, sur les deux lignes", async () => {
+  it("une Schicht « krank gegangen » attend son Ist : elle compte entière, Krank non, et c'est dit sur les deux lignes", async () => {
     await antworte({ tagAntwort: "gearbeitet" }); await antworte({ tagAntwort: "frueher_weg", schichtKey: `b1:t${D}:p0` });
-    expect(kt()).toEqual(ALLE); expect(await folge(0)).toContain("Bei einer anderen Schicht"); expect(await folge(1)).toContain("Es fehlt die freigegebene Ist-Zeit");
+    expect(kt()).toEqual(OHNE); expect(await folge(0)).toContain("Bei einer anderen Schicht"); expect(await folge(1)).toContain("Es fehlt die freigegebene Ist-Zeit");
     const ist = { [id2]: { von: "17:00", bis: "19:00", st: "ok" } }; expect(kt({ ist })).toEqual(OHNE); expect(await folge(0, { ist })).toContain("Std. als Krank"); expect(await folge(1, { ist })).toContain("geleisteten Stunden"); });
   it("l'autre Schicht pas encore répondue : sa question dit que Krank ne compte déjà plus", async () => { await antworte({ tagAntwort: "gearbeitet" }); const week = zwei(), s = await sGet("state:durchfuehrung", {}), l = arbeitsliste(week, s, new Date(2026, 11, 1), weekEinsaetze(week)), z = l.find((x) => x.block === 1);
     const h = renderToStaticMarkup(<KrankAmTag z={z} frageStand={krankTagFrage(z, { state: s, week, antrag: krank, ist: {}, liste: l })} fragt setze={() => {}} zeileText={() => ""} />); expect(h).toContain("der ganze Tag Krank zählt nicht mehr"); expect(h).not.toContain("zählen beide"); });
@@ -71,7 +71,7 @@ describe("la ligne", () => {
   const z = { name: NAME, schichtKey: KEY, status: "offen", datum: new Date(2026, 10, 17), id, block: 0, tag: D, pi: 0, weekTag: TAG, net: 450 }, w = { tag: TAG };
   const seite = (state, status, ist) => { const f = krankTagFrage({ ...z, status }, { state, week: w, antrag: krank, ist }); return f && renderToStaticMarkup(<KrankAmTag z={z} frageStand={f} fragt={!f.antwort} setze={() => {}} zeileText={() => ""} />); };
   it("demande, puis dit ce qui est payé", async () => {
-    expect(seite({}, "offen")).toContain("Hat nicht gearbeitet"); expect(seite({}, "offen")).toContain("zählt im Lohn nur Krank"); expect(seite({}, "durchgefuehrt")).toContain("zählen beide im Lohn"); expect(seite({}, "offen", { [id]: { von: "08:00", bis: "16:00", st: "ok" } })).toContain("zählen beide im Lohn"); await antworte({ tagAntwort: "gearbeitet" }); const s = await sGet("state:durchfuehrung", {}); expect(seite(s, "durchgefuehrt")).toContain("Bezahlt wird die Schicht");
+    expect(seite({}, "offen")).toContain("Hat nicht gearbeitet"); expect(seite({}, "offen")).toContain("zählt im Lohn nur Krank"); expect(seite({}, "durchgefuehrt")).toContain("zählt im Lohn nur die Schicht"); expect(seite({}, "offen", { [id]: { von: "08:00", bis: "16:00", st: "ok" } })).toContain("zählt im Lohn nur die Schicht"); await antworte({ tagAntwort: "gearbeitet" }); const s = await sGet("state:durchfuehrung", {}); expect(seite(s, "durchgefuehrt")).toContain("Bezahlt wird die Schicht");
     await antworte({ tagAntwort: "frueher_weg" }); const s2 = await sGet("state:durchfuehrung", {}); expect(seite(s2, "durchgefuehrt", {})).toContain("Es fehlt die freigegebene Ist-Zeit"); expect(seite(s2, "durchgefuehrt", { [id]: { von: "08:00", bis: "10:30", st: "ok" } })).toContain("geleisteten Stunden"); });
   it("rien pour un Urlaub, un constat « nicht durchgeführt » ou la clé éteinte", () => { expect(krankTagFrage(z, { state: {}, week: w, antrag: { ...krank, typ: "urlaub" } })).toBe(null); expect(krankTagFrage({ ...z, status: "nicht_durchgefuehrt" }, { state: {}, week: w, antrag: krank })).toBe(null); lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); expect(krankTagFrage(z, { state: {}, week: w, antrag: krank })).toBe(null); });
 });
@@ -84,7 +84,7 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     const kats = kategorienAusDaten({ monat: "2026-11", ma, antraege, ist: karte, befund, heute: "2026-12-01", einsaetze, sd: stamm });
     const lm = berechneLohnMonat({ einsaetze, sd: stamm, konfig: { nurBestaetigte: false }, monat: "2026-11", ist: karte, befund, kategorienJeMa: new Map([[NAME, kats]]) }), z = lm.rows[0];
     const n = nachweisMonat({ monat: "2026-11", name: NAME, sd: stamm, einsaetze, kategorien: kats, ist: karte, befund });
-    return { kats, z, n, rest: kats.filter((k) => k.krankRest), ganz: kats.filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum), funde: lohnAnomalien(lohnZeilenAus({ res: lm, sd: stamm }), null, "2026-12-01"), get anomalien() { return this.funde.map((a) => a.typ); } };
+    return { kats, z, n, rest: kats.filter((k) => k.krankRest), ganz: kats.filter((k) => k.kuerzel === "Krank" && !k.krankRest && k.stunden > 0).map((k) => k.datum), funde: lohnAnomalien(lohnZeilenAus({ res: lm, sd: stamm }), null, "2026-12-01"), get anomalien() { return this.funde.map((a) => a.typ); } };
   };
   it("après 2 h : 2 h de travail et le reste en Krank jusqu'au jour fait en entier, aucune Aufstockung en plus", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const m = monat({ ist: { von: "08:00", bis: "10:00" } });
@@ -99,6 +99,27 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     await antworte({}); const vor = { von: "08:00", bis: "10:00" }; expect(monat({ ist: vor }).anomalien).toContain("abwesend_mit_stunden");
     await antworte({ tagAntwort: "frueher_weg" }); expect(monat({ ist: vor }).anomalien).not.toContain("abwesend_mit_stunden"); expect(monat({ ist: vor }).anomalien).not.toContain("krank_rest_offen");
     expect(monat({ ist: vor, antraege: [] }).anomalien).toContain("krank_rest_offen");
+  });
+  it("jamais payé deux fois (ABNAHME-2, 24.12.) : sans réponse ou sans Ist-Zeit, le mois vaut le mois avec la réponse ; l'alerte bloque toujours, la fiche le dit", async () => {
+    await antworte({ tagAntwort: "gearbeitet" }); const soll = monat().z.brutto; expect(monat().anomalien).not.toContain("abwesend_mit_stunden");
+    await sSet("state:durchfuehrung", {}); await antworte({}); const m = monat(); expect(m.z.brutto).toBe(soll); expect(m.n.lohnkosten.gesamt).toBe(soll); expect(m.anomalien).toContain("abwesend_mit_stunden");
+    expect(m.n.zeilen.filter((z) => z.datum === "2026-11-17").map((z) => [z.art, z.baustelle])).toEqual([["einsatz", "Probe"], ["kategorie", "Krank, noch nicht geklärt"]]);
+    const frueh = monat({ ist: { von: "08:00", bis: "10:00" } }); expect(frueh.z.brutto).toBe(soll); expect(frueh.anomalien).toContain("abwesend_mit_stunden");
+    await antworte({ tagAntwort: "frueher_weg" }); const w = monat(); expect(w.z.brutto).toBe(soll); expect(w.anomalien).toContain("abwesend_mit_stunden");
+    await sSet("state:durchfuehrung", {}); setDurchfuehrung({}); expect(monat({ ist: { von: "08:00", bis: "16:00" } }).z.brutto).toBe(soll);   // seulement une Ist-Zeit freigegeben, aucun constat
+    lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); await antworte({}); expect(monat().z.brutto).toBe(soll + 160);   // clé éteinte : la paie d'hier
+  });
+  it("deux « krank gegangen », une seule avec son Ist-Zeit : le reste de celle-là est payé, l'alerte reste ; la ligne à 0 heure ne prend la place d'aucun autre jour", async () => {
+    const week = woche(), b = woche().blocks[0]; b.days[D] = { ...b.days[D], uhrzeit: "17:00-20:00", sid: "s-kt2" }; week.blocks.push(b);
+    await antworte({ tagAntwort: "frueher_weg" }); await antworte({ tagAntwort: "frueher_weg", schichtKey: `b1:t${D}:p0` }); const m = monat({ week, istAlle: { [id]: { von: "08:00", bis: "10:00", st: "ok" } } });
+    expect(m.rest.map((x) => [x.stunden, x.krankFrage])).toEqual([[5.5, true]]); expect(m.ganz).toEqual(OHNE); expect(m.anomalien).toContain("abwesend_mit_stunden");
+    const frage0 = { datum: "2026-11-17", kuerzel: "Krank", stunden: 0, krankFrage: true }, up = { datum: "2026-11-17", kuerzel: "UP", stunden: 8 };
+    for (const l of [[frage0, up], [up, frage0]]) expect(einTagEineKategorie(l)).toEqual([{ ...up, verdraengt: "Krank" }]);
+  });
+  it("sans réponse : samedi prévu et Schicht de nuit ne sonnent pas pour rien ; une deuxième Schicht « krank » n'ajoute rien avant la réponse", async () => {
+    await antworte({ schichtKey: "b0:t5:p0", schichtDatum: "2026-11-21" }); const sa = monat({ tag: 5, antraege: [{ ...krank, bis: "2026-11-22" }] }); expect(sa.kats.some((x) => x.datum === "2026-11-21")).toBe(false);
+    await sSet("state:durchfuehrung", {}); const week = woche(), b = woche().blocks[0]; b.days[D] = { ...b.days[D], uhrzeit: "17:00-20:00", sid: "s-kt2" }; week.blocks.push(b);
+    await antworte({}); await antworte({ status: "nicht_durchgefuehrt", grundId: "krank", schichtKey: `b1:t${D}:p0` }); const m = monat({ week, istAlle: {} }); expect(m.rest).toEqual([]); expect(m.ganz).toEqual(OHNE); expect(m.anomalien).toContain("abwesend_mit_stunden");
   });
   it("le chemin vers la question (ABNAHME-2, 24.12.) : la semaine du jour Krank, et la ligne reste dans « Nur offene » jusqu'à la réponse", async () => {
     await antworte({}); const m = monat({ ist: { von: "08:00", bis: "10:00" } }); expect(m.funde.find((a) => a.typ === "abwesend_mit_stunden").ziel).toEqual({ view: "durchfuehrung", weekTag: TAG });
