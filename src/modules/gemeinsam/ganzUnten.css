@@ -29,5 +29,6 @@
 /* téléphone : la phrase se lit en entier, sous le titre ; la flèche reste à droite du titre */
 @media(max-width:40rem){.gu-kopf{flex-wrap:wrap;gap:0 .625rem}.gu-kopf>b{flex:1 1 calc(100% - 2rem);min-width:0}.gu-kopf>span{order:2;flex:1 1 100%;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-sm)}.gu[open]>.gu-kopf>span{display:none}}
 .eb-mehr:has(>.gu-innen:empty){display:none}   /* une carte qui ne dit rien aujourd'hui ne laisse pas de ligne vide */
-.eb-mehr .geld-banner,.eb-mehr .card.ja{margin:0}
+.eb-mehr :is(.geld-banner,.card.ja,.v2e-karte,.lka){margin:0;padding:0;border:0;background:none;box-shadow:none}
+.eb-mehr .geld-banner.reihe>b:first-child,.eb-mehr .v2e-ueber{display:none}   /* le titre est déjà sur la ligne */
 :is(.content,.macontent):has(>.eb-platz) .iu-ort:empty{display:none}

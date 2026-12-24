@@ -38,7 +38,7 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
     return {
       unten: nach(unter),
       gut: nach((t) => t.art === "gut" || (t.art === "befund" && t.zahl === 0 && !unter(t))),
-      stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], mehr: nach((t) => t.art === "mehr"), wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
+      stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], mehr: nach((t) => t.art === "mehr").sort((a, b) => a.rang - b.rang || (a.id < b.id ? -1 : 1)), wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
     };
   }, [teile]);
   // Un geste qui va à un endroit rangé ici ouvre d'abord le bloc.

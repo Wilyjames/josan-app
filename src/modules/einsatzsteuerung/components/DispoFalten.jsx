@@ -26,7 +26,7 @@ const INS_BLOCK = new Set(["kosten", "frage", "qualitaet", "matrix", "saat", "re
  *  dépliant dont le corps est vide). `offen` : un mode actif (le Zwilling
  *  allumé) se montre ouvert, il ne se cache pas derrière une ligne. */
 export function DispoFalte({ k, titel, zahl = null, telefon = false, offen = false, children = null }) {
-  if (!telefon && !offen && INS_BLOCK.has(k)) return <InsBlock id={`plan.${k}.${titel}`} titel={titel} zahl={zahl}>{falte({ k, titel, zahl, telefon, offen, children })}</InsBlock>;
+  if (!telefon && !offen && INS_BLOCK.has(k)) return <InsBlock id={`plan.${k}.${titel}`} titel={titel} zahl={k === "kosten" ? null : zahl} rang={DISPO_FALTEN.indexOf(k)}>{falte({ k, titel, zahl, telefon, offen, children })}</InsBlock>;
   return falte({ k, titel, zahl, telefon, offen, children });
 }
 function falte({ k, titel, zahl, telefon, offen, children }) {

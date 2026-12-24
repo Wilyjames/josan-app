@@ -28,9 +28,9 @@ export const UnterKarte = ({ offen = false, children }) => <details className="g
 export const Woher = ({ text }) => (text ? <details className="eb-woher"><summary>{tt("Woher kommt das?")}</summary>{tt(text)}</details> : null);
 
 /** Une carte que css:info_unten_1223 avait seulement descendue sous le travail, restée ouverte (ordre COORD4, 24.12., 03:45) : une ligne fermée dans le bloc, son titre et son nombre.
- *  Une alarme, un mode en cours, une saisie n'y viennent pas : l'appelant les laisse à leur place. Sans le bloc, ou sans css:info_unten_1223 : ses enfants, tels quels. */
-export function InsBlock({ id, titel, zahl = null, children = null }) {
-  const an = useBlockAktiv() && infoUntenAn() && children != null && children !== false, el = useBlockTeil(`mehr.${id}`, an ? { art: "mehr" } : null);
+ *  Une alarme, un mode en cours, une saisie n'y viennent pas : l'appelant les laisse à leur place. `rang` : son ordre, quel que soit le moment où elle arrive. Sans le bloc, ou sans css:info_unten_1223 : ses enfants, tels quels. */
+export function InsBlock({ id, titel, zahl = null, rang = 99, children = null }) {
+  const an = useBlockAktiv() && infoUntenAn() && children != null && children !== false, el = useBlockTeil(`mehr.${id}`, an ? { art: "mehr", rang } : null);
   return an ? hin(el, <Zeile titel={titel} zahl={zahl}>{children}</Zeile>) : children;
 }
 /** Fermée ; un geste qui va à quelque chose qu'elle contient l'ouvre d'abord. */
