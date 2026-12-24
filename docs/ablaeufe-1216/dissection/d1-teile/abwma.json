@@ -155,7 +155,7 @@
     {
       "id": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
       "titre_de": "System-Krankmeldung zurückziehen (Durchführung korrigiert)",
-      "appels": ["src/modules/abwesenheit/repository.js:289", "src/modules/abwesenheit/repository.js:315", "src/modules/abwesenheit/ausDurchfuehrung.js:56"],
+      "appels": ["src/modules/abwesenheit/repository.js:290", "src/modules/abwesenheit/repository.js:316", "src/modules/abwesenheit/ausDurchfuehrung.js:56"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.ausDurchfuehrungErledigen"}],
       "ecran": "Durchführung — gerufen von src/modules/durchfuehrung/repository.js:352",
       "bouton": null,
@@ -172,7 +172,7 @@
     {
       "id": "abwesenheit.antragZurueckziehen",
       "titre_de": "Eigenen offenen Antrag zurückziehen",
-      "appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56", "src/modules/abwesenheit/repository.js:251", "src/modules/abwesenheit/repository.js:315", "src/modules/abwesenheit/repository.js:256", "src/modules/abwesenheit/rueckzugGlocke.js:53", "src/modules/abwesenheit/rueckzugGlocke.js:55"],
+      "appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56", "src/modules/abwesenheit/repository.js:251", "src/modules/abwesenheit/repository.js:316", "src/modules/abwesenheit/repository.js:256", "src/modules/abwesenheit/rueckzugGlocke.js:53", "src/modules/abwesenheit/rueckzugGlocke.js:55"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitTor.zurueckziehen"}, {"art": "repository", "cible": "notificationsRepository.sendeAlle"}],
       "ecran": "Meine Anträge (MA) — src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:31",
       "bouton": "Antrag zurückziehen",
@@ -190,7 +190,7 @@
     {
       "id": "abwesenheit.urlaubAenderungBeantragen",
       "titre_de": "Änderung eines genehmigten Urlaubs beantragen (verkürzen / stornieren)",
-      "appels": ["src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45", "src/modules/abwesenheit/repository.js:427", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:428"],
+      "appels": ["src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45", "src/modules/abwesenheit/repository.js:428", "src/modules/abwesenheit/repository.js:399", "src/modules/abwesenheit/repository.js:429"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "abwesenheitAenderungTor.aenderungBeantragen"}],
       "ecran": "Meine Anträge / Team › Gesendet — src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:24",
       "bouton": "Senden",
@@ -200,7 +200,7 @@
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; server supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql",
       "peutAussi": [],
       "signaux": [
-        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:428", "quoi": "urlaub_aenderung_beantragt", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:429", "quoi": "urlaub_aenderung_beantragt", "devrait": false},
         {"type": "notification", "ou": null, "quoi": "Die Verwaltung erfährt nichts von der beantragten Änderung (nur die Liste in Abwesenheiten)", "devrait": true}
       ],
       "doutes": "Nur unter abwesenheit:aenderung_nach_genehmigung. Öffnen per « Änderung beantragen », Senden per « Senden »."
@@ -208,7 +208,7 @@
     {
       "id": "abwesenheit.urlaubAenderungAnnehmen",
       "titre_de": "Urlaubsänderung annehmen (Konto folgt)",
-      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56", "src/modules/abwesenheit/repository.js:470", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:473", "src/modules/abwesenheit/wirkung.js:213", "src/modules/abwesenheit/wirkung.js:219", "src/modules/abwesenheit/repository.js:475", "src/modules/abwesenheit/wirkung.js:224"],
+      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56", "src/modules/abwesenheit/repository.js:471", "src/modules/abwesenheit/repository.js:399", "src/modules/abwesenheit/repository.js:474", "src/modules/abwesenheit/wirkung.js:213", "src/modules/abwesenheit/wirkung.js:219", "src/modules/abwesenheit/repository.js:476", "src/modules/abwesenheit/wirkung.js:224"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "repository", "cible": "verwaltungRepository.urlaubStornieren"}, {"art": "repository", "cible": "verwaltungRepository.urlaubVerbuchen"}],
       "ecran": "Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:27",
       "bouton": "Annehmen",
@@ -218,7 +218,7 @@
       "droit": "src/lib/roles.js:1543 (abwesenheit, torWache repository.js:484) ; Konto: src/lib/roles.js:1746 (urlaubkonto)",
       "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
       "signaux": [
-        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:475", "quoi": "urlaub_aenderung_angenommen", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:476", "quoi": "urlaub_aenderung_angenommen", "devrait": false},
         {"type": "notification", "ou": null, "quoi": "Der Mitarbeiter bekommt weder Nachricht noch Glocke über die angenommene Änderung", "devrait": true},
         {"type": "notification", "ou": null, "quoi": "Die Einsatzleitung erfährt nicht, dass Tage frei werden (aenderung.js#freieTage wird nirgends gesendet)", "devrait": true}
       ]
@@ -226,7 +226,7 @@
     {
       "id": "abwesenheit.urlaubAenderungAblehnen",
       "titre_de": "Urlaubsänderung ablehnen (mit Grund)",
-      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56", "src/modules/abwesenheit/repository.js:470", "src/modules/abwesenheit/repository.js:398", "src/modules/abwesenheit/repository.js:475"],
+      "appels": ["src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56", "src/modules/abwesenheit/repository.js:471", "src/modules/abwesenheit/repository.js:399", "src/modules/abwesenheit/repository.js:476"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}],
       "ecran": "Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:27",
       "bouton": "Ablehnen",
@@ -236,7 +236,7 @@
       "droit": "src/lib/roles.js:1543 (abwesenheit, torWache repository.js:484)",
       "peutAussi": ["einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn", "chefin", "master"],
       "signaux": [
-        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:475", "quoi": "urlaub_aenderung_abgelehnt", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/abwesenheit/repository.js:476", "quoi": "urlaub_aenderung_abgelehnt", "devrait": false},
         {"type": "notification", "ou": null, "quoi": "Der Mitarbeiter sieht die Ablehnung nur, wenn er die Liste öffnet (MaUrlaubAenderung.jsx:53) — keine Glocke", "devrait": true}
       ]
     },
@@ -985,7 +985,7 @@
     {"appels": ["src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:34", "src/modules/ma/MaPlan.jsx:294", "src/modules/ma/MaPlan.jsx:306", "src/modules/ma-profil/ProfilMaquette.jsx:443", "src/modules/ma-design/MaKopfSlot.jsx:13", "src/modules/ma-design/paletteSaat.js:65", "src/modules/ma-design/paletteSaat.js:70", "src/modules/abwesenheit/luSchalter.js:32"], "raison": "Set.delete / Map.delete auf lokalen Sperren, Hörern oder Bank-Schaltern"},
     {"appels": ["src/modules/abwesenheit/gespraechTermin.js:195", "src/modules/abwesenheit/gespraechTermin.js:290", "src/modules/abwesenheit/gespraechTermin.js:342", "src/modules/abwesenheit/urlaubFeiertageQuelle.js:67", "src/modules/ma-profil/meineDokumente.js:38"], "raison": "Lese-RPC (gespraech_termine_lesen, _lesen_2, gespraech_termin_ma_konten, urlaub_hausfeiertage_lesen, meine_dokumente)"},
     {"appels": ["src/modules/abwesenheit/useAbwesenheitsPruefer.js:17", "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:19", "src/modules/ma-design/neuInTeamDaten.js:21", "src/modules/ma-einreichen/MaC2Antrag.jsx:49"], "raison": "Lesender Repository-Aufruf (einsatzFreigaben, chatRepository.nachrichten, arbeitsunfallRepository.eigene)"},
-    {"appels": ["src/modules/abwesenheit/repository.js:371", "src/modules/abwesenheit/repository.js:380", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4", "src/modules/ma-profil/ProfilMaquette.jsx:895"], "raison": "Kommentar"}
+    {"appels": ["src/modules/abwesenheit/repository.js:372", "src/modules/abwesenheit/repository.js:381", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4", "src/modules/ma-profil/ProfilMaquette.jsx:895"], "raison": "Kommentar"}
   ],
   "ecrans": [
     {"ecran": "Meine Anträge (MA) — Zurückziehen, AU nachreichen, Änderung, Gesprächstermin", "ou": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:31", "profils_vue": ["mitarbeiter"]},

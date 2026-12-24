@@ -1,5 +1,5 @@
 // AUDIT ZEITERFASSUNG · Mineurs (T41 · P1 P17, source coord/zf-mineurs). DONNÉES INVENTÉES.
-// ZF-m1 sous read_from["zeit:zf_mineurs"] (AUS par défaut). ZF-m2 (nachweis.js) est porté hors de ce lot.
+// ZF-m1 (sans clé depuis le 24.12.2026). ZF-m2 (nachweis.js) est porté hors de ce lot.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const schalter = new Set();

@@ -21,11 +21,15 @@ export async function stammdatenRueckpruefen(schreiben, pruefe, { lesen = mindes
   return ok ? "ok" : "verloren";
 }
 
+/** 24.12 : ce que rend un écran qui a refusé lui-même (et l'a dit) : rien n'est parti, donc ni relecture, ni trace. */
+export const ABGELEHNT = Object.freeze({ abgelehnt: true });
+
 export const NICHT_GESPEICHERT_TEXT = "NICHT gespeichert — der Server hat die Änderung nicht übernommen. Bitte Admin informieren.";
 /** L21 (M2 …m3pz, les 5 autres sites) : écrire, relire, puis SEULEMENT si la valeur est là (ou la relecture
  *  impossible) — `ok()` (journal, toast de succès). Sinon le toast rouge, et AUCUNE trace « geändert » au journal.
  *  Rend la promesse du statut. */
 export function geprueftSchreiben(schreiben, pruefe, { ok = null, toast = null, was = "", lesen = undefined } = {}) {
+  if (schreiben === ABGELEHNT) return Promise.resolve("abgelehnt");
   if (!schreiben || typeof schreiben.then !== "function") { if (typeof ok === "function") { try { ok("ohneZusage"); } catch { /* journal */ } } return Promise.resolve("ohneZusage"); }   // un écrivain sans promesse (banc, hors app) : rien à attendre, rien à relire — le geste d'avant
   return stammdatenRueckpruefen(schreiben, pruefe, lesen ? { lesen } : undefined).then((st) => {
     if (st === "verloren") { if (typeof toast === "function") toast(`${was ? was + " · " : ""}${NICHT_GESPEICHERT_TEXT}`, "err"); }

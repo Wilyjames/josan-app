@@ -55,15 +55,13 @@ export function personalAus(weeks, { sd, urlaub = null, psaq = null, darf, heute
 
 /** Le droit et le reste d'une personne, par les fonctions des deux écrans qui les montrent. */
 async function regelnLaden() {
-  const [V, R, U, F, S] = await Promise.all([import("../../../lib/vertragsWochen.js"), import("../../abwesenheit/resturlaub.js"), import("../../verwaltung/logic.js"), import("../../verwaltung/urlaubSaisieFest.js"), import("../../../lib/vertrag.js")]);
-  const G = await import("../../../lib/urlaubRegel.js");
+  const [V, R] = await Promise.all([import("../../../lib/vertragsWochen.js"), import("../../abwesenheit/resturlaub.js")]);
   return {
     vertragsWochenstunden: V.vertragsWochenstunden,
     urlaubStand(m, u) {
-      const k = (u.konto || {})[m.id] || {}, standard = G.urlaubRegelAn() ? F.urlaubAnspruchStandardFest(m, k.jahr) : S.urlaubsAnspruchStandard(m, k.jahr);
       // resturlaub.js range par nom : une personne à la fois, deux homonymes ne se mélangent pas
       const r = R.resturlaubJeName({ mitarbeiter: [m], urlaubKonto: u.konto || {}, antraege: u.antraege, buero: u.buero, schulungen: u.schulungen, sd: u.sd, now: u.jetzt }).get(m.name);
-      return r ? { anspruch: U.urlaubAnspruchAnzeige(k, standard).wert, rest: r.wert, unbekannt: r.unbekannt } : null;
+      return r ? { anspruch: r.anspruch, rest: r.wert, unbekannt: r.unbekannt } : null;
     },
   };
 }

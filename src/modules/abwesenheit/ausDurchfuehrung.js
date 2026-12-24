@@ -49,8 +49,8 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
 /** 12.11.2026 · ba04-8 — le constat corrigé retire la Krankmeldung qu'il avait ouverte (porte
  *  `abwesenheitTor.ausDurchfuehrungErledigen`). Rend la réponse de la porte ; une porte refusée
  *  (profil sans `abwesenheit`) rend `{ ok: false, fehler }` — l'appelant sonne alors la Verwaltung. */
-export async function krankAusDurchfuehrungZuruecknehmen({ name, tag, akteur = null, grund = "Durchführung korrigiert" } = {}) {
-  let r; try { r = await abwesenheitTor.ausDurchfuehrungErledigen({ name, tag, grund, akteur }); }
+export async function krankAusDurchfuehrungZuruecknehmen({ name, maId = null, tag, akteur = null, grund = "Durchführung korrigiert" } = {}) {
+  let r; try { r = await abwesenheitTor.ausDurchfuehrungErledigen({ name, maId, tag, grund, akteur }); }
   catch (e) { console.warn("[abwesenheit] Krank aus Durchführung zurück", e); return { ok: false, fehler: String((e && e.message) || e) }; }
   const a = r && r.ok && !r.unveraendert ? r.antrag : null;   // la trace d'un retrait réel (jamais d'un second appel sans effet)
   if (a) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: akteur || null,

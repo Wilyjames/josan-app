@@ -308,8 +308,8 @@ export const MITARBEITER = {
     leser(x) {
       const { ma, konto: roh, antraege, buero, schulungen, feiertage } = x.q.maUrlaub, tage = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} ${n === 1 ? "Tag" : "Tage"}`;
       if (!ma) return nichtGelesen(this.titel, "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", STUNDEN);
-      const std = urlaubAnspruchStandardFest(ma, roh.jahr), belegt = belegteTageAusFakten({ ma, antraege, buero, schulungen, feiertage, einsaetze: meine(x, allEinsaetze({ weeks: x.weeks }).filter((e) => gleicherName(e.name, name(x)))).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })), befund: x.q.maZeiten.karte });
-      const { konto, yr } = urlaubMaKonto(roh, x.jetzt, { standard: std, belegt }), r = urlaubRestAnzeige(konto, x.jetzt, std, belegt);
+      const stdKonto = urlaubAnspruchStandardFest(ma, roh.jahr), belegt = belegteTageAusFakten({ ma, konto: roh, antraege, buero, schulungen, feiertage, einsaetze: meine(x, allEinsaetze({ weeks: x.weeks }).filter((e) => gleicherName(e.name, name(x)))).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })), befund: x.q.maZeiten.karte });
+      const { konto, yr, std } = urlaubMaKonto(roh, x.jetzt, { standard: stdKonto, belegt, ma }), r = urlaubRestAnzeige(konto, x.jetzt, std, belegt);
       const kommt = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d > x.heute && d.startsWith(String(yr))).map(([d]) => d).sort(), offen = antraege.filter((a) => a.typ === "urlaub" && ["eingereicht", "beantragt", "offen"].includes(txt(a.status)));
       const zeilen = [...(kommt.length ? [{ text: `Schon genehmigt und noch vor dir: ${tage(kommt.length)}, ab ${datum(kommt[0])}`, ziel: STUNDEN }] : []), ...offen.map((a) => ({ text: `Wartet auf Antwort: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }))];
       if (/genehmig|bewillig|accept|approuv|approved|onaylan|zatwierdz|aprobat/.test(glatt(x.f.text))) {

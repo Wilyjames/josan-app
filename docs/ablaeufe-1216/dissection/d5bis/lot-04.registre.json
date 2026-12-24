@@ -636,7 +636,7 @@
     [
      1,
      70,
-     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -781,12 +781,12 @@
    ]
   },
   "src/modules/zwillingRegler/eineSeite/sollZiele.js": {
-   "lignes": 74,
+   "lignes": 87,
    "tranches": [
     [
      1,
-     74,
-     "sollZielePorten: zwilling_profilziel_soll_lesen/_setzen (Profilziel-Soll = zulässige offene Fälle) und Bedingungs-Soll über leitstandPorten.sollSetzen (ziel 'bedingung:<key>', ersetzen/zuruecksetzen, Einheit Stunden oder Fälle); Eingabeprüfer faelleLesen/stundenLesen; useProfilSoll mit gemeinsamem Cache. Schreibtüren der Leitung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     87,
+     "sollZielePorten: zwilling_profilziel_soll_lesen/_setzen (Profilziel-Soll = zulässige offene Fälle) und Bedingungs-Soll über leitstandPorten.sollSetzen (ziel 'bedingung:<key>', ersetzen/zuruecksetzen, Einheit Stunden oder Fälle); Eingabeprüfer faelleLesen/stundenLesen; useProfilSoll mit gemeinsamem Cache. Schreibtüren der Leitung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

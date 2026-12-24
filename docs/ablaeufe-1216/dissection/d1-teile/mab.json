@@ -139,9 +139,9 @@
     {
       "id": "maB3.tankBelegSenden",
       "titre_de": "Tankbeleg senden",
-      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:122", "src/modules/maB3/TankBlattBeleg.jsx:125"],
+      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:114", "src/modules/maB3/TankBlattBeleg.jsx:118"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Beleg-Fotos/PDF)"}, {"art": "repository", "cible": "kraftstoffRepository.belegEinreichen (state:fuelreq)"}],
-      "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:32",
+      "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:31",
       "bouton": "Beleg senden",
       "declencheur": "clic",
       "suivants": ["kraftstoff.belegPruefen", "maB3.tankBelegNachreichen"],
@@ -154,9 +154,9 @@
     {
       "id": "maB3.tankBelegNachreichen",
       "titre_de": "Beleg nachreichen",
-      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:124", "src/modules/maB3/TankBlattBeleg.jsx:122"],
+      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:117", "src/modules/maB3/TankBlattBeleg.jsx:114"],
       "ecrit": [{"art": "datei", "cible": "saveFile"}, {"art": "repository", "cible": "kraftstoffRepository.belegErgaenzen (state:fuelreq)"}],
-      "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:32",
+      "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:31",
       "bouton": "Nachreichen",
       "declencheur": "clic",
       "suivants": ["kraftstoff.belegPruefen"],
@@ -909,7 +909,7 @@
     {"id": "maTeamB1.werkzeugMessung", "appels": ["src/modules/maTeamB1/werkzeug/ma-jetons-werte.cjs:35", "src/modules/maTeamB1/werkzeug/tap-team.cjs:223"], "raison": "outillage de mesure (fichiers JSON locaux, hors app)"}
   ],
   "nonEcritures": [
-    {"appels": ["src/modules/maB3/TankBlattBeleg.jsx:169", "src/modules/maDesign2/stunden/kontoErklaerung.js:85", "src/modules/maHeute/checkin.js:19", "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28", "src/modules/maHeute/teamRest.js:39", "src/modules/maTeamB1/TeamFuerDich.jsx:46", "src/modules/maTeamB1/useTeamFuerDich.js:69"], "raison": "Set.delete / delete d'objet local (verrou, sélection, état d'écran)"},
+    {"appels": ["src/modules/maB3/TankBlattBeleg.jsx:160", "src/modules/maDesign2/stunden/kontoErklaerung.js:85", "src/modules/maHeute/checkin.js:19", "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28", "src/modules/maHeute/teamRest.js:39", "src/modules/maTeamB1/TeamFuerDich.jsx:46", "src/modules/maTeamB1/useTeamFuerDich.js:69"], "raison": "Set.delete / delete d'objet local (verrou, sélection, état d'écran)"},
     {"appels": ["src/modules/maDesign2/stunden/stundenNachFiche.js:30"], "raison": "Map.delete d'un forçage de banc"},
     {"appels": ["src/modules/maHeute/autopilotTerrain.js:49", "src/modules/maHeute/autopilotTerrain.js:75"], "raison": "RPC de lecture (autopilot_terrain_1214_heute, _meldung_gf_lesen)"},
     {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:121"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},

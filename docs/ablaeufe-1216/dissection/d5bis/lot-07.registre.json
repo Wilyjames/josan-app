@@ -471,7 +471,7 @@
     [
      1,
      134,
-     "Pure Monatslogik: wochenAusZeilen aus zwilling_kette_woche, bisGlied letztes gemessenes Glied, monatsTempo Anteil erreichter beauftragter Stunden je Monat (Bilanz Glied 7 nicht gemessen ehrlich gekennzeichnet); sollKaskade bricht Gesamt-Soll auf Monat, Projekt-Woche, Tagesprofile je Glied und zu bestätigende Schichten herunter."
+     "Pure Monatslogik: wochenAusZeilen aus zwilling_kette_woche, bisGlied letztes gemessenes Glied, monatsTempo Anteil erreichter beauftragter Stunden je Monat (Bilanz Glied 7 nicht gemessen ehrlich gekennzeichnet); sollKaskade bricht Gesamt-Soll auf Monat, Projekt-Woche, Tagesprofile je Glied und zu bestätigende Schichten herunter. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
@@ -696,12 +696,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/simAbsicht.js": {
-   "lignes": 32,
+   "lignes": 35,
    "tranches": [
     [
      1,
-     32,
-     "Was-wäre-wenn-Verweis: gemeinsamerSimulator liefert Ziel Regler-Reiter szenarien außer bei Lohnschutz (m.schutz lohn) oder ohne Band; simAbsichtSetzen/Nehmen übergeben den Reiter einmalig per sessionStorage; nur Navigation."
+     35,
+     "Was-wäre-wenn-Verweis: gemeinsamerSimulator liefert Ziel Regler-Reiter szenarien außer bei Lohnschutz (m.schutz lohn) oder ohne Band; simAbsichtSetzen/Nehmen übergeben den Reiter einmalig per sessionStorage; nur Navigation. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

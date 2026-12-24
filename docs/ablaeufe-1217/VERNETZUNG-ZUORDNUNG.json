@@ -21246,7 +21246,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Stufe 5 in der Premium-Selbstständigkeit (naechsteStufe)",
    "brancher": "Anzeige sagt 'Stufe 5 kommt später', obwohl stufe5 (zwilling_stufe5_setzen) existiert; an stufe5Frei koppeln.",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:204",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:203",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
