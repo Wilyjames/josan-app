@@ -142,7 +142,7 @@ describe("r363.8 TEMPO-ARCH · Unterkunft öffnen", () => {
     expect(archivLesungen().map((a) => a.art + " " + a.key)).toEqual([]);
   });
 
-  it("② die Karte sagt « Archiv nicht geladen » und bietet den Klick an", async () => {
+  it("② die Karte sagt, dass das Archiv noch fehlt ; fällt die Lesung aus, steht « Archiv nicht geladen » da, mit « Erneut versuchen »", async () => {
     saat();
     await frisch();
     const { erfahrungsQuellenLesen } = await import("../../../lib/erfahrung/lesen.js");
@@ -151,8 +151,14 @@ describe("r363.8 TEMPO-ARCH · Unterkunft öffnen", () => {
     const { html } = await oeffnen();
     expect(html).toContain('data-archiv="nicht-geladen"');
     expect(html).toContain("Archiv laden");
+    // S1 24.12 : seit 38b31810384 holt die Karte das Archiv von selbst, sobald das Gerät Ruhe hat ; bis dahin sagt sie « wird geladen ».
     expect(html).toContain("Archiv wird geladen");   // N6 24.12 (38b31810384) : la carte va le chercher elle-même dès que l'écran est posé ; le premier rendu le dit
     expect(archivLesungen()).toEqual([]);
+    const { ErfahrungKarte } = await import("../../erfahrung/components/ErfahrungAbschnitt.jsx"); const { erfahrungFuer } = await import("../../../lib/erfahrung/lesen.js");
+    const karte = (props) => renderToStaticMarkup(createElement(ErfahrungKarte, { erfahrung: erfahrungFuer({ quellen: schmal, bereich: "unterkunft", kontext: { baustelle: "P-TA-BAUSTELLE" } }), onArchivLaden: () => {}, ...props }));
+    const aus = karte({ archivFehler: true });
+    expect(aus).toContain("Archiv nicht geladen"); expect(aus).toContain("Erneut versuchen"); expect(aus).not.toContain("wird geladen");
+    expect(karte({})).toContain("Nicht geladen");
   });
 
   it("③ wer das Archiv öffnet, bekommt es : dieselbe gezielte Lesung, die Archiv-Quelle wird gefunden", async () => {
