@@ -246,7 +246,8 @@ describe("§B.9 — la Verwaltungspauschale par règle, à id stable", () => {
   });
   it("par Schicht et par mois aussi ; méthode keine = rien", () => {
     expect(verwaltungsPauschale({ zeilen: Z, regeln: { verwaltungMethode: "je_schicht", verwaltungWert: 15 } })[0].betrag).toBe(300);
-    expect(verwaltungsPauschale({ zeilen: Z, regeln: { verwaltungMethode: "je_monat", verwaltungWert: 500 } })[1].betrag).toBe(500);
+    // 24.12.2026, Gegenprobe E2 : « im Monat » ist EIN Betrag der Firma, verteilt ; vorher 500 je Baustelle.
+    expect(verwaltungsPauschale({ zeilen: Z, regeln: { verwaltungMethode: "je_monat", verwaltungWert: 500 } }).reduce((x, y) => x + Math.round(y.betrag * 100), 0)).toBe(50000);
     expect(verwaltungsPauschale({ zeilen: Z, regeln: { verwaltungMethode: "keine", verwaltungWert: 99 } })).toEqual([]);
   });
 });

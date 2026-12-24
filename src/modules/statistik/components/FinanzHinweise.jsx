@@ -26,3 +26,9 @@ export function NichtGelesen({ von }) {
   const t = nichtGelesenText(von);
   return t ? <div className="hint orange" role="status" style={{ marginBottom: 12 }} data-anker="finanzen.nicht-gelesen">⚠ {tt("Nicht gelesen")}: {t}. {tt("Gewinn und Marge stehen ohne diese Kosten.")}</div> : null;
 }
+
+/** D4 (24.12.2026) : ein Profil ohne Lohnsätze. Oben steht der Lohn aus der hinterlegten Summe, die Tabellen darunter rechnen ohne Sätze und zeigen 0,00 €. Das wird gesagt. */
+export const LOHN_AUS_ABLAGE = "Dieses Profil sieht keine Lohnsätze. Die Tabellen zeigen deshalb keinen Lohn je Einsatz. Oben steht der Lohn aus der hinterlegten Summe";
+export function LohnAusAblage({ an = false, lohn = null, anker }) {
+  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? `: ${euro(lohn)}` : ""}.</div> : null;
+}
