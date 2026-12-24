@@ -1384,7 +1384,8 @@ const ZUSTAND_GESEHEN = new WeakSet(), SCHIRM_WELT = new WeakSet(); let SCHALE =
 /** S5-LAGE 24.12 — DAS MENÜ MISST, EIN BILDSCHIRM ERGÄNZT NUR. Gemessen (ABNAHME-2) : auf /koord wich der Knopf J 10 bis 40 s vom Radar ab, denn der
  *  Bildschirm meldete seine eigene, kleinere Messung (« LN fehlt » 3 statt 7) und der Server schloss den Rest für alle. Die Welt eines Bildschirms trägt
  *  dieses Zeichen : zu einer Regel, die das Menü misst, sagt sie dem Server nichts ; sie bringt nur, was das Menü nicht misst (überfällige Aufgaben). */
-export const weltDesSchirms = (w) => { if (w && typeof w === "object") SCHIRM_WELT.add(w); return w; };
+export const weltDesSchirms = (w, stand) => { void stand;   // « stand » : kommt die Datei des Servers neu, entsteht eine neue Welt und der Bildschirm rechnet neu, wie der Knopf J
+  if (w && typeof w === "object") SCHIRM_WELT.add(w); return w; };
 export function messungErgaenzt(menue, eigene) {
   if (!menue || !eigene) return null;
   const da = new Set(menue.gemessen);
