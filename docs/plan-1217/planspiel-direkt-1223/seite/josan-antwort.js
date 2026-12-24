@@ -47,7 +47,7 @@ const JOSANHIER = (() => {
     [/^welche (scheine|nachweise|dokumente|unterlagen) (sind (abgelaufen|ungultig|zu klaren)|fehlen)$/, kachel('papier', null, 'Nachweise zu klären')],
     [/^welche (scheine|nachweise|dokumente|unterlagen) laufen (bald |demnachst )?ab$/, kachel('papier', /Frist/, 'Nachweise mit Frist')],
     [/^was ist (im|beim|in der) (qm|qualitatsmanagement) offen$/, kachel('qm', null, 'Meldungen zu prüfen')],
-    [/^(welche|wie viele) fahrzeuge sind( heute| gerade)* unterwegs$|^wer fahrt( heute)? welches (fahrzeug|auto)$/, kachel('autos', null, 'Fahrzeuge unterwegs')],
+    [/^(welche|wie viele) fahrzeuge sind( heute| gerade)* unterwegs$|^wer fahrt( heute)? welches (fahrzeug|auto)$/, kachel('autos', null, 'Fahrzeuge heute im Einsatz')],
     [/^wer hat( fur den plan)?( noch)? keine? (unterkunft|bett)$|^wer braucht( noch)? (eine unterkunft|ein bett)$/, kachel('betten', /gebraucht/, 'Personen, die noch ein Bett brauchen')],
     [/^(wie viele )?(kraftstoff|tank) ?anfragen (sind|warten)( noch)?( offen)?$/, kachel('tank', null, 'Offene Tankanfragen')],
     [/^(was|wo) brennt( es)?( heute| jetzt| gerade| diese woche| bei uns| bei mir| am meisten| im plan)*$|^was ist( heute| jetzt| gerade)*( am)? (dringend|dringendsten|kritisch|wichtigsten)$|^was droht( heute| uns| diese woche)*$|^(welche|wie viele) falle sind( heute| gerade| jetzt| noch)* (offen|dringend)$|^gibt es( heute| gerade)*( probleme| etwas dringendes)$|^was (muss|soll) (ich|man) (heute |jetzt )?zuerst (tun|machen|losen)$/, brennt],
