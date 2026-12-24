@@ -111,3 +111,11 @@
 ## Lot 19 — PRÊT : c4/oeffnen-schreibt-1224 @ 90ed6f06a2f (contient c4/rouges-drei-1224 @ 88e139d1dc6)
 Base c4/h98-essai-1224 @ b57a84fab94. Ni clé ni migration. Retour : retirer la fusion.
 Essais : 3 736 joués chez les voisins, 1 rouge : mz-1218 « hôte V2TerrainMa », délai de 240 s dépassé, comme sur la base. À rejouer sur une machine libre. Banc réel : voir l'inventaire.
+
+## Lot 20 — PRÊT, POUR LA PRODUCTION : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, base b0fc4a154d08 (c2/h99b-1224)
+Seulement les corrections du lot 19, plus une neuve : **ouvrir une autre semaine dans le plan, sans aucune panne, fermait 8 vrais faits de cette semaine pour tout le monde** (banc : 8 avant, 0 après). Ni clé ni migration.
+À reprendre aussi dans la tête du jour : fusionner cette branche (elle s'y pose sans accroc).
+Essais : les rouges restants sont ceux de la base b0fc4a154d08 (replis-statique, gesten-an, brouillon-et-minute, rev-ma-profil, signale, kein-nacktes-lazy, ZentraleBand), réparés pour la plupart dans 90ed6f06a2f ; mz-1218 : délai.
+
+**Migration, APRÈS cette version de l'app** : 20261223684000 (c4/fakten-wieder-offen-1224 @ 4155ce5600d, avec inverse et banc). Elle rouvre les faits fermés à tort que plus aucune app n'a mesurés depuis ; le premier navigateur confirme ou referme.
+**Avant, en lecture seule** : A4-ZU-UNRECHT-GESCHLOSSEN.sql (combien) et A4-WOCHENBILD.sql (photos de la semaine pas entières). Si « ohne_durchgang_danach » est à 0 partout, la migration ne sert à rien.
