@@ -1,0 +1,29 @@
+# ma:zwei_geraete_1224 — coupure et deux appareils : rien en double, rien de bloqué, et l'écran dit « gesendet » (MA-3, 24.12.2026, audit F2)
+
+**Clé** : `read_from["ma:zwei_geraete_1224"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
+Modules : `src/lib/nachsendenDoppelt1224.js` (branché dans `storage.js`), `src/modules/chat/eingangWarten.js`, `src/lib/gesendet1224.js`, `src/lib/wartetHier1224.js`.
+**Empfehlung: an.**
+
+**Retour / Rückweg** : « aus » ou absente → l'app d'hier. Un avis d'arrivée gardé sur un téléphone part quand même au retour du réseau.
+
+## Les défauts, vus au banc (360, 4G faible 1,5 Mbit/s et 300 ms, coupure au milieu)
+
+1. Une Krankmeldung, un Urlaub ou un Tankbeleg fait sans réseau, puis refait sur le second téléphone : il arrivait deux fois.
+2. Une Schicht confirmée sans réseau, puis aussi sur le second téléphone : la réponse restait en file pour toujours, « wird automatisch gesendet » n'était pas vrai.
+3. Une demande déposée sans réseau arrivait, mais son avis (`team_eingang_melden`) était perdu : l'Abteilung ne voyait pas l'Eingang.
+4. Au retour du réseau, la barre disparaissait sans dire que tout était parti. App rouverte une heure après : l'écran de connexion ne disait pas que des saisies attendaient.
+
+## Clé AN
+
+- Le même geste déjà au serveur (même personne, même genre, mêmes jours ; ou même Tankung, même montant qui la couvre en entier) ne repart pas, ni ses cloches. Une remarque, une pièce jointe, un kilomètre ou un montant différent : les deux restent.
+- Une réponse à une Schicht se juge à la Schicht. Même réponse : rien à faire. Deux réponses différentes de la personne : la plus récente vaut, l'autre reste tracée. Réponse du bureau ou plan renuméroté : comme hier, une personne tranche.
+- L'avis d'arrivée attend sur le téléphone et part seul, une fois.
+- « Alles gesendet. Deine Eingaben sind angekommen. » (6 s, écran du Mitarbeiter), seulement quand tout est parti et que rien n'a été refusé ni jeté.
+- Écran de connexion : « Auf diesem Gerät liegen noch nicht gesendete Eingaben. … » tant que l'appareil garde quelque chose. Aucun nom ni nombre.
+- Sans carte lue, la dernière valeur du serveur gardée par l'appareil répond (`v2:schalter_gemerkt`).
+
+## Toujours (sans la clé)
+
+- « 1 Änderung wartet — … sie **wird** automatisch gesendet » (hier « werden »). Une saisie qui attend une décision n'est plus promise « automatisch ».
+
+Essais : `src/__tests__/nachsenden-doppelt-1224.test.js`, `src/__tests__/gesendet-1224.test.js`. À l'écran : `scripts/ma-sachen-1223/proben/netz-mitte.js`.
