@@ -2,8 +2,17 @@
 // épinglés par d'autres lots, mot pour mot [après, avant]. Des lignes EXISTANTES complétées, aucune ajoutée. Tous présents, chacun une
 // fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
 // Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base 9e00eb3b0ba).
+// 24.12, S5 : « Was wäre, wenn … » sous un nombre (WennZahl), mêmes clés, même liste fermée ; prouvé par smart/__tests__/wenn-zahl-1224.
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
+  [
+   "import WennZahl from \"../modules/smart/components/WennZahl.jsx\"; ",
+   ""
+  ],
+  [
+   "<WennZahl view=\"cockpit\" zahl=\"Schichten Woche\" woche=\"diese\"/>",
+   ""
+  ],
   [
    "import VerbundenKnopf from \"../modules/smart/components/VerbundenKnopf.jsx\"; ",
    ""
@@ -84,6 +93,14 @@ export const VERBUNDEN_HOTE = Object.freeze({
   ]
  ],
  "src/modules/koordination/components/GfCockpit.jsx": [
+  [
+   "WennZahl from \"../../smart/components/WennZahl.jsx\"; import ",
+   ""
+  ],
+  [
+   "<WennZahl view=\"gfcockpit\" zahl=\"Gewinn\" />",
+   ""
+  ],
   [
    "WarumZahl from \"../../smart/components/WarumZahl.jsx\"; import { herkunftGewinn } from \"../../../lib/smart/herkunftZahlen.js\"; import ",
    ""
