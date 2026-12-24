@@ -60,7 +60,7 @@ export default function MeinZwillingD1({ daten, heute, titel, satz, leerText, me
   if (!funktionen.length && !schritte.length) {
     return (
       <Zp anker="mein-zwilling" data-leer="ja">
-        <ZpKarte><Kopf titel={titel} satz={satz} /><ZpLeer neutral titel={tt("Heute nichts für dich")} text={tt(leerText)} anker="mein-zwilling.leer" /></ZpKarte>
+        <ZpKarte><Kopf titel={titel} satz={satz} /><ZpLeer neutral titel={tt("Heute keine Funktion")} text={tt(leerText)} anker="mein-zwilling.leer" /></ZpKarte>
         <ZusatzRahmen>{zusatz}{extra}{entscheidungDazu()}{ausfuehrerAn() ? <ZwillingAuftraege /> : null}{ausfuehrungDazu()}</ZusatzRahmen>
       </Zp>
     );

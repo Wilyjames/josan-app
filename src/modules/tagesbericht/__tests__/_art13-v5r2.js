@@ -20,6 +20,8 @@ export const PAARE_V5R2 = Object.freeze([
     "(Rückblick, Unterstützung, Entwicklungsziele, Vereinbarungen)"],
   ["es bleibt nur ein Vermerk ohne Inhalt — wer wann einen Anhang welcher Größe gelöscht hat, nie der Dateiname.",
     "es bleibt nur ein Vermerk ohne Inhalt und ohne Person — wann, wie viele Bytes und welche Art von Löschung, nie wer und nie der Dateiname."],
+  // 24.12.2026 (Chef : « le nouveau nom c'est Wily », et le texte est déjà accepté) : le seul nom change, la Textfassung reste 5, aucune carte ne revient.
+  ["KI: Josan, der Assistent der App", "KI: Wily, der Assistent der App"], ["einzutragen]. Josan schlägt nur vor", "einzutragen]. Wily schlägt nur vor"], ["Tag erledigten Josan-Aufträge", "Tag erledigten Wily-Aufträge"],
 ]);
 /** Le sha256 de HINWEIS_TEXT de a4bd41e9d2 (Textfassung 5 d'avant la correction). */
 export const SHA_TEXTFASSUNG_5_VOR_KORREKTUR = "cc5ccff5c1cd9f5e93b7a40469d3e39cc9e61fae90f55d8597667fbd323a53c9";

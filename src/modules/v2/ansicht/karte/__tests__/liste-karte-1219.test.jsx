@@ -55,7 +55,7 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
     expect(t.map((x) => x.stufe)).toEqual(["blockiert", "fragil"]);
     expect(t.map((x) => x.ort).sort()).toEqual(["A", "B"]);
     expect(t.reduce((s, x) => s + x.gesamt, 0)).toBe(2);
-    expect(ortZeile(t[0])).toBe("1 blockiert");
+    expect(ortZeile(t[0])).toBe("1 nicht möglich");
     expect(ortZeile(t[1])).toBe("1 fragil");
   });
   it("ordre : blockiert → fragil → bereit, puis nombre de blocages, puis le nom ; ordre interne de la Lage gardé", () => {
@@ -67,7 +67,7 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
     expect(t.map((x) => x.ort)).toEqual(["W", "X", "Y", "Z"]);
     expect(t[0].zaehler).toEqual({ blockiert: 2, fragil: 0, bereit: 1 });
     expect(t[0].eintraege.map((x) => x.id)).toEqual(["4", "5", "6"]);
-    expect(ortZeile(t[0])).toBe("2 blockiert · 1 bereit");
+    expect(ortZeile(t[0])).toBe("2 nicht möglich · 1 bereit");
   });
   it("jamais de ville, d'adresse, de coordonnée ni de nom de Mitarbeiter, même si l'entrée en porte", () => {
     const v = [{ id: "9", kurz: "E9", zustand: "fragil", baustelle: "X", tag: "Mo", team: "SI",

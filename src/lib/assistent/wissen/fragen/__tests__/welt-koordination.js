@@ -18,4 +18,4 @@ export const kooListe = () => ({
     { id: "z4", titel: "Letzte Woche", periode: "woche", datum: "2026-12-07", status: "verfehlt" },
   ],
 });
-export const quellen = () => ({ kooListe: kooListe() });
+export const quellen = () => ({ kooListe: kooListe(), gfWartet: [] });   // Z0 24.12 (Recht 8) : die Liste des Servers für den Teamleiter, hier leer

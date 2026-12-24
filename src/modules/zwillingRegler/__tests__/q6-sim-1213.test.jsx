@@ -81,7 +81,7 @@ describe("① l.87 — « Et si ? » depuis n'importe quel écran", () => {
     await lade({ [Q6]: "an", [MB]: "an" });
     const Band = (await import("../etape5/ZwillingModulBand.jsx")).default;
     const html = r(h(Band, { view: "material", profil: "chefin", faelle: [], ansichten: ["material", "zwilling_regler"], go: () => {} }));
-    expect(html).toContain("Was wäre, wenn? — Simulator");
+    expect(html).toContain("Im Simulator öffnen");
     expect(html).not.toMatch(/<select|type="date"/);
   });
 });

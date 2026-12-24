@@ -24,6 +24,12 @@ const GELESEN_COCKPIT = Object.freeze([
   Object.freeze(["unklar ? leereZeile(\"🚧\", T.probleme_titel, \"–\", unklar === \"laedt\" ? \"Wird geladen …\" : \"Nicht alles gelesen — ob etwas hängt, ist gerade unbekannt.\", \"probleme\") : ", ""]),
 ]);
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
+  // 24.12, Punkt 11 : « Heute nichts für dich » widersprach « Bei dir : 25 Zeilen » ; der Satz sagt jetzt, dass nur keine FUNKTION da ist
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": Object.freeze([
+    Object.freeze(["hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.\";", "hältst oder vertrittst, erscheint hier, was bei dir liegt.\";"]),
+    Object.freeze(["data-anker=\"mein-zwilling.leer\" aria-label={tt(\"Heute keine Funktion\")}>", "data-anker=\"mein-zwilling.leer\" aria-label={tt(\"Heute nichts für dich\")}>"]),
+    Object.freeze(["<h3>{tt(\"Heute keine Funktion\")}</h3>", "<h3>{tt(\"Heute nichts für dich\")}</h3>"]),
+  ]),
   // fa24d6f58a3 (23.12, sans clé) : « Ursprung » en mots de tous les jours (« Gemeldet von », « Quelle »), rien de vide ; quatre morceaux, mot pour mot
   "src/modules/smart/components/DossierSchirm.jsx": Object.freeze([
     Object.freeze(["import { melderWort, quelleWort, schichtWort } from \"../../../lib/smart/quellenWorte.js\";", "import { quelleWort, schichtWort, herkunftTeile } from \"../../../lib/smart/quellenWorte.js\";"]),
@@ -1106,7 +1112,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
   // Wily dans l'app du Mitarbeiter (6c7d0fb8339, 24.12) : un peu d'air entre la phrase et la liste ; remis sur la ligne d'avant (Z3)
-  Object.freeze(["section.jab .jab-sub+dl{margin-top:var(--sp-2)}", ""]),
+  Object.freeze([".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}section.jab .jab-sub+dl{margin-top:var(--sp-2)}", ".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}"]),
   // S2 (24.12, 38cef096a40, h154) : Anträge sur tablette, le texte d'une demande n'est plus écrasé à côté du bouton ; nommé par Z5
   Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent

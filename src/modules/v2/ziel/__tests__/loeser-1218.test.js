@@ -126,6 +126,9 @@ describe("③ personal/motor.js : personalPruefen identique (verdicts, affectati
     let unterbrochen = 0, fehlend = 0;
     for (let k = 0; k < RUNDEN; k += 1) {
       const w = welt(zufall(5000 + k));
+      // 24.12. (ordre du Chef du 23.12., 14:00) : un titre « offen » ne demande plus de confirmation ; le témoin figé garde l'ancienne règle.
+      // Ce banc-ci compare le SOLVEUR : ces titres en sortent, leur règle a son banc (personal/__tests__/nachweis-ohne-sperre-1224.test.js).
+      for (const r of w.ressourcen) for (const q of Object.values(r.eigenschaften.funktionen || {})) delete q.offen;
       const a = ergebnis(() => altMotor(structuredClone(w)));
       const n = ergebnis(() => neuMotor(structuredClone(w)));
       expect(n, `Welt ${k}`).toEqual(a);

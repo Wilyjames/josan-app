@@ -273,7 +273,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      const html = ohneFadenCss(ohneBilanzRem(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)))), k = `${nom}|${offen}`;
+      const html = ohneFadenCss(ohneBilanzRem(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)))).replaceAll("Std. aus beendeten Schichten · gemessen bis", "Std. beauftragt · gemessen bis"), k = `${nom}|${offen}`;   /* Z2 (24.12.) : la base compte des Schichten finies, pas un Auftrag ; le mot d’hier est remis avant l’empreinte */
       if (k in BASIS_LAGE_K8912) {
         expect(html).toContain('data-lesbar="rahmen"');
         expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);
