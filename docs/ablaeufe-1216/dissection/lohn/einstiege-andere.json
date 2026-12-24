@@ -1277,12 +1277,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/backfill/index.ts:785 Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng."
+  "text": "supabase/functions/backfill/index.ts:846 Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/admin-accounts/index.ts:296 Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte)."
+  "text": "supabase/functions/admin-accounts/index.ts:335 Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte)."
  },
  {
   "quelle": "D5bis",

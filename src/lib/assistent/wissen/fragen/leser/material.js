@@ -3,6 +3,7 @@ import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMat
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
+import { MEHR_MATERIAL } from "./mehrMaterial.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive } from "../werkzeug.js";
@@ -135,9 +136,10 @@ export const MATERIAL = {
     },
   },
   "mat-f9": {
-    titel: "Bestand eines Artikels", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"],
+    titel: "Bestand eines Artikels", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"], nenntSelbst: true,
     leser(x) {
       const inv = inventar(x), wahl = inv.filter((a) => x.f.artikel && gleich(artName(a), x.f.artikel)), B = x.q.material.bewegungen;
+      if (!wahl.length && x.f.unbekannt) return MEHR_MATERIAL["mat-f12"].leser(x);   // « Funkgeräte » : im Lager heißt es GSM-R ; steht es nicht im Lager, sagt sie das
       if (!wahl.length) return inv.length ? rueckfrage("Welchen Artikel meinst du?", einmal(inv.map(artName))) : satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       const S = wahl.map((a) => ({ a, s: artikelStand(a, B) })), sum = (k) => S.reduce((n, e) => n + (e.s[k] || 0), 0), e = wahl[0].einheit;
       return satz(`${artName(wahl[0])}: ${stueck(sum("bestand"), e)} im Bestand, davon ${sum("imLager") ? stueck(sum("imLager"), e) : "nichts"} im Lager.`,

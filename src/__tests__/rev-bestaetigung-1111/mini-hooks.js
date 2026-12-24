@@ -15,6 +15,8 @@ export function moteur() {
       const s = H.slots[i];
       return [s.v, (v) => { s.v = typeof v === "function" ? v(s.v) : v; }];
     },
+    // 24.12 : usePersonenLage lit un magasin externe ; un rendu lit sa valeur du moment, comme React.
+    useSyncExternalStore: (abonnieren, lesen) => lesen(),
     useRef: (v) => { const i = H.i++; if (!(i in H.slots)) H.slots[i] = { current: v }; return H.slots[i]; },
     useEffect: (f, deps) => { const i = H.i++; const alt = H.slots[i];
       if (!alt || !deps || alt.deps.length !== deps.length || alt.deps.some((d, k) => !Object.is(d, deps[k]))) {

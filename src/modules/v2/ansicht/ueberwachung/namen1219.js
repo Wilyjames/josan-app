@@ -91,6 +91,12 @@ export const JOB_NAMEN = Object.freeze({
   "zuordnung-suchen": "Belege: Vorschläge für die Zuordnung suchen",                                 // zuordnung_suchen_1223
   "zwilling-fenster-lauf": "Zwilling: alte Gespräche und Baustellen zum Archivieren vorschlagen",    // zwilling_fenster_lauf
   "zwilling-stau-waechter": "Zwilling: melden, was nicht weitergeht",                                // zwilling_stau_ticken
+  "zwilling-nachpruefung": "Zwilling: Erledigtes schließen",                                         // zwilling_nachpruefung
+  "zwilling-ausfall-abgleich": "Zwilling: geregelte Ausfälle schließen",                             // zwilling_ausfall_abgleichen
+  "server-heilung-waechter": "System: ausgefallene Aufgaben erkennen",                               // server_heilung_waechter
+  "server-heilung-lauf": "System: ausgefallene Aufgaben nachholen",                                  // server_heilung_lauf
+  "sicherung-waechter": "System: prüfen, ob die tägliche Sicherung da ist",                          // sicherung_waechter
+  "dok-glocken-geregelt": "Dokumente: Meldungen zu geregelten Dokumenten zurücknehmen",              // dok_glocken_geregelt_1224
   "zwilling-vertretung": "Vertretung: Meldungen weitergeben und zurückgeben",                        // zwilling_vertretung_ticken
   "zwilling-vertretung-rechte-1223": "Vertretung: Rechte für den Tag geben",                         // zwilling_vertretung_rechte_erteilen
 });

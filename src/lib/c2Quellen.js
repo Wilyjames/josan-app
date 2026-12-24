@@ -9,7 +9,7 @@
 //  Aucun nom de personne dans les objets (l'écran du module les montre ; la file n'en a pas besoin) ; aucun montant.
 //  Aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel n'est lue.
 // ============================================================
-import { nachWochen } from "../modules/ln/rechnungWochen1223.js";
+import { nachWochen, registerZuerst } from "../modules/ln/rechnungWochen1223.js";
 import { schalterAn } from "./schalterKarte.js"; import { ANFORDERUNG_TYP } from "../modules/anforderungen/anforderungen.js";
 import { anforderungZeile } from "../modules/anforderungen/dispoAnsicht.js";
 import { antragWartetAufEntscheidung } from "../modules/antraege/logic.js";
@@ -66,22 +66,23 @@ export function bestandNiedrigQuelle(notifs, praefix) {
 }
 
 /** Le besoin de véhicule (fahrzeugBedarf, MÊME calcul que la cloche fuhrpark:bedarf_glocke) : les besoins OUVERTS. */
-export function fahrzeugBedarfQuelle(bedarf) {
+// 24.12.2026 (falsche Alarme) : avec `heute`, un besoin dont tous les jours sont passés ne se dit plus, et le jour nommé est le prochain, pas lundi.
+export function fahrzeugBedarfQuelle(bedarf, heute = "") {
   if (bedarf === undefined) return undefined;
   const l = liste(bedarf);
   if (!l) return null;
-  return l.filter((b) => b && b.status === "offen" && b.schluessel)
-    .map((b) => ({ id: text(b.schluessel), tag: text(b.von), baustelle: text((b.tage && b.tage[0] && b.tage[0].baustelle) || "") }));
+  return l.filter((b) => b && b.status === "offen" && b.schluessel && !(heute && b.bis && text(b.bis) < heute))
+    .map((b) => { const tage = b.tage || [], t = (heute && tage.find((x) => x && text(x.datum) >= heute)) || tage[0]; return { id: text(b.schluessel), tag: text((heute && t && t.datum) || b.von), baustelle: text((t && t.baustelle) || "") }; });
 }
 
 /** rechnungOffenListe (todo/logic.js, la même que le Vorschlag « Rechnung fehlt ») → la source de la file.
  *  S5 23.12 : `nurVergangen` (josan:zwilling_eins_1223) : une Baustelle dont le dernier jour de travail n'est pas passé n'y est pas encore ; le 23.12., rien ne « manque » pour le 25.12. */
-export function rechnungFehltQuelle(rechnungOffen, heute = "", { nurVergangen = false } = {}) {
+export function rechnungFehltQuelle(rechnungOffen, heute = "", { nurVergangen = false, rechnreg = null } = {}) {
   if (rechnungOffen === undefined) return undefined;
   const l = liste(rechnungOffen);
   if (!l) return null;
   const zeilen = l.filter((x) => x && x.key && !(nurVergangen && heute && x.datum instanceof Date && isoDay(x.datum) >= heute)).map((x) => ({ id: text(x.key), baustelle: text(x.baustelle), tag: x.datum instanceof Date ? isoDay(x.datum) : "", ...(heute && x.grund === "storniert" ? { grund: "storniert", nr: text(x.nr) } : {}) }));
-  return heute ? nachWochen(zeilen, heute) : zeilen;   // A2 23.12 : la KW nommée, les vieilles semaines d'une Baustelle en une ligne
+  return heute ? registerZuerst(nachWochen(zeilen, heute), rechnreg) : zeilen;   // A2 23.12 : la KW nommée, les vieilles semaines d'une Baustelle en une ligne
 }
 /** Z0 23.12 (clé zwilling:nach_planspiel_1223, AUS : l'identifiant seul, comme hier) — « Ein Artikel ist fast aufgebraucht » dit LEQUEL : le nom que la cloche écrit déjà devant « : Bestand … ». */
 function artikelName(n) { if (!schalterAn("zwilling:nach_planspiel_1223")) return {}; const m = /^(.+): Bestand /.exec(String(n.text || "")); return m && m[1] !== "Material" ? { name: m[1] } : {}; }

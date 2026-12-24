@@ -29,7 +29,7 @@ import { sakraImTeam, sakraMichBuero } from "./sakraFaden.js"; import SakraZeile
 import { dispoNachrichtenRepository } from "../repository.js";
 import { koordinationRepository } from "../../koordination/repository.js"; import { nachGesteFrisch } from "../../../lib/glockeFrisch.js";   // AUDIT-1111 komm D1 · Lot 1061-b
 import { dispoKontenLesen } from "../kontenLeser.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // fix:dossier_audit_3_1219
-import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, baustellenKandidaten, offeneAufgabeMit, dtAusstehendNehmen, dtZielFaden, OEFFNEN_EREIGNIS } from "../logic.js";
+import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, baustellenKandidaten, offeneAufgabeMit, dtZielAnfrage, dtAusstehendNehmen, dtZielFaden, OEFFNEN_EREIGNIS } from "../logic.js";
 import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.js";
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
 import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
@@ -444,10 +444,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   useMemo(() => verzeichnisSetzen([...Object.values(dispoProfiles || {}), ...verzMa]), [dispoProfiles, verzSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps -- verzMa est résumé par verzSchluessel
   const jetzt = useMinute();
   const sichtbar = useSichtbar();
-  const [panel, setPanel] = useState(panelStart === "antr" && antrSicht ? "antr" : "chats");
+  const [ziel0] = useState(() => dtAusstehendNehmen()); const [anfZiel, setAnfZiel] = useState(() => dtZielAnfrage(ziel0)); const ausstehend0 = dtZielAnfrage(ziel0) ? null : ziel0; const [panel, setPanel] = useState(anfZiel ? "outboxVerwalten" : panelStart === "antr" && antrSicht ? "antr" : "chats");   // 24.12 : la cloche d'une réponse ouvre sa carte dans Anforderungen
   const [filter, setFilter] = useState("alle");
   const [q, setQ] = useState("");
-  const [ausstehend0] = useState(() => dtAusstehendNehmen()); const [cur, setCur] = useState(ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team));   // 09.11 : le bouton du haut / la cloche ouvrent Team sur la personne
+  const [cur, setCur] = useState(ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team));   // 09.11 : le bouton du haut / la cloche ouvrent Team sur la personne
   const [ansicht, setAnsicht] = useState(ausstehend0 ? "thread" : "list"); const [postFaden, setPostFaden] = useState(null); const [postAkte, setPostAkte] = useState(false); const [, setAnfrVoll] = useState(false); const [anfrAuf0, setAnfrAuf0] = useState(0);   // un fil MA → Abteilung ouvert dans la colonne du milieu (Postfach)
   const mobil = useResthoehe(rahmen, ansicht);
   // B6–B9 (KOMM-DESIGN-8) : le panneau de droite (« info » | « search » | "") et les menus de la liste (leftMenu, chatMenu).
@@ -968,7 +968,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       if (tid) { try { await koordinationRepository.todoStatus({ id: tid, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null }); nachGesteFrisch(["koordination"]); } catch (e) { console.warn("[team] Aufgabe-Todo", e); } }   // Lot 1061-b (AUS : rien)
       return dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId });
     }, "Nicht erledigt"));
-  const oeffnen = (id) => {
+  const oeffnen = (id) => { const anf = dtZielAnfrage(id); if (anf) { setRechts(""); setPostFaden(null); setAnfZiel(anf); setPanel("outboxVerwalten"); setAnsicht("list"); return; }
     // Schwarzes Brett et Eingänge s'ouvrent sur leurs écrans (Aushänge, Anträge) : leurs droits, leurs gestes.
     if (id === FIX.brett) { if (!brettProps) { if (typeof go === "function") go("msgs"); return; } setRechts(""); setPostFaden(null); setCur(FIX.brett); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); return; }   // 11.11 (P027-6) : das Schwarze Brett öffnet sich IN Team, sobald App seine Props reicht (brettProps : Leser und Rechte aus EINER Quelle) ; ohne sie wie bisher
     if (id === FIX.sakra) { if (!sakraHier) return; setRechts(""); setPostFaden(null); setCur(FIX.sakra); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); return; }   /* HOTFIX 13.11 : le Sakra-Kanal s'ouvre DANS Team */ if (id === FIX.eingang) { if (antrSicht) { setPanel("antr"); setAnsicht("list"); } return; }   // rev P085-1 (Schalter)
@@ -1123,7 +1123,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   }, "Archivieren fehlgeschlagen");
   const mitteilungOeffnen = (z) => {
     if (z.ungelesen) Promise.resolve(glocke.markGelesen(z.id)).catch(() => {});
-    if (z.chat) oeffnen(z.chat); else nach((z.ziel && z.ziel.view) || "msgs");
+    if (z.chat) oeffnen(z.chat); else if (z.ziel && dtZielAnfrage(z.ziel.dispoTeam)) oeffnen(z.ziel.dispoTeam); else nach((z.ziel && z.ziel.view) || "msgs");
   };
 
   // --- la colonne gauche (renderLeft) ---
@@ -1141,10 +1141,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     </button>);
   let links;
   if (panel === "aufg") links = <AufgabenPanel todos={todos} ich={{ ...(aufgabenIch || {}), drole: ich.drole || "" }} jetzt={jetzt} darfModul={darfTodos} go={go} nurLesen={!!nurLesen} toast={toast} />;
-  else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => setPanel("outboxVerwalten")}
+  else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => { setAnfZiel(""); setPanel("outboxVerwalten"); }}
     onErinnern={(ids) => mit(async () => { const n = await anforderungenRepository.erinnern(ids); if (fixGros3An()) { try { setAnfLesung(await anforderungenRepository.lesen()); } catch (e) { console.warn("[komm] Anforderungen relesen", e); } } else setAnfLesung(await anforderungenRepository.lesen());   /* gros-3 n°40 : les rappels partis ne se disent plus « Nicht gesendet » si seule la relecture échoue */ if (toast) toast(tt(erinnertSatz(n)), erinnertSatz(n) === ERINNERT_KEINE ? "warn" : undefined); }, "Nicht gesendet")} />;
   else if (panel === "outboxVerwalten") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("outbox")}><Ic n="back" /></button><h1>{tt("Anforderungen")}</h1></div>
-    <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} data={data} /></Suspense></div></>;
+    <div className="list"><Suspense fallback={null}><DispoAnforderungen key={anfZiel} startAuf={anfZiel} toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} data={data} /></Suspense></div></>;
   else if (panel === "outboxNeu") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => { setPanel("chats"); if (zeile) setAnsicht("thread"); }}><Ic n="back" /></button><h1>{tt("Neue Anforderung")}</h1></div>
     <div className="list"><Suspense fallback={null}><DispoAnforderungen key={(anfBezug && anfBezug.nachricht) || ""} toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} data={data} bezug={anfBezug} startNeu /></Suspense></div></>;
   else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} />;

@@ -156,6 +156,7 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 @container zn (max-width:60rem){.zst-plan{--spur:minmax(13rem,17rem)}.zst-kopf,.zst-zeile{gap:.875rem}
 .zst-auf{grid-template-columns:minmax(0,1fr);padding-left:calc(var(--rand) + 2.125rem)}.zst-dazu,.zst-innen .zst-auf>.zst-info{padding:.875rem 0 0;border-left:0;border-top:1px solid var(--zst-weich)}}
 @container zn (max-width:44rem){
+.zst-thema>summary{grid-template-columns:1.125rem minmax(0,1fr) auto;gap:0 .625rem;min-height:2.75rem}
 .zst-lage{gap:.625rem .75rem;padding:0}.zst-signal{width:5.25rem;height:3.5rem}.zst-lage-text{flex-basis:12rem}.zst-lage>.zst-paar{flex:1 1 100%}.zst-lage>.zst-paar>.zst-knopf{flex:1 1 0}
 .zst-knopf,.zst-knopf[data-art=text],.zst-eingabe{min-height:2.75rem}
 .zst-kopf{grid-template-columns:minmax(0,1fr);gap:.5rem;padding-block:.75rem .5rem}.zst-skala{margin-inline:-.25rem;font-size:var(--fs-xs)}
