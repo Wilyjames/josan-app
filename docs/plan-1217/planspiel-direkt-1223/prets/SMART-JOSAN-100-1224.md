@@ -201,6 +201,7 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 | Chargement de la voix | fait : seule en Wi-Fi, au câble, sur un ordinateur ; sinon proposée par un bouton qui dit la taille, jamais en silence. Pas prouvé sur un vrai téléphone (l'iPhone ne dit pas son réseau : il demande toujours) | d91e0d1d502 |
 | Page des licences | fait : `public/lizenzen.html`, lien « Lizenzen » en bas de « Mein Konto » | d91e0d1d502 |
 | Ordres longs | écrit, à poser. Plus de coupure à 20 s ni de plafond (sans clé neuve). Second écouteur au bureau (clé `josan:stimme_zweit_1224`, éteinte) : 60 phrases dans l'app, justes 24 → 26 ; sur les 24 réécoutées 6 → 10, noms 27 → 32 sur 40, 18 s au lieu de 5 s | 9fc21f06531 |
+| Ordres dits bien compris | écrit, à poser (clé `josan:stimme_haus_1224`, éteinte). 60 phrases au micro de la page : même réponse que la phrase écrite juste 41 → 56 (58 par le sens). La question part 2,1 s après la fin de la voix (1,5 s avant). Phrases neuves : 23 → 52 sur 100. Téléphone ralenti (quart d'un cœur) : 10 sur 10, 2 à 5 s. Pas prouvé : vraie voix, vrai micro | `FONCTIONS-2-ORDRES-DITS.md` |
 | Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
 
 
