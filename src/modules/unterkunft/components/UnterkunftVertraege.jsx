@@ -267,7 +267,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
           <span className="sec-t">{tt("VERTRÄGE")} ({vertraege.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.")}</div>
-          {ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
+          <div className="lange-liste">{ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
             <div key={"hausdaten-" + u.id} className="uk-karte uk-karte-dim" data-anker="verwaltung-unterkunft-vertrag-aus-hausdaten" data-id={u.id}>
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name || u.id}</b>
@@ -386,7 +386,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                       onClick={() => wiederOeffnen(v)}>↺ {tt("Vertrag wieder öffnen")}</button>}
                 </div>
               </div>);
-          })}
+          })}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!vertraege.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_VERTRAG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">📄</span>
