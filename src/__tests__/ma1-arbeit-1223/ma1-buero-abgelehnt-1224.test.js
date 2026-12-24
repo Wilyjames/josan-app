@@ -4,7 +4,8 @@
 // ============================================================
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { ablehnungPruefen } from "../../lib/leseAbgelehnt.js";
+import { ablehnungPruefen, ansichtBeobachten, ansichtQuellen } from "../../lib/leseAbgelehnt.js";
+import { darfGemerkt, darfMerken, leerMelden, leerVergessen, leerWeg } from "../../lib/leereAntwort.js";
 import { leseFehlerFuer, leseFehlerListe, leseFehlerErneut, leseFehlerOhneKopie, leseFehlerFrei, _leseFehlerVergessen } from "../../lib/leseFehler.js";
 import { oderLuecke, zahlOderStrich, nichtAllesGeladen } from "../../lib/planUngelesen.js";
 import { quelleFehltListe } from "../../lib/kvEigen.js";
@@ -52,5 +53,41 @@ describe("verdrahtet nur im Büro", () => {
   });
   it("ohne gelesene Konten wird kein Verfall gebucht", () => {
     expect(q("modules/verwaltung/components/UebertragVerfallWaechter.jsx")).toContain("if (vw.ohneWert || vw.lesefehler) return;");
+  });
+});
+
+describe("ein Anschluss für alle Büroschirme", () => {
+  const takt = () => new Promise((r) => setTimeout(r));
+  beforeEach(() => leerVergessen());
+  it("gefragt wird nur, was der Server leer beantwortet hat, einmal je Quelle und Öffnen", async () => {
+    const frage = vi.fn(async () => false), zu = ansichtBeobachten("lohnauto", frage);
+    await takt(); expect(frage).not.toHaveBeenCalled();
+    leerMelden("state:ist"); leerMelden("state:ist"); leerMelden("state:material"); await takt();
+    expect(frage.mock.calls.map((c) => c[0])).toEqual(["state:ist"]); expect(leseFehlerFuer(["state:ist"])).toMatchObject({ abgelehnt: true });
+    zu(); expect(leseFehlerFuer(["state:ist"])).toBe(null);
+  });
+  it("kommt Inhalt an, geht der Vermerk ; danach wird nicht mehr beobachtet", async () => {
+    leerMelden("state:fuhrpark"); const frage = vi.fn(async () => false), zu = ansichtBeobachten("fzwartung", frage);
+    await takt(); expect(leseFehlerFuer(["state:fuhrpark"])).toBeTruthy();
+    leerWeg("state:fuhrpark"); expect(leseFehlerFuer(["state:fuhrpark"])).toBe(null);
+    zu(); leerMelden("state:fuhrpark"); await takt(); expect(frage).toHaveBeenCalledTimes(1);
+  });
+  it("wirklich leer (der Server sagt « darf lesen ») : die 0 bleibt eine 0", async () => {
+    leerMelden("state:projekte"); const zu = ansichtBeobachten("projekte", async () => true); await takt();
+    expect(leseFehlerFuer(["state:projekte"])).toBe(null); expect(zahlOderStrich(0, "state:projekte")).toBe(0); zu();
+  });
+  it("Mitarbeiter-Ansichten und unbekannte fragen nichts ; Lohnquellen stehen nur in den Lohnansichten", () => {
+    for (const v of ["ma-start", "heute", "team", "lage", "", undefined]) expect(ansichtQuellen(v)).toEqual([]);
+    for (const v of ["fzliste", "projekte", "rentab", "finanzen", "unterkunft", "qmcockpit", "antr", "ln"]) expect(ansichtQuellen(v).filter((k) => /lohn|monatsabschluss|:ist$/.test(k))).toEqual([]);
+  });
+  it("ein « ja » wird gemerkt, ein Kontowechsel vergisst es", () => {
+    expect(darfGemerkt("state:ist")).toBe(false); darfMerken("state:ist"); expect(darfGemerkt("state:ist")).toBe(true);
+    leerVergessen(); expect(darfGemerkt("state:ist")).toBe(false);
+  });
+  it("in der Schale einmal angeschlossen", () => {
+    const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8"), mal = (s, x) => s.split(x).length - 1;
+    // Die Schale ruft useBandMessung genau einmal mit ihrer Ansicht : dort sitzt der Anschluss, vor jedem `an`.
+    expect(mal(lies("../../legacy/App.jsx"), "useBandMessung({an:lageNeu,drole,view,")).toBe(1);
+    expect(mal(lies("../../modules/smart/useBandMessung.js"), "  useAnsichtQuellen(view);")).toBe(1);
   });
 });

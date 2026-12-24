@@ -219,7 +219,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
   });
   const relevant = rows.filter((r) => r.ton !== "ok" || Number(r.tag) > 0);
   return wirtschaftBefund1215({
-    titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
+    titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : !progGewinn && zahlenUngewiss() ? "Prognose der nächsten 8 Wochen: noch nicht vollständig gelesen" : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
     sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: diese Quelle ist nicht gelesen, sie ist nicht 0 €.` : ""}`,
