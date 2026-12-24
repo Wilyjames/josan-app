@@ -116,9 +116,14 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Montants qui s'ouvrent | FONCTIONS-1, c36bac4cb98 | **OUI**, 390 clair et sombre | | en production |
 | « Wer fehlt im Büro? » | JUMEAU-3, l30 | **OUI**, 390 clair et sombre | « × » à la ligne, corrigé selon JUMEAU-3 | pas revu en image |
 | Unterkunft sans lit, nuit partagée | SMART-3, 9ebbaf9d2 | **OUI**, 390 clair et sombre | | peut partir |
-| « Ersatz jetzt entscheiden » (Lage), « Nicht einsetzen » | SMART-3, 65a53997024 | **pas encore** | ne dit pas qui remplace ; ne dit pas que c'est fait | SMART-3 corrige |
+| « Ersatz jetzt entscheiden » (Lage), « Nicht einsetzen » | SMART-3 lot6e, 6efb6fcf4 | **OUI**, 390 | | nomme le remplaçant et dit que c'est fait |
 | Tausch à deux, Ersatz gefunden | SMART-2, a1b4ded4f6c | **OUI**, 390 | « 15 Std. in 1 Schicht » à vérifier | dit à SMART-2 |
 | Ligne « Scheine » (Lage) | Z3 | **pas encore** | bouton vert ; carte devant la Begrüßung | dit à Z3 |
+| Mitarbeiter : un bouton par chose qui attend | MA-TELEFON, 64e7514243d | **OUI**, 360 et 390, clair et sombre | refait par moi | clé zwilling:loest_alles_1224 |
+| Wily : « Ja, … » pleine largeur, sans « Verlauf » | SMART-1, e1e9db455f1 | **OUI**, 390 clair et sombre | la même phrase écrite deux fois, dite à SMART-1 | peut partir |
+| Ablauf qui hängt : proposition, Rückgängig, réponse | JUMEAU-3, l31 | **OUI**, 390 sombre | | peut partir |
+| « Wer fehlt im Büro? », « Zeit dafür » | JUMEAU-3, l32 et l33 | **OUI après une retouche** | la pastille « Ohne Namen » collée au bord | dit à JUMEAU-3 |
+| Boutons du Zwilling dans la ville | stil-zzc-zz-loesen-telefon.css | **OUI sur maquette**, 360 et 390 | | à revoir dans la vraie page de LOTS-VILLE |
 <!-- /Telefon -->
 
 <!-- Büro -->

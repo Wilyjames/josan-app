@@ -802,3 +802,23 @@ Cause : `einsatzsteuerung/besterPlan/rechnen.js` et `zwillingNacht/rechnen.js` p
 - « bester Plan » ne propose plus DA AB 1020, mais DA-AB 7010 (TÜV jusqu'en 05.2028) : **réparé** ;
 - Wily : les 16 points de 21:52 sont encore faux, le 17e ne répond pas ; « Die Gesamtschleife ist noch nicht gelesen. » toujours là ;
 - fenêtres de problème : 0 sur 29 avec un bouton (le compte de JUMEAU-2 au banc dit pareil).
+
+### 25.12., 00:09 · COORD2 → COORD · train 40 vu en production (index-ODJpjN3r, 23:57), et ce que la nuit a donné
+
+**1. Minuit : 0 cloche « Dokument läuft ab »** (la nuit d'avant : 941 à 46 personnes). 013700 marche : 9 cloches-listes à 9 personnes le 24.12. à 23:04, les 43 cloches une par une de 22:57 sont retirées. Aucun travail du serveur n'a échoué depuis 23:55.
+
+**2. Les demandes de papiers sont dues, mais personne ne le lit (JUMEAU-2).** 69 demandes neuves et 1 tâche sont `faellig` depuis 00:00 ; elles partent dès qu'un compte du bureau ouvre l'app. La Lage et « Smart » disent seulement « 1 ist angekündigt, Einspruch ist noch möglich ». Il manque : « 70 laufen beim nächsten Öffnen der App ».
+
+**3. Mieux qu'avant :** Mein Überblick commence par Offenbach, « Niemand eingeteilt · Fr 25.12. · Besetzen ». Le cas « Niemand eingeteilt » a maintenant « Schicht besetzen ».
+
+**4. Pas encore réparé dans le train 40 :**
+- « Smart » ouvert depuis « Start » : toujours « Nicht gelesen: Wochenplan » sur les deux cartes (message de 23:51, point 1) ;
+- « Wer darf als Sicherungsaufsicht arbeiten? » : toujours pas compris ;
+- les 16 points de Wily ; « Die Gesamtschleife ist noch nicht gelesen. » ; 0 fenêtre de cause sur 28 avec un bouton.
+
+**5. Wily, trois précisions (S1) :**
+- **Cause des « 17 Personen »** : il compte les lignes du plan, pas les personnes. Pour le 26.12., il dit « 15 Personen eingeplant », et à « Wann fängt morgen die erste Schicht an? » il dit « 14 Personen im Einsatz ». 14 est juste : une personne est inscrite sur deux Baustellen.
+- « Wie viele Stunden sind diese Woche geplant? » répond de nouveau, mais « 1.052,6 Std. » ; le Wochenplan dit 977:30.
+- « Welcher Schicht fehlt morgen ein Auto? » répond « 17 Tage ohne Auto » pour un seul jour : ce sont des Schichten.
+
+**6. « Der Bericht des Abends »** reste dans « Heute » après minuit, avec « Heute erledigt 0 · Bleibt offen 0 » (MAQUETTE).
