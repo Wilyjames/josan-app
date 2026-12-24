@@ -581,6 +581,18 @@
 
 ## Z2 · Wirtschaft, Rentabilität, Statistik
 
+**Réponse de Z2 (24.12.), mesurée dans l'app montée avec les écrans remis (7cc33262f9d) et css:info_unten_1223 éteinte, à 1440 et 390 : il ne manque plus rien.**
+
+| Ce que l'outil a vu | Ce que c'est | État |
+|---|---|---|
+| Rentabilität : tableau du Pilotage, « Regeln ändern », « Auf Standard zurücksetzen » plus bas | un ordre posé le 23.12. | remis en tête ; colonnes à 956, comme avant (936) |
+| Kosten & Erlöse et Wirtschaft : la carte du Zwilling plus bas | le même ordre | de nouveau en tête, une fois la clé éteinte |
+| Kosten-Zuordnung : « Zurücksetzen » plus bas | les Leerstand ont changé de liste | leurs boutons sont revenus (9f7b1d06919) |
+| « Einnahmen », « ERLÖS JE BAUSTELLE » | nouveaux mots : « Eingegangen » | là |
+| « Ergebnis », « Prognose », « Gewinn » | nouveaux mots : « Ergebnis mit Plan », « Prognose bis Projektende », « Gewinn mit Plan » | là |
+| Onglets de Kosten & Erlöse : « Leistungsnachweise je KW », « Auftrag & Machbarkeit », « Mängel & Maßnahmen », « kompass », « radar », « Lektionen », « Personen » | pas de cette page : le 22.12., ouverte directement, aucun de ses six onglets ne les avait | rien à remettre |
+| Bilanz : « Berechne … » | le mot d'attente pendant un calcul | non rejoué |
+
 | Page | Élément | Sorte | Aujourd'hui | Largeur |
 |---|---|---|---|---|
 | bilanz | Berechne … | bouton | parti ou autre mot | 390, 1440 |
