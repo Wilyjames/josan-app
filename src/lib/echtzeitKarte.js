@@ -285,6 +285,7 @@ export const ECHTZEIT_KARTE = {
   "state:unterkunft:elmarke": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "state:unterkunft_entscheidung_regeln": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "state:unterkunft_entscheidungen": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
+  "state:unterkunft_papierkorb": [["unterkunft"]],
   "state:unterkunft_probleme": [["unterkunft"]],
   "state:unterkunft_regeln": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "state:unterkunft_vertraege": [["abschluss"],["erloeszuordnung"],["kraftstoff"],["lohnkosten"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
