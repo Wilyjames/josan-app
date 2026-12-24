@@ -15,21 +15,21 @@ import { dreiPlaeneAn, dreiPlaeneSchritte } from "./dreiPlaene.js";
 import { plusTage, isoWoche } from "../v2/kern/index.js";
 
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-import { ZP_CSS, namenAus, nachweisText, andereAls } from "./dreiPlaeneSicht.js";
+import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
 import { auftragAus, ZP_TUER } from "./uebernehmen.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
-function Plan({ p, a, namen, gewaehlt, onWahl }) {
-  const anders = andereAls(p, a);
+function Plan({ p, anders, namen, gewaehlt, onWahl }) {
   const eigene = p.tage.flatMap((t) => (t.besetzt ? t.personen.filter((x) => !x.extern) : [])), alleOffen = eigene.length > 0 && eigene.every((x) => x.nachweis !== "gueltig");   // alle offen : das sagt schon die Zeile « Nachweise », nicht noch einmal je Person
   return (
     <article className="zp-plan" data-plan={p.buchstabe} data-art={p.art} data-gewaehlt={gewaehlt ? "" : undefined} aria-label={`${tt("Plan")} ${p.buchstabe}: ${tt(p.titel)}`}>
       <header><span className="zp-buchstabe" aria-hidden="true">{p.buchstabe}</span><span className="zp-titel"><b>{tt(p.titel)}</b><small>{tt(p.bevorzugt)}</small></span></header>
       <p className="zp-zahl"><b data-plan-stunden="">{p.stunden}</b>{tt("besetzt")} · {p.schichten} {tt("von")} {p.schichtenGefragt} {tt("Schichten mit ganzem Team")}</p>
+      {anders ? <p className="zp-anders" data-unterschied="">{tt(anders)}</p> : null}
       <dl className="zp-zeilen">
-        <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}{anders ? ` · ${anders} ${tt("andere als A")}` : ""}</dd></div>
+        <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}</dd></div>
         <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
@@ -131,6 +131,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
+  const unterschiede = unterschiedZeilen(plaene, namen);
   const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
   return (
     <section className="v2e zp" data-anker="v2.ziel.drei_plaene" data-drei-plaene="" aria-label={tt("Ein Ziel, drei Pläne")}>
@@ -161,7 +162,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
               {k && k.gelernt && k.gelernt.length ? <div className="zp-gelernt" data-gelernt-zeilen="">{k.gelernt.map((g) => <p key={g.feld} data-gelernt-zeile={g.feld}>{tt(g.text)}</p>)}</div> : null}
               {plaene.length || !r.fertig ? (
                 <div className="zp-drei" data-plaene={plaene.length}>
-                  {plaene.map((p) => <Plan key={p.buchstabe} p={p} a={plaene[0]} namen={namen} gewaehlt={wahl === p.buchstabe} onWahl={(b) => setWahl((w) => (w === b ? null : b))} />)}
+                  {plaene.map((p, i) => <Plan key={p.buchstabe} p={p} anders={unterschiede[i]} namen={namen} gewaehlt={wahl === p.buchstabe} onWahl={(b) => setWahl((w) => (w === b ? null : b))} />)}
                   {!r.fertig ? <div className="zp-wartet" data-wartet="" role="status">{`${tt("Plan")} ${["A", "B", "C"][plaene.length]} ${tt("wird gerechnet …")}`}</div> : null}
                 </div>
               ) : null}
