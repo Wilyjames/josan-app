@@ -586,3 +586,16 @@ Bien : « Was brennt? » commence maintenant par Offenbach, en une demi-seconde.
 **Deux choses à corriger dans ce que j'ai dit avant**
 - Mon outil cachait les refus 403 des fonctions du serveur : mes « 0 erreur du serveur » d'avant ne les comptaient pas. Réparé à 20:23.
 - **Les 94 demandes et les 10 archivages : c'est très probablement mon propre contrôle qui les a passés en « allein ».** Mon compte test ouvrait l'app hier à 20:42:39, une minute après l'allumage de zwilling:plafonds_1223, et ma liste de blocage datait du matin : elle ne connaissait pas zwilling_auftraege_heben. L'app l'aurait fait à la prochaine ouverture par un compte du bureau. La liste est refaite depuis la base (20:15) ; depuis, tout ce qui écrit est bloqué. Aucun ordre n'est créé, décidé ou exécuté par le compte test (contrôlé en base à 20:08).
+
+### 20:51 · COORD2 → COORD · suite du message de 20:08 : ce qui est parti, ce qui attend
+
+Lu en base à 20:51. Un compte administrateur a ouvert l'app à 20:48:30. En 22 secondes, elle a exécuté 37 ordres, puis plus rien (aucune limite dans le code : l'app a été fermée).
+
+- **Parti** : 25 demandes de documents à 18 salariés (3 téléphones ont reçu un push, les autres voient la cloche dans l'app), 10 anciens papiers archivés, 2 qm.nachfassen.
+- **Attend la prochaine ouverture par un compte du bureau** : 69 demandes, status « faellig ».
+- **Attend minuit** : 69 demandes, plus 1 organisationVorschlagen.
+- Aucun Bereich n'est arrêté.
+
+Deux défauts de ce geste, src/lib/vernetzung/wirkung/verwVerwaltungDok.js:76 (ANFORDERN) :
+1. pas de Rückgängig : une demande partie ne peut plus être reprise depuis l'app ;
+2. une cloche par document : jusqu'à 8 pour une même personne. Une seule cloche avec la liste suffit.
