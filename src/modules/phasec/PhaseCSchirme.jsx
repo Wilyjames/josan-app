@@ -70,7 +70,7 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js"; import { zur
 // rechargement à chaud, et le lint de la maison le refuse.
 import { gruppeAusBaustelleKey } from "./gruppe.js"; import { useMaterial } from "../material/hooks.js"; // R34 : l'IST de la Checkliste
 import { projekteRepository, aktenRepository } from "../projekte/repository.js"; import { punktFolge, OK_OHNE_AKTE } from "../projekte/punktFolge.js";
-import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
+import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx"; import PlanAbgleich from "../ln/components/PlanAbgleich.jsx"; import { istLnwVorlage } from "../../lib/lnwVordruck.js";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
   nachfuehrEntscheid, planStaendeDerGruppe, vorbereitungInhalt,
@@ -893,7 +893,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
-        bueroProjekt={bueroProjektFuerDokument(dokument, bueroProjekte)}
+        bueroProjekt={bueroProjektFuerDokument(dokument, bueroProjekte)} planAbgleich={istLnwVorlage(dokument.vorlage) ? (fehlt) => <PlanAbgleich fehltZuletzt fehlt={fehlt} dok={dokument} data={data} bueroProjekte={bueroProjekte} drole={drole} toast={toast} onFertig={frisch} /> : null}
         freigabeFrage={(dok) => freigabeFragen(dok, (bueroProjektFuerDokument(dok, bueroProjekte) || {}).id || (dok && dok.lnProjekt))}
         onPflichtQuittieren={async (dok, auftrag) => { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }); frisch(); return r; }}
         darfSenden={kannSenden}
