@@ -16,6 +16,13 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`ist (?:der )?(letzte|dieser)(?: lohn-?)? ?monat${NOCH} (?:geschlossen|abgeschlossen|zu|offen|fertig)`, Z("lohn-f2", "geschlossen $1n monat"), LOHN),
     B(`was (?:muss|soll|kann) ich(?: heute| jetzt| noch| alles)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)* (?:machen|tun|erledigen)`, Z("lohn-f2"), LOHN),
     B(`was (?:ist|steht|bleibt|fehlt)(?: heute| jetzt| mir| noch)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)*(?: zu tun| zu machen| an| offen)?${M}`, Z("lohn-f2", "$1"), LOHN),
+    B(`(?:wer hat|von wem wurde)(?: den| der)?(?: lohn| lohn-?monat| monat)? ?(${MONATE}(?: 20\\d\\d)?)${NOCH} (?:geschlossen|abgeschlossen|zugemacht)`, Z("lohn-f2", "geschlossen wer im $1"), LOHN),
+    B(`(?:wann|seit wann) (?:wurde|ist|haben wir)(?: der| den)?(?: lohn| lohn-?monat| monat)? ?(${MONATE}(?: 20\\d\\d)?)${NOCH} (?:geschlossen|abgeschlossen|zugemacht|zu)(?: worden)?`, Z("lohn-f2", "geschlossen wann im $1"), LOHN),
+    B(`(?:wann|bis wann) (?:ist|kommt|läuft|startet|muss|soll)(?: der| den| die)?(?: nächste| nächsten)? ?(?:lohnlauf|lohnabrechnung|abrechnung|lohn|lohn-?monat|monat|${MONATE})(?: 20\\d\\d)?(?: (?:spätestens )?(?:abgeschlossen|geschlossen|fertig|zu|durch)(?: sein| werden)?)?`, Z("koo-f7", "lohnlauf"), LOHN),
+    B(`(?:wie hoch|was) ist(?: der| unser)?(?: gesetzliche| aktuelle)* mindestlohn(?: gerade| jetzt| aktuell)?`, Z("koo-f7", "mindestlohn")),
+    B(`(?:was (?:ist|bedeutet|heißt)|was (?:ist|bedeutet) (?:die|eine)|erklär(?:e)? mir(?: die)?) ?(?:eine |die )?aufstockung(?: auf 8 (?:h|stunden))?`, Z("koo-f7", "aufstockung")),
+    B(`(?:wie viele|wieviele) (?:leute|personen|mitarbeiter|kollegen) (?:bekommen|kriegen|haben|stehen)${M}(?: einen| eine| im)? ?(?:lohn|gehalt|geld|abrechnung|lohnabrechnung)${M}`, Z("lohn-f14", "anzahl $1$2"), LOHN),
+    B(`wer ist(?: bei uns| gerade| ganz)* neu(?: hier| bei uns| dabei| im team)? und (?:braucht|hat|bekommt)(?: noch)? (?:einen|keinen) (?:vertrag|arbeitsvertrag)`, Z("pers-f18", "ohne"), LOHN),
     // Stunden und Schichten
     B(`(?:welche|wie viele|gibt es|sind|haben wir)${M}(?: noch| offene| alle| die)* (?:ist-?zeiten|arbeitszeiten|stundenzettel)(?: sind| gibt es| habe ich| haben wir| muss ich| müssen wir| soll ich)?${M}${NOCH}(?: alle)? ?(?:offen|da|vollständig|prüfen|zu prüfen|entscheiden|zu entscheiden|freigeben|bestätigen|ungeprüft|nicht geprüft|nicht bestätigt)?${M}`, "Welche Ist-Zeiten fehlen noch$1$2$3"),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben|hatte|hatten|kommt auf)${M} zu wenig(?:e)? stunden(?: gearbeitet| gemacht)?${M}`, Z("lohn-f6", "unter plan $1$2"), LOHN),
@@ -26,6 +33,8 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     person(`(?:was|wie viel(?:e)?)(?: stunden)? (?:steht|ist|sind|hat|stehen) (?:auf dem|im|beim) (?:stundenkonto|zeitkonto|arbeitszeitkonto|azk) (?:von |für )?(.+)`, Z("lohn-f8", "〔$1〕")),
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
     // Eine Person
+    person(`(?:hat|macht|bekommt) (.+?)${M}(?: viele| bezahlte)? (?:überstunden|plusstunden)(?: gemacht| bekommen)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
+    person(`(?:wie viele|wieviele) stunden (?:hat|bekommt|bekam) (.+?)${M} (?:abgerechnet|bezahlt bekommen|bezahlt gekriegt|im lohn|in der abrechnung)${M}`, Z("lohn-f14", "stunden 〔$1〕$2$3"), 1, LOHN),
     person(`(?:warum|wieso|weshalb) (?:ist|war|fällt|hat sich)(?: das| der| die)? ${GELD}(?: von| für| bei)? (.+?)${M} ${ANDERS}(?: aus)?${M}${ALS}`, Z("lohn-f13", "netto 〔$1〕$2$3")),
     person(`(?:wie hoch|was) (?:ist|war)(?: das| der| die)? (?:netto|netto-?lohn|brutto|brutto-?lohn|gehalt|auszahlung)(?: von| für| bei)? (.+?)${M}`, Z("lohn-f14", "netto 〔$1〕$2")),
     person(`(?:hat|haben|bekam|bekommt|verdient) (.+?)${M} zu (?:wenig|viel)(?: lohn| geld| gehalt)?(?: bekommen| gekriegt| verdient)?${M}`, Z("lohn-f3", "〔$1〕$2$3"), 1, LOHN),

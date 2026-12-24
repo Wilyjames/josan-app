@@ -46,7 +46,7 @@ function lage(x) {
   const pr = abschlussPruefung({ einsaetze, statusMap, monat: mk, lnState: P.lnState, offeneIstZeiten: istOffen.length, offeneKlaerungen: klaerungen.length, nachweisTage, nurBestaetigt: konfig.nurBestaetigt, wochen: P.lnNachBox ? weeks : null,
     offeneKonstate: P.konstatPflicht ? konstatOffenImMonat({ einsaetze, konfig, ist: P.ist, befund, monat: mk, statusMap }) : 0, konstatPflicht: P.konstatPflicht });
   const unbestaetigt = statusMap ? im.filter((e) => e.wirk && (e.wirk.zaehlt || e.unbestaetigt) && e.zusagePflicht !== false && (statusMap.get(e.id) || {}).st !== "bestaetigt") : [];
-  return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm) };
+  return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm), von: ((v) => (typeof v === "string" ? txt(v) : txt(v && v.name)))((P.abschluss[mk] || {}).geschlossenVon) };
 }
 const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung: LOHNZ, konstat: AUTO };
 const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
@@ -77,11 +77,11 @@ export const LOHN = {
     titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
     leser(x) {
       const L = lage(x);
-      const gefragt = /^geschlossen\b/.test(x.f.text);   // « Ist der November geschlossen? » : d'abord oui ou non
-      if (L.zu) return satz(`${gefragt ? "Ja, " : ""}${L.wort} ist ${gefragt ? "" : "schon "}geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
+      const offenGefragt = /^geschlossen (?:wer|wann)\b/.test(x.f.text), gefragt = /^geschlossen\b/.test(x.f.text) && !offenGefragt;   // « Wer hat … geschlossen? », « Wann wurde … geschlossen? » : pas de « Ja » devant   // « Ist der November geschlossen? » : d'abord oui ou non
+      if (L.zu) return satz(`${gefragt ? "Ja, " : ""}${L.wort} ist ${gefragt || offenGefragt ? "" : "schon "}geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}${L.von ? `, von ${L.von}` : ""}.`, [], { ziel: MONAT, ...(/^geschlossen wer\b/.test(x.f.text) && !L.von ? { grenze: "Wer ihn geschlossen hat, ist nicht eingetragen." } : {}) });
       if (!L.im.length) return leer(L);
       const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
-      return satz(`${gefragt ? `Nein, ${L.wort} ist noch offen. ` : `${L.wort}: `}${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : `${gefragt ? "" : "Der Monat ist noch offen. "}Kein geprüfter Punkt hält den Abschluss auf.`}`,
+      return satz(`${gefragt ? `Nein, ${L.wort} ist noch offen. ` : offenGefragt ? `${L.wort} ist noch nicht geschlossen. ` : `${L.wort}: `}${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : `${gefragt ? "" : "Der Monat ist noch offen. "}Kein geprüfter Punkt hält den Abschluss auf.`}`,
         [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },

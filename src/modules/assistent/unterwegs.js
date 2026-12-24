@@ -90,6 +90,8 @@ const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { f
 
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s) {
+  const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)\s+(.+?)\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
+  if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); return m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
