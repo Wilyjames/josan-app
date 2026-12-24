@@ -1089,3 +1089,24 @@ App e693a0bb127, clés du 24.12, données inventées. « Vu » = fait à la main
 | planspiel:app_ruht_1223 · planspiel:vorlesen_1223 | pas jugées | vitesse, non mesurée |
 
 Trouvé au passage : Planungsassistent, onglets invisibles à 1440 → c4/ecran-planungsassistent-1224 @ f3540e01d61.
+
+## 24.12., 09:10 (Berlin) — Onglets du Planungsassistent, et la date de l'Urlaubsantrag pour QM
+
+**Planungsassistent, h124 (c2a7bf47348), assistant ouvert, clés du jour (sans kasten_fluss_1121, ein_block_1224, info_unten_1223).**
+Jours fermés à 1440 : onglets entiers. Un jour ouvert à 1440 : 19 px sur 44, écrasés. À 390 : entiers.
+Réparé : 3cf8396b4ca, c4/planungsassistent-h124-1224 (44 px, la liste défile dessous ; 390 : image identique). Essais 1488 sur 1488. Images : bilder-C4-ABNAHME-3. css-kritisch et design.schrift-einheitlich verts dans ce lot.
+
+**Qui cache la date au QM : la clé serveur `read_from.antraege_daten_nur_ansicht` = « ein ».**
+| Date | Ce qui s'est passé | Preuve |
+|---|---|---|
+| 27.10. | décision du Chef, citée dans la migration : « QM sieht ALLE Menüs, aber nur LESEND » | 20261028030300, citée dans 20261029180300 |
+| 11.11. | la clé est écrite, éteinte : qui n'a pas `schreiben.antraege` reçoit seulement id, name, maId, typ, art, von, bis, status. `erstellt` n'y est pas | commit 5cfd300766b, 20261111111970 |
+| 12.11. | décision du Chef pour huit profils sans la vue Anträge. QM n'en est pas : il a la vue, « INCHANGÉS » | 20261112431180 |
+| entre le 13.11. et le 17.11. | la clé est allumée en production : absente de la carte ajoutée le 13.11., présente dans celle du 17.11. Je n'ai trouvé ni qui, ni un ordre | prod-read-from-1112.json, prod-karte-hf1124d.json |
+| 23.12. | l'écran ne fait que le dire : « Antragsdatum für dein Profil nicht sichtbar » ; avant il montrait « — » | commit f5067d86102 |
+
+Phrase qui justifie la clé (20261111111970) : la liste entière, avec les motifs, « n'est plus livrée aux profils qui n'ont pas la vue Anträge ». Elle range QM parmi eux, alors que QM a la vue. Le même texte dit : « Réduire ce qu'un profil reçoit : décision du propriétaire. »
+
+Essai sur le banc, même version h124, données inventées, compte QM : clé « ein » → « Antragsdatum für dein Profil nicht sichtbar » ; clé absente → « wartet seit 178 Arbeitsstunden · Überfällig ».
+Version du 22.12. avec les mêmes clés : « — ». **Je corrige ma phrase d'hier : je ne retrouve pas les 176 h affichées au QM.** Le 22.12. il ne voyait déjà plus la date.
+Attention : éteindre la clé rendrait la liste plus large à tous les profils qu'elle limite, pas seulement au QM. Rien n'est changé au serveur ; c'est une décision d'accès pour le Chef.
