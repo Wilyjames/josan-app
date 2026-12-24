@@ -17,6 +17,7 @@ export function bandMitStunden(s, plan, { heute = berlinTag(new Date()), bezug =
   if (!plan || !Array.isArray(plan.schichten)) return s.stunden != null || s.schutz === "lohn" ? s : { ...s, stundenStand: plan ? "nicht gelesen" : "wird gelesen" };   // N6 24.12 : unterwegs und gefallen sind zwei Dinge
   const lohn = s.schutz === "lohn";
   if (lohn) return s;   // écran de paie : l'avancement seul, aucune Schicht ni personne n'est relue
+  bezug = { ...bezug, weeks: plan.weeks || null };
   const faelle = vorbeiZuletzt(nachEffektSortieren(mitStunden(s.faelle, plan.schichten, { heute, bezug })), `${heute}T12:00:00Z`);
   const gemessen = faelle.filter((e) => !e.nichtGemessen);
   const stunden = summeImSpiel(gemessen);

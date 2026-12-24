@@ -1,6 +1,7 @@
 // N6 · 24.12.2026 — die Bürobildschirme lesen, was da ist : echte Werte aus Plan, Anträgen, Fuhrpark, Kosten. Alles erfunden.
 import { describe, expect, it } from "vitest";
 import { bezugStand, schichtenAusBezug } from "../conceptReste/stundenBezug.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js"; import { schichtKette } from "../../zwillingZustand/objektSchluessel1213.js";
 import { bandMitStunden } from "../conceptReste/bandReste.js";
 import { kmImMonat, mitGelesenem, plaetzeImMonat, stillstandImMonat } from "../../fuhrpark/effizienzQuellen.js";
 import { tagImMinus, seitMinus } from "../../statistik/wirtschaftLage.js";
@@ -33,11 +34,21 @@ describe("Stunden im Spiel : der Bezug wird gelesen", () => {
     expect(ids({ regel: "fahrt_nach_planaenderung", id: "x", baustelle: "Übung Z", tag: "2026-12-25" })).toEqual([]);
     expect(ids({ regel: "fahrt_nach_planaenderung", id: "x", baustelle: "Übung Z", tag: "2027-03-01" })).toBe(null);
   });
+  it("Schicht ohne Besetzung : die Dauer kommt aus dem Plan, ein vergangener Tag zählt nicht mehr", () => {
+    const weeks = [{ tag: W, monday: "2026-12-21", blocks: [{ days: [{}, {}, {}, {}, { uhrzeit: "07:00-15:30" }, {}, {}] }] }];
+    const e = (d, iso) => ({ regel: "ausfall", id: `ereignis:ausfall:schicht:${kurzHash(schichtKette(W, 0, d))}`, tag: iso });
+    const l = schichtenAusBezug(e(4, "2026-12-25"), S, { heute: H, weeks });
+    expect(l).toHaveLength(1); expect(l[0].iso).toBe("2026-12-25"); expect(l[0].stunden).toBe(8);
+    expect(schichtenAusBezug(e(1, "2026-12-22"), S, { heute: H, weeks })).toEqual([]);
+    expect(schichtenAusBezug(e(4, "2026-12-25"), S, { heute: H })).toBe(null);
+    expect(bandMitStunden({ faelle: [e(4, "2026-12-25")], stunden: null }, { schichten: S, weeks }, { heute: H }).stunden).toBe(8);
+  });
   it("ohne Stunden steht der wahre Grund : unterwegs, gefallen oder ohne Schicht", () => {
     const f = [{ regel: "tausch_offen", id: "tausch_offen:t1" }];
     expect(bezugStand(f, null)).toBe("wird gelesen");
     expect(bezugStand(f, { fehlt: ["sonstige"] })).toBe("nicht gelesen");
-    expect(bezugStand(f, { sonstige: [] })).toBe("kein Bezug zum Plan");
+    expect(bezugStand(f, { sonstige: [] })).toBe("Antrag nennt keine Schicht");
+    expect(bezugStand([{ regel: "unbekannt", id: "x" }], {})).toBe("kein Bezug zum Plan");
   });
   it("leere Liste : 0 Stunden ; nur Geld oder Bestand : 0 und warum ; Plan unterwegs oder gefallen : gesagt, nie 0", () => {
     const leer = { faelle: [], stunden: null, beste: null };

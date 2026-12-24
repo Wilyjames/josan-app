@@ -11,12 +11,15 @@
 //    · andere Fälle am Leistungsnachweis → die Schichten seiner Woche und Baustelle (Kennung « Woche|Block|Tag ») ;
 //    · Leistungsnachweis fehlt          → die vergangenen Schichten der Baustelle ohne LN ;
 //    · Nachweis läuft ab                → die Schichten der Person ab dem Ablauf ;
+//    · Schicht ohne Besetzung         → die Dauer der Schicht, für die eine Person fehlt ; ein vergangener Tag : keine Stunde mehr ;
 //    · Fall nennt Schicht oder Tag      → der Plan ist gelesen und dort ist nichts mehr geplant : keine (nur im gelesenen Zeitraum).
 //  → Liste der Schichten (leer = gelesen, keine betroffen) oder null (kein Bezug bekannt oder Quelle nicht gelesen). Rein.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { gleicherName } from "../../../lib/format.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
+import { netMinutes } from "../../../lib/lohn.js"; import { splitUhrzeit } from "../../../lib/format.js"; import { dayDate, isoDay } from "../../../lib/dates.js";   // nur die Dauer einer Schicht, kein Satz und kein Betrag
+import { schichtKette } from "../../zwillingZustand/objektSchluessel1213.js"; import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -33,10 +36,11 @@ export const BRAUCHT = Object.freeze({ abwesenheit_offen: "antraege", fahrzeug_t
 /** Warum keine Stunden da stehen : die Quelle ist unterwegs, gefallen, oder kein Fall nennt eine Schicht. */
 export function bezugStand(faelle, bezug) {
   const b = bezug || {}, offen = [...new Set((faelle || []).map((e) => e && BRAUCHT[e.regel]).filter((w) => w && !b[w]))];
-  return !offen.length ? "kein Bezug zum Plan" : offen.some((w) => (b.fehlt || []).includes(w)) ? "nicht gelesen" : "wird gelesen";
+  const ohne = (faelle || []).filter((e) => e && !e.imSpiel && !OHNE_SCHICHT.has(e.regel));
+  return !offen.length ? (ohne.length && ohne.every((e) => e.regel === "tausch_offen") ? "Antrag nennt keine Schicht" : "kein Bezug zum Plan") : offen.some((w) => (b.fehlt || []).includes(w)) ? "nicht gelesen" : "wird gelesen";
 }
 
-export function schichtenAusBezug(e, schichten, { heute = "", antraege = null, fuhrpark = null, sonstige = null } = {}) {
+export function schichtenAusBezug(e, schichten, { heute = "", antraege = null, fuhrpark = null, sonstige = null, weeks = null } = {}) {
   if (!e || !e.regel || !Array.isArray(schichten)) return null;
   const plan = schichten.filter((s) => s && s.geplant), nach = (t) => (t && t >= heute ? t : heute), id = txt(e.id);
   if ((e.regel === "schicht_unbestaetigt" && id.endsWith(":gesamt")) || e.regel === "anforderung_ueberfaellig_bestaetigung") return plan.filter((s) => s.iso >= heute && !s.bestaetigt);
@@ -55,12 +59,24 @@ export function schichtenAusBezug(e, schichten, { heute = "", antraege = null, f
     return r ? plan.filter((s) => s.weekTag === r.weekTag && s.block === Number(r.block) && s.tag === Number(r.tag) && (!txt(a.name) || gleicherName(s.name, a.name))) : null;
   }
   if (e.regel === "ln_ruecklauf_zu_pruefen") { const m = /^[^:]+:(?:kl:)?([^|]+)\|(\d+)/.exec(id); return m ? schichten.filter((s) => s.weekTag === m[1] && s.block === Number(m[2]) && s.ln && s.ln.st === "eingereicht") : null; }
+  if (e.regel === "ausfall") return ausfallSchicht(id, tag(e.tag || e.frist), weeks, heute);
   if (e.regel.startsWith("ln_")) {
     const m = /^[^:]+:(?:kl:)?([^|]+)\|(\d+)(?:\|(\d+))?/.exec(id);
     if (m && schichten.some((s) => s.weekTag === m[1])) return plan.filter((s) => s.weekTag === m[1] && s.block === Number(m[2]) && (m[3] == null || s.tag === Number(m[3])));
     if (e.regel === "ln_fehlt" && txt(e.baustelle) && !txt(e.tag) && !txt(e.sid)) return plan.filter((s) => s.baustelle === txt(e.baustelle) && s.iso < heute && !(s.ln && s.ln.st));
   }
   return imZeitraum(e, schichten) ? [] : null;
+}
+/** « ereignis:ausfall:schicht:<Kennwert> » : der Fall trägt keinen Ort und keinen Namen, nur den Kennwert seiner Schicht (objektSchluessel1213.js). Gesucht wird er im Plan. */
+function ausfallSchicht(id, iso, weeks, heute) {
+  if (iso && heute && iso < heute) return [];
+  const wert = id.split(":").pop();
+  for (const w of Array.isArray(weeks) ? weeks : []) for (const [bi, b] of ((w && w.blocks) || []).entries()) for (let d = 0; d < 7; d++) {
+    if (kurzHash(schichtKette(w.tag, bi, d)) !== wert) continue;
+    const t = (b && b.days && b.days[d]) || {}, [von, bis] = splitUhrzeit(t.uhrzeit), min = von && bis ? netMinutes(von, bis, dayDate(w.monday, d), t.uhrzeit) : null;
+    return Number.isFinite(min) && min > 0 ? [{ id: `ausfall|${wert}`, iso: isoDay(dayDate(w.monday, d)), stunden: Math.round(min / 6) / 10 }] : null;
+  }
+  return null;
 }
 /** Der Fall nennt seine Schicht oder seinen Tag, und dieser Tag liegt im gelesenen Plan : dann ist « keine » ein gelesenes Ergebnis. */
 function imZeitraum(e, schichten) {
