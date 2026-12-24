@@ -12,7 +12,7 @@ import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein } from "../../lib/assistent/maStimme1224.js";
-import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
+import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet, notfallJetzt, beinaheUnfall } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { SACHE_FRAGE } from "../../lib/assistent/gesprochenZwilling1224.js"; import { antwortAufDeutsch } from "../../lib/assistent/antwortSprachen1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
@@ -123,8 +123,13 @@ function nachricht(q, { welt, jetzt }) {
   const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
   return brief(n, n, i < 0 ? "" : k.slice(i + t.length));
 }
+/** « Schick Enno seine Abrechnung », « … die Adresse und den Code », « … als PDF » : eine Sache, kein Text. Wily hängt nichts an ; er sagt es und fragt, was er schreiben soll (Z0, Prüfung 24.12.). */
+const SACHE = /\b(?:\p{L}*abrechnung(?:en)?|lohnzettel|adressen?|code|pdf|excel|belege?|tankbelege?|\p{L}*listen?|\p{L}*nachweise?|rechnung(?:en)?|vertr(?:ag|äge)|formulare?|dokumente?|datei(?:en)?|fotos?|\p{L}*bericht|wochenplan|dienstplan)\b/iu;
+const TUWORT = /\b(?:ist|is|sind|war|hat|haben|habe|kommt|kommen|bin|bist|soll\w*|muss\w*|kann\w*|darf\w*|wird|werden|fehlt|fehlen|liegt|geht|gibt|braucht?|brauchen|bitte|steht|passt|stimmt|gilt|fährt|bringt?|schickt?|\p{L}{3,}(?:bringen|holen|schicken|geben|machen|füllen|laden|rufen|melden|reichen))\b/iu;
+const nurSache = (t) => SACHE.test(t) && !TUWORT.test(t) && /^(?:(?:bitte|mal|noch|nochmal)\s+)*(?:sein|ihr|die|das|den|dem|der|als|alle|ein|unser|dein|\p{L}*abrechnung|adresse|lohnzettel)/iu.test(t);
 function brief(an, wem, rest) {
   const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem });
+  if (nurSache(text)) return { f: F("Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet.", { frage: `Was soll ich ${wem.replace(/^dem /u, "dem ")} schreiben?`, weiter: `Schick ${an} eine Nachricht: ` }) };
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
 }
@@ -234,6 +239,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
+  if (!folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter) && !(z.kontext.drole && SCHREIB.test(q)) && (notfallJetzt(q) || beinaheUnfall(q))) { const n = z.kontext.drole ? unfallGemeldet(q, { jetzt: z.jetzt }) : unterwegsMa(q, z); if (n) return n.f ? n : { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips }) }; }   // Z0 24.12 : un blessé passe avant tout ordre
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf((!z.kontext.drole && jaNein(q)) || q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, { ...z, folge })); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant

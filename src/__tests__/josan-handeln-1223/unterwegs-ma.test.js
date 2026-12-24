@@ -61,5 +61,11 @@ describe("Wily dans l'app du Mitarbeiter", () => {
     expect(ganz(q, m())).toBe("Der Leistungsnachweis von heute ist noch offen. Musterheim Bf: noch abzugeben."); expect(u(q, m()).f.gesten[0].ziel).toEqual({ tab: "antr", bereich: "ln" }); expect(kopf(q, m({ zustand: "geprueft" }))).toBe("Beim Leistungsnachweis ist heute nichts offen.");
     expect(kopf(q, m({}, false))).toBe("Den Leistungsnachweis macht der Sakra."); expect(ganz(q, m({ gemessen: false }))).toContain("gerade nicht gelesen"); expect(kopf(q, { welt: { mappe: { schichten: [] } } })).toContain("keine Schicht");
   });
+  it("Z0 : un blessé passe avant tout ordre, un Beinahe-Unfall n'est pas « nichts offen »", () => {
+    const o = { person: { name: "Linus Probe", maId: "m1" }, drole: null }, w = (q) => unterwegs(q, { welt: WELT, kontext: o, faden: [], jetzt: JETZT, ordre: () => true, kennt: () => true }), t = (q) => { const r = w(q); return r && r.f ? r.f.saetze.map((s) => s.text).join(" ") : ""; };
+    for (const q of ["kollege gefallen hier, bein tut weh, sag schnell chef", "Ein Kollege ist hingefallen und blutet", "Jemand ist zusammengebrochen", "Sein Arm ist gebrochen, sag dem Chef Bescheid"]) expect(t(q), q).toContain("sofort 112 anrufen");
+    for (const q of ["zug hat gefahren, kein warnung gekommen, schreib das auf", "Der Zug kam ohne Vorwarnung", "Fast ein Unfall eben am Gleis"]) { expect(t(q), q).toContain("Geht sofort aus dem Gleis"); expect(t(q), q).toContain("Eingetragen ist noch nichts."); }
+    for (const q of ["Mir gefällt der Plan", "Die Schicht ist mir ausgefallen", "Kannst du mir einen Gefallen tun", "Ich bin krank, Rücken tut weh", "Mein Zug hat Verspätung", "Ohne Warnweste komme ich nicht", "Der Preis ist gefallen"]) expect(t(q), q).not.toMatch(/112/u);
+  });
   it("clé AUS, ou compte sans nom : l'écran d'hier", () => { expect(u("Bin fertig", { k: { drole: null } })).toBeNull(); an.wert = false; expect(u("Bin fertig")).toBeNull(); });
 });
