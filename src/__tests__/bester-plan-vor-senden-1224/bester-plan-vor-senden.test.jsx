@@ -94,7 +94,8 @@ describe("le meilleur plan avant « Plan senden » · le message pour la feuille
     const v = V(), g = gesteAus(v, besterPlanSicht(v, porten), { ruf: "r1" });
     expect(g.schichten).toEqual([{ id: S1, bau: "Beispielhausen Bf", von: 1000, personen: [{ name: "Ida Beispiel", id: "m7", funktion: "200 HELFER" }], fahrzeug: null },
       { id: S2, bau: "Beispielhausen Bf", von: null, personen: [], fahrzeug: { name: "XX-UE 101", id: "f1", fahrer: "Linus Muster", fahrerId: "m9" } }]);
-    expect(g.offen.map((x) => x.profil)).toEqual(["einsatzleiter", "unterkunft"]);   // le lit une seule fois ; jamais la paie   // jamais la paie
+    expect(g.offen.map((x) => x.profil)).toEqual(["unterkunft"]);   // « nicht zugesagt » : la feuille le dit elle-même, pas deux fois
+    expect(JSON.stringify(g.offen)).not.toMatch(/Verfügbarkeit nicht erklärt|für 200/);   // le lit une seule fois ; jamais la paie   // jamais la paie
     const r = wahlLesen(g);
     expect(r.ok).toBe(true);
     expect(r.wahl.schichten).toHaveLength(2);

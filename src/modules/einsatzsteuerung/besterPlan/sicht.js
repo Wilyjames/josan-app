@@ -120,7 +120,11 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
     if (!s.person) return null;
     const fm = /^(.+?) auf „/.exec(s.text);
     if (!e.personen.some((p) => p.name === s.person)) e.personen.push({ name: s.person, id: s.personId.startsWith("name:") ? "" : s.personId, funktion: txt(fm && fm[1]) });
-    for (const t of s.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${s.person}: ${t}`, text: `${s.person}: ${t}` });
+    for (const t of s.offen) for (const teil of t.split(/;\s*/)) {   // les mots de la carte, pas ceux du moteur (« Nachweis für 200 »)
+      if (/Verfügbarkeit nicht erklärt|nicht zugesagt/.test(teil)) continue;   // la feuille le dit elle-même (« hat noch nicht zugesagt »)
+      const k = klaerung(teil, s.person).text.replace(/\.$/, "");
+      if (!offen.some((x) => x.text === k)) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: k, text: k });
+    }
   }
   for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text.replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
