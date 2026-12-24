@@ -1130,3 +1130,10 @@ Six gestes joués sur le banc, dans les deux modes, puis les mêmes sur h124. Ca
 2. Une clé du serveur cache cette date, avec les motifs, à tous les profils qui ne décident pas des demandes ; elle est allumée depuis la mi-novembre.
 3. L'éteindre montrerait aussi plus de choses à d'autres profils (Material, Fuhrpark, Unterkunft …) ; nous n'y touchons pas.
 4. À décider : le QM doit-il voir la date de la demande, et seulement la date ? Si oui, on l'ajoute pour lui seul.
+
+## 24.12., 09:40 (Berlin) — Clôturer les heures du mois pendant une panne, clés de maintenant : BON
+Version h124 (c2a7bf47348), fix:monat_ungelesen_1224 allumée, profil Lohn, 1440, données inventées.
+- Serveur coupé après la 1re Schicht de 30 : « 1 Schicht abgerechnet. 29 Schichten nicht », avec « Monatsabschluss nicht gelesen. Die Änderung ist gesperrt, bis er gelesen ist. » La phrase « dieses Profil darf … nicht ändern » ne sort plus.
+- Serveur revenu : second envoi « 29 Schichten abrechnen » → 30 au serveur, aucune en double.
+- Petit : 40 s après le retour, l'ancienne liste « 29 nicht » est encore là, jusqu'au second envoi. Elle dit ce qui s'est passé, elle n'est pas fausse.
+- Lots mis dans la file : 82f72c3a898 (QM), c07ba6afb65 (stock de la semaine), 2b6d7cfb330 (lignes du LAUF-4). Trois rouges de tagesbericht existent déjà sur h137 sans moi : app-kopplung, erfassungs-stand ⑤, train11.
