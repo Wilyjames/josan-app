@@ -16,6 +16,6 @@ describe("einfachSatz", () => {
   });
   it("Mein digitaler Zwilling : die Phrase steht im Kopf vor den Zahlen, hinter dem Schalter, und nur wenn gelesen", () => {
     const q = fs.readFileSync("src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx", "utf8"), i = q.indexOf('data-anker="zn.satz"'), j = q.indexOf('className="zn-tafel-zahl"');
-    expect(i).toBeGreaterThan(0); expect(i).toBeLessThan(j); expect(q).toContain("bestand && zwillingEinsAn() && einfachSatz(bestand) ?");
+    expect(i).toBeGreaterThan(0); expect(i).toBeLessThan(j); expect(q).toContain("bestand && zwillingEinsAn() && einfachSatz(bestand, { mitlesen: nurMit }) ?");   // JUMEAU-2 : avec « nur mitlesen »
   });
 });
