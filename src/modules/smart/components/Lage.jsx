@@ -38,6 +38,7 @@
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
 import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
+import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » (clé zwilling:ein_gedaechtnis_1224)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
@@ -573,6 +574,7 @@ export default function Lage({
           lage={l.auftraege.gelesen ? auftraegeLage(l.auftraege.liste, { jetzt: jetzt ? String(jetzt) : null }) : null}
           onAnnehmen={onAuftragAnnehmen} onVerwerfen={onAuftragVerwerfen} />
       </section>
+      <GelerntHost profil={drole} drole={drole} wo="lage" />
         </div>
       </details></NachZahlen>
     </section>

@@ -19,9 +19,11 @@ Lot 7 : la page calme « Das habe ich gelernt » (`src/modules/gedaechtnisEins12
 
 Lot 6 : prévu → réel, sans table. Le « Ja » de « Ein Ziel, drei Pläne » laisse au Verlauf ce qu'il a prévu (par jour, des identifiants, aucun nom). `zielPlan1224/planIst.js` compare cette trace à la semaine relue : « Baustelle X, KW 2, Plan B: 13 von 15 geplanten Einsätzen blieben wie geplant, 2 wurden umbesetzt oder gestrichen », avec ce qui est abgerechnet. Un jour pas encore passé ne compte pas ; un plan repris par « Rückgängig » est dit. Ces lignes entrent dans la même liste (source « Geplant und wirklich gelaufen »).
 
+Montage (décision COORD 24.12) : une seule page, trois portes, rien en haut. `GelerntTuer.jsx` est une ligne calme (« 12 Sachen gelernt. · Ansehen ») qui ouvre la page sur place ; `GelerntHost.jsx` est la prise légère (clé éteinte : rien n'est chargé). Posée dans la Lage de Smart (`smart/components/Lage.jsx`, après « Deine Aufträge an Wily ») et chez Wily sous les réponses (`assistent/components/AssistentFrage.jsx`, avant la saisie) : une ligne et un import dans chacun.
+
 ## Ce qui ne change pas
 
-Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La page n'est pas encore montée dans Wily, Smart et la ville (à faire avec JUMEAU-1 et S2).
+Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La maison de la mémoire dans la ville n'a pas encore la porte (prise demandée à JUMEAU-1).
 
 ## Essais
 
