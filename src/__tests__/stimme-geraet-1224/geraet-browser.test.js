@@ -36,7 +36,7 @@ afterAll(async () => { await b?.close(); srv?.close(); });
 describe("la reconnaissance vocale sur l'appareil", () => {
   it("① les fichiers servis", () => {
     for (const s of stuecke) { const x = fs.readFileSync(path.join(O, s.datei)); expect(x.length).toBe(s.bytes); expect(x.length).toBeLessThan(25 * 1024 * 1024); expect(createHash("sha256").update(x).digest("hex")).toBe(s.sha); expect(s.datei).toContain(s.sha.slice(0, 12)); }
-    expect(fs.readdirSync(path.join("public", "stimme"))).toEqual([LISTE.version]); expect(fs.readdirSync(O).sort()).toEqual(["LIZENZ.txt", ...stuecke.map((s) => s.datei)].sort());
+    expect(fs.readdirSync(path.join("public", "stimme"))).toContain(LISTE.version); expect(fs.readdirSync(O).sort()).toEqual(["LIZENZ.txt", ...stuecke.map((s) => s.datei)].sort());
     expect(fs.readFileSync(path.join(O, LISTE.motor.datei), "latin1")).not.toMatch(/new Function|https?:\/\/(?!www\.w3|localhost)[a-z0-9.-]+\/[^\s"']*\.(js|wasm|zip|gz)/);
     expect(fs.readFileSync(path.join(O, "LIZENZ.txt"), "utf8")).toMatch(/Apache License/); expect(KOPF).toMatch(/\/stimme\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
   });

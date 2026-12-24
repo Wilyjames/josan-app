@@ -20,6 +20,7 @@
 //  `false` = le navigateur ne porte pas l'API, `true` = portée.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { wily } from "./stimmeWily.js";
 
 export const STIMME_KEY = "josan:assistent:stimme";
 
@@ -351,13 +352,31 @@ export function stimmeFuer(sprache, w = fenster()) {
  *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
  *  elle est partie, ou si elle part dès que les voix du système arrivent.
  *  `onEnde` est appelé quand la lecture s'achève D'ELLE-MÊME (S092-8). */
-export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null } = {}) {
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, eigene = wily } = {}) {
   const sag = (grund) => {
     if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
     return false;
   };
-  if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   const t = String(text == null ? "" : text).trim();
+  //  24.12.2026 · DIE EIGENE STIMME VON WILY (stimmeWily.js) : überall derselbe Mann, auf dem Gerät gerechnet — auch auf
+  //  einem Gerät, das selbst gar nicht vorlesen kann. Ist sie da, spricht sie ; fällt sie mitten im Satz aus, übernimmt
+  //  die Stimme des Geräts. Ist sie noch nicht da, wird sie JETZT geholt (einmal, beim ersten « Vorlesen ») und dieses
+  //  eine Mal spricht die Stimme des Geräts.
+  if (t && sprache === "de" && eigene && schalterAn(WILY_STIMME_SCHALTER)) {
+    let s; try { s = eigene(w); } catch { s = null; }
+    if (s) {
+      if (s.da() === true) {
+        if (wartet) wartet();
+        try { if (w && w.speechSynthesis) w.speechSynthesis.cancel(); } catch { /* nichts zu beenden */ }
+        const ok = s.sprich(t, {
+          onEnde: () => { if (onEnde) { try { onEnde(); } catch { /* l'appelant ne casse pas la voix */ } } },
+          onFehler: () => { vorlesen(text, { sprache, w, onFehler, onEnde, onStimme, eigene: null }); },
+        });
+        if (ok) { if (onStimme) { try { onStimme({ art: "mann", name: "Thorsten", fern: false, eigen: true }); } catch { /* l'appelant ne casse pas la voix */ } } return true; }
+      } else { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }
+    }
+  }
+  if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   if (!t) return sag(STIMME_GRUND.LEER);
   if (wartet) wartet();   // une lecture neuve remplace celle qui attendait
 
@@ -412,7 +431,20 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   return true;
 }
 
+/** Macht die eigene Stimme von Wily bereit, OHNE zu sprechen und OHNE zu laden : nur wenn sie schon auf dem Gerät liegt.
+ *  Gerufen, wenn eine Frage abgeht : bis die Antwort da ist, ist die Stimme wach, und das erste Wort kommt schnell. */
+export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily, nochmal = true) {
+  if (String(sprache || "de").slice(0, 2) !== "de" || !schalterAn(WILY_STIMME_SCHALTER)) return false;
+  try {
+    const s = eigene(w); if (!s) return false; const d = s.da();
+    if (d === true) { s.bereit().catch(() => {}); return true; }
+    if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
+  } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }
+  return false;
+}
+
 export function vorlesenStoppen(w = fenster()) {
+  if (schalterAn(WILY_STIMME_SCHALTER)) { try { const s = wily(w); if (s) s.stoppen(); } catch { /* keine eigene Stimme */ } }
   if (wartet) wartet();
   if (!vorlesenVerfuegbar(w)) return false;
   try { w.speechSynthesis.cancel(); return true; } catch { return false; }
