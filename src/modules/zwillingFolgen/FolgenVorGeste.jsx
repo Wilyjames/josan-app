@@ -21,7 +21,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
-import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
+import { nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -35,6 +35,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-was b{font-weight:650;color:var(--tinte)}
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
+.zfg-hinweis{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--st-gefahr,inherit)}
 .zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
@@ -77,7 +78,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", onZurueck = null, onWeiter = null, weiter = "", frist = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -95,7 +96,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const tun = <div className="zfg-tun">
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
-    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "Geben" : "An die Einsatzleitung geben")}</button> : null}
+    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
@@ -126,6 +127,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
         {satz}
         {auf && !blatt ? null : tun}
       </div>
+      {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
       {blatt ? <Blatt kopf={satz} onZu={onAuf}>{detail}</Blatt> : detail}
     </section>
   </>);
@@ -144,7 +146,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
-  const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), [weiter, setWeiter] = useState(""), [fristWert, setFristWert] = useState(""), lauf = useRef(0);
+  const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), [weiter, setWeiter] = useState(""), [fristWert, setFristWert] = useState(""), [hinweis, setHinweis] = useState(""), lauf = useRef(0);
   useEffect(() => {
     if (!schluessel) return undefined;
     const nr = ++lauf.current; let lebt = true;
@@ -163,29 +165,36 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   }, [schluessel, rechnen, jetzt]);
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
-  const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const ohnePlatz = geste === "person_weg" && !!daten && daten.platz === false;
+  // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
+  const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung";   // un refus n'est pas une absence non plus
+  const plan = useMemo(() => (planRoh && ohneAbwesenheit ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, ohneAbwesenheit, ohnePlatz]);
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
-  const kann = useMemo(() => { try { return !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan]);
-  const mitKette = kette && (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null);
+  const kann = useMemo(() => { try { return !ohnePlatz && !(geste === "schicht_absagen" && !(daten && daten.vorher)) /* pas encore annulée : l'équipe est encore prise */ && !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan, ohnePlatz, geste, daten]);
+  const mitKette = kette && (geste === "bestaetigung" ? !!(daten && Array.isArray(daten.einsaetze) && daten.einsaetze.length) : (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null));
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
   if (!sicht && sonst && !still) return <FolgenZeile sicht={{ art: "ruhig", satz: sonst }} geste={geste} mehr={mehr} />;   // demandé par un clic : une réponse, même « pas lu »
   if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
   const nehmen = async (ev) => {
-    const knopf = mitKette ? gesteKnopf(ev && ev.currentTarget) : null;
+    const stelle = mitKette ? gesteStelle(ev && ev.currentTarget, geste) : null, knopf = stelle ? stelle.knopf : null;
+    if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
+    setHinweis("");
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
       if (knopf) {   // la chaîne : le geste d'abord (son bouton, ses questions), la feuille de la solution dès qu'il est dans l'app
-        const ort = globalThis.location ? globalThis.location.pathname : "", ST = await import("../../lib/storage.js");
+        const ort = globalThis.location ? globalThis.location.pathname : "", fest = daten;
+        const istDa = await gesteIstDa(geste, fest, (g.schichten || []).map((x) => x.id));
         knopf.click();
-        const k = await nachGeste({ takt: 1500, istDa: async () => antragGenehmigt({ antraege: await ST.sGet("state:antraege", null) }, daten.antrag.id), bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
+        const k = await nachGeste({ takt: 1500, istDa, bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
           dann: () => f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
-        if (k.art === "offen" && !k.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
+        if (k.art === "offen" && !k.wert) toast(tt(geste === "bestaetigung" ? "Eingetragen. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung." : "Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
         return;
       }
-      if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
+      if (!(await f({ ...(ohneAbwesenheit ? ohneAbwesenheitSchritt(g) : g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
   // le profil n'écrit pas au plan : la solution part comme Aufgabe à la Einsatzleitung (les règles des Aufgaben jugent ; aucun droit n'est changé)
@@ -206,10 +215,19 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnung eintragen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
 }
 
+/** « Le geste est-il dans l'app ? » : relu là où l'app l'écrit, jamais une copie en mémoire. */
+async function gesteIstDa(geste, daten, ids) {
+  if (geste !== "bestaetigung") { const ST = await import("../../lib/storage.js"); return async () => antragGenehmigt({ antraege: await ST.sGet("state:antraege", null) }, daten.antrag.id); }
+  const [R, LG, AS] = await Promise.all([import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"), import("../v2/anschluss/appStand.js")]), tag = String(daten.einsaetze[0].weekTag || ""), ziel = ersetzteEinsaetze(daten.einsaetze, ids);
+  return async () => {
+    const w = ((AS.appStand() || {}).weeks || []).find((x) => x && String(x.tag) === tag); if (!w) return false;
+    const { conf, conf2 } = await R.bestaetigungRepository.list(tag); return alleAbgelehnt(LG.wochenStatus(w, conf, conf2), ziel);
+  };
+}
 /** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */
 async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
 /** Qui ouvre la ville : la règle de son bouton (josan/oeffnen.js#stadtZeigen). Pas lu : pas de bouton. */

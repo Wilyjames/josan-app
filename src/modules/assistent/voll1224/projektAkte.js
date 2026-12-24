@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — PROJEKTE : anlegen, abschließen (archivieren), Nachtrag, Kundentermin. Les portes sont celles de l'écran « Projekte » (projekte/repository.js) et des Aufgaben.
-import { txt, klein, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
+import { txt, klein, orteImSatz, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { euro, zahlAusDe } from "../../../lib/format.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -93,7 +93,7 @@ const DING = "(?:baustellen?|projekte?s?)";
 const IM_PLAN = /\b(?:wochen)?plan\b|\bkw\b|\bwoche\b|\bschicht/iu;
 export const AKTE_GESTEN = Object.freeze([
   { id: "projektab", titel: "Projekt abschließen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:schlie(?:ß|ss)\\S*\\s.*\\bab\\b|(?:beende|archivier)\\S*\\s+(?:.*\\s)?${DING}\\b)`, "iu"),
-    passt: (s, welt) => !/^\S+\s+(?:\S+\s+){0,2}?(?:monat\S*|tag\S*|woche|kw|aufgabe\S*|abweichung\S*|unterweisung\S*|bericht\S*|ma(?:ß|ss)nahme\S*|lohn\S*|inventur|schicht\S*|vertrag\S*)(?=\s)/iu.test(s.replace(/^bitte\s+/iu, "")) && (new RegExp(`\\b${DING}\\b`, "iu").test(s) || projektNamen(welt).some((x) => enthaelt(s, x))), lesen: abschliessenLesen },
+    passt: (s, welt) => !/^\S+\s+(?:\S+\s+){0,2}?(?:monat\S*|tag\S*|woche|kw|aufgabe\S*|abweichung\S*|unterweisung\S*|bericht\S*|ma(?:ß|ss)nahme\S*|lohn\S*|inventur|schicht\S*|vertrag\S*)(?=\s)/iu.test(s.replace(/^bitte\s+/iu, "")) && (new RegExp(`\\b${DING}\\b`, "iu").test(s) || projektNamen(welt).some((x) => enthaelt(s, x)) || orteImSatz(s, welt).length > 0), lesen: abschliessenLesen },
   { id: "projektneu", titel: "Projekt anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:leg|erstell|eröffne|mach)\\S*\\s+(?:mir\\s+)?(?:(?:die|das|ein|eine|einen|aus)\\s+)?(?:neue[sn]?\\s+)?${DING}\\b|(?:leg|erstell|mach|übernimm)\\S*\\s+.*\\bauftrag\\b.*\\bals\\s+(?:neues\\s+)?projekt\\b)`, "iu"), passt: (s) => !IM_PLAN.test(s.replace(/:\s.*$/u, "")) && !/\bab\s*[.!]*$/iu.test(s), lesen: anlegenLesen },
   { id: "nachtrag", titel: "Nachtrag erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["nachtrag"], re: /^(?:bitte\s+)?(?:erstell|erfass|leg|schreib|mach|trag)\S*\s+(?:mir\s+)?(?:(?:ein|eine|einen|den|neuen)\s+)*nachtrag\b/iu, lesen: nachtragLesen },
   { id: "kundentermin", titel: "Kundentermin vorbereiten", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:bereite|plan|leg|trag|mach)\S*\s+.*\b(?:kundentermin|termin\s+(?:mit|beim?)\s+(?:dem\s+|der\s+)?kunden?)\b/iu, lesen: terminLesen },

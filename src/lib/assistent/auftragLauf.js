@@ -35,7 +35,7 @@ import { TUER } from "./auftragKatalog.js";
 import { ausgangVon, ausgangZurueck } from "./auftragWahl.js"; import { urteil, urteilRefus, ausstandBild, bleibtImAusstand, WARTET_AUF_NETZ } from "./antwortFehlt.js"; import { spurJetzt } from "../antwortSpur.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
-import { PERSONAL_WIDERRUF } from "./widerruf1224/personal.js";
+import { PERSONAL_WIDERRUF } from "./widerruf1224/personal.js"; import { SELBST_WIDERRUF } from "./widerruf1224/selbst.js"; import { laufGemerkt, laufFinden, laufZurueck } from "./laufSpeicher1224.js";
 
 /** Les refus de ce module, en allemand ; l'écran les traduit. */
 export const LAUF_REFUS = Object.freeze({
@@ -274,6 +274,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   }
 
   if (typeof tueren.jaMessen === "function" && !laufOffen({ bericht })) Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
+  if (opt.wahl === true && gemerkt) laufGemerkt({ id: eintrag.id, person: name, rueckgaengig: getan });   // S2 24.12 : l'onglet « Aufträge » peut encore le défaire
   return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
 }
 
@@ -283,7 +284,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
 /** Ce qu'on peut défaire, par porte. Une porte absente de cette table ne se
  *  défait pas : on le DIT, on ne l'invente pas. */
 const WIDERRUF = Object.freeze({
-  ...PERSONAL_WIDERRUF,
+  ...PERSONAL_WIDERRUF, ...SELBST_WIDERRUF,
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
@@ -325,7 +326,9 @@ export function rueckgaengigPlan(lauf) {
  *  n'est jamais envoyé par un retour en arrière, il est proposé.
  */
 export async function rueckgaengigAusfuehren(lauf, opt = {}) {
-  const plan = rueckgaengigPlan(lauf);
+  const da = lauf && lauf.auftragId ? laufFinden(lauf.auftragId) : null;   // S2 24.12 : la carte et l'onglet « Aufträge » défont le même ordre, une seule fois
+  if (da && da.zurueck) return { bericht: [{ porte: null, text: "Zurücknehmen", stand: SCHRITT_STAND.NICHT_VERSUCHT, refus: { code: "schon_zurueck", text: "Dieser Auftrag ist schon zurückgenommen." } }], vorschlaege: [], ok: true };
+  const plan = rueckgaengigPlan(da || lauf);
   const tueren = opt.tueren && typeof opt.tueren === "object" ? opt.tueren : {};
   const bericht = [], vorschlaege = [];
   for (const p of plan) {
@@ -363,5 +366,6 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
     } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
+  if (da) { let i = 0; const rest = plan.map((p) => (p.art === "gegenmeldung" ? null : bericht[i++])).map((b, k) => (b && ![SCHRITT_STAND.DURCH, SCHRITT_STAND.NICHT_VERSUCHT].includes(b.stand) ? k : -1)).filter((k) => k >= 0); laufZurueck(da.id, [...da.rueckgaengig].reverse().filter((_, k) => rest.includes(k)).reverse()); }
   return { bericht, vorschlaege, ok: !gefallenerSchritt(bericht) };
 }

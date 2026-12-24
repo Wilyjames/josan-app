@@ -12,11 +12,11 @@ export default function FehltInKosten({ fehlt, drole, goto, auf = null }) {
   const darf = new Set(drole ? ansichtenVon(drole) : []);
   const wort = (view, tab, text, tipp) => (goto && darf.has(view) ? <button type="button" data-ziel={view} title={tt(tipp)} onClick={() => goto(view, tab ? { tab } : undefined)}>{text}</button> : <span>{text}</span>);
   const teil = (z) => (auf ? <button type="button" data-ziel={z.view} aria-expanded={auf.offen === z.key} data-anker="statistik.kosten-fehlen-teil" onClick={() => auf.um(z.key)}>{tt(z.text)}</button> : tt(z.text));
-  const klammer = (x) => [x.grund ? grundText(x, tt) : null, ...(x.teile || []).map(teil)].filter(Boolean).map((s, i) => <span key={i}>{i ? ", " : ""}{s}</span>);
+  const klammer = (x) => [x.grund ? grundText(x, tt) : null, ...(x.teile || []).map(teil)].filter(Boolean).map((s, i, l) => <span key={i}>{i ? " " : ""}<span className="fehlt-teil">{i ? "" : "("}{s}{i < l.length - 1 ? "," : ")"}</span></span>);   // die Klammer bleibt an ihrem Wort
   return (
     <p className="fehlt-kosten" role="note" data-anker="statistik.fehlt-in-kosten">
       {liste.length ? <><b>{tt("In diesen Kosten fehlt:")}</b>{" "}
-        {liste.map((x, i) => <span key={x.key}>{wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} ({x.teile ? klammer(x) : grundText(x, tt)}){i < liste.length - 1 ? ", " : ". "}</span>)}
+        {liste.map((x, i) => <span key={x.key}>{x.saisie ? <button type="button" data-ziel={x.view} aria-expanded={auf.offen === x.saisie} title={tt("Hier eintragen")} onClick={() => auf.um(x.saisie)}>{tt(x.wort)}</button> : wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} {x.teile ? klammer(x) : `(${grundText(x, tt)})`}{i < liste.length - 1 ? ", " : ". "}</span>)}
         {tt("Der wirkliche Gewinn kann deshalb niedriger sein.")}</> : null}
       {satz ? <span data-teil="arbeitgeber"> {arbeitgeberText(satz, tt)}</span> : null}
       {ohneDatum ? <span data-teil="ohne-datum"> {wort("statkosten", null, `${ohneDatum} ${tt(ohneDatum === 1 ? "Kostenposition ohne Datum" : "Kostenpositionen ohne Datum")}`, "Kosten öffnen")} {tt(ohneDatum === 1 ? "zählt in jedem Zeitraum." : "zählen in jedem Zeitraum.")}</span> : null}

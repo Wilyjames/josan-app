@@ -37,20 +37,22 @@ function fuhrpark(p) {
   const vers = V.filter((v) => je.has(v.fahrzeugId) && !bezahlt(v)).map((v) => ({ art: "versicherung", id: v.id, name: wagenWort(je.get(v.fahrzeugId)), kennzeichen: txt(je.get(v.fahrzeugId).kennzeichen) || wagenWort(je.get(v.fahrzeugId)), nummer: txt(v.versicherungsnummer) }));
   const pannen = E.filter((e) => je.has(e.fahrzeugId) && ["panne", "unfall"].includes(e.typ) && (e.panneStatus === "erledigt" || e.status === "erledigt") && !plus(e.kosten) && !K.some((k) => k.ereignisId === e.id))
     .map((e) => ({ art: "panne", id: e.id, name: wagenWort(je.get(e.fahrzeugId)), kennzeichen: txt(je.get(e.fahrzeugId).kennzeichen) || wagenWort(je.get(e.fahrzeugId)), tag: tag(e.datum), was: e.typ === "unfall" ? "Unfall" : "Panne" }));
-  return { da: autos.length, eintraege: [...ohne, ...vers, ...pannen], teile: [ohne.length && wort(ohne.length, "Fahrzeug ohne Kosten", "Fahrzeuge ohne Kosten"), vers.length && wort(vers.length, "Versicherung ohne Beitrag", "Versicherungen ohne Beitrag"), pannen.length && wort(pannen.length, "Reparatur ohne Betrag", "Reparaturen ohne Betrag")] };
+  return { da: autos.length, autos: autos.map((f) => ({ id: f.id, name: wagenWort(f) })), eintraege: [...ohne, ...vers, ...pannen], teile: [ohne.length && wort(ohne.length, "Fahrzeug ohne Kosten", "Fahrzeuge ohne Kosten"), vers.length && wort(vers.length, "Versicherung ohne Beitrag", "Versicherungen ohne Beitrag"), pannen.length && wort(pannen.length, "Reparatur ohne Betrag", "Reparaturen ohne Betrag")] };
 }
 
+/** Wo die Miete dieses Hauses steht (kostenEintragen1224.js) : im laufenden Vertrag, sonst am Haus ; gibt es nur Verträge anderer Zeiten, bleibt es beim Schirm. */
+const mieteStelle = (h, V, mk) => { const v = V.find((x) => txt(x.von).slice(0, 7) <= mk && !(txt(x.bis) && txt(x.bis).slice(0, 7) < mk)); return v ? { vertragId: v.id } : V.length ? { nurSchirm: true } : txt(h.vertragsBeginn) ? {} : { ohneBeginn: true }; };
 /** Ein Haus, das in diesem Monat weder Miete noch Zahlung hat. Ein Vertrag, der vorbei ist, fehlt nicht. */
 function unterkunft(u, heute) {
   const mk = heute.slice(0, 7), haeuser = l(u.liste).filter(lebt);
   const e = haeuser.filter((h) => { const V = l(u.vertraege).filter((v) => v.unterkunftId === h.id), ende = txt(h.bis).slice(0, 10);
     if (V.length ? V.every((v) => txt(v.bis) && txt(v.bis).slice(0, 7) < mk) : ende && ende.slice(0, 7) < mk) return false;
     return !plus(sollKostenMonat(h, V, mk)) && ![...l(u.zahlungen).filter((z) => z.unterkunftId === h.id && plus(z.betragIst)), ...l(h.zahlungen).filter((z) => plus(z.betrag))].some((z) => txt(z.monat).slice(0, 7) === mk);
-  }).map((h) => ({ art: "unterkunft", id: h.id, name: txt(h.name) || "Unterkunft ohne Namen" }));
+  }).map((h) => ({ art: "unterkunft", id: h.id, name: txt(h.name) || "Unterkunft ohne Namen", ...mieteStelle(h, l(u.vertraege).filter((v) => v.unterkunftId === h.id && lebt(v) && txt(v.status) !== "Storniert"), mk) }));
   return { da: haeuser.length, eintraege: e, teile: [e.length && wort(e.length, "Unterkunft ohne Miete", "Unterkünfte ohne Miete")] };
 }
 function schulungen(s) { const da = l(s).filter(lebt), e = da.filter((x) => !plus(x.kosten)).map((x) => ({ art: "schulung", id: x.id, name: txt(x.thema) || "Schulung", tag: tag(x.von || x.datum) })); return { da: da.length, eintraege: e, teile: [e.length && wort(e.length, "Schulung ohne Kosten", "Schulungen ohne Kosten")] }; }
-function psa(s) { const da = l(s).filter((x) => lebt(x) && x.status !== "storniert"), e = da.filter((x) => !plus(x.betrag)).map((x) => ({ art: "psa", id: x.id, name: txt(x.artikelName) || "Schutzausrüstung", tag: tag(x.datum) })); return { da: da.length, eintraege: e, teile: [e.length && wort(e.length, "PSA-Bestellung ohne Betrag", "PSA-Bestellungen ohne Betrag")] }; }
+function psa(s) { const da = l(s).filter((x) => lebt(x) && x.status !== "storniert"), e = da.filter((x) => !plus(x.betrag)).map((x) => ({ art: "psa", id: x.id, name: txt(x.artikelName) || "Schutzausrüstung", tag: tag(x.datum), ...(x.status === "geliefert" ? { geliefert: true } : {}) })); return { da: da.length, eintraege: e, teile: [e.length && wort(e.length, "PSA-Bestellung ohne Betrag", "PSA-Bestellungen ohne Betrag")] }; }
 
 /** Der Schirm, auf dem der Betrag dieses Eintrags steht. */
 export const eintragView = (e, view) => (e.art === "versicherung" ? "fzversicherung" : e.art === "panne" ? "fzereignis" : view);
@@ -69,7 +71,7 @@ export function kostenFehlen(q, heute) {
   return FEHLT_MODULE.filter((m) => q && q[m.key] !== undefined).map(({ key, name, view, leer, fn }) => {
     if (q[key] === null) return { key, name, view, stand: "ungelesen", eintraege: [], teile: [], text: "nicht gelesen" };
     const r = fn(q[key], heute), teile = r.teile.filter(Boolean);
-    return { key, name, view, stand: r.eintraege.length ? "fehlt" : r.da ? "ok" : "leer", da: r.da, eintraege: r.eintraege, teile, text: r.eintraege.length ? teile.join(", ") : r.da ? "alles hat einen Betrag" : leer };
+    return { key, name, view, stand: r.eintraege.length ? "fehlt" : r.da ? "ok" : "leer", da: r.da, ...(r.autos ? { autos: r.autos } : {}), eintraege: r.eintraege, teile, text: r.eintraege.length ? teile.join(", ") : r.da ? "alles hat einen Betrag" : leer };
   });
 }
 

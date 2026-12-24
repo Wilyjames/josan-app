@@ -127,11 +127,15 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
     }
   }
   const fuerWen = L(sicht.klaeren).map((k) => k.text).find((x) => /^Zuerst die Abwesenheit von /.test(x));   // la feuille dit pour qui, comme la carte
-  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
+  // Ein Teil abgewählt (24.12., Fahrzeug allein gespielt) : was nur zu den abgewählten Schritten gehört, wird keine Aufgabe ; Titel und « Warum » sagen, was wirklich übernommen wird.
+  const raus = (s) => aus.has(s.nr) || weg.has(s.nr), teil = sicht.schritte.some(raus), wo = (t) => (/„[^“]+“, [^:]*\d{4}, \d\d:\d\d–\d\d:\d\d/.exec(t) || [""])[0], bleibtWo = new Set(sicht.schritte.filter((s) => !raus(s)).map((s) => wo(s.text)).filter(Boolean)), menschen = new Set([...je.values()].flatMap((e) => e.personen.map((p) => p.name))), autos = new Set([...je.values()].filter((e) => e.fahrzeug).map((e) => e.fahrzeug.id));
+  const gehoert = (h) => !teil || (h.profil === "unterkunft" || /^Zuerst die Abwesenheit/.test(h.text) ? menschen.size > 0 : !wo(h.text) || bleibtWo.has(wo(h.text)));
+  const titel = teil ? [menschen.size && `${menschen.size} ${menschen.size === 1 ? "Person springt" : "Personen springen"} ein`, autos.size && `${autos.size} ${autos.size === 1 ? "Fahrzeug wechselt" : "Fahrzeuge wechseln"}`].filter(Boolean).join(", ") || sicht.titel : sicht.titel;
+  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil) && gehoert(h)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
   if (!schichten.length) return null;
-  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.warum || "", ...(stand ? { stand } : {}), schichten, offen: bleibt };   // « Warum » : la raison du moteur, pas le titre redit
+  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `${teil ? "Teil des besseren Plans" : "Besserer Plan"}: ${titel}`.slice(0, 120), grund: teil ? "Du hast nur einen Teil des Plans gewählt. Wie viele Stunden dieser Teil allein rettet, ist nicht gerechnet." : sicht.warum || "", ...(stand ? { stand } : {}), schichten, offen: bleibt };   // « Warum » : la raison du moteur, pas le titre redit
 }
 
 /** Le lundi (JJJJ-MM-TT) du jour de Berlin. */

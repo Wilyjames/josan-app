@@ -6,9 +6,9 @@ import { berlinTag } from "../../../lib/dates.js";
 
 export const PERSON_TUER = Object.freeze({ AUFNAHME: "personAufnehmen" });
 const BSP = "Zum Beispiel: Bereite die Aufnahme von Bernd Neuling vor: Telefon 0170 1234567, Geburtstag 12.03.1990, Eintritt 01.02.2027, Wohnort Kassel";
-const RE = /^(?:bitte\s+)?(?:bereite\b.*\baufnahme\b(?!\S*antrag)|nimm\b.*\bneu\s+auf\b|(?:leg|lege|erstell|erstelle|erfass|erfasse)\b.*\b(?:neuen?\s+(?:mitarbeiter(?:in)?|person|kolleg(?:e|en|in))|als\s+(?:neuen?\s+)?mitarbeiter(?:in)?)\b)/iu;
+const RE = /^(?:bitte\s+)?(?:bereite\b.*\baufnahme\b(?!\S*antrag)|nimm\b.*\bneu\s+auf\b|nimm\s+(?:herrn?\s+|frau\s+)?\p{L}[\p{L}'’.-]*(?:\s+\p{L}[\p{L}'’.-]*){1,3}\s+auf[.!]*$|(?:leg|lege|erstell|erstelle|erfass|erfasse)\b.*\b(?:neuen?\s+(?:mitarbeiter(?:in)?|person|kolleg(?:e|en|in))|als\s+(?:neuen?\s+)?mitarbeiter(?:in)?)\b)/iu;
 const WORT = "[\\p{Lu}][\\p{L}'’.-]*(?:\\s+(?:von|van|de|der|den|el|al|zu|[\\p{Lu}][\\p{L}'’.-]*))*";
-const KOPF_NAME = [new RegExp(`\\b[Aa]ufnahme\\s+von\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})`, "u"), new RegExp(`^(?:[Bb]itte\\s+)?[Nn]imm\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})\\s+neu\\s+auf`, "u"), new RegExp(`^(?:[Bb]itte\\s+)?\\p{L}+\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})\\s+als\\s+`, "u"), new RegExp(`(?:[Mm]itarbeiter(?:in)?|[Pp]erson|[Kk]olleg(?:e|en|in))\\s+(${WORT})(?:\\s+an)?$`, "u")];
+const KOPF_NAME = [new RegExp(`\\b[Aa]ufnahme\\s+von\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})`, "u"), new RegExp(`^(?:[Bb]itte\\s+)?[Nn]imm\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})\\s+(?:neu\\s+)?auf\\b`, "u"), new RegExp(`^(?:[Bb]itte\\s+)?\\p{L}+\\s+(?:Herrn?\\s+|Frau\\s+)?(${WORT})\\s+als\\s+`, "u"), new RegExp(`(?:[Mm]itarbeiter(?:in)?|[Pp]erson|[Kk]olleg(?:e|en|in))\\s+(${WORT})(?:\\s+an)?$`, "u")];
 const FELDER = [
   ["email", /^(?:e-?mail|mail)(?:-?adresse)?:?\s+(.+)$/iu], ["tel", /^(?:telefon(?:nummer)?|tel\.?|handy(?:nummer)?|mobil|nummer):?\s+(.+)$/iu],
   ["geburtstag", /^(?:geburtstag|geburtsdatum|geboren(?:\s+am)?|geb\.?):?\s+(.+)$/iu], ["eintritt", /^(?:eintritt(?:\s+am)?|(?:beginnt|startet|fängt|kommt)(?:\s+am|\s+ab)?|ab|zum|beginn):?\s+(.+)$/iu],
