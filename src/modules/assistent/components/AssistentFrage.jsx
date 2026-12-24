@@ -516,7 +516,7 @@ export default function AssistentFrage({
     if (!ersetzt) { setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); }
     if (!fragen.wartet(e)) merken(q, fH || f, eintrag.zeit); if (zwei && !fragen.wartet(e)) zwillingAntwort(zwei, kontext, { alt: () => eintrag.f }).then((f2) => fadenSetzen(eintrag.id, { f: f2 })); /* EIN KOPF (S7-EINS) : la réponse parle aussi du cas ouvert dans la ville */ szenarioNachrechnen(e).then((e2) => { if (e2) fadenSetzen(eintrag.id, { e: e2, f: formulieren(e2, sprache) }); }, () => {});   /* Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> » — la lecture du simulateur commun (AUS : null, aucun appel) */ // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
   };
-  useAuftragPost({ an: gross, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
+  const auftragNimm = useAuftragPost({ an: gross, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
     const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null;
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); befehlNein(u.nein); return true; }
@@ -792,7 +792,7 @@ export default function AssistentFrage({
       ) : null}
 
       {gross && reiter === "heute" ? (
-        <HeuteReiter busy={laeuft} liste={kontext && kontext.drole ? { profil: kontext.drole, welt: fileWeltJetzt() || null, auftraege, jetzt, schreibRechte: kontext.schreibRechte || null, plan: () => { const w = weltBasis() || {}, d = w.data || {}; return { weeks: d.weeks, sd: d.stammdaten, antraege: w.antraege }; }, oeffnen: (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), onAuftrag: (a) => { if (a.ergaenzen) { setText(a.satz); setReiter("gespraech"); } else stellen(a.satz); } } : null}
+        <HeuteReiter busy={laeuft} liste={kontext && kontext.drole ? { profil: kontext.drole, welt: fileWeltJetzt() || null, auftraege, jetzt, schreibRechte: kontext.schreibRechte || null, plan: () => { const w = weltBasis() || {}, d = w.data || {}; return { weeks: d.weeks, sd: d.stammdaten, antraege: w.antraege }; }, oeffnen: (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), onAuftrag: (a) => { setReiter("gespraech"); auftragNimm(a); } } : null}
           lage={heuteLage({ profil: kontext && kontext.drole, welt: fileWeltJetzt() || null, auftraege,
             dauerauftraege: dauer, aufschuebe, jetzt: (jetzt || new Date()).toISOString() })}
           dauerListe={dauer}

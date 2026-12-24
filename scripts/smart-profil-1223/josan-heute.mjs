@@ -15,6 +15,13 @@ for (const drole of profile.split(",")) {
     const spa = (ort) => p.evaluate((o) => { history.pushState({ josanOrt: o }, "", o); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: o } })); }, ort);
     await s.geh("/lage"); await s.ruhig(20000, 1200); await p.waitForTimeout(4000);
     z.lage = eins(await p.locator('[data-anker="lage.beidir"]').innerText({ timeout: 15000 }));
+    // dans la Lage : la feuille d'une chose porte « Josan: … » ; un toucher et la carte attend chez Josan
+    await p.locator('[data-anker="lage.beidir"]').click(); await p.waitForTimeout(500); const reihen = p.locator('[data-anker="lage.liegt"] .zn-zeile-text');
+    for (let i = 0; i < Math.min(5, await reihen.count()); i += 1) {
+      await reihen.nth(i).click(); const k = p.locator(".zn-blatt .zn-knopf", { hasText: "Josan:" }).first();
+      if (await k.count()) { z.blatt = eins(await p.locator(".zn-blatt").innerText()); await k.click(); await p.waitForTimeout(6500); z.ausLage = { ort: new URL(p.url()).pathname, feld: await p.evaluate(() => (document.querySelector(".ja textarea, .ja input") || {}).value || ""), karten: await p.locator('[data-anker="assistent.befehl"]').count(), karte: eins(await p.locator('[data-anker="assistent.befehl"]').last().innerText({ timeout: 1500 }).catch(() => "")).slice(0, 300) }; break; }
+      await p.locator('[data-geste="zn-blatt-zu"]').click(); await p.waitForTimeout(200);
+    }
     const heute = async () => { await spa("/assistent"); await p.locator('[data-anker="assistent.reiter-heute"]').click({ timeout: 15000 }); await p.waitForSelector('[data-anker="assistent.heute.liste"]', { timeout: 10000 }); await s.ruhig(10000, 900); await p.waitForTimeout(1500); };
     await heute(); z.josan = eins(await p.locator('[data-anker="assistent.heute.stand"]').innerText());
     Object.assign(z, await p.evaluate(() => { const l = document.querySelector('[data-anker="assistent.heute.liste"]'); return { zeilen: [...l.querySelectorAll(".zn-zeile")].map((x) => x.innerText.replace(/\s*\n\s*/g, " | ")), abend: document.querySelector('[data-anker="assistent.heute.abend"]').innerText.replace(/\s*\n\s*/g, " | "), tag: (l.querySelector('[data-anker="profil.tag"]') || { innerText: "" }).innerText.replace(/\s*\n\s*/g, " | ").slice(0, 900), josanTag: [...l.querySelectorAll('[data-anker="profil.tag.josan"]')].map((x) => x.getAttribute("aria-label")), quer: document.documentElement.scrollWidth - innerWidth }; }));
