@@ -10,7 +10,7 @@ export function guete(s) {
   if (s.nr === 1) return s.wert == null ? s.grund : "Rechnung aus dem Vertrag, keine Schätzung aus der Vergangenheit.";
   if (s.wert == null) return s.grund;
   if (!s.geprueft) return "Noch nie geprüft: Behandle die Zahl als Hinweis.";
-  return `${s.geprueft} Mal nachgerechnet, im Mittel ${minutenText(s.fehler)} daneben${s.geprueft < 4 ? ". Für eine Spanne noch zu wenig." : "."}`;
+  return `${s.geprueft} Mal nachgerechnet, im Mittel ${minutenText(s.fehler)} daneben.`;
 }
 export const spanne = (s) => (s.spanne ? `${minutenText(s.spanne.von)} bis ${minutenText(s.spanne.bis)}` : null);
 /** La phrase d'un horizon : l'estimation d'abord, puis ce qui manque déjà, puis ce qu'on ne peut pas estimer. */

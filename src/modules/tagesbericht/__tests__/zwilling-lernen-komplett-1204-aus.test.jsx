@@ -14,7 +14,16 @@ import { describe, it, expect } from "vitest";
 import { PUR, RENDU, md5 } from "./_lernen-komplett-aus-szenen.js";
 import { LERNEN_KOMPLETT_SCHALTER } from "../zwillingLernenKomplett.js";
 
+/** Ordre du Chef, 24.12.2026 (plus de minimum de 5 cas dans zwillingLernen.js) : ces quatre écrans changent aussi clé AUS (la phrase « noch
+ *  kein erledigter Schritt … », la proposition à 4 cas). Leur empreinte est celle du 24.12 ; toutes les autres restent celles de la base. */
+const RENDU_1224 = {
+  lernKarteLeer: { md5: "640f90f99a3cdb3292a424118ad186af", laenge: 847 },
+  cockpitLernen: { md5: "5c7127bb07851e16de9e873bf8f028eb", laenge: 26883 },
+  cockpitEntlastung: { md5: "c9d4e1a3122678e1848cd37c4c6f6087", laenge: 27736 },
+  tabLernen: { md5: "08a953e0a07b2348bfb5fa900ea348f0", laenge: 26944 },
+};
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-lernen-komplett-1204-aus.json"), "utf8"));
+Object.assign(BASIS.rendu, RENDU_1224);
 const AUS = [{}, { [LERNEN_KOMPLETT_SCHALTER]: "aus" }, { [LERNEN_KOMPLETT_SCHALTER]: "AN" }, { [LERNEN_KOMPLETT_SCHALTER]: "an " }, { [LERNEN_KOMPLETT_SCHALTER]: true }];
 const hash = (h) => ({ md5: md5(h), laenge: h.length });
 /** Décision M10 65 : l'empreinte de la carte Entlastung repliée sous T10 « an », rendu premium de la porte visuelle M10-V5. */

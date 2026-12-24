@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1245, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 579, via une aide : 1246, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -170,6 +170,7 @@ src/__tests__/k1/umzug-u4-material-pglite.test.js
 src/__tests__/k1sig/signatur-bau-pglite.test.js
 src/__tests__/k3-wiedervorlage-geteilt-pglite.test.js
 src/__tests__/k4-welle/k4-welle-kopf-stand-fiche-pglite.test.js
+src/__tests__/k4/a5-annahme-geht-allein-1224-pglite.test.js
 src/__tests__/k4/backfill-phase1-sicher-pglite.test.js
 src/__tests__/k4/dokumente-nachspielen-kollision-pglite.test.js
 src/__tests__/k4/duplikat-suche-pglite.test.js
@@ -1815,6 +1816,7 @@ src/modules/zwillingRegler/leitstand/__tests__/q2-kette-woche-wer-wann-pglite.te
 src/modules/zwillingRegler/messung/__tests__/messung-alles-1213-pglite.test.js
 src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-1223-pglite.test.js
 src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-klasse-1223-pglite.test.js
+src/modules/zwillingRegler/selbst/__tests__/schwellen-zahlen-1224-pglite.test.js
 src/modules/zwillingRegler/stufe5/__tests__/stufe5-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/alle-sinne-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/ausfall-1213-pglite.test.js

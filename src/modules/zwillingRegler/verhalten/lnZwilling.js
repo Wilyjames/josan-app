@@ -12,14 +12,14 @@
 //   · CONTRÔLE AVANT ENVOI : ANr absente ou sans chiffre (« lettres »), fonction manquante sur une personne, aucune
 //     Sicherungsaufsicht pour signer, client absent → à compléter AVANT que le LN parte ;
 //   · RÜCKLAUF PRÉVU : délai habituel de retour du client = médiane (jours) entre le jour et le dépôt, sur ses LN
-//     passés (≥ 3) ; sinon sur tous les clients (≥ 3) ; sinon aucun délai inventé. Retour attendu = jour + délai.
+//     passés, dès le premier ; sinon sur tous les clients ; sans aucun retour : aucun délai inventé. Retour attendu = jour + délai.
 //     Dépassé d'un jour ou plus → « jetzt nachfassen » ; sinon « erwartet bis … » ;
 //   · un LN refusé (« abgelehnt ») est à refaire, avec son motif tel que le LN-Management le montre déjà.
 //  Aucun montant, aucune donnée de santé ; les destinataires d'une relance restent ceux du geste existant (anmahnen).
 // ============================================================
 
 import { lnSchonDa1215, lnTitel1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000;   // hotfix:chiffres_ressourcen_1215 R8
-const MIN_PROBEN = 3;
+const MIN_PROBEN = 1;   // ordre du Chef, 24.12.2026 : plus de minimum inventé (hier 3) ; le nombre de LN est dit
 const LN_DA = new Set(["hochgeladen", "digital", "whatsapp", "excel", "geprueft"]);
 
 const iso = (d) => (d instanceof Date && !Number.isNaN(d.getTime()) ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "");
@@ -99,11 +99,11 @@ export function lnBefund({ liste = [], alle = null, heute = "", anmahnen = null,
     if (!fehlt.length) vorbereitet++;
     const g = gew.je(e);
     if (!g) {
-      zeilen.push({ key: e.key, tag: wann, klein: "ohne Gewohnheit", wer: wo, was: e.kunde || "", grund: "noch kein LN da — kein Rücklauf-Zeitpunkt bekannt", warum: ["Weniger als 3 frühere Rückläufe — der Zwilling nimmt keinen an."], ton: "info", rang: 4 });
+      zeilen.push({ key: e.key, tag: wann, klein: "ohne Gewohnheit", wer: wo, was: e.kunde || "", grund: "noch kein LN da — kein Rücklauf-Zeitpunkt bekannt", warum: ["Noch kein früherer Rücklauf — der Zwilling nimmt keinen an."], ton: "info", rang: 4 });
       continue;
     }
     const bis = t + g.tage * TAG;
-    const quelle = g.quelle === "kunde" ? `dieser Auftraggeber schickt meist nach ${g.tage} Tag${g.tage === 1 ? "" : "en"} zurück (${g.proben} LN)` : `LN kommen meist nach ${g.tage} Tag${g.tage === 1 ? "" : "en"} zurück (${g.proben} LN, alle Auftraggeber)`;
+    const quelle = g.proben === 1 ? `${g.quelle === "kunde" ? "dieser Auftraggeber schickte" : "ein LN kam"} einmal nach ${g.tage} Tag${g.tage === 1 ? "" : "en"} zurück (1 LN)` : g.quelle === "kunde" ? `dieser Auftraggeber schickt meist nach ${g.tage} Tag${g.tage === 1 ? "" : "en"} zurück (${g.proben} LN)` : `LN kommen meist nach ${g.tage} Tag${g.tage === 1 ? "" : "en"} zurück (${g.proben} LN, alle Auftraggeber)`;
     if (h - bis >= TAG) {
       nachfassen++;
       zeilen.push({ key: e.key, tag: wann, klein: "jetzt nachfassen", wer: wo, was: e.kunde || "", grund: ((n) => `seit ${n} Tag${n === 1 ? "" : "en"} überfällig`)(Math.round((h - bis) / TAG)), warum: [quelle, `erwartet bis ${kurz(bis)}`], ton: "orange", rang: 2, t: bis });

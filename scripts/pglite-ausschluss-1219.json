@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1859,
+ "anzahl": 1861,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -479,6 +479,7 @@
   "src/__tests__/k3-wiedervorlage-geteilt-pglite.test.js",
   "src/__tests__/k3-zuschlag/zuschlaege-recht-pglite.test.js",
   "src/__tests__/k4-welle/k4-welle-kopf-stand-fiche-pglite.test.js",
+  "src/__tests__/k4/a5-annahme-geht-allein-1224-pglite.test.js",
   "src/__tests__/k4/backfill-phase1-sicher-pglite.test.js",
   "src/__tests__/k4/dokumente-nachspielen-kollision-pglite.test.js",
   "src/__tests__/k4/duplikat-suche-pglite.test.js",
@@ -1852,6 +1853,7 @@
   "src/modules/zwillingRegler/messung/__tests__/messung-alles-1213-pglite.test.js",
   "src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-1223-pglite.test.js",
   "src/modules/zwillingRegler/q2rest/__tests__/prognose-datiert-klasse-1223-pglite.test.js",
+  "src/modules/zwillingRegler/selbst/__tests__/schwellen-zahlen-1224-pglite.test.js",
   "src/modules/zwillingRegler/stufe5/__tests__/stufe5-1213-pglite.test.js",
   "src/modules/zwillingZustand/__tests__/alle-sinne-1213-pglite.test.js",
   "src/modules/zwillingZustand/__tests__/ausfall-1213-pglite.test.js",

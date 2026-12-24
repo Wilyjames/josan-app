@@ -13,7 +13,7 @@
 // ============================================================
 import crypto from "node:crypto";
 import path from "node:path";
-import { PFADE, cssKritischAn } from "./css-kritisch-1221.mjs";
+import { PFADE, cssKritischAn } from "./css-kritisch-1221.mjs"; import { cssEntfalten, cssEntfaltenAn } from "./css-entfalten.mjs";
 
 export const VIRTUELL = "\0josan-css-datei-1223", TEXT = "\0josan-css-text-1223", NAME = "app-stil";
 const HOOK_NEU = PFADE.racine + "/src/hooks/useAppStilDatei1223.js", LADEN = PFADE.racine + "/src/lib/appStilLaden1223.js";
@@ -51,7 +51,7 @@ export async function appStilText(plugins = []) {
 /** Vite, au build seulement. `textPlugins` : les plugins qui réécrivent le CSS des gabarits (commentaires, sélecteurs). */
 export function cssDateiPlugin({ env = process.env, textPlugins = () => [], text = appStilText } = {}) {
   if (!cssDateiAn(env)) return [];
-  let fertig = null; const holen = () => fertig || (fertig = text(textPlugins()));
+  let fertig = null; const holen = () => fertig || (fertig = Promise.resolve(text(textPlugins())).then((r) => (cssEntfaltenAn(env) ? { ...r, css: cssEntfalten(r.css).css } : r)));   // 24.12 : les règles dont le sélecteur vient d'un `${…}` ne sont entières qu'ici
   const kandidat = /(?:^|\/)(?:styles(?:\.js)?|useAppStil(?:\.js)?)$/;
   return [{
     name: "z4-css-datei-1223", apply: "build", enforce: "pre",
