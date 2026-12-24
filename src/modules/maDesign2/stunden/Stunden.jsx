@@ -263,7 +263,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
-  const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
+  const leer = (t) => <div className="mx-none mx-q-leer">{planFehlt ? NG : tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
       {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}

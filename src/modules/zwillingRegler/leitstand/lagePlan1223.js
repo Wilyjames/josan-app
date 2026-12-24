@@ -1,7 +1,7 @@
 // LAGE KLAR (C2-NICHT-GELESEN, 23.12.2026) — ce que le Wochenplan sait d'une période vide et d'une Baustelle sans bilan. Lecture seule, PUR.
 //  Les phrases des étapes et des causes : lageKlar1223.js (sans aucun import, l'écran V2 le lit aussi).
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay } from "../../../lib/dates.js"; import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { endeText } from "../../../lib/einFenster1222.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { projektFuer } from "../../projekte/identitaet1222.js";
@@ -24,7 +24,7 @@ const summe = (l) => ({ schichten: l.length, personen: new Set(l.map((x) => x.pe
 /** Une période sans aucune Schicht finie : ce qui est planifié et quand vient le premier chiffre. */
 export function wocheLeer(weeks = []) {
   const l = (weeks || []).flatMap(schichten), s = summe(l);
-  if (!s.schichten) return { ...s, satz: "In diesem Zeitraum ist noch niemand eingeplant. Sobald Schichten im Wochenplan stehen, zählt hier jede Stunde." };
+  if (!s.schichten) return { ...s, satz: nichtAllesGeladen(QUELLE.plan) ? "Der Wochenplan ist gerade nicht geladen. Sobald er da ist, zählt hier jede Stunde." : "In diesem Zeitraum ist noch niemand eingeplant. Sobald Schichten im Wochenplan stehen, zählt hier jede Stunde." };
   const erste = l.map((x) => x.ende).filter(Boolean).sort()[0] || "";
   return { ...s, satz: `Geplant sind ${viele(s.schichten, "Schicht", "Schichten")} für ${viele(s.personen, "Person", "Personen")}. Noch keine ist zu Ende${erste ? `; die erste endet am ${de(erste.slice(0, 10))} um ${erste.slice(11, 16)}, danach stehen hier die Stunden` : ""}.` };
 }

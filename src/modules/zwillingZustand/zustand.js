@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -134,7 +134,7 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
-  if (!messung || !messung.gemessen.length) return false;
+  if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
   wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const eilt = gewachsen(messung);   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
@@ -238,7 +238,13 @@ function sofortPlanen(warte, jetzt, planen) {
 export function messungIstGanz() { if (ABGLEICH !== "laeuft" || !wartend) return; sofortNr += 1; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }
 function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; } HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); }
 /** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
-export function abgleichGelesen() { if (sofortAn() && !wartend) katalogLernen(STAND, GEMESSEN); if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
+// 24.12 : deux publications qui se suivent de près. La relecture de la première, partie avant que la seconde soit rangée, ne connaît pas encore tout : le nombre reculait un instant (102, 98, 102).
+let BEGONNEN = 0, BEENDET = 0;
+/** laden.js : une publication part ; la réponse est là (ou l'échec) → l'appel rendu. */
+export const meldungLaeuft = () => { BEGONNEN += 1; let zu = false; return () => { if (!zu) { zu = true; BEENDET += 1; } }; };
+/** À prendre quand une relecture PART ; à rendre à abgleichGelesen. */
+export const leseMarke = () => (BEGONNEN === BEENDET ? BEGONNEN : -1);
+export function abgleichGelesen(marke = BEGONNEN) { if (marke !== BEGONNEN) return; if (sofortAn() && !wartend) katalogLernen(STAND, GEMESSEN); if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
 export const abgleichStand = () => ABGLEICH;
 
 /** 23.12.2026 — UNE CAUSE, UNE LIGNE. « Frist heute: Rechnung fehlt » (pré-alerte du serveur) répète le fait qu'elle surveille,

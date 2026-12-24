@@ -71,7 +71,7 @@ describe("n°4 · supprimer : l'entrée d'abord, le fichier ensuite", () => {
 // ------------------------------------------------------------ n°9 / n°10 LN
 const SETREC = stueck("  const setRec=(bi,d,rec)=>{", "setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};");
 const ZAEHLEN = stueck("  const lnAblehnungZaehlen=(r,motiv)=>{", "return anzahl;") + "\n  };";
-const ABLEHNEN = stueck("  const ablehnen=async(r)=>{", 'toast(tt("Abgelehnt — Uploader informiert"));};');
+const ABLEHNEN = stueck("  const ablehnen=async(r)=>{", 'else toast(tt("Abgelehnt"));};');
 function ln({ an, antwort = true }) {
   const spur = [];
   const deps = {
@@ -80,7 +80,7 @@ function ln({ an, antwort = true }) {
     setLnState: (v) => { spur.push(["schreiben", typeof v === "function" ? v({ fremd: 1 }) : v]); return Promise.resolve(antwort); },
     LN_ESKALATION_SCHWELLE: 2, notificationsRepository: { sende: () => { spur.push(["teamleiter"]); return Promise.resolve(); } },
     lnAblehnungEskalieren: () => { spur.push(["koordination"]); return Promise.resolve(); }, lnAkteur: () => "LN", dateLabel: (d) => String(d),
-    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: () => {},
+    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: () => {}, erstNachAntwort: () => {},
     updateWeek: () => spur.push(["plan"]), weekTag: "KW49", lnNotify: () => spur.push(["notify"]), lnLog: () => {},
   };
   const f = new Function(...Object.keys(deps), `${SETREC}\n${ZAEHLEN}\n${ABLEHNEN}\nreturn ablehnen;`)(...Object.values(deps));

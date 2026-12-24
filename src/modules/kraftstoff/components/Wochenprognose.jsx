@@ -9,7 +9,7 @@
 //  Lecture : `useWochenPrognose`, `useWochenBuch` ; écriture : le magasin du
 //  module (porte de droit kraftstoff). Rien n'est bloqué ailleurs.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -34,7 +34,7 @@ const STATUS_WORT = {
 const ORT_WORT = { [ORT_QUELLE.TREFFPUNKT]: "Treffpunkt", [ORT_QUELLE.BASIS]: "Baustellenadresse", [ORT_QUELLE.GESCHAETZT]: "geschätzt" };
 
 function Summe({ s }) {
-  if (!s || !s.anzahl) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  if (!s || !s.anzahl) return <span className="kfv-leer">{tt(leerSatz("keine Fahrt im Plan", QUELLE.kraftstoff))}</span>;
   // A4 23.12 : aucun trajet chiffré — « 0,00 € · 0 km · 0 l » se lisait comme une prévision de zéro
   if (s.offen >= s.anzahl) return <span className="kfv-offen">{`${tt("nicht berechnet")} · ${s.anzahl} ${tt(s.anzahl === 1 ? "Fahrt" : "Fahrten")}`}</span>;
   return (
@@ -175,7 +175,7 @@ export default function Wochenprognose({ lt, weeks = [], mitarbeiter = [], preis
         {rahmen.naechste && fehler && <div className="kfv-leer">{tt("Die Prognose konnte nicht gelesen werden.")}</div>}
         {prognose && <PrognoseTabelle prognose={prognose} />}
         <h4>{tt("Soll/Ist vergangener Wochen")}</h4>
-        {!rahmen.vergangene.length && <div className="kfv-leer">{tt("Keine vergangene Woche im Plan.")}</div>}
+        {!rahmen.vergangene.length && <div className="kfv-leer">{tt(leerSatz("Keine vergangene Woche im Plan.", QUELLE.kraftstoff))}</div>}
         {vw && (
           <>
             <JosanWahl className="inp kfv-woche" value={vw.tag} aria-label={tt("Woche")} onChange={(e) => setVergangen(e.target.value)}>

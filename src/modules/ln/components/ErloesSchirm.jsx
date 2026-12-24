@@ -117,7 +117,7 @@ import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export 
               </tbody>
             </table></div>}
         {geldUngelesen && geld && geld.zeilen.length > 0 ? <div className="hint" role="status" data-anker="erloes-geld-nicht-gelesen">{tt("Geldeingang je Baustelle nicht berechnet — Rechnungsausgang, Finanzen oder Zuordnung nicht gelesen.")}</div> : geld && geld.zeilen.length > 0 &&
-          <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
+          <div className="table-scroll ts-karten" style={geld.zeilen.length > 4 ? undefined : { maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten" data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>

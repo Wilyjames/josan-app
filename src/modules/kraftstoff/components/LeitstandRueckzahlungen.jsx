@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -148,7 +148,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           <span className="sec-t">{tt("ERKANNTE FÄLLE — GELD MUSS ZURÜCK")} ({faelle.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant.")}</div>
-          {durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen" style={{ marginTop: 8 }}>{tt("Durchführung nicht gelesen — offene Fälle nicht geprüft.")}</div>}{!durchUngelesen && !faelle.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein offener Fall — alles sauber.")}</span></div>}
+          {durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen" style={{ marginTop: 8 }}>{tt("Durchführung nicht gelesen — offene Fälle nicht geprüft.")}</div>}{!durchUngelesen && !faelle.length && <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Kein offener Fall — alles sauber.", QUELLE.kraftstoff))}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
             {faelle.map((f) => (
               <div key={f.anfrage.id} className="kf-item rot">
@@ -195,7 +195,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length}{differenzen.length !== offeneDifferenzen.length ? ` ${tt("offen")} · ${differenzen.filter((d) => d.status === "ausgeglichen").length} ${tt("ausgeglichen")}${differenzen.some((d) => d.status === "verborgen") ? ` · ${differenzen.filter((d) => d.status === "verborgen").length} ${tt("verborgen")}` : ""}` : ""})</span>{/* AUD-D11-405 (04.11.2026) : « (0) » au-dessus de six différences listées — le titre compte les ouvertes ET dit les soldées */}</div>
         <div className="sec-b">
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
-          {!differenzen.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.")}</span></div>}
+          {!differenzen.length && <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.", QUELLE.kraftstoff))}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
             {differenzen.map((d) => (
               <div key={d.beleg.id} className={"kf-item " + (d.status === "offen" ? "orange" : "")}>
@@ -227,7 +227,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
         <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
           <span className="sec-t">{tt("OFFENE RÜCKZAHLUNGEN")} ({offene.length})</span></div>
         <div className="sec-b">
-          {!offene.length && <div className="hint">{tt("Keine offene Rückzahlung.")}</div>}
+          {!offene.length && <div className="hint">{tt(leerSatz("Keine offene Rückzahlung.", QUELLE.kraftstoff))}</div>}
           <div className="kf-liste">
             {offene.map((r) => (
               <div key={r.id} className="kf-item orange">

@@ -204,15 +204,15 @@ const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                     
     n("div", "fgrid no-print", [lab("", "Verbrauch (L/100 km)", `${FG}:196`), lab("", "Kraftstoffpreis (€/L)", `${FG}:199`)])])]),   // :185, :195-:199
 ]);
 const PS = n("section", "sec rf-personal-root rf-personal-schulungen", [kopf("SCHULUNGEN"), n("div", "sec-b", [   // VB:1561, :1571
-  note("Während der Schulung (Probe)."),                                                  // :1584
+  note("Während der Schulung (Probe)."),                                                  // :1732 (24.12.: unten)
   n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Stunden/Tag", `${VB}:1606`), lab("lbl", "Kosten (€)", `${VB}:1611`)])])])]);   // :1586, :1587, :1605-:1611
 const PK = n("div", "jt-tor rf-personal-root rf-personal-kosten", [                      // VB:3102
   n("section", "sec kos-bereich", [kopf("KOSTEN"), n("div", "sec-b", [n("div", "kf-liste", [   // :2259, :2270, :2271
-    note("Diese Kosten fließen (Probe)."),                                                // :2272
+    note("Diese Kosten fließen (Probe)."),                                                // :2465
     n("div", "kf-item", [n("div", "kf-liste kos-vpf-liste", [n("div", "kos-vpf-z", [n("b", "kos-vpf-n", ["Baustelle Probe"]), zf(`${VB}:2306`)])])]),   // :2293, :2296, :2298, :2306
     n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Betrag (€) *", `${VB}:2331`)])])])])])]);   // :2318, :2321, :2330-:2331
 const PP = n("div", "jt-tor rf-personal-root rf-personal-psa", [n("div", "kf-lt", [      // VB:3103, :2768
-  n("section", "sec", [kopf("PSA"), n("div", "sec-b", [note("Ausgabe & Bestellung (Probe)."),   // :2787, :2794, :2795
+  n("section", "sec", [kopf("PSA"), n("div", "sec-b", [note("Ausgabe & Bestellung (Probe)."),   // :2787, :2794, :2840
     n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Bestand", `${VB}:2806`), lab("lbl", "Mindestbestand", `${VB}:2808`)])])])]),   // :2797, :2798, :2805-:2808
   n("section", "sec", [kopf("BESTELLUNGEN"), n("div", "sec-b", [                         // :2844, :2858
     n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Menge *", `${VB}:2878`), lab("lbl", "Betrag (€)", `${VB}:2882`)])])])])])]);   // :2868, :2869, :2877-:2882
@@ -433,14 +433,14 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
     L(FB, 289, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 336, "<FgStatistik ");
     L(FG, 163, '<section className="sec">'); L(FG, 166, '<div className="sec-b">'); L(FG, 167, '<div className="hint">'); L(FG, 185, '<div className="fgrid no-print"');
     L(FG, 195, '<label>{tt("Verbrauch (L/100 km)")}'); L(FG, 196, '<ZahlFeld className="inp" nachkomma={1}'); L(FG, 198, '<label>{tt("Kraftstoffpreis (€/L)")}'); L(FG, 199, '<ZahlFeld className="inp" nachkomma={3}');
-    L(VB, 1561, '<section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">'); L(VB, 1571, '<div className="sec-b">'); L(VB, 1584, '<div className="hint">');
+    L(VB, 1561, '<section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">'); L(VB, 1571, '<div className="sec-b">'); L(VB, 1732, '<div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Während der Schulung');
     L(VB, 1586, '<div className="kf-item blau"'); L(VB, 1587, '<div className="fp-form">'); L(VB, 1605, '<label className="lbl">{tt("Stunden/Tag")}'); L(VB, 1606, '<ZahlFeld className="inp w-menge"');
     L(VB, 1610, '<label className="lbl">{tt("Kosten (€)")}'); L(VB, 1611, '<ZahlFeld className="inp" geld');
-    L(VB, 2259, '<section className="sec kos-bereich">'); L(VB, 2270, '<div className="sec-b">'); L(VB, 2271, '<div className="kf-liste">'); L(VB, 2272, '<div className="hint">');
+    L(VB, 2259, '<section className="sec kos-bereich">'); L(VB, 2270, '<div className="sec-b">'); L(VB, 2271, '<div className="kf-liste">'); L(VB, 2465, '<div className="hint">');
     L(VB, 2293, '<div className="kf-item">'); L(VB, 2296, '<div className="kf-liste kos-vpf-liste">'); L(VB, 2298, 'className="kos-vpf-z"'); L(VB, 2306, '<ZahlFeld className="inp w-betrag" geld');
     L(VB, 2318, '<div className="kf-item blau" data-anker="verwaltung-kosten-erfassen">'); L(VB, 2321, '<div className="fp-form">'); L(VB, 2330, '<label className="lbl">{tt("Betrag (€)")}');
     L(VB, 2331, '<ZahlFeld className="inp w-betrag kos-betrag" geld');
-    L(VB, 2768, '<div className="kf-lt">'); L(VB, 2787, '<section className="sec">'); L(VB, 2794, '<div className="sec-b">'); L(VB, 2795, '<div className="hint">');
+    L(VB, 2768, '<div className="kf-lt">'); L(VB, 2787, '<section className="sec">'); L(VB, 2794, '<div className="sec-b">'); L(VB, 2840, '<div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Ausgabe & Bestellung');
     L(VB, 2797, '<div className="kf-item blau"'); L(VB, 2798, '<div className="fp-form">'); L(VB, 2805, '<label className="lbl">{tt("Bestand")}'); L(VB, 2806, '<ZahlFeld className="inp" min="0" value={artForm.bestand}');
     L(VB, 2807, '<label className="lbl">{tt("Mindestbestand")}'); L(VB, 2808, '<ZahlFeld className="inp" min="0" value={artForm.mindest}');
     L(VB, 2844, '<section className="sec">'); L(VB, 2858, '<div className="sec-b">'); L(VB, 2868, '<div className="kf-item blau"'); L(VB, 2869, '<div className="fp-form">');

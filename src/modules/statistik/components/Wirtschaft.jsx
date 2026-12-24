@@ -281,6 +281,7 @@ function WirtschaftInhalt({ ctx }) {
   }, [geld, forderungen, zeile, selEff, achse, res.periode, anker]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
+  const [szAuf, setSzAuf] = useState(() => !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:620px)").matches));
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
     stunden: "", satzAlt: "", satzNeu: "", reBetrag: "" });
   const [szErgebnis, setSzErgebnis] = useState(null);
@@ -439,7 +440,7 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ④ QUI PÈSE ---------- */}
       <section className="sec"><div className="sec-b">
-        <h3 className="wis-h3" data-anker="wirtschaft.beitraege">{tt("Wer trägt die Lücke")}</h3>
+        <h3 className="wis-h3" data-anker="wirtschaft.beitraege">{tt("Wer trägt die Lücke")}{beitraege.rang.length > 4 ? ` (${beitraege.rang.length})` : ""}</h3>
         {beitraege.doppeltVermieden > 0 &&
           <p className="wis-hinweis" data-anker="wirtschaft.beitraege.doppelt">
             {euro(beitraege.doppeltVermieden)} {tt("wurden NICHT zweimal gezählt — derselbe Euro finanziert nicht zwei Versprechen.")}
@@ -566,7 +567,9 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ⑦ LE SIMULATEUR ---------- */}
       <section className="sec"><div className="sec-b">
-        <h3 className="wis-h3" data-anker="wirtschaft.simulator">{tt("Szenario")}</h3>
+        {/* 24.12. : au téléphone, le calculateur est fermé sur son titre (la page faisait onze écrans) ; au bureau il reste ouvert */}
+        <details className="wis-falte" open={szAuf} onToggle={(e) => setSzAuf(e.currentTarget.open)}>
+        <summary><h3 className="wis-h3" data-anker="wirtschaft.simulator">{tt("Szenario")}</h3></summary>
         <p className="wis-hinweis" data-anker="wirtschaft.simulator.hinweis">
           {tt("Szenario — es wird nichts gebucht: kein Lohn, keine Rechnung, keine Kostenposition.")}
         </p>
@@ -624,6 +627,7 @@ function WirtschaftInhalt({ ctx }) {
               ))}
             </ul>
           </div>}
+        </details>
       </div></section>
 
       {/* ---------- ⑧ LES BEFUNDE ---------- */}

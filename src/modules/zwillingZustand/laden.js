@@ -6,9 +6,9 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
-import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -23,11 +23,11 @@ const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   if (!an()) return null;
   if (vorabGesperrt("zwilling_fakten_lesen", {}, zwillingBuero)) return null;   // FIX-SERVEUR 16.12 B1 : pas de profil du bureau → pas d'appel
-  let d;
-  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
-  if (!d || !Array.isArray(d.fakten)) return null;
+  let d; if (rpc === echtesRpc) begonnen += 1; ersteDateiBeginnt();
+  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { ersteDateiGefallen(e && e.code); refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
+  if (!d || !Array.isArray(d.fakten)) { ersteDateiGefallen(); return null; }
   const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: faktenFuer(ich, d.fakten), ich, gelesenAm: d.gelesen_am || null };
-  zustandSetzen(s);
+  zustandSetzen(s); ersteDateiGelesen();
   return s;
 }
 
@@ -36,11 +36,21 @@ export function zustandNeuLesen(opt) {
   if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
   return laufend;
 }
+// Z4 23.12.2026 — UN CONSTAT D'ASSISTANT REVIENT TOUJOURS À L'ÉCRAN. Il ne passe pas par `nachMelden` : seul le signal du serveur le faisait relire. Sans
+// direct (réseau d'entreprise, canal refusé), le cas manquait à la Lage jusqu'à la minuterie de 2 minutes ; un démarrage plus rapide le rendait fréquent
+// (banc : 1 chargement sur 4). Le filet : NACHLESEN_MS après la dernière publication, relire — sauf si une lecture est déjà partie depuis.
+export const NACHLESEN_MS = 3000;
+let begonnen = 0, nachUhr = null;
+export function nachlesenFallsStill({ stand = () => begonnen, lies = zustandNeuLesen, planen = setTimeout, weg = clearTimeout } = {}) {
+  const n = stand(); if (nachUhr !== null) weg(nachUhr);
+  nachUhr = planen(() => { nachUhr = null; if (stand() === n) lies(); }, NACHLESEN_MS);
+}
 /** La porte de publication qui relit aussitôt. Une lecture partie AVANT la publication ne compte pas : on relit derrière elle. */
 export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   return Object.assign(async (n, a) => {
-    const r = await rpc(n, a);
-    if (n === "zwilling_fakten_melden") Promise.resolve(laufend).then(() => zustandNeuLesen({ rpc, ...o })).then((s) => { if (s) abgleichGelesen(); }, () => {});
+    const fertig = n === "zwilling_fakten_melden" ? meldungLaeuft() : null; let r;
+    try { r = await rpc(n, a); } finally { if (fertig) fertig(); }
+    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); }); }).catch(() => {});
     return r;
   }, { liestNach: true });
 }
@@ -55,7 +65,7 @@ export async function assistentMelden(name, konstate, { rpc = echtesRpc, an = zu
     schwere: k.schwere || "info", inhaber: Array.isArray(k.inhaber) ? k.inhaber : [], daten: k.daten || {},
     ...(GESCHUETZT.includes(k.regel) ? {} : { katalog_id: k.katalog_id || null }),
   }));
-  try { return await rpc("zwilling_fakten_melden", { p_quelle: "assistent", p_herkunft: [name], p_fakten: fakten }); } catch (e) { return fehler(e); }
+  try { const r = await rpc("zwilling_fakten_melden", { p_quelle: "assistent", p_herkunft: [name], p_fakten: fakten }); if (rpc === echtesRpc) nachlesenFallsStill(); return r; } catch (e) { return fehler(e); }
 }
 
 /** Un événement du ch. 13 (krankmeldung, planaenderung, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf,

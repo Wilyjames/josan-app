@@ -552,7 +552,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
       // fonctions que ce papier ferme (vide pour un Pflicht, qui les ferme
       // toutes). La porte ne les calcule pas : elle les porte.
       gruende.push({ code: SPERRE.DOKUMENT, text: g.typName || "Dokument",
-        pruef: g.pruef, fehlt: g.fehlt, ablaufAm: g.ablaufAm, funktionen: g.funktionen });
+        pruef: g.pruef, fehlt: g.fehlt, ablaufAm: g.ablaufAm, funktionen: g.funktionen, ...(g.nichtMoeglich ? { nichtMoeglich: true } : {}) });
     }
   }
 
@@ -899,7 +899,7 @@ export function befund(kontext, entwurf) {
   const posten = (e.posten || []).filter((p) => p && (p.ma || p.zelle));
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
-  let ohneStrecke = 0;
+  let ohneStrecke = 0, ungeprueft = 0;
   const doppelt = e.doppelt || (e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null);   // 11.11 (audit F19) : wochenBefund le calcule UNE fois par jour
 
   for (const p of posten) {
@@ -918,7 +918,7 @@ export function befund(kontext, entwurf) {
 
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
     const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
-    for (const g of tuer.gruende) {
+    for (const g of tuer.gruende) { if (g.nichtMoeglich) { ungeprueft += 1; continue; }   // 24.12 : pas de réponse n'est pas un conflit ; la porte, elle, reste fermée (`erlaubt`)
       a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema, grund: g }));   // P036-F1 : le motif complet de la porte (état, date) voyage
     }
     const dop = doppelt && doppelt.get(doppelSchluessel(pers));
@@ -1112,7 +1112,7 @@ export function befund(kontext, entwurf) {
     return out;
   };
   const [aE, bE, dE] = [einmal(a), einmal(b), einmal(d)];
-  return { a: aE, b: bE, d: dE, erlaubt: aE.length === 0,
+  return { a: aE, b: bE, d: dE, erlaubt: aE.length === 0 && !ungeprueft, ...(ungeprueft ? { ungeprueft } : {}),
     zahlen: { a: aE.length, b: bE.length, d: dE.length } };
 }
 

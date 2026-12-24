@@ -10,7 +10,7 @@
 //     M9 (02.12) : UN bouton par ligne, « Ausnahme zurücknehmen », pour le seul cercle qui accorde (domaine `kraftstoff`),
 //     motif Pflicht ; les témoins (berichte_lesen seul) ne voient toujours AUCUN bouton.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -73,7 +73,7 @@ export default function AusnahmeRegister({ lt, drole, busy = null, nimm = null, 
         <span className="sec-t">{tt("AUSNAHMEN — RÜCKZAHLUNG ERLASSEN")} ({liste.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter und Qualitätsmanagement sichtbar. Der Kraftstoff-Manager kann eine Ausnahme mit Grund zurücknehmen; die Rückzahlung ist dann wieder offen.")}</div>
-        {!liste.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.")}</span></div>}
+        {!liste.length && <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.", QUELLE.kraftstoff))}</span></div>}
         <div className="kf-liste" style={{ marginTop: 8 }}>
           {liste.map((r) => (
             <div key={r.id} className="kf-item">

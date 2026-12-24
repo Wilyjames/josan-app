@@ -2,6 +2,7 @@
 //  20261223677000 · « DER TAG IST VORBEI » (PGlite, ganzer Baum der Migrationen). ERFUNDENE DATEN.
 //   ① nur Fälle mit einem Tag, der vorbei ist ; ohne lesbaren Tag, heute, morgen, geschützt oder eine andere Regel : unverändert ; ② die Zählung aus dem Kopf
 //   der Migration sagt vorher dieselben Zahlen ; ③ Schlüssel aus : nichts ; ④ die Zeile bleibt, mit « Der Tag ist vorbei », keine Glocke, zweimal gleich ;
+//   eine Pflicht bleibt offen, solange dieselbe Person heute oder später noch im Plan steht ;
 //   ⑤ Mitternacht gilt in Berlin ; ⑥ ein Gerät, das den Bedarf für einen neuen Tag misst, öffnet ihn wieder ; ⑦ Rechte ; ⑧ die Umkehr nimmt nur die Funktionen.
 // ============================================================
 import fs from "node:fs";
@@ -29,6 +30,9 @@ const mo = montag(tag(0));
 const FAELLE = [
   [pflicht("p-gestern"), "pflicht_vor_einsatz", tag(-1), null, true],
   [pflicht("p-alt"), "pflicht_vor_einsatz", tag(-9), tag(30), true],                  // die Frist ist das Ende des Dokuments : sie zählt nicht
+  // noch im Plan (PLAN unten) : derselbe Mensch arbeitet heute oder später noch ohne das Papier
+  [pflicht("P-Plan-Heute"), "pflicht_vor_einsatz", tag(-1), null, false], [pflicht("p-plan-spaeter"), "pflicht_vor_einsatz", tag(-3), null, false], [pflicht("p-plan-ersatz"), "pflicht_vor_einsatz", tag(-1), null, false],
+  [pflicht("p-plan-gestern"), "pflicht_vor_einsatz", tag(-2), null, true], [pflicht("p-plan-storno"), "pflicht_vor_einsatz", tag(-1), null, true], [pflicht("p-plan-woche-weg"), "pflicht_vor_einsatz", tag(-1), null, true],
   [pflicht("p-heute"), "pflicht_vor_einsatz", tag(0), tag(-3), false],
   [pflicht("p-morgen"), "pflicht_vor_einsatz", tag(1), tag(-40), false],              // Dokument längst abgelaufen, der Einsatz kommt noch
   [pflicht("p-ohne"), "pflicht_vor_einsatz", null, tag(-5), false],                   // kein Tag : bleibt
@@ -49,6 +53,8 @@ const FAELLE = [
   [kompass("ln_fehlt", "kw50|1"), "ln_fehlt", tag(-20), tag(-20), false], [kompass("rechnung_fehlt", "kw50|1"), "rechnung_fehlt", tag(-20), tag(-20), false],
   [kompass("lohn_ist_abweichung", "x1"), "lohn_ist_abweichung", tag(-20), tag(-20), false], [kompass("nachweis_laeuft_ab", "x2"), "nachweis_laeuft_ab", tag(-20), tag(-20), false],
 ];
+// Person, Tag, Stand der Schicht, Woche gelöscht ?, als Ersatz (abgerechnet) ?
+const PLAN = [["P-Plan-Heute", 0, "geplant"], ["p-plan-spaeter", -3, "geplant"], ["p-plan-spaeter", 6, "geplant"], ["p-plan-ersatz", 1, "geplant", false, true], ["p-plan-gestern", -1, "geplant"], ["p-plan-storno", 2, "storniert"], ["p-plan-woche-weg", 2, "geplant", true], ["p-fremd", 3, "geplant"]];
 const ZU = FAELLE.filter((f) => f[4]).map((f) => f[0]).sort();
 let db, vorher;
 const q = async (s, p) => (await db.query(s, p)).rows;
@@ -61,6 +67,12 @@ beforeAll(async () => {
   await db.exec("set session_replication_role = replica"); await q("delete from public.zwilling_fakten");
   for (const [id, regel, t, frist, , x = {}] of FAELLE) await q(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, daten, frist, schwere, inhaber, melder, geschuetzt, offen)
     values ($1, split_part($1, ':', 1), $2, $2, 'Bank', $3, $4, 'rot', '{verwaltung}', $5, $6, $7)`, [id, regel, J(t ? { tag: t, baustelle: "Nord" } : { baustelle: "Nord" }), frist, [konto("teamleiter")], !!x.geschuetzt, x.offen !== false]);
+  await q("delete from public.schicht_zeilen"); await q("delete from public.schichten");
+  for (const [ma, t, status, weg, ersatz] of PLAN) {
+    const w = (await q("insert into public.plan_wochen (tag, monday, deleted_at) values ($1, $2, $3) returning id", [`bank-${ma}-${t}`, montag(tag(t)), weg ? new Date().toISOString() : null]))[0].id;
+    const s = (await q("insert into public.schichten (woche_id, datum, status, block_index, wochentag, baustelle_id) values ($1, $2, $3, 0, 0, gen_random_uuid()) returning id", [w, tag(t), status]))[0].id;
+    await q(`insert into public.schicht_zeilen (schicht_id, zeilen_index, ${ersatz ? "abgerechnet_kv_id" : "gemeldet_kv_id"}) values ($1, 0, $2)`, [s, ma]);
+  }
   await db.exec("set session_replication_role = origin"); vorher = await alle();
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
@@ -99,9 +111,9 @@ describe("« Der Tag ist vorbei » : ein Fall mit einem vergangenen Tag schließ
     expect(await da()).toEqual({ offen: true, geschlossen_am: null, daten: { tag: tag(3) } }); await lauf(); expect((await da()).offen).toBe(true);
   });
   it("⑦⑧ niemand aus der App ruft sie auf ; die Umkehr nimmt nur die Funktionen ; wieder spielbar", async () => {
-    for (const r of ["anon", "authenticated"]) for (const f of ["zwilling_tag_vorbei_schliessen(timestamptz)", "zwilling_fakt_letzter_tag(text,text,jsonb,date)"]) expect((await q("select has_function_privilege($1, 'public.' || $2, 'execute') r", [r, f]))[0].r, r + f).toBe(false);
+    for (const r of ["anon", "authenticated"]) for (const f of ["zwilling_tag_vorbei_schliessen(timestamptz)", "zwilling_pflicht_noch_im_plan(text,date)", "zwilling_fakt_letzter_tag(text,text,jsonb,date)"]) expect((await q("select has_function_privilege($1, 'public.' || $2, 'execute') r", [r, f]))[0].r, r + f).toBe(false);
     const da = await alle(); await db.exec(ZURUECK); await db.exec(ZURUECK); expect(await alle()).toEqual(da);
-    expect((await q("select count(*)::int n from pg_proc where proname in ('zwilling_tag_vorbei_schliessen', 'zwilling_fakt_letzter_tag')"))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc where proname in ('zwilling_tag_vorbei_schliessen', 'zwilling_fakt_letzter_tag', 'zwilling_pflicht_noch_im_plan')"))[0].n).toBe(0);
     await db.exec(NEU); await db.exec(NEU); expect(await alle()).toEqual(da);
   });
 });

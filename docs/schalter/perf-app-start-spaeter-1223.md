@@ -18,3 +18,10 @@ suivante ne vient qu'une minute plus tard (vu à l'essai : « Rechnung fehlt » 
 **Empfehlung: an** — après un essai sur un vrai téléphone.
 
 **Banc** : `src/lib/start1223/__tests__/spaeter.test.js`, `gleiches-ergebnis.test.js`.
+
+## Remesuré le 23.12. au soir, sur la tête réunie (360, CPU ×4, Direction, avec les trois clés du lot vitesse et `VITE_PERF_CSS_DATEI_1223`)
+Lage, app visible, six essais alternés : 2,97 → **2,69 s** en médiane (bruit : 2,4 à 4,0 s). Avant la réunion, aucun gain n'était mesurable.
+
+**Les nombres** : à la première ouverture du monde de banc, l'app d'aujourd'hui dit « 3 mit Handlungsbedarf » pendant 55 s, puis 21. Avec la clé : 20 après 2 s, 21 après 10 s.
+Aujourd'hui le menu garde aussi d'anciens nombres (« Bestätigungen 2 », quand la liste de la Lage dit « 7 Fälle »). Avec l'une des quatre clés du lot vitesse, il suit la liste : 7.
+Une fois la minute passée, le contenu de la Lage est le même avec et sans la clé (Direction, Teamleiter ; Qualität : seuls les nombres du menu diffèrent).

@@ -80,7 +80,8 @@ const fp = (s) => `md5('${s.replace(/'/g, "''")}')`;
 beforeAll(async () => {
   // M14 (04.12) : le monde SANS 20261204100020 / 100030 (F1-bis / F1-ter redéfinissent netz_reglage_schutz) — ce banc juge 100010 telle quelle ;
   // 100020 a son banc : netz-reglage-schutz-3-1204-pglite.test.js
-  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261204100020_netz_reglage_schutz_3.sql", "20261204100030_netz_reglage_schutz_4.sql", "20261204100040_netz_reglage_schutz_5.sql"] });   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
+  // P1 (24.12) : + 20261222110000, qui repose netz_reglage_schutz au corps de 100040, et 20261223661000, qui greffe sa garde dans anwenden et zurueck — ce banc juge son lot seul
+  db = await weltAufbauen({ ohne: ["20261222110000_perf_netz_wort_memo_1221.sql", "20261223661000_planspiel_rechte_1223.sql", "20261216400100_jumeau_nr_grenze.sql", "20261204100020_netz_reglage_schutz_3.sql", "20261204100030_netz_reglage_schutz_4.sql", "20261204100040_netz_reglage_schutz_5.sql"] });   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   await netzVolumen(db, { ablaeufe: 48, tage: 28, dossiers: 300, erledigt: 900, notifications: 2000 });
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('lohn_buchhaltung', 'Lohnbuchhaltung', 90),
     ('rechnungswesen', 'Rechnungswesen', 91) on conflict do nothing`);

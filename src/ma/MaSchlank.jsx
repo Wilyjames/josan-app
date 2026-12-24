@@ -23,11 +23,11 @@
 //  weitere Modul aus src/ landet in `geteilt` und zöge 1,2 MB nach.
 //  Bank : src/__tests__/r355-ma-schlank-einstieg.test.js
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { C } from "../styles/tokens.js";
-import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen, heuteBlockAn } from "./maSchale.js";   // MSK.A : la Heute-Karte et sa clé (ma:heute_block_1219), même chunk
+import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen, heuteBlockAn, heuteSofortAn, appHatEtwas, SCHALE_HOECHSTENS_MS } from "./maSchale.js";   // MSK.A : la Heute-Karte et sa clé (ma:heute_block_1219), même chunk
 
 const ladeApp = () => import("../legacy/App.jsx");
 const App = faul(ladeApp);
@@ -54,6 +54,7 @@ const S = {
   symbol: { width: 22, height: 22, flex: "0 0 auto" },
   wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   an: { color: C.prim },   // comme .tabbar button.on
+  davor: { position: "fixed", inset: 0, zIndex: 8900, overflowY: "auto", background: C.paper },   // Z4 : devant l'app qui s'écrit
   laedt: { margin: 0, padding: "12px 16px", color: C.muted, fontFamily: "var(--jf)" },   // 01-B12 : la coque dit qu'elle charge
   // QCM MSK.A (19.12, clé ma:heute_block_1219, AUS : rien de ceci n'est rendu) — « Heute » und die nächste Schicht.
   // Inline, sans classe neuve (design.klassen-existieren) ; tailles en rem et var(--fs-*), couleurs des jetons C.
@@ -84,7 +85,7 @@ function HeuteBlock({ karte }) {
             <div style={S.kOrt}>{karte.heute.ort}</div>
             {karte.heute.zeit ? <div style={S.kZeit}>{karte.heute.zeit}</div> : null}
           </div>
-        ) : <div>{tt("Heute kein Einsatz.")}</div>}
+        ) : <div>{karte.unklar ? tt("nicht gelesen") : tt("Heute kein Einsatz.")}</div>}
       {karte && karte.naechste ? (
         <div style={S.kNaechste} data-testid="ma-schlank-naechste">
           <div style={S.kTitel}>{tt("Nächste Schicht")}</div>
@@ -114,18 +115,40 @@ export default function MaSchlank(props) {
     return () => { aus = true; };
   }, [schale]);
 
-  if (voll) return <App {...props} />;
+  // Z4 (perf:ma_heute_sofort_1223, AUS : rien de ceci) — aucune carte de CE compte pour AUJOURD'HUI sur ce téléphone, ou une carte sans Schicht
+  // aujourd'hui (l'app y oublie, 6 h après son début, une Schicht du jour) : on la demande au serveur ; pas de réponse → « nicht gelesen ».
+  const [sofort, setSofort] = useState(() => (schale && heuteBlockAn() && heuteSofortAn() && !(heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() }) || {}).heute ? { laeuft: true } : null));
+  const fragt = !!(sofort && sofort.laeuft), kontoId = account && account.id, maId = account && account.mitarbeiter_id;
+  useEffect(() => {
+    if (!fragt) return undefined;
+    let aus = false; const da = (karte) => { if (!aus) setSofort({ karte }); };
+    import("./heuteSofort.js").then((m) => m.heuteSofortLesen({ konto: kontoId, maId })).then(da, () => da(null));
+    return () => { aus = true; };
+  }, [fragt, kontoId, maId]);
+
+  // Même clé : l'app est là mais n'a encore rien écrit → la coque reste devant elle, un onglet touché passe à l'app (elle écoute `popstate`).
+  const [vorhang] = useState(() => !!schale && heuteBlockAn() && heuteSofortAn()), [davor, setDavor] = useState(vorhang); const schaleRef = useRef(null);
+  useEffect(() => {
+    if (!voll || !davor) return undefined;
+    const bis = Date.now() + SCHALE_HOECHSTENS_MS, uhr = setInterval(() => { if (Date.now() >= bis || appHatEtwas(schaleRef.current)) setDavor(false); }, 80);
+    return () => clearInterval(uhr);
+  }, [voll, davor]);
+
+  if (!vorhang) {
+    if (voll) return <App {...props} />;
+  }
 
   const waehlen = (id) => {
-    try { if (typeof window !== "undefined" && window.history) window.history.pushState(null, "", "/ma/" + id); } catch { /* Adresse gesperrt : App öffnet den Start-Reiter (plan) */ }
+    try { if (typeof window !== "undefined" && window.history) { window.history.pushState(null, "", "/ma/" + id); if (voll) window.dispatchEvent(new PopStateEvent("popstate")); } } catch { /* Adresse gesperrt : App öffnet den Start-Reiter (plan) */ }
     setGewaehlt(id);   // 04-16 : l'App vient par l'effet, quand son code est là
   };
   const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
   // MSK.A : clé AUS → null, la coque d'hier à l'octet ; AN → la carte de CE compte pour AUJOURD'HUI (téléphone partagé).
-  const heuteBlock = heuteBlockAn() ? <HeuteBlock karte={heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() })} /> : null;
-  return (
-    <div className="ma-schlank" data-anker="ma-schlank">
+  const gemerkt = heuteBlockAn() ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() }) : null;
+  const heuteBlock = heuteBlockAn() && !fragt ? <HeuteBlock karte={(sofort && sofort.karte) || (sofort && gemerkt ? { ...gemerkt, unklar: true } : gemerkt)} /> : null;   // fragt : « Wird geladen … » steht darunter, noch kein Urteil
+  const schirm = (
+    <div className="ma-schlank" data-anker="ma-schlank" ref={schaleRef} style={voll ? S.davor : undefined}>
       <header style={S.kopf}><span>JOSAN</span>{name ? <span style={{ fontWeight: 400 }}>{name}</span> : null}</header>
       <nav className="tabbar" data-anker="ma-tabbar" style={S.nav}>
         {MA_REITER.map(([id, wort]) => (
@@ -145,4 +168,5 @@ export default function MaSchlank(props) {
         : <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>}
     </div>
   );
+  return voll ? <>{davor ? schirm : null}<App {...props} /></> : schirm;   // vorhang : la même place pour l'app, avant et après — elle n'est jamais remontée
 }

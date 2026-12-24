@@ -68,9 +68,13 @@ describe("① AUS = aujourd'hui", () => {
 
   it("l'écran du bureau (écrivain et lecteur) et celui du Mitarbeiter : à l'octet près ceux de la base", () => {
     const art = [{ id: "art-1", name: "Warnweste", bestand: 5 }];
-    expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START }))).toBe(BASIS.buero);
-    expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START, storno: false }))).toBe(BASIS.buero);
-    expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, an: true, darfSchreiben: false, start: START }))).toBe(BASIS.leser);
+    // 24.12.2026 (ordre du Chef) : l'explication suit le contenu ; remise à sa place d'hier, l'écran est celui de la base à l'octet.
+    const UNTEN = /<div class="hint" style="margin-top:var\(--sp-3\)">(Wer PSA erhält[^<]*)<\/div><\/div><\/section>$/;
+    const oben = (props) => { const h = renderToStaticMarkup(createElement(PsaAusgabeErfassen, props)); const [ganz, satz] = h.match(UNTEN);
+      return h.slice(0, -ganz.length).replace('<div class="sec-b">', `<div class="sec-b"><div class="hint">${satz}</div>`) + "</div></section>"; };
+    expect(oben({ mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START })).toBe(BASIS.buero);
+    expect(oben({ mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START, storno: false })).toBe(BASIS.buero);
+    expect(oben({ mitarbeiter: MA, an: true, darfSchreiben: false, start: START })).toBe(BASIS.leser);
     expect(renderToStaticMarkup(createElement(PsaAusgabeUnterschreiben, { person: { maId: "m-1" }, an: true, start: START })).replace(/<small [^>]*psa-ausgabe\.satz">[^<]*<\/small>/g, "")).toBe(BASIS.ma);   // MA-2 23.12. : der eine gewollte Satz
     expect(BASIS.buero).not.toMatch(/Stornieren|storniert|Bestand/);
   });

@@ -96,7 +96,7 @@
 //  CE FICHIER EST PUR : aucune I/O, aucun `new Date()`. C'est l'écran qui
 //  appelle la porte `lib/dokument/ablage.js`.
 // ============================================================
-import { lnZeitraumPerioden } from "./lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
+import { durchziehen } from "./inSchritten1223.js"; import { lnZeitraumPerioden } from "./lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
 import { DAYS_S, isoDay, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
 // 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
 // venaient de la version d'avant la réécriture : depuis, la pause est la
@@ -561,7 +561,9 @@ export function sakraDesTages(einsaetzeDesTages, benannt = "") {
  *  modèle S1. Un jour qui n'en porte pas retombe sur la première fonction
  *  Sakra/SAS, et un jour qui n'en a aucune l'annonce en « zu ergänzen ».
  */
-export function lnwZeilen(einsaetze, opt = {}) {
+export function lnwZeilen(einsaetze, opt = {}) { return durchziehen(lnwZeilenSchritte(einsaetze, opt)); }
+/** Dasselbe in Schritten (24.12.) : nach jedem Tag kann der Bildschirm atmen. Ein Rechenweg für beide. */
+function* lnwZeilenSchritte(einsaetze, opt = {}) {
   const alle = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => txt(e && e.datum));
   const sakraProTag = opt.sakraProTag && typeof opt.sakraProTag === "object" ? opt.sakraProTag : {};
   // LA SAKRA MANQUANTE NE BLOQUE QUE S'IL Y A DU MATÉRIEL À POSER. Sa ligne
@@ -628,6 +630,7 @@ export function lnwZeilen(einsaetze, opt = {}) {
       }));
       if (materialVorhanden) blockiert = true;
     }
+    yield;
   }
   return { zeilen, offen, blockiert, sakren };
 }
@@ -719,7 +722,8 @@ function materialAnhang(material) {
 // ainsi la feuille LNW — « le décompte commande … la feuille LNW … par
 // construction » (update 16, leser.js). `null` = pas de carte : le chemin
 // d'hier (magasin brut `ist`) tient, nommé par `karteOder`.
-export function lnwEntwurf({
+export function lnwEntwurf(eingaben) { return durchziehen(lnwEntwurfSchritte(eingaben)); }
+function* lnwEntwurfSchritte({
   kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, befund = null, sd = null, heute = null,   // LN-ZUKUNFT : `heute` jusqu'à la ligne
@@ -729,10 +733,10 @@ export function lnwEntwurf({
   if (!periode || !periode.von || !periode.bis) return { refus: refusLnw("keine_tage") };
 
   const materialVorhanden = Array.isArray(material) && material.length > 0;
-  const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
+  const { zeilen, offen, blockiert, sakren } = yield* lnwZeilenSchritte(einsaetze, {
     kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden, sd, heute,
   });
-  const blaetter = lnwBlaetter(typ, zeilen);
+  const blaetter = lnwBlaetter(typ, zeilen); yield;
   const g = lnwGabarit(typ, {
     blaetter, vorlageVersion: kunde && kunde.vorlageVersion, material,
     // Le fichier du Wortlaut reproduit un papier ; il ne sait pas formater une
@@ -740,6 +744,7 @@ export function lnwEntwurf({
     datumText: datumDeutsch,
   });
   if (g.refus) return g;
+  yield;
 
   const vordruck = vordruckVon(typ);
   const istFwd = vordruck === LNW_FWD;
@@ -783,11 +788,12 @@ export function lnwEntwurf({
     for (const o of befund.offen) {
       merke(`material_${o.artikel}_${o.feld}`, `Material ${txt(o.artikel).toUpperCase()} — ${o.feld}`, o.grund, true);
     }
+    yield;
   }
 
   // --- l'en-tête de gestion, répété sur chaque feuille ---
-  blaetter.forEach((bl, i) => {
-    const n = i + 1;
+  for (const [i, bl] of blaetter.entries()) {
+    yield; const n = i + 1;
     const p = (s) => `b${n}_${s}`; const mj = monatJeBlatt(bl, periode, istFwd);
     tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => gsmrJeSakraZeile(z, zeileFuerTabelle(typ, z, k + 1, materialProTag)));
 
@@ -814,7 +820,7 @@ export function lnwEntwurf({
       // (repère 13). Une case facultative ne se réclame pas.
       // `Nr.` et `Bündelmaßnahme zu:` : clauses 240 et 239 — elles restent
       // vides et ne se réclament plus du tout.
-      return;
+      continue;
     }
     setze(p("monat"), mj.monat, "plan");
     setze(p("jahr"), mj.jahr, "plan");
@@ -830,7 +836,7 @@ export function lnwEntwurf({
     // dit, parce que le formulaire la montre en haut de page.
     merke(p("lnNr"), `Blatt ${n} · Leistungsnachweis - Nr.:`, "Bleibt leer: die Nummer vergibt das Büro.");
     if (!txt(kopf.pnr)) merke(p("projektNr"), `Blatt ${n} · Projekt-Nr.:`, "In den Stammdaten der Baustelle ist keine Projekt-Nr. hinterlegt.");
-  });
+  }
 
   if (material != null) tabellen.material_bestellt = materialAnhang(material);
   // L'écart voyage AVEC le brouillon, pour que la synthèse du document
@@ -962,7 +968,9 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
  *  Leistungsnachweis par Baustelle, pour tout son Leistungszeitraum. La forme
  *  reste une liste pour que l'écran et les dossiers déjà déposés se relisent.
  */
-export function lnwVorbereiten({
+export function lnwVorbereiten(eingaben) { return durchziehen(lnwVorbereitenSchritte(eingaben)); }
+/** Dasselbe in Schritten : nach jedem Tag, jedem Blatt, jedem Zeitraum (planFolger.js). */
+export function* lnwVorbereitenSchritte({
   kunde, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
@@ -1001,7 +1009,7 @@ export function lnwVorbereiten({
       return d && d >= p.von && d <= p.bis && (!nurTage || nurTage.has(d));
     });
     if (!drin.length) continue;
-    const r = lnwEntwurf({
+    const r = yield* lnwEntwurfSchritte({
       kunde, periode: p, einsaetze: drin, ist, befund, personalnummern, material,
       gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf, sd, heute,
     });

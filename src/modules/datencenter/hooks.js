@@ -2,7 +2,7 @@
 //  Hook DATENCENTER — agrège les documents de tous les domaines et applique
 //  le tri choisi (persisté). Aucune écriture métier.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { zahlenUngewiss } from "../../lib/planUngelesen.js"; import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
@@ -273,7 +273,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data),
     // B3 (22-3) : une couche de suivi illisible ne se lit pas « Neu ». L'écran
     // le DIT (« Stand nicht gelesen ») au lieu d'afficher un chiffre faux.
-    statusUngelesen: b3An && !!statusQ.isError,
+    statusUngelesen: (b3An && !!statusQ.isError) || (!alle.length && zahlenUngewiss()),   // MA-3 23.12 : rien de lu et une source tombée → « – », jamais 0
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen, quellKategorien,
@@ -311,7 +311,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     // (sources, couche de suivi) ne se déguise plus en « Noch keine Dokumente ».
     fehlendeQuellen: (quellenQ.data && quellenQ.data._stand && Array.isArray(quellenQ.data._stand.fehlendeQuellen))
       ? quellenQ.data._stand.fehlendeQuellen : [],
-    quellenFehler: !!quellenQ.isError,
+    quellenFehler: !!quellenQ.isError || (!alleSichtbar.length && zahlenUngewiss()),   // MA-3 23.12 : « konnten nicht geladen werden » au lieu de « Noch keine Dokumente »
     statusFehler: !!statusQ.isError,
   };
 }
