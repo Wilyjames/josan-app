@@ -219,3 +219,13 @@ Aucune clé, aucune migration, rien posé.
 - **Une exception** : Profil avec le formulaire « Schaden / Unfall » ouvert : 8,9.
 - **Tests** : 15 essais du téléphone et 4 des listes, verts. 899 fichiers liés, 11 rouges avant correction : 1 à moi, corrigé ; 5 déjà là sur `c4/h98-suite-1224` ; 5 viennent de `c4/h98-listen-1224`.
 - **Pas prouvé** : un vrai téléphone, Safari ; le Ja / Nein et le retrait d'une photo parmi plusieurs, seulement au banc de tests.
+
+## Le matin du Mitarbeiter, à trois largeurs et en grande écriture · c4/h98-ma-morgen-1224
+
+- **Où** : `c4/h98-ma-morgen-1224` @ a80bcb92315, posé sur `c4/h98-naechste-1224`, avec `c4/h98-listen-ma-1224` 16652d25446 dedans. Ni migration, ni `App.jsx`.
+- **Parcours joué** : Heute, « Ich bin vor Ort », Plan, la Schicht, PSA, Zeiten, Bautagebuch, Leistungsnachweis, Kann nicht, Problem, Abwesend, Notfall, Fahrzeug-Protokoll avec le dessin au doigt, Meine Unterschriften. 13 écrans.
+- **Mesuré** : à 100 %, 320 et 360 ; à 200 %, 320, 360 et 390 ; clair et sombre mélangés. Clavier : écran réduit à 440 px de haut.
+- **Corrigé** : lignes 98 à 103 de l'inventaire. Contrastes en sombre à 360 : rien sous 4,5.
+- **Clé** : `ma:schrift_folgt_1224`, **AUS**, Empfehlung : an. À 100 % elle ne change rien.
+- **Tests** : 4 essais nouveaux, verts. 893 fichiers liés joués avant la dernière correction, 6 rouges : 2 à moi, corrigés ; 3 déjà là sur la base ; 1 (praefixliste) rouge une fois, vert deux fois ensuite.
+- **Pas prouvé** : un vrai téléphone et son vrai clavier, Safari, la grande écriture réglée dans le téléphone lui-même (seul le réglage de l'app a été joué).
