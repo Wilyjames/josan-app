@@ -73,3 +73,6 @@ Temps de réponse : moitié sous 0,2 s, 95 sur 100 sous 0,3 s. Le problème est 
 - Refus de droit : `wily-examen/1-refus-droit.md` (aucun droit ne change sans le mot du Chef)
 
 Ces phrases sont maintenant connues : elles servent à réparer, jamais à remesurer. Le passage suivant se fait avec des phrases neuves.
+
+### Relecture des notes par Z0 (22:25) : 100 notes tirées au hasard
+J'en changerais 10. Une « juste » devient fausse (« schreib dem dario er soll … » : le message part à Dario à la troisième personne). Huit des neuf « refus (droit) » visent en fait le mauvais sujet : ils comptent comme faux. Une « fausse » est un vrai refus de droit. Aucune fausse ne devient juste. Le vrai chiffre est donc plutôt un peu sous 20 % que dessus. Au passage 2, « refus » n'est donné que si le sujet est le bon.
