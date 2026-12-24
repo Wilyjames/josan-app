@@ -6,6 +6,10 @@
 - Boîtes neuves au bureau contre le 22.12. : une seule, le Kompass du Zahlen-Cockpit (COORD4, jusqu'à Z0).
 - Outil : `scripts/css-messung-1223/hoehen.mjs` (hauteur, place de chaque ancre, boîtes ; « --vergleich »).
 
+**Deuxième lot, PRÊT : `c4/buero-listen-ganz-1224` @ 506e683255f** (Projektierung 10 → 55 lignes, Materialverfolgung 60 → 200).
+69 écrans de la Chefin comparés au 22.12. à 1440 (hauteur, lignes visibles, boîtes, boutons « Alle anzeigen »). Pas mesuré : Anträge (trop grand dans le monde d'essai, à refaire avec « --klein »). Écrans nouveaux par choix, pas comparés ligne à ligne : Mein digitaler Zwilling, Entscheidungen, Lage (S5), Zahlen-Cockpit (S5, Z0). Fuhrpark : la carte du haut descend avec h168.
+En cours : 768, 1024, 1906, autres profils, sombre.
+
 Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), grand monde inventé, 22.12. → fbe13c6ac32 :
 
 | | 1440 | 360 |
