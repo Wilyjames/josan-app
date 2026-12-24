@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen } from "../m2-s-droits/_welt.js";
+import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
 const MIG_F = "20261206100700_kraftstoff_lexoffice_tick_trocken.sql";
 const lies = (d, f) => { const p = path.join(process.cwd(), "supabase", d, f); return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : ""; };
@@ -44,16 +44,21 @@ const holenTrocken = async () => {
   try { return (await eins("select public.kraftstoff_lexoffice_holen(10, 'trocken') r")).r; } finally { await db.exec("commit"); }
 };
 
-/** Une ligne de suivi inventée (le serveur seul l'écrit, ici en propriétaire). */
+/** Une ligne de suivi inventée (le serveur seul l'écrit, ici en propriétaire). Depuis 20261224009000, « wartet » demande une personne :
+ *  la ligne est libérée au nom de Kraftstoff, comme dans l'app. */
+const MENSCH = KONTEN.kraftstoff.sub;
 let n = 0;
 async function zeile(x = {}) {
   n += 1;
   const id = "t5-" + n;
+  await db.exec("begin");
+  await q("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: MENSCH, role: "authenticated" })]);
   await q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, betrag_gesendet, betrag_aktuell, beleg_datum,
-    datei_ids, versuche, naechster_versuch, trocken_am, post_versucht, zurueckgezogen_am, lexoffice_voucher_id, gesendet_am, aktualisiert_am)
-    values ($1, 'TB-' || substr(md5($1), 1, 10), $2, 50, 50, '2026-12-01', array['f-' || $1], $3, now() - interval '1 minute', $4, $5, $6, $7, $8, $9)`,
+    datei_ids, versuche, naechster_versuch, trocken_am, post_versucht, zurueckgezogen_am, lexoffice_voucher_id, gesendet_am, aktualisiert_am, freigegeben_von)
+    values ($1, 'TB-' || substr(md5($1), 1, 10), $2, 50, 50, '2026-12-01', array['f-' || $1], $3, now() - interval '1 minute', $4, $5, $6, $7, $8, $9, $10)`,
   [id, x.status || "wartet", x.versuche ?? 1, x.trocken_am === undefined ? "2026-12-01T10:06:00Z" : x.trocken_am, !!x.post_versucht,
-    x.zurueckgezogen_am || null, x.voucher || null, x.gesendet_am || null, x.aktualisiert_am || "2026-12-01T10:06:00Z"]);
+    x.zurueckgezogen_am || null, x.voucher || null, x.gesendet_am || null, x.aktualisiert_am || "2026-12-01T10:06:00Z", MENSCH]);
+  await db.exec("commit");
   return id;
 }
 const leer = () => q("delete from public.kraftstoff_lexoffice_belege where beleg_id like 't5-%'");   // lignes de CE banc seulement
