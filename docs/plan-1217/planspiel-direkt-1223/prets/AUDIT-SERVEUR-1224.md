@@ -307,3 +307,15 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 **Z1 · V5, le journal lu en direct (24.12.)** — `c4/z1-journal-1224` @ 547740a0661. Migration 20261224008000.
 - La règle de lecture d'`event_log` appelle `verlauf_direkt_verdeckt` pour chaque ligne. Presque aucune ligne n'est concernée ; la réponse part maintenant sans requête.
 - PostgreSQL 17, 40 000 lignes : 2 001 lignes lues en 50 → 10 ms, soit 17 → 2 µs par ligne.
+
+**Z1 · V4/V5, la part propre (24.12.)** — `c4/z1-part-1224` @ 2192b607118. Migration 20261224007500.
+- `app_state_eigen_lesen` et `app_state_eigen_viele_lesen` (13 millions de ms cumulées en production) : pour chaque entrée, « est-ce à moi ? » ouvrait jusqu'à six sous-requêtes, et la carte des confirmations relisait l'identité de la personne 2 000 fois.
+- Des boucles simples à la place ; l'identité est lue une fois. Rien ne change dans la réponse ni dans les droits.
+
+| PostgreSQL 17, tailles réelles | Avant | Après |
+|---|---|---|
+| Mitarbeiter, `state:conf` (121 Ko) | 37 ms | 6 ms |
+| Mitarbeiter, `state:fuelreq` (350 Ko) | 31 ms | 8 ms |
+| Einsatzleiter, `state:antraege` (200 Ko) | 35 ms | 20 à 29 ms |
+
+- Les messages sont réglés par `004600` (SRV2) ; `app_state_ma_projektion` n'est pas touchée ici.

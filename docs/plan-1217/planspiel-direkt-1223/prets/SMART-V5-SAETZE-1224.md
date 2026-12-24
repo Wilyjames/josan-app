@@ -2,7 +2,7 @@
 
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 18 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 27 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
@@ -66,7 +66,7 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle
 ## Réponses comparées à la base du banc
 La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
 
-### Juste (18)
+### Juste (27)
 | Phrase | Josan dit | La base dit |
 |---|---|---|
 | Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
@@ -87,6 +87,14 @@ La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <w
 | Wie viel Urlaub habe ich noch? | Urlaubsanspruch nicht eingetragen | `urlaubKonto` est vide : vrai |
 | Was kostet uns die PSA dieses Jahr? | keine Bestellung eingetragen | `psaBestellungen` est vide : vrai |
 | Wie viele Kilometer spart die Woche? | Kilometer nicht eingetragen | aucune Fahrgemeinschaft ne porte de kilomètres : vrai |
+| Welche Belege fehlen? (Lohn et Kraftstoff) | 2 Tankbelege fehlen | 2 demandes « angenommen » sans reçu |
+| Wer schuldet was? | 2 Personen schulden einen Beleg | les deux mêmes personnes |
+| Wie viel Kraftstoff hat Musterstadt diesen Monat gekostet? | 3,00 € (3 Anfragen) | 3 demandes acceptées ou closes à 1 € |
+| Wer fährt morgen von wo? | 2 Fahrten | 2 Fahrgemeinschaften le 25.12. |
+| Was ist überfällig? | 3 Aufgaben | échéances du 22.12., du 23.12. et du 24.12. midi |
+| Was wartet auf die Verwaltung? | 2 Aufgaben | 2 tâches au rôle Verwaltung, non finies |
+| Wie stehen die Wochenziele? | 0 von 1 erreicht | un but de la semaine, « offen » |
+| Wer hat den GSM-R Nr. 7? | trois articles sortis | les trois mouvements « ausgabe » du magasin |
 
 ### Faux (1), réparé dans ce lot
 | Phrase | Josan disait | La base dit | Réparé |
