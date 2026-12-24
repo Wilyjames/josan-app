@@ -59,6 +59,8 @@ const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob d
 const befunde = (x, z, beendet = (zb) => zb.tag < x.heute) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
   .filter((zb) => zb.plan && inZeit(zb.tag, z) && beendet(zb) && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
 const name = (zb) => txt(zb.person && zb.person.name);
+/** Pendant le mois, la chaîne compte « bis gestern » ; Josan compte le mois entier, et le dit. */
+const punktWort = (p, L) => (p.id === "bestaetigt" && L.laeuft ? `${punktText(p).replace("nicht bestätigt", "im ganzen Monat nicht bestätigt")}` : punktText(p));
 const PRUEF = ["lohnPruefung", "antraege"];
 
 export const LOHN = {
@@ -68,7 +70,7 @@ export const LOHN = {
       const L = lage(x); if (!L.im.length) return leer(L);
       const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], gut = L.punkte.filter((p) => !p.offen), leute = einmal(L.im.map((e) => e.name)).length;
       return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt fällt", "Punkte fallen")} auf` : "Mir fällt nichts auf"} (${zahlWort(L.im.length, "Schicht", "Schichten")}, ${zahlWort(leute, "Person", "Personen")})${L.zu ? ". Der Monat ist schon geschlossen" : L.laeuft ? ". Der Monat läuft noch" : ""}.`,
-        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...gut.map((p) => ({ text: `In Ordnung: ${txt(p.label)}`, ziel: MONAT }))], { ziel: MONAT, grenze: grenzeGeld(ohne) });
+        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...gut.map((p) => ({ text: `In Ordnung: ${txt(p.label)}`, ziel: MONAT }))], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
   "lohn-f2": {
@@ -79,7 +81,7 @@ export const LOHN = {
       if (!L.im.length) return leer(L);
       const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
       return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : "Der Monat ist noch offen. Kein geprüfter Punkt hält den Abschluss auf."}`,
-        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
+        [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
   "lohn-f3": {

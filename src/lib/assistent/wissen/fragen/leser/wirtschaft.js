@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB) : null; }
+function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;

@@ -116,6 +116,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   }
   if (fehlt.length) return { ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: fehlt.map((name) => ({ name, schluessel: quellenSchluessel(name, f) })), frageGelesen: f };
   if (tot.length) return huelle({ gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Die Daten dazu konnten gerade nicht gelesen werden. Das heißt nicht, dass es nichts gibt.", ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) });
+  if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: [] });   // jamais la réponse de tout le monde à la place d'une personne
   const sd = (welt.data && welt.data.stammdaten) || {};
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
   let a;

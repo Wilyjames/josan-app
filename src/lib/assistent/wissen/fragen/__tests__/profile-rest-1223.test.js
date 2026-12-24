@@ -34,7 +34,7 @@ describe("Material", () => {
   it("mat-f9: wie viele wir haben", () => { expect(text(frag("material", "Wie viele Warnbaken haben wir?"))).toContain("Warnbake: 20 Stück im Bestand, davon 14 Stück im Lager.\nAusgegeben: 6 Stück"); expect(frag("material", "Wie viel haben wir von einem Artikel?").antwort.rueckfrage).toBe(true); expect(frag("material", "Wie viele Mitarbeiter haben wir?").frageStand.id).toBe("pers-f9"); });
   it("was draußen liegt, was morgen gebraucht wird, was fehlt", () => {
     expect(text(frag("material", "Was liegt noch auf der Baustelle Bahnhof Muster?"))).toContain("Auf Bahnhof Muster ist 1 Position Material ausgegeben.\nMax Muster: 4 Stück Warnbake"); expect(text(frag("material", "Was braucht Gleis Beispiel morgen?"))).toContain("Geplant: Absperrband, 8 Rollen");
-    expect(frag("material", "Ist für morgen alles bereit?").antwort.kopf).toBe("Donnerstag, 17.12.2026: 1 Artikel fehlt."); expect(frag("material", "Was ist noch nicht zurück?").frageStand.id).toBe("mat-f2"); expect(frag("material", "Was muss heute raus?").frageStand.id).toBe("mat-f1");
+    expect(frag("material", "Ist für morgen alles bereit?").antwort.kopf).toBe("Donnerstag, 17.12.2026: 1 Artikel fehlt."); expect(frag("material", "Was ist noch nicht zurück?").frageStand.id).toBe("mat-f11"); expect(frag("material", "Was ist überfällig zurück?").frageStand.id).toBe("mat-f2"); expect(frag("material", "Was muss heute raus?").frageStand.id).toBe("mat-f1");
   });
 });
 

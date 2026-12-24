@@ -92,6 +92,7 @@ export function istAuftrag(text) {
 
 // ------------------------------------------------------------ les noms de la maison
 const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse"]);
+const HAUS_VOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment"]);
 /** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
 export function nameFinden(worte, liste, { teil = true } = {}) {
   const roh = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))], ohne = (w) => w.replace(/\([^)]*\)/g, " ").trim(), jeKern = new Map();
@@ -184,10 +185,13 @@ function katalogTreffer(text, saetze, ma) {
   if (!index || index.quelle !== saetze) index = { quelle: saetze, m: new Map(saetze.map(([id, s]) => [satzNorm(s), id])) };
   const id = index.m.get(satzNorm(text)); return id && id.startsWith("ma-") === !!ma ? id : null;
 }
-export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null } = {}) {
-  const alleWorte = teile(klar(text)); if (!alleWorte.length) return null;
-  const wort = katalogTreffer(text, saetze, ma);
-  if (!wort && (istAuftrag(text) || waereWenn(text))) return null;
+/** gesprochen.js a reconnu la tournure : « ⇢pers-f2 Reste » nomme la question, le reste porte les noms et le temps. La bulle garde la phrase de la personne. */
+const ZIEL_MARKE = /^⇢([a-z]+-f\d+)\s*([\s\S]*)$/;
+export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null } = {}) {
+  const marke = ZIEL_MARKE.exec(String(roh == null ? "" : roh)), text = marke ? marke[2] : roh;
+  const alleWorte = teile(klar(text)); if (!alleWorte.length && !marke) return null;
+  const wort = marke ? null : katalogTreffer(text, saetze, ma);
+  if (!wort && !marke && (istAuftrag(text) || waereWenn(text))) return null;
   const zeit = zeitLesen(text, jetzt);
   const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [], text: String(text) };
   const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
@@ -200,6 +204,8 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     for (const runde of [false, true]) for (const [feld, liste, teil] of felder) {
       if (f[feld] || (runde && !teil)) continue;
       const x = nameFinden(rest, liste, { teil: runde }); if (!x) continue;
+      // « in der Pension Probe » : après le mot de la maison, un seul mot n'est jamais une personne (les maisons ne sont peut-être pas encore lues).
+      if (runde && feld === "person" && x.worte.every((w) => HAUS_VOR.has(rest[rest.indexOf(w) - 1]))) continue;
       // Un mot seul qui est à la fois un chantier et un nom de famille : c'est le chantier après « auf, in, bei … », sinon la personne.
       if (runde && feld === "baustelle" && !ORT_VOR.has(rest[rest.indexOf(x.worte[0]) - 1]) && nameFinden(x.worte, woerter.personen, { teil: true })) continue;
       // Un seul mot, et c'est un mot du métier (« Plan », « Nacht ») : ce n'est pas un nom.
@@ -210,11 +216,11 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     }
     // Ce que la case nommée dit déjà : « Bahnhof Muster » vaut l'idée baustelle, une personne nommée vaut l'idée person.
     const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
-    idee = besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
+    idee = marke ? { id: marke[1] } : besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
-    if (vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
+    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
@@ -222,6 +228,8 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     }
   }
   if (!idee) return null;
+  const genannt = marke && /〔([^〕]*)〕/.exec(text);
+  if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
   if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
     const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);

@@ -132,8 +132,9 @@ export const PROJEKTE = {
     },
   },
   "pro-f3": {
-    titel: "Soll gegen Ist", quelle: "Projekte (Soll-Stunden) und Wochenplan (geleistete Stunden bis heute)", braucht: ["projekteListe", "plan"],
+    titel: "Soll gegen Ist", quelle: "Projekte (Soll-Stunden) und Wochenplan (geleistete Stunden bis heute)", nenntSelbst: true, braucht: ["projekteListe", "plan"],
     leser(x) {
+      if (x.f.unbekannt && !wasGefragt(x)) return rueckfrage(`„${x.f.unbekannt}“ finde ich nicht. Welches Projekt meinst du?`, lebend(x.q.projekteListe.projekte).map(projektName));
       const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle, grenze = "Gezählt sind die Stunden im Wochenplan bis heute. Geplante Stunden zählen nicht mit.";
       if (!P.length) return satz(wasGefragt(x) ? `${wasGefragt(x)} gehört zu keinem Projekt. Ohne Projekt gibt es kein Soll.` : "Es ist kein Projekt angelegt.", [], { ziel: PROJEKTE_ZIEL });
       const l = P.map((p) => ({ p, h: sollIst(x, p) })).sort((a, b) => (b.h.mehr || 0) - (a.h.mehr || 0) || (b.h.quote || 0) - (a.h.quote || 0));

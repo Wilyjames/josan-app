@@ -72,6 +72,10 @@ export const FUHRPARK = {
         const darf = alle.filter((e) => e.s.status !== "fehlt" && e.s.status !== "abgelaufen"), kein = alle.length - darf.length;
         return satz(`${darf.length ? zahlWort(darf.length, "Person hat", "Personen haben") : "Niemand hat"} einen gültigen Führerschein eingetragen.`, darf.map((e) => ({ text: `${e.m.name}: ${e.bis ? `bis ${datum(e.bis)}` : "ohne Ablaufdatum"}`, ziel })), { ziel, max: 30, grenze: `${kein ? `Bei ${zahlWort(kein, "Person", "Personen")} fehlt der Führerschein oder er ist abgelaufen. ` : ""}Welche Klasse jemand fahren darf, prüfe ich hier nicht.` });
       }
+      if (/^ohne\b/.test(x.f.text)) {   // « Wer hat keinen Führerschein? »
+        const f = alle.filter((e) => e.s.status === "fehlt" || e.s.status === "abgelaufen").sort((a, b) => a.m.name.localeCompare(b.m.name));
+        return satz(`${f.length ? zahlWort(f.length, "Person hat", "Personen haben") : "Niemand hat"} keinen gültigen Führerschein eingetragen.`, f.map((e) => ({ text: `${e.m.name}: ${e.s.status === "fehlt" ? "nicht eingetragen" : `abgelaufen am ${datum(e.bis)}`}${naechste(e)}`, ziel })), { ziel, max: 30, grenze: "Nicht eingetragen heißt nicht, dass die Person keinen hat." });
+      }
       const ohne = alle.filter((e) => e.s.status === "fehlt").length, offen = alle.filter((e) => e.s.status !== "fehlt" && !e.bis).length, nach = (a, b) => txt(a.bis).localeCompare(txt(b.bis));
       return satz(`${bald.length ? zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen") : "Kein Führerschein läuft"} ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
         [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel }))],
@@ -93,7 +97,7 @@ export const FUHRPARK = {
   "fz-f6": {
     titel: "Wer fährt was", quelle: "Fuhrpark (Zuordnungen)", braucht: ["fuhrpark", "stammdaten"],
     leser(x) {
-      const z = zeitraum(x.f), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
+      const z = zeitraum(x.f, /unterwegs/.test(x.f.text) ? "tag" : "woche"), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
       const mit = je.filter((e) => e.s.length), text = (e) => e.s.map((s) => `${nameVon(x, s.id)}${s.von === z.von && s.bis === z.bis ? "" : ` (${spanne(s.von, s.bis)})`}`).join(", ");
       if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} ist niemandem zugeordnet.`}`, [], { ziel });
       if (x.f.person) return satz(mit.length ? `${z.wort}: ${x.f.person} fährt ${mit.map((e) => fzName(e.v)).join(", ")}.` : `${z.wort}: ${x.f.person} hat kein Fahrzeug.`, mit.filter((e) => e.s.some((s) => s.von !== z.von || s.bis !== z.bis)).map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), { ziel });

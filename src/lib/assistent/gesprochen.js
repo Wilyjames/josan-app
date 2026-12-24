@@ -39,6 +39,102 @@ const WENDUNGEN = [
 /** Les questions du bureau (S1-FRAGEN, 23.12.) : chaque ligne était répondue à côté. Troisième case : seulement pour ces profils, le même mot n'y a qu'un sens. */
 const WANN = "((?: (?:heute|morgen|übermorgen|gestern|diese woche|nächste woche|letzte woche|diesen monat|nächsten monat|am \\S+))?)", NOCH = "(?: (?:noch|gerade|jetzt|schon|immer))*";
 const B = (quelle, neu, nur = null) => [new RegExp(`^${quelle}$`, "i"), neu, nur];
+/** Le temps dit, plus large que WANN : « im Dezember », « in KW 52 », « am 24.12. ». */
+const ZEITEN = "((?: (?:heute|morgen|übermorgen|gestern|gerade|jetzt|diese woche|nächste woche|letzte woche|diesen monat|nächsten monat|letzten monat|im (?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?: 20\\d\\d)?|in kw ?\\d+|am \\S+))?)", LEUTE = "(?:leute|mann|mitarbeiter|personen|kollegen)", HAUS = "(?:pension|hotel|haus|wohnung|ferienwohnung|unterkunft|hostel)";
+/** La question elle-même, par son nom : le reste ne porte que les noms et le temps (erkennen.js#ZIEL_MARKE). 〔…〕 : un nom ; s'il n'est à personne ici, la réponse le dit au lieu de répondre pour tous. */
+const Z = (id, rest = "") => `⇢${id} ${rest}`;
+/** Seulement si le nom capté ($n) est quelqu'un d'ici : « Ist der Bus 6 frei? » n'est pas une question sur une personne. */
+const P = (quelle, neu, stelle) => [...B(quelle, neu), stelle];
+const istLeute = (name, leute) => { const w = flach(name).split(/[^a-z0-9]+/).filter((k) => k.length >= 3); return w.length > 0 && leute.some((l) => { const t = flach(l).split(/[^a-z0-9]+/); return w.every((k) => t.includes(k) || (k.endsWith("s") && t.includes(k.slice(0, -1)))); }); };
+/** L'ALLTAG de tous les profils (24.12.) : chaque ligne perdait le jour, le lieu ou la personne, ou n'avait pas de réponse. Lues avant les autres. */
+const ALLTAG = [
+  // Eine Person
+  P(`ist (.+?)${ZEITEN}(?: noch| schon| gerade)? (?:frei|verfügbar|da|im urlaub|abwesend|krank|weg|eingeplant|im einsatz)${ZEITEN}`, Z("plan-f17", "〔$1〕$2$3"), 1),
+  P(`(?:arbeitet|kommt) (.+?)${ZEITEN}`, Z("plan-f17", "〔$1〕$2"), 1),
+  P(`wann (?:fängt|beginnt|startet|arbeitet) (.+?)${ZEITEN}(?: an)?`, Z("plan-f17", "〔$1〕$2"), 1),
+  P("wann (?:ist|hat|arbeitet) (?:die )?(?:nächste schicht von |nächste schicht |)(.+?)(?: (?:die |seine |ihre )?nächste schicht| wieder| das nächste mal)", Z("plan-f17", "〔$1〕 nächste"), 1),
+  P("(?:wann|wo) ist die nächste schicht (?:von |für )(.+)", Z("plan-f17", "〔$1〕 nächste"), 1),
+  P(`(?:wer (?:arbeitet|ist)${ZEITEN}(?: zusammen)? mit|mit wem (?:arbeitet|ist)) (.+?)${ZEITEN}(?: zusammen| eingeteilt| eingeplant| im team)?`, Z("plan-f16", "〔$2〕$1$3"), 2),
+  P("seit wann (?:ist|arbeitet) (.+?)(?: schon)?(?: bei uns| hier| dabei)?", Z("pers-f15", "〔$1〕 eintritt"), 1),
+  P("wann (?:hat|ist) (.+?) (?:angefangen|eingetreten|gekommen)", Z("pers-f15", "〔$1〕 eintritt"), 1),
+  P("(?:welchen vertrag hat|was für einen vertrag hat|wie ist der vertrag von) (.+)", Z("pers-f15", "〔$1〕 vertrag"), 1),
+  P("(?:wann hat (.+?) geburtstag|wann ist der geburtstag von (.+))", Z("pers-f15", "〔$1$2〕 geburtstag"), 1),
+  P("wer wohnt(?: zusammen)? mit (.+?)(?: zusammen)?", Z("unt-f3", "〔$1〕"), 1),
+  // Planung
+  B(`wer hat${ZEITEN} (?:am meisten|die meisten)(?: stunden| schichten)?(?: gearbeitet| geleistet| geplant)?${ZEITEN}`, Z("plan-f18", "$1$2 gearbeitet")),
+  B(`wer arbeitet${ZEITEN} am meisten${ZEITEN}`, Z("plan-f18", "$1$2")),
+  B(`wer (?:hat|haben)${ZEITEN} (?:abgesagt|abgelehnt|nein gesagt)${ZEITEN}`, Z("plan-f4", "$1$2 abgesagt")),
+  B(`wie viele ${LEUTE} (?:brauchen wir|fehlen uns|fehlen|suchen wir)${ZEITEN}(?: noch)?${ZEITEN}`, Z("plan-f6", "$1$2")),
+  B("(?:haben|sind) wir genug (?:leute|personal|mitarbeiter)(?: für| im)?((?: (?:heute|morgen|übermorgen|diese woche|nächste woche|(?:im )?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)))?)", Z("plan-f6", "$1")),
+  B(`wie viele stunden (?:haben wir|wurden|sind)${ZEITEN}(?: insgesamt)? (?:gearbeitet|geleistet|gemacht)(?: worden)?`, Z("plan-f11", "$1 stunden")),
+  B("(?:welcher|welche) (?:kunde|auftraggeber) (?:bringt|gibt)(?: uns)? am meisten(?: arbeit)?", "Welcher Kunde hat die meisten Aufträge"),
+  B(`wer (?:kommt|ist)${ZEITEN} (?:wieder zurück|zurück|wieder da|aus dem urlaub zurück)`, Z("plan-f8", "$1 zurück")),
+  B(`welche baustellen? (?:beginnt|beginnen|startet|starten|fängt|fangen)${ZEITEN}(?: neu)?(?: an)?`, Z("plan-f11", "$1 beginnt")),
+  B(`wer ist${ZEITEN} (?:der |die )?(?:schichtleiter|schichtleiterin|aufsicht|verantwortlich|verantwortliche|sicherungsaufsicht) (?:in|auf|bei) (.+)`, "Wer arbeitet heute$1 auf $2"),
+  B("(?:welche (?:a-?nummer|nummer|auftragsnummer) hat|(?:wer ist|wie heißt) der (?:kunde|auftraggeber) (?:von|für|auf|bei|in)|für wen arbeiten wir (?:in|auf|bei)) (?:der )?(?:baustelle )?(?!projekt )(.+)", Z("plan-f19", "〔$1〕")),
+  B("wie viele (sis?|sipos?|sicherungsposten|sakras?|sicherungsaufsichten|aufsichten|sas|büps?|helfer|flapos?) (?:haben wir|gibt es|sind bei uns)(?: insgesamt| bei uns)?", Z("pers-f14", "$1")),
+  B(`(?:wie viele büro-?${LEUTE} (?:haben wir|gibt es)|wie viele ${LEUTE} (?:sind|arbeiten|haben wir) im büro|wer arbeitet im büro)`, Z("pers-f13", "Büro")),
+  B(`(?=.* (?:heute|morgen|übermorgen|gestern|woche|kw|am|baustellen|arbeiten)\\b)wie viele ${LEUTE}(?: sind| haben wir| arbeiten)${ZEITEN}(?: auf (?:den |unseren )?(?:baustellen|allen baustellen))?${ZEITEN}`, "Wer arbeitet$1$2"),
+  B(`wie viele ${LEUTE}(?: sind| haben wir| arbeiten)${ZEITEN} (?:auf|in|bei) (?:der baustelle )?(?!der |dem |den |${HAUS}|urlaub|deutschland)(.+?)${ZEITEN}`, "Wer arbeitet$1$3 auf $2"),
+  B(`(?=.* (?:heute|morgen|übermorgen|gestern|woche|kw|monat|am|im)\\b)(?:welche|wie viele) baustellen (?:haben wir|sind|gibt es|laufen)(?: offen| aktiv| geplant)?${ZEITEN}(?: offen| aktiv| geplant)?`, Z("plan-f11", "$1")),
+  B(`wer (?:arbeitet|hat|ist|macht)${ZEITEN} (?:nachts|in der nacht|nachtschicht|nachtschichten|in der nachtschicht)${ZEITEN}`, Z("plan-f9", "$1$2")),
+  B(`wie viele (?:schichten|einsätze) (?:hat|macht|arbeitet)${ZEITEN} (?!jede|der |die |das |ein )(.+?)${ZEITEN}`, Z("plan-f13", "〔$2〕$1$3")),
+  B(`wann (?:hat|ist|geht|nimmt) (?!der |die |das |wer)(.+?)(?: im| in den)? urlaub`, Z("plan-f8", "〔$1〕")),
+  B(`wie viele ${LEUTE} (?:sind|haben)${ZEITEN}(?: im| in)? urlaub${ZEITEN}`, Z("plan-f8", "$1$2 jetzt")),
+  B(`wie viele ${LEUTE} sind${ZEITEN} (?:abwesend|weg|nicht da)${ZEITEN}`, Z("plan-f8", "$1$2 jetzt")),
+  B("wer (?:ist|fehlt) (?:über|an|zu) silvester(?: weg| nicht da| abwesend| im urlaub)?", Z("plan-f8", "am 31.12.")),
+  B("wer (?:ist|fehlt) (?:über|an|zu) neujahr(?: weg| nicht da| abwesend| im urlaub)?", Z("plan-f8", "am 01.01.")),
+  B("(?:welche|wie viele|gibt es)(?: noch)?(?: offene| neue)? urlaubsanträge?(?: sind| gibt es| warten| haben wir)?(?: noch)?(?: offen| neu)?", Z("pers-f6", "nur Urlaub")),
+  B(`(?:wer hat|gibt es)${ZEITEN}(?: bald| demnächst| einen)? geburtstage?${ZEITEN}`, Z("pers-f16", "$1$2")),
+  B("was fehlt(?: uns| mir)?(?: noch)? (?:für den|zum|für die) (?:monatsabschluss|abschluss|lohnabschluss)", "Was blockiert den Abschluss des Monats", ["lohn"]),
+  // Kontakte
+  B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse (?:von|der|des)|wo (?:ist|liegt|steht)|wie komme ich (?:zu|zur|zum|in)) (?:die |der |das |dem )?(${HAUS} .+)`, Z("unt-f11", "〔$1〕")),
+  B("(?:welche adresse hat|wie (?:ist|lautet) die adresse (?:von|der|des)|adresse(?: von| der)?|wo liegt die baustelle|wie komme ich (?:zur baustelle|nach|zu)) (?:die |der |das )?(?:baustelle )?(.+)", Z("plan-f14", "〔$1〕")),
+  B("(?:wer ist|wie heißt)(?: der| die| unser| unsere| mein)? (?:ansprechpartner|ansprechpartnerin|bauleiter|bauleiterin|bauleitung|kontakt)(?: (?:bei|beim|von|für|auf|in|vom|am))?(?: der| dem)?(?: baustelle)? (.+)", Z("plan-f15", "〔$1〕")),
+  B("(?:wie|wo) erreiche ich (.+)", Z("plan-f15", "〔$1〕")),
+  B("(?:welche|wie (?:ist|lautet) die) (?:e-?mail|mail|e-?mail-?adresse|mail-?adresse)(?: hat| von) (.+)", Z("pers-f11", "〔$1〕 mail")),
+  B("(?:wer ist|wie heißt)(?: hier| bei uns)? (?:unser|unsere|der|die) (einsatzleiter|einsatzleiterin|einsatzleitung|teamleiter|teamleiterin|lohnbuchhaltung|lohnbuchhalter|lohnbuchhalterin|projektmanager|projektmanagerin|geschäftsführung|geschäftsführer|geschäftsführerin|chef|chefin|verwaltung|fuhrparkleiter|materialwart|qualitätsmanager|statistiker)", Z("pers-f13", "$1")),
+  B("wen (?:rufe|frage|kontaktiere) ich(?: an)? (?:für|bei|wegen|zu|zum|zur)(?: fragen)?(?: zum| zur| zu| wegen)?(?: dem| der| den)? (.+?)(?: an)?", Z("pers-f13", "$1")),
+  B("wer ist(?: bei uns| hier)? (?:für (?:die |den |das )?(.+?) zuständig|zuständig für (?:die |den |das )?(.+))", Z("pers-f13", "$1$2")),
+  // Nachweise
+  B(`(?:wer|wen|welche ${LEUTE}) (?:darf|dürfen|kann|können|soll)(?: ich| wir)?(?: noch| gerade| aktuell)? nicht (?:eingeplant werden|einplanen|verplanen|eingeteilt werden|eingesetzt werden|einsetzen)`, Z("pers-f2")),
+  B(`wie viele ${LEUTE} sind(?: gerade| aktuell)? nicht (?:planbar|einsetzbar)`, Z("pers-f2")),
+  B("hat (.+?)(?: schon| noch)? alle(?: nötigen| pflicht-?)? ?(?:nachweise|scheine|papiere|dokumente|unterlagen)", Z("pers-f3", "〔$1〕")),
+  B(`(?:wer hat|wer ist|welche ${LEUTE} haben|wie viele ${LEUTE} haben|wie viele haben)(?: einen| eine| den| die| gültigen| gültige| gültiger)* (?!führer|krank|tank|gut|liefer|urlaub|beleg)(erste[- ]hilfe.*|ersthelfer.*|[a-zäöüß0-9-]+?-?(?:schein|lehrgang|zertifikat))`, Z("pers-f12", "$1")),
+  B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:keinen|keine|kein|der|die) (?!führer|krank|tank|gut|liefer|urlaub|beleg)(erste[- ]hilfe.*|[a-zäöüß0-9-]+?-?(?:schein|lehrgang|zertifikat))", Z("pers-f12", "ohne $1")),
+  // Fuhrpark
+  B(`wie viele (?:fahrzeuge|autos|wagen) (?:sind|fahren)${ZEITEN} (?:unterwegs|vergeben|im einsatz|draußen|belegt)${ZEITEN}`, Z("fz-f6", "$1$2 unterwegs")),
+  B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:keinen|der|ein)(?: gültigen| gültiger)? führerschein(?: eingetragen)?", Z("fz-f4", "ohne")),
+  B(`welche (?:fahrzeuge|autos|wagen) (?:brauchen wir|fahren|werden gebraucht)${ZEITEN}`, Z("fz-f6", "$1 unterwegs")),
+  B("wer darf(?: den| das| die| ein| einen)? (?:bus|auto|wagen|fahrzeug|transporter|sprinter)(?: \\S+)? fahren", "Wer hat einen gültigen Führerschein"),
+  // Material
+  B("(?:welches material|welche geräte|welche artikel|was für material) (?:liegt|liegen|ist|sind|steht)(?: noch| gerade)* (?:auf|in|bei) (?:der )?(?:baustelle )?(?!lager|der |dem |den )(.+)", Z("mat-f4", "〔$1〕")),
+  B(`was (?:ist|haben wir|fehlt)${NOCH}(?: alles)? nicht zurück(?:gekommen|gegeben|bekommen)?`, Z("mat-f11")),
+  B("(?:was|welches material|welche geräte)(?: ist| sind| haben wir)(?: gerade| noch| alles)* (?:ausgegeben|draußen|ausgeliehen)", Z("mat-f11")),
+  B("wie viele (?:verschiedene )?(?:artikel|geräte|materialien) (?:haben wir|gibt es|sind|liegen)(?: insgesamt| gerade)?(?: im lager| auf lager| im bestand)?", Z("mat-f10")),
+  // Unterkunft
+  B(`(?:wer|wie viele ${LEUTE}) (?:wohnt|wohnen|schläft|schlafen|ist|sind)${ZEITEN} (?:in|im)(?: der| dem)? (${HAUS} .+?)${ZEITEN}`, Z("unt-f3", "〔$2〕$1$3")),
+  B(`(?:was|wie viel) kost(?:et|en)${ZEITEN}(?: uns)? (?:die |alle |unsere )*(?:unterkunft|unterkünfte|häuser|wohnungen|hotels)(?: insgesamt| zusammen)?${ZEITEN}`, Z("unt-f10", "$1$2")),
+  B("welche[s]? (?:unterkunft|haus|pension|wohnung|hotel) (?:ist|kostet) (?:am|die|das) (?:teuersten|teuerste|meisten)", Z("unt-f10", "teuerste")),
+  B("(?:wann ist die nächste miete(?: fällig)?|welche miete (?:ist|wird) als nächstes? fällig)", Z("unt-f9", "nächste")),
+  B(`wie hoch (?:ist|sind) (?:die )?(?:miete|mieten|gesamtmiete|unterkunftskosten)(?: insgesamt)?${ZEITEN}`, Z("unt-f10", "$1")),
+  B(`(?:welche|wie viele) (?:buchungen|unterkünfte|häuser|wohnungen|mietverträge) (?:enden|laufen)${ZEITEN}(?: aus| ab)?`, Z("unt-f7", "$1")),
+  // Projekte
+  B("wie viele stunden (?:sind|wurden|haben wir|hat)(?: schon| bisher)? (?:im |auf dem |für das |beim |in |das )?((?:projekt ).+?)(?: schon| bisher)?(?: geleistet| gearbeitet| verbraucht| gemacht)?(?: worden)?", Z("pro-f3", "〔$1〕")),
+  B("welche baustellen? (?:gehört|gehören|sind|gibt es|hat|haben)(?: alles)? (?:zu |zum |im |in |beim )?(?:dem )?(projekt .+)", Z("pro-f10", "〔$1〕")),
+  B("welche[s]? projekte? (?:ist|sind|liegt|liegen) über (?:dem |dem geplanten )?(?:soll|budget|plan)", Z("pro-f3")),
+  B("wie (?:weit ist|steht|steht es um|steht es mit|weit sind wir (?:bei|mit|im))(?: das| dem)? (projekt .+)", Z("pro-f3", "〔$1〕")),
+  B("(?:wer ist|wie heißt) der (?:kunde|auftraggeber) (?:von|für|bei|vom) (?:dem )?(projekt .+)", Z("pro-f10", "〔$1〕 kunde")),
+  B("(?:zu welchem projekt gehört)(?: die baustelle)? (.+)", Z("pro-f10", "〔$1〕")),
+];
+/** Les mêmes tournures dites par un Mitarbeiter : toujours sur lui. */
+const ALLTAG_MA = [
+  B(`(?:mit wem arbeite ich|wer arbeitet${ZEITEN} mit mir|wer ist${ZEITEN} (?:mit mir )?(?:im|in meinem) team|wer ist mein team)${ZEITEN}(?: zusammen)?`, Z("ma-f17", "$1$2$3")),
+  B(`welche[s]? (?:auto|fahrzeug|wagen) (?:habe|fahre|nehme|bekomme) ich${ZEITEN}`, Z("ma-f18", "$1")),
+  B("(?:wann habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")),
+  B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
+  B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
+];
 const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [
   // Lohn
@@ -101,7 +197,6 @@ const BUERO = [
   B(`welche (?:anfragen|tankanfragen) (?:habe ich|haben wir|wurden|sind)${WANN}${NOCH} genehmigt(?: worden)?`, "Wer hat$1 getankt", ["kraftstoff"]),
   // Material
   B(`was muss${WANN} (?:raus|hinaus|mit)`, "Was geht$1 hinaus", ["material"]),
-  B(`was ist${NOCH} nicht zurück(?:gekommen|gegeben)?`, "Was ist überfällig zurück", ["material"]),
   B("(?:was|welches (?:gerät|material)) (?:ist|sind) (?:kaputt|defekt|beschädigt)", "Welches Material ist defekt oder verloren", ["material"]),
   B("welche[s]? (?:gerät|geräte|material) (?:muss|müssen)(?: noch)? (?:geprüft|repariert) werden", "Welches Material ist defekt oder verloren"),
   B("(?:wer hat|was wurde|was ist) (?:etwas |material |ein gerät )?verloren(?: gegangen| worden)?", "Welches Material ist defekt oder verloren", ["material"]),
@@ -144,6 +239,6 @@ export function schriftlich(text, woerter = null, drole = null) {
   });
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur] of drole ? [...WENDUNGEN, ...BUERO] : WENDUNGEN) if ((!nur || nur.includes(drole)) && re.test(kern)) return `${kern.replace(re, neu).replace(/\s+/g, " ").trim()}?`;
+  for (const [re, neu, nur, stelle] of drole ? [...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? f : `${f}?`; }
   return satz;
 }
