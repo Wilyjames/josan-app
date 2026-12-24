@@ -1335,7 +1335,7 @@
    ],
    "endSignal": {
     "was": "verlauf tankbeleg_aufgehoben + grund",
-    "beleg": "src/modules/ln/managementRepository.js:1267",
+    "beleg": "src/modules/ln/managementRepository.js:1281",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -8113,7 +8113,7 @@
    ],
    "endSignal": {
     "was": "Mitteilung envoyée + Verlauf sakra_angeschrieben",
-    "beleg": "src/modules/ln/hooks.js:883"
+    "beleg": "src/modules/ln/hooks.js:888"
    },
    "weiter": [
     "D2.ln.einreichung"
@@ -8283,7 +8283,7 @@
    ],
    "endSignal": {
     "was": "rec geprueft/whatsapp (akzeptiert) ou abgelehnt + Verlauf ln_akzeptiert / ln_abgelehnt ; haken LN au plan",
-    "beleg": "src/modules/ln/managementRepository.js:346"
+    "beleg": "src/modules/ln/managementRepository.js:355"
    },
    "weiter": [
     "D2.ln.einreichung",
@@ -8292,7 +8292,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:303) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
+    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:312) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
     "Aucune règle n'accepte seule un LN conforme : la cloche ln-eingereicht attend un clic.",
     "ln.lnNeuZuordnen et ln.lnEntkoppeln ne préviennent pas l'Einsatzleitung ni la facturation."
    ],
@@ -8336,7 +8336,7 @@
    ],
    "endSignal": {
     "was": "rechnr + RE au plan + Verlauf re_gesetzt / rechnung_*",
-    "beleg": "src/modules/ln/hooks.js:868"
+    "beleg": "src/modules/ln/hooks.js:873"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
@@ -8434,7 +8434,7 @@
    ],
    "endSignal": {
     "was": "rec hochgeladen quelle ln_manager + Verlauf ln_hochgeladen ; réclamation fermée",
-    "beleg": "src/modules/ln/managementRepository.js:915"
+    "beleg": "src/modules/ln/managementRepository.js:929"
    },
    "weiter": [
     "D2.ln.zeitraum",
@@ -8442,7 +8442,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1647) ne sont dites à personne."
+    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1661) ne sont dites à personne."
    ],
    "niveau": {
     "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
@@ -8488,7 +8488,7 @@
    ],
    "endSignal": {
     "was": "Zuordnung freigegeben + cloche tankbeleg-frei à dispo:kraftstoff",
-    "beleg": "src/modules/ln/managementRepository.js:1144"
+    "beleg": "src/modules/ln/managementRepository.js:1158"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8606,7 +8606,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "beleg": "src/modules/ln/management.js:449"
+    "beleg": "src/modules/ln/management.js:453"
    },
    "schritte": [
     {
@@ -8630,14 +8630,14 @@
    ],
    "endSignal": {
     "was": "box rec bestaetigt + Verlauf ln_zeitraum_akzeptiert/manuell + haken sur la période",
-    "beleg": "src/modules/ln/managementRepository.js:691"
+    "beleg": "src/modules/ln/managementRepository.js:700"
    },
    "weiter": [
     "D2.ln.rechnung"
    ],
    "suite_hors": [],
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:545) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "niveau": {
     "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
@@ -13112,13 +13112,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "photo de chantier prise",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:525"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:517"
    },
    "schritte": [
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13209,25 +13209,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:348"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:340"
    },
    "schritte": [
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:443)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:443"
+    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:435)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:435"
    },
    "weiter": [],
    "suite_hors": [
@@ -13239,7 +13239,7 @@
     "Rechnung zuordnen n'est pas proposée quand le LN est complet : brancher sur postfachLn.komplett"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:380 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
+    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
     "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu"
    },
    "paie": false,
@@ -13254,7 +13254,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur de dépôt constatée dans le dossier",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1402"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1394"
    },
    "schritte": [
     {
@@ -13272,7 +13272,7 @@
    ],
    "endSignal": {
     "was": "écriture du dernier geste : dateien.rechnungZuordnungEntfernen (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -13283,7 +13283,7 @@
     "Le retrait de Rechnung n'a pas de corbeille : brancher une sauvegarde de la Zuordnung avant aufheben"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -13339,13 +13339,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "ticket de carburant déposé",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:457"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:449"
    },
    "schritte": [
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13356,8 +13356,8 @@
     }
    ],
    "endSignal": {
-    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:503)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:503"
+    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:495"
    },
    "weiter": [],
    "suite_hors": [
@@ -13367,7 +13367,7 @@
     "Le domaine geld a un lecteur (geldAutopilot1214) mais le Postfach ne le consulte pas"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1722 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1714 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:297"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:325"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -23881,12 +23881,12 @@
      "geste": "lohn.ausgleichRechnen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/lohnAusgleich.js:116"
+     "beleg": "src/modules/lohn/lohnAusgleich.js:128"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471) (aucun signal de fin)",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:116",
+    "beleg": "src/modules/lohn/lohnAusgleich.js:128",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -25424,7 +25424,7 @@
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254",
      "beleg": null
     }
    ],
@@ -25487,7 +25487,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:254",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154"
     },
     {
@@ -25521,7 +25521,7 @@
     {
      "art": "eingabe",
      "was": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
+     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:442",
      "von": "D4.abschluss.monatOeffnen"
     }
    ],
@@ -26143,12 +26143,12 @@
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/abschluss/repository.js:364"
+     "beleg": "src/modules/abschluss/repository.js:365"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : state:monatsabschluss / monatsabschluesse (ausserhalb des Loses) (aucun signal de fin)",
-    "beleg": "src/modules/abschluss/repository.js:364",
+    "beleg": "src/modules/abschluss/repository.js:365",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -26459,19 +26459,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
      "beleg": "src/modules/statistik/lohnkosten.js:485"
     }
    ],
    "endSignal": {
     "was": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"
@@ -27952,7 +27952,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/kraftstoff/components/LexofficeSchluessel.jsx:74",
-    "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:54",
+    "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:57",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27960,12 +27960,12 @@
      "geste": "kraftstoff.lexofficeSchluesselSetzen",
      "profil": "chefin",
      "ecran": "LexofficeSchluessel",
-     "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:54"
+     "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:57"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:lexoffice_schluessel_setzen (Vault) (aucun signal hors écran)",
-    "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:48",
+    "beleg": "src/modules/kraftstoff/lexofficeSchluessel.js:51",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -28144,7 +28144,7 @@
    "titel_de": "Tankbeleg im Baustellen-Postfach (LN-Management)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:668",
+    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:660",
     "beleg": "src/modules/kraftstoff/repository.js:2927",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

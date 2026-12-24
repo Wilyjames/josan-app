@@ -122,7 +122,7 @@
     [
      1,
      135,
-     "Imports et gardes : rollenWache(drole) via darfSchreiben('kosten') + surcharge réglée lue dans les Stammdaten (rollenWacheGeregelt l.108) ; monatsWache(datum, kosten) refuse un mois clos par abschlussRepository.istGeschlossen seulement si lohnMonatSperrtKosten (paie, non lue) le dit ; drole absent = pas de garde (appel interne)."
+     "Imports et gardes : rollenWache(drole) via darfSchreiben('kosten') + surcharge réglée lue dans les Stammdaten (rollenWacheGeregelt l.108) ; monatsWache(datum, kosten) refuse un mois clos par abschlussRepository.istGeschlossen seulement si lohnMonatSperrtKosten (paie, non lue) le dit ; drole absent = pas de garde (appel interne). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,

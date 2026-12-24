@@ -307,22 +307,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:207 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
-  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/li"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:364 | quoi=lohn/lohn_monat_wieder_geoeffnet"
+  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:365 | quoi=lohn/lohn_monat_wieder_geoeffnet"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=glocke | ou=src/modules/abschluss/repository.js:381 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
+  "text": "type=glocke | ou=src/modules/abschluss/repository.js:382 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
  },
  {
   "quelle": "D4",
@@ -577,17 +577,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:327)"
  },
  {
   "quelle": "D4",
@@ -602,7 +602,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:254 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
@@ -612,12 +612,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:381"
+  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:382"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:364"
+  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:365"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:209 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",
@@ -807,17 +807,17 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.dateiLoeschen",
-  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:924 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
+  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:929 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnAusDatencenterZuordnen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:769 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1014 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:774 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1014 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnSelbstHochladen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:804 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:809 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
  },
  {
   "quelle": "D2/ln2.json",

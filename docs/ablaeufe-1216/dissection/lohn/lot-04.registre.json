@@ -6,7 +6,7 @@
     [
      1,
      60,
-     "Kopfkommentar (Bloc 13: Lohn-Klärungsfälle je MA und Monat, fünf Status) und Importe: storage sGet/sSet, seriellesRepository, torWache, lohnMineurAn, Verlauf logEreignis/zugriffVerweigert, notificationsRepository, roles darfSchreiben, abschlussRepository, klaerungNummer, klaerungMonatSchalter. Konstanten LOHN_KLAERUNG_KEY=state:lohnklaerung (KV), QK, LOHN_KLAERUNG_STATUS (5 Status), FREI. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar (Bloc 13: Lohn-Klärungsfälle je MA und Monat, fünf Status) und Importe: storage sGet/sSet, seriellesRepository, torWache, lohnMineurAn, Verlauf logEreignis/zugriffVerweigert, notificationsRepository, roles darfSchreiben, abschlussRepository, klaerungNummer, klaerungMonatSchalter. Konstanten LOHN_KLAERUNG_KEY=state:lohnklaerung (KV), QK, LOHN_KLAERUNG_STATUS (5 Status), FREI. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -26,7 +26,7 @@
     [
      339,
      462,
-     "nummerVorne, klaerungSpur (logEreignis domaene lohn mit Nummer/Name/Monat); monatFreigeraeumt: wenn kein offener Fall im Monat mehr, Verlauf abschluss_klaerungen_erledigt und Glocke lohn_klaerung an dispo:lohn (Schalter lohn:glocken_nur_lohn) sonst dispo:chefin, deterministische id lohnklaerung-monat-frei:<monat> — Endsignal des Klärungsablaufs, startet aber den Monatsabschluss nicht. rolleFehler: darfSchreiben('abschluss') mit zugriffVerweigert-Spur; monatVerriegelt über abschlussRepository.istGeschlossen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "nummerVorne, klaerungSpur (logEreignis domaene lohn mit Nummer/Name/Monat); monatFreigeraeumt: wenn kein offener Fall im Monat mehr, Verlauf abschluss_klaerungen_erledigt und Glocke lohn_klaerung an dispo:lohn (Schalter lohn:glocken_nur_lohn) sonst dispo:chefin, deterministische id lohnklaerung-monat-frei:<monat> — Endsignal des Klärungsablaufs, startet aber den Monatsabschluss nicht. rolleFehler: darfSchreiben('abschluss') mit zugriffVerweigert-Spur; monatVerriegelt über abschlussRepository.istGeschlossen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      463,
@@ -271,16 +271,16 @@
    ]
   },
   "src/modules/lohn/lohnAusgleich.js": {
-   "lignes": 178,
+   "lignes": 190,
    "tranches": [
     [
      1,
-     110,
-     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen)."
+     122,
+     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     111,
-     178,
+     123,
+     190,
      "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen."
     ]
    ]
