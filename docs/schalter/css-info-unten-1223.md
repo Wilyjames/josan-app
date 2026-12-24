@@ -16,6 +16,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 | Lohn-Monat | la liste des Mitarbeiter | « Lohnkosten für die Statistik » |
 | Stundenlöhne | l'ordre ne change pas (ses textes disent « oben » et « unten ») ; un lien mène aux taux par Mitarbeiter | rien |
 | Stammdaten | les fiches | « Arbeitszeitregelung an / aus » |
+| Fahrgemeinschaft | les trajets et leurs gestes | la carte de décision du bloc |
 | WhatsApp | les gestes et la liste | la carte « jetzt erinnern » (elle arrive en retard et poussait la liste) |
 
 Une ligne « Weiter unten » au-dessus du tableau (Wochenplan, Rentabilität) mène à chaque chose descendue.

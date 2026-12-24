@@ -10,7 +10,7 @@
 //   ④ forme : même nombre de lignes qu'à b1eebe51f3, chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (exécution transitive seulement, 3 modules de paie remplacés par nom).
 // ============================================================
-import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js"; import { MA3_FADEN_ZEILEN } from "./_ma3-1223-zeilen.js";
+import { ohneUngelesenAntraege } from "../../../__tests__/_ohneUngelesen1223.js"; import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js"; import { MA3_FADEN_ZEILEN } from "./_ma3-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -163,7 +163,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
     for (const d of DATEIEN) {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
-      const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
+      const neu = ohneUngelesenAntraege(vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8"))).split("\n");
       expect(neu.length, d).toBe(alt.length + (MEHR[d] || 0));
       const anders = neu.filter((z) => !alt.includes(z) && !MA_TELEFON.test(z));   // 23.12 : une ligne déplacée n'est pas une ligne changée
       expect(anders.length, d).toBeGreaterThan(0);

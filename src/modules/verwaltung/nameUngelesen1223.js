@@ -2,4 +2,5 @@
 // liste non lue n'est pas une personne supprimée. L'écran dit alors « Name nicht gelesen », et la cloche du bureau attend : son avis ne part qu'une fois, un faux nom y resterait.
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 
-export const namenUngelesen = () => !!leseFehlerFuer(["app:stammdaten"]);
+/** `mitarbeiter` : leere Liste = auch kein Beweis (wie lib/quellenGelesen1223.js#stammUngelesen). */
+export const namenUngelesen = (mitarbeiter = null) => !!leseFehlerFuer(["app:stammdaten"]) || (Array.isArray(mitarbeiter) && !mitarbeiter.length);

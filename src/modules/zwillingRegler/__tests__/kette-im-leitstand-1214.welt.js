@@ -10,7 +10,7 @@ import { postfachRadarKonstate, lnPruefscoreKonstate } from "../../zwillingZusta
 const alsServer = (name, k) => (k || []).map((x) => ({ ...x, id: `${name}:${x.id}`, herkunft: name }));
 export const FAKTEN = () => [
   ...alsServer("ln_postfach_radar", postfachRadarKonstate({ gemessen: true, erwartungen: [0, 1, 2, 3, 4].map((d) => ({
-    bestaetigt: true, stand: "offen", baustelleKey: `${W.W50}|1`, baustelle: W.BAUSTELLEN.B, datum: `2026-12-0${7 + d}` })) })),
+    bestaetigt: true, stand: "ln_fehlt", baustelleKey: `${W.W50}|1`, baustelle: W.BAUSTELLEN.B, datum: `2026-12-0${7 + d}` })) })),
   ...alsServer("ln_pruefscore", lnPruefscoreKonstate([{ e: { key: `${W.W50}|2|0`, title: W.BAUSTELLEN.C }, s: { unterschiede: [{}, {}], stufe: "kritisch" } }])),
 ];
 export const PROJEKTE = () => [

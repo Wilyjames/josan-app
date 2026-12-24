@@ -45,7 +45,7 @@ import { rueckRepository, CONF_KEY, CONF2_KEY, RUECK_KEY, FAELLE_KEY } from "../
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js"; import { FaelleNachUrsache } from "../fallGruppe1223.jsx"; import { fallZahl } from "../fallGruppen1223.js";   // F3 C03 (30.11) : les Fälle des autres semaines
 import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
-import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
+import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}${e.funktion ? ` · ${e.funktion}` : ""}`;   // PR-dispo-f-02 (11.11.2026) : deux fonctions le même jour → deux lignes distinctes
@@ -640,7 +640,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 const rel = relanceStufe({
                   stundenBisStart: stundenBisNaechste(z, week && week.monday, jetzt),
                   bestaetigt: false, abgelehnt: (z.abgelehnt || []).length > 0,
-                  ersatzKandidaten: ersatzFuer(z) });
+                  ersatzKandidaten: ersatzFuer(z) }); if (namenUngelesen()) rel.aktion = null;   // A4 24.12 : « kein Ersatz bekannt » demande la liste
                 // « keine » a DEUX sens : encore le temps (rien à dire), ou
                 // la Schicht est passée (et là il y a beaucoup à dire — seul
                 // l'Einsatzleiter peut encore inscrire). On ne tait que le

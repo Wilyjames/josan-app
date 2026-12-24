@@ -60,7 +60,7 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .content:has(>:is(.skel-karte,.koo-skel,.vlf-skel),>.kf-lt.stk>.sec:only-child>.sec-b>.skel-karte,>.kf-lt.stk>.sec>.sec-b[aria-busy="true"],>.rf-qm-projekte [aria-busy="true"])>:is([data-anker="zwilling.modul-band"],[data-anker="t45-5.gf-abteilung-steuerung"],.jd-band-ende){visibility:hidden}
 .shell :where(.content,.modal) [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~:where(div,section,article,details,fieldset,form,table,figure,aside,main,p,h1,h2,h3,h4,h5,h6,ul,ol,dl,pre,hr,button,a,label,input,textarea,span,b,strong,small,em,i,img,svg,canvas,output){visibility:hidden}
 /* « Mein digitaler Zwilling » : tant que les étapes sont lues, ce qui suit garde sa place sans se montrer */
-.content .tb-mzf>.tb-mzf-hinweis~*{visibility:hidden}
+.content .tb-mzf>.tb-mzf-hinweis~:not([data-anker="mein-zwilling.leer"],:has([data-anker="mein-zwilling.leer"])){visibility:hidden}
 /* « Meine Aufgaben », liste pas encore lue : un écran de place, comme à partir de 768 (koordination.js) */
 @media (max-width:767.98px){.content>.aufg:has(>.aufg-leer){margin-bottom:100svh}}
 /* ③ tablette : une colonne au lieu de deux trop étroites, 44 px pour le doigt */

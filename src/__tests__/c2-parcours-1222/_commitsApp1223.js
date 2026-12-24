@@ -25,7 +25,10 @@ export const COMMITS_APP_1223 = Object.freeze([
   "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
   "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'en
   "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "d1852dab0332c3caab50aed1445391134468e77b",   // Baustelle : la carte est tout en bas du Kasten, fermée sur une ligne
   "88c1e629e9b9b7f3352923bf608051c8c7b23c6f",   // Téléphone : « Zurück » ferme la feuille d'une demande
+  "ab42774d9074f9942e384742ac5a36346de830ba",   // Z5 : Anträge, « was heute und morgen Ersatz braucht » (antraege:ersatz_oben_1223)
+  "30c584fd4193d351f1ea204288c186f3b40a3ccf",   // Z5 : « Krank gemeldet » dans Heute (ma:krank_heute_1223)
   "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "bd817ae85e23369d8a1934401224ddde411be273",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune (suite de fd09ca11cf9)
   "050db3546bf226409cd39ff188da4df3d6460bb1",   // h97b + h98 : rouges corrigés (bancs réunis, message en clair, taille de police, style de page)
@@ -133,10 +136,6 @@ export const COMMITS_APP_1223 = Object.freeze([
   // Tête B, réunion de la nuit du 23 au 24.12
   "c5161444b8ad43dce12165e1c5c4ba01f3af589d",   // App.jsx : un import en double ôté ; deux fusions nommées
   "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
-  "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
-  "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'envoi classé
-  "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
-  "92b10aa45e1117efabed205a778553d4c95a16ea",   // Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustelle:karte_1223, éteint)
   "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 : une pièce médicale qu'un profil ne lit pas n'est pas une pièce qui manque
   "5ef0c0aa1eebaf08c62c95633ecec952f294e03d",   // Bancs de la réunion accordés mot à mot (MA-1, MA-2, production h98e) ; pastille « pas lue » et Antrag refermé remis (COORD4, 23:22
   "b78faf67951cdaf78b21b282053a02beaa790286",   // Ordre du Chef (23:05) : l'en-tête, le menu et la barre du bas comme en production ; « Direkt zu » et les onglets de Kommunikation 
@@ -155,6 +154,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "9560888b2b5ae3e555b7ad4e750e3bda545694a4",   // Réunion : tête du Mitarbeiter c4/ma-tete-1223b @ 9b95e052bd5, posée sur c4/app-gesamt-1223 @ 58e6160136e
   "782ae638f47c912d9a5e5f89d17e06b8822bd765",   // MA-3 lot 8, suite : GF-Cockpit, Tagesberichte, Verwaltung, Unterkunft ; Team montre les chats
   "b47861db81bf94a3c75622dd49043c4fb207323d",   // « 12/15 Leute bestätigt » : une Absage n'est plus une confirmation
+  "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
+  "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

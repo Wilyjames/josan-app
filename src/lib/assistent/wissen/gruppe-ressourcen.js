@@ -12,7 +12,7 @@
 // aucune adresse privée ni téléphone (Stammdaten : noms et fonctions seuls).
 import { antwort, nichtGemessen, quelleVon, ABSICHT, zahlWort } from "./vertrag.js";
 import { normalisieren } from "../lesehilfe.js";
-import { ansichtenVon } from "../../roles.js";
+import { ansichtenVon } from "../../roles.js"; import { namenUngelesen } from "../../../modules/verwaltung/nameUngelesen1223.js";
 import { berlinDatum, berlinTag } from "../../dates.js";
 import { clean, gleicherName } from "../../format.js";
 import { aktiveBaustellenNamen } from "../../woche.js";
@@ -522,7 +522,7 @@ function ablaufListe(welt, nurQuali) {
   return laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiterVon(welt) || [], jetztVon(welt))
     .filter((d) => d.kategorie !== "medizinisch" && (!nurQuali || QUALI_KAT.includes(d.kategorie)));
 }
-const dokZeile = (d, ziel) => ({ text: `${d.maFehlt ? "nicht mehr vorhanden" : txt(d.maName)} — ${ohneMedizin(d.typName)}: ${ablaufSatz(d)}`, ziel });
+const dokZeile = (d, ziel) => ({ text: `${d.maFehlt ? (namenUngelesen() ? "Name nicht gelesen" : "nicht mehr vorhanden") : txt(d.maName)} — ${ohneMedizin(d.typName)}: ${ablaufSatz(d)}`, ziel });
 
 function leseDokumente(p, welt) {
   const T = "Dokumente & Scheine"; const ziel = { view: "dokumente" };
