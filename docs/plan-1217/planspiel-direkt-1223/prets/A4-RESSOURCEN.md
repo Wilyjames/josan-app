@@ -94,3 +94,10 @@
 - Repris : « Noch aktuell » (Unterkunft, Übersicht) ne s'offre plus à Teamleiter et Fahrgemeinschaft, que la porte refuse après le clic. Clé neuve `unterkunft:nachfassen_nach_recht_1223`, **éteinte**, pas de migration. Le 10.11., il a été noté de ne rien changer avant la décision du propriétaire : la clé attend cette décision.
 - Posé sur h98-konto 4494228e4d4. Tests : 1 690 verts (Unterkunft), 529 verts (fiches et voisins), 0 rouge. Pas joué : l'écran dans le navigateur, la suite entière.
 - « Allumée » dans le registre vient du relevé de la production du 20.12., pas d'une lecture d'aujourd'hui.
+
+## Lot 17, 24.12. : PRÊT, `c4/ressourcen-ungelesen-1223` @ 7ebba436372
+
+- Plan ou personnes non lus : plus aucun trajet mis sur « Problem » à tort, plus d'avis de chauffeur absent à tort, douze phrases fausses retirées. Pas de clé (erreur certaine), pas de migration, `App.jsx` non touché.
+- Posé sur h98-konto 8f0c2c781f1. Joué au banc avant et après (quatre profils pour les écritures, Einsatzleiter pour les phrases). Tests voisins : 5 633 verts.
+- Rouges déjà là sans mon lot : `n301` ④ (GanzUnten, PlanLink pas dans la liste des portails), `q9-textes-garde` (`ganzUnten.css:6`, .875rem), `band-handeln-1213` ⑥ (81 migrations de paie, 80 attendues).
+- Pas joué : la suite entière du dépôt, la vraie base.
