@@ -23,6 +23,7 @@
 //  de `if (!confirm(…)) return;`.
 // ============================================================
 
+import { frageStattGrund } from "./monatUngelesen1224.js";
 let abonnent = null;      // l'hôte monté, ou null (tests, rendu serveur)
 let darunter = [];        // 23.12.2026 : les hôtes d'avant. Une feuille au premier plan (<dialog>) prête sa place, puis la rend.
 const warteschlange = []; // questions posées avant que l'hôte n'existe
@@ -53,8 +54,8 @@ export function frageHostSetzen(fn) {
  *  Sans hôte monté, la promesse attend : on ne devine JAMAIS un « oui » à la
  *  place de quelqu'un. Un test qui n'attend pas la réponse n'en reçoit pas.
  */
-export function frage(optionen = {}) {
-  return new Promise((fertig) => {
+export function frage(optionen = {}) { return frageStattGrund(optionen, stellen) || stellen(optionen); }   // 24.12 (fix:monat_ungelesen_1224) : un motif ne se demande pas sur un mois pas lu
+function stellen(optionen) { return new Promise((fertig) => {
     // LA FORME DE LA RÉPONSE SE DÉCIDE ICI, pas dans l'hôte.
     //
     // Elle vivait dans `FrageHost.jsx` : le contrat dépendait donc de QUI
@@ -72,8 +73,7 @@ export function frage(optionen = {}) {
     const eintrag = { ...optionen, aufloesen };
     if (abonnent) abonnent(eintrag);
     else warteschlange.push(eintrag);
-  });
-}
+  }); }
 
 /** Le mot de sécurité est-il correctement saisi ?
  *

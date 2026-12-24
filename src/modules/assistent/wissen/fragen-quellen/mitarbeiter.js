@@ -63,10 +63,11 @@ export const QUELLEN = {
     return { fahrten, hand: meineHandFahrten(h, { maId: ich.id, name: ich.name }, heute) };
   },
   async maFahrzeug(ctx) {
-    const [{ fuhrparkRepository, FUHRPARK_KEY }, { meinFahrzeug }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fuhrpark/logic.js")]);
+    const [{ fuhrparkRepository, FUHRPARK_KEY }, { meinFahrzeug, letztesProtokoll }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fuhrpark/logic.js")]);
     const fp = await fuhrparkRepository.uebersicht(), { id, name } = wer(ctx); if (!fp || !gelesen(FUHRPARK_KEY)) return null;
     const f = (eigenesFahrzeug(meinFahrzeug(fp, id ? { id, name } : name), id) || {}).fahrzeug || null;
-    return { fahrzeug: f ? { id: f.id, kennzeichen: f.kennzeichen || "", tuevBis: f.tuevBis || "", status: f.status || "", mitarbeiterId: id } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
+    const p = f && letztesProtokoll(fp.protokolle, f.id), km = p && id && txt(p.maId) === id && p.km != null && p.km !== "" ? Number(p.km) : null;   // seulement le protocole qu'IL a signé
+    return { fahrzeug: f ? { km, id: f.id, kennzeichen: f.kennzeichen || "", tuevBis: f.tuevBis || "", status: f.status || "", mitarbeiterId: id } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
   },
   /** Ses Tankanfragen, jugées par la règle de l'écran « Tanken » (belegFehlt) : le jour, le lieu, ce qui manque. Aucun montant ne sort. */
   async maBelege(ctx) {

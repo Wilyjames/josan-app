@@ -66,10 +66,30 @@ ${A} .mx-ur.mx-ur>span{flex:0 1 auto;max-width:100%;overflow-wrap:break-word}
 /* Anträge : la colonne de droite sortait de l'écran (K7) */
 ${A} .antr-btns.antr-btns.antr-btns{grid-template-columns:repeat(auto-fit,minmax(min(100%,${100 * f}px),1fr))}
 ${A} .antr-btns.antr-btns button{min-width:0;overflow-wrap:break-word}
+/* Team : « Chat » et « Keine offenen Punkte » sortaient de la carte verte */
+${A} .mx-team-held.mx-team-held .mx-acts{flex-wrap:wrap}
+${A} .mx-team-held.mx-team-held .mx-acts .mx-btn{max-width:100%;min-width:0;height:auto;white-space:normal}
+${A} .mx-team-held .mx-team-held-fuss>span:first-child{flex:1 1 auto;min-width:0}
+/* un chat ouvert : le titre prenait tout l'écran et la ligne où l'on écrit passait sous la barre du bas */
+${A} .mx-chat.mx-chat .mx-ch-h .mx-tx b{font-size:min(${15 * f}px,5.2vw)}
+${A} .mx-chat.mx-chat :is(.mx-ch-h .mx-tx small,.mx-sysm){font-size:min(${13 * f}px,4.4vw)}
+${A} .mx-chat.mx-chat .mx-msgs:has(>.mx-tempty){justify-content:flex-start}
+${A} .mx-chat.mx-chat .mx-msgs>.mx-tempty{flex-shrink:0;height:auto}
+${A}:not(#kfd) .mx-chat .mx-comp.mx-wa-comp:has(>.mx-team-thema){flex-wrap:wrap}
+${A}:not(#kfd) .mx-chat .mx-comp.mx-wa-comp>.mx-team-thema{flex:1 1 100%;max-width:none}
+/* le chapeau d'une feuille : sa petite ligne prenait la moitié de l'écran */
+${A} .mx-sheet .mx-sh-h.mx-sh-h>span>small{font-size:min(${13 * f}px,5vw)}
 /* les cinq étapes de la demande restent côte à côte et se lisent */
 ${A} .kfs .kfs-dot.kfs-dot :is(span,small){font-size:max(12px,min(${12 * f}px,3.4vw))}
 ${A} .kfs .kfs-dot.kfs-dot>i{font-size:14px}
 ${A} .mx-sd-hero>.mx-stc{position:static;white-space:normal}
+}
+/* clavier ouvert dans un chat : le titre sur une ligne, pour que la ligne où l'on écrit reste visible */
+@media (max-width:1023px) and (max-height:31rem){
+${A}:not(#kfd) .mx-chat:has(>.mx-comp) :is(.mx-team-kollegen,.mx-sysm,.mx-ch-h .mx-tx small){display:none}
+${A}:not(#kfd) .mx-chat:has(>.mx-comp) .mx-ch-h{padding-block:0;min-height:0}
+${A}:not(#kfd) .mx-chat:has(>.mx-comp)>.mx-msgs{padding-block:0}
+${A}:not(#kfd) .mx-chat:has(>.mx-comp) .mx-ch-h .mx-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }`}`;
 /** La feuille pour ce réglage ; vide à 100 % et en dessous. */
 export function maSchriftCss(prozent, folgt = an()) {

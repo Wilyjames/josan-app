@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZa
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGetStand, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
-import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { SchulungGueltig } from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
+import { useVerwaltung } from "../hooks.js"; import { useAbgelehnt } from "../../../lib/leseAbgelehnt.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { SchulungGueltig } from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -1745,7 +1745,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
   // formulaire, la documentation accepté/refusé.
   const [dossierMa, setDossierMa] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
-  const [antraege, setAntraege] = useState([]); const [urlaubQuelleFehlt, setUrlaubQuelleFehlt] = useState({}); const [urlaubTakt, setUrlaubTakt] = useState(0); const leseAntraege = useLeseFehler("state:antraege"); const leseBuero = useLeseFehler("state:buero"); const urlaubQuelleOffen = !!(urlaubQuelleFehlt.a || urlaubQuelleFehlt.b) || !!leseAntraege || !!leseBuero;   // R29A-9 : Anträge/Bürotage non lus → aucun Rest affirmé
+  const [antraege, setAntraege] = useState([]); const [urlaubQuelleFehlt, setUrlaubQuelleFehlt] = useState({}); const [urlaubTakt, setUrlaubTakt] = useState(0); const leseAntraege = useLeseFehler("state:antraege"); const leseBuero = useLeseFehler("state:buero"); const urlaubQuelleOffen = !!(urlaubQuelleFehlt.a || urlaubQuelleFehlt.b) || !!leseAntraege || !!leseBuero; useAbgelehnt("state:antraege", !antraege.length);   // R29A-9 : Anträge/Bürotage non lus → aucun Rest affirmé
   // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
   // sans eux le solde ignorerait un homme venu travailler au bureau pendant
   // son congé.
@@ -1936,7 +1936,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         </div>
         {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
 
-        {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
+        {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}<LeereListeStattZahl quelle="app:stammdaten" leer={!mitarbeiter.length} />
         <div className="ln-panel" style={{ marginTop: 10 }}>
           {/* ronde RESPONSIVE : le titre du dossier et le choix du Mitarbeiter
               se replient l'un sous l'autre sous 390 px (`.kf-lt-akt`). */}
@@ -1979,8 +1979,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     Nachweis du même homme comptait moins de jours. Deux écrans,
                     deux vérités sur un droit du salarié — le tableau et la
                     fiche lisent maintenant le même effectif. */}
-                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b><UrlaubVoraus konto={k} />
-                  {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
+                <span>{tt("Genommen")}: <b>{wartet ? "…" : urlaubQuelleOffen ? "—" : gen.effektiv}</b><UrlaubVoraus konto={k} />
+                  {!wartet && !urlaubQuelleOffen && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
                 <span>{tt("Übertrag")}: <b>{wartet && luAn(LU_SCHALTER.JAHRESWECHSEL) ? "…" : k.uebertrag == null ? "—" : uebertragWirksam(k, now, belegt)}</b>{uebertragMinus(k) < 0 && <> ({tt("im Voraus genommen")})</>}{!wartet && +k.uebertrag > uebertragWirksam(k, now, belegt) && <> ({tt("verfallen")}: {+k.uebertrag - uebertragWirksam(k, now, belegt)})</>}{!wartet && ausDezemberZurueck(k, uebertragWirksam(k, now, belegt)) > 0 && <> ({tt("davon aus Dezember zurück")}: {ausDezemberZurueck(k, uebertragWirksam(k, now, belegt))})</>}</span>
@@ -2104,7 +2104,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
-                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}<UrlaubVoraus konto={k} />
+                      <td className="r" data-lbl={tt("Genommen")}>{urlaubQuelleOffen ? "—" : gen.effektiv}<UrlaubVoraus konto={k} />
                         {/* 03.09.2026, Q22 — le chiffre replié n'est pas encore
                             ÉCRIT : la ligne le dit, elle ne le cache pas. */}
                         {anzJahr.uebernommen > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
@@ -3031,8 +3031,8 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   // 07.10.2026 · clause 407, lot N3 : la loupe et l'adresse ouvrent la
   // Personalakte d'UN homme (`{ id, t }`) ; `t` relance le même homme.
   personZiel = null }) {
-  const vw = useVerwaltung();
-  const ma = mitarbeiter || [];
+  const vw = useVerwaltung({ buero: true });
+  const ma = mitarbeiter || []; useAbgelehnt("app:stammdaten", !ma.length);   // MA-1 24.12 : leer, weil abgelehnt ≠ « Keine Mitarbeiter »
   // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
   // `akteur` (un LIBELLÉ : « Verwaltung »), jamais le profil. Le profil de la
   // session est pourtant déjà connu de la maison : `setVerlaufAkteur` l'y pose
@@ -3064,7 +3064,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   // n'émet qu'UNE fois par cloche et par jour (marque `dokumentAblaufGemeldet`)
   // — pas une par rendu. OFFEN : le vrai déclencheur est au boot (App.jsx).
   useEffect(() => {
-    if (!automatik || vw.laedt || !vw.dokumentAblaufMelden || !ablaufEingabeNeu(vw.maDokumente, vw.dokumentTypen, ma)) return; // 26.10.2026 perf WP1 : contenu changé seulement, pas chaque nouvelle identité de tableau
+    if (!automatik || vw.laedt || vw.leseOhneDaten || !vw.dokumentAblaufMelden || !ablaufEingabeNeu(vw.maDokumente, vw.dokumentTypen, ma)) return; // 26.10.2026 perf WP1 : contenu changé seulement, pas chaque nouvelle identité de tableau
     ablaufPasseSpielen(() => vw.dokumentAblaufMelden({ mitarbeiter: ma, now: new Date() }), vw.maDokumente, vw.dokumentTypen, ma);   // R29A-1 : une passe trébuchée se rejoue (plus de `.catch` muet)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vw.laedt, vw.maDokumente, vw.dokumentTypen, automatik]);

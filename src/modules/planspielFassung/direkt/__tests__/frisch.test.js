@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
@@ -18,8 +18,9 @@ const teile = () => [
   T('haeuser', ['PLAN'], ['D1'], [], async (K) => ({ D1: { plan: K.PLAN } })), T('rest', ['PLAN'], ['D2'], [], async (K) => ({ D2: K.werte.get('ZUSAGEN') ?? null }), { gern: ['ZUSAGEN'] }),
 ]
 const kaputt = (s) => Object.keys(s).filter((n) => s[n].zustand !== 'fertig')
-beforeEach(() => { _leseFehlerVergessen(); Object.assign(netz, { aus: () => false, wert: { 'plan:index': 'Plan 1', 'state:conf': 'Ja 1', 'state:fotos': 'Bild' }, kopie: {}, rufe: 0 }) })
-afterEach(() => _leseFehlerVergessen())
+// 24.12 (Z1) : eine eigene Uhr. Mit der des Rechners rief ein beladener Rechner zu spät, und die Zahl der Nachfragen stimmte nicht ; hier läuft jeder Wecker in seiner Reihenfolge, sofort, gleich wie voll der Rechner ist
+beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] }); vi.setTimerTickMode('nextTimerAsync'); _leseFehlerVergessen(); Object.assign(netz, { aus: () => false, wert: { 'plan:index': 'Plan 1', 'state:conf': 'Ja 1', 'state:fotos': 'Bild' }, kopie: {}, rufe: 0 }) })
+afterEach(() => { _leseFehlerVergessen(); vi.useRealTimers() })
 
 describe('Kopie des Geräts ist keine Lesung', () => {
   it('Schlüssel und Familien', () => {

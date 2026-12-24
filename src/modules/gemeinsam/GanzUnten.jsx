@@ -3,7 +3,7 @@
 //   <GanzUnten anker="df.lage-zuerst" satz="3 von 8 Einsätzen …">…la carte…</GanzUnten>
 // `hier` : la carte appartient à un bloc ouvert (un Kasten) et reste là où elle est écrite, en dernier dans ce bloc.
 // La place est le dernier enfant de la page (.content au bureau, .macontent chez le Mitarbeiter) : l'écran au-dessus ne sait rien d'elle et ne bouge pas.
-// `zahl` (combien attendent), `zuerst` (le plus urgent), `deckt` ({ règle: combien } : les cas de la liste commune que la carte dit elle-même) : pour la ligne du bloc unique (EinBlock.jsx).
+// `zahl` (combien de lignes attendent), `faelle` (combien de cas derrière elles), `zuerst` (le plus urgent), `deckt` ({ règle: combien } : les cas de la liste commune que la carte dit elle-même) : pour la ligne du bloc unique (EinBlock.jsx).
 // `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message), et vient sous les yeux si elle n'y est pas. Sans page autour (un banc), elle reste sur place.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -23,7 +23,7 @@ function platzHolen(seite) {
 }
 function platzLassen() { if (nutzer === 0 && platz) { platz.remove(); platz = null; } }
 
-export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, hier = false, zahl = undefined, zuerst = "", deckt = undefined, children }) {
+export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, hier = false, zahl = undefined, faelle = undefined, zuerst = "", deckt = undefined, children }) {
   const imBlock = useBlockAktiv() && !hier;
   const [ort, setOrt] = useState(() => (hier || typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false);
   useLayoutEffect(() => {
@@ -33,7 +33,7 @@ export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = ""
     setOrt(platzHolen(seite));
     return () => { nutzer -= 1; queueMicrotask(platzLassen); };
   }, [hier, imBlock]);
-  const teil = useBlockTeil(anker, imBlock ? { art: typeof zahl === "number" ? "karte" : "stand", titel, satz, zahl, zuerst, deckt, auf } : null);
+  const teil = useBlockTeil(anker, imBlock ? { art: typeof zahl === "number" ? "karte" : "stand", titel, satz, zahl, faelle, zuerst, deckt, auf } : null);
   const el = useRef(null);
   useEffect(() => {
     const e = auf && (ort || imBlock) ? el.current : null; if (!e || !e.scrollIntoView) return;
