@@ -2221,7 +2221,7 @@ fuhrparkRepository.rueckholungZurueck = async ({ fahrzeugId, rolle = null, schre
   const rf = fuhrparkRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
   const alt = norm(await sGet(FUHRPARK_KEY, null)), r = rueckholungBestaetigt(alt, fahrzeugId, { wer: typeof akteur === "string" ? akteur : "" });
   if (!r) return { schon: true };
-  await sSet(FUHRPARK_KEY, r.S); rueckholungErledigt(r.S, fahrzeugId);
+  await sSet(FUHRPARK_KEY, { ...alt, zuordnungen: r.S.zuordnungen, fahrzeuge: r.S.fahrzeuge }); rueckholungErledigt(r.S, fahrzeugId);
   await spure({ aktion: "fahrzeug_zurueck", ref: fahrzeugId, akteur: akteur || null, vorher: r.z.mitarbeiterId || null, nachher: "zurück", details: { fahrzeugId, mitarbeiterId: r.z.mitarbeiterId || null } });
   return { schon: false };
 };
