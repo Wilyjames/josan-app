@@ -239,7 +239,13 @@ function sofortPlanen(warte, jetzt, planen) {
 export function messungIstGanz() { if (ABGLEICH !== "laeuft" || !wartend) return; sofortNr += 1; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }
 function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; } HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); }
 /** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
-export function abgleichGelesen() { if (sofortAn() && !wartend) katalogLernen(STAND, GEMESSEN); if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
+// 24.12 : deux publications qui se suivent de près. La relecture de la première, partie avant que la seconde soit rangée, ne connaît pas encore tout : le nombre reculait un instant (102, 98, 102).
+let BEGONNEN = 0, BEENDET = 0;
+/** laden.js : une publication part ; la réponse est là (ou l'échec) → l'appel rendu. */
+export const meldungLaeuft = () => { BEGONNEN += 1; let zu = false; return () => { if (!zu) { zu = true; BEENDET += 1; } }; };
+/** À prendre quand une relecture PART ; à rendre à abgleichGelesen. */
+export const leseMarke = () => (BEGONNEN === BEENDET ? BEGONNEN : -1);
+export function abgleichGelesen(marke = BEGONNEN) { if (marke !== BEGONNEN) return; if (sofortAn() && !wartend) katalogLernen(STAND, GEMESSEN); if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
 export const abgleichStand = () => ABGLEICH;
 
 /** 23.12.2026 — UNE CAUSE, UNE LIGNE. « Frist heute: Rechnung fehlt » (pré-alerte du serveur) répète le fait qu'elle surveille,

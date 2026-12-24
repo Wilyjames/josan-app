@@ -17,6 +17,7 @@ describe("was dieses Gerät eben gemessen hat", () => {
     expect(r.stand.fakten.map((f) => [f.id, f.titel, f.erste_am, f.quelle])).toEqual([["kompass:a", "neu", "2026-12-20", "kompass"], ["kompass:b", "b", undefined, "kompass"]]);
   });
   it("ein Fakt derselben Regel, den es nicht gefunden hat : er bleibt stehen, die Zahl wartet auf den Server", () => { const r = mitEigenen("einsatzleiter", stand([srv("x")]), M([mein("a")])); expect(r.gewiss).toBe(false); expect(r.stand.fakten.length).toBe(2); });
+  it("die Ersatzzahl eines früheren Augenblicks (« gesamt ») hält die Zahl nicht auf : sie zählt nicht mit", () => { const l = { herkunft: "ln_fehlt", regel: "ln_fehlt" }; expect(mitEigenen("einsatzleiter", stand([srv("ln_fehlt:gesamt", l)]), M([mein("ln_fehlt:s1", l)], ["ln_fehlt"])).gewiss).toBe(true); });
   it("andere Regeln und andere Quellen stören nicht", () => { const r = mitEigenen("einsatzleiter", stand([srv("x", { herkunft: "ln_fehlt", regel: "ln_fehlt" }), { ...srv("n"), id: "netz:1", quelle: "netz" }]), M([mein("a")])); expect(r.gewiss).toBe(true); expect(r.stand.fakten.length).toBe(3); });
   it("ein Fakt, den ein anderer trägt : ungewiss, bis der Server es einmal gezeigt hat ; danach gewiss, in beide Richtungen", () => {
     const f = mein("a", { inhaber: ["kraftstoff"] }), kat = (r) => katalogSagt(["einsatzleiter"], r); let r = mitEigenen("einsatzleiter", stand(), M([f]), { katalog: kat }); expect([r.gewiss, r.stand.fakten.length]).toEqual([false, 0]);
