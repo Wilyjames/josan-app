@@ -173,6 +173,54 @@ describe("M9 · Design n° 13 (miniHooks)", async () => {
     expect(rest(b, "status"), "l'autre choix reste ouvert").toHaveLength(1);
   });
 
+  // ⑤ Z3 24.12 — l'écriture est arrivée, sa réponse s'est perdue : la version relue est la NÔTRE, pas celle d'un autre appareil.
+  const echo = (t2, version = 4) => bericht([{ datum: MO, status: "buero", von: null, bis: null, version, nachgetragen: false, geaendert_am: "2026-11-23T16:01:00Z",
+    eintraege: [{ thema_id: T1, erledigt: "Karten geprüft", geplant: null, zielbezug: null }, { thema_id: T2, erledigt: t2, geplant: null, zielbezug: null }] }]);
+  async function verlorenDannWeiter() {
+    D.schreib = vi.fn(async () => ({ fehler: "Keine Verbindung", code: null, ohneNetz: true }));
+    let b = await rendern(el(bericht()), R);
+    tippen(feld(b, T2, "erledigt"), "Erster Satz."); await rendern(el(bericht()), R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    b = await rendern(el(bericht()), R, 1);
+    D.schreib = vi.fn(async () => KONFLIKT);
+    tippen(feld(b, T2, "erledigt"), "Erster Satz. Zweiter Satz."); await rendern(el(bericht()), R, 1);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    return rendern(el(bericht()), R, 1);
+  }
+  it("⑤ réponse perdue, puis 40001 contre soi-même : le texte reste dans le champ et part sur la version relue, sans question", async () => {
+    karte(DESIGN);
+    await verlorenDannWeiter();
+    D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+    let b = await rendern(el(echo("Erster Satz.")), R, 2);
+    expect(feld(b, T2, "erledigt").props.value).toBe("Erster Satz. Zweiter Satz.");
+    expect(rest(b, T2 + ":erledigt")).toHaveLength(0);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib).toHaveBeenCalledTimes(1);
+    expect(D.schreib.mock.calls[0][0]).toMatchObject({ datum: MO, version: 4 });
+    expect(D.schreib.mock.calls[0][0].tag.eintraege.find((x) => x.thema_id === T2).erledigt).toBe("Erster Satz. Zweiter Satz.");
+    await rendern(el(echo("Erster Satz.")), R, 1);
+    expect(ls.getItem(SCHLUESSEL), "rien n'attend plus").toBe(null);
+  });
+  it("⑤ bis · la page est rouverte entre-temps : le texte revient dans le champ et part seul", async () => {
+    karte(DESIGN);
+    await verlorenDannWeiter();
+    zuruecksetzen();
+    D.schreib = vi.fn(async ({ datum, version }) => gespeichert(datum, version + 1));
+    const b = await rendern(el(echo("Erster Satz.")), R, 2);
+    expect(feld(b, T2, "erledigt").props.value).toBe("Erster Satz. Zweiter Satz.");
+    expect(rest(b, T2 + ":erledigt")).toHaveLength(0);
+    vi.advanceTimersByTime(1500); await ruhe();
+    expect(D.schreib.mock.calls[0][0]).toMatchObject({ version: 4 });
+  });
+  it("⑤ ter · un autre appareil a vraiment écrit autre chose : les deux colonnes, comme avant", async () => {
+    karte(DESIGN);
+    await verlorenDannWeiter();
+    const b = await rendern(el(ANDERES()), R, 2);
+    expect(feld(b, T2, "erledigt").props.value).toBe("Fassung des anderen Geräts");
+    expect(spalten(b, T2 + ":erledigt")[1]).toContain("Erster Satz. Zweiter Satz.");
+  });
+
   it("② clé design AUS : l'écran d'hier — aucune relecture sans clic, puis « Deine nicht gespeicherte Eingabe »", async () => {
     karte(MODUL);
     let b = await bisKonflikt(bericht());
