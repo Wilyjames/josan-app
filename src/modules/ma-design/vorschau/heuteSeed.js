@@ -3,7 +3,8 @@
 //  JAMAIS EN PROD : importé seulement par vorschau/HeuteVorschau.jsx, que l'app n'importe pas.
 //  Sert le banc d'écart (scripts/maquette/ecart.cjs) : MA-13, Mo. 09.11.2026, BS-014.
 // ============================================================
-const D = (iso) => new Date(iso);
+import { alsBerlin } from "../../../lib/dates.js";
+const D = (iso) => alsBerlin(new Date(iso));   // l'heure écrite ici est celle de Berlin (h125), quelle que soit l'horloge de la machine
 
 export const SEED_JETZT = {
   vor: D("2026-11-09T06:40:00"),
