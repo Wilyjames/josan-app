@@ -103,3 +103,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007000 | search_path_fixe_1224 (S4 : les fonctions de public sans search_path fixe, sans changer un corps ni un droit) | K7 |
 
 **Prochain libre : 20261224007100**
+
+| 20261224007100 | glocken_rest_geregelt_1224 (Glocken, deren Sache geregelt ist : Schicht vorbei, Antrag bei Lohn entschieden, Abwesenheit vorbei, alte Auskunft) | Z4 |
+
+**Prochain libre : 20261224007200**
