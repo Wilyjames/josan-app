@@ -25,7 +25,7 @@ const tut = (satz, drole, ort) => {
   const b = lies(satz, drole); expect(b, ort).toBeTruthy(); expect(b.auftrag, ort).toBeTruthy();
   if (b.buero) { expect(b.buero.fremd, `${ort} : pas le droit`).toBe(false); expect(b.buero.unklar, ort).toBeNull(); return; }
   if (b.gruppe) { expect(b.gruppe.text || b.gruppe.art !== "personen", `${ort} : sans texte`).toBeTruthy(); return; }
-  expect(b.titel, `${ort} : seulement un écran`).toBe("Im Plan vorbereiten"); expect(b.auftrag.stufe).toBe(STUFE.ZEIGEN);
+  expect(b.titel, `${ort} : seulement un écran`).toMatch(/^Im Plan (vorbereiten|ausführen)$/); expect(b.auftrag.stufe).toBe(STUFE.ZEIGEN);
 };
 const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", wo: "Hanau", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-A 12", ...mehr });
 

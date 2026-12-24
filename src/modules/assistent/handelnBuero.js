@@ -200,6 +200,7 @@ const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu
   [/^wie weit\b(?!.*\b(?:unterkunft|haus|bett|hotel|pension)).*\bvon\b/iu, "Entfernung zeigen"], [/^wer\b.*\b(?:am nächsten|am nähesten|in der nähe)\b/iu, "Wer am nächsten wohnt"], [/^welche\s+(?:strecken|entfernungen)\b.*\b(?:nicht berechnet|fehlen)\b/iu, "Fehlende Strecken zeigen"],
   [/^warum\b.+\bund nicht\b/iu, "Vorschlag erklären"], [/^(?:bitte\s+)?bevorzug\S*\b|^zurück auf\b/iu, "Reihenfolge der Vorschläge ändern"], [/^(?:bitte\s+)?vergleich\S*\b.*\bvarianten?\b|^(?:bitte\s+)?vergleich\S*\b.*\b(?:günstig\S*|ausgewogen|kurze wege|wenigste änderungen)\b/iu, "Varianten vergleichen"],
   [/^(?:bitte\s+)?(?:speicher|merk|behalt)\S*\b(?!.*(?::\s|\bfür\b|\bweil\b|\bdiese\b)).*\bvariante\b/iu, "Variante merken"]   /* la variante d'un PROJET (« … diese Variante », « … für Hanau: … weil … ») reste le geste « Variante speichern » */, [/^was fehlt\b.*\b(?:optimierbar|bewertbar)\b/iu, "Was der Woche fehlt"]];
+const PLAN_MIT_JA = new Set(["Woche kopieren", "Tag kopieren", "Offene Posten füllen", "Ersatz suchen", "Baustelle planen"]);
 const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
@@ -246,9 +247,10 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) return null;                 // le chemin d'hier dit le refus de la navigation
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
-    const t = "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
-    return { titel: "Im Plan vorbereiten", fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
-      auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
+    const ja = PLAN_MIT_JA.has(was), titel = ja ? "Im Plan ausführen" : "Im Plan vorbereiten";   // un geste : ton Ja ici suffit ; une question : le plan répond là-bas
+    const t = ja ? "Im Plan ausführen, mit den Prüfungen des Plans. Braucht er noch eine Entscheidung, fragt er dort" : "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
+    return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
+      auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
   const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
@@ -353,10 +355,15 @@ export function mitBueroTueren(tueren) {
       const repo = await fuhr(); const d = await repo.uebersicht(); const z = ((d && d.zuordnungen) || []).find((x) => x && x.clientRequestId && x.clientRequestId === (ergebnis && ergebnis.ruf));
       if (!z) return nein("weg", "Dieser Eintrag ist nicht mehr da."); await repo.zuordnungPeriodeLoeschen({ id: z.id, rolle: profil, schreibRechte, grund: RUECKNAHME }); return { ok: true };
     },
-    [BUERO_TUER.PLAN]: async ({ satz, weekTag } = {}) => {
-      const { satzAblegen } = await import("../../lib/planung/satzPost.js");
-      if (typeof tueren.gehZu !== "function" || !satzAblegen(satz)) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
-      return tueren.gehZu({ view: "plan", ...(weekTag ? { weekTag } : {}) }) === false ? nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.") : { ok: true };
+    // 24.12 (ordre du Chef : « un seul Ja suffit dans Josan ») : `ja` → la phrase part avec le Ja déjà donné ; le Planungsassistent lance le geste par les portes
+    // de l'écran (dupAusfuehren, copyWeek, setP, kastenAngelegt) et rend ce qu'il est devenu. Sans retour (panneau fermé, clé éteinte) : le plan est ouvert, comme hier.
+    [BUERO_TUER.PLAN]: async ({ satz, weekTag, ja = false } = {}) => {
+      const { satzAblegen, planErgebnisAbwarten } = await import("../../lib/planung/satzPost.js");
+      const warten = ja ? planErgebnisAbwarten(tueren.planWarten || 15000) : null;
+      if (typeof tueren.gehZu !== "function" || !satzAblegen(satz, { ja })) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
+      if (tueren.gehZu({ view: "plan", ...(weekTag ? { weekTag } : {}) }) === false) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
+      const e = warten ? await warten : null; if (!e) return { ok: true };
+      return e.getan ? { ok: true, dort: true, hinweis: e.text } : nein("plan_offen", e.text || "Der Plan braucht dort noch eine Angabe.");
     },
   };
 }
