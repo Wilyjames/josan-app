@@ -5,6 +5,8 @@
    Gesten: Der Hauptknopf öffnet den Bildschirm der App (gesten.js). „Als Abweichung festhalten“ und „Nachfassen“ gibt es erst, wenn die App ihre Marke setzt ; geschrieben wird nur dort, nach einem Ja. */
 const QMLEIT = (() => {
   const Q = () => REST.qm || null, da = () => S.profil === 'qm' && !!(Q() || (BALD && !REST.pr)), L = x => (Array.isArray(x) ? x : []), tsd = n => n.toLocaleString('de-DE'), gross = t => String(t || '').replace(/^./, c => c.toUpperCase());
+  /* Die App sagt, ob dieses Profil den Kontrollbogen anlegen darf ('0' = nein). Ohne ihr Wort wie bisher. Dann steht „Kontrolle vorbereiten“ da, kein Knopf, den der Server ablehnt. */
+  const BOGEN = () => { try { return sessionStorage.getItem('josan-planspiel-qm-bogen') !== '0'; } catch (e) { return true; } };
   const MARKE = 'josan-planspiel-qm-an', kann = () => { try { return S.profil === 'qm' && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   const HEUTE = () => ZUSATZ.kern.heute, tage = t => Math.round((Date.parse(HEUTE() + 'T12:00:00Z') - Date.parse(t + 'T12:00:00Z')) / 864e5), de = t => (t ? t.split('-').reverse().join('.') : ''), wer = q => PN[PKEY[q.wer]] || 'nicht eingetragen';
   const KURZ = { 1: 'Sicherheit', 2: 'Abläufe', 3: 'Mängel', 5: 'Nachweise', 0: 'Weiteres' }, WEG = ['Festgestellt', 'Bewertet', 'Maßnahme', 'Wirkung', 'Geschlossen'];
@@ -62,7 +64,7 @@ const QMLEIT = (() => {
     return `<div class="uebers ganz">${teil(`${chip({ rot: 'Es geht um Sicherheit', gelb: q.ue ? 'Über der Frist' : 'Es wartet Arbeit', ok: 'Alles in Ordnung', ng: 'Nicht alles gelesen' }[q.lage], c)}${frage}<p class="qms" style="--t:${c}">${q.satz}</p><p class="kleinp">${tsd(q.n)} offen, ${tsd(q.ue)} zu spät</p>`, 't-kopf uebkopf')}<div class="uebnav"><div class="bascule">${T.map(t => `<button data-do="uebHin:q${t.t}">${KURZ[t.t] || t.n} <b>${t.da ? tsd(L(t.l).length) : '–'}</b></button>`).join('')}</div></div>${T.map(abschnitt).join('')}${zweiT()}${mehrT()}<div class="fuell"></div>${erst ? `<div class="tun t-tun">${kn('qmF:' + erst.i, 'Mit dem Dringendsten anfangen', 'next')}</div>` : ''}</div>`;
   }
   /* ---------- Ein Fall: was, wo, seit wann, bis wann, was sonst passiert, wer dran ist, woher ---------- */
-  let offen = -1; const bogen = q => kann() && Array.isArray(q.ko) && !!q.v;   /* q.ko: Kasten, Tag, heute? ; ohne Marke der App nur ihr Postfach */
+  let offen = -1; const bogen = q => kann() && BOGEN() && Array.isArray(q.ko) && !!q.v;   /* q.ko: Kasten, Tag, heute? ; ohne Marke der App nur ihr Postfach */
   function fall(i) {
     const q = alle()[i]; if (!q) return; offen = i; const ne = 'nicht eingetragen', z = (n, v, c = '') => `<div><dt>${n}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd></div>`, fremd = q.wer && q.wer !== 'qm';
     const weg = q.weg != null ? `<ol class="qmweg">${WEG.map((n, k) => `<li class="${k < q.weg ? 'fertig' : k === q.weg ? 'jetzt' : ''}">${n}</li>`).join('')}</ol>` : '';
