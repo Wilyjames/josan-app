@@ -49,7 +49,7 @@ export function AdminMorgenAnsicht({ offen, server, versand, antwort = {}, laeuf
     </ZnAbschnitt>
     <ZnAbschnitt titel={tt("Server")} data-anker="lage.admin.server">
       {!server ? <p className="zn-satz">{tt(server === null ? "nicht gelesen" : "wird gelesen …")}</p> : <ul className="lgn-reihen lgn-admin">
-        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[[si.grund ? tt(si.grund) : tt("gelaufen"), si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`], si.grund ? tt(si.folge) : "", heilSatz(si)]}>
+        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[[si.grund ? tt(si.grund) : tt("gelaufen"), si.seit ? `${tt("seit")} ${wann(si.seit)}` : si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`], si.grund ? tt(si.folge) : "", heilSatz(si)]}>
           {si.rot ? <ZnKnopf onClick={() => geh("diagnose", "master-backup-herunterladen")}>{tt("Jetzt selbst sichern")}</ZnKnopf> : null}</Zeile>
         {server.steht.map((x) => <Zeile key={x.id} data-server="aufgabe" ton={x.rot ? "rot" : "gelb"} titel={x.name} klein={[[tt(x.grund), x.seit ? `${tt("seit")} ${wann(x.seit)}` : x.am === null ? "" : `${tt("zuletzt")} ${wann(x.am)}`], x.folge ? tt(x.folge) : "", heilSatz(x)]} />)}
         {server.heilung && server.heilung.steht ? <Zeile data-server="heilung" ton="rot" titel={tt("Der Server repariert nicht mehr von allein")} klein={[server.heilung.steht.seit === null ? "" : `${tt("seit")} ${wann(server.heilung.steht.seit)}`]} /> : null}
