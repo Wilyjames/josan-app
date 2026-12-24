@@ -52,7 +52,13 @@ describe("lohnKette", () => {
   });
   it("une Freigabe dont le Brutto a changé n'est plus une Freigabe", () => {
     const { s } = je(welt({ res: { rows: [zeile(1, { brutto: 120 }), zeile(2)] } }));
-    expect(s.freigabe).toMatchObject({ stand: "offen", zahl: 1, grund: ["1 von 2 Personen sind nicht freigegeben", "1 Person kann jetzt freigegeben werden"] });
+    expect(s.freigabe).toMatchObject({ stand: "offen", zahl: 1, grund: ["1 von 2 Personen sind nicht freigegeben", "1 Person kann jetzt freigegeben werden", "Bei 1 Person hat sich der Lohn seit der Freigabe geändert: neu freigeben"], personen: [{ text: "Lohn seit der Freigabe geändert" }] });
+  });
+  it("une Freigabe reprise dit sa raison et n'entre plus dans un Ja groupé ; sans « Beträge je Person », la reprise se dit sans la raison", () => {
+    const F = { [`${M}|m1`]: { status: "zurückgenommen", freigabeZurueckGrund: "Stunden falsch" } };
+    const { s } = je(welt({ freigaben: F })); expect(s.freigabe.bereite.map((x) => x.name)).toEqual(["Muster 2"]); expect(s.freigabe.personen.map((x) => x.text)).toEqual(["Freigabe zurückgenommen: Stunden falsch", "bereit"]);
+    expect(s.freigabe.grund).toContain("Bei 1 Person wurde die Freigabe zurückgenommen: im Lohn einzeln neu freigeben"); expect(s.freigabe.stand).toBe("offen");
+    expect(je(welt({ freigaben: { [`${M}|m1`]: { status: "zurückgenommen" } } })).s.freigabe.personen[0].text).toBe("Freigabe zurückgenommen");
   });
   it("Vorschuss : demandé, puis accordé mais pas retenu", () => {
     expect(je(welt({ vorschussBeantragt: [{ mitarbeiterId: "m1", name: "Muster 1", betrag: 50 }] })).s.vorschuss).toMatchObject({ stand: "offen", geste: { view: "antr" }, personen: [{ betrag: 50 }] });

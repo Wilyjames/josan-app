@@ -2,10 +2,12 @@
 //  Geschäftsführung) : mêmes droits, même catégorie et même texte obligatoires, une trace par Schicht. Rien n'est choisi ici.
 //   · avant d'écrire, l'heure réelle est relue : changée depuis l'écran, la Schicht n'est pas touchée et le dit ;
 //   · un refus n'arrête pas les autres et garde sa raison ; une seule cloche par destinataire pour tout le groupe, au lieu d'une par Schicht.
-import { ich } from "../../../lib/vernetzung/ich.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 
 export const SETZEN_TEXT = Object.freeze({ geaendert: "Die Ist-Zeit hat sich geändert. Bitte neu ansehen.", ungelesen: "Die Ist-Zeiten sind nicht gelesen. Nichts wurde abgerechnet.", keiner: "Keine Sitzung mit Profil. Nichts wurde abgerechnet.", keinerGesehen: "Keine Sitzung mit Profil. Nichts wurde gespeichert." });
 const s = (x) => String(x ?? "").trim();
+/** La personne de la session ; sans nom ou sans profil : personne, et rien ne s'écrit. */
+const ich = () => { const a = verlaufAkteur(), name = s(a && a.name), drole = s(a && a.drole); return name && drole ? { name, drole } : null; };
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 export const monatWort = (m) => `${MONATE[+s(m).slice(5, 7) - 1] || ""} ${s(m).slice(0, 4)}`.trim();
 
