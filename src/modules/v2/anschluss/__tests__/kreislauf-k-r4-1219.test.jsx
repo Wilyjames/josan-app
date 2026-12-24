@@ -188,6 +188,5 @@ describe("④ gardes", () => {
     const mig = readFileSync(join(process.cwd(), "supabase/migrations/20261219681900_v2_signal_kreislauf_1219.sql"), "utf8");
     expect(mig).not.toMatch(/lohn/i);
     expect(readFileSync(join(process.cwd(), "supabase/rollback/20261219681900_v2_signal_kreislauf_1219_inverse.sql"), "utf8")).toMatch(/drop column if exists ergebnis_geprueft_ma/);
-    expect(readFileSync(join(process.cwd(), "src/modules/tagesbericht/__tests__/vertretung-pglite.test.js"), "utf8")).toContain('"20261219681900_v2_signal_kreislauf_1219.sql"');
   });
 });

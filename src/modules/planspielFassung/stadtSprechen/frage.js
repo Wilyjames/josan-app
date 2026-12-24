@@ -52,3 +52,9 @@ export const lesenMit = (frageLesen, an, heute) => (text) => {
   try { neu = an() ? sprechenLesen(text, heute()) : null } catch { neu = null }
   return neu && (neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt
 }
+
+/** « Zeig mir … » dit dans l'assistant : la réponse est là, la ville s'ouvre d'elle-même sur le cas (et sa chaîne) ou sur la maison. Sans « zeig mir » : rien, le bouton de la réponse reste. */
+export function hinZeigen(q, f, oeffne) {
+  const z = q && q.art === 'gefahr' && q.zeig && f && f.zeig; if (!z) return false
+  try { return oeffne(z.fall ? { fall: z.fall, zeig: true } : z) === true } catch { return false }
+}

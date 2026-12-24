@@ -6,7 +6,7 @@
 //  Les échéances : la SEULE lecture serveur, zwilling_buero_offen_lesen (même porte que Büro, client lu par
 //  kern/appTor.js). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { ohneArt } from "../lage/fehltWort1224.js";
 import { tt } from "../../../../i18n.js"; import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163e : fix:datum_anzeige_1219
 import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
 import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
@@ -75,7 +75,7 @@ export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefi
       <div className="v2e-karte" data-anker="v2.modi.dienste">
         <h3>{tt("Dienste in den nächsten")} {u.stunden} {tt("Std.")}</h3>
         {u.dienste.length ? u.dienste.map((d) => (
-          <div key={d.id} className="v2z-zeile" data-dienst={d.id}><span><b>{d.baustelle}</b> · {tt(d.zeit)} · {tt(d.team)}{d.fehlend.length ? ` · ${tt("fehlt")}: ${d.fehlend.join(", ")}` : ""}</span><Chip z={d.zustand} /></div>
+          <div key={d.id} className="v2z-zeile" data-dienst={d.id}><span><b>{d.baustelle}</b> · {tt(d.zeit)} · {tt(d.team)}{d.fehlend.length ? ` · ${tt("fehlt")}: ${d.fehlend.map(ohneArt).join(", ")}` : ""}</span><Chip z={d.zustand} /></div>
         )) : <p className="v2e-leise">{tt("Kein Dienst im Plan in diesem Zeitraum.")}</p>}
         {u.nichtGelesen ? <p className="v2e-leise" data-nicht-gelesen="">{tt(u.nichtGelesen)}</p> : null}
       </div>

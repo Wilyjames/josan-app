@@ -10,9 +10,11 @@
 //  seule une réponse 2xx est gardée ; rien ne survit au passage. Clé de repli : planspiel:direkt_vorrat_aus_1223 = « an » → chaque demande part comme avant.
 // ============================================================
 import { einsetzen } from './vorratDatum.js'
+import { seitLesen, seitNeu, seitText } from '../../../../lib/nurNeues1224.js'
 import { AUS_SCHALTER, BUENDEL, buendelNeu } from './buendel.js'
 
 export { AUS_SCHALTER }
+export const LEIH_AB = 4096, LEIH_MAX = 24
 export const SAMMEL_MS = 4, ZEILEN_MAX = 40, KV_MAX = 15, SPUREN = 20, ALT_MS = 120000
 const SPALTEN = ['key', 'value', 'version', 'updated_at'], JSON_KOPF = { 'content-type': 'application/json; charset=utf-8' }
 const nenne = (k) => (/^[\w:.\-/#]+$/.test(k) ? k : `"${k.replace(/(["\\])/g, '\\$1')}"`)
@@ -23,11 +25,13 @@ const einfach = (k) => (!k.accept || /^application\/json/.test(k.accept)) && !k.
 /** « app_state?select=…&key=eq.… » → { spalten, keys, neq, da } ; null : une autre question, elle part telle quelle. */
 export function zeilenFrage(url) {
   const u = new URL(url); if (!/\/rest\/v1\/app_state$/.test(u.pathname)) return null
-  const p = [...u.searchParams], q = Object.fromEntries(p); if (p.length !== Object.keys(q).length || p.some(([n]) => !['select', 'key', 'version', 'value'].includes(n)) || !q.select || !q.key) return null
+  const p = [...u.searchParams], q = Object.fromEntries(p); if (p.length !== Object.keys(q).length || p.some(([n]) => !['select', 'key', 'version', 'value', 'or'].includes(n)) || !q.select || !q.key) return null
   const spalten = q.select.split(','), keys = q.key.startsWith('eq.') ? [q.key.slice(3)] : q.key.startsWith('in.') ? liste(q.key.slice(3)) : null
   if (!keys || !keys.length || spalten.some((s) => !SPALTEN.includes(s))) return null
   const v = q.version === undefined ? null : /^neq\.\d+$/.test(q.version) ? Number(q.version.slice(4)) : undefined; if (v === undefined || (q.value !== undefined && q.value !== 'not.is.null')) return null
-  return { spalten, keys, neq: v, da: q.value !== undefined }
+  // « nur, was sich seitdem geändert hat » (supabase.js#getViele) : nur allein, und für genau diese Schlüssel
+  const seit = q.or === undefined ? null : seitLesen(q.or); if (q.or !== undefined && (!seit || v !== null || q.value !== undefined || keys.some((k) => !seit.has(k)))) return null
+  return { spalten, keys, neq: v, da: q.value !== undefined, ...(seit ? { seit } : null) }
 }
 const kvFrage = (url, body) => {
   const m = /\/rest\/v1\/rpc\/kv_tabellen_lesen(_versioniert)?$/.exec(url); if (!m || typeof body !== 'string') return null; let b; try { b = JSON.parse(body) } catch { return null }
@@ -44,6 +48,8 @@ export const BILD_RUFE = new Set(['client_fehler_uebersicht', 'app_state_eigen_l
 const fuersBild = (pfad) => (BILD_RUFE.has(pfad.slice(pfad.lastIndexOf('/') + 1)) ? 1 : 0)
 
 export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now(), geraet = null }) {
+  // Z1 24.12 : was die Seite schon gelesen hat (leihen) und was hier je gelesen wurde : die nächste Frage danach heißt « geändert seitdem ? », der Server urteilt.
+  const L = { zeilen: new Map(), kv: new Map() }, schwer = (z) => !!z && typeof z.value === 'string' && z.value.length >= 256 && z.version != null
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
   const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS, geraet }), netz = B.fetch
   const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), wochen: new Map(), sammeln: null, vorab: false })
@@ -66,9 +72,16 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
   const paket = async (l, url, init, fertig) => {
     try { const h = new Headers(l[0].headers); for (const n of ['prefer', 'range', 'range-unit']) h.delete(n); h.set('accept', 'application/json'); const r = await netz(l[0].basis + url, { ...init, headers: h }); if (!r.ok) throw new Error('Paket ' + r.status); fertig(new Map((await r.json()).map((z) => [z.key, z]))) } catch (f) { for (const x of l) x.nein(f) }
   }
-  const zeilenHolen = (l) => paket(l, `app_state?select=${SPALTEN.join(',')}&key=in.(${l.map((x) => encodeURIComponent(nenne(x.k))).join(',')})`, { method: 'GET' }, (m) => { for (const x of l) x.ok(m.get(x.k) || null) })
+  const zeilenTeil = (l, seit) => paket(l, `app_state?select=${SPALTEN.join(',')}&key=in.(${l.map((x) => encodeURIComponent(nenne(x.k))).join(',')})${seit ? `&or=(${encodeURIComponent(seitText(l.map((x) => [x.k, { version: L.zeilen.get(x.k).version, am: L.zeilen.get(x.k).updated_at }])))})` : ''}`, { method: 'GET' },
+    (m) => { for (const x of l) { const z = m.get(x.k) || (seit ? L.zeilen.get(x.k) : null) || null; if (schwer(z) && z.updated_at) L.zeilen.set(x.k, z); else L.zeilen.delete(x.k); x.ok(z) } })
+  const zeilenHolen = (l) => {
+    const alt = l.filter((x) => L.zeilen.has(x.k)).sort((a, b) => L.zeilen.get(b.k).value.length - L.zeilen.get(a.k).value.length).slice(0, LEIH_MAX)
+    if (alt.reduce((n, x) => n + L.zeilen.get(x.k).value.length, 0) < LEIH_AB) return zeilenTeil(l, false)
+    const rest = l.filter((x) => !alt.includes(x)); if (rest.length) zeilenTeil(rest, false); return zeilenTeil(alt, true)
+  }
   const koepfeHolen = (l) => paket(l, `app_state?select=key,version,updated_at&value=not.is.null&key=in.(${l.map((x) => encodeURIComponent(nenne(x.k))).join(',')})`, { method: 'GET' }, (m) => { for (const x of l) x.ok(m.get(x.k) || null) })
-  const kvHolen = (l) => { const alt = l.some((x) => x.extra != null); return paket(l, `rpc/kv_tabellen_lesen${alt ? '_versioniert' : ''}`, { method: 'POST', body: JSON.stringify({ p_keys: l.map((x) => x.k), ...(alt ? { p_versionen: l.map((x) => x.extra) } : {}) }) }, (m) => { for (const x of l) x.ok(m.get(x.k)) }) }
+  const kvHolen = (l) => { for (const x of l) if (x.extra == null && L.kv.has(x.k)) { x.extra = L.kv.get(x.k).version; x.leih = L.kv.get(x.k) } const alt = l.some((x) => x.extra != null); return paket(l, `rpc/kv_tabellen_lesen${alt ? '_versioniert' : ''}`, { method: 'POST', body: JSON.stringify({ p_keys: l.map((x) => x.k), ...(alt ? { p_versionen: l.map((x) => x.extra) } : {}) }) }, (m) => { for (const x of l) { const z = m.get(x.k); if (z && z.quelle === 'unveraendert') { x.ok(x.leih && String(x.leih.version) === String(z.version) ? { ...z, value: x.leih.value, quelle: 'tabellen' } : z); continue }
+    if (schwer(z) && z.da && !['eigen', 'verweigert'].includes(z.quelle)) L.kv.set(x.k, { value: z.value, version: z.version }); else L.kv.delete(x.k); x.ok(z) } }) }
   // 24.12 (gemessen in der Produktion: 15 Wochen, dann 26, fast dieselben, je 1,64 MB): eine Woche geht je Durchgang nur einmal über die Leitung
   const wochenHolen = async (l) => {
     try { const h = new Headers(l[0].headers); h.set('accept', 'application/json'); const r = await netz(l[0].basis + 'rpc/plan_wochen_lesen', { method: 'POST', headers: h, body: JSON.stringify({ p_tags: l.map((x) => x.k) }) }); if (!r.ok) throw new Error('Paket ' + r.status); const j = await r.json(); if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('Paket ohne Wochen'); for (const x of l) x.ok(j[x.k]) } catch (f) { for (const x of l) x.nein(f) }
@@ -78,7 +91,7 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
   const zeilen = async (e, f, url, init) => {
     const nurKopf = !f.spalten.includes('value') && f.da && f.neq === null
     const l = await Promise.all(f.keys.map(async (k) => { if (nurKopf && !e.zeilen.has(k)) return e.koepfe.get(k) || sammle(e, 'koepfe', k, null, url, init); const z = await (e.zeilen.get(k) || sammle(e, 'zeilen', k, null, url, init)); return z && f.da && z.value === null ? null : z }))
-    return antwort(l.filter((z) => z && (f.neq === null || z.version !== f.neq)).map((z) => Object.fromEntries(f.spalten.map((s) => [s, z[s]]))))
+    return antwort(l.filter((z) => z && (f.neq === null || z.version !== f.neq) && (!f.seit || seitNeu(z, f.seit.get(z.key)))).map((z) => Object.fromEntries(f.spalten.map((s) => [s, z[s]]))))
   }
   const kv = async (e, f, url, init) => {
     const l = await Promise.all(f.map(async ([k, bekannt]) => {
@@ -91,6 +104,8 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
   const mitAbbruch = (p, s) => (!s ? p : new Promise((ja, nein) => { const ab = () => nein(s.reason || new DOMException('Aborted', 'AbortError')); if (s.aborted) return ab(); s.addEventListener('abort', ab, { once: true }); p.then(ja, nein).finally(() => s.removeEventListener('abort', ab)) }))
   return {
     stand: () => ({ ...Z }),
+    /** Von der Seite, beim Start : `{ zeilen: [[Schlüssel, { value, version, am }]], kv: [[Schlüssel, { value, version }]] }` (supabase.js#gelesenLeihen). */
+    leihen(l) { for (const [k, e] of (l && l.zeilen) || []) { const z = { key: k, value: e.value, version: e.version, updated_at: e.am }; if (schwer(z) && z.updated_at && !L.zeilen.has(k)) L.zeilen.set(k, z) } for (const [k, e] of (l && l.kv) || []) if (schwer(e) && !L.kv.has(k)) L.kv.set(k, e) },
     async fetch(ein, init = {}) {
       Z.gefragt++; const e = E, url = typeof ein === 'string' ? ein : ein instanceof URL ? ein.href : null, m = String(init.method || 'GET').toUpperCase()
       if (!e || !url || !an() || !['GET', 'POST'].includes(m) || (init.body != null && typeof init.body !== 'string')) return netz(ein, init)
@@ -99,7 +114,7 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
         const f = m === 'GET' ? zeilenFrage(url) : null, g = m === 'POST' ? kvFrage(url, init.body) : null, w = m === 'POST' ? wochenFrage(url, init.body) : null
         if (w) return mitAbbruch(wochen(e, w, url, init).catch(() => netz(ein, init)), init.signal)
         // une version qu'on n'a pas encore lue : la question « seulement si elle a changé » reste la moins chère
-        if ((f && (f.neq === null || f.keys.every((k) => e.zeilen.has(k)))) || g) return mitAbbruch((f ? zeilen(e, f, url, init) : kv(e, g, url, init)).catch(() => netz(ein, init)), init.signal)
+        if ((f && ((f.neq === null && !f.seit) || f.keys.every((k) => e.zeilen.has(k)))) || g) return mitAbbruch((f ? zeilen(e, f, url, init) : kv(e, g, url, init)).catch(() => netz(ein, init)), init.signal)
       }
       return mitAbbruch(eine(e, url, init, m), init.signal)
     },

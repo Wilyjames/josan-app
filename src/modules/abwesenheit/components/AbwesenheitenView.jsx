@@ -19,7 +19,7 @@ import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
 import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
-import { logEreignis } from "../../../lib/verlauf.js";
+import { logEreignis } from "../../../lib/verlauf.js"; import WennZahl from "../../smart/components/WennZahl.jsx";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
 import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx"; import UrlaubAenderungen from "./UrlaubAenderungen.jsx"; import { useIstFuerUrlaub } from "../useIstFuerUrlaub.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { allEinsaetze } from "../../../lib/woche.js";   // audit 10.11 Urlaub B1 (décision A) ; T06 (12.11) : les Änderungen d'Urlaub à trancher
@@ -541,7 +541,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
             <b>{tt("Heute abwesend")} ({zahlOderStrich(heute.length, QUELLE.abwesend)}):</b>
             {!heute.length && abwUngelesen ? <span role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</span> : !heute.length && <span className="abw-alle-da">{tt("niemand — alle an Bord")} 💪</span>}
             {heute.map((h) => (
-              <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}
+              <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}<WennZahl view="abwesenheiten" zahl="Heute abwesend" woche="diese" />
           </div>
           <div className="abw-filter no-print" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, alignItems: "center" }}>
             <JosanWahl value={filterName} onChange={(e) => setFilterName(e.target.value)} aria-label={tt("Mitarbeiter")}>

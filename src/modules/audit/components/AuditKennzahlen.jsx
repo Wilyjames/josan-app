@@ -34,14 +34,14 @@ export function kennzahlenMehr({ ln = null, vorschlaege = null, zeitraum = null 
 }
 
 /** Les mesures du moteur. `bericht` : la sortie de `auditKennzahlen`. */
-export function KennzahlenListe({ bericht, art = "amp" }) {
+export function KennzahlenListe({ bericht, art = "amp", gesucht = false }) {
   if (!bericht) return null;
   const qmu = art === "qmu";
   return (
     <div data-anker="audit.kennzahlen" data-art={bericht.art}>
       <ul className={qmu ? "qmu-liste" : "amp-glieder"}>
         {bericht.messungen.map((m) => {
-          const z = kennzahlZeile(m);
+          const z = kennzahlZeile(m, { gesucht });
           return (
             <li key={m.schluessel} className={qmu ? "qmu-f qmu-info" : "amp-glied"}
               data-anker="audit.kennzahl" data-kennzahl={m.schluessel} data-gemessen={z.stumm ? "nein" : "ja"}>
@@ -81,7 +81,7 @@ export default function AuditKennzahlenKarte({ jetzt = null }) {
       {frage.data === undefined && !frage.isError
         ? <p className="qmu-leer" data-anker="qm.kennzahlen.laedt">{tt("Wird geladen …")}</p>
         : null}
-      <KennzahlenListe bericht={bericht} art="qmu" />
+      <KennzahlenListe bericht={bericht} art="qmu" gesucht={qLn.isLoading || qKo.isLoading ? "laedt" : true} />
     </section>
   );
 }

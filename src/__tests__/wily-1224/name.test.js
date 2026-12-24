@@ -7,7 +7,7 @@ import { wily } from "../../../scripts/wily-1224/regel.mjs";
 import { texte } from "../../../scripts/wily-1224/texte.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
-const dateien = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((n) => { const p = path.join(d, n.name); return n.isDirectory() ? (n.name === "__tests__" ? [] : dateien(p)) : [p]; });
+const dateien = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((n) => !n.name.startsWith(".basis-") /* copies d'essais d'à côté, effacées à la fin */).flatMap((n) => { const p = path.join(d, n.name); return n.isDirectory() ? (n.name === "__tests__" ? [] : dateien(p)) : [p]; });
 const rel = (p) => path.relative(ROOT, p).replace(/\\/g, "/");
 
 describe("le nom de l'assistant", () => {

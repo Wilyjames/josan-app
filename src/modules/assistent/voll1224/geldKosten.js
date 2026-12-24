@@ -8,7 +8,7 @@ const NICHT = "Die Kosten sind nicht ganz gelesen. Es wird nichts zugeordnet.";
 const repo = async () => (await import("../../statistik/repository.js")).statistikRepository;
 async function kosten() {
   const { statistikDatenLaden } = await import("../../statistik/hooks.js"); const st = await statistikDatenLaden();
-  return st && Array.isArray(st.alleKosten) && !(st.ungelesen || []).length ? st : null;
+  return st && Array.isArray(st.alleKosten) && !Object.keys(st.ungelesen || {}).length ? st : null;
 }
 /** Ce que la source dit de ces coûts : un montant ou un chantier changé depuis la carte se voit. */
 const marke = (alle, ids) => JSON.stringify(alle.filter((k) => k && ids.some((id) => id === String(k.id) || id.startsWith(`${k.id}`))).map((k) => [String(k.id), k.betrag ?? null, k.baustelle ?? null, k.zielAnr ?? null, k.datum ?? null]).sort((a, b) => a[0].localeCompare(b[0])));

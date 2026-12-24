@@ -62,8 +62,8 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
     unterkunft: darfUk && bereit(qU) && bereit(qV) && bereit(qZa)
       ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [] } : undefined,
     schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [] } : undefined,
-    fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [] } : undefined,
-    ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute() } : undefined } : {}),
+    fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [], voll: qFp.data || null } : undefined,
+    ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute(), voll: qMat.data || null } : undefined } : {}),
   };
   const t = matAn ? kostenJeAbteilung({ periode, lesbar, quellen, material: true, geldSichtbar: geldMat })
     : kostenJeAbteilung({ periode, lesbar, quellen });

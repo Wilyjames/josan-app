@@ -1172,7 +1172,7 @@ export default function AuthGate() {
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
-          {info && <div style={infoStyle}>{info}</div>}{wartetVorAnmeldung() && <div style={infoStyle} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
+          {info && <div style={infoStyle}>{info}</div>}{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: "#F0DFB8", background: "rgba(185,154,86,.20)" }} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
             {busy ? "…" : tt("Anmelden")}
           </button>

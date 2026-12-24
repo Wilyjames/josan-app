@@ -54,9 +54,24 @@ export function glockeKanalAnbringen(repo, an = schalterAn) {
   return repo;
 }
 
+/** JUMEAU-2 24.12 — avant de dire « Schon getan », les marques du profil sont LUES (une fois ; au plus 4 s ; clé des états AUS : rien n'est lu).
+ *  Hier personne ne les chargeait sur cet écran : la ligne disait « Schon getan: nicht gelesen » pour toujours. */
+const LAEUFT = new Set();
+export async function signalMarkenBereit(profil, { warte = 4000 } = {}) {
+  try {
+    if (!profil || profil === "mitarbeiter") return;   // v2_signal_marken : droit « plan » au serveur, un Mitarbeiter n'y lit rien — l'écran du bureau n'est pas chargé pour lui
+    const { markenLage, markenLaden } = await import("../v2/anschluss/marken.js");
+    if (markenLage(profil) === "gelesen" || LAEUFT.has(profil)) return;
+    LAEUFT.add(profil);
+    const lies = import("../v2/anschluss/SignalMarken.jsx").then((m) => m.torLaden()).then((ok) => (ok ? markenLaden(profil) : false));
+    await Promise.race([lies, new Promise((ok) => setTimeout(ok, warte))]);
+  } catch { /* la ligne dira ce qui manque */ } finally { LAEUFT.delete(profil); }
+}
+
 /** « Meine Signale » de Mein Zwilling. AUS ou réponse en erreur : la réponse reçue (même objet). */
 export function meinZwillingSignale(r, profil, ein) {
   if (!ein || !r || typeof r !== "object" || r.fehler) return r;
+  signalMarkenBereit(profil);   // JUMEAU-2 24.12 : lance la lecture des marques si elle manque (sans attendre : MeinZwilling.jsx est épinglé) ; d'ici là la ligne ne dit rien de « Schon getan », à la lecture suivante elle dit le vrai
   const meine = signaleFuerProfilAlle(profil, KARTE_AN) || [];   // SIGNALE ALLE (18.12, concept:v2_signale_alle_1218 ; AUS = signaleFuerProfil)
   return {
     ...r,

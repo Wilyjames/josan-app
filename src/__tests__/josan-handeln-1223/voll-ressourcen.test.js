@@ -50,7 +50,7 @@ it("un véhicule réparé : la panne est close et le statut revient ; le retour 
   const { lauf } = await gut("Der Bus 5 ist wieder ganz"); expect(fuhr().ereignisse[0].panneStatus).toBe("erledigt"); expect(auto("f3").status).toBe("verfuegbar"); expect(grund(await karte("Der Bus 5 ist wieder ganz"))).toContain("schon verfügbar"); await weg(lauf); expect(fuhr().ereignisse[0].panneStatus).toBe("gemeldet"); expect(auto("f3").status).toBe("werkstatt");
 });
 
-it("une Tankanfrage se refuse avec un motif et se rouvre ; sans motif, Wily le demande", async () => {
+it("une Tankanfrage se refuse avec un motif et se rouvre ; sans motif, Josan le demande", async () => {
   expect(grund(await karte("Lehn die Tankanfrage von Max Muster ab"))).toContain("Warum?"); const { b, lauf } = await gut("Lehn die Tankanfrage von Max Muster ab, weil die Fahrt ausfällt"); expect(zeile(b, "Dein Grund")).toBe("die Fahrt ausfällt"); expect(tank()).toMatchObject({ status: "abgelehnt", ablehnungsgrund: "die Fahrt ausfällt" }); await weg(lauf); expect(tank().status).toBe("eingereicht");
 });
 it("une Tankanfrage se libère au montant proposé ou dit ; reprise : la Freigabe est à 0 €, et la carte l'avait dit", async () => {

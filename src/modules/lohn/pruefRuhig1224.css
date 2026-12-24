@@ -31,7 +31,6 @@
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.psp-geste, .psp-akt, .psg-akt) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.psp-geste, .psp-frage) > :is(details[open], .psp-satz, .psp-antwort, .psg-bitte:has(.psg-akt, [role=status])) { flex: 1 1 100%; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa2-btn { min-height: 36px; padding: 7px 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); box-shadow: none; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tinte); text-align: center; white-space: normal; }
-.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-geste > .pa2-btn { max-width: 27rem; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.pa2-btn-stark, .kf-liste > .kf-item:first-child [data-anker="lohn-pruef-satz"]):not(:disabled) { border-color: var(--tinte); background: var(--tinte); color: var(--flaeche); }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa2-chip { min-height: 36px; padding: 0 12px; border: 1px solid var(--linie); border-radius: 8px; background: none; font-size: 14px; font-weight: 500; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psg-liste li { padding: 8px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; font-size: 14px; }
@@ -61,7 +60,7 @@
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] .kf-item-z > .kf-chip.kf-chip { flex: 0 0 2.25rem; font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] .kf-item-z > .grow { flex: 0 0 0; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > :not(.kf-item-h) { margin-left: calc(2.25rem + 12px); }
-.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .psp-geste { margin-top: 8px; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .psp-geste { align-items: flex-start; margin-top: 8px; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-wer { gap: 0 8px; margin: 2px 0 0; font-size: 12.5px; line-height: 18px; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-wer > .pa-label { font-size: 12.5px; line-height: 18px; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-wer > .kf-chip + .kf-chip::before { content: "· "; }
@@ -71,7 +70,15 @@
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis .kf-item-h > .grow { display: none; }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .fns, .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-fuss { font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
 .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .fns { margin-top: 8px; }
-.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .kf-liste + .kf-liste { margin-top: 0; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 36px; cursor: pointer; list-style: none; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > summary::-webkit-details-marker { display: none; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > summary::after { content: "›"; margin-left: auto; font-size: 18px; line-height: 20px; color: var(--tx-muted); transition: transform .15s; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe[open] > summary::after { transform: rotate(90deg); }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > summary > .fns { margin: 0; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > ul { margin: 4px 0 0; padding: 0; columns: 17rem 4; column-gap: 24px; list-style: none; font-size: 14px; line-height: 21px; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gruppe > ul > li { padding: 2px 0; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-satz-tat { display: grid; justify-items: end; gap: 4px; }
+.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-satz-tat > small { font-size: 12.5px; line-height: 18px; color: var(--tx-muted); text-align: right; }
 
 /* 6 · quand il y a de la place : les gestes à droite de leur cause, « Kommt wieder » sur deux puis trois colonnes */
 @container (min-width: 38rem) {
@@ -82,7 +89,7 @@
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .psp-geste { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; max-width: 21rem; margin: 0; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .fns { grid-column: 1 / -1; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"]:has(> .psp-geste :is(details[open], .psp-antwort, .psg-akt)) > .psp-geste { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; max-width: none; margin: 8px 0 0 calc(2.25rem + 12px); }
-  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .kf-liste { columns: 2; column-gap: 24px; }
+  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .kf-liste:not(:has(> .pa-gruppe)) { columns: 2; column-gap: 24px; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .kf-liste > .kf-item { break-inside: avoid; }
 }
 @container (min-width: 60rem) {
@@ -92,13 +99,15 @@
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef > .sec-b:has(> .pa-tabs) > .psp-frage { order: 2; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef > .sec-b:has(> .pa-tabs) > .psp-frage:not(:has(> .psp-antwort, > .psp-satz, > details[open])) { grid-column: 5 / -1; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef > .sec-b > .pa-tabs ~ * { order: 3; }
-  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .kf-liste { columns: 3; }
+  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .pa-gedaechtnis > .kf-liste:not(:has(> .pa-gruppe)) { columns: 3; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef [data-anker="lohn-pruef-ursache"] > .psp-geste { max-width: 34rem; }
 }
 /* 7 · au doigt : 44 px partout */
 @media (pointer: coarse), (max-width: 640px) {
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef > .sec-b { padding: 12px 16px 16px; }
-  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.pa2-btn, .pa2-chip, .pa-tabs > .chip-pick, .psp-mehr > summary, .kf-item-z-klick, .linkbtn, .psp-feld > input) { min-height: var(--tap, 44px); }
+  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef :is(.pa2-btn, .pa2-chip, .pa-tabs > .chip-pick, .psp-mehr > summary, .pa-gruppe > summary, .kf-item-z-klick, .linkbtn, .psp-feld > input) { min-height: var(--tap, 44px); }
+  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-satz-tat { justify-items: start; }
+  .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .psp-satz-tat > small { text-align: start; }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .kf-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef.lohn-pruef .kf-zahlen > .kf-zahl:nth-child(odd) { padding-left: 0; border-left: 0; }
 }

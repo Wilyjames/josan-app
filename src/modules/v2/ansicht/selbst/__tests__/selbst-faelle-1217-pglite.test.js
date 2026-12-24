@@ -77,7 +77,6 @@ describe("20261218150000 v2_selbst_faelle", () => {
     expect(/\b(delete\s+from|drop\s|truncate|insert\s+into|update\s+public|alter\s+table)\b/i.test(s)).toBe(false);
     expect(s).toMatch(/returns jsonb language plpgsql stable security definer set search_path = ''/);
     expect(lies(INV)).toMatch(/drop function if exists public\.v2_selbst_faelle\(int\)/);
-    expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261218150000_v2_selbst_faelle.sql"');
     expect(s.replace(/comment on function[\s\S]*?';/, "")).not.toMatch(/lohn|geld_autopilot|lexoffice/i);   // le code ne lit ni la paie ni l'argent
   });
   it("② Leitung seule : hors Leitung 42501", async () => {

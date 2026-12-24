@@ -6,7 +6,7 @@ const welt = { data: { stammdaten: { mitarbeiter: ["Enno Sandmark", "Dario Beisp
 const uw = (drole, s, ordre) => unterwegs(s, { welt, kontext: { drole, person: { name: "B" } }, faden: [], jetzt: JETZT, ...(ordre === undefined ? {} : { ordre: () => ordre }) });
 const FAELLE = [["qm", "Erfass eine Abweichung zu Musterstadt Gbf: Absperrung fehlte am Zugang"], ["qm", "Lege eine Maßnahme zu „Absperrung unvollständig“ an: Kette anbringen, Enno Sandmark, bis 15.01.2027"], ["unterkunft", "Such einen Ersatz für Dario Beispiel am 28.12."],
   ["fahrgemeinschaft", "Erinnere Enno Sandmark an seine Bestätigung"], ["fahrgemeinschaft", "Bestätige die Fahrt nach Testdorf BÜ am 25.12."], ["projektmanager", "Lege einen Werkstatt-Termin für XX-UE 103 am 12.01.2027 um 8 Uhr an: Inspektion"], ["projektmanager", "Schließ die Baustelle Übungstal Tunnel ab"]];
-it("un ordre déjà lu par Wily reste tel qu'il est dit", () => { for (const [d, s] of FAELLE) { const r = uw(d, s, true); expect(r && r.zeigt ? r.satz : null, s).toBe(null); } });
+it("un ordre déjà lu par Josan reste tel qu'il est dit", () => { for (const [d, s] of FAELLE) { const r = uw(d, s, true); expect(r && r.zeigt ? r.satz : null, s).toBe(null); } });
 it("sans ordre connu, l'ordre court est complété comme avant ; et un ordre connu qui ne perd rien l'est aussi", () => {
   expect(FAELLE.filter(([d, s]) => { const r = uw(d, s, false); return r && r.zeigt; }).length).toBeGreaterThan(3);
   const r = uw("fuhrpark", "Fordere das Protokoll von Enno Sandmark an", true); expect(r && r.satz).toContain("Protokoll");
