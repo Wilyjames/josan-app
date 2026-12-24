@@ -57,3 +57,7 @@ Règles : monde inventé, droits et paie inchangés hors défaut prouvé, aucun 
 ## J'attends
 - A6 : ses prochains sha à relire. COORD2 : le compte des homonymes en production (`prets/MA2-PAIE-MAID.md`). MA-RECETTE : J5 rejoué à l'écran.
 - Déjà donnés à d'autres : profile-eigene-1223 → S1, design.schrift-einheitlich → ABNAHME-3, wache1 → Z5.
+
+## 14:50
+- Conversation de Josan : fini, donné à COORD (c4/josan-faden-1224 @ 70273341240). Pour S1 : quatre questions seules mal comprises, envoyées à 14:24.
+- En cours : AUDIT-SERVEUR-1224.md, S2 et F3, les 12 fonctions Edge.
