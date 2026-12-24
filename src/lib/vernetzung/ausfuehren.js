@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js";   // LOT 56
+import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
@@ -181,7 +181,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (!g || !g.ausfuehren) { await melden(false, { fehler: "ohne_ausfuehrer" }); return { lief: false, grund: "ohne_ausfuehrer" }; }
   if (halt4) { await melden(false, { fehler: halt4.grund, text: halt4.text }); return halt4; }
   let ergebnis; const vorher = await ausstandVon(porten), ab = spurJetzt();
-  try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
+  try { ergebnis = await alsZwilling(() => (ctx.sammelnMit ? ctx.sammelnMit(auftrag.entwurf || {}) : g.ausfuehren(auftrag.entwurf || {}, ctx))); }   // sammelnMit : sammeln.js ; LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
   catch (x) { if (urteil(x, ab).art !== "nein") { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar", text: ANTWORT_FEHLT.text }; }   // 24.12 : peut-être fait → la liste « unklar », une personne regarde
     const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
   if (await wartetHier(vorher, porten)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "wartet", text: STUMM_TEXT.wartet }; }   // la saisie part plus tard de cet appareil : pas « ausgeführt », et jamais refaite toute seule
@@ -303,6 +303,6 @@ async function faelligeEinmal(ctx, porten) {
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   let ok = 0; let ko = 0; const angehalten = [];
-  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(a.id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }
+  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }); }
   return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}) };   // angehalten : clé Stopp AN seulement
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier
