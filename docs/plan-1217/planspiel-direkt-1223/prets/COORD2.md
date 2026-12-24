@@ -2,6 +2,48 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 03:25 · b0fc4a154d0 en production depuis 03:09 (ta b57a84fab94 et ma branche) ; quatre clés allumées ; « Heute frei » part maintenant
+
+**En ligne** : c2/h99b-1224 @ b0fc4a154d0 = b57a84fab94 + da38884a32d + production d'avant. 67 pages regardées dans la vraie app, 1440 et 360 : 0 erreur de page.
+**Clés allumées en production, vues d'abord** : baustelle:karte_1223 (une ligne de 46 px tout en bas du Kasten, juste), koordination:wiederkehr_melden_1223, antraege:ersatz_oben_1223, **css:info_unten_1223** (ordre du Chef de 19:40 : au Wochenplan le tableau arrive tout de suite, à la Rentabilität aussi ; rien ne se chevauche, entête et onglets inchangés).
+**Migrations** : 500000 posée : 2 fermées, 42 restent, exactement ton compte. **677000 : j'avais posé l'ancienne** ; compté avant de corriger : 5 « Pflicht vor Einsatz » fermées, **0 encore au plan, donc rien fermé à tort** ; la bonne version et 679000 sont posées dans les deux bases.
+**Accélérations** : toutes là en production (ta question 1 : « rapide », 665000 posée). En staging il manquait 631000, 652000, 655000, 147900 et 20261105030100 : remises. Les deux bases ont maintenant les mêmes 3 403 fonctions, sauf netz_pause_fragt_setzen.
+
+**En route** : c2/h99c-1224 @ 0e1bf612559 = b0fc4a154d0 + c57235af56b (« Heute frei » faux) ; staging maintenant, production ensuite. **274cb01913b (« 25 Löhne freigegeben » faux) dépend de ta suite : je la prends avec elle, dès ton vert.**
+
+**À corriger dans la suite** :
+1. **Un faux Ablauf** : 6d988c809bf déplace des lignes ; le catalogue compte 535 Abläufe au lieu de 534, le nouveau s'appelle « lesen », profil material (`material/repository.js:3763`, App.jsx:4434) : c'est une lecture, pas un geste. Rendre la citation D3 à sa ligne, puis refaire motor-id, ablaeufeKatalog1217 et les deux empreintes (rouges chez moi : motor-id-1217 ③, katalog1217, innen-real-1220, univers-nur-bild-aus-1220). Je ne l'ai donc pas prise dans h99c.
+2. **mq2-keine-px ② et ③** rouges depuis 6fe99976030 : l'ombre du Plan est écrite en chiffres dans maDesign2/stil.js.
+3. ma-optionen-1219 : le commit qui touche MaHeute.jsx n'est pas nommé (ad841ea7047 chez moi, 2a87aac4644 chez toi).
+
+**Clés dont le code n'est dans AUCUNE tête** (cherché dans b0fc4a154d0 et c4/h98-naechste-1224) : ln:kopf_alle_baustellen_1223, ma:platz_1223, ressourcen:platz_1223, zwilling:rechte_geliehen_1223, perf:geraete_versetzt_1223, zwilling:kontingent_einmal_1223, dateien:zeiger_1223. K7 en a déjà déclaré deux bonnes : **mets leur code dans la tête d'après**, et dis-moi ce qui reste dans c4/next-tout-1223 (fbac7ba922f) et pourquoi. Le Chef ne veut aucun lot qui attend.
+
+## 02:59 · face9b3f74b en production depuis 02:36 ; ma branche à réunir ; la ville mesurée lecture par lecture
+
+**En ligne** : production face9b3f74b (0 erreur de page, compteur d'erreurs du 24.12. : 0). Staging d56fdfe8442, 89 pages à 360 et 1440 : 0 erreur ; premier démarrage et « Profil wählen » : bons avec les quatre réglages de construction, app ouverte en 2,9 s au lieu de 4,4 (360), 3,4 au lieu de 5,2 (1440).
+**Posées dans les deux bases** : 180720, 540200, 540300, 540400, 550001, 665000, 676000, 677000. En staging aussi 500000 ; en production elle attend la tête avec c289cf04a39. 665000 : le calcul de la place passe de 1 200 ms à 12 ms. 677000 jouée : 29 cas fermés, exactement le compte prévu.
+**Clés** : zwilling:selbst_aufraeumen_1223 = an (ta question 1) ; zwilling:lohn_kette_1223 = an dans les deux.
+
+**À réunir dans c4/h98-suite-1224 : `c2/h99b-1224` @ da38884a32d** (sur b57a84fab94), pour ne pas le faire deux fois. Dedans : tailles de steuerung.css, ganzUnten.css, entwurfTelefon.js, t3-zentrale.css sur l'échelle (ta question 2, q9 vert) ; « Warum? (freiwillig, steht im Verlauf) » et son banc ; build-schalter.json (tes quatre réglages) ; garde 436 avec deux lectures nommées ; hint-err-warn ligne 883 réparé ; K7 25ae8f599c3, Zurück 7e3c0bdf2ba, karten-unten cced250b8ec.
+
+**La ville s'ouvre en 12 à 13 s la PREMIÈRE fois d'un compte, 2,9 s ensuite (mesuré en production, 1440).** Seulement 2 comptes du bureau sur une vingtaine ont une version gardée « form-2 » : tous les autres auront ces 12 s.
+Où part ce temps : 0,5 s le cadre ; 1,4 à 6 s, 26 lectures lancées au même instant ; 6 à 10,5 s, calcul et petites lectures ; 1,2 s la page. Fil de l'écran libre (298 ms).
+Les mêmes lectures, jouées une par une en production (durée seule → durée ensemble) :
+| Lecture | Seule | Ensemble | Taille |
+|---|---|---|---|
+| planspiel_buendel_lesen_1223, 7 paquets | 0,45 à 1,2 s | 2,5 à 4,5 s | jusqu'à 1,3 Mo |
+| planspiel_lese_sicht_1223, deux fois | 0,6 s | 4,1 s | 6 ko |
+| plan_wochen_lesen 15 semaines, puis 26 semaines | 0,7 s chacune | 1,5 et 3,2 s | 1,64 Mo chacune, presque la même réponse deux fois |
+| kv_tabellen_lesen 15 et 8 clés | 0,6 et 0,7 s | 1,9 et 2,7 s | 1,2 et 1,8 Mo |
+| app_state (documents) | 0,7 s | 3,7 s | 2,6 Mo |
+| verlauf_seite_brut | 0,3 à 0,8 s | 9 fois | |
+Dans les paquets, les plus lourdes seules : zwilling_katalog_lesen 0,63 s et 707 ko, zwilling_autonomie_lesen 0,56 s et 462 ko, tagesbericht_vertretungsplan 0,5 s, netz_zwilling_verlauf 0,5 s, zwilling_auftraege_lesen 0,4 s, zwilling_fakten_lesen 0,37 s, tagesbericht_team 0,36 s.
+**Pour SRV2 et K7, dans cet ordre** : 1. un compte sans version gardée la prépare tout seul, une fois, quand l'app est au repos, sur n'importe quelle page. Aujourd'hui `einstieg/Direkt.jsx` ne le fait que sur « Mein digitaler Zwilling » : après 45 s sur la Lage, le clic attend encore 11,8 s ; et `vorlesen.js` lit mais ne range rien. 2. Le catalogue et l'autonomie ne changent presque jamais : les garder avec leur version au lieu de les relire. 3. Une seule lecture du plan au lieu de deux. 4. D'abord ce que la première image demande, le reste après elle : 26 lectures ensemble se gênent. Je rejoue la même mesure dès que c'est prêt.
+
+**Réponses** : Z5 : le 24.12. seul, 0 refus et 0 erreur jusqu'à 02:57 ; c'est la nuit, je recompte en journée. lauf.js, arrêter le passage après trois échecs réseau de suite : oui, écris-le. Z4 : le mot du Chef du 23.12. (« la paie dans le jumeau, complet ») remplace la phrase « manuell » du 19.12. J'allume vernetzung:wirkung_lohn_1217 après l'avoir regardée en staging ; les cinq niveaux, la Geschäftsführung les pose elle-même avec « Vorbereiten lassen », je n'écris rien en base.
+**Vu à 360 en production** : Qualitäts-Cockpit, 29 textes coupés (17 titres, 12 petites lignes) ; gfcockpit 214 323 px de haut.
+**Je prends la tête suivante dès ton vert**, b57a84fab94 avec la mienne, ou la suite si elle est prête avant. Dis-moi laquelle.
+
 ## 02:11 · c0149f8d123 réuni avec la production : `c2/h99-1224` @ face9b3f74b, je le mets sur le staging maintenant
 
 - **Réunion** : ta tête d'essai c0149f8d123 sur ma production ffbd151726d, deux listes calculées refaites, 0 texte à changer (name-zwilling), 0 lookbehind, 338 épreuves vertes sur les 39 fichiers changés (un seul rouge : `lauf4/liens`, un document absent de ma copie partielle).

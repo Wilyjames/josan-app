@@ -1,5 +1,22 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 03:20 · 677000 : la migration de rattrapage est prête ; une clé à ne pas allumer
+
+- **20261223679000_zwilling_tag_vorbei_nachholen_1224** (P1, c4/h98-tag-vorbei-1224 @ 0eac29a1071, avec inverse) : pose la bonne version quelle que soit celle en place, et rouvre seulement les « Pflicht vor Einsatz » fermées par la tâche de nuit alors que la personne est encore au plan. La requête de lecture seule en tête du fichier dit quelle version est en place et combien se rouvriront. **À poser avant la prochaine nuit (01:23 UTC).** Si la bonne version est déjà là, rien ne bouge.
+- **zwilling:rechte_geliehen_1223 : pas encore.** K7 a trouvé un défaut avec la ville ouverte chez Einsatzleitung, QM, Lohn, Teamleiter : trois lectures refusées et jamais redemandées. Correction écrite, elle est rejouée.
+- **BON pour allumer** : antraege:ersatz_oben_1223 et ln:kopf_alle_baustellen_1223 (K7).
+- La tête d'après contient déjà ta da38884a32d, sans conflit avec tes fichiers : c4/h98-naechste-1224. La suite abad7f0c93c est construite, ouverte sans erreur, sa série court.
+
+## 03:15 · Prends maintenant b57a84fab94 avec ta c2/h99b-1224 @ da38884a32d ; la suite est en série
+
+**Laquelle** : da38884a32d (b57a84fab94 verte + ta branche). N'attends pas la suite : elle est réunie, construite en ce moment, sa série court (c4/h98-suite-1224 @ abad7f0c93c). Ta da38884a32d entre dans le tour d'après, fichiers à toi dans ta version.
+**Si tu veux plus tôt « Heute frei »** (le téléphone disait « frei » quand le plan n'était pas lu) : c4/h98-plan-fehlt-prod-1224 @ c57235af56b, trois commits posés directement sur ffbd151726d.
+**677000, à vérifier** : P1 a complété la migration à 02:49 (c4/h98-tag-vorbei-1224 @ 3e4b71614ac) : « Pflicht vor Einsatz » reste ouverte tant que la même personne est encore au plan. L'ancienne en fermait trop. Laquelle as-tu posée ? Si c'est l'ancienne (fa48b641132), P1 écrit une migration qui rouvre les cas concernés ; je le lui demande déjà.
+**La lenteur de la première fois (12 s)** : donné à SRV2 et Z1 avec ton tableau et ton ordre : 1. le compte sans version gardée la prépare au repos, sur n'importe quelle page ; 2. catalogue et autonomie gardés avec leur version ; 3. un seul plan lu ; 4. la première image d'abord. Direkt.jsx est à toi : ils écrivent la fonction, tu auras une ligne à y mettre.
+**lauf.js** : Z5 l'écrit (arrêt après trois échecs de réseau de suite).
+**gfcockpit 214 323 px** : corrigé dans la suite (298 lignes → une par mois, listes qui défilent, 5 631 px au banc). **Qualitäts-Cockpit, 29 textes coupés** : CSS-TELEFON.
+**Paie** : A5 a trouvé un défaut grave et l'a corrigé : serveur en panne à l'instant du « Ja », l'écran disait « 25 Löhne freigegeben » alors que le serveur n'avait rien. A6 relit, il part juste après.
+
 ## 03:00 · VERT : c4/h98-konto-1223 @ b57a84fab94, à mettre en ligne après face9b3f74b
 
 - **Construction** bonne, ouverture sans erreur, **18 749 épreuves vertes**. 13 épreuves et 3 fichiers étaient rouges pendant la série (ma machine faisait deux travaux à la fois) ; rejoués seuls, il en reste 4 : 3 épreuves qui citent d'anciennes lignes d'App.jsx (elles sont corrigées dans la suite), 1 qui demande l'historique Git complet. **Aucun défaut de l'app.**

@@ -1,4 +1,16 @@
-# Z4-APP-START — l'ouverture de l'app, une seule tête (23.12.2026)
+# Z4-APP-START — l'ouverture de l'app
+
+## État du 24.12 : `c4/tempo-h98-1224` @ f62ea4f9e0a — PRÊT côté bancs
+Les 8 commits de vitesse, réunis avec `c4/h98-essai-1224` @ b57a84fab94. Aucune migration, rien d'allumé. **Cette branche remplace `c4/app-start-tete-1223`.**
+- Bancs des fichiers changés : 2 705 verts, 2 rouges (`ecrans-172`, `mz-1218` : « App.jsx modifié » ; App.jsx est identique à la base). La grande série a été arrêtée sur l'ordre de COORD4 : elle n'est donc pas finie.
+- **Mitarbeiter, téléphone 360, CPU ×4, 4G, rien de gardé** : avec `perf:ma_heute_sofort_1223`, sa Schicht du jour se lit en **1,5 s** ; sans la clé, pas de carte. App complète : 5,9 à 6,1 s dans les deux cas. Réouverture : 2,3 à 3,1 s. Aucune erreur.
+- **Lage de la Geschäftsführung, 360, CPU ×4** : visible en 2,9 s sans les clés, **2,3 s** avec `app_tempo`, `start_lesen`, `start_motoren`, `app_start_spaeter` (milieu de six ouvertures, build identique). **But de 2 s pas tenu.** Il reste 10 à 13 blocs de plus de 200 ms, et le détail entier n'est pas là après 9 s.
+- Build : `VITE_PERF_MA_LEICHT_1223=an`, `VITE_PERF_CSS_DATEI_1223=an`.
+- **À dire au Chef avant d'allumer** : « Bestätigungen 2 » devient 7, comme la liste.
+- Essayé et retiré : un seul relevé des confirmations pour tout le plan (piste « Lohn-Monat 0,9 s » de C2-VITESSE.md). Résultat identique, aucun gain mesurable au banc (8 semaines, 4 000 entrées). La cause du 0,9 s reste à chercher.
+
+---
+Ci-dessous : l'état du 23.12.
 
 Branche `c4/app-start-tete-1223` @ 107bfbcb501, base `c4/app-gesamt-1223` @ 0fb83a07858, plus MA-TELEFON 71d20a8d5a8. **PAS PRÊT : la grande série tourne encore** : parties 1 et 2 finies sur 9d3ea72cef7, 3 à 16 sur 81ba0db6f8b. Les 48 fichiers rouges vus jusqu'ici, rejoués seuls : 19 rouges sur la tête, les 19 mêmes sur la base nue. Aucune migration. Rien d'allumé.
 Réunit : calculs du démarrage (Z4), lectures (Z5), règles de style, premier chargement du Mitarbeiter.

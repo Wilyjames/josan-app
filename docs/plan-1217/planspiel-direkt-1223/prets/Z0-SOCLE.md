@@ -268,3 +268,9 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - « Mehr zu dieser Seite » : mesuré chez 13 profils, chacun seul sur une base neuve. Caché : « Fehlende Rechnungen » (profils sans l'écran des LN) et, chez Material qui remplace le Fuhrpark, « TÜV abgelaufen » et « Panne oder Schaden ». Un sujet pas lu a sa ligne dans « Nach Thema », la ligne fermée dit « 5 Themen · 2 nicht gelesen », et celle du bas nomme la chose quand il n'y en a qu'une.
 - Tests : 2968 verts sur 152 fichiers. Suite entière, Safari, vrai téléphone, vraie base : pas faits.
 - 8d12b2aede8 (branche c4/h98-pflichtausnahme-1224, locale ; poussé sur c4/h98-zeile-1223) : gardé, pas à réunir (20261223674000 annulée).
+
+## 24.12, c4/h98-plan-medizin-1224 @ baafecc390132f283967b68b307e2cc7ef535497 (base c4/h98-suite-1224, aucune clé, aucune migration, aucun droit)
+- Wochenplan : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit. Banc, Material : 51 → 8 Konflikte, « 23 × Pflichtnachweis » → 0 ; 8 chez les dix profils mesurés. Une phrase le dit. La porte qui planifie reste fermée sans réponse.
+- Même faute corrigée dans : Planungsqualität, marques par personne, Kasten, « Wer ist nicht planbar », « gesperrt für », tuile du Bericht, deux réponses de Josan, « Unterlagen & Fristen ».
+- « Plansperre — je Funktion » : QM = direction, le masque garde le signe `pflichtAusnahme` (jamais écrit).
+- Tests : 5 nouveaux ; 18 rouges, les mêmes sur la base. Suite entière, Safari, vrai téléphone, vraie base : pas faits.
