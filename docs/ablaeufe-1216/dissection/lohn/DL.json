@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54068
+  "lignes": 54089
  },
  "gestes": [
   {
@@ -1628,7 +1628,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:36",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1636,7 +1636,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:39"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:42"
    ]
   },
   {
@@ -3050,7 +3050,7 @@
    "id": "abschluss.monatOeffnen",
    "titel": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
    "schreibt": "app_state state:monatsabschluss (status, wiedergeoeffnetGrund, verlauf)",
-   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+   "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154 (kein eigenes Recht im Code: Profil des Aufrufers)",
@@ -4347,7 +4347,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Eingabe, beim Blur Pflichtgrund-Frage falls Geldquelle, dann Schreiben.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -4378,7 +4378,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Stunden + Grund, Klick „Korrektur buchen“.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -4409,7 +4409,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: frage mit Pflichtgrund, Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -7466,15 +7466,15 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:64",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:36",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
      "stufen": {
-      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:86).",
+      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Übernehmen“/„Speichern“ in der Zeile.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -7483,7 +7483,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
       "4": null,
       "5": null
      },
@@ -8894,7 +8894,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "nr": 1,
      "titel_de": "Monat mit Grund und Verlaufseintrag wieder oeffnen",
      "beleg": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:154",
@@ -9392,7 +9392,7 @@
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/RechnungsausgangImport.jsx:10",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Datei wählen, Rückfragen in registerEinlesen, Schreiben bei status ok.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -9709,7 +9709,7 @@
    },
    "endSignal": {
     "name": "Verlauf lohn_sonderfall_aufgehoben",
-    "beleg": "src/modules/lohn/sonderfall.js:130"
+    "beleg": "src/modules/lohn/sonderfall.js:131"
    },
    "schritte": [
     {
@@ -9718,13 +9718,13 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA",
-     "beleg": "src/modules/lohn/sonderfall.js:127",
+     "beleg": "src/modules/lohn/sonderfall.js:128",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_aufgehoben",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9742,7 +9742,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:115"
+      "beleg": "src/modules/lohn/sonderfall.js:116"
      },
      "schutz": "S-monat-zu"
     }
@@ -9752,7 +9752,7 @@
    "weiter_soll": [
     {
      "nach": "Glocke an MA",
-     "anschluss_de": "Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren."
+     "anschluss_de": "Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren."
     }
    ],
    "von": [],
@@ -9783,7 +9783,7 @@
    },
    "endSignal": {
     "name": "Glocke lohn_sonderfall",
-    "beleg": "src/modules/lohn/sonderfall.js:101"
+    "beleg": "src/modules/lohn/sonderfall.js:102"
    },
    "schritte": [
     {
@@ -9792,13 +9792,13 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId)",
-     "beleg": "src/modules/lohn/sonderfall.js:83",
+     "beleg": "src/modules/lohn/sonderfall.js:84",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_gesetzt + Glocke ma:<id>",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9816,7 +9816,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:72"
+      "beleg": "src/modules/lohn/sonderfall.js:73"
      },
      "schutz": "S-monat-zu"
     }
@@ -13184,7 +13184,7 @@
   {
    "ablauf": "DL.lohn.sonderfallAufheben",
    "titel_de": "Sonderfall eines Tages aufheben (Grund Pflicht)",
-   "anschluss_de": "Glocke an MA: Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren."
+   "anschluss_de": "Glocke an MA: Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren."
   },
   {
    "ablauf": "DL.lohn.sonderfallSetzen",
@@ -13825,7 +13825,7 @@
    "art": "lohn_0",
    "deckel": 0,
    "beleg": "src/modules/lohn/repository.js:477",
-   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:76), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
+   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
    "als_regler_de": "Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste).",
    "lot": 5
   },
@@ -13869,7 +13869,7 @@
    "id": "S-lohnkosten-geste",
    "art": "garde_geste",
    "deckel": 4,
-   "beleg": "src/modules/statistik/lohnkosten.js:185",
+   "beleg": "src/modules/statistik/lohnkosten.js:182",
    "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:265).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja.",
    "lot": 5
@@ -14947,7 +14947,7 @@
   },
   {
    "lot": 5,
-   "text": "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:104 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213)."
+   "text": "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213)."
   },
   {
    "lot": 5,
@@ -14955,7 +14955,7 @@
   },
   {
    "lot": 5,
-   "text": "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:101, urlaubKuerzungRepository.js:51)."
+   "text": "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:102, urlaubKuerzungRepository.js:51)."
   },
   {
    "lot": 5,

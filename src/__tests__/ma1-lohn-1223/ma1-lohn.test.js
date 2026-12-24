@@ -31,6 +31,8 @@ describe("le mois passé", () => {
   it("une Ist-Zeit fehlt : c'est à lui, avec le chemin", () => {
     expect(f(lauf({ tage: [...NOV, t("2026-11-04", null)] }), "lohn:monat:2026-11")).toMatchObject({ detail: "3 Schichten, 2 erfasst, 1 ohne Ist-Zeit", zustand: "eine Ist-Zeit fehlt", am: "ma", geste: { ziel: { tab: "stunden" } } });
     expect(f(lauf({ tage: [t("2026-11-04", null), t("2026-11-05", nein)] }), "lohn:monat:2026-11").zustand).toBe("2 Ist-Zeiten fehlen");
+    expect(f(lauf({ tage: [t("2026-11-05", nein)] }), "lohn:monat:2026-11")).toMatchObject({ zustand: "eine Ist-Zeit abgelehnt", am: "ma" });
+    expect(f(lauf({ tage: [t("2026-11-04", nein), t("2026-11-05", nein)] }), "lohn:monat:2026-11").zustand).toBe("2 Ist-Zeiten abgelehnt");
   });
   it("en Prüfung ; abgeschlossen sans Abrechnung ; verrou pas lu", () => {
     expect(f(lauf({ tage: [t("2026-11-04", offen)] }), "lohn:monat:2026-11")).toMatchObject({ zustand: "wird geprüft", am: "buero" });
@@ -48,7 +50,10 @@ describe("pas lu n'est pas « pas là »", () => {
   it("Abrechnungen ou heures pas lues : c'est dit", () => {
     expect(f(lauf({ abrechnungen: null }), "lohn:ungelesen").zustand).toBe("nicht gelesen");
     expect(lauf({ tage: null }).map((x) => x.id)).toEqual(["lohn:stunden-ungelesen"]);
-    expect(f(lauf({ abrechnungen: null, stand: { "2026-11": "zu" } }), "lohn:monat:2026-11").grund).toBe(null);
+    // S4 (MA-RECETTE, 24.12.) : la lecture tombe et le mois est fermé — l'Abrechnung était peut-être là, on ne dit pas « noch nicht da »
+    const zu = f(lauf({ abrechnungen: null, stand: { "2026-11": "zu" } }), "lohn:monat:2026-11");
+    expect(zu).toMatchObject({ titel: "Stunden November 2026", zustand: "Monat abgeschlossen", am: null, wer: null, grund: null });
+    expect(JSON.stringify(lauf({ abrechnungen: null, stand: { "2026-11": "zu" } }))).not.toMatch(/nicht da/);
   });
   it("personne sans Schicht : aucune ligne inventée", () => { expect(lauf({ tage: [] })).toEqual([]); });
 });

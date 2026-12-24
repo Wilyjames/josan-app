@@ -46,16 +46,16 @@
     ],
     [
      601,
-     899,
-     "Fin de ereignisEntscheiden (Verlauf notenvorschlag_entschieden, retrait cloche notenvorschlag l.609) ; stellungnahmeSpeichern : idempotent par clientRequestId, garde schuldfrage/antworten des seuls nommés, retire les malus des dé-nommés sous verrou de mois (sSet l.663), cloche bitteUmStellungnahme à chaque nouveau nommé, retrait des cloches des retirés, Verlauf stellungnahme_erstellt/geaendert ; stellungnahmeAntworten (S65) : réponse rangée dans antworten[maId], statut → erledigt quand plus personne n attendu (unbeantwortetVon), sSet l.787, retrait cloche bitte l.804, cloche stellungnahme_beantwortet à dispo:<erstelltVon|einsatzleiter> l.809 ; meineStellungnahmen lecture étroite ; stellungnahmeStatus offen/erledigt (sSet + retrait cloches l.886). · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     900,
+     "Fin de ereignisEntscheiden (Verlauf notenvorschlag_entschieden, retrait cloche notenvorschlag l.609) ; stellungnahmeSpeichern : idempotent par clientRequestId, garde schuldfrage/antworten des seuls nommés, retire les malus des dé-nommés sous verrou de mois (sSet l.663), cloche bitteUmStellungnahme à chaque nouveau nommé, retrait des cloches des retirés, Verlauf stellungnahme_erstellt/geaendert ; stellungnahmeAntworten (S65) : réponse rangée dans antworten[maId], statut → erledigt quand plus personne n attendu (unbeantwortetVon), sSet l.787, retrait cloche bitte l.804, cloche stellungnahme_beantwortet à dispo:<erstelltVon|einsatzleiter> l.809 ; meineStellungnahmen lecture étroite ; stellungnahmeStatus offen/erledigt (sSet + retrait cloches l.886)."
     ],
     [
-     900,
-     1199,
+     901,
+     1200,
      "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu."
     ],
     [
-     1200,
+     1201,
      1256,
      "seedeDemoNotation : écrit un magasin démo (deltas objectifs, une Stellungnahme avec une Schuldfrage tranchée) par sSet l.1235 sans garde (mode démo) ; interrupteurs notation:bitte_zur_karte (cible de la cloche bitte) et notation:bewertet_schliesst (champ bewertet de la lecture étroite), Standard AUS."
     ]
@@ -87,7 +87,7 @@
     [
      1,
      116,
-     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -107,7 +107,7 @@
     [
      1,
      300,
-     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -117,12 +117,12 @@
     [
      601,
      900,
-     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
      1044,
-     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

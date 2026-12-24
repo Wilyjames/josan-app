@@ -644,7 +644,7 @@
       "master"
      ],
      "rechtZeile": null,
-     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "stufen": {
       "1": "Stufe 1 nur als Verlaufsspur: bei Schalter lohn.monatsabschluss_garde schreibt die Garde event_log monatsabschluss.geschlossen; kein Zwilling liest es.",
       "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat schliessbar/geschlossen' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an monatsabschluss_oeffnen_pruefen.",
@@ -816,7 +816,7 @@
       "master"
      ],
      "rechtZeile": null,
-     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "stufen": {
       "1": "Stufe 1 nur als Verlaufsspur monatsabschluss.geoeffnet bei Schalter EIN.",
       "2": "Regler ohne Wirkung: der Zwilling koennte 'Monat wiedergeoeffnet' als Vorschlag vorbereiten (Entwurf in Antrag/Vorschlagsliste), kein Code liest dafuer eine Stufe; anschliessen an monatsabschluss_oeffnen_pruefen.",

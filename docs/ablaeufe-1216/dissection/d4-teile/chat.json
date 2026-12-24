@@ -182,17 +182,17 @@
     [
      1,
      86,
-     "Fil « Alle Mitarbeiter » (MA et Dispo, même composant) : lit team_alle_lesen par teamServer, le profil du groupe (alleProfilRepository.lesen) et les noms complets ; uebernehmen pose MON « gelesen » par server.alleGelesen (l.65) sauf nurLesen ; relecture 30 s par useWiederLesen (delta p_seit). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Fil « Alle Mitarbeiter » (MA et Dispo, même composant) : lit team_alle_lesen par teamServer, le profil du groupe (alleProfilRepository.lesen) et les noms complets ; uebernehmen pose MON « gelesen » par server.alleGelesen (l.65) sauf nurLesen ; relecture 30 s par useWiederLesen (delta p_seit). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      87,
      141,
-     "senden (l.86-105) : garde darfSchreiben (membre et pas nurLesen), texte 1–2000, id de rédaction entwurfFuer, citation → alleZitatSenden, sinon alleSenden via alleSendenSchritt (team_alle_senden) ; anniversaire : gratulieren (l.123-130) envoie un vœu à id glueckwunschId (un par collègue/jour) ou, sous chat:glueckwunsch_selbst_1119, gebSchreiben (l.117-122/124) préremplit seulement la saisie sans rien envoyer ; zurueckziehen (l.134-138) retire SON message (team_alle_zurueckziehen). Aucune diffusion à chaque salarié. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "senden (l.86-105) : garde darfSchreiben (membre et pas nurLesen), texte 1–2000, id de rédaction entwurfFuer, citation → alleZitatSenden, sinon alleSenden via alleSendenSchritt (team_alle_senden) ; anniversaire : gratulieren (l.123-130) envoie un vœu à id glueckwunschId (un par collègue/jour) ou, sous chat:glueckwunsch_selbst_1119, gebSchreiben (l.117-122/124) préremplit seulement la saisie sans rien envoyer ; zurueckziehen (l.134-138) retire SON message (team_alle_zurueckziehen). Aucune diffusion à chaque salarié. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      142,
      231,
-     "Rendu : bulles palette/classique, bouton « zurückziehen » sur ses messages (l.155, l.213), « ↩ Antworten » (citation), état « Zurzeit nicht abrufbar » si non membre, barre « Nur lesen » sinon saisie + « Senden » (l.199, l.223). Aucun bouton de retrait par la direction ici (alleEntfernen non monté dans ce composant). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu : bulles palette/classique, bouton « zurückziehen » sur ses messages (l.155, l.213), « ↩ Antworten » (citation), état « Zurzeit nicht abrufbar » si non membre, barre « Nur lesen » sinon saisie + « Senden » (l.199, l.223). Aucun bouton de retrait par la direction ici (alleEntfernen non monté dans ce composant). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -292,12 +292,12 @@
     [
      612,
      711,
-     "Titres du fil (Abteilung, privé, Baustelle) ; liste des bulles mémoïsée : « mine » par vonId, korrigierbar par darfBearbeiten (30 min, pas Umfrage/Sprache/Termin), boutons ✎ (l.674-675) et 🗑 (l.676-677), éditeur « Speichern » (l.694), cartes Termin/Umfrage/Sprache dans la bulle, réactions. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Titres du fil (Abteilung, privé, Baustelle) ; liste des bulles mémoïsée : « mine » par vonId, korrigierbar par darfBearbeiten (30 min, pas Umfrage/Sprache/Termin), boutons ✎ (l.674-675) et 🗑 (l.676-677), éditeur « Speichern » (l.694), cartes Termin/Umfrage/Sprache dans la bulle, réactions. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      712,
      868,
-     "Rendu du fil : en-tête, contact direct, « ＋ Anträge & Belege » (EinreichenBlatt), bouton « ↩ gelesen » qui rend le fil non lu (konv.alsUngelesen l.746) ; équipe avec « Privat schreiben » (onDirekt l.765) ; saisie avec 🎤, 📎 (Dokument/Galerie/Umfrage/Termin), 📷 et ➤ « Senden » (l.834) ; note archiviert/MA_ANSICHT_SPERRWORT ; MaChatSchichten aiguille vers MaGesendet ou MaFuerDich (l.861-868). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu du fil : en-tête, contact direct, « ＋ Anträge & Belege » (EinreichenBlatt), bouton « ↩ gelesen » qui rend le fil non lu (konv.alsUngelesen l.746) ; équipe avec « Privat schreiben » (onDirekt l.765) ; saisie avec 🎤, 📎 (Dokument/Galerie/Umfrage/Termin), 📷 et ➤ « Senden » (l.834) ; note archiviert/MA_ANSICHT_SPERRWORT ; MaChatSchichten aiguille vers MaGesendet ou MaFuerDich (l.861-868). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -357,7 +357,7 @@
     [
      1,
      41,
-     "ReaktionenUnter : barre 👍❤️😂😮😢🙏 et puces de comptes sous une bulle ; chaque clic appelle rk.waehlen(id, emoji) (écriture chez useReaktionen → team_reaktion_setzen) ; désactivé si gesperrt (nurLesen/archiviert/retiré). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "ReaktionenUnter : barre 👍❤️😂😮😢🙏 et puces de comptes sous une bulle ; chaque clic appelle rk.waehlen(id, emoji) (écriture chez useReaktionen → team_reaktion_setzen) ; désactivé si gesperrt (nurLesen/archiviert/retiré). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -636,11 +636,11 @@
    "tranches": [
     [
      1,
-     75,
-     "Cartes « à faire » en tête d'un fil MA : lit anforderungenRepository.fuerDich et les Erklärungen de Nichtkonformität (lectures, useFrischeLesung sous glockeFrisch), rien en nurLesen ni au nom d'un autre. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     72,
+     "Cartes « à faire » en tête d'un fil MA : lit anforderungenRepository.fuerDich et les Erklärungen de Nichtkonformität (lectures, useFrischeLesung sous glockeFrisch), rien en nurLesen ni au nom d'un autre. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     76,
+     73,
      112,
      "antworten (l.75-81) écrit la réponse du MA à SA Anforderung par repo.antworten (team_anforderung_antworten) — Bestätigen/Ablehnen, Checkliste, Gelesen/Gesehen ; umschalten (l.83) ne coche qu'un état local (Set.delete en mémoire) ; boutons « vorlage » préremplissent le champ du fil, « ziel » naviguent vers un onglet."
     ]
@@ -667,7 +667,7 @@
     [
      54,
      146,
-     "anforderungKarte (boutons Bestätigen/Ablehnen {ja}, Checkliste {punkte}, Gelesen/Gesehen sous antwortVorOrtAn, sinon lien d'onglet), checklisteKnopf, erklaerungKarte, rueckgabeKarte (« Bitte abholen » préremplit seulement), nachweisKarte, kartenFuerFaden. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "anforderungKarte (boutons Bestätigen/Ablehnen {ja}, Checkliste {punkte}, Gelesen/Gesehen sous antwortVorOrtAn, sinon lien d'onglet), checklisteKnopf, erklaerungKarte, rueckgabeKarte (« Bitte abholen » préremplit seulement), nachweisKarte, kartenFuerFaden. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -742,7 +742,7 @@
     [
      1,
      87,
-     "En-tête du dépôt chat (backends kv chat:konv:<id> et tables konversationen/nachrichten), imports (logEreignis du Verlauf, chatNachrichtNotifs, gardes de logic.js) ; CHAT_KONV_KEY, chatQK, CHAT_MAX=300 ; chatBackend (DEMO → kv, sinon backendFuer('chat')) ; invalidate des caches react-query ; schonGesendet (mémoire de rejeu par clé d'envoi). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête du dépôt chat (backends kv chat:konv:<id> et tables konversationen/nachrichten), imports (logEreignis du Verlauf, chatNachrichtNotifs, gardes de logic.js) ; CHAT_KONV_KEY, chatQK, CHAT_MAX=300 ; chatBackend (DEMO → kv, sinon backendFuer('chat')) ; invalidate des caches react-query ; schonGesendet (mémoire de rejeu par clé d'envoi). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      88,
@@ -997,7 +997,7 @@
     [
      1,
      48,
-     "useReaktionen : lecture des réactions du fil au montage, toutes les 30 s et quand le fil bouge (pas sur un fil vide, BA09-R1) ; ohneEigenes masque « meine » en nurLesen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "useReaktionen : lecture des réactions du fil au montage, toutes les 30 s et quand le fil bouge (pas sur un fil vide, BA09-R1) ; ohneEigenes masque « meine » en nurLesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -2474,7 +2474,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:57",
+      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:55",
       "schwelle": "seulement des messages préparés (Vorlage « Bitte abholen », réponse type) ; jamais d'envoi sans texte de l'homme",
       "sichtbar": "le brouillon prérempli dans la saisie",
       "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:485 (retrait 30 min avec motif)"

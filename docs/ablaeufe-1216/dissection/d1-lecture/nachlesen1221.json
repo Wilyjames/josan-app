@@ -192,7 +192,7 @@
     [
      1,
      24,
-     "Neuf, lu en entier le 23.12 : compte les Schichten à confirmer des autres semaines (refusées, absences et semaines non libérées exclues) ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : compte les Schichten à confirmer des autres semaines (refusées, absences et semaines non libérées exclues) ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -202,7 +202,37 @@
     [
      1,
      63,
-     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/ma-design/FeierabendHeute.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/maHeute/useAnwesen.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/maHeute/vorOrtAb.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
     ]
    ]
   },
@@ -212,7 +242,7 @@
     [
      1,
      37,
-     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -222,7 +252,7 @@
     [
      1,
      32,
-     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,7 +292,7 @@
     [
      1,
      18,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
     ]
    ]
   },
@@ -296,16 +326,6 @@
     ]
    ]
   },
-  "src/modules/ma-design/FeierabendHeute.jsx": {
-   "lignes": 32,
-   "tranches": [
-    [
-     1,
-     32,
-     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
-    ]
-   ]
-  },
   "src/modules/ma-design/NichtGeladen.jsx": {
    "lignes": 17,
    "tranches": [
@@ -322,7 +342,7 @@
     [
      1,
      97,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -333,26 +353,6 @@
      1,
      26,
      "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
-    ]
-   ]
-  },
-  "src/modules/maHeute/useAnwesen.js": {
-   "lignes": 20,
-   "tranches": [
-    [
-     1,
-     20,
-     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
-    ]
-   ]
-  },
-  "src/modules/maHeute/vorOrtAb.js": {
-   "lignes": 15,
-   "tranches": [
-    [
-     1,
-     15,
-     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
     ]
    ]
   },
@@ -426,23 +426,23 @@
     ]
    ]
   },
-  "src/modules/bestaetigung/fallGruppe1223.jsx": {
-   "lignes": 23,
-   "tranches": [
-    [
-     1,
-     23,
-     "Neuf, lu en entier le 23.12 : une absence de plusieurs jours = une ligne, chaque Fall garde son bouton dans le dépli ; le bouton « Alle » appelle onAlle, l'écriture est dans UnbestaetigtBoard.jsx."
-    ]
-   ]
-  },
   "src/modules/bestaetigung/fallGruppen1223.js": {
    "lignes": 21,
    "tranches": [
     [
      1,
      21,
-     "Neuf, lu en entier le 23.12 : la réunion des Fälle (même personne, motif, Baustelle, semaine) et le compte de l'en-tête ; pur."
+     "Neuf, lu en entier le 23.12 : réunit les Planungs-Fälle d'une même absence (personne, motif, Baustelle, semaine) ; un texte écrit autrement reste seul ; le compte de l'en-tête = ce que la liste montre ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppe1223.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
     ]
    ]
   },
@@ -452,37 +452,7 @@
     [
      1,
      51,
-     "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
-    ]
-   ]
-  },
-  "src/modules/zwillingRegler/leitstand/lageKlar1223.js": {
-   "lignes": 99,
-   "tranches": [
-    [
-     1,
-     99,
-     "Neuf, lu en entier le 23.12 : la raison d'un maillon sans heure (attend, non chargé, à venir) et sa phrase ; pur, aucun import."
-    ]
-   ]
-  },
-  "src/modules/zwillingRegler/leitstand/lagePlan1223.js": {
-   "lignes": 40,
-   "tranches": [
-    [
-     1,
-     40,
-     "Neuf, lu en entier le 23.12 : ce que le Wochenplan sait d'une période vide et d'une Baustelle sans bilan ; lecture seule, pur. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
-    ]
-   ]
-  },
-  "src/modules/zwillingRegler/leitstandPremium/KetteKlar.jsx": {
-   "lignes": 51,
-   "tranches": [
-    [
-     1,
-     51,
-     "Neuf, lu en entier le 23.12 : les phrases de la Kette et ses boutons « Öffnen » / « Wochenplan öffnen » : ils changent de page (onGehZu), aucune écriture."
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -492,7 +462,7 @@
     [
      1,
      30,
-     "Neuf, lu en entier le 23.12 : la Wirkung sans effet en une ligne ; « Rückgängig » passe par planWirkung.js, comme le grand bandeau."
+     "Neuf, lu en entier le 23.12 : la ligne courte quand un changement du plan n'a aucun effet ; « Rückgängig » vient de l'appelant, éteint si la cellule a changé depuis ; aucune écriture."
     ]
    ]
   },
@@ -502,7 +472,7 @@
     [
      1,
      6,
-     "Neuf, lu en entier le 23.12 : rien ne bouge et tout est lu ? ; pur."
+     "Neuf, lu en entier le 23.12 : vrai seulement si tout est lu (projets, LV) et que rien ne bouge ; pur."
     ]
    ]
   },
@@ -512,7 +482,7 @@
     [
      1,
      4,
-     "Neuf, lu en entier le 23.12 : retire de la liste les jours où la personne est absente ; pur."
+     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur."
     ]
    ]
   },
@@ -533,6 +503,126 @@
      1,
      13,
      "Neu, gelesen 23.12 : planung:absage_im_plan_1223 (AUS : rien) : la case du Wochenplan dit « kann nicht » avec l'heure du message, l'icône seule sur la carte ; le motif n'y est pas montré. Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/baustelleSchalter1223.js": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Neu, gelesen 24.12 : la clé baustelle:karte_1223 seule (AUS), lue par App.jsx sans charger la carte ; erreur de lecture : éteinte."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/baustelleKarte1223.js": {
+   "lignes": 205,
+   "tranches": [
+    [
+     1,
+     205,
+     "Neu, gelesen 24.12 : pur : la Baustelle en une phrase, puis une ligne par cause (Team, envoi, réponses, Angaben, adresse, LN puis Rechnung, projet, budget, prix, Sicherungsplan) ; une source pas lue est dite « nicht gelesen » ; aucun montant ; heute et uhr sont donnés."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Neu, gelesen 24.12 : affichage sous baustelle:karte_1223 ; projets, prix et plans de sécurité lus seulement avec le droit du profil ; « öffnen » mène au champ du Kasten, au LN, au projet ou au plan ; aucune écriture, aucun envoi."
+    ]
+   ]
+  },
+  "src/modules/koordination/wiederkehrMelden1223.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Neu, gelesen 23.12 : koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, et la file lue, dit à la porte faktenGesehen les sortes de problèmes du jour, une fois par jour et par chargement ; un fait médical n'y entre pas ; un échec se réessaie. L'écriture est celle de la porte."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/HauptZahl.jsx": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Neuf, lu en entier le 24.12 : le grand nombre d'une tuile ; « 0 » devient « – » quand la lecture est tombée (zahlOderStrich) ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ma-design/PlanFehlt.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 24.12 : la carte « Plan nicht geladen » avec le dernier plan connu et son heure, et la phrase des réponses pas lues ; affichage et relecture, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-design/PlatzZu.jsx": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ma-design/PraesenzFehlt.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 24.12 : à la place de « Ich bin vor Ort » quand la présence n'est pas lue ; « Erneut laden » relit state:anwesen ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-design/krankHeute1223.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation."
+    ]
+   ]
+  },
+  "src/modules/ma-design/letzterPlan.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Neuf, lu en entier le 24.12 : le dernier plan lu, gardé sur l'appareil (localStorage josan:ma:letzter_plan), lié au compte, sept jours, jour, heure et lieu de ses propres Schichten ; jamais en vue empruntée ; aucune écriture au serveur."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/infoZeilen.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur."
+    ]
+   ]
+  },
+  "src/modules/maHeute/praesenzUngelesen.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 24.12 : dit si state:anwesen n'est pas lu après le début de la Schicht ; praesenzNeuLesen relit ; aucune écriture."
     ]
    ]
   }

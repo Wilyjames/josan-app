@@ -166,7 +166,8 @@ describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter"
     // absente ne vide plus l'ecran : la garde est plus stricte, pas plus large.
     expect(APP).toContain('.then(()=>sGet("state:qualis",null))');
     expect(APP).not.toContain('.then(()=>sGet("state:qualis",[]))');
-    expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})");
+    // 23.12.2026 (976d306c5db) : la même relecture, puis celle des absences que le serveur vient de clore.
+    expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);abwesenheitenNachlesen();})");
     // Le `catch` reste : une lecture qui echoue ne doit pas casser l'ecran.
     // 08.12.2026 (gros-1 n°2, commit 1304bed6b9) : le catch garde son
     // avertissement et, sous read_from["stamm:fix_gros1_1208"] (AN), DIT

@@ -43,3 +43,9 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
     KARTE.an.delete("zwilling:nach_planspiel_1223"); zustandBeobachten(m(2)); await lauf(0); expect(gemeldet).toHaveLength(1); zustandBeobachten(m(99)); await lauf(50000); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); await lauf(11000); expect(gemeldet).toHaveLength(2); expect(gemesseneRegeln()).toEqual({ ln_fehlt: 99 });
   });
 });
+it("das Menü rechnet neu, wenn sich die gemeinsame Lage ändert ; Schlüssel aus: wie bisher nie deshalb", async () => {
+  const { zustandSetzen, zustandVersionMenue } = await import("../zustand.js"), neu = () => zustandSetzen({ fakten: [], dossiers: [] });
+  const vorher = new Set(KARTE.an); KARTE.an.clear(); neu(); neu(); expect(zustandVersionMenue()).toBe(0);
+  KARTE.an.add("zwilling:nach_planspiel_1223"); const a = zustandVersionMenue(); neu(); expect(zustandVersionMenue()).toBeGreaterThan(a);
+  KARTE.an.clear(); for (const k of vorher) KARTE.an.add(k);
+});

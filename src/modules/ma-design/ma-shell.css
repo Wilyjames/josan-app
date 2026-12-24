@@ -274,7 +274,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .kfs-recap .kf-k{flex:none}
 .maapp.maapp .kfs-recap .kf-v{flex:1 1 0;min-width:0}
 .maapp.maapp .mx-kv{grid-template-columns:minmax(0,auto) minmax(max-content,1fr)}
-.maapp.maapp .mx-kv:has(>b:not(.mx-plak)){grid-template-columns:fit-content(50%) minmax(0,1fr)}
+.maapp.maapp .mx-kv.mx-kv:has(>b){grid-template-columns:fit-content(50%) minmax(0,1fr)}
 .maapp.maapp .mx-kv b{hyphens:manual;overflow-wrap:break-word}
 /* Verlust melden : « Artikel wählen » et sa flèche étaient collés aux bords du champ */
 .maapp .jw.inp>.jw-knopf{padding-inline:var(--sp-3)}
@@ -331,6 +331,12 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .mx-fg-s.r{text-align:start}
 /* 23.12 : au téléphone, un long nom de la feuille « Zeiten » du Sakra sortait de sa carte */
 .maapp.maapp .ze-tbl .ze-name{white-space:normal;max-width:100%}
+/* « Alles zur Schicht », Kontakte : les pastilles sous les noms ; à côté, elles laissaient 65 px au texte (neuf lignes à 360) */
+@media (max-width:30rem){
+.maapp .mx-rows>.mx-row[data-k="kontakte"]{flex-wrap:wrap;row-gap:var(--sp-1)}
+.maapp .mx-rows>.mx-row[data-k="kontakte"]>.mx-tx{flex:1 1 0}
+.maapp .mx-rows>.mx-row[data-k="kontakte"]>.mx-avs{order:1;flex:1 0 100%;padding-inline-start:3rem}
+}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
 @media (max-width: 40rem) {
   html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }

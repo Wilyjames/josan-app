@@ -17,7 +17,7 @@
     [
      1,
      124,
-     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -87,22 +87,22 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
-     448,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     455,
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     449,
-     697,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     456,
+     734,
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     698,
+     735,
      988,
-     "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge."
+     "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -122,7 +122,7 @@
     [
      1,
      114,
-     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte."
+     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,7 +132,7 @@
     [
      1,
      147,
-     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,7 +142,7 @@
     [
      1,
      145,
-     "Onglet Heute : matin (morgen.lesungen l.65), soir (abend l.77), Daueraufträge dus « Jetzt vorbereiten » (l.101), pause/fin (l.117-121), formulaire d'un ordre neuf (anlegen l.53, bouton « Anlegen » l.137) ; VorbereitungenServer monté sous smart.dauerauftrag_server (l.141). N'écrit rien : rend onVorbereiten/onNeu/onStand à l'hôte."
+     "Onglet Heute : matin (morgen.lesungen l.65), soir (abend l.77), Daueraufträge dus « Jetzt vorbereiten » (l.101), pause/fin (l.117-121), formulaire d'un ordre neuf (anlegen l.53, bouton « Anlegen » l.137) ; VorbereitungenServer monté sous smart.dauerauftrag_server (l.141). N'écrit rien : rend onVorbereiten/onNeu/onStand à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -237,7 +237,7 @@
     [
      1,
      213,
-     "Portes de l'hôte, aucune écriture : arbzgVorschauTuer l.65 (même juge arbzgZelle, recht forcé à false l.80), zwillingVorschauTuer l.103 (ersatzSimulieren, sous josan.handeln + smart.zwilling_woche), mitArbzgTor l.141 ajoute ces portes à une copie de tueren ; antragTuer l.157 ouvre le formulaire Urlaub/Krank/Sonstige (refus nurLesen l.161) ; planVorabTuer l.200 sous josan:plan_vorab_1121."
+     "Portes de l'hôte, aucune écriture : arbzgVorschauTuer l.65 (même juge arbzgZelle, recht forcé à false l.80), zwillingVorschauTuer l.103 (ersatzSimulieren, sous josan.handeln + smart.zwilling_woche), mitArbzgTor l.141 ajoute ces portes à une copie de tueren ; antragTuer l.157 ouvre le formulaire Urlaub/Krank/Sonstige (refus nurLesen l.161) ; planVorabTuer l.200 sous josan:plan_vorab_1121. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -292,17 +292,17 @@
     [
      1,
      94,
-     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98). · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/assistent/maHeute.js": {
-   "lignes": 130,
+   "lignes": 131,
    "tranches": [
     [
      1,
-     130,
-     "Pur, sous josan.ma_heute (l.37) : mode MA du petit champ (istMaHeute l.44, drole nul), 4 exemples (l.48), lecture des Schichten de CETTE personne dans le plan tenu par l'hôte (meineSchichten l.76, weekEinsaetze), réponses « nächste Schicht » / « was kommt » (maAntwort l.101), vers du jour (l.126). Aucune écriture."
+     131,
+     "Pur, sous josan.ma_heute (l.37) : mode MA du petit champ (istMaHeute l.44, drole nul), 4 exemples (l.48), lecture des Schichten de CETTE personne dans le plan tenu par l'hôte (meineSchichten l.76, weekEinsaetze), réponses « nächste Schicht » / « was kommt » (maAntwort l.101), vers du jour (l.126). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      154,
-     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -497,17 +497,17 @@
     [
      1,
      132,
-     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/assistent/zustaendig.js": {
-   "lignes": 99,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     99,
-     "Sous josan.zustaendig (l.79) : rattache la vue demandée à un processus QM (ANSICHT_PROZESS l.30, dont lohn → abrechnung), lit la matrice zustaendigkeitLesen (l.65), nomme « führt aus » puis « entscheidet » (l.67-73) ou « niemand zuständig » ; enrichit le relais et sa meldung (l.84-88). Pur, aucune écriture."
+     101,
+     "Sous josan.zustaendig (l.79) : rattache la vue demandée à un processus QM (ANSICHT_PROZESS l.30, dont lohn → abrechnung), lit la matrice zustaendigkeitLesen (l.65), nomme « führt aus » puis « entscheidet » (l.67-73) ou « niemand zuständig » ; enrichit le relais et sa meldung (l.84-88). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -652,12 +652,12 @@
     [
      1,
      134,
-     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
      167,
-     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

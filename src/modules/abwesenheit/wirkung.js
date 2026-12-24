@@ -311,8 +311,8 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
       ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, "err");
   }
   if (a.typ === "krank" || a.typ === "urlaub") {   // Z5 23.12 : le conducteur absent — ses passagers l'apprennent (AUS : null)
-    const { fahrerAbwesendFolge, fahrerNachWiederoeffnen } = await import("../fahrgemeinschaft/fahrerAbwesend1223.js");
-    const weg = ue || (fahrerNachWiederoeffnen(vorher, nachher) ? "ab" : null);
+    const { fahrerAbwesendFolge, fahrerNachWiederoeffnen, fahrerWiederOffen } = await import("../fahrgemeinschaft/fahrerAbwesend1223.js");
+    const weg = ue || (fahrerNachWiederoeffnen(vorher, nachher) ? "ab" : fahrerWiederOffen(vorher, nachher) ? "frage" : null);
     if (weg) out.fahrer = await fahrerAbwesendFolge(weg, nachher || { ...a, status: "storniert" }, { sage });
   }
   if (a.typ === "nachmeldung" || a.typ === "reklamation") {   // M3 L2 vague 2 (C09) : la tâche de la suite, sous zeit:meldung_folge_1130 (AUS : null, rien n'est posé)

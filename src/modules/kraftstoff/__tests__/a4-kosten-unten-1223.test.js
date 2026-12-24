@@ -8,5 +8,5 @@ describe("Kraftstoff, demandes d'abord", () => {
     expect(t).toMatch(/<Kurz was=\{tt\("Kosten diesen Monat"\)\} wert=\{`\$\{euro\(prognose\.bisher\)\} · \$\{tt\("geschätzt"\)\} \$\{euro\(prognose\.hochrechnung\)\}`\} art="bereich" unten>/);
     expect(t).toMatch(/<Kurz was=\{tt\("Zusammen bearbeiten"\)\}[^>]* art="bereich" unten>/);
   });
-  it("« unten » veut dire en bas", () => { expect(lies("../../gemeinsam/platz1223.css")).toMatch(/:has\(>\.pz\[data-unten\]\)>\.pz\[data-unten\]\{order:9\}/); });
+  it("« unten » veut dire en bas", () => { expect(lies("../../gemeinsam/platz1223.css")).toMatch(/:has\(>\.pz\[data-unten\]\):not\(:where\(\.content,\.shell,\.maapp\)\)>\.pz\[data-unten\]\{order:9\}/); });
 });

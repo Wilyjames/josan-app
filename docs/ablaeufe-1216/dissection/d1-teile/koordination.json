@@ -2359,6 +2359,12 @@
         "src/modules/koordination/logic.js:785"
       ],
       "raison": "Map.set en mémoire (calcul)"
+    },
+    {
+      "appels": [
+        "src/modules/koordination/wiederkehrMelden1223.js:62"
+      ],
+      "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)"
     }
   ],
   "ecrans": [

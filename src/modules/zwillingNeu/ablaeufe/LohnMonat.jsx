@@ -47,7 +47,7 @@ export function LohnKarte({ z, onOeffnen }) {
     <header className="zn-tafel-kopf"><h2 className="zn-titel">{k ? k.name : tt("Lohn-Monat")}</h2>{k ? <p className="zn-tafel-zahl"><span><b>{k.schritte.filter((s) => s.stand === "fertig").length}</b> {tt("von")} {k.schritte.length} {tt("Schritten fertig")}</span></p> : null}</header>
     <div className="zn-rolle"><ul className="zn-liste"><li className="zn-zeile" data-ton={!k ? undefined : a ? (a.stand === "haengt" ? "rot" : "gelb") : k.nichtGelesen.length ? "gelb" : undefined}>
       <i className="zn-symbol" aria-hidden="true"><LinienIcon name="liste" size={18} /></i>
-      <button type="button" className="zn-zeile-text" disabled={!k} title={k ? "" : was} onClick={onOeffnen}><strong role={k ? undefined : z.fehler ? "alert" : "status"}>{was}</strong>{k ? <small><span>{[a ? `${tt("Schritt")} ${nr}` : "", k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`].filter(Boolean).join(" · ")}</span></small> : null}</button>
+      <button type="button" className="zn-zeile-text" disabled={!k} title={k ? "" : tt(z.fehler ? "Der Lohn-Monat ist nicht gelesen." : "Der Lohn-Monat wird geladen.")} onClick={onOeffnen}><strong role={k ? undefined : z.fehler ? "alert" : "status"}>{was}</strong>{k ? <small><span>{[a ? `${tt("Schritt")} ${nr}` : "", k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`].filter(Boolean).join(" · ")}</span></small> : null}</button>
       {k ? <ZnKnopf data-geste="lohn-monat" onClick={onOeffnen}>{tt("Öffnen")}</ZnKnopf> : z.fehler ? <ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf> : null}
     </li></ul></div>
   </div>;

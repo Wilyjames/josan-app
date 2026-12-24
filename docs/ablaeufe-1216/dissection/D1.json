@@ -13957,10 +13957,10 @@
    "id": "bestaetigung.planungsfallErledigen",
    "titre_de": "Planungs-Fall als entschieden markieren",
    "appels": [
-    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
-    "src/modules/bestaetigung/repository.js:963"
+    "src/modules/bestaetigung/repository.js:963",
+    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520"
    ],
    "ecrit": [
     {
@@ -13990,7 +13990,7 @@
      "devrait": false
     }
    ],
-   "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change).",
+   "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change). « Alle n als entschieden markieren » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520) : le même geste, Fall par Fall, pour une absence de plusieurs jours.",
    "teil": "bestdurch"
   },
   {
@@ -24555,29 +24555,23 @@
    "teil": "abwma"
   },
   {
-   "id": "maDesign2.dochKommenGlocke",
-   "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:47"
-   ],
-   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
-   "teil": "mab"
-  },
-  {
    "id": "maDesign2.dochKommenGlockeZurueck",
    "appels": [
     "src/modules/maDesign2/plan/planGesten.js:47"
    ],
    "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé",
    "teil": "mab"
+  },
+  {
+   "id": "maDesign2.dochKommenGlocke",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
   }
  ],
  "nonEcritures": [
-  {
-   "appels": [
-    "src/legacy/App.jsx:8215"
-   ],
-   "raison": "Map.delete sur les marques « geändert » en mémoire de l'écran"
-  },
   {
    "appels": [
     "src/legacy/App.jsx:1501",
@@ -25121,10 +25115,32 @@
   },
   {
    "appels": [
+    "src/legacy/App.jsx:8215"
+   ],
+   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont",
+   "teil": "app2"
+  },
+  {
+   "appels": [
     "src/modules/dispoteam/komm/ohneAntwort.js:36"
    ],
    "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
    "teil": "dispoteam"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+   ],
+   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
+   "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/koordination/wiederkehrMelden1223.js:62"
+   ],
+   "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
+   "teil": "koordination"
   }
  ],
  "ecrans": [

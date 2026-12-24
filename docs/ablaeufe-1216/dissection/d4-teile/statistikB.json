@@ -27,7 +27,7 @@
     [
      1,
      64,
-     "Tables de libellés allemands (KAT_LABEL, BEFUND_STATUS_WORT, SZENARIO_WORT, BEREICH_WORT, BELEG_ART_WORT) et helpers wortAus / entscheidungenLeerWort (dit 'nicht gelesen' sur une lecture en échec) ; pur affichage, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Tables de libellés allemands (KAT_LABEL, BEFUND_STATUS_WORT, SZENARIO_WORT, BEREICH_WORT, BELEG_ART_WORT) et helpers wortAus / entscheidungenLeerWort (dit 'nicht gelesen' sur une lecture en échec) ; pur affichage, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -77,7 +77,7 @@
     [
      1,
      53,
-     "Hook qui calcule le Gewinn d'entreprise par période pour Cockpit et Kosten & Erlöse : useStatistik + useFirmenQuellen + agrégat state:lohnkosten (lecture, via lohnkosten.js non lu — paie) + erloesSchichtRepository.list ; bloque le calcul tant qu'une lecture est en route, buildGeld puis firmenErgebnisse/ohneLohnKeinGewinn ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Hook qui calcule le Gewinn d'entreprise par période pour Cockpit et Kosten & Erlöse : useStatistik + useFirmenQuellen + agrégat state:lohnkosten (lecture, via lohnkosten.js non lu — paie) + erloesSchichtRepository.list ; bloque le calcul tant qu'une lecture est en route, buildGeld puis firmenErgebnisse/ohneLohnKeinGewinn ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      54,
@@ -92,12 +92,12 @@
     [
      1,
      46,
-     "En-tête et ausVerwaltung : normalise une kostenPosition de state:verwaltung vers la forme commune (garde mitarbeiterId, fahrzeugId, zielAnr, von/bis, wirkung, aufteilung) ; pur. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "En-tête et ausVerwaltung : normalise une kostenPosition de state:verwaltung vers la forme commune (garde mitarbeiterId, fahrzeugId, zielAnr, von/bis, wirkung, aufteilung) ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
      166,
-     "kostenAusFuhrpark : projette kfzKosten (leasing→leasing, versicherung/kfz_steuer→steuern, reparatur→frei 'Kfz-Reparatur') et versicherungen non encore gebucht, une prime sur plusieurs mois étalée par mois au centime (monatsSpanne, monatsEnde) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "kostenAusFuhrpark : projette kfzKosten (leasing→leasing, versicherung/kfz_steuer→steuern, reparatur→frei 'Kfz-Reparatur') et versicherungen non encore gebucht, une prime sur plusieurs mois étalée par mois au centime (monatsSpanne, monatsEnde) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      167,
@@ -217,7 +217,7 @@
     [
      651,
      950,
-     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      951,
@@ -227,12 +227,12 @@
     [
      1001,
      1300,
-     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1301,
      1301,
-     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1302,
@@ -242,7 +242,7 @@
     [
      1376,
      1675,
-     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1676,
@@ -252,7 +252,7 @@
     [
      1756,
      2055,
-     "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2056,
@@ -267,7 +267,7 @@
     [
      1,
      170,
-     "Collecteur PUR des coûts dérivés : kostenAusMaterial (sorties non rendues, rendu defekt, Rückgabe abgelehnt sans sortie connue ; prix figé du mouvement sinon prix article ; tri par ts), lagerwert (capital au dépôt) ; ids stables préfixés, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Collecteur PUR des coûts dérivés : kostenAusMaterial (sorties non rendues, rendu defekt, Rückgabe abgelehnt sans sortie connue ; prix figé du mouvement sinon prix article ; tri par ts), lagerwert (capital au dépôt) ; ids stables préfixés, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -282,7 +282,7 @@
     [
      447,
      731,
-     "Unterkunft : unterkunftHorizont, kostenAusUnterkunft (Soll mensuel fait foi, Ist seulement là où le Soll se tait, split par Zuordnung aux nuits-places, Belegungen legacy, Leerstand nicht_umlegen, clé leerstand:eine_regel, maisons supprimées recalculées depuis leurs contrats) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Unterkunft : unterkunftHorizont, kostenAusUnterkunft (Soll mensuel fait foi, Ist seulement là où le Soll se tait, split par Zuordnung aux nuits-places, Belegungen legacy, Leerstand nicht_umlegen, clé leerstand:eine_regel, maisons supprimées recalculées depuis leurs contrats) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      732,
@@ -302,7 +302,7 @@
     [
      1,
      299,
-     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      300,
@@ -327,12 +327,12 @@
     [
      1118,
      1417,
-     "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1418,
      1534,
-     "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
