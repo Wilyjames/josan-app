@@ -328,10 +328,10 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   return (
     <div className="lnv-teil">
       {scope !== "*" && darfSenden && <div className="lnv-feldzeile">
-        <button className="btn-prim" onClick={() => senden("senden")}>{tt("Jetzt versenden (nur freigegebene)")}</button>
+        <button className="btn-prim" disabled={!!antwort?.laedt} onClick={() => senden("senden")}>{tt("Jetzt versenden (nur freigegebene)")}</button>
         <label className="lnv-feld">{tt("Grund für erneutes Senden")}
           <input className="inp" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
-        <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
+        <button className="btn-ghost sm" disabled={grund.trim().length < 3 || !!antwort?.laedt} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
       {scope !== "*" && darfSenden && grund.trim().length < 3 && <p className="pa2-hinweis">{tt("Bitte einen Grund angeben (mindestens 3 Zeichen).")}</p>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-meldung" role="alert"><span className="lnv-meldung-t">{antwort.meldung || tt("Nicht gesendet.")}</span></div>}
