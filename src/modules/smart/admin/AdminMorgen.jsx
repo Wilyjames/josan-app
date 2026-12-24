@@ -21,10 +21,10 @@ import { useAdminVerlauf } from "./lesen/verlauf.js";
 
 const wann = (t) => (t === null ? "" : new Date(t).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
 const vor = (n) => (n === null ? tt("Datum unbekannt") : n === 0 ? tt("heute eingeladen") : n === 1 ? tt("vor 1 Tag eingeladen") : tt("vor {n} Tagen eingeladen").replace("{n}", n));
-const LAGE = Object.freeze({ frisch: "Der Link ist noch neu.", alt: "Der Link ist älter als einen Tag und gilt meist nicht mehr.", adresse: "In der Akte steht eine andere E-Mail-Adresse.", akte: "Die Akte ist inaktiv oder ausgetreten." });
+const LAGE = Object.freeze({ frisch: "Link noch neu", alt: "Link älter als ein Tag, meist abgelaufen", adresse: "In der Akte steht eine andere E-Mail-Adresse.", akte: "Die Akte ist inaktiv oder ausgetreten." });
 
 function Zeile({ titel, klein, ton, children, ...p }) {
-  return <li className="lgn-admin-z" data-ton={ton} {...p}><span><b>{titel}</b>{klein.filter(Boolean).map((x) => <small key={x}>{x}</small>)}</span>{children ? <div>{children}</div> : null}</li>;
+  return <li className="lgn-admin-z" data-ton={ton} {...p}><span><b>{titel}</b>{klein.map((x) => [x].flat().filter(Boolean).join(" · ")).filter(Boolean).map((x) => <small key={x}>{x}</small>)}</span>{children ? <div>{children}</div> : null}</li>;
 }
 
 /** Le contenu seul. `antwort` : ce qu'un envoi a répondu, par compte. */
@@ -34,17 +34,17 @@ export function AdminMorgenAnsicht({ offen, server, versand, antwort = {}, laeuf
     <ZnAbschnitt titel={tt("Einladungen warten")} neben={offen ? String(offen.length) : null} data-anker="lage.admin.einladungen">
       {!offen ? <p className="zn-satz">{tt(offen === null ? "nicht gelesen" : "wird gelesen …")}</p> : !offen.length ? <p className="zn-satz">{tt("Alle eingeladenen Personen haben sich angemeldet.")}</p>
         : <ul className="lgn-reihen lgn-admin">{offen.map((k) => { const a = antwort[k.id], fest = k.lage === "adresse" || k.lage === "akte"; return (
-          <Zeile key={k.id} data-konto="" data-lage={k.lage} ton={k.lage === "frisch" ? "ruhig" : "gelb"} titel={k.name} klein={[k.name === k.email ? "" : k.email, ...(a && a.gut ? [] : [vor(k.tage), tt(LAGE[k.lage])])]}>
+          <Zeile key={k.id} data-konto="" data-lage={k.lage} ton={k.lage === "frisch" ? "ruhig" : "gelb"} titel={k.name} klein={[[k.name === k.email ? "" : k.email, a && a.gut ? "" : vor(k.tage)], a && a.gut ? "" : tt(LAGE[k.lage])]}>
             {fest ? <ZnKnopf onClick={() => geh(k.buero ? "konto" : "stamm")}>{tt(k.buero ? "Konto öffnen" : "Akte öffnen")}</ZnKnopf>
               : a && a.gut ? null : senden ? <ZnKnopf data-geste="admin-erneut" disabled={!!laeuft} onClick={() => senden(k)}>{tt(laeuft === k.id ? "Wird gesendet …" : "Erneut senden")}</ZnKnopf> : null}
-            {a ? <p role="status" data-ton={a.gut ? "gut" : "rot"}>{a.text}</p> : null}
+            {a && a.konto ? <ZnKnopf onClick={() => geh("konto")}>{tt("Konto öffnen")}</ZnKnopf> : null}{a ? <p role="status" data-ton={a.gut ? "gut" : "rot"}>{a.text}</p> : null}
           </Zeile>); })}</ul>}
     </ZnAbschnitt>
     <ZnAbschnitt titel={tt("Server")} data-anker="lage.admin.server">
       {!server ? <p className="zn-satz">{tt(server === null ? "nicht gelesen" : "wird gelesen …")}</p> : <ul className="lgn-reihen lgn-admin">
-        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[si.grund ? tt(si.grund) : tt("gelaufen"), si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`]}>
+        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[[si.grund ? tt(si.grund) : tt("gelaufen"), si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`]]}>
           {si.rot ? <ZnKnopf onClick={() => geh("diagnose", "master-backup-herunterladen")}>{tt("Jetzt selbst sichern")}</ZnKnopf> : null}</Zeile>
-        {server.steht.map((x) => <Zeile key={x.id} data-server="aufgabe" ton={x.rot ? "rot" : "gelb"} titel={x.name} klein={[tt(x.grund), x.am === null ? "" : `${tt("zuletzt")} ${wann(x.am)}`]} />)}
+        {server.steht.map((x) => <Zeile key={x.id} data-server="aufgabe" ton={x.rot ? "rot" : "gelb"} titel={x.name} klein={[[tt(x.grund), x.am === null ? "" : `${tt("zuletzt")} ${wann(x.am)}`]]} />)}
         {!server.steht.length ? <Zeile ton="gut" titel={tt("Aufgaben am Server")} klein={[tt("Alle {n} laufen.").replace("{n}", server.zahl)]} /> : null}
       </ul>}
       <div className="lgn-tun">{neu ? <ZnKnopf data-geste="admin-neu" onClick={neu}>{tt("Neu lesen")}</ZnKnopf> : null}{reglerMenueAn("master") ? <ZnKnopf onClick={() => geh("zwilling_regler")}>{tt("Überwachung öffnen")}</ZnKnopf> : null}</div>
@@ -72,7 +72,7 @@ function Gelesen({ Block, profil, plan, geh }) {
     setLaeuft(k.id);
     let a;
     try { await adminAufruf({ action: "reinvite", email: k.email, redirectTo: window.location.origin }); a = { gut: true, text: tt("Neuer Link gesendet. Kommt nichts an: Spam-Ordner prüfen.") }; }
-    catch (e) { a = { gut: false, text: mailNichtRaus(e) ? tt("Die E-Mail ging nicht raus. Unter „Konto“ kannst du ein Passwort setzen und es der Person mitteilen.") : (e && e.message) || tt("Nicht gesendet.") }; }
+    catch (e) { a = { gut: false, konto: mailNichtRaus(e), text: mailNichtRaus(e) ? tt("Die E-Mail ging nicht raus. Unter „Konto“ kannst du ein Passwort setzen und es der Person mitteilen.") : (e && e.message) || tt("Nicht gesendet.") }; }
     setAntwort((x) => ({ ...x, [k.id]: a })); setLaeuft("");
     try { qc.setQueryData(["admin-morgen", "konten", profil], await kontenNeu(profil)); qc.invalidateQueries({ queryKey: ["eventlog", "admin-morgen"] }); } catch { /* la liste d’avant reste, la réponse de l'envoi est dite */ }
   };
