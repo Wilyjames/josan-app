@@ -921,6 +921,16 @@
     ]
    ]
   },
+  "src/modules/ln/components/LnLage.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+    ]
+   ]
+  },
   "src/modules/ln/components/LnManagementView.jsx": {
    "lignes": 1282,
    "tranches": [
@@ -1366,6 +1376,16 @@
     ]
    ]
   },
+  "src/modules/ln/erstNachAntwort.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Lu en entier le 23.12 : erstNachAntwort attend rueckmeldung(lauf, clé) avant de parler. Écrit → le texte donné ; hors ligne → « Noch nicht gesendet » ; tombé → erreur dite et false ; refusé → false sans second message. L'appelant remet le texte tapé sur false. Aucune écriture ici."
+    ]
+   ]
+  },
   "src/modules/ln/eskalationZiel.js": {
    "lignes": 35,
    "tranches": [
@@ -1646,6 +1666,16 @@
     ]
    ]
   },
+  "src/modules/ln/lnLage1223.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
+    ]
+   ]
+  },
   "src/modules/ln/lnMonatSperre.js": {
    "lignes": 85,
    "tranches": [
@@ -1753,6 +1783,16 @@
      1,
      71,
      "Une seule lecture du LN (R35 N1/PF1) : quelleText (provenance d'une remise), lnEinreichungen (toutes les remises d'une box, la plus récente d'abord, digital sans document exclu), lnTafelStaende (statut de chaque box par Kasten via lnBaustellenboxen, pour le Postfach). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/lnTage1223.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
     ]
    ]
   },
@@ -2191,6 +2231,16 @@
     ]
    ]
   },
+  "src/modules/ln/rechnungWochen1223.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
+    ]
+   ]
+  },
   "src/modules/ln/registerErsatz.js": {
    "lignes": 161,
    "tranches": [
@@ -2577,12 +2627,12 @@
    ]
   },
   "src/modules/projekte/components/AbrufVorschlaege.jsx": {
-   "lignes": 170,
+   "lignes": 169,
    "tranches": [
     [
      1,
-     170,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     169,
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : la phrase « keine Stunden » sous projekte:info_standard_1223 est retirée, avec son import. Aucune écriture changée."
     ]
    ]
   },
@@ -2896,6 +2946,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/ProjektSpur1223.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Lu en entier le 24.12 : affichage : le plan à venir d'un projet et la trace d'un Nachtrag (stornierung, dernière correction), sous deux clés éteintes ; un plan pas lu en entier se tait ; aucune écriture."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektStammdaten.jsx": {
    "lignes": 29,
    "tranches": [
@@ -2957,7 +3017,7 @@
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : le ProjekteZwillingPanel reste toujours ; la situation s'ajoute sous la clé, sur l'onglet des projets. Affichage seul."
     ]
    ]
   },
@@ -2967,7 +3027,7 @@
     [
      1,
      39,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV."
+     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV. · Relu le 24.12 : situation tout en bas de la page, fermée ; le plan pas lu en entier y est dit. Affichage seul."
     ]
    ]
   },
@@ -3856,6 +3916,16 @@
     ]
    ]
   },
+  "src/modules/projekte/spur1223.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Lu en entier le 24.12 : pur : planAbMorgen lit `vorschau` de projektIst (betrag sans prix = null) ; nachtragSpur lit le verlauf du Nachtrag ; clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223, éteintes."
+    ]
+   ]
+  },
   "src/modules/projekte/sucheQuellen.js": {
    "lignes": 44,
    "tranches": [
@@ -4537,7 +4607,7 @@
     [
      1,
      103,
-     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : la situation s'ajoute en bas, « Heute zu tun » reste comme sans la clé. Affichage seul."
     ]
    ]
   },
@@ -7302,12 +7372,12 @@
    ]
   },
   "src/modules/tagesbericht/components/TagLage.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
     ]
    ]
   },
@@ -8783,76 +8853,6 @@
      1,
      135,
      "Wirkung de la Verteilung dans le réseau, pure : liens validés D1 (draht-entscheidungen-20261128.json), liens Q-E, départs à la main QE7–QE9 ; kaskaden (charge, étapes bloquées), simuliereFenster (absence bornée de l'Einsatzleitung 07–18.12), ausfallWirkung ; verteilungNetzMessen / verteilungNetzWirkung avant/après. Calculé au clic « Durchspielen », rien n'est écrit."
-    ]
-   ]
-  },
-  "src/modules/ln/erstNachAntwort.js": {
-   "lignes": 14,
-   "tranches": [
-    [
-     1,
-     14,
-     "Lu en entier le 23.12 : erstNachAntwort attend rueckmeldung(lauf, clé) avant de parler. Écrit → le texte donné ; hors ligne → « Noch nicht gesendet » ; tombé → erreur dite et false ; refusé → false sans second message. L'appelant remet le texte tapé sur false. Aucune écriture ici."
-    ]
-   ]
-  },
-  "src/modules/ln/rechnungWochen1223.js": {
-   "lignes": 42,
-   "tranches": [
-    [
-     1,
-     42,
-     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
-    ]
-   ]
-  },
-  "src/modules/ln/components/LnLage.jsx": {
-   "lignes": 30,
-   "tranches": [
-    [
-     1,
-     30,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture."
-    ]
-   ]
-  },
-  "src/modules/ln/lnLage1223.js": {
-   "lignes": 68,
-   "tranches": [
-    [
-     1,
-     68,
-     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
-    ]
-   ]
-  },
-  "src/modules/ln/lnTage1223.js": {
-   "lignes": 15,
-   "tranches": [
-    [
-     1,
-     15,
-     "Lu en entier le 23.12 : pur : les jours sans LN de la Wochenbilanz comptés par lnStandVon et dits par la phrase de lnZahlen1223."
-    ]
-   ]
-  },
-  "src/modules/projekte/components/ProjektSpur1223.jsx": {
-   "lignes": 35,
-   "tranches": [
-    [
-     1,
-     35,
-     "Lu en entier le 24.12 : affichage : le plan à venir d'un projet et la trace d'un Nachtrag (stornierung, dernière correction), sous deux clés éteintes ; un plan pas lu en entier se tait ; aucune écriture."
-    ]
-   ]
-  },
-  "src/modules/projekte/spur1223.js": {
-   "lignes": 38,
-   "tranches": [
-    [
-     1,
-     38,
-     "Lu en entier le 24.12 : pur : planAbMorgen lit `vorschau` de projektIst (betrag sans prix = null) ; nachtragSpur lit le verlauf du Nachtrag ; clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223, éteintes."
     ]
    ]
   }
