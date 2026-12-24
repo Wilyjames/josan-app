@@ -47,6 +47,7 @@ function montage(Comp, extra = {}) {
     useState: (a) => { const n = i++; zellen[n] ||= { wert: typeof a === "function" ? a() : a }; return [zellen[n].wert, (x) => { zellen[n].wert = typeof x === "function" ? x(zellen[n].wert) : x; lauf(); }]; },
     useRef: (a) => { const n = i++; zellen[n] ||= { ref: { current: a } }; return zellen[n].ref; },
     useEffect: (f, d) => { const n = i++, alt = zellen[n]; if (!alt || !gleich(alt.d, d)) zellen[n] = { d, neu: f, weg: alt ? alt.weg : null }; },
+    useLayoutEffect: (f, d) => H.useEffect(f, d),
   };
   function lauf() {
     const davor = I.H; i = 0; I.H = H; try { baum = Comp(props); } finally { I.H = davor; }
