@@ -65,11 +65,11 @@ describe("un appui, relu dans la base en mémoire", () => {
   });
   it("Aufgabe : une par Abteilung, avec sa Frist ; Rückgängig la supprime, sauf si quelqu'un y travaille", async () => {
     const d = [M("a"), M("b")], t = async () => (await K.uebersicht({ drole: "einsatzleiter" })).todos.filter((x) => /^2 Punkte klären/.test(x.titel)), r = await tu("anders", "anders-aufgabe-dran", d); expect(r.text).toBe("Aufgabe an Fuhrpark, 11:00");
-    expect(await t()).toMatchObject([{ besitzerRolle: "fuhrpark", deadline: "2026-12-25", titel: "2 Punkte klären: Meldung a, Meldung b" }]); expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: true }); expect(await t()).toEqual([]);
+    expect(await t()).toMatchObject([{ besitzerRolle: "fuhrpark", deadline: "2026-12-25", titel: "2 Punkte klären: Meldung a, Meldung b" }]); expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: true }); expect(await t()).toEqual([]); expect([...(await glocke("fuhrpark")).values()].filter((n) => n.typ === "aufgabe_zugewiesen" && /Meldung a/.test(n.text))).toEqual([]);
   });
   it("Schritt erledigt : la porte des Abläufe juge ; un pas disparu ou d'un autre reste, avec sa raison ; pas de faux « Rückgängig »", async () => {
     const F = { ...WER, drole: "fuhrpark" }; A.liste.mockResolvedValue({ ketten: [{ kette: { id: "k:1" }, lage: [{ nr: 1, stand: "offen", aufgabe: { id: "t1" } }, { nr: 2, stand: "offen", aufgabe: { id: "t2" } }] }] });
-    const w = A.weitergeben.mockImplementation(async ({ aufgabeId }) => (aufgabeId === "t2" ? { erledigt: "t2" } : { refus: { text: "Dieser Schritt ist nicht deine Aufgabe." } })), d = ["k:1:2", "k:1:1", "k:9:1"].map((x) => ({ id: `ablauf:${x}`, name: "TÜV", dran: "Fuhrpark" }));
+    const w = A.weitergeben.mockImplementation(async ({ aufgabeId }) => (aufgabeId === "t2" ? { erledigt: "t2", weitergegeben: "t3" } : { refus: { text: "Dieser Schritt ist nicht deine Aufgabe." } })), d = ["k:1:2", "k:1:1", "k:9:1"].map((x) => ({ id: `ablauf:${x}`, name: "TÜV", dran: "Fuhrpark" }));
     expect(await tu("ablauf", "ablauf-erledigen", d, "", F)).toMatchObject({ getan: ["ablauf:k:1:2"], nicht: [["ablauf:k:1:1", "Dieser Schritt ist nicht deine Aufgabe."], ["ablauf:k:9:1", "Diesen Schritt gibt es nicht mehr."]], text: "1 Schritt erledigt und weitergegeben, 11:00", zurueck: null }); expect(w).toHaveBeenCalledTimes(2);
     expect((await tu("ablauf", "ablauf-erledigen", d)).ok).toBe(false); expect(w).toHaveBeenCalledTimes(2);
   });
