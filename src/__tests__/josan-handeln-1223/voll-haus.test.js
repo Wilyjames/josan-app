@@ -275,8 +275,14 @@ const vertrag = () => MEM["state:unterkunft_vertraege"].vertraege[0];
 it("uk_vertrag_bis : den Mietvertrag verlängern, mit Zurück ; ohne Haus, ohne Tag, ohne Vertrag fragt die Karte", async () => {
   HAEUSER(); VERTRAG(); const b = await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(90))}`); expect(b.buero.id).toBe("uk_vertrag_bis"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neu bis")).toBe(de(T(90)));
   const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(vertrag().bis).toBe(T(90)); expect((await zurueck(lauf)).ok).toBe(true); expect(vertrag().bis).toBe(T(30));
-  expect(grund(await karte("Verlängere den Vertrag von Pension Linde"))).toContain("Bis wann?"); expect(grund(await karte(`Verlängere den Vertrag bis ${de(T(90))}`))).toContain("Welche Unterkunft?"); expect(grund(await karte(`Verlängere den Vertrag von Haus Rose bis ${de(T(90))}`))).toContain("kein laufender Vertrag");
+  expect(grund(await karte("Verlängere den Vertrag von Pension Linde"))).toContain("Bis wann?"); expect(grund(await karte(`Verlängere den Vertrag bis ${de(T(90))}`))).toContain("Welche Unterkunft?"); expect(grund(await karte(`Verlängere den Vertrag von Haus Rose bis ${de(T(90))}`))).toContain("kein Ende eingetragen");
   expect(grund(await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(10))}`))).toContain("Kündige den Vertrag von Pension Linde");
+});
+it("ohne eigenen Vertrag : das Ende steht auf der Karte der Unterkunft, dort wird es verlängert oder gesetzt, mit Zurück", async () => {
+  HAEUSER(); const rose = () => MEM["state:unterkunft"].unterkuenfte[1]; rose().vertragsBeginn = T(-30); rose().vertragsEnde = T(20);
+  const b = await karte("Verlängere den Vertrag von Haus Rose um einen Monat"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Ende bisher")).toContain("Karte der Unterkunft");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(rose().vertragsEnde > T(40)).toBe(true); expect((await zurueck(lauf)).ok).toBe(true); expect(rose().vertragsEnde).toBe(T(20));
+  const k = await karte(`Kündige Haus Rose zum ${de(T(10))}: Baustelle beendet`); expect(k.blockiert, grund(k)).toBe(false); const l2 = await ja(k); expect(l2.ok, bericht(l2)).toBe(true); expect(rose().vertragsEnde).toBe(T(10)); expect((await zurueck(l2)).ok).toBe(true); expect(rose().vertragsEnde).toBe(T(20));
 });
 it("uk_vertrag_ende : den Mietvertrag beenden, mit Grund und Zurück ; die Frist und wer noch dort wohnt stehen auf der Karte", async () => {
   HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(20) }]); VERTRAG(); const b = await karte(`Kündige den Vertrag von Pension Linde zum ${de(T(7))}: Baustelle beendet`); expect(b.buero.id).toBe("uk_vertrag_ende"); expect(b.blockiert, grund(b)).toBe(false);

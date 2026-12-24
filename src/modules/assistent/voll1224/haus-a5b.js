@@ -89,26 +89,27 @@ async function vertragVon(o, bsp) {
   const [q, V] = await Promise.all([o.lesen.unterkuenfte(), vertraegeLesen()]); if (!q) return { halt: UK_NICHT }; if (!V) return { halt: VT_NICHT }; const h = hausIm(o.satz, q);
   if (h.viele) return { halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(h.viele.map((u) => txt(u.name)))]] }; if (!h.haus) return { halt: `Welche Unterkunft? ${bsp}`, zeilen: lebend(q).length ? [["Deine Unterkünfte", kurz(lebend(q).map((u) => txt(u.name)))]] : [] };
   const l = V.filter((v) => v && v.unterkunftId === h.haus.id && laeuft(v)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))); const zeilen = [["Unterkunft", txt(h.haus.name)]];
-  if (!l.length) return { zeilen, halt: `Für ${txt(h.haus.name)} ist kein laufender Vertrag eingetragen. Einen Vertrag legst du in der Unterkunft an.` };
+  if (!l.length) { const u = h.haus, bis = txt(u.vertragsEnde).slice(0, 10), von = txt(u.vertragsBeginn).slice(0, 10);   // kein eigener Vertrag : das Ende steht auf der Karte der Unterkunft, dort wird es geändert
+    return { v: { karte: true, id: u.id, von, bis }, u, heute: berlinTag(o.jetzt), zeilen: [...zeilen, ["Ende bisher", bis ? `${anzeigeTag(bis)} (Karte der Unterkunft)` : "kein Ende eingetragen (Karte der Unterkunft)"]] }; }
   const v = l[0]; return { v, u: h.haus, heute: berlinTag(o.jetzt), zeilen: [...zeilen, ...(txt(v.partner) ? [["Vermieter", txt(v.partner)]] : []), ["Vertrag bisher", spanne({ von: txt(v.von).slice(0, 10), bis: txt(v.bis).slice(0, 10) })]] };
 }
 const wohntNach = (u, tag) => [...new Set((u.belegungen || []).filter((b) => b && txt(b.name) && (!b.bis || txt(b.bis).slice(0, 10) > tag)).map((b) => txt(b.name)))];
 async function vertragBisLesen(o) {
   const A = await vertragVon(o, BSP_VT); if (!A.v) return A; const { v, u, zeilen } = A; const alt = txt(v.bis).slice(0, 10);
-  if (!alt) return { zeilen, halt: "Dieser Vertrag hat kein Ende eingetragen. Er läuft weiter, es gibt nichts zu verlängern." };
+  if (!alt) return { zeilen, halt: `${v.karte ? `Für ${txt(u.name)} ist` : "Dieser Vertrag hat"} kein Ende eingetragen. ${v.karte ? "Die Unterkunft" : "Er"} läuft weiter, es gibt nichts zu verlängern.` };
   const neu = neuesEnde(o.satz, alt, o.jetzt); if (!neu) return { zeilen, halt: `Bis wann? ${BSP_VT.replace("Pension Linde", txt(u.name))}` };
   if (neu <= alt) return { zeilen, halt: `Der Vertrag geht schon bis ${anzeigeTag(alt)}. Soll er früher enden, sag: Kündige den Vertrag von ${txt(u.name)} zum ${anzeigeTag(neu)}: mit dem Grund` };
   return { zeilen: [...zeilen, ["Neu bis", anzeigeTag(neu)]], offen: ["Die Miete läuft bis zum neuen Ende weiter, zum selben Betrag.", "Mit dem Vermieter sprichst du selbst: Josan trägt nur das neue Ende ein."],
-    schritt: { porte: A5B_TUER.VERTRAG_BIS, args: { id: v.id, bis: neu, vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `Den Vertrag von ${txt(u.name)} bis ${anzeigeTag(neu)} verlängern` } };
+    schritt: { porte: A5B_TUER.VERTRAG_BIS, args: { id: v.id, bis: neu, ...(v.karte ? { karte: true } : {}), vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `${v.karte ? "Das Ende" : "Den Vertrag"} von ${txt(u.name)} bis ${anzeigeTag(neu)} verlängern` } };
 }
 async function vertragEndeLesen(o) {
   const i = o.satz.indexOf(":"); const grund = i > 0 ? txt(o.satz.slice(i + 1)).replace(/[.!]+$/u, "") : ""; const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const A = await vertragVon({ ...o, satz: kopf }, BSP_ENDE); if (!A.v) return A; const { v, u, heute, zeilen } = A;
   const m = new RegExp(`\\b(?:zum|bis(?:\\s+zum)?|am|per|ab)\\s+(${TAGWORT})`, "iu").exec(kopf); const tag = m ? tagLesen(m[1], o.jetzt) : null; const ende = neuesEnde(kopf.replace(/\bzum\s+ende\b/iu, "bis Ende"), "", o.jetzt) || tag;
-  if (!ende) return { zeilen, halt: `Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
+  if (!ende) return { zeilen, halt: `Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (v.von && ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
   if (!grund) return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)]], halt: `Es fehlt der Grund. Schreib ihn nach einem Doppelpunkt. ${BSP_ENDE.replace("Pension Linde", txt(u.name)).replace("31.01.2027", anzeigeTag(ende))}` };
   const frist = Number(v.kuendigungsfristTage) || 0; const fruehestens = frist ? berlinTagPlus(heute, frist) : ""; const noch = wohntNach(u, ende);
   return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)], ["Dein Grund", grund]], offen: [...(fruehestens && ende < fruehestens ? [`Die Kündigungsfrist ist ${frist} Tage: nach dem Vertrag frühestens zum ${anzeigeTag(fruehestens)}. Josan trägt deinen Tag ein, die Frist klärst du mit dem Vermieter.`] : []), ...(noch.length ? [`Nach diesem Tag wohnen dort noch: ${kurz(noch)}. Ihre Aufenthalte ändert Josan nicht.`] : []), "Die Kündigung an den Vermieter schickst du selbst: Josan trägt nur das Ende ein."],
-    schritt: { porte: A5B_TUER.VERTRAG_ENDE, args: { id: v.id, bis: ende, grund, vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `Den Vertrag von ${txt(u.name)} zum ${anzeigeTag(ende)} beenden` } };
+    schritt: { porte: A5B_TUER.VERTRAG_ENDE, args: { id: v.id, bis: ende, grund, ...(v.karte ? { karte: true } : {}), vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `${v.karte ? "Die Unterkunft" : "Den Vertrag von"} ${txt(u.name)} zum ${anzeigeTag(ende)} beenden` } };
 }
 
 export const A5B_HAUS_GESTEN = Object.freeze([
@@ -124,6 +125,9 @@ export function a5bHausTueren() {
   const haeuser = async () => { const { UNTERKUNFT_KEY } = await import("../../unterkunft/repository.js"); const x = await stand(UNTERKUNFT_KEY, { unterkuenfte: [] }); return x && !x.gefallen ? (Array.isArray(x.unterkuenfte) ? x.unterkuenfte : []) : null; };
   const fgs = async () => { const x = await stand("state:fahrgemeinschaften", { fahrgemeinschaften: [] }); return x && !x.gefallen ? x.fahrgemeinschaften || [] : null; }; const R = async () => (await import("../../fahrgemeinschaft/repository.js")).fahrgemeinschaftenRepository;
   const U = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository; const VR = async () => (await import("../../unterkunft/repository.js")).unterkunftVertragRepository; const beleg = (q, uid, bid) => ((q.find((u) => u.id === uid) || {}).belegungen || []).find((x) => x && x.id === bid);
+  const karteEnde = async (id, soll, ist, wer) => { const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const u = q.find((x) => x && x.id === id); if (!u) return nein("weg", "Diese Unterkunft gibt es nicht mehr.");
+      if (txt(u.vertragsEnde).slice(0, 10) === soll) return { ok: true, neu: false, hinweis: "Dieses Ende stand schon so." }; if (txt(u.vertragsEnde).slice(0, 10) !== txt(ist).slice(0, 10)) return nein("geaendert", "Die Unterkunft wurde inzwischen geändert. Es wird nichts überschrieben.");
+      await (await U()).aendern(id, { vertragsEnde: soll }, wer); return { ok: true, neu: true }; };
   return {
     [A5B_TUER.ANGABEN]: async ({ id, vorher, patch = {}, von: wer } = {}) => {
       const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id); if (!f) return nein("weg", "Diese Fahrgemeinschaft gibt es nicht mehr.");
@@ -134,19 +138,19 @@ export function a5bHausTueren() {
       if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id);
       if (!f || !Object.keys(patch).every((k) => txt(f[k]) === txt(patch[k]))) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben."); await (await R()).aendern(id, ergebnis.alt, wer); return { ok: true };
     },
-    [A5B_TUER.VERTRAG_BIS]: async ({ id, bis, vorher = {}, von: wer } = {}) => {
+    [A5B_TUER.VERTRAG_BIS]: async ({ id, bis, karte = false, vorher = {}, von: wer } = {}) => { if (karte) return karteEnde(id, bis, vorher.bis, wer);
       const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id); if (!v) return nein("weg", "Diesen Vertrag gibt es nicht mehr."); if (txt(v.bis).slice(0, 10) === bis) return { ok: true, neu: false, hinweis: "Der Vertrag ging schon bis zu diesem Tag." };
       if (v.von !== vorher.von || (v.bis || "") !== vorher.bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).aendern(id, { bis }, wer); return { ok: true, neu: true };
     },
-    unterkunftVertragBisZurueck: async ({ id, bis, vorher = {}, ergebnis, von: wer } = {}) => {
+    unterkunftVertragBisZurueck: async ({ id, bis, vorher = {}, karte = false, ergebnis, von: wer } = {}) => { if (karte) { if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const r = await karteEnde(id, txt(vorher.bis).slice(0, 10), bis, wer); return r.ok ? { ok: true } : r; }
       if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id);
       if (!v || txt(v.bis).slice(0, 10) !== bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).aendern(id, { bis: vorher.bis }, wer); return { ok: true };
     },
-    [A5B_TUER.VERTRAG_ENDE]: async ({ id, bis, grund, vorher = {}, von: wer } = {}) => {
+    [A5B_TUER.VERTRAG_ENDE]: async ({ id, bis, grund, karte = false, vorher = {}, von: wer } = {}) => { if (karte) return karteEnde(id, bis, vorher.bis, wer);
       const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id); if (!v) return nein("weg", "Diesen Vertrag gibt es nicht mehr."); if (!laeuft(v) && txt(v.bis).slice(0, 10) === bis) return { ok: true, neu: false, hinweis: "Der Vertrag war zu diesem Tag schon beendet." };
       if (v.von !== vorher.von || (v.bis || "") !== vorher.bis || !laeuft(v)) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).beenden(id, bis, wer, grund); return { ok: true, neu: true };
     },
-    unterkunftVertragBeendenZurueck: async ({ id, bis, ergebnis, von: wer } = {}) => {
+    unterkunftVertragBeendenZurueck: async ({ id, bis, vorher = {}, karte = false, ergebnis, von: wer } = {}) => { if (karte) { if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const r = await karteEnde(id, txt(vorher.bis).slice(0, 10), bis, wer); return r.ok ? { ok: true } : r; }
       if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Vertrag war schon beendet."); const V = await vertraegeLesen(); if (!V) return nein("nicht_gelesen", VT_NICHT); const v = V.find((x) => x && x.id === id);
       if (!v || laeuft(v) || txt(v.bis).slice(0, 10) !== bis) return nein("geaendert", "Der Vertrag wurde inzwischen geändert. Es wird nichts überschrieben."); await (await VR()).wiederOeffnen(id, RUECKNAHME, wer); return { ok: true };
     },

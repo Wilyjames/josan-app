@@ -38,6 +38,11 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const b = x && x.befehl; if (!b || x.stand !== "offen") return null; let r = ohnePunkt(datumZahlen(q)); if (!r || r.length > 200 || /\?$/u.test(r)) return null;
   let gesagt = false; for (let m = BEGINN.exec(r); m && m[0]; m = BEGINN.exec(r)) { gesagt = true; r = r.slice(m[0].length); }
   const so = /\bsondern\s+(.+)$/iu.exec(r); if (so) { gesagt = true; r = so[1]; } if (gesagt && WEG.test(r)) return { nein: true }; if (!r) return null;
+  // A5 24.12 : « Und Gesa Platzhalter auch » : le même ordre, avec cette personne en plus
+  const auch = /^(?:und\s+)?(.+?)\s+(?:auch|ebenfalls|genauso|auch\s+noch|bitte\s+auch)$/iu.exec(r) || /^und\s+(?:auch\s+)?(.+)$/iu.exec(r);
+  if (auch && !gesagt && !b.blockiert) { const leute = leuteVon(welt), P = personenImSatz(auch[1], leute), alt0 = zerlegen((b.buero && b.buero.satz) || (x.text || "")), da = personenImSatz(alt0.kopf, leute).personen.map((p) => ({ p, w: alsWort(alt0.kopf, p.name) })).filter((e) => e.w).sort((u, v) => alt0.kopf.search(wortRe(u.w)) - alt0.kopf.search(wortRe(v.w)));
+    const nur = P.personen.length === 1 && !P.mehrdeutig.length && !txt([P.personen[0].name, ...P.personen[0].name.split(/\s+/)].reduce((t, w) => t.replace(wortRe(w), "$1"), auch[1])).replace(/[,.\s]+/gu, "");
+    if (nur && da.length && !da.some((e) => e.p.name === P.personen[0].name)) return { satz: fuegen({ ...alt0, kopf: alt0.kopf.replace(wortRe(da[0].w), (_, v) => `${v}${da[0].p.name} und ${P.personen[0].name}`) }) }; }
   const frage = b.blockiert ? txt(((b.pruefungen || []).filter((p) => p && !p.laeuft && /\?/u.test(txt(p.text))).at(-1) || {}).text) : ""; if (!gesagt && !frage) return null;
   const alt = zerlegen((b.buero && b.buero.satz) || (x.text || "")), neu = { ...alt }; if (!alt.kopf) return null; let rest = r;
   const nimm = (re) => { const m = re.exec(rest); if (!m) return null; rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`; return m; };

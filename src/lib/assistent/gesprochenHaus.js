@@ -25,9 +25,10 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   B(`(?:zeig|zeige|nenn|nenne)(?: mir)?(?: bitte)?(?: die| unsere)? belegung(?:en)?(?: der unterkünfte| der häuser)?${ZEIT}`, Z("unt-f12", "$1"), ["unterkunft"]),
   P(`(?:bis wann|wie lange noch) (?:wohnt|bleibt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft| im haus)*`, Z("unt-f3", "bis 〔$1〕"), 1),
   P(`wann (?:muss|soll) (.+?) (?:ausziehen|raus|aus der unterkunft)`, Z("unt-f3", "bis 〔$1〕"), 1),
-  B(`(?:was|wie viel) kostet(?: uns)?(?: die| das| der)? ((?:gasthof|gasthaus|monteurzimmer|ferienwohnung|pension|hotel|haus|wohnung) .+?)(?: im monat| pro monat| monatlich| jeden monat)?`, Z("unt-f10", "〔$1〕")),
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
+  B(`wie komm(?:e|) ich${ZEIT} (?:zur|auf die|zu meiner|auf meine|zu der|an die) (?:baustelle|arbeit|schicht)${ZEIT}`, "Mit wem fahre ich$1$2", ["fahrgemeinschaft"]),   // « Wie komme ich morgen zur Baustelle? » : die Fahrten, nicht das Handbuch
+  B(`wann (?:fahre|muss|soll) ich${ZEIT} los(?:fahren)?${ZEIT}`, "Mit wem fahre ich$1$2", ["fahrgemeinschaft"]),
   B(`wer sitzt(?! am (?:meisten|häufigsten|öftesten|wenigsten))${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
   B(`(?:gibt es|haben wir|sind|welche)${ZEIT}(?: noch)? ?(?:fahrten|autos|fahrgemeinschaften|eine fahrt|ein auto)${ZEIT} (?:ohne|haben keinen|hat keinen) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2$3")),
   B(`(?:welche[rs]?|bei welche[rm]) (?:fahrt|auto|fahrgemeinschaft) fehlt${ZEIT}(?: noch)? (?:der|ein) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2")),

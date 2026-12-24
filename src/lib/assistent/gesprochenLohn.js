@@ -36,6 +36,10 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wird|werden|zählt|zählen)(?: die| eine)? pausen?(?: im lohn| beim lohn)? (?:bezahlt|abgezogen|mitgezählt|mit|zum lohn)`, Z("koo-f7", "lohnpause")),
     B(`(?:welche|wessen) (?:stundensätze|stundenlöhne|lohnsätze) (?:haben sich|wurden|sind)(?: zuletzt| diesen monat| im .+)? (?:geändert|erhöht|angepasst)(?: worden)?`, Z("koo-f7", "satzgeaendert")),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person)) hat(?: zuletzt)? (?:einen neuen stundensatz|eine lohnerhöhung|mehr lohn) (?:bekommen|gekriegt|erhalten)`, Z("koo-f7", "satzgeaendert")),
+    B(`(?:wie viel|was) haben wir${M}(?: insgesamt| zusammen)?(?: an| für)?(?: die| den)? (?:lohn|löhne|löhnen|gehalt|gehälter|gehältern)${M}(?: insgesamt)? (?:gezahlt|bezahlt|ausgezahlt|überwiesen|ausgegeben)${M}`, Z("lohn-f14", "$1$2$3"), LOHN),   // salve 6 (A5, 24.12.)
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)|wie viele(?: leute| personen| mitarbeiter)?) (?:verdient|verdienen|bekommt|bekommen|liegt|liegen|ist|sind|arbeitet|arbeiten)${M} (?:unter|unterm|weniger als|für weniger als)(?: dem| den)? mindestlohn${M}`, Z("koo-f7", "mindestlohn")),
+    B(`(?:zahl|zahle|überweis|überweise)(?: bitte)? .+? (?:die |seine |ihre )?(?:überstunden|plusstunden|stunden vom konto)(?: aus)?`, Z("koo-f7", "ueberstundenaus")),
+    person(`(?:wie viele|wieviele) (?:überstunden|plusstunden) (?:hat|hatte|macht|machte|bekommt) (.+?)${M}(?: gemacht| bekommen| angesammelt)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
     B(`(?:wie viel|was) (?:zahlen|zahlten|überweisen|überwiesen) wir${M}(?: insgesamt| zusammen| an lohn| an löhnen)* aus${M}`, Z("lohn-f14", "$1$2"), LOHN),
     B(`(?:hat|haben)(?: denn| schon)? (?:jeder|jede|alle|jeder mitarbeiter|alle mitarbeiter|alle leute)${M}(?: schon)? (?:seinen|ihren|den|sein|ihr) (?:lohn|geld|gehalt)${M}(?: schon)? (?:bekommen|erhalten|gekriegt)${M}`, Z("lohn-f16", "bezahlt$1$2$3"), LOHN),
     B(`(?:wer hat|bei wem (?:sind|gibt es))(?: noch)? offene (?:ist-?zeiten|arbeitszeiten|zeiten)(?: offen)?`, "Welche Ist-Zeiten fehlen noch", LOHN),

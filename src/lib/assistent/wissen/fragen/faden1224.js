@@ -37,7 +37,7 @@ const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|alle
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
 const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
-const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend)\p{L}*(?=\s)/iu;
+const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend|zahl|überweis|kündig)\p{L}*(?=\s)/iu;
 const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis wann (?:wohnt|bleibt) (?:er|sie)(?: dort| noch)*)$/iu;
 /** Ein Auftrag mit « ihm », « ihn », « seine Unterkunft » : der Name der Person, von der gerade die Rede war. `null` : kein Auftrag, kein Fürwort, oder « das/es » (das schickt schicken()). */
 function fuerwortImAuftrag(k, name) {
@@ -120,10 +120,12 @@ export function folgeLesen(roh, G, o = {}) {
   // « Warum ist das mehr? » nach dem Lohn einer Person, « Und wer nicht? » nach den Freigaben : die Frage, die das beantwortet (A5, 24.12.)
   if (G && !leer && G.stand && WARUM_ANDERS.test(k) && ["lohn-f14", "lohn-f13"].includes(G.stand.id) && G.stand.person) return { satz: `Warum hat sich der Lohn von ${G.stand.person} geändert?` };
   if (G && !leer && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && WER_NICHT.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: /nicht/iu.test(k) ? `Wessen Lohn ist${wann ? ` ${wann}` : ""} noch nicht freigegeben?` : `Wer ist${wann ? ` ${wann}` : ""} freigegeben?` }; }
+  if (G && !leer && !o.auftragOffen && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && /^(?:dann\s+)?gib\s+(?:sie|die|alle|diese)(?:\s+(?:alle|bitte|jetzt|löhne))*\s+frei$/iu.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: `Gib alle Löhne${wann ? ` ${wann}` : ""} frei` }; }   // « Gib sie alle frei » nach der Liste der Freigaben
   if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
   if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine) : null; if (s) return { satz: s };
+    if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
   if (!G) return null;
@@ -137,6 +139,8 @@ export function folgeLesen(roh, G, o = {}) {
   if (ANDERER_MENSCH.test(n)) { const l = L(G.personen).filter((p) => p !== wer); return !l.length ? null : l.length === 1 ? weiter({ person: l[0] }, `und ${l[0]}?`, G, z) : { f: F("Da sind mehrere.", { frage: "Wen meinst du?", chips: l.slice(0, 8).map((p) => ({ text: p, frage: `und ${p}?` })) }) }; }
 
   const c = cases(n, z);
+  // « Und in Haus Übungsblick? » nach « Wer wohnt in Pension Probe? » : dieselbe Frage, das andere Haus (A5, 24.12.)
+  if (c.f && c.f.haus && !c.rest.length && !c.person && !c.ort && G.stand && G.stand.haus && c.f.haus !== G.stand.haus && (mitUnd || korrektur)) { const re = new RegExp(String(G.stand.haus).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), "iu"); if (re.test(txt(G.satz))) return { satz: txt(G.satz).replace(re, () => c.f.haus) }; }
   if (c.etwas && !c.rest.length && (mitUnd || korrektur || k !== q || teile(n).length <= 4)) return weiter(c, `und ${n}?`, G, z, q);
 
   // « und wer fehlt? » : un nouveau sujet au même endroit, le même jour. « Wer fehlt morgen bei Nord? » : une question entière, rien n'est repris.
@@ -149,7 +153,7 @@ export function folgeLesen(roh, G, o = {}) {
   }
   if (mitUnd || korrektur || dort) {
     const zeit = c.zeit || /^wann(?![\p{L}])/iu.test(s) ? "" : G.stand ? zeitText(G.stand.zeit, heute, G.zeitWort) : txt((ZEIT.exec(txt(G.satz)) || [])[0]);
-    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche baustelle)/iu.test(s) || ganz(String.raw`(?:insgesamt|überall|gesamt|alle[nr]? baustellen)`, "iu").test(s) ? "" : ort ? `bei ${ort}` : "";
+    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche baustelle)/iu.test(s) || ganz(String.raw`(?:insgesamt|überall|gesamt|alle[nr]? baustellen)`, "iu").test(s) ? "" : dort && G.stand && G.stand.haus && !c.f.haus ? `in ${G.stand.haus}` : ort ? `bei ${ort}` : "";
     if (zeit || platz) { s = anhaengen(s, [zeit, platz].filter(Boolean).join(" ")); neu = true; }
   }
   return neu ? { satz: /\?$/.test(s) ? s : `${s}?` } : null;
