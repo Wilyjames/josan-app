@@ -17,7 +17,7 @@ import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer, wocheLaeuft } from "./monate.js"; import { fehltTage, istFehltSatz, istPruefSatz } from "../../ma/infoSatz.js"; import { ablehnGrund, gemeldetSeit, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
@@ -243,7 +243,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
-  usePlanUngelesen(); const antwortFehlt = antwortenUngelesen(), planFehlt = antwortFehlt || planZeitraumUngelesen(data && data.weeks, zr.von, zr.bis), monFehlt = antwortFehlt || planZeitraumUngelesen(data && data.weeks, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
+  usePlanUngelesen(); const wochenDa = (data && data.weeks) || [], ganzFehlt = planGanzUngelesen(wochenDa), antwortFehlt = antwortenUngelesen(), planFehlt = antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, zr.von, zr.bis), monFehlt = antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
   const nichtGelesen = !!(uFehlt.antraege || uFehlt.buero || planFehlt); const NG = tt("Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
@@ -265,7 +265,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
-  const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
+  const leer = (t) => <div className="mx-none mx-q-leer">{planFehlt ? NG : tt(t)}</div>;
   const plan = geplantTeilen(planned);
   const liste = seg === "tag"
     ? platz ? (<>

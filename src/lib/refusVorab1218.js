@@ -108,13 +108,15 @@ export const REGEL = Object.freeze({
   PLAN_SCHREIBEN: (q) => recht(alsPerson(q), "schreiben.plan"),
   // planspiel_tagesberichte_kurz_1223 = tagesbericht_konto() « leitung » (20261223154000), sans l'ouverture « alles lesen »
   TAGESBERICHT_KURZ: (q) => recht(alsPerson(q), "sonder.vollzugriff"),
+  // netz_automatik_heute, zwilling_automatik_alle_heute = tagesbericht_ablauf_konto() « leitung » (20261214120100, 20261216110100), sans « alles lesen »
+  AUTOMATIK_HEUTE: (q) => recht(alsPerson(q), "sonder.vollzugriff"),
   // lohnkosten_je_baustelle = personalkosten.select OU lohn.select (20261113433299)
   LOHNKOSTEN: (q) => eins(alsPerson(q), ["personalkosten.select", "lohn.select"]),
   // admin-accounts « list » = kontoTor (supabase/functions/admin-accounts/index.ts)
   KONTEN_LISTE: (q) => eins(alsPerson(q), ["sonder.vollzugriff", "sonder.mitarbeiter_einladen", "ansicht.diagnose"]),
 });
 /** Les règles qui jugent un DROIT de la table : seules celles-là regardent la suppléance du jour. */
-const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH, REGEL.PLANBAR_MEDIZIN, REGEL.PLAN_SCHREIBEN, REGEL.TAGESBERICHT_KURZ, REGEL.LOHNKOSTEN, REGEL.KONTEN_LISTE]);
+const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH, REGEL.PLANBAR_MEDIZIN, REGEL.PLAN_SCHREIBEN, REGEL.TAGESBERICHT_KURZ, REGEL.AUTOMATIK_HEUTE, REGEL.LOHNKOSTEN, REGEL.KONTEN_LISTE]);
 
 const vorabFehler = () => Object.assign(new Error(VORAB_TEXT), { code: "42501", vorab: true });
 

@@ -510,7 +510,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | dokumentation.fuerAuftraggeber | `src/modules/dokumentation/components/DokumentationBereich.jsx:183` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | dokumentation.senden | `src/modules/dokumentation/components/DokumentationBereich.jsx:199` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | anschlaege.anforderungBeantworten | `src/modules/anschlaege/anforderungSchliessen.js:44` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| dokumentation.monatArchivieren | `src/modules/dokumentation/repository.js:1253` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| dokumentation.monatArchivieren | `src/modules/dokumentation/repository.js:1257` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | ln.klaerungFragen | `src/modules/ln/components/EintragKarte.jsx:287` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | ln.klaerungAbschliessen | `src/modules/ln/components/EintragKarte.jsx:267` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | ln.nachtragAbrechnen | `src/modules/ln/components/NachtraegeAbrechenbar.jsx:38` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -775,8 +775,8 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | statistik.befundZuruecknehmen | `src/modules/statistik/befundRueckwege.js:70` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | statistik.befundWiedereroeffnen | `src/modules/statistik/befundRueckwege.js:33` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | statistik.befundAufgabeTrennen | `src/modules/statistik/befundRueckwege.js:41` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| statistik.wirtschaftsAlarmeMelden | `src/modules/statistik/components/WirtschaftCockpit.jsx:251` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| statistik.entscheidungStatusSetzen | `src/modules/statistik/components/WirtschaftCockpit.jsx:592` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| statistik.wirtschaftsAlarmeMelden | `src/modules/statistik/components/WirtschaftCockpit.jsx:254` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| statistik.entscheidungStatusSetzen | `src/modules/statistik/components/WirtschaftCockpit.jsx:595` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | statistik.rechnungZeitraumSetzen | `src/modules/statistik/components/StatistikBereich.jsx:799` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | notifications.alsGelesenMarkieren | `src/modules/notifications/hooks.js:197` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | notifications.alleGelesen | `src/modules/notifications/hooks.js:199` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1056,10 +1056,10 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | zwillingRegler.band_unterschrift_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:61` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.band_ln_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingZustand.fakten_lesen_klingel | `src/modules/zwillingZustand/laden.js:25` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:68` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingZustand.kompass_melden | `src/modules/zwillingZustand/zustand.js:157` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:66` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:77` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:76` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:87` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingZustand.ln_plan_verbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:39` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingZustand.abweichung_foto_ablegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ketten.vorbereiten | `src/lib/ketten/repository.js:175` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
@@ -1246,10 +1246,10 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | regler.traegerSetzen | `src/modules/zwillingRegler/traeger.js:32` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | regler.fristUebernehmen | `src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | glocke.katalogUmleiten | `src/modules/zwillingRegler/ueberall.js:214` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:68` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zustand.kompassMelden | `src/modules/zwillingZustand/zustand.js:157` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:66` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:77` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:76` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:87` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.planUploadVerbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | nk.fotoAblegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:64` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1569,11 +1569,11 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | verlauf.auslagern | `supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140` | D5 |  |
 | verwaltung.anforderungSchliessen | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 |  |
 | verwaltung.anforderungVerlauf | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:42` | D5 |  |
-| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:66` | D5 |  |
-| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:77` | D5 |  |
+| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:76` | D5 |  |
+| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:87` | D5 |  |
 | ln.meldeEingereicht | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 |  |
 | ln.anforderungSchliessen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:43` | D5 |  |
-| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:58` | D5 |  |
+| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:68` | D5 |  |
 | zwilling.machbarkeit | `src/lib/zwilling/machbarkeit.js:333` | D5 | src/lib/zwilling/anker.js:16 |
 | fahrgemeinschaft.vorschlaegeSpeichern | `src/modules/zwillingRegler/q6/fgUebernehmen.js:70` | D5 |  |
 | zwillingRegler.zeileSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:275` | D5 |  |
@@ -1625,10 +1625,10 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | zwillingRegler.band_unterschrift_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:61` | D5 | LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln) |
 | zwillingRegler.band_ln_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116` | D5 | LN-Management › Zeitraum, bande du Zwilling |
 | zwillingZustand.fakten_lesen_klingel | `src/modules/zwillingZustand/laden.js:25` | D5 | toute vue avec la coque du Zwilling (useZwillingZustand) |
-| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:58` | D5 | écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden) |
+| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:68` | D5 | écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden) |
 | zwillingZustand.kompass_melden | `src/modules/zwillingZustand/zustand.js:157` | D5 | toute vue (lib/entscheidungen.js → zustandBeobachten) |
-| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:66` | D5 | Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal) |
-| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:77` | D5 | Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js) |
+| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:76` | D5 | Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal) |
+| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:87` | D5 | Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js) |
 | zwillingZustand.ln_plan_verbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:39` | D5 | App Mitarbeiter › Plan (ma/MaPlan.jsx, dépôt d'un LN) |
 | zwillingZustand.abweichung_foto_ablegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:67` | D5 | App Mitarbeiter › Abweichung melden (audit/MaAbweichungMelden.jsx) |
 | ketten.schritt_ausfuehren | `src/lib/ketten/eineHand.js:104` | D5 | ErsatzKetteHost.jsx (« Ausführen ») |

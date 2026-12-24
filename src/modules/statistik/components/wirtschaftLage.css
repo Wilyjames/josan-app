@@ -33,3 +33,6 @@
  .shell .wl li>*{grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3)}
  .shell .wl li>*>span:not(.wl-zahl){grid-column:1/-1;grid-row:2;color:var(--tx-muted)}
 }
+/* 24.12.2026 : « ohne Kraftstoff » steht unter seinem Betrag ; in den Karten des Telefons in eigener Zeile, rechts */
+.rent-ohne{display:block;flex:1 0 100%;text-align:right}
+@media(max-width:620px){.stk .tbl-wrap .st-rent td,[data-testid=renta-je-kunde] .tbl td{flex-wrap:wrap}}

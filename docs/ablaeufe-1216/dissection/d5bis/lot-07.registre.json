@@ -76,7 +76,7 @@
     [
      1,
      108,
-     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende."
+     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -206,7 +206,7 @@
     [
      1,
      62,
-     "Netztor Prognose gegen Ist: einmal pro Berliner Tag (Modulset + localStorage n3pi:gemerkt) schreibt RPC n3_prognose_ist_merken je Art (abdeckung/abwesenheit) die Prognosefotos, Fehler verschluckt; liest n3_prognose_ist_lesen und rechnet prognoseGegenIst; Auslöser ist Öffnen des Vorausblicks (Bildschirmrendern), kein Cron, keine Stufe."
+     "Netztor Prognose gegen Ist: einmal pro Berliner Tag (Modulset + localStorage n3pi:gemerkt) schreibt RPC n3_prognose_ist_merken je Art (abdeckung/abwesenheit) die Prognosefotos, Fehler verschluckt; liest n3_prognose_ist_lesen und rechnet prognoseGegenIst; Auslöser ist Öffnen des Vorausblicks (Bildschirmrendern), kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -306,7 +306,7 @@
     [
      1,
      109,
-     "Pure Zusammenführung der offenen Vorschläge Personal (Entwurfszeilen), Material (materialVorschlaegeNachWirkung), Fahrgemeinschaft (offene Vorschläge im 14-Tage-Fenster mit Plan-Stunden) und Netz (zwilling_q3_netz_wirkung: starten/melden/beenden) nach Stunden sortiert; eintragWirkung-Texte; keine Schreibzugriffe."
+     "Pure Zusammenführung der offenen Vorschläge Personal (Entwurfszeilen), Material (materialVorschlaegeNachWirkung), Fahrgemeinschaft (offene Vorschläge im 14-Tage-Fenster mit Plan-Stunden) und Netz (zwilling_q3_netz_wirkung: starten/melden/beenden) nach Stunden sortiert; eintragWirkung-Texte; keine Schreibzugriffe. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -441,7 +441,7 @@
     [
      53,
      171,
-     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -771,7 +771,7 @@
     [
      1,
      95,
-     "Karte Gerettete Stunden gemessen: useBilanzQuellen liest Wochen per wochenImFenster (Zeitraum plus 28 Tage Nachlauf) und state:ist per sGetStand, gerettetGemessen je angenommenem Fall; Liste mit Stand gemessen/teilweise/offen, Erneut-laden; Fußtext nennt Lohnabrechnung als nicht gezählt; kein Schreiben."
+     "Karte Gerettete Stunden gemessen: useBilanzQuellen liest Wochen per wochenImFenster (Zeitraum plus 28 Tage Nachlauf) und state:ist per sGetStand, gerettetGemessen je angenommenem Fall; Liste mit Stand gemessen/teilweise/offen, Erneut-laden; Fußtext nennt Lohnabrechnung als nicht gezählt; kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -831,7 +831,7 @@
     [
      1,
      132,
-     "Pure Bilanz gemessen (Schalter bilanz_gemessen_1213): fallSchluessel, istGemessen nur bestätigte Ist-Zeiten mit ArbZG-Pause, Abrechnungsdatensatz als nur_lohn markiert und nicht gezählt, einsaetzeJeSid über weekEinsaetze (lib/woche.js) und sidFuer, gerettetGemessen je Fall gemessen/teilweise/offen mit Grund, Texte; kein Schreiben."
+     "Pure Bilanz gemessen (Schalter bilanz_gemessen_1213): fallSchluessel, istGemessen nur bestätigte Ist-Zeiten mit ArbZG-Pause, Abrechnungsdatensatz als nur_lohn markiert und nicht gezählt, einsaetzeJeSid über weekEinsaetze (lib/woche.js) und sidFuer, gerettetGemessen je Fall gemessen/teilweise/offen mit Grund, Texte; kein Schreiben. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -841,7 +841,7 @@
     [
      1,
      105,
-     "Pure Gedächtnisfunktionen: kundeAusWochen, lehrenNebenan über lehrenFuer je Bereich und Funktion (Treffer, unklar), gerettet zählt Stunden getragener Fakten sonst Fälle, gerettetText, radarKurz für Radar-Kurzkarte; keine Schreibzugriffe."
+     "Pure Gedächtnisfunktionen: kundeAusWochen, lehrenNebenan über lehrenFuer je Bereich und Funktion (Treffer, unklar), gerettet zählt Stunden getragener Fakten sonst Fälle, gerettetText, radarKurz für Radar-Kurzkarte; keine Schreibzugriffe. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -911,7 +911,7 @@
     [
      1,
      112,
-     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

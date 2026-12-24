@@ -31,6 +31,7 @@ const alle = async () => (await q("select md5(string_agg(pg_get_functiondef(p.oi
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db; await db.exec(INV);
+  await db.exec(INV.match(/\$srv2alt\$([\s\S]*?)\$srv2alt\$/)[1]);   // le corps d'avant 20261223149000, que 629000 attend ; le corps d'aujourd'hui : srv2-schnell2-1223/fassung-platz-einmal.test.js
   BASIS = (await q("select value from public.app_config where key = 'read_from'"))[0].value;
   await q("update public.profiles set droles = array['lohn', 'einsatzleiter'] where drole = 'chefin'"); await q("update public.profiles set aktiv = false where drole = 'unterkunft'");
   for (const [i, d] of ["chefin", "master"].entries()) { const p = (await als(KONTEN.find((k) => k.drole === d).id, "select public.planspiel_fassung_platz() p"))[0].p; await q("insert into public.planspiel_fassung (fassung, teil, inhalt, hinterlegt_am) values ($1, 'd1', $2, now())", [`h1.${p}`, JSON.stringify({ i })]); }

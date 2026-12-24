@@ -1,7 +1,7 @@
 // PLANSPIEL 1222 · ville-passation (K5) — l'étage « Was hat es gebracht » : une décision suivie de la prévision jusqu'à l'euro, sept pièces
 // dessinées à la suite (audit AU-8.7). Une porte fermée = ce qui manque. Le reste d'une décision à moitié faite se reprend ici, par la
 // main existante, qui relit tout et refuse ce qui est déjà fait (AU-8.5).
-import { useEffect, useRef, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
+import { useEffect, useRef, useState } from "react"; import { appFaul as faul } from "../../../../v2/kern/appFaul.js";
 import { Huelle, Kiste, Mensch, P, blatt } from "./bau.jsx";
 import { NG } from "./modell.js";
 import { faelleAus } from "./wirkung.js";

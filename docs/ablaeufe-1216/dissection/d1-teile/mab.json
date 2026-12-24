@@ -109,7 +109,7 @@
     {
       "id": "maB3.tankAnfrageStellen",
       "titre_de": "Neue Kraftstoff-Anfrage stellen",
-      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:387", "src/modules/kraftstoff/repository.js:552"],
+      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:389", "src/modules/kraftstoff/repository.js:552"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.einreichen (state:fuelreq)"}],
       "ecran": "Tank · Feuille « Neue Kraftstoff-Anfrage » (TankBlattNeu → KraftstoffAnfrage) — src/modules/maB3/TankBlattNeu.jsx:16",
       "bouton": "Neue Anfrage",
@@ -124,9 +124,9 @@
     {
       "id": "maB3.tankAnfrageKorrigierenAssistent",
       "titre_de": "Offene Anfrage im Assistenten korrigieren",
-      "appels": ["src/modules/maB3/TankMa.jsx:372"],
+      "appels": ["src/modules/maB3/TankMa.jsx:374"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository (korrektur via KraftstoffAnfrage, state:fuelreq)"}],
-      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:372",
+      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:374",
       "bouton": "Anfrage korrigieren",
       "declencheur": "clic",
       "suivants": ["kraftstoff.anfragePruefen"],
@@ -169,7 +169,7 @@
     {
       "id": "maB3.tankTeilbelegHinzufuegen",
       "titre_de": "Weiteren Teilbeleg hinzufügen",
-      "appels": ["src/modules/maB3/TankMa.jsx:369", "src/modules/kraftstoff/repository.js:4129"],
+      "appels": ["src/modules/maB3/TankMa.jsx:371", "src/modules/kraftstoff/repository.js:4129"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.belegTeilHinzufuegen (state:fuelreq)"}],
       "ecran": "Tank · tkDet · Akte (TankBelegAkte → TeilbelegeMa) — src/modules/maB3/TankBelegAkte.jsx:42",
       "bouton": null,

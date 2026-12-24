@@ -345,7 +345,7 @@
  "manques": [
   {
    "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:197",
-   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:56)",
+   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:66)",
    "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
    "bouton": null,
    "profil": "einsatzleiter",

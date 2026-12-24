@@ -436,7 +436,7 @@
     [
      122,
      185,
-     "Gesten: speichern (neu -> bueroPersonAnlegen, sonst bueroFicheAendern und bueroKonditionenSetzen mit Frist, Toast mit Gueltig-ab), austreten (setzt nur das Austrittsdatum ueber bueroFicheAendern; loest keine Schlussabrechnung und kein Signal aus), loeschen (weich mit Grund) und wiederherstellen; Liste wird im finally neu gelesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Gesten: speichern (neu -> bueroPersonAnlegen, sonst bueroFicheAendern und bueroKonditionenSetzen mit Frist, Toast mit Gueltig-ab), austreten (setzt nur das Austrittsdatum ueber bueroFicheAendern; loest keine Schlussabrechnung und kein Signal aus), loeschen (weich mit Grund) und wiederherstellen; Liste wird im finally neu gelesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      186,

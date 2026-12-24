@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : PERSONEN UND VERWALTUNG (pers-f1 … pers-f8). Les calculs sont ceux de la Verwaltung (verwaltung/logic.js, abwesenheit/resturlaub.js).
 // SANTÉ : aucune pièce médicale n'est nommée ; un blocage médical se dit « ein weiterer Nachweis », jamais lequel.
-import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js";
+import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js"; import { nachweiseOffenText, nurGeurteilt } from "../../../../../modules/verwaltung/medizinUrteil.js";
 import { resturlaubJeName } from "../../../../../modules/abwesenheit/resturlaub.js";
 import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
 import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG_TYP } from "../../../../../modules/antraege/logic.js";
@@ -10,6 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
+import { kontaktVon } from "./alltag.js";
 import { gleicherName } from "../../../../format.js";
 
 const DOK = { view: "dokumente" }, SCHULUNG = { view: "schulungen" };
@@ -21,7 +22,8 @@ function frist(x) {
   if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.wort }; }
   return { von: x.heute, bis: plusTage(x.heute, 30), wort: "in den nächsten 30 Tagen" };
 }
-const sperren = (x) => { const v = x.q.verwaltung; return nichtPlanbar(aktive(x), v.maDokumente, v.dokumentTypen, v.maFunktionen, x.jetzt, x.sd.einstellungen || null); };
+const sperren = (x) => { const v = x.q.verwaltung; return nurGeurteilt(nichtPlanbar(aktive(x), v.maDokumente, v.dokumentTypen, v.maFunktionen, x.jetzt, x.sd.einstellungen || null)); };
+const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
 const gruendeOhneGesundheit = (x, gruende) => {
   const gesund = new Set(liste(x.q.verwaltung.dokumentTypen).filter((t) => istMedizinisch(t.kategorie)).map((t) => txt(t.id)));
   const l = liste(gruende).filter((g) => !gesund.has(txt(g.typId))), rest = liste(gruende).length - l.length;
@@ -36,7 +38,7 @@ export const PERSONEN = {
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
-        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
+        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : x.f.person ? "Alle Dokumente sind geprüft." : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
@@ -53,19 +55,23 @@ export const PERSONEN = {
   "pers-f2": {
     titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      const l = sperren(x);
-      if (!l.length) return satz("Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK });
+      const { liste: l, offen } = sperren(x);
+      if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
       return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
-        l.map((p) => ({ text: `${p.name}${p.alleFunktionen ? "" : p.gesperrteFunktionen.length ? `, nicht als ${p.gesperrteFunktionen.map((c) => funktionsLabel(c)).join(", ")}` : ""}: ${gruendeOhneGesundheit(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK });
+        l.map((p) => ({ text: `${p.name}${p.alleFunktionen ? "" : p.gesperrteFunktionen.length ? `, nicht als ${p.gesperrteFunktionen.map((c) => funktionsLabel(c)).join(", ")}` : ""}: ${gruendeOhneGesundheit(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
     },
   },
   "pers-f3": {
     titel: "Planbar werden", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      const l = sperren(x);
-      if (!x.f.person) return l.length ? rueckfrage("Für welche Person? Diese sind gerade nicht voll planbar:", l.map((p) => p.name)) : satz("Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK });
+      const { liste: l, offen } = sperren(x);
+      if (!x.f.person) return l.length ? rueckfrage("Für welche Person? Diese sind gerade nicht voll planbar:", l.map((p) => p.name)) : satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
       const p = l.find((y) => gleicherName(y.name, x.f.person));
-      if (!p) return satz(`${x.f.person} ist planbar, es fehlt kein Pflicht-Nachweis.`, [], { ziel: DOK });
+      if (!p && offen) return satz(`Bei ${x.f.person} kann ich nicht alles prüfen.`, [], { ziel: DOK, ...OFFEN(offen) });
+      if (!p) {   // planbar heißt nicht: alles gültig. Was abgelaufen ist und nicht sperrt, steht dabei, wie auf dem Schirm.
+        const v = x.q.verwaltung, typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)), weg = laeuftAbListe(liste(v.maDokumente).filter((d) => typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).filter((d) => d.tage < 0 && istPerson(x, d.maName, d.mitarbeiterId));
+        return satz(`${x.f.person} ist planbar, es fehlt kein Pflicht-Nachweis${weg.length ? `. ${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} aber abgelaufen` : ""}.`, weg.map((d) => ({ text: `${d.typName}: abgelaufen am ${datum(d.ablaufAm)}`, ziel: DOK })), { ziel: DOK });
+      }
       const g = gruendeOhneGesundheit(x, p.gruende);
       return satz(`${p.name} fehlt noch: ${g.join(", ")}.`, p.alleFunktionen ? [{ text: "Bis dahin für keine Funktion planbar.", ziel: DOK }] : liste(p.gesperrteFunktionen).map((c) => ({ text: `Nicht planbar als ${funktionsLabel(c)}`, ziel: DOK })), { ziel: DOK });
     },
@@ -105,11 +111,11 @@ export const PERSONEN = {
   "pers-f6": {
     titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"], gern: ["plan"],
     leser(x) {
-      const ziel = { view: "antr" }, alle = antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
-      const abw = x.q.antraege.filter((a) => lebt(a) && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
-      const verdeckt = (p) => ANTRAG_TYP.some((t) => !sichtbarTyp(p, t)), zu = verdeckt(x.drole) ? `Andere Anträge, zum Beispiel Schicht-Tausch, siehst du nicht. ${sehenKann(BUERO_PROFILE.filter((p) => !verdeckt(p)), x.drole, "pers-f6")}` : "";
+      const abw = x.q.antraege.filter((a) => lebt(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
+      const verdeckt = (p) => ANTRAG_TYP.some((t) => !sichtbarTyp(p, t)), zu = !nurUrlaub && verdeckt(x.drole) ? `Andere Anträge, zum Beispiel Schicht-Tausch, siehst du nicht. ${sehenKann(BUERO_PROFILE.filter((p) => !verdeckt(p)), x.drole, "pers-f6")}` : "";
       const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", zu, lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
       const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
       // Pourquoi ça presse : la personne est encore au plan ces jours-là.
@@ -118,8 +124,8 @@ export const PERSONEN = {
         ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}` }))]
         .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}${wartetSeit(x, l.seit) ? `, ${wartetSeit(x, l.seit)}` : ""}` : ""}`, ziel }));
       if (!zeilen.length && zu) return siehtNicht("Die offenen Anträge", `Zu Abwesenheiten wartet keiner. ${zu}`, ziel);
-      if (!zeilen.length) return satz("Kein Antrag wartet auf eine Entscheidung.", [], { ziel, ...(lohn ? { grenze } : {}) });
-      return satz(`${zahlWort(zeilen.length, "Antrag wartet", "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze });
+      if (!zeilen.length) return satz(nurUrlaub ? "Kein Urlaubsantrag wartet auf eine Entscheidung." : "Kein Antrag wartet auf eine Entscheidung.", [], { ziel, ...(lohn ? { grenze } : {}) });
+      return satz(`${zahlWort(zeilen.length, nurUrlaub ? "Urlaubsantrag wartet" : "Antrag wartet", nurUrlaub ? "Urlaubsanträge warten" : "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze });
     },
   },
   "pers-f7": {
@@ -151,7 +157,7 @@ export const PERSONEN = {
   "pers-f11": {
     titel: "Telefonnummer", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"],
     leser(x) {
-      const ziel = { view: "stamm" }; if (!x.f.person) return rueckfrage("Von welcher Person?");
+      const ziel = { view: "stamm" }; if (!x.f.person) return rueckfrage("Von welcher Person?"); if (/\bmail\b/i.test(x.f.text)) return kontaktVon(x, true);
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel });
       return satz(txt(m.tel) ? `${txt(m.name)}: ${txt(m.tel)}` : `${txt(m.name)}: Es ist keine Telefonnummer eingetragen.`, [], { ziel });
     },

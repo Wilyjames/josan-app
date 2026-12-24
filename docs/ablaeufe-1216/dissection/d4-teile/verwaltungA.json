@@ -87,7 +87,7 @@
     [
      1,
      59,
-     "angefragteSperren : pour chaque fonction du catalogue, rejoue maPlanbar (logic.js) et liste les fonctions que le plan refuserait (pièce manquante / autre motif) ; angefragteSperrZeile produit le texte « gesperrt für: … » de la matrice. Pur calcul, aucune écriture."
+     "angefragteSperren : pour chaque fonction du catalogue, rejoue maPlanbar (logic.js) et liste les fonctions que le plan refuserait (pièce manquante / autre motif) ; angefragteSperrZeile produit le texte « gesperrt für: … » de la matrice. Pur calcul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -362,7 +362,7 @@
     [
      82,
      137,
-     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,
@@ -542,12 +542,12 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
      359,
-     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      360,
@@ -607,12 +607,12 @@
     [
      1560,
      1690,
-     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1691,
      1735,
-     "Corbeille des Schulungen : RueckwegKnopf l.1721 → schulungWiederherstellen, avis et conflits dits après le succès."
+     "Corbeille des Schulungen : RueckwegKnopf l.1721 → schulungWiederherstellen, avis et conflits dits après le succès. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1736,
@@ -632,7 +632,7 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
@@ -642,7 +642,7 @@
     [
      2134,
      2174,
-     "Bandeau « Verfall gebucht » : RueckwegKnopf l.2149 → vw.uebertragVerfallAufheben l.2165 ; l.2166 Set.delete mémoire au refus."
+     "Bandeau « Verfall gebucht » : RueckwegKnopf l.2149 → vw.uebertragVerfallAufheben l.2165 ; l.2166 Set.delete mémoire au refus. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2175,
@@ -652,12 +652,12 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
@@ -677,7 +677,7 @@
     [
      2771,
      2842,
-     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2843,

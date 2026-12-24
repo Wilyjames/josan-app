@@ -477,12 +477,12 @@
    ]
   },
   "src/modules/maHeute/ohneAbwesenheit.js": {
-   "lignes": 4,
+   "lignes": 9,
    "tranches": [
     [
      1,
-     4,
-     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur."
+     9,
+     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

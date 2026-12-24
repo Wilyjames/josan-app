@@ -33,8 +33,21 @@ const FZ_WOHER = { tuev: "TÜV-Datum in der Fahrzeugakte", schaden: "Ereignis im
 const FZ_TUN = { tuev: "TÜV-Termin machen und das neue Datum eintragen", schaden: "Reparatur abschließen oder ein anderes Fahrzeug zuordnen", fahrzeug_gesperrt: "ein anderes Fahrzeug zuordnen", versicherung: "Versicherung verlängern und das neue Datum eintragen", fuehrerschein: "Führerschein nachtragen oder eine andere Person fahren lassen", kein_fahrzeug: "ein Fahrzeug zuordnen", plaetze: "ein größeres oder ein zweites Fahrzeug zuordnen", unbekannt: "Person im Personalstamm anlegen oder den Namen im Plan berichtigen" };
 const FZ_FOLGE = { fuehrerschein: "ohne gültigen Führerschein", kein_fahrzeug: "ohne Auto", plaetze: "mit zu wenig Plätzen", unbekannt: "ohne erkannte Person", versicherung: "ohne Versicherungsschutz" };
 
+const AM_FAHRER = new Set(["fuehrerschein", "unbekannt"]);
+/** Une seule phrase pour Fahrzeugliste, TÜV & Wartung et Führerschein (COORD4, 24.12.) : toute la `lage`, jamais la vue. Un Fahrtag = une personne, un jour, compté une fois. */
+export function fahrtageSatz(lage, { heute = "", fahrtage = null } = {}) {
+  const tage = new Map();
+  for (const x of lage) for (const m of x.motive) for (const d of (x.tageJe && x.tageJe[m]) || x.betroffen || x.tage) {
+    const k = `${x.name}|${d.datum}`; if (!tage.has(k)) tage.set(k, { datum: d.datum }); tage.get(k)[AM_FAHRER.has(m) ? "fahrer" : "fahrzeug"] = true;
+  }
+  const alle = [...tage.values()], n = alle.length, beide = alle.filter((d) => d.fahrer && d.fahrzeug).length;
+  const teile = [[alle.filter((d) => d.fahrzeug).length - beide, "wegen des Fahrzeugs"], [alle.filter((d) => d.fahrer).length - beide, "wegen des Fahrers"], [beide, "wegen beidem"]].filter(([k]) => k);
+  const gesamt = Number.isFinite(fahrtage) && fahrtage >= n ? `${n} von ${fahrtage} Fahrtagen` : z(n, "Fahrtag", "Fahrtage"), erster = alle.map((d) => d.datum).sort()[0];
+  return { titel: `${gesamt} der nächsten 8 Wochen ${n === 1 ? "ist" : "sind"} nicht gesichert, der erste ${wann(erster, heute)}`, davon: teile.length === 1 ? (n === 1 ? teile[0][1] : `alle ${teile[0][1]}`) : `davon ${teile.map(([k, w]) => `${k} ${w}`).join(", ")}` };
+}
+
 /** `liste` : les besoins (un Fahrer, une semaine) déjà filtrés par la vue ; `nur` : les motifs de la vue ou null. */
-export const fuhrparkInfo = unten(function (b, { liste = [], nur = null, heute = "", uebernehmen = null, darf = true, fahrtage = null } = {}) {
+export const fuhrparkInfo = unten(function (b, { liste = [], nur = null, heute = "", uebernehmen = null, darf = true, lage = liste, fahrtage = null } = {}) {
   if (!infoAn() || !b || !liste.length || !heute) return b;
   const gruppen = new Map();
   for (const x of liste) {
@@ -74,13 +87,12 @@ export const fuhrparkInfo = unten(function (b, { liste = [], nur = null, heute =
       }),
     };
   });
-  const alleTage = eigene(karten.flatMap((g) => g.tage.map((d) => `${d.wer}|${d.datum}`)));
   const nachPerson = (gs) => { const m = new Map(); for (const g of gs) for (const d of g.tage) { if (!m.has(d.wer)) m.set(d.wer, new Set()); m.get(d.wer).add(d.datum); } return [...m].map(([wer, t]) => ({ key: wer, text: wer, klein: `${z(t.size, "Fahrtag", "Fahrtage")} ab ${kurzTag([...t].sort()[0])}` })); };
   const kachel = (text, ms, ton) => { const l = nachPerson(karten.filter((g) => ms.includes(g.m))); return { n: l.length, text, liste: l, ton: l.length ? ton : "ok", title: l.length ? "Zeigt, wer betroffen ist." : "Niemand betroffen." }; };
   const kacheln = [kachel("Fahrer: Fahrzeug darf nicht fahren", ["tuev", "schaden", "fahrzeug_gesperrt", "versicherung"], "rot"), kachel("Fahrer ohne gültigen Führerschein", ["fuehrerschein"], "rot"), kachel("Fahrer ohne passendes Fahrzeug", ["kein_fahrzeug", "plaetze", "unbekannt"], "orange")];
-  const gesamt = Number.isFinite(fahrtage) && fahrtage >= alleTage.length ? `${alleTage.length} von ${fahrtage} Fahrtagen` : z(alleTage.length, "Fahrtag", "Fahrtage");
-  return { ...b, titel: `${gesamt} der nächsten 8 Wochen ${alleTage.length === 1 && !/von/.test(gesamt) ? "ist" : "sind"} nicht gesichert, der erste ${wann(karten[0].erster, heute)}`,
-    sub: `${z(karten.length, "Ursache", "Ursachen")}, die nächste Fahrt zuerst.`, zahlen: nur ? kacheln.filter((k) => k.n) : kacheln, zeilen, listeLabel: "Ursachen, die nächste Fahrt zuerst", aktion: null };
+  const satz = fahrtageSatz(lage, { heute, fahrtage });
+  return { ...b, titel: satz.titel,
+    sub: `${satz.davon[0].toUpperCase()}${satz.davon.slice(1)}. ${nur ? "Auf dieser Seite: " : ""}${z(karten.length, "Ursache", "Ursachen")}, die nächste Fahrt zuerst.`, zahlen: nur ? kacheln.filter((k) => k.n) : kacheln, zeilen, listeLabel: "Ursachen, die nächste Fahrt zuerst", aktion: null };
 });
 
 // ---------------------------------------------------------------- Fahrgemeinschaft

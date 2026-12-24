@@ -542,12 +542,12 @@
    ]
   },
   "src/modules/smart/components/LageKetten.jsx": {
-   "lignes": 64,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     64,
-     "Carte « Ketten » de la Lage (kettenLage, smart.kette_kompass) : ce qui attend ce profil depuis quand ; bouton « Ketten öffnen » (navigation). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Carte « Ketten » de la Lage (kettenLage, smart.kette_kompass) : ce qui attend ce profil depuis quand ; bouton « Ketten öffnen » (navigation). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -627,16 +627,16 @@
    ]
   },
   "src/modules/smart/warumErstes.js": {
-   "lignes": 82,
+   "lignes": 83,
    "tranches": [
     [
      1,
-     59,
-     "Clé zwilling:warum_erstes_1213 ; satzAlsEintrag rattache une phrase de la bande au fait serveur de même id (sans faits protégés GESCHUETZT), satzWarum construit la chaîne par warumLebendig ou dit « Kein datiertes Ereignis » ; erstesDerDimension = plus ancienne tâche d'une dimension. Pur."
+     60,
+     "Clé zwilling:warum_erstes_1213 ; satzAlsEintrag rattache une phrase de la bande au fait serveur de même id (sans faits protégés GESCHUETZT), satzWarum construit la chaîne par warumLebendig ou dit « Kein datiertes Ereignis » ; erstesDerDimension = plus ancienne tâche d'une dimension. Pur. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     60,
-     82,
+     61,
+     83,
      "herkunftZeitleiste : maillons datés d'une provenance (sources lues, heure de lecture, plus ancienne tâche), du plus récent au plus ancien, le plus ancien passé marqué erstes. Pur, aucune écriture."
     ]
    ]
@@ -887,7 +887,7 @@
     [
      1,
      53,
-     "En-tête bande « Josan denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête bande « Josan denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      54,
@@ -897,7 +897,7 @@
     [
      105,
      183,
-     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -967,17 +967,17 @@
     [
      1,
      69,
-     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
      131,
-     "wasWaereWenn (smart.zwilling_woche) ; Dimension avec compte ou « nicht gemessen » et Herkunft ; RadarKarte : score, lacunes, chantiers les plus faibles, « noch keine Audit-Probe » — lecture du Radar écrit par smart.radarAblegen, aucun écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "wasWaereWenn (smart.zwilling_woche) ; Dimension avec compte ou « nicht gemessen » et Herkunft ; RadarKarte : score, lacunes, chantiers les plus faibles, « noch keine Audit-Probe » — lecture du Radar écrit par smart.radarAblegen, aucun écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      132,
      203,
-     "EntwuerfeWartend (brouillons « Wartet auf dein Ja », le oui se donne dans l'assistant) ; RelaisKarte : questions adressées au profil et « Deine Fragen » avec réponse — la réponse s'écrit dans la cloche (smart.relaisBeantworten), pas ici ; Stat."
+     "EntwuerfeWartend (brouillons « Wartet auf dein Ja », le oui se donne dans l'assistant) ; RelaisKarte : questions adressées au profil et « Deine Fragen » avec réponse — la réponse s'écrit dans la cloche (smart.relaisBeantworten), pas ici ; Stat. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      204,
@@ -992,7 +992,7 @@
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
@@ -1002,7 +1002,7 @@
     [
      513,
      600,
-     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

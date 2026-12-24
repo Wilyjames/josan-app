@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB) : null; }
+function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -52,6 +52,10 @@ function margeListe(x, alle) {
   const da = alle.filter((k) => k.ergebnis != null && !k.erloesFehlt).sort((a, b) => a.ergebnis - b.ergebnis), offen = alle.length - da.length;
   const minus = da.filter((k) => k.ergebnis < 0).length;
   if (!da.length) return satz(alle.length ? "Für keine Baustelle lässt sich die Marge schon sagen." : "Es gibt noch keine Baustelle mit Kosten oder Erlös.", alle.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: "Oft fehlt die hinterlegte Summe der Arbeitskosten." });
+  if ((x.f.viel || x.f.wenig) && /marge|gewinn|ergebnis|verdien|bringt/i.test(txt(x.f.roh))) {   // « höchste Marge » : en pour cent, « am meisten Gewinn » : en euros
+    const proz = /marge/i.test(x.f.roh) && da.every((k) => k.status && k.status.marge != null), wert = (k) => (proz ? k.status.marge : k.ergebnis), l = [...da].sort((a, b) => (x.f.wenig ? wert(a) - wert(b) : wert(b) - wert(a)));
+    return satz(`${proz ? (x.f.wenig ? "Die niedrigste Marge" : "Die höchste Marge") : x.f.wenig ? "Am wenigsten" : "Am meisten"}: ${margeKopf(l[0])}`, l.slice(1).map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben, sie zählen nicht mit.` : ""}`.trim() });
+  }
   return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus` : "Keine Baustelle macht Minus"}, bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
     da.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben.` : ""} Nenne eine Baustelle oder A-Nummer für die Einzelheiten.`.trim() });
 }

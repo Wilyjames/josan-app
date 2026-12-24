@@ -257,7 +257,7 @@
     [
      327,
      626,
-     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      627,
@@ -277,7 +277,7 @@
     [
      991,
      1290,
-     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1291,
@@ -357,7 +357,7 @@
     [
      1,
      133,
-     "Boîte commune par domaine montée au Datencenter sous read_from postfach:domaenen ; lit les sources des domaines visibles (kraftstoff, material, lohn) et renvoie par zuSchirm à l'écran qui traite ; masque montants/noms Lohn sans siehtLohnJePerson. N'écrit rien."
+     "Boîte commune par domaine montée au Datencenter sous read_from postfach:domaenen ; lit les sources des domaines visibles (kraftstoff, material, lohn) et renvoie par zuSchirm à l'écran qui traite ; masque montants/noms Lohn sans siehtLohnJePerson. N'écrit rien. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

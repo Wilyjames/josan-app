@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1444"
+    "beleg": "src/modules/dokumentation/repository.js:1448"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1280"
+    "beleg": "src/modules/dokumentation/repository.js:1284"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:982"
+    "beleg": "src/modules/dokumentation/repository.js:986"
    },
    "weiter": [],
    "suite_hors": [],
@@ -16105,7 +16105,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
+     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:595)",
      "beleg": "src/lib/befehle.metier.js:331",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.entscheidung"
@@ -16129,7 +16129,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:432"
    },
    "schritte": [
     {
@@ -16341,7 +16341,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:205"
    },
    "schritte": [
     {
@@ -24601,7 +24601,7 @@
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1402",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1403",
      "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
     }
    ],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2823"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2824"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2356",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2026"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2357",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2453",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1973"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2454",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1974"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2571",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2211"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2572",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25400,8 +25400,8 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1304",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1305",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2776) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25720,13 +25720,13 @@
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1201",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1202",
      "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1202",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1203",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
     },
     {
@@ -26466,7 +26466,7 @@
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
-     "beleg": "src/modules/statistik/lohnkosten.js:484"
+     "beleg": "src/modules/statistik/lohnkosten.js:485"
     }
    ],
    "endSignal": {
@@ -26494,13 +26494,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:418"
+    "beleg": "src/modules/statistik/lohnkosten.js:419"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:418",
+     "ecran": "src/modules/statistik/lohnkosten.js:419",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79"
     }
    ],

@@ -46,6 +46,7 @@ export const quellen = () => ({
     psaBestellungen: [{ id: "b1", artikelName: "Warnweste", betrag: 340, datum: "2026-03-02", status: "geliefert" }, { id: "b2", artikelName: "Helm", betrag: 100, datum: "2026-11-02", status: "bestellt" }, { id: "b3", artikelName: "Helm", betrag: 999, datum: "2025-11-02", status: "geliefert" }],
   },
   buero: [],
+  bueroProfile: { "k1": { name: "Muster Planerin", drole: "einsatzleiter" }, "k2": { name: "Beispiel Lohn", drole: "lohn" }, "k3": { name: "Max Muster", drole: "mitarbeiter", role: "mitarbeiter" } },
   sonstige: [{ id: "a3", typ: "tausch", name: "Max Muster", mitarbeiterId: "m1", status: "beantragt", createdAt: "2026-12-14T08:00:00Z" }, { id: "a4", typ: "vorschuss", name: "Beispiel Ben", mitarbeiterId: "m2", status: "genehmigt", betrag: 777, createdAt: "2026-12-14T08:00:00Z" }],
   verlauf: [
     { ts: "2026-12-15T13:05:00Z", domaene: "plan", aktion: "schicht_geloescht", ref: "KW51", akteur: "Muster Planerin" },

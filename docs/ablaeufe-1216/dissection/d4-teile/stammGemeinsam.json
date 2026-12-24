@@ -7,12 +7,12 @@
     [
      1,
      69,
-     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation."
+     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
      184,
-     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture."
+     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -152,7 +152,7 @@
     [
      1,
      64,
-     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute)."
+     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -622,17 +622,17 @@
    ]
   },
   "src/modules/stammdaten/kontenHotfix1213.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
      60,
-     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture."
+     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
-     136,
-     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture."
+     137,
+     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -802,12 +802,12 @@
    ]
   },
   "src/modules/stammdaten/StammKopf.jsx": {
-   "lignes": 45,
+   "lignes": 47,
    "tranches": [
     [
      1,
-     45,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     47,
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -957,12 +957,12 @@
     [
      1174,
      1233,
-     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,
      1341,
-     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -1371,7 +1371,7 @@
    "ecran": "Stammdaten › Konten prüfen (src/modules/stammdaten/KontenPruefung.jsx:57)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen ; khfAn = clé verwaltung:konten_hotfix_1213 && (isAdmin||darfEinladen) src/modules/stammdaten/StammdatenSchirm.jsx:638 ; serveur keine_berechtigung src/modules/stammdaten/kontenHotfix1213.js:119)"
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen ; khfAn = clé verwaltung:konten_hotfix_1213 && (isAdmin||darfEinladen) src/modules/stammdaten/StammdatenSchirm.jsx:638 ; serveur keine_berechtigung src/modules/stammdaten/kontenHotfix1213.js:120)"
   },
   {
    "peutAussi": [
@@ -1396,7 +1396,7 @@
    "ecran": "Stammdaten › Konten prüfen, carte « Zwei Konten für eine Personalakte » (src/modules/stammdaten/KontenPruefung.jsx:103)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen, même garde khfAn) ; refus serveur kein_zweitkonto/eigenes_konto src/modules/stammdaten/kontenHotfix1213.js:125"
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen, même garde khfAn) ; refus serveur kein_zweitkonto/eigenes_konto src/modules/stammdaten/kontenHotfix1213.js:126"
   },
   {
    "peutAussi": [
@@ -2360,7 +2360,7 @@
     {
      "art": "glocke",
      "typ": "konto_verwaist",
-     "ou": "src/modules/stammdaten/kontenHotfix1213.js:71",
+     "ou": "src/modules/stammdaten/kontenHotfix1213.js:72",
      "soll": true
     }
    ],
@@ -2403,7 +2403,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "src/modules/stammdaten/kontenHotfix1213.js:71 (verwaist) et :93 (freieAkten)",
+      "daten": "src/modules/stammdaten/kontenHotfix1213.js:72 (verwaist) et :93 (freieAkten)",
       "schwelle": "une seule fiche libre dont l'e-mail égale celui du compte",
       "sichtbar": "question + trace serveur vorher/nachher",
       "zurueck": "fehlt (aucun geste « entknüpfen » ; Umhängen par l'Admin)"

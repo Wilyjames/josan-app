@@ -422,7 +422,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
   const fgMeine = (fgQ.data || [])
     .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || handQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")) || leseFehlerFuer(kleKey(fgRepo, "FAHRGN_KEY")));   // MA-3 24.12 (S10) : les deux listes, sinon « in keiner » se lisait sous « konnte nicht geladen werden »
   const fgHand = (handAn && !fgQ.isLoading) ? meineHandFahrten(handQ.data, { maId: me.id, name: nm }, heute) : [];   /* FZ-09 : AUS → liste vide, et rien n'a été lu */   // REV 1111 D3
   const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
@@ -889,7 +889,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {/*  La phrase « keiner » attend LES DEUX sources : sans ça, elle dirait
              « tu n'es dans aucune Fahrgemeinschaft » à quelqu'un que la Dispo
              vient d'inscrire à la main. C'est le défaut même de 07-B-01.  */}
-        {handAn && !fgQ.isLoading && !handQ.isLoading && !fgMeine.length && !fgHand.length && <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        {handAn && !fgQ.isLoading && !handQ.isLoading && !fgMeine.length && !fgHand.length && !fgLeseFehler() && <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
         {/*  T44.9 P64 + FZ-08 (b) — MES signalements de covoiturage. LECTURE SEULE.
              La lecture compare le NOM : c'est sous ce même nom que `fgMelden`
              signale (`fgProblemRepository.melden(…, nm)`), sinon le MA ne verrait

@@ -7,7 +7,7 @@
     [
      1,
      42,
-     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern."
+     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -17,7 +17,7 @@
     [
      1,
      63,
-     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture."
+     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
@@ -27,7 +27,7 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 339,
+   "lignes": 354,
    "tranches": [
     [
      1,
@@ -41,8 +41,8 @@
     ],
     [
      257,
-     339,
-     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
+     354,
+     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,12 +177,12 @@
    ]
   },
   "src/modules/verwaltung/pflichtAusnahme.js": {
-   "lignes": 64,
+   "lignes": 65,
    "tranches": [
     [
      1,
-     64,
-     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture."
+     65,
+     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

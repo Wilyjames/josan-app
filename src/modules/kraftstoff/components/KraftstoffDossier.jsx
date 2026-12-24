@@ -15,7 +15,7 @@
 //  Interrupteur AUS read_from["kraftstoff:wochen_archiv"] = "an" : éteint,
 //  aucune des deux pièces ne paraît (l'écran d'aujourd'hui, à l'identique).
 // ============================================================
-import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { useMemo, useState } from "react";   // useLeseFehler : ungelesen ≠ leer (MA-3)
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";   // useLeseFehler : ungelesen ≠ leer (MA-3)
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
@@ -52,7 +52,7 @@ function StandZelle({ r }) {
 }
 
 function SchaetzZelle({ s }) {
-  if (!s || !s.fahrten) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  if (!s || !s.fahrten) return <span className="kfv-leer">{tt(leerSatz("keine Fahrt im Plan", QUELLE.kraftstoff))}</span>;
   if (!s.vollstaendig && s.offen >= s.fahrten) return <span className="kfv-offen">{`${s.offen} × ${tt("nicht berechnet")}`}</span>;
   return <span><b className="tnum">{euro(s.eur)}</b>{!s.vollstaendig && <span className="kfv-offen">{`${s.offen} × ${tt("nicht berechnet")}`}</span>}</span>;
 }
@@ -167,7 +167,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
               : <span className="kfv-klein">{tt("Archivieren: nur mit Schreibrecht „Kraftstoff“")}</span>}
           </div>
         )}
-        {wochen && !personen.length && <div className="kfv-leer">{tt("Noch kein Mitarbeiter mit Fahrten oder Auszahlungen.")}</div>}
+        {wochen && !personen.length && <div className="kfv-leer">{tt(leerSatz("Noch kein Mitarbeiter mit Fahrten oder Auszahlungen.", QUELLE.kraftstoff))}</div>}
         {personen.length > 0 && (
           <div className="kfv-wahl no-print" data-anker="kraftstoff.dossier-wahl">
             <JosanWahl className="inp" value={person ? person.key : ""} aria-label={tt("Mitarbeiter")}
@@ -176,7 +176,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
             </JosanWahl>
           </div>
         )}
-        {person && wochen && !zeilen.length && <div className="kfv-leer">{tt("Keine Woche im Dossier.")}</div>}
+        {person && wochen && !zeilen.length && <div className="kfv-leer">{tt(leerSatz("Keine Woche im Dossier.", QUELLE.kraftstoff))}</div>}
         {zeilen.length > 0 && <DossierTabelle zeilen={zeilen} />}
       </div>
     </section>

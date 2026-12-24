@@ -7,7 +7,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung öffnet den Lohn-Monat; eine Zeile ist prüfbar (keine Dokumentsperre, keine offene Klärung, Satz vorhanden, Monat offen).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1390"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1391"
    },
    "erkennung": {
     "heute": "freigabeVorabSperre src/modules/lohn/freigabeVorab.js:23 und lohnSperren src/modules/lohn/components/LohnBereich.jsx:677 (nur Bildschirm)",
@@ -30,7 +30,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:733",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1390",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1391",
      "stufen": {
       "1": "Regler ohne Wirkung: Hinweis „freigabebereit“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -64,7 +64,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:733",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1402",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1403",
      "stufen": {
       "1": "Regler ohne Wirkung: Hinweis „Freigabe veraltet (Brutto geändert)“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -139,7 +139,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:733",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1201",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1202",
      "stufen": {
       "1": "Regler ohne Wirkung: Liste der prüfbaren Zeilen an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -173,7 +173,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:733",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1202",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1203",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung nötig (Rücknahme ist immer eine Entscheidung).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -267,15 +267,15 @@
      "nr": 2,
      "geste": "abschluss.monatSchliessen",
      "titel_de": "Monat schließen (MonatsAbschluss, Schnappschuss mit resA)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305",
      "schreibt": "Abschluss-Satz (Tür im Modul abschluss, außerhalb dieses Lots)",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1306",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1304",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1307",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:1305",
      "stufen": {
       "1": "Regler ohne Wirkung: Prüfpunkte und Blocker an Lohn (Prüfassistent).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -286,7 +286,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:1304",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:1305",
       "4": null,
       "5": null
      },
@@ -1242,7 +1242,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2823"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2824"
    },
    "erkennung": {
     "heute": null,
@@ -1257,12 +1257,12 @@
      "nr": 1,
      "geste": "lohn.konfigSetzen",
      "titel_de": "Lohn-Konfig (nur bestätigt, Rundung, Ziel-Wochenstunden)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2026",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027",
      "schreibt": "Lohn-Konfig über lohnRepository.konfigSetzen + Verlauf lohn_regel_geaendert",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1967",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2356",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1968",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2357",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -1273,7 +1273,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2026",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2027",
       "4": null,
       "5": null
      },
@@ -1288,12 +1288,12 @@
      "nr": 2,
      "geste": "lohn.konditionenSetzen",
      "titel_de": "Absenz-Matrix, Zuschlagsregeln, Pausen, Nachweis-Sätze, UP-Stichtag, Urlaubsentgelt in Stammdaten",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1973",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1974",
      "schreibt": "Stammdaten (zuschlaege.regeln, absenzRegeln, pausenregel, nachweisSaetze, upRegelAb, urlaubsentgelt) + Journal",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2260",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2453",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2261",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2454",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -1304,7 +1304,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:1973",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:1974",
       "4": null,
       "5": null
      },
@@ -1319,23 +1319,23 @@
      "nr": 3,
      "geste": "lohn.vmaRegelSetzen",
      "titel_de": "VMA-Regel (Auszahlung/Hinweis, gültig ab)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2211",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212",
      "schreibt": "state:lohnsaetze über lohnRepository.vmaRegelSetzen",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2571",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2571",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2572",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2572",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
-      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2198), Ausführung nach Ja.",
+      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2199), Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2211",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2212",
       "4": null,
       "5": null
      },
@@ -1473,7 +1473,7 @@
    ],
    "endSignal": {
     "name": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -1540,7 +1540,7 @@
    "weiter_soll": [
     {
      "nach": "DL.lohn.monatAbschluss",
-     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2776) braucht das Register."
+     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register."
     }
    ],
    "verkettung_stufe": {
@@ -1689,7 +1689,7 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen (Verlauf/Glocke lohn_monat_geschlossen)",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304"
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305"
   },
   {
    "quelle": "D4",
@@ -1707,7 +1707,7 @@
    "quelle": "D4",
    "eintrag": "statistik monatsWache: geschlossener Lohnmonat sperrt Kosten",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305"
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1306"
   },
   {
    "quelle": "D4",
@@ -1719,7 +1719,7 @@
    "quelle": "D4",
    "eintrag": "arbeitsunfall.verbandbuchBearbeiten auf Lohn › Büro (LohnBereich.jsx:2826)",
    "ablauf": "keiner (nur Montage; Ablauf bleibt arbeitsunfall bei D4)",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2812"
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2813"
   },
   {
    "quelle": "D5bis",
@@ -1749,7 +1749,7 @@
    "quelle": "D5bis",
    "eintrag": "aktoren.js:40 ZIEL_HEBEL lohn: Monat schliessen, Vorschuss vom Lohn abziehen",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304"
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305"
   },
   {
    "quelle": "D5bis",
@@ -1803,10 +1803,10 @@
   },
   {
    "id": "abschluss.monatSchliessen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1304",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305",
    "schreibt": "Abschluss-Satz (Tür im Modul abschluss, außerhalb dieses Lots)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1306"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1307"
   },
   {
    "id": "lohn.datevExport",
@@ -1929,24 +1929,24 @@
   },
   {
    "id": "lohn.konfigSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2026",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027",
    "schreibt": "Lohn-Konfig über lohnRepository.konfigSetzen + Verlauf lohn_regel_geaendert",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1967"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1968"
   },
   {
    "id": "lohn.konditionenSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1973",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1974",
    "schreibt": "Stammdaten (zuschlaege.regeln, absenzRegeln, pausenregel, nachweisSaetze, upRegelAb, urlaubsentgelt) + Journal",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2260"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2261"
   },
   {
    "id": "lohn.vmaRegelSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2211",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212",
    "schreibt": "state:lohnsaetze über lohnRepository.vmaRegelSetzen",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2571"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2572"
   },
   {
    "id": "lohn.zuschlagSatzEintragen",
@@ -2013,18 +2013,18 @@
   },
   {
    "id": "lohn.pausenregelSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1986",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1987",
    "schreibt": "Stammdaten pausenregel + globale PAUSENREGEL",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2578"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2579"
   }
  ],
  "zweifel": [
-  "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1922 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1790). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots.",
+  "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1923 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1791). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots.",
   "AZK-Vormonat schreibt state:nachweis direkt vom Schirm (src/modules/lohn/components/NachweisTab.jsx:167) ohne Rechteprüfung; die Monat-zu-Sperre wirkt nur unter Schalter lohn:azk_vormonat_monat_zu (src/modules/lohn/components/NachweisTab.jsx:138, Standard AUS).",
   "lohnEinstellungenRepository.setzen prüft das Recht nur, wenn drole übergeben wird (src/modules/lohn/einstellungen/repository.js:41); der Schirm übergibt es, andere Aufrufer nicht zwingend (Server-Trigger laut Kopf, nicht gelesen).",
   "Die Frist-Erkennung monat_nicht_abschliessbar lebt im Browser (onVorschau nur wenn Lohn-Monat offen, src/modules/lohn/components/LohnBereich.jsx:712); ohne geöffneten Schirm entsteht kein Ereignis.",
-  "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2511) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen.",
+  "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2512) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen.",
   "Kommentar in src/modules/lohn/farben.js nennt #8A5119, der Code setzt #7A5A12 (Z.45) — nur Doku-Abweichung.",
   "Rechte der Profile (master/chefin/lohn) für darfLohn stammen aus rechte.js (außerhalb dieses Lots); auch[] nach Code-Kommentar src/modules/lohn/components/LohnBereich.jsx:762, nicht nach rechte.js verifiziert."
  ]

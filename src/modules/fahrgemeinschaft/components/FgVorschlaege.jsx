@@ -6,7 +6,7 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
@@ -234,7 +234,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     <><RessourcenAutopilot bereit={!!gewaehlt && planGeladen && !laeuft && darfSchreiben("fahrgemeinschaft", drole, schreibRechte) && fgAdressenGeladen({ eintraege: eintraegeBs, mitarbeiter, koords, gleich: gleicherName })} lage={fgLage({ datum, baustelle: gewaehlt, eintraege: eintraegeBs, vorschlaege })} haende={{ fg_analyse: fgAnalyseHand({ analysieren, baustelle: gewaehlt, datum }) }} />
       <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : tagesVorschlaege.length})</span>
+          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : zahlOderStrich(tagesVorschlaege.length, QUELLE.fahrgemeinschaft)})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
               section replie et ce champ prend sa propre ligne — sans
@@ -379,7 +379,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           {!tagesVorschlaege.length &&
             <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
               <span className="empty-ic" aria-hidden="true">🎯</span>
-              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}<FgAndereTage echt={echt} datum={datum} onTag={onTag} />
+              {tt(leerSatz("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}<FgAndereTage echt={echt} datum={datum} onTag={onTag} />
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0

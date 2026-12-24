@@ -557,7 +557,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       {filterMonat && <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
           <span className="sec-t">{tt("Monatsübersicht")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
-        <div className="sec-b"><MonatsRaster raster={raster} /></div>
+        <div className="sec-b">{raster.zeilen.length || !abwUngelesen ? <MonatsRaster raster={raster} /> : <div className="hint" role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</div>}</div>
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />

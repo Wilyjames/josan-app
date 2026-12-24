@@ -117,7 +117,7 @@
     [
      1,
      219,
-     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook."
+     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,12 +247,12 @@
     [
      1,
      300,
-     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen."
+     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      539,
-     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change."
+     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,12 +337,12 @@
     [
      1,
      300,
-     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      573,
-     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -522,12 +522,12 @@
     [
      1,
      300,
-     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite."
+     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      355,
-     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe."
+     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -557,7 +557,7 @@
     [
      1,
      300,
-     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,

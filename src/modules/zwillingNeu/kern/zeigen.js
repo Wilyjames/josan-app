@@ -25,7 +25,7 @@ const traegt = (text, mot) => { for (let i = text.indexOf(mot); i >= 0; i = text
 /** Vraiment dans la page : ni caché, ni collé à l'écran (barre du bas, feuille fermée) — là, faire défiler ne montre rien. La cellule du nom, collée au bord de son tableau, compte : sa ligne défile. */
 function zuSehen(el) {
   if (!el.getClientRects().length || (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))) return false;
-  const stil = el.ownerDocument.defaultView.getComputedStyle; for (let x = el; x; x = x.parentElement) { const o = stil(x).position; if (o === "fixed" || (o === "sticky" && x.tagName !== "TD")) return false; }
+  const stil = el.ownerDocument.defaultView.getComputedStyle; for (let x = el; x; x = x.parentElement) { const c = stil(x); if (c.position === "fixed" || (c.position === "sticky" && !(c.top === "auto" && c.bottom === "auto"))) return false; }   // collée sur le côté seulement (la colonne des noms d'un tableau) : elle défile avec la page
   return true;
 }
 

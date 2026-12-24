@@ -182,7 +182,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     } catch (e) { const t = fehlerText(e); setFehler(t); toast && toast(t, "warn"); }   // P-2 : ce bouton vit dans la LISTE — `fehler` ne s'y rend pas, le toast si
     finally { setLaeuft(false); }
   };
-
+  if (qv.isPending && !sichtbar.length) return <section className="sec" data-anker="lohn.buero-personal"><div className="sec-h"><span className="sec-n">{secIkone("👥")}</span><span className="sec-t">{tt("BÜRO-PERSONAL")}</span></div><div className="sec-b"><div className="hint" role="status" data-anker="lohn.buero-personal.laedt">{tt("Wird geladen …")}</div></div></section>;   // 24.12.2026 : die Konten sind unterwegs, also weder « (0) » noch « Noch kein Büro-Personal »
   return (
     <section className="sec" data-anker="lohn.buero-personal">
       <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>

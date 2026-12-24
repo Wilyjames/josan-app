@@ -10,7 +10,7 @@
 //  recopié, rien n'est deviné. Chaque section a ses trois états : « nicht
 //  gemessen » (la source manque), « keine » (mesuré, rien), la liste.
 // ============================================================
-import { tt, activeLocale } from "../../../i18n.js"; import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)
+import { tt, activeLocale } from "../../../i18n.js"; import { leerSatz } from "../../../lib/planUngelesen.js"; import { jahrStelle } from "../../../lib/dates.js";   // fix:datum_jjjj_1222 (AUS : « 2-digit », hier)
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 
@@ -60,7 +60,7 @@ export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null,
           <button type="button" className="linkbtn dc-tap" data-anker="datencenter.fiche.ziel-zuordnen"
             onClick={() => onZuordnen(fiche.eintrag)}>＋ {tt("Ziel zuordnen")}</button>}
         {!fiche.verwendetVon.length
-          ? <div className="fns">{tt("Kein Objekt zeigt auf dieses Dokument.")}</div>
+          ? <div className="fns">{tt(leerSatz("Kein Objekt zeigt auf dieses Dokument."))}</div>
           : <ul className="dc-unterliste">
             {fiche.verwendetVon.map((z) => (
               <li key={z.id} className="fns">→ {zielText(z)} · {tt(ZEIGER_ROLLE_LABEL[z.rolle] || z.rolle || "")}
@@ -91,7 +91,7 @@ export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null,
         {fiche.anforderungen === null
           ? <div className="fns">{tt("nicht gemessen")}</div>
           : !fiche.anforderungen.length
-            ? <div className="fns">{tt("Keine geprüfte Anforderung stützt sich auf dieses Dokument.")}</div>
+            ? <div className="fns">{tt(leerSatz("Keine geprüfte Anforderung stützt sich auf dieses Dokument."))}</div>
             : <ul className="dc-unterliste">
               {fiche.anforderungen.map((a, i) => (
                 <li key={i} className="fns">● <b>{a.bezeichnung}</b> · {zielName(a.ziel) || a.ziel.id} · {tt(DECKUNG_SATZ[a.ergebnis] || a.ergebnis)}</li>

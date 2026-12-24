@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js"; import { kalenderStunden, quoteLabel, czWert } from "../../lib/hotfixChiffresZwilling1215.js"; import { chiffres1216An, stundenSumme } from "../../lib/hotfixChiffres1216.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-01 à Z-03 ; AUS : les valeurs d'hier) · Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
+import { tonVon } from "../zwillingRegler/premium/ton.js"; export const HEUTE_UNTERWEGS = Object.freeze([]);   /* keinFalschesGruen, 24.12.2026 : die Liste des Tages ist noch nicht da */ import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js"; import { kalenderStunden, quoteLabel, czWert } from "../../lib/hotfixChiffresZwilling1215.js"; import { chiffres1216An, stundenSumme } from "../../lib/hotfixChiffres1216.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-01 à Z-03 ; AUS : les valeurs d'hier) · Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -47,7 +47,7 @@ export function uebersichtLage(d, gesten = {}) {
     : offen && gesten.stand ? { label: "Offene Berichte ansehen", onClick: gesten.stand, anker: "digzw.haupt" }
     : gesten.kalender ? { label: "Kalender öffnen", onClick: gesten.kalender, anker: "digzw.haupt" } : null;
   return {
-    anker: "digzw.lage.uebersicht", ueber: `Übersicht · ${d.periode || ""}`.replace(/ · $/, ""), titel,
+    anker: "digzw.lage.uebersicht", ueber: `Übersicht · ${d.periode || ""}`.replace(/ · $/, ""), titel: d.heute === HEUTE_UNTERWEGS && !(ung && ung.heute > 0) ? "Berichte von heute werden gelesen" : titel,   // keinFalschesGruen, 24.12.2026
     satz: [ungelesen.length ? czWert(`${ungelesen.length} ${wort(ungelesen.length, "Bericht von heute ist", "Berichte von heute sind")} noch ungelesen.`, `${ungelesen.length} ${wort(ungelesen.length, "Bericht von heute ist", "Berichte von heute sind")} in dieser Sitzung noch nicht geöffnet.`) : n && !fehlen ? czWert("Alle Berichte von heute sind gelesen.", "Alle Berichte von heute sind in dieser Sitzung geöffnet.") : "",
       d.fristen ? `${d.fristen} ${wort(d.fristen, "Frist", "Fristen")} diese Woche.` : ""].filter(Boolean).join(" ") || null,
     status: { ton, text: statusText },
@@ -62,13 +62,13 @@ export function uebersichtLage(d, gesten = {}) {
 }
 
 // ---------------------------------------------------------------- ② Kalender
-export function kalenderLage({ gesamt = null, personen = 0, periode = "", fehler = null }, gesten = {}) { if (fehler) return { fehler };   /* fix:kein_falsches_gruen_1219 : lecture tombée ≠ « noch keine Berichte » (fehler n'arrive que sous la clé) */
+export function kalenderLage({ gesamt = null, personen = 0, periode = "", fehler = null, laedt = false /* keinFalschesGruen, 24.12.2026 */ }, gesten = {}) { if (fehler) return { fehler };   /* fix:kein_falsches_gruen_1219 : lecture tombée ≠ « noch keine Berichte » (fehler n'arrive que sous la clé) */
   const g = gesamtGemessen(gesamt);
   const offen = g ? Number(g.offen) || 0 : null;
   const ue = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, offen - g.heuteOffen) : offen; const ton = !g ? "grau" : ue ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";   /* FIX-CHIFFRES 16.12 G2 (hotfix:chiffres_1216) : la couleur sur les jours clos, « heute offen » à part ; AUS : ue = offen */
   return {
     anker: "digzw.lage.kalender", ueber: `Kalender · ${periode}`,
-    titel: !g ? "Noch keine Berichte im Zeitraum" : g.quote === null || g.quote === undefined ? `${zahl(g.erfasst)} Tage erfasst` : `${prozent(g.quote)} der Soll-Tage erfasst`,
+    titel: !g && laedt ? "Berichte werden gelesen" /* keinFalschesGruen */ : !g ? "Noch keine Berichte im Zeitraum" : g.quote === null || g.quote === undefined ? `${zahl(g.erfasst)} Tage erfasst` : `${prozent(g.quote)} der Soll-Tage erfasst`,
     satz: g ? `${zahl(g.erfasst)} von ${zahl(g.soll)} Soll-Tagen bis heute · ${personen} ${wort(personen, "Person", "Personen")}` : null,
     status: { ton, text: ton === "ok" ? "Lückenlos" : ton === "grau" ? "Noch nichts gemessen" : offenText(g, offen, `${offen} ${wort(offen, "Lücke", "Lücken")}`) },
     zahlen: [
@@ -90,7 +90,7 @@ export function berichteLage({ heute = [], gesehen = new Set(), personen = 0, fe
   const ton = !n ? "grau" : ungelesen.length ? "orange" : ab.length === n ? "ok" : "orange";
   return {
     anker: "digzw.lage.berichte", ueber: "Berichte · heute",
-    titel: !n ? "Heute ist noch kein Bericht fällig" : ungelesen.length ? `${ungelesen.length} ${wort(ungelesen.length, "Bericht wartet", "Berichte warten")} auf dich` : czWert("Alle Berichte von heute gelesen", "Alle Berichte von heute in dieser Sitzung geöffnet"),
+    titel: heute === HEUTE_UNTERWEGS ? "Berichte von heute werden gelesen" : /* keinFalschesGruen, 24.12.2026 */ !n ? "Heute ist noch kein Bericht fällig" : ungelesen.length ? `${ungelesen.length} ${wort(ungelesen.length, "Bericht wartet", "Berichte warten")} auf dich` : czWert("Alle Berichte von heute gelesen", "Alle Berichte von heute in dieser Sitzung geöffnet"),
     satz: "Links eine Person wählen, oder der Reihe nach lesen. Schreiben kann nur die Person selbst.",
     status: { ton, text: ton === "ok" ? czWert("Alles gelesen", "Alles geöffnet") : ton === "grau" ? "Noch nichts da" : `${n - ab.length} noch nicht abgegeben`.replace(/^0 noch nicht abgegeben$/, czWert("Ungelesen", "Noch nicht geöffnet")) },
     zahlen: [
@@ -276,16 +276,16 @@ export function ablaufLage(lage) {
   const nz = lage.netz || null;
   if (nz) {   // le Netz-Cockpit est monté : ses chiffres SONT la Lage (décisions, problèmes), le reste vient après
     const w = Number(nz.warten) || 0, pr = Number(nz.probleme) || 0, er = Number(nz.erledigt) || 0;
-    const lf = Array.isArray(lage.laufend) ? lage.laufend.length : null;
+    const lf = Array.isArray(lage.laufend) ? lage.laufend.length : null; const unklar = nz.unklar && !w && !pr;   // keinFalschesGruen, 24.12.2026 : unterwegs oder gefallen ist nicht « Ruhig »
     return {
       anker: "digzw.lage.ablauf", ueber: "Abläufe · Netz",
-      titel: w ? `${w} ${wort(w, "Entscheidung wartet", "Entscheidungen warten")} auf dich` : pr ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")}` : "Das Netz arbeitet automatisch",
+      titel: w ? `${w} ${wort(w, "Entscheidung wartet", "Entscheidungen warten")} auf dich` : pr ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")}` : unklar ? (nz.unklar === "laedt" ? "Abläufe werden geladen" : "Abläufe: nicht alles gelesen") /* keinFalschesGruen */ : "Das Netz arbeitet automatisch",
       satz: pr && w ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")} — ein Klick zeigt, was zu tun ist.` : "Ketten von Funktionen: jede Stufe geht an die Person, die die Funktion heute trägt.",
-      status: { ton: pr ? "rot" : w ? "orange" : "ok", text: pr ? `${pr} ${wort(pr, "Problem", "Probleme")}` : w ? "Entscheidung offen" : "Ruhig" },
+      status: { ton: pr ? "rot" : w ? "orange" : unklar /* keinFalschesGruen */ ? "grau" : "ok", text: pr ? `${pr} ${wort(pr, "Problem", "Probleme")}` : w ? "Entscheidung offen" : unklar ? "Noch nichts gemessen" : "Ruhig" },
       zahlen: [
-        { key: "warten", label: "wartet auf dich", wert: zahl(w), ton: w ? "orange" : "ok", ...(hfTexteAn() ? { ziel: cockpitZiel("warten", w, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
-        { key: "probleme", label: "Probleme", wert: zahl(pr), ton: tonVon(pr, { schwer: true }), ...(hfTexteAn() ? { ziel: cockpitZiel("probleme", pr, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
-        { key: "erledigt", label: "heute erledigt", wert: zahl(er), ton: er ? "ok" : null, ...(hfTexteAn() ? { ziel: cockpitZiel("erledigt", er, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "warten", label: "wartet auf dich", wert: unklar /* keinFalschesGruen */ ? null : zahl(w), ton: w ? "orange" : unklar ? null : "ok", ...(hfTexteAn() ? { ziel: cockpitZiel("warten", w, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "probleme", label: "Probleme", wert: unklar /* keinFalschesGruen */ ? null : zahl(pr), ton: unklar ? null : tonVon(pr, { schwer: true }), ...(hfTexteAn() ? { ziel: cockpitZiel("probleme", pr, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "erledigt", label: "heute erledigt", wert: unklar && !er /* keinFalschesGruen */ ? null : zahl(er), ton: er ? "ok" : null, ...(hfTexteAn() ? { ziel: cockpitZiel("erledigt", er, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
         { key: "laufend", label: "laufende Abläufe", wert: zahl(lf), ton: lf ? "info" : null, ...(hfTexteAn() ? { ziel: cockpitZiel("laufend", lf, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
       ],
       haupt: w ? { label: "Zu den Entscheidungen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] [data-cockpit-karte="warten"] button.tb-knopf-prim') }

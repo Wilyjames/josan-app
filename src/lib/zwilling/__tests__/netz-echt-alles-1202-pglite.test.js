@@ -363,6 +363,8 @@ describe("NETZ · netz-echt-alles — ⑦ R3 : une évaluation par transaction, 
   it("⑦ tous les niveaux (275 × 4) en une instruction : UNE évaluation de la décision ; app_config lue autant de fois pour 20 que pour 275 éléments ; un passage : UNE", async () => {
     const scans = "(select sum(pg_stat_get_xact_numscans(x))::int from (select 'public.app_config'::regclass::oid x union all select i.indexrelid from pg_index i where i.indrelid = 'public.app_config'::regclass) y)";
     const zaehlen = async (sql, p) => {
+      // 24.12 : 20261223636000 garde le verdict d'une demande à l'autre (« elle peut être vidée à tout moment ») ; on mesure ici le jugement lui-même
+      await db.exec("do $$ begin if to_regclass('public.netz_schutz_urteile_1223') is not null then delete from public.netz_schutz_urteile_1223; end if; end $$");
       await db.exec("begin");
       try {
         const v = (await H.eins(`select ${scans} ac`)).ac;
@@ -955,7 +957,9 @@ describe("NETZ · netz-echt-alles — ⑨ retour en un clic, ⑩ inverse", () =>
     };
     for (const [n, f] of Object.entries(avant)) {
       expect(await SRC(H, n), n).toBe(korpus(lies("migrations", f), n));
-      expect(await SRC(H, n), n).toBe(await SRC(B, n));   // = la base (35c22e004f)
+      // P1 (24.12) : 20261221900000 greffe APRÈS le délai réglé dans la base (« eing:1 », clé AUS : 0) ; l'inverse rend le corps du 02.12., sans elle. Mot pour mot, une fois.
+      const basis = await SRC(B, n), GREFFE = "public.zwilling_schritt_frist_standard() end/* eing:1 */"; expect(basis.split(GREFFE).length - 1, n).toBe(n === "netz_motor_vorgang_oeffnen" ? 1 : 0);
+      expect(await SRC(H, n), n).toBe(basis.replace(GREFFE, "0 end"));   // = la base (35c22e004f)
     }
     expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_echt_alles%'")).n).toBe(0);   // huit fonctions neuves retirées
     expect((await H.eins("select count(*)::int n from public.netz_steuerung_versionen")).n).toBe(4);

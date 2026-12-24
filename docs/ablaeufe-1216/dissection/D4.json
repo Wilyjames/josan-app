@@ -3859,8 +3859,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:349",
-    "src/modules/statistik/components/Wirtschaft.jsx:669",
+    "src/modules/statistik/components/Wirtschaft.jsx:350",
+    "src/modules/statistik/components/Wirtschaft.jsx:673",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -3870,7 +3870,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:637)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:641)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3911,7 +3911,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:714",
+    "src/modules/statistik/components/Wirtschaft.jsx:718",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -3926,7 +3926,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:712)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:716)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3960,7 +3960,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:741",
+    "src/modules/statistik/components/Wirtschaft.jsx:745",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -3970,7 +3970,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:734)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:738)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -4127,8 +4127,8 @@
    "id": "statistik.wirtschaftsAlarmeMelden",
    "titre_de": "Wirtschafts-Alarme als Glocken senden",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:353",
     "src/modules/statistik/alarmGlocken.js:64",
     "src/modules/statistik/alarmGlocken.js:52"
    ],
@@ -4150,7 +4150,7 @@
     "statistik.befundAnlegen"
    ],
    "profil": "statistiker",
-   "droit": "aucun droit vérifié : l'envoi part pour tout profil qui ouvre « rentab » (src/lib/roles.js:298 menu statistiker) au premier geste src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+   "droit": "aucun droit vérifié : l'envoi part pour tout profil qui ouvre « rentab » (src/lib/roles.js:298 menu statistiker) au premier geste src/modules/statistik/components/WirtschaftCockpit.jsx:353",
    "peutAussi": [
     "chefin",
     "master"
@@ -4158,7 +4158,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+     "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
      "quoi": "statistik_<typ> (prognose_rot, rot_ohne_entscheidung, erloes_offen, …) → dispo:statistiker, dispo:chefin",
      "devrait": false
     }
@@ -4170,8 +4170,8 @@
    "id": "statistik.wirtschaftRegelnSetzen",
    "titre_de": "Wirtschafts-Regeln (Schwellen) ändern",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:281",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:491",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:284",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:494",
     "src/modules/statistik/entscheidungen.js:374",
     "src/modules/statistik/entscheidungen.js:389"
    ],
@@ -4181,14 +4181,14 @@
      "cible": "state:statistik_wirtschaftregeln"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:451)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:454)",
    "bouton": "✏ Regeln ändern → Speichern",
    "declencheur": "clic",
    "suivants": [
     "statistik.wirtschaftsAlarmeMelden"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437 ; affichage darfRegeln src/modules/statistik/components/WirtschaftCockpit.jsx:293 (sans matrice réglée)",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437 ; affichage darfRegeln src/modules/statistik/components/WirtschaftCockpit.jsx:296 (sans matrice réglée)",
    "peutAussi": [
     "chefin",
     "master"
@@ -4208,8 +4208,8 @@
    "id": "statistik.wirtschaftRegelnZuruecksetzen",
    "titre_de": "Wirtschafts-Regeln auf Standard zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:311",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:465",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:314",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:468",
     "src/modules/statistik/entscheidungen.js:411",
     "src/modules/statistik/entscheidungen.js:418"
    ],
@@ -4219,7 +4219,7 @@
      "cible": "state:statistik_wirtschaftregeln = {}"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:465)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:468)",
    "bouton": "↺ Auf Standard zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -4246,8 +4246,8 @@
    "id": "statistik.entscheidungVorschlagen",
    "titre_de": "Entscheidung vorschlagen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:561",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:861",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:564",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:864",
     "src/modules/statistik/entscheidungen.js:75",
     "src/modules/statistik/entscheidungen.js:105"
    ],
@@ -4257,7 +4257,7 @@
      "cible": "state:statistik_entscheidungen (status Vorgeschlagen)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:730)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:733)",
    "bouton": "+ Entscheidung vorschlagen → Vorschlagen",
    "declencheur": "clic",
    "suivants": [
@@ -4292,8 +4292,8 @@
    "id": "statistik.entscheidungKorrigieren",
    "titre_de": "Vorschlag korrigieren",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:644",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:796",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:647",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:799",
     "src/modules/statistik/entscheidungen.js:191",
     "src/modules/statistik/entscheidungen.js:236"
    ],
@@ -4303,7 +4303,7 @@
      "cible": "state:statistik_entscheidungen (champs corrigés, korrigiertAm)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:796)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:799)",
    "bouton": "✏ Vorschlag korrigieren → Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -4331,10 +4331,10 @@
    "id": "statistik.entscheidungStatusSetzen",
    "titre_de": "Entscheidung im Zyklus weiterbewegen oder ablehnen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:595",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:784",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:792",
     "src/lib/befehle.metier.js:331",
     "src/modules/statistik/entscheidungen.js:123",
     "src/modules/statistik/entscheidungen.js:165"
@@ -4349,7 +4349,7 @@
      "cible": "state:statistik_entscheidungen (status, verlauf)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:778)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:781)",
    "bouton": "→ In Prüfung / Entschieden / In Umsetzung / Umgesetzt · ✗ Ablehnen (mit Grund) · ↩ Ablehnung aufheben",
    "declencheur": "clic",
    "suivants": [
@@ -4376,9 +4376,9 @@
    "id": "statistik.entscheidungWirkungErfassen",
    "titre_de": "Wirkung einer Entscheidung erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:970",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:785",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:792",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:973",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:788",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:795",
     "src/modules/statistik/entscheidungen.js:276",
     "src/modules/statistik/entscheidungen.js:339"
    ],
@@ -4388,7 +4388,7 @@
      "cible": "state:statistik_entscheidungen (erreicht, wirkung, status Wirkung bestätigt / Ohne Wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:785)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:788)",
    "bouton": "📏 Wirkung erfassen / ✏ Messung korrigieren",
    "declencheur": "clic",
    "suivants": [],
@@ -14992,7 +14992,7 @@
    "ecran": "Stammdaten › Konten prüfen (src/modules/stammdaten/KontenPruefung.jsx:57)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen ; khfAn = clé verwaltung:konten_hotfix_1213 && (isAdmin||darfEinladen) src/modules/stammdaten/StammdatenSchirm.jsx:638 ; serveur keine_berechtigung src/modules/stammdaten/kontenHotfix1213.js:119)",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen ; khfAn = clé verwaltung:konten_hotfix_1213 && (isAdmin||darfEinladen) src/modules/stammdaten/StammdatenSchirm.jsx:638 ; serveur keine_berechtigung src/modules/stammdaten/kontenHotfix1213.js:120)",
    "lot": "stammGemeinsam"
   },
   {
@@ -15018,7 +15018,7 @@
    "ecran": "Stammdaten › Konten prüfen, carte « Zwei Konten für eine Personalakte » (src/modules/stammdaten/KontenPruefung.jsx:103)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen, même garde khfAn) ; refus serveur kein_zweitkonto/eigenes_konto src/modules/stammdaten/kontenHotfix1213.js:125",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen, même garde khfAn) ; refus serveur kein_zweitkonto/eigenes_konto src/modules/stammdaten/kontenHotfix1213.js:126",
    "lot": "stammGemeinsam"
   },
   {
@@ -20300,7 +20300,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "doublons détectés par doppelVerdacht (src/modules/statistik/components/WirtschaftCockpit.jsx:234)",
+      "daten": "doublons détectés par doppelVerdacht (src/modules/statistik/components/WirtschaftCockpit.jsx:236)",
       "schwelle": "jamais supprimer seul ; proposer la mise à la corbeille d'un doublon certain",
       "sichtbar": "Verlauf eigene_kosten_geloescht + cloche statistik_kosten_zurueck au retour",
       "zurueck": "eigeneKostenWiederherstellen src/modules/statistik/repository.js:738"
@@ -20594,10 +20594,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
-    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:205"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:238 (effet de rendu : wirtschaftsAlarme puis alarmGlockenVormerken) — partiel : seulement écran « rentab » ouvert ET premier geste",
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:241 (effet de rendu : wirtschaftsAlarme puis alarmGlockenVormerken) — partiel : seulement écran « rentab » ouvert ET premier geste",
     "brancher": "calculer wirtschaftsAlarme côté serveur (cron quotidien sur state:statistik + plan + rechnreg) et émettre les cloches stat-alarm sans écran"
    },
    "signal_aus": [
@@ -20696,10 +20696,10 @@
      "profil": "statistiker",
      "ecran": "StatistikBereich › rentab › WirtschaftCockpit",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/statistik/alarmGlocken.js:89 (alarmGlockenGeste, au premier geste dans l'écran) et src/modules/statistik/components/WirtschaftCockpit.jsx:238",
+     "auto_beleg": "src/modules/statistik/alarmGlocken.js:89 (alarmGlockenGeste, au premier geste dans l'écran) et src/modules/statistik/components/WirtschaftCockpit.jsx:241",
      "regel": {
       "akteur": "autopilot",
-      "daten": "wirtschaftsAlarme(pilot.rows, regeln) src/modules/statistik/components/WirtschaftCockpit.jsx:227",
+      "daten": "wirtschaftsAlarme(pilot.rows, regeln) src/modules/statistik/components/WirtschaftCockpit.jsx:229",
       "schwelle": "statut rot/orange selon margeGruen/margeOrange",
       "sichtbar": "cloches stat-alarm à statistiker et chefin",
       "zurueck": "balai raeumeAuf src/modules/statistik/alarmGlocken.js:52 (sous clé)"
@@ -20728,10 +20728,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
-    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:432"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:199 (pilotUebersicht : entscheidungenOffen / « fehlt » au rendu)",
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:201 (pilotUebersicht : entscheidungenOffen / « fehlt » au rendu)",
     "brancher": "émettre un signal « Entscheidung fehlt » par Baustelle rouge depuis le calcul serveur des alarmes"
    },
    "signal_aus": [
@@ -20784,7 +20784,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "pilot.rows (status rot, entscheidungenOffen 0) et ursachenAusVergleich (src/modules/statistik/components/WirtschaftCockpit.jsx:521)",
+      "daten": "pilot.rows (status rot, entscheidungenOffen 0) et ursachenAusVergleich (src/modules/statistik/components/WirtschaftCockpit.jsx:524)",
       "schwelle": "Baustelle rouge sans décision ouverte, Hauptursache identifiée ; problème/mesure pré-remplis depuis la cause",
       "sichtbar": "cloche « Entscheidung nötig » + Verlauf entscheidung_vorgeschlagen",
       "zurueck": "statusSetzen 'Abgelehnt' avec motif src/modules/statistik/entscheidungen.js:123"
@@ -20916,7 +20916,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:324)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:325)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -20943,7 +20943,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:712)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:716)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"
@@ -21100,10 +21100,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "status et frist de la décision (src/modules/statistik/entscheidungen.js:123) ; nextStatus (src/modules/statistik/components/WirtschaftCockpit.jsx:932)",
+      "daten": "status et frist de la décision (src/modules/statistik/entscheidungen.js:123) ; nextStatus (src/modules/statistik/components/WirtschaftCockpit.jsx:935)",
       "schwelle": "avancer seul seulement « Vorgeschlagen → In Prüfung » à l'ouverture par le teamleiter ; Entschieden/Abgelehnt restent humains",
       "sichtbar": "Verlauf entscheidung_status + cloche à poser",
-      "zurueck": "« ↩ Ablehnung aufheben » src/modules/statistik/components/WirtschaftCockpit.jsx:789"
+      "zurueck": "« ↩ Ablehnung aufheben » src/modules/statistik/components/WirtschaftCockpit.jsx:792"
      },
      "stufen": {
       "1": "rappeler une décision en attente ou en retard (constat statistik_massnahme)",
@@ -21127,10 +21127,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "gewinn de la Baustelle avant/après (pilot.rows, src/modules/statistik/components/WirtschaftCockpit.jsx:199) et potenziel planifié",
+      "daten": "gewinn de la Baustelle avant/après (pilot.rows, src/modules/statistik/components/WirtschaftCockpit.jsx:201) et potenziel planifié",
       "schwelle": "Frist passée + mois clos de la mesure ; règle ≥ 60 % du prévu (wirkungBewerten)",
       "sichtbar": "Verlauf entscheidung_wirkung + cloche à poser",
-      "zurueck": "« ✏ Messung korrigieren » src/modules/statistik/components/WirtschaftCockpit.jsx:792"
+      "zurueck": "« ✏ Messung korrigieren » src/modules/statistik/components/WirtschaftCockpit.jsx:795"
      },
      "stufen": {
       "1": "rappeler la mesure due",
@@ -32963,7 +32963,7 @@
     {
      "art": "glocke",
      "typ": "konto_verwaist",
-     "ou": "src/modules/stammdaten/kontenHotfix1213.js:71",
+     "ou": "src/modules/stammdaten/kontenHotfix1213.js:72",
      "soll": true
     }
    ],
@@ -33006,7 +33006,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "src/modules/stammdaten/kontenHotfix1213.js:71 (verwaist) et :93 (freieAkten)",
+      "daten": "src/modules/stammdaten/kontenHotfix1213.js:72 (verwaist) et :93 (freieAkten)",
       "schwelle": "une seule fiche libre dont l'e-mail égale celui du compte",
       "sichtbar": "question + trace serveur vorher/nachher",
       "zurueck": "fehlt (aucun geste « entknüpfen » ; Umhängen par l'Admin)"
@@ -36787,7 +36787,7 @@
    "lot": "verwaltungB"
   },
   {
-   "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:293",
+   "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:296",
    "quoi": "darfRegeln = darfSchreiben('kosten', drole) sans schreibRechte : l'écran juge sur le standard alors que la porte juge sur la matrice réglée (contredit le commentaire l.72-73).",
    "lot": "statistikA"
   },
@@ -37144,12 +37144,12 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:595",
    "raison": "commande befehle.metier entscheidungUmsetzen (écriture state:statistik_entscheidungen) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
    "raison": "envoi de cloches par alarmGlockenVormerken/sendeAlle (repo passé en argument) non vu par le grep",
    "lot": "statistikA"
   },

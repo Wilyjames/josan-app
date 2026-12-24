@@ -3,8 +3,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const AN = vi.hoisted(() => ({ eins: true, fassung: true }))
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
-import { zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen } from '../kopf.js'
-import { lesungNeu, teileFuer, FRISCH_MS } from '../lesung.js'
+import { zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, FRIST_MS } from '../kopf.js'
+import { lesungNeu, teileFuer, FRISCH_MS, HAENGT_MS } from '../lesung.js'
 import { fallAus, fallLegen, fallNehmen, fallZeigen, zielLegen, zielSehen, zielRein, zielErledigt, FALL_FRIST_MS, ZIEL_FRIST_MS } from '../post.js'
 import { josanAnschliessen } from '../anschluss.js'
 import { stadtOeffnen } from '../oeffnen.js'
@@ -27,6 +27,11 @@ describe('la porte', () => {
   it('une lecture qui échoue rend la réponse d’hier et le dit', async () => {
     const f = await zwillingAntwort({ q: { art: 'brennt' }, fall: null }, CHEFIN, { alt, lesung: { holen: async () => { throw new Error('Netz') } }, werk: {} }); expect(f.saetze.map((s) => s.text)).toEqual(['wie gestern', 'Der Zwilling ist gerade nicht gelesen: Netz.'])
   })
+  it('le serveur ne répond pas : après la limite « nicht gelesen » avec « Noch einmal », et la réponse prend encore la place si elle arrive', async () => {
+    expect(FRIST_MS).toBeLessThanOrEqual(5000); const b = stadt(), W = werkNeu(), q = { q: { art: 'zahl', id: 'ohne_schicht' }, fall: null }, lauf = async (ms, mitAlt) => { const bilder = [], f = await zwillingAntwort(q, CHEFIN, { alt, werk: W, fristMs: 30, zeig: (x) => bilder.push(x), lesung: { holen: async (_p, zeig) => { if (mitAlt) zeig({ ...b, quelle: 'letzte' }); await new Promise((r) => setTimeout(r, ms)); return b } } }); return [bilder, f] }
+    const [spaet, f] = await lauf(400, false); expect(spaet).toHaveLength(1); expect(spaet[0].saetze[0].text).toContain('nicht gelesen'); expect(spaet[0].vorschlaege.map((v) => v.text)).toEqual(['Noch einmal']); expect(JSON.stringify(spaet[0].saetze)).not.toMatch(/\d/); expect(f.art).toBe('antwort')
+    W.halt()
+  }, 30000)
   it('« Was brennt heute? » : la liste déjà là se montre en attendant, et ne recouvre jamais la lecture', async () => {
     const b = stadt(), W = werkNeu(), q = { q: { art: 'brennt' }, fall: null }, bald = async () => ({ saetze: [{ text: 'deine Liste' }] }), lauf = async (warten) => { const bilder = [], f = await zwillingAntwort(q, CHEFIN, { alt, werk: W, sofort: async () => { if (!warten) await new Promise((r) => setTimeout(r, 40)); return bald() }, zeig: (x) => bilder.push(x.saetze[0].text), lesung: { holen: async () => { if (warten) await new Promise((r) => setTimeout(r, 20)); return b } } }); await new Promise((r) => setTimeout(r, 60)); return [bilder, f.saetze[0].text.slice(0, 13)] }
     expect(await lauf(true)).toEqual([['deine Liste'], 'Offene Fälle:']); expect(await lauf(false)).toEqual([[], 'Offene Fälle:']); W.halt()
@@ -54,6 +59,12 @@ describe('la lecture', () => {
   })
   it('deux questions en même temps : une seule lecture ; sans lecture de la session, celle que la ville a rangée', async () => {
     const lesen = vi.fn(() => new Promise((r) => setTimeout(() => r({ D1: {}, gelesen: 5 }), 15))), L = lesungNeu({ wer: () => 'a', jetzt: () => 5, lesen, gelegt: async () => ({ D1: {}, gelesen: 1 }) }), zeig = vi.fn(); await Promise.all([L.holen('chefin', zeig), L.holen('chefin')]); expect(lesen).toHaveBeenCalledTimes(1); expect(zeig.mock.calls[0][0]).toMatchObject({ gelesen: 1, quelle: 'letzte' })
+  })
+})
+describe('une lecture qui pend', () => {
+  it('« Noch einmal » attend la lecture en route, mais en commence une neuve quand elle pend depuis trop longtemps', async () => {
+    let uhr = 0, n = 0; const lesen = vi.fn(() => (++n === 1 ? new Promise(() => {}) : Promise.resolve({ D1: {}, gelesen: uhr, nr: n }))), L = lesungNeu({ wer: () => 'a', jetzt: () => uhr, lesen })
+    L.holen('chefin'); uhr = HAENGT_MS - 1; L.holen('chefin'); expect(lesen).toHaveBeenCalledTimes(1); uhr = HAENGT_MS + 1; expect((await L.holen('chefin')).nr).toBe(2)
   })
 })
 describe('le moteur', () => {

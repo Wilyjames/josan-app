@@ -10,7 +10,7 @@ const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.a
 describe("S1-FRAGEN · Kraftstoff", () => {
   it("fuel-f1: offene Anfragen", () => { expect(text(frag("Welche Tankanfragen sind offen?"))).toContain("Max Muster: Bahnhof Muster, 16.12.2026, eingereicht am 16.12.2026"); });
   it("fuel-f2: fehlende Belege, auch je Person", () => {
-    expect(text(frag("Welche Tankbelege fehlen?"))).toContain("Beispiel Ben: Gleis Beispiel, 14.12.2026"); expect(kopf("Fehlt ein Tankbeleg von Max Muster?")).toBe("Es fehlt kein Tankbeleg.");
+    expect(text(frag("Welche Tankbelege fehlen?"))).toContain("Beispiel Ben: Gleis Beispiel, 14.12.2026"); expect(kopf("Fehlt ein Tankbeleg von Max Muster?")).toBe("Max Muster: Es fehlt kein Tankbeleg.");
   });
   it("fuel-f3: wer was schuldet, ohne Betrag", () => {
     const t = text(frag("Wer schuldet noch einen Beleg oder einen Betrag?")); expect(t).toContain("1 Person schuldet einen Beleg, 1 Person einen Betrag. Bei 1 Person ist eine Rückzahlung zu prüfen."); expect(t).toContain("Differenz zwischen Auszahlung und Beleg"); expect(t).not.toMatch(/€|Saldo|Lohnabzug/);

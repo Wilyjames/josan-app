@@ -22,7 +22,7 @@ import { packe } from '../../host/texte.js'
 import { lebtNeu } from '../../host/lebt.js'
 import { ALLES } from '../../host/horchen.js'
 import { fensterNurLesend } from '../leseFenster.js'
-import { istLesen, unterwegsVergessen, VORRAT } from './klient.js'
+import { istLesen, mitAusweis, unterwegsVergessen, VORRAT } from './klient.js'
 
 /** Une copie peut partir ? Une fonction ou un Proxy ne traverse pas : la page reçoit de toute façon du JSON. */
 export const klar = (x) => { try { return structuredClone(x) } catch { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)) } }
@@ -39,7 +39,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, rechte: sc
   // K7 : hat die Seite die ganze Rechte-Tabelle eben vom Server, gilt sie hier : auch lib/rechte.js (starteRechte) liest sie dann bei der Anmeldung nicht noch einmal
   const ganz = !!(schonGelesen && schonGelesen.vomServer) && rechteLeihen(schonGelesen)
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
-  if (V && VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurMitRecht(nurOffene(ganz ? ohneRechte(RUFE) : RUFE, schalterAn), VORAB_ROLLEN.includes(profil)), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
+  if (V && VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurMitRecht(nurOffene(ganz ? ohneRechte(RUFE) : RUFE, schalterAn), VORAB_ROLLEN.includes(profil)), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, mitAusweis(init)) }).catch((e) => console.error(e))
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : prêtés par l'app au départ, sinon lus ici ; relus à chaque réveil complet et quand ils changent. Pas lus : les Teile le disent, comme à l'écran
