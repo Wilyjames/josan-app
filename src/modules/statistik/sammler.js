@@ -32,7 +32,7 @@
 import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
 import { artikelStand } from "../material/logic.js"; import { artikelPreis, STANDARD_WORT } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
-import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
+import { kostenVollAn, materialNachtraege } from "./kostenVoll1224.js"; import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js"; export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel"; export function leerstandEineRegelAn() { try { return leerSchalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; } }   // ST-14 : même clé que l'Übersicht (docs/schalter/leerstand-eine-regel.md)
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
@@ -75,7 +75,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const standardVon = (x) => (satz && x && artikel.has(x.artikelId) ? artikelPreis(artikel.get(x.artikelId), satz).preis : 0);
   const marke = (x) => (satz && !(zahl(x && x.preis) > 0) && !(preisVon.get(x && x.artikelId) > 0) ? ` · ${STANDARD_WORT}` : "");
   const nameVon = new Map(inventar.map((a) => [a.id, a.name || "Artikel"]));
-  const zurueck = rueckgabenJeSchluessel(bewegungen);
+  const zurueck = rueckgabenJeSchluessel(bewegungen), voll = kostenVollAn();
   const out = [];
 
   // ============================================================
@@ -122,7 +122,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   // Le matériel rendu CASSÉ : la valeur part, même si la pièce revient.
   for (const b of bewegungen) {
     if (!b || b.typ !== "rueckgabe") continue;
-    if (clean(b.zustand).toLowerCase() !== "defekt") continue;
+    if (clean(b.zustand).toLowerCase() !== "defekt") continue; if (voll && b.quelle === "transfer") continue;   // kostenVoll1224.js : umgelagert, nicht zurück ; die Ausgabe auf der neuen Baustelle zählt schon
     const preis = preisDer(b);
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(b.menge);
@@ -157,6 +157,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
       datum: tag(r.entschiedenAm || r.createdAt), baustelle: clean(r.baustelle) || null,
       quelle: "material_verlust", quelleId: r.id, erstelltRolle: "material", eigen: false, abgeleitet: true });
   }
+  if (voll) out.push(...materialNachtraege(material, { preisDer, nameVon, marke, tag, nurMitPreis }));   // nachträglicher Verlust, Reparatur
   return out;
 }
 
