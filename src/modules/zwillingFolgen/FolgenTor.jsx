@@ -29,6 +29,10 @@ function Offen(props) {
   return <Suspense fallback={props.mehr || null}><FolgenVorGeste {...props} /></Suspense>;
 }
 
+/** « Schichttausch genehmigen » (Anträge) : `mehr`, l'aperçu d'hier, reste là tant que rien n'est lu. */
+const FolgenTausch = lazy(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })));
+export const FolgenTauschTor = ({ antrag, mehr = null }) => <Suspense fallback={mehr}><FolgenTausch antrag={antrag} mehr={mehr} /></Suspense>;
+
 /**
  * Dans le bandeau « Wirkung dieser Änderung » du Wochenplan (einsatzsteuerung/planWirkung) : le geste vient d'être fait, le bandeau porte déjà
  * « Rückgängig ». Si le changement a une suite pour le moteur (une Schicht s'ouvre, un lit, un trajet, un remplaçant), sa phrase s'y ajoute,
