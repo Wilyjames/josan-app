@@ -467,7 +467,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
     try{if(ohneNetzJetzt())throw new TypeError("Failed to fetch (offline)");const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb,aus,{fremd:fremdImGeste,nochmal:!!(intern&&intern.nochmal)});   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);if(!frisch&&!(intern&&intern.nochmal)&&!zeilenTuerZu(key))return sGet(rohKey,fb,aus,{fremd:fremdImGeste,nochmal:true});   // R24-09 (M1.r24, BLOQUANT) : partie avant notre écriture, revenue après — sa VALEUR est d'avant, la version gardée d'après : on relit UNE fois (la valeur d'avant ne sert ni au geste ni au miroir) — hors clés à porte de ligne : là, la lecture d'avant notre ligne est le contrat K2 (umzug/kern-schreib-zeile-pglite (y)/(k2))
-      const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+      if(frisch)fichenNachziehen(key,r,stand);const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       if(stand&&!basisWeg)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
       // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
@@ -545,7 +545,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
     catch(e){if(istSitzungTot(e))sitzungTotMelden();gesteZurueck(echt,fremde);await einzeln(teil);continue;}
     const nachlesen=[];teil.forEach((k,j)=>{const key=echt[j];leseFehlerFrei(key);const z=(r&&r[key])||null;const fremdImGeste=fremde[j];   /* HOTFIX 10.11 (Quelle fehlt) : la lecture groupée passée efface le Lesefehler, comme `sGet` — l'actualisation (leseBuendel) passe par ici */
       const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);if(!frisch&&!zeilenTuerZu(key)){if(fremdImGeste===null){const g=gesten.get(key);if(g)g.gelesen=false;}nachlesen.push(k);return;}   // R24-09 (sGetViele) : même règle que `sGet` — la clé périmée repart seule
-      const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
+      if(frisch)fichenNachziehen(key,z,stand);const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
       if(frisch&&!basisWeg)nachKollision.delete(key);
       const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
@@ -811,7 +811,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  Un autre appareil qui écrit entre-temps est refusé comme avant, dit comme
 //  avant, et sa valeur est préservée comme avant.
 // ============================================================
-/* LOT B 03.11.2026 : Lese-Tür und Nachzug geben den Text in der Schlüsselreihenfolge von jsonb — verglichen wird der INHALT (Schlüssel sortiert) */ const dokStabilW=(v)=>(Array.isArray(v)?v.map(dokStabilW):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map((k)=>[k,dokStabilW(v[k])])):v);const dokStabil=(d)=>JSON.stringify(dokStabilW(d));const dokStabilText=(s)=>{if(s==null)return s;try{return dokStabil(JSON.parse(s));}catch{return s;}};const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw,fb){const kol=(id)=>{const k=new Error(id?"Kollision: Dokument "+id+" wurde inzwischen von jemand anderem geändert — die wartende Änderung wurde NICHT darübergeschrieben":"Kollision: "+key);k.kollision=true;if(id)k.ficheKonflikt=id;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const eigen=fb&&Array.isArray(fb.e)&&fb.e.length?new Set(fb.e.map(String)):null,basis=eigen&&fb.b&&typeof fb.b==="object"?fb.b:null,hat=(o,id)=>!!o&&Object.prototype.hasOwnProperty.call(o,id),wz=(d)=>String((d&&(d.wurzel||d.id))||""),geschrieben=new Set();let fiche=false;for(let runde=0;;runde++){const frisch=await window.storage.get(key,true);let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}if(!Array.isArray(server))server=[];const da=new Map(server.filter((d)=>d&&d.id).map((d)=>[d.id,dokStabil(d)]));const bewegt=!!(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v);let v=frisch?frisch.version:null,offen=false,nochmal=false;if(bewegt)fiche=true;for(const d of liste){if(!d||typeof d!=="object"||!d.id||geschrieben.has(d.id)||da.get(d.id)===dokStabil(d))continue;if(!bewegt){const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;geschrieben.add(d.id);if(r.cas==="fiche")fiche=true;continue;}if(eigen&&!eigen.has(String(d.id)))continue;if(hat(basis,d.id)){const w=wz(d);if((da.has(d.id)?da.get(d.id):null)!==dokStabilText(basis[d.id])||server.some((x)=>x&&x.id&&wz(x)===w&&!geschrieben.has(x.id)&&(!hat(basis,x.id)||da.get(x.id)!==dokStabilText(basis[x.id]))))throw kol(d.id);const r=await window.storage.dokSetzen(key,d,v);if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(r&&r.grund==="kollision"&&runde<NACHSPIEL_RUNDEN){nochmal=true;break;}throw kol(d.id);}let r=null;for(let i=0;i<NACHSPIEL_RUNDEN&&!(r&&r.ok);i++){r=await window.storage.dokSetzen(key,d,erw.v);if(!r||r.grund!=="kollision")break;}if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(!r||r.grund!=="kollision")throw kol();if(eigen)throw kol(d.id);offen=true;}if(nochmal)continue;if(offen)throw kol();return fiche?{version:v,cas:"fiche"}:{version:v};}}const NACHSPIEL_RUNDEN=3;function ficheBasisVorher(key){if(!SCHRUMPF_SCHLUESSEL.test(key))return undefined;const alt=ausstandLesen()[key];return alt?(alt.fb||null):undefined;}function ficheBasisMerken(key,teil,fbAlt){if(!SCHRUMPF_SCHLUESSEL.test(key)||fbAlt===null)return;const o=ausstandLesen();if(!o[key])return;const id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!id){if(o[key].fb){const n={...o[key]};delete n.fb;ausstandSchreiben({...o,[key]:n});}return;}const fb={e:[...new Set([...(fbAlt&&Array.isArray(fbAlt.e)?fbAlt.e:[]),id])]};if(fbAlt&&fbAlt.b&&typeof fbAlt.b==="object")fb.b=fbAlt.b;ausstandSchreiben({...o,[key]:{...o[key],fb}});}function ficheBasisNachtragen(key,teil){const o=ausstandLesen(),fb=o[key]&&o[key].fb,id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!SCHRUMPF_SCHLUESSEL.test(key)||!fb||!Array.isArray(fb.e)||!id||!fb.e.includes(id)||(fb.b&&Object.prototype.hasOwnProperty.call(fb.b,id)))return;let l;try{l=JSON.parse(localStorage.getItem("spiegel:"+key)||"null");}catch{l=null;}if(!Array.isArray(l))return;const b={...(fb.b||{})},w=String(teil.dok.wurzel||id);for(const x of l)if(x&&x.id&&(x.id===id||String(x.wurzel||x.id)===w)&&!Object.prototype.hasOwnProperty.call(b,x.id))b[x.id]=JSON.stringify(x);if(!Object.prototype.hasOwnProperty.call(b,id))b[id]=null;ausstandSchreiben({...o,[key]:{...o[key],fb:{...fb,b}}});}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
+/* LOT B 03.11.2026 : Lese-Tür und Nachzug geben den Text in der Schlüsselreihenfolge von jsonb — verglichen wird der INHALT (Schlüssel sortiert) */ const dokStabilW=(v)=>(Array.isArray(v)?v.map(dokStabilW):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map((k)=>[k,dokStabilW(v[k])])):v);const dokStabil=(d)=>JSON.stringify(dokStabilW(d));const dokStabilText=(s)=>{if(s==null)return s;try{return dokStabil(JSON.parse(s));}catch{return s;}};const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw,fb){const kol=(id)=>{const k=new Error(id?"Kollision: Dokument "+id+" wurde inzwischen von jemand anderem geändert — die wartende Änderung wurde NICHT darübergeschrieben":"Kollision: "+key);k.kollision=true;if(id)k.ficheKonflikt=id;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const eigen=fb&&Array.isArray(fb.e)?new Set(fb.e.map(String)):null,basis=eigen&&fb.b&&typeof fb.b==="object"?fb.b:null,abgelehnt=new Set(),unser=(id,da)=>{const g=eigen&&fb.g&&fb.g[id];return !!g&&da.has(id)&&g.includes(h2bisHash(da.get(id)));},hat=(o,id)=>!!o&&Object.prototype.hasOwnProperty.call(o,id),wz=(d)=>String((d&&(d.wurzel||d.id))||""),geschrieben=new Set(),schonMeins=(id,da)=>{const m=liste.find((d)=>d&&d.id===id);return !!m&&da.get(id)===dokStabil(m);};let fiche=false,nein=null;const setz=async(d,v)=>{try{return await window.storage.dokSetzen(key,d,v);}catch(x){if(!eigen||eigen.size<2||!istVerweigert(x))throw x;abgelehnt.add(d.id);nein=nein||x;return{abgelehnt:true};}};for(let runde=0;;runde++){const frisch=await window.storage.get(key,true);let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}if(!Array.isArray(server))server=[];const da=new Map(server.filter((d)=>d&&d.id).map((d)=>[d.id,dokStabil(d)]));const bewegt=!!(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v);let v=frisch?frisch.version:null,offen=false,nochmal=false,streit=null;if(bewegt)fiche=true;for(const d of liste){if(!d||typeof d!=="object"||!d.id||geschrieben.has(d.id)||abgelehnt.has(d.id)||eigen&&!eigen.has(String(d.id))||da.get(d.id)===dokStabil(d))continue;if(!bewegt&&!hat(basis,d.id)){const r=await setz(d,v);if(r&&r.abgelehnt)continue;if(!r||!r.ok)throw kol();v=r.version;geschrieben.add(d.id);ficheAngekommen(key,d);if(r.cas==="fiche")fiche=true;continue;}if(hat(basis,d.id)){const w=wz(d);if((da.has(d.id)?da.get(d.id):null)!==dokStabilText(basis[d.id])&&!unser(d.id,da)||server.some((x)=>x&&x.id&&wz(x)===w&&!geschrieben.has(x.id)&&(!hat(basis,x.id)||da.get(x.id)!==dokStabilText(basis[x.id]))&&!schonMeins(x.id,da)&&!unser(x.id,da))){streit=streit||d.id;continue;}const r=await setz(d,v);if(r&&r.abgelehnt)continue;if(r&&r.ok){v=r.version;geschrieben.add(d.id);ficheAngekommen(key,d);if(r.cas==="fiche")fiche=true;continue;}if(r&&r.grund==="kollision"){nochmal=true;break;}throw kol(d.id);}let r=null;for(let i=0;i<NACHSPIEL_RUNDEN&&!(r&&r.ok);i++){r=await window.storage.dokSetzen(key,d,erw.v);if(!r||r.grund!=="kollision")break;}if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(!r||r.grund!=="kollision")throw kol();if(eigen)throw kol(d.id);offen=true;}if(nochmal){if(runde>=WETTLAUF_RUNDEN)throw new Error("Wettlauf: "+key);if(runde>=NACHSPIEL_RUNDEN)await new Promise((f)=>setTimeout(f,100*(runde-1)+Math.random()*150));continue;}if(streit)throw kol(streit);if(nein)throw nein;if(offen)throw kol();return fiche?{version:v,cas:"fiche"}:{version:v};}}const NACHSPIEL_RUNDEN=3,WETTLAUF_RUNDEN=8;/* A5 · 24.12.2026 : au retour du serveur, d'autres documents s'écrivent sans arrêt et la version de la liste avance entre la lecture et l'envoi. NOTRE document, lui, est resté celui d'avant la panne : ce n'est pas un conflit. On relit et on renvoie ; après WETTLAUF_RUNDEN l'erreur n'est PAS une collision, l'entrée garde « netz » et repart seule. Un document vraiment changé par quelqu'un reste retenu (kol). Et seuls les documents touchés pendant la panne partent (`fb.e`), que la liste ait bougé ou non : une liste lue par l'écran porte des champs remplis d'office, et la file renvoyait 983 fiches une à une. */function ficheBasisVorher(key,teil){if(!SCHRUMPF_SCHLUESSEL.test(key))return undefined;const alt=ausstandLesen()[key];return alt?fichenGesendet(alt,teil):undefined;}function ficheBasisMerken(key,teil,fbAlt){if(!SCHRUMPF_SCHLUESSEL.test(key)||fbAlt===null)return;const o=ausstandLesen();if(!o[key])return;const id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!id){if(o[key].fb){const n={...o[key]};delete n.fb;ausstandSchreiben({...o,[key]:n});}return;}const fb={e:[...new Set([...(fbAlt&&Array.isArray(fbAlt.e)?fbAlt.e:[]),id])]};if(fbAlt&&fbAlt.b&&typeof fbAlt.b==="object"){fb.b={...fbAlt.b};if(!fbAlt.e.map(String).includes(id))delete fb.b[id];}if(fbAlt&&fbAlt.g)fb.g=fbAlt.g;ausstandSchreiben({...o,[key]:{...o[key],fb}});}function ficheBasisNachtragen(key,teil){const o=ausstandLesen(),fb=o[key]&&o[key].fb,id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!SCHRUMPF_SCHLUESSEL.test(key)||!fb||!Array.isArray(fb.e)||!id||!fb.e.includes(id)||(fb.b&&Object.prototype.hasOwnProperty.call(fb.b,id)))return;let l;try{l=JSON.parse(localStorage.getItem("spiegel:"+key)||"null");}catch{l=null;}if(!Array.isArray(l))return;const b={...(fb.b||{})},w=String(teil.dok.wurzel||id);for(const x of l)if(x&&x.id&&(x.id===id||String(x.wurzel||x.id)===w)&&!Object.prototype.hasOwnProperty.call(b,x.id))b[x.id]=JSON.stringify(x);if(!Object.prototype.hasOwnProperty.call(b,id))b[id]=null;ausstandSchreiben({...o,[key]:{...o[key],fb:{...fb,b}}});}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
 function seriellSchreiben(key,fn){
   const vorher=schreibSchlangen.get(key)||Promise.resolve();
   const starten=()=>mitKvSperre("josan-kv:"+key,()=>mitSchreibFrist(fn(),key)),lauf=vorher.then(starten,starten);   // PERF-0311 Zusatz ② : le même ordre entre les onglets (lib/kvSperre.js)   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
@@ -821,7 +821,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.delete(key);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision: Ein Eintrag wurde gerade von jemand anderem geändert — nichts wurde überschrieben. Bitte den aktuellen Stand ansehen und erneut eintragen.");k.schluessel=key;try{console.warn("[kollision mehrdeutig]",key,zb.mehrdeutig);}catch{/* console absente */}k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);val=fichenMitnehmen(key,val,teil);abwesend.delete(key);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision: Ein Eintrag wurde gerade von jemand anderem geändert — nichts wurde überschrieben. Bitte den aktuellen Stand ansehen und erneut eintragen.");k.schluessel=key;try{console.warn("[kollision mehrdeutig]",key,zb.mehrdeutig);}catch{/* console absente */}k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
      // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
@@ -852,7 +852,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const h2bisVor=h2bisHaltVorher(key);const warVorher=ausstandWert(key)!=null;const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil).catch((f)=>{h2bisHaltZurueck(key,h2bisVor);throw f;});if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const h2bisVor=h2bisHaltVorher(key);const warVorher=ausstandWert(key)!=null;const fbAlt=ficheBasisVorher(key,teil);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil).catch((f)=>{h2bisHaltZurueck(key,h2bisVor);throw f;});if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -868,7 +868,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // dans le même onglet passent sans relire.
       const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){leseOhneVersion.delete(key);versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto){zeileBlobGeschrieben(key,json);zeileTextV(key,json,r&&r.version);zeileHerkunft(key,val,json,zeileUhr());zeileBeobachtet(key,json,true);}if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+      if(!fremdKonto)spiegel(key,json);if(!fichenBehalten(key,json,teil,r))ausstandErledigt(key,json);fichenAbgelehnteDazu(key,h2bisVor,teil);if(!fremdKonto){zeileBlobGeschrieben(key,json);zeileTextV(key,json,r&&r.version);zeileHerkunft(key,val,json,zeileUhr());zeileBeobachtet(key,json,true);}if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
@@ -927,7 +927,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);abwesend.
       // démarrage à froid sans réseau produisait une entrée de file SANS
       // attente — donc un rejeu inconditionnel, qui écrase (en-tête plus
       // haut, `spiegelStandLesen`).
-      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));if(teil&&teil.dok)ficheBasisNachtragen(key,teil);
+      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));if(teil&&teil.dok){ficheBasisNachtragen(key,teil);fichenAbgelehnteDazu(key,h2bisVor,teil);}
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
       // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
       // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
@@ -1559,7 +1559,7 @@ async function ausstandSendenIntern(){
       // rien. Même geste que `sSet` quand l'écriture aboutit (ce chemin-ci ne
       // passe pas par lui).
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});if(MEM[key]!==undefined&&JSON.stringify(MEM[key])===gesendetJson)memVersion.set(key,versionen.get(key).v);
-      spiegelStandMerken(key,versionen.get(key));if(r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}   // EXT-28 D2 : le rejeu écrit par le CAS de la fiche — relire la clé
+      spiegelStandMerken(key,versionen.get(key));if(r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);ausstandErledigt(key,gesendetJson);await sGet(key);}   // A5 24.12 : retirée AVANT la relecture, qui poserait sinon la saisie déjà arrivée sur la liste neuve · EXT-28 D2 : le rejeu écrit par le CAS de la fiche — relire la clé
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
@@ -1607,7 +1607,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true,fehler:e});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{const da=ausstandLesen()[key];sort=await ausstandSelbstErledigen(key,{...(da&&da.json===o[key].json?da:o[key]),grund:"verweigert"},{schonAbgelehnt:true,fehler:e});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -3159,7 +3159,7 @@ var H2_SCHON_ZURUECKGEHALTEN=new Set(["teil_verweigert","verweigert"]);
 //  si ce même dépôt l'y avait mise. S, elle, remonte à l'appelant (sSeriell).
 //  Banc : src/__tests__/h2bis/h2bis-2-kollision-retenue.test.js
 // ============================================================
-function h2bisHaltVorher(key){try{const v=ausstandLesen()[key];if(!v||!HALTEGRUENDE.has(v.grund))return null;return{e:{...v},b:basisLesen()[key]};}catch{return null;}}
+function h2bisHaltVorher(key){try{const v=ausstandLesen()[key];if(!v||!HALTEGRUENDE.has(v.grund)&&!(SCHRUMPF_SCHLUESSEL.test(key)&&v.fb))return null;/* A5 24.12 : aussi les fiches qui attendent (fin du fichier) */return{e:{...v},b:basisLesen()[key]};}catch{return null;}}
 function h2bisHaltZurueck(key,vor){
   if(!vor)return;
   const o=ausstandLesen();if(o[key])return;   // quelque chose est encore en file pour K : on n'y touche pas
@@ -3672,3 +3672,95 @@ export function neueInDerSchlange(rohKey,liste,feld){
 /** K11 23.12.2026 — ce que la Kette der Stunde attend en haut de la Lage part dans son propre groupe (rohLesung.js ⑤) ; monatsabschluss (ses parts viennent en deux temps) seul. Clé AUS : null, les groupes d'hier. */
 const KETTE_VORN=[new Set(["state:ln","state:ist","state:projekte","state:rechnreg","state:rechnungzuordnung","state:nachtraege","state:durchfuehrung","state:anwesen","app:stammdaten"]),new Set(["state:monatsabschluss"])];
 function ketteVorn(){try{return gewonnenSchalterAn("josan:zwilling_eins_1223")===true?KETTE_VORN:null;}catch{return null;}}
+// ============================================================
+//  A5 · 24.12.2026 — UNE DÉCISION QUI ATTEND N'EST JAMAIS REMPLACÉE PAR LA SUIVANTE (state:dokumente).
+//  La file garde UNE entrée par clé ; pour la liste des documents, `fb` y nomme les fiches touchées (`e`) et leur état d'avant (`b`).
+//  Mesuré (banc a5-annahme-geht-allein ⑨⑩⑪) : une fiche attend, quelqu'un change un AUTRE document, ou le serveur revient, et la
+//  personne décide une deuxième fiche : la première quittait la file sans un mot. Ici : la lecture pose les fiches en attente sur la
+//  liste du serveur, l'écriture suivante les emporte, et l'arrivée d'une fiche ne retire que CETTE fiche.
+//  Le conflit se juge au rejeu, fiche par fiche, contre `b` : rien d'un autre n'est écrasé.
+// ============================================================
+const eintragMeins=(e)=>{const jetzt=kontoJetzt();return !!e&&typeof e.json==="string"&&!(e.konto&&jetzt&&e.konto!==jetzt);};
+const hatFeld=(o,id)=>!!o&&Object.prototype.hasOwnProperty.call(o,id);
+/** Les fiches `ids` de `von`, posées sur `liste` (à leur place, sinon à la fin). */
+function fichenAuflegen(liste,von,ids){
+  const meine=new Map(von.filter((d)=>d&&ids.has(String(d.id))).map((d)=>[String(d.id),d]));
+  const aus=liste.map((d)=>{const m=d&&meine.get(String(d.id));if(m)meine.delete(String(d.id));return m||d;});
+  return [...aus,...meine.values()];
+}
+/** La lecture rapporte une liste plus neuve : la saisie en attente se pose dessus, au lieu d'être garée puis oubliée. */
+function fichenNachziehen(key,r,stand){
+  if(!SCHRUMPF_SCHLUESSEL.test(key)||!stand||stand.v==null||!r||r.value==null)return;
+  const o=ausstandLesen(),e=o[key];
+  if(!eintragMeins(e)||e.vorab||e.entfernen||h2Geparkt(e)||HALTEGRUENDE.has(e.grund)||e.grund==="bestaetigt")return;
+  const fb=e.fb,erw=e.erw;
+  if(!fb||!Array.isArray(fb.e)||!fb.e.length||!fb.e.every((id)=>hatFeld(fb.b,id))||!erw||erw.v==null||!(Number(stand.v)>Number(erw.v)))return;
+  const server=lies(r.value),meins=lies(e.json);
+  if(!Array.isArray(server)||!Array.isArray(meins))return;
+  ausstandSchreiben({...o,[key]:{...e,json:JSON.stringify(fichenAuflegen(server,meins,new Set(fb.e.map(String)))),erw:{da:true,v:stand.v}}});
+}
+/** L'écriture d'UNE fiche emporte celles qui attendent encore (l'appelant a pu lire la liste avant elles). */
+function fichenMitnehmen(key,val,teil){
+  if(DEMO||!SCHRUMPF_SCHLUESSEL.test(key)||!teil||!teil.dok||!teil.dok.id||!Array.isArray(val))return val;
+  const e=ausstandLesen()[key];
+  if(!eintragMeins(e)||FICHEN_RUHEN.has(e.grund)||!e.fb||!Array.isArray(e.fb.e))return val;
+  const ids=new Set(e.fb.e.map(String).filter((id)=>!e.vorab||hatFeld(e.fb.b,id)));ids.delete(String(teil.dok.id));   // `vorab` : une écriture encore en route n'attend pas, elle répond elle-même (double clic)
+  if(!ids.size)return val;
+  const meins=lies(e.json);
+  return Array.isArray(meins)?fichenAuflegen(val,meins,ids):val;
+}
+/** Le serveur a pris UNE fiche : les autres restent en file. Rendu : vrai si l'entrée reste. */
+function fichenBehalten(key,json,teil,r){
+  if(!SCHRUMPF_SCHLUESSEL.test(key)||!teil||!teil.dok||!r||!(r.teil===true||r.cas==="fiche"))return false;   // sinon la liste entière est partie : tout est arrivé
+  const o=ausstandLesen(),e=o[key];
+  if(!e||e.json!==json||!e.fb||!Array.isArray(e.fb.e))return false;
+  const rest=e.fb.e.map(String).filter((id)=>id!==String(teil.dok.id));
+  if(!rest.length)return false;
+  const n={...e,grund:"netz",fb:fichenErledigt(e.fb,teil.dok,rest)};delete n.vorab;
+  ausstandSchreiben({...o,[key]:n});
+  return true;
+}
+/** Pendant le rejeu : cette fiche est arrivée, elle ne repart plus, même si la suivante tombe. */
+function ficheAngekommen(key,dok){
+  const o=ausstandLesen(),e=o[key];
+  if(!e||!e.fb||!Array.isArray(e.fb.e)||e.fb.e.length<2)return;
+  const meins=lies(e.json),jetzt=Array.isArray(meins)&&meins.find((d)=>d&&d.id===dok.id);
+  if(!jetzt||dokStabil(jetzt)!==dokStabil(dok))return;   // changée entre-temps : la nouvelle version doit encore partir
+  ausstandSchreiben({...o,[key]:{...e,fb:fichenErledigt(e.fb,dok,e.fb.e.filter((id)=>String(id)!==String(dok.id)))}});
+}
+/** Ces motifs attendent la personne : l'écriture suivante ne les remet pas en route. */
+const FICHEN_RUHEN=new Set(["verweigert","veraltet"]);
+/** Une fiche est arrivée : ce qu'elle est maintenant devient son état d'avant. */
+function fichenErledigt(fb,dok,rest){
+  const n={...fb,e:rest,b:{...(fb.b||{}),[dok.id]:JSON.stringify(dok)}};
+  if(n.g){n.g={...n.g};delete n.g[dok.id];}
+  return n;
+}
+/** ABNAHME-3, cas A : le serveur a écrit la première saisie, seule sa réponse s'est perdue ; la personne change encore LE MÊME document. L'empreinte
+ *  de chaque version partie reste en file (`g`) : au rejeu, si le serveur porte l'une d'elles, c'est la nôtre, pas celle d'un autre. */
+function fichenGesendet(alt,teil){
+  const fb=alt.fb||null,id=teil&&teil.dok&&teil.dok.id?String(teil.dok.id):"";
+  if(!fb||!Array.isArray(fb.e)||!id)return fb;
+  const dabei=fb.e.map(String).includes(id);
+  if(FICHEN_RUHEN.has(alt.grund))return dabei?{...fb,e:[id]}:undefined;   // les autres reviennent avec fichenAbgelehnteDazu
+  if(!dabei)return fb;
+  const l=lies(alt.json),vor=Array.isArray(l)&&l.find((d)=>d&&String(d.id)===id);
+  if(!vor)return fb;
+  const h=h2bisHash(dokStabil(vor)),g=(fb.g&&fb.g[id])||[];
+  return g.includes(h)?fb:{...fb,g:{...(fb.g||{}),[id]:[...g,h].slice(-20)}};
+}
+/** ABNAHME-3, cas B : une décision refusée par le serveur reste en file quand la personne décide un autre document (elle sortait sans un mot).
+ *  La nouvelle est arrivée : l'entrée d'avant revient, retenue comme avant. La nouvelle attend aussi : elles attendent ensemble. */
+function fichenAbgelehnteDazu(key,vor,teil){
+  const v=vor&&vor.e;
+  if(!SCHRUMPF_SCHLUESSEL.test(key)||!v||!FICHEN_RUHEN.has(v.grund)||!eintragMeins(v)||!v.fb||!Array.isArray(v.fb.e)||!teil||!teil.dok)return;
+  const rest=v.fb.e.map(String).filter((id)=>id!==String(teil.dok.id));
+  if(!rest.length)return;
+  const o=ausstandLesen(),e=o[key];
+  if(!e){h2bisHaltZurueck(key,{...vor,e:{...v,fb:{...v.fb,e:rest}}});return;}
+  if(e.vorab||!e.fb||!Array.isArray(e.fb.e))return;
+  const meins=lies(e.json),alt=lies(v.json);
+  if(!Array.isArray(meins)||!Array.isArray(alt))return;
+  ausstandSchreiben({...o,[key]:{...e,json:JSON.stringify(fichenAuflegen(meins,alt,new Set(rest))),
+    fb:{...e.fb,e:[...new Set([...e.fb.e.map(String),...rest])],b:{...(v.fb.b||{}),...(e.fb.b||{})},...(v.fb.g||e.fb.g?{g:{...(v.fb.g||{}),...(e.fb.g||{})}}:{})}}});
+}
