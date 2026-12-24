@@ -239,7 +239,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {anfrageTitel(a)}
                         </b>
                         <span className={"mx-mst " + (a.zurueckgezogen ? "" : (STATUS_KLASSE[a.status] || ""))}>
-                          {a.zurueckgezogen ? "zurückgezogen" : a.offlineWartend ? "⏳ " + WARTET_AUF_NETZ : st.label}
+                          {a.zurueckgezogen ? "zurückgezogen" : a.offlineWartend || a.belegWartet ? "⏳ " + WARTET_AUF_NETZ : st.label}
                         </span>
                       </span>
                       <small>
