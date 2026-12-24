@@ -18702,7 +18702,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le rejeu ne réécrit pas le billet de corbeille déjà posé : le Beleg garde sa première pièce, son premier motif et dateiGeloescht true ; une ligne de Verlauf s'ajoute",
-     "quelle": "src/modules/ln/managementRepository.js:1064"
+     "quelle": "src/modules/ln/managementRepository.js:1078"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
@@ -18712,7 +18712,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_geloescht",
-     "quelle": "src/modules/ln/managementRepository.js:1087"
+     "quelle": "src/modules/ln/managementRepository.js:1101"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
@@ -22755,7 +22755,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte retrouve le Beleg avec sa pièce raccrochée et SON BILLET VIDE : korb est null et dateiId est posé, donc r vaut « schon » et elle rend { ok: true, unveraendert: true }, aucune écriture, aucune ligne de journal. Le second clic est NOMMÉ, pas avalé (la porte le dit elle-même : « second clic : rien », commentaire AB-122)",
-     "quelle": "src/modules/ln/managementRepository.js:1109"
+     "quelle": "src/modules/ln/managementRepository.js:1123"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
@@ -22765,7 +22765,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_wiederhergestellt",
-     "quelle": "src/modules/ln/managementRepository.js:1109"
+     "quelle": "src/modules/ln/managementRepository.js:1123"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
