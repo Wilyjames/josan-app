@@ -1483,7 +1483,7 @@
    "folgende": [
     "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
     "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
-    "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:219)"
+    "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:230)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:517",
@@ -3143,13 +3143,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
-    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:153)",
     "knopf_de": "Freigabe bestätigen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.lexofficeErneutFreigeben / kraftstoff.lexofficeBearbeiten — sur un envoi en erreur (src/modules/kraftstoff/components/LexofficeStatus.jsx:142-143)"
+    "kraftstoff.lexofficeErneutFreigeben / kraftstoff.lexofficeBearbeiten — sur un envoi en erreur (src/modules/kraftstoff/components/LexofficeStatus.jsx:154-143)"
    ],
    "profil": "kraftstoff",
    "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261208033000_kraftstoff_lexoffice_streng.sql:175 (v_id := kraftstoff_lexoffice_tor l.184)",
@@ -3176,8 +3176,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
-    "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+    "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:153)",
     "knopf_de": "Freigabe bestätigen"
    },
    "ausloeser": "klick",
@@ -3207,8 +3207,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
-    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:142)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:154)",
     "knopf_de": "Erneute Freigabe bestätigen"
    },
    "ausloeser": "klick",
@@ -3238,8 +3238,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
-    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:143)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:155)",
     "knopf_de": "Korrektur speichern"
    },
    "ausloeser": "klick",
@@ -3260,17 +3260,17 @@
   {
    "id": "kraftstoff.lexofficeDochSenden",
    "titel_de": "Doch senden bestätigen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:494",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:499",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_doch_senden (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:489"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:494"
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
-    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:140)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:152)",
     "knopf_de": "Doch senden bestätigen"
    },
    "ausloeser": "klick",
@@ -3283,7 +3283,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:489"
+    "src/modules/kraftstoff/lexofficeStatus.js:494"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3291,17 +3291,17 @@
   {
    "id": "kraftstoff.lexofficeErledigt",
    "titel_de": "Als erledigt markieren",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:507",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:512",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_erledigt (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:489"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:494"
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:203",
-    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:162)",
+    "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+    "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:173)",
     "knopf_de": "Als erledigt markieren"
    },
    "ausloeser": "klick",
@@ -3314,7 +3314,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:489"
+    "src/modules/kraftstoff/lexofficeStatus.js:494"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3322,12 +3322,12 @@
   {
    "id": "kraftstoff.lexofficeAbgleichen",
    "titel_de": "Mit Lexoffice abgleichen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:520",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:525",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_abgleichen (lance la comparaison à blanc ; résultat abgleich_am écrit par la fonction de bord)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:522"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:527"
     }
    ],
    "ecran": {
@@ -3347,7 +3347,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:522"
+    "src/modules/kraftstoff/lexofficeStatus.js:527"
    ],
    "zweifel": "« Es wird nichts gesendet » : la RPC déclenche une comparaison ; je la range en écriture (elle pose un Abgleich), à confirmer.",
    "modul": "kraftstoff",
@@ -3888,7 +3888,9 @@
     "knopf_de": "OK, löschen"
    },
    "ausloeser": "klick",
-   "folgende": [],
+   "folgende": [
+    "Rückweg im Papierkorb (gelesen 24.12.2026) : « Wiederherstellen » mit Grund, src/modules/material/components/Papierkorb1224.jsx:21 → src/modules/material/papierkorb1224.js:60 ; Recht : darfSchreiben(\"material\") src/modules/material/papierkorb1224.js:62 ; torWache(\"material\") src/modules/material/papierkorb1224.js:86"
+   ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:900",
    "peutAussi": [
@@ -3908,7 +3910,9 @@
     "src/modules/material/repository.js:904",
     "src/modules/material/repository.js:913",
     "src/modules/material/repository.js:3231",
-    "src/modules/material/repository.js:3232"
+    "src/modules/material/repository.js:3232",
+    "src/modules/material/papierkorb1224.js:60",
+    "src/modules/material/papierkorb1224.js:81"
    ],
    "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15898) n'est rendu que si kannMaterial.",
    "modul": "material",
@@ -4134,7 +4138,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.baustellenAusgabeBuchen — le MA scanne ce QR et ouvre la feuille d'Ausgabe (src/modules/material/components/MaterialMaBereich.jsx:514-517)",
+    "material.baustellenAusgabeBuchen — le MA scanne ce QR et ouvre la feuille d'Ausgabe (src/modules/material/components/MaterialMaBereich.jsx:515-517)",
     "material.baustellenQrEntziehen — « Nur sperren » (src/modules/material/components/BaustellenQr.jsx:94)"
    ],
    "profil": "material",
@@ -4335,7 +4339,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:342)",
+    "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:343)",
     "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1093, 1556)",
     "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:227)",
     "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1590)"
@@ -4487,13 +4491,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx:584",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx:585",
     "komponente": "MaMaterialSheet (MaterialMaBereich)",
     "knopf_de": "Mitnehmen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:713)",
+    "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:714)",
     "material.verlustMaMelden — « Verlust melden » (src/modules/material/components/MaterialMaBereich.jsx:232)"
    ],
    "profil": "mitarbeiter",
@@ -4539,7 +4543,7 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/repository.js:144"
    ],
-   "zweifel": "Même méthode que material.bewegungBuchen ; séparée parce que le profil diffère. Peut aussi réécrire le plan (onPlanMengeAendern, src/modules/material/components/MaterialMaBereich.jsx:587, non lu).",
+   "zweifel": "Même méthode que material.bewegungBuchen ; séparée parce que le profil diffère. Peut aussi réécrire le plan (onPlanMengeAendern, src/modules/material/components/MaterialMaBereich.jsx:588, non lu).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2903 (bewegungBuchen typ « ausgabe », empfaenger = le MA lui-même)",
    "quelle": null
@@ -4567,7 +4571,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:596)"
+    "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:597)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + supabase/migrations/20261111429300_m2_material_ma_bewegungen_eng.sql:145",
@@ -4604,7 +4608,7 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/repository.js:144"
    ],
-   "zweifel": "Ouvert par le scan d'un QR de Baustelle (src/modules/material/components/MaterialMaBereich.jsx:514, useBaustellenQrDeep src/modules/material/baustellenQr.js:182) ; sous l'interrupteur material:baustellen_qr (src/modules/material/baustellenQr.js:207).",
+   "zweifel": "Ouvert par le scan d'un QR de Baustelle (src/modules/material/components/MaterialMaBereich.jsx:515, useBaustellenQrDeep src/modules/material/baustellenQr.js:182) ; sous l'interrupteur material:baustellen_qr (src/modules/material/baustellenQr.js:207).",
    "modul": "material",
    "definition_note": "src/modules/material/baustellenQr.js:91 (baustellenAusgabeBuchen → bewegungBuchen par ligne)",
    "quelle": null
@@ -4632,18 +4636,18 @@
     {
      "art": "datei",
      "ziel": "Foto de la réception",
-     "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:347"
+     "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:348"
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx:348",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx:349",
     "komponente": "MaterialMaBereich (carte d'Übergabe)",
     "knopf_de": "Alles annehmen"
    },
    "ausloeser": "klick",
    "folgende": [
     "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
-    "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:713)",
+    "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:714)",
     "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
    ],
    "profil": "mitarbeiter",
@@ -4681,11 +4685,11 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/repository.js:144",
     "src/modules/material/uebergabeTuer.js:51",
-    "src/modules/material/components/MaterialMaBereich.jsx:347",
-    "src/modules/material/components/MaterialMaBereich.jsx:377",
-    "src/modules/material/components/MaterialMaBereich.jsx:413"
+    "src/modules/material/components/MaterialMaBereich.jsx:348",
+    "src/modules/material/components/MaterialMaBereich.jsx:378",
+    "src/modules/material/components/MaterialMaBereich.jsx:414"
    ],
-   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:422 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
+   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:343-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:353-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:392-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:423 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2925 (corps src/modules/material/repository.js:1256)",
    "quelle": "materialRepository.uebergabeBestaetigen"
@@ -4713,11 +4717,11 @@
     {
      "art": "datei",
      "ziel": "Foto de la Rückgabe (Pflicht)",
-     "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:594"
+     "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:595"
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx:596",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx:597",
     "komponente": "MaMaterialSheet (MaterialMaBereich)",
     "knopf_de": "Zur Prüfung senden"
    },
@@ -4754,7 +4758,7 @@
     "src/modules/material/repository.js:144",
     "src/modules/material/repository.js:32",
     "src/modules/material/rueckgabeTuer.js:131",
-    "src/modules/material/components/MaterialMaBereich.jsx:594"
+    "src/modules/material/components/MaterialMaBereich.jsx:595"
    ],
    "zweifel": "Semis démo src/modules/demo/maB3Palette.js:107,114. Ligne src/modules/material/repository.js:32 : le rappel enregistré (rueckgabeNachSendenSetzen) journalise et sonne une Rückgabe garée une fois envoyée.",
    "modul": "material",
@@ -9914,7 +9918,9 @@
     "knopf_de": "Ja, Fahrzeug löschen"
    },
    "ausloeser": "klick",
-   "folgende": [],
+   "folgende": [
+    "Rückweg im Papierkorb (gelesen 24.12.2026) : « Wiederherstellen » mit Grund, src/modules/fuhrpark/components/Papierkorb1224.jsx:41 → src/modules/fuhrpark/papierkorb1224.js:91 ; Recht : darfSchreiben(\"fuhrpark\") src/modules/fuhrpark/papierkorb1224.js:93 ; torWache(\"fuhrpark\") src/modules/fuhrpark/papierkorb1224.js:135"
+   ],
    "profil": "fuhrpark",
    "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
    "peutAussi": [
@@ -9956,7 +9962,9 @@
     "src/modules/fuhrpark/repository.js:1024",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57",
-    "src/modules/fuhrpark/repository.js:2182"
+    "src/modules/fuhrpark/repository.js:2182",
+    "src/modules/fuhrpark/papierkorb1224.js:91",
+    "src/modules/fuhrpark/papierkorb1224.js:106"
    ],
    "modul": "fuhrpark",
    "quelle": "fuhrparkRepository.loeschen"
@@ -15615,7 +15623,7 @@
   {
    "fundstellen": [
     "src/modules/kraftstoff/lexofficeStatus.js:259",
-    "src/modules/kraftstoff/lexofficeStatus.js:394"
+    "src/modules/kraftstoff/lexofficeStatus.js:398"
    ],
    "raison": "Set.delete locaux : désabonnement des cartes Lexoffice et des observateurs d'envoi.",
    "teil": "kraftstoff"

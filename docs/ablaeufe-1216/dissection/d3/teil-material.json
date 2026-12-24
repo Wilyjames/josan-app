@@ -418,7 +418,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.baustellenAusgabeBuchen — le MA scanne ce QR et ouvre la feuille d'Ausgabe (src/modules/material/components/MaterialMaBereich.jsx:514-517)",
+        "material.baustellenAusgabeBuchen — le MA scanne ce QR et ouvre la feuille d'Ausgabe (src/modules/material/components/MaterialMaBereich.jsx:515-517)",
         "material.baustellenQrEntziehen — « Nur sperren » (src/modules/material/components/BaustellenQr.jsx:94)"
       ],
       "profil": "material",
@@ -610,7 +610,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:342)",
+        "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:343)",
         "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1093, 1556)",
         "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:227)",
         "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1590)"
@@ -756,13 +756,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialMaBereich.jsx:584",
+        "datei": "src/modules/material/components/MaterialMaBereich.jsx:585",
         "komponente": "MaMaterialSheet (MaterialMaBereich)",
         "knopf_de": "Mitnehmen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:713)",
+        "material.rueckgabeEinreichen — « Zur Prüfung senden » dans la même feuille (src/modules/material/components/MaterialMaBereich.jsx:714)",
         "material.verlustMaMelden — « Verlust melden » (src/modules/material/components/MaterialMaBereich.jsx:232)"
       ],
       "profil": "mitarbeiter",
@@ -808,7 +808,7 @@
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
-      "zweifel": "Même méthode que material.bewegungBuchen ; séparée parce que le profil diffère. Peut aussi réécrire le plan (onPlanMengeAendern, src/modules/material/components/MaterialMaBereich.jsx:587, non lu)."
+      "zweifel": "Même méthode que material.bewegungBuchen ; séparée parce que le profil diffère. Peut aussi réécrire le plan (onPlanMengeAendern, src/modules/material/components/MaterialMaBereich.jsx:588, non lu)."
     },
     {
       "id": "material.baustellenAusgabeBuchen",
@@ -833,7 +833,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:596)"
+        "material.rueckgabeEinreichen — rendre ce qui est sorti (src/modules/material/components/MaterialMaBereich.jsx:597)"
       ],
       "profil": "mitarbeiter",
       "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + supabase/migrations/20261111429300_m2_material_ma_bewegungen_eng.sql:145",
@@ -870,7 +870,7 @@
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
-      "zweifel": "Ouvert par le scan d'un QR de Baustelle (src/modules/material/components/MaterialMaBereich.jsx:514, useBaustellenQrDeep src/modules/material/baustellenQr.js:182) ; sous l'interrupteur material:baustellen_qr (src/modules/material/baustellenQr.js:207)."
+      "zweifel": "Ouvert par le scan d'un QR de Baustelle (src/modules/material/components/MaterialMaBereich.jsx:515, useBaustellenQrDeep src/modules/material/baustellenQr.js:182) ; sous l'interrupteur material:baustellen_qr (src/modules/material/baustellenQr.js:207)."
     },
     {
       "id": "material.uebergabeBestaetigen",
@@ -895,18 +895,18 @@
         {
           "art": "datei",
           "ziel": "Foto de la réception",
-          "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:347"
+          "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:348"
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialMaBereich.jsx:348",
+        "datei": "src/modules/material/components/MaterialMaBereich.jsx:349",
         "komponente": "MaterialMaBereich (carte d'Übergabe)",
         "knopf_de": "Alles annehmen"
       },
       "ausloeser": "klick",
       "folgende": [
         "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
-        "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:713)",
+        "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:714)",
         "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
       ],
       "profil": "mitarbeiter",
@@ -944,11 +944,11 @@
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
         "src/modules/material/uebergabeTuer.js:51",
-        "src/modules/material/components/MaterialMaBereich.jsx:347",
-        "src/modules/material/components/MaterialMaBereich.jsx:377",
-        "src/modules/material/components/MaterialMaBereich.jsx:413"
+        "src/modules/material/components/MaterialMaBereich.jsx:348",
+        "src/modules/material/components/MaterialMaBereich.jsx:378",
+        "src/modules/material/components/MaterialMaBereich.jsx:414"
       ],
-      "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:422 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382)."
+      "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:343-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:353-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:392-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:423 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382)."
     },
     {
       "id": "material.rueckgabeEinreichen",
@@ -973,11 +973,11 @@
         {
           "art": "datei",
           "ziel": "Foto de la Rückgabe (Pflicht)",
-          "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:594"
+          "fundstelle": "src/modules/material/components/MaterialMaBereich.jsx:595"
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialMaBereich.jsx:596",
+        "datei": "src/modules/material/components/MaterialMaBereich.jsx:597",
         "komponente": "MaMaterialSheet (MaterialMaBereich)",
         "knopf_de": "Zur Prüfung senden"
       },
@@ -1014,7 +1014,7 @@
         "src/modules/material/repository.js:144",
         "src/modules/material/repository.js:32",
         "src/modules/material/rueckgabeTuer.js:131",
-        "src/modules/material/components/MaterialMaBereich.jsx:594"
+        "src/modules/material/components/MaterialMaBereich.jsx:595"
       ],
       "zweifel": "Semis démo src/modules/demo/maB3Palette.js:107,114. Ligne src/modules/material/repository.js:32 : le rappel enregistré (rueckgabeNachSendenSetzen) journalise et sonne une Rückgabe garée une fois envoyée."
     },
