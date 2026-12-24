@@ -1,6 +1,6 @@
 # Z4-LOHN — la paie avec le jumeau (24.12)
 
-Branche **`c4/h98-lohn-kette-1224` @ c3d2a8e18e6**, base `c4/h98-naechste-1224`, avec 23e5743e235 dedans. **PRÊT.** Aucune migration, aucune clé nouvelle.
+Branche **`c4/h98-lohn-kette-1224` @ 369f849dc3b**, `c4/h98-naechste-1224` @ fda97057cb0 dedans. **PRÊT.** Une migration (20261224000600), aucune clé nouvelle.
 
 ## Clés (COORD2 seul allume)
 1. `zwilling:lohn_kette_1223` : la feuille du Lohn-Monat. Éteinte : tout comme hier.
@@ -25,11 +25,20 @@ Branche **`c4/h98-lohn-kette-1224` @ c3d2a8e18e6**, base `c4/h98-naechste-1224`,
 | Mois clos | 8 Monatsabschluss, puis 9 et 10 | Lohn | Écran | la clôture |
 | DATEV-Export | 9 Export für DATEV | Lohn | Écran | le fichier créé |
 | Abrechnung au Mitarbeiter | 10 Abrechnung an die Mitarbeiter | Lohn | Écran (téléverser) | une Abrechnung par personne |
-| **Auszahlung** | **case vide dans la feuille** | Administrator | « Erledigt » dans l'Ablauf « Monatsabschluss Stunden und Lohn », étape 6, s'il a été démarré | cette étape |
+| **Auszahlung** | 11 Auszahlung (**nouveau**) | Administrator | « Zahlung bestätigen » | « Bezahlt am » pour chaque personne freigegeben |
 | Dokument à signer | aucun document de paie à signer trouvé dans l'app | – | – | – |
 
-## Reste à décider : l'Auszahlung
-L'app ne garde nulle part « le salaire du mois est payé ». Il faut une place au serveur et un nom. Proposition : étape 11 « Auszahlung », l'Administrator confirme la date, comme dans l'Ablauf d'aujourd'hui. Je la programme dès que c'est dit ; elle demande une migration.
+## Auszahlung : étape 11 (tranchée par COORD4 le 24.12)
+- L'Administrator confirme « Bezahlt am », par personne ou pour plusieurs à la fois ; il peut reprendre, avec un motif. Les autres profils de la paie lisent seulement.
+- Aucun montant n'est enregistré, aucun virement ne part. Lexoffice reste à la main.
+- Migration **`20261224000600_lohn_auszahlung_1224.sql`** + inverse. L'inverse garde la table si elle contient des confirmations.
+- Ordre : migration, puis l'app. Sans la migration, la feuille garde ses dix étapes (joué).
+- Dans le jumeau : cas « Lohn freigegeben, noch nicht als bezahlt bestätigt », avec le lien vers l'étape.
+- Une personne sans Stundensatz est nommée (« ohne Stundensatz ») : 0 € faute de taux n'est pas « rien à verser ».
+- **À savoir** : le serveur vérifie le droit, le mois et la date, pas la Freigabe. La feuille ne propose que les personnes freigegeben.
+
+## Le motif sous 8 heures (Zeiterfassung)
+Trou confirmé ; la correction d'A6 (6cbbf414bcf) vaut, la mienne est retirée. Preuve ajoutée, 300 mois inventés au centime : 230 décomptes feraient baisser le salaire, tous demandent maintenant un motif ; hier 92 n'en demandaient pas.
 
 ## Les 234 cas d'heures
 - Dans la feuille du Lohn-Monat : par mois, puis Baustelle, Person ou Tag. La personne coche, dit la raison une fois, règle. Rien n'est coché d'avance.
@@ -40,5 +49,9 @@ L'app ne garde nulle part « le salaire du mois est payé ». Il faut une place 
 - La page peut se fermer en route : les Schichten déjà réglées le restent, les autres restent ouvertes.
 
 ## Bancs
-Lohn, Abschluss, Zeitbefund, planspielFassung/direkt : 6 088 verts, 0 rouge. Zwilling et Vernetzung : 3 rouges déjà connus (kette-v4, schutz-v3, zeigen sans navigateur). Joué à 360 clair et sombre et à 1440 ; 768 pas joué.
-Fichiers d'autres fenêtres touchés, quelques lignes : `zeitbefund/repository.js` (`glocken: false`), `zeitbefund/maLohnSicht.js` (la cloche groupée).
+Lohn, Zeitbefund, Abläufe, Entscheidung, Verlauf, Vernetzung après fusion : 5 318 verts, 0 rouge. Base d'essai : Auszahlung 5/5, liste des migrations 24/24 ; avant la fusion aussi les droits par table 11/11 et la sauvegarde 7/7.
+Joué dans l'app montée : Auszahlung à 360 et 768 en entier, 1440 sombre jusqu'au formulaire ; heures en groupe à 360, 768 et 1440.
+Fichiers d'autres fenêtres touchés, quelques lignes : `zeitbefund/repository.js` (`glocken: false`), `zeitbefund/maLohnSicht.js` (la cloche groupée), `verlauf/aktionen.js` (2 libellés), la liste des migrations dans `vertretung-pglite.test.js`.
+
+## Vu à côté, pas touché
+Sur téléphone, le style « tel-premium » recolore les champs de `.tb-modul` : une date de la maison (`DatumFeld`) y montre deux textes superposés. Corrigé dans ma feuille seulement ; les autres écrans de `.tb-modul` avec une date sont à regarder.
