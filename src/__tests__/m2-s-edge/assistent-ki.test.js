@@ -117,6 +117,15 @@ describe("ce qui reste vrai · porte, clés, réponse", () => {
     const w = welt(); await ruf(w, { frage: "x", beispiele: Array.from({ length: 80 }, (_, i) => `Satz ${i}?`), woerter: ["Bude = Unterkunft", "Mail a@b.invalid = x"] });
     const n = w.rufe[0].body.messages[1].content; expect(n).toContain("Wörter des Betriebs: Bude = Unterkunft"); expect(n).not.toContain("b.invalid"); expect(n).toContain("Satz 59?"); expect(n).not.toContain("Satz 60?");
   });
+  it("compris, mais Wily ne sait pas le faire : « fehlt » avec le sens, jetons contrôlés ; la sûreté passe, bornée", async () => {
+    expect(await (await ruf(welt({ antwort: '{"art":"fehlt","sinn":"Den Stundensatz von ⟦P1⟧ ändern."}' }), { frage: "⟦P1⟧ kriegt mehr" })).json()).toEqual({ art: "fehlt", sinn: "Den Stundensatz von ⟦P1⟧ ändern." });
+    expect(await (await ruf(welt({ antwort: '{"art":"fehlt","sinn":"Den Satz von ⟦P7⟧ ändern."}' }), { frage: "⟦P1⟧ kriegt mehr" })).json()).toEqual({ art: "unklar" });
+    expect(await (await ruf(welt({ antwort: '{"art":"umschreibung","satz":"Wer ist frei?","sicher":250}' }), { frage: "wer kann" })).json()).toEqual({ art: "umschreibung", satz: "Wer ist frei?", sicher: 100 });
+  });
+  it("une consigne d'essai : lue sur la base de test, ignorée partout ailleurs", async () => {
+    const A = "Eine Anweisung zum Probieren, lang genug, damit sie zählt.", sys = async (url) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", anweisung: A }); return w.rufe[0].body.messages[0].content; };
+    expect(await sys("https://sbiwnyrmfroabvnbjslj.supabase.co")).toBe(A); expect(await sys("https://eine-andere-base.supabase.co")).toMatch(/Ohr von Wily/);
+  });
   it("le banc des modèles : seulement sur la base de test, seulement un modèle de la liste", async () => {
     const gemma = "@cf/google/gemma-4-26b-a4b-it", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
     expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", gemma)).toBe(gemma);

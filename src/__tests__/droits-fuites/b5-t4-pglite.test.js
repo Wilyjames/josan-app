@@ -56,11 +56,12 @@ describe("DROITS-FUITES T4 · Ma-4 (type sans catégorie) et Ma-6 (texte EL uniq
     expect((await q("select count(*)::int n from public.ma_dokumente"))[0].n).toBe(3);
   });
 
-  it("Ma-6 : l'EL reçoit 3 cloches, toutes « Ein Nachweis läuft in 30 Tagen ab. », aucun nom de type ; la Verwaltung garde les noms", async () => {
-    const texte = async (rolle) => (await q(`select n.text from public.notifications n join public.profiles p on p.id = n.empfaenger_id
-       where p.drole = $1 and n.typ = 'dokument_ablauf' order by 1`, [rolle])).map((r) => r.text);
-    expect(await texte("einsatzleiter")).toEqual(Array(3).fill("Ein Nachweis läuft in 30 Tagen ab."));
-    expect((await texte("verwaltung")).sort()).toEqual(NAMEN.map((n) => `${n} läuft in 30 Tagen ab.`).sort());
+  it("Ma-6 : drei Papiere, EINE Glocke (20261224013700) : l'EL reçoit un nombre, aucun nom de type ; la Verwaltung une liste, sans type non plus", async () => {
+    const glocken = async (rolle) => q(`select n.titel, n.text, n.typ from public.notifications n join public.profiles p on p.id = n.empfaenger_id
+       where p.drole = $1 and n.typ like 'dokument_ablauf%' order by 1`, [rolle]);
+    expect(await glocken("einsatzleiter")).toEqual([{ titel: "3 Dokumente laufen ab", text: "Nachweise der Mitarbeiter laufen ab.", typ: "dokument_ablauf_liste" }]);
+    const [liste, ...rest] = await glocken("verwaltung"); expect(rest).toEqual([]); expect(liste.titel).toBe("3 Dokumente laufen ab");
+    expect(liste.text).toMatch(/^Ablauf am \d\d\.\d\d\.\d{4} · 1 Person: Bert Brandt \(1\) · dazu 2 weitere, Namen in der Verwaltung$/); for (const n of NAMEN) expect(liste.text).not.toContain(n);
   });
 
   it("Ma-4 ② : TL, EL et QM ne voient que la relance du type libre ; le master (profil médical) voit les 3", async () => {

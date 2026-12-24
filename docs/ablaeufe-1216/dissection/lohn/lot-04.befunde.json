@@ -603,10 +603,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'.",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+    "beleg": "src/modules/lohn/lohnAusgleich.js:55"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/lohnAusgleich.js:81 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
+    "heute": "src/modules/lohn/lohnAusgleich.js:85 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
     "fehlt_de": "Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird."
    },
    "signal": {
@@ -618,7 +618,7 @@
      "nr": 1,
      "geste": "lohn.ausgleichRechnen",
      "titel_de": "Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt",
-     "beleg": "src/modules/lohn/lohnAusgleich.js:133",
+     "beleg": "src/modules/lohn/lohnAusgleich.js:137",
      "schreibt": "nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471)",
      "profil": "lohn",
      "auch": [],
@@ -983,13 +983,13 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207)",
    "ablauf": "DL.lohn.ausgleichFolgemonat",
-   "beleg": "src/modules/lohn/lohnAusgleich.js:133"
+   "beleg": "src/modules/lohn/lohnAusgleich.js:137"
   },
   {
    "quelle": "D4",
    "eintrag": "abschluss.monatOeffnen: Verlauf lohn/lohn_monat_wieder_geoeffnet (abschluss/repository.js:364)",
    "ablauf": "DL.lohn.ausgleichFolgemonat",
-   "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+   "beleg": "src/modules/lohn/lohnAusgleich.js:55"
   },
   {
    "quelle": "D4",

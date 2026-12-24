@@ -486,22 +486,22 @@
    ]
   },
   "src/modules/lohn/fuhrparkAbzug.js": {
-   "lignes": 126,
+   "lignes": 131,
    "tranches": [
     [
      1,
-     58,
-     "Fuhrpark-Lohnabzug (Doktrin Fuhrpark schlägt vor, Lohn entscheidet): Schlüssel state:lohnabzug_fuhrpark (nur lohn.write), Schalter fuhrpark:bussgeld_abzug (bussgeldAbzugAn); rechtFehler darfLohn(lohn_abzuege) nur wenn Rolle genannt (Z.41, sonst Server); monatOffen: Zielmonat lohnabzugZielMonat (freigegebene Paie → Folgemonat), geschlossen → Fehler, unter lohn:audit_fix_1208 failclosed (Z.49) = Schutz garde. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     62,
+     "Fuhrpark-Lohnabzug (Doktrin Fuhrpark schlägt vor, Lohn entscheidet): Schlüssel state:lohnabzug_fuhrpark (nur lohn.write), Schalter fuhrpark:bussgeld_abzug (bussgeldAbzugAn); rechtFehler darfLohn(lohn_abzuege) nur wenn Rolle genannt (Z.41, sonst Server); monatOffen: Zielmonat lohnabzugZielMonat (freigegebene Paie → Folgemonat), geschlossen → Fehler, unter lohn:audit_fix_1208 failclosed (Z.49) = Schutz garde. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 60856a9234f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     59,
-     101,
-     "uebersicht/bestaetigte (AUS: leer); bestaetigen: Vorschlag aus state:fuhrpark, Entscheidung status bestaetigt an state:lohnabzug_fuhrpark (sSet Z.90), Glocke Lohn-Vorschlag zurückgezogen, Glocke MA (wichtig) und dispo:fuhrpark, Verlauf lohn/fuhrpark_lohnabzug_bestaetigt (Z.97). Ereignis = Glocke fp-lohnabzug an dispo:lohn (fuhrpark/abzugTuer.js:92); nur Mensch entscheidet, Stufe 3."
+     63,
+     106,
+     "uebersicht/bestaetigte (AUS: leer); bestaetigen: Vorschlag aus state:fuhrpark, Entscheidung status bestaetigt an state:lohnabzug_fuhrpark (sSet Z.90), Glocke Lohn-Vorschlag zurückgezogen, Glocke MA (wichtig) und dispo:fuhrpark, Verlauf lohn/fuhrpark_lohnabzug_bestaetigt (Z.97). Ereignis = Glocke fp-lohnabzug an dispo:lohn (fuhrpark/abzugTuer.js:92); nur Mensch entscheidet, Stufe 3. · Lignes réancrées le 23.12 (diff depuis 60856a9234f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     102,
-     126,
-     "ablehnen: Grund Pflicht, Entscheidung abgelehnt (sSet Z.114), Glocken MA und Fuhrpark, Verlauf fuhrpark_lohnabzug_abgelehnt (Z.120). seriellesRepository mit torWache(lohn). Kein Zwillings-Regler, kein Auto-Bestätigen (Kommentar: rien n'est automatique)."
+     107,
+     131,
+     "ablehnen: Grund Pflicht, Entscheidung abgelehnt (sSet Z.114), Glocken MA und Fuhrpark, Verlauf fuhrpark_lohnabzug_abgelehnt (Z.120). seriellesRepository mit torWache(lohn). Kein Zwillings-Regler, kein Auto-Bestätigen (Kommentar: rien n'est automatique). · Lignes réancrées le 23.12 (diff depuis 60856a9234f) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen: dieselbe Tür entscheidet auch über « Verlorenes Material » (quelle material, id mla-…): offene Vorschläge kommen aus material/verlustLohnabzug1224.js, eine nicht gelesene Liste meldet materialUngelesen; Glocken gehen dann an Material statt Fuhrpark."
     ]
    ]
   },
@@ -586,7 +586,7 @@
     [
      401,
      470,
-     "Tageszeilen ÜZ/NZ/SZ/FZ/VMA mit AussendienstKnopf (Z.403), Lohnkosten (Grundlohn-Versionen, Funktionen inkl. implizit, Kategorien, Zuschläge, Mindest, VMA, AZK-Auszahlung Folgemonat, Gesamt), Hinweis kein Stundensatz und IstzeitFehltHinweis. Nur Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Tageszeilen ÜZ/NZ/SZ/FZ/VMA mit AussendienstKnopf (Z.403), Lohnkosten (Grundlohn-Versionen, Funktionen inkl. implizit, Kategorien, Zuschläge, Mindest, VMA, AZK-Auszahlung Folgemonat, Gesamt), Hinweis kein Stundensatz und IstzeitFehltHinweis. Nur Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      471,
@@ -641,7 +641,7 @@
     [
      1,
      140,
-     "Kopf und Importe von LohnBereich: meldeLohnDivergenz (Sentinelle), Verbandbuch (Schalter Arbeitsunfall), Postfach, MonatGeteilt, lohnSegmentMerken, RechnungsausgangImport, datevOhnePnr, freigabeNetz, Lohnausgleich, exportSpur-Quellen (lohnExportAblegen), Nachweis, Freigabe-Tür (lohnRepository, freigabeVorab), Rechte darfLohn, Sammel-Freigabe/-Rücknahme, Prüfassistent, MonatsAbschluss/abschlussPruefung, Fuhrpark-Abzug, Lohn-Einstellungen. Nur Importe und Hilfsfunktion sucheTrifft/eur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve."
+     "Kopf und Importe von LohnBereich: meldeLohnDivergenz (Sentinelle), Verbandbuch (Schalter Arbeitsunfall), Postfach, MonatGeteilt, lohnSegmentMerken, RechnungsausgangImport, datevOhnePnr, freigabeNetz, Lohnausgleich, exportSpur-Quellen (lohnExportAblegen), Nachweis, Freigabe-Tür (lohnRepository, freigabeVorab), Rechte darfLohn, Sammel-Freigabe/-Rücknahme, Prüfassistent, MonatsAbschluss/abschlussPruefung, Fuhrpark-Abzug, Lohn-Einstellungen. Nur Importe und Hilfsfunktion sucheTrifft/eur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
@@ -686,7 +686,7 @@
     [
      1008,
      1118,
-     "pdf (erzeugePremiumPdf, exportSpur pdf Z.1010) und excel (erzeugePremiumExcel, exportSpur excel Z.1038) nur freigegebene Zeilen, mit Abzugssperre und (unter FIX_GROS1) Abweichungsfrage; Render-Beginn: PruefassistentPanel (Z.1048) und VerbundenKnopf, Monatsleiste mit benannten Pfeilen (monatNachbarn unter FIX_GROS1). Nur Klick-Gesten, kein Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "pdf (erzeugePremiumPdf, exportSpur pdf Z.1010) und excel (erzeugePremiumExcel, exportSpur excel Z.1038) nur freigegebene Zeilen, mit Abzugssperre und (unter FIX_GROS1) Abweichungsfrage; Render-Beginn: PruefassistentPanel (Z.1048) und VerbundenKnopf, Monatsleiste mit benannten Pfeilen (monatNachbarn unter FIX_GROS1). Nur Klick-Gesten, kein Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1119,
@@ -696,7 +696,7 @@
     [
      1213,
      1309,
-     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1310,
@@ -706,7 +706,7 @@
     [
      1334,
      1482,
-     "FragmentRow: Chips (Konstat offen → Sprung Durchführung, ausgeschieden, ohne Satz, Ausfall, Krank/Urlaub/UP/Feiertag, Ausgleich, AZK, Abw. bez., Aufstockung, Vertrag fehlt), Beträge, Abzugspositionen, Auszahlung mit VMA; Freigabe-Knopf nur darfFreigeben, gesperrt bei Dokumentsperre oder vorab-Sperre (Z.1403), Rücknahme-Knopf (Z.1417); Detailzeilen mit Satzherkunft. Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve."
+     "FragmentRow: Chips (Konstat offen → Sprung Durchführung, ausgeschieden, ohne Satz, Ausfall, Krank/Urlaub/UP/Feiertag, Ausgleich, AZK, Abw. bez., Aufstockung, Vertrag fehlt), Beträge, Abzugspositionen, Auszahlung mit VMA; Freigabe-Knopf nur darfFreigeben, gesperrt bei Dokumentsperre oder vorab-Sperre (Z.1403), Rücknahme-Knopf (Z.1417); Detailzeilen mit Satzherkunft. Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1483,
@@ -726,12 +726,12 @@
     [
      1752,
      1874,
-     "Verlauf-PDF: kategorienVon, Büro-Soll, nachweisReihe, nachweisVerlaufPdfErzeugen, exportSpur pdf Nachweis-Vorlage (Z.1758); pdfUebersicht (mitarbeiterVerlaufDokument, exportSpur Z.1777); Ziel je Woche aus Vertrag; Exportknöpfe: Recht lohn_export NUR unter FIX_GROS1 geprüft (Z.1804), AUS = jeder mit Zugang zum Reiter exportiert (Schutzlücke); Verlaufstabelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve."
+     "Verlauf-PDF: kategorienVon, Büro-Soll, nachweisReihe, nachweisVerlaufPdfErzeugen, exportSpur pdf Nachweis-Vorlage (Z.1758); pdfUebersicht (mitarbeiterVerlaufDokument, exportSpur Z.1777); Ziel je Woche aus Vertrag; Exportknöpfe: Recht lohn_export NUR unter FIX_GROS1 geprüft (Z.1804), AUS = jeder mit Zugang zum Reiter exportiert (Schutzlücke); Verlaufstabelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1875,
      2004,
-     "Verlauf-Summe und Monats-Detail mit Aufstockung; KonditionenTab: KondGarde (FIX_GROS1: fieldset gesperrt ohne Recht), journal() schreibt Verlauf lohn/<aktion> bei Änderung (Z.1965), spur (Focus→Blur), darfK = darfLohn(lohn), setRegel schreibt sd.zuschlaege.regeln über setStammdaten mit eingefrorenen Lohnarten (Z.1987). Schreibgeste lohn.konditionenSetzen, Profil lohn, App-Eingabe. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve."
+     "Verlauf-Summe und Monats-Detail mit Aufstockung; KonditionenTab: KondGarde (FIX_GROS1: fieldset gesperrt ohne Recht), journal() schreibt Verlauf lohn/<aktion> bei Änderung (Z.1965), spur (Focus→Blur), darfK = darfLohn(lohn), setRegel schreibt sd.zuschlaege.regeln über setStammdaten mit eingefrorenen Lohnarten (Z.1987). Schreibgeste lohn.konditionenSetzen, Profil lohn, App-Eingabe. · Relu 24.12 : Sans Stundensatz, plus de 0,00 € : un mot ou un trait, au mois et au Verlauf ; VerlaufTab exporté. Affichage seul, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2005,

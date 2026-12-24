@@ -27,6 +27,8 @@ describe("der gehörte Text wird für Josan lesbar", () => {
     expect(textAufbereiten("ich brauche eine warnweste und ein signalhorn")).toBe("Ich brauche eine warnweste und ein signalhorn");
     expect(textAufbereiten("wir achten auf die nächsten schichten")).toBe("Wir achten auf die nächsten schichten");
     expect(textAufbereiten("")).toBe("");
+    expect(textAufbereiten("ich brauche einen vorschlag von zweihundert euro")).toBe("Ich brauche einen Vorschuss von 200 Euro");
+    expect(textAufbereiten("ich habe einen vorschlag für das büro")).toBe("Ich habe einen vorschlag für das büro");
   });
 });
 

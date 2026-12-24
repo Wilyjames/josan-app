@@ -343,11 +343,13 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     if (fahrer.stand !== "fehlt") {
       const g = gruppeWeg.get(u.id);
       const bedarf = { engagementId: u.id, baustelle: u.e.baustelle, segment: u.segment, personen: u.plaetze, personIds: team };
+      const uebergabeVon = (f) => belegtVor.some((z) => z && z.ressourceId === f.id && z.personId && (S.personen.has(z.personId) || S.scheine.has(z.personId)) && istSegment(z.segment) && ueberlappt(z.segment, u.segment)) || !!(g && g.fahrzeugId === f.id);
+      bedarf.eigeneFz = new Set(nach.fahrzeug.fahrzeuge.filter((f) => f && f.eigenschaften && f.eigenschaften.ohneTuevDatum === true && uebergabeVon(f)).map((f) => f.id));   // fix:fahrzeug_ohne_tuev_datum_1224 : le véhicule que cette équipe conduit déjà lui reste
       l = nach.fahrzeug.fahrzeuge.filter((f) => f && !gesperrteFz.has(f.id)).map((f) => {
         const x = fahrzeugEignung(f, bedarf, { belegt: belegtNach });
         if (!x.ok) return { f, ok: false, gruende: x.gruende };
         const eigen = belegtNach.some((z) => z && z.ressourceId === f.id && z.personId && team.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, u.segment));
-        const uebergabe = !eigen && (belegtVor.some((z) => z && z.ressourceId === f.id && z.personId && (S.personen.has(z.personId) || S.scheine.has(z.personId)) && istSegment(z.segment) && ueberlappt(z.segment, u.segment)) || (g && g.fahrzeugId === f.id));
+        const uebergabe = !eigen && uebergabeVon(f);
         return { f, ok: true, art: eigen ? "bleibt" : uebergabe ? "uebergabe" : "neu", sicher: x.sicher && fahrer.stand === "ok", wechsel: !eigen, fahrerId: fahrer.personId || null, gruende: x.gruende };
       });
     }

@@ -52,6 +52,15 @@ describe("dans les trois plans", () => {
     const a = dreiPlaene(STAND, { heute, ziel: ZIEL, rolle: "chefin" }), b = dreiPlaene(STAND, { heute, ziel: ZIEL, rolle: "chefin", lernen: false });
     expect(a.ziel.gelernt).toEqual([]); expect(a.ziel.annahmen).toEqual(b.ziel.annahmen); expect(a.ziel.personenJeSchicht).toBe(b.ziel.personenJeSchicht);
   });
+  it("A1 : une leçon écrite pour ce Kunde change l'équipe et l'heure du plan suivant, et le dit ; sans leçon, le même plan qu'hier", () => {
+    const w2 = JSON.parse(JSON.stringify(weeks)); for (const w of w2) for (const b of w.blocks) b.days.forEach((d, i) => { if (b.titles[i] === "Baustelle 01") d.kunde = "Kunde Eins"; });
+    const S2 = { ...STAND, weeks: w2 }, l = [{ id: "l1", text: "Dort immer 2 Leute, 21 bis 5 Uhr", bereich: "plan", geltung: { kunde: "Kunde Eins" }, quelle: { verlaufIds: ["v"] }, am: "2026-11-29T10:00:00Z", ereignisse: [] }];
+    const ohne = dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin" }), mit = dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin", lehren: l });
+    expect(ohne.ziel.gelernt).toEqual([]); expect(dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin", lehren: [] }).ziel).toEqual(ohne.ziel);
+    expect(ohne.ziel.personenJeSchicht).not.toBe(2); expect(mit.ziel.personenJeSchicht).toBe(2); expect(mit.ziel.schicht).toMatchObject({ von: "21:00", bis: "05:00" });
+    expect(mit.ziel.gelernt.map((x) => x.text).join(" ")).toMatch(/Laut einer Lehre: 21:00–05:00 statt .* Uhr\. Laut einer Lehre: 2 statt \d+ Leute je Schicht\./u);
+    expect(dreiPlaene(S2, { heute, ziel: { ...ZIEL, anzahl: 3 }, rolle: "chefin", lehren: l }).ziel.personenJeSchicht).toBe(3);
+  });
   it("mémoire allumée : l'équipe suit ce qui a été gebraucht, avec l'avant et l'après", () => {
     const vor = dreiPlaene(STAND, { heute, ziel: ZIEL, rolle: "chefin", lernen: false });
     schalterLeserSetzen(() => ({ "zwilling:ein_gedaechtnis_1224": "an" }));

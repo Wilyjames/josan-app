@@ -13,7 +13,7 @@
 //  commune (`lohnMonatArgumente`, Ausgleich compris). Rien n'est calculé ici
 //  que la soustraction.
 // ============================================================
-import { gleicherName } from "../../lib/format.js"; import { erstattungenIm } from "../kraftstoff/erstattung1224.js";
+import { gleicherName } from "../../lib/format.js"; import { pfaendungenImMonat } from "./pfaendungRegel.js"; import { erstattungenIm } from "../kraftstoff/erstattung1224.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { auditFix1208An } from "./auditFix1208.js";
 
@@ -39,7 +39,7 @@ const monatVon = (x) => String(x || "").slice(0, 7);
  *  de paie de cet homme n'existe pas ce mois-là (« une ignorance n'est pas une limite »).
  *  `vorschuesse` : les Anträge (typ « vorschuss », `abzuege: [{ monat, betrag }]`) ;
  *  `kraftstoff` : les Lohnabzüge carburant (`status`, `maName`, `monat`, `betrag`). */
-export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [], maId = null } = {}) {
+export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [], maId = null, pfaendungen = null } = {}) {
   const m = monatVon(monat);
   if (!m) return null;
   // n°321 : la ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
@@ -61,7 +61,8 @@ export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kr
   for (const l of kraftstoff || []) if (l && l.status === "bestaetigt" && seiner(l)) for (const e of erstattungenIm(l, m)) schon -= +e.betrag;   // 24.12.2026 : zurückgegebenes Geld (erstattung1224.js)
   for (const l of [...(kraftstoff || []), ...(alles ? fuhrpark || [] : [])])
     if (l && l.status === "bestaetigt" && seiner(l) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
-  return Math.max(0, Math.round((brutto - schon) * 100) / 100);
+  const pf = pfaendungen ? pfaendungenImMonat(pfaendungen, m, { maId: r.maId || maId, name }).reduce((s, x) => s + x.betrag, 0) : 0;   // 24.12.2026 : la Pfändung passe après les autres retenues ; ce qu'elle prendra n'est plus libre pour un Vorschuss
+  return Math.max(0, Math.round((Math.min(brutto, brutto + (+r.vma || 0) - pf) - schon) * 100) / 100);
 }
 
 /** M3 08.12 (audit Lohn n°18) — sous `lohn:audit_fix_1208`, la ligne de paie de cet homme par `maId` quand le nom de la

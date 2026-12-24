@@ -133,7 +133,7 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-12-24.3";
+const FUNKTION_VERSION = "assistent-ki 2026-12-24.4";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -144,11 +144,14 @@ export function modellWahl(gewuenscht: unknown, url: string, gesetzt = ""): stri
   const m = String(gewuenscht ?? "");
   return url.includes(TEST_BASIS) && MODELLE_TEST.includes(m) ? m : gesetzt || STANDARD_MODELL;
 }
+/** Le banc de la consigne : sur la base de TEST seulement, l'appel peut en essayer une autre. Ailleurs, le champ est ignoré. */
+export const anweisungWahl = (gewuenscht: unknown, url: string, fest: string): string =>
+  url.includes(TEST_BASIS) && typeof gewuenscht === "string" && gewuenscht.length > 40 ? gewuenscht.slice(0, 8000) : fest;
 // ---- /modell
 
 // Le premier objet JSON de la réponse : les modèles ouverts entourent parfois
 // le JSON de texte ou d'une clôture ```json. Illisible : null (→ « unklar »).
-function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unknown; text?: string } | null {
+function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unknown; sinn?: string; sicher?: unknown; text?: string } | null {
   if (typeof inhalt !== "string") return null;
   const a = inhalt.indexOf("{"), b = inhalt.lastIndexOf("}");
   if (a < 0 || b <= a) return null;
@@ -156,19 +159,20 @@ function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unkno
 }
 
 const SYSTEM = [
-  "Du bist der Übersetzer von Wily, dem Assistenten einer Bahn-Sicherungsfirma (Dienstplan, Baustellen, Fahrzeuge, Unterkunft, Material, Lohn, Leistungsnachweise).",
-  "Deine EINZIGE Aufgabe: die Frage oder Bitte des Nutzers in GENAU EINEN deutschen Satz umformulieren,",
-  "der so gebaut ist wie einer der Beispielsätze. Du beantwortest die Frage NICHT und erfindest keine Fakten.",
-  "Der Nutzer schreibt Umgangssprache, Dialekt, mit Tippfehlern oder in einer anderen Sprache. Suche den Beispielsatz, der dieselbe Sache meint, und übernimm seinen Wortlaut so genau wie möglich;",
-  "setze nur Person, Baustelle, Kunde, Tag, Uhrzeit, Menge und Funktion aus der Frage ein.",
-  "Eine Frage bleibt eine Frage, ein Auftrag bleibt ein Auftrag. Sagt der Nutzer nicht, dass etwas geschehen soll, mach keinen Auftrag daraus.",
-  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde) übernimmst du unverändert aus der Frage; erfinde keine neuen.",
-  "Steht im Beispielsatz ein Platzhalter, den die Frage nicht hat, nimm einen anderen Beispielsatz oder lass ihn weg.",
-  "Einen Tag, eine Woche, einen Monat oder eine Zahl nennst du nur, wenn der Nutzer sie nennt; heute, morgen und übermorgen lässt du stehen.",
-  "Kürzel und Uhrzeiten übernimmst du. Es heißt: SA, Sakra = Sicherungsaufsicht; SI, SiPo = Sicherungsposten; BÜP = Bahnübergangsposten; BE, BAE = Bahnerder; SAS = Schaltantragsteller; LN = Leistungsnachweis; KW = Kalenderwoche; LV = Leistungsverzeichnis.",
-  "Passen zwei Beispielsätze gleich gut und meinen sie Verschiedenes, antworte {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]}.",
-  "Hat die Frage nichts mit der Firma zu tun oder passt kein Beispielsatz, antworte {\"art\":\"unklar\"}.",
-  "Antworte NUR mit JSON, ohne weiteren Text: {\"art\":\"umschreibung\",\"satz\":\"…\"} oder {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]} oder {\"art\":\"unklar\"}.",
+  "Du bist das Ohr von Wily, dem Assistenten einer Bahn-Sicherungsfirma (Dienstplan, Baustellen, Fahrzeuge, Unterkunft, Material, Lohn, Rechnungen, Leistungsnachweise).",
+  "Der Nutzer schreibt oder spricht Umgangssprache, Dialekt, mit Tippfehlern, in Stichworten oder in einer anderen Sprache. Du verstehst, was er will, und sagst es Wily in gutem Deutsch. Du beantwortest nichts und erfindest nichts.",
+  "Unten stehen Beispielsätze: Das kann Wily.",
+  "1) Meint ein Beispielsatz dieselbe Sache, gib ihn zurück: {\"art\":\"umschreibung\",\"satz\":\"…\",\"sicher\":0-100}. Übernimm seinen Wortlaut und setze Person, Baustelle, Kunde, Tag, Uhrzeit, Menge, Betrag, Funktion und Nachrichtentext aus der Frage ein.",
+  "Eine etwas breitere Frage ist in Ordnung, wenn die Antwort darin steht (gefragt: Geburtstage im Januar; Beispielsatz: Wer hat bald Geburtstag?).",
+  "2) Passen zwei Beispielsätze gleich gut und meinen sie Verschiedenes: {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]}. Nur wenn beide wirklich gemeint sein können.",
+  "3) Verstehst du den Nutzer, aber kein Beispielsatz meint dieselbe Sache: {\"art\":\"fehlt\",\"sinn\":\"…\"}, sinn = ein kurzer klarer deutscher Satz mit allem, was er will. Nimm NIE einen Beispielsatz, der nur ein Wort gemeinsam hat.",
+  "4) Unsinn, Witz, privat oder unverständlich: {\"art\":\"unklar\"}.",
+  "Regeln: Frage bleibt Frage, Auftrag bleibt Auftrag. Wer etwas ändern, melden, eintragen oder schicken will, bekommt keine Frage zurück; wer nur fragt, bekommt keinen Auftrag.",
+  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde), ⟦G1⟧ (Betrag) übernimmst du unverändert aus der Frage; erfinde keine und tausche sie nicht.",
+  "Tag, Woche, Monat, Uhrzeit und Zahlen kommen nur aus der Frage, nie aus dem Beispielsatz. Nennt die Frage keinen Tag, nennst du keinen. heute, morgen, übermorgen und Wochentage lässt du stehen.",
+  "Eine Nachricht (schreib, sag, erinnere, frag … dass) ist: Schreib ⟦P1⟧, dass …",
+  "Es heißt: SA, Sakra = Sicherungsaufsicht; SI, SiPo = Sicherungsposten; BÜP = Bahnübergangsposten; BE, BAE = Bahnerder; SAS = Schaltantragsteller; LN = Leistungsnachweis; KW = Kalenderwoche; LV = Leistungsverzeichnis; G25 = Untersuchung für Fahrer.",
+  "Antworte NUR mit einem JSON-Objekt, ohne weiteren Text.",
 ].join(" ");
 
 // ---- uebersetzen — 24.12.2026 (ordre du Chef, kom-a3) : le SECOND métier, mêmes portes, même noircissement.
@@ -275,7 +279,7 @@ const behandeln = async (req: Request): Promise<Response> => {
           // un modèle qui « réfléchit » d'abord dépense sa réponse en pensées : on le lui coupe
           ...(modell.includes("glm-") || modell.includes("gemma-4") ? { chat_template_kwargs: { enable_thinking: false } } : {}),
           temperature: 0.1, max_tokens: uebersetzen ? 900 : 200,
-          messages: [{ role: "system", content: uebersetzen ? SYSTEM_UEBERSETZEN : SYSTEM }, { role: "user", content: nutzer }],
+          messages: [{ role: "system", content: uebersetzen ? SYSTEM_UEBERSETZEN : anweisungWahl(body?.anweisung, Deno.env.get("SUPABASE_URL") || "", SYSTEM) }, { role: "user", content: nutzer }],
         }),
       });
       // F3 (24.12.2026) : EINE Wiederholung bei Netzfehler oder 502/503/504, in derselben Frist (die Frage schreibt nichts)
@@ -292,7 +296,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (r.status === 429) return json({ error: "KI ausgelastet" }, 429);
     if (!r.ok) return json({ error: "KI nicht erreichbar" }, 502);
     const inhalt = daten?.choices?.[0]?.message?.content;
-    let a: { art?: string; satz?: string; saetze?: unknown; text?: string } | null = null;
+    let a: { art?: string; satz?: string; saetze?: unknown; sinn?: string; sicher?: unknown; text?: string } | null = null;
     a = jsonAus(inhalt);
     if (uebersetzen) {
       const text = a && a.art === "uebersetzung" ? String(a.text ?? "").trim() : "";
@@ -303,8 +307,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     const erlaubt = new Set(frage.match(JETON) || []);
     const gilt = (x: unknown) => { const t = String(x ?? "").trim(); return t && t.length <= MAX_SATZ && !(t.match(JETON) || []).some((j) => !erlaubt.has(j)) ? t : ""; };
     const saetze = [...new Set((a?.art === "auswahl" && Array.isArray(a.saetze) ? a.saetze : a?.art === "umschreibung" ? [a.satz] : []).map(gilt).filter(Boolean))].slice(0, 3);
+    if (a?.art === "fehlt") { const sinn = gilt(a.sinn); return json(sinn ? { art: "fehlt", sinn } : { art: "unklar" }); }
     if (!saetze.length) return json({ art: "unklar" });
-    return json(saetze.length > 1 ? { art: "auswahl", saetze } : { art: "umschreibung", satz: saetze[0] });
+    return json(saetze.length > 1 ? { art: "auswahl", saetze } : { art: "umschreibung", satz: saetze[0], ...(Number.isFinite(Number(a?.sicher ?? NaN)) ? { sicher: Math.max(0, Math.min(100, Math.round(Number(a?.sicher)))) } : {}) });
   } catch (e) {
     // S-EDGE-12 : l'exception n'est plus avalée — son NOM seul va au journal
     // (jamais son texte : il peut porter un morceau de la phrase ou de l'adresse appelée).

@@ -28,7 +28,7 @@
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { schalterAn } from "../../lib/schalterKarte.js"; import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { lohnGruppeResolver, lohnStammZeile, lohnSonderfallName } from "./lohnGruppeMaId.js"; import { abzuegeJeFiche } from "./lohnGruppeAbzuege.js";   /* lohn:gruppe_maid_1122 (AUS = null : le regroupement par nom d'aujourd'hui) */ import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
-import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
+import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js"; import { vmaMinVon } from "../../lib/ausfallVorOrt1224.js"; import { motiveIn, motivStunden, motivSumme, MOTIV_LOHNART } from "./ausfallMotiv1224.js"; import { pfaendungAbzug, PFAENDUNG_WORT, WEITERER_ABZUG } from "./pfaendungRegel.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : clé A22, lue sans backendFlag
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
@@ -401,7 +401,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // paie qu'UN VMA. Ici on cumule ; le jugement tombe une fois par jour, plus bas (`vmaJeTag`).
       const tk = e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10);
       const jeTag = vmaJeTag.get(A) || new Map(); vmaJeTag.set(A, jeTag);
-      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t); const ad = vmaAussendienstSatz(sd, (lohnStamm(g ? g.sd : sd, g ? g.e.name : e.name) || {}).ma, e, tk); if (ad > (t.aussendienst || 0)) t.aussendienst = ad;   // LN-OPTIMIERUNG ⑦ : ein Außendienst-Tag (Code 999, markiert) zahlt seinen Satz statt der 8 €
+      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += vmaMinVon(e, L.netMin); if (e.ausfallOrt) { t.ausfall = [...(t.ausfall || []), { ...e.ausfallOrt, baustelle: e.baustelle || "", weekTag: e.weekTag, block: e.block, d: e.tag }]; } t.bisher = (t.bisher || 0) + (+L.netMin || 0); jeTag.set(tk, t); const ad = e.ausfallOrt && e.ausfallOrt.st === "nein" ? 0 : vmaAussendienstSatz(sd, (lohnStamm(g ? g.sd : sd, g ? g.e.name : e.name) || {}).ma, e, tk); if (ad > (t.aussendienst || 0)) t.aussendienst = ad;   // LN-OPTIMIERUNG ⑦ : ein Außendienst-Tag (Code 999, markiert) zahlt seinen Satz statt der 8 €
     }
     A.rows.push({ ...e, L });
   } for (const e of doppelGemerkt) { const A = map[G ? G.einsatz(e).key : namensSchluessel(e.name)]; if (A) (A.doppelzeilen || (A.doppelzeilen = [])).push({ id: e.id, datum: isoDay(new Date(e.date)), funktion: e.funktion || "", baustelle: e.baustelle || "", weekTag: e.weekTag || null, block: e.block != null ? e.block : null, tag: e.tag != null ? e.tag : null }); }   // C2 : für den Prüfassistenten (« doppelte_stunden »)
@@ -481,7 +481,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
     A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0) + (A.ausgleich || 0));   /* B-13 : + das AZK-Geld (nur ab Stichtag gesetzt) · LN-ABGLEICH : + der Ausgleich des Vormonats */ if (A.brutto < 0 && A.ausgleich < 0) { const off = geldLinie(Math.min(-A.ausgleich, -A.brutto)); A.ausgleichOffen = off; A.ausgleich = geldLinie(A.ausgleich + off); A.ausgleichNachberechnung = geldLinie(A.ausgleich + (A.ausgleichAzkEuro || 0)); A.brutto = geldLinie(A.brutto + off); } if (A.brutto < 0 && A.azkAufbauEuro > 0) { const vor = A.azkAufbauEuro, kap = geldLinie(Math.min(vor, -A.brutto)); A.azkAufbauEuro = geldLinie(vor - kap); A.azkAufbauStunden = rund2((A.azkAufbauStunden || 0) * (A.azkAufbauEuro / vor)); A.azkAuszahlung = geldLinie(A.azkAuszahlung + kap); A.azkEinbehaltGekappt = kap; A.brutto = geldLinie(A.brutto + kap); }   // LN-ABGLEICH · BRUTTO NIE < 0 : ein negativer Ausgleich wird höchstens bis zum Brutto verrechnet (der Rest bleibt OFFEN, `ausgleichOffen`, sichtbar) ; der AZK-Einbehalt ist schon im Nachweis gedeckelt (azkFolgemonat.js ③) — dies ist nur das Netz, falls die beiden Rechnungen auseinanderliefen
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
-    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = t.aussendienst || vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
+    for (const [tk, t] of vmaJeTag.get(A) || new Map()) { const vmaSatz = t.aussendienst || vmaTagesSatz(t.min, t.regel); if (t.ausfall) { const vorher = t.aussendienst || vmaTagesSatz(t.bisher, t.regel); if (vorher || vmaSatz) (A.vmaAusfall || (A.vmaAusfall = [])).push({ tag: tk, vorher, nachher: vmaSatz, offen: t.ausfall.some((x) => x.st === "offen"), teile: t.ausfall }); } if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
     A.vma = geldLinie(A.vmaExakt + (A.ausgleichVma || 0));   // lohn:nachtrag_vma_1224 : + der Unterschied des Vormonats, in derselben Zeile
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
@@ -755,7 +755,7 @@ export function zuschlagNamen(sd, monat = null) {
  *
  *  @returns {Map<string, number>} nom → total retenu, en euros.
  */
-export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fuhrpark = [], sd = null } = {}) {   // T07 : `fuhrpark` = décisions CONFIRMÉES par le Lohn (lohn/fuhrparkAbzug.js) ; vide par défaut et tant que fuhrpark:bussgeld_abzug est AUS
+export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fuhrpark = [], sd = null, pfaendungen = null } = {}) {   // T07 : `fuhrpark` = décisions CONFIRMÉES par le Lohn (lohn/fuhrparkAbzug.js) ; vide par défaut et tant que fuhrpark:bussgeld_abzug est AUS
   const m = String(monat || "").slice(0, 7);
   const out = new Map();
   // 03.09.2026, rejeu des cas ecartes sans avoir ete joues (banc
@@ -795,7 +795,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
   //  bouge pas d'un centime — il reste le `Map<nom, euros>` que tous les
   //  lecteurs connaissent, et la propriété est non énumérable.
   // ============================================================
-  const positionen = new Map(); const einzeln = []; Object.defineProperty(out, "einzeln", { value: einzeln, enumerable: false }); Object.defineProperty(out, "sd", { value: sd, enumerable: false });   // lohn:gruppe_maid_1122 (M3.w12b) : chaque coupe et les Stammdaten, non énumérables — lus par lohnGruppeAbzuege.js sous AN seulement
+  const positionen = new Map(); const einzeln = []; Object.defineProperty(out, "einzeln", { value: einzeln, enumerable: false }); Object.defineProperty(out, "sd", { value: sd, enumerable: false }); Object.defineProperty(out, "pfaendungen", { value: pfaendungen && m ? (person, frei) => pfaendungAbzug(pfaendungen, m, person, frei) : null, enumerable: false });   // lohn:gruppe_maid_1122 (M3.w12b) : chaque coupe et les Stammdaten, non énumérables — lus par lohnGruppeAbzuege.js sous AN seulement
   Object.defineProperty(out, "positionen", { value: positionen, enumerable: false });
   if (!m) return out;
   // 03.09.2026, 2e tour du rejeu (banc
@@ -1025,7 +1025,8 @@ export function mitAbzuegen(res, jeMa) {
   };
   const rows = res.rows.map((A) => {
     const a = abzugFuer(A);
-    return { ...A, ...zeile(A, a.betrag), abzugPositionen: a.positionen };
+    const pf = jeMa && jeMa.pfaendungen ? jeMa.pfaendungen(A, rund2(brutto(A) + vmaVon(A) - a.betrag)) : { summe: 0, je: [] };   // lohn:pfaendung_1224 : après Brutto + VMA et après les autres retenues
+    return { ...A, ...zeile(A, rund2(a.betrag + pf.summe)), abzugPositionen: [...a.positionen, ...pf.je.filter((p) => p.betrag).map((p) => ({ betrag: p.betrag, bezeichnung: PFAENDUNG_WORT }))], ...(pf.je.length ? { pfaendung: pf.summe, pfaendungen: pf.je } : {}) };
   });
   // ============================================================
   //  03.09.2026 — PROPRIETAIRE TRANCHE (Q11) : LE MOIS SANS HEURES MAIS AVEC UNE
@@ -1253,18 +1254,19 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     const ja = auswahl.rows.filter((A) => abgerechnetWort(abgerechnet, A) === "ja").length;
     return [`${ja}/${auswahl.rows.length}`];
   };
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + (agAn ? AUSGLEICH_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
+  const mot = motiveIn(auswahl.rows), motF = (f) => mot.map((m) => f(m.id).toFixed(2));   // 24.12 : les heures Kurzarbeit / Schlechtwetter, seulement quand le mois en porte
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + mot.map((m) => `${m.name}Stunden;`).join("") + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + (agAn ? AUSGLEICH_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
     + (vmaAn ? VMA_SPALTEN + ";" : "")
     + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name, A), A.count, stundenDez(A).toFixed(2), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), ...azkF(A), ...agF(A), rund2(A.brutto).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), kat(A), ...motF((id) => motivStunden(A, id)), ...miF(A), ...azkF(A), ...agF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, stundenDezSumme(auswahl.rows).toFixed(2), rund2(S.grund).toFixed(2),
-    rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), ...azkF(azkSumme), ...agF(azkSumme), rund2(S.brutto).toFixed(2),
+    rund2(S.zuschlagSum).toFixed(2), kat(S), ...motF((id) => motivSumme(auswahl.rows, id)), ...miF(miSumme), ...azkF(azkSumme), ...agF(azkSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
   if (azkAn || agAn) out += esc("Hinweis: " + [azkAn ? AZK_SPALTE + " = AZK-Geld des Monats (Abbau + ausgezahlter Aufbau des Vormonats - einbehaltener Aufbau, Lohnarten 1007/1008/1009)" : "", agAn ? AUSGLEICH_SPALTE + " = Ausgleich des wieder geöffneten Vormonats (Lohnarten 1012/1013)" : ""].filter(Boolean).join(" · ") + " - im Brutto enthalten") + "\n";
   return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
@@ -1578,6 +1580,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
         lohnart: KATEGORIE_LOHNART[id], bezeichnung: k.kuerzel,
         stunden: rund2(k.stunden - (datevStundenBezahltAn() ? +k.stundenUnbezahlt || 0 : 0)), betrag: rund2(k.summe) });   // P7-LOHN : AN, seulement les heures payées
     }
+    for (const m of motiveIn([A])) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: MOTIV_LOHNART[m.id], bezeichnung: `${m.name} (Stunden)`, stunden: rund2(motivStunden(A, m.id)), betrag: 0 });   // 24.12 : des heures pour le Steuerberater, aucun euro
     for (const z of Object.values(A.zuschlaege)) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
@@ -1619,11 +1622,13 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     //  et se lit dans la colonne Abzüge du Lohn-Monat — l'ÉCRAN montre les
     //  décisions, le FICHIER comptable garde la ligne unique.
     // ------------------------------------------------------------
-    if (A.abzuege) {
+    if (rund2(A.abzuege - (A.pfaendung || 0))) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
         lohnart: 2000, bezeichnung: "Abzuege (Vorschuss/Kraftstoff)",
-        stunden: 0, betrag: rund2(-A.abzuege) });
+        stunden: 0, betrag: rund2(-(A.abzuege - (A.pfaendung || 0))) });
     }
+    for (const p of A.pfaendungen || []) if (p.betrag) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: p.lohnart,
+      bezeichnung: (p.neutral ? WEITERER_ABZUG : PFAENDUNG_WORT) + (p.aktenzeichen ? ` (${p.aktenzeichen})` : ""), stunden: 0, betrag: rund2(-p.betrag) });   // 24.12 : la Pfändung a sa ligne et sa Lohnart (Konditionen)
     // Q49 (02.09.2026, agents) — « le fichier DATEV ne porte AUCUNE ligne pour
     // l'arrondi qu'il subit ». La somme des Lohnarten valait Brutto − Abzüge,
     // jamais l'euro VERSÉ : en régime « euro », le Steuerberater déclarait
