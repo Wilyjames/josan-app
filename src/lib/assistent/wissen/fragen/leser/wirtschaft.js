@@ -23,7 +23,7 @@ function baustellenDerFrage(x) {
   const nr = klein(x.f.auftrag); if (!nr) return [];
   return [...new Set(allEinsaetze({ weeks: x.weeks }).filter((e) => klein(e.anr) === nr).map((e) => txt(e.baustelle)).filter(Boolean))];
 }
-function karten(x) {
+export function karten(x) {
   const alle = liste(x.q.wirtschaftBild.baustellen);
   const orte = baustellenDerFrage(x).map(klein);
   return { alle, meine: alle.filter((k) => orte.includes(klein(k.titel)) || (x.f.kunde && klein(k.kunde) === klein(x.f.kunde))) };
@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -65,21 +65,22 @@ const kat = (k) => KAT_LABEL[k] || k;
 /** Eine Kostenart der Frage, wenn das Verstehen sie nennt (f.kostenart = Schlüssel der Kategorie). */
 const artPasst = (x, k) => !txt(x.f.kostenart) || klein(k) === klein(x.f.kostenart);
 /** Die Summen eines Monats je Kategorie, mit der Rechnung des Kosten-Inventars. */
-function monatKosten(x, mk, eins) {
+export function monatKosten(x, mk, eins) {
   const { positionen, einstellungen } = x.q.wirtschaftKosten, fenster = periodenFenster("monat", anker(mk));
   const inv = kostenInventar({ kostenPositionen: positionen, einstellungen, periode: "monat", ankerIso: anker(mk), satzBasis: fenster ? satzBasisImFenster(eins, fenster.von, fenster.bis) : {} });
   return new Map(inv.filter((r) => r.anzahl && artPasst(x, r.kategorie)).map((r) => [r.kategorie, r.summe]));
 }
-const summe = (m) => runden([...m.values()].reduce((s, n) => s + n, 0));
+export const summe = (m) => runden([...m.values()].reduce((s, n) => s + n, 0));
 const veraendert = (d) => (d > 0 ? `${euro(d)} mehr` : d < 0 ? `${euro(-d)} weniger` : "gleich viel");
-const OHNE_LOHN = "Löhne sind hier nicht dabei.";
+export const OHNE_LOHN = "Löhne sind hier nicht dabei.";
 
 /** Les coûts d'UN mois, par sorte ; « Fahrtkosten » : la part Kraftstoff, et ce que l'app ne compte pas est dit. */
 export function monatsKostenAntwort(x) {
   const mk = x.f.zeit.monat, wort = monatWort(mk), m = monatKosten(x, mk, allEinsaetze({ weeks: x.weeks })), laeuft = mk >= x.heute.slice(0, 7) ? ` ${wort} ist noch nicht vorbei.` : "";
   if (/fahrt|reise/i.test(x.f.text)) return satz(m.get("kraftstoff") ? `${wort}: ${euro(m.get("kraftstoff"))} für Kraftstoff.` : `${wort}: Es ist kein Kraftstoff ausgezahlt.`, [], { ziel: KOSTEN, grenze: `Fahrtkosten als eine Zahl führt die App nicht. Die Kosten der Fahrzeuge stehen im Fuhrpark, dieser Betrag ist nur der Kraftstoff.${laeuft}` });
   if (!m.size) return satz(`Für ${wort} sind keine Kosten erfasst.`, [], { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
-  return satz(`${wort}: ${euro(summe(m))} Kosten.`, [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ text: `${kat(k)}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+  const G = [...m].sort((a, b) => b[1] - a[1]);
+  return satz(/größt/i.test(x.f.text) ? `${wort}: Am meisten kostet ${kat(G[0][0])}, ${euro(G[0][1])} von ${euro(summe(m))}.` : `${wort}: ${euro(summe(m))} Kosten.`, G.map(([k, n]) => ({ text: `${kat(k)}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
 }
 
 export const WIRTSCHAFT = {

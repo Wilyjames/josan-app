@@ -1,0 +1,21 @@
+// S1-FRAGEN · zwanzig neue Fragen für den Fuhrpark (24.12.), wie man spricht : ein Test je Frage. Erfundene Namen, Kennzeichen und Beträge.
+import { describe, it, expect } from "vitest";
+import { jede, frag, text, mit } from "./hilfe-neu-1224.js";
+import { welt } from "./welt.js";
+
+const mitF = (f) => { const F = structuredClone(welt().fragen.fuhrpark.wert); f(F); return mit("fuhrpark", F); };
+describe("Fuhrpark", () => {
+  jede("fuhrpark", [
+    ["welche autos ham bald tüv", "fz-f3", "Bei 1 Fahrzeug läuft der TÜV"], ["Welches Auto steht heute rum?", "fz-f1", "1 Fahrzeug ist frei"], ["Wer fährt den Sprinter?", "fz-f6", "MU-ST 1 (Sprinter) fährt mit Max Muster"], ["Wo steht das Auto MU-ST 1?", "fz-f8", "zugeordnet: Max Muster"], ["Welches Auto hat Max Muster?", "fz-f6", "Max Muster fährt MU-ST 1"],
+    ["Wann wurde MU-ST 1 übergeben?", "fz-f11", "zuletzt übernommen von Max Muster am 01.12.2026"], ["Gibt es offene Schäden?", "fz-f7", "1 Panne"], ["Welches Auto ist das älteste?", "koo-f7", "Baujahr und Erstzulassung führt die App nicht"], ["Welche Autos sind nicht versichert?", "fz-f12", "Bei 3 von 4 Fahrzeugen"], ["Was hat die Reparatur gekostet?", "fz-f13", "200,00 € für Reparaturen, bei 2 Einträgen"],
+    ["Welches Auto braucht einen Ölwechsel?", "koo-f7", "Ölwechsel führt die App nicht"], ["Wer hat keinen Führerschein?", "fz-f4", "keinen gültigen Führerschein"], ["Wer hatte gestern das Auto MU-ST 1?", "fz-f6", "Dienstag, 15.12.2026: MU-ST 1 (Sprinter) fährt mit Max Muster"], ["Welche Autos sind am Wochenende frei?", "fz-f1", "Wochenende"], ["Wie viele Sitze hat MU-ST 1?", "fz-f15", "keine Sitze eingetragen, gerechnet wird mit 8"],
+    ["Hat jemand ein Bußgeld bekommen?", "fz-f14", "Es ist kein Bußgeld eingetragen"], ["Welcher Leasingvertrag endet?", "koo-f7", "Leasingvertrags führt die App nicht"], ["Hangi araçlar boş?", "fz-f1", "1 Fahrzeug ist frei"], ["Welche Reifen müssen gewechselt werden?", "koo-f7", "Reifen führt die App nicht"], ["Wer hat den Bus abgeholt?", "fz-f11", "übernommen von Max Muster"],
+  ]);
+  it("Versicherung : ein Ende in der Vergangenheit ist nicht versichert, ein Beginn in der Zukunft auch nicht", () => {
+    const t = text(frag("fuhrpark", "Welche Autos sind nicht versichert?", mitF((F) => { F.versicherungen = [{ fahrzeugId: "v1", bis: "2026-12-01", status: "aktiv" }, { fahrzeugId: "v2", bis: "2027-12-31", status: "aktiv" }, { fahrzeugId: "v3", von: "2027-01-01", status: "aktiv" }]; }))); expect(t).toContain("Bei 3 von 4 Fahrzeugen"); expect(t).toContain("MU-ST 1 (Sprinter): am 01.12.2026 abgelaufen"); expect(t).toContain("MU-ST 2 (Caddy): versichert bis 31.12.2027");
+    expect(frag("einsatzleiter", "Welche Autos sind nicht versichert?").refus.code).toBe("kein_recht"); expect(frag("fuhrpark", "Welche Autos sind nicht versichert?", mit("fuhrpark", null)).antwort.gemessen).toBe(false);
+  });
+  it("Reparatur : was schon als Kosten gebucht ist, zählt einmal ; ohne Betrag wird es gesagt", () => { const t = text(frag("fuhrpark", "Was hat die Reparatur gekostet?", mitF((F) => { F.kfzKosten.push({ id: "k9", fahrzeugId: "v1", art: "reparatur", betrag: 80, datum: "2026-11-11", ereignisId: "e2" }); }))); expect(t).toContain("200,00 €"); expect(t).toContain("noch kein Betrag"); });
+  it("Bußgeld : Fahrzeug, Tag und Betrag, kein Name", () => { const t = text(frag("fuhrpark", "Hat jemand ein Bußgeld bekommen?", mitF((F) => { F.ereignisse.push({ id: "b1", typ: "bussgeld", fahrzeugId: "v1", datum: "2026-12-03", kosten: 60, fahrerMaId: "m1" }); }))); expect(t).toContain("1 Bußgeld ist eingetragen, zusammen 60,00 €"); expect(t).toContain("MU-ST 1 (Sprinter): 03.12.2026, 60,00 €"); expect(t).not.toContain("Max"); });
+  it("Verbrauch und Sitze, wie eingetragen", () => { const w = mitF((F) => { F.fahrzeuge[0].verbrauch = 11.5; F.fahrzeuge[1].verbrauch = 6; F.fahrzeuge[1].sitze = 4; }); expect(frag("fuhrpark", "Welches Auto schluckt am meisten?", w).antwort.kopf).toContain("MU-ST 1 (Sprinter), 11,5 Liter auf 100 Kilometer"); expect(frag("fuhrpark", "Wie viele Plätze hat der Caddy?", w).antwort.kopf).toContain("MU-ST 2 (Caddy): 4 Plätze für Mitfahrer"); expect(frag("fuhrpark", "Welches Auto schluckt am meisten?").antwort.gemessen).toBe(false); });
+});
