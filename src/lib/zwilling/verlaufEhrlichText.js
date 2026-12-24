@@ -4,12 +4,8 @@
 // ============================================================
 export const VERLAUF_EHRLICH_SCHALTER = "zwilling:verlauf_ehrlich_1213";
 
-// ① MATÉRIEL — combien de Baustellen semblables avant de proposer une quantité.
-//  Une seule Baustelle, c'est une observation, pas une moyenne : la reprendre telle quelle « × équipe × jours » donne une
-//  fausse précision. Avec deux, on ne sait pas laquelle est l'exception. TROIS est le plus petit échantillon où une
-//  exception ne fait plus à elle seule la proposition (et où la moyenne s'appuie sur une majorité) — d'où ce seuil.
-export const MATERIAL_MINDEST = 3;
-
+// ORDRE DU CHEF, 24.12.2026 : aucun nombre minimal inventé. ①, ③ et PROJEKTE montrent la prévision dès la première valeur (hier : 3 Baustellen, 14 jours,
+//  3 LN) et disent sur combien elle repose. Sans aucune valeur : pas de prévision, et l'écran le dit.
 // ② NETZ — le rejeu des 4 dernières semaines. En dessous de DEUX semaines couvertes, chaque jour ouvré n'a été vu qu'une
 //  fois et une Frist de quelques Werktage n'a pas eu le temps d'aller jusqu'à l'échéance ET à la relance : le résultat est
 //  dit, mais signalé comme trop mince.
@@ -17,12 +13,8 @@ export const NETZ_MINDEST_WOCHEN = 2;
 
 const plural = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
-/** ① Le texte quand l'historique du matériel ne suffit pas. faelle : la plus grande base trouvée pour un article. */
-export function materialVerlaufText({ faelle = 0, ohnePrognose = 0, mitPrognose = 0, mindest = MATERIAL_MINDEST } = {}) {
-  if (!(faelle > 0)) return "Noch kein Verlauf: diese Baustelle wurde noch nie mit Material geplant — keine Prognose.";
-  if (!mitPrognose) return `Noch zu wenig Verlauf: ${plural(faelle, "ähnliche Baustelle", "ähnliche Baustellen")} – Prognose ab ${mindest}.`;
-  return `${plural(ohnePrognose, "Artikel", "Artikel")} ohne Prognose: noch zu wenig Verlauf (unter ${mindest} ähnlichen Baustellen).`;
-}
+/** ① MATÉRIEL : la base (« Ø aus n ähnlichen Baustellen ») est écrite sur chaque proposition ; ici, le texte quand aucune Baustelle semblable n'est connue. */
+export const materialVerlaufText = () => "Noch kein Verlauf: diese Baustelle wurde noch nie mit Material geplant — keine Prognose.";
 
 const TT_MM = (tag) => (typeof tag === "string" && /^\d{4}-\d{2}-\d{2}$/.test(tag) ? `${tag.slice(8, 10)}.${tag.slice(5, 7)}.` : "");
 
@@ -48,21 +40,13 @@ export function nachgespieltText(ab) {
   return ab.wochen >= 1 ? `${ab.wochen} von ${ab.fenster} Wochen nachgespielt` : `${plural(ab.tage, "Tag", "Tage")} von ${ab.fenster} Wochen nachgespielt`;
 }
 
-// ③ WIRTSCHAFT — la Prognose d'une Baustelle projette le RYTHME couru (Kosten et Erlöse par jour) sur les jours restants.
-//  Sur moins de DEUX semaines, ce rythme est celui de l'installation (premières factures, matériel de départ, une seule
-//  semaine de paie) : le projeter sur des mois donne un chiffre faux et sûr de lui. Sous ce seuil : pas de Prognose, on le dit.
-export const WIRTSCHAFT_MINDEST_TAGE = 14;
-export function wirtschaftVerlaufText(tage, mindest = WIRTSCHAFT_MINDEST_TAGE) {
-  return `Noch zu wenig Verlauf: ${plural(Math.max(0, tage || 0), "Tag", "Tage")} gelaufen – Prognose ab ${mindest} Tagen.`;
-}
+// ③ WIRTSCHAFT — la Prognose d'une Baustelle projette le rythme couru (Kosten et Erlöse par jour) sur les jours restants, dès le premier jour.
+//  WIRTSCHAFT_SIGNAL_TAGE : la couleur et la cloche (« Prognose fällt auf … ») ne suivent la Prognose qu'à partir de 14 jours, comme hier : montrer un
+//  chiffre et alerter quelqu'un sont deux choses.
+export const WIRTSCHAFT_SIGNAL_TAGE = 14;
+export const WIRTSCHAFT_OHNE_TAG = "Noch kein Verlauf: noch kein Tag gelaufen – keine Prognose.";
+export const wirtschaftBasisText = (tage) => `aus ${plural(tage, "gelaufenem Tag", "gelaufenen Tagen")}`;
 
-// PROJEKTE — le Tracker projette la consommation mensuelle (quantités des LN payés ÷ mois depuis le Projektbeginn) en
-//  « Reichweite », « Erschöpft voraussichtlich » et « NT-Bedarf bis Projektende ». Un seul LN payé, c'est une date et une
-//  quantité : pas un rythme. Avec deux, l'écart entre eux EST tout le rythme. TROIS LN datés, c'est le plus petit nombre où un
-//  LN exceptionnel ne fait pas à lui seul la date d'épuisement — même seuil que le matériel. Sous ce seuil : pas de date, on le dit.
-//  (Le NT-Vorschlag tiré du seuil d'alarme — Rest ≤ Alarm — ne dépend d'aucun historique : il reste.)
-export const PROJEKT_MINDEST_LN = 3;
-export function projektVerlaufText(n, mindest = PROJEKT_MINDEST_LN) {
-  if (!(n > 0)) return "Noch kein Verlauf: kein bezahlter LN mit Datum – keine Prognose für Reichweite und Nachtrag-Bedarf.";
-  return `Noch zu wenig Verlauf: ${plural(n, "bezahlter LN", "bezahlte LN")} – Prognose für Reichweite und Nachtrag-Bedarf ab ${mindest}.`;
-}
+// PROJEKTE — « Reichweite », « Erschöpft voraussichtlich » et « NT-Bedarf » viennent des LN payés datés.
+export const PROJEKT_OHNE_LN = "Noch kein Verlauf: kein bezahlter LN mit Datum – keine Prognose für Reichweite und Nachtrag-Bedarf.";
+export const projektBasisText = (n) => `Prognose für Reichweite und Nachtrag-Bedarf aus ${plural(n, "bezahltem LN", "bezahlten LN")}.`;

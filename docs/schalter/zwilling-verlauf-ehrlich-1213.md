@@ -9,6 +9,12 @@ fiche seule, pas d'entrée dans `ETAT-CIBLE.json` (réservé aux gardes lues par
 **AN** : quand l'historique ne suffit pas, l'app le **dit** en allemand, avec la base réelle, au lieu de prédire. Aucune
 estimation inventée. Mots et seuils : `src/lib/zwilling/verlaufEhrlichText.js` (pur) ; clé : `src/lib/zwilling/verlaufEhrlich.js`.
 
+**24.12.2026, ordre du Chef : aucun nombre minimal inventé.** Material, Wirtschaft, Projekte et Kraftstoff montrent leur prévision dès la
+première valeur et disent sur combien elle repose (« Ø aus 1 ähnlicher Baustelle », « aus 3 gelaufenen Tagen », « Prognose … aus 2 bezahlten
+LN », « Basis: 1 berechnete Woche »). Sans aucune valeur : pas de prévision, et l'écran le dit. Les seuils de ces quatre lignes, ci-dessous,
+ne valent donc plus. Une exception, qui n'est pas de l'affichage : la couleur et la cloche de la Wirtschaft (« Prognose fällt auf … ») ne
+suivent la prévision qu'à partir de 14 jours courus, comme avant.
+
 | Endroit | Historique | Seuil (justifié dans le code) | AN, sous le seuil |
 |---|---|---|---|
 | Material · « Bedarf aus der Historie » (`material/bestandslage.js` `bedarfPrognose`, `mitBestand`) | Baustellen semblables passées | 3 Baustellen par article | pas de quantité ; « Noch zu wenig Verlauf: 1 ähnliche Baustelle – Prognose ab 3. » ; sans historique : « Noch kein Verlauf … » |
