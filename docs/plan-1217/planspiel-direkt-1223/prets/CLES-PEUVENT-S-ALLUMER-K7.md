@@ -44,6 +44,17 @@ Lot : `c4/k7-feld-merge-1224` @ 7cb3e33e721, réuni avec c4/zug38-stand-2215. Sa
 |---|---|---|
 | `fix:wochenplan_beides_gespeichert_1224` (éteinte) | Deux personnes changent deux champs : les deux restent, avec ou sans la clé ; clé allumée, l'écran le dit en une phrase. Les deux changent le même nom : une question au lieu de cinq, un clic vaut pour toute la semaine. Au téléphone, la question s'ouvre dans la feuille du Kasten ; clé éteinte, son bouton est couvert et ne se laisse pas toucher | `wochenplan_zu_zweit-beides`, `wochenplan_zu_zweit-gleich` |
 
+## 1 quater. Les six clés à suivre (COORD, 24.12. au soir)
+
+App montée sur le train 38 et mon lot, données inventées, 390 et 1440, clé allumée.
+
+| Clé | Constat | Images |
+|---|---|---|
+| `material:papierkorb_1224` (allumée au train 37) | **Marche.** Un article supprimé part avec son mouvement, puis revient avec lui (lu dans la base du banc). « Material-Dashboard zurücksetzen » (Geschäftsführung) : 3 mouvements et 1 Rückgabe partent, puis reviennent | `material_papierkorb-frage`, `-artikel`, `-journal` |
+| `lohn:azk_abbau_monatsende_1224` (allumée au train 37) | **Le réglage marche** : « erst am Monatsende » se choisit, s'enregistre et se relit. Pas joué ici : l'effet sur la proposition d'un mois et l'edge `lohnkosten-rechnen` | `azk_abbau` |
+| `josan:stimme_haus_1224` | éteinte, FONCTIONS-2 la corrige encore pour le Mitarbeiter : pas jouée | |
+| `josan:wily_startseite_1224`, `josan:wily_plattform_1224`, `josan:wily_lernt_1224` | code absent de `c4/zug38-stand-2215` : rien à jouer encore | |
+
 ## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
 
 | Clé | Constat |
