@@ -472,6 +472,8 @@ export const A4_UNGELESEN_APP = Object.freeze([
   // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
   Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
   Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
+  // cac90e83c63 (24.12) : la Projektierung attend que l'écriture de la semaine soit passée
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf}", " updateWeek={props.updateWeek} qualis={props.qualis} verf={props.verf}"]),
   Object.freeze(["offeneWocheMelden(week,data&&data.weeks,weekIndexForDate(data,today0()));", ""]),   // feuilleter le plan ne ferme plus de faits au serveur
 ]);
 /** La ligne des Kosten porte A1 (stunden-ausfall) puis A4 : la paire d'A1 qui rend « h geplant · Lohn ≈ » se retire d'abord, sinon celle d'A4 ne se trouve pas (réunion f133cf8e3bd). */
