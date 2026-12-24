@@ -18,6 +18,10 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 | 13:53 | 33ae5dd7ead | s01 | 2309 | 0 |
 | 13:57 | 33ae5dd7ead | s02 | 2106 | 1, l'essai de 9844c5790fa (Lohn-Freigabe) écrit à l'heure de l'appareil ; l'app est juste ; réparé dans d1cc70da9a5 |
 | 14:01 | 33ae5dd7ead | s03 | 2217 | 0 |
+| 14:06 | 33ae5dd7ead | s04 | 2296 | 0 |
+| 14:10 | d1cc70da9a5 (sur zug15) | s05 | 1718 | 1, l'essai de panne des Projekte (f3fb7e8645c), des minuteries du cas d'avant ; réparé (ba9993d3335) |
+| 14:19 | d1cc70da9a5 | s06 | 2876 | 0 (1 limite de temps, machine chargée) |
+| 14:43 | d1cc70da9a5 | s07 | 2843 | 9 : 3 gardes de KraftstoffLeitstand et d'App.jsx, réparées ; 4 limites de temps ; 2 à examiner (recette pose n, mz-e7) |
 
 - **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 471011292e7 (`c4/zug-h125-1224`), cinq fichiers d'essais et le jeu d'essai heuteSeed.js. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
 - Avant une série : rapporter les branches que des essais lisent (`coord/train-ecrans-5` et autres), sinon faux rouges.
