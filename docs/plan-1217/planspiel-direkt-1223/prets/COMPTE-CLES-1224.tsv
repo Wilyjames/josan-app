@@ -624,7 +624,7 @@ ma:entwurf_bleibt_1224	an	en ligne	ALLUMEE	COORD4, 05:12	—	—	ma-entwurf-blei
 ma:heute_block_1219	an	en ligne	ALLUMEE	—	—	—	ma-heute-block-1219.md	2026-12-19
 ma:krank_heute_1223	absente	en ligne	ALLUMER	K7, MA-RECETTE	COORD2	suite	ma-krank-heute-1223.md	2026-12-23
 ma:netz_stumm_1223	an	en ligne	ALLUMEE	—	—	—	ma-netz-stumm-1223.md	2026-12-23
-ma:platz_1223	absente	tête B	ALLUMER	MA-RECETTE	COORD2	code dans la tête B seulement	ma-platz-1223.md	2026-12-23
+ma:platz_1223	absente	tête B	LAISSER ETEINTE	MA-RECETTE	COORD2	code dans la tête B seulement	ma-platz-1223.md	2026-12-23
 ma:profil_ohne_akte_1223	an	en ligne	ALLUMEE	C4-ABNAHME-2-REPRIS-23:38, COORD4:49	—	—	ma-profil-ohne-akte-1223.md	2026-12-23
 ma:schrift_folgt_1224	absente	en ligne	ALLUMER	K7, 05:50	COORD2	suite	ma-schrift-folgt-1224.md	2026-12-24
 ma:sicht_nur_ich_1219	an	en ligne	ALLUMEE	—	—	—	ma-sicht-nur-ich-1219.md	2026-12-19
