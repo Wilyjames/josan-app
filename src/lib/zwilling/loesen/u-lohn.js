@@ -14,11 +14,12 @@
 export const LOHN_LOESEN_TUER = Object.freeze({ SCHRITT: "lohnNaechsterSchritt", SCHICHT: "stundenIstAnfordern", IST: "lohnIstAnfordern", FRAGEN: "lohnKlaerungFragen", GEKLAERT: "lohnKlaerungGeklaert", FREI: "lohnFertigeFreigeben", STUNDEN: "lohnStundenEntscheiden", NACHFRAGEN: "lohnStundenNachfragen" });
 
 /** « schicht:2026-12-07:0-1 » (ohne Montag : die laufende Woche) → { montag, block, tag } ; sonst null. */
-export function schichtDing(id) { const m = /^schicht:(?:([^:]+):)?(\d+)-([0-6])$/u.exec(txt(id && typeof id === "object" ? id.id : id)); return m ? { montag: m[1] || "", block: Number(m[2]), tag: Number(m[3]) } : null; }
+export function schichtDing(id) { const k = txt(id && typeof id === "object" ? id.id : id), m = /^(?:[\w-]+:)*?schicht:(?:([^:]+):)?(\d+)-([0-6])$/u.exec(k) || /^(?:[\w-]+:)*?schicht_offen:(?:schicht:)?(.+):(\d+):([0-6])$/u.exec(k); return m ? { montag: m[1] || "", block: Number(m[2]), tag: Number(m[3]) } : null; }
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim();
 const n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 const kennung = (d) => txt(d && typeof d === "object" ? d.id : d), ids = (dinge) => L(dinge).map(kennung).filter(Boolean);
-const STUNDEN_ID = /^(?:kompass:)?lohn_ist_abweichung:/u, STUNDEN_MONAT = /^(?:kompass:)?gruppe:lohn_ist_abweichung\|(\d{4}-\d{2})$/u;
+// die Stadt stellt ihre eigene Quelle davor (« stoerungen:kompass:lohn_ist_abweichung:alle ») : gesehen in der montierten Stadt, 25.12.
+const STUNDEN_ID = /^(?:[\w-]+:)*?lohn_ist_abweichung:/u, STUNDEN_MONAT = /^(?:[\w-]+:)*?gruppe:lohn_ist_abweichung\|(\d{4}-\d{2})$/u;
 /** Was ein Ding des Lohns meint : { art: "monat" | "schritt" | "klaerung" | "person" | "stunden", schluessel }. */
 export function lohnDing(id) {
   const k = kennung(id); if (STUNDEN_ID.test(k)) return { art: "stunden", schluessel: k.replace(STUNDEN_ID, "") };

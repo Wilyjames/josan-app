@@ -68,7 +68,7 @@ async function istAnfordern({ dinge }, wer, H, M0 = null) {
 /** Für genau diese Schichten : wer keine Ist-Zeit hat, wird gefragt. */
 async function schichtIst({ dinge }, wer, H) {
   if (!["lohn", "plan"].some((b) => { try { return darfSchreiben(b, wer.drole, wer.schreibRechte || undefined); } catch { return false; } })) return nichts(dinge, KEIN_RECHT);
-  const p = L(dinge).map((id) => [id, schichtDing(id)]), heute = berlinTag(new Date(H.jetzt())), diese = montagVon(heute), trifft = (x, w, e) => x && x.block === Number(e.block) && x.tag === Number(e.tag) && (x.montag ? [w.montag, w.tag].includes(x.montag) : w.montag === diese);
+  const p = L(dinge).map((id) => [id, schichtDing(id)]), heute = berlinTag(new Date(H.jetzt())), diese = montagVon(heute), trifft = (x, w, e) => x && x.block === Number(e.block) && x.tag === Number(e.tag) && (x.montag ? [w.montag, w.tag].some((t) => txt(t).toLowerCase() === x.montag.toLowerCase()) : w.montag === diese);
   const l = await H.istLuecken((w, e) => p.some(([, x]) => trifft(x, w, e))); if (!Array.isArray(l)) return nichts(dinge, "Die Ist-Zeiten sind gerade nicht gelesen. Es wurde nichts geändert.");
   return l.length ? gefragt(dinge, await anfragen(H, "ist", l.flatMap((x) => x.schichten.map((s) => ({ maId: x.maId, name: x.name, ...s })))), "der Ist-Zeit") : { getan: L(dinge), nicht: [], text: "Hier fehlt keine Ist-Zeit einer beendeten Schicht.", zurueck: null };
 }
