@@ -2,7 +2,7 @@
 // Rien ici n'écoute ni n'envoie : `an` et `text` viennent d'AssistentFrage, la voix reste à stimme.js.
 import { useEffect, useRef } from "react";
 import { tt } from "../../../i18n.js";
-import { endeZeigen, insBild } from "../insBild.js"; import { mitwachsen } from "../unterwegs.js";
+import { endeZeigen, insBild } from "../insBild.js"; import { mitwachsen } from "../unterwegs.js"; import { RUHE_MA } from "../premium/teil-ruhe1224.js";
 
 const letzteKarte = () => { const l = document.querySelectorAll(".ja .ja-faden>.ja-wechsel"); return l[l.length - 1] || null; };
 /** Le clavier s'ouvre ou se ferme : la dernière réponse, si on la regarde, garde sa question et ses boutons (« Ja ») au-dessus de la barre. */
@@ -15,7 +15,10 @@ function beiTastatur() {
 export const ladeWort = (a) => (a > 0 && a < 1 ? `${tt("Sprache wird geladen …")} ${Math.round(a * 100)} %` : tt("Einen Moment …"));
 const TELEFON = "(max-width:1023px)";
 
+/** L'habit calme de la réponse chez le Mitarbeiter : posé une fois, avec l'assistant (rien au démarrage de l'app). */
+function maStil(d = document) { if (!d.querySelector(".maapp") || d.getElementById("ja-ruhe-1224")) return; const st = d.createElement("style"); st.id = "ja-ruhe-1224"; st.textContent = RUHE_MA; d.head.appendChild(st); }
 export default function JosanHoert({ an, text, frage = null, laedt = null }) {
+  useEffect(() => { maStil(); }, []);
   useEffect(() => {
     const vv = typeof window !== "undefined" ? window.visualViewport : null; if (!vv || !vv.addEventListener) return undefined;
     let hoch = vv.height, uhr = 0;
