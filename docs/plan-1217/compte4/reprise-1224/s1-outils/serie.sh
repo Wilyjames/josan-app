@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/027200569487/scratchpad/reu
+for z in UTC Europe/Berlin; do TZ=$z npx vitest run src/lib/assistent src/modules/assistent src/__tests__/josan-handeln-1223 src/__tests__/smart-assistent-1223 src/__tests__/c2-parcours-1222 src/lib/smart src/modules/planspielFassung/josan src/modules/planspiel1215 src/modules/planspielFassung/direkt > ../hf-$(basename $z).txt 2>&1; echo $z; grep -E "FAIL|Tests |Test Files " ../hf-$(basename $z).txt | sort -u | head -20; done

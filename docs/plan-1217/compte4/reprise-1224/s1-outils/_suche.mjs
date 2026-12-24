@@ -1,0 +1,6 @@
+// recherche et assistant : mêmes gestes dans les deux versions
+import { bankStarten } from "./bank.mjs"; const [,, dist, karte] = process.argv; const bank = await bankStarten({ karte, dist });
+const T = (p) => p.evaluate(() => { const c = document.querySelector("[role=dialog],.gs,.global-suche,.suche-schicht") ; return (c || document.querySelector(".content")).innerText.replace(/\n+/g, " ¦ ").slice(0, 2500); });
+for (const [w, b] of [["chefin", 1440], ["chefin", 390], ["teamleiter", 390]]) { const s = await bank.sitzung({ drole: w, breite: b, hoehe: b < 500 ? 780 : 900, planspiel: false }); const p = s.page; await s.geh("/plan"); await s.ruhig(12000, 1500);
+  for (const q of ["", "Enno", "Testdorf", "Urlaub", "TÜV"]) { try { await p.keyboard.press("Control+k"); await p.waitForTimeout(700); const f = p.locator("[role=dialog] input:visible,input[type=search]:visible").first(); await f.fill(q, { timeout: 2000 }); await p.waitForTimeout(1500); await p.screenshot({ path: `${process.env.AUSB}-${w}-${b}-${q || "leer"}.png` }); console.log("##", w, b, JSON.stringify(q), await T(p)); } catch (e) { console.log("## FEHLER", w, b, q, String(e).slice(0, 150)); } await p.keyboard.press("Escape"); await p.waitForTimeout(300); }
+  await s.ctx.close(); } await bank.zu(); process.exit(0);

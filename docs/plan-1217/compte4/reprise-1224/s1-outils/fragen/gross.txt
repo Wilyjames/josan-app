@@ -1,0 +1,87 @@
+Wer arbeitet morgen?
+Wie viele Schichten sind heute geplant?
+Wer hat heute frei?
+Welche Schichten sind noch nicht besetzt?
+Wer hat noch nicht zugesagt?
+Wo arbeitet Arvid Brachfeld diese Woche?
+Wie viele Fahrzeuge haben wir?
+Welche Fahrzeuge sind heute frei?
+Wann läuft der nächste TÜV ab?
+Welches Auto hat Enno Sandmark?
+Wie viele Artikel haben wir im Lager?
+Was ist noch nicht zurückgegeben?
+Was ist unter dem Mindestbestand?
+Wie viele Betten sind frei?
+Wer schläft heute wo?
+Was kostet die Unterkunft diesen Monat?
+Wer hat nächste Woche Urlaub?
+Wie viele Urlaubstage hat Joris Fernbach noch?
+Welche Urlaubsanträge sind offen?
+Wer ist heute abwesend?
+Welche Nachweise laufen bald ab?
+Wer darf nicht eingeplant werden?
+Welche Schulungen stehen an?
+Welche Projekte laufen gerade?
+Wie viele Stunden sind im Projekt Übung Eins geleistet?
+Welche Nachträge sind offen?
+Wie ist die Telefonnummer von Enno Sandmark?
+Wer ist der Ansprechpartner bei Kunde Eins?
+Welche Adresse hat Musterstadt Gbf?
+Wie viele Leute sind morgen auf Baustellen?
+Welche Baustellen haben wir diese Woche?
+Wer ist am Samstag eingeteilt?
+Wer arbeitet nachts?
+Wie viele Schichten hat Alba Testmann im Dezember?
+Wie viele Stunden sind diese Woche geplant?
+Wer fährt morgen nach Musterstadt Gbf?
+Welche Fahrzeuge sind in der Werkstatt?
+Wie viele Fahrzeuge sind unterwegs?
+Wer hat keinen Führerschein?
+Wann muss XX-UE 100 zum TÜV?
+Welche Schäden sind offen?
+Wie viele Tankanfragen sind offen?
+Wie viel haben wir im Dezember getankt?
+Wer hat die Warnleuchte?
+Wie viele Handlampen haben wir?
+Welches Material ist auf Musterstadt Gbf?
+Wer wohnt in der Pension Probe?
+Welche Buchungen enden diese Woche?
+Welche Unterkunft hat noch Platz?
+Wie viele Leute sind im Urlaub?
+Wer ist über Silvester weg?
+Wann hat Nico Versuch Urlaub?
+Hat Cleo Musterfeld alle Nachweise?
+Welche Scheine sind abgelaufen?
+Wie viele Mitarbeiter sind nicht planbar?
+Wer hat Erste Hilfe?
+Wann endet Projekt Übung Zwei?
+Wie viele Projekte haben wir?
+Welche Baustelle gehört zu Projekt Übung Drei?
+Wie viele Leistungsnachweise fehlen?
+Welche Rechnungen sind offen?
+Wen rufe ich für Fragen zum Lohn an?
+Wer ist unser Einsatzleiter?
+Wo wohnt Alba Testmann?
+Wie erreiche ich Kunde Zwei?
+Welche E-Mail hat Joris Fernbach?
+Wie viele Kunden haben wir?
+Wer kommt morgen nach Probeheim?
+Wie viele Leute brauchen wir morgen noch?
+Wann fängt Enno morgen an?
+Wer arbeitet mit Alba Testmann?
+Ist Joris Fernbach morgen frei?
+Wo ist Arvid Brachfeld heute?
+Wer hat am Samstag frei?
+Wer hat am meisten gearbeitet diesen Monat?
+Wie viele Stunden hat Enno Sandmark diese Woche?
+Wer hat abgesagt?
+Wie viele Leute haben noch nicht bestätigt?
+Wann ist die nächste Schicht von Falk Demowski?
+Welche Baustelle beginnt am Montag?
+Wer ist Schichtleiter in Musterstadt?
+Welche Funktion hat Falk Demowski?
+Wie viele SiPos haben wir?
+Wer hat noch Resturlaub?
+Ist Oda Skizze im Urlaub?
+Wer kommt nächste Woche zurück?
+Wann läuft der SiPo-Schein von Bruno ab?
