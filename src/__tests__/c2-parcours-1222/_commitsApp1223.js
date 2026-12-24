@@ -139,6 +139,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 : la Schicht de nuit en cours garde l'en-tête, « Krank gemeldet » vient dessous (MaHeute.jsx seulement)
   "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
   "e95daf7919261e2fd2f8e2a708385ddd2ffef537",   // CSS-BUERO : huit écrans plus courts au téléphone
+  "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
+  "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
