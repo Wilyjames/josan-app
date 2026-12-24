@@ -7,11 +7,16 @@ import { ENTWURF_PRAEFIX } from "./handeln.js"; import { ausstehendeSchreibungen
 const txt = (v) => (v == null ? "" : String(v)).trim();
 export const WILY_STAND = Object.freeze({ [STAND.OFFEN]: "Wartet auf dein Ja", [STAND.ERLEDIGT]: "Ausgeführt", [STAND.VERWORFEN]: "Verworfen", [STAND.GESCHEITERT]: "Nicht ausgeführt", zurueck: "Zurückgenommen" });
 
+/** Un « Ja » laisse deux lignes au livre : le brouillon soldé, et l'ordre exécuté (même titre, même phrase, pas plus tôt). Une seule se montre : l'ordre, lui
+ *  sait se défaire. Un brouillon sans son ordre reste : il est seul à le dire. */
+const schonAlsAuftrag = (l) => (a) => txt(a.titel).startsWith(ENTWURF_PRAEFIX) && [STAND.ERLEDIGT, STAND.GESCHEITERT].includes(txt(a.stand))
+  && l.some((b) => b && b !== a && txt(b.person) === txt(a.person) && txt(b.titel) === txt(a.titel).slice(ENTWURF_PRAEFIX.length) && txt(b.frage) === txt(a.frage) && txt(b.zeit) >= txt(a.zeit));
+
 /** Les ordres, le plus récent d'abord ; `null` : le livre n'est pas lu (à dire, jamais « aucun »). Une ligne :
  *  `{ id, titel, frage, zeit, stand, standText, grund, zurueck: [phrases de ce que le retour ferait] }` ; `zurueck` vide : rien à défaire d'ici. */
 export function wilyAuftraege({ person, speicher = geraeteSpeicher() } = {}) {
-  const l = auftraegeLesen(speicher); if (!Array.isArray(l)) return null; const name = txt(person && typeof person === "object" ? person.name : person);
-  return l.filter((a) => a && txt(a.person) === name).map((a) => { const g = laufFinden(a.id, name), weg = !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
+  const l = auftraegeLesen(speicher); if (!Array.isArray(l)) return null; const name = txt(person && typeof person === "object" ? person.name : person), doppelt = schonAlsAuftrag(l);
+  return l.filter((a) => a && txt(a.person) === name && !doppelt(a)).map((a) => { const g = laufFinden(a.id, name), weg = !!(g && g.zurueck), stand = weg ? "zurueck" : txt(a.stand);
     return { id: a.id, titel: txt(a.titel).startsWith(ENTWURF_PRAEFIX) ? txt(a.titel).slice(ENTWURF_PRAEFIX.length) : txt(a.titel), frage: a.frage || null, zeit: a.geaendert || a.zeit, stand, standText: WILY_STAND[stand] || stand, grund: a.grund || null,
       zurueck: g && !weg ? rueckgaengigPlan(g).filter((p) => p.art === "widerruf").map((p) => p.text) : [] }; });
 }

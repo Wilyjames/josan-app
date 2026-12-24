@@ -45,8 +45,8 @@ const TORE = [
 /** « Ein Ziel, drei Pläne » est ouvert : les vrais noms sont dans la pièce, dessous ; le dessin ne dit plus que « Plan A, Plan B, Plan C ». */
 const DREI = [{ wort: "Plan A" }, { wort: "Plan B" }, { wort: "Plan C" }];
 
-/** Un nombre ne se sépare pas de son mot en fin de ligne (« 1 | Bett nötig ») : une espace insécable, à l'écran seulement. */
-const fest = (t) => String(t ?? "").replace(/(\d) (?=\p{L})/gu, "$1\u00a0");
+/** Un nombre ne se sépare pas de son mot en fin de ligne (« 1 | Bett nötig », « 07–15 | Uhr », « 27. | Dez. ») : une espace insécable, à l'écran seulement. */
+const fest = (t) => (typeof t === "string" ? t.replace(/(\d\.?) (?=\p{L})/gu, "$1\u00a0") : t);
 /** L'onglet reste ouvert, ses pièces sont relues toutes les cinq minutes. Relu et pareil : rien ne se remonte (ni clignotement, ni case perdue) ; autre chose : la pièce
  *  repart de zéro. Les heures de lecture ne comptent pas. */
 const inhaltVon = (x) => JSON.stringify(x, (k, v) => (k === "um" || k === "jetzt" ? undefined : v));
@@ -82,7 +82,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf }) {
   // trois gestes au plus sur le fil ; le reste (tous les pas, ce qui est à éclaircir) tient en une ligne, qui ouvre la liste sous la carte
   const liste = karte.liste ? [{ id: "liste", wann: "", was: <button type="button" data-geste="wily-smart-liste" aria-expanded={auf} onClick={() => setAuf(!auf)}>{karte.liste}<Zeichen name="chevron" /></button>, wo: "", gut: false }] : [];
   return (
-    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={[...karte.schritte, ...liste]} laedt={karte.art === "laedt"} neben={neben}
+    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={[...karte.schritte.map((s) => ({ ...s, wann: fest(s.wann), was: fest(s.was), wo: fest(s.wo) })), ...liste]} laedt={karte.art === "laedt"} neben={neben}
       ja={darf && karte.uebernehmbar ? { label: tt("Ja, übernehmen"), onClick: nehmen, laeuft } : null}>
       {satz || (auf && besser) ? <>
         {satz ? <p role="status" data-anker="wily.smart.satz">{satz}</p> : null}

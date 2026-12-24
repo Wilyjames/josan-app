@@ -51,11 +51,12 @@ export function tagVon(wann, jetzt = Date.now()) {
   const tag = berlinTag(new Date(ms)), heute = berlinTag(new Date(jetzt));
   return tag === heute ? tt("heute") : tag === berlinTagPlus(heute, -1) ? tt("gestern") : tag === berlinTagPlus(heute, 1) ? tt("morgen") : kurzTag(tag, heute);
 }
-/** « 16:20 Uhr » aujourd'hui, sinon avec son jour : « gestern, 16:20 Uhr », « morgen, 16:20 Uhr », « 21.12., 16:20 Uhr ». `immer` : dit aussi « heute ». */
+/** « 16:20 Uhr » aujourd'hui, sinon avec son jour : « gestern, 16:20 Uhr », « morgen, 16:20 Uhr », « 21.12., 16:20 Uhr ». `immer` : dit aussi « heute ».
+ *  Espaces insécables : une heure ne se coupe jamais en fin de ligne. */
 export function wannWort(wann, jetzt = Date.now(), immer = false) {
   const tag = tagVon(wann, jetzt); if (!tag) return "";
-  const uhr = `${uhrVon(msVon(wann))} ${tt("Uhr")}`;
-  return tag === tt("heute") && !immer ? uhr : `${tag}, ${uhr}`;
+  const uhr = `${uhrVon(msVon(wann))}\u00a0${tt("Uhr")}`;
+  return tag === tt("heute") && !immer ? uhr : `${tag},\u00a0${uhr}`;
 }
 
 /** « Do, 24. Dez. » (jour de Berlin) : la date à côté de « Heute im Blick ». */

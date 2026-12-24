@@ -26,6 +26,8 @@ import { FRISCH_MS, naechsteFrist, nochGueltig, RUHE_MS, smartStandNeu, STILL_MS
 
 const JETZT = Date.parse("2026-12-24T17:42:00Z"), WT = "21.12-27.12.26", kasten = (tag) => `${WT}|1|${tag}`;
 const um = (uhr, tag = "2026-12-24") => Date.parse(`${tag}T${uhr}:00+01:00`);
+/** L'heure ne se coupe pas en fin de ligne : espaces insécables entre le jour, l'heure et « Uhr ». */
+const fest = (t) => t.replace(/(\d{2}:\d{2}) Uhr/g, "$1\u00a0Uhr").replace(/(morgen|\d{4}), (?=\d{2}:\d{2})/g, "$1,\u00a0");
 const stand = { weeks: [], sd: { mitarbeiter: [{ id: "m7", name: "Ida Beispiel" }, { id: "m9", name: "Linus Muster" }] }, fuhrpark: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 101" }], zuordnungen: [] } };
 const hilf = (tag, datum, rest = {}) => ({ schichtId: kasten(tag), personId: "m7", text: `200 HELFER auf „Beispielhausen Bf“, ${datum}2026, 07:00–15:00 Uhr`, zuBestaetigen: [], ...rest });
 const option = (mehr = {}) => ({ id: "option-1", rang: 1, titel: "1 Person springt ein, 1 Fahrzeug wechselt", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
@@ -118,18 +120,18 @@ describe("③ « Auch bereit »", () => {
     expect(b.zahl.allein).toBeGreaterThan(0); expect(k).toMatchObject({ ueber: "Heute allein erledigt", zahl: b.zahl.allein, wort: b.zahl.allein === 1 ? "Schritt" : "Schritte" }); expect(k.zeile).toMatch(/angekündigt/);
     const nur = (zahl, gruppen = [], fristen = null) => berichtKarte({ zahl: { allein: 0, nachJa: 0, angekuendigt: 0, zurueck: 0, fehler: 0, ...zahl }, gruppen }, { fristen, jetzt: JETZT });
     expect([berichtKarte(null), nur({}), nur({ nachJa: 2 })]).toEqual([null, null, null]);
-    expect(nur({ angekuendigt: 1 }, [], [um("20:00")])).toMatchObject({ ueber: "Angekündigt", zahl: 1, wort: "Schritt", zeile: "Einspruch bis 20:00 Uhr." });
-    expect(nur({ allein: 3, angekuendigt: 1 }, [], [um("20:00")]).zeile).toBe("1 ist angekündigt, Einspruch bis 20:00 Uhr.");
+    expect(nur({ angekuendigt: 1 }, [], [um("20:00")])).toMatchObject({ ueber: "Angekündigt", zahl: 1, wort: "Schritt", zeile: fest("Einspruch bis 20:00 Uhr.") });
+    expect(nur({ allein: 3, angekuendigt: 1 }, [], [um("20:00")]).zeile).toBe(fest("1 ist angekündigt, Einspruch bis 20:00 Uhr."));
     expect(nur({ angekuendigt: 1 }, [{ k: "angekuendigt", zeilen: [{ bis: "20:00 Uhr" }] }]).zeile).toBe("Einspruch ist noch möglich.");   // l'instant n'est pas lu : une heure sans son jour ne se répète pas
     expect(nur({ fehler: 1 }, [{ k: "fehler", zeilen: [{ um: "14:05 Uhr", name: "Erinnerung senden" }] }])).toMatchObject({ ueber: "Heute nicht gelungen", zahl: 1, zeile: "14:05 Uhr · Erinnerung senden" });
   });
   it("jusqu'à quand dire non : avant, l'heure, avec son jour ; après, jamais une heure passée", () => {
     const heute = um("21:45"), morgen = um("21:45", "2026-12-25"), jetzt = (t) => um(t);
-    expect(einspruchSatz([heute], jetzt("21:44"))).toBe("Einspruch bis 21:45 Uhr.");
+    expect(einspruchSatz([heute], jetzt("21:44"))).toBe(fest("Einspruch bis 21:45 Uhr."));
     expect([einspruchSatz([heute], jetzt("21:45")), einspruchSatz([heute], jetzt("21:46"))]).toEqual(["Frist vorbei.", "Frist vorbei."]);   // la fin exacte aussi, comme au serveur (spuren.js)
-    expect(einspruchSatz([morgen], jetzt("21:46"))).toBe("Einspruch bis morgen, 21:45 Uhr.");                                                // une Frist de 24 heures, lue une minute après son heure
-    expect(einspruchSatz([um("09:00", "2027-01-04")], jetzt("21:46"))).toBe("Einspruch bis 04.01.2027, 09:00 Uhr.");
-    expect([einspruchSatz([heute, heute], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("21:46"))]).toEqual(["Einspruch bis 21:45 Uhr.", "Einspruch ist noch möglich.", "Einspruch bis morgen, 21:45 Uhr."]);
+    expect(einspruchSatz([morgen], jetzt("21:46"))).toBe(fest("Einspruch bis morgen, 21:45 Uhr."));                                                // une Frist de 24 heures, lue une minute après son heure
+    expect(einspruchSatz([um("09:00", "2027-01-04")], jetzt("21:46"))).toBe(fest("Einspruch bis 04.01.2027, 09:00 Uhr."));
+    expect([einspruchSatz([heute, heute], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("21:46"))]).toEqual(["Einspruch bis 21:45 Uhr.", "Einspruch ist noch möglich.", "Einspruch bis morgen, 21:45 Uhr."].map(fest));
     expect([einspruchSatz([null], jetzt("21:46")), einspruchSatz([heute, null], jetzt("21:46")), einspruchSatz(null, jetzt("21:46"))]).toEqual(Array(3).fill("Einspruch ist noch möglich."));   // la fin n'est pas lue
   });
   it("les instants viennent des mêmes lignes que le compte rendu : un par pas annoncé, dans son ordre, sans une lecture de plus", async () => {
@@ -163,7 +165,7 @@ describe("④ l'onglet entier", () => {
   });
   it("un pas annoncé se dit d'après l'heure de l'écran, pas d'après celle de la lecture", () => {
     const bericht = da({ sicht: { zahl: { allein: 0, nachJa: 0, angekuendigt: 1, zurueck: 0, fehler: 0 }, gruppen: [] }, fristen: [um("21:45")] }, um("21:40")), zeile = (t) => smartBild({ bericht }, { jetzt: um(t) }).karten[0].zeile;
-    expect([zeile("21:40"), zeile("21:46")]).toEqual(["Einspruch bis 21:45 Uhr.", "Frist vorbei."]);
+    expect([zeile("21:40"), zeile("21:46")]).toEqual([fest("Einspruch bis 21:45 Uhr."), "Frist vorbei."]);
   });
 });
 

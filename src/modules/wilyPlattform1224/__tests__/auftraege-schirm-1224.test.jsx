@@ -48,9 +48,9 @@ describe("① der Schirm auf dem echten Buch", () => {
     expect(id).toBeTruthy();
     const s = text(schirm());
     expect(s).toContain("Ein Auftrag wartet auf dein Ja.");
-    expect(s).toMatch(/Enno Sandmark für morgen einplanen „Nimm Enno und schreib es ihm\.“ · 17:42 Uhr Wartet auf dein Ja Verwerfen Ansehen/);
-    expect(s).toMatch(/Heute Auf Musterstadt Gbf achten „Achte auf Musterstadt Gbf\.“ · 14:05 Uhr Ausgeführt Rückgängig/);
-    expect(s).toMatch(/Auf Musterstadt Gbf achten Diese Baustelle gibt es nicht\. · 09:12 Uhr Nicht ausgeführt Noch einmal/);
+    expect(s).toMatch(/Enno Sandmark für morgen einplanen 17:42 Uhr · „Nimm Enno und schreib es ihm\.“ Wartet auf dein Ja Verwerfen Ansehen/);
+    expect(s).toMatch(/Heute Auf Musterstadt Gbf achten 14:05 Uhr · „Achte auf Musterstadt Gbf\.“ Ausgeführt Rückgängig/);
+    expect(s).toMatch(/Auf Musterstadt Gbf achten 09:12 Uhr · Diese Baustelle gibt es nicht\. Nicht ausgeführt Noch einmal/);
     expect((s.match(/Rückgängig/g) || []).length).toBe(1);
   });
   it("was früher war, steht hinter « Frühere zeigen » ; die Personen sind getrennt", async () => {
@@ -87,7 +87,7 @@ describe("② Rückgängig, durch die Tür von S2", () => {
     expect(await wilyZurueck(lauf.auftragId, { tueren, akteur })).toMatchObject({ ok: false, text: "Dieser Auftrag ist schon zurückgenommen." });
     expect(rufe).toHaveLength(1);
     const s = text(schirm());
-    expect(s).toMatch(/14:05 Uhr Zurückgenommen/); expect(s).not.toContain("Rückgängig");
+    expect(s).toMatch(/14:05 Uhr · „Achte auf Musterstadt Gbf\.“ Zurückgenommen/); expect(s).not.toContain("Rückgängig");
   });
 });
 

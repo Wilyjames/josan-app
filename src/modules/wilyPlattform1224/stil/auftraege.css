@@ -14,19 +14,21 @@
 .wpl:not(#_) .wpl-f2 .wpl-f2-haupt>.wpl-f-titel{margin-top:2.125rem}
 .wpl:not(#_) .wpl-f2 .wpl-f2-haupt>.wpl-f-zeilen+.wpl-f-titel{margin-top:2.5rem}
 
-/* ---------- une ligne : ce que c'est, où cela en est, le geste ---------- */
-.wpl:not(#_) .wpl-f2 .wpl-f-zeilen{display:block;margin:1.5rem 0 0;padding:0;border:0;border-top:1px solid var(--linie);list-style:none}
+/* ---------- une ligne : ce que c'est, où cela en est, le geste. Les colonnes sont celles de la LISTE (subgrid) : les états s'alignent, et vont au bord quand
+   aucune ligne n'a de geste ---------- */
+.wpl:not(#_) .wpl-f2 .wpl-f-zeilen{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;margin:1.5rem 0 0;padding:0;border:0;border-top:1px solid var(--linie);list-style:none}
 .wpl:not(#_) .wpl-f2 .wpl-f-titel+.wpl-f-zeilen,.wpl:not(#_) .wpl-f2 .wpl-textlink+.wpl-f-zeilen{margin-top:.75rem}
-.wpl:not(#_) .wpl-f2 .wpl-f-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(7rem,auto);align-items:center;gap:0 1.375rem;min-height:4.5rem;margin:0;padding:0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.4}
+.wpl:not(#_) .wpl-f2 .wpl-f-zeile{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:0;min-height:4.5rem;margin:0;padding:0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.4}
 .wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen>.wpl-f-zeile{min-height:5rem}   /* ce qui attend la personne */
 .wpl:not(#_) .wpl-f2 .wpl-f-text{display:grid;align-content:center;gap:.1875rem;min-width:0;padding:.75rem 0}
 .wpl:not(#_) .wpl-f2 .wpl-f-text>b{color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word;hyphens:manual}
-.wpl:not(#_) .wpl-f2 .wpl-f-text>span{color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
-.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:end;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:550;letter-spacing:-.008em;text-align:end}
+.wpl:not(#_) .wpl-f2 .wpl-f-text>span{color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;text-wrap:pretty;overflow-wrap:break-word}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:end;padding-inline-start:1.375rem;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:550;letter-spacing:-.008em;text-align:end}
 .wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="gold"]{color:var(--akzent-tx)}
 .wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="gut"]{color:var(--st-ok)}
 .wpl:not(#_) .wpl-f2 .wpl-f-stand[data-ton="rot"]{color:var(--st-gefahr)}
-.wpl:not(#_) .wpl-f2 .wpl-f-taten{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.25rem .5rem;min-width:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.25rem .5rem;min-width:0;padding-inline-start:1.375rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten:empty{padding:0}
 
 /* les gestes : bord fin ; en or, celui qui mène au « Ja » ; « Verwerfen » reste un mot */
 .wpl:not(#_) .wpl-f2 .wpl-knopf{gap:.375rem;min-height:2.25rem;padding:.375rem 1rem;border-radius:.625rem;background:none;font-size:calc(var(--fs-md)*1.0385);line-height:1.35;letter-spacing:-.008em}
@@ -76,7 +78,7 @@
 .wpl:not(#_) .wpl-f2 .wpl-f-neu>p[role="alert"]{color:var(--st-gefahr)}
 .wpl:not(#_) .wpl-f2 .wpl-f-neu>input.inp,.wpl:not(#_) .wpl-f2 .wpl-f-neu>div{width:100%}
 .wpl:not(#_) .wpl-f2 .wpl-f-neu>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
-.wpl:not(#_) .wpl-f2 .wpl-f-neu>div>*{min-width:0;margin:0}
+.wpl:not(#_) .wpl-f2 .wpl-f-neu>div>*{width:100%;min-width:0;margin:0}
 .wpl:not(#_) .wpl-f2 .wpl-f-neu :is(input.inp,.jw-knopf,.zeit-feld){width:100%;min-width:0;height:2.5rem;min-height:0;margin:0;padding:0 .75rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:var(--flaeche);box-shadow:none;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:450;line-height:1.4}
 
 /* ---------- fenêtre étroite : la liste, puis dessous ce qui est à côté ---------- */
@@ -90,10 +92,12 @@
 .wpl:not(#_) .wpl-f2{margin:0 .5rem}
 .wpl:not(#_) .wpl-f2 .wpl-f-satz{font-size:calc(var(--fs-5xl)*.8);line-height:1.26}
 .wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen{margin-top:1.125rem}
+.wpl:not(#_) .wpl-f2 .wpl-f-zeilen{display:block}
 .wpl:not(#_) .wpl-f2 .wpl-f-zeile{grid-template-columns:minmax(0,1fr) auto;gap:.5rem .875rem;min-height:0;padding:.9375rem 0}
 .wpl:not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen>.wpl-f-zeile{min-height:0}
 .wpl:not(#_) .wpl-f2 .wpl-f-text{grid-column:1/-1;padding:0}
-.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:start;text-align:start}
+.wpl:not(#_) .wpl-f2 .wpl-f-stand{justify-self:start;padding:0;text-align:start}
+.wpl:not(#_) .wpl-f2 .wpl-f-taten{padding:0}
 .wpl:not(#_) .wpl-f2 .wpl-f-taten:empty{display:none}
 .wpl:not(#_) .wpl-f2 .wpl-f-frage{margin:.375rem 0 .25rem;padding:1rem 1.0625rem 1.0625rem}
 .wpl:not(#_) .wpl-f2 .wpl-f-frage>.wpl-knopf{flex:1 1 auto}

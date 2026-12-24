@@ -18,7 +18,8 @@ import { WACHE_FAKT } from "../../assistent/handelnKonto.js";
 import { tagVon, wannWort } from "./quellen.js";
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
-const punkte = (...t) => t.filter(Boolean).join(" · ");
+/** Des morceaux séparés par un point ; espaces insécables : le point ne reste jamais seul au bout d'une ligne. */
+const punkte = (...t) => t.filter(Boolean).join("\u00a0·\u00a0");
 const zeit = (iso) => { const ms = Date.parse(txt(iso)); return Number.isFinite(ms) ? ms : null; };
 const SCHWEBT = (grund) => (grund.endsWith(ANTWORT_FEHLT.text) ? "Nicht bestätigt" : grund === WARTET_AUF_NETZ.text ? "Wartet auf Netz" : "");
 const TON = Object.freeze({ offen: "gold", erledigt: "gut", gescheitert: "rot" });
@@ -29,8 +30,7 @@ function zeile(a, { jetzt, laeuft }) {
   const schwebt = stand === "gescheitert" ? SCHWEBT(grund) : "", gesagt = frage && frage !== titel ? `„${frage}“` : "";
   return {
     id: a.id, titel, stand: lauf ? "laeuft" : stand, zeit: zeit(a.zeit), roh: a,
-    unter: punkte(stand === "gescheitert" && grund ? tt(fehlerKlartext(grund)) : gesagt,   // le motif de la porte, jamais un message technique brut
-      wannWort(a.zeit, jetzt)),
+    unter: punkte(wannWort(a.zeit, jetzt), stand === "gescheitert" && grund ? tt(fehlerKlartext(grund)) : gesagt),   // l'heure d'abord ; le motif de la porte, jamais un message technique brut
     standText: tt(lauf ? "Läuft" : schwebt || txt(a.standText) || stand), ton: lauf || schwebt ? "still" : TON[stand] || "still",
     // la phrase revient avec SON brouillon : le « Ja » le ferme, aucun second (startFrage.entwurfId)
     ansehen: stand === "offen" && !lauf && frage ? { satz: frage, entwurfId: a.id } : null, verwerfen: stand === "offen" && !lauf,
@@ -65,7 +65,7 @@ export function auftraegeSicht({ zeilen = null, vorbereitungen, jetzt = Date.now
 /** « jeden Freitag, 15:00 Uhr », « täglich, 08:00 Uhr » ; un rythme illisible se dit. */
 export function rhythmusSatz(r) {
   const w = rhythmusWorte(r); if (!w) return tt("nicht gelesen");
-  return `${w.tag === "Täglich" ? tt("täglich") : `${tt("jeden")} ${tt(w.tag)}`}${w.uhrzeit ? `, ${w.uhrzeit} ${tt("Uhr")}` : ""}`;
+  return `${w.tag === "Täglich" ? tt("täglich") : `${tt("jeden")} ${tt(w.tag)}`}${w.uhrzeit ? `, ${w.uhrzeit}\u00a0${tt("Uhr")}` : ""}`;
 }
 /** Les ordres permanents qui courent ou sont en pause (`beendet` : plus là). */
 export const dauerZeilen = (auftraege) => (Array.isArray(auftraege) ? auftraege : []).filter((a) => a && txt(a.id) && txt(a.stand) !== DAUER_STAND.BEENDET)

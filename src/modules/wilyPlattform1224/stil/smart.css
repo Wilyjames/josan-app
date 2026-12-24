@@ -66,9 +66,24 @@
 .wpl[data-wpl]:not(#_) .wpl-vorschlag-innen .bpvs-liste{margin-top:0;border-top:0}
 
 /* « Auch bereit » : des cartes sans image, le chiffre en écriture de l'app, un pied calme dont seule la flèche est en or */
-.wpl[data-wpl="smart"] .wpl-karte-zahl>b{font-family:inherit;font-size:calc(var(--fs-5xl)*1.3333);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.05em}
+.wpl[data-wpl="smart"] .wpl-karte-zahl>b{font-family:inherit;font-size:calc(var(--fs-5xl)*1.3333);font-weight:600;font-variant-numeric:lining-nums proportional-nums;line-height:1;letter-spacing:-.05em}
 .wpl[data-wpl="smart"] .wpl-karte-tor>.wpl-karte-fuss{color:var(--tx-body);font-weight:400}
 .wpl[data-wpl="smart"] .wpl-karte-fuss>.linien-icon{color:var(--akzent-tx)}
+/* une carte seule : une bande, pas une grande case vide */
+@media (min-width:60rem){
+.wpl[data-wpl="smart"] .wpl-blick[data-karten="1"] .wpl-karte-tor{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:3rem;padding:1.5rem 1.625rem}
+.wpl[data-wpl="smart"] .wpl-blick[data-karten="1"] .wpl-karte-tor>:is(.wpl-karte-ueber,.wpl-karte-zahl,.wpl-karte-laedt){grid-column:1}
+.wpl[data-wpl="smart"] .wpl-blick[data-karten="1"] .wpl-karte-tor>.wpl-karte-zeile{grid-column:2;grid-row:1/span 2;align-self:center;margin:0;font-size:var(--wpl-fs-text)}
+.wpl[data-wpl="smart"] .wpl-blick[data-karten="1"] .wpl-karte-tor>.wpl-karte-fuss{grid-column:3;grid-row:1/span 2;align-self:center;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--akzent-tx);font-size:var(--wpl-fs-text);font-weight:580}
+}
+/* sans carte de nuit, l'onglet commence comme les autres : le même titre, à la même place */
+.wpl[data-wpl="smart"]:not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child{margin-top:0}
+.wpl[data-wpl="smart"]:not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child>.wpl-abschnitt-kopf{margin:0 .625rem 1.25rem}
+.wpl[data-wpl="smart"]:not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child .wpl-abschnitt-titel{font-size:calc(var(--fs-5xl)*.9333);font-weight:600;line-height:1.24;letter-spacing:-.034em}
+@media (max-width:40rem){
+.wpl[data-wpl="smart"]:not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child>.wpl-abschnitt-kopf{margin-inline:.5rem}
+.wpl[data-wpl="smart"]:not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child .wpl-abschnitt-titel{font-size:calc(var(--fs-5xl)*.8);line-height:1.26}
+}
 
 /* ---------- les portes : une, deux ou trois, la ligne est toujours pleine ---------- */
 .wpl[data-wpl] .wpl-tore{display:flex;flex-wrap:wrap;gap:1rem;min-width:0;margin:1rem 0 0}

@@ -19,11 +19,12 @@ export default function Leiste({ reiter, setReiter, tt, zahlen = {}, drole = nul
   useEffect(() => {
     const r = rolle.current, an = r && r.querySelector('[aria-pressed="true"]');
     if (!an || r.scrollWidth <= r.clientWidth || typeof r.scrollTo !== "function") return;
-    r.scrollTo({ left: Math.max(0, an.offsetLeft - (r.clientWidth - an.offsetWidth) / 2), behavior: "auto" });
+    const mitte = an.offsetLeft - (r.clientWidth - an.offsetWidth) / 2, ende = r.scrollWidth - r.clientWidth;
+    r.scrollTo({ left: mitte < 48 ? 0 : mitte > ende - 48 ? ende : mitte, behavior: "auto" });   // tout près d'un bout : jusqu'au bout, rien n'est entamé
   }, [reiter]);
-  useEffect(() => {   // reste-t-il quelque chose à droite ? alors le bord s'efface pour le dire (stil/leiste.css) ; sinon rien n'est voilé
+  useEffect(() => {   // reste-t-il quelque chose d'un côté ? alors ce bord s'efface pour le dire (stil/leiste.css) ; sinon rien n'est voilé
     const r = rolle.current; if (!r || typeof ResizeObserver !== "function") return undefined;
-    const sieh = () => r.toggleAttribute("data-mehr", r.scrollWidth - r.clientWidth - r.scrollLeft > 1), o = new ResizeObserver(sieh);
+    const sieh = () => { r.toggleAttribute("data-davor", r.scrollLeft > 1); r.toggleAttribute("data-mehr", r.scrollWidth - r.clientWidth - r.scrollLeft > 1); }, o = new ResizeObserver(sieh);
     for (const e of [r, ...r.children]) o.observe(e);
     r.addEventListener("scroll", sieh, { passive: true });
     return () => { o.disconnect(); r.removeEventListener("scroll", sieh); };
