@@ -3,11 +3,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { ORTE, bisherOeffnen, stelleVon } from "../bisher.js";
 
-const gleich = () => Promise.resolve(), an = () => true;
+let uhr = 0; vi.spyOn(Date, "now").mockImplementation(() => uhr);
+const gleich = (ms) => { uhr += ms; return Promise.resolve(); }, an = () => true;
 const el = (o) => ({ textContent: "", firstElementChild: null, getClientRects: () => [1], scrollIntoView: vi.fn(), click: vi.fn(), className: "", getAttribute: () => null, dispatchEvent: vi.fn(), ...o });
 /** { titel: [...], knoepfe: [...], orte: { g7: el } } ; l'ancienne ville n'existe qu'après le clic sur le bouton. */
 function welt({ titel = [], knoepfe = [], orte = {}, knopf = true } = {}) {
-  let alt = false; const f = { PL_BEREIT: false, MouseEvent: class { constructor(art, o) { Object.assign(this, { type: art }, o); } } };
+  let alt = false; const f = { PL_BEREIT: false, KeyboardEvent: class { constructor(art, o) { Object.assign(this, { type: art }, o); } } };
   const k = el({ click: vi.fn(() => { alt = true; f.PL_BEREIT = true; }) });
   const tor = { querySelector: (s) => (s === ".ps1215" && alt ? el({}) : null),
     querySelectorAll: (s) => (!alt ? [] : s === "button" ? knoepfe : s.startsWith("[data-o=") ? [orte[s.slice(9, -2)]].filter(Boolean) : s.startsWith("[data-geste=") ? [] : titel) };
@@ -28,8 +29,12 @@ describe("ouvrir un endroit de l'ancienne ville", () => {
   });
   it("un lieu de la carte et un bouton sont touchés, comme par la personne", async () => {
     const g = el({}), q = el({ textContent: "Quartiere" }), { f } = welt({ orte: { g7: g }, knoepfe: [q] });
-    bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(g.dispatchEvent.mock.calls[0][0].type).toBe("click");
+    bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(g.dispatchEvent.mock.calls[0][0].key).toBe("Enter");
     bisherOeffnen("quartiere", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(q.click).toHaveBeenCalled();
+  });
+  it("la ville sait entrer elle-même dans un bâtiment : c'est sa porte qui sert", async () => {
+    const g = el({}), { f } = welt({ orte: { "org.stimme": g } }); let mal = 0; f.PL_SEITE = { innen: vi.fn(() => ++mal > 2) };   // deux fois « pas encore »
+    bisherOeffnen("josan", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(f.PL_SEITE.innen).toHaveBeenLastCalledWith("org.stimme"); expect(mal).toBe(3); expect(g.dispatchEvent).not.toHaveBeenCalled();
   });
   it("une pièce restée ouverte se ferme d'abord : retour à la carte par son bouton", async () => {
     const orte = {}, g = el({}), z = el({ textContent: "← Zurück", click: vi.fn(() => { orte.g7 = g; z.getClientRects = () => []; }) }), { f } = welt({ orte, knoepfe: [z] });

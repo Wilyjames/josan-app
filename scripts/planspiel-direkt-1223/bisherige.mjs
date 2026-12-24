@@ -1,5 +1,5 @@
 // C4-LOTS-VILLE · 24.12.2026 — « AUS DER BISHERIGEN STADT » (planspiel:bisher_orte_1224) : chaque endroit des versions 1 et 2 s'ouvre depuis la nouvelle ville, au bon endroit. Monde inventé, vraie app.
-//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/bisherige.mjs --dist <dist> --karte <CLES.tsv> [--bilder d]     rc 0 = tout vert
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/bisherige.mjs --dist <dist> --karte <CLES.tsv> [--nur ort,ort] [--bilder d]     rc 0 = tout vert
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -11,7 +11,8 @@ const BEWEIS = { steuerpult: /Steuerpult des Zwillings/, motor: /Motor einstelle
 const TITEL = ["steuerpult", "motor", "verdikte", "pruefungen", "pilot"];
 try {
   const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:bisher_orte_1224"], dist: arg("dist") });
-  for (const [drole, breite, orte] of [["chefin", 1440, Object.keys(BEWEIS)], ["chefin", 390, ["steuerpult", "pruefungen", "quartiere"]], ["einsatzleiter", 1440, ["verdikte", "kennzahlen"]]]) {
+  const NUR = arg("nur", ""), PLAN = [["chefin", 1440, Object.keys(BEWEIS)], ["chefin", 390, ["steuerpult", "pruefungen", "quartiere"]], ["einsatzleiter", 1440, ["verdikte", "kennzahlen"]]];
+  for (const [drole, breite, orte0] of PLAN) { const orte = NUR ? orte0.filter((x) => NUR.split(",").includes(x)) : orte0; if (!orte.length) continue;
     const N = `${breite} ${drole} · `, s = await bank.sitzung({ drole, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page, fehler = []; p.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 160)));
     const bild = async (n) => { if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await p.screenshot({ path: path.join(arg("bilder"), `bisherige-${breite}-${drole}-${n}.png`) }); } };
     const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?(\?|$)/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } return null; };
@@ -27,7 +28,7 @@ try {
       for (let k = 0; k < 4; k++) { const g = await bis(stadt, 20000); if (!g) break; try { const x = g.locator(`#tafelR [data-do="bisher:${ort}"]`); if (breite < 951) await x.tap({ timeout: 5000 }); else await x.click({ timeout: 5000 }); break; } catch (e) { if (!/detached|Timeout/.test(e.message)) throw e; await warte(700); } }
       const da = await bis(async () => { const t = await s.text(".ps1215-tor"); return !(await p.evaluate(() => !!document.querySelector(".pfh"))) && BEWEIS[ort].test(t) ? t : null; }, 90000); await warte(2600);
       const m = BEWEIS[ort].source, wo = TITEL.includes(ort) ? await p.evaluate((w) => { const e = [...document.querySelectorAll(".ps1215-tor *")].find((x) => !x.firstElementChild && x.textContent.trim() === w && x.getClientRects().length); return e ? Math.round(e.getBoundingClientRect().top) : null; }, m) : 0;
-      ok(N + `${ort} · die bisherige Stadt steht genau dort`, !!da && wo != null && wo > -40 && wo < (breite < 951 ? 844 : 900) * .7, `Abstand oben ${wo}`); if (["pruefungen", "quartiere", "kennzahlen", "steuerpult"].includes(ort)) await bild(ort);
+      ok(N + `${ort} · die bisherige Stadt steht genau dort`, !!da && wo != null && wo > -40 && wo < (breite < 951 ? 844 : 900) * .7, `Abstand oben ${wo}`); if (!da || ["pruefungen", "quartiere", "kennzahlen", "steuerpult"].includes(ort)) { await bild(ort); if (!da) console.log("     " + (await s.text(".ps1215-tor")).replace(/\s+/g, " ").slice(0, 1500)); }
       await p.click(TAB("ueberblick")); await warte(500);
     }
     await p.click(TAB("stadt")); ok(N + "danach öffnet der Reiter wieder die neue Stadt", !!(await bis(stadt))); ok(N + "keine Fehler der Seite", !fehler.length, fehler.join(" | ")); await s.zu();

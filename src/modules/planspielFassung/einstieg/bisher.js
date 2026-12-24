@@ -52,7 +52,10 @@ export function bisherOeffnen(ort, fenster = window, { an = bisherAn, warten = (
     if (!ziel.titel && !ziel.knopf && !ziel.geste && !ziel.ort) return "";
     const e = await bis(() => stelleVon(ziel, tor()), 45000, warten); if (!e) return "stelle";
     if (ziel.titel) { for (let i = 0; i < 4; i += 1) { const x = stelleVon(ziel, tor()); if (x) x.scrollIntoView({ block: "start" }); await warten(500); } return ""; }   // les blocs au-dessus arrivent encore : l'endroit reste en vue
-    e.scrollIntoView({ block: "center" }); if (ziel.ort) e.dispatchEvent(new fenster.MouseEvent("click", { bubbles: true })); else e.click();
+    e.scrollIntoView({ block: "center" }); if (!ziel.ort) { e.click(); return ""; }
+    // la porte de la ville elle-même : entrer dans le bâtiment. Tant que ses pièces ne sont pas chargées, elle dit non : redemander ; un lieu sans pièce montre sa fiche
+    const drin = await bis(() => { const S = fenster.PL_SEITE; return S && typeof S.innen === "function" && S.innen(ziel.ort) !== false; }, 20000, warten);
+    if (!drin) e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     return "";
   })();
   return "";
