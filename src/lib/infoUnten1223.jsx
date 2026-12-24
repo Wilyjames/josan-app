@@ -4,8 +4,8 @@
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
 //  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
 //  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
-//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat et Stammdaten d'abord, le réglage ou le
-//  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Stundenlöhne garde son ordre (ses textes disent « oben »,
+//  Verwaltung & System, dès 1024 : Stammdaten d'abord, le réglage après. Lohn & Gehalt : comme avant (24.12., ordre du Chef « remets
+//  les écrans ») : « Aggregat ablegen » et ses périodes en haut du Lohn-Monat, le Prüfassistent entier. Stundenlöhne garde son ordre (ses textes disent « oben »,
 //  « unten ») : seulement le lien. Speicher ne change pas : sa carte avertit
 //  avant « Dateien freigeben », qui efface pour de bon. Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
@@ -47,11 +47,8 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 @media screen and (min-width:1024px){
 .content .fg-bereich{display:flex;flex-direction:column}
 .content .fg-bereich>.v2e{order:1}
-.content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
-.content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}
-.content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}
-.rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
+.content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}}
 @media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:var(--fs-2xl)}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
 .content :is(${KARTE})>${Z}{order:1;margin-top:var(--sp-4)}}
