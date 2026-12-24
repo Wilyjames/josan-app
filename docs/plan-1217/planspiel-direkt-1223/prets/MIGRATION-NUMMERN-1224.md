@@ -130,3 +130,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007800 | autonomie_stufen_mengen_1224 (`zwilling_autonomie_stufen_1222` : les niveaux du catalogue en une passe, mêmes niveaux) | SRV2 |
 
 **Prochain libre : 20261224007900**
+
+| 20261224007900 | auftraege_lesen_einmal_1224 (`zwilling_auftraege_lesen` : le droit de décider jugé une fois par geste, même réponse) | SRV2 |
+
+**Prochain libre : 20261224008000**
