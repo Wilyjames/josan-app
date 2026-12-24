@@ -157,7 +157,7 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
                 zahl={{ wert: pz(ist), einheit: "%", label: tt("Ist · letzte Woche"), ton }} />
               <ZpZahlen label={tt("Kennzahlen")}>
                 <ZpZahl label={tt("Soll")} wert={s ? pz(s.wert) : null} einheit="%" fuss={s ? (q2An() ? `${tt(QK[s.quelle] || "")} · ${sollDatumText(sollDatum(s, { zeilen: ls && ls.historie ? ls.historie.zeilen : [], nr: g.nr }), tt)}` : tt(QK[s.quelle] || "")) : ""} />{/* Z1 Q2 ligne 61 : la date du Soll (AUS : rien) */}
-                <ZpZahl label={tt("Erreichbar")} wert={s && s.erreichbar != null ? pz(s.erreichbar) : null} einheit="%" fuss={s && s.erreichbar != null ? tt("beste 4 von 12 Wochen") : ""} ton="akzent" />
+                <ZpZahl label={tt("Erreichbar")} wert={s && s.erreichbar != null ? pz(s.erreichbar) : null} einheit="%" fuss={s && s.erreichbar != null ? tt(s.wochen >= 2 && s.wochen < 4 ? `aus ${s.wochen} Wochen` : "beste 4 von 12 Wochen") : ""} ton="akzent" />
               </ZpZahlen>
               {s && (s.nieErreicht || s.vorschlag != null) ? (
                 <div>{s.nieErreicht ? <ZpStatus stand="gefahr">{tt("nie erreicht")}</ZpStatus> : null}{s.vorschlag != null ? <ZpStatus stand="ok">{tt("enger möglich")}: {pz(s.vorschlag)} %</ZpStatus> : null}</div>

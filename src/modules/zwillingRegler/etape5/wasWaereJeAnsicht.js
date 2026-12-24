@@ -15,7 +15,7 @@
 //  Pur : aucun React, aucun réseau, aucune clé lue.
 // ============================================================
 import { MODUL_KARTE } from "./modulKarte.js";
-import { BUERO_PROFILE } from "../stand.js";
+import { BUERO_PROFILE } from "../stand.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const AP = "ausfall_personal";
 export const PB = "plan_baustelle";
@@ -161,6 +161,7 @@ export const montagVonTag = (iso) => { const d = new Date(`${String(iso).slice(0
 /** Le lundi d'une semaine du plan en ISO (« 2026-12-14 » ou « 14.12.2026 »). */
 function montagIso(w) {
   const m = txt(w && w.monday);
+  if (/T.*(?:Z|[+-]\d{2}:?\d{2})$/.test(m)) { const d = new Date(m); return Number.isNaN(d.getTime()) ? "" : berlinTag(d); }   // 24.12 : le plan range minuit de Berlin en UTC (« …-20T23:00Z » = lundi 21) ; lu sans fuseau, aucune semaine n'était trouvée
   let r = /^(\d{4})-(\d{2})-(\d{2})/.exec(m);
   if (r) return `${r[1]}-${r[2]}-${r[3]}`;
   r = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(m);

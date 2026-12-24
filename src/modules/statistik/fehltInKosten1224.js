@@ -6,7 +6,7 @@
 //  · une source non lue n'est pas une source vide : « nicht gelesen », et rien d'autre.
 // ============================================================
 import { inPeriode, expandRecurring, kostenHorizont } from "./logic.js";
-import { arbeitgeberProzent } from "./arbeitgeberAnteil1224.js";
+import { arbeitgeberSatz } from "./arbeitgeberAnteil1224.js";
 import { berlinTag, isoDay } from "../../lib/dates.js"; import { clean } from "../../lib/format.js";
 
 const FUHRPARK = new Set(["fuhrpark_kosten", "fuhrpark_ereignis"]), ECHT = /^kraftstoff_/;
@@ -37,7 +37,7 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
     if (+ohneSatz > 0) dazu("lohnsatz", "Lohnsätze", +ohneSatz === 1 ? "{n} Person ohne Satz" : "{n} Personen ohne Satz", "loehne", { zahl: +ohneSatz });
   }
   for (const k of quellenUngelesen || []) dazu(`ungelesen:${k}`, k, "nicht gelesen", "lohnauto", { tab: "monat" });
-  if (sd && arbeitgeberProzent(sd) == null) dazu("arbeitgeber", "Arbeitgeberanteile", "nicht enthalten", "lohnauto", { tab: "konditionen" });
+  if (sd && !arbeitgeberSatz(sd, ankerIso)) dazu("arbeitgeber", "Arbeitgeberanteile", "nicht enthalten", "lohnauto", { tab: "konditionen" });
   // Material
   const m = st.erfassung && st.erfassung.material;
   if (ungelesen.material) dazu("material", "Material", "nicht gelesen", "material");
@@ -59,8 +59,11 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
     const l = alle.filter(passt);
     if (!l.length) dazu(key, wort, "nichts erfasst", view); else if (gross && !l.some((p) => drin(p.datum))) dazu(key, wort, "in diesem Zeitraum nichts erfasst", view);
   }
+  if (st.erfassung && st.erfassung.abzuegeUngelesen) dazu("lohnabzug", "Lohnabzüge für Bußgeld und Selbstbeteiligung", "nicht gelesen", "lohnauto", { tab: "monat" });
   return aus;
 }
+/** Combien de coûts n'ont pas de date (règle du Chef du 11.11. : ils comptent dans chaque période). Les coûts qui reviennent chaque mois en ont une. */
+export const kostenOhneDatum = (st) => ((st && st.alleKosten) || []).filter((p) => p && !p.datum && +p.betrag !== 0).length;
 /** « 13 Ausgaben ohne Preis », dans la langue de l'écran. */
 export const grundText = (x, t = (s) => s) => t(x.grund).replace(x.platz || "{n}", x.zahl ?? "");
 /** La phrase entière, pour CSV, PDF, Excel et Wily. */

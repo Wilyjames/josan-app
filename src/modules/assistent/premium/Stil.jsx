@@ -19,13 +19,13 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import SCHALE from "./teil-schale.js";
 import HEUTE from "./teil-heute.js";
 import GESPRAECH from "./teil-gespraech.js";
-import VERLAUF from "./teil-verlauf.js";
+import VERLAUF from "./teil-verlauf.js"; import RUHE from "./teil-ruhe1224.js";
 
 export const AP_SCHALTER = "josan:assistent_premium_1213";
 export const AP_STIL_ID = "josan-assistent-premium-1213";
 export const AP_WERT = "1213";
 export const AP_PRAEFIX = 'body[data-ap="1213"]';
-export const AP_CSS = [SCHALE, HEUTE, GESPRAECH, VERLAUF].filter((t) => typeof t === "string" && t.trim()).join("\n");
+export const AP_CSS = [SCHALE, HEUTE, GESPRAECH, VERLAUF, RUHE].filter((t) => typeof t === "string" && t.trim()).join("\n");
 
 /** La clé est-elle « an » ? Toute erreur = AUS. */
 export function assistentPremiumAn() {

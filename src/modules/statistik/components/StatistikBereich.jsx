@@ -30,7 +30,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+import { pauschalZusatz } from "../wirtschaftGleich1224.js"; import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -1030,8 +1030,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   ];
   const pauschalHinweis = res.pauschal.gesamt > 0
     ? `${tt("Pauschal-Umlage")}: ${exEuro(res.pauschal.gesamt)} ${tt("auf")} ${res.pauschal.anzahlBaustellen} `
-      + `${tt("Baustellen verteilt")} — ${tt("davon Besondere Fahrten (Kraftstoff)")} ${exEuro(res.pauschal.carburant)}`
-      + `${res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${exEuro(res.pauschal.kosten)}` : ""} `
+      + `${tt("Baustellen verteilt")}${pauschalZusatz(res.pauschal, tt, exEuro)} `
       // n°80 : le PDF nommait lui aussi une seule clé (plus l'Umsatzanteil en
       // rattrapage). Il lit la même règle que l'écran — deux textes pour un
       // même fait finissent toujours par ne plus dire pareil.
@@ -1277,8 +1276,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           {res.pauschal.gesamt > 0 && (
             <div className="st-pausch">
               🔁 <b>{tt("Pauschal-Umlage")}:</b> {eur(res.pauschal.gesamt)} {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
-              {" — "}{tt("davon Besondere Fahrten (Kraftstoff)")} {eur(res.pauschal.carburant)}
-              {res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${eur(res.pauschal.kosten)}` : ""}
+              {pauschalZusatz(res.pauschal, tt, eur)}
               {/* 11.08 · DÉFAUT n°80 — LE BANDEAU DE TRAÇABILITÉ NOMMAIT UNE
                   SEULE CLÉ. Il écrivait « (Schlüssel: pro Kopf & Tag) » quoi
                   qu'il arrive. Mesuré : 18 741,38 € annoncés sous cette clé
@@ -1592,7 +1590,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
   };
 
   return (
-    <div data-anker="statkosten" className="kf-lt stk">
+    <div data-anker="statkosten" className="kf-lt stk"><LohnabzugNetto positionen={st.alleKosten} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("➕")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
@@ -2079,7 +2077,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
   const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
-  const fehlt = useFehltInKosten({ rentab, st, data, fuelwk, periode, anker, drole }); const suchKopf = <><ZentraleKopf anker="controlling-zentrale" titel="Controlling" /><SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />{view !== "statzuord" && <FehltInKosten liste={fehlt} drole={drole} goto={goto} />}<GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} /></>;
+  const fehlt = useFehltInKosten({ rentab, st, data, fuelwk, periode, anker, drole }); const suchKopf = <><ZentraleKopf anker="controlling-zentrale" titel="Controlling" /><SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />{view !== "statzuord" && <FehltInKosten fehlt={fehlt} drole={drole} goto={goto} />}<GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} /></>;
 
   // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
   // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une

@@ -204,7 +204,7 @@ describe("② l'etat vide dit POURQUOI, il n'affiche pas un tiret", () => {
   });
 });
 
-describe("③ inconnu reste inconnu — jamais Wily par deduction", () => {
+describe("③ inconnu reste inconnu — jamais Josan par deduction", () => {
   // 01.10.2026 · Wortlaut 293 — le menu à quatre lignes est retiré ; la
   // règle « inconnu reste inconnu » tient sur la ligne qui le remplace.
   it("sans propriete tranchee, l'Eigentum dit « unbekannt » en ambre, et ou le trancher", () => {
@@ -212,7 +212,7 @@ describe("③ inconnu reste inconnu — jamais Wily par deduction", () => {
     const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
     expect(z, "un inconnu attend une decision : il est en ambre").toContain('class="wchip amber"');
     expect(z).toContain("unbekannt");
-    expect(z, "jamais Wily par deduction").not.toContain("Wily");
+    expect(z, "jamais Josan par deduction").not.toContain("Josan");
     expect(z, "la phrase dit ou se tranche l'Eigentum").toContain("Im Baustellenkasten noch nicht festgelegt.");
     expect(h, "rien n'en decoule").not.toContain('data-anker="schicht-detail.eigentum.folge"');
   });
@@ -220,11 +220,11 @@ describe("③ inconnu reste inconnu — jamais Wily par deduction", () => {
   it("le Kasten decide : sa marque bat celle du jour importe, et l'ecran n'offre aucun choix", () => {
     const h = detail({ kastenEigentum: { massnahme: "josan" } });
     const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
-    expect(z).toContain("Wily");
+    expect(z).toContain("Josan");
     expect(z).toContain("Festgelegt im Baustellenkasten.");
     expect(h).not.toMatch(/data-anker="schicht-detail\.eigentum\.wahl\./);
     const f = /data-anker="schicht-detail\.eigentum\.folge"[\s\S]*?<\/div>/.exec(h)[0];
-    expect(f, "Personal, Material und Leistung suivent").toContain("Wily");
+    expect(f, "Personal, Material und Leistung suivent").toContain("Josan");
   });
 
   it("le composant n'ecrit JAMAIS lui-meme : aucun magasin n'est importe", () => {

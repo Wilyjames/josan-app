@@ -72,7 +72,6 @@ const ERLAUBT = {
   //  réexporte) — le même repli sur « gemeldet » APRÈS abgerechnet (l.62-64), la règle de la personne effective.
   //  Entrée du 24.12 (zug25) : une Massnahme de Nichtkonformität annoncée (gemeldetAm), pas la colonne du plan.
   "src/lib/assistent/wissen/fragen/leser/frei.js": [1, AUTRE_SENS + " (Nichtkonformitäten : la mesure annoncée)"],
-  "src/lib/assistent/faktenraum.js": [1, "24.12. (Wily, S2) : les noms du plan, pour reconnaître une personne nommée dans la phrase ; aucune indication"],
   "src/lib/schichtKern.js": [1, "effektiveZelle : le repli sur « gemeldet » APRÈS abgerechnet, la personne effective d'une case (déplacée de woche.js, 7c42b5186aa)"],
   "src/modules/assistent/voll1224/geldNamen.js": [2, "24.12. (JOSAN HANDELN, sys-a4) : attribue un nom inconnu d'un import à une personne et le retire ; aucune indication"],
   "src/modules/assistent/voll1224/geldPersonen.js": [1, "24.12. (JOSAN HANDELN, pers-a2) : avant de reprendre une fiche neuve, cherche si le nom est déjà au plan ; aucune indication"],

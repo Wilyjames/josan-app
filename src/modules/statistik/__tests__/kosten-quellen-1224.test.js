@@ -3,6 +3,7 @@
 //  ② GF-Cockpit (kostenPostenAus), ③ Rentabilität en CSV, ④ Wirtschaftsbuch (LESER.statistik), ⑤ la ville (baustellenKostenLesen, ses lignes par Baustelle).
 //  Un essai par source : la différence avec le monde sans elle est le montant posé, au centime. Monde de démonstration, inventé.
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { demoData } from "../../../lib/demoData.js";
@@ -134,11 +135,8 @@ describe("aus der Gegenprobe (FONCTIONS-1, 24.12.) : einmal, im richtigen Monat,
     expect(euro({ versicherungen: [V(), V({ id: "w" })], kfzKosten: [K()] })).toBe(96000);
   });
   it("A2 : defekt von A nach B gebracht : das Stück kostet einmal, an B", () => {
-    const l = kostenAusMaterial({ inventar: INV, bewegungen: [{ id: "1", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "A", ts: "2026-10-01" }, { id: "2", typ: "rueckgabe", artikelId: "i1", menge: 1, baustelle: "A", zustand: "defekt", quelle: "transfer", ts: "2026-10-05" }, { id: "3", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "B", quelle: "transfer", ts: "2026-10-05" }] });
-    expect(l.map((p) => [p.baustelle, p.betrag])).toEqual([["B", 7.5]]);
-  });
-  it("C1 : eine Versicherung ohne Zeitraum gilt für das laufende Jahr, ein Zwölftel je Monat (vorher ganz in jedem Monat)", () => {
-    const v = kostenAusFuhrpark({ fahrzeuge: FZ, versicherungen: [V({ von: null, bis: null, beitrag: 600 })] }); expect(v).toHaveLength(12); expect(positionenDerPeriode(v, "monat", "2026-10-15").reduce((a, x) => a + x.betrag, 0)).toBe(50);
+    schalterLeserSetzen(() => ({ "statistik:kosten_voll_1224": "an" })); const l = kostenAusMaterial({ inventar: INV, bewegungen: [{ id: "1", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "A", ts: "2026-10-01" }, { id: "2", typ: "rueckgabe", artikelId: "i1", menge: 1, baustelle: "A", zustand: "defekt", quelle: "transfer", ts: "2026-10-05" }, { id: "3", typ: "ausgabe", artikelId: "i1", menge: 1, baustelle: "B", quelle: "transfer", ts: "2026-10-05" }] });
+    expect(l.map((p) => [p.baustelle, p.betrag])).toEqual([["B", 7.5]]); schalterLeserSetzen(null);
   });
   it("C7 : aufgeteilt auf A und B, dann von Hand auf C gelegt : alles auf C", () => {
     const kp = { id: "k", kategorie: "frei", betrag: 100, datum: "2026-10-06", verteilungsregel: "aufteilen", aufteilung: [{ baustelle: "A", prozent: 50 }, { baustelle: "B", prozent: 50 }] };

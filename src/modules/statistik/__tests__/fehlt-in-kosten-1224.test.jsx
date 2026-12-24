@@ -1,14 +1,18 @@
 // 24.12.2026 — « In diesen Kosten fehlt … » et les Arbeitgeberanteile : ce qui manque est dit, ce qui est là ne l'est pas, et le taux entre une fois partout.
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { fehltInKosten, fehltSatz, materialErfassung } from "../fehltInKosten1224.js";
-import { arbeitgeberProzent, arbeitgeberProzentSetzen, mitArbeitgeber } from "../arbeitgeberAnteil1224.js";
+import { fehltInKosten, fehltSatz, kostenOhneDatum, materialErfassung } from "../fehltInKosten1224.js";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { arbeitgeberProzent, arbeitgeberProzentSetzen, arbeitgeberSatz, arbeitgeberText, gesetzlich, GESETZLICH, mitArbeitgeber } from "../arbeitgeberAnteil1224.js";
 import { mitFirmenSeaue } from "../firmenkosten.js";
-import { mitLohnkosten } from "../lohnkosten.js";
+import { mitLohnkosten, vomServer } from "../lohnkosten.js";
 import { kostenAusMaterial } from "../sammler.js";
 import { ansichtenVon } from "../../../lib/roles.js";
+import { lohnabzuegeLesen, lohnabzugPositionen, lohnabzugSumme } from "../lohnabzugNetto1224.js";
+import { LohnabzugNetto } from "../components/FinanzHinweise.jsx";
 import FehltInKosten from "../components/FehltInKosten.jsx";
 
+const team = vi.hoisted(() => ({ an: false })); vi.mock("../../../lib/storage.js", async (o) => ({ ...(await o()), istTeamModus: () => team.an }));
 /** Les boutons de la ligne : { mot: clic }. */
 const knoepfe = (n, o = {}) => { for (const x of [n].flat(9)) if (x && x.props) { if (x.type === "button") o[x.props.children] = x.props.onClick; knoepfe(x.props.children, o); } return o; };
 const P = { periode: "monat", anker: "2026-11-15", heute: "2026-12-24", sd: { arbeitgeberProzent: 21 } };
@@ -46,11 +50,11 @@ describe("was in den Kosten fehlt", () => {
     expect(satz({ st, weeks, geld: { all: [e({})] }, fuelwk: { w1: { eur: 0 } } })).toBe(""); expect(satz({ st, weeks, geld: { all: [e({})] }, fuelwk: {}, heute: "2026-11-03" })).toBe(""); expect(satz({ st: { ...st, echterKraftstoff: new Set(["A"]) }, weeks, geld: { all: [e({})] }, fuelwk: {} })).toBe("");
   });
   it("jedes Wort öffnet seinen Schirm ; wer ihn nicht hat, liest das Wort ohne Knopf", () => {
-    const liste = fehltInKosten({ ...P, sd: {}, st: { alleKosten: [], erfassung: mat({}) } }), goto = vi.fn(), k = knoepfe(FehltInKosten({ liste, drole: "chefin", goto }));
+    const liste = fehltInKosten({ ...P, sd: {}, st: { alleKosten: [], erfassung: mat({}) } }), goto = vi.fn(), k = knoepfe(FehltInKosten({ fehlt: { liste }, drole: "chefin", goto }));
     for (const x of liste) expect(ansichtenVon("master"), x.wort).toContain(x.view);
     k.Arbeitgeberanteile(); expect(goto).toHaveBeenLastCalledWith("lohnauto", { tab: "konditionen" }); k.Unterkunft(); expect(goto).toHaveBeenLastCalledWith("unterkunft", undefined);
-    expect(Object.keys(knoepfe(FehltInKosten({ liste, drole: "statistiker", goto })))).toEqual(["Weitere Ausgaben"]);
-    expect(renderToStaticMarkup(<FehltInKosten liste={liste} drole="statistiker" goto={goto} />)).toContain("<span>Unterkunft</span> (nichts erfasst)"); expect(renderToStaticMarkup(<FehltInKosten liste={[]} />)).toBe("");
+    expect(Object.keys(knoepfe(FehltInKosten({ fehlt: { liste }, drole: "statistiker", goto })))).toEqual(["Weitere Ausgaben"]);
+    expect(renderToStaticMarkup(<FehltInKosten fehlt={{ liste }} drole="statistiker" goto={goto} />)).toContain("<span>Unterkunft</span> (nichts erfasst)"); expect(renderToStaticMarkup(<FehltInKosten fehlt={{ liste: [] }} />)).toBe("");
   });
 });
 
@@ -74,5 +78,46 @@ describe("die Arbeitgeberanteile", () => {
   it("wer die Summe liest, sieht denselben Lohn ; eine Baustelle ohne Schicht fehlt nicht", () => {
     const roh = { zeilen: [{ baustelle: "A", anzahl: 2, _ct: { erloes: 12500 } }, { baustelle: "Nur Miete", anzahl: 0, _ct: { kosten: 500 } }], summe: {} }, { res: r, fehlend } = mitLohnkosten(roh, { A: 10000 });
     expect(fehlend).toBe(0); expect(mitArbeitgeber(r, 20).zeilen[0].lohn).toBe(120);
+  });
+  it("ohne eigenen Satz : der gesetzliche Satz des Jahres, gesagt ; 0 ist eine Wahl ; ohne Schlüssel nichts", () => {
+    const K = { "statistik:kosten_voll_1224": "an" }; schalterLeserSetzen(() => K);
+    try {
+      expect(GESETZLICH[2026]).toEqual({ kv: 14.6 / 2, zusatz: 2.9 / 2, rv: 18.6 / 2, av: 2.6 / 2, pv: 3.6 / 2 }); expect(gesetzlich(2026)).toEqual({ jahr: 2026, prozent: 21.15 });
+      expect(gesetzlich(2025).jahr).toBe(2026); expect(gesetzlich(2030).jahr).toBe(2027);
+      expect(arbeitgeberText(arbeitgeberSatz({}, "2026-11-15"))).toBe("Im Lohn enthalten: Arbeitgeberanteile, 21,15 % (gesetzlicher Satz 2026, ohne Umlagen und Berufsgenossenschaft).");
+      expect(arbeitgeberSatz({ arbeitgeberProzent: 0 })).toBeNull(); expect(arbeitgeberSatz({ arbeitgeberProzent: 23 })).toMatchObject({ prozent: 23, eigen: true });
+      expect(satz({ sd: {}, st: { alleKosten: POS } })).toBe(""); expect(satz({ sd: { arbeitgeberProzent: 0 }, st: { alleKosten: POS } })).toContain("Arbeitgeberanteile (nicht enthalten)");
+      const x = mitFirmenSeaue(res(), { geld: null, sd: {}, quellen: null, periode: "monat", anker: "2026-11-15" }).res; expect(x.summe.lohn).toBe(121.15); expect(x.summe.gewinn).toBe(33.85);
+      delete K["statistik:kosten_voll_1224"]; expect(arbeitgeberSatz({}, "2026-11-15")).toBeNull();
+    } finally { schalterLeserSetzen(null); }
+  });
+  it("das VMA trägt keine Beiträge", () => { const r = res(); r.zeilen[0].lohnVma = 30; expect(mitArbeitgeber(r, 20).zeilen[0].lohn).toBe(114); });
+  it("eine Summe des Servers von heute bleibt ; eine alte, ein einzelner Tag oder ein Gerät ohne Team nicht", () => {
+    const K = { "statistik:kosten_voll_1224": "an" }; schalterLeserSetzen(() => K); team.an = true; const jetzt = Date.parse("2026-12-24T18:00:00Z"), frisch = { _ts: "2026-12-24T17:36:00Z" };
+    try {
+      for (const p of ["2026-12", "2026-W52", "2026-Q4", "2026"]) expect(vomServer(p, frisch, jetzt), p).toBe(true);
+      expect(vomServer("2026-12-24", frisch, jetzt)).toBe(false); expect(vomServer("2026-12", { _ts: "2026-12-16T22:13:00Z" }, jetzt)).toBe(false); expect(vomServer("2026-12", undefined, jetzt)).toBe(false);
+      team.an = false; expect(vomServer("2026-12", frisch, jetzt)).toBe(false);
+    } finally { schalterLeserSetzen(null); team.an = false; }
+  });
+});
+
+describe("Bußgeld und Selbstbeteiligung zählen netto", () => {
+  const P1 = { id: "ereignis:e1", quelle: "fuhrpark_ereignis", quelleId: "e1", kategorie: "frei", kategorieFrei: "Bußgeld", bezeichnung: "Bußgeld XX-UE 1", betrag: 100, datum: "2026-11-03" };
+  const K1 = { id: "k1", quelle: "fuhrpark_kosten", quelleId: "k1", kategorie: "frei", kategorieFrei: "Kfz-Reparatur", bezeichnung: "Reparatur", betrag: 800, datum: "2026-11-05" };
+  it("brutto, einbehalten, netto ; am Tag des Abzugs ; nie mehr als der Betrag ; über die Rechnung gefunden", () => {
+    const l = lohnabzugPositionen([{ ereignisId: "e1", art: "bussgeld", betrag: 150, tag: "2026-12-02" }, { ereignisId: "e2", art: "unfall_selbstbeteiligung", betrag: 300, tag: "2026-12-04" }, { ereignisId: "weg", art: "bussgeld", betrag: 9, tag: "2026-12-04" }, { ereignisId: "e1", art: "material_verlust", betrag: 5 }], [P1, K1], [{ id: "k1", ereignisId: "e2" }]);
+    expect(l.map((p) => [p.betrag, p.datum, p.kategorieFrei])).toEqual([[-100, "2026-12-02", "Bußgeld"], [-300, "2026-12-04", "Kfz-Reparatur"]]);
+    expect(lohnabzugSumme([P1, K1, ...l])).toEqual({ brutto: 900, einbehalten: 400, netto: 500 }); expect(lohnabzugSumme([P1])).toBeNull();
+    expect(renderToStaticMarkup(<LohnabzugNetto positionen={[P1, K1, ...l]} />)).toMatch(/brutto 900,00.*einbehalten 400,00.*netto 500,00/);
+  });
+  it("die Tür : gelesen, abgewiesen (dann gesagt), ohne Schlüssel nicht gerufen", async () => {
+    expect(await lohnabzuegeLesen({ an: true, rpc: async () => ({ data: [{ ereignis_id: "e1", art: "bussgeld", betrag: 10, tag: "2026-12-02" }] }) })).toEqual([{ ereignisId: "e1", art: "bussgeld", betrag: 10, tag: "2026-12-02" }]);
+    expect(await lohnabzuegeLesen({ an: true, rpc: async () => ({ error: { message: "42501" } }) })).toBeNull(); const rpc = vi.fn(); expect(await lohnabzuegeLesen({ an: false, rpc })).toEqual([]); expect(rpc).not.toHaveBeenCalled();
+    expect(satz({ st: { alleKosten: POS, erfassung: { abzuegeUngelesen: true } } })).toContain("Lohnabzüge für Bußgeld und Selbstbeteiligung (nicht gelesen)");
+  });
+  it("Kosten ohne Datum : gezählt und gesagt", () => {
+    const st = { alleKosten: [...POS, { id: "x", betrag: 5 }, { id: "y", betrag: 0 }] }; expect(kostenOhneDatum(st)).toBe(1); const goto = vi.fn();
+    knoepfe(FehltInKosten({ fehlt: { liste: [], ohneDatum: 1 }, drole: "master", goto }))["1 Kostenposition ohne Datum"](); expect(goto).toHaveBeenCalledWith("statkosten", undefined);
   });
 });

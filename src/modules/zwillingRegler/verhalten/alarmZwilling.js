@@ -111,8 +111,8 @@ export function dokumentationBefund({ archiv = [], mitarbeiter = [], fahrzeuge =
         : `${n1(anObjekt, "Stück", "Stücke")} an ${n1(gruppen.size, "Objekt", "Objekten")}`,
     ruhig: !liste.length,
     ruhigText: "Noch keine archivierte Dokumentation in dieser Abteilung",
-    ruhigSub: "Leitfäden: nicht gemessen — die App führt keine Leitfäden an einem Objekt.",
-    sub: "Jede archivierte Dokumentation an ihrem Objekt (Fokus: Mitarbeiter oder Fahrzeug). Leitfäden: nicht gemessen — die App führt keine Leitfäden an einem Objekt.",
+    ruhigSub: "Leitfäden gehören in der App zu keinem Objekt, sie stehen im Tutorial.",
+    sub: "Jede archivierte Dokumentation an ihrem Objekt (Fokus: Mitarbeiter oder Fahrzeug). Leitfäden gehören in der App zu keinem Objekt, sie stehen im Tutorial.",
     zahlen: [
       { n: anObjekt, text: "an Objekt", ton: anObjekt ? "info" : "ok" },
       { n: unbekannt.length, text: "nicht erkannt", ton: unbekannt.length ? "orange" : "ok" },

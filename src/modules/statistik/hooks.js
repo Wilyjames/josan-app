@@ -11,8 +11,8 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
-import { materialErfassung } from "./fehltInKosten1224.js"; import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { kostenAusFinanzen, versicherungSchonGebucht } from "./kostenQuellen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
+import { kostenVollAn } from "./kostenVoll1224.js"; import { berlinTag } from "../../lib/dates.js"; import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
+import { materialErfassung } from "./fehltInKosten1224.js"; import { kostenAusFinanzen, versicherungSchonGebucht } from "./kostenQuellen1224.js"; import { lohnabzuegeLesen, lohnabzugPositionen } from "./lohnabzugNetto1224.js"; import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
@@ -112,12 +112,11 @@ export function kostenAusFuhrpark(fp = {}) {
       //  dans un seul mois, la position reste UNE, avec son id d'avant —
       //  c'est le cas courant, et on ne le touche pas.
       // ============================================================
-      if (!v.von && !v.bis) { const j = new Date().getFullYear(); v = { ...v, von: `${j}-01-01`, bis: `${j}-12-31` }; }   // 24.12.2026 : eine Jahresprämie ohne Zeitraum gilt für das laufende Jahr, ein Zwölftel je Monat
       const monate = monatsSpanne(v.von, v.bis);
       if (gesamt <= 0) return [];
       if (monate.length < 2)
         return [{ ...grund, id: `fuhrpark:versicherung:${v.id}`, betrag: gesamt,
-          datum: v.bis || v.von || null }];
+          datum: v.bis || v.von || (kostenVollAn() ? berlinTag(v.createdAt) : null) || null }];   // ohne Datum zählte die Prämie in JEDEM Monat ganz (kostenVoll1224.js)
       // Les centimes se répartissent sans se perdre : le dernier mois porte
       // le reste, donc la somme des parts est EXACTEMENT la prime.
       const cent = Math.round(gesamt * 100);
@@ -172,7 +171,7 @@ export function monatsSpanne(von, bis) {
 export async function statistikDatenLaden() {
   // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
   // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
-  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen] = await Promise.all([
+  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen, abzuege] = await Promise.all([
     statistikRepository.uebersicht(),
     queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
     queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
@@ -191,6 +190,7 @@ export async function statistikDatenLaden() {
     // contrat ni champ legacy ne chiffre.
     sGet("state:unterkunft_zahlungen", {}),
     sGet("state:finanzen", {}),   // 24.12.2026 (Chef) : ihre « Ausgaben (real) » fehlten hier
+    lohnabzuegeLesen(),   // 24.12.2026 : Bußgeld und Selbstbeteiligung zählen netto (lohnabzugNetto1224.js)
   ]);
   const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
   const fuhrparkKosten = kostenAusFuhrpark(fp);
@@ -209,7 +209,7 @@ export async function statistikDatenLaden() {
     tankbelegZuordnung: tbZuordnung,
     mitarbeiter: (sd && sd.mitarbeiter) || [],
   });
-  abgeleitet.push(...kostenAusFinanzen(finanzen, [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]));   // dieselbe Ausgabe an der Abteilung : einmal
+  abgeleitet.push(...kostenAusFinanzen(finanzen, [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]), ...lohnabzugPositionen(abzuege, [...fuhrparkKosten, ...abgeleitet], fp.kfzKosten));   // dieselbe Ausgabe an der Abteilung : einmal
   return {
     zuordnungen: st.zuordnungen || {}, ungelesen: gefalleneSpalten([["kraftstoff", FUELREQ_KEY, fuelreq], ["material", "state:material", { a: mat.bewegungen, b: mat.miete }], ["unterkunft", "state:unterkunft", uk], ["unterkunft", "state:unterkunft_zuordnungen", ukZu], ["unterkunft", "state:unterkunft_vertraege", ukVer], ["unterkunft", "state:unterkunft_zahlungen", ukZahl], ["sonstige", "state:verwaltung", { a: vw.kostenPositionen, b: vw.schulungen }], ["sonstige", "state:fuhrpark", { a: fp.fahrzeuge, b: fp.kfzKosten, c: fp.ereignisse }], ["sonstige", "state:statistik", { a: st.eigeneKosten, b: st.zuordnungen }], ["sonstige", "state:finanzen", finanzen]]),   // 24.12. : eine gefallene Lesung ist keine 0
     einstellungen: st.einstellungen || { kostenmodell: {} },
@@ -225,7 +225,7 @@ export async function statistikDatenLaden() {
     // Les chantiers dont on connaît le carburant RÉEL : pour eux,
     // l'estimation hebdomadaire doit se taire (sinon double compte).
     echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
-    lagerwert: lagerwert(mat), erfassung: { material: materialErfassung(mat, kostenAusMaterial(mat, { nurMitPreis: false })) },   // 24.12.2026 : ce qu'une position ne dit pas (fehltInKosten1224.js)
+    lagerwert: lagerwert(mat), erfassung: { material: materialErfassung(mat, kostenAusMaterial(mat, { nurMitPreis: false })), abzuegeUngelesen: abzuege === null },   // 24.12.2026 : ce qu'une position ne dit pas (fehltInKosten1224.js)
     herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
     alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
   };

@@ -42,7 +42,7 @@ async function band() {
   return r();
 }
 const nichtAuto = (b) => finde(b, (e) => e.props && e.props["data-testid"] === "offline-nicht-auto");
-const AUTO = "sie werden automatisch gesendet.";
+const AUTO = "automatisch gesendet.";
 
 it("eine abgelehnte Eingabe ohne Auto-Versuch + zwei normale : « 2 Änderungen warten », und ein grauer Satz für die eine", async () => {
   welt.schlange = [{ key: "state:a" }, { key: "state:b" }, { key: "state:c", grund: "teil_verweigert", teilAutoAus: true }];
@@ -72,6 +72,6 @@ it("abgelehnt, aber noch im Auto-Versuch : zählt weiter als wartend, kein Zusat
 it("ohne abgelehnte Eingabe : die Zeile wie bisher", async () => {
   welt.schlange = [{ key: "state:a" }];
   const b = await band();
-  expect(text(b)).toContain("1 Änderung wartet — nichts geht verloren, " + AUTO);
+  expect(text(b)).toContain("1 Änderung wartet — nichts geht verloren, sie wird " + AUTO);
   expect(nichtAuto(b)).toBeNull();
 });

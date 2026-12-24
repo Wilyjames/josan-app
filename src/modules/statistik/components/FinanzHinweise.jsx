@@ -4,7 +4,7 @@
 //  · eine nicht gelesene Kostenquelle ist keine 0 : beide Seiten nennen sie (quellenGelesen1224.js) ;
 //  · die Tabellen zeigen den Lohn je Einsatz, oben steht der ganze Lohn.
 import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format.js";
-import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js";
+import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme } from "../lohnabzugNetto1224.js";
 
 /** « 2 Mitarbeiter ohne Lohnsatz » unter Gewinn und Marge. Niemand : nichts. */
 export function OhneLohnsatz({ zahl, anker }) {
@@ -25,4 +25,16 @@ export function LohnJeEinsatz({ rest = 0, label = "", anker }) {
 export function NichtGelesen({ von }) {
   const t = nichtGelesenText(von);
   return t ? <div className="hint orange" role="status" style={{ marginBottom: 12 }} data-anker="finanzen.nicht-gelesen">⚠ {tt("Nicht gelesen")}: {t}. {tt("Gewinn und Marge stehen ohne diese Kosten.")}</div> : null;
+}
+
+/** D4 (24.12.2026) : ein Profil ohne Lohnsätze. Oben steht der Lohn aus der hinterlegten Summe, die Tabellen darunter rechnen ohne Sätze und zeigen 0,00 €. Das wird gesagt. */
+export const LOHN_AUS_ABLAGE = "Dieses Profil sieht keine Lohnsätze. Die Tabellen zeigen deshalb keinen Lohn je Einsatz. Oben steht der Lohn aus der hinterlegten Summe";
+export function LohnAusAblage({ an = false, lohn = null, anker }) {
+  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? `: ${euro(lohn)}` : ""}.</div> : null;
+}
+
+/** Bußgeld und Selbstbeteiligung : der ganze Betrag, was der Lohn einbehalten hat, was der Firma bleibt (lohnabzugNetto1224.js). Nichts einbehalten : nichts. */
+export function LohnabzugNetto({ positionen }) {
+  const s = lohnabzugSumme(positionen);
+  return s ? <div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{tt("Bußgeld und Selbstbeteiligung mit Lohnabzug")}: {tt("brutto")} {euro(s.brutto)}, {tt("vom Lohn einbehalten")} {euro(s.einbehalten)}, {tt("netto")} {euro(s.netto)}. {tt("In den Kosten zählt das Netto.")}</div> : null;
 }

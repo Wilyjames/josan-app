@@ -36,9 +36,9 @@ export function machbarkeitJeKw({ wochen, q = {}, pruefen, jetzt = null }) {
         dokumente: { maDokumente: vw.maDokumente ?? null, dokumentTypen: vw.dokumentTypen ?? null, schulungen: vw.schulungen ?? null, maFunktionen: vw.maFunktionen ?? null, qualis: Array.isArray(q.qualis) ? q.qualis : null } });
     } catch { r = null; }
     const gelesen = !!(r && r.gelesen);
-    const luecken = gelesen ? r.luecken : null, posten = gelesen ? r.posten : null;
-    return { kw: kwVon(week), weekTag: week.tag, gelesen, posten, luecken, ...(gelesen && nennerAn() ? { nenner: machbarkeitNenner(r, jetzt) } : {}),
-      ton: !gelesen ? "grau" : luecken > 0 ? "gefahr" : posten > 0 ? "warn" : "ok" };
+    const luecken = gelesen ? r.luecken : null, posten = gelesen ? r.posten : null, ohne = gelesen && Array.isArray(r.ohneFunktion) ? r.ohneFunktion.length : 0;   // 24.12 : Schichten sans personne et sans fonction
+    return { kw: kwVon(week), weekTag: week.tag, gelesen, posten, luecken, ...(ohne ? { ohneFunktion: ohne } : {}), ...(gelesen && nennerAn() ? { nenner: machbarkeitNenner(r, jetzt) } : {}),
+      ton: !gelesen ? "grau" : luecken > 0 ? "gefahr" : posten > 0 || ohne > 0 ? "warn" : "ok" };
   });
   return { stand: aus.some((w) => w.gelesen) ? "gemessen" : NICHT_GEMESSEN, wochen: aus };
 }

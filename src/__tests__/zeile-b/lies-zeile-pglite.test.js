@@ -65,7 +65,7 @@ const DOM = {
     aendern: (x, wer) => ({ ...x, text: x.text + " · " + wer }) },
 };
 const karte = (d, lies = "ein") => ({ ["schreib_zeile." + d]: "ein", ...(lies ? { ["lies_zeile." + d]: lies } : {}) });
-const lesungen = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_lesen");
+const lesungen = () => G.protokoll.filter((p) => /^kv_zeilen_(neu_)?lesen$/.test(p.rpc));   // 20261224006600 : die Tür « nur was sich geändert hat » (kv_zeilen_neu_lesen) zählt mit
 const blobLesungen = (key) => G.protokoll.filter((p) => (p.tabelle === "app_state" && p.op === "select" && (!key || p.key === key))
   || p.rpc === "kv_tabellen_lesen" || p.rpc === "kv_tabellen_lesen_versioniert" || p.rpc === "app_state_eigen_lesen");
 const vergessen = () => { U.S.kontoWerteVergessen(); window.storage._lesePufferFuerBank && window.storage._lesePufferFuerBank(); window.storage._eintragFuerBank && window.storage._eintragFuerBank(); };

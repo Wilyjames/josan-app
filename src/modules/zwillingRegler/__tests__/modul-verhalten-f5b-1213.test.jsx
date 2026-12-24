@@ -230,7 +230,7 @@ describe("④ Fuhrpark : véhicule proposé d'après le plan, TÜV/Führerschein
   });
   it("AUS : rien ; vue hors de la liste : rien ; monté sur une ligne existante du Fuhrpark (la tête « kopf »)", () => {
     expect(r(h(FuhrparkZwillingPanel, { view: "fzliste", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
-    expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
+    expect(mitClient(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp: { fahrzeuge: FZ }, data: { weeks: [] } }))).toBe("");
     expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzliste", fp: { fahrzeuge: FZ }, data: { weeks: [] }, heute: "2026-12-13" }))).toContain("Alle geplanten Fahrten");
     aufBestehenderZeile("src/modules/fuhrpark/components/FuhrparkBereich.jsx", "<FuhrparkZwillingPanel view={view} fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} />");
     for (const v of ["fzliste", "fzzuord", "fzwartung", "fzfuehrerschein", "fzereignis"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }

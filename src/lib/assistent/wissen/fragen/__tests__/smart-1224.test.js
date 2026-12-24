@@ -19,7 +19,7 @@ const mitSmart = (anders = {}) => { const w = welt(), S = { ...SMART, ...anders 
 const frag = (drole, t, w = mitSmart()) => fragenStellen(schriftlich(t, W, drole), drole === "ma" ? { person: { name: "Max Muster", maId: "m1" } } : { drole, person: { name: "Muster Büro" } }, w, { roh: t });
 const soll = (drole, l, w) => { for (const [t, ziel, ...teile] of l) it(`${drole} · ${t}`, () => { const e = frag(drole === "ma" ? null : drole, t, w); expect(id(e)).toBe(ziel); for (const x of teile) expect(text(e)).toContain(x); }); };
 
-describe("Smart bei Wily : jede Funktion hat ihren Satz", () => {
+describe("Smart bei Josan : jede Funktion hat ihren Satz", () => {
   soll("einsatzleiter", [
     ["Welche Dossiers sind offen?", "sm-f1", "1 Dossier ist offen.", "Posten ohne Person (Bahnhof Muster)"],
     ["Öffne die Dossiers", "sm-f1", "1 Dossier ist offen."],
@@ -52,7 +52,7 @@ describe("Smart bei Wily : jede Funktion hat ihren Satz", () => {
   ]);
 });
 
-describe("Smart bei Wily : Rechte und Ehrlichkeit", () => {
+describe("Smart bei Josan : Rechte und Ehrlichkeit", () => {
   it("ein Dossier eines anderen Profils sieht man nicht ; die Geschäftsführung sieht alle", () => {
     expect(text(frag("lohn", "Welche Dossiers sind offen?"))).toContain("Kein Dossier ist offen.");
     expect(text(frag("chefin", "Welche Dossiers sind aufgeschoben?"))).toContain("1 Dossier ist aufgeschoben.");
@@ -66,5 +66,32 @@ describe("Smart bei Wily : Rechte und Ehrlichkeit", () => {
   });
   it("der Treffpunkt einer Baustelle bleibt eine Frage an den Plan, nicht ans Glossar", () => {
     expect(id(frag("einsatzleiter", "Was ist der Treffpunkt in Bahnhof Muster?"))).not.toBe("sm-f9");
+  });
+});
+
+describe("Vier Antworten aus der Runde in der Produktion (COORD2, 24.12.)", () => {
+  it("Wer ist heute krank? : die Krankmeldung, wie die Seite sie zeigt ; « abwesend » ohne Art bleibt ohne Art", () => {
+    const w = welt(); w.antraege = [...w.antraege, { id: "k1", typ: "krank", name: "Beispiel Ben", maId: "m2", von: "2026-12-16", bis: "2026-12-17", status: "genehmigt", grund: "GEHEIMER-GRUND" }, { id: "k2", typ: "abwesend", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "genehmigt" }];
+    const a = text(frag("einsatzleiter", "Wer ist heute krank?", w));
+    expect(a).toContain("1 Person ist krank gemeldet."); expect(a).toContain("Beispiel Ben: 16.12.2026 bis 17.12.2026"); expect(a).toContain("Bei 1 weiteren Person steht nur „abwesend“, ohne Art."); expect(a).not.toMatch(/GEHEIM/);
+    const w2 = welt(); w2.antraege = [...w2.antraege, { id: "k2", typ: "abwesend", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "genehmigt" }];
+    expect(text(frag("einsatzleiter", "Wer ist heute krank?", w2))).toContain("Keine Krankmeldung, die dein Profil mit der Art sieht.");
+  });
+  it("Können wir nächste Woche noch einen Auftrag annehmen? : frei je Funktion", () => {
+    const e = frag("chefin", "Können wir nächste Woche noch einen Auftrag annehmen?"); expect(id(e)).toBe("plan-f29");
+    expect(text(e)).toMatch(/an jedem Tag mindestens \d+ frei/); expect(text(e)).toContain("Wer mehrere Funktionen hat, zählt bei jeder mit.");
+  });
+  it("Wer kann morgen einspringen? : die offenen Posten des Tages, je Posten wer mit der Funktion frei ist", () => {
+    const e = frag("einsatzleiter", "Für welche Posten kann am 17.12.2026 jemand einspringen"); expect(id(e)).toBe("plan-f32");
+    expect(text(e)).toContain("Donnerstag, 17.12.2026: 1 Posten ist ohne Person."); expect(text(e)).toMatch(/Bahnhof Muster, 06:00-14:00, 1 × .*(frei mit dieser Funktion|niemand mit dieser Funktion ist frei)/);
+    const f = frag("einsatzleiter", "Für welche Posten kann heute jemand einspringen"); expect(id(f)).toBe("plan-f32"); expect(text(f)).toContain("Kein Posten ist ohne Person.");
+  });
+});
+
+describe("Sperrpausen : wirklich gelesen, nicht nur ein anderer Satz (N1)", () => {
+  it("steht eine in den Angaben am Tag, wird sie genannt ; sonst : keine eingetragen, mit der Zahl der gelesenen Tage", () => {
+    expect(text(frag("projektmanager", "Welche Sperrpausen haben wir?"))).toMatch(/Bei keiner Baustelle ist eine Sperrpause eingetragen\.\n.*\d+ Tage von Baustellen gelesen/);
+    const w = welt(); for (const k of w.data.weeks) for (const b of k.blocks) (b.days || []).forEach((d, i) => { if (d && (b.titles || [])[i] === "Bahnhof Muster") d.z = { ...(d.z || {}), hinweise: [{ text: "Sperrpause 01:10 bis 03:40, Gleis 2" }] }; });
+    const a = text(frag("projektmanager", "Welche Sperrpausen haben wir diese Woche?", w)); expect(a).toContain("steht eine Sperrpause in den Angaben"); expect(a).toContain("(Hinweis): Sperrpause 01:10 bis 03:40, Gleis 2");
   });
 });

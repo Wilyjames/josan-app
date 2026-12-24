@@ -4,6 +4,7 @@
 // avant (MaPlan dans App.jsx) et après (MaPlan dans src/modules/ma/MaPlan.jsx). Rien d'autre que MaPlan ne bouge.
 // Limite déclarée : rendu serveur (pas d'useEffect, pas de clic) — E1 couvre le reste, le texte étant identique.
 // T36_FIXTURE=schreiben réécrit les HTML attendus — à ne faire QUE sur la base, jamais après le déplacement.
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -12,7 +13,7 @@ import path from "node:path";
 import process from "node:process";
 
 const FIX = new URL("./fixtures/maplan-e2.json", import.meta.url);
-const sha = (t) => createHash("sha256").update(t).digest("hex");
+const sha = (t) => createHash("sha256").update(nameVorher(t)).digest("hex");
 const neu = {};
 const noop = () => {};
 const NAME = "Testperson Eins";
@@ -101,7 +102,7 @@ describe("T36 · E2 — MaPlan : même DOM pour les mêmes données (rendu par M
   for (const [name, fall] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
       // MA-1 (23.12, INFO-STANDARD) : la carte dit quand commence la première Schicht sans réponse, et ce qui se passe sinon — cette seule phrase, ramenée à celle d'hier
-      const html = (await rendern(fall)).replace(/<small>(?:Die erste|Beginn): [A-Z][a-z]\. \d\d\.\d\d\., \d\d:\d\d\. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst\.<\/small>/, "<small>Die Einsatzleitung sieht deine Antwort sofort.</small>")
+      const html = nameVorher(await rendern(fall)).replace(/<small>(?:Die erste|Beginn): [A-Z][a-z]\. \d\d\.\d\d\., \d\d:\d\d\. Ohne deine Antwort weiß die Einsatzleitung nicht, ob du kommst\.<\/small>/, "<small>Die Einsatzleitung sieht deine Antwort sofort.</small>")
         .replace(/(\d) Std\.<\/small>/g, "$1 h</small>");   // 24.12 (Chef) : « Std. » dans l'en-tête de la semaine, seul écart de mot
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];

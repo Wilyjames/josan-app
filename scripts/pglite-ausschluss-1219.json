@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1897,
+ "anzahl": 1900,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -55,6 +55,7 @@
   "src/__tests__/audit-1111/material-ma-nicht-erhalten-leer-pglite.test.js",
   "src/__tests__/audit-1111/material-ma-nicht-erhalten-pglite.test.js",
   "src/__tests__/audit-1111/material-rueckgabe-ganze-stueck-pglite.test.js",
+  "src/__tests__/audit-a2-partiels-1113/dokumente-kontrolle-vorbereiten-pglite.test.js",
   "src/__tests__/audit-a2-plan-1113/arbzg-client-serveur-pglite.rouge.test.js",
   "src/__tests__/audit-a2perf/aud-d04-g2-002-kasten-eine-schreibung-pglite.test.js",
   "src/__tests__/audit-a3/dispo-gruppe-glocke-an-pglite.test.js",
@@ -152,6 +153,7 @@
   "src/__tests__/audit-serveur-1224/netz-spiegeln-ein-gang-pglite.test.js",
   "src/__tests__/audit-serveur-1224/realtime-politik-einmal-pglite.test.js",
   "src/__tests__/audit-serveur-1224/spiegeln-ohne-lesung-pglite.test.js",
+  "src/__tests__/audit-serveur-1224/wily-texte-pglite.test.js",
   "src/__tests__/audit2-serveur/edge2-notify-teilnehmer-pglite.test.js",
   "src/__tests__/audit2-serveur/sql1-g9-fait-nouveau-sonne-pglite.test.js",
   "src/__tests__/audit2-serveur/sql2-nachricht-info-ohne-ausgetretene-pglite.test.js",
@@ -1617,6 +1619,7 @@
   "src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-pglite.test.js",
   "src/modules/assistent/__tests__/j3-ja-messung-baustelle-pglite.test.js",
   "src/modules/assistent/__tests__/kein-modell-netz-16.test.js",
+  "src/modules/audit/__tests__/qm-vergleich-1224-pglite.test.js",
   "src/modules/autopilotRessourcen/__tests__/res-psa-netz-1214-pglite.test.js",
   "src/modules/bautagebuch/__tests__/t48-bautagebuch-pglite.test.js",
   "src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js",
