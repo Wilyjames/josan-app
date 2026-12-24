@@ -38,9 +38,9 @@ export const LOESUNGEN = [
     knopf: () => "An andere E-Mail einladen", wirkung: () => "Die Einladung geht an diese Adresse. Der Zugang gehört zur Akte der Person.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), mail: wert(eingabe, "mail") }) },
   // --- Zwei Zugänge
   { ...DOPPELT, id: "konto-doppelt", haupt: true, einzeln: true, porte: "bueroDoppeltSchliessen",
-    knopf: (n) => (n === 1 ? "Doppelten Zugang schließen" : `${n} doppelte Zugänge schließen`), wirkung: () => "Der benutzte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts.", args: (dinge) => ({ dinge: ids(dinge) }) },
+    knopf: (n) => (n === 1 ? "Doppelten Zugang schließen" : `${n} doppelte Zugänge schließen`), wirkung: () => "Der benutzte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts, aber er lässt sich nicht wieder öffnen: je Person gibt es nur einen Zugang.", args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...DOPPELT, id: "konto-doppelt-wahl", haupt: false, einzeln: true, nurEinzeln: true, porte: "bueroDoppeltSchliessen", eingabe: { id: "bleibt", art: "wahl", wort: "Dieser Zugang bleibt", quelle: "bueroZugaenge" },
-    knopf: () => "Selbst wählen, welcher bleibt", wirkung: () => "Der gewählte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), bleibt: wert(eingabe, "bleibt") }) },
+    knopf: () => "Selbst wählen, welcher bleibt", wirkung: () => "Der gewählte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts, aber er lässt sich nicht wieder öffnen: je Person gibt es nur einen Zugang.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), bleibt: wert(eingabe, "bleibt") }) },
   // --- Zugang ohne Personalakte
   { ...LOSE, id: "konto-akte", haupt: true, einzeln: true, porte: "bueroAkteVerbinden",
     knopf: (n) => (n === 1 ? "Mit Personalakte verbinden" : `${n} Zugänge mit ihrer Akte verbinden`), wirkung: () => "Verbindet den Zugang mit der Akte desselben Namens. Danach sieht die Person ihre Schichten. Passt keine Akte eindeutig, bleibt es offen.", args: (dinge) => ({ dinge: ids(dinge) }) },

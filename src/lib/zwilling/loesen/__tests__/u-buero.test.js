@@ -45,7 +45,7 @@ describe("Büro · recht", () => {
     const Z = haus(), r = await Z.T.bueroAufgabeUebergeben({ dinge: [TOR] }, GF); Z.S.zuordnungen.find((z) => z.profil_id === U(2)).gueltig_bis = "2026-12-31"; expect((await zurueck(Z, r, GF)).nicht[0][1]).toContain("inzwischen geändert"); expect((await Z.T.bueroAufgabeUebergeben({ dinge: [TOR] }, TL)).getan).toEqual([]);
   });
   it("Recht geben: der Administrator sofort, die Geschäftsführung als Aufgabe an ihn", async () => {
-    const Z = haus(), g = await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF); expect(Z.todos[0].besitzerRolle).toBe("master"); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff"); await zurueck(Z, g, GF); expect(Z.todos).toEqual([]);
+    const Z = haus(); Z.R["ansicht.fzprotokoll"].push("kraftstoff"); expect((await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF)).nicht[0][1]).toContain("schon"); expect(Z.todos).toEqual([]); Z.R["ansicht.fzprotokoll"].pop(); const g = await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF); expect(Z.todos[0].besitzerRolle).toBe("master"); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff"); await zurueck(Z, g, GF); expect(Z.todos).toEqual([]);
     const a = await Z.T.bueroRechtGeben({ dinge: [TOR] }, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).toContain("kraftstoff"); await zurueck(Z, a, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff");
   });
   it("ein fremdes Ding wird nicht verstanden", () => { expect(rechtDing("signal:1")).toBe(null); expect(mitRecht({ ding: rechtDing(TOR), stamm: { zuordnungen: [] }, konten: [], rollen: ["fuhrpark"], tag: "2026-12-24" })).toEqual([]); });
@@ -56,8 +56,8 @@ describe("Büro · konto", () => {
     expect((await Z.T.bueroEinladen({ dinge: ["zugang:m2"], mail: "n@x.de" }, VERW)).getan).toEqual(["zugang:m2"]); expect((await Z.T.bueroEinladen({ dinge: ["zugang:m2"] }, TL)).getan).toEqual([]);
   });
   it("Versand-Grenze: der Rest wartet mit demselben Grund, ohne neuen Versuch", async () => { const Z = haus(); let n = 0; Z.H.akten = async () => ["m5", "m6"].map((id) => ({ id, name: id, email: `${id}@x.de` })); Z.H.einladen = async () => { n++; throw Object.assign(new Error("Grenze"), { status: 429 }); }; expect((await Z.T.bueroEinladen({ dinge: ["zugang:m5", "zugang:m6"] }, GF)).nicht).toEqual([["zugang:m5", "Grenze"], ["zugang:m6", "Grenze"]]); expect(n).toBe(1); });
-  it("doppelt: der zuletzt benutzte bleibt ; unklar: die Person wählt ; der Weg zurück öffnet wieder", async () => {
-    const Z = haus(), r = await Z.T.bueroDoppeltSchliessen({ dinge: ["doppelt:m1"] }, GF); expect(Z.rpc).toEqual([["konto_zweitkonto_deaktivieren", { p_profil: "k2" }]]); await zurueck(Z, r, GF); expect(Z.aktiv).toEqual([["k2", true]]);
+  it("doppelt: der zuletzt benutzte bleibt ; unklar: die Person wählt ; kein Weg zurück, weil der Server ihn ablehnt", async () => {
+    const Z = haus(), r = await Z.T.bueroDoppeltSchliessen({ dinge: ["doppelt:m1"] }, GF); expect(Z.rpc).toEqual([["konto_zweitkonto_deaktivieren", { p_profil: "k2" }]]); expect(r.zurueck).toBe(null);
     expect(werBleibt([{ id: "a", confirmed: true }, { id: "b", confirmed: true }])).toBe(null); await Z.T.bueroDoppeltSchliessen({ dinge: ["doppelt:m1"], bleibt: "k2" }, GF); expect(Z.rpc[1][1].p_profil).toBe("k1");
   });
   it("ohne Akte: verbindet nur bei genau einem gleichen Namen ; sperren und wieder öffnen", async () => {

@@ -47,7 +47,7 @@ async function aufgabenZurueck({ aufgaben }, wer, H) {
 /** « kompass:traeger_ohne_recht:tor:<Konto>:<Funktion>:<art>:<Recht> » */
 export const rechtDing = (id) => { const m = /^kompass:traeger_ohne_recht:tor:([0-9a-f-]{36}):([a-z0-9_]+):(haupt|vertretung):(.+)$/u.exec(txt(id)); return m ? { konto: m[1], funktion: m[2], art: m[3], recht: m[4] } : null; };
 const gilt = (z, tag) => !z.archiviert && z.gueltig_ab <= tag && (!z.gueltig_bis || z.gueltig_bis >= tag), profileVon = (k) => (L(k.profile).length ? L(k.profile) : [k.drole]);
-const SCHON = "Diese Aufgabe liegt nicht mehr bei der Person.";
+const HAT = "Das Profil hat dieses Recht schon.", SCHON = "Diese Aufgabe liegt nicht mehr bei der Person.";
 /** Wer darf den Bildschirm schon öffnen, der Beste zuerst: wer die Funktion schon vertritt, dann wessen eigenes Profil es ist, dann wer weniger trägt. Die Geschäftsführung schreibt keinen Tagesbericht. */
 export function mitRecht({ ding, stamm, konten, rollen, tag }) {
   const z = L(stamm.zuordnungen).filter((x) => gilt(x, tag)), last = (id) => z.filter((x) => x.profil_id === id).length, vertritt = (id) => z.some((x) => x.profil_id === id && x.funktion_id === ding.funktion && x.art === "vertretung"), hat = (id) => z.some((x) => x.profil_id === id && x.funktion_id === ding.funktion && (x.art === "haupt" || x.art === ding.art));
@@ -79,16 +79,16 @@ async function uebergabeZurueck({ schritte }, wer, H) {
 }
 async function rechtGeben({ dinge }, wer, H) {
   if (!istAdmin(wer.drole)) return nichts(dinge, KEIN_RECHT); const [R, t] = await Promise.all([H.rechte(), H.traeger()]); if (!t || !R.rechteGeladen()) return nichts(dinge, UNGELESEN);
-  const rolle = (d) => (L(t.konten).find((k) => k.id === d.konto) || {}).drole, wort = (d) => ((R.rechteKatalog().find((e) => e.recht === d.recht) || {}).label || d.recht), satz = (d) => `${DROLE_LABEL[rolle(d)] || rolle(d)}: ${wort(d)}`;
+  const rolle = (d) => (L(t.konten).find((k) => k.id === d.konto) || {}).drole, wort = (d) => ((R.rechteKatalog().find((e) => e.recht === d.recht) || {}).label || d.recht).replace(/^Menü: /u, ""), satz = (d) => `${DROLE_LABEL[rolle(d)] || rolle(d)}: ${wort(d)}`;
   if (!darfRechteAendern(wer.drole)) {   // Rechte ändert nur der Administrator (Inhaber, 27.10.2026): die Geschäftsführung gibt es ihm als Aufgabe
-    const gut = L(dinge).filter((id) => { const d = rechtDing(id); return d && rolle(d); }), nicht = L(dinge).filter((id) => !gut.includes(id)).map((id) => [id, "Das Konto ist nicht gelesen."]); if (!gut.length) return { getan: [], nicht, text: "Das Konto ist nicht gelesen.", zurueck: null };
+    const warum = (id) => { const d = rechtDing(id); return !d || !rolle(d) ? "Das Konto ist nicht gelesen." : R.rollenMitRecht(d.recht).includes(rolle(d)) ? HAT : ""; }, nicht = L(dinge).map((id) => [id, warum(id)]).filter(([, g]) => g), gut = L(dinge).filter((id) => !warum(id)); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts geändert.", zurueck: null };
     const l = [...new Set(gut.map((id) => satz(rechtDing(id))))], a = await aufgabeGeben(H, { an: "master", titel: `Recht geben: ${kurzL(l, 2)}`, beschreibung: l.join("\n") }, wer);
     return { ...fertig({ getan: gut, nicht }, "Aufgabe an den Administrator", wer, { namen: l, zurueck: a && a.id ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ id: a.id, dinge: gut }] } } : null }) };
   }
   const neu = new Map(), namen = [];
   const r = await einzeln(dinge, async (id) => {
     const d = rechtDing(id), ro = d && rolle(d); if (!ro) return "Das Konto ist nicht gelesen."; const k = `${ro}|${d.recht}`; if (neu.has(k)) return ""; const e = R.rechteKatalog().find((x) => x.recht === d.recht);
-    if (R.rollenMitRecht(d.recht).includes(ro)) return "Das Profil hat dieses Recht schon."; if (R.nurAdministrator(d.recht) || !R.rechtImSchirm(d.recht) || R.maSpalteGesperrt(ro, d.recht, e)) return "Dieses Recht lässt sich nicht vergeben.";
+    if (R.rollenMitRecht(d.recht).includes(ro)) return HAT; if (R.nurAdministrator(d.recht) || !R.rechtImSchirm(d.recht) || R.maSpalteGesperrt(ro, d.recht, e)) return "Dieses Recht lässt sich nicht vergeben.";
     const vorher = R.rollenMitRecht(d.recht).join(", "); await R.setzen([{ drole: ro, recht: d.recht, an: true }]); neu.set(k, { drole: ro, recht: d.recht, ding: id }); namen.push(satz(d));
     await H.spur({ domaene: "stammdaten", aktion: "schreibrechte_geaendert", ref: { recht: d.recht, feld: wort(d) }, vorher, nachher: R.rollenMitRecht(d.recht).join(", "), details: { recht: d.recht, label: wort(d) } });
     try { await H.glocke({ an: `dispo:${ro}`, typ: "recht_geaendert", prioritaet: "wichtig", id: `recht-geaendert:${d.recht}:${ro}`, titel: "Recht erhalten", text: `${wort(d)}: Du darfst das jetzt. · ${wer.name}`, ziel: { view: "konto" } }); } catch { /* das Recht steht */ } return "";
@@ -118,12 +118,12 @@ export function werBleibt(konten) {
   const an = l.filter((k) => k.confirmed); return an.length === 1 ? an[0] : null;
 }
 async function doppeltSchliessen({ dinge, bleibt }, wer, H) {
-  if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const zu = [], namen = [];
+  if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const namen = [];
   const r = await einzeln(dinge, async (id) => {
     const g = K.doppelt.find((x) => txt(x.akte.id) === rest(id)); if (!g) return "Diese Person hat nur noch einen Zugang."; const da = bleibt ? g.konten.find((k) => k.id === bleibt) : werBleibt(g.konten); if (!da) return "Es ist nicht klar, welcher Zugang benutzt wird. Wähle selbst, welcher bleibt.";
-    for (const k of g.konten.filter((x) => x.id !== da.id)) { await H.rpc("konto_zweitkonto_deaktivieren", { p_profil: k.id }); zu.push({ ding: id, id: k.id, email: k.email, name: txt(g.akte.name) }); } namen.push(txt(g.akte.name)); return "";
+    for (const k of g.konten.filter((x) => x.id !== da.id)) await H.rpc("konto_zweitkonto_deaktivieren", { p_profil: k.id }); namen.push(txt(g.akte.name)); return "";
   }, K.wort);
-  return fertig(r, r.getan.length === 1 ? "Doppelter Zugang geschlossen" : `${r.getan.length} doppelte Zugänge geschlossen`, wer, { namen, zurueck: istAdmin(wer.drole) ? { porte: "bueroZugangOeffnen", args: { konten: zu } } : null });
+  return fertig(r, r.getan.length === 1 ? "Doppelter Zugang geschlossen" : `${r.getan.length} doppelte Zugänge geschlossen`, wer, { namen });   // kein Weg zurück: der Server lässt je Akte nur einen offenen Zugang (g38), das Wieder-Öffnen würde immer abgelehnt
 }
 async function akteVerbinden({ dinge, akte }, wer, H) {
   if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const namen = [], weg = new Set();
