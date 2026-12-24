@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 577, via une aide : 1208, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1208, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -137,6 +137,7 @@ src/__tests__/glocke-droits/a1-glocke-ma-an-kollegen-pglite.test.js
 src/__tests__/glocke-droits/a6-glocke-zurueckziehen-aufraeumer-pglite.test.js
 src/__tests__/glocke-droits/a6-glocke-zurueckziehen-fuer-alle-pglite.test.js
 src/__tests__/gpt-retest/retest-chat-bilanz-pglite.test.js
+src/__tests__/h-mat-verlust/a6-verlust-tuer-einmal-pglite.test.js
 src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js
 src/__tests__/hf-assistent-ausgefuehrt-1122/ausgefuehrt-nur-bestaetigt-pglite.test.js
 src/__tests__/hf-bestaetigung-1129/vorbei-neue-fassung-pglite.test.js
