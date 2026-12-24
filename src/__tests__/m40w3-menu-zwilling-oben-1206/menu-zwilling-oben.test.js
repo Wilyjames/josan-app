@@ -2,7 +2,7 @@
 //  HOTFIX 06.12 — clé ui:zwilling_menue_oben_1206 : le groupe du module Tagesbericht EN HAUT du menu.
 //   AUS (absente, « aus », autre valeur, carte illisible) : tagesberichtNav et gruppenOrdnen rendent le menu d'hier
 //     (banc de paires : même sortie qu'avec la carte sans la clé, même tableau quand rien n'est à peindre) ;
-//   AN : groupe en tête, ordre Digitaler Zwilling · Mein digitaler Zwilling · Mein Tagesbericht · Stand, avec et sans
+//   AN : groupe en tête, ordre Leitwerk (le Ressort ; ce nom depuis le 24.12., avant « Digitaler Zwilling ») · Mein digitaler Zwilling · Mein Tagesbericht · Stand, avec et sans
 //     « Nach Nutzung ordnen », profil Leitung et profil Büro sans Leitung ; aucune entrée ajoutée ni retirée.
 //   MOBBAR (décision M3 06.12, option a) : la barre du bas du téléphone est la MÊME clé AN et AUS, avec et sans usage
 //     mesuré, Leitung et Büro, 3 et 4 entrées, vue ouverte ou non.
@@ -75,7 +75,7 @@ describe("AN : le groupe en tête", () => {
       const n = menue(LEITUNG, nutzung, an);
       expect(n[0][0]).toBe("TAGESBERICHT");
       expect(n[0][1].map((it) => it[0])).toEqual(["tagesberichte_team", "mein_zwilling", "tagesbericht", "tagesbericht_stand"]);
-      expect(labels(n[0])).toEqual(["Digitaler Zwilling", "Mein digitaler Zwilling", "Mein Tagesbericht", "Tagesbericht · Stand"]);
+      expect(labels(n[0])).toEqual(["Leitwerk", "Mein digitaler Zwilling", "Mein Tagesbericht", "Tagesbericht · Stand"]);
       expect(n.filter(istZwillingGruppe)).toHaveLength(1);
       // les autres groupes : ceux d'hier, dans l'ordre d'hier (tri compris)
       karte(BASIS);

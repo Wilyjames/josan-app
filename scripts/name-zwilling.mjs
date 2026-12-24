@@ -7,9 +7,9 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process'; import { parse } from '@babel/parser'
 const arg = process.argv.slice(2), W = path.resolve(arg.find((a) => !a.startsWith('--')) || path.join(path.dirname(fileURLToPath(import.meta.url)), '..')), SCHREIBEN = arg.includes('--schreiben')
 /** Ici « Leitwerk » veut dire la page du Ressort (vue tagesberichte_team). */
-export const RESSORT = [/^Leitwerk$/, /„Leitwerk“/, /\b(zum|im|ins) Leitwerk( unter „|$)/i, /, das Leitwerk, den Digitalen Zwilling/, /^So wird der Betrieb geführt/]
+export const RESSORT = [/^Leitwerk$/, /„Leitwerk(“| ›)/, /\b(zum|im|ins) Leitwerk(\.| unter „|$)/i, /, das Leitwerk, den Digitalen Zwilling/, /^So wird der Betrieb geführt/]
 /** Les fichiers où le mot seul « Leitwerk » nomme cette page ; partout ailleurs, seul, il nommait la ville. */
-export const RESSORT_DATEIEN = ['src/modules/tagesbericht/schalter.js', 'src/modules/notifications/glockeWeg.js', 'src/modules/zwillingRegler/etape5/modulKarte.js', 'src/modules/planspiel1215/host/plan1222/ville-modi/modell.js', 'src/modules/planspielFassung/direkt/gesten/tabelle.js', 'src/lib/fixProfileSicht1216.js', 'src/modules/koordination/components/GfCockpit.jsx', 'src/modules/v2/ansicht/zwilling/modell.js', 'src/modules/rechte/BaustellenJeKonto.jsx']
+export const RESSORT_DATEIEN = ['src/modules/tagesbericht/schalter.js', 'src/modules/notifications/glockeWeg.js', 'src/modules/zwillingRegler/etape5/modulKarte.js', 'src/modules/planspiel1215/host/plan1222/ville-modi/modell.js', 'src/modules/planspielFassung/direkt/gesten/tabelle.js', 'src/lib/fixProfileSicht1216.js', 'src/modules/koordination/components/GfCockpit.jsx', 'src/modules/v2/ansicht/zwilling/modell.js', 'src/modules/rechte/BaustellenJeKonto.jsx', 'src/modules/planspiel1215/host/wennR3Modell1221.js']
 const V = '(?<![A-Za-z0-9_$/\\\\.-])', N = '(?![A-Za-z0-9_$])', A = '(?:Planspiel|Leitwerk)', D = 'Digitale'
 const R = (s, n) => [new RegExp(V + s + N, 'g'), n]
 /** D'abord les accusatifs, puis les cas marqués par l'article, puis le nominatif, puis le mot seul. */

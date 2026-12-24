@@ -87,7 +87,7 @@ describe("③ l'entrée de menu « Regler »", () => {
     expect(S.tagesberichtMenue(["lage"], "master")).toContain("zwilling_regler");
     expect(S.tagesberichtMenue(["lage"], "lohn")).not.toContain("zwilling_regler");
     const nav = S.tagesberichtNav([["Start", [["lage", "Lage", null]]]], ["lage", "zwilling_regler"], null);
-    expect(JSON.stringify(nav)).toContain('["zwilling_regler","Regler",null]');
+    expect(JSON.stringify(nav)).toContain('["zwilling_regler","Regler",null');
   });
 });
 

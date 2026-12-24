@@ -40,7 +40,9 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
-  "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": "compte 1 (data)",
+  // 23.12 (MA-VORLESEN, h98) : la lecture d'avance du démarrage relie backendFlag → vorLesenKarte1223 → vorLesen1223 → leseFenster → frische → backendFlag. L'anneau d'avant
+  // (backendFlag, frische, storage) en fait partie : une porte de plus (3 → 4), seulement des appels dans des fonctions ; « laden » reste [] (épreuve ci-dessous) et ① reste vert.
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 1 (data) + MA-VORLESEN",
   // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
   // Rien de nouveau dans le code : ces arêtes existaient, la garde les cachait. Aucun appel au chargement (« laden » vide) ;
@@ -110,7 +112,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
-  "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": 3,
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": 2,
@@ -120,7 +122,7 @@ const PORTES = {
   "src/lib/vernetzung/*": 3,
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
-  "src/modules/tagesbericht/*": 2,
+  // 23.12 (h98) : l'anneau de tagesbericht/* (2 portes) est rompu ; s'il revient, il est rouge ici
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
   "src/modules/zwillingZustand/*": 3,
 };
