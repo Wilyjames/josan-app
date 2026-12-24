@@ -3,6 +3,7 @@
 //  La ville demande les questions ouvertes, ou nomme une question et une réponse ; l'app relit les ordres, montre chaque ligne avec son nom,
 //  dit ce qui va se passer, et ne fait rien sans le « Ja » d'une personne. Mêmes fonctions, mêmes droits, même trace que « Aufträge des Zwillings ».
 // ============================================================
+import { harmlos } from "../host/harmlos.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Blatt, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
@@ -100,7 +101,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
 /** Écoute la page ; une seule feuille à la fois. */
 export default function AntwortEmpfang({ porten = PORTEN }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), frage = useRef(null);
-  const sag = useCallback((an, m) => { try { if (an) an.postMessage(m, window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const sag = useCallback((an, m) => { try { if (an) an.postMessage(harmlos(m), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
   useEffect(() => {
     const hoeren = (e) => {
       const d = e.data; if (!d || d.kanal !== KANAL || !["antwort", "antwort-lesen"].includes(d.art) || !vonDerSeite(e)) return;
