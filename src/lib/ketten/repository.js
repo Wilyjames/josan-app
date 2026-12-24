@@ -608,7 +608,7 @@ const _kettenRoh = {
   /** Lecture pure — hors file d'attente. Chaque dossier porte son état DÉRIVÉ
    *  et ses compteurs : aucun champ `stand` ne se saisit, donc aucun ne peut
    *  contredire ses propres étapes. */
-  async liste() {
+  async listeMitBedingungen() { return mitBedingungen(await this.liste(), (ketteId) => this.dossierStand({ ketteId })); }, async liste() {
     return nurListe(await sGet(KETTEN_KEY, null)).map((k) => ({ ...ohneMedizin(k), stand: ketteStand(k), zaehler: ketteZaehler(k) }));
   },
 
@@ -1199,7 +1199,7 @@ export const _kettenRepositoryRoh = _kettenRoh;
  *  de regarder vit dans les vues (DISPO_ALLOW), jamais dans la matrice
  *  d'écriture — un refus posé ici viderait des écrans entiers. */
 export const kettenRepository = seriellesRepository(KETTEN_KEY, _kettenRoh, {
-  nurLesen: ["liste", "holen", "vorschau", "dossierStand"],
+  nurLesen: ["liste", "listeMitBedingungen", "holen", "vorschau", "dossierStand"],
   wache: torWache("kette"),
 });
 
@@ -1310,4 +1310,4 @@ async function ersatzSiehtSchicht(ktx, woche) {
 }
 
 // Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
-import { eineHandLesen, eineHandMessen } from "./eineHand.js"; const KUNDE_NICHT_NOETIG = "nicht_noetig";   // A1 24.12 : la personne a répondu « Nein » ; aucune tâche posée, la question est tranchée
+import { mitBedingungen } from "./bedingungenLesen1224.js"; import { eineHandLesen, eineHandMessen } from "./eineHand.js"; const KUNDE_NICHT_NOETIG = "nicht_noetig";   // A1 24.12 : la personne a répondu « Nein » ; aucune tâche posée, la question est tranchée

@@ -71,6 +71,12 @@ const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/ß/g, "ss");
 const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 
+/** 24.12 — le nom que donne l'appareil (« IMG_0001.jpg », « Scan.pdf », « image (2).png ») ne dit rien du contenu : deux photos du même jour ne sont pas un doublon. */
+const geraetename = (n) => /^(img|image|bild|foto|photo|scan|scanned|dokument|document|unbenannt|whatsapp image|pxl|dsc|dscn|p|file|download|screenshot)?[\s_\-.()0-9]*(\.[a-z0-9]{2,5})?$/.test(klein(n));
+/** 24.12 — envoyé depuis moins de deux jours : le retour n'est pas en retard (le premier rappel de signature part aussi après 2 jours). Sans date ou sans jour connu : jugé comme avant. */
+export const RUECKLAUF_TAGE = 2;
+const nochFrisch = (am, heute) => { const a = tag(am), h = tag(heute); return !!a && !!h && (Date.parse(h) - Date.parse(a)) / 864e5 < RUECKLAUF_TAGE; };
+
 function anomalie(art, schluessel, extra = {}) {
   const t = AUFFAELLIGKEIT_TEXT[art];
   return Object.freeze({
@@ -94,7 +100,7 @@ const ARTEN_MIT_INDEX = ["person", "fahrzeug", "schicht", "akte", "kasten"];
  *  (chacun facultatif) ; `ausgangsdokumente` : `state:dokumente` (ou `null`).
  *  Rend `{ anomalien, stand }`.
  */
-export function veille(eintraege, { objekte = null, ausgangsdokumente = null } = {}) {
+export function veille(eintraege, { objekte = null, ausgangsdokumente = null, heute = null } = {}) {
   if (!Array.isArray(eintraege)) return { anomalien: null, stand: { gelesen: false, grund: "eintraege_nicht_gelesen" } };
   const liste = eintraege.filter((e) => e && !e.geloescht);
   const out = [];
@@ -117,13 +123,13 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
     const t = tag(a.datum);
     const schl = [];
     if (txt(a.lieferant) && Number(a.betragCt) > 0 && t) schl.push(`b|${klein(a.lieferant)}|${Number(a.betragCt)}|${t}`);
-    if (txt(e.name) && t) schl.push(`n|${klein(e.name)}|${t}`);
+    if (txt(e.name) && t && !geraetename(e.name)) schl.push(`n|${klein(e.name)}|${t}`);
     for (const s of schl) {
       if (!jeIdentitaet.has(s)) jeIdentitaet.set(s, new Set());
       jeIdentitaet.get(s).add(e.wurzel);
     }
   }
-  const exakt = new Set(out.filter((x) => x.art === AUFFAELLIGKEIT.DUBLETTE_EXAKT).map((x) => x.wurzeln.join("|")));
+  const exakt = out.filter((x) => x.art === AUFFAELLIGKEIT.DUBLETTE_EXAKT).map((x) => new Set(x.wurzeln));   // 24.12 : aussi deux des TROIS copies exactes, déjà dites
   // l-revue-b (11.11.2026) : UNE PAIRE, UNE ANOMALIE. Deux pièces semblables
   // sur les DEUX critères (Lieferant+Betrag+Tag et nom+Tag) sortaient deux fois
   // sous le même `id` (clé React en double, deux faits identiques dans la file).
@@ -131,7 +137,7 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
   const jePaar = new Map();
   for (const [s, w] of jeIdentitaet.entries()) {
     const ws = [...w].sort();
-    if (ws.length > 1 && !exakt.has(ws.join("|"))) {
+    if (ws.length > 1 && !exakt.some((x) => ws.every((y) => x.has(y)))) {
       const k = ws.join("+"), m = s.startsWith("b|") ? "lieferant_betrag_tag" : "name_tag";
       if (!jePaar.has(k)) jePaar.set(k, { ws, merkmale: [] });
       if (!jePaar.get(k).merkmale.includes(m)) jePaar.get(k).merkmale.push(m);
@@ -178,6 +184,9 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
 
   // ⑥ ⑦ LES RETOURS, lus chez les documents qui sortent.
   const ausgang = Array.isArray(ausgangsdokumente) ? ausgangsdokumente : null;
+  // 24.12 : seule la DERNIÈRE version d'un document attend un retour ; celle qu'elle remplace n'attend plus rien
+  const letzte = new Map();
+  for (const d of ausgang || []) if (d && typeof d === "object") { const w = txt(d.wurzel) || txt(d.id); letzte.set(w, Math.max(letzte.get(w) || 0, Number(d.version) || 1)); }
   for (const d of ausgang || []) {
     if (!d || typeof d !== "object") continue;
     const w = txt(d.wurzel) || txt(d.id);
@@ -186,7 +195,7 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
       out.push(anomalie(AUFFAELLIGKEIT.RUECKGABE_FALSCHE_FASSUNG, `${w}#${d.version}`,
         { wurzeln: [w], werte: { dokumentVersion: Number(d.version), rueckgabeVersion: Number(r.version) } }));
     }
-    if (txt(d.zustand) === "gesendet" && !(r && txt(r.dateiId))) {
+    if (txt(d.zustand) === "gesendet" && !(r && txt(r.dateiId)) && (Number(d.version) || 1) >= letzte.get(w) && !nochFrisch(d.ausgabe && d.ausgabe.am, heute)) {
       out.push(anomalie(AUFFAELLIGKEIT.RUECKGABE_OFFEN, `${w}#${d.version}`,
         { wurzeln: [w], werte: { gesendetAm: d.ausgabe && txt(d.ausgabe.am) ? txt(d.ausgabe.am) : null } }));
     }

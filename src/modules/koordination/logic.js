@@ -1923,7 +1923,7 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
   // cette ligne, le radar annonçait « alles im grünen Bereich » pendant
   // qu'une Schicht en cours était marquée en défaut.
   if ((problemSchichten || []).length)
-    push("rot", "🚧", `${problemSchichten.length} Schicht(en) auf Problem-Status — Ursache klären`, "plan",
+    push("rot", "🚧", `${problemSchichten.length} ${problemSchichten.length === 1 ? "Schicht" : "Schichten"} auf Problem-Status — Ursache klären`, "plan",
       eskalationsNamen(problemSchichten));
   // S74 — LE NACHWEIS QUI MANQUE, PAR CHANTIER. `lnFehlt` porte les
   // Baustellen dont un jour dû n'a pas de LN (`needsLn` de
@@ -1941,17 +1941,17 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
     push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln",
       eskalationsNamen(lnAbgelehnt2x));
   if (num(bestaetigungOffen) > 0)
-    push("orange", "🕒", `${bestaetigungOffen} Schicht(en) nicht bestätigt`, "unbest");
+    push("orange", "🕒", `${bestaetigungOffen} ${num(bestaetigungOffen) === 1 ? "Schicht" : "Schichten"} nicht bestätigt`, "unbest");
   if (num(kraftstoffOffen) > 0)
-    push("orange", "⛽", `${kraftstoffOffen} Kraftstoff-Anfrage(n) offen`, "fuel");
+    push("orange", "⛽", `${kraftstoffOffen} ${num(kraftstoffOffen) === 1 ? "Kraftstoff-Anfrage" : "Kraftstoff-Anfragen"} offen`, "fuel");
   if (num(belegeFehlen) > 0)
-    push("orange", "🧾", `${belegeFehlen} Tankbeleg(e) fehlen`, "fuel");
+    push("orange", "🧾", `${belegeFehlen} ${num(belegeFehlen) === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen"}`, "fuel");
   if (num(maNichtPlanbar) > 0)
     push("rot", "⛔",
       `Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (${maNichtPlanbar})`,
       "dokumente");
   if (num(todosUeberfaellig) > 0)
-    push("rot", "⏰", `${todosUeberfaellig} Aufgabe(n) überfällig`, "todosall");
+    push("rot", "⏰", `${todosUeberfaellig} ${num(todosUeberfaellig) === 1 ? "Aufgabe" : "Aufgaben"} überfällig`, "todosall");
   const rang = { rot: 2, orange: 1 };
   return E.sort((a, b) => (rang[b.schwere] || 0) - (rang[a.schwere] || 0));
 }

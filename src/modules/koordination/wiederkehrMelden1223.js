@@ -34,11 +34,12 @@ export function punktName(f) {
   return t.includes(" · ") ? t.split(" · ")[0].trim() || null : null;
 }
 
-/** Les faits mesurés de la file, réunis par règle : `{ id, text, ziel, anzahl }`, dans l'ordre de la file. Un fait médical n'y entre pas. */
+/** Les faits mesurés de la file, réunis par règle : `{ id, text, ziel, anzahl }`, dans l'ordre de la file. Un fait médical n'y entre pas ;
+ *  un préavis (« Frist heute: … ») non plus (24.12) : son cas compte déjà, et le nom du premier préavis aurait servi pour tous. */
 export function punkteJeRegel(fakten) {
   const m = new Map();
   for (const f of Array.isArray(fakten) ? fakten : []) {
-    const text = f && f.regel && !f.nichtGemessen && !f.medizinisch ? punktName(f) : null;
+    const text = f && f.regel && f.regel !== "frist_droht" && !f.nichtGemessen && !f.medizinisch ? punktName(f) : null;
     if (!text) continue;
     const id = `regel:${f.regel}`;
     if (!m.has(id)) m.set(id, { id, text, ziel: typeof f.ziel === "string" ? f.ziel : null, anzahl: 0 });

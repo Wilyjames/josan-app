@@ -123,7 +123,7 @@ export function kettenSchritteWartend(ketten, opt = {}) {
   for (const k of ketten) {
     if (!k || !txt(k.id)) continue;
     const def = defs[txt(k.kette)] || null;
-    const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : null;
+    const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : k.beobachtet || null;   // 24.12 : ce que la porte a lu (listeMitBedingungen)
     const w = ketteWartetAuf(def, k, { beobachtet: beob, todos: o.todos });
     if (!w) continue;
     out.push({
@@ -144,13 +144,20 @@ export function kettenSchritteWartend(ketten, opt = {}) {
   return out;
 }
 
+/** 24.12.2026 — LES FAITS CERTAINS. Une condition que personne n'a lue n'est pas une réponse qui manque : « Kette wartet auf deine Antwort »
+ *  s'affichait chez Unterkunft, Teamleiter ou Einsatzleitung alors que leur Aufgabe était finie. La file et la Lage ne disent que ce qui est lu. */
+export function kettenSchritteGewiss(ketten, opt = {}) {
+  const w = kettenSchritteWartend(ketten, opt);
+  return Array.isArray(w) ? w.filter((x) => !x.ungelesen) : w;
+}
+
 /**
  *  LA VUE « KETTEN » DE LA LAGE : ce qui court, ce qui attend CE profil, depuis
  *  quand. Trois états : `gelesen: false` quand la source n'a pas répondu.
  */
 export function kettenLage(profil, ketten, opt = {}) {
   const p = txt(profil);
-  const w = kettenSchritteWartend(ketten, opt);
+  const w = kettenSchritteGewiss(ketten, opt);   // 24.12 : « wartet auf dich » seulement si c'est lu
   if (!Array.isArray(w)) return { gelesen: false, laeuft: null, wartetAufDich: [], wartetAufAndere: null };
   const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen"); const nichtLaeuft = vorbereitetNichtLaeuftAn() ? offen.filter(ohneJaUndOhneStart) : [];   // FAUTE-A2-partiels-14 (13.11, OUI M1 …4q8n) : sous EIN, un dossier sans aucun oui ni étape partie ne « läuft » pas
   const mir = w.filter((x) => x.fuer.includes(p));

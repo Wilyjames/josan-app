@@ -235,7 +235,7 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
 //  read_from["smart.kette_kompass"] = "an". Code neuf EN FIN de fichier (les
 //  lignes au-dessus sont citées par numéro) ; les imports sont hissés.
 // ============================================================
-import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
+import { kettenSchritteGewiss, kettenLage } from "../ketten/ketteKompass.js";
 import { KETTE_KOMPASS_SCHALTER, smartSchalterAn } from "../entscheidungen.js";
 
 function schalterAnLage(name) {
@@ -249,7 +249,7 @@ function ketteKompassAktiv(welt, q) {
     && welt != null && typeof welt === "object";
 }
 function weltMitKetten(welt, q) {
-  return ketteKompassAktiv(welt, q) ? { ...welt, ketteSchritteWartend: kettenSchritteWartend(q.ketten) } : welt;
+  return ketteKompassAktiv(welt, q) ? { ...welt, ketteSchritteWartend: kettenSchritteGewiss(q.ketten) } : welt;
 }
 
 /** La Lage, plus les vues à interrupteur — rien de plus quand tout est AUS. */

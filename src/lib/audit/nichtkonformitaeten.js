@@ -322,7 +322,7 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
     const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
     // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
     // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
-    if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
+    if (n.wirksamkeit && n.wirksamkeit.wirksam === true && !nkWirksamkeitVeraltet(n)) continue;   // 24.12 : une mesure ajoutée APRÈS le contrôle positif attend de nouveau quelqu'un (nkStatus le disait, la file se taisait)
     // R10 : une verification perimee rouvre la question — sinon une correction
     // declaree apres un NON n attendait plus personne.
     // R3.3 (Etappe 2, point 3) : TOUTES les mesures faites, pas une.

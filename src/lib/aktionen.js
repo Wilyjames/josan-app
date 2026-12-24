@@ -276,7 +276,7 @@ export function aufgabePrioritaet(aufgabe = {}, ctx = {}, regeln = null) {
   let punkte = basis.punkte;
   const blockiert = +aufgabe.blockiertAufgaben || 0;
   if (blockiert > 0) { punkte = R2(punkte + Math.min(20, blockiert * 5));
-    gruende.push(`blockiert ${blockiert} weitere Aufgabe(n)`); }
+    gruende.push(`blockiert ${blockiert} weitere ${blockiert === 1 ? "Aufgabe" : "Aufgaben"}`); }
   if (!bereit.bereit) {
     punkte = 0;   // elle attend : ce n'est pas à elle de porter l'urgence
     gruende.length = 0;
