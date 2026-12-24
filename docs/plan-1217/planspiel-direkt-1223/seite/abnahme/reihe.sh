@@ -25,7 +25,7 @@ else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?
   if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE|direkten Seite' "$o" || grep -q 'process.env.PS_DIREKT ||' abnahme/$n.mjs; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi;; esac
 z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt)|[0-9]+ von [0-9]+ erfüllt|^GRÜN.*' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
 X
-chmod +x "$W/eine.sh"; cd "$W/bau/seite"; node abnahme/daten-verlauf.mjs abnahme/daten-naechste.json "$W/bau/daten-verlauf.json" >> "$W/bau.txt"; mkdir -p "$W/bau/bloecke"
+chmod +x "$W/eine.sh"; cd "$W/bau/seite"; node abnahme/daten-verlauf.mjs abnahme/daten-naechste.json "$W/bau/daten-verlauf.json" >> "$W/bau.txt"; mkdir -p "$W/bau/bloecke" abnahme/bilder
 node -e 'const f=require("fs"),z=require("zlib"),P=JSON.parse(f.readFileSync("../daten.json","utf8"));for(const k of ["d1","d2","d3"]){const s=String(P[k]).trim();f.writeFileSync("../bloecke/"+k+".json",s[0]==="{"?s:z.inflateRawSync(Buffer.from(s,"base64")))}'
  python3 direkt-bauen.py "$W/bau/oeffentlich/planspiel-fassung" >> "$W/bau.txt"
 for g in "$@"; do case $g in 1440|390) echo "direkt $g";; esac; for t in abnahme/test-*.mjs; do echo "$(basename $t .mjs) $g"; done; done | xargs -P 3 -L 1 "$W/eine.sh" "$W" | tee "$W/ergebnis.txt"
