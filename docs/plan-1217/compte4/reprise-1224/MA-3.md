@@ -14,7 +14,7 @@
 - a5e2dcb8d58ae624bd81fcf42ffca58a8a95711d, c4/ma3-bautagebuch-zwei-1224 : Bautagebuch sur deux téléphones. Même clé.
 
 ## Prochain pas exact
-En cours (24.12, 18:15) : Leistungsnachweis envoyé sans réseau (aujourd'hui refusé et perdu), puis Material, puis N7 : tous les gestes du Mitarbeiter par Wily.
+En cours (24.12, 20:00) : essais de quatre branches (liste à la fin de MA-3-SACHEN.md), puis Kontrollbogen et photos sur deux téléphones, puis la journée d'un Mitarbeiter et d'un Vorarbeiter à 360 avec Wily.
 
 ## Pièges
 - La photo en attente dans `josan-dateien` (lib/files.js) porte maintenant son compte (5a88c66025b).
