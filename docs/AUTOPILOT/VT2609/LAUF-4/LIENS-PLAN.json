@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T21:17:25.326Z",
+ "erzeugtAm": "2026-12-24T21:44:40.147Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,16 +28,16 @@
   ]
  },
  "summe": {
-  "liens": 10290,
+  "liens": 10291,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
   "gestesPorteurs": 6102,
   "liensOuverts": 10261,
-  "liensFermes": 1027,
-  "liensSansGeste": 29,
-  "portesSansGeste": 3,
-  "portesEcriture": 625,
+  "liensFermes": 1028,
+  "liensSansGeste": 30,
+  "portesSansGeste": 4,
+  "portesEcriture": 626,
   "chaines": 17,
   "portesCiteesInconnues": 55,
   "lectures": 14208,
@@ -106288,6 +106288,7 @@
       "lien:dossierRepository.wiederOeffnen>kv:state:koordination",
       "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -106869,6 +106870,7 @@
       "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -106903,6 +106905,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -106937,6 +106940,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -106971,6 +106975,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
       "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
       "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -113066,6 +113071,7 @@
     "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
     "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
     "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+    "fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -194149,6 +194155,85 @@
  },
  "sansGeste": [
   {
+   "porte": "fuhrparkPapierkorb.wiederherstellen",
+   "modul": "fuhrpark",
+   "datei": "src/modules/fuhrpark/papierkorb1224.js",
+   "zeile": 91,
+   "profile": [
+    "master",
+    "gf",
+    "fuhrpark"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+     "zeile": 395,
+     "ecran": "DiagnoseView",
+     "ansichten": [
+      "diagnose"
+     ],
+     "ancres": [
+      "dg.master-schalter",
+      "dg.system-health",
+      "diagnose.dispo-praesenz",
+      "diagnose.echtzeit.kanal",
+      "diagnose.fehler.liste",
+      "diagnose.fehler.zahl"
+     ],
+     "durch": "src/modules/fuhrpark/hooks.js#useFuhrpark"
+    },
+    {
+     "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+     "zeile": 58,
+     "ecran": "FahrgemeinschaftBereich",
+     "ansichten": [
+      "fahrgemeinschaft"
+     ],
+     "ancres": [
+      "fahrgemeinschaft",
+      "fg",
+      "fg-aussteigen",
+      "fg-einsteigen",
+      "fg-fahrt-anlegen",
+      "fg-fahrt-loeschen"
+     ],
+     "durch": "src/modules/fuhrpark/hooks.js#useFuhrpark"
+    },
+    {
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "zeile": 2205,
+     "ecran": "FuhrparkBereich",
+     "ansichten": [
+      "fzadac",
+      "fzereignis",
+      "fzfahrten",
+      "fzfuehrerschein",
+      "fzkosten",
+      "fzliste"
+     ],
+     "ancres": [
+      "fzadac",
+      "fzfuehrerschein",
+      "fzpostfach",
+      "fzprotokoll",
+      "fzzuord"
+     ],
+     "durch": "src/modules/fuhrpark/hooks.js#useFuhrpark"
+    },
+    {
+     "datei": "src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx",
+     "zeile": 44,
+     "ecran": "VorOrt",
+     "ansichten": [],
+     "ancres": [],
+     "durch": "src/modules/fuhrpark/hooks.js#useFuhrpark"
+    }
+   ],
+   "liens": [
+    "fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark"
+   ]
+  },
+  {
    "porte": "materialAbzugTuer.vorschlagen",
    "modul": "material",
    "datei": "src/modules/material/verlustLohnabzug1224.js",
@@ -194529,6 +194614,7 @@
     "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
     "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
     "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+    "fuhrparkPapierkorb.wiederherstellen>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -202069,13 +202155,37 @@
     "schreiber": "App.setStammdaten"
    },
    "ecritHorsPorte": [
+    "kv:state:dokumente",
     "lokal:zwilling:netz_reiter",
     "lokal:zwilling:projekt_vorlage"
    ],
    "orte": [
+    "src/lib/dokument/rueckweg1224.js:27",
     "src/modules/zwillingRegler/q6/weitere.js:41"
    ],
-   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
+   "liensDuMemeFait": [
+    "dokumentAblage.akzeptieren>kv:state:dokumente",
+    "dokumentAblage.anManagerZurueck>kv:state:dokumente",
+    "dokumentAblage.archivieren>kv:state:dokumente",
+    "dokumentAblage.entwurfAnlegen>kv:state:dokumente",
+    "dokumentAblage.exportieren>kv:state:dokumente",
+    "dokumentAblage.freigeben>kv:state:dokumente",
+    "dokumentAblage.geoeffnet>kv:state:dokumente",
+    "dokumentAblage.geteilt>kv:state:dokumente",
+    "dokumentAblage.heruntergeladen>kv:state:dokumente",
+    "dokumentAblage.korrekturAnfordern>kv:state:dokumente",
+    "dokumentAblage.korrigieren>kv:state:dokumente",
+    "dokumentAblage.nachfuehren>kv:state:dokumente",
+    "dokumentAblage.papierLnAnlegen>kv:state:dokumente",
+    "dokumentAblage.rueckgabe>kv:state:dokumente",
+    "dokumentAblage.speichern>kv:state:dokumente",
+    "dokumentAblage.unterschreiben>kv:state:dokumente",
+    "dokumentAblage.versenden>kv:state:dokumente",
+    "dokumentAblage.versionAnlegen>kv:state:dokumente",
+    "dokumentAblage.zuordnen>kv:state:dokumente",
+    "dokumentAblage.zustand>kv:state:dokumente"
+   ],
+   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
   },
   "kunde.stammdatenSpeichern": {
    "gestes": [
@@ -224965,13 +225075,37 @@
     "schreiber": "App.setVerf"
    },
    "ecritHorsPorte": [
+    "kv:state:dokumente",
     "lokal:zwilling:netz_reiter",
     "lokal:zwilling:projekt_vorlage"
    ],
    "orte": [
+    "src/lib/dokument/rueckweg1224.js:27",
     "src/modules/zwillingRegler/q6/weitere.js:41"
    ],
-   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
+   "liensDuMemeFait": [
+    "dokumentAblage.akzeptieren>kv:state:dokumente",
+    "dokumentAblage.anManagerZurueck>kv:state:dokumente",
+    "dokumentAblage.archivieren>kv:state:dokumente",
+    "dokumentAblage.entwurfAnlegen>kv:state:dokumente",
+    "dokumentAblage.exportieren>kv:state:dokumente",
+    "dokumentAblage.freigeben>kv:state:dokumente",
+    "dokumentAblage.geoeffnet>kv:state:dokumente",
+    "dokumentAblage.geteilt>kv:state:dokumente",
+    "dokumentAblage.heruntergeladen>kv:state:dokumente",
+    "dokumentAblage.korrekturAnfordern>kv:state:dokumente",
+    "dokumentAblage.korrigieren>kv:state:dokumente",
+    "dokumentAblage.nachfuehren>kv:state:dokumente",
+    "dokumentAblage.papierLnAnlegen>kv:state:dokumente",
+    "dokumentAblage.rueckgabe>kv:state:dokumente",
+    "dokumentAblage.speichern>kv:state:dokumente",
+    "dokumentAblage.unterschreiben>kv:state:dokumente",
+    "dokumentAblage.versenden>kv:state:dokumente",
+    "dokumentAblage.versionAnlegen>kv:state:dokumente",
+    "dokumentAblage.zuordnen>kv:state:dokumente",
+    "dokumentAblage.zustand>kv:state:dokumente"
+   ],
+   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
   }
  },
  "ancresIntrouvables": {

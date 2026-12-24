@@ -17,6 +17,12 @@ const texte = (r) => r.f.saetze.map((s) => s.text), eineFrage = (r) => expect(te
 beforeEach(() => { an.wert = true; });
 
 describe("Wily unterwegs", () => {
+  it("Z0, Prüfung 24.12. : nach « Was soll ich schreiben? » geht ein Satz über jemand anderen, Geld oder ein Auftrag nicht ungefragt hinaus ; « Gib … frei » ist keine Nachricht", () => {
+    const r = u("Schick Ida Fantasius eine Nachricht"), faden = [{ id: "a", text: "x", f: r.f }];
+    for (const q of ["kira kriegt ab januar 19,50", "Lösch die Schadenmeldung von Dario", "Kira kommt morgen später"]) { const n = u(q, { faden }); expect(texte(n).at(-1)).toBe("Soll ich das so schreiben, oder ist es etwas Neues?"); expect(n.f.vorschlaege.map((v) => v.text)).toEqual(["An Ida Fantasius schreiben", "Etwas Neues"]); expect(n.f.vorschlaege[0].frage).toContain("Schick Ida Fantasius eine Nachricht: "); expect(n.f.vorschlaege[1].frage).toBe(q); }
+    expect(u("Ida soll um 6 da sein", { faden }).satz).toBe("Schick Ida Fantasius eine Nachricht: Ida soll um 6 da sein.");
+    for (const q of ["Gib den Urlaub von Kira Vorlage frei.", "Gib Ida Fantasius die freie Tankkarte ab dem 4. Januar.", "Gib bitte die drei Belege von Kira Vorlage frei."]) expect(JSON.stringify(u(q) || {})).not.toMatch(/Nachricht/);
+  });
   it("le banc a bien son monde", () => { expect(teamAmTag(welt(), "Beispielhausen Bf", "2026-12-24").map((x) => x.name)).toEqual(["Dario Beispiel"]); });
   it("clé AUS, ou sans profil de bureau : rien ne change", () => { an.wert = false; expect(u("Dario Beispiel ist heute krank")).toBeNull(); an.wert = true; expect(u("Dario Beispiel ist heute krank", { k: { person: K.person } })).toBeNull(); });
   it("quelqu'un manque : ce qui est vrai, une question, les liens ; jamais le mot « krank »", () => {
