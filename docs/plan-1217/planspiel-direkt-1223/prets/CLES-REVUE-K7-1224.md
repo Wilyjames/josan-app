@@ -36,3 +36,9 @@
 - `dokumente:kontrolle_vorbereiten` : allumée à 18:44 (« ein »), après le oui du Chef (SYNCHRO-COORD2, 18:44).
 - `komm:weitergabe_…`, `komm:quittung_erinnern`, `komm:rueckgabe_erinnern`, `komm:vertretung_glocke`, `komm:glocke_erloeschen` : des règles de l'autopilote avec un niveau (migration 20261214190000), pas des interrupteurs.
 - `komm:antraege_ansicht` vaut « eigene » : c'est un réglage, il est actif.
+
+## 6. Un lot oublié trouvé en route : « zwei Personen, dieselbe Zeile »
+`feld_merge.koordination` et `feld_merge.plan_week` (docs/schalter/feld-merge.md, 11.11.) : si deux personnes changent la même ligne en même temps, à deux champs différents, les deux changements restent. Aujourd'hui la seconde personne est refusée.
+- **Ne pas allumer : cela ne ferait rien.** Le côté serveur est là (tables en production, 44 essais verts sur le train 34), mais le côté app (`src/lib/feldMerge.js`) a été retiré le 11.11. (d1098b19e07) et n'est pas revenu.
+- Raison du retrait : deux tables n'avaient pas leur classe dans `tabellen_klassen`. Ce n'était pas un défaut du lot.
+- Pour le finir : reprendre l'app de 7748421ce03, donner la classe aux deux tables, brancher l'avis à l'écran (jamais fait).
