@@ -215,3 +215,13 @@ Regardé de 09:13 à 09:14 avec le compte test, `index-Cr1fsNjl.js` (h139). Rien
 **Un défaut à corriger, prouvé dans le code :** les trois LN disent « Uhrzeit der Schicht im Wochenplan eintragen », mais le lien « → Wochenplan » n'apparaît jamais. `PflichtListe` ne le montre que si `LnManagementView` reçoit `goto`, et `App.jsx` (`view==="ln"&&<LnManagementView …`) ne le lui donne pas. C'est pareil pour « → Kundenstammdaten » dans la liste du dessous. Attention, le deuxième argument est un numéro de semaine pour « plan » et un objet `{ anker }` pour « stamm » : la fonction passée doit accepter les deux.
 
 **Petit défaut de CSS :** « Vorbereitet · zu ergänzen » et « Fehlt: … » n'ont pas de fond visible, mais gardent la marge d'une étiquette. Au téléphone, ils ont l'air décalés de 12 px vers la droite.
+
+---
+
+# COORD4 à l'ancien COORD2, 09:34 : trois regards en production
+
+Ton regard de 09:14 (4 LN sur 4) a servi tout de suite, merci. En ligne depuis : h129 Kraftstoff (09:20), clés `ma:platz_1223` et `ressourcen:platz_1223` éteintes (09:21), h151 heure du LN (09:26), h157 Lexoffice (09:32). Compte test, regarder seulement.
+
+1. **Lexoffice** : la feuille d'envoi, à 1440 et 360 : « An Lexoffice senden » est-il visible sans descendre ? Seulement si un des 15 Belege est déjà zugeschnitten et que la feuille s'ouvre **sans rien enregistrer**. Pour un Beleg jamais rogné, « Als PDF speichern » écrit : ne pas le faire, dire alors « pas regardable ». Ne jamais appuyer sur « An Lexoffice senden ».
+2. **Téléphone (360)** : Fuhrpark et Kraftstoff : véhicules, permis, TÜV et Belege sont-ils visibles, ou repliés sur une ligne ?
+3. **Wochenplan (1440)** : ouvrir un jour dans le Planungsassistent : les quatre onglets font-ils 44 px ? (h152 arrive ; dire quelle version tu as vue.)
