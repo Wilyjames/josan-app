@@ -6,11 +6,28 @@ import { vertragVon, istMinijob } from "../../../../vertrag.js";
 import { austritte } from "../../../../stammdaten.js";
 import { hatRecht } from "../../../../rechte.js";
 import { darfLohnGeld } from "./lohnGeld.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, istOrt, istPerson, beruehrt, inZeit, datum, tagWort, monatWort, plusTage, spanne, txt, lebt, einmal, euro, aktive, leerImFeld } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, istOrt, istPerson, beruehrt, inZeit, datum, tagWort, monatWort, plusTage, spanne, txt, lebt, liste, einmal, euro, aktive, leerImFeld, sehenKann } from "../werkzeug.js";
+import { ansichtenVon } from "../../../../roles.js"; import { BUERO_PROFILE } from "../../szenario.js";
 
 const MONAT = { view: "lohnmonat" }, STAMM = { view: "stamm" }, PLAN = { view: "plan" };
 export const darfKrankZahl = (drole) => !!drole && (hatRecht("personal.gesundheit_lesen", drole, ["master", "chefin", "verwaltung"]) || hatRecht("lohn.betraege_lesen", drole, ["master", "chefin", "lohn"]));
 const vertragsZiel = (x) => (x.menu.includes("stamm") ? STAMM : MONAT);
+
+/** Die Arbeitsverträge, die in der Verwaltung als Dokument liegen (Art « Vertrag »), je Person der jüngste. */
+function vertragsPapiere(x, ids) {
+  const v = x.q.verwaltung, typen = new Set(liste(v.dokumentTypen).filter((t) => t.kategorie === "vertrag").map((t) => t.id)), je = new Map();
+  for (const d of liste(v.maDokumente)) { const id = txt(d.mitarbeiterId); if (!lebt(d) || !typen.has(d.typId) || !ids.has(id)) continue; const e = { maId: id, ab: txt(d.ausgestelltAm).slice(0, 10), bis: txt(d.ablaufAm).slice(0, 10) }, alt = je.get(id); if (!alt || (alt.bis && (!e.bis || e.bis > alt.bis))) je.set(id, e); }
+  return [...je.values()];
+}
+function vertragsEnde(x, da, V) {
+  const ziel = { view: "dokumente" }, name = (id) => txt((da.find((m) => txt(m.id) === id) || {}).name);
+  if (!V) return x.menu.includes("dokumente") ? { gemessen: false, kopf: "Arbeitsverträge: nicht gelesen.", zeilen: [], ziel } : { gemessen: false, recht: true, kopf: "Das Ende der Arbeitsverträge siehst du mit deinem Profil nicht.", zeilen: [], grenze: sehenKann(BUERO_PROFILE.filter((p) => ansichtenVon(p).includes("dokumente")), x.drole, "pers-f18") };
+  const ohne = da.length - V.length, rest = ohne ? `Bei ${zahlWort(ohne, "Person", "Personen")} liegt kein Arbeitsvertrag in der Verwaltung.` : "";
+  if (x.f.person) { const e = V[0], n = txt(da[0].name); return !e ? leerImFeld(`Von ${n} liegt kein Arbeitsvertrag in der Verwaltung, deshalb kenne ich kein Ende.`, ziel) : satz(e.bis ? `Der Vertrag von ${n} ${e.bis < x.heute ? "ist am" : "läuft bis"} ${datum(e.bis)}${e.bis < x.heute ? " abgelaufen" : ""}.` : `Der Vertrag von ${n} hat kein Enddatum, er ist unbefristet eingetragen.`, [], { ziel }); }
+  if (!V.length) return leerImFeld("In der Verwaltung liegt noch kein Arbeitsvertrag, deshalb kenne ich kein Vertragsende.", ziel);
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = V.filter((e) => e.bis && (!z || inZeit(e.bis, z))).sort((a, b) => a.bis.localeCompare(b.bis));
+  return satz(`${z ? `${z.wort}: ` : ""}${l.length ? `${zahlWort(l.length, "Vertrag hat", "Verträge haben")} ein Ende.` : z ? "Kein Arbeitsvertrag läuft aus." : "Kein eingetragener Arbeitsvertrag hat ein Enddatum."}`, l.map((e) => ({ text: `${name(e.maId)}: ${e.bis < x.heute ? "abgelaufen am" : "bis"} ${datum(e.bis)}`, ziel })), { ziel, max: 30, ...(rest ? { grenze: rest } : {}) });
+}
 
 export const MEHR_LOHN = {
   "lohn-f21": {
@@ -37,12 +54,14 @@ export const MEHR_LOHN = {
     },
   },
   "pers-f18": {   // der Vertrag steht in den Stammdaten ; der Lohn-Monat zeigt selbst an, wo er fehlt
-    titel: "Verträge", quelle: "Stammdaten (Art des Vertrags)", ansicht: ["stamm", "lohnmonat"], braucht: ["stammdaten"],
+    titel: "Verträge", quelle: "Stammdaten (Art des Vertrags), Verwaltung (Arbeitsverträge mit Ablauf)", ansicht: ["stamm", "lohnmonat"], braucht: ["stammdaten"], gern: ["verwaltung"],
     leser(x) {
       const ziel = vertragsZiel(x), da = aktive(x).filter((m) => istPerson(x, m.name, m.id)), t = txt(x.f.text).toLowerCase();
       if (!da.length) return satz(x.f.person ? `${x.f.person} steht nicht bei den aktiven Mitarbeitern.` : "In den Stammdaten steht kein aktiver Mitarbeiter.", [], { ziel });
+      const V = x.menu.includes("dokumente") && x.q.verwaltung ? vertragsPapiere(x, new Set(da.map((m) => txt(m.id)))) : null;
+      if (/\bende\b/.test(t)) return vertragsEnde(x, da, V);
       const zeile = (m) => ({ text: `${txt(m.name)}: ${(vertragVon(m) || {}).label || "keine Art eingetragen"}`, ziel }), nachName = (a, b) => txt(a.name).localeCompare(txt(b.name));
-      if (/ohne/.test(t)) { const l = da.filter((m) => !vertragVon(m)).sort(nachName); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} ist keine Vertragsart eingetragen.` : `Bei allen ${da.length} aktiven Mitarbeitern ist eine Vertragsart eingetragen.`, l.map((m) => ({ text: txt(m.name), ziel })), { ziel, max: 30, grenze: "Ob ein Vertrag unterschrieben ist, führt die App nicht." }); }
+      if (/ohne/.test(t)) { const l = da.filter((m) => !vertragVon(m)).sort(nachName); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} ist keine Vertragsart eingetragen.` : `Bei allen ${da.length} aktiven Mitarbeitern ist eine Vertragsart eingetragen.`, l.map((m) => ({ text: txt(m.name), ziel })), { ziel, max: 30, grenze: V && V.length ? `Einen Arbeitsvertrag als Dokument haben ${new Set(V.map((d) => d.maId)).size} von ${da.length}. Es fehlt bei: ${da.filter((m) => !V.some((d) => d.maId === txt(m.id))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b)).slice(0, 20).join(", ") || "niemandem"}.` : "Ob ein Vertrag unterschrieben ist, führt die App nicht." }); }
       const art = /minijob|geringf/.test(t) ? ["einen Minijob", istMinijob] : /teilzeit/.test(t) ? ["Teilzeit", (m) => /^teilzeit/.test(txt(m.vertrag))] : /vollzeit/.test(t) ? ["Vollzeit", (m) => /^vollzeit/.test(txt(m.vertrag))] : /werkstudent/.test(t) ? ["einen Vertrag als Werkstudent", (m) => /^werkstudent/.test(txt(m.vertrag))] : null, ohne = da.filter((m) => !vertragVon(m)).length;
       if (art && ohne === da.length) return leerImFeld(x.f.person ? `Bei ${x.f.person} ist keine Vertragsart eingetragen.` : "Bei niemandem ist die Vertragsart eingetragen.", ziel);
       if (art) { const l = da.filter((m) => vertragVon(m) && art[1](m)).sort(nachName); return satz(`${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} ${art[0]}.`, l.map(zeile), { ziel, max: 30, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} ist keine Vertragsart eingetragen.` } : {}) }); }

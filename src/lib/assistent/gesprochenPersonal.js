@@ -36,10 +36,10 @@ export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   P(`(?:wie oft|wie viele tage) (?:war|ist) (.+?)${ZEIT}${JAHR} krank(?: gewesen)?`, Z("koo-f7", "krankheit"), 1),
   P(`wer (?:vertritt|ist die vertretung von|ist die vertretung für|macht die vertretung für) (.+?)(?: (?:im|während dem|in seinem|in ihrem) urlaub|${ZEIT})?`, Z("koo-f7", "vertretung"), 1),
   // Verträge
-  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)${ZEIT}(?: bald| demnächst| als nächstes)?(?: aus| ab)?${ZEIT}`, Z("koo-f7", "vertragsende"), ["verwaltung", "lohn", "einsatzleiter", "teamleiter"]),
-  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)(?: bald| demnächst| als nächstes)?(?: aus| ab)?`, Z("koo-f7", "vertragsende"), ["chefin", "master"]),   // mit einem Zeitraum meint die Leitung die Kundenverträge (pro-f15, gesprochenGeld.js)
-  P(`(?:bis wann|wann|wie lange) (?:läuft|endet|geht|gilt) (?:der )?${VERTRAG} (?:von|mit) (.+?)(?: noch| aus| ab)*`, Z("koo-f7", "vertragsende"), 1),
-  P(`(?:bitte )?(?:verlänger|befriste|entfriste)\\S* (?:den |die )?${VERTRAG} (?:von|mit|für) (.+)`, Z("koo-f7", "vertragsende"), 1),
+  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)${ZEIT}(?: bald| demnächst| als nächstes)?(?: aus| ab)?${ZEIT}`, Z("pers-f18", "ende $1$2"), ["verwaltung", "lohn", "einsatzleiter", "teamleiter"]),
+  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)(?: bald| demnächst| als nächstes)?(?: aus| ab)?`, Z("pers-f18", "ende"), ["chefin", "master"]),   // mit einem Zeitraum meint die Leitung die Kundenverträge (pro-f15, gesprochenGeld.js)
+  P(`(?:bis wann|wann|wie lange) (?:läuft|endet|geht|gilt) (?:der )?${VERTRAG} (?:von|mit) (.+?)(?: noch| aus| ab)*`, Z("pers-f18", "ende 〔$1〕"), 1),
+  P(`(?:bitte )?(?:verlänger|befriste|entfriste)\\S* (?:den |die )?${VERTRAG} (?:von|mit|für) (.+)`, Z("pers-f18", "ende 〔$1〕"), 1),
   P(`(?:wie viele|welche) (?:stunden|wochenstunden|monatsstunden|vertragsstunden) (?:stehen |steht |hat |sind )?(?:(?:im|laut) ${VERTRAG}(?: von)? (.+)|(.+?) (?:im|laut|nach) ${VERTRAG})`, Z("pers-f15", "〔$1$2〕 vertrag"), 1),
   P(`(?:arbeitet|ist|hat) (.+?)(?: in| auf)? (?:einen? )?(?:vollzeit|teilzeit|minijob|minijobber|werkstudent)(?: beschäftigt| angestellt)?`, Z("pers-f15", "〔$1〕 vertrag"), 1),
   P(`hat (.+?)(?: schon| noch| überhaupt| bei uns)*(?: einen| keinen)(?: gültigen)? ${VERTRAG}(?: bei uns)?`, Z("pers-f15", "〔$1〕 vertrag da"), 1),
@@ -50,7 +50,8 @@ export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   B(`(?:wer|welche ${LEUTE}) (?:braucht|brauchen|muss|müssen)(?: bald| wieder| noch)*(?: eine| zur| zu einer)?(?: neuen?| nächsten?)? (?:unterweisung|schulung|unterweisungen)(?: machen| auffrischen| erneuern)?|(?:welche|wessen) (?:unterweisungen?|schulungen?) (?:müssen|muss|sind|ist)(?: bald)? (?:erneuert|aufgefrischt|abgelaufen|fällig)(?: werden)?`, Z("pers-f8", "auffrischen")),
   B("(?:welche|wie viele|gibt es) (?:abgelehnten? |ungültigen? )?(?:dokumente|nachweise|scheine)(?: der mitarbeiter)?(?: wurden| sind| haben wir)?(?: abgelehnt| ungültig| zurückgewiesen)(?: worden)?|(?:welche|gibt es) (?:abgelehnte|ungültige) (?:dokumente|nachweise|scheine)", Z("pers-f1", "abgelehnt"), ["verwaltung"]),
   B("(?:welche|wessen|bei wem ist die) (?:personalakten?|mitarbeiterakten?|akten?|stammdaten) (?:ist|sind)?(?: noch)? ?(?:unvollständig|nicht vollständig|lückenhaft)|(?:bei wem|wo) fehlen(?: noch)? (?:angaben|pflichtangaben|daten)(?: in der (?:personal)?akte| in den stammdaten)?", Z("pers-f15", "akteluecken")),
-  B(`(?:wer|welche ${LEUTE}) (?:hat|haben)(?: noch)? (?:kein|ein) (?:foto|passfoto|bild|profilbild)|(?:von wem|bei wem) fehlt(?: noch)? (?:das|ein) (?:foto|passfoto|bild)`, Z("koo-f7", "foto")),
+  B(`(?:wer|welche ${LEUTE}) (?:hat|haben)(?: noch)? (?:kein|ein) (?:foto|passfoto|bild|profilbild|profilfoto)|(?:von wem|bei wem) fehlt(?: noch)? (?:das|ein) (?:foto|passfoto|bild|profilfoto)`, Z("pers-f23", "ohne")),
+  P("hat (.+?)(?: schon| noch)? (?:ein|kein) (?:foto|passfoto|profilbild|profilfoto)(?: hochgeladen)?", Z("pers-f23", "〔$1〕"), 1),
   B("(?:welche|was ist die) (?:nationalität|staatsangehörigkeit|staatsbürgerschaft)(?: hat| von)? .+|(?:aus welchem land|woher) kommt .+|wer (?:hat|ist) .*(?:staatsangehörigkeit|nationalität).*", Z("koo-f7", "nationalitaet")),
   B(`wie ?viele?(?: tage)? (?:urlaub|urlaubstage)(?: wurden?| haben wir| haben alle| sind| ist)${JAHR}(?: insgesamt| zusammen)?${JAHR} (?:genommen|verbraucht)(?: worden)?`, Z("pers-f5", "genommen")),
   B("welche post ist (?:neu|neu da|gekommen|reingekommen)|(?:gibt es|haben wir|ist) neue post(?: da| gekommen)?", Z("ln-f3")),

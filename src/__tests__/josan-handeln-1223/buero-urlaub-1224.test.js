@@ -141,3 +141,9 @@ it("beim ersten Mal nicht gelesen : Josan liest selbst noch einmal ; zweimal nic
   const b = await sagMit(async () => { mal += 1; if (mal === 1) throw new Error("weg"); return ANTRAEGE(); }); expect(mal).toBe(2); expect(b.blockiert).toBe(false);
   expect(halt(await sagMit(async () => { throw new Error("weg"); }))).toContain("Der Server hat zweimal nicht geantwortet"); expect(antrag("u1").status).toBe("eingereicht");
 });
+it("ein Name ist kein Tag und kein Monat : Morgental, Anna Freitag, Mai", async () => {
+  const { zeitraumLesen, ohneNamen, zeitImSatz } = await import("../../modules/assistent/voll1224/personalHilfe.js"), leute = [{ id: "a", name: "Sverre Morgental" }, { id: "b", name: "Anna Freitag" }, { id: "c", name: "Kim Mai" }], w = { data: { stammdaten: { mitarbeiter: leute } } };
+  expect(zeitraumLesen("Trag Sverre Morgental von heute bis Freitag krank ein", JETZT)).toEqual({ von: "2026-12-24", bis: "2026-12-25" }); expect(zeitraumLesen("Trag Sverre Morgental krank ein", JETZT)).toBeNull();
+  expect(zeitImSatz("Trag Anna Freitag von heute bis Sonntag krank ein", w, JETZT)).toEqual({ von: "2026-12-24", bis: "2026-12-27" }); expect(zeitImSatz("Trag Anna Freitag ab Freitag krank ein", w, JETZT)).toMatchObject({ von: "2026-12-25" });
+  expect(zeitImSatz("Trag Kim Mai Urlaub ein", w, JETZT)).toBeNull(); expect(ohneNamen("Trag Anna Freitag ab Freitag krank ein", [leute[1]])).toBe("Trag ab Freitag krank ein");
+});

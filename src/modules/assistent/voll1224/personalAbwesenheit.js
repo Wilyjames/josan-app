@@ -7,7 +7,7 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
-import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
 const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
@@ -63,7 +63,7 @@ const BEISPIEL = Object.freeze({ abgelehnt: (n, w) => `Lehne ${w} von ${n} ab: z
 async function entscheidenLesen(o) {
   const { kopf, grund } = grundTrennen(o.satz), status = statusIm(kopf), k = await kern(), drole = o.kontext.drole, typen = typenIm(kopf), darf = typen.filter((t) => k.darfAbwesenheitEntscheiden(drole, t));
   if (!darf.length) return weitergeben(o, typen[0], k); const p = personenLesen(kopf, o.welt); if (p.halt) return p;
-  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitraumLesen(kopf, o.jetzt);
+  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitImSatz(kopf, o.welt, o.jetzt);
   const alle = /\balle[nrs]?\b|\bsämtliche/iu.test(kopf), leute = p.personen, meine = (a) => !leute.length || leute.some((x) => (txt(a.maId) && x.maId ? txt(a.maId) === x.maId : klein(x.name) === klein(a.name)));
   const da = roh.filter((a) => a && darf.includes(a.typ) && !a.deletedAt && a.von && meine(a) && (!v || (tage(a).von <= v.bis && tage(a).bis >= v.von))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
   const offen = da.filter((a) => antragWartetAufEntscheidung(a.status)), kuenftig = (s) => da.filter((a) => s.includes(a.status) && (v || tage(a).bis >= heute));
@@ -101,7 +101,7 @@ const gross = (s) => s[0].toUpperCase() + s.slice(1);
 
 async function eintragenLesen(o) {
   const { kopf, grund } = eintragTrennen(o.satz, o.jetzt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
-  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitraumLesen(kopf, o.jetzt), leute = p.personen;
+  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Josan braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");

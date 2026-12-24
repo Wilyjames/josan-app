@@ -10,7 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { kontaktVon } from "./alltag.js";
+import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
 import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js";
 
@@ -51,7 +51,7 @@ function urlaubsKonto(x, l, t, tage, ziel) {
 
 export const PERSONEN = {
   "pers-f1": {
-    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter)", braucht: ["verwaltung", "stammdaten"],
+    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
     leser(x) {
       if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung selbst, unter Dokumente & Scheine.", ziel: DOK };
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
@@ -67,7 +67,7 @@ export const PERSONEN = {
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
       const typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => ({ ...t, warnungTage: [400] }));
-      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
+      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK });
       // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.
@@ -164,8 +164,8 @@ export const PERSONEN = {
       const z = x.f.zeit.genannt === "monat" ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` };
       if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return leerImFeld("Es ist noch keine Bestellung für Kleidung und Schutzausrüstung eingetragen.", ziel);
       if (/bestellliste/.test(x.f.text || "")) {   // was bestellt wurde, mit Stand : der Betrag steht in der Frage nach den Kosten
-        const l = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "offen" && inZeit(b.datum || b.bestelltAm || b.createdAt, z)).sort((a, b) => txt(b.datum || b.createdAt).localeCompare(txt(a.datum || a.createdAt))), da = l.filter((b) => b.status === "geliefert").length;
-        return satz(`${z.wort}: ${l.length ? `${zahlWort(l.length, "Bestellung", "Bestellungen")} für Kleidung und Schutzausrüstung, ${da} davon geliefert.` : "Es ist keine Bestellung für Kleidung und Schutzausrüstung eingetragen."}`, l.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}, vom ${datum(b.datum || b.bestelltAm || b.createdAt)}: ${b.status === "geliefert" ? "geliefert" : "noch nicht geliefert"}`, ziel })), { ziel });
+        const l = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "offen" && inZeit(b.datum || b.bestelltAm || b.createdAt, z)).sort((a, b) => txt(b.datum || b.createdAt).localeCompare(txt(a.datum || a.createdAt)));
+        return satz(`${z.wort.replace(/^./, (c) => c.toUpperCase())} ${l.length ? `${l.length === 1 ? "ist eine Bestellung" : `sind ${l.length} Bestellungen`}` : "ist keine Bestellung"} für Kleidung und Schutzausrüstung eingetragen.`, l.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}, vom ${datum(b.datum || b.bestelltAm || b.createdAt)}: ${b.status === "geliefert" ? "geliefert" : "noch nicht geliefert"}`, ziel })), { ziel });
       }
       if (/brauch|offen|fehl/i.test(x.f.text || "")) {   // la commande ne nomme personne : qui en a besoin, l'app ne le sait pas
         const auf = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "geliefert").sort((a, b) => txt(a.datum || a.createdAt).localeCompare(txt(b.datum || b.createdAt)));
