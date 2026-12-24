@@ -37,7 +37,7 @@ const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* ents
 export function zwillingFragt(text, kontext) {
   const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
-  const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
+  const g = frageLesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 
 /** Absences, disponibilités et pièces arrivent après l'écran : on les attend un peu, plutôt que de dire « nicht gelesen » trop tôt. */

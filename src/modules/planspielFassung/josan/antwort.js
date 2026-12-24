@@ -9,6 +9,7 @@ import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt
 import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
+import { ersatzName, nichtGefunden, aehnliche } from '../../../lib/assistent/wissen/fragen/personFrage.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
@@ -100,8 +101,17 @@ export async function postenAntwort(q, liste, { heute }) {
 
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
+/** Un lieu ou un véhicule de la ville porte tous ces mots : ce n'est pas une personne inconnue. */
+const istOrtOderWagen = (name, b) => { const m = flach(name).split(' '); return [...L(b.D1.bs).map((x) => x.n), ...L(b.D1.o).filter((x) => x && x.a !== 'person').map((x) => x.n)].some((n) => { const t = flach(n).split(' '); return m.every((w) => t.includes(w)) }) }
+/** Un nom que la ville ne connaît pas : dit, avec les noms possibles à toucher ; jamais la réponse d'une autre Schicht. */
+function nichtDa(name, b) {
+  const da = aehnliche(name, L(b.D1.ma).map((m) => m.n))
+  return { sprache: 'de', art: 'praezisierung', saetze: [satz(nichtGefunden(name)), ...(da.length ? [{ text: 'Meinst du eine dieser Personen?' }] : [])], gesten: [], vorschlaege: da.map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
+}
 async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
-  const fuer = / fur (.+?) (?:einspringen|springt|springen|aushelfen|einspringt)\b/.exec(` ${flach(q.text)} `), wen = fuer && b.D1 && b.kern && fuer[1].split(' ').filter((w) => w.length > 2).map((w) => finde(w, L(b.D1.ma).map((m) => m.n))).find((g) => g && g.i >= 0); if (wen) return wenn({ wer: b.D1.ma[wen.i].n }, b, rechne, { heute, liste })   // « Wer kann für Joris einspringen? » : ses Schichten à lui, jamais le cas d'un autre
+  const leute = b.D1 && b.kern ? L(b.D1.ma).map((m) => m.n) : [], wen = leute.length ? ersatzName(q.text, { roh: true }) : null, form = wen && ersatzName(q.text)
+  const da = wen && (finde(wen, leute) || (form ? null : flach(wen).split(' ').filter((w) => w.length > 2).map((w) => finde(w, leute)).find((g) => g && g.i >= 0))); if (da) return wenn({ wer: da.i >= 0 ? b.D1.ma[da.i].n : flach(wen) }, b, rechne, { heute, liste })
+  if (form && !istOrtOderWagen(form, b)) return nichtDa(form, b)   // « Wer kann für Joris einspringen? » : ses Schichten à lui, jamais le cas d'un autre
   if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
@@ -136,7 +146,7 @@ export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   if (andereWoche(q.wer)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
-  const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) return null
+  const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) { const n = q.roh ? ersatzName(q.roh) : null; return n && !istOrtOderWagen(n, b) ? nichtDa(n, b) : null }
   const name = (i) => (p ? b.D1.ma[i].n : b.D1.o[wagen[i]].n)
   if (g.mehrere) return { sprache: 'de', art: 'praezisierung', saetze: [satz(`${g.mehrere.length} ${p ? 'Personen' : 'Fahrzeuge'} passen zu „${q.wer}“.`), { text: 'Wen meinst du?' }], gesten: [], vorschlaege: ein(g.mehrere.map(name)).slice(0, 6).map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
   const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })

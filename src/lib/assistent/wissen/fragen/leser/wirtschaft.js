@@ -74,6 +74,14 @@ const summe = (m) => runden([...m.values()].reduce((s, n) => s + n, 0));
 const veraendert = (d) => (d > 0 ? `${euro(d)} mehr` : d < 0 ? `${euro(-d)} weniger` : "gleich viel");
 const OHNE_LOHN = "Löhne sind hier nicht dabei.";
 
+/** Les coûts d'UN mois, par sorte ; « Fahrtkosten » : la part Kraftstoff, et ce que l'app ne compte pas est dit. */
+export function monatsKostenAntwort(x) {
+  const mk = x.f.zeit.monat, wort = monatWort(mk), m = monatKosten(x, mk, allEinsaetze({ weeks: x.weeks })), laeuft = mk >= x.heute.slice(0, 7) ? ` ${wort} ist noch nicht vorbei.` : "";
+  if (/fahrt|reise/i.test(x.f.text)) return satz(m.get("kraftstoff") ? `${wort}: ${euro(m.get("kraftstoff"))} für Kraftstoff.` : `${wort}: Es ist kein Kraftstoff ausgezahlt.`, [], { ziel: KOSTEN, grenze: `Fahrtkosten als eine Zahl führt die App nicht. Die Kosten der Fahrzeuge stehen im Fuhrpark, dieser Betrag ist nur der Kraftstoff.${laeuft}` });
+  if (!m.size) return satz(`Für ${wort} sind keine Kosten erfasst.`, [], { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+  return satz(`${wort}: ${euro(summe(m))} Kosten.`, [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ text: `${kat(k)}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+}
+
 export const WIRTSCHAFT = {
   "wi-f1": {
     titel: "Marge eines Auftrags", quelle: "Statistik (Rentabilität): Kosten und Erlös je Baustelle, Rechnungsausgang", braucht: ["wirtschaftBild"], gern: ["plan"],

@@ -107,6 +107,15 @@ function naechsteSchicht(x, titel) {
 /** Ce que SA carte du plan montre, ni plus ni moins : l'équipe pour tous, l'adresse et le contact seulement où l'écran les montre (schichtModell). */
 const karte = (x, e) => { try { return schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }); } catch { return null; } };
 
+/** Les numéros que SES écrans montrent déjà : le Sakra et le contact de sa prochaine Schicht (sa carte), la Geschäftsführung (Notfall). Aucune autre personne. */
+export function meineNummern(x) {
+  const zu = ohneAkte(x, "Meine Nummern", PLAN); if (zu) return zu;
+  const { e } = dieSchicht(x), m = e && karte(x, e), q = x.q.maNummern, chef = txt(q.chef), sakra = m && m.sakra && !m.sakra.du ? txt(q.sakraTel(m.sakra.name)) : "", ziel = e ? zielTag(e) : PLAN, ap = m && [txt(m.ap), ...liste(m.kontakte).map((k) => kontaktText(k))].filter((t) => /\d{5}/.test(t.replace(/[\s/()-]/g, "")))[0];
+  const l = [...(sakra ? [{ text: `Sakra ${txt(m.sakra.name)}, ${wann(x, e.iso)}: ${sakra}`, ziel }] : []), ...(ap ? [{ text: `Ansprechpartner, ${txt(e.baustelle)}: ${ap}`, ziel }] : []), ...(chef ? [{ text: `Geschäftsführung: ${chef}`, ziel: PLAN }] : [])];
+  const leitung = /einsatzleit|disposition|\bdispo\b/i.test(txt(x.f.roh)) ? "Eine eigene Nummer der Einsatzleitung steht nicht in deiner App." : "";
+  return satz(l.length ? `${leitung ? `${leitung} ` : ""}${l.length === 1 ? "Diese Nummer hast du" : `Diese ${l.length} Nummern hast du`}:` : `${leitung || "In deiner App steht gerade keine Nummer."}`, l, { ziel, grenze: "Du kannst auch im Chat schreiben. Im Notfall zuerst 112." });
+}
+
 export const MITARBEITER = {
   "ma-f17": {
     titel: "Mein Team", quelle: "Mein Wochenplan", braucht: ["plan"],
@@ -125,7 +134,7 @@ export const MITARBEITER = {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
       const f = x.q.maFahrzeug.fahrzeug, { e } = dieSchicht(x), m = e && karte(x, e), F = m && m.fahrzeug, mit = F ? einmal(liste(F.mit).map((p) => p.name)) : [];
       const fahrt = F ? [{ text: `${wann(x, e.iso)}: ${F.du ? "Du fährst" : mit.length ? `Du fährst mit ${mit.join(", ")}` : "kein Auto im Plan"}`, ziel: zielTag(e) }] : [];
-      return satz(f ? `Du hast das Auto ${txt(f.kennzeichen) || "ohne Kennzeichen"}.` : "Dir ist gerade kein Auto zugeordnet.", [...(f && datum(f.tuevBis) ? [{ text: `TÜV bis ${datum(f.tuevBis)}`, ziel: PROFIL }] : []), ...fahrt], { ziel: PROFIL });
+      return satz(f ? `Du hast das Auto ${txt(f.kennzeichen) || "ohne Kennzeichen"}.` : "Dir ist gerade kein Auto zugeordnet.", [...(f && Number.isFinite(f.km) ? [{ text: `Kilometerstand: ${zahl(f.km)} km, aus deinem letzten Übergabe-Protokoll`, ziel: PROFIL }] : /kilometer|\bkm\b/i.test(txt(x.f.roh)) && f ? [{ text: "Kilometerstand: steht nicht in deinem letzten Übergabe-Protokoll", ziel: PROFIL }] : []), ...(f && datum(f.tuevBis) ? [{ text: `TÜV bis ${datum(f.tuevBis)}`, ziel: PROFIL }] : []), ...fahrt], { ziel: PROFIL });
     },
   },
   "ma-f19": {   // le premier jour sans Schicht à lui, dans les semaines chargées ; une nuit qui finit le matin occupe aussi ce matin
