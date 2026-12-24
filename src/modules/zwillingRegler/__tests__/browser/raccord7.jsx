@@ -50,7 +50,7 @@ let inhalt;
 if (v === "lage") inhalt = <section className="lage start-seite sx">{an ? <ZwillingAccueil drole="einsatzleiter" kompass={KOMPASS} onGehZu={() => {}} welt={WELT} MeinZwillingKomponente={MZ} mitMeinZwilling /> : null}</section>;
 else if (v === "stimme") {
   zwillingMelden({ profil: "einsatzleiter", view: "lage", welt: WELT, band: null });
-  inhalt = <JosanTiroir offen onZu={() => {}} beruf="Josan" kontext={[{ id: "schirm", wort: "Schirm", wert: "Lage" }, { id: "woche", wort: "Woche", wert: "KW 51" }]}
+  inhalt = <JosanTiroir offen onZu={() => {}} beruf="Wily" kontext={[{ id: "schirm", wort: "Schirm", wert: "Lage" }, { id: "woche", wort: "Woche", wert: "KW 51" }]}
     beifahrer={{ gelesen: true, saetze: [], weitere: 0, anderswo: 0, grund: null }} onGehZu={() => {}} onLage={() => {}} onGanz={() => {}} />;
 } else if (v === "ma" || v === "ma-tiroir") inhalt = an ? <div style={{ maxWidth: 720 }}><MaZwillingDarstellung s={MA_S} naechste={NAECHSTE} offen={v === "ma-tiroir"} /></div> : <MaZwilling daten={{ weeks: [] }} me={{ id: "m1" }} name="Testperson A" />;
 else if (v === "schicht") inhalt = <section className="sec"><div className="sec-b"><div className="k2-teamwrap"><table className="k2-team"><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th></tr></thead>

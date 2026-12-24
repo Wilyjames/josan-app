@@ -151,6 +151,13 @@ const ohneMenueZeile = (t, pfad) => {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de fix:vorwarnung_eine_zeile_1223 (${n.join(", ")})`);
   return MENUE_ZEILE_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
+/** Z2 (24.12.2026) — die Lage liest zu jeder offenen Kette auch, worauf sie wartet (lib/ketten/bedingungenLesen1224.js) : ein Wort in einer Zeile, einmal oder gar nicht. */
+export const KETTEN_APP = Object.freeze([Object.freeze(["kettenRepository.listeMitBedingungen()});", "kettenRepository.liste()});"])]);
+const ohneKetten = (t, pfad) => {
+  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(t);
+  if (String(t).split(KETTEN_APP[0][0]).length > 2) throw new Error(`${pfad} : complément inconnu de fehlalarme-1224`);
+  return String(t).replace(KETTEN_APP[0][0], () => KETTEN_APP[0][1]);
+};
 // M2 · 23.12.2026 (C4-ABNAHME-3) — DEUX compléments de App.jsx : le radar « nicht planbar » se recompte quand la réponse médicale du
 // serveur arrive (avant, il gardait « tout le monde »). Les deux, chacun UNE fois, ou aucun ; sinon lève.
 export const MEDIZIN_APP = Object.freeze([
@@ -163,7 +170,8 @@ export const MEDIZIN_APP = Object.freeze([
   ["sperreVon={(pd,dd)=>{const u=nurSicher(tuer(", "sperreVon={(pd,dd)=>{const u=tuer("],
   ["clean(pd.zweitfunktion)));return u.erlaubt?null:", "clean(pd.zweitfunktion));return u.erlaubt?null:"],
 ].map((p) => Object.freeze(p)));
-const ohneMedizin = (t, pfad) => {
+const ohneMedizin = (roh, pfad) => {
+  const t = ohneKetten(roh, pfad);
   const n = MEDIZIN_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de M2 (${n.join(", ")})`);
@@ -201,6 +209,8 @@ export const PERSONEN_APP = Object.freeze([
   ["data.stammdaten,data.weeks,personenLage()],", "data.stammdaten,data.weeks],"],
   ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
   [" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}", ""],   // Krank und Schicht im geschlossenen Monat : der Weg zum Monatsabschluss
+  ["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""],   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
+  ["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""],   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
 ].map((p) => Object.freeze(p)));
 const ohnePersonen = (t, pfad) => {
   const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
@@ -272,7 +282,7 @@ export function ohneReiterEmoji(text, pfad) {
 export function zeileOhneReiterEmoji(zeile, pfad) {
   const h = reiterHost(pfad);
   if (!h) return au82Host(pfad) ? zeileOhneAu82(zeile, pfad) : zeile;
-  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), zeileOhneAu82(zeileOhneStart(zeile, pfad), pfad)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), zeileOhneAu82(zeileOhneStart(ohneKetten(zeile, pfad), pfad), pfad)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
 }
 /** Les compléments au format des listes fermées [neu, alt] (outil K-R8, _komplemente.js) : l'import, puis chaque appel connu,
  *  puis les six compléments AU-8.2 de l'hôte s'il en porte. */
@@ -280,5 +290,5 @@ export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   const au = (au82Host(pfad) || []).map(([neu, alt]) => [neu, alt]);   // hotfix h93c : les six compléments AU-8.2, même format [neu, alt]
   if (!h) return au;
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...MA_TELEFON_APP, ...START_APP, ...MENUE_ZEILE_APP] : []), ...au];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...MA_TELEFON_APP, ...START_APP, ...MENUE_ZEILE_APP, ...KETTEN_APP] : []), ...au];
 }

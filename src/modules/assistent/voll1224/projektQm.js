@@ -5,7 +5,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { kurz, teilen, ohneEnde, enthaelt, planWochen, PLAN_FEHLT, zeitDit, eineBaustelle, bundVon, zeitZeile, monatDit, monatWort, monatEnde, lies, vermerkAnlegen, vermerkWeg } from "./projektHilfe.js";
 
 export const QM_TUER = Object.freeze({ PROBE: "auditProbeFesthalten", LEHRE: "lehreFesthalten", MELDUNG: "meldungEntwerfen", MONAT: "monatsberichtSenden" });
-const ZEIT_FALSCH = "Diesen Zeitraum versteht Josan nicht."; const alsText = (zeilen) => zeilen.map(([a, b]) => `${a}: ${b}`).join("\n");
+const ZEIT_FALSCH = "Diesen Zeitraum versteht Wily nicht."; const alsText = (zeilen) => zeilen.map(([a, b]) => `${a}: ${b}`).join("\n");
 
 // ---- 1. l'Audit-Probe : les six points de l'Akte, avec les mêmes sources (AkteAnsicht.jsx, `probeQuellen`) ----------
 async function probeQuellen({ bund, ab, bis, weeks, sd, dokumente, akteNr, gelesen, namen }) {

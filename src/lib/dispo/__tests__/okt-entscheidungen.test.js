@@ -42,19 +42,19 @@ describe("② FICHES_ANLEGEN", () => {
 
 describe("③ OHNE_FICHE et OFFEN_BLEIBEN", () => {
   it("la liste est littérale et gelée", () => {
-    expect([...OHNE_FICHE]).toEqual(["78", "Josan", "JOSAN", "Saif", "Nya Wilfried"]);
+    expect([...OHNE_FICHE]).toEqual(["78", "Wily", "JOSAN", "Saif", "Nya Wilfried"]);
     expect(Object.isFrozen(OHNE_FICHE)).toBe(true);
     expect([...OFFEN_BLEIBEN]).toEqual(["Kaka Yaffo Thierry"]);
   });
   it("aucune fiche n'est créée ni reliée, même proche ou égale ; la case reste telle quelle et est listée", () => {
-    const fiches = [{ id: "j1", name: "Josan" }, { id: "s1", name: "Saif Beispiel" }];
-    const w = woche(["Josan", "Saif", "78"]);
+    const fiches = [{ id: "j1", name: "Wily" }, { id: "s1", name: "Saif Beispiel" }];
+    const w = woche(["Wily", "Saif", "78"]);
     const r = alleNamenAufloesen(w, fiches, () => "neu");
     expect(r.neueFiches).toEqual([]);
     expect(r.verknuepft).toEqual([]);
-    expect(r.ohneFiche.map((x) => x.roh).sort()).toEqual(["78", "Josan", "Saif"]);
+    expect(r.ohneFiche.map((x) => x.roh).sort()).toEqual(["78", "Wily", "Saif"]);
     namenZuordnen(w, fiches);
-    expect(w.blocks[0].pers.map((p) => p.perDay[0])).toEqual([zelle("Josan"), zelle("Saif"), zelle("78")]);
+    expect(w.blocks[0].pers.map((p) => p.perDay[0])).toEqual([zelle("Wily"), zelle("Saif"), zelle("78")]);
   });
   it("le nom laissé ouvert reste ouvert, comme mehrdeutig, sans fiche, même sans candidat", () => {
     const w = woche(["Kaka Yaffo Thierry"]);

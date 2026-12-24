@@ -21,7 +21,7 @@ const block = (titel, personen) => ({ addr: "", titles: [titel, titel, "", "", "
   days: Array(7).fill({ ...leer, uhrzeit: "07:00-15:00" }),
   pers: personen.map((n) => ({ perDay: [{ funktion: "100 SI", gemeldet: n }, { funktion: "100 SI", gemeldet: n }, ...Array(5).fill({ funktion: "", gemeldet: "" })] })), mat: [] });
 const WEEKS = [{ tag: "26.10-01.11.26", monday: MONTAG, blocks: [block("Hbf Speyer", ["Anna"]), block("Gleis Nord", ["Bilal"])] }];
-const SD = () => ({ firma: "Josan", baustellenAdr: { "Hbf Speyer": "Bahnhofplatz 1, 67346 Speyer", "Altbau": "Altweg 2, 67346 Speyer" } });
+const SD = () => ({ firma: "Wily", baustellenAdr: { "Hbf Speyer": "Bahnhofplatz 1, 67346 Speyer", "Altbau": "Altweg 2, 67346 Speyer" } });
 
 describe("K1 · Panel Baustellen-Adressen", () => {
   it("① das Recht steht im Katalog: Standard = wer heute Baustellen schreibt + Unterkunft", () => {

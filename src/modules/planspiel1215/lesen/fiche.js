@@ -91,7 +91,7 @@ const ART_SATZ = {
 };
 // le canal d'une ligne (même règle que la maquette : l'écran nommé dans la colonne b)
 const KANAELE = [
-  ["Glocke", /Glocke|Benachrichtigung/i], ["Chat", /Chat|Faden|Kanal „|Posteingang/i], ["Josan", /Josan|Assistent/i],
+  ["Glocke", /Glocke|Benachrichtigung/i], ["Chat", /Chat|Faden|Kanal „|Posteingang/i], ["Wily", /Wily|Josan|Assistent/i],
   ["Entscheidungen", /Entscheidung|Kompass/i], ["Lage und Verlauf", /./],
 ];
 export const kanalVon = (z) => KANAELE.find(([, re]) => re.test(String((z && z.b) || "")))[0];

@@ -168,7 +168,7 @@ describe("V5 §7.4.3 · les réparations rangées par responsable", () => {
   });
 });
 
-describe("§9 · « Plane … » passe du Josan-Assistent au Planungsassistent, une seule fois", () => {
+describe("§9 · « Plane … » passe du Wily au Planungsassistent, une seule fois", () => {
   it("déposée, retirée une fois, puis vide", () => {
     expect(satzAblegen("  ")).toBe(false);
     expect(satzAblegen("Plane Hanau am Montag, 22 bis 6, eine SA")).toBe(true);

@@ -32,7 +32,7 @@
       + `${faelle.length ? faelle.map(fallBlock).join("") : `<p class="pl-satz">Keine Einsatzzusage wartet auf eine Entscheidung.</p>`}`
       + `<div class="pl-liste">${knopf("data-pl-ent-dossier", "1", "Dossier öffnen: entscheiden und ausführen", "Fall, Möglichkeiten, Vorprüfung, Entscheidung, Ausführung")}${knopf("data-pl-ent-ansicht", "entscheidungen", "In der App: Entscheidungen", "Die offenen Entscheidungen der App")}</div>`
       + `<h4 class="pl-h4">So läuft eine Entscheidung</h4><ol class="pl-eng-warum">${(m.lebenszyklus || []).map((x) => `<li><span><b>${esc(x.wort)}</b><small>${esc(x.satz)}</small></span></li>`).join("")}</ol>`
-      + `<h4 class="pl-h4">Wie selbstständig Josan hier ist</h4><dl class="pl-dl">${["plan", "res", "ln"].map((d) => `<dt>${esc(d === "plan" ? "Planung" : d === "res" ? "Ressourcen" : "Leistungsnachweise")}</dt><dd>${esc(S[d] ? S[d].satz : "nicht gelesen")}</dd>`).join("")}</dl>`
+      + `<h4 class="pl-h4">Wie selbstständig Wily hier ist</h4><dl class="pl-dl">${["plan", "res", "ln"].map((d) => `<dt>${esc(d === "plan" ? "Planung" : d === "res" ? "Ressourcen" : "Leistungsnachweise")}</dt><dd>${esc(S[d] ? S[d].satz : "nicht gelesen")}</dd>`).join("")}</dl>`
       + `<p class="pl-hinweis">${esc(m.ergebnisSatz || "")}</p></div>`;
   }
 

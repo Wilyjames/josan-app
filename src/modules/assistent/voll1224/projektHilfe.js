@@ -41,7 +41,7 @@ export const projektZeile = (p) => [projektName(p), nummern(p), txt(p.kunde)].fi
 export function einProjekt(satz, projekte, bsp) {
   const r = projektFinden(satz, projekte); if (r.projekt) return r;
   if (r.mehrere.length) return { halt: `Mehrere Projekte passen. Nenn bitte die Nummer. ${bsp}`, zeilen: [["Passt", kurz(r.mehrere.map(projektZeile))]] };
-  return { halt: `Josan braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
+  return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 
 export const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
@@ -86,7 +86,7 @@ export async function eineBaustelle(satz, weeks, bsp) {
   const treffer = alle.map((x) => { const nr = (x.g.anrs || []).map(txt).some((n) => n && enthaelt(satz, n)); const w = [x.name, ...(x.g.namen || [])].map(txt).filter((n) => n && enthaelt(satz, n)).sort((a, b) => b.length - a.length)[0]; return { ...x, rang: nr ? 1000 : w ? w.length : 0 }; }).filter((x) => x.rang);
   const best = Math.max(0, ...treffer.map((x) => x.rang)); let l = treffer.filter((x) => x.rang === best); if (l.length > 1) { const k = l.filter((x) => x.kunde && enthaelt(satz, x.kunde)); if (k.length === 1) l = k; }
   if (l.length === 1) return { gruppe: l[0].g, name: l[0].name, kunde: l[0].kunde }; const zeig = (x) => [x.name, (x.g.anrs || []).map(txt).filter(Boolean).join(", "), x.kunde].filter(Boolean).join(", ");
-  return l.length ? { halt: `Mehrere Baustellen passen. Nenn bitte die A-Nummer. ${bsp}`, zeilen: [["Passt", kurz(l.map(zeig))]] } : { halt: `Josan braucht die Baustelle, so geschrieben wie im Plan. ${bsp}`, zeilen: [["Baustellen im Plan", kurz([...new Set(alle.map((x) => x.name).filter(Boolean))]) || "keine"]] };
+  return l.length ? { halt: `Mehrere Baustellen passen. Nenn bitte die A-Nummer. ${bsp}`, zeilen: [["Passt", kurz(l.map(zeig))]] } : { halt: `Wily braucht die Baustelle, so geschrieben wie im Plan. ${bsp}`, zeilen: [["Baustellen im Plan", kurz([...new Set(alle.map((x) => x.name).filter(Boolean))]) || "keine"]] };
 }
 const isoVon = (v) => (v instanceof Date ? isoDay(v) : txt(v).slice(0, 10)) || null;
 /** Tout ce que l'Akte lit d'une Baustelle, borné à la période dite (`postfachDerGruppe`, la fonction de l'écran). `zeit` : les jours réellement couverts. */

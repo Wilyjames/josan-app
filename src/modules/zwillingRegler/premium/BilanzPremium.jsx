@@ -17,14 +17,14 @@ const datum = (z) => anzeigeTag(String(z || ""));
 
 export default function BilanzPremium({ bilanz }) {
   if (!bilanz || bilanz.stand === BILANZ_STAND.NICHT_GELESEN) {
-    return <Zp anker="bilanz"><ZpKarte><ZpKopf marke={tt("Zwilling · Bilanz der Woche")} titel={tt("Was hat Josan verhindert?")} klein zahl={{ wert: null }} /><ZpLeer ungemessen titel={tt("nicht gemessen")} text={tt("Die Momentaufnahme dieser Woche ist nicht gelesen.")} anker="bilanz-ungelesen" /></ZpKarte></Zp>;
+    return <Zp anker="bilanz"><ZpKarte><ZpKopf marke={tt("Zwilling · Bilanz der Woche")} titel={tt("Was hat Wily verhindert?")} klein zahl={{ wert: null }} /><ZpLeer ungemessen titel={tt("nicht gemessen")} text={tt("Die Momentaufnahme dieser Woche ist nicht gelesen.")} anker="bilanz-ungelesen" /></ZpKarte></Zp>;
   }
   const listen = BILANZ_LISTEN.map((l) => ({ ...l, x: bilanz[l.id] || { gelesen: false, liste: [] } }));
   const leer = listen.filter((l) => l.x.gelesen && !l.x.liste.length);
   return (
     <Zp anker="bilanz">
       <ZpKarte held>
-        <ZpKopf marke={tt("Zwilling · Bilanz der Woche")} titel={tt("Was hat Josan verhindert?")} klein
+        <ZpKopf marke={tt("Zwilling · Bilanz der Woche")} titel={tt("Was hat Wily verhindert?")} klein
           satz={bilanz.zeitraum ? `${datum(bilanz.zeitraum.von)} – ${datum(bilanz.zeitraum.bis)}` : ""}
           />
         <ZpZahlen label={tt("Die fünf Listen")}>

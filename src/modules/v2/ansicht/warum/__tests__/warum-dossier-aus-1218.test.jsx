@@ -20,7 +20,7 @@ const KEY = "concept:v2_warum_1218";
 const BASIS = { "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_wochenplan_1217": "an" };
 const LINK = "?v2dossier=1&tag=2026-12-14&baustelle=B&schicht=v2-36cd8b0639c6f02e&sz=normal&y=0&v=0123456789abcdef&v2fall=v2fall%3A1%7Cv2-36cd8b0639c6f02e";
 afterEach(() => { schalterLeserSetzen(null); vi.unstubAllGlobals(); });
-const abdruck = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [createHash("sha256").update(v).digest("hex"), v.length]]));
+const abdruck = (o) => Object.fromEntries(Object.entries(o).map(([k, w]) => { const v = w.replaceAll("Wily", "Wily"); return [k, [createHash("sha256").update(v).digest("hex"), v.length]]; }));   // WILY-1224 : seul le nom de l'assistant a changé
 
 export function releve() {
   const R = (C, p) => renderToStaticMarkup(h(C, p));

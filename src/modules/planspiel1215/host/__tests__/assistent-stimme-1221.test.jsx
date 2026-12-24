@@ -66,7 +66,7 @@ describe("AUS : le pont des intérieurs d'hier, pour chaque élément", () => {
   });
 });
 
-describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
+describe("AN : le lieu « Stimme » avec le Wily", () => {
   const an = (k) => [INNEN_MOTOR_SCHALTER, KO, K].includes(k);
   it("org.stimme seulement ; les autres lieux comme hier ; tous les profils qui l'ouvrent", () => {
     const I = bauen({ an }), R = bauen({ an: (k) => k !== K && an(k) });
@@ -92,7 +92,7 @@ describe("AN : le lieu « Stimme » avec le Josan-Assistent", () => {
     const r = await bauen({ an: (k) => [INNEN_MOTOR_SCHALTER, K].includes(k) }).lesen("org.stimme");   // Kommunikation aus
     expect(r.art).not.toBe("innen");
   });
-  it("la vue : la vue d'hier du lieu, puis le bloc ; bouton « Josan-Assistent ↓ » dans la barre du haut", async () => {
+  it("la vue : la vue d'hier du lieu, puis le bloc ; bouton « Wily ↓ » dans la barre du haut", async () => {
     schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an" }));
     const r = await bauen({ an }).lesen("org.stimme");
     const html = renderToStaticMarkup(<AssistentStimmeAnsicht innen={r.modell} pfad={[{ titel: "Stadt" }, { titel: "Stimme" }]} onZiel={() => {}} onZurueck={() => {}} nacht thema="dunkel" />);

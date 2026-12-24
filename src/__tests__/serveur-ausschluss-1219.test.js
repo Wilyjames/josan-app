@@ -56,7 +56,7 @@ function auswahl(env0 = process.env, lancer = execFileSync) {   // C2-GARDES-RET
 describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anzahl} bancs hors suite (tous les bancs à serveur, moins les exceptions prouvées)`, () => {
   it("④ vitest ne les sélectionne pas par défaut (vite.config.js lit la liste) ; les bancs (A) et les témoins, si", () => {
     const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
-    expect(cfg).toContain("...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,");
+    expect(cfg).toContain("...gebuendelt(JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade),");
     const a = auswahl(); const pfade = JSON.parse(JSON_ROH).pfade;
     expect(pfade.length).toBeGreaterThan(0);
     expect(pfade.filter((f) => a.has(f))).toEqual([]);

@@ -78,7 +78,7 @@ describe("SMART-JA09 · EIN — l'onglet Heute du Mitarbeiter", () => {
     expect(FEIERABEND_WORTE.some((w) => html.includes(w))).toBe(true);
   });
 
-  it("Josan parle le premier : la réponse à « Was fehlt für meine Schicht? » est là avant toute question", () => {
+  it("Wily parle le premier : la réponse à « Was fehlt für meine Schicht? » est là avant toute question", () => {
     ein();
     const html = maHeute();
     expect(html).toContain('data-anker="assistent.briefing"');
@@ -133,7 +133,7 @@ describe("SMART-JA09 · la prochaine Schicht et la semaine, lues dans le plan de
 });
 
 describe("SMART-JA09 · AUS = l'écran d'hier", () => {
-  it("AUS : un seul exemple (le texte d'attente), aucun vers, Josan se tait jusqu'à la question", () => {
+  it("AUS : un seul exemple (le texte d'attente), aucun vers, Wily se tait jusqu'à la question", () => {
     aus();
     const html = maHeute();
     expect(html).not.toContain('data-anker="assistent.vers"');
@@ -150,7 +150,7 @@ describe("SMART-JA09 · AUS = l'écran d'hier", () => {
     expect(maHeute()).toBe(gestern);
   });
 
-  it("EIN ne touche aucun profil de bureau : l'écran Josan-Assistent et le tiroir restent ceux d'hier", () => {
+  it("EIN ne touche aucun profil de bureau : l'écran Wily et le tiroir restent ceux d'hier", () => {
     const w = () => s8Welt({ jetzt: MORGENS });
     const gross = () => renderToStaticMarkup(createElement(AssistentFrage, { gross: true, sprache: "de", kontext: EINSATZLEITUNG, welt: w, speicher: null, jetzt: MORGENS }));
     const tiroir = () => renderToStaticMarkup(createElement(AssistentFrage, { sprache: "de", kontext: EINSATZLEITUNG, welt: w, speicher: null, jetzt: MORGENS }));

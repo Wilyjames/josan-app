@@ -74,7 +74,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S30 | `src/modules/zwillingRegler/q3/vorausO2.js` · L1-L17 | vorhanden | an derselben Stelle · 12/13 Ankerzeilen |
 | S31 | `src/modules/zwillingRegler/q2/wocheNachspielen.js` · L1-L15 | vorhanden | an derselben Stelle · 12/12 Ankerzeilen |
 | S32 | `src/modules/zwillingRegler/leitstand/lernen.js` · L1-L25 | vorhanden | an derselben Stelle · 19/20 Ankerzeilen |
-| S33 | `src/modules/zwillingRegler/q6/wirkung.js` · L1-L18 | vorhanden | an derselben Stelle · 13/14 Ankerzeilen |
+| S33 | `src/modules/zwillingRegler/q6/wirkung.js` · L1-L18 | vorhanden | an derselben Stelle · 12/14 Ankerzeilen |
 | S34 | `docs/schalter/zwilling-concept-reste-1213.md` | vorhanden |  |
 | S35 | `src/modules/zwillingRegler/q6/planUebernehmen.js` · L1-L33 | vorhanden | an derselben Stelle · 26/26 Ankerzeilen |
 | S36 | `docs/autopilot/INTERFACE-1214.md` | vorhanden |  |

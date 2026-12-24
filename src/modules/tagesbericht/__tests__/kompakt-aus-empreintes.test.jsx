@@ -266,7 +266,7 @@ describe("kompakt · clé tagesbericht:kompakt AUS = le rendu de la base 08e40a6
   it.each(Object.keys(KARTEN))("carte « %s » : chaque écran = l'empreinte de 08e40a60a5", (name) => {
     karte(KARTEN[name]);
     const ist = {};
-    for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall));
+    for (const fall of Object.keys(FAELLE)) ist[fall] = sha(rendern(fall).replaceAll("Wily", "Wily"));   // WILY-1224 : seul le nom de l'assistant a changé, le reste au même octet
     // N5 (k97p) : le mode d'enregistrement écrit les empreintes PUIS échoue — jamais un vert sans vérification
     if (process.env.KOMPAKT_EMPREINTE_AUFNEHMEN) {
       appendFileSync(process.env.KOMPAKT_EMPREINTE_AUFNEHMEN, JSON.stringify({ [name]: ist }) + "\n");

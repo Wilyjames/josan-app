@@ -28,5 +28,7 @@ describe("Angestrebt : bereit, unter Bedingungen, nicht möglich", () => {
     const st = z.spalten.find((x) => x.id === "stoerfall");
     expect(/unter Bedingungen [\d.,]+ Std\. statt [\d.,]+ Std\./.test(st.satz)).toBe(/unter Bedingungen/.test(st.satz));
     expect(st.satz).toMatch(/^Statt [\d.,]+ Std\. bereit/); expect(st.satz).toMatch(/angenommen, nichts geändert/);
+    // COORD2 16:06, point 8 : la phrase dit ce que deviennent SES Schichten, même quand aucune heure ne change de colonne.
+    expect(st.satz).toMatch(/Sie steht in \d+ Schicht(en)?: (in (ihr|allen) kann eine andere Person den Posten halten, das ist noch zu bestätigen|(sie|alle|\d+ davon) wären? ohne sie nicht möglich)\.$/);
   });
 });

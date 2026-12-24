@@ -21,6 +21,7 @@
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge implicite.
 // ============================================================
 import { machbarkeit, ZEILEN_STAND } from "../../lib/zwilling/machbarkeit.js";
+import { schichtenOhneFunktion } from "../../lib/planung/wochenVorschlag.js";   // 24.12 : une Schicht sans personne et sans fonction ne disparaît plus du verdict
 import { zeileUnvollstaendig } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
@@ -47,6 +48,7 @@ export function simulationsKontext(kontext, woche) {
 export const WOCHE_PRUEFEN_TEXT = Object.freeze({
   KNOPF: "Diese Woche prüfen",
   KEINE_OFFENEN: "In dieser Woche ist kein Posten offen.",
+  OHNE_FUNKTION: "Niemand eingeteilt, Funktion fehlt. Erst die Funktion eintragen, dann kann die App prüfen.",
   NICHT_GELESEN: "Nicht beurteilbar — der Wochenplan oder die Stammdaten wurden nicht gelesen.",
   SIMULIERT: "Simuliert auf dem Zwilling",
   KONFLIKTE: "Konflikte",
@@ -146,6 +148,8 @@ export function wochePruefen(q = {}) {
     posten: posten.reduce((s, p) => s + p.offen.reduce((t, f) => t + f.anzahl, 0), 0),
     luecken: zeilen.filter((z) => z.status === ZEILEN_STAND.LUECKE).length,
     zeilen, schreibt: false,
+    // 24.12 : sans fonction, le Zwilling ne peut juger personne ; la Schicht est NOMMÉE à côté du verdict, jamais comptée « machbar »
+    ohneFunktion: schichtenOhneFunktion(o.week).map((s) => ({ block: s.bi, baustelle: s.baustelle, iso: s.datum, tag: s.d, uhrzeit: s.uhrzeit })),
   };
 }
 

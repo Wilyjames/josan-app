@@ -21,11 +21,11 @@ const R = (code, text) => Object.freeze({ code, text });
 const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });
 
 export const PLAN_ZURUECK_REFUS = Object.freeze({
-  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja nimmt Josan nichts im Plan zurück."),
+  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja nimmt Wily nichts im Plan zurück."),
   ohne_tuer: R("ohne_tuer", "Der Plan ist hier nicht erreichbar; es wird nichts zurückgenommen."),
-  ohne_ergebnis: R("ohne_ergebnis", "Josan weiß nicht mehr, was geschrieben wurde; es wird nichts zurückgenommen."),
+  ohne_ergebnis: R("ohne_ergebnis", "Wily weiß nicht mehr, was geschrieben wurde; es wird nichts zurückgenommen."),
   keine_woche: R("keine_woche", "Diese Woche steht nicht mehr im Plan."),
-  geaendert: R("geaendert", "Die Zeile wurde seitdem geändert; Josan nimmt sie nicht blind zurück."),
+  geaendert: R("geaendert", "Die Zeile wurde seitdem geändert; Wily nimmt sie nicht blind zurück."),
 });
 
 const gleichePatch = (cell, patch) => Object.entries(patch || {})

@@ -13,7 +13,7 @@ function tuer(namen) {
   return ausfuehren(`return (${z.slice(z.indexOf("gehZu:") + 6, -ende.length)});`, namen);
 }
 
-describe("u-prep2 · P028-1 reste — la porte « Frage an Josan » du Wochenplan rend la réponse de l'hôte", () => {
+describe("u-prep2 · P028-1 reste — la porte « Frage an Wily » du Wochenplan rend la réponse de l'hôte", () => {
   it("un écran refusé (oeffneZiel rend false) : la porte rend false, l'étape est « gescheitert »", () => {
     const r = tuer({ oeffneZiel: () => false })({ ziel: "lohnmonat" });
     expect(r).toBe(false);

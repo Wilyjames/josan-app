@@ -237,8 +237,17 @@ describe("⑤ sources", () => {
         // départage par la saisie, rien ne change sans saisie) — ses deux lignes, à l'octet.
         "-import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\";   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
         "+import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\"; import { saisieRang } from \"./praeferenzenSaisie1220.js\";   /* concept:v2_praeferenzen_1220 : seulement si mandat.praeferenzenSaisie (clé AN, saisie non vide) */   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
+        // JUMEAU-3 24.12 (zwilling:ziel_fahrer_zuerst_1224, AUS : `mandat.vorzug` absent, rien ne change) : un départage de plus, ses deux lignes, à l'octet.
+        "+import { vorzugRang } from \"./vorzugRang.js\";",
         "-  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang);",
-        "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",],
+        "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",
+        "+  if (typeof mandatRoh.vorzug === \"function\") ctx.rang = vorzugRang(mandatRoh.vorzug, ctx.rang || rang);   // JUMEAU-3 24.12 : un départage de plus (ziel/vorzugRang.js) ; absent : rien",
+        // WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily, deux phrases
+        "-        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Wily bucht nie selbst.` });",
+        "+        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Wily bucht nie selbst.` });",
+        "-      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Wily bucht nie selbst.` });",
+        "+      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Wily bucht nie selbst.` });",
+      ],
     };
     const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
     for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p, NUR_IMPORT[p][1].slice(1))), p).toEqual(NUR_IMPORT[p]);

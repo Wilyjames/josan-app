@@ -283,7 +283,7 @@ export function vorDerSchicht(zeit, iso, von = "") {
  */
 export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true } = {}) {
   const leerB = (text, sub) => ({ titel: text, ruhig: true, ruhigText: text, ruhigSub: sub, zahlen: [], zeilen: [] });
-  if (!recht) return leerB("Verhindert: nur für die Profile der Bilanz", "Die Momentaufnahmen der Woche liest nur ein Profil mit dem Recht „Josan-Bilanz“.");
+  if (!recht) return leerB("Verhindert: nur für die Profile der Bilanz", "Die Momentaufnahmen der Woche liest nur ein Profil mit dem Recht „Wily-Bilanz“.");
   if (!bilanz || bilanz.stand === "nicht_gelesen" || !bilanz.zeitraum) return leerB("Verhindert: nicht gemessen", "Für diese Woche liegt keine Momentaufnahme der Warteschlange vor — ohne sie ist nichts als verhindert belegbar.");
   const a = bilanz.angenommen || { gelesen: false, liste: [] };
   if (!a.gelesen) return leerB("Verhindert: nicht gemessen", "Der Verlauf wurde nicht gelesen — ohne Geste ist nichts als verhindert belegbar.");

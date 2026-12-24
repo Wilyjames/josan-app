@@ -21,7 +21,7 @@
 export const GEHE_ZU = Object.freeze([
   Object.freeze({ taste: "l", view: "lage", wort: "Lage" }),
   Object.freeze({ taste: "w", view: "plan", wort: "Wochenplan" }),
-  Object.freeze({ taste: "a", view: "assistent", wort: "Josan-Assistent" }),
+  Object.freeze({ taste: "a", view: "assistent", wort: "Wily" }),
   Object.freeze({ taste: "e", view: "entscheidungen", wort: "Entscheidungen" }),
   Object.freeze({ taste: "d", view: "datencenter", wort: "Datencenter" }),
   Object.freeze({ taste: "m", view: "material", wort: "Material" }),

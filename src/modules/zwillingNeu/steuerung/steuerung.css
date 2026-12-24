@@ -157,7 +157,7 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-auf{grid-template-columns:minmax(0,1fr);padding-left:calc(var(--rand) + 2.125rem)}.zst-dazu,.zst-innen .zst-auf>.zst-info{padding:.875rem 0 0;border-left:0;border-top:1px solid var(--zst-weich)}}
 @container zn (max-width:44rem){
 .zst-thema>summary{grid-template-columns:1.125rem minmax(0,1fr) auto;gap:0 .625rem;min-height:2.75rem}
-.zst-lage{gap:.625rem .75rem;padding:0}.zst-signal{width:5.25rem;height:3.5rem}.zst-lage-text{flex-basis:12rem}.zst-lage>.zst-paar{flex:1 1 100%}.zst-lage>.zst-paar>.zst-knopf{flex:1 1 0}
+.zst-lage{gap:.625rem .75rem;padding:0}.zst-signal{width:5.25rem;height:3.5rem}.zst-lage-text{flex-basis:12rem}
 .zst-knopf,.zst-knopf[data-art=text],.zst-eingabe{min-height:2.75rem}
 .zst-kopf{grid-template-columns:minmax(0,1fr);gap:.5rem;padding-block:.75rem .5rem}.zst-skala{margin-inline:-.25rem;font-size:var(--fs-xs)}
 .zst-zeile{grid-template-columns:1.125rem minmax(0,1fr) auto;gap:.125rem .625rem;padding-block:.625rem}.zst-zeile>.linien-icon{align-self:start;margin-top:.0625rem}.zst-zeile>.zst-text{display:contents}.zst-zeile>.zst-text>b{grid-area:1/2;align-self:baseline}.zst-zeile>.zst-text>small{grid-area:2/2/auto/-1}.zst-zeile>.zst-tun{grid-area:1/3;align-self:baseline}.zst-zeile>.zst-strecke{grid-area:3/1/auto/-1;margin-inline:-.25rem}
@@ -165,4 +165,6 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-auf{padding-left:var(--rand)}
 .zst-innen .zst-zeile{grid-template-columns:minmax(0,1fr);gap:.25rem}.zst-innen .zst-zeile>.zst-text>:is(b,small){grid-area:auto;margin:0}.zst-innen .zst-zeile>.zst-strecke{grid-area:auto}.zst-innen .zst-auf{padding-inline:.875rem}.zst-innen .zst-zeile{padding-inline:.875rem}
 .zst-reihe{grid-template-columns:minmax(0,1fr)}.zst-reihe .zst-knopf{justify-self:start}}
+/* les deux boutons prennent toute la ligne seulement quand ils ne tiennent plus à côté du titre */
+@container zn (max-width:34rem){.zst-lage>.zst-paar{flex:1 1 100%}.zst-lage>.zst-paar>.zst-knopf{flex:1 1 0}}
 @media (prefers-reduced-motion:reduce){.zst *,.zst *::before,.zst *::after{animation:none!important;transition:none!important}}

@@ -6,7 +6,7 @@ import { DISPO_ALLOW } from "../../../roles.js";
 
 const VUES = new Set(Object.values(DISPO_ALLOW).flat());
 
-describe("Josan voll — tous les domaines", () => {
+describe("Wily voll — tous les domaines", () => {
   it("au moins 60 domaines, ids uniques", () => {
     const ids = ALLE_DOMAENEN.map((d) => d.id);
     expect(ids.length).toBeGreaterThanOrEqual(60);

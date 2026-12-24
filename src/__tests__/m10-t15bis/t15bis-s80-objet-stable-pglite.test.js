@@ -88,7 +88,7 @@ const SCHRITTE = [
   { name: "ouvert (eigentum non lu)", magazin: spurMagazin(null), stand: "eigentum_ungemessen" },
   { name: "nicht erhalten, état changé : Fremdfirma", magazin: spurMagazin("fremd", { firma: "Firma S" }), stand: "fremd" },
   { name: "nicht erhalten, état changé : propriétaire inconnu", magazin: spurMagazin("Irgendwas"), stand: "unbekannt" },
-  { name: "nicht erhalten, état changé : Josan", magazin: spurMagazin("josan"), stand: "josan" },
+  { name: "nicht erhalten, état changé : Wily", magazin: spurMagazin("josan"), stand: "josan" },
   { name: "clos (remise à la personne, après le signalement)", magazin: spurMagazin("josan", {}, [{ typ: "ausgabe", artikelId: "art-weste",
     empfaenger: "Testperson Eins", baustelle: "Baustelle S80S 2", menge: 2, ts: "2026-11-25T08:00:00.000Z" }]), stand: null },
 ];

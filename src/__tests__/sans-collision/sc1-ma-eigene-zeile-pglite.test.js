@@ -106,7 +106,7 @@ beforeAll(async () => {
   db = await baseAufbauen({ ohne: ROT ? [SC1] : [] });
   await db.query("insert into auth.users (id, email) values ($1, 'carl@test')", [KONTO.carl]);
   await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id) values ($1, 'carl@test', 'mitarbeiter', null, 'carl-c')", [KONTO.carl]);
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" },
     { id: "carl-c", name: "Carl Cohn", email: "carl@test", tel: "3" }] });
   await setzen(db, "plan:week:KW45", WOCHE);

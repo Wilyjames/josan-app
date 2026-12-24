@@ -45,9 +45,9 @@ const KF = { bearbeiter: "Kraftstoff-Manager", rolle: "kraftstoff" };
 const spur = async (aktion) => (await verlaufListe("kraftstoff")).find((x) => x.aktion === aktion);
 const beimKf = async () => notificationsRepository.list({ art: "dispo", drole: "kraftstoff" });
 
-const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
 const auf = () => abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Kraftstoff",
-  akteur: "Frau Josan", rolle: "master" });
+  akteur: "Frau Wily", rolle: "master" });
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

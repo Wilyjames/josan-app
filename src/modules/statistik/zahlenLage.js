@@ -16,7 +16,7 @@ const eintrag = (e) => ({ name: clean(e.name) || "Name fehlt", tag: tag(e.date),
 const seit = (l) => (erster(l) ? `ältester vom ${anzeigeTag(erster(l))}` : "Datum nicht eingetragen");
 
 /** @param liste die Einsätze, die zählen ; @param plan alle geplanten des Zeitraums ; @param ohneIst (e) → true, wenn die Ist-Zeit fehlt, oder null, wenn die Ist-Zeiten nicht gelesen sind. */
-export function monatLage({ liste = [], plan = [], heute, zeitraum = "", ohneIst = null, doppel = [] }) {
+export function monatLage({ liste = [], plan = [], heute, zeitraum = "", ohneIst = null, gemeldet = null, doppel = [] }) {
   const min = (l) => l.reduce((s, e) => s + (+e.net || 0), 0), bis = liste.filter((e) => tag(e.date) <= heute), geplant = liste.length - bis.length;
   const ok = bis.filter((e) => e.status === "Erfolgreich").length, ausfall = bis.filter((e) => /^Ausfall/.test(e.status || "")).length;
   const faelle = [], fall = (f) => { if (f.liste.length) faelle.push({ betrag: 0, ...f }); };
@@ -24,9 +24,10 @@ export function monatLage({ liste = [], plan = [], heute, zeitraum = "", ohneIst
   fall({ typ: "unbestaetigt", gruppe: "jetzt", liste: unbest, was: `${unbest.length} von ${zahl(vorbei, "Einsatz", "Einsätzen")} bis heute nicht bestätigt`, seit: seit(unbest),
     warum: "Nach der Schicht hat niemand bestätigt, dass sie stattgefunden hat.", folge: `${h(unbest.reduce((s, x) => s + x.min, 0))} zählen nicht, weder hier noch im Lohn`,
     tun: { wort: "Einsätze bestätigen", view: "unbest" }, dran: "Einsatzleitung", woher: "aus den Bestätigungen, Stand heute" });
+  const wartet = ohneIst && gemeldet ? bis.filter((e) => ohneIst(e) && gemeldet(e)).reduce((s, e) => s + (+e.net || 0), 0) : 0;   // N6 24.12 : gemeldet, aber noch nicht bestätigt
   const ist = ohneIst ? bis.filter((e) => ohneIst(e)).map(eintrag).sort(nachTag) : [];
   fall({ typ: "ist", gruppe: "jetzt", liste: ist, was: `${ist.length} von ${zahl(bis.length, "Einsatz", "Einsätzen")} ohne bestätigte Ist-Zeit`, seit: seit(ist), warum: "Beginn und Ende sind nicht bestätigt, es gilt der Plan.",
-    folge: `${h(ist.reduce((s, x) => s + x.min, 0))} sind geplant, nicht gemessen`, tun: { wort: "Zeiten bestätigen", view: "unbest" }, dran: "Einsatzleitung", woher: "aus den bestätigten Zeiten der Mitarbeiter" });
+    folge: `${h(ist.reduce((s, x) => s + x.min, 0))} zählen nach Plan${wartet ? `, für ${h(wartet)} davon ist die Ist-Zeit gemeldet und wartet auf Bestätigung` : ", eine Ist-Zeit hat noch niemand gemeldet"}`, tun: { wort: "Zeiten bestätigen", view: "unbest" }, dran: "Einsatzleitung", woher: "aus den bestätigten Zeiten der Mitarbeiter" });
   const krit = liste.filter((e) => e.kritisch).map(eintrag).sort(nachTag);
   fall({ typ: "kritisch", gruppe: "jetzt", liste: krit, was: `${zahl(krit.length, "Einsatz", "Einsätze")} als kritisch gemeldet`, seit: seit(krit), warum: "Im Wochenplan als kritisch markiert.", folge: "Der Einsatz kann ausfallen oder einen Nachweis verlieren",
     tun: { wort: "Zum Wochenplan", view: "plan" }, dran: "Einsatzleitung", woher: "aus dem Wochenplan" });

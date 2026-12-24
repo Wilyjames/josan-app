@@ -52,7 +52,7 @@ export const BAND_SIEBEN_TEXT = Object.freeze({
   [DIMENSION.RADAR]: { text: "Ein Prüfer würde hier etwas finden", ursache: "Der Radar sieht offene Abweichungen, Maßnahmen oder Dokumente, die eine Prüfung beanstanden würde." },
   [DIMENSION.KETTE]: { text: "Eine Kette wartet auf dich", ursache: "Ein Schritt einer laufenden Handlungskette liegt bei deinem Profil; die Kette geht erst nach deinem Ja weiter." },
   [DIMENSION.ZWILLING]: { text: "Varianten warten auf eine Entscheidung", ursache: "Der Zwilling hat Varianten gerechnet und gespeichert; keine ist entschieden." },
-  [DIMENSION.ASSISTENT]: { text: "Aufträge warten auf dein Ja", ursache: "Josan hat Aufträge vorbereitet; nichts wird geschrieben, bevor du Ja sagst." },
+  [DIMENSION.ASSISTENT]: { text: "Aufträge warten auf dein Ja", ursache: "Wily hat Aufträge vorbereitet; nichts wird geschrieben, bevor du Ja sagst." },
   [DIMENSION.ERFAHRUNG]: { text: "Lektionen gelten für deine Woche", ursache: "Das Erfahrungsgedächtnis hat Lektionen für die Baustellen dieser Woche." },
 });
 
