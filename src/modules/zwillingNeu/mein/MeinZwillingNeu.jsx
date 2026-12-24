@@ -17,6 +17,7 @@ import { blattAuf } from "../kern/blattWeg.js";
 import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tonVon } from "../kern/ton.js";
+import { ganzeZeilen } from "./ganzeZeilen.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -71,6 +72,8 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   // le menu garde la hauteur de l'écran quitté : la page s'ouvrirait en son milieu
   useLayoutEffect(() => { if (!kam) hoeheSetzen(flaecheVon(wurzel.current), 0); }, [kam]);
+  const rolle = useRef(null), rahmen = !vorne;
+  useLayoutEffect(() => (rahmen ? ganzeZeilen(rolle.current) : undefined), [rahmen]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
   const hinein = (art, id, e) => { merke(e); const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id, karte: { id: e && (e.id || e.regel), ids: L(e && e.ids) } }); };
@@ -102,7 +105,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       {lohn ? <lohn.Karte z={lohn.z} onOeffnen={() => hinein("lohn", "monat", null)} /> : null}
       {vorne ? <>{vorne}{unklar && unklar.zeilen.length ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}</> : <div className="zn-abschnitt zn-tafel" data-anker="zn.jetzt">
         <header className="zn-tafel-kopf"><ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>{bestand && bestand.offen ? <p className="zn-tafel-zahl"><span><b>{bestand.offen}</b> {tt("offen")}</span>{bestand.rot ? <span data-ton="rot"><b>{bestand.rot}</b> {tt("dringend")}</span> : null}</p> : !bestand && eintraege.length ? <p className="zn-tafel-zahl" role="status">{tt("wird gelesen …")}</p> : null}</header>
-        <div className="zn-rolle" role="region" tabIndex={0} aria-label={tt("Was jetzt bei dir liegt")}>
+        <div ref={rolle} className="zn-rolle" role="region" tabIndex={0} aria-label={tt("Was jetzt bei dir liegt")}>
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
         {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} erst={!!liste.vorlaeufig} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />

@@ -6,8 +6,9 @@ import { aufschuebeLesen } from "../../../lib/smart/aufschub.js";
 import { VORWARNUNG } from "./worte.js";
 import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/anschluss.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";
-import { abgleichStand, eigeneMessung, gemesseneRegeln, messungJetzt, nichtSelbst, zustandStand } from "../../zwillingZustand/zustand.js"; import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { abgleichStand, eigeneMessung, gemesseneRegeln, messungJetzt, nichtSelbst, standMitEigenen, zustandStand } from "../../zwillingZustand/zustand.js"; import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { wasLiegtBei } from "./liste.js";
+import { quellenFertig } from "./quellenStand.js";
 
 /** Un préavis (« Frist morgen: … ») est l'ombre d'un autre fait : le serveur le nomme, la file de la coque ne garde pas ce nom. Il lui est rendu ici, avec le lieu et la personne de ce fait. */
 function mitQuelle(faelle, stand) {
@@ -29,10 +30,11 @@ export function standFuer(profil, stand, { messung = messungJetzt(), akteur = ve
 }
 /** `speicher` : où sont les reports (celui du Kompass par défaut : par compte quand sa clé est allumée, sinon l'appareil) ; `dazu.SPAETER` passe avant, par exemple une liste lue au serveur (S2). */
 export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand: roh = zustandStand(), speicher = geraeteSpeicher() } = {}) {
-  const stand = standFuer(profil, roh);
+  // was hier eben gemessen wurde, steht gleich darin ; ganz ist es, wenn alle Quellen da sind und der Server nichts anderes mehr sagen kann (sonst : wenn er geantwortet hat)
+  const eigene = abgleichStand() ? standMitEigenen(profil, roh) : null, stand = eigene ? eigene.stand : standFuer(profil, roh), alles = quellenFertig(profil), ruhig = !abgleichStand() || (abgleichStand() === "laeuft" && !!eigene && eigene.gewiss);
   const f = faelleDesProfils(profil, stand, { jetzt: new Date(jetzt), speicher: null });   // la file entière : la liste met elle-même les reports à part
   f.faelle = mitQuelle(f.faelle, stand); const eigen = f.faelle && eigeneMessung(profil, stand);
-  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, ...(eigen ? { ungelesen: eigen.ungelesen } : {}), am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
+  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, ...(eigen ? { ungelesen: eigen.ungelesen } : {}), am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && alles && ruhig, abgleicht: !alles || (!ruhig && abgleichStand() === "laeuft") } } };
 }
 /** La liste d'un profil depuis l'app, en un appel. */
 export const listeAusApp = (profil, { jetzt = Date.now(), personId = null, ...o } = {}) => wasLiegtBei({ profil, personId, jetzt, teile: profil === "mitarbeiter" ? o.dazu || {} : teileAusApp(profil, { jetzt, ...o }) });

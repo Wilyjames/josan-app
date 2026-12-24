@@ -49,7 +49,7 @@ beforeEach(() => { zuruecksetzen(); });
 afterEach(() => { abbauen(); schalterLeserSetzen(null); });
 
 describe("② décision en vigueur, rien de neu", () => {
-  it("ni Simulieren ni Übernehmen ; le motif et Zurücksetzen (fermé sans motif) ; une seule lecture", async () => {
+  it("ni Simulieren ni Übernehmen ; le motif et Zurücksetzen (ouvert sans motif) ; une seule lecture", async () => {
     const { rufe, el } = aufbau(LEER);
     let r = zeichnen(el);
     await knopf(r, "laden").props.onClick(); r = zeichnen(el);
@@ -62,7 +62,7 @@ describe("② décision en vigueur, rien de neu", () => {
     expect(feld(r)).toBeDefined();
     expect(knopf(r, "zurueck")).toBeDefined();
     expect(r.text(knopf(r, "zurueck"))).toContain("Version 8 → 7");
-    expect(knopf(r, "zurueck").props.disabled).toBe(true);    // motif obligatoire
+    expect(knopf(r, "zurueck").props.disabled).toBe(false);    // motif facultatif (24.12)
     feld(r).props.onChange({ target: { value: "Entscheidung zurücknehmen" } }); r = zeichnen(el);
     expect(knopf(r, "zurueck").props.disabled).toBe(false);
     expect(rufe).toEqual(["lesen"]);

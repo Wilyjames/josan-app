@@ -3,8 +3,6 @@
 //   · faelle : v2_selbst_faelle(28), les cas distincts par domaine (la lecture de l'écran « Selbstständigkeit ») ;
 //   · regler : zwilling_regler_lesen → verlauf, les derniers changements de niveau (repris de la ville s'ils sont déjà lus).
 //   · seite  : zwilling_selbststaendigkeit_lesen, le niveau de chaque Bereich (1 = angehalten).
-//   · seit   : zwilling_autonomie_seit_lesen, ce qui a été mesuré depuis le dernier changement de chaque action, et les actions suspendues ;
-//              { fehlt: true } = le serveur ne l'a pas encore (alors rien ne peut être suspendu).
 //  Leitung seulement ; chaque lecture peut tomber seule : null = « nicht gelesen ».
 //  ÉCRITURE : deux gestes existants, au clic : « autonomie » (zwilling_autonomie_setzen) et « selbst » (zwilling_selbststaendigkeit_setzen :
 //  un Bereich à 1 = angehalten, null = wie für alle Bereiche).
@@ -27,14 +25,13 @@ async function rpc(name, args) {
 }
 /** La fonction n'est pas (encore) posée sur ce serveur. */
 export const fehltNoch = (e) => !!e && (e.code === "PGRST202" || e.code === "42883");
-export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen(),
-  seit: async () => { try { return await rpc("zwilling_autonomie_seit_lesen"); } catch (e) { if (fehltNoch(e)) return { fehlt: true }; throw e; } } });
+export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen() });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
 
 export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {
-  if (!leitung) return { faelle: null, regler: null, seite: null, seit: null };
-  const [faelle, regler, seite, seit] = await Promise.all([sicher(leser.faelle), (schon && schon.regler) || sicher(leser.regler), sicher(leser.seite), sicher(leser.seit)]);
-  return { faelle, regler, seite, seit };
+  if (!leitung) return { faelle: null, regler: null, seite: null };
+  const [faelle, regler, seite] = await Promise.all([sicher(leser.faelle), (schon && schon.regler) || sicher(leser.regler), sicher(leser.seite)]);
+  return { faelle, regler, seite };
 }
 
 /** La même trace dans le Verlauf de l'app que les autres changements de niveau ; le journal du serveur la garde de toute façon. */

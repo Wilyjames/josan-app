@@ -42,12 +42,12 @@ const sha = (s) => createHash("sha256").update(s).digest("hex");
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const AN = { "concept:vernetzung_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
 const P = pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
-// relevées sur la prod 173df27d63, AVANT le lot (même scène, mêmes props)
+// relevées sur la prod 173df27d63, AVANT le lot (même scène, mêmes props) ; « true » renouvelées le 24.12 (K7) : motif facultatif, seule différence
 const PROD = {
   "chefin|plan|false": "dea47fd5edab9d6bcb85eb7c084bca81659407c40735ddc4962526c8618e4f60",
-  "chefin|plan|true": "0f1f307cad53632a2eaed87eecd15a9c227c1e1f3890fd1113a5c460c0adc86a",
+  "chefin|plan|true": "12afd3a7872ccfb8e614579471af6070fc6a2b2c0139cbae944a7a9847c7350e",
   "chefin|lohn|false": "850328cd5f07e40e120ba91b286fa094dd34cced6f42aa279e076f9f39d17497",
-  "chefin|lohn|true": "efb3d9ab8bd0b32ae9f2c9662cceb88909451c77b467e9fcf71e2ac48d7113a0",
+  "chefin|lohn|true": "e23f7d09101e6695cdc4965068c93ddd8dbc39fecd4c2cf8a5d451b3d01937aa",
   "master|plan|false": "dea47fd5edab9d6bcb85eb7c084bca81659407c40735ddc4962526c8618e4f60",
   "master|plan|true": "871bcd6499b26ebca35648263e879c0268f2278a7a123a61fca6477d5035520f",
   "master|lohn|false": "850328cd5f07e40e120ba91b286fa094dd34cced6f42aa279e076f9f39d17497",

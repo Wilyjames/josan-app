@@ -17,7 +17,7 @@ export function rueckkehrDazu(l) {
 /** Rien de lu : ce qui manque et où c'est, sans cause inventée ; dit une fois (aussi quand les trois sources manquent). */
 const UNGELESEN = "Dazu liegt hier gerade kein Stand vor. Den aktuellen Stand zeigen Fuhrpark und Material.";
 const FEHLT = { fahrzeuge: "Hier liegt gerade kein Stand der Fahrzeuge vor. Er steht im Fuhrpark.", material: "Hier liegt gerade kein Stand des Materials vor. Er steht im Material.", kapazitaet: "Dafür fehlt gerade der Stand des Materials." };
-const TOR = { fahrzeuge: ["/fuhrpark", "Fuhrpark öffnen"], material: ["/material", "Material öffnen"] };
+const TOR = { fahrzeuge: ["/fzliste", "Fuhrpark öffnen"], material: ["/material", "Material öffnen"] };
 const TEILE = [["fahrzeuge", "Fahrzeuge", "Kein Fahrzeug in der Werkstatt."], ["material", "Material zurück", "Kein Material draußen mit Rückgabe."], ["kapazitaet", "Material je Zeitraum", "Kein Material in dieser Woche geplant."]];
 
 const oeffnen = (z) => { try { window.history.pushState({ josanOrt: z }, "", z); window.dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: z } })); } catch { /* sans fenêtre : rien */ } };   // le chemin de l'app (legacy/App.jsx, popstate)

@@ -204,7 +204,7 @@ describe("(6) die Kopfzeile und was sich wirklich bewegt", () => {
   });
   it("„Wartet auf dich“ ist die Liste des Servers, wenn sie gelesen ist", () => {
     const k = alles({ meinZwilling: { schritte: [{ kette_id: "v2", name: "x", nr: 2, titel: "y" }] } }).kopf.wartet;
-    expect(k).toMatchObject({ anzahl: 1, quelle: "Mein Zwilling" }); expect(k.liste[0].punkt.id).toBe("v2");
+    expect(k).toMatchObject({ anzahl: 1, quelle: "Mein Überblick" }); expect(k.liste[0].punkt.id).toBe("v2");
   });
   it("der Zwilling: nur Echtes von heute, kein Probelauf, kein Mensch, kein Gestern", () => {
     const z = alles().kopf.zwilling;

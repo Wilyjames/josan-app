@@ -3,6 +3,9 @@
 // téléphone et le reste du menu ne bougent pas.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { MODUL_1224, VOR_MODUL, vorModul1224 } from "./zwilling-modul-1224/_komplemente.js";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ansichtenVon, istAdmin } from "../lib/roles.js";
 import { _readFromFuerBank } from "../data/backendFlag.js";
@@ -88,5 +91,13 @@ describe("le module « Mein digitaler Zwilling »", () => {
       expect(html.match(/aria-current="page"/g)).toHaveLength(1); expect(html).toMatch(/aria-current="page"[^>]*zentrale\.zwilling\.mein_zwilling\.ueberblick/);
     });
     mit(PROD, () => expect(renderToStaticMarkup(<ZentraleBand view="mein_zwilling" nav={menue("lohn").nav} go={() => {}} />)).toBe(""));
+  });
+});
+
+describe("la liste fermée des endroits changés (l'entête des autres modules ne bouge pas)", () => {
+  const wurzel = fileURLToPath(new URL("../../", import.meta.url));
+  for (const f of Object.keys(MODUL_1224)) it(`${f.split("/").pop()} : sans le module, le fichier de la production d'avant, à l'octet`, () => {
+    try { execFileSync("git", ["cat-file", "-e", `${VOR_MODUL}^{commit}`], { cwd: wurzel, stdio: "ignore" }); } catch { return; }
+    expect(vorModul1224(f, readFileSync(new URL(`../../${f}`, import.meta.url), "utf8"))).toBe(execFileSync("git", ["show", `${VOR_MODUL}:${f}`], { cwd: wurzel, encoding: "utf8", maxBuffer: 1 << 26 }));
   });
 });

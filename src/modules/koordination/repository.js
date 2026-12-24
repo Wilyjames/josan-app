@@ -2212,8 +2212,8 @@ async function zielAnAlleSchreiben(S, felder, alt, z) {
 //  DERRIÈRE L'INTERRUPTEUR AUS `koordination:befund_wiederkehr` : AUS, cette porte n'écrit RIEN et
 //  ne pose AUCUNE Aufgabe — elle rend la même forme de réponse, vide. L'app d'aujourd'hui.
 // ============================================================
-async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
-  if (!befundWiederkehrAn()) return { neueAufgaben: [] };   // AUS : rien n'est écrit, rien n'est posé
+async function faktenGesehenLauf({ fakten = [], tag = null, ungelesen = null } = {}) {
+  if (!befundWiederkehrAn()) return { neueAufgaben: [] }; if (ungelesen !== null) return sammelGesehen({ fakten, tag, ungelesen });   // K7 (24.12) : le Morgen-Digest dit TOUT ce qu'il montre → une seule Aufgabe (wiederkehrSammel.js) ;  AUS : rien n'est écrit, rien n'est posé
   const heute = clean(tag) || isoDay(new Date());
   const S = norm(await sGet(KOORD_KEY, null));
   const { verlauf, faellig } = faktenVerlaufLauf({ verlauf: S.faktenVerlauf, fakten, heute, jetzt });
@@ -2240,3 +2240,18 @@ async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
 // pose la porte de Tagesbericht (tagesbericht/zieleQuelle.js) ; Tagesbericht ne le nomme jamais (Brandmauer ⑨ de ziele-pglite).
 import { zieleQuellePorteSetzen } from "../tagesbericht/zieleQuelle.js";
 zieleQuellePorteSetzen((drole) => koordinationRepository.uebersicht({ drole }));
+// K7 (24.12.2026) — UNE seule Aufgabe pour tout ce qui revient (calcul PUR : ./wiederkehrSammel.js). Naître et changer passent par la porte des
+// tâches ; la clôture automatique est écrite ici, signée « Automatisch », jamais au nom de la personne dont l'écran l'a constatée.
+import { sammelLauf, sammelGeschlossen } from "./wiederkehrSammel.js";
+async function sammelGesehen({ fakten, tag, ungelesen }) {
+  const heute = clean(tag) || isoDay(new Date()), S = norm(await sGet(KOORD_KEY, null));
+  const r = sammelLauf({ todos: S.todos, verlauf: S.faktenVerlauf, fakten, ungelesen, heute, jetzt });
+  let id = r.aendern ? r.aendern.id : null; const neueAufgaben = [];
+  if (r.anlegen) { const t = await kv.todoSpeichern(r.anlegen); id = t.id; neueAufgaben.push(t); } else if (r.aendern) await kv.todoSpeichern(r.aendern);
+  const S2 = norm(await sGet(KOORD_KEY, null)), alt = r.schliessen ? S2.todos.find((x) => x.id === r.schliessen) : null, zu = alt ? sammelGeschlossen(alt, jetzt()) : null;
+  const verlauf = id || zu ? r.zuordnen(id) : r.verlauf;
+  if (zu || JSON.stringify(verlauf) !== JSON.stringify(S2.faktenVerlauf)) await sSet(KOORD_KEY, { ...S2, faktenVerlauf: verlauf, ...(zu ? { todos: S2.todos.map((x) => (x.id === zu.id ? zu : x)) } : {}) });
+  if (zu) { await spure({ aktion: "aufgabe_status_geaendert", akteur: "Automatisch", ref: zu.id, vorher: alt.status || "offen", nachher: "erledigt", details: { titel: zu.titel, quelle: zu.quelle || null, besitzerRolle: zu.besitzerRolle || null, nachweis: zu.nachweis } }); await ziehZurueck(erinnerungsId(zu.id)); }
+  queryClient.invalidateQueries({ queryKey: ["koordination"] });
+  return { neueAufgaben, geschlossen: zu ? zu.id : null };
+}

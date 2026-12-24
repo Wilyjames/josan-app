@@ -46,7 +46,7 @@ ${A_FNS}{white-space:nowrap;justify-self:end}
    restaient des titres tronqués et des cibles sous 44 px.
    Aufgaben : le titre d'une tâche (« Dokument abgelaufen — Mitarbeiter nic… »)
    passe sur deux lignes au mot au lieu d'être coupé. */
-.aufg-z-titel{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:break-word}
+.aufg-z-titel{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow-wrap:break-word}
 @media (max-width:620px){
  .mz-btn,.mz-filter-chip,.dt-leiste-alle{min-height:var(--tap)}
 }

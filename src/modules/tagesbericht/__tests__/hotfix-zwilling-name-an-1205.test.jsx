@@ -74,22 +74,22 @@ describe("hotfix Digitaler Zwilling · clé AN", () => {
   it("① le nom et la phrase : bande du Ressort (zentrale) et ligne de titre de l'écran", () => {
     const { band, html } = rendern(karte(true));
     expect(band.view).toBe(TB_TEAM_VIEW);
-    expect(band.daten.zentrale).toEqual({ id: "tagesbericht", linie: "doc", titel: "Digitaler Zwilling",
-      satz: "Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen." });
-    expect(ZWILLING_TITEL).toBe("Digitaler Zwilling");
-    expect(ZWILLING_SATZ).toBe("Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen.");
-    expect(html).toContain("<strong>Digitaler Zwilling</strong>");
+    expect(band.daten.zentrale).toEqual({ id: "tagesbericht", linie: "doc", titel: "Leitwerk",   // Chef, 24.12.2026, 00:01 : « ceci tu appelleras Leitwerk » ; « Digitaler Zwilling » est la ville
+      satz: "So wird der Betrieb geführt: Abläufe, Ziele, Vertretung, Lernen." });
+    expect(ZWILLING_TITEL).toBe("Leitwerk");
+    expect(ZWILLING_SATZ).toBe("So wird der Betrieb geführt: Abläufe, Ziele, Vertretung, Lernen.");
+    expect(html).toContain("<strong>Leitwerk</strong>");
     expect(html).not.toContain("Tagesberichte · Team");
     // sans tagesbericht:design : la même phrase (le nom ne dépend pas du design)
-    expect(rendern(karte(true, { design: false })).band.daten.zentrale).toMatchObject({ titel: "Digitaler Zwilling", satz: ZWILLING_SATZ });
+    expect(rendern(karte(true, { design: false })).band.daten.zentrale).toMatchObject({ titel: "Leitwerk", satz: ZWILLING_SATZ });
   });
 
-  it("① l'entrée du menu s'appelle « Digitaler Zwilling » ; « Mein Tagesbericht » garde son nom ; même vue, même place", () => {
+  it("① l'entrée du menu s'appelle « Leitwerk » ; « Mein Tagesbericht » garde son nom ; même vue, même place", () => {
     const an = nav(karte(true));
     const aus = nav(karte(false));
     const eintraege = (n) => n.find((g) => g[0] === "TAGESBERICHT")[1];
     expect(eintraege(an).map((e) => e[0])).toEqual(eintraege(aus).map((e) => e[0]));
-    expect(eintraege(an).find((e) => e[0] === TEAM_ANSICHT)[1]).toBe("Digitaler Zwilling");
+    expect(eintraege(an).find((e) => e[0] === TEAM_ANSICHT)[1]).toBe("Leitwerk");
     expect(eintraege(aus).find((e) => e[0] === TEAM_ANSICHT)[1]).toBe("Tagesberichte Team");
     expect(eintraege(an).find((e) => e[0] === TAGESBERICHT_ANSICHT)[1]).toBe(MENUE_EINTRAG);
     expect(an.map((g) => g[0])).toEqual(aus.map((g) => g[0]));
@@ -140,9 +140,9 @@ describe("hotfix Digitaler Zwilling · clé AN", () => {
     expect(Object.isFrozen(a)).toBe(true);
   });
 
-  it("⑥ GF-Cockpit, onglet Berichte : le renvoi nomme « Digitaler Zwilling » sous la clé, « Tagesberichte Team » sinon", () => {
+  it("⑥ GF-Cockpit, onglet Berichte : le renvoi nomme « Leitwerk » sous la clé, « Tagesberichte Team » sinon", () => {
     const quelle = readFileSync(new URL("../../koordination/components/GfCockpit.jsx", import.meta.url), "utf8");
-    expect(quelle).toContain('ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")');
-    expect(quelle).toContain('ressortZwillingAn() ? tt("Zu „Digitaler Zwilling“") : tt("Zu „Tagesberichte Team“")');
+    expect(quelle).toContain('ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen im Leitwerk.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")');
+    expect(quelle).toContain('ressortZwillingAn() ? tt("Zum Leitwerk") : tt("Zu „Tagesberichte Team“")');
   });
 });

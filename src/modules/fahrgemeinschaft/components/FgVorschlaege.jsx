@@ -22,7 +22,7 @@ import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { ohneAbwesende } from "../fahrerAbwesend1223.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { ohneAbwesende } from "../fahrerAbwesend1223.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
 import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG_PLAN_NICHT_GELADEN, tagImPlanGeladen } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-11
@@ -56,9 +56,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   // [P0 revue 07.08] Les listes encore VIDES (chargement) fabriquaient de
   // faux « Fahrzeug existiert nicht mehr » : on ne contrôle qu'avec un plan
   // ET un Fuhrpark chargés. La signature du plan relance quand il change.
-  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]); const automatik = useAutomatikDarf();   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
+  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]); const automatik = useAutomatikDarf(); const { plan: planGelesen } = useQuellenGelesen({ weeks, tag: datum });   // A4 23.12 : jour non lu = aucun trajet jugé · 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
   useEffect(() => {
-    if (!automatik || !datum || !weeks.length || !fahrzeuge.length) return;
+    if (!automatik || !datum || !planGelesen || !weeks.length || !fahrzeuge.length) return;
     // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
     // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
     if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
@@ -67,7 +67,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       fuehrerscheine }, "System"))   // Z5 23.12 : un absent n'est plus « eingeplant » (AUS : la liste d'hier)
       .catch((e) => console.warn("[fahrgemeinschaft] Aktualität", e));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé par jour et par changement de plan/Fuhrpark
-  }, [datum, planSignatur, fahrzeuge.length, automatik]);
+  }, [datum, planSignatur, fahrzeuge.length, planGelesen, automatik]);
 
   // Géocodage de fond des adresses en jeu — le cache KV (lib/geo) absorbe.
   const eintraegeBs = useMemo(() => tagEintraege.filter((e) =>
@@ -427,7 +427,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               // n'est pas un motif de `fgAktualitaet`).
               const nichtDabei = ["Bestätigt", "Problem"].includes(f.status)
                 ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
-              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
+              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length && planGelesen ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
               return (
               <div key={f.id} className="uk-karte">
                 <div className="uk-kopf">

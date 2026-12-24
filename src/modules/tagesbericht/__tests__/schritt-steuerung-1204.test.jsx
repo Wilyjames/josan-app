@@ -142,7 +142,7 @@ describe("③ la carte", () => {
     setze(wahl(r, "schritt-ablauf"), "arbeitsunfall"); r = zeichnen(el);
     setze(wahl(r, "schritt-nr"), "1"); r = zeichnen(el);
     setze(wahl(r, "schritt-platz"), "2"); r = zeichnen(el);
-    expect(geste(r, "simulieren").props.disabled).toBe(true);   // pas de motif
+    expect(geste(r, "simulieren").props.disabled).toBe(false);   // motif facultatif (24.12)
     setze(feld(r, "grund"), "Reihenfolge testen"); r = zeichnen(el);
     expect(geste(r, "uebernehmen").props.disabled).toBe(true);   // pas encore simulé
     await geste(r, "simulieren").props.onClick(); r = zeichnen(el);

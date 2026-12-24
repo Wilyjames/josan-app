@@ -12,7 +12,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
-import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
+import { gefalleneSpalten } from "./quellenGelesen1224.js"; import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
@@ -208,7 +208,7 @@ export async function statistikDatenLaden() {
     mitarbeiter: (sd && sd.mitarbeiter) || [],
   });
   return {
-    zuordnungen: st.zuordnungen || {},
+    zuordnungen: st.zuordnungen || {}, ungelesen: gefalleneSpalten([["kraftstoff", FUELREQ_KEY, fuelreq], ["material", "state:material", { a: mat.bewegungen, b: mat.miete }], ["unterkunft", "state:unterkunft", uk], ["unterkunft", "state:unterkunft_zuordnungen", ukZu], ["unterkunft", "state:unterkunft_vertraege", ukVer], ["unterkunft", "state:unterkunft_zahlungen", ukZahl], ["sonstige", "state:verwaltung", { a: vw.kostenPositionen, b: vw.schulungen }], ["sonstige", "state:fuhrpark", { a: fp.fahrzeuge, b: fp.kfzKosten, c: fp.ereignisse }], ["sonstige", "state:statistik", { a: st.eigeneKosten, b: st.zuordnungen }]]),   // 24.12. : eine gefallene Lesung ist keine 0
     einstellungen: st.einstellungen || { kostenmodell: {} },
     eigeneKosten,
     // La corbeille du Statistiker — elle ne compte dans AUCUN total
@@ -257,7 +257,7 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
       herkunftsBilanz: daten.herkunftsBilanz || [],
       // Le modèle réglé (Wortlaut 25.07, 26-27) : c'est lui qui décide
       // désormais comment chaque catégorie de coûts se répartit.
-      einstellungen: daten.einstellungen || { kostenmodell: {} },
+      einstellungen: daten.einstellungen || { kostenmodell: {} }, ungelesen: daten.ungelesen || null,
       refresh,
       zuordnungSetzen: aktion((a) => statistikRepository.zuordnungSetzen(a)),
       eigeneKostenSpeichern: aktion((a) => statistikRepository.eigeneKostenSpeichern(a)),

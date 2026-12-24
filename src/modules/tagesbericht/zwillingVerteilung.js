@@ -41,7 +41,7 @@ export const VERTEILUNG_TEXT = Object.freeze({
   verwerfen: "Verwerfen",
   verworfen: "Verworfen — nichts wurde geändert.",
   grund: "Grund (3–300 Zeichen)",
-  grund_fehlt: "Bitte einen Grund angeben (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   lohn: "Was zum Lohn geht, bleibt beim Lohn.",
   schutz: "Die Liste ist fest. Der Server prüft jedes Element und lehnt alles ab, was den Lohn berührt.",
   frei: "Ich bestätige: Diese Schritte bleiben „frei“ und laufen beim neuen Träger weiter automatisch.",

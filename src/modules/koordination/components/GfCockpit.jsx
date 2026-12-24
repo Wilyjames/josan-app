@@ -485,7 +485,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  prend maintenant le premier de la file — départ proche, impact sécurité
   //  ou financier, retard. Le nombre n'est pas l'urgence.
   // ============================================================
-  const digest = digestSicht(akteur, welt, dg); useWiederkehrMelden(ko, digest);   /* anciens lots (23.12) : koordination:wiederkehr_melden_1223 (AUS : aucun appel) */
+  const digest = digestSicht(akteur, welt, dg); useWiederkehrMelden(ko, digest, welt, akteur);   /* anciens lots (23.12) : koordination:wiederkehr_melden_1223 (AUS : aucun appel) */
   // ============================================================
   //  01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS DE LA GESCHÄFTSFÜHRUNG.
   //
@@ -929,7 +929,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
         <div className="sec-b">
-          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen im Digitalen Zwilling.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{ressortZwillingAn() ? tt("Zum Leitwerk") : tt("Zu „Tagesberichte Team“")}</button></div> : null}
+          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen im Leitwerk.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{ressortZwillingAn() ? tt("Zum Leitwerk") : tt("Zu „Tagesberichte Team“")}</button></div> : null}
           <div className="gf-kacheln koo-liste-w">
             {/* 04.09.2026 (14 h 30) — Proprietaire : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et

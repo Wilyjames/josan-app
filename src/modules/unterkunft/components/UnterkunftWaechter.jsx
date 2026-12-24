@@ -62,7 +62,7 @@ import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso } from "../../../lib/dates.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate, leerstandKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
@@ -70,8 +70,8 @@ import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, un
  *  touche qu'à ses propres avis (§11.1 de la maison). */
 export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:";
 
-function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
-  baustellenAdr = null, kraftstoffWerte = null }) {
+function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter: mitarbeiterRoh = null,   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
+  baustellenAdr = null, kraftstoffWerte = null }) { const gelesen = useQuellenGelesen({ weeks: weeksRoh || [], mitarbeiter: mitarbeiterRoh }), weeks = gelesen.plan ? weeksRoh : null, mitarbeiter = gelesen.stamm ? mitarbeiterRoh : null;   // A4 23.12 : non lu = `null`, jamais une liste vide (le tour le sait déjà : « nicht gelesen »)
   // LES HUIT LECTURES, ÉCRITES EN CLAIR. Mon premier jet les posait par une
   // petite fonction auxiliaire : le linter l'a refusé, et il avait raison —
   // un hook ne s'appelle pas depuis une fonction qui n'est ni un composant ni
@@ -281,7 +281,7 @@ function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,   
     queryFn: () => unterkunftEntscheidungRepository.beides() });
   useEffect(() => {
     if (!aktiv) return;
-    if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;
+    if (!qEnt.isSuccess || !Array.isArray(qEnt.data) || !gelesen.stamm) return;
     const f = freigabeGlocken({ entscheidungen: qEnt.data,
       mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : [], tt });
     if (f.ohneKonto.length)
@@ -294,7 +294,7 @@ function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,   
           typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
       });
     })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
-  }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
+  }, [aktiv, mitarbeiter, gelesen.stamm, qEnt.isSuccess, qEnt.data]);
 
   // ============================================================
   //  08.12.2026 · M3 · D1 — LES SÉJOURS PLANIFIÉS APRÈS LA CASE COCHÉE.
