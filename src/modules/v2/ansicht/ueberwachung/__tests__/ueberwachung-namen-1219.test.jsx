@@ -28,14 +28,17 @@ const ROH = {
 };
 // le sha de l'écran sur la prod caa573cb95 SANS le lot (UTC et Europe/Berlin), mesuré avant tout changement
 const AUS_SHA = { lu: "b57a975f2410e1a3", ohneJobs: "22915ce82f0753e4" };
+// P1 (24.12) : f3de6b5487f nomme la page « Mein Überblick » (hier : « Mein Zwilling »), une phrase, une fois ; tout le reste à l'octet
+const NAME_1224 = ["wenn jemand „Mein Überblick“ öffnet", "wenn jemand „Mein Zwilling“ öffnet"];
+const vorName = (html) => { expect(html.split(NAME_1224[0]).length - 1).toBe(1); return html.replace(...NAME_1224); };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {
   for (const [n, k] of [["absente", {}], ["aus", { [K]: "aus" }], ["AUS", { [K]: "AUS" }], ["vide", { [K]: "" }], ["false", { [K]: false }]]) {
     it(`${n} : même sha que la prod`, () => {
       karte(k);
-      expect(sha(r(h(UeberwachungAnsicht, { roh: ROH })))).toBe(AUS_SHA.lu);
-      expect(sha(r(h(UeberwachungAnsicht, { roh: { ...ROH, jobs: null } })))).toBe(AUS_SHA.ohneJobs);
+      expect(sha(vorName(r(h(UeberwachungAnsicht, { roh: ROH }))))).toBe(AUS_SHA.lu);
+      expect(sha(vorName(r(h(UeberwachungAnsicht, { roh: { ...ROH, jobs: null } }))))).toBe(AUS_SHA.ohneJobs);
     });
   }
 });
