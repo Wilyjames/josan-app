@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
@@ -97,15 +97,20 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
     expect(nutzer.sort()).toEqual(V2_LESER);
   });
+  it("la source « Zwilling » de Wily ne fait que LIRE les ordres (24.12.)", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/assistent/wissen/fragen-quellen/zwilling.js"), "utf8");
+    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen"]);
+    expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
+  });
   it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lesen.js"), "utf8");
     expect([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1])).toEqual(["lesen"]);
-    expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
+    expect(t).toContain("ausfuehrerAn() ? auftraegeGanz(AUFTRAG_PORTEN.lesen) : null");   // auftraegeGanz.js (24.12.) : la même lecture, sans perdre les ordres au-delà des 200 derniers
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
-    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
+    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";', 'import { istGekuerzt } from "../../../../../lib/vernetzung/auftraegeGanz.js";']);   // istGekuerzt : pur (manque-t-il des ordres ?)
     expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
   });
   it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {

@@ -14,7 +14,7 @@
 //     nombre de demandes fermées seul, leurs ids portant le type.
 //  Aucune demande ouverte = rien n'est écrit. Ne lève jamais : l'enregistrement de la pièce n'attend pas.
 // ============================================================
-import { erledigteAnforderung, erledigteUnterlagen } from "../../verwaltung/anforderungGlocke.js";
+import { erledigteAnforderung, erledigteUnterlagen, mitSammlungen } from "../../verwaltung/anforderungGlocke.js";
 
 export const ANFORDERUNG_TYPEN = Object.freeze(["dokument_angefordert", "unterlage_angefordert"]);
 
@@ -32,8 +32,9 @@ export function erfuellteAnforderungIds(neu, alt = null, liste = []) {
  */
 export async function anforderungErfuellen(neu, alt, liste, { repo, spure, heikel = false } = {}) {
   try {
-    const ids = erfuellteAnforderungIds(neu, alt, liste);
-    if (!ids.length || !repo) return { geschlossen: [] };
+    const einfach = erfuellteAnforderungIds(neu, alt, liste);
+    if (!einfach.length || !repo) return { geschlossen: [] };
+    const ids = await mitSammlungen(einfach, neu, liste, repo);   // une liste de pièces se ferme avec la dernière
     const offen = ((await repo.meldungenVomTyp([...ANFORDERUNG_TYPEN])) || []).filter((m) => m && ids.includes(m.id) && !m.erledigt_am);
     if (!offen.length) return { geschlossen: [] };
     const geschlossen = offen.map((m) => m.id);

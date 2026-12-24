@@ -114,7 +114,7 @@ export function useVerwaltung({ buero = false } = {}) {
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),
       // n°483 : réclamer une pièce au porteur, depuis le radar ou depuis
       // l'Unterlagenkasten — les deux écrans où la Verwaltung voit le trou.
-      dokumentAnfordern: aktion((a) => verwaltungRepository.dokumentAnfordern(a)),
+      dokumentAnfordern: aktion((a) => verwaltungRepository.dokumentAnfordern(a)), dokumenteAnfordern: aktion((a) => verwaltungRepository.dokumenteAnfordern(a)),
       urlaubVorlageSetzen: aktion((a) => verwaltungRepository.urlaubVorlageSetzen(a)),
       // 24.09.2026 — le retour de la Vorlage : sans ce passe-plat la porte est
       // écrite et l'écran ne peut pas l'appeler (leçon dokumentTypPflichtUmschalten).
