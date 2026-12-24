@@ -15,6 +15,7 @@ export const WOCHENPLAN_TEXT = Object.freeze({
   randtag_ohne_schichtzeit: "Die Schicht liegt an einem Randtag der Gültigkeit und hat keine lesbare Uhrzeit, die Uhrzeit ist nicht prüfbar.",
   schichtzeit_fehlt: "Die Schicht hat keine lesbare Uhrzeit, der Abgleich mit der Dauer der Arbeiten (Abschnitt 1.4) entfällt.",
   schicht_ausserhalb_arbeitszeit: "Die Schicht liegt außerhalb der Dauer der Arbeiten nach Abschnitt 1.4.",
+  schicht_an_feiertag: "Die Schicht liegt an einem gesetzlichen Feiertag, der Sicherungsplan gilt nach Abschnitt 1.4 nur werktags.",
   schicht_ueberragt_arbeitszeit: "Die Schicht reicht über die Dauer der Arbeiten nach Abschnitt 1.4 hinaus, bitte prüfen.",
   schicht_ausserhalb_tageszeit_des_plans: "Die Schicht liegt außerhalb der in Abschnitt 1.4 genannten Uhrzeiten, bitte prüfen.",
   schicht_entfaellt: "Die Schicht ist storniert oder ausgefallen und wird nicht geprüft.",
