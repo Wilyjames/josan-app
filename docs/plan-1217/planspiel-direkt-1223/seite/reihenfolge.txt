@@ -136,4 +136,5 @@ drehen.js
 rundgang.js
 wahlknopf.js
 datumfeld.js
+ruhe.js
 ende.js
