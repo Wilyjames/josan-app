@@ -441,7 +441,7 @@
     [
      1,
      74,
-     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
@@ -451,12 +451,12 @@
     [
      181,
      305,
-     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      306,
      453,
-     "AuFehlt: Krankmeldungen ohne AU (krankOhneAU), nachreichen() prüft auNachreichenFehler, speichert Datei (saveFile), schreibt Antrag über setAntraege(mitAuNachgereicht), logEreignis au_nachgereicht und Glocke au_eingegangen an dispo:verwaltung; Erinnerungsstufen 3/7/14 Tage nur angezeigt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "AuFehlt: Krankmeldungen ohne AU (krankOhneAU), nachreichen() prüft auNachreichenFehler, speichert Datei (saveFile), schreibt Antrag über setAntraege(mitAuNachgereicht), logEreignis au_nachgereicht und Glocke au_eingegangen an dispo:verwaltung; Erinnerungsstufen 3/7/14 Tage nur angezeigt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      454,
@@ -466,7 +466,7 @@
     [
      521,
      573,
-     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -586,17 +586,17 @@
    ]
   },
   "src/modules/lohn/abzugSperre.js": {
-   "lignes": 63,
+   "lignes": 67,
    "tranches": [
     [
      1,
-     43,
-     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. LOHN_QUELLEN : les sources dont l'argent du mois dépend, textes GRUNDLAGE_SPERRE_*."
+     47,
+     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. LOHN_QUELLEN : les sources dont l'argent du mois dépend, textes GRUNDLAGE_SPERRE_*. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     44,
-     63,
-     "Relu le 23.12 (2928c45179b) : planSperreText (une semaine du mois non lue ferme Export, Freigabe et Abschluss, la KW est nommée), planFrueherText (une semaine d'un mois d'avant : une phrase et une question, rien n'est fermé), lohnSperreVon : la première raison de ne pas sortir le mois, dans l'ordre plan du mois, retenues, sources, AZK, chargement ; offenerRest : reste dû d'un Vorschuss. Aucun montant calculé ici, rien d'écrit."
+     48,
+     67,
+     "Relu le 23.12 (2928c45179b) : planSperreText (une semaine du mois non lue ferme Export, Freigabe et Abschluss, la KW est nommée), planFrueherText (une semaine d'un mois d'avant : une phrase et une question, rien n'est fermé), lohnSperreVon : la première raison de ne pas sortir le mois, dans l'ordre plan du mois, retenues, sources, AZK, chargement ; offenerRest : reste dû d'un Vorschuss. Aucun montant calculé ici, rien d'écrit. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

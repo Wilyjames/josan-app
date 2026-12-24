@@ -16,7 +16,7 @@
    ]
   },
   "src/modules/diagnose/sammler.js": {
-   "lignes": 552,
+   "lignes": 555,
    "tranches": [
     [
      1,
@@ -25,17 +25,17 @@
     ],
     [
      152,
-     276,
-     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     279,
+     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     277,
-     413,
+     280,
+     416,
      "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
     ],
     [
-     414,
-     552,
+     417,
+     555,
      "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
     ]
    ]
@@ -191,12 +191,12 @@
    ]
   },
   "src/modules/ketten/components/ErneuerungVorschlaege.jsx": {
-   "lignes": 68,
+   "lignes": 88,
    "tranches": [
     [
      1,
-     68,
-     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen."
+     88,
+     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -216,12 +216,12 @@
     [
      1,
      140,
-     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
      278,
-     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -321,7 +321,7 @@
     [
      1,
      94,
-     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72). · Nachgelesen 18.12 (Diff seit 0674587441): REPRISE 16.12 — neue Geste autonomie (zwilling_autonomie_setzen über reglerPorten().autonomieSetzen, bestehende Tür, nur Geschäftsführung); zuordnen kennt autonomie.*, soll.bestaetigen/zurueck/alle (planspiel:soll_gesten_1217), autopilot.stufe.* (Geste selbst) und netz.signal.* (Geste netz) — nur wenn der Host die Zeilen hinzufügt (Schlüssel AN). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72). · Nachgelesen 18.12 (Diff seit 0674587441): REPRISE 16.12 — neue Geste autonomie (zwilling_autonomie_setzen über reglerPorten().autonomieSetzen, bestehende Tür, nur Geschäftsführung); zuordnen kennt autonomie.*, soll.bestaetigen/zurueck/alle (planspiel:soll_gesten_1217), autopilot.stufe.* (Geste selbst) und netz.signal.* (Geste netz) — nur wenn der Host die Zeilen hinzufügt (Schlüssel AN). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -331,7 +331,7 @@
     [
      1,
      77,
-     "Planspiel-Geste Netz steuern: pruefen verlangt gelesenen Verlauf, Grund GRUND_MIN..MAX und mindestens eine Aenderung; probe spielt vier Wochen mit simuliereEinstellung (alt/neu, werte+stufen) ohne Schreiben; ja (nur netzLeitung, Leitung master/chefin) verlangt Probe desselben Entwurfs (55000 sonst), ruft steuerungRepository.simulationMelden (RPC netz_steuerung_simulation_melden, Zeile 67) und anwenden (RPC netz_steuerung_anwenden, Zeile 72) mit p_stufen. Setzt die netzSteuerung-Stufen 0-3 als neue Version mit Grund. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Planspiel-Geste Netz steuern: pruefen verlangt gelesenen Verlauf, Grund GRUND_MIN..MAX und mindestens eine Aenderung; probe spielt vier Wochen mit simuliereEinstellung (alt/neu, werte+stufen) ohne Schreiben; ja (nur netzLeitung, Leitung master/chefin) verlangt Probe desselben Entwurfs (55000 sonst), ruft steuerungRepository.simulationMelden (RPC netz_steuerung_simulation_melden, Zeile 67) und anwenden (RPC netz_steuerung_anwenden, Zeile 72) mit p_stufen. Setzt die netzSteuerung-Stufen 0-3 als neue Version mit Grund. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -376,16 +376,16 @@
    ]
   },
   "src/modules/planspiel1215/host/PlanspielTor.jsx": {
-   "lignes": 191,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     197,
-     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     208,
+     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     198,
-     191,
+     209,
+     202,
      "Reiter-Stile, FINITION_CSS, PlanspielReiter nur fuer PLANSPIEL_PROFILE (Profil aus verlaufAkteur().drole), sonst altes Mein-Zwilling-Bild; mitPlanspiel umhuellt Inner nur wenn planspielAn() und nicht eingebettet. Reine Anzeige-Weiche, keine Stufe."
     ]
    ]
@@ -401,17 +401,17 @@
    ]
   },
   "src/modules/planspiel1215/host/einstellen/Einstellen.jsx": {
-   "lignes": 193,
+   "lignes": 198,
    "tranches": [
     [
      1,
      77,
-     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente (Zeile 52) mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen)."
+     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente (Zeile 52) mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen). · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      78,
-     193,
-     "Einstellen-Hauptkomponente (76): zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 101, 132) mit Bestaetigungsdialog, jaMachen (103) schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (111). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen)."
+     198,
+     "Einstellen-Hauptkomponente (76): zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 101, 132) mit Bestaetigungsdialog, jaMachen (103) schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (111). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A3 — eine Zeile netz.signal.<regel> wählt ihre Stufe hier (netzWahl), sonst Entwurf des Hosts. Das Ja bleibt die Geste netz (simulieren → übernehmen). · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -421,12 +421,12 @@
     [
      1,
      125,
-     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
      250,
-     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -436,7 +436,7 @@
     [
      1,
      300,
-     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert. · Nachgelesen 18.12 (Diff seit c4d845953b): Rein: autonomieEinstellung/autonomieWert/einstellenZusatz (Stufe einer Katalogzeile, Lohn grau, Stufe 5 und über der Grenze gesperrt); sollQuellen/sollGestenWert/sollZusatz (A2, Bahnhof 2-5 und 7); a3Eingabe/a3Wert/autopilotZusatz/netzZusatz (A3: Autopilot = Selbstständigkeit des Bereichs über Geste selbst, Netz-Stufe 0-3 über Geste netz, Grenze vom Server, Lohn nie). Das einzige Schreiben bleibt f.g.ja (Zeile der Brücke), jaLesen wählt die Lektüre. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert. · Nachgelesen 18.12 (Diff seit c4d845953b): Rein: autonomieEinstellung/autonomieWert/einstellenZusatz (Stufe einer Katalogzeile, Lohn grau, Stufe 5 und über der Grenze gesperrt); sollQuellen/sollGestenWert/sollZusatz (A2, Bahnhof 2-5 und 7); a3Eingabe/a3Wert/autopilotZusatz/netzZusatz (A3: Autopilot = Selbstständigkeit des Bereichs über Geste selbst, Netz-Stufe 0-3 über Geste netz, Grenze vom Server, Lohn nie). Das einzige Schreiben bleibt f.g.ja (Zeile der Brücke), jaLesen wählt die Lektüre. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -521,7 +521,7 @@
     [
      1,
      91,
-     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -666,7 +666,7 @@
     [
      267,
      354,
-     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier."
+     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
