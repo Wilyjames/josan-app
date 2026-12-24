@@ -12,7 +12,6 @@ export function ImBlock({ id, meta, ueberall = false, sonst = null, children }) 
   const aktiv = useBlockAktiv(), ref = useRef(null), [passt, setPasst] = useState(ueberall);
   useLayoutEffect(() => {
     const eltern = aktiv && !ueberall && ref.current ? ref.current.parentElement : null;
-  
     if (eltern) setPasst(eltern.matches(SEITE));
   }, [aktiv, ueberall]);
   const el = useBlockTeil(id, passt ? meta : null);

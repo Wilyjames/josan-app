@@ -39,11 +39,11 @@ export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = ""
     const e = auf && (ort || imBlock) ? el.current : null; if (!e || !e.scrollIntoView) return;
     const r = e.getBoundingClientRect(); if (r.top > window.innerHeight * 0.7 || r.bottom < 80) e.scrollIntoView({ block: "center" });
   }, [auf, ort, imBlock]);
-  if (imBlock) return teil ? createPortal(<section ref={el} className="eb-karte" data-anker={anker}>{titel === "Was jetzt zählt" ? null : <h4>{tt(titel)}</h4>}{typeof zahl === "number" ? null : <p className="eb-satz">{tt(satz)}</p>}{children}</section>, teil) : null;
-  const karte = (
+  const karte = imBlock ? <section ref={el} className="eb-karte" data-anker={anker}>{titel === "Was jetzt zählt" ? null : <h4>{tt(titel)}</h4>}{typeof zahl === "number" ? null : <p className="eb-satz">{tt(satz)}</p>}{children}</section> : (
     <details ref={el} className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
       <summary className="gu-kopf"><b>{tt(titel)}</b>{satz ? <span>{tt(satz)}</span> : null}</summary>
       <div className="gu-innen">{children}</div>
     </details>);
-  return ort === "hier" ? karte : ort ? createPortal(karte, ort) : null;
+  const ziel = imBlock ? teil : ort;
+  return ziel === "hier" ? karte : ziel ? createPortal(karte, ziel) : null;
 }

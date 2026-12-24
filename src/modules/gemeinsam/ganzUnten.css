@@ -18,11 +18,11 @@
 .eb-reihe{display:grid;grid-template-columns:minmax(0,1fr);gap:.625rem}.eb-reihe:empty{display:none}
 .eb-reihe>div{min-width:0}.eb-reihe>div:empty{display:none}
 .eb-teil{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;min-width:0}
-.eb-teil>h3{margin:0;font-size:.8125rem;font-weight:600;color:var(--tx-muted)}
-.eb-karte>h4{margin:0 0 .375rem;font-size:.9375rem;font-weight:600}
+.eb-teil>h3{margin:0;font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted)}
+.eb-karte>h4{margin:0 0 .375rem;font-size:var(--fs-md);font-weight:600}
 .eb-lage{margin:0}
 .eb-josan{list-style:none;margin:0;padding:0}
-.eb-woher{font-size:.8125rem;color:var(--tx-muted)}.eb-woher>summary{cursor:pointer;min-height:2rem;display:inline-flex;align-items:center}
+.eb-woher{font-size:var(--fs-sm);color:var(--tx-muted)}.eb-woher>summary{cursor:pointer;min-height:2rem;display:inline-flex;align-items:center}
 .eb .zvh{margin:0}
 .eb-satz{margin:0 0 .375rem}.eb-satz:has(+.wl){display:none}
 .eb [data-anker="zwilling.durchfuehrung-abgleich"] .zvh-sub{display:none}
