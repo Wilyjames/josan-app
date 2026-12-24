@@ -14,5 +14,5 @@ describe("pendant le chargement", () => {
   it("un autre compte, le bureau, rien de gardé : rien", () => {
     expect(r(h(StartLetzterPlan, { konto: { role: "mitarbeiter", mitarbeiter_id: "ma-2" } }))).toBe(""); expect(r(h(StartLetzterPlan, { konto: { role: "chefin", mitarbeiter_id: "ma-1" } }))).toBe(""); expect(r(h(StartLetzterPlan, {}))).toBe("");
     m.clear(); expect(r(h(StartLetzterPlan, { konto: { role: "mitarbeiter", mitarbeiter_id: "ma-1" } }))).toBe(""); });
-  it("monté sur l'écran de démarrage", () => { expect(readFileSync("src/legacy/App.jsx", "utf8")).toContain("<StartLetzterPlan konto={account}/><BootWache/>"); });
+  it("monté sur l'écran de démarrage", () => { expect(readFileSync("src/legacy/App.jsx", "utf8")).toContain("<BootWache/><StartLetzterPlan konto={account}/>"); });
 });
