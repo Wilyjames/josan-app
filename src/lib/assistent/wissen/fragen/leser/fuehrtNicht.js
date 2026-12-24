@@ -18,6 +18,8 @@ export const FUEHRT_NICHT = Object.freeze({
   projektleiter: ["Einen Verantwortlichen je Projekt führt die App nicht.", "Im Projekt steht nur, wer es angelegt hat. Wer auf dem Projekt arbeitet, sage ich dir. Frag mich: „Wer ist auf dem Projekt eingeplant?“"],
   kundenpost: ["Nachrichten von Kunden lese ich nicht.", "Der Chat der App ist nur für die Leute im Betrieb. Reklamationen und offene Nachträge kann ich dir sagen."],
   auditdatum: ["Wann das letzte Audit war, führt die App nicht.", "Was bei einem Audit aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
+  stundenkosten: ["Was eine Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge einer Baustelle sage ich dir, wenn du sie sehen darfst."],
+  umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 export const FUEHRT = {
