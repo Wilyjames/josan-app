@@ -4,7 +4,7 @@ Comparé dans l'app montée : a638160e5ba avec les clés du 22.12. et e693a0bb12
 
 | Écran | Avant | Aujourd'hui | Cause | Remis |
 |---|---|---|---|---|
-| Anträge › Leistungsnachweise, « Akzeptiert » | toutes les lignes (112 au banc) | dix lignes, le reste derrière « Alle zeigen » | commit 821cf1db41d, sans clé | **0d98beafd11** : toutes les lignes, dans la boîte qui défile |
+| Anträge › Leistungsnachweise, « Akzeptiert » | toutes les lignes (112 au banc) | dix lignes, le reste derrière « Alle zeigen » | commit 821cf1db41d, sans clé | **0d98beafd11**, réuni avec h109 en **8a9d5909807** : toutes les lignes, dans la boîte qui défile |
 | Anträge : Kraftstoff, Urlaub, Krank, Gespräch, Sonstiger Antrag, Tausch, Vorschuss, Check-in | là | là, à la même place ; une phrase d'aide et la réponse en plus | — | rien à remettre |
 | Tank : Neue Anfrage (cinq étapes), Meine Anfragen, détail, Konto, Woche, Archiv | là | là, même ordre ; « Ohne Anfrage getankt? », « Betrag korrigieren », « Zurückziehen » en plus | — | rien à remettre |
 | Material : scan, Noch bei mir, Baustellen, Prüfung, Verlauf, Zurückbringen | là | là, même ordre ; « Verlust melden » en plus | — | rien à remettre |
@@ -13,4 +13,4 @@ Comparé dans l'app montée : a638160e5ba avec les clés du 22.12. et e693a0bb12
 
 ## Vu en passant, pas à moi
 - MA-1, Heute : la carte « Fahrgemeinschaft: Ich komme? » (Fr., 25.12.) n'est plus là pour un conducteur dont le véhicule est bloqué (TÜV dépassé).
-- MA-TELEFON : « Tutorial » (menu du portrait) et « Ersteinrichtung ansehen (erste Anmeldung) » (Profil) ne sont plus là ; « App installieren » et « Diese Seite erklären » sont venus à leur place.
+- MA-TELEFON : « Tutorial » n'est plus dans le menu du portrait ; « App installieren » y est venu. Dans le Profil, « Ersteinrichtung ansehen (erste Anmeldung) » s'appelle maintenant « Diese Seite erklären » : même bouton, même place, rien de perdu.
