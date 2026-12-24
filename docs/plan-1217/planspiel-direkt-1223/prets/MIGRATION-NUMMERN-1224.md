@@ -53,4 +53,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224005300 | lesbar_ohne_umweg_1224 (`app_state_lesbar` : une clé jugée sans relire les réglages) | Z1 |
 | 20261224005400 | grosse_antwort_im_speicher_1224 (grandes réponses sans fichier temporaire) | Z1 |
 
-**Prochain libre : 20261224005500**
+| 20261224005500 | falsche_alarme_sachen_1224 (LV, Unterkunft, Fahrt, Fahrzeug, Material : plus d'alerte fausse côté serveur) | P1 |
+
+**Prochain libre : 20261224005600**
