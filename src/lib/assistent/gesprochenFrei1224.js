@@ -81,6 +81,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("welche (?:aufträge|projekte) (?:haben|machen) wir (?:von|für|bei|mit) (.+)", Z("frei-f5", "projekte 〔$1〕")),
   B("welcher? (?:auftrag|aufträge|projekte?) (?:endet|enden|läuft|laufen|hört|hören)( diese woche| diesen monat| nächste woche| nächsten monat| bald)?(?: aus| auf)?", Z("frei-f5", "welche projekte enden$1")),
   // Technik
+  B("(?:ist|sind|wurde|wurden)(?: denn| auch| wirklich)?(?: schon)? (?:alles|alle daten|meine änderungen) (?:gespeichert|gesichert|angekommen)|(?:läuft|funktioniert|geht)(?: denn)? (?:das system|die app|der server|alles)(?: gerade| noch| gut| stabil| richtig| wieder)*|wie geht es (?:dem system|der app)", Z("sys-f1"), ["master", "chefin"]),
   B(`(?:welche|gab es|gibt es)(?: neue)? fehler(?: gab es| gibt es)?${ZEIT}(?: im system| in der app)?`, Z("sys-f1"), ["master"]),
   B("(?:ist|läuft|warum ist)(?: denn)? (?:der server|die app|das system)(?: gerade| heute| so| zu)* (?:langsam|schnell genug|träge|hängt)", Z("sys-f1"), ["master", "chefin"]),
   B("welche daten (?:fehlen|sind falsch|passen nicht|sind doppelt)", Z("sys-f5"), ["master"]),
