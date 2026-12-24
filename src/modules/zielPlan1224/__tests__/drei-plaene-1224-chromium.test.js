@@ -39,7 +39,7 @@ window.__zeigen = (karte, rolle, ziel) => {
   if (window.__root) window.__root.unmount();
   window.__gewaehlt = null;
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel, onUebernehmen: (p) => { window.__gewaehlt = p.buchstabe; }, onWocheLaden: (m) => { window.__laden = m; } }));
+  window.__root.render(h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel, onUebernehmen: (p) => { window.__gewaehlt = p.buchstabe; }, onWocheLaden: async (m) => { window.__laden = (window.__laden || []).concat(m); return { ok: false, fehlt: true, text: "Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne." }; } }));
 };
 `;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto}";
@@ -171,7 +171,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await ctx.close();
   }, 180000);
 
-  it("le but se change par boutons : un jour de moins, le calcul repart ; une semaine non chargée se dit, avec « Woche laden »", async (t) => {
+  it("le but se change par boutons : un jour de moins, le calcul repart ; une semaine non chargée est demandée toute seule", async (t) => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx } = await seite({ breite: 390, dunkel: false });
     await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
@@ -181,10 +181,10 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await page.waitForFunction(() => { const s = document.querySelector("[data-ziel-satz]"); return s && /4 Schichten/.test(s.textContent) && document.querySelector(".v2e-karte[aria-busy=false]"); }, null, { timeout: 60000 });
     await page.click("[data-ziel-aendern] summary");
     await page.click('[data-ziel-woche="+"]');
-    await page.waitForSelector("[data-nicht-geladen]", { timeout: 60000 });
-    expect(await page.textContent("[data-nicht-geladen] p")).toBe("Der Wochenplan der KW 50 (07.12.2026 bis 13.12.2026) ist noch nicht geladen.");
-    await page.click("[data-woche-laden]");
-    expect(await page.evaluate(() => window.__laden)).toBe("2026-12-07");
+    //  la semaine du but n'est pas en mémoire : la page la demande elle-même, une seule fois, sans bouton
+    await page.waitForSelector('[data-nicht-geladen][data-laden="fehlt"]', { timeout: 60000 });
+    expect(await page.textContent("[data-nicht-geladen] p")).toBe("Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne.");
+    expect(await page.evaluate(() => [window.__laden, document.querySelectorAll("[data-woche-laden]").length])).toEqual([["2026-12-07"], 0]);
     await ctx.close();
   }, 180000);
 });

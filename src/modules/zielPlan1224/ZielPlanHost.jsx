@@ -5,7 +5,8 @@
 //  d'écrire le plan (lib/roles.js `darfSchreiben("plan")`, la règle des gestes de Wily) ; les autres voient les trois plans, sans bouton.
 //  Le serveur juge de toute façon chaque écriture.
 // ============================================================
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
@@ -22,7 +23,12 @@ const darfPlanSchreiben = (a = akteur()) => { try { return !!a.drole && darfSchr
 function Innen({ stand: standVon, heute: heuteVon }) {
   const live = useAppStand(), a = akteur(), schreibt = darfPlanSchreiben(a);
   const tueren = useMemo(() => (schreibt ? zielPlanTuerenFaul() : null), [schreibt]);
-  return <DreiPlaene stand={standVon === undefined ? live : standVon} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} />;
+  //  la semaine du but, relue par la page elle-même : gardée ici, à côté du plan de l'app (jamais écrite)
+  const [dazu, setDazu] = useState([]);
+  const basis = standVon === undefined ? live : standVon;
+  const stand = useMemo(() => (basis && Array.isArray(basis.weeks) && dazu.length ? { ...basis, weeks: [...basis.weeks, ...dazu.filter((w) => !basis.weeks.some((x) => x && x.tag === w.tag))] } : basis), [basis, dazu]);
+  const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
+  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} />;
 }
 
 export function ZielPlanHost({ stand = undefined, heute = undefined, an = dreiPlaeneAn }) {

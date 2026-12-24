@@ -8,7 +8,7 @@
 //  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
 //  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
 import { dreiPlaeneAn, dreiPlaeneSchritte } from "./dreiPlaene.js";
@@ -90,6 +90,17 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   const [getan, setGetan] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
+  //  la semaine du but pas encore en mémoire : la page la fait relire elle-même, une fois par semaine demandée
+  const [lade, setLade] = useState({ montag: null, text: "", stand: "" }), [versuch, setVersuch] = useState(0), gefragt = useRef(null);
+  const fehltMontag = r && r.gelesen === false && r.fehlt ? r.fehlt[0] : null;
+  const ladeText = lade.montag === fehltMontag ? lade.text : "", ladeStand = lade.montag === fehltMontag && lade.stand ? lade.stand : "laeuft";
+  useEffect(() => {
+    const k = `${fehltMontag}|${versuch}`;
+    if (!fehltMontag || !onWocheLaden || gefragt.current === k) return;
+    gefragt.current = k;
+    const nein = (x) => setLade({ montag: fehltMontag, text: (x && x.text) || "Der Wochenplan dieser Woche ist gerade nicht lesbar.", stand: x && x.fehlt ? "fehlt" : "fehler" });
+    Promise.resolve().then(() => onWocheLaden(fehltMontag)).then((x) => { if (!(x && x.ok)) nein(x); }, () => nein(null));
+  }, [fehltMontag, onWocheLaden, versuch]);
   const vor = vorS.marke === marke ? vorS.a : null, eingetragen = !!getan && getan.status === "eingetragen";
   const ja = async () => {
     if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
@@ -137,8 +148,9 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
           </div>
         ) : !r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>
           : !r.gelesen ? (
-            <div className="zp-fuss" data-nicht-geladen=""><p>{r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
-              {onWocheLaden && r.fehlt ? <button type="button" className="v2e-knopf" data-haupt="" data-woche-laden="" onClick={() => onWocheLaden(r.fehlt[0])}>{tt("Woche laden")}</button> : null}</div>
+            <div className="zp-fuss" data-nicht-geladen="" data-laden={ladeStand}>
+              <p>{onWocheLaden && r.fehlt && !ladeText ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("wird geladen …")}` : ladeText ? tt(ladeText) : r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
+              {onWocheLaden && r.fehlt && ladeStand === "fehler" ? <button type="button" className="v2e-knopf" data-woche-laden="" onClick={() => { setLade({ montag: null, text: "", stand: "" }); setVersuch((n) => n + 1); }}>{tt("Noch einmal")}</button> : null}</div>
           ) : (
             <>
               {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
