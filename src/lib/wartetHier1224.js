@@ -2,7 +2,7 @@
 //  Aucun nom, aucun nombre, aucun contenu n'en sort. Règle et histoire : lib/gesendet1224.js.
 import { statusWartende } from "../modules/antraege/statusWarteschlange.js";
 import { wasWartet } from "./netzTraegtWieder.js";
-import { zweiGeraeteAn } from "./nachsendenDoppelt1224.js";
+import { zweiGeraeteAn } from "./zweiGeraete1224.js";
 
 export const ANMELDUNG_TEXT = "Auf diesem Gerät liegen noch nicht gesendete Eingaben. Sie gehen von selbst raus, sobald sich dieselbe Person wieder anmeldet.";
 const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null") || {}; } catch { return {}; } };

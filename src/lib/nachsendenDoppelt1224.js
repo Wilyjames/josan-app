@@ -9,14 +9,8 @@
 //     Une pièce jointe, une remarque ou un montant différent : les deux restent, rien ne se perd.
 //   · une Zusage : par Schicht, au contenu (`v`), jamais à l'index. Même réponse des deux côtés : celle du serveur reste. Deux réponses de la
 //     personne elle-même (quelle « app ») : la plus récente vaut, l'autre est tracée. Tout doute : null, la file garde sa règle d'hier.
-//  PUR : aucune lecture, aucun appel. Banc : src/__tests__/nachsenden-doppelt-1224.test.js · fiche : docs/schalter/ma-zwei-geraete-1224.md
+//  PUR : aucun import, aucune lecture ; lib/nachsendenAnbinden1224.js la donne à storage.js, avec `an`. Banc : src/__tests__/nachsenden-doppelt-1224.test.js · fiche : docs/schalter/ma-zwei-geraete-1224.md
 // ============================================================
-import { schalterWertGemerkt } from "./schalterKarte.js";
-
-export const ZWEI_GERAETE_SCHALTER = "ma:zwei_geraete_1224";
-/** Sans carte lue (app rouverte, connexion), la dernière valeur du serveur gardée par l'appareil. */
-export function zweiGeraeteAn() { try { return schalterWertGemerkt(ZWEI_GERAETE_SCHALTER) === "an"; } catch { return false; } }
-
 const obj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const kanon = (x) => JSON.stringify(x, (k, v) => (obj(v) ? Object.fromEntries(Object.keys(v).sort().map((y) => [y, v[y]])) : v));
 const gleich = (a, b) => kanon(a === undefined ? null : a) === kanon(b === undefined ? null : b);
@@ -77,9 +71,10 @@ export function zusagenFusion(basis, meins, server) {
   return { wert, konflikte };
 }
 
+const KENNT = new Set(["state:conf2", "state:antraege", "state:fuelreq"]);
 /** Appelée par storage.js sur la valeur fusionnée. → null (rien à dire) ou { wert, weg, konflikte?, sicher? }. `sicher` : jugé au contenu, l'index ne la gare plus. */
-export function nachsendenDoppelt(key, { basis, meins, server, wert } = {}) {
-  if (!zweiGeraeteAn()) return null;
+export function nachsendenDoppelt(key, { basis, meins, server, wert } = {}, an = () => false) {
+  if (!KENNT.has(key) || !an()) return null;   // la question pure d'abord : lire la clé met en route une lecture de la carte
   if (key === "state:conf2") { const z = zusagenFusion(basis, meins, server); return z && { ...z, weg: [], sicher: true }; }
   if (key === "state:antraege" && [basis, meins, server, wert].every(Array.isArray)) return ohneZwillinge(basis, meins, server, wert, (a) => (ANTRAG_ARTEN.has(a.typ) ? antragZwilling(a) : () => false));
   if (key === "state:fuelreq" && [basis, meins, server, wert].every(obj)) {

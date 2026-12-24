@@ -11,7 +11,7 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useNetzStumm } from "../lib/netzStumm1223.js"; import NetzStummLeiste from "./NetzStummLeiste.jsx"; import { GESENDET_TEXT, useGesendet } from "../lib/gesendet1224.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useNetzStumm } from "../lib/netzStumm1223.js"; import NetzStummLeiste from "./NetzStummLeiste.jsx"; import { GESENDET_TEXT, useGesendet } from "../lib/gesendet1224.js"; import "../lib/nachsendenAnbinden1224.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
 import { tt } from "../i18n.js"; import { abonnierenMitStand } from "../lib/abonnementMitStand.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";

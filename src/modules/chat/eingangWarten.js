@@ -3,10 +3,10 @@
 //  Mesuré au banc : Krankmeldung ou Urlaub déposés pendant une coupure arrivent bien, mais « team_eingang_melden » n'était appelé qu'une fois, au
 //  moment du geste : l'Abteilung ne voyait jamais l'Eingang et la personne n'avait pas sa confirmation. L'avis attend maintenant comme le reste.
 //  Le serveur est idempotent par id : un avis répété ne fait pas deux lignes. Il part après la demande (6 s après le retour du réseau).
-//  Clé ma:zwei_geraete_1224 (lib/nachsendenDoppelt1224.js) : AUS, un seul essai comme avant.
+//  Clé ma:zwei_geraete_1224 (lib/zweiGeraete1224.js) : AUS, un seul essai comme avant.
 // ============================================================
 import { warteliste } from "../../lib/warteliste.js";
-import { zweiGeraeteAn } from "../../lib/nachsendenDoppelt1224.js";
+import { zweiGeraeteAn } from "../../lib/zweiGeraete1224.js";
 
 export const EINGANG_WARTET = "josan:chat:eingang:warten:";
 let porte = null;

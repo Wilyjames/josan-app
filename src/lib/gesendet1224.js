@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { aufSchreiben, ausstehendeSchreibungen, beiseiteGelegteSchreibungen, papierkorbListen, teilAbgelehnteSchreibungen } from "./storage.js";
 import { statusWartende } from "../modules/antraege/statusWarteschlange.js";
-import { zweiGeraeteAn } from "./nachsendenDoppelt1224.js";
+import { zweiGeraeteAn } from "./zweiGeraete1224.js";
 import { belege, listen } from "./wartetHier1224.js";
 
 export const GESENDET_TEXT = "Alles gesendet. Deine Eingaben sind angekommen.";

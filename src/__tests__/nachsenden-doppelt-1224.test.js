@@ -1,13 +1,11 @@
 // MA-3 24.12.2026 (F2) — deux appareils, un geste. Règle : lib/nachsendenDoppelt1224.js.
-import { beforeEach, describe, expect, it } from "vitest";
-import { schalterLeserSetzen } from "../lib/schalterKarte.js";
+import { describe, expect, it } from "vitest";
 import { glockenOhne, nachsendenDoppelt, zusagenFusion } from "../lib/nachsendenDoppelt1224.js";
 
-const an = (w = "an") => schalterLeserSetzen(() => ({ "ma:zwei_geraete_1224": w }));
-beforeEach(() => an());
+let ein = true; const an = () => ein;
 const krank = (id, mehr = {}) => ({ id, typ: "krank", von: "2027-02-08", bis: "2027-02-09", maId: "m1", name: "Erika Muster", status: "eingereicht", erstellt: "2027-02-07T0" + id.length + ":00:00Z", ...mehr });
 const alt = { id: "alt-1", typ: "urlaub", von: "2027-01-01", bis: "2027-01-02", maId: "m2", status: "genehmigt" };
-const lauf = (meins, server, basis = [alt]) => nachsendenDoppelt("state:antraege", { basis, meins, server, wert: [...meins, ...server.filter((x) => !meins.some((y) => y.id === x.id))] });
+const lauf = (meins, server, basis = [alt]) => nachsendenDoppelt("state:antraege", { basis, meins, server, wert: [...meins, ...server.filter((x) => !meins.some((y) => y.id === x.id))] }, an);
 
 describe("Antrag", () => {
   it("dieselbe Krankmeldung vom zweiten Gerät: nur die am Server bleibt", () => {
@@ -21,13 +19,13 @@ describe("Antrag", () => {
     expect(lauf([alt, krank("hier-1")], [alt, krank("dort-11", { status: "abgelehnt" })])).toBe(null);
     const da = krank("dort-11"); expect(lauf([alt, da, krank("hier-1")], [alt, da], [alt, da])).toBe(null);
   });
-  it("Schalter aus: nichts", () => { an("aus"); expect(lauf([alt, krank("hier-1")], [alt, krank("dort-11")])).toBe(null); });
+  it("Schalter aus: nichts", () => { ein = false; expect(lauf([alt, krank("hier-1")], [alt, krank("dort-11")])).toBe(null); ein = true; });
 });
 
 describe("Tankbeleg", () => {
   const b = (id, mehr = {}) => ({ id, transaktionId: "t1", belegBetrag: 40, betragGesendet: 40, status: "eingereicht", dateien: ["f-" + id], dateiId: "f-" + id, dateienSha256: ["h-" + id], teile: [{ id: "p-" + id, betrag: 40 }], ...mehr });
   const s = (belege) => ({ belege, anfragen: [], transaktionen: [] });
-  const f = (m, d) => nachsendenDoppelt("state:fuelreq", { basis: s([]), meins: s([m]), server: s([d]), wert: s([m, d]) });
+  const f = (m, d) => nachsendenDoppelt("state:fuelreq", { basis: s([]), meins: s([m]), server: s([d]), wert: s([m, d]) }, an);
   it("dieselbe Tankung, derselbe Betrag: einer", () => { const r = f(b("hier-1"), b("dort-1")); expect(r.wert.belege.map((x) => x.id)).toEqual(["dort-1"]); expect(r.weg).toEqual(["hier-1"]); });
   it("anderer Betrag, Teilbetrag, Kilometer dazu, andere Tankung: beide", () => {
     expect(f(b("hier-1", { belegBetrag: 38 }), b("dort-1"))).toBe(null);

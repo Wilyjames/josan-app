@@ -1,7 +1,7 @@
 # ma:zwei_geraete_1224 — coupure et deux appareils : rien en double, rien de bloqué, et l'écran dit « gesendet » (MA-3, 24.12.2026, audit F2)
 
 **Clé** : `read_from["ma:zwei_geraete_1224"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
-Modules : `src/lib/nachsendenDoppelt1224.js` (branché dans `storage.js`), `src/modules/chat/eingangWarten.js`, `src/lib/gesendet1224.js`, `src/lib/wartetHier1224.js`.
+Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/lib/nachsendenAnbinden1224.js`), `src/modules/chat/eingangWarten.js`, `src/lib/gesendet1224.js`, `src/lib/wartetHier1224.js`.
 **Empfehlung: an.**
 
 **Retour / Rückweg** : « aus » ou absente → l'app d'hier. Un avis d'arrivée gardé sur un téléphone part quand même au retour du réseau.
