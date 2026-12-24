@@ -247,7 +247,9 @@ describe("② sources", () => {
     }
     const d = lesen("diktat.js");
     const schreibt = [...d.matchAll(/setItem\(([^,]+),/g)].map((m) => m[1].trim());
-    expect(schreibt).toEqual(["DIKTAT_ZUSTIMMUNG_KEY"]);
+    expect(schreibt).toEqual([]);   // 25.12 : der einzige Schreibweg ist erlauben() (lib/stimme/erlaubnis1225.js), nur mit diesem Schlüssel und nur « ja »
+    expect([...d.matchAll(/erlauben\(speicher, ([^,]+),/g)].map((m) => m[1].trim())).toEqual(["DIKTAT_ZUSTIMMUNG_KEY"]);
+    const e = lesen("../../lib/stimme/erlaubnis1225.js"); expect([...new Set([...e.matchAll(/setItem\(([^)]*)\)/g)].map((m) => m[1]))]).toEqual(['key, "ja"']);
     // jamais de repli vers le service en ligne : processLocally posé avant start, vérifié
     expect(d.indexOf("r.processLocally = true")).toBeGreaterThan(0);
     expect(d.indexOf("r.processLocally = true")).toBeLessThan(d.indexOf("r.start()"));
