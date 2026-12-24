@@ -43,7 +43,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
 | S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 28/32 Ankerzeilen |
 | S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 64/68 Ankerzeilen |
-| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 29/31 Ankerzeilen |
+| S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 28/31 Ankerzeilen |
 | S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |
 | S09 | `src/modules/zwillingRegler/leitstand/ausnahmen.js` · L101-L128 | vorhanden | heute ~L102-L129 (+1) · 24/27 Ankerzeilen |
 | S10 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L105-L161 | vorhanden | an derselben Stelle · 45/47 Ankerzeilen |
@@ -163,5 +163,5 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | N28 | `docs/schalter/zwilling-uploads-verbunden-1214.md` | vorhanden |  |
 | N29 | `supabase/migrations/20261214120300_autopilot_mein_zwilling.sql` | vorhanden |  |
 | N30 | `supabase/migrations/20261214120400_autopilot_lecteur.sql` | vorhanden |  |
-| N31 | `src/modules/tagesbericht/digzwLage.js` · L283-L295 | vorhanden | an derselben Stelle · 9/9 Ankerzeilen |
+| N31 | `src/modules/tagesbericht/digzwLage.js` · L283-L295 | vorhanden | an derselben Stelle · 5/9 Ankerzeilen |
 
