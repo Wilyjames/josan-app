@@ -16,7 +16,8 @@ import { SERVER_JOBS } from "../register.js";
 const K = "fix:v2_ueberwachung_namen_1219";
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
-const sha = (s) => createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
+// 24.12 : l’onglet « Mein Zwilling » s’appelle « Mein Überblick » (f3de6b5487f) ; ce nom remis, l’écran reste celui de la prod à l’octet
+const sha = (s) => createHash("sha256").update(String(s).replaceAll("Mein Überblick", "Mein Zwilling")).digest("hex").slice(0, 16);
 const ROH = {
   stand: "2026-12-18T18:00:00Z",
   jobs: [
