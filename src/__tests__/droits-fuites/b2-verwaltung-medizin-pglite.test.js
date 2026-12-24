@@ -157,7 +157,9 @@ describe("B2 · ② aucune lecture légitime perdue", () => {
       expect(v.maDokumente.find((d) => d.id === "frei-anna-sipo").notiz, `${n} : la note d'une pièce ordinaire`).toBe("ordinaire");
       expect(v.urlaubKonto, n).toEqual(VERWALTUNG.urlaubKonto);
       expect(v.kostenPositionen, n).toEqual(VERWALTUNG.kostenPositionen);
-      expect(v.dokumentTypen, `${n} : les types (sans personne) restent — la question se pose sur eux`).toEqual(TYPEN);
+      expect(v.dokumentTypen, `${n} : les types (sans personne) restent — la question se pose sur eux`)
+        // 24.12.2026 (20261223674000, ordre COORD4) : sans dokumente.medizinisch.select, le NOM d'un type médical est « Pflichtuntersuchung » ; tout le reste du type est là.
+        .toEqual(TYPEN.map((t) => (t.kategorie === "medizinisch" ? { ...t, name: "Pflichtuntersuchung" } : t)));
     }
   });
 });

@@ -117,6 +117,8 @@ async function als(sub, fn) {
 }
 /** Was das Profil vom Schlüssel sieht : die Zeile, sonst die Part (wie supabase.js). */
 /** DROITS-FUITES B2 : la valeur sans les pièces d'un type médical (ou non classé) ni le journal des accès médicaux. */
+// 24.12.2026 (20261223674000, ordre COORD4) : sans dokumente.medizinisch.select, le NOM d'un type médical est « Pflichtuntersuchung » ; rien d'autre ne change.
+const typNameZu = (w) => (w && Array.isArray(w.dokumentTypen) ? { ...w, dokumentTypen: w.dokumentTypen.map((t) => (t.kategorie === "medizinisch" ? { ...t, name: "Pflichtuntersuchung" } : t)) } : w);
 const ohneMedizin = (w) => {
   if (!w || !Array.isArray(w.maDokumente)) return w;
   const frei = new Set((w.dokumentTypen || []).filter((t) => t && t.kategorie && t.kategorie !== "medizinisch").map((t) => t.id));
@@ -208,7 +210,7 @@ describe("r35 · A4 Dispo-Projektion", () => {
       for (const p of pfade) {
         // DROITS-FUITES B2 : la pièce MÉDICALE quitte la lecture de qui n'a pas dokumente.medizinisch.select (décidé) ;
         // tout le reste doit être là comme avant.
-        const vorWert = k === "state:verwaltung" && !(await recht(d, "dokumente.medizinisch.select")) ? ohneMedizin(VORHER[d][k].wert) : VORHER[d][k].wert;
+        const vorWert = k === "state:verwaltung" && !(await recht(d, "dokumente.medizinisch.select")) ? typNameZu(ohneMedizin(VORHER[d][k].wert)) : VORHER[d][k].wert;
         const vor = JSON.stringify(kanon(flach(pfad(vorWert, p))));
         const nach = JSON.stringify(kanon(flach(pfad(s.wert, p))));
         if (vor !== nach) fehlt.push(`${d} ${k} ${p}: ${vor} → ${nach}`);
@@ -295,7 +297,8 @@ describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
     // state:notation ; le reste de sa part est inchangé.
     const ohneRegeln = (k, v) => (k === "state:notation" && v && v.wert
       ? { ...v, wert: Object.fromEntries(Object.entries(v.wert).filter(([f]) => f !== "regeln")) } : v);
-    for (const k of Object.keys(RECHT)) expect(await sicht(MA, k), k).toEqual(ohneRegeln(k, VORHER.ma[k]));
+    const typZu = (k, v) => (k === "state:verwaltung" && v && v.wert ? { ...v, wert: typNameZu(v.wert) } : v);
+    for (const k of Object.keys(RECHT)) expect(await sicht(MA, k), k).toEqual(typZu(k, ohneRegeln(k, VORHER.ma[k])));
   });
 
   it("③ Kopplung : Menü vergeben ⇒ ganz lesbar ; Menü entziehen ⇒ nur noch Projektion", async () => {
