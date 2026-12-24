@@ -321,8 +321,8 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist{width:100%;min-width:0;table-layout:fixed}
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td){padding-inline:.25rem;white-space:normal;min-width:0;max-width:none;width:auto}
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):first-child{width:31.5%}
- .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(2){width:16.5%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):first-child{width:30.5%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(2){width:17.5%;padding-left:0}
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(3){width:17%}
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist td small{font-size:var(--fs-xs);line-height:1.25;letter-spacing:-.01em}
 }
