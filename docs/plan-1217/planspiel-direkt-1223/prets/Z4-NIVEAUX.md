@@ -27,8 +27,22 @@ Porte utilisée, inchangée : `zwilling_ablauf_stufe_setzen(p_ablauf, p_stufe, p
 
 **L'Administrator ne peut pas le faire** : le serveur n'accepte que la Geschäftsführung (42501), et la Zwilling-Steuerung n'a pas de domaine « Lohn », l'Administrator n'y a que « Ansehen ». Un bouton vers cette page n'aurait mené nulle part. L'Administrator et la Lohnbuchhaltung lisent donc : « Die Geschäftsführung stellt das hier im Lohn-Monat ein. » Aucun droit n'a changé. Si le Chef veut que l'Administrator règle aussi, c'est une décision de droit : à lui de la prendre.
 
+## R14 : la page se ferme juste après le Ja (joué le 24.12 dans l'app montée, données inventées)
+**Fermé pour ces cinq ordres**, avec `c4/zwilling-lohn-1224` @ 23e5743e235. Il faut la migration `20261223462000` : elle est dans la liste de la production du 24.12, 01:37 UTC.
+
+| Page fermée | Ce qui arrive ensuite |
+|---|---|
+| après le Ja, avant l'exécution : Abzug Kraftstoff, repris par la Geschäftsführung | exécuté une fois, « bestätigt von » = la personne du Ja |
+| pareil : Freigabe, reprise par la Geschäftsführung | **défaut trouvé et corrigé** : hier refusée (« Rolle fehlt ») et le Ja perdu ; maintenant exécutée une fois, « freigegebenVon » = la personne du Ja |
+| pareil : Freigabe, reprise par la Lohnbuchhaltung | exécutée une fois |
+| pareil : reprise par un QM (joué avec l'Abzug, avant la correction) | rien, l'ordre attend |
+| pendant l'exécution (réservé, rien d'écrit) | rien n'est refait tout seul : après 5 minutes l'ordre passe à « unklar » et une personne regarde |
+
+« Zwilling » n'apparaît plus comme auteur. Sans droit Lohn, ou avant que la session ait son profil, rien n'est pris et le Ja attend. Les montants ou les personnes ont changé entre-temps : rien n'est libéré.
+**Quatre yeux des heures de bureau** : réglé par Z1 (« ses propres heures » refusées, l'ordre attend la session du Ja), prouvé par ses bancs, verts ici ; pas rejoué dans l'app par moi. Ce n'est pas un des cinq ordres.
+
 ## Retour
 Un niveau 0 ou 1 par la même porte, ou la clé `vernetzung:wirkung_lohn_1217` éteinte : plus aucun départ.
 
 ## Code
-Branche `c4/zwilling-lohn-1223`, `zwillingNeu/ablaeufe/lohnStufen.js`, banc `lohn-stufen-1223.test.js`.
+Branche `c4/zwilling-lohn-1224`, `zwillingNeu/ablaeufe/lohnStufen.js`, banc `lohn-stufen-1223.test.js`.
