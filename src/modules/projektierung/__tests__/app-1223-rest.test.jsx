@@ -87,14 +87,11 @@ it("un dessin fait d'objets posés à la main seulement passe à la nouvelle lec
   expect(r.dossier.zeichnungen).toEqual(dossier.zeichnungen);
 });
 
-it("M3 · 59 Schichten sans Sicherungsplan : dix, puis toutes sur un geste", async () => {
+it("M3 · 63 Schichten sans Sicherungsplan : toutes là, sans clic (ordre du Chef, 24.12.)", async () => {
   const tag = () => ({ uhrzeit: "08:00-16:00", z: { sipla: "folgt" }, status: "" });
   const blocks = Array.from({ length: 9 }, (_, b) => ({ addr: "Musterstadt", titles: Array(7).fill(`Gleisbau ${b} ATWS`), days: Array.from({ length: 7 }, () => tag()), pers: [] }));
   const e = React.createElement(WochenplanTafel, { data: { weeks: [{ tag: "KW1", monday: new Date("2026-03-09T00:00:00"), blocks }] }, eintraege: [], heute: "2026-03-09", oeffneZiel() {} });
-  let b = await rendern(e, React, 2);
+  const b = await rendern(e, React, 2);
   const zeilen = (x) => finden(x, "data-anker", "projektierung-tafel-schicht-oeffnen").length;
-  const knopf = (x) => finden(x, "data-anker", "projektierung-tafel-ohne-sipla-alle")[0];
-  expect(zeilen(b)).toBe(10); expect(text(knopf(b))).toBe("Alle anzeigen (63)");
-  knopf(b).props.onClick({}); b = await rendern(e, React, 2);
-  expect(zeilen(b)).toBe(63); expect(text(knopf(b))).toBe("Weniger anzeigen");
+  expect(zeilen(b)).toBe(63); expect(finden(b, "data-anker", "projektierung-tafel-ohne-sipla-alle")).toHaveLength(0);
 });

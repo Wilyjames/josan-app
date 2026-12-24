@@ -858,3 +858,8 @@
   .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td.no-print:last-child { grid-column: 2; grid-row: 2 / span 2; }
   .pj .tbl-karten td.no-print .linkbtn { min-height: var(--tap, 2.75rem); display: inline-flex; align-items: center; }
 }
+/* 24.12.2026 : toutes les Schichten ohne Sicherungsplan sont là, sans clic ; une longue liste défile dans sa boîte, l'en-tête reste en vue */
+@media screen {
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"]:has(tbody > tr:nth-child(9)) { max-height: 62vh; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"]:has(tbody > tr:nth-child(9)) thead th { position: sticky; top: 0; z-index: 1; background: var(--flaeche); }
+}
